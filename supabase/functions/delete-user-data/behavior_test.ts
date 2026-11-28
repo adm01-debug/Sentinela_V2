@@ -5,21 +5,32 @@
 // rate limit compartilhados) sao trocadas por stubs via import map
 // (test_stubs/import_map.json), sem rede e sem credencial de producao.
 //
-//   deno test --allow-env --allow-read=supabase/functions --import-map=supabase/functions/delete-user-data/test_stubs/import_map.json \
-//     supabase/functions/delete-user-data/behavior_test.ts
+// Local:
+//   DENO_TEST_IMPORT_MAP=delete-user-data deno test --allow-env --allow-read=supabase/functions \
+//     supabase/functions/delete-user-data/behavior_test.ts \
+//     --import-map=supabase/functions/delete-user-data/test_stubs/import_map.json
+//
+// O job deno-contract-tests roda todo `*_test.ts` sem import map; sem o mapa os
+// casos aqui se marcam como ignorados (nao falham) e quem prova o
+// comportamento e o job deno-behavior-tests do ci.yml.
 //
 // Casos: dry_run conta e nunca apaga; exclusao sem confirmacao ou com nome
 // errado responde 400 sem apagar; exclusao valida apaga so o titular e grava a
 // trilha; 403 para outra empresa e para quem nao e admin; 401 sem sessao;
 // preflight CORS.
 
-import { assertEquals, assertStringIncludes } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import {
+  assertEquals,
+  assertStringIncludes,
+} from "https://deno.land/std@0.168.0/testing/asserts.ts";
 import { deletes, type Row, resetState, state } from "./test_stubs/db.ts";
 
-// Importado depois do import map: o proprio Deno resolve os stubs.
-// deno-lint-ignore no-explicit-any
-const edge: any = await import("./index.ts");
-const handleRequest: (req: Request) => Promise<Response> = edge.handleRequest;
+const importMapInUse = Deno.env.get("DENO_TEST_IMPORT_MAP") === "delete-user-data";
+const edge: { handleRequest?: (req: Request) => Promise<Response> } = importMapInUse
+  ? await import("./index.ts")
+  : {};
+const handleRequest = edge.handleRequest;
+const ignore = !importMapInUse;
 
 const EMPLOYEE_ID = "11111111-1111-4111-8111-111111111111";
 const OTHER_EMPLOYEE_ID = "22222222-2222-4222-8222-222222222222";
@@ -48,23 +59,25 @@ function call(body: unknown, authorized = true) {
     "x-forwarded-for": "203.0.113.9",
   };
   if (authorized) headers.authorization = "Bearer user-token";
-  return handleRequest(
+  return handleRequest!(
     new Request("http://edge.invalid/delete-user-data", {
       method: "POST",
       headers,
       body: JSON.stringify(body),
-    }),
+    })
   );
 }
 
-Deno.test("handler HTTP e exportado pela edge", () => {
+const test = (name: string, fn: () => void | Promise<void>) => Deno.test({ name, ignore, fn });
+
+test("handler HTTP e exportado pela edge", () => {
   assertEquals(typeof handleRequest, "function");
 });
 
-Deno.test("dry_run conta por tabela e nunca apaga", async () => {
+test("dry_run conta por tabela e nunca apaga", async () => {
   resetState(seed());
   const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true });
-  assertEquals(response.status, 200, await response.clone().text());
+  assertEquals(response.status, 200);
   const body = await response.json();
   assertEquals(body.dry_run, true);
   assertEquals(body.counts.find((c: { table: string }) => c.table === "keystroke_logs").rows, 2);
@@ -76,7 +89,7 @@ Deno.test("dry_run conta por tabela e nunca apaga", async () => {
   assertEquals(state.tables.keystroke_logs.length, 3);
 });
 
-Deno.test("recusa exclusao sem confirmacao ou com nome errado", async () => {
+test("recusa exclusao sem confirmacao ou com nome errado", async () => {
   resetState(seed());
   const semNome = await call({ employee_id: EMPLOYEE_ID });
   assertEquals(semNome.status, 400);
@@ -90,7 +103,7 @@ Deno.test("recusa exclusao sem confirmacao ou com nome errado", async () => {
   assertEquals(state.tables.keystroke_logs.length, 3);
 });
 
-Deno.test("apaga so os dados do titular e registra a trilha", async () => {
+test("apaga so os dados do titular e registra a trilha", async () => {
   resetState(seed());
   const response = await call({ employee_id: EMPLOYEE_ID, confirm_name: "maria souza" });
   assertEquals(response.status, 200);
@@ -105,7 +118,10 @@ Deno.test("apaga so os dados do titular e registra a trilha", async () => {
   assertEquals(state.tables.click_logs.length, 0);
   // Cadastro por id.
   assertEquals(state.tables.employee_points.length, 0);
-  assertEquals(state.tables.employees.map((row) => row.id), [OTHER_EMPLOYEE_ID]);
+  assertEquals(
+    state.tables.employees.map((row) => row.id),
+    [OTHER_EMPLOYEE_ID]
+  );
 
   const audit = state.tables.audit_logs.at(-1)!;
   assertEquals(audit.action, "delete");
@@ -114,7 +130,7 @@ Deno.test("apaga so os dados do titular e registra a trilha", async () => {
   assertStringIncludes(String(audit.description), "LGPD");
 });
 
-Deno.test("recusa funcionario de outra empresa", async () => {
+test("recusa funcionario de outra empresa", async () => {
   resetState(seed());
   state.company = "company-2";
   const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true });
@@ -122,7 +138,7 @@ Deno.test("recusa funcionario de outra empresa", async () => {
   assertEquals(deletes().length, 0);
 });
 
-Deno.test("recusa usuario sem papel admin", async () => {
+test("recusa usuario sem papel admin", async () => {
   resetState(seed());
   state.tables.user_roles = [{ user_id: state.adminId, role: "user" }];
   const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true });
@@ -131,21 +147,21 @@ Deno.test("recusa usuario sem papel admin", async () => {
   assertStringIncludes(String(body.error), "admin");
 });
 
-Deno.test("exige sessao (sem Authorization = 401)", async () => {
+test("exige sessao (sem Authorization = 401)", async () => {
   resetState(seed());
   state.authenticated = false;
   const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true }, false);
   assertEquals(response.status, 401);
 });
 
-Deno.test("responde ao preflight CORS", async () => {
+test("responde ao preflight CORS", async () => {
   resetState(seed());
-  const response = await handleRequest(
-    new Request("http://edge.invalid/delete-user-data", { method: "OPTIONS" }),
+  const response = await handleRequest!(
+    new Request("http://edge.invalid/delete-user-data", { method: "OPTIONS" })
   );
   assertEquals(response.headers.get("access-control-allow-origin"), "*");
   assertStringIncludes(
     String(response.headers.get("access-control-allow-headers")),
-    "authorization",
+    "authorization"
   );
 });

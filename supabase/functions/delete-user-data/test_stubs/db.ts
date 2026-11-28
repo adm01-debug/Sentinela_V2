@@ -2,7 +2,12 @@
 // delete-user-data. Nenhuma rede, nenhuma credencial.
 
 export type Row = Record<string, unknown>;
-export type Call = { table: string; op: "select" | "count" | "insert" | "delete"; filters: Array<[string, unknown]>; payload?: Row };
+export type Call = {
+  table: string;
+  op: "select" | "count" | "insert" | "delete";
+  filters: Array<[string, unknown]>;
+  payload?: Row;
+};
 
 export const state: {
   tables: Record<string, Row[]>;
@@ -61,7 +66,10 @@ function query(table: string) {
       state.calls.push({ table, op: countMode ? "count" : "select", filters: [...filters] });
       const rows = (state.tables[table] ?? []).filter((row) => matches(row, filters));
       const data = headMode ? null : rows;
-      return Promise.resolve({ data, count: countMode ? rows.length : null, error: null }).then(resolve, reject);
+      return Promise.resolve({ data, count: countMode ? rows.length : null, error: null }).then(
+        resolve,
+        reject
+      );
     },
   };
   return builder;
