@@ -17,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ChaosCoverageCard } from "@/components/admin/ChaosCoverageCard";
+import { EDGE_FUNCTIONS } from "@/config/edge-functions";
 
 type HealthLevel = "ok" | "warn" | "down" | "off";
 
@@ -280,11 +281,12 @@ async function loadFcmHealth(): Promise<ChannelHealth> {
  * quando o usuario reclamava.
  */
 const CORE_FUNCTIONS: Array<{ name: string; label: string }> = [
-  { name: "delete-user-data", label: "Exclusao LGPD" },
-  { name: "acknowledge-violation", label: "Ciencia de violacao" },
-  { name: "process-violation-alert", label: "Alerta de violacao" },
+  { name: "acknowledge-violation", label: "Ciência de violação" },
+  { name: "delete-user-data", label: "Exclusão LGPD" },
   { name: "dlp-incident-report", label: "Relato DLP" },
-  { name: "export-data", label: "Exportacao de dados" },
+  { name: "export-data", label: "Exportação de dados" },
+  { name: "pending-employee-violations", label: "Violações pendentes" },
+  { name: "process-violation-alert", label: "Alerta de violação" },
 ];
 
 async function loadEdgesHealth(): Promise<ChannelHealth> {
@@ -316,6 +318,62 @@ async function loadEdgesHealth(): Promise<ChannelHealth> {
       {
         label: "Publicadas",
         value: `${CORE_FUNCTIONS.length - down.length - unknown}/${CORE_FUNCTIONS.length}`,
+        tone: down.length > 0 ? "danger" : "success",
+      },
+      { label: "Fora do ar", value: down.length, tone: down.length > 0 ? "danger" : "default" },
+      { label: "Sem verificacao", value: unknown, tone: unknown > 0 ? "warning" : "default" },
+    ],
+  };
+}
+
+async function probeAll<T>(
+  items: T[],
+  probe: (item: T) => Promise<boolean | null>,
+  concurrency = 8
+): Promise<Array<boolean | null>> {
+  const results: Array<boolean | null> = new Array(items.length).fill(null);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next++;
+      results[index] = await probe(items[index]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
+  return results;
+}
+
+/** Todas as 51 edges publicadas, conferidas no gateway a cada ciclo do painel. */
+async function loadCatalogHealth(): Promise<ChannelHealth> {
+  const probes = await probeAll(EDGE_FUNCTIONS, (fn) => edgePublished(fn.name));
+  const down = EDGE_FUNCTIONS.filter((_, i) => probes[i] === false);
+  const unknown = probes.filter((p) => p === null).length;
+  const published = EDGE_FUNCTIONS.length - down.length - unknown;
+
+  let level: HealthLevel = "ok";
+  let headline = `Todas as ${EDGE_FUNCTIONS.length} funcoes publicadas`;
+  if (down.length > 0) {
+    level = "down";
+    headline = `${down.length} de ${EDGE_FUNCTIONS.length} funcoes fora do ar`;
+  } else if (unknown === EDGE_FUNCTIONS.length) {
+    level = "warn";
+    headline = "Nao foi possivel verificar as funcoes";
+  }
+
+  return {
+    label: "Todas as funcoes",
+    icon: Activity,
+    level,
+    headline,
+    lastEvent: null,
+    detail:
+      down.length > 0
+        ? `Sem resposta no gateway: ${down.map((f) => f.name).join(", ")}`
+        : undefined,
+    metrics: [
+      {
+        label: "Publicadas",
+        value: `${published}/${EDGE_FUNCTIONS.length}`,
         tone: down.length > 0 ? "danger" : "success",
       },
       { label: "Fora do ar", value: down.length, tone: down.length > 0 ? "danger" : "default" },
@@ -403,20 +461,21 @@ export default function IntegrationsHealthPage() {
   const query = useQuery({
     queryKey: ["integrations-health"],
     queryFn: async () => {
-      const [slack, whatsapp, fcm, edges] = await Promise.all([
+      const [slack, whatsapp, fcm, edges, catalog] = await Promise.all([
         loadSlackHealth(),
         loadWhatsAppHealth(),
         loadFcmHealth(),
         loadEdgesHealth(),
+        loadCatalogHealth(),
       ]);
-      return { slack, whatsapp, fcm, edges };
+      return { slack, whatsapp, fcm, edges, catalog };
     },
     refetchInterval: 30_000,
     staleTime: 15_000,
   });
 
   const channels = query.data
-    ? [query.data.slack, query.data.whatsapp, query.data.fcm, query.data.edges]
+    ? [query.data.slack, query.data.whatsapp, query.data.fcm, query.data.edges, query.data.catalog]
     : [];
   const summary = channels.reduce(
     (acc, c) => {
@@ -430,12 +489,12 @@ export default function IntegrationsHealthPage() {
     <PageLayout>
       <PageHeader
         title="Saúde de Integrações"
-        description="Status em tempo real dos canais de notificação: Slack, WhatsApp e FCM/Push Mobile."
+        description="Status em tempo real dos canais de notificação e de todas as funções publicadas: Slack, WhatsApp, FCM/Push Mobile, funções essenciais e o catálogo completo."
       />
 
       {query.isLoading ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {[0, 1, 2, 3].map((i) => (
+          {[0, 1, 2, 3, 4].map((i) => (
             <Skeleton key={i} className="h-64" />
           ))}
         </div>

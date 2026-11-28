@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import type { ReactNode } from "react";
 import IntegrationsHealthPage from "@/pages/admin/IntegrationsHealthPage";
+import { EDGE_FUNCTIONS } from "@/config/edge-functions";
 
 // Painel de saude das integracoes: a lista de funcoes monitoradas precisa ser
 // conferida no gateway, nao so por logs antigos. Uma edge removida do projeto
@@ -74,6 +75,20 @@ describe("IntegrationsHealthPage", () => {
     await waitFor(() =>
       expect(screen.getByText(/funcao\(oes\) essencial\(is\) fora do ar/)).toBeTruthy()
     );
-    expect(screen.getByText(/delete-user-data/)).toBeTruthy();
+    // O nome aparece no canal essencial e, por consequencia, no canal completo.
+    expect(screen.getAllByText(/delete-user-data/).length).toBeGreaterThan(0);
+  });
+  it("confere no gateway as 51 funcoes publicadas do catalogo", async () => {
+    renderPage();
+    await waitFor(() => expect(screen.getByText("51/51")).toBeTruthy());
+    const alvos = (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.map((c) =>
+      String(c[0])
+    );
+    const nomes = EDGE_FUNCTIONS.map((fn) => fn.name);
+    const faltando = nomes.filter(
+      (nome) => !alvos.some((url) => url.endsWith(`/functions/v1/${nome}`))
+    );
+    expect(faltando).toEqual([]);
+    expect(screen.getByText(`Todas as ${EDGE_FUNCTIONS.length} funcoes publicadas`)).toBeTruthy();
   });
 });
