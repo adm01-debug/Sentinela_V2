@@ -15,6 +15,77 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { logger } from "@/lib/logger";
 
+export interface AcknowledgmentRecordInput {
+  photoUrl: string;
+  latitude: number;
+  longitude: number;
+  locationAddress?: string;
+  deviceName: string;
+}
+
+export interface AcknowledgmentInsertResult {
+  error: { message: string } | null;
+  /** Politicas vigentes que o aceite passou a cobrir. */
+  policyIds: string[];
+}
+
+/**
+ * Grava o aceite e vincula todas as politicas vigentes no momento da assinatura.
+ *
+ * Se a coluna policy_id ainda nao existir no banco (migration pendente ou
+ * ambiente sem ela), o insert sem a coluna e tentado antes de desistir: o
+ * aceite nunca pode falhar por causa de schema antigo.
+ */
+export async function insertAcknowledgment(
+  userId: string,
+  employeeName: string,
+  input: AcknowledgmentRecordInput
+): Promise<AcknowledgmentInsertResult> {
+  const baseRecord = {
+    employee_name: employeeName,
+    user_id: userId,
+    photo_url: input.photoUrl,
+    latitude: input.latitude,
+    longitude: input.longitude,
+    location_address: input.locationAddress,
+    device_name: input.deviceName,
+    policy_version: "1.0",
+  };
+
+  const { data: activePolicies, error: policiesError } = await supabase
+    .from("security_policies")
+    .select("id")
+    .eq("enabled", true);
+
+  if (policiesError) return { error: policiesError, policyIds: [] };
+
+  const policyIds = (activePolicies ?? []).map((policy) => (policy as { id: string }).id);
+
+  if (policyIds.length === 0) {
+    const { error: fallbackError } = await supabase
+      .from("policy_acknowledgments")
+      .insert(baseRecord);
+    return { error: fallbackError, policyIds: [] };
+  }
+
+  const rows = policyIds.map((policyId) => ({ ...baseRecord, policy_id: policyId }));
+  const { error: withPolicyError } = await supabase.from("policy_acknowledgments").insert(rows);
+
+  if (!withPolicyError) return { error: null, policyIds };
+
+  // 42703 / PGRST204: coluna policy_id ausente no banco. Grava sem ela para
+  // nao perder o aceite do funcionario.
+  const isMissingColumn =
+    withPolicyError.code === "42703" ||
+    withPolicyError.code === "PGRST204" ||
+    /policy_id/.test(withPolicyError.message ?? "");
+
+  if (!isMissingColumn) return { error: withPolicyError, policyIds: [] };
+
+  const { error: fallbackError } = await supabase.from("policy_acknowledgments").insert(baseRecord);
+  return { error: fallbackError, policyIds: [] };
+}
+
 interface PolicyAcknowledgmentDialogProps {
   employeeName: string;
   onAcknowledged?: () => void;
@@ -168,22 +239,21 @@ function PolicyAcknowledgmentDialogBase({
 
       if (urlError) throw urlError;
 
-      // Insert acknowledgment record.
-      // user_id e o que liga o aceite ao funcionario: a RPC do gate le por
-      // ele. Sem gravar, o aceite fica anonimo e o gate nunca destrava.
-      // A policy de INSERT exige user_id = auth.uid() quando ha sessao.
-      const { error: insertError } = await supabase.from("policy_acknowledgments").insert({
-        employee_name: employeeName,
-        user_id: user.id,
-        photo_url: urlData.signedUrl,
+      // user_id liga o aceite ao funcionario (a RPC do gate le por ele) e a
+      // policy de INSERT exige user_id = auth.uid() quando ha sessao.
+      //
+      // policy_id diz QUAL politica foi assinada. Sem ele o relatorio nao
+      // consegue listar quem assinou cada politica, e uma politica nova
+      // entraria como ja coberta pelo aceite antigo.
+      const inserted = await insertAcknowledgment(user.id, employeeName, {
+        photoUrl: urlData.signedUrl,
         latitude: location.lat,
         longitude: location.lng,
-        location_address: location.address,
-        device_name: navigator.userAgent.substring(0, 100),
-        policy_version: "1.0",
+        locationAddress: location.address,
+        deviceName: navigator.userAgent.substring(0, 100),
       });
 
-      if (insertError) throw insertError;
+      if (inserted.error) throw inserted.error;
 
       toast({
         title: "Políticas aceitas",
