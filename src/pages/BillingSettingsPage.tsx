@@ -1,4 +1,4 @@
-﻿import { Check, X, Mail } from "lucide-react";
+import { Check, X, Mail } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -30,15 +30,15 @@ interface Plan {
 }
 
 const FEATURE_KEYS: Array<{ key: string; label: string }> = [
-  { key: "dashboard", label: "Dashboard analÃ­tico" },
+  { key: "dashboard", label: "Dashboard analítico" },
   { key: "timeline", label: "Linha do tempo detalhada" },
   { key: "schedules", label: "Jornadas de trabalho" },
-  { key: "categories", label: "CategorizaÃ§Ã£o de aplicaÃ§Ãµes" },
-  { key: "station_block", label: "Bloqueio de estaÃ§Ã£o" },
+  { key: "categories", label: "Categorização de aplicações" },
+  { key: "station_block", label: "Bloqueio de estação" },
   { key: "screenshots", label: "Captura de tela" },
-  { key: "geo", label: "Rastreio por geolocalizaÃ§Ã£o" },
-  { key: "keystrokes", label: "AnÃ¡lise de teclas/mouse" },
-  { key: "sso", label: "IntegraÃ§Ã£o SSO (Azure AD)" },
+  { key: "geo", label: "Rastreio por geolocalização" },
+  { key: "keystrokes", label: "Análise de teclas/mouse" },
+  { key: "sso", label: "Integração SSO (Azure AD)" },
   { key: "api", label: "OpenAPI + Webhooks" },
 ];
 
@@ -84,7 +84,7 @@ const PLANS: Plan[] = [
   {
     key: "professional",
     name: "Professional",
-    tagline: "Recursos avanÃ§ados",
+    tagline: "Recursos avançados",
     retention: "90 dias",
     screenshotRetention: "5 dias",
     highlight: true,
@@ -104,9 +104,9 @@ const PLANS: Plan[] = [
   {
     key: "enterprise",
     name: "Enterprise",
-    tagline: "SoluÃ§Ã£o corporativa",
-    retention: "CustomizÃ¡vel",
-    screenshotRetention: "CustomizÃ¡vel",
+    tagline: "Solução corporativa",
+    retention: "Customizável",
+    screenshotRetention: "Customizável",
     features: {
       dashboard: true,
       timeline: true,
@@ -144,9 +144,9 @@ export default function BillingSettingsPage() {
   return (
     <div className="space-y-6 p-6">
       <div>
-        <h1 className="text-2xl font-bold">Planos e CobranÃ§a</h1>
+        <h1 className="text-2xl font-bold">Planos e Cobrança</h1>
         <p className="text-muted-foreground">
-          Compare os planos disponÃ­veis e escolha o que atende sua operaÃ§Ã£o.
+          Compare os planos disponíveis e escolha o que atende sua operação.
         </p>
       </div>
 
@@ -158,8 +158,8 @@ export default function BillingSettingsPage() {
             <CardTitle>Sem assinatura registrada</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-sm">
-            Nenhuma assinatura encontrada para este usuÃ¡rio. Os planos abaixo mostram o que estÃ¡
-            disponÃ­vel; solicite contato para ativar.
+            Nenhuma assinatura encontrada para este usuário. Os planos abaixo mostram o que está
+            disponível; solicite contato para ativar.
           </CardContent>
         </Card>
       ) : (
@@ -176,9 +176,9 @@ export default function BillingSettingsPage() {
             <p className="font-medium capitalize">{subscription.plan}</p>
             {subscription.currentPeriodEnd && (
               <p className="text-muted-foreground">
-                PerÃ­odo atual atÃ©{" "}
+                Período atual até{" "}
                 {new Date(subscription.currentPeriodEnd).toLocaleDateString("pt-BR")}
-                {subscription.cancelAtPeriodEnd && " (nÃ£o renova)"}
+                {subscription.cancelAtPeriodEnd && " (não renova)"}
               </p>
             )}
             <p className="text-muted-foreground">
@@ -194,7 +194,7 @@ export default function BillingSettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              SolicitaÃ§Ã£o em andamento
+              Solicitação em andamento
               <Badge variant="outline">{PLAN_REQUEST_STATUS_LABEL[pendingRequest.status]}</Badge>
             </CardTitle>
           </CardHeader>
@@ -213,7 +213,7 @@ export default function BillingSettingsPage() {
               disabled={isSubmitting}
               onClick={() => void cancelRequest(pendingRequest.id)}
             >
-              Cancelar solicitaÃ§Ã£o
+              Cancelar solicitação
             </Button>
           </CardContent>
         </Card>
@@ -237,11 +237,11 @@ export default function BillingSettingsPage() {
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="text-sm">
-                <p className="text-muted-foreground">RetenÃ§Ã£o de dados</p>
+                <p className="text-muted-foreground">Retenção de dados</p>
                 <p className="font-medium">{plan.retention}</p>
               </div>
               <div className="text-sm">
-                <p className="text-muted-foreground">RetenÃ§Ã£o de screenshots</p>
+                <p className="text-muted-foreground">Retenção de screenshots</p>
                 <p className="font-medium">{plan.screenshotRetention}</p>
               </div>
               <Button
@@ -255,7 +255,7 @@ export default function BillingSettingsPage() {
                 {currentPlan === plan.key ? (
                   "Plano atual"
                 ) : pendingRequest ? (
-                  "SolicitaÃ§Ã£o em aberto"
+                  "Solicitação em aberto"
                 ) : (
                   <>
                     <Mail className="mr-2 h-4 w-4" />
@@ -294,14 +294,11 @@ export default function BillingSettingsPage() {
                       <TableCell key={p.key} className="text-center">
                         {typeof v === "boolean" ? (
                           v ? (
-                            <Check
-                              className="text-success mx-auto h-4 w-4"
-                              aria-label="IncluÃ­do"
-                            />
+                            <Check className="text-success mx-auto h-4 w-4" aria-label="Incluído" />
                           ) : (
                             <X
                               className="text-muted-foreground mx-auto h-4 w-4"
-                              aria-label="NÃ£o incluÃ­do"
+                              aria-label="Não incluído"
                             />
                           )
                         ) : (
