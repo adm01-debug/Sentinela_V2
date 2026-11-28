@@ -1,16 +1,29 @@
-﻿import { useState } from "react";
-import { Shield, Save, Lock } from "lucide-react";
+import { useState } from "react";
+import { Shield, Save, Lock, Plus, Pencil, Trash2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/PageHeader";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useAuth } from "@/hooks/useAuth";
 import {
   useRolesWithPermissions,
   usePermissionsByModule,
   useBulkUpdateRolePermissions,
+  useCreateRole,
+  useUpdateRole,
+  useDeleteRole,
   type RoleWithPermissions,
 } from "@/hooks/useGranularPermissions";
 
@@ -26,8 +39,53 @@ export default function RolesPage() {
   const { user } = useAuth();
   const isAdmin = user?.role === "admin" || user?.isAdmin === true;
 
+  const createRole = useCreateRole();
+  const updateRole = useUpdateRole();
+  const deleteRole = useDeleteRole();
+
   const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Set<string>>(new Set());
+  const [roleForm, setRoleForm] = useState<
+    { mode: "create" } | { mode: "edit"; role: RoleWithPermissions } | null
+  >(null);
+  const [formName, setFormName] = useState("");
+  const [formDescription, setFormDescription] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState<RoleWithPermissions | null>(null);
+
+  const openCreate = () => {
+    setRoleForm({ mode: "create" });
+    setFormName("");
+    setFormDescription("");
+  };
+
+  const openEdit = (role: RoleWithPermissions) => {
+    setRoleForm({ mode: "edit", role });
+    setFormName(role.name);
+    setFormDescription(role.description ?? "");
+  };
+
+  const closeForm = () => setRoleForm(null);
+
+  const submitForm = () => {
+    const name = formName.trim();
+    if (!name || !roleForm) return;
+    const payload = { name, description: formDescription.trim() || undefined };
+    if (roleForm.mode === "create") {
+      createRole.mutate(payload, { onSuccess: closeForm });
+    } else {
+      updateRole.mutate({ id: roleForm.role.id, ...payload }, { onSuccess: closeForm });
+    }
+  };
+
+  const confirmDelete = () => {
+    if (!deleteTarget) return;
+    deleteRole.mutate(deleteTarget.id, {
+      onSuccess: () => {
+        if (selectedRoleId === deleteTarget.id) cancelEdit();
+        setDeleteTarget(null);
+      },
+    });
+  };
 
   const activeRole: RoleWithPermissions | undefined = selectedRoleId
     ? roles.find((r) => r.id === selectedRoleId)
@@ -77,6 +135,14 @@ export default function RolesPage() {
       <PageHeader
         title="Funcoes e Permissoes"
         description="Cada funcao define o que o usuario pode ver e fazer. Marque as permissoes por modulo."
+        actions={
+          isAdmin ? (
+            <Button onClick={openCreate} className="gap-1">
+              <Plus className="h-4 w-4" />
+              Nova funcao
+            </Button>
+          ) : undefined
+        }
       />
 
       {roles.length === 0 ? (
@@ -159,9 +225,31 @@ export default function RolesPage() {
                         ))}
                       </div>
                       {isAdmin && (
-                        <Button size="sm" variant="outline" onClick={() => startEdit(role)}>
-                          Editar permissoes
-                        </Button>
+                        <div className="flex flex-wrap gap-2">
+                          <Button size="sm" variant="outline" onClick={() => startEdit(role)}>
+                            Editar permissoes
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="gap-1"
+                            onClick={() => openEdit(role)}
+                          >
+                            <Pencil className="h-3.5 w-3.5" />
+                            Renomear
+                          </Button>
+                          {!role.is_system && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="text-destructive hover:text-destructive gap-1"
+                              onClick={() => setDeleteTarget(role)}
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                              Excluir
+                            </Button>
+                          )}
+                        </div>
                       )}
                     </>
                   )}
@@ -171,6 +259,77 @@ export default function RolesPage() {
           })}
         </div>
       )}
+      <Dialog
+        open={!!roleForm}
+        onOpenChange={(open) => {
+          if (!open) closeForm();
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{roleForm?.mode === "edit" ? "Editar funcao" : "Nova funcao"}</DialogTitle>
+            <DialogDescription>
+              Uma funcao agrupa permissoes. Depois de criar, marque as permissoes no card.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div className="space-y-1">
+              <Label htmlFor="role-name">Nome</Label>
+              <Input
+                id="role-name"
+                value={formName}
+                onChange={(e) => setFormName(e.target.value)}
+                placeholder="Ex.: Supervisor de turno"
+              />
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor="role-description">Descricao</Label>
+              <Input
+                id="role-description"
+                value={formDescription}
+                onChange={(e) => setFormDescription(e.target.value)}
+                placeholder="O que esta funcao pode fazer"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={closeForm}>
+              Cancelar
+            </Button>
+            <Button
+              onClick={submitForm}
+              disabled={!formName.trim() || createRole.isPending || updateRole.isPending}
+            >
+              {createRole.isPending || updateRole.isPending ? "Salvando..." : "Salvar"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={!!deleteTarget}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Excluir funcao</DialogTitle>
+            <DialogDescription>
+              A funcao &quot;{deleteTarget?.name}&quot; sera removida junto com as permissoes
+              vinculadas a ela. Usuarios com esta funcao perdem o acesso correspondente.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDeleteTarget(null)}>
+              Cancelar
+            </Button>
+            <Button variant="destructive" onClick={confirmDelete} disabled={deleteRole.isPending}>
+              {deleteRole.isPending ? "Excluindo..." : "Excluir definitivamente"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 
