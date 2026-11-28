@@ -27,6 +27,7 @@ const AnalyticsTrendsPage = lazy(() => import("@/pages/AnalyticsTrendsPage"));
 const ReportsPage = lazy(() => import("@/pages/ReportsPage"));
 const ReportDetailPage = lazy(() => import("@/pages/ReportDetailPage"));
 const CustomReportsPage = lazy(() => import("@/pages/CustomReportsPage"));
+const CustomMetricsPage = lazy(() => import("@/pages/CustomMetricsPage"));
 const ScheduledReportsPage = lazy(() => import("@/pages/ScheduledReportsPage"));
 const AlertsPage = lazy(() => import("@/pages/AlertsPage"));
 const AlertDetailPage = lazy(() => import("@/pages/AlertDetailPage"));
@@ -192,6 +193,7 @@ export const AppRoutes = () => (
           <Route path={ROUTES.REPORTS} element={<ReportsPage />} />
           <Route path="/reports/:id" element={<ReportDetailPage />} />
           <Route path="/reports/custom" element={<CustomReportsPage />} />
+          <Route path="/reports/metrics" element={<CustomMetricsPage />} />
           {/* scheduled_reports tem RLS exclusiva de admin; sem o guard a tela
               abria vazia e toda gravacao falhava com violacao de RLS. */}
           <Route

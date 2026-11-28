@@ -127,6 +127,7 @@ const navSections: NavSection[] = [
       { icon: BarChart3, labelKey: "nav.analytics", path: ROUTES.ANALYTICS },
       { icon: FileText, labelKey: "nav.reports", path: ROUTES.REPORTS },
       { icon: FileText, labelKey: "Relatórios Agendados", path: "/reports/scheduled" },
+      { icon: BarChart3, labelKey: "Métricas Personalizadas", path: "/reports/metrics" },
       { icon: Brain, labelKey: "nav.aiAnalysis", path: "/ai-analysis" },
       { icon: Brain, labelKey: "Recomendações IA", path: ROUTES.AI_RECOMMENDATIONS },
       { icon: BarChart3, labelKey: "Previsão de Tendências", path: ROUTES.AI_TRENDS },
