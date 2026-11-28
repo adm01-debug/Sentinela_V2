@@ -552,3 +552,21 @@ tem chamador localizado no repo.
 > as referencias a elas no front eram leitura de log (`IntegrationsHealthPage.tsx:154`) e rotas de
 > SPA (`src/constants/routes.ts:12-13`), nao chamadas a edge function — por isso a remocao nao
 > quebrou fluxo. Das 46, restam 42 para decidir.
+
+## Atualizacao 28/11/2026 - pendencias de aceite de politica na tela
+
+O relatorio de ciencia LGPD (`/admin/acknowledgments`) mostrava so quem ja tinha
+aceitado violacoes. Quem **ainda nao assinou** nenhuma politica vigente nao aparecia em
+lugar nenhum: `usePendingAcknowledgments` existia em `usePolicyAcknowledgments.ts`,
+mas sem consumidor e sem isencao. Agora:
+
+- `src/hooks/usePolicyAckPendings.ts` cruza `security_policies` (enabled),
+  `employees` (status active) e `policy_acknowledgments` por nome normalizado, e
+  desconta `policy_exemptions` vigentes. `useRequestAcknowledgment` dispara a edge
+  `send-push-notification` com `type: policy_acknowledgment` e relata quantos
+  colaboradores ficaram sem login vinculado.
+- `AcknowledgmentReportPage` ganhou o card "Pendencias de aceite" com selecao em massa
+  e botao "Solicitar aceite".
+
+Verificado: `policy-ack-pendings.test.ts` 6/6, suite de politicas 18/18,
+`tsc --noEmit` limpo, `format-ratchet` sem novos arquivos fora do padrao.

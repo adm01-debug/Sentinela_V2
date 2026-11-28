@@ -1,0 +1,139 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { queryPresets } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+
+// Quem ainda nao assinou cada politica vigente.
+//
+// O aceite e gravado por nome (PolicyAcknowledgmentDialog grava employee_name),
+// por isso o cruzamento e por nome normalizado e nao por id de funcionario.
+// Ficam de fora: politicas desativadas, funcionarios inativos e quem tem
+// isencao vigente em policy_exemptions.
+
+export const POLICY_ACK_PENDING_QUERY_KEY = ["policy-acknowledgments", "pending"] as const;
+
+export interface PendingAckPolicy {
+  id: string;
+  name: string;
+}
+
+export interface PendingAckEmployee {
+  id: string;
+  name: string;
+  email: string | null;
+}
+
+export interface PendingAckRow {
+  employee: PendingAckEmployee;
+  policies: PendingAckPolicy[];
+}
+
+export interface PendingAcksResult {
+  rows: PendingAckRow[];
+  activePoliciesCount: number;
+  employeesCount: number;
+}
+
+export const normalizePersonName = (value: string | null | undefined): string =>
+  (value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+
+export function buildPendingAcks(input: {
+  policies: PendingAckPolicy[];
+  employees: PendingAckEmployee[];
+  acknowledgedNames: string[];
+  exemptNames: string[];
+}): PendingAcksResult {
+  const ackedNames = new Set(input.acknowledgedNames.map(normalizePersonName).filter(Boolean));
+  const exemptNames = new Set(input.exemptNames.map(normalizePersonName).filter(Boolean));
+
+  const rows: PendingAckRow[] = [];
+  for (const employee of input.employees) {
+    const key = normalizePersonName(employee.name);
+    if (!key || ackedNames.has(key) || exemptNames.has(key)) continue;
+    if (input.policies.length === 0) continue;
+    rows.push({ employee, policies: input.policies });
+  }
+
+  rows.sort((a, b) => b.policies.length - a.policies.length);
+
+  return {
+    rows,
+    activePoliciesCount: input.policies.length,
+    employeesCount: input.employees.length,
+  };
+}
+
+async function fetchPendingAcks(): Promise<PendingAcksResult> {
+  const [policiesRes, employeesRes, acksRes, exemptionsRes] = await Promise.all([
+    supabase.from("security_policies").select("id, name").eq("enabled", true).order("name"),
+    supabase.from("employees").select("id, name, email").eq("status", "active"),
+    supabase.from("policy_acknowledgments").select("employee_name"),
+    supabase.from("policy_exemptions").select("employee_name"),
+  ]);
+
+  if (policiesRes.error) throw policiesRes.error;
+  if (employeesRes.error) throw employeesRes.error;
+  if (acksRes.error) throw acksRes.error;
+  // Isencao e opcional: tabela ausente nao pode derrubar o relatorio inteiro.
+  const exemptNames = exemptionsRes.error ? [] : (exemptionsRes.data ?? []);
+
+  return buildPendingAcks({
+    policies: (policiesRes.data ?? []) as PendingAckPolicy[],
+    employees: (employeesRes.data ?? []) as PendingAckEmployee[],
+    acknowledgedNames: (acksRes.data ?? []).map(
+      (row) => (row as { employee_name: string | null }).employee_name ?? ""
+    ),
+    exemptNames: exemptNames.map(
+      (row) => (row as { employee_name: string | null }).employee_name ?? ""
+    ),
+  });
+}
+
+export function usePendingAcknowledgments() {
+  return useQuery({
+    queryKey: POLICY_ACK_PENDING_QUERY_KEY,
+    queryFn: fetchPendingAcks,
+    ...queryPresets.list,
+  });
+}
+
+export function useRequestAcknowledgment() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (employeeIds: string[]) => {
+      if (employeeIds.length === 0) throw new Error("Selecione pelo menos um colaborador");
+
+      const { data, error } = await supabase.functions.invoke("send-push-notification", {
+        body: {
+          employee_ids: employeeIds,
+          type: "policy_acknowledgment",
+        },
+      });
+
+      if (error) throw error;
+      return data as { sent?: number; unresolved_employees?: number } | null;
+    },
+    onSuccess: (data) => {
+      const sent = data?.sent ?? 0;
+      const unresolved = data?.unresolved_employees ?? 0;
+      toast({
+        title: sent > 0 ? "Pedido de aceite enviado" : "Nenhum dispositivo notificado",
+        description:
+          sent > 0
+            ? `${sent} push enviado(s).${unresolved > 0 ? ` ${unresolved} colaborador(es) sem login vinculado.` : ""}`
+            : "Os colaboradores selecionados nao tem login vinculado ou nao assinaram push no navegador.",
+      });
+      void queryClient.invalidateQueries({ queryKey: POLICY_ACK_PENDING_QUERY_KEY });
+    },
+    onError: (error: Error) => {
+      toast({ title: "Erro ao enviar pedido", description: error.message, variant: "destructive" });
+    },
+  });
+}
