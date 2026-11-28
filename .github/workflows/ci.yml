@@ -108,6 +108,29 @@ jobs:
           # config.toml e se as tabelas apagadas existem no schema tipado.
           find supabase/functions \( -name "*_test.ts" -o -name "*.test.ts" \) -print0 | xargs -0 -I {} deno test --allow-env --allow-net --allow-read=supabase,src/integrations --node-modules-dir=none {}
 
+  # Testes de comportamento das edges (carregam o handler real com as
+  # dependencias externas trocadas por stubs via import map). Rodam separados
+  # porque o import map e por funcao e nao pode valer para os contratos acima.
+  deno-behavior-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.8
+      - name: Run Behavior Tests
+        run: |
+          for map in $(find supabase/functions -name "import_map.json" -path "*test_stubs*"); do
+            dir=$(dirname "$(dirname "$map")")
+            echo "== $dir"
+            # --no-check: com o import map o type checker enxerga os stubs, nao o
+            # supabase-js. A tipagem das edges fica no job deno-typecheck-ratchet.
+            DENO_TEST_IMPORT_MAP=$(basename "$dir") deno test --no-check --allow-env --allow-read=supabase/functions \
+              --node-modules-dir=none --import-map="$map" "$dir"/behavior_test.ts
+          done
+
   # `deno test` passa com dezenas de erros de tipo no codigo das edges — foi por
   # esse buraco que dois bugs reais chegaram na main (rate limit lendo campo
   # inexistente e destructuring sem default). Este job roda `deno check` nas 88
