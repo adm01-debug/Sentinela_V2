@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { Shield, KeyRound } from "lucide-react";
 import { UnifiedSecurityPanel } from "@/components/security/UnifiedSecurityPanel";
+import { SecurityPostureCard } from "@/components/security/SecurityPostureCard";
 import { PasswordResetApprovalPanel } from "@/components/auth/PasswordResetApprovalPanel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -39,7 +40,10 @@ export default function AdminSecurityPage() {
         </TabsList>
 
         <TabsContent value="security">
-          <UnifiedSecurityPanel />
+          <div className="space-y-6">
+            <UnifiedSecurityPanel />
+            <SecurityPostureCard />
+          </div>
         </TabsContent>
         <TabsContent value="password-resets">
           <PasswordResetApprovalPanel />
