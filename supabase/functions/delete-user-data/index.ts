@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
-import { checkRateLimit } from "../_shared/rateLimiting.ts";
+import { checkRateLimitInMemory } from "../_shared/rateLimiting.ts";
 import { callerCompanyId, requireUserOrServiceRole } from "../_shared/auth.ts";
 
 // Direito ao esquecimento (LGPD) do titular monitorado, por funcionario.
@@ -52,7 +52,9 @@ const BY_ID = [
   "employees",
 ];
 
-serve(async (req) => {
+// Exportado para o teste de comportamento (src/test/delete-user-data-edge.test.ts).
+// Em producao o Deno liga este handler ao gateway pelo serve() abaixo.
+export const handleRequest = async (req: Request): Promise<Response> => {
   const respond = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), {
       status,
@@ -65,7 +67,9 @@ serve(async (req) => {
 
   try {
     const clientIP = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-    const rateLimitResult = await checkRateLimit(clientIP, "delete-user-data", 5, 60);
+    // 20 previews por minuto por IP: o painel de conformidade dispara um dry_run
+    // para cada funcionario da lista, e 5 bloqueava a verificacao legitima.
+    const rateLimitResult = checkRateLimitInMemory(`delete-user-data:${clientIP}`, 20, 60_000);
     if (!rateLimitResult.allowed) {
       return respond(
         { error: "Rate limit exceeded", retry_after: rateLimitResult.retryAfter },
@@ -224,4 +228,6 @@ serve(async (req) => {
     const status = message.includes("authorization") || message.includes("token") ? 401 : 500;
     return respond({ error: message }, status);
   }
-});
+};
+
+serve(handleRequest);

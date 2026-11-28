@@ -1,0 +1,9 @@
+﻿{
+  "imports": {
+    "https://deno.land/std@0.168.0/http/server.ts": "./serve.ts",
+    "https://esm.sh/@supabase/supabase-js@2": "./supabase_js.ts",
+    "https://deno.land/x/zod@v3.22.4/mod.ts": "./zod.ts",
+    "../_shared/auth.ts": "./auth.ts",
+    "../_shared/rateLimiting.ts": "./rate_limiting.ts"
+  }
+}
