@@ -4,6 +4,7 @@ import {
   ExternalLink,
   Loader2,
   MapPin,
+  LocateFixed,
   PowerOff,
   RefreshCw,
   Smartphone,
@@ -40,6 +41,7 @@ import {
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
 import { MobileDevice, useMobileMonitoringPage } from "@/hooks/useMobileMonitoringPage";
+import { useRequestDeviceLocation } from "@/hooks/useMobileDevices";
 
 const formatDateTime = (value: string | null) => {
   if (!value) return "Nunca";
@@ -85,6 +87,7 @@ export default function MobileMonitoringPage() {
   } = useMobileMonitoringPage();
 
   const [deactivating, setDeactivating] = useState<MobileDevice | null>(null);
+  const { mutate: requestLocation, isPending: isRequestingLocation } = useRequestDeviceLocation();
 
   const locationPoints = useMemo(
     () => activities.filter((item) => item.latitude != null && item.longitude != null),
@@ -282,6 +285,16 @@ export default function MobileMonitoringPage() {
                         onClick={() => handleSelectDevice(device)}
                       >
                         Atividades
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => requestLocation(device.device_id)}
+                        disabled={!device.is_online || isRequestingLocation}
+                        aria-label="Pedir localização agora"
+                        title="Pedir localização agora"
+                      >
+                        <LocateFixed className="text-muted-foreground h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"

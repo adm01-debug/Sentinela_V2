@@ -217,6 +217,7 @@ export function useRequestDeviceLocation() {
       // Refetch locations after a delay
       setTimeout(() => {
         queryClient.invalidateQueries({ queryKey: queryKeys.mobileDevices.locations() });
+        queryClient.invalidateQueries({ queryKey: ["mobile-devices"] });
       }, 5000);
       
       toast({
