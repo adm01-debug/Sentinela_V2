@@ -38,6 +38,8 @@ BEGIN
 END;
 $$;
 
+-- CREATE OR REPLACE: toda migration precisa ser reaplicavel (o deploy roda
+-- `supabase db push --include-all`), e trigger nao tem CREATE OR REPLACE.
 DROP TRIGGER IF EXISTS trg_plan_change_requests_updated_at ON public.plan_change_requests;
 CREATE TRIGGER trg_plan_change_requests_updated_at
   BEFORE UPDATE ON public.plan_change_requests
