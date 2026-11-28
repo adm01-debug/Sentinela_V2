@@ -196,6 +196,11 @@ const navSections: NavSection[] = [
       },
       { icon: Gauge, labelKey: "Rate Limiting", path: "/admin/rate-limits" },
       { icon: Smartphone, labelKey: "Monitoramento Mobile", path: "/admin/mobile-monitoring" },
+      {
+        icon: Camera,
+        labelKey: "Políticas de Monitoramento",
+        path: "/admin/monitoring-policies",
+      },
       { icon: Video, labelKey: "Relatório Live View", path: "/admin/live-view-report" },
       { icon: Wifi, labelKey: "Diagnóstico ICE/TURN", path: "/admin/ice-diagnostics" },
       { icon: Download, labelKey: "nav.exportData", path: "/export" },
