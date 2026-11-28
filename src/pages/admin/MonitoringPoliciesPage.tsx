@@ -1,0 +1,370 @@
+import { Camera, Loader2, MapPin, Pencil, Plus, PowerOff, Search, ShieldCheck } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Textarea } from "@/components/ui/textarea";
+import { useMonitoringPoliciesPage } from "@/hooks/useMonitoringPoliciesPage";
+
+const appliesToLabel: Record<string, string> = {
+  all: "Todos",
+  teams: "Equipes",
+  employees: "Colaboradores",
+};
+
+export default function MonitoringPoliciesPage() {
+  const {
+    searchTerm,
+    setSearchTerm,
+    isDialogOpen,
+    isDeleteDialogOpen,
+    setIsDeleteDialogOpen,
+    editingPolicy,
+    deletingPolicy,
+    setDeletingPolicy,
+    formData,
+    setFormData,
+    policies,
+    stats,
+    isLoading,
+    isCreating,
+    isUpdating,
+    isDeleting,
+    handleOpenCreate,
+    handleOpenEdit,
+    handleCloseDialog,
+    handleSubmit,
+    handleDelete,
+  } = useMonitoringPoliciesPage();
+
+  const isSaving = isCreating || isUpdating;
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Politicas de monitoramento"
+        description="Define o que e coletado dos aparelhos: capturas de tela, aplicativos, sites, localizacao e deteccao de inatividade."
+        actions={
+          <Button onClick={handleOpenCreate}>
+            <Plus className="mr-2 h-4 w-4" />
+            Nova politica
+          </Button>
+        }
+      />
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription>Politicas</CardDescription>
+            <CardTitle className="text-2xl">{stats.total}</CardTitle>
+          </CardHeader>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription className="flex items-center gap-1">
+              <ShieldCheck className="h-3.5 w-3.5" /> Ativas
+            </CardDescription>
+            <CardTitle className="text-2xl">{stats.active}</CardTitle>
+          </CardHeader>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription className="flex items-center gap-1">
+              <Camera className="h-3.5 w-3.5" /> Com captura de tela
+            </CardDescription>
+            <CardTitle className="text-2xl">{stats.withScreenshots}</CardTitle>
+          </CardHeader>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription className="flex items-center gap-1">
+              <MapPin className="h-3.5 w-3.5" /> Com localizacao
+            </CardDescription>
+            <CardTitle className="text-2xl">{stats.withLocation}</CardTitle>
+          </CardHeader>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Configuracoes cadastradas</CardTitle>
+          <CardDescription>
+            Cada politica e uma entrada de configuracao lida pelo agente instalado no aparelho.
+          </CardDescription>
+          <div className="relative max-w-sm">
+            <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
+            <Input
+              placeholder="Buscar por nome"
+              className="pl-8"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+            />
+          </div>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <div className="text-muted-foreground flex items-center justify-center py-12">
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando politicas...
+            </div>
+          ) : policies.length === 0 ? (
+            <div className="text-muted-foreground py-12 text-center text-sm">
+              {searchTerm
+                ? "Nenhuma politica encontrada para essa busca."
+                : "Nenhuma politica cadastrada. Crie a primeira para definir o que os aparelhos coletam."}
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Politica</TableHead>
+                  <TableHead>Captura</TableHead>
+                  <TableHead>Aplicacao</TableHead>
+                  <TableHead>Coleta</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Acoes</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {policies.map((policy) => (
+                  <TableRow key={policy.id}>
+                    <TableCell>
+                      <div className="font-medium">{policy.name}</div>
+                      {policy.description ? (
+                        <div className="text-muted-foreground text-xs">{policy.description}</div>
+                      ) : null}
+                    </TableCell>
+                    <TableCell>
+                      {policy.screenshot_interval > 0
+                        ? `a cada ${policy.screenshot_interval}s`
+                        : "desligada"}
+                    </TableCell>
+                    <TableCell>{appliesToLabel[policy.applies_to] ?? policy.applies_to}</TableCell>
+                    <TableCell>
+                      <div className="flex flex-wrap gap-1">
+                        {policy.app_tracking && <Badge variant="secondary">Apps</Badge>}
+                        {policy.url_tracking && <Badge variant="secondary">Sites</Badge>}
+                        {policy.location_tracking && <Badge variant="secondary">Local</Badge>}
+                        {policy.keystroke_tracking && <Badge variant="secondary">Teclas</Badge>}
+                        {policy.idle_detection && <Badge variant="secondary">Inatividade</Badge>}
+                        {!policy.app_tracking &&
+                          !policy.url_tracking &&
+                          !policy.location_tracking &&
+                          !policy.keystroke_tracking &&
+                          !policy.idle_detection && (
+                            <span className="text-muted-foreground text-xs">Nada coletado</span>
+                          )}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={policy.is_active ? "default" : "outline"}>
+                        {policy.is_active ? "Ativa" : "Inativa"}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleOpenEdit(policy)}
+                          aria-label={`Editar ${policy.name}`}
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={!policy.is_active}
+                          onClick={() => {
+                            setDeletingPolicy(policy);
+                            setIsDeleteDialogOpen(true);
+                          }}
+                          aria-label={`Desativar ${policy.name}`}
+                        >
+                          <PowerOff className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+
+      <Dialog open={isDialogOpen} onOpenChange={(open) => !open && handleCloseDialog()}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{editingPolicy ? "Editar politica" : "Nova politica"}</DialogTitle>
+            <DialogDescription>
+              O agente instalado no aparelho aplica esta configuracao na proxima sincronizacao.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="policy-name">Nome</Label>
+              <Input
+                id="policy-name"
+                value={formData.name}
+                onChange={(event) => setFormData({ ...formData, name: event.target.value })}
+                placeholder="Ex.: Comercial - jornada integral"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="policy-description">Descricao</Label>
+              <Textarea
+                id="policy-description"
+                value={formData.description}
+                onChange={(event) => setFormData({ ...formData, description: event.target.value })}
+                placeholder="Para quem esta politica se aplica"
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="policy-interval">Intervalo da captura (segundos)</Label>
+                <Input
+                  id="policy-interval"
+                  type="number"
+                  min={0}
+                  value={formData.screenshot_interval}
+                  onChange={(event) =>
+                    setFormData({
+                      ...formData,
+                      screenshot_interval: Number(event.target.value) || 0,
+                    })
+                  }
+                />
+                <p className="text-muted-foreground text-xs">Use 0 para desligar a captura.</p>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="policy-idle">Inatividade (segundos)</Label>
+                <Input
+                  id="policy-idle"
+                  type="number"
+                  min={0}
+                  value={formData.idle_threshold}
+                  onChange={(event) =>
+                    setFormData({ ...formData, idle_threshold: Number(event.target.value) || 0 })
+                  }
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label>Aplicacao</Label>
+              <Select
+                value={formData.applies_to}
+                onValueChange={(value) =>
+                  setFormData({ ...formData, applies_to: value as typeof formData.applies_to })
+                }
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todos</SelectItem>
+                  <SelectItem value="teams">Equipes</SelectItem>
+                  <SelectItem value="employees">Colaboradores</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-3 rounded-lg border p-3">
+              <p className="text-sm font-medium">O que coletar</p>
+              {(
+                [
+                  ["activity_tracking", "Atividade geral"],
+                  ["app_tracking", "Aplicativos abertos"],
+                  ["url_tracking", "Sites visitados"],
+                  ["keystroke_tracking", "Digitacao"],
+                  ["location_tracking", "Localizacao"],
+                  ["idle_detection", "Deteccao de inatividade"],
+                  ["work_hours_only", "Somente no horario de trabalho"],
+                  ["is_active", "Politica ativa"],
+                ] as const
+              ).map(([field, label]) => (
+                <div key={field} className="flex items-center justify-between gap-4">
+                  <Label htmlFor={`policy-${field}`} className="font-normal">
+                    {label}
+                  </Label>
+                  <Switch
+                    id={`policy-${field}`}
+                    checked={formData[field]}
+                    onCheckedChange={(checked) => setFormData({ ...formData, [field]: checked })}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={handleCloseDialog}>
+              Cancelar
+            </Button>
+            <Button onClick={handleSubmit} disabled={isSaving || formData.name.trim().length === 0}>
+              {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {editingPolicy ? "Salvar" : "Criar politica"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={isDeleteDialogOpen}
+        onOpenChange={(open) => {
+          setIsDeleteDialogOpen(open);
+          if (!open) setDeletingPolicy(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Desativar politica</DialogTitle>
+            <DialogDescription>
+              A politica &quot;{deletingPolicy?.name}&quot; sera marcada como inativa e deixa de ser
+              aplicada aos aparelhos. A configuracao e preservada e pode ser reativada depois.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsDeleteDialogOpen(false)}>
+              Cancelar
+            </Button>
+            <Button variant="destructive" onClick={handleDelete} disabled={isDeleting}>
+              {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Desativar
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
