@@ -5,6 +5,7 @@ import {
   ExternalLink,
   Loader2,
   MapPin,
+  Pencil,
   LocateFixed,
   PowerOff,
   RefreshCw,
@@ -43,7 +44,11 @@ import {
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
 import { MobileDevice, useMobileMonitoringPage } from "@/hooks/useMobileMonitoringPage";
-import { useRequestDeviceLocation, useSendPushNotification } from "@/hooks/useMobileDevices";
+import {
+  useRequestDeviceLocation,
+  useSendPushNotification,
+  useUpdateMobileDevice,
+} from "@/hooks/useMobileDevices";
 
 const formatDateTime = (value: string | null) => {
   if (!value) return "Nunca";
@@ -94,6 +99,16 @@ export default function MobileMonitoringPage() {
   const [notifying, setNotifying] = useState<MobileDevice | null>(null);
   const [pushTitle, setPushTitle] = useState("");
   const [pushBody, setPushBody] = useState("");
+  const { mutate: updateDevice, isPending: isUpdatingDevice } = useUpdateMobileDevice();
+  const [editing, setEditing] = useState<MobileDevice | null>(null);
+  const [editName, setEditName] = useState("");
+  const [editModel, setEditModel] = useState("");
+
+  const openEditor = (device: MobileDevice) => {
+    setEditing(device);
+    setEditName(device.employee_name);
+    setEditModel(device.device_model);
+  };
 
   const locationPoints = useMemo(
     () => activities.filter((item) => item.latitude != null && item.longitude != null),
@@ -295,6 +310,15 @@ export default function MobileMonitoringPage() {
                       <Button
                         variant="ghost"
                         size="icon"
+                        onClick={() => openEditor(device)}
+                        aria-label="Editar cadastro do aparelho"
+                        title="Editar cadastro do aparelho"
+                      >
+                        <Pencil className="text-muted-foreground h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
                         onClick={() => {
                           setNotifying(device);
                           setPushTitle("Mensagem do gestor");
@@ -449,6 +473,66 @@ export default function MobileMonitoringPage() {
                 </TableBody>
               </Table>
             )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={!!editing}
+        onOpenChange={(open) => {
+          if (!open) setEditing(null);
+        }}
+      >
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Editar cadastro do aparelho</DialogTitle>
+            <DialogDescription>
+              Corrigir o colaborador ou o modelo nao altera o historico ja registrado por este
+              aparelho.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="device-employee">Colaborador</Label>
+              <Input
+                id="device-employee"
+                value={editName}
+                onChange={(event) => setEditName(event.target.value)}
+                maxLength={120}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="device-model">Modelo</Label>
+              <Input
+                id="device-model"
+                value={editModel}
+                onChange={(event) => setEditModel(event.target.value)}
+                maxLength={120}
+              />
+            </div>
+            <p className="text-muted-foreground font-mono text-xs">{editing?.device_id}</p>
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setEditing(null)}>
+              Cancelar
+            </Button>
+            <Button
+              disabled={isUpdatingDevice || !editName.trim() || !editModel.trim()}
+              onClick={() => {
+                if (!editing) return;
+                updateDevice(
+                  {
+                    id: editing.id,
+                    employee_name: editName.trim(),
+                    device_model: editModel.trim(),
+                  },
+                  { onSuccess: () => setEditing(null) }
+                );
+              }}
+            >
+              {isUpdatingDevice ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+              Salvar
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
