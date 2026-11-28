@@ -125,7 +125,9 @@ jobs:
           for map in $(find supabase/functions -name "import_map.json" -path "*test_stubs*"); do
             dir=$(dirname "$(dirname "$map")")
             echo "== $dir"
-            DENO_TEST_IMPORT_MAP=$(basename "$dir") deno test --allow-env --allow-read=supabase/functions \
+            # --no-check: com o import map o type checker enxerga os stubs, nao o
+            # supabase-js. A tipagem das edges fica no job deno-typecheck-ratchet.
+            DENO_TEST_IMPORT_MAP=$(basename "$dir") deno test --no-check --allow-env --allow-read=supabase/functions \
               --node-modules-dir=none --import-map="$map" "$dir"/behavior_test.ts
           done
 
