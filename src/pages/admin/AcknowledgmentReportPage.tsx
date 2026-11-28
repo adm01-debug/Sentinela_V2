@@ -19,7 +19,12 @@ import {
 } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Checkbox } from "@/components/ui/checkbox";
-import { usePendingAcknowledgments, useRequestAcknowledgment } from "@/hooks/usePolicyAckPendings";
+import {
+  buildPolicyCoverage,
+  usePendingAcknowledgments,
+  useRequestAcknowledgment,
+} from "@/hooks/usePolicyAckPendings";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useAcknowledgmentReport, formatAckDuration } from "@/hooks/useAcknowledgmentReport";
 import { exportAcknowledgmentCsv, exportAcknowledgmentPdf } from "@/utils/acknowledgmentReportPdf";
 
@@ -39,7 +44,22 @@ export default function AcknowledgmentReportPage() {
 
   const { data, isLoading } = useAcknowledgmentReport(params);
 
-  const { data: pending, isLoading: pendingLoading } = usePendingAcknowledgments();
+  const {
+    data: pending,
+    isLoading: pendingLoading,
+    isError: pendingError,
+  } = usePendingAcknowledgments();
+  const coverage = useMemo(
+    () =>
+      pending
+        ? buildPolicyCoverage({
+            pending,
+            policies: pending.policies,
+            signatures: pending.signatures,
+          })
+        : [],
+    [pending]
+  );
   const requestAck = useRequestAcknowledgment();
   const [selectedEmployees, setSelectedEmployees] = useState<string[]>([]);
 
@@ -166,6 +186,10 @@ export default function AcknowledgmentReportPage() {
                 <Skeleton key={i} className="h-10 w-full" />
               ))}
             </div>
+          ) : pendingError ? (
+            <p className="text-destructive py-8 text-center text-sm">
+              Nao foi possivel carregar as pendencias. Atualize a pagina.
+            </p>
           ) : !pending || pending.rows.length === 0 ? (
             <p className="text-muted-foreground py-8 text-center text-sm">
               {pending && pending.activePoliciesCount === 0
@@ -211,6 +235,72 @@ export default function AcknowledgmentReportPage() {
                 ))}
               </TableBody>
             </Table>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <span className="text-base leading-none font-semibold">Aceite por politica</span>
+          <p className="text-muted-foreground mt-1 text-sm">
+            Abra uma politica para ver quem ja assinou. Aceites antigos, sem vinculo com a politica,
+            aparecem em todas.
+          </p>
+        </CardHeader>
+        <CardContent className="pt-4">
+          {pendingLoading ? (
+            <Skeleton className="h-24 w-full" />
+          ) : coverage.length === 0 ? (
+            <p className="text-muted-foreground py-6 text-center text-sm">
+              Nenhuma politica ativa no momento.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {coverage.map((item) => (
+                <Collapsible key={item.policy.id} className="rounded-md border">
+                  <CollapsibleTrigger className="hover:bg-muted/50 flex w-full items-center justify-between gap-3 rounded-md px-4 py-3 text-left">
+                    <span className="font-medium">{item.policy.name}</span>
+                    <span className="flex items-center gap-2">
+                      <Badge
+                        variant={
+                          item.rate >= 90
+                            ? "default"
+                            : item.rate >= 60
+                              ? "secondary"
+                              : "destructive"
+                        }
+                      >
+                        {item.rate.toFixed(0)}%
+                      </Badge>
+                      <span className="text-muted-foreground text-sm">
+                        {item.signedCount} assinaram · {item.pendingCount} pendentes
+                      </span>
+                    </span>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="px-4 pb-3">
+                    {item.signed.length === 0 ? (
+                      <p className="text-muted-foreground text-sm">
+                        Nenhum aceite registrado para esta politica ainda.
+                      </p>
+                    ) : (
+                      <ul className="divide-border divide-y text-sm">
+                        {item.signed.map((entry, index) => (
+                          <li
+                            key={`${entry.employeeName}-${entry.acknowledgedAt}-${index}`}
+                            className="flex items-center justify-between gap-3 py-1.5"
+                          >
+                            <span>{entry.employeeName}</span>
+                            <span className="text-muted-foreground text-xs">
+                              {formatEntryDate(entry.acknowledgedAt)}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </CollapsibleContent>
+                </Collapsible>
+              ))}
+            </div>
           )}
         </CardContent>
       </Card>
@@ -268,6 +358,13 @@ export default function AcknowledgmentReportPage() {
       </Card>
     </PageLayout>
   );
+}
+
+function formatEntryDate(value: string): string {
+  if (!value) return "-";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "-";
+  return format(date, "dd/MM/yyyy HH:mm");
 }
 
 function StatCard({

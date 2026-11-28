@@ -30,6 +30,10 @@ export interface PendingAckRow {
 
 export interface PendingAcksResult {
   rows: PendingAckRow[];
+  /** Politicas vigentes, para quem assinou por politica. */
+  policies: PendingAckPolicy[];
+  /** Aceites que trouxeram policy_id (vazio = aceite anterior ao vinculo). */
+  signatures: PolicySignature[];
   activePoliciesCount: number;
   employeesCount: number;
 }
@@ -47,6 +51,7 @@ export function buildPendingAcks(input: {
   employees: PendingAckEmployee[];
   acknowledgedNames: string[];
   exemptNames: string[];
+  signatures?: PolicySignature[];
 }): PendingAcksResult {
   const ackedNames = new Set(input.acknowledgedNames.map(normalizePersonName).filter(Boolean));
   const exemptNames = new Set(input.exemptNames.map(normalizePersonName).filter(Boolean));
@@ -63,16 +68,70 @@ export function buildPendingAcks(input: {
 
   return {
     rows,
+    policies: input.policies,
+    signatures: input.signatures ?? [],
     activePoliciesCount: input.policies.length,
     employeesCount: input.employees.length,
   };
+}
+
+export interface PolicySignature {
+  policyId: string;
+  employeeName: string;
+  acknowledgedAt: string;
+}
+
+export interface PolicyCoverage {
+  policy: PendingAckPolicy;
+  signed: PolicySignature[];
+  pendingCount: number;
+  signedCount: number;
+  rate: number;
+}
+
+/**
+ * Quem ja assinou cada politica vigente. Recebe o resultado de buildPendingAcks
+ * para que "pendente" e "assinado" saiam do mesmo universo (funcionario ativo,
+ * nao isento) e nunca se contradigam na tela.
+ */
+export function buildPolicyCoverage(input: {
+  pending: PendingAcksResult;
+  policies: PendingAckPolicy[];
+  signatures: PolicySignature[];
+}): PolicyCoverage[] {
+  const activeIds = new Set(input.policies.map((policy) => policy.id));
+  return input.policies.map((policy) => {
+    const signed =
+      activeIds.size === 0
+        ? []
+        : input.signatures
+            .filter((entry) => entry.policyId === policy.id)
+            .sort((a, b) => (a.acknowledgedAt < b.acknowledgedAt ? 1 : -1));
+    // Funcionario com aceite parcial nao da para afirmar cobertura politica a
+    // politica: o aceite antigo nao guarda qual politica foi assinada.
+    const notCovered = input.pending.rows.filter((row) =>
+      row.policies.some((item) => item.id === policy.id)
+    ).length;
+    const covered = input.pending.employeesCount - notCovered;
+
+    return {
+      policy,
+      signed,
+      pendingCount: notCovered,
+      signedCount: Math.max(0, covered),
+      rate:
+        input.pending.employeesCount > 0
+          ? (Math.max(0, covered) / input.pending.employeesCount) * 100
+          : 100,
+    };
+  });
 }
 
 async function fetchPendingAcks(): Promise<PendingAcksResult> {
   const [policiesRes, employeesRes, acksRes, exemptionsRes] = await Promise.all([
     supabase.from("security_policies").select("id, name").eq("enabled", true).order("name"),
     supabase.from("employees").select("id, name, email").eq("status", "active"),
-    supabase.from("policy_acknowledgments").select("employee_name"),
+    supabase.from("policy_acknowledgments").select("employee_name, acknowledged_at, policy_id"),
     supabase.from("policy_exemptions").select("employee_name"),
   ]);
 
@@ -82,15 +141,24 @@ async function fetchPendingAcks(): Promise<PendingAcksResult> {
   // Isencao e opcional: tabela ausente nao pode derrubar o relatorio inteiro.
   const exemptNames = exemptionsRes.error ? [] : (exemptionsRes.data ?? []);
 
+  const acks = (acksRes.data ?? []) as Array<{
+    employee_name: string | null;
+    acknowledged_at: string | null;
+    policy_id: string | null;
+  }>;
+
   return buildPendingAcks({
     policies: (policiesRes.data ?? []) as PendingAckPolicy[],
     employees: (employeesRes.data ?? []) as PendingAckEmployee[],
-    acknowledgedNames: (acksRes.data ?? []).map(
-      (row) => (row as { employee_name: string | null }).employee_name ?? ""
-    ),
+    acknowledgedNames: acks.map((row) => row.employee_name ?? ""),
     exemptNames: exemptNames.map(
       (row) => (row as { employee_name: string | null }).employee_name ?? ""
     ),
+    signatures: acks.map((row) => ({
+      policyId: row.policy_id ?? "",
+      employeeName: row.employee_name ?? "",
+      acknowledgedAt: row.acknowledged_at ?? "",
+    })),
   });
 }
 
