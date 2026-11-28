@@ -10,10 +10,22 @@ const createSignedUrl = vi.fn().mockResolvedValue({
 });
 const insert = vi.fn().mockResolvedValue({ error: null });
 
+// O aceite consulta as politicas vigentes (select/eq) antes de gravar.
+const policiesEq = vi.fn().mockResolvedValue({ data: [{ id: "p1" }], error: null });
+
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     storage: { from: () => ({ upload, createSignedUrl }) },
-    from: () => ({ insert }),
+    from: (table: string) => {
+      if (table === "security_policies") {
+        const builder: { select: () => unknown; eq?: typeof policiesEq } = {
+          select: () => builder,
+        };
+        builder.eq = policiesEq;
+        return builder;
+      }
+      return { insert };
+    },
   },
 }));
 
@@ -128,7 +140,8 @@ describe("PolicyAcknowledgmentDialog - caminho do upload", () => {
 
     await waitFor(() => expect(insert).toHaveBeenCalled(), { timeout: 4000 });
 
-    const registro = insert.mock.calls[0][0] as { photo_url: string };
+    // Um registro por politica vigente: o primeiro ja carrega a foto assinada.
+    const registro = (insert.mock.calls[0][0] as Array<{ photo_url: string }>)[0];
     expect(registro.photo_url).toBe("https://cdn/x.jpg?sig=abc");
     expect(createSignedUrl).toHaveBeenCalled();
   });
@@ -175,7 +188,9 @@ describe("PolicyAcknowledgmentDialog - caminho do upload", () => {
 
     await waitFor(() => expect(insert).toHaveBeenCalled(), { timeout: 4000 });
 
-    const registro = insert.mock.calls[0][0] as { user_id?: string; employee_name: string };
+    const registro = (
+      insert.mock.calls[0][0] as Array<{ user_id?: string; employee_name: string }>
+    )[0];
     expect(registro.user_id).toBe(UID);
     expect(registro.employee_name).toBe("TI Suporte");
   });
