@@ -163,6 +163,21 @@ jobs:
       - name: Edge gate guard (testes do analisador)
         run: node --test scripts/ci/edge-gate-guard.unit.mjs
 
+  # Cobertura do painel de integracoes: toda edge function publicada precisa
+  # aparecer em src/config/edge-functions.ts e ser conferida no gateway, senao
+  # uma funcao pode cair de producao sem ninguem notar (foi o caso das edges
+  # de push removidas em 27/11/2026). Sem `npm ci`: node puro.
+  edge-functions-covered:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Toda edge publicada aparece no catalogo do painel
+        run: node scripts/ci/edge-functions-covered.mjs
+      - name: Cobertura das edges (testes do analisador)
+        run: node --test scripts/ci/edge-functions-covered.unit.mjs
+
   # Guarda de valor de papel: `user_roles.role` e do enum public.app_role. Filtrar
   # por um valor que nao existe no enum aborta a consulta inteira no Postgres
   # (22P02), do mesmo jeito que o valor invalido sozinho: 5 edge functions
