@@ -39,9 +39,10 @@ import { useViolationsPage } from "@/hooks/useViolationsPage";
 
 const createWrapper = () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return ({ children }: { children: ReactNode }) => (
+  const Wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );
+  return Wrapper;
 };
 
 describe("useViolationsPage - resolução em lote", () => {
