@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   AlertCircle,
+  BellRing,
   ExternalLink,
   Loader2,
   MapPin,
@@ -23,6 +24,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -41,7 +43,7 @@ import {
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
 import { MobileDevice, useMobileMonitoringPage } from "@/hooks/useMobileMonitoringPage";
-import { useRequestDeviceLocation } from "@/hooks/useMobileDevices";
+import { useRequestDeviceLocation, useSendPushNotification } from "@/hooks/useMobileDevices";
 
 const formatDateTime = (value: string | null) => {
   if (!value) return "Nunca";
@@ -88,6 +90,10 @@ export default function MobileMonitoringPage() {
 
   const [deactivating, setDeactivating] = useState<MobileDevice | null>(null);
   const { mutate: requestLocation, isPending: isRequestingLocation } = useRequestDeviceLocation();
+  const { mutate: sendPush, isPending: isSendingPush } = useSendPushNotification();
+  const [notifying, setNotifying] = useState<MobileDevice | null>(null);
+  const [pushTitle, setPushTitle] = useState("");
+  const [pushBody, setPushBody] = useState("");
 
   const locationPoints = useMemo(
     () => activities.filter((item) => item.latitude != null && item.longitude != null),
@@ -289,6 +295,20 @@ export default function MobileMonitoringPage() {
                       <Button
                         variant="ghost"
                         size="icon"
+                        onClick={() => {
+                          setNotifying(device);
+                          setPushTitle("Mensagem do gestor");
+                          setPushBody("");
+                        }}
+                        disabled={!device.is_online}
+                        aria-label="Enviar mensagem para o aparelho"
+                        title="Enviar mensagem para o aparelho"
+                      >
+                        <BellRing className="text-muted-foreground h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
                         onClick={() => requestLocation(device.device_id)}
                         disabled={!device.is_online || isRequestingLocation}
                         aria-label="Pedir localização agora"
@@ -429,6 +449,67 @@ export default function MobileMonitoringPage() {
                 </TableBody>
               </Table>
             )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={!!notifying}
+        onOpenChange={(open) => {
+          if (!open) setNotifying(null);
+        }}
+      >
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Enviar mensagem para o aparelho</DialogTitle>
+            <DialogDescription>
+              A mensagem chega como notificação no app de {notifying?.employee_name} (
+              {notifying?.device_model}).
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="push-title">Título</Label>
+              <Input
+                id="push-title"
+                value={pushTitle}
+                onChange={(event) => setPushTitle(event.target.value)}
+                placeholder="Mensagem do gestor"
+                maxLength={120}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="push-body">Mensagem</Label>
+              <Input
+                id="push-body"
+                value={pushBody}
+                onChange={(event) => setPushBody(event.target.value)}
+                placeholder="Ex.: entre em contato com a supervisão"
+                maxLength={500}
+              />
+            </div>
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" onClick={() => setNotifying(null)}>
+              Cancelar
+            </Button>
+            <Button
+              disabled={isSendingPush || !pushTitle.trim() || !pushBody.trim()}
+              onClick={() => {
+                if (!notifying) return;
+                sendPush(
+                  {
+                    deviceId: notifying.device_id,
+                    title: pushTitle.trim(),
+                    body: pushBody.trim(),
+                  },
+                  { onSuccess: () => setNotifying(null) }
+                );
+              }}
+            >
+              {isSendingPush ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+              Enviar
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
