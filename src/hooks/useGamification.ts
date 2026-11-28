@@ -333,6 +333,7 @@ export function useAwardBadge() {
       queryClient.invalidateQueries({
         queryKey: ["gamification", "badges", variables.employeeId],
       });
+      queryClient.invalidateQueries({ queryKey: ["gamification", "achievements"] });
       toast({
         title: "🏆 Badge concedido!",
         description: `Badge "${data.badge?.name}" foi desbloqueado.`,

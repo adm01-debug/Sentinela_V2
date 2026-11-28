@@ -28,6 +28,7 @@ import {
   DialogFooter,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { useAwardBadge } from "@/hooks/useGamification";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useGamificationPage } from "@/hooks/useGamificationPage";
 import { EmployeeGamificationPanel } from "@/components/gamification/EmployeeGamificationPanel";
@@ -47,6 +48,9 @@ export default function GamificationPage() {
   const { user } = useAuth();
   const colors = useChartColors();
   const [awardTarget, setAwardTarget] = useState<{ id: string; name: string } | null>(null);
+  const [badgeTarget, setBadgeTarget] = useState<{ id: string; name: string } | null>(null);
+  const [selectedBadgeId, setSelectedBadgeId] = useState<string>("");
+  const { mutate: awardBadge, isPending: isAwardingBadge } = useAwardBadge();
   const [pointsValue, setPointsValue] = useState("10");
 
   // Top 10 scores bar chart
@@ -267,17 +271,29 @@ export default function GamificationPage() {
                     <p className="text-muted-foreground text-xs">Nível {entry.level}</p>
                   </div>
                   {user?.isAdmin && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="h-9 gap-1"
-                      onClick={() => {
-                        setAwardTarget({ id: entry.employee_id, name: entry.employee_name });
-                        setPointsValue("10");
-                      }}
-                    >
-                      <Plus className="h-3.5 w-3.5" /> Pontos
-                    </Button>
+                    <div className="flex gap-1">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-9 gap-1"
+                        onClick={() => {
+                          setAwardTarget({ id: entry.employee_id, name: entry.employee_name });
+                          setPointsValue("10");
+                        }}
+                      >
+                        <Plus className="h-3.5 w-3.5" /> Pontos
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-9 gap-1"
+                        onClick={() =>
+                          setBadgeTarget({ id: entry.employee_id, name: entry.employee_name })
+                        }
+                      >
+                        <Medal className="h-3.5 w-3.5" /> Medalha
+                      </Button>
+                    </div>
                   )}
                 </CardContent>
               </Card>
@@ -354,6 +370,68 @@ export default function GamificationPage() {
               }}
             >
               Conceder
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={!!badgeTarget}
+        onOpenChange={(open) => {
+          if (!open) {
+            setBadgeTarget(null);
+            setSelectedBadgeId("");
+          }
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Conceder medalha</DialogTitle>
+            <DialogDescription>
+              Escolha a medalha para {badgeTarget?.name}. Cada colaborador recebe a mesma medalha
+              uma unica vez.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <Label htmlFor="badge-select">Medalha</Label>
+            {!achievements?.length ? (
+              <p className="text-muted-foreground text-sm">Nenhuma medalha ativa configurada.</p>
+            ) : (
+              <select
+                id="badge-select"
+                className="border-input bg-background h-10 w-full rounded-md border px-3 text-sm"
+                value={selectedBadgeId}
+                onChange={(e) => setSelectedBadgeId(e.target.value)}
+              >
+                <option value="">Escolha uma medalha</option>
+                {achievements.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.name} ({a.points} pts)
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setBadgeTarget(null);
+                setSelectedBadgeId("");
+              }}
+            >
+              Cancelar
+            </Button>
+            <Button
+              disabled={!selectedBadgeId || isAwardingBadge}
+              onClick={() => {
+                if (!badgeTarget || !selectedBadgeId) return;
+                awardBadge({ employeeId: badgeTarget.id, badgeId: selectedBadgeId });
+                setBadgeTarget(null);
+                setSelectedBadgeId("");
+              }}
+            >
+              {isAwardingBadge ? "Concedendo..." : "Conceder"}
             </Button>
           </DialogFooter>
         </DialogContent>

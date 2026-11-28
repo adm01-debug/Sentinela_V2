@@ -66,7 +66,19 @@ export function useGamificationPage() {
         .eq("is_active", true)
         .order("points_required", { ascending: false });
       if (error) throw error;
-      return (data || []).map((b) => ({ ...b, unlocked_count: 0 })) as Achievement[];
+      const { data: awarded, error: awardedError } = await supabase
+        .from("employee_badges")
+        .select("badge_id");
+      if (awardedError) throw awardedError;
+      const counts = new Map<string, number>();
+      for (const row of awarded || []) {
+        const id = row.badge_id as string;
+        counts.set(id, (counts.get(id) ?? 0) + 1);
+      }
+      return (data || []).map((b) => ({
+        ...b,
+        unlocked_count: counts.get(b.id) ?? 0,
+      })) as Achievement[];
     },
   });
 
