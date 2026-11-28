@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { Search, ShieldAlert, AlertTriangle, CheckCircle, Clock, Eye, XCircle } from 'lucide-react';
+import { Search, ShieldAlert, AlertTriangle, CheckCircle, Clock, Eye, Loader2, XCircle } from 'lucide-react';
 import { FileDown, Users } from 'lucide-react';
 import {
   BarChart, Bar, PieChart, Pie, Cell, AreaChart, Area,
@@ -19,6 +19,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from '@/components/ui/skeleton';
 import { XlsxExportButton } from '@/components/exports/XlsxExportButton';
 import { useViolationsPage, type ViolationStatus } from '@/hooks/useViolationsPage';
+import { useBulkActions } from '@/hooks/useBulkActions';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useViolationsRealtime } from '@/hooks/useViolationsRealtime';
 import { generateViolationsPdf } from '@/utils/violationsPdf';
 import {
@@ -52,9 +54,25 @@ export default function ViolationsPage() {
     selectedViolation,
     resolutionNotes, setResolutionNotes,
     violations, allViolations, stats, isLoading, isResolving,
+    isBulkResolving, handleBulkResolve,
     handleViewDetails, handleOpenResolve, handleResolve,
     VIOLATION_TYPES,
   } = useViolationsPage();
+
+  const {
+    selectedIds: selectedViolationIds,
+    selectedCount: selectedViolationsCount,
+    hasSelection: hasViolationSelection,
+    toggleSelection: toggleViolationSelection,
+    toggleSelectAll: toggleSelectAllViolations,
+    clearSelection: clearViolationSelection,
+    isSelected: isViolationSelected,
+    selectAll: areAllViolationsSelected,
+  } = useBulkActions<{ id: string }>({ table: 'security_violations' });
+
+  const [bulkStatus, setBulkStatus] = useState<ViolationStatus>('resolved');
+  const [isBulkResolveOpen, setIsBulkResolveOpen] = useState(false);
+  const [bulkResolveNotes, setBulkResolveNotes] = useState('');
 
   useViolationsRealtime();
 
@@ -288,10 +306,45 @@ export default function ViolationsPage() {
         <Card><CardContent className="py-0"><EmptyState icon={ShieldAlert} title="Nenhuma violação encontrada" description="Nenhuma violação de segurança registrada no período selecionado. Tudo sob controle!" /></CardContent></Card>
       ) : (
         <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/40 px-4 py-2">
+            <div className="flex items-center gap-3">
+              <Checkbox
+                id="select-all-violations"
+                checked={areAllViolationsSelected}
+                onCheckedChange={() => toggleSelectAllViolations(violations.map((v) => v.id))}
+                aria-label="Selecionar todas as violacoes da lista"
+              />
+              <label htmlFor="select-all-violations" className="cursor-pointer text-sm">
+                {hasViolationSelection
+                  ? `${selectedViolationsCount} selecionada(s)`
+                  : 'Selecionar todas'}
+              </label>
+            </div>
+            {hasViolationSelection && (
+              <div className="flex items-center gap-2">
+                <Button variant="ghost" size="sm" onClick={clearViolationSelection}>
+                  Limpar
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={() => setIsBulkResolveOpen(true)}
+                  disabled={isBulkResolving}
+                >
+                  {isBulkResolving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  Resolver em lote
+                </Button>
+              </div>
+            )}
+          </div>
           {violations.map(violation => (
             <Card key={violation.id} className="hover:shadow-md transition-shadow">
               <CardContent className="p-4 flex items-center justify-between">
                 <div className="flex items-center gap-4 flex-1">
+                  <Checkbox
+                    checked={isViolationSelected(violation.id)}
+                    onCheckedChange={() => toggleViolationSelection(violation.id)}
+                    aria-label={`Selecionar violacao de ${violation.employee_name}`}
+                  />
                   {statusIcons[violation.status]}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -364,6 +417,59 @@ export default function ViolationsPage() {
           <DialogFooter className="gap-2">
             <Button variant="outline" onClick={() => handleResolve('dismissed' as ViolationStatus)} disabled={isResolving}>Descartar</Button>
             <Button onClick={() => handleResolve('resolved' as ViolationStatus)} disabled={isResolving}>{isResolving ? 'Salvando...' : 'Marcar como Resolvida'}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={isBulkResolveOpen} onOpenChange={setIsBulkResolveOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              Resolver {selectedViolationsCount} violação(ões) de uma vez
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <label className="text-sm font-medium" htmlFor="bulk-resolve-status">Resultado</label>
+              <Select
+                value={bulkStatus}
+                onValueChange={(value) => setBulkStatus(value as ViolationStatus)}
+              >
+                <SelectTrigger id="bulk-resolve-status">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="resolved">Resolvida</SelectItem>
+                  <SelectItem value="dismissed">Descartada</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-sm font-medium" htmlFor="bulk-resolve-notes">Notas de Resolução</label>
+              <Textarea
+                id="bulk-resolve-notes"
+                placeholder="Justificativa aplicada a todas as violações selecionadas..."
+                value={bulkResolveNotes}
+                onChange={(e) => setBulkResolveNotes(e.target.value)}
+                rows={4}
+              />
+            </div>
+          </div>
+          <DialogFooter className="gap-2">
+            <Button variant="outline" onClick={() => setIsBulkResolveOpen(false)}>
+              Cancelar
+            </Button>
+            <Button
+              onClick={() => {
+                handleBulkResolve(selectedViolationIds, bulkStatus, bulkResolveNotes);
+                clearViolationSelection();
+                setIsBulkResolveOpen(false);
+                setBulkResolveNotes('');
+              }}
+              disabled={isBulkResolving}
+            >
+              {isBulkResolving ? 'Salvando...' : 'Aplicar a todas'}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

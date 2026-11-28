@@ -108,6 +108,44 @@ export function useViolationsPage() {
   });
 
 
+  const bulkResolveMutation = useMutation({
+    mutationFn: async ({
+      ids,
+      status,
+      notes,
+    }: {
+      ids: string[];
+      status: ViolationStatus;
+      notes?: string;
+    }) => {
+      const { data: userRes } = await supabase.auth.getUser();
+      const { data, error } = await supabase
+        .from('security_violations')
+        .update({
+          status,
+          resolution_notes: notes || null,
+          resolved_at:
+            status === 'resolved' || status === 'dismissed' ? new Date().toISOString() : null,
+          resolved_by: userRes.user?.id ?? null,
+          read: status === 'resolved' || status === 'dismissed',
+        })
+        .in('id', ids)
+        .select('id');
+      if (error) throw error;
+      return data ?? [];
+    },
+    onSuccess: (updated) => {
+      queryClient.invalidateQueries({ queryKey: ['violations'] });
+      toast({ title: `${updated.length} violação(ões) atualizada(s)!` });
+      setIsResolveOpen(false);
+      setSelectedViolation(null);
+      setResolutionNotes('');
+    },
+    onError: (error: Error) => {
+      toast({ title: 'Erro', description: error.message, variant: 'destructive' });
+    },
+  });
+
   const filteredViolations = useMemo(() => {
     return violations.filter(v => {
       const matchesSearch = !searchTerm || 
@@ -163,7 +201,10 @@ export function useViolationsPage() {
     allViolations: violations,
     stats, isLoading,
     isResolving: resolveMutation.isPending,
+    isBulkResolving: bulkResolveMutation.isPending,
     handleViewDetails, handleOpenResolve, handleResolve,
+    handleBulkResolve: (ids: string[], status: ViolationStatus, notes?: string) =>
+      bulkResolveMutation.mutate({ ids, status, notes }),
     VIOLATION_TYPES,
   };
 }
