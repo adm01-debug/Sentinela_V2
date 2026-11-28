@@ -105,7 +105,15 @@ export function useUpdateMobileDevice() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: async ({ id, ...input }: { id: string; is_active?: boolean }) => {
+    mutationFn: async ({
+      id,
+      ...input
+    }: {
+      id: string;
+      is_active?: boolean;
+      employee_name?: string;
+      device_model?: string;
+    }) => {
       const { data, error } = await supabase
         .from('mobile_devices')
         .update(input)
