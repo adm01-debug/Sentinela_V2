@@ -5,12 +5,14 @@ import {
   ExternalLink,
   Loader2,
   MapPin,
+  Monitor,
   Pencil,
   LocateFixed,
   PowerOff,
   RefreshCw,
   Smartphone,
 } from "lucide-react";
+import { useDeviceStats } from "@/hooks/useDeviceStats";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { MobileDevicesMap } from "@/components/MobileDevicesMap";
 import { OsmMap } from "@/components/map/OsmMap";
@@ -100,6 +102,7 @@ export default function MobileMonitoringPage() {
   const [pushTitle, setPushTitle] = useState("");
   const [pushBody, setPushBody] = useState("");
   const { mutate: updateDevice, isPending: isUpdatingDevice } = useUpdateMobileDevice();
+  const { data: deviceStats, isLoading: isLoadingDeviceStats } = useDeviceStats();
   const [editing, setEditing] = useState<MobileDevice | null>(null);
   const [editName, setEditName] = useState("");
   const [editModel, setEditModel] = useState("");
@@ -168,6 +171,57 @@ export default function MobileMonitoringPage() {
           </CardHeader>
         </Card>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Monitor className="h-5 w-5" />
+            Frota completa de dispositivos
+          </CardTitle>
+          <CardDescription>
+            Computadores e aparelhos moveis com o agente instalado, cruzados com os alertas de
+            seguranca registrados hoje.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {isLoadingDeviceStats ? (
+            <div className="flex justify-center py-10">
+              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+            </div>
+          ) : !deviceStats ? (
+            <p className="text-muted-foreground py-6 text-center text-sm">
+              Nao foi possivel carregar as estatisticas de dispositivos.
+            </p>
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="rounded-lg border p-4">
+                <p className="text-muted-foreground text-xs">Total de dispositivos</p>
+                <p className="text-2xl font-semibold">{deviceStats.totalDevices}</p>
+                <p className="text-muted-foreground mt-1 text-xs">
+                  {deviceStats.desktops} computadores · {deviceStats.mobiles} moveis
+                </p>
+              </div>
+              <div className="rounded-lg border p-4">
+                <p className="text-muted-foreground text-xs">Online agora</p>
+                <p className="text-2xl font-semibold">{deviceStats.online}</p>
+                <p className="text-muted-foreground mt-1 text-xs">
+                  {deviceStats.offline} sem sinal
+                </p>
+              </div>
+              <div className="rounded-lg border p-4">
+                <p className="text-muted-foreground text-xs">Alertas hoje</p>
+                <p className="text-2xl font-semibold">{deviceStats.alertsToday}</p>
+                <p className="text-muted-foreground mt-1 text-xs">violacoes de seguranca</p>
+              </div>
+              <div className="rounded-lg border p-4">
+                <p className="text-muted-foreground text-xs">Bloqueios</p>
+                <p className="text-2xl font-semibold">{deviceStats.blockedAttempts}</p>
+                <p className="text-muted-foreground mt-1 text-xs">tentativas barradas</p>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
