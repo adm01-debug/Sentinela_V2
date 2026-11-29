@@ -238,11 +238,26 @@ export const AppRoutes = () => (
               </PermissionGuard>
             }
           />
-          <Route path={ROUTES.ADMIN_TEAMS} element={<TeamsPage />} />
+          <Route
+            path={ROUTES.ADMIN_TEAMS}
+            element={
+              <PermissionGuard permission={PERMISSIONS.TEAMS_VIEW}>
+                <TeamsPage />
+              </PermissionGuard>
+            }
+          />
           <Route path={ROUTES.TEAM_DETAIL} element={<TeamDetailPage />} />
           <Route path={ROUTES.ADMIN_DEPARTMENTS} element={<DepartmentsPage />} />
           <Route path={ROUTES.DEPARTMENT_DETAIL} element={<DepartmentDetailPage />} />
-          <Route path={ROUTES.ADMIN_AUDIT} element={<AuditLogPage />} />
+          {/* Audit nao tem permissao propria no seed; exige admin como as demais telas de auditoria. */}
+          <Route
+            path={ROUTES.ADMIN_AUDIT}
+            element={
+              <AdminGuard>
+                <AuditLogPage />
+              </AdminGuard>
+            }
+          />
           <Route
             path={ROUTES.ADMIN_SECURITY}
             element={

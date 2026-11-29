@@ -50,5 +50,6 @@ describe("PermissionGuard", () => {
   it("as constantes usam o formato modulo.acao do banco", () => {
     expect(PERMISSIONS.ADMIN_ROLES).toBe("roles.view");
     expect(PERMISSIONS.EMPLOYEES_VIEW).toBe("employees.view");
+    expect(PERMISSIONS.TEAMS_VIEW).toBe("teams.view");
   });
 });
