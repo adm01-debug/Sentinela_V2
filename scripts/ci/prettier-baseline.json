@@ -1130,7 +1130,6 @@
     "src/pages/AttendancePage.tsx",
     "src/pages/AuditLogPage.tsx",
     "src/pages/Auth.tsx",
-    "src/pages/BillingSettingsPage.tsx",
     "src/pages/CompliancePage.tsx",
     "src/pages/CustomReportsPage.tsx",
     "src/pages/dashboard/DashboardCards.tsx",

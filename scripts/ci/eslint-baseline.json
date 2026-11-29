@@ -1737,10 +1737,6 @@
       "sha256": "fd91e4d789ad563e44b0cab8d03d14af3eb5d97a3a117ee59d1aab1448bc9955"
     },
     {
-      "path": "src/pages/BillingSettingsPage.tsx",
-      "sha256": "25efb620c93877e38536db227169e748b7a7acbb0dea156bc64cb69d8e7940cd"
-    },
-    {
       "path": "src/pages/dashboard/DashboardCards.tsx",
       "sha256": "c88c6897706b78061eadfa994df4c049bd71c55be00610c851e6ec04b7006076"
     },
@@ -14953,20 +14949,6 @@
       "spanHash": "f4e0eaa448a4a05be7d6db80323e491f2377e2c17a034e8f2ee6e2bd44a923b0",
       "lineHash": "2b1842344d3ee5542486260ec8bd225ad34f9118ae7ed3bea7fcad22a2011884",
       "contextHash": "f04d2516669fa2df7214c229659e02c5c7b754c60e828f26399b87771ed1919d"
-    },
-    {
-      "file": "src/pages/BillingSettingsPage.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 47,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "cd8197fa56c832f6187d81548cba9647060efe5a66e60db9f7596c6beeb97489",
-      "lineHash": "cd8197fa56c832f6187d81548cba9647060efe5a66e60db9f7596c6beeb97489",
-      "contextHash": "ab38049beaa966fd53bfaf41601b4099dd486f0e0d8c22d47882697664cf7693"
     },
     {
       "file": "src/pages/dashboard/DashboardCards.tsx",
