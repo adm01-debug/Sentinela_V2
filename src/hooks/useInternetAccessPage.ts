@@ -8,7 +8,7 @@ export interface InternetAccessRule {
   name: string;
   description?: string;
   type: 'block' | 'allow';
-  target_type: 'domain' | 'url' | 'category';
+  target_type: 'domain' | 'url' | 'regex';
   target_value: string;
   applies_to: 'all' | 'teams' | 'employees';
   team_ids?: string[];
@@ -22,7 +22,7 @@ export interface RuleFormData {
   name: string;
   description: string;
   type: 'block' | 'allow';
-  target_type: 'domain' | 'url' | 'category';
+  target_type: 'domain' | 'url' | 'regex';
   target_value: string;
   applies_to: 'all' | 'teams' | 'employees';
   is_active: boolean;
@@ -59,34 +59,39 @@ export function useInternetAccessPage() {
   const [deletingRule, setDeletingRule] = useState<InternetAccessRule | null>(null);
   const [formData, setFormData] = useState<RuleFormData>(initialFormData);
 
-  // Using internet_access_settings table that exists
   const { data: rules = [], isLoading } = useQuery({
     queryKey: ['internet-access-rules'],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('internet_access_settings')
+        .from('internet_access_rules')
         .select('*')
-        .order('employee_name');
+        .order('name');
       if (error) throw error;
-      // Map to expected interface
       return (data || []).map((item: Record<string, unknown>) => ({
         id: item.id,
-        name: `Regra - ${item.employee_name}`,
-        description: item.notes || '',
-        type: item.access_level === 'blocked' ? 'block' : 'allow' as 'block' | 'allow',
-        target_type: 'domain' as const,
-        target_value: (item.blocked_sites as string[] | null)?.join(', ') || '',
-        applies_to: 'employees' as const,
-        is_active: true,
+        name: item.name,
+        description: undefined,
+        type: item.rule_type as 'block' | 'allow',
+        target_type: item.pattern_type as 'domain' | 'url' | 'regex',
+        target_value: item.pattern,
+        applies_to: item.applies_to as 'all' | 'teams' | 'employees',
+        is_active: item.is_active,
         created_at: item.created_at,
-        blocked_count: (item.blocked_sites as string[] | null)?.length || 0,
+        blocked_count: 0,
       })) as InternetAccessRule[];
     },
   });
 
   const createMutation = useMutation({
     mutationFn: async (data: RuleFormData) => {
-      const { error } = await supabase.from('internet_access_rules').insert(data);
+      const { error } = await supabase.from('internet_access_rules').insert({
+        name: data.name,
+        rule_type: data.type,
+        pattern: data.target_value,
+        pattern_type: data.target_type,
+        applies_to: data.applies_to,
+        is_active: data.is_active,
+      });
       if (error) throw error;
     },
     onSuccess: () => {
@@ -101,7 +106,17 @@ export function useInternetAccessPage() {
 
   const updateMutation = useMutation({
     mutationFn: async ({ id, data }: { id: string; data: RuleFormData }) => {
-      const { error } = await supabase.from('internet_access_rules').update(data).eq('id', id);
+      const { error } = await supabase
+        .from('internet_access_rules')
+        .update({
+          name: data.name,
+          rule_type: data.type,
+          pattern: data.target_value,
+          pattern_type: data.target_type,
+          applies_to: data.applies_to,
+          is_active: data.is_active,
+        })
+        .eq('id', id);
       if (error) throw error;
     },
     onSuccess: () => {
