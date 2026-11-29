@@ -17,6 +17,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ChaosCoverageCard } from "@/components/admin/ChaosCoverageCard";
+import { SlackIntegrationsCard } from "@/components/admin/SlackIntegrationsCard";
+import { SlackDlqCard } from "@/components/admin/SlackDlqCard";
+import { SlackUptimeHistoryCard } from "@/components/admin/SlackUptimeHistoryCard";
+import { SlackWebhookMttrCard } from "@/components/admin/SlackWebhookMttrCard";
+import { SlackFallbackSettingsCard } from "@/components/admin/SlackFallbackSettingsCard";
+import { SlackFallbackHistoryCard } from "@/components/admin/SlackFallbackHistoryCard";
 import { EDGE_FUNCTIONS } from "@/config/edge-functions";
 
 type HealthLevel = "ok" | "warn" | "down" | "off";
@@ -536,6 +542,18 @@ export default function IntegrationsHealthPage() {
             ))}
           </div>
 
+          <div className="space-y-4">
+            <SlackIntegrationsCard />
+            <div className="grid gap-4 lg:grid-cols-2">
+              <SlackUptimeHistoryCard />
+              <SlackWebhookMttrCard />
+            </div>
+            <SlackDlqCard />
+            <div className="grid gap-4 lg:grid-cols-2">
+              <SlackFallbackSettingsCard />
+              <SlackFallbackHistoryCard />
+            </div>
+          </div>
           <ChaosCoverageCard />
         </>
       )}

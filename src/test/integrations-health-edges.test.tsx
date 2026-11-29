@@ -30,6 +30,27 @@ vi.mock("@/components/admin/ChaosCoverageCard", () => ({
   ChaosCoverageCard: () => <div data-testid="chaos" />,
 }));
 
+// Os cards de observabilidade Slack tem teste de contrato proprio
+// (slack-observability-cards.test.tsx); aqui o alvo sao os canais de edge.
+vi.mock("@/components/admin/SlackIntegrationsCard", () => ({
+  SlackIntegrationsCard: () => <div data-testid="slack-integrations" />,
+}));
+vi.mock("@/components/admin/SlackDlqCard", () => ({
+  SlackDlqCard: () => <div data-testid="slack-dlq" />,
+}));
+vi.mock("@/components/admin/SlackUptimeHistoryCard", () => ({
+  SlackUptimeHistoryCard: () => <div data-testid="slack-uptime" />,
+}));
+vi.mock("@/components/admin/SlackWebhookMttrCard", () => ({
+  SlackWebhookMttrCard: () => <div data-testid="slack-mttr" />,
+}));
+vi.mock("@/components/admin/SlackFallbackSettingsCard", () => ({
+  SlackFallbackSettingsCard: () => <div data-testid="slack-fallback-settings" />,
+}));
+vi.mock("@/components/admin/SlackFallbackHistoryCard", () => ({
+  SlackFallbackHistoryCard: () => <div data-testid="slack-fallback-history" />,
+}));
+
 const renderPage = () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const Wrapper = ({ children }: { children: ReactNode }) => (

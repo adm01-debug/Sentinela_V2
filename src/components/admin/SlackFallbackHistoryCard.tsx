@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { MailCheck, MailX } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { useQuery } from "@tanstack/react-query";
+import { MailCheck, MailX } from "lucide-react";
+import { formatDistanceToNow } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { supabase } from "@/integrations/supabase/client";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 interface FallbackLog {
   id: string;
@@ -17,13 +17,13 @@ interface FallbackLog {
 
 export function SlackFallbackHistoryCard() {
   const { data, isLoading } = useQuery({
-    queryKey: ['slack-fallback-history'],
+    queryKey: ["slack-fallback-history"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('edge_function_logs')
-        .select('id, created_at, status, duration_ms, error_message, payload_summary')
-        .eq('function_name', 'slack-notify:fallback')
-        .order('created_at', { ascending: false })
+        .from("edge_function_logs")
+        .select("id, created_at, status, duration_ms, error_message, payload_summary")
+        .eq("function_name", "slack-notify:fallback")
+        .order("created_at", { ascending: false })
         .limit(20);
       if (error) throw error;
       return (data ?? []) as FallbackLog[];
@@ -38,7 +38,7 @@ export function SlackFallbackHistoryCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <MailCheck className="h-5 w-5 text-primary" />
+          <MailCheck className="text-primary h-5 w-5" />
           Histórico de Fallback Resend
         </CardTitle>
         <CardDescription>
@@ -48,19 +48,19 @@ export function SlackFallbackHistoryCard() {
       <CardContent className="space-y-3">
         <div className="flex gap-2">
           <Badge variant="secondary" className="gap-1">
-            <MailCheck className="h-3 w-3 text-success" /> {successCount} entregues
+            <MailCheck className="text-success h-3 w-3" /> {successCount} entregues
           </Badge>
           <Badge variant="secondary" className="gap-1">
-            <MailX className="h-3 w-3 text-destructive" /> {failCount} falhas
+            <MailX className="text-destructive h-3 w-3" /> {failCount} falhas
           </Badge>
         </div>
 
-        {isLoading && <p className="text-sm text-muted-foreground">Carregando...</p>}
+        {isLoading && <p className="text-muted-foreground text-sm">Carregando...</p>}
         {!isLoading && (data?.length ?? 0) === 0 && (
-          <p className="text-sm text-muted-foreground">Nenhum envio de fallback registrado.</p>
+          <p className="text-muted-foreground text-sm">Nenhum envio de fallback registrado.</p>
         )}
 
-        <div className="space-y-2 max-h-72 overflow-y-auto">
+        <div className="max-h-72 space-y-2 overflow-y-auto">
           {data?.map((log) => {
             const ok = log.status < 300;
             const meta = (log.payload_summary ?? {}) as {
@@ -72,25 +72,25 @@ export function SlackFallbackHistoryCard() {
                 key={log.id}
                 className="flex items-start justify-between gap-2 rounded-md border p-2 text-sm"
               >
-                <div className="flex-1 min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     {ok ? (
-                      <MailCheck className="h-4 w-4 text-success flex-shrink-0" />
+                      <MailCheck className="text-success h-4 w-4 flex-shrink-0" />
                     ) : (
-                      <MailX className="h-4 w-4 text-destructive flex-shrink-0" />
+                      <MailX className="text-destructive h-4 w-4 flex-shrink-0" />
                     )}
                     <span className="font-medium">
                       {fb?.delivered ?? 0}/{fb?.recipients ?? 0} destinatários
                     </span>
                     <Badge variant="outline" className="text-xs">
-                      {fb?.reason ?? 'unknown'}
+                      {fb?.reason ?? "unknown"}
                     </Badge>
                   </div>
                   {log.error_message && (
-                    <p className="text-xs text-destructive mt-1 truncate">{log.error_message}</p>
+                    <p className="text-destructive mt-1 truncate text-xs">{log.error_message}</p>
                   )}
                 </div>
-                <span className="text-xs text-muted-foreground whitespace-nowrap">
+                <span className="text-muted-foreground text-xs whitespace-nowrap">
                   {formatDistanceToNow(new Date(log.created_at), { addSuffix: true, locale: ptBR })}
                 </span>
               </div>
