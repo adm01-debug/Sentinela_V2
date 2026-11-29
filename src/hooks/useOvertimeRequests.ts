@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { queryKeys } from "@/lib/queryClient";
 
 export interface OvertimeRequestRow {
   id: string;
@@ -79,6 +80,7 @@ export function useReviewOvertimeRequest() {
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: OVERTIME_KEY });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.notifications.overtime() });
       toast({ title: "Solicitação atualizada" });
     },
     onError: (error: Error) => {
