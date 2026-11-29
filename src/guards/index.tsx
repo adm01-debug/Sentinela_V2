@@ -1,7 +1,9 @@
-import React from 'react';
-import { useAuth } from '@/hooks/useAuth';
-import { Navigate, useLocation } from 'react-router-dom';
-import { BrandedSplash } from '@/components/ui/LoadingSpinner';
+import React from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { BrandedSplash } from "@/components/ui/LoadingSpinner";
+import { usePermissions } from "@/hooks/usePermissions";
+import type { Permission } from "@/constants/permissions";
 
 interface GuardProps {
   children: React.ReactNode;
@@ -44,7 +46,7 @@ export function AdminGuard({ children }: GuardProps) {
     return <BrandedSplash />;
   }
 
-  const isAdmin = user?.role === 'admin' || user?.isAdmin === true;
+  const isAdmin = user?.role === "admin" || user?.isAdmin === true;
 
   if (!isAdmin) {
     return <Navigate to="/dashboard" replace />;
@@ -53,6 +55,24 @@ export function AdminGuard({ children }: GuardProps) {
   return <>{children}</>;
 }
 
+/**
+ * Exige uma permissao da matriz granular (role_permissions -> permissions).
+ * O AdminGuard so olha o papel bruto; este cobre o que foi configurado em
+ * /admin/roles, que e o que o negocio realmente controla.
+ */
+export function PermissionGuard({ permission, children }: GuardProps & { permission: Permission }) {
+  const { hasPermission, isLoading } = usePermissions();
+
+  if (isLoading) {
+    return <BrandedSplash />;
+  }
+
+  if (!hasPermission(permission)) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return <>{children}</>;
+}
 export function SupervisorGuard({ children }: GuardProps) {
   const { user, isLoading, isRoleLoading } = useAuth();
 
@@ -65,10 +85,7 @@ export function SupervisorGuard({ children }: GuardProps) {
   // resolvido por user_roles, ou roleFromDb — que so e true quando user_roles
   // tem papel elevado (admin/Admin/Manager). Usuario comum fica false; quando
   // a flag era sempre true, qualquer conta entrava na area de gestor.
-  const hasAccess =
-    user?.isAdmin === true ||
-    user?.roleFromDb === true ||
-    user?.role === 'admin';
+  const hasAccess = user?.isAdmin === true || user?.roleFromDb === true || user?.role === "admin";
 
   if (!hasAccess) {
     return <Navigate to="/dashboard" replace />;
