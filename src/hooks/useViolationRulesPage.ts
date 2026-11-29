@@ -3,8 +3,13 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
-export type RuleType = 'app' | 'url' | 'keyword' | 'time' | 'geofence' | 'idle' | 'usb' | 'print';
-export type RuleAction = 'alert' | 'block' | 'log' | 'notify_manager';
+// Espelha o enum violation_rule_type do banco (20251217231614).
+export type RuleType =
+  | 'blocked_site'
+  | 'blocked_keyword'
+  | 'blocked_app'
+  | 'blocked_file_extension'
+  | 'work_hours';
 export type RuleSeverity = 'low' | 'medium' | 'high' | 'critical';
 
 export interface ViolationRule {
@@ -31,27 +36,18 @@ export interface RuleFormData {
 }
 
 export const RULE_TYPES: Array<{ value: RuleType; label: string; icon: string }> = [
-  { value: 'app', label: 'Aplicativo', icon: 'AppWindow' },
-  { value: 'url', label: 'URL/Website', icon: 'Globe' },
-  { value: 'keyword', label: 'Palavra-chave', icon: 'Search' },
-  { value: 'time', label: 'Horário', icon: 'Clock' },
-  { value: 'geofence', label: 'Localização', icon: 'MapPin' },
-  { value: 'idle', label: 'Ociosidade', icon: 'Moon' },
-  { value: 'usb', label: 'USB', icon: 'Usb' },
-  { value: 'print', label: 'Impressão', icon: 'Printer' },
+  { value: 'blocked_site', label: 'Site bloqueado', icon: 'Globe' },
+  { value: 'blocked_keyword', label: 'Palavra-chave bloqueada', icon: 'Search' },
+  { value: 'blocked_app', label: 'Aplicativo bloqueado', icon: 'AppWindow' },
+  { value: 'blocked_file_extension', label: 'Extensao de arquivo bloqueada', icon: 'FileWarning' },
+  { value: 'work_hours', label: 'Fora do horario de trabalho', icon: 'Clock' },
 ];
 
-export const RULE_ACTIONS: Array<{ value: RuleAction; label: string }> = [
-  { value: 'alert', label: 'Criar alerta' },
-  { value: 'block', label: 'Bloquear ação' },
-  { value: 'log', label: 'Apenas registrar' },
-  { value: 'notify_manager', label: 'Notificar gerente' },
-];
 
 const initialFormData: RuleFormData = {
   name: '',
   description: '',
-  type: 'app',
+  type: 'blocked_site',
   severity: 'medium',
   is_active: true,
   notify_employee: false,
@@ -262,6 +258,6 @@ export function useViolationRulesPage() {
     isDeleting: deleteMutation.isPending,
     handleOpenCreate, handleOpenEdit, handleCloseDialog,
     handleSubmit, handleDelete, handleToggle,
-    RULE_TYPES, RULE_ACTIONS,
+    RULE_TYPES,
   };
 }
