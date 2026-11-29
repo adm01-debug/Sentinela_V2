@@ -117,7 +117,8 @@ const FileTransfersPage = lazy(() => import("@/pages/admin/FileTransfersPage"));
 // ============================================================
 // ROUTE GUARDS
 // ============================================================
-import { AuthGuard, GuestGuard, AdminGuard, SupervisorGuard } from "@/guards";
+import { AuthGuard, GuestGuard, AdminGuard, SupervisorGuard, PermissionGuard } from "@/guards";
+import { PERMISSIONS } from "@/constants/permissions";
 import { PolicyGate } from "@/components/PolicyGate";
 import { MFAGuard } from "@/guards/MFAGuard";
 
@@ -229,7 +230,14 @@ export const AppRoutes = () => (
               </AdminGuard>
             }
           />
-          <Route path={ROUTES.ADMIN_ROLES} element={<RolesPage />} />
+          <Route
+            path={ROUTES.ADMIN_ROLES}
+            element={
+              <PermissionGuard permission={PERMISSIONS.ADMIN_ROLES}>
+                <RolesPage />
+              </PermissionGuard>
+            }
+          />
           <Route path={ROUTES.ADMIN_TEAMS} element={<TeamsPage />} />
           <Route path={ROUTES.TEAM_DETAIL} element={<TeamDetailPage />} />
           <Route path={ROUTES.ADMIN_DEPARTMENTS} element={<DepartmentsPage />} />
