@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import ViolationRulesPage from "@/pages/admin/ViolationRulesPage";
 import { RULE_TYPES } from "@/hooks/useViolationRulesPage";
+import type { ViolationRule } from "@/hooks/useViolationRulesPage";
 
 const handleOpenCreate = vi.fn();
 const handleToggle = vi.fn();
@@ -34,7 +35,12 @@ const base = {
   },
   setFormData: vi.fn(),
   rules: [],
-  stats: { total: 0, active: 0, byType: [], bySeverity: { critical: 0, high: 0, medium: 0, low: 0 } },
+  stats: {
+    total: 0,
+    active: 0,
+    byType: [],
+    bySeverity: { critical: 0, high: 0, medium: 0, low: 0 },
+  },
   isLoading: false,
   isCreating: false,
   isUpdating: false,
@@ -48,11 +54,13 @@ const base = {
   RULE_TYPES,
 };
 
-const hookState = { current: { ...base } };
+type HookState = ReturnType<typeof import("@/hooks/useViolationRulesPage").useViolationRulesPage>;
+
+const hookState: { current: HookState } = { current: base as unknown as HookState };
 
 vi.mock("@/hooks/useViolationRulesPage", async () => {
   const actual = await vi.importActual<typeof import("@/hooks/useViolationRulesPage")>(
-    "@/hooks/useViolationRulesPage",
+    "@/hooks/useViolationRulesPage"
   );
   return {
     ...actual,
@@ -60,7 +68,7 @@ vi.mock("@/hooks/useViolationRulesPage", async () => {
   };
 });
 
-const rule = {
+const rule: ViolationRule = {
   id: "r1",
   name: "linkedin.com",
   description: "rede social bloqueada",
@@ -77,7 +85,7 @@ function renderPage() {
   return render(
     <MemoryRouter>
       <ViolationRulesPage />
-    </MemoryRouter>,
+    </MemoryRouter>
   );
 }
 
@@ -86,7 +94,7 @@ describe("ViolationRulesPage", () => {
     handleOpenCreate.mockClear();
     handleToggle.mockClear();
     handleSubmit.mockClear();
-    hookState.current = { ...base };
+    hookState.current = base as unknown as HookState;
   });
 
   it("oferece os tipos aceitos pelo banco e nenhum tipo inexistente", () => {
@@ -103,7 +111,7 @@ describe("ViolationRulesPage", () => {
   });
 
   it("abre o formulario de criacao e so salva com valor preenchido", () => {
-    hookState.current = { ...base, isDialogOpen: true };
+    hookState.current = { ...base, isDialogOpen: true } as unknown as HookState;
     renderPage();
     const salvar = screen.getByRole("button", { name: "Criar regra" });
     expect(salvar).toBeDisabled();
@@ -112,7 +120,11 @@ describe("ViolationRulesPage", () => {
   });
 
   it("lista a regra com severidade e permite alternar o status", () => {
-    hookState.current = { ...base, rules: [rule], stats: { ...base.stats, total: 1, active: 1 } };
+    hookState.current = {
+      ...base,
+      rules: [rule],
+      stats: { ...base.stats, total: 1, active: 1 },
+    } as unknown as HookState;
     renderPage();
     expect(screen.getByText("linkedin.com")).toBeInTheDocument();
     expect(screen.getByText("Site bloqueado")).toBeInTheDocument();
