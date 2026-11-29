@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel } from '@/components/ui/alert-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useInternetAccessPage, URL_CATEGORIES } from '@/hooks/useInternetAccessPage';
+import { useInternetAccessPage } from '@/hooks/useInternetAccessPage';
 
 export default function InternetAccessPage() {
   const {
@@ -114,22 +114,13 @@ export default function InternetAccessPage() {
                 </Select>
               </div>
               <div><Label>Alvo</Label>
-                <Select value={formData.target_type} onValueChange={v => setFormData(prev => ({ ...prev, target_type: v as 'domain' | 'url' | 'category' }))}>
+                <Select value={formData.target_type} onValueChange={v => setFormData(prev => ({ ...prev, target_type: v as 'domain' | 'url' | 'regex' }))}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent><SelectItem value="domain">Domínio</SelectItem><SelectItem value="url">URL</SelectItem><SelectItem value="category">Categoria</SelectItem></SelectContent>
+                  <SelectContent><SelectItem value="domain">Domínio</SelectItem><SelectItem value="url">URL</SelectItem><SelectItem value="regex">Expressao regular</SelectItem></SelectContent>
                 </Select>
               </div>
             </div>
-            {formData.target_type === 'category' ? (
-              <div><Label>Categoria</Label>
-                <Select value={formData.target_value} onValueChange={v => setFormData(prev => ({ ...prev, target_value: v }))}>
-                  <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
-                  <SelectContent>{URL_CATEGORIES.map(c => <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>)}</SelectContent>
-                </Select>
-              </div>
-            ) : (
-              <div><Label>{formData.target_type === 'domain' ? 'Domínio' : 'URL'}</Label><Input value={formData.target_value} onChange={e => setFormData(prev => ({ ...prev, target_value: e.target.value }))} placeholder={formData.target_type === 'domain' ? 'ex: facebook.com' : 'ex: https://...'} /></div>
-            )}
+            <div><Label>{formData.target_type === 'domain' ? 'Dominio' : formData.target_type === 'url' ? 'URL' : 'Expressao regular'}</Label><Input value={formData.target_value} onChange={e => setFormData(prev => ({ ...prev, target_value: e.target.value }))} placeholder={formData.target_type === 'domain' ? 'ex: facebook.com' : formData.target_type === 'url' ? 'ex: https://...' : 'ex: ^ads[.] .*'} /></div>
             <div><Label>Aplicar a</Label>
               <Select value={formData.applies_to} onValueChange={v => setFormData(prev => ({ ...prev, applies_to: v as 'all' | 'teams' | 'employees' }))}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
@@ -152,7 +143,7 @@ export default function InternetAccessPage() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir Regra?</AlertDialogTitle>
-            <AlertDialogDescription>A regra "{deletingRule?.name}" será removida permanentemente.</AlertDialogDescription>
+            <AlertDialogDescription>A regra {deletingRule?.name} será removida permanentemente.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
