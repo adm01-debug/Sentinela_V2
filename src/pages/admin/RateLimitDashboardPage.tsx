@@ -51,6 +51,7 @@ import {
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
 import { RateLimitSettings, useRateLimitDashboardPage } from "@/hooks/useRateLimitDashboardPage";
+import { useRateLimitAlerts } from "@/hooks/useRateLimitLogs";
 
 interface SettingsFormData {
   endpoint: string;
@@ -92,6 +93,8 @@ export default function RateLimitDashboardPage() {
     isCreating,
     isDeleting,
   } = useRateLimitDashboardPage();
+  const alertsQuery = useRateLimitAlerts();
+  const alertsQueryAlerts = alertsQuery.data ?? [];
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editing, setEditing] = useState<RateLimitSettings | null>(null);
@@ -407,6 +410,76 @@ export default function RateLimitDashboardPage() {
                     </TableCell>
                     <TableCell className="hidden text-xs lg:table-cell">
                       {formatDateTime(log.created_at)}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <AlertCircle className="h-5 w-5" />
+            Estouros de limite
+          </CardTitle>
+          <CardDescription>
+            Registros de rate_limit_alerts gravados quando um identificador passou do limite
+            permitido. Cada linha e uma janela que estourou.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {alertsQuery.isLoading ? (
+            <div className="flex justify-center py-10">
+              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+            </div>
+          ) : alertsQuery.isError ? (
+            <div className="flex flex-col items-center gap-3 py-10 text-center">
+              <AlertCircle className="text-destructive h-8 w-8" />
+              <p className="text-muted-foreground text-sm">
+                {(alertsQuery.error as Error)?.message ??
+                  "Nao foi possivel carregar os estouros de limite."}
+              </p>
+              <Button variant="outline" size="sm" onClick={() => void alertsQuery.refetch()}>
+                Tentar novamente
+              </Button>
+            </div>
+          ) : alertsQueryAlerts.length === 0 ? (
+            <EmptyState
+              icon={AlertCircle}
+              title="Nenhum estouro registrado"
+              description="Nenhum identificador ultrapassou o limite no periodo monitorado."
+            />
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>IP</TableHead>
+                  <TableHead>Endpoint</TableHead>
+                  <TableHead>Requisicoes</TableHead>
+                  <TableHead className="hidden md:table-cell">Limite</TableHead>
+                  <TableHead className="hidden md:table-cell">Janela</TableHead>
+                  <TableHead className="hidden lg:table-cell">Registrado em</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {alertsQueryAlerts.map((alert) => (
+                  <TableRow key={alert.id}>
+                    <TableCell className="font-mono text-xs">{alert.ip}</TableCell>
+                    <TableCell className="font-mono text-xs">{alert.endpoint ?? "-"}</TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={alert.request_count > alert.threshold ? "destructive" : "outline"}
+                      >
+                        {alert.request_count}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell">{alert.threshold}</TableCell>
+                    <TableCell className="hidden md:table-cell">{alert.window_seconds}s</TableCell>
+                    <TableCell className="hidden text-xs lg:table-cell">
+                      {formatDateTime(alert.alerted_at)}
                     </TableCell>
                   </TableRow>
                 ))}
