@@ -1,31 +1,34 @@
-import { useEffect, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, CheckCircle2, Loader2, PauseCircle, Plus, RotateCcw, Send, Trash2 } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
-import { Button } from '@/components/ui/button';
+import { useEffect, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
+  AlertTriangle,
+  CheckCircle2,
+  Loader2,
+  PauseCircle,
+  Plus,
+  RotateCcw,
+  Send,
+  Trash2,
+} from "lucide-react";
+import { toast } from "sonner";
+import { formatDistanceToNow } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
-import { toast } from 'sonner';
-import { formatDistanceToNow } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+} from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
 
-type Severity = 'warning' | 'critical' | 'breached';
+type Severity = "warning" | "critical" | "breached";
 
 interface SlackIntegration {
   id: string;
@@ -50,52 +53,48 @@ interface CompanyOption {
   name: string;
 }
 
-
-const EVENT_TYPES = [{ value: 'dispute_sla_escalation', label: 'Escalação de SLA de contestação' }];
-
 function maskWebhook(url: string) {
   try {
     const u = new URL(url);
-    const parts = u.pathname.split('/').filter(Boolean);
-    const last = parts[parts.length - 1] ?? '';
+    const parts = u.pathname.split("/").filter(Boolean);
+    const last = parts[parts.length - 1] ?? "";
     return `${u.origin}/…/${last.slice(0, 4)}…${last.slice(-4)}`;
   } catch {
-    return url.slice(0, 24) + '…';
+    return url.slice(0, 24) + "…";
   }
 }
 
 export function SlackIntegrationsCard() {
   const qc = useQueryClient();
-  const [name, setName] = useState('');
-  const [webhookUrl, setWebhookUrl] = useState('');
-  const [minSeverity, setMinSeverity] = useState<Severity>('critical');
-  const [companyId, setCompanyId] = useState<string>('__global__');
+  const [name, setName] = useState("");
+  const [webhookUrl, setWebhookUrl] = useState("");
+  const [minSeverity, setMinSeverity] = useState<Severity>("critical");
+  const [companyId, setCompanyId] = useState<string>("__global__");
   const [testingId, setTestingId] = useState<string | null>(null);
 
   const { data: companies = [] } = useQuery({
-    queryKey: ['companies-for-slack'],
+    queryKey: ["companies-for-slack"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('companies')
-        .select('id, name')
-        .eq('is_active', true)
-        .order('name');
+        .from("companies")
+        .select("id, name")
+        .eq("is_active", true)
+        .order("name");
       if (error) throw error;
       return (data ?? []) as CompanyOption[];
     },
   });
 
   const companyName = (id: string | null) =>
-    id ? companies.find((c) => c.id === id)?.name ?? 'Empresa desconhecida' : 'Global (todas)';
+    id ? (companies.find((c) => c.id === id)?.name ?? "Empresa desconhecida") : "Global (todas)";
 
   const { data: integrations = [], isLoading } = useQuery({
-    queryKey: ['slack-integrations'],
+    queryKey: ["slack-integrations"],
     queryFn: async () => {
-
       const { data, error } = await supabase
-        .from('slack_integrations')
-        .select('*')
-        .order('created_at', { ascending: false });
+        .from("slack_integrations")
+        .select("*")
+        .order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []) as SlackIntegration[];
     },
@@ -103,27 +102,26 @@ export function SlackIntegrationsCard() {
 
   const createMutation = useMutation({
     mutationFn: async () => {
-      if (!name.trim()) throw new Error('Informe um nome para a integração.');
+      if (!name.trim()) throw new Error("Informe um nome para a integração.");
       if (!/^https:\/\/hooks\.slack\.com\/services\//.test(webhookUrl.trim())) {
-        throw new Error('Webhook inválido. Deve começar com https://hooks.slack.com/services/');
+        throw new Error("Webhook inválido. Deve começar com https://hooks.slack.com/services/");
       }
-      const { error } = await supabase.from('slack_integrations').insert({
+      const { error } = await supabase.from("slack_integrations").insert({
         name: name.trim(),
         webhook_url: webhookUrl.trim(),
         min_severity: minSeverity,
-        event_types: ['dispute_sla_escalation'],
-        company_id: companyId === '__global__' ? null : companyId,
+        event_types: ["dispute_sla_escalation"],
+        company_id: companyId === "__global__" ? null : companyId,
       });
       if (error) throw error;
-
     },
     onSuccess: () => {
-      toast.success('Integração Slack criada.');
-      setName('');
-      setWebhookUrl('');
-      setMinSeverity('critical');
-      setCompanyId('__global__');
-      qc.invalidateQueries({ queryKey: ['slack-integrations'] });
+      toast.success("Integração Slack criada.");
+      setName("");
+      setWebhookUrl("");
+      setMinSeverity("critical");
+      setCompanyId("__global__");
+      qc.invalidateQueries({ queryKey: ["slack-integrations"] });
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -131,23 +129,23 @@ export function SlackIntegrationsCard() {
   const toggleMutation = useMutation({
     mutationFn: async ({ id, is_active }: { id: string; is_active: boolean }) => {
       const { error } = await supabase
-        .from('slack_integrations')
+        .from("slack_integrations")
         .update({ is_active })
-        .eq('id', id);
+        .eq("id", id);
       if (error) throw error;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['slack-integrations'] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["slack-integrations"] }),
     onError: (e: Error) => toast.error(e.message),
   });
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('slack_integrations').delete().eq('id', id);
+      const { error } = await supabase.from("slack_integrations").delete().eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
-      toast.success('Integração removida.');
-      qc.invalidateQueries({ queryKey: ['slack-integrations'] });
+      toast.success("Integração removida.");
+      qc.invalidateQueries({ queryKey: ["slack-integrations"] });
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -155,31 +153,37 @@ export function SlackIntegrationsCard() {
   const severityMutation = useMutation({
     mutationFn: async ({ id, min_severity }: { id: string; min_severity: Severity }) => {
       const { error } = await supabase
-        .from('slack_integrations')
+        .from("slack_integrations")
         .update({ min_severity })
-        .eq('id', id);
+        .eq("id", id);
       if (error) throw error;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['slack-integrations'] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["slack-integrations"] }),
     onError: (e: Error) => toast.error(e.message),
   });
 
   const thresholdMutation = useMutation({
-    mutationFn: async ({ id, auto_pause_threshold }: { id: string; auto_pause_threshold: number }) => {
+    mutationFn: async ({
+      id,
+      auto_pause_threshold,
+    }: {
+      id: string;
+      auto_pause_threshold: number;
+    }) => {
       const { error } = await supabase
-        .from('slack_integrations')
+        .from("slack_integrations")
         .update({ auto_pause_threshold })
-        .eq('id', id);
+        .eq("id", id);
       if (error) throw error;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['slack-integrations'] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["slack-integrations"] }),
     onError: (e: Error) => toast.error(e.message),
   });
 
   const reactivateMutation = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase
-        .from('slack_integrations')
+        .from("slack_integrations")
         .update({
           is_active: true,
           auto_paused_at: null,
@@ -187,12 +191,12 @@ export function SlackIntegrationsCard() {
           failure_count: 0,
           last_error: null,
         })
-        .eq('id', id);
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
-      toast.success('Integração reativada. Contador de falhas zerado.');
-      qc.invalidateQueries({ queryKey: ['slack-integrations'] });
+      toast.success("Integração reativada. Contador de falhas zerado.");
+      qc.invalidateQueries({ queryKey: ["slack-integrations"] });
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -200,17 +204,17 @@ export function SlackIntegrationsCard() {
   async function sendTest(integration: SlackIntegration) {
     setTestingId(integration.id);
     try {
-      const { data, error } = await supabase.functions.invoke('slack-notify', {
+      const { data, error } = await supabase.functions.invoke("slack-notify", {
         body: {
-          event_type: 'dispute_sla_escalation',
+          event_type: "dispute_sla_escalation",
           severity: integration.min_severity,
           title: `Teste de integração — ${integration.name}`,
           message:
-            'Este é um teste manual disparado pelo painel de auditoria. Se você recebeu esta mensagem, o webhook está funcionando corretamente.',
+            "Este é um teste manual disparado pelo painel de auditoria. Se você recebeu esta mensagem, o webhook está funcionando corretamente.",
           fields: {
-            'Origem': 'SecureWatch • Painel Admin',
-            'Integração': integration.name,
-            'Severidade mínima': integration.min_severity,
+            Origem: "SecureWatch • Painel Admin",
+            Integração: integration.name,
+            "Severidade mínima": integration.min_severity,
           },
         },
       });
@@ -219,9 +223,9 @@ export function SlackIntegrationsCard() {
       if (delivered > 0) {
         toast.success(`Teste entregue com sucesso (${delivered}).`);
       } else {
-        toast.warning('Nenhuma integração ativa recebeu o teste. Verifique filtros e status.');
+        toast.warning("Nenhuma integração ativa recebeu o teste. Verifique filtros e status.");
       }
-      qc.invalidateQueries({ queryKey: ['slack-integrations'] });
+      qc.invalidateQueries({ queryKey: ["slack-integrations"] });
     } catch (e) {
       toast.error(`Falha no teste: ${(e as Error).message}`);
     } finally {
@@ -232,11 +236,11 @@ export function SlackIntegrationsCard() {
   useEffect(() => {
     // realtime: quando um alerta for enviado, recarrega para atualizar last_success/last_error
     const channel = supabase
-      .channel('slack-integrations-changes')
+      .channel("slack-integrations-changes")
       .on(
-        'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table: 'slack_integrations' },
-        () => qc.invalidateQueries({ queryKey: ['slack-integrations'] }),
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "slack_integrations" },
+        () => qc.invalidateQueries({ queryKey: ["slack-integrations"] })
       )
       .subscribe();
     return () => {
@@ -248,7 +252,7 @@ export function SlackIntegrationsCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Send className="h-5 w-5 text-primary" />
+          <Send className="text-primary h-5 w-5" />
           Integrações Slack
         </CardTitle>
         <CardDescription>
@@ -258,7 +262,7 @@ export function SlackIntegrationsCard() {
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Form */}
-        <div className="grid gap-3 rounded-md border border-border bg-muted/30 p-4 md:grid-cols-2 lg:grid-cols-[1fr_1.5fr_160px_160px_auto]">
+        <div className="border-border bg-muted/30 grid gap-3 rounded-md border p-4 md:grid-cols-2 lg:grid-cols-[1fr_1.5fr_160px_160px_auto]">
           <div className="space-y-1.5">
             <Label htmlFor="slack-name">Nome</Label>
             <Input
@@ -326,11 +330,11 @@ export function SlackIntegrationsCard() {
 
         {/* List */}
         {isLoading ? (
-          <div className="flex items-center justify-center py-6 text-muted-foreground">
+          <div className="text-muted-foreground flex items-center justify-center py-6">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando integrações…
           </div>
         ) : integrations.length === 0 ? (
-          <div className="rounded-md border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+          <div className="border-border text-muted-foreground rounded-md border border-dashed p-6 text-center text-sm">
             Nenhuma integração Slack configurada ainda.
           </div>
         ) : (
@@ -338,7 +342,7 @@ export function SlackIntegrationsCard() {
             {integrations.map((i) => (
               <li
                 key={i.id}
-                className="flex flex-col gap-3 rounded-md border border-border p-4 md:flex-row md:items-center md:justify-between"
+                className="border-border flex flex-col gap-3 rounded-md border p-4 md:flex-row md:items-center md:justify-between"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -352,8 +356,8 @@ export function SlackIntegrationsCard() {
                         Auto-pausada
                       </Badge>
                     ) : (
-                      <Badge variant={i.is_active ? 'default' : 'secondary'}>
-                        {i.is_active ? 'Ativa' : 'Pausada'}
+                      <Badge variant={i.is_active ? "default" : "secondary"}>
+                        {i.is_active ? "Ativa" : "Pausada"}
                       </Badge>
                     )}
                     {i.failure_count > 0 && (
@@ -363,7 +367,7 @@ export function SlackIntegrationsCard() {
                       </Badge>
                     )}
                     {i.last_success_at && (
-                      <Badge variant="outline" className="gap-1 text-success">
+                      <Badge variant="outline" className="text-success gap-1">
                         <CheckCircle2 className="h-3 w-3" />
                         {formatDistanceToNow(new Date(i.last_success_at), {
                           addSuffix: true,
@@ -372,16 +376,16 @@ export function SlackIntegrationsCard() {
                       </Badge>
                     )}
                   </div>
-                  <p className="mt-1 truncate font-mono text-xs text-muted-foreground">
+                  <p className="text-muted-foreground mt-1 truncate font-mono text-xs">
                     {maskWebhook(i.webhook_url)}
                   </p>
                   {i.auto_pause_reason && (
-                    <p className="mt-1 text-xs text-destructive">
+                    <p className="text-destructive mt-1 text-xs">
                       Auto-pausa: {i.auto_pause_reason}
                     </p>
                   )}
                   {i.last_error && !i.auto_pause_reason && (
-                    <p className="mt-1 text-xs text-destructive">Último erro: {i.last_error}</p>
+                    <p className="text-destructive mt-1 text-xs">Último erro: {i.last_error}</p>
                   )}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -401,7 +405,7 @@ export function SlackIntegrationsCard() {
                     </SelectContent>
                   </Select>
                   <div className="flex items-center gap-1.5">
-                    <Label htmlFor={`th-${i.id}`} className="text-xs text-muted-foreground">
+                    <Label htmlFor={`th-${i.id}`} className="text-muted-foreground text-xs">
                       Limite
                     </Label>
                     <Input
@@ -459,7 +463,7 @@ export function SlackIntegrationsCard() {
                     }}
                     aria-label="Remover integração"
                   >
-                    <Trash2 className="h-4 w-4 text-destructive" />
+                    <Trash2 className="text-destructive h-4 w-4" />
                   </Button>
                 </div>
               </li>
@@ -467,7 +471,7 @@ export function SlackIntegrationsCard() {
           </ul>
         )}
 
-        <p className="text-xs text-muted-foreground">
+        <p className="text-muted-foreground text-xs">
           Somente severidade igual ou acima do mínimo dispara mensagens. Ao atingir o limite de
           falhas consecutivas (ou receber HTTP 400/403/404/410 do Slack), a integração é
           <strong> pausada automaticamente</strong> — reative manualmente após corrigir o webhook.
