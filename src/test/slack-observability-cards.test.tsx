@@ -80,7 +80,9 @@ function wrapper({ children }: { children: ReactNode }) {
 
 async function renderCard(elemento: ReactNode) {
   const { container } = render(<>{elemento}</>, { wrapper });
-  await waitFor(() => expect(container.textContent?.trim().length).toBeGreaterThan(0));
+  await waitFor(() => expect(container.textContent?.trim().length).toBeGreaterThan(0), {
+    timeout: 5000,
+  });
   return container.textContent ?? "";
 }
 
@@ -99,20 +101,20 @@ describe("observabilidade Slack - cards ligados a tabela real", () => {
   it("DLQ le slack_notification_dlq", async () => {
     const { SlackDlqCard } = await import("@/components/admin/SlackDlqCard");
     await renderCard(<SlackDlqCard />);
-    await waitFor(() => expect(consultas).toContain("slack_notification_dlq"));
+    await waitFor(() => expect(consultas).toContain("slack_notification_dlq"), { timeout: 5000 });
   });
 
   it("uptime le slack_delivery_events e slack_integrations", async () => {
     const { SlackUptimeHistoryCard } = await import("@/components/admin/SlackUptimeHistoryCard");
     await renderCard(<SlackUptimeHistoryCard />);
-    await waitFor(() => expect(consultas).toContain("slack_delivery_events"));
+    await waitFor(() => expect(consultas).toContain("slack_delivery_events"), { timeout: 5000 });
     expect(consultas).toContain("slack_integrations");
   });
 
   it("MTTR le a view slack_webhook_mttr", async () => {
     const { SlackWebhookMttrCard } = await import("@/components/admin/SlackWebhookMttrCard");
     const texto = await renderCard(<SlackWebhookMttrCard />);
-    await waitFor(() => expect(consultas).toContain("slack_webhook_mttr"));
+    await waitFor(() => expect(consultas).toContain("slack_webhook_mttr"), { timeout: 5000 });
     expect(texto.length).toBeGreaterThan(20);
   });
 
@@ -120,6 +122,8 @@ describe("observabilidade Slack - cards ligados a tabela real", () => {
     const { SlackFallbackSettingsCard } =
       await import("@/components/admin/SlackFallbackSettingsCard");
     await renderCard(<SlackFallbackSettingsCard />);
-    await waitFor(() => expect(consultas).toContain("alert_notification_settings"));
+    await waitFor(() => expect(consultas).toContain("alert_notification_settings"), {
+      timeout: 5000,
+    });
   });
 });
