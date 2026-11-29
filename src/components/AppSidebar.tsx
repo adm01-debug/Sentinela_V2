@@ -202,6 +202,7 @@ const navSections: NavSection[] = [
         labelKey: "Políticas de Monitoramento",
         path: "/admin/monitoring-policies",
       },
+      { icon: ShieldAlert, labelKey: "Regras de Violacao", path: "/admin/violation-rules" },
       { icon: Video, labelKey: "Relatório Live View", path: "/admin/live-view-report" },
       { icon: Wifi, labelKey: "Diagnóstico ICE/TURN", path: "/admin/ice-diagnostics" },
       { icon: Download, labelKey: "nav.exportData", path: "/export" },

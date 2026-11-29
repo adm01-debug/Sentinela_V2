@@ -92,6 +92,7 @@ const MessageTemplatesPage = lazy(() => import("@/pages/admin/MessageTemplatesPa
 const RateLimitDashboardPage = lazy(() => import("@/pages/admin/RateLimitDashboardPage"));
 const MobileMonitoringPage = lazy(() => import("@/pages/admin/MobileMonitoringPage"));
 const MonitoringPoliciesPage = lazy(() => import("@/pages/admin/MonitoringPoliciesPage"));
+const ViolationRulesPage = lazy(() => import("@/pages/admin/ViolationRulesPage"));
 const UEBADashboardPage = lazy(() => import("@/pages/admin/ueba/UEBADashboardPage"));
 const EmployeeRiskProfilePage = lazy(() => import("@/pages/admin/ueba/EmployeeRiskProfilePage"));
 const UEBASettingsPage = lazy(() => import("@/pages/admin/ueba/UEBASettingsPage"));
@@ -484,6 +485,14 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <MonitoringPoliciesPage />
+              </AdminGuard>
+            }
+          />
+          <Route
+            path="/admin/violation-rules"
+            element={
+              <AdminGuard>
+                <ViolationRulesPage />
               </AdminGuard>
             }
           />
