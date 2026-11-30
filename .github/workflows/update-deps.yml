@@ -23,7 +23,7 @@ jobs:
         # (xlsx/sheetjs não tem correção; @typescript-eslint/minimatch/postcss exigem --force = breaking).
         # O objetivo do workflow é abrir o PR de update revisável; o gate real de segurança é o npm audit no ci.yml.
       - run: npm audit fix || true
-      - uses: peter-evans/create-pull-request@v7
+      - uses: peter-evans/create-pull-request@v8
         with:
           title: 'chore: update dependencies'
           branch: deps/weekly-update
