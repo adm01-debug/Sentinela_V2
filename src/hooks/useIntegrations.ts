@@ -17,7 +17,14 @@ export function useIntegrations() {
       const [webhooksRes, whatsappRes, alertRes] = await Promise.all([
         supabase.from('webhooks').select('id, name, url, is_active').limit(50),
         supabase.from('whatsapp_notification_settings').select('id, phone_number_id, recipient_numbers, enabled').limit(10),
-        supabase.from('alert_notification_settings').select('id, setting_type, enabled').limit(10),
+        // `company_id` descendente com NULL no fim: a RLS deixa visiveis a
+        // linha da empresa e a global (20261202090000), e a lista deve mostrar
+        // um canal por tipo, nao o mesmo tipo duas vezes.
+        supabase
+          .from('alert_notification_settings')
+          .select('id, setting_type, enabled, company_id')
+          .order('company_id', { ascending: false, nullsFirst: false })
+          .limit(10),
       ]);
 
       const integrations: Integration[] = [];
@@ -42,7 +49,12 @@ export function useIntegrations() {
         });
       }
 
+      const tiposJaListados = new Set<string>();
       for (const an of alertRes.data ?? []) {
+        // A linha da propria empresa vem primeiro pela ordenacao; a global do
+        // mesmo tipo e so o padrao dela e nao e um segundo canal.
+        if (tiposJaListados.has(an.setting_type)) continue;
+        tiposJaListados.add(an.setting_type);
         integrations.push({
           id: an.id,
           name: `Email Alert: ${an.setting_type}`,
@@ -56,7 +68,10 @@ export function useIntegrations() {
     staleTime: 60_000,
   });
 
-  const integrations = query.data ?? [];
+  // `query.data ?? []` cria um array novo a cada render quando `data` e
+  // undefined, e o useMemo abaixo dependia dele: a dependencia mudava sempre e
+  // o memo nunca valia nada (react-hooks/exhaustive-deps avisava disso).
+  const integrations = useMemo(() => query.data ?? [], [query.data]);
   const activeCount = useMemo(() => integrations.filter(i => i.enabled).length, [integrations]);
 
   return {

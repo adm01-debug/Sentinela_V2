@@ -1,5 +1,6 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { callerCompanyId, companyScope } from "../_shared/auth.ts";
 
 /** Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */
 function safeError(e: unknown, max = 200): string {
@@ -94,11 +95,36 @@ Deno.serve(async (req) => {
       );
     }
 
-    const { data: settings } = await supabase
+    // A linha de fallback passou a ser por empresa (20261202090000). Esta
+    // funcao usa service_role, logo a RLS nao a protege: sem o escopo, o teste
+    // de um admin dispararia e-mail para os destinatarios de outra empresa.
+    // `company_id` descendente com NULL no fim faz a linha da empresa vencer a
+    // linha global.
+    const empresaDoChamador = await callerCompanyId(supabase, {
+      user: { id: userData.user.id },
+      isServiceRole: false,
+    });
+    const { data: settings, error: settingsError } = await supabase
       .from("alert_notification_settings")
       .select("recipient_emails, enabled")
       .eq("setting_type", "slack_fallback")
+      .or(companyScope(empresaDoChamador))
+      .order("company_id", { ascending: false, nullsFirst: false })
+      .limit(1)
       .maybeSingle();
+
+    // O `error` era descartado: falha de consulta virava "Fallback
+    // desabilitado nas configurações" e mandava o admin procurar o problema no
+    // interruptor errado.
+    if (settingsError) {
+      return new Response(
+        JSON.stringify({
+          error: "Não foi possível ler a configuração de fallback",
+          detail: settingsError.message,
+        }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
 
     if (!settings || !settings.enabled) {
       return new Response(JSON.stringify({ error: "Fallback desabilitado nas configurações" }), {

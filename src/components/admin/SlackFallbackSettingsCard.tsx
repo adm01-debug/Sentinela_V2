@@ -65,6 +65,12 @@ export function SlackFallbackSettingsCard() {
         .from("alert_notification_settings")
         .select("*")
         .eq("setting_type", SETTING_TYPE)
+        // A configuracao passou a ser por empresa (20261202090000) e a RLS
+        // deixa visiveis DUAS linhas: a da empresa e a global, que serve de
+        // padrao. `maybeSingle()` com duas linhas estoura PGRST116 e o card
+        // quebraria, por isso o desempate explicito.
+        .order("company_id", { ascending: false, nullsFirst: false })
+        .limit(1)
         .maybeSingle();
       if (error) throw error;
       return data as FallbackSetting | null;
@@ -109,7 +115,12 @@ export function SlackFallbackSettingsCard() {
       };
       const { error } = await supabase
         .from("alert_notification_settings")
-        .upsert(row, { onConflict: "setting_type" });
+        // `onConflict: "setting_type"` virava `ON CONFLICT (setting_type)`, e a
+        // unicidade global foi substituida por (company_id, setting_type) em
+        // 20261202090000: sem esta troca o primeiro Salvar depois do deploy
+        // falharia com 42P10 ("no unique or exclusion constraint matching the
+        // ON CONFLICT specification").
+        .upsert(row, { onConflict: "company_id,setting_type" });
       if (error) throw error;
     },
     onSuccess: () => {

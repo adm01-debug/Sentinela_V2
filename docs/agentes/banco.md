@@ -18,12 +18,12 @@ em qualquer comando do CLI, ou corrija o `config.toml` antes (mudança de perím
 
 ## Onde se trabalha
 
-| Situação                                    | Banco                             | Como                                                             |
-| ------------------------------------------- | --------------------------------- | ---------------------------------------------------------------- |
-| Diagnóstico                                 | **produção, só leitura**          | `SELECT` por MCP/Management API; nunca escrita para "testar"     |
-| Migration nova                              | arquivo em `supabase/migrations/` | PR → merge → apply (abaixo). Hoje **nenhum workflow aplica DDL** |
-| Teste de comportamento de banco             | **Postgres descartável**          | nunca no banco de produção                                       |
-| DDL destrutivo, segredos, rotação de chaves | **só com o dono**                 | —                                                                |
+| Situação                                    | Banco                             | Como                                                                     |
+| ------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------ |
+| Diagnóstico                                 | **produção, só leitura**          | `SELECT` por MCP/Management API; nunca escrita para "testar"             |
+| Migration nova                              | arquivo em `supabase/migrations/` | arquivo → PR → merge; o job `migrate` do `deploy.yml` **aplica sozinho** |
+| Teste de comportamento de banco             | **Postgres descartável**          | nunca no banco de produção                                               |
+| DDL destrutivo, segredos, rotação de chaves | **só com o dono**                 | —                                                                        |
 
 O front não tem desvio para banco local: `src/integrations/supabase/client.ts:5-6` lê
 `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` e, se faltarem, **não quebra** — só
