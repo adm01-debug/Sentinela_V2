@@ -269,6 +269,7 @@ serve(async (req) => {
           incidents.push(incidentId);
           incidentsToAlert.push({
             id: incidentId,
+            company_id: companyId ?? null,
             severity: policy.severity,
             classifier_code: policy.name,
             source_type: event.channel === "email_attach" ? "email" : "file",

@@ -118,3 +118,29 @@ Deno.test("lista vazia nao chama nada", async () => {
   assertEquals(r.alerted, 0);
   assertEquals(chamou, false);
 });
+
+// Sem company_id no payload, a violacao nasce com `company_id NULL` e a policy
+// RESTRICTIVE de 20261125193000 (`company_id IS NULL OR ...`) a torna legivel
+// por qualquer usuario autenticado, de qualquer empresa. O trigger
+// `preenche_company_id` nao salva: ele casa `employees.name` por igualdade
+// exata, e o nome vem do agente (ou e o fallback "Desconhecido").
+Deno.test("buildDlpAlert leva a empresa do incidente adiante", () => {
+  const alerta = buildDlpAlert({
+    company_id: "11111111-1111-1111-1111-111111111111",
+    severity: "critical",
+    classifier_code: "CPF",
+    employee_name: "DESKTOP-01\\joao",
+  });
+  assertEquals(alerta.company_id, "11111111-1111-1111-1111-111111111111");
+});
+
+Deno.test("buildDlpAlert sem empresa nao inventa string vazia", () => {
+  assertEquals(buildDlpAlert({ severity: "high" }).company_id, undefined);
+  assertEquals(buildDlpAlert({ severity: "high", company_id: null }).company_id, undefined);
+});
+
+Deno.test("buildDlpAlert mantem a empresa mesmo com nome de funcionario ausente", () => {
+  const alerta = buildDlpAlert({ company_id: "22222222-2222-2222-2222-222222222222" });
+  assertEquals(alerta.employee_name, "Desconhecido");
+  assertEquals(alerta.company_id, "22222222-2222-2222-2222-222222222222");
+});

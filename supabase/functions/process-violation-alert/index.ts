@@ -19,6 +19,14 @@ const ViolationAlertSchema = z.object({
   ip_address: z.string().optional(),
   location: z.string().optional(),
   screenshot_url: z.string().url().optional(),
+  // Empresa dona do fato. Quem chama server-to-server (ocr-screenshot,
+  // check-geofence, risk-score-calculator, dlp-incident-report e
+  // ingest-file-transfer) sabe de qual empresa e; sem este campo a violacao
+  // dependia do trigger `preenche_company_id` (20261125200000:28), que casa
+  // `employees.name` por igualdade exata, e nascia NULL quando o nome vem do
+  // agente. A policy RESTRICTIVE de 20261125193000 libera `company_id IS NULL`
+  // para qualquer autenticado: a violacao ficava legivel por outra empresa.
+  company_id: z.string().uuid().optional(),
   notify_managers: z.boolean().default(true),
 });
 
@@ -62,7 +70,7 @@ serve(async (req) => {
     const {
       employee_name, violation_type, severity, policy_name,
       description, device, ip_address, location, screenshot_url,
-      notify_managers,
+      company_id, notify_managers,
     } = validation.data;
 
     const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
@@ -80,6 +88,7 @@ serve(async (req) => {
         ip_address: ip_address || null,
         location: location || null,
         screenshot_url: screenshot_url || null,
+        company_id: company_id || null,
         read: false,
         notified_admin: false,
         notified_employee: false,
@@ -150,11 +159,20 @@ serve(async (req) => {
     });
 
     // Trigger webhooks for violation events
-    const { data: webhooks } = await supabase
+    // Escopo de empresa: `webhooks.company_id` existe desde a migration
+    // 20261125193000. Sem o filtro, violacao da empresa A era entregue aos
+    // webhooks de TODAS as empresas. Webhook com company_id NULL continua
+    // recebendo tudo — e integracao global, e o backfill daquela migration
+    // deixou NULL de proposito o que era ambiguo.
+    let webhookQuery = supabase
       .from('webhooks')
       .select('id')
       .eq('is_active', true)
       .contains('events', ['violation.created']);
+    if (company_id) {
+      webhookQuery = webhookQuery.or(`company_id.is.null,company_id.eq.${company_id}`);
+    }
+    const { data: webhooks } = await webhookQuery;
 
     for (const wh of webhooks || []) {
       try {
