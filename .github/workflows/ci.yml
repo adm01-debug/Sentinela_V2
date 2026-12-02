@@ -9,9 +9,13 @@ on:
 permissions:
   contents: read
 
+# Na `main` NAO cancela: medido em 261202, 17 das 30 ultimas execucoes do CI na
+# main terminaram `cancelled` porque cada merge matava a execucao do commit
+# anterior — mais da metade dos commits de producao sem veredito nenhum das 12
+# guardas. Em PR o cancelamento continua (push novo invalida o anterior).
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   quality:
@@ -257,3 +261,25 @@ jobs:
         run: node scripts/ci/view-ddl-guard.mjs
       - name: View DDL guard (testes do analisador)
         run: node --test scripts/ci/view-ddl-guard.unit.mjs
+
+  # Testes de comportamento em PostgreSQL real. Provam o que TypeScript nao
+  # alcanca: trigger recusando DELETE, cadeia de hash detectando adulteracao com
+  # o trigger desativado, FK com ON DELETE SET NULL, constraint de prazo da LGPD
+  # e a reserva de lote da fila SIEM sob concorrencia. As 4 suites rodam em ~1
+  # min, cada arquivo em banco proprio, e nao tocam em producao. Sem `npm ci`.
+  sql-behavior-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: scripts/sql-tests em Postgres descartável
+        run: |
+          set -euo pipefail
+          PGBIN=$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)
+          if [ -z "${PGBIN:-}" ] || [ ! -x "$PGBIN/initdb" ]; then
+            echo "::error::initdb não encontrado — o runner não tem o servidor PostgreSQL instalado."
+            exit 1
+          fi
+          echo "usando $PGBIN ($("$PGBIN/initdb" --version))"
+          PATH="$PGBIN:$PATH" PGBIN="$PGBIN" bash scripts/sql-tests/run.sh

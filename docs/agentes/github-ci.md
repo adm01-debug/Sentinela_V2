@@ -50,10 +50,17 @@ Consequências que custam retrabalho se ignoradas:
   `CLOUDFRONT_ID` (`cd.yml:15-17`), `SNYK_TOKEN` (`security.yml:14`). Nem no repo, nem nos
   environments. Portanto **nenhum deploy automatizado pode estar funcionando por workflow** — ver
   `docs/agentes/deploy-infra.md`.
-- **Nenhum workflow declara `permissions:`.** CodeQL precisa de `security-events: write`,
-  `release.yml` de `contents: write`, `update-deps.yml` de `contents: write` + `pull-requests: write`.
-- **Nenhum workflow usa `needs:`.** Não há encadeamento CI → deploy: `deploy.yml` dispara em todo push
-  para `main` sem depender do `CI`.
+- ~~**Nenhum workflow declara `permissions:`.**~~ `ci.yml`, `lint.yml` e `deploy.yml` declaram
+  (medido em 261202). CodeQL ainda precisa de `security-events: write`, `release.yml` de
+  `contents: write`, `update-deps.yml` de `contents: write` + `pull-requests: write`.
+- **`deploy.yml` usa `needs:` desde 261202**: `deploy-functions` depende de `migrate` e
+  `verify-production-deploy` depende dos dois. Antes `migrate` e `deploy-functions` rodavam em
+  paralelo e a edge function era publicada antes da migration de que dependia (run 46804295439:
+  functions `success` às 03:46:33, `migrate` `failure` às 03:45:39). Continua sem encadeamento
+  CI → deploy: `deploy.yml` dispara em todo push para `main` sem depender do `CI`.
+- **`cancel-in-progress` não vale mais na `main`** (261202). Antes, cada merge matava a execução do
+  commit anterior: 17 das 30 últimas execuções do CI na `main` terminaram `cancelled`, ou seja mais
+  da metade dos commits de produção sem veredito nenhum das guardas. Em PR o cancelamento continua.
 
 ## Por que está vermelho (causa raiz reproduzida)
 
@@ -85,7 +92,7 @@ Corrigiu algo desta lista → atualize esta seção no mesmo PR.
 
 | Arquivo | `name:` | Gatilho | O que faz | Estado |
 |---|---|---|---|---|
-| `ci.yml` | `CI` | push/PR em `main` | 12 jobs paralelos: `quality` (eslint `src/` max-warnings 0 → `tsc --noEmit` → `npm audit \|\| true` → bundle-check), `build` (+artifact `dist/`), `test` (`vitest run`), `deno-contract-tests`, `deno-behavior-tests`, `deno-typecheck-ratchet`, `agent-instructions-guard`, `edge-gate-guard`, `edge-functions-covered`, `role-enum-guard`, `schema-drift-guard`, `view-ddl-guard` | todos os 12 verdes no run 46220707579 (os ratchets congelaram o débito histórico; só ocorrência nova quebra). `npm audit` neutralizado por `\|\| true` (`:33`) |
+| `ci.yml` | `CI` | push/PR em `main` | 13 jobs paralelos: `quality` (eslint `src/` max-warnings 0 → `tsc --noEmit` → `npm audit \|\| true` → bundle-check), `build` (+artifact `dist/`), `test` (`vitest run`), `deno-contract-tests`, `deno-behavior-tests`, `deno-typecheck-ratchet`, `agent-instructions-guard`, `edge-gate-guard`, `edge-functions-covered`, `role-enum-guard`, `schema-drift-guard`, `view-ddl-guard`, `sql-behavior-tests` | todos os 12 verdes no run 46220707579 (os ratchets congelaram o débito histórico; só ocorrência nova quebra). `npm audit` neutralizado por `\|\| true` (`:33`) |
 | `lint.yml` | `Lint` | push `main`/`develop`, PR `main` | `npm run lint` + `format:check` + `type-check` | roda justamente o `npm run lint` que o `ci.yml:24-25` abandonou por causa do `--ext`. É o **único** lugar que checa Prettier |
 | `deploy.yml` | `Deploy` | push `main` + dispatch | Vercel `--prod` via `amondnet/vercel-action@v25` | secrets inexistentes; sem gate de CI |
 | `cd.yml` | *(sem `name:`)* | tag `v*` | build + `aws s3 sync dist/` + invalidação CloudFront (`us-east-1` hardcoded) | secrets inexistentes |
