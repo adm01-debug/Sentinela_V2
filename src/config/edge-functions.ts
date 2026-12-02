@@ -62,6 +62,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "send-slack-notification", group: "Comunicacao", label: "Slack" },
   { name: "send-webhook", group: "Comunicacao", label: "Webhook" },
   { name: "send-whatsapp", group: "Comunicacao", label: "WhatsApp" },
+  { name: "siem-forwarder", group: "Integracoes", label: "Encaminhamento SIEM" },
   { name: "slack-dlq-bulk-replay", group: "Slack", label: "Reprocessar DLQ em lote" },
   { name: "slack-dlq-replay", group: "Slack", label: "Reprocessar item da DLQ" },
   { name: "slack-fallback-test", group: "Slack", label: "Teste de fallback" },

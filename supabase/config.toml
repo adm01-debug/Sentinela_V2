@@ -81,6 +81,8 @@ verify_jwt = true
 verify_jwt = true
 [functions.send-whatsapp]
 verify_jwt = false
+[functions.siem-forwarder]
+verify_jwt = false
 [functions.slack-dlq-bulk-replay]
 verify_jwt = true
 [functions.slack-dlq-replay]
