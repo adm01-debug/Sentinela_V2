@@ -43,7 +43,14 @@ export const queryKeys = {
     list: (filters?: unknown) => [...queryKeys.employees.lists(), filters] as const,
     details: () => [...queryKeys.employees.all, "detail"] as const,
     detail: (id: string) => [...queryKeys.employees.details(), id] as const,
-    stats: (id: string) => [...queryKeys.employees.all, "stats", id] as const,
+    stats: (id: string, range?: { startDate: string; endDate: string }) =>
+      [
+        ...queryKeys.employees.all,
+        "stats",
+        id,
+        range?.startDate ?? null,
+        range?.endDate ?? null,
+      ] as const,
     active: () => [...queryKeys.employees.all, "active"] as const,
     online: () => [...queryKeys.employees.all, "online"] as const,
   },

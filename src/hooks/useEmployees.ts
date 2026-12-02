@@ -101,7 +101,10 @@ export const useEmployee = (id: string) => {
 
 export const useEmployeeStats = (id: string, startDate: string, endDate: string) => {
   return useQuery({
-    queryKey: queryKeys.employees.stats(id),
+    // A janela entra na chave: sem ela, trocar o periodo devolvia o cache do
+    // periodo anterior (a pagina de detalhe usa 7 dias fixos, mas o hook e
+    // publico e aceita qualquer intervalo).
+    queryKey: queryKeys.employees.stats(id, { startDate, endDate }),
     queryFn: async () => {
       const { keystrokeLogs, violationCount, attendance } = await employeeService.getEmployeeStats(id, startDate, endDate);
 

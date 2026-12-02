@@ -9,6 +9,7 @@ import { DailyJourneyTimeline } from "@/components/timeline/DailyJourneyTimeline
 import { ScreenshotViewerDialog } from "@/components/timeline/ScreenshotViewerDialog";
 import { ViolationDetailDialog } from "@/components/violations/ViolationDetailDialog";
 import { TeamComparisonCard } from "@/components/timeline/TeamComparisonCard";
+import { EmployeeStatsPanel } from "@/components/employees/EmployeeStatsPanel";
 import { EntityVersionsPanel } from "@/components/versions/EntityVersionsPanel";
 import { useDailyJourney } from "@/hooks/useDailyJourney";
 import { useEmployeeSchedule } from "@/hooks/useWorkSchedules";
@@ -30,7 +31,11 @@ export default function EmployeeDetailPage() {
   const employee = employeeRaw as EmployeeWithDetails | undefined;
   const startDate = format(subDays(new Date(), 7), "yyyy-MM-dd");
   const endDate = format(new Date(), "yyyy-MM-dd");
-  const { data: stats } = useEmployeeStats(id!, startDate, endDate);
+  const {
+    data: stats,
+    isLoading: statsLoading,
+    isError: statsError,
+  } = useEmployeeStats(id!, startDate, endDate);
 
   const [journeyDate, setJourneyDate] = useState<string>(format(new Date(), "yyyy-MM-dd"));
   const [screenshotId, setScreenshotId] = useState<string | null>(null);
@@ -268,9 +273,15 @@ export default function EmployeeDetailPage() {
           )}
         </TabsContent>
         <TabsContent value="stats" className="mt-6">
-          <div className="bg-card text-muted-foreground rounded-lg border p-12 text-center">
-            {stats ? "Estatísticas em desenvolvimento." : "Sem estatísticas no período."}
-          </div>
+          <EmployeeStatsPanel
+            stats={stats}
+            periodLabel={`${startDate.split("-").reverse().join("/")} a ${endDate
+              .split("-")
+              .reverse()
+              .join("/")}`}
+            isLoading={statsLoading}
+            isError={statsError}
+          />
         </TabsContent>
         <TabsContent value="versions" className="mt-6">
           <EntityVersionsPanel entityType="employees" entityId={id!} entityLabel="funcionário" />
