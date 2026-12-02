@@ -86,6 +86,16 @@ vi.mock('@/hooks/useDashboardLayout', () => ({
   useDashboardLayout: () => ({ widgets: mockedWidgets }),
 }));
 
+// O widget de postura de seguranca so e montado para admin: as duas tabelas que
+// ele le (user_risk_scores, dlp_incidents) tem RLS de admin/empresa.
+let mockedIsAdmin = false;
+vi.mock('@/hooks/useAuth', () => ({
+  useAuth: () => ({ user: { id: 'u1', isAdmin: mockedIsAdmin } }),
+}));
+vi.mock('@/components/dashboard/SecurityPostureCard', () => ({
+  SecurityPostureCard: () => <div data-testid="security-posture" />,
+}));
+
 vi.mock('@/hooks/useChartColors', () => ({
   useChartColors: () => ({
     primary: '#000',
@@ -249,6 +259,18 @@ describe('DashboardPage', () => {
     for (const nome of ['Carlos Silva', 'Ana Costa', 'Pedro Santos', 'Maria Oliveira', 'João Lima']) {
       expect(screen.queryByText(new RegExp(nome))).not.toBeInTheDocument();
     }
+  });
+
+  it('monta a postura de seguranca so para admin', () => {
+    mockedIsAdmin = false;
+    const semAdmin = renderDashboard();
+    expect(screen.queryByTestId('security-posture')).not.toBeInTheDocument();
+    semAdmin.unmount();
+
+    mockedIsAdmin = true;
+    renderDashboard();
+    expect(screen.getByTestId('security-posture')).toBeInTheDocument();
+    mockedIsAdmin = false;
   });
 
   it('exibe zero em vez de numeros ficticios quando o banco nao responde', () => {

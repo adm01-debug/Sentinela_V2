@@ -28,6 +28,8 @@ import { useDashboardLayout } from '@/hooks/useDashboardLayout';
 import { AIInsights } from '@/components/dashboard/AIInsights';
 import { TopApplicationsCard } from '@/components/dashboard/TopApplicationsCard';
 import { OnboardingChecklist } from '@/components/onboarding/OnboardingChecklist';
+import { SecurityPostureCard } from '@/components/dashboard/SecurityPostureCard';
+import { useAuth } from '@/hooks/useAuth';
 
 /** Rotulo curto para o eixo X das series diarias: 2026-12-02 -> 02/12. */
 const dayLabel = (iso: string) => {
@@ -65,6 +67,12 @@ export const DashboardPage = () => {
   const colors = useChartColors();
   const { t } = useTranslation();
   const { widgets } = useDashboardLayout();
+  const { user } = useAuth();
+  // `user_risk_scores` e `dlp_incidents` tem RLS de admin/empresa: para usuario
+  // comum as duas consultas voltam vazias. Montar o card nele seria exibir
+  // "nenhum incidente" como se fosse ausencia de incidente, e nao falta de
+  // permissao — por isso o widget so existe para admin.
+  const isAdmin = user?.role === 'admin' || user?.isAdmin === true;
 
   // O DashboardCustomizer grava a escolha em dashboard_layouts e nada no dashboard
   // a lia: o usuario configurava e a tela nao mudava. Aqui a visibilidade salva
@@ -287,6 +295,8 @@ export const DashboardPage = () => {
         )}
         {isVisible('apps') && <TopApplicationsCard />}
       </div>
+
+      {isAdmin && isVisible('security') && <SecurityPostureCard />}
     </div>
   );
 };

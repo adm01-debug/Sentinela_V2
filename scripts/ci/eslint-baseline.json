@@ -613,10 +613,6 @@
       "sha256": "92c868352236608e45a81ef58b2ccd8add8cca3403e71b2665ba1cf9876bbbde"
     },
     {
-      "path": "src/components/SimulateViolationButton.tsx",
-      "sha256": "16661021f379584b8cd605a7b23609484646d35904e72076caf6f4d5622af12a"
-    },
-    {
       "path": "src/components/Skeleton.tsx",
       "sha256": "b702488d429c610a8181982e82cec82eea00979402d41aed93ebf85a4d4bd05e"
     },
@@ -1113,10 +1109,6 @@
       "sha256": "7b4923c05dbecb678918fd6e556891a0fa2079e99e7c2e0cfd74a2faf7178ccf"
     },
     {
-      "path": "src/hooks/useDashboardLayout.ts",
-      "sha256": "b84481e9f7ecc8d4547448854ee1aea4b2c7bc7cfb3ca163b3e780395037a533"
-    },
-    {
       "path": "src/hooks/useDashboardPage.ts",
       "sha256": "590ceb261fedc44fe36ce39afe97709bd4fb51961fcd186cecb515d44637abb9"
     },
@@ -1166,7 +1158,7 @@
     },
     {
       "path": "src/hooks/useEmployees.ts",
-      "sha256": "5873bd01aa929f94872224c11828f9ef8794ae3bf041defbad719a8a03e0b0a6"
+      "sha256": "f86e2eb35943dfc8a01df8ae6301a9cca65367dd84e0567c7d1ecfa12559a662"
     },
     {
       "path": "src/hooks/useEmployeesPage.ts",
@@ -1586,7 +1578,7 @@
     },
     {
       "path": "src/lib/queryClient.ts",
-      "sha256": "0cb47e15e91f3dffd03c2c237be3a2cf2f94fdc17255628683bd0a68619ee246"
+      "sha256": "6b223c680252a7115f56d037cd9c76ab2a9b54e79a8f65b9828eaccf6d4bb014"
     },
     {
       "path": "src/lib/stores.ts",
@@ -1602,7 +1594,7 @@
     },
     {
       "path": "src/pages/__tests__/Dashboard.test.tsx",
-      "sha256": "9dfe40088254d07fec08fccdd1ebcb4c5b8e397ec6ae778f7f2d1729b2d62a6b"
+      "sha256": "494e1a1da026a1365caea7b5c08b4d5ef7e060154f5917624f6a1fc5e0ea6e8b"
     },
     {
       "path": "src/pages/__tests__/Devices.test.tsx",
@@ -7649,34 +7641,6 @@
       "contextHash": "ca24b685c71152a23a50457436bc65f98dd9d9f021641846be4249b8249e3290"
     },
     {
-      "file": "src/components/SimulateViolationButton.tsx",
-      "line": 2,
-      "column": 10,
-      "endLine": 2,
-      "endColumn": 13,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Bug' is defined but never used.",
-      "spanHash": "703a5028367b34d87af5efe43f6ba90015830c34010a99342141547c82c0454c",
-      "lineHash": "fd7aa852b522aa3c12fd9d84c798b90845c8397288e8a4edcedaf799e86a8713",
-      "contextHash": "4bdabf410f06a73692b6da884c53c3a668228b55296c8b74cc793228234b9ef3"
-    },
-    {
-      "file": "src/components/SimulateViolationButton.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/components/ui/button`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "405d5545113bc49110b28982bfa09b2c168fe002bd93754f5f6798ecb3e3ac57"
-    },
-    {
       "file": "src/components/Skeleton.tsx",
       "line": 15,
       "column": 43,
@@ -10743,20 +10707,6 @@
       "contextHash": "3844fd431795abfa0b3fe660482a522aa3b62a6a62c02cbddd005e22206d2a52"
     },
     {
-      "file": "src/hooks/useDashboardLayout.ts",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 56,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "78972a4e3448f588ecf5c0a220fb242f36620e690e2c9bd080f89d538e36a7d3",
-      "lineHash": "78972a4e3448f588ecf5c0a220fb242f36620e690e2c9bd080f89d538e36a7d3",
-      "contextHash": "9c1c07e9b0b284a2f1b981fad9b6fa630e834110e2c5aee82cc988eccca32a1c"
-    },
-    {
       "file": "src/hooks/useDashboardPage.ts",
       "line": 6,
       "column": 11,
@@ -11052,9 +11002,9 @@
     },
     {
       "file": "src/hooks/useEmployees.ts",
-      "line": 245,
+      "line": 248,
       "column": 20,
-      "endLine": 245,
+      "endLine": 248,
       "endColumn": 30,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -13530,9 +13480,9 @@
     },
     {
       "file": "src/lib/queryClient.ts",
-      "line": 327,
+      "line": 334,
       "column": 6,
-      "endLine": 327,
+      "endLine": 334,
       "endColumn": 9,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13670,9 +13620,9 @@
     },
     {
       "file": "src/pages/__tests__/Dashboard.test.tsx",
-      "line": 101,
+      "line": 111,
       "column": 32,
-      "endLine": 101,
+      "endLine": 111,
       "endColumn": 35,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13684,9 +13634,9 @@
     },
     {
       "file": "src/pages/__tests__/Dashboard.test.tsx",
-      "line": 107,
+      "line": 117,
       "column": 33,
-      "endLine": 107,
+      "endLine": 117,
       "endColumn": 36,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13698,9 +13648,9 @@
     },
     {
       "file": "src/pages/__tests__/Dashboard.test.tsx",
-      "line": 115,
+      "line": 125,
       "column": 34,
-      "endLine": 115,
+      "endLine": 125,
       "endColumn": 37,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
