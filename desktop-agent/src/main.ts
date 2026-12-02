@@ -325,9 +325,24 @@ async function _initializeServicesImpl(): Promise<void> {
   autoUpdaterService.start();
 
   // Send login event
-  dataSender.send("login", { timestamp: new Date().toISOString() });
+  dataSender.send("login", { timestamp: new Date().toISOString(), local_date: localDate() });
 
   log.info("All monitoring services started");
+}
+
+/**
+ * Data civil LOCAL da estacao (YYYY-MM-DD).
+ *
+ * O backend grava a jornada em `attendance_records.date`. Enviar so o
+ * `timestamp`, que e sempre UTC, faria o turno da noite cair no dia seguinte
+ * (as 21:00 em Brasilia a data UTC ja virou). O campo e novo e opcional: agente
+ * antigo segue funcionando com a data UTC no servidor.
+ */
+function localDate(): string {
+  const d = new Date();
+  const mes = String(d.getMonth() + 1).padStart(2, "0");
+  const dia = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${mes}-${dia}`;
 }
 
 async function stopServices(): Promise<void> {
@@ -342,7 +357,10 @@ async function stopServices(): Promise<void> {
   violationNotifier?.stop();
 
   if (isAuthenticated) {
-    dataSender?.send("logout", { timestamp: new Date().toISOString() });
+    dataSender?.send("logout", {
+      timestamp: new Date().toISOString(),
+      local_date: localDate(),
+    });
     await dataSender?.flush();
   }
 }

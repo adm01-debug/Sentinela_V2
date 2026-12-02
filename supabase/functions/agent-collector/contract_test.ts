@@ -41,3 +41,41 @@ Deno.test("Agent Collector Contract - Invalid Data Type", () => {
   const result = agentCollectorSchema.safeParse(invalidPayload);
   assertEquals(result.success, false);
 });
+
+/**
+ * Contrato estatico: todo `data_type` aceito pelo schema precisa ter `case` no
+ * switch.
+ *
+ * Quatro dos nove tipos eram tratados; os outros cinco caiam num
+ * `default: result = { error: null }` e a funcao respondia 200. O agente
+ * considerava entregue e digitacao, tempo ocioso e jornada nunca chegavam a
+ * tabela nenhuma. Um tipo novo no enum sem `case` volta a cair nesse buraco em
+ * silencio — este teste quebra antes.
+ */
+Deno.test("Agent Collector - todo data_type do schema tem case no switch", async () => {
+  const fonte = await Deno.readTextFile(
+    new URL("./index.ts", import.meta.url).pathname,
+  );
+
+  const enumBloco = fonte.match(/data_type: z\.enum\(\[([\s\S]*?)\]\)/);
+  assertEquals(Boolean(enumBloco), true, "nao achei o enum de data_type");
+  const tipos = [...enumBloco![1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
+  assertEquals(tipos.length >= 9, true, `enum com ${tipos.length} tipos, esperava 9+`);
+
+  const semCase = tipos.filter((t) => !fonte.includes(`case '${t}':`));
+  assertEquals(
+    semCase,
+    [],
+    `data_type sem tratamento (cairia no default respondendo 200): ${semCase.join(", ")}`,
+  );
+});
+
+// O `default` do switch existia para "tipo nao tratado" e devolvia sucesso.
+// Com todos os tipos cobertos ele some: tipo fora do enum ja e recusado com 422
+// na validacao, antes de chegar ao switch.
+Deno.test("Agent Collector - nao existe mais default devolvendo sucesso", async () => {
+  const fonte = await Deno.readTextFile(
+    new URL("./index.ts", import.meta.url).pathname,
+  );
+  assertEquals(fonte.includes("default:\n        result = { error: null };"), false);
+});
