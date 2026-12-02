@@ -587,3 +587,102 @@ Verificado: `policy-ack-pendings.test.ts` 6/6, suite de politicas 18/18,
 - Evidencia: `tsc` limpo, `eslint` 0 problemas nos arquivos tocados,
   `src/test/plan-change-requests.test.tsx` 7/7, ratchets de formato /
   schema-drift / edge-functions / edge-gate / role-enum em OK.
+
+## Atualizacao 02/12/2026 - sessao autopilot (recuperacao + dados reais)
+
+Correcao de fato que invalidava o proprio AGENTS.md: **a `main` esta verde**. Medido em
+`1b21b30`: CI run 46220707579 e Deploy run 46220707500 ambos `success`; `npm test` 2.104+
+passando; `npx tsc --noEmit` limpo; `lint-ratchet` 0 novas. O AGENTS.md afirmava que "CI verde
+hoje e impossivel", que `npm ci` falhava com ERESOLVE e que o Deploy quebrava por secret ausente —
+as tres falsas. Pior: `npm install --legacy-peer-deps`, que o arquivo recomendava, **omite a peer
+dep `@testing-library/dom`** e faz `tsc` acusar 111 erros falsos em `*.test.tsx`. Use `npm ci`.
+Corrigido na #424.
+
+### Trabalho de outras sessoes recuperado
+
+| Item                                           | Decisao                                   | Evidencia                                                                                                                                                                                                                        |
+| ---------------------------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PR #384 (solicitacao de plano + triagem admin) | **MERGEADA**                              | Ficou aberta desde 28/11 por regra 8 (DDL). Revalidada: `tsc` limpo, 7/7 testes, 14 check-runs verdes                                                                                                                            |
+| PR #423 (inventario semanal das edges)         | **MERGEADA**                              | Snapshot de 30/11: 51 funcoes, **zero sem chamador** (antes 87 com 46 orfas)                                                                                                                                                     |
+| PRs #194, #88, #106 (fechadas sem merge)       | **nada perdido**                          | Cada uma tem comentario de fechamento citando a PR que a substituiu (#204, #89) ou o fim do diagnostico                                                                                                                          |
+| `behavioral-baseline-builder` apagada na #305  | **RECUPERADA** da historia (`af9d004da^`) | Ver abaixo                                                                                                                                                                                                                       |
+| 15 hooks `use*Page` tidos como orfaos          | **ja ligados**                            | `useViolationRulesPage`, `useMonitoringPoliciesPage`, `useScheduledReportsPage` e `useMessageTemplates` tem pagina consumindo hoje. Restam 9 `use*Page` sem consumidor, todos duplicando hook de nome diferente que a pagina usa |
+
+Branches remotas no fim da sessao: `main`, `contexto` e `automation/inventario-estado`
+(automacoes), `deps/weekly-update` + 14 do dependabot (manutencao, nao avaliadas). Nenhuma branch
+com trabalho de agente ficou pendente.
+
+### A cadeia UEBA estava inerte — e por que
+
+`risk-score-calculator/index.ts:141` faz `if (baselines.length === 0 || ...) return null`.
+`behavioral_baselines` so e escrita por `behavioral-baseline-builder`, **removida na #305 por nao
+ter chamador** — e nao tinha chamador porque faltava o cron. Consequencia: zero linha em
+`user_risk_scores`, alerta >2 sigma nunca disparou, `/admin/ueba*` e `/admin/mitre` sempre vazias.
+
+Dois bugs de contrato achados antes de religar, que teriam produzido **alarme falso em todo
+funcionario**:
+
+1. o builder gravava `work_hours_start`/`work_hours_end`, que `FEATURE_TO_FACTOR` mapeia, mas
+   `computeCurrentMetrics` nunca produzia essas chaves; `current[f] ?? 0` contra media ~13h com
+   desvio ~4 da **z ~= -3,2 para todos**;
+2. a metrica atual era o **total da janela** comparado com a media **diaria** do baseline: period
+   `7d` inflava toda contagem em ~7x.
+
+Resolvido com `supabase/functions/_shared/behavioralFeatures.ts`: as duas pontas saem da **mesma
+funcao**, entao nao podem divergir de novo. Cron diario `12 4 * * *` (#426). **Verificado em
+producao**: migration `20261202020000` aplicada e a funcao publicada no run 46791911896
+(`migrate`, `deploy-functions` e `verify-production-deploy` todos `success`).
+
+### O Dashboard exibia uma empresa ficticia
+
+A tela inicial nao tinha **nenhum** caminho de execucao para dado real: os dois graficos vinham de
+`fallbackActivityData`/`fallbackProductivityData`, o donut tinha `Engenharia 35 / Marketing 22 /
+Vendas 28 / RH 15 / Financeiro 18 / Suporte 10` escritos no JSX, as 4 tendencias eram `5.2`, `12`,
+`3.8`, `-25`, e com banco vazio mostrava `128` funcionarios / `45` ativos / `87%` / `3` alertas.
+Alertas e atividade caiam em **Carlos Silva, Ana Costa, Pedro Santos, Maria Oliveira, Joao Lima**.
+`useActivityChart` e `useProductivityChart` existiam completos e **sem nenhum importador**.
+As abas Dia/Semana/Mes so trocavam o texto da tendencia; o filtro de departamento so recortava o
+array literal. Corrigido na #425.
+
+Granularidade que limita o produto: `productivity_logs.recorded_date` e `date`, **nao timestamp**.
+Nao existe serie por hora no banco — por isso "Dia" mostra 7 dias e o titulo do card diz a janela
+real. Serie intradiaria exigiria coluna nova (regra 8).
+
+### Faltava quem consumisse as filas
+
+| Fila                      | Produtor                                                      | Consumidor antes                                         | Agora                                                   |
+| ------------------------- | ------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------- |
+| `siem_event_outbox`       | 3 triggers de `enqueue_siem_event` (`20260421014222:234-242`) | **nenhum** — evento ficava `pending` para sempre         | `siem-forwarder` + cron `2-59/5` (#430)                 |
+| alerta de `dlp_incidents` | `dlp-incident-report`, `ingest-file-transfer`                 | **nenhum** — incidente `critical` nao notificava ninguem | `process-violation-alert` para `high`/`critical` (#431) |
+
+Credencial do SIEM **nao fica no banco**: `SIEM_TOKEN_<SLUG>` nas variaveis da edge function.
+`siem_connectors.encrypted_credentials` **nao e lido** — nao existe chave de decifracao no projeto.
+Endpoint `udp://`/`tcp://` e aceito no cadastro mas o runtime nao abre socket cru: vai para
+`dead_letter` com o motivo.
+
+### Dados ficticios removidos do bundle (#428)
+
+- `SimulateViolationButton.tsx` fazia **INSERT real** em `security_violations` com 5 nomes
+  inventados e IP aleatorio. Sem nenhum importador, mas no bundle. Removido.
+- `EdgeFunctionDashboard.tsx:79` tinha `"Uptime Estimado: 99.9%"` literal ao lado de 3 cards
+  medidos; virou Taxa de Sucesso derivada dos logs. `errorRate`/`avgDuration` dividiam por
+  `logs.length` sem checar vazio: a tela mostrava **`NaN%`** e **`NaNms`**.
+- 6 arrays de dados falsos sem consumidor em `src/data/`.
+
+### Pendencias que esta sessao NAO resolveu
+
+- **Sem credencial de banco nesta sessao**: a Management API respondeu `insufficient privileges`
+  para `jgnmwvzephsozsqmcpzb` e o proxy bloqueia `*.supabase.co`. Verificacao de producao foi feita
+  **pelos logs do workflow Deploy**, nao por query. Quem tiver MCP do projeto: confirme
+  `cron.job` (devem existir `behavioral-baseline-builder-daily` e `siem-forwarder-every-5min`).
+- **O repositorio esta PUBLICO** (`private=false`, `visibility=public` na API). O AGENTS.md diz
+  "privado" e adverte sobre segredos comitados. Varredura por JWT/`eyJhbGciOi...` em `.cjs/.ts/.js/
+.md/.ps1` nao achou nenhum — mas a divergencia e decisao do dono.
+- Itens do roadmap ainda **ausentes** do codigo, conferidos por grep: SAML 2.0, SCIM 2.0, OIDC
+  enterprise, multi-region/data residency, FinOps, forensics/chain of custody, WORM + hash chain em
+  `audit_logs`, tabelas `compliance_frameworks/controls/evidence` (a `/compliance` usa regras
+  hardcoded em `useCompliance.ts:76-82`), DSAR self-service, privacy-first mode (blur),
+  watermarking, focus time, benchmarking normalizado, process mining/ROI, agente macOS/Linux
+  (`desktop-build.yml` so tem `ubuntu-latest` + typecheck) e OCR/fingerprint DLP dentro do agente.
+- 9 hooks `use*Page` e ~330 hooks utilitarios sem consumidor: codigo morto, nao trabalho inacabado.
+  Apagar e churn de risco; registrado aqui para nao virar "achado" de novo.
