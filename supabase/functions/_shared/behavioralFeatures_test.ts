@@ -1,7 +1,9 @@
 import { assertEquals, assertAlmostEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   BEHAVIORAL_FEATURES,
-  averageDailyFeatures,
+  effectiveStdDev,
+  utcDayWindow,
+  windowMetrics,
   computeStats,
   dailyFeatureSeries,
   type FeatureSources,
@@ -60,7 +62,7 @@ Deno.test("apps distintos sao contados POR DIA, nao na janela toda", () => {
   assertEquals(series.daily_clicks, [3, 1]);
   // Media diaria = 1,5, nao 2 (que seria o distinto da janela inteira).
   assertEquals(
-    averageDailyFeatures(
+    windowMetrics(
       src({
         clicks: [
           { recorded_at: "2026-11-10T09:00:00Z", app_name: "Chrome" },
@@ -68,7 +70,7 @@ Deno.test("apps distintos sao contados POR DIA, nao na janela toda", () => {
           { recorded_at: "2026-11-11T09:00:00Z", app_name: "Chrome" },
         ],
       })
-    ).daily_apps_used,
+    ).features.daily_apps_used,
     1.5
   );
 });
@@ -149,15 +151,65 @@ Deno.test("media diaria nao infla com janela maior — a correcao do z-score 7x"
     keystrokes: [{ recorded_at: "2026-11-10T09:00:00Z", keystrokes_count: 100 }],
   });
   // 7 dias de 100 teclas tem a MESMA media diaria que 1 dia de 100 teclas.
-  assertEquals(averageDailyFeatures(sete).daily_keystrokes, 100);
-  assertEquals(averageDailyFeatures(um).daily_keystrokes, 100);
+  assertEquals(windowMetrics(sete).features.daily_keystrokes, 100);
+  assertEquals(windowMetrics(um).features.daily_keystrokes, 100);
+  assertEquals(windowMetrics(sete).observedDays, 7);
+  assertEquals(windowMetrics(um).observedDays, 1);
 });
 
-Deno.test("feature sem nenhum dia observado devolve 0, nao NaN", () => {
-  const avg = averageDailyFeatures(empty);
+// "Sem dado" nao pode ser 0: com 0, work_hours_start/end significam "jornada
+// da meia-noite a meia-noite" e o z-score contra media ~13h vai para -26 —
+// funcionario de folga saia como critical com alerta disparado.
+Deno.test("feature sem nenhum dia observado devolve null, nao 0 nem NaN", () => {
+  const m = windowMetrics(empty);
+  assertEquals(m.observedDays, 0);
   for (const f of BEHAVIORAL_FEATURES) {
-    assertEquals(avg[f], 0, `feature ${f}`);
+    assertEquals(m.features[f], null, `feature ${f}`);
   }
+});
+
+// Razao em [0,1] com desvio zero: `std_dev || 1` dava |z| <= 1 por construcao,
+// abaixo do limiar 1,5 — sabado inteiro de madrugada nao contribuia nada.
+Deno.test("effectiveStdDev usa piso 0,05 em razao e 1 no resto", () => {
+  assertEquals(effectiveStdDev("weekend_activity_ratio", 0), 0.05);
+  assertEquals(effectiveStdDev("night_activity_ratio", null), 0.05);
+  assertEquals(effectiveStdDev("daily_keystrokes", 0), 1);
+  assertEquals(effectiveStdDev("work_hours_start", undefined), 1);
+  // Desvio real medido sempre vence o piso.
+  assertEquals(effectiveStdDev("weekend_activity_ratio", 0.2), 0.2);
+  assertEquals(effectiveStdDev("daily_keystrokes", 350), 350);
+});
+
+Deno.test("effectiveStdDev faz a razao passar do limiar quando o desvio e zero", () => {
+  // Baseline de horario comercial: mean 0, std 0. Um sabado com metade da
+  // atividade no fim de semana precisa ser detectado.
+  const z = (0.5 - 0) / effectiveStdDev("weekend_activity_ratio", 0);
+  assertEquals(z, 10);
+  // Comportamento antigo, `std_dev || 1`, para registro do defeito:
+  const desvioMedido = 0;
+  const zAntes = (0.5 - 0) / (desvioMedido || 1);
+  assertEquals(zAntes, 0.5); // abaixo de 1,5: nunca contribuia
+});
+
+// O baseline e por dia UTC. Janela rolante de 24h atravessa a meia-noite UTC e
+// parte em 2 baldes parciais: a media divide a atividade de um dia por 2.
+Deno.test("utcDayWindow fecha em dias UTC inteiros e exclui o dia corrente", () => {
+  const agora = new Date("2026-12-02T14:37:12.000Z");
+  assertEquals(utcDayWindow(agora, 1), {
+    since: "2026-12-01T00:00:00.000Z",
+    until: "2026-12-02T00:00:00.000Z",
+  });
+  assertEquals(utcDayWindow(agora, 7), {
+    since: "2026-11-25T00:00:00.000Z",
+    until: "2026-12-02T00:00:00.000Z",
+  });
+});
+
+Deno.test("utcDayWindow nao devolve janela vazia nem invertida", () => {
+  const agora = new Date("2026-12-02T00:00:00.000Z");
+  const j = utcDayWindow(agora, 0);
+  assertEquals(j.since, "2026-12-01T00:00:00.000Z");
+  assertEquals(j.until, "2026-12-02T00:00:00.000Z");
 });
 
 Deno.test("computeStats devolve media, desvio e percentis", () => {

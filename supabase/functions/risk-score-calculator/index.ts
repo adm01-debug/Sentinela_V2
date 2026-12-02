@@ -2,7 +2,13 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { HalfSpaceTrees, normalize, zScore } from "../_shared/halfSpaceTrees.ts";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
-import { averageDailyFeatures } from "../_shared/behavioralFeatures.ts";
+import {
+  effectiveStdDev,
+  featureValue,
+  utcDayWindow,
+  windowMetrics,
+  type WindowMetrics,
+} from "../_shared/behavioralFeatures.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -63,22 +69,28 @@ function levelFromScore(score: number): string {
 }
 
 /**
- * Metricas da janela atual, na MESMA unidade do baseline: media por dia.
+ * Metricas da janela atual, na MESMA unidade do baseline: media por dia, em
+ * dias UTC COMPLETOS, com "sem dado" distinto de zero.
  *
- * Antes esta funcao devolvia o TOTAL da janela e comparava com a media diaria
- * de `behavioral_baselines`. Para period "7d" (168h) isso inflava toda feature
- * de contagem em ~7x, levando z-score e score de risco para cima de qualquer
- * funcionario com atividade normal. Tambem faltavam `work_hours_start` e
- * `work_hours_end`, que o `FEATURE_TO_FACTOR` mapeia: sem a chave, o calculo
- * usava `?? 0` contra media ~13h e dava z ~= -3,2 para todos. As duas pontas
- * agora saem da mesma funcao (`_shared/behavioralFeatures.ts`).
+ * Tres defeitos corrigidos aqui, todos levando funcionario normal a `critical`:
+ *
+ * 1. a funcao devolvia o TOTAL da janela e comparava com a media diaria do
+ *    baseline — para period "7d" (168h) inflava toda contagem em ~7x;
+ * 2. a janela era rolante (`agora - 24h`) contra baseline por dia UTC: toda
+ *    janela que atravessa a meia-noite UTC parte em 2 baldes parciais e a
+ *    media divide a atividade de um dia por 2. Com o Brasil em UTC-3, o
+ *    horario comercial cai sempre nessa faixa. Agora a janela e de dias UTC
+ *    inteiros (`utcDayWindow`), e o dia corrente, parcial, fica fora;
+ * 3. janela sem coleta entrava como zero. Para `work_hours_start`/`_end` isso
+ *    significa "jornada da meia-noite a meia-noite" e dava z ~ -26.
  */
 async function computeCurrentMetrics(
   supabase: SupabaseClient,
   employeeName: string,
-  hours: number
-): Promise<Record<string, number>> {
-  const since = new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
+  days: number,
+  now: Date
+): Promise<WindowMetrics> {
+  const { since, until } = utcDayWindow(now, days);
 
   const [keysRes, clicksRes, dlpRes, shotsRes] = await Promise.all([
     supabase
@@ -86,18 +98,21 @@ async function computeCurrentMetrics(
       .select("recorded_at, keystrokes_count")
       .eq("employee_name", employeeName)
       .gte("recorded_at", since)
+      .lt("recorded_at", until)
       .limit(5000),
     supabase
       .from("click_logs")
       .select("recorded_at, app_name")
       .eq("employee_name", employeeName)
       .gte("recorded_at", since)
+      .lt("recorded_at", until)
       .limit(5000),
     supabase
       .from("dlp_incidents")
       .select("detected_at")
       .eq("employee_name", employeeName)
       .gte("detected_at", since)
+      .lt("detected_at", until)
       .limit(5000),
     supabase
       .from("security_violations")
@@ -105,10 +120,11 @@ async function computeCurrentMetrics(
       .eq("employee_name", employeeName)
       .not("screenshot_url", "is", null)
       .gte("created_at", since)
+      .lt("created_at", until)
       .limit(5000),
   ]);
 
-  return averageDailyFeatures({
+  return windowMetrics({
     keystrokes: ((keysRes.data as Array<{ recorded_at: string; keystrokes_count: number | null }> | null) ?? []),
     clicks: ((clicksRes.data as Array<{ recorded_at: string; app_name: string | null }> | null) ?? []),
     dlpIncidents: (((dlpRes.data as Array<{ detected_at: string }> | null) ?? [])).map((r) => ({ at: r.detected_at })),
@@ -125,7 +141,7 @@ async function processEmployee(
   period: string,
   shadowMode: boolean
 ): Promise<{ score: number; level: string; alerted: boolean } | null> {
-  const hours = period === "7d" ? 168 : 24;
+  const days = period === "7d" ? 7 : 1;
 
   const { data: baselineRows } = await supabase
     .from("behavioral_baselines")
@@ -135,20 +151,33 @@ async function processEmployee(
   const baselines: Baseline[] = (baselineRows as Baseline[]) || [];
   if (baselines.length === 0 || baselines.every((b) => b.insufficient_data)) return null;
 
-  const current = await computeCurrentMetrics(supabase, employee.name, hours);
+  const metrics = await computeCurrentMetrics(supabase, employee.name, days, new Date());
+  // Sem nenhum dia observado na janela nao existe comparacao possivel: antes,
+  // folga/feriado/agente desligado virava zero em toda feature e o funcionario
+  // ausente saia como `critical` com alerta disparado. O builder do baseline ja
+  // tem a guarda simetrica (behavioral-baseline-builder/index.ts:155).
+  if (metrics.observedDays === 0) return null;
+  const current = metrics.features;
 
   const featureNames = baselines.map((b) => b.feature_name);
   const trainVectors: number[][] = [];
   // Synthetic training points around baseline mean ± std_dev (since real history sampling here is too costly)
   for (let i = 0; i < 100; i++) {
-    const v = baselines.map((b) => normalize(b.mean + (Math.random() - 0.5) * b.std_dev * 2, b.mean, b.std_dev || 1));
+    const v = baselines.map((b) => {
+      const sd = effectiveStdDev(b.feature_name, b.std_dev);
+      return normalize(b.mean + (Math.random() - 0.5) * sd * 2, b.mean, sd);
+    });
     trainVectors.push(v);
   }
 
   const hst = new HalfSpaceTrees(featureNames.length, { numTrees: HST_TREES, maxDepth: HST_DEPTH });
   hst.fit(trainVectors);
 
-  const currentVec = baselines.map((b) => normalize(current[b.feature_name] ?? 0, b.mean, b.std_dev || 1));
+  // Feature sem dia observado entra como a propria media do baseline: neutro
+  // no vetor, em vez de zero, que o HST leria como desvio maximo.
+  const currentVec = baselines.map((b) =>
+    normalize(featureValue(current, b.feature_name) ?? b.mean, b.mean, effectiveStdDev(b.feature_name, b.std_dev))
+  );
   const hstScore = hst.score(currentVec);
 
   const factorMap = new Map(factors.map((f) => [f.name, f]));
@@ -158,8 +187,10 @@ async function processEmployee(
 
   for (const b of baselines) {
     if (b.insufficient_data) continue;
-    const cur = current[b.feature_name] ?? 0;
-    const z = zScore(cur, b.mean, b.std_dev || 1);
+    const cur = featureValue(current, b.feature_name);
+    // `null` = feature sem dia observado. Nao da para dizer que desviou.
+    if (cur === null || cur === undefined) continue;
+    const z = zScore(cur, b.mean, effectiveStdDev(b.feature_name, b.std_dev));
     if (Math.abs(z) > maxAbsZ) maxAbsZ = Math.abs(z);
 
     const factorName = FEATURE_TO_FACTOR[b.feature_name];
@@ -214,13 +245,25 @@ async function processEmployee(
   if (shouldAlert) {
     try {
       await supabase.functions.invoke("process-violation-alert", {
+        // Contrato do ViolationAlertSchema (process-violation-alert/index.ts:12):
+        // employee_name, violation_type, severity e policy_name sao
+        // OBRIGATORIOS. O payload anterior mandava `type`, `employee_id` e
+        // `metadata`, que nao existem no schema, e omitia violation_type e
+        // policy_name: todo alerta de UEBA era recusado com 400 e sumia no
+        // catch abaixo. O painel registrava `alert_triggered: true` e nenhuma
+        // notificacao saia.
         body: {
-          type: "ueba_anomaly",
-          severity: level === "critical" ? "critical" : "high",
           employee_name: employee.name,
-          employee_id: employee.id,
-          description: `Risk score elevated to ${finalScore} (${level}). Δ=${delta} from previous.`,
-          metadata: { factors: contributions, mitre_techniques: Array.from(detectedMitre) },
+          violation_type: "Anomalia comportamental (UEBA)",
+          severity: level === "critical" ? "critical" : "high",
+          policy_name: "Deteccao de anomalia comportamental",
+          description:
+            `Score de risco em ${finalScore} (${level}), variacao de ${delta} ` +
+            `em relacao ao calculo anterior. Fatores: ` +
+            (contributions.map((c) => `${c.name} (z=${c.z_score})`).join(", ") || "nenhum acima do limiar") +
+            (detectedMitre.size > 0 ? `. MITRE: ${Array.from(detectedMitre).join(", ")}` : ""),
+          company_id: employee.company_id ?? undefined,
+          notify_managers: true,
         },
       });
     } catch (e) {
