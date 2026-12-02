@@ -1,77 +1,113 @@
 /**
  * Portal público de verificação de integridade dos relatórios PDF.
  * O usuário informa o ID do relatório (SNL-...) e valida o SHA-256 registrado.
+ *
+ * A verificação passa pela edge pública `verify-report`, não pela tabela: o
+ * SELECT de `report_signatures` é `TO authenticated` e por empresa
+ * (20261122030000:105-112), então um auditor externo — exatamente quem escaneia
+ * o QR impresso no PDF — não veria linha nenhuma. A edge devolve só o veredito
+ * e metadado não sensível; a assinatura armazenada não sai do servidor.
  */
-import { useState, useEffect, useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { CheckCircle2, ShieldAlert, ShieldCheck, Loader2 } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { CheckCircle2, ShieldAlert, ShieldCheck, Loader2 } from "lucide-react";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { supabase } from "@/integrations/supabase/client";
 
-interface SignatureRow {
+interface VerificationResponse {
+  found: boolean;
+  /** `null` quando nenhuma assinatura foi enviada para comparar. */
+  signature_matches: boolean | null;
   report_id: string;
-  report_type: string;
-  signature: string;
-  event_count: number;
-  period_label: string | null;
-  created_at: string;
+  report_type?: string | null;
+  event_count?: number | null;
+  period_label?: string | null;
+  created_at?: string | null;
 }
 
-type Status = 'idle' | 'loading' | 'valid' | 'invalid' | 'not_found';
+/**
+ * `found_only` existe porque "o registro existe" é mais fraco que "a
+ * assinatura confere" — antes os dois casos mostravam o mesmo selo de
+ * autêntico, o que superestimava a verificação de quem só digitou o ID.
+ * `error` existe porque falha de rede aparecia como "não encontrado".
+ */
+type Status = "idle" | "loading" | "strict_ok" | "found_only" | "mismatch" | "not_found" | "error";
 
 export default function VerifyReportPage() {
   const [searchParams] = useSearchParams();
-  const [reportId, setReportId] = useState('');
-  const [expected, setExpected] = useState('');
-  const [status, setStatus] = useState<Status>('idle');
-  const [row, setRow] = useState<SignatureRow | null>(null);
+  // A URL do QR impresso no PDF ja traz id e assinatura, entao a verificacao
+  // comeca no primeiro render — sem efeito que semeia estado, que custava um
+  // render extra e fazia a tela piscar "idle" antes de "verificando".
+  const autoId = searchParams.get("id") ?? "";
+  const autoSig = searchParams.get("sig") ?? "";
 
-  const runVerify = useCallback(async (id: string, sig: string) => {
-    if (!id) return;
-    setStatus('loading'); setRow(null);
-    const { data, error } = await supabase
-      .from('report_signatures')
-      .select('report_id, report_type, signature, event_count, period_label, created_at')
-      .eq('report_id', id)
-      .maybeSingle();
-    if (error || !data) { setStatus('not_found'); return; }
-    setRow(data);
-    if (sig.trim()) {
-      setStatus(data.signature.toLowerCase() === sig.trim().toLowerCase() ? 'valid' : 'invalid');
-    } else {
-      setStatus('valid');
-    }
-  }, []);
+  const [reportId, setReportId] = useState(autoId);
+  const [expected, setExpected] = useState(autoSig);
+  /** O que esta sendo verificado agora. `null` = ninguem pediu ainda. */
+  const [alvo, setAlvo] = useState<{ id: string; sig: string } | null>(
+    autoId ? { id: autoId, sig: autoSig } : null
+  );
 
-  const handleVerify = () => runVerify(reportId.trim(), expected);
+  const { data, error, isFetching } = useQuery({
+    queryKey: ["verify-report", alvo?.id ?? "", alvo?.sig ?? ""],
+    enabled: alvo !== null,
+    retry: false,
+    gcTime: 0,
+    queryFn: async (): Promise<VerificationResponse> => {
+      const resposta = await supabase.functions.invoke<VerificationResponse>("verify-report", {
+        body: { report_id: alvo!.id, signature: alvo!.sig.trim() || undefined },
+      });
+      if (resposta.error || !resposta.data) {
+        throw new Error(
+          resposta.error?.message ?? "Não foi possível falar com o serviço de verificação agora."
+        );
+      }
+      return resposta.data;
+    },
+  });
 
-  useEffect(() => {
-    const id = searchParams.get('id');
-    const sig = searchParams.get('sig');
-    if (id) {
-      setReportId(id);
-      if (sig) setExpected(sig);
-      void runVerify(id, sig ?? '');
-    }
-  }, [searchParams, runVerify]);
+  const row = data?.found ? data : null;
+  const status: Status =
+    alvo === null
+      ? "idle"
+      : isFetching
+        ? "loading"
+        : error
+          ? "error"
+          : !data || !data.found
+            ? "not_found"
+            : data.signature_matches === null
+              ? "found_only"
+              : data.signature_matches
+                ? "strict_ok"
+                : "mismatch";
+  const errorMessage =
+    error instanceof Error
+      ? error.message
+      : "Não foi possível falar com o serviço de verificação agora.";
 
-
+  const handleVerify = () => {
+    const id = reportId.trim();
+    if (id) setAlvo({ id, sig: expected });
+  };
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 p-6">
       <div className="space-y-2 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-          <ShieldCheck className="h-6 w-6 text-primary" aria-hidden />
+        <div className="bg-primary/10 mx-auto flex h-12 w-12 items-center justify-center rounded-full">
+          <ShieldCheck className="text-primary h-6 w-6" aria-hidden />
         </div>
         <h1 className="text-2xl font-bold tracking-tight">Verificar integridade de relatório</h1>
-        <p className="text-sm text-muted-foreground">
-          Informe o ID do relatório impresso no rodapé do PDF. Opcionalmente, cole a assinatura SHA-256 completa da última página para verificação estrita.
+        <p className="text-muted-foreground text-sm">
+          Informe o ID do relatório impresso no rodapé do PDF. Opcionalmente, cole a assinatura
+          SHA-256 completa da última página para verificação estrita.
         </p>
       </div>
 
@@ -101,79 +137,133 @@ export default function VerifyReportPage() {
               autoComplete="off"
             />
           </div>
-          <Button onClick={handleVerify} disabled={status === 'loading' || !reportId.trim()} className="w-full">
-            {status === 'loading' ? (
-              <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Verificando…</>
-            ) : 'Verificar'}
+          <Button
+            onClick={handleVerify}
+            disabled={status === "loading" || !reportId.trim()}
+            className="w-full"
+          >
+            {status === "loading" ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Verificando…
+              </>
+            ) : (
+              "Verificar"
+            )}
           </Button>
         </CardContent>
       </Card>
 
-      {status === 'not_found' && (
+      {status === "not_found" && (
         <Alert variant="destructive">
           <ShieldAlert className="h-4 w-4" />
           <AlertTitle>Relatório não encontrado</AlertTitle>
           <AlertDescription>
-            Nenhum registro corresponde a este ID. Confirme se o valor foi copiado corretamente do rodapé do PDF.
+            Nenhum registro corresponde a este ID. Confirme se o valor foi copiado corretamente do
+            rodapé do PDF.
           </AlertDescription>
         </Alert>
       )}
 
-      {status === 'invalid' && row && (
+      {status === "error" && (
+        <Alert variant="destructive">
+          <ShieldAlert className="h-4 w-4" />
+          <AlertTitle>Não foi possível verificar</AlertTitle>
+          <AlertDescription>
+            {errorMessage} Tente novamente em alguns instantes — o registro não foi alterado por
+            isso.
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {status === "mismatch" && row && (
         <Alert variant="destructive">
           <ShieldAlert className="h-4 w-4" />
           <AlertTitle>Assinatura NÃO corresponde</AlertTitle>
           <AlertDescription>
-            O relatório existe, mas a assinatura fornecida diverge da registrada — o documento pode ter sido alterado.
+            O relatório existe, mas a assinatura fornecida diverge da registrada — o documento pode
+            ter sido alterado.
           </AlertDescription>
         </Alert>
       )}
 
-      {status === 'valid' && row && (
-        <Card className="relative overflow-hidden border-success/40 bg-success/5">
+      {(status === "strict_ok" || status === "found_only") && row && (
+        <Card className="border-success/40 bg-success/5 relative overflow-hidden">
           {/* Watermark diagonal "VERIFICADO" */}
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.08]"
           >
-            <span className="rotate-[-24deg] select-none whitespace-nowrap text-[6rem] font-black tracking-widest text-success">
+            <span className="text-success rotate-[-24deg] text-[6rem] font-black tracking-widest whitespace-nowrap select-none">
               VERIFICADO
             </span>
           </div>
           {/* Selo circular no canto */}
-          <div className="pointer-events-none absolute right-4 top-4 flex h-20 w-20 rotate-[-12deg] items-center justify-center rounded-full border-4 border-success/70 text-center text-[10px] font-black uppercase leading-tight tracking-wider text-success/80">
-            Sentinela<br />Autêntico<br />
+          <div className="border-success/70 text-success/80 pointer-events-none absolute top-4 right-4 flex h-20 w-20 rotate-[-12deg] items-center justify-center rounded-full border-4 text-center text-[10px] leading-tight font-black tracking-wider uppercase">
+            Sentinela
+            <br />
+            Autêntico
+            <br />
             <span className="text-[8px] font-bold">
-              {format(new Date(row.created_at), 'dd/MM/yy')}
+              {row.created_at ? format(new Date(row.created_at), "dd/MM/yy") : "—"}
             </span>
           </div>
 
           <CardHeader className="relative flex-row items-center gap-3 space-y-0">
-            <CheckCircle2 className="h-6 w-6 text-success" aria-hidden />
+            <CheckCircle2 className="text-success h-6 w-6" aria-hidden />
             <div>
-              <CardTitle className="text-base text-success">Relatório autêntico</CardTitle>
-              <p className="text-xs text-muted-foreground">Registro localizado no backend.</p>
+              <CardTitle className="text-success text-base">
+                {status === "strict_ok" ? "Assinatura confere" : "Registro localizado"}
+              </CardTitle>
+              <p className="text-muted-foreground text-xs">
+                {status === "strict_ok"
+                  ? "A assinatura informada é idêntica à registrada na geração do relatório."
+                  : "O relatório existe no registro. Para conferência estrita, informe também a assinatura SHA-256 da última página."}
+              </p>
             </div>
           </CardHeader>
           <CardContent className="relative space-y-2 text-sm">
-            <div className="flex justify-between"><span className="text-muted-foreground">ID:</span><span className="font-mono">{row.report_id}</span></div>
-            <div className="flex justify-between"><span className="text-muted-foreground">Tipo:</span><span>{row.report_type}</span></div>
-            <div className="flex justify-between"><span className="text-muted-foreground">Eventos:</span><span>{row.event_count}</span></div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">ID:</span>
+              <span className="font-mono">{row.report_id}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Tipo:</span>
+              <span>{row.report_type}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Eventos:</span>
+              <span>{row.event_count}</span>
+            </div>
             {row.period_label && (
-              <div className="flex justify-between"><span className="text-muted-foreground">Período:</span><span>{row.period_label}</span></div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Período:</span>
+                <span>{row.period_label}</span>
+              </div>
             )}
             <div className="flex justify-between">
               <span className="text-muted-foreground">Gerado em:</span>
-              <span>{format(new Date(row.created_at), 'dd/MM/yyyy HH:mm:ss', { locale: ptBR })}</span>
+              <span>
+                {row.created_at
+                  ? format(new Date(row.created_at), "dd/MM/yyyy HH:mm:ss", { locale: ptBR })
+                  : "—"}
+              </span>
             </div>
-            <div className="pt-2">
-              <div className="text-xs text-muted-foreground mb-1">SHA-256 registrado:</div>
-              <div className="font-mono text-[10px] break-all rounded bg-muted p-2">{row.signature}</div>
-            </div>
+            {status === "strict_ok" && (
+              <div className="pt-2">
+                {/* A assinatura ARMAZENADA nao vem do servidor de proposito: o
+                    portal confirma a que o portador apresentou, em vez de
+                    entregar o hash a quem so tem o identificador. */}
+                <div className="text-muted-foreground mb-1 text-xs">
+                  SHA-256 informado, confirmado pelo registro:
+                </div>
+                <div className="bg-muted rounded p-2 font-mono text-[10px] break-all">
+                  {expected.trim().toLowerCase()}
+                </div>
+              </div>
+            )}
           </CardContent>
         </Card>
       )}
-
     </div>
   );
 }

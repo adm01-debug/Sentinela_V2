@@ -76,6 +76,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "trend-forecasting", group: "Analise", label: "Previsao de tendencia" },
   { name: "upload-recording-chunk", group: "Retencao", label: "Upload de gravação" },
   { name: "validate-agent-key", group: "Coleta do agente", label: "Validar chave do agente" },
+  { name: "verify-report", group: "Relatorios", label: "Verificacao publica de relatorio" },
   { name: "webrtc-ice-config", group: "Monitoramento", label: "Configuracao WebRTC" },
 ];
 

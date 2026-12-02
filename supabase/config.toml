@@ -43,6 +43,10 @@ verify_jwt = false
 verify_jwt = true
 [functions.health-check]
 verify_jwt = false
+# Portal publico de verificacao de relatorio: o QR do PDF e lido por auditor
+# externo, sem conta no sistema. Excecao registrada em edge-gate-baseline.json.
+[functions.verify-report]
+verify_jwt = false
 [functions.ingest-file-transfer]
 verify_jwt = false
 [functions.live-view-authorize]

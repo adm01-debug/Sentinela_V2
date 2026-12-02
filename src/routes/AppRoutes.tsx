@@ -134,10 +134,25 @@ export const AppRoutes = () => (
   <RouteErrorBoundary>
     <Suspense fallback={<PageLoader />}>
       <Routes>
-        {/* Dev-only public route for chart contrast simulation */}
-        <Route path="/dev/chart-simulation" element={<ChartSimulationPage />} />
-        <Route path="/dev/verify-simulator" element={<VerifyReportSimulatorPage />} />
-        <Route path="/dev/live-view-simulator" element={<LiveViewSimulatorPage />} />
+        {/* Simuladores de desenvolvimento. Ficam FORA de qualquer guard, entao
+            em producao qualquer anonimo abria /dev/chart-simulation,
+            /dev/verify-simulator e /dev/live-view-simulator no dominio real.
+            `import.meta.env.DEV` e resolvido no build: no bundle de producao
+            estas rotas nao existem, e os tres chunks saem do bundle. */}
+        {import.meta.env.DEV && (
+          <>
+            <Route path="/dev/chart-simulation" element={<ChartSimulationPage />} />
+            <Route path="/dev/verify-simulator" element={<VerifyReportSimulatorPage />} />
+            <Route path="/dev/live-view-simulator" element={<LiveViewSimulatorPage />} />
+          </>
+        )}
+
+        {/* Portal PUBLICO de verificacao de relatorio. Estava dentro do bloco
+            AuthGuard + MFAGuard, entao o QR impresso no PDF
+            (src/utils/violationsPdf.ts:495) levava o auditor externo para
+            /auth. A verificacao em si passa pela edge publica `verify-report`,
+            porque a tabela e fechada por RLS. */}
+        <Route path="/verify-report" element={<VerifyReportPage />} />
 
         {/* Auth */}
         <Route
@@ -552,7 +567,6 @@ export const AppRoutes = () => (
           />
           <Route path="/organization/chart" element={<OrgChartPage />} />
           <Route path="/docs/api" element={<ApiDocsPage />} />
-          <Route path="/verify-report" element={<VerifyReportPage />} />
           <Route
             path="/agents/onboarding"
             element={
