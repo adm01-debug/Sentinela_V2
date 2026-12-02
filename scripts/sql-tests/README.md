@@ -31,7 +31,8 @@ executa as asserções. Saída esperada: `TODOS OS CASOS PASSARAM`.
 
 ## Arquivos
 
-| Arquivo           | O que prova                                                                                                                                                                                         |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `run.sh`          | sobe o cluster temporário e executa os casos                                                                                                                                                        |
-| `audit-chain.sql` | `audit_logs` append-only + cadeia de hash: selo no INSERT, encadeamento, recusa de DELETE/UPDATE, redação de PII sem quebrar a cadeia, e **detecção de adulteração feita com o trigger desativado** |
+| Arquivo            | O que prova                                                                                                                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run.sh`           | sobe o cluster temporário e executa os casos                                                                                                                                                        |
+| `audit-chain.sql`  | `audit_logs` append-only + cadeia de hash: selo no INSERT, encadeamento, recusa de DELETE/UPDATE, redação de PII sem quebrar a cadeia, e **detecção de adulteração feita com o trigger desativado** |
+| `retention-fk.sql` | o expurgo por retenção: prova que o `DELETE` de violação **falhava** pela FK de `whatsapp_message_logs` sem `ON DELETE`, e que depois da migration passa preservando o log da mensagem              |

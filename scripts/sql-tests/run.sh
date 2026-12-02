@@ -48,4 +48,18 @@ export PGDATABASE=sqltests
 psql -q -v ON_ERROR_STOP=1 -c 'create role service_role;' -c 'create role authenticated;' -c 'create role anon;' >/dev/null
 
 cd "$REPO"
-psql -v ON_ERROR_STOP=1 -f scripts/sql-tests/audit-chain.sql
+
+# Cada arquivo roda em banco PROPRIO: um deixaria o schema sujo para o outro.
+falhou=0
+for f in scripts/sql-tests/*.sql; do
+  db="t$(basename "$f" .sql | tr -cd 'a-z0-9')"
+  echo "== $f"
+  psql -q -c "create database $db;" >/dev/null
+  # Os papeis sao do CLUSTER, criados uma vez antes do laco; aqui so o que e
+  # por banco: o schema net e o dublê de pg_net.
+  PGDATABASE="$db" psql -q -v ON_ERROR_STOP=1 \
+    -c 'create schema if not exists net;' \
+    -c 'create or replace function net.http_post(url text, headers jsonb, timeout_milliseconds int, body jsonb) returns bigint language sql as $$ select 1::bigint $$;' >/dev/null
+  PGDATABASE="$db" psql -v ON_ERROR_STOP=1 -f "$f" || falhou=1
+done
+exit $falhou
