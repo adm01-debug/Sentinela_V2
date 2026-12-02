@@ -186,6 +186,7 @@ export type Database = {
       }
       alert_notification_settings: {
         Row: {
+          company_id: string | null
           created_at: string
           created_by: string | null
           enabled: boolean
@@ -199,6 +200,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          company_id?: string | null
           created_at?: string
           created_by?: string | null
           enabled?: boolean
@@ -212,6 +214,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          company_id?: string | null
           created_at?: string
           created_by?: string | null
           enabled?: boolean
@@ -224,7 +227,15 @@ export type Database = {
           setting_type?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "alert_notification_settings_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       app_categories: {
         Row: {

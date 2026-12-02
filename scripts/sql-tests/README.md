@@ -9,12 +9,12 @@ teste de TypeScript não prova que um `DELETE` é recusado por trigger. Afirmar
 isso sem rodar seria exatamente o "testado" sem ter rodado que o `AGENTS.md`
 proíbe.
 
-## Por que não estão no CI
+## Onde rodam
 
-O CI não tem serviço de Postgres, e acrescentar um é mudança de workflow (regra
-8). Enquanto isso, estes arquivos são o caminho reproduzível: qualquer agente ou
-dev roda em um minuto e compara a saída com a registrada na PR que criou o
-teste.
+No CI, pelo job `sql-behavior-tests` do `.github/workflows/ci.yml` (desde
+02/12/2026): o runner do GitHub já traz PostgreSQL, e o job falha
+explicitamente se não achar o binário, em vez de passar sem testar nada.
+Também rodam localmente, pelo comando abaixo.
 
 ## Como rodar
 
@@ -31,8 +31,11 @@ executa as asserções. Saída esperada: `TODOS OS CASOS PASSARAM`.
 
 ## Arquivos
 
-| Arquivo            | O que prova                                                                                                                                                                                         |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `run.sh`           | sobe o cluster temporário e executa os casos                                                                                                                                                        |
-| `audit-chain.sql`  | `audit_logs` append-only + cadeia de hash: selo no INSERT, encadeamento, recusa de DELETE/UPDATE, redação de PII sem quebrar a cadeia, e **detecção de adulteração feita com o trigger desativado** |
-| `retention-fk.sql` | o expurgo por retenção: prova que o `DELETE` de violação **falhava** pela FK de `whatsapp_message_logs` sem `ON DELETE`, e que depois da migration passa preservando o log da mensagem              |
+| Arquivo                      | O que prova                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `run.sh`                     | sobe o cluster temporário e executa os casos                                                                                                                                                                                                                                                                                         |
+| `audit-chain.sql`            | `audit_logs` append-only + cadeia de hash: selo no INSERT, encadeamento, recusa de DELETE/UPDATE, redação de PII sem quebrar a cadeia, e **detecção de adulteração feita com o trigger desativado**                                                                                                                                  |
+| `retention-fk.sql`           | o expurgo por retenção: prova que o `DELETE` de violação **falhava** pela FK de `whatsapp_message_logs` sem `ON DELETE`, e que depois da migration passa preservando o log da mensagem                                                                                                                                               |
+| `dsar-requests.sql`          | o fluxo de pedido de titular (LGPD): estados, prazo e escopo por empresa                                                                                                                                                                                                                                                             |
+| `siem-fila.sql`              | a fila de eventos SIEM: janela tomada por conector desabilitado, reserva atômica (duas execuções não entregam o mesmo evento) e devolução por expiração da reserva                                                                                                                                                                   |
+| `alert-settings-empresa.sql` | `alert_notification_settings` por empresa: reproduz o defeito (admin de uma empresa reescrevia os destinatários de alerta de outra), e prova depois a unicidade `(company_id, setting_type)`, o `ON CONFLICT` que o PostgREST usa, o trigger que preenche a empresa de quem escreve e a RLS que fecha a leitura e a escrita cruzadas |

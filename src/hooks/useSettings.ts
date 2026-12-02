@@ -16,7 +16,18 @@ export const useSettings = () => {
   return useQuery({
     queryKey: ['settings'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('alert_notification_settings').select('*').limit(1).maybeSingle();
+      // Antes: `.select('*').limit(1)` sem filtro nenhum — devolvia uma linha
+      // arbitraria, que podia ser a de outro tipo (`slack_fallback`) ou, agora
+      // que a tabela e por empresa (20261202090000), a linha global quando a
+      // empresa tem a sua. O desempate por `company_id` descendente com NULL no
+      // fim faz a linha da propria empresa vencer.
+      const { data, error } = await supabase
+        .from('alert_notification_settings')
+        .select('*')
+        .eq('setting_type', 'email')
+        .order('company_id', { ascending: false, nullsFirst: false })
+        .limit(1)
+        .maybeSingle();
       if (error) throw error;
       return data || { enabled: true, notify_critical: true, notify_high: true, notify_medium: false, notify_low: false };
     },
@@ -27,7 +38,15 @@ export const useUpdateSettings = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (settings: Record<string, unknown>) => {
-      const { data, error } = await supabase.from('alert_notification_settings').upsert(settings).select().maybeSingle();
+      // `.upsert(settings)` sem `onConflict` fazia o PostgREST inferir a PK
+      // (`id`), que o payload da tela nao traz: era INSERT puro, e cada
+      // salvamento criava uma linha nova. Com a unicidade por
+      // (company_id, setting_type) o conflito certo e esse par.
+      const { data, error } = await supabase
+        .from('alert_notification_settings')
+        .upsert({ setting_type: 'email', ...settings }, { onConflict: 'company_id,setting_type' })
+        .select()
+        .maybeSingle();
       if (error) throw error;
       return data;
     },

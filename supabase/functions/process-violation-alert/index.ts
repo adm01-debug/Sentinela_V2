@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { checkRateLimit } from '../_shared/rateLimiting.ts';
-import { requireServiceRole } from '../_shared/auth.ts';
+import { companyScope, requireServiceRole } from '../_shared/auth.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -102,13 +102,28 @@ serve(async (req) => {
 
     // Notify via configured alert channels
     if (notify_managers) {
-      // Check alert_notification_settings (real table)
-      const { data: alertSettings } = await supabase
+      // A leitura anterior era `.eq('enabled', true).limit(1)` sem filtro de
+      // tipo nem de empresa: pegava a PRIMEIRA linha habilitada do banco
+      // inteiro. Com uma linha por empresa (20261202090000) isso mandaria o
+      // e-mail da violacao de uma empresa para o gestor de outra; e mesmo antes
+      // dela ja podia pegar a linha `slack_fallback`, que tem outra finalidade.
+      //
+      // `company_id` descendente com NULL no fim faz a linha da empresa vencer
+      // a linha global, que e o padrao de quem nao tem a sua. Mesma semantica
+      // de slack-notify/index.ts:110-113.
+      const { data: alertSettings, error: alertSettingsError } = await supabase
         .from('alert_notification_settings')
         .select('*')
+        .eq('setting_type', 'violation_alerts')
         .eq('enabled', true)
+        .or(companyScope(company_id ?? null))
+        .order('company_id', { ascending: false, nullsFirst: false })
         .limit(1)
         .maybeSingle();
+
+      // Falha de consulta nao e "sem destinatario configurado": sem isto o
+      // alerta morre em silencio e o motivo registrado fica errado.
+      if (alertSettingsError) throw alertSettingsError;
 
       if (alertSettings) {
         const shouldNotify =
