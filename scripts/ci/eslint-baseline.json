@@ -1718,7 +1718,7 @@
     },
     {
       "path": "src/pages/AnalyticsProductivityPage.tsx",
-      "sha256": "ea703adc40360b2efd33acc76cd968e49f94f6af1d98492f07281eff3022398a"
+      "sha256": "af1ce9dd1c333f3149b0fb97899630e29c4ebdd30d0c84970ee4399c6faa6c0c"
     },
     {
       "path": "src/pages/AnalyticsTrendsPage.tsx",
@@ -14776,9 +14776,9 @@
     },
     {
       "file": "src/pages/AnalyticsProductivityPage.tsx",
-      "line": 23,
+      "line": 24,
       "column": 1,
-      "endLine": 23,
+      "endLine": 24,
       "endColumn": 32,
       "severity": 2,
       "ruleId": "import/order",
@@ -14787,20 +14787,6 @@
       "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "contextHash": "ee1b6770af9ff20a17de8cc57851eb1080f5c691793360fcdedc4f985b715728"
-    },
-    {
-      "file": "src/pages/AnalyticsProductivityPage.tsx",
-      "line": 69,
-      "column": 9,
-      "endLine": 69,
-      "endColumn": 67,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 76) change on every render. Move it inside the useMemo callback. Alternatively, wrap the initialization of 'employees' in its own useMemo() Hook.",
-      "spanHash": "880dcfd9bd030b7394028048fef7a656ce0e8e29a4aec37b9cf2d30ddb07ed27",
-      "lineHash": "7d361e3492c9f5cfda896ad430a927340670916068a3d4f21c16a9f7a08cbcfd",
-      "contextHash": "70dd973aa483f4809e9a63510f5c01bc2081c37c1e6f930b1cb0d2d11b3f7ac6"
     },
     {
       "file": "src/pages/AnalyticsTrendsPage.tsx",

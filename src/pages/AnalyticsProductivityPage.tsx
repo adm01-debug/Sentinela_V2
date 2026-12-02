@@ -18,6 +18,7 @@ import { WeeklyRankingCard } from '@/components/productivity/WeeklyRankingCard';
 import { WeeklyTrendCard } from '@/components/productivity/WeeklyTrendCard';
 import { WeeklyInsightsCard } from '@/components/productivity/WeeklyInsightsCard';
 import { useWeeklyProductivityRanking } from '@/hooks/useWeeklyProductivityRanking';
+import { ProductivityComparison } from '@/components/analytics/ProductivityComparison';
 import { generateAnalyticsPdf } from '@/utils/analyticsPdf';
 import { SavedFiltersBar } from '@/components/SavedFiltersBar';
 import { toast } from 'sonner';
@@ -66,14 +67,16 @@ export default function AnalyticsProductivityPage() {
   const [device, setDevice] = useState<string>('');
 
   const { data: employeesData } = useEmployees();
-  const employees = (employeesData ?? []) as EmployeeWithDetails[];
+  // `employeesData ?? []` cria um array novo a cada render e invalidava o
+  // useMemo abaixo sempre (aviso react-hooks/exhaustive-deps): a dependencia
+  // passa a ser o dado da query, nao a expressao.
   const employeeOptions = useMemo(
     () =>
-      employees
+      ((employeesData ?? []) as EmployeeWithDetails[])
         .map((e) => e.full_name ?? e.name)
         .filter((n): n is string => !!n)
         .sort((a, b) => a.localeCompare(b, 'pt-BR')),
-    [employees],
+    [employeesData],
   );
 
   const { data: appUsage, isLoading: isLoadingUsage } = useCompanyAppUsage(Number(days), {
@@ -122,6 +125,7 @@ export default function AnalyticsProductivityPage() {
         <TabsList>
           <TabsTrigger value="overview">Visão geral</TabsTrigger>
           <TabsTrigger value="categories">Categorização</TabsTrigger>
+          <TabsTrigger value="comparison">Comparativo</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
@@ -291,6 +295,10 @@ export default function AnalyticsProductivityPage() {
               ))}
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="comparison">
+          <ProductivityComparison days={Math.max(1, Number(days) || 7)} />
         </TabsContent>
 
         <TabsContent value="categories">
