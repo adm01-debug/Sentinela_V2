@@ -126,7 +126,7 @@ export const DashboardPage = () => {
     { title: t('dashboard.totalEmployees'), value: stats?.totalEmployees ?? 0, icon: Users, iconColor: 'bg-primary/10 text-primary', trend: stats ? { value: stats.employeesTrend, label: `admissoes ${trendLabel}` } : undefined, accentColor: 'primary' as const },
     { title: t('dashboard.activeNow'), value: stats?.activeEmployees ?? 0, icon: Activity, iconColor: 'bg-success/10 text-success', accentColor: 'success' as const, pulse: true },
     { title: t('dashboard.productivity'), value: (stats?.averageProductivity ?? 0) + '%', icon: TrendingUp, iconColor: 'bg-warning/10 text-warning', trend: stats?.hasProductivityData ? { value: stats.productivityTrend, label: trendLabel } : undefined, accentColor: 'warning' as const },
-    { title: t('dashboard.alerts'), value: stats?.alertsCount ?? 0, icon: AlertTriangle, iconColor: 'bg-destructive/10 text-destructive', trend: stats ? { value: stats.alertsTrend, label: trendLabel, isPositive: stats.alertsTrend <= 0 } : undefined, accentColor: 'destructive' as const },
+    { title: t('dashboard.alerts'), value: stats?.alertsInPeriod ?? 0, icon: AlertTriangle, iconColor: 'bg-destructive/10 text-destructive', trend: stats ? { value: stats.alertsTrend, label: trendLabel, isPositive: stats.alertsTrend <= 0 } : undefined, accentColor: 'destructive' as const },
   ], [stats, t, trendLabel]);
 
   const alerts = useMemo(() => realAlerts ?? [], [realAlerts]);

@@ -93,7 +93,7 @@ export function SecurityPostureCard() {
             <PanelError texto="Não foi possível carregar os scores de risco." />
           ) : riscoLoading ? (
             <Linhas n={4} />
-          ) : (risco ?? []).length === 0 ? (
+          ) : (risco?.employees ?? []).length === 0 ? (
             <div className="text-muted-foreground flex flex-col items-center gap-2 py-8 text-center text-sm">
               <ShieldCheck className="text-success h-5 w-5" aria-hidden="true" />
               <span>Nenhum score calculado nos últimos 14 dias.</span>
@@ -103,7 +103,7 @@ export function SecurityPostureCard() {
             </div>
           ) : (
             <ul className="space-y-1.5">
-              {(risco ?? []).map((item) => (
+              {(risco?.employees ?? []).map((item) => (
                 <li key={item.employeeId}>
                   <button
                     type="button"
@@ -135,6 +135,12 @@ export function SecurityPostureCard() {
                 </li>
               ))}
             </ul>
+          )}
+          {risco?.truncated && (
+            <p className="text-muted-foreground mt-3 text-xs">
+              Janela varrida parcialmente ({risco.scanned.toLocaleString("pt-BR")} registros): a
+              lista pode não cobrir todos os colaboradores dos últimos 14 dias.
+            </p>
           )}
         </CardContent>
       </Card>

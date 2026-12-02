@@ -32,11 +32,41 @@ const periodDays = (period: 'day' | 'week' | 'month') =>
 export const chartDays = (period: 'day' | 'week' | 'month') =>
   period === 'month' ? 30 : 7;
 
+/**
+ * Data civil LOCAL no formato YYYY-MM-DD.
+ *
+ * `toISOString().slice(0,10)` devolve a data em UTC: no Brasil (UTC-3), das
+ * 21:00 as 23:59 ela ja e o dia SEGUINTE. Era a origem do grafico com 8 pontos
+ * em janela de 7 dias, com um dia futuro zerado no penultimo lugar e o dia mais
+ * antigo desenhado na extremidade direita — o recorte da consulta usava data
+ * local e os baldes do eixo X usavam data UTC, entao um dia real nao casava com
+ * balde nenhum e era anexado ao fim do Map. Os testes nao pegavam porque o
+ * runner roda em UTC.
+ */
+export const localDateISO = (d: Date) => {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+};
+
+/** Primeiro dia (local) de uma janela de `days` dias terminando hoje. */
 const startDateISO = (days: number) => {
   const d = new Date();
   d.setDate(d.getDate() - (days - 1));
   d.setHours(0, 0, 0, 0);
-  return d.toISOString().slice(0, 10);
+  return localDateISO(d);
+};
+
+/** Os `days` dias (locais) da janela, do mais antigo ao mais recente. */
+export const windowDates = (days: number): string[] => {
+  const out: string[] = [];
+  for (let i = 0; i < days; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - (days - 1 - i));
+    out.push(localDateISO(d));
+  }
+  return out;
 };
 
 export const ALL_DEPARTMENTS = 'all';
@@ -53,11 +83,25 @@ const resolveDepartmentEmployeeNames = async (
   department?: string,
 ): Promise<string[] | null> => {
   if (!department || department === ALL_DEPARTMENTS) return null;
-  const query = supabase.from('employees').select('name');
-  const { data, error } =
-    department === SEM_DEPARTAMENTO
-      ? await query.is('department', null)
-      : await query.eq('department', department);
+
+  // "Sem departamento" tem de usar a MESMA regra do donut
+  // (`useDepartmentDistribution`), que agrupa por `department` com trim: antes o
+  // filtro usava `.is('department', null)` e deixava de fora quem tem string
+  // vazia ou so espaco, entao dois cards vizinhos da mesma tela se
+  // contradiziam.
+  if (department === SEM_DEPARTAMENTO) {
+    const { data, error } = await supabase.from('employees').select('name, department');
+    if (error) throw error;
+    return (data || [])
+      .filter((r) => !((r.department as string | null) || '').trim())
+      .map((r) => r.name as string)
+      .filter(Boolean);
+  }
+
+  const { data, error } = await supabase
+    .from('employees')
+    .select('name')
+    .eq('department', department);
   if (error) throw error;
   return (data || []).map((r) => r.name as string).filter(Boolean);
 };
@@ -281,22 +325,23 @@ export const useActivityChart = (
 
       if (error) throw error;
       const buckets = new Map<string, number>();
-      // pré-popula todos os dias para manter continuidade no gráfico
-      for (let i = 0; i < days; i++) {
-        const d = new Date();
-        d.setDate(d.getDate() - (days - 1 - i));
-        buckets.set(d.toISOString().slice(0, 10), 0);
-      }
+      // pré-popula todos os dias (em data LOCAL, igual ao recorte da consulta)
+      // para manter continuidade no gráfico
+      for (const date of windowDates(days)) buckets.set(date, 0);
       for (const row of data || []) {
         const key = row.recorded_date as string;
         const secs = ((row.productive_time_seconds as number) || 0) + ((row.neutral_time_seconds as number) || 0);
         buckets.set(key, (buckets.get(key) || 0) + secs);
       }
       return {
-        points: Array.from(buckets.entries()).map(([date, seconds]) => ({
-          date,
-          value: Math.round(seconds / 60),
-        })) as ChartDataPoint[],
+        // Ordena por data: linha com dia fora da janela pré-populada entrava no
+        // fim do Map e era desenhada na extremidade direita do eixo.
+        points: Array.from(buckets.entries())
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([date, seconds]) => ({
+            date,
+            value: Math.round(seconds / 60),
+          })) as ChartDataPoint[],
         hasData: (data || []).length > 0,
       };
     },
@@ -326,11 +371,7 @@ export const useProductivityChart = (
 
       if (error) throw error;
       const buckets = new Map<string, { prod: number; total: number }>();
-      for (let i = 0; i < days; i++) {
-        const d = new Date();
-        d.setDate(d.getDate() - (days - 1 - i));
-        buckets.set(d.toISOString().slice(0, 10), { prod: 0, total: 0 });
-      }
+      for (const date of windowDates(days)) buckets.set(date, { prod: 0, total: 0 });
       for (const row of data || []) {
         const key = row.recorded_date as string;
         const p = (row.productive_time_seconds as number) || 0;
@@ -342,10 +383,12 @@ export const useProductivityChart = (
         buckets.set(key, b);
       }
       return {
-        points: Array.from(buckets.entries()).map(([date, { prod, total }]) => ({
-          date,
-          value: total > 0 ? Math.round((prod / total) * 100) : 0,
-        })) as ChartDataPoint[],
+        points: Array.from(buckets.entries())
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([date, { prod, total }]) => ({
+            date,
+            value: total > 0 ? Math.round((prod / total) * 100) : 0,
+          })) as ChartDataPoint[],
         hasData: (data || []).length > 0,
       };
     },
