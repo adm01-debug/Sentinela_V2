@@ -120,7 +120,7 @@ Lacunas já medidas — não são hipótese:
 - `ESTADO_ATUAL.md:296-299` (§5.6): `achievements`, `departments`, `gamification_leaderboard` com
   `relrowsecurity = false`, contra 151 tabelas com RLS ativo. As três estão entre as 9 criadas fora
   de migration. `departments` foi corrigido em `20261122021000:14`; as outras oito estão na migration
-  `20261126120000_habilitar_rls_policies_inertes.sql` (PR aberta, regra 8 — aguarda o dono): habilita
+  `20261126120000_habilitar_rls_policies_inertes.sql` (mergeada em 26/11/2026): habilita
   RLS, dá SELECT a `authenticated` onde há consumidor vivo (`policy_acknowledgments`, `geo_blocks`,
   `geo_blocking_settings`) e escrita a admin, e fecha as sem consumidor (`achievements`,
   `gamification_leaderboard`, `geofence_events`, `geofence_states`, `employee_locations`). Antes disso,
@@ -131,6 +131,16 @@ Lacunas já medidas — não são hipótese:
   acesso totalmente bloqueado. `:35-37`: partição `click_logs_partitioned_2026_12` sem policy.
   `:43-56`: INSERT policy faltando em `file_transfers`, `dlp_redaction_log`, `siem_delivery_log`,
   `siem_event_outbox`.
+- As 4 tabelas de coleta — `keystroke_logs`, `click_logs`, `productivity_logs`, `screen_captures` —
+  tinham 9 policies `has_role(auth.uid(), 'admin')` **puro**
+  (`20251217225419...:56-77`, `20251217231936...:74-75`, `20251218115533...:2-5`), e `user_roles` não
+  tem empresa (`20251217201405...:14-20`): o papel é global, então o admin de qualquer empresa lia
+  teclas digitadas, cliques, produtividade e capturas de tela de todas. Nenhuma delas tinha cláusula
+  `TO`, então valiam para qualquer papel, inclusive `anon`. Fechado em
+  `20261202100000_escopo_empresa_logs_volume.sql` com o idioma de `dlp_policies`
+  (`has_role AND user_in_company`), provado em `scripts/sql-tests/escopo-logs-volume.sql`.
+  A coluna `company_id` dessas 4 **existia no banco e em migration nenhuma** — essa migration também
+  é o baseline dela.
 - `sql/create_missing_rpcs.sql:55-58` concede `EXECUTE` de `has_role` também ao papel `anon`.
 
 Mexeu em RLS de uma tabela → confira a tabela ao vivo (`relrowsecurity` + `pg_policies`), não a migration.
