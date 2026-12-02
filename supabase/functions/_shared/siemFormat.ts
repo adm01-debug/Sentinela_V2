@@ -12,7 +12,10 @@
  *
  * CREDENCIAL: nunca sai do repo nem do banco. O token de cada conector vem de
  * uma variavel de ambiente da edge function, cujo nome e derivado do nome do
- * conector (`SIEM_TOKEN_<SLUG>`) ou declarado em `config.token_env`. A coluna
+ * conector (`SIEM_TOKEN_<SLUG>`) ou declarado em `config.token_env` — este
+ * ultimo restrito a nomes `SIEM_TOKEN_*` (ver TOKEN_ENV_PERMITIDO), porque quem
+ * cadastra o conector e o admin da empresa e um nome livre deixava a funcao
+ * entregar qualquer secret da edge, inclusive a service_role. A coluna
  * `encrypted_credentials` NAO e lida: nao existe chave de decifracao no
  * projeto, e tratar texto "encrypted" como token em claro seria pior do que
  * nao ter credencial.
@@ -76,13 +79,34 @@ export function connectorTokenEnvName(connectorName: string): string {
   return `SIEM_TOKEN_${slug || "DEFAULT"}`;
 }
 
+/**
+ * Unico formato de nome de secret aceito em `config.token_env`. Fora disso a
+ * entrega e recusada como erro de configuracao.
+ */
+export const TOKEN_ENV_PERMITIDO = /^SIEM_TOKEN_[A-Z0-9_]+$/;
+
 const SEVERITY_RANK: Record<string, number> = { low: 3, medium: 6, high: 8, critical: 10 };
 
 const str = (v: unknown): string => (typeof v === "string" ? v : v == null ? "" : String(v));
 
-/** Escapa conforme ArcSight CEF: `\`, `=` e nova linha nas extensoes. */
+/**
+ * Escapa uma EXTENSAO CEF: `\`, `=` e nova linha. No corpo `k=v` o separador e
+ * o `=`, entao e ele que precisa de barra; `|` ali e literal.
+ */
 export function cefEscape(value: string): string {
   return value.replace(/\\/g, "\\\\").replace(/=/g, "\\=").replace(/\r?\n/g, " ");
+}
+
+/**
+ * Escapa um campo do CABECALHO CEF, onde o separador e o `|` — e so ele, junto
+ * com a propria barra, precisa de escape (ArcSight CEF 23.x, secao "Escaping").
+ * Usar o escape de extensao aqui era errado nos dois sentidos: deixava o `|`
+ * passar (um `classifier_code` com pipe cria campos a mais, o coletor recusa a
+ * linha e a tela segue mostrando 100% de entrega) e escapava `=`, que no
+ * cabecalho e caractere comum e chegava ao SIEM como `\=`.
+ */
+export function cefEscapeHeader(value: string): string {
+  return value.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 }
 
 /** Linha CEF:0 do evento. Campos ausentes nao viram string "undefined". */
@@ -95,8 +119,8 @@ export function cefLine(event: SiemEventLike): string {
     "Sentinela",
     "Sentinela V2",
     "2",
-    cefEscape(event.event_type),
-    cefEscape(name || event.event_type),
+    cefEscapeHeader(event.event_type),
+    cefEscapeHeader(name || event.event_type),
     String(SEVERITY_RANK[severity] ?? 6),
   ].join("|");
 
@@ -141,10 +165,22 @@ export function prepareRequest(
   }
 
   const config = connector.config ?? {};
-  const tokenEnv =
-    typeof config.token_env === "string" && config.token_env.trim()
-      ? config.token_env.trim()
-      : connectorTokenEnvName(connector.name);
+  const declarado = typeof config.token_env === "string" ? config.token_env.trim() : "";
+  if (declarado && !TOKEN_ENV_PERMITIDO.test(declarado)) {
+    // `config.token_env` vem de `siem_connectors`, que o admin da empresa
+    // escreve pela tela de conectores. Sem lista branca, bastava cadastrar
+    // token_env = "SUPABASE_SERVICE_ROLE_KEY" e endpoint no proprio servidor
+    // para esta funcao entregar a chave mestra do banco no header
+    // Authorization: leitura e escrita de TODAS as empresas, por cima da RLS.
+    // O nome do secret e dado de configuracao, nao escolha livre de quem
+    // cadastra.
+    return {
+      ok: false,
+      retriable: false,
+      reason: `token_env ${declarado} recusado: use um secret SIEM_TOKEN_<NOME>`,
+    };
+  }
+  const tokenEnv = declarado || connectorTokenEnvName(connector.name);
   const token = (env(tokenEnv) ?? "").trim();
 
   const needsToken =

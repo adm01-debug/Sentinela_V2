@@ -245,16 +245,30 @@ describe("validateConnectorForm", () => {
   it("exige nome, endereco valido, evento e tempo limite", () => {
     expect(validateConnectorForm(EMPTY_CONNECTOR_FORM)).toEqual([
       "Informe um nome para o conector.",
-      "Informe o endereço completo (http://, https://, udp:// ou tcp://).",
+      "Informe o endereço completo começando com http:// ou https://.",
     ]);
   });
 
-  it("aceita syslog via udp e webhook https", () => {
+  // O runtime das edge functions nao abre socket cru: aceitar udp:// no
+  // cadastro fazia o encaminhador descartar 100% dos eventos em dead_letter.
+  it("recusa udp:// e tcp:// explicando que o encaminhador so fala HTTP(S)", () => {
+    for (const endpoint of ["udp://siem.local:514", "tcp://siem.local:601"]) {
+      const erros = validateConnectorForm({
+        ...EMPTY_CONNECTOR_FORM,
+        name: "Syslog rede",
+        endpoint,
+      });
+      expect(erros).toHaveLength(1);
+      expect(erros[0]).toContain("só fala HTTP(S)");
+    }
+  });
+
+  it("aceita coletor HTTP(S) para syslog CEF e webhook", () => {
     expect(
       validateConnectorForm({
         ...EMPTY_CONNECTOR_FORM,
         name: "Syslog rede",
-        endpoint: "udp://siem.local:514",
+        endpoint: "https://siem.local/cef",
       })
     ).toEqual([]);
     expect(
@@ -275,7 +289,7 @@ describe("validateConnectorForm", () => {
         eventFilters: [],
       })
     ).toEqual([
-      "Informe o endereço completo (http://, https://, udp:// ou tcp://).",
+      "Informe o endereço completo começando com http:// ou https://.",
       "Escolha pelo menos um tipo de evento.",
     ]);
   });

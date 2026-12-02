@@ -83,7 +83,7 @@ export const ENDPOINT_PLACEHOLDER: Record<SiemConnectorType, string> = {
   splunk_hec: "https://splunk.exemplo.com:8088/services/collector/event",
   microsoft_sentinel:
     "https://<workspace>.ods.opinsights.azure.com/api/logs?api-version=2016-04-01",
-  syslog_cef: "udp://siem.exemplo.com:514",
+  syslog_cef: "https://siem.exemplo.com/cef",
   generic_webhook: "https://webhook.exemplo.com/sentinela",
 };
 
@@ -274,14 +274,26 @@ export const EMPTY_CONNECTOR_FORM: ConnectorFormData = {
   isActive: true,
 };
 
-/** Enderecos aceitos: http(s) para APIs e udp/tcp para syslog CEF. */
-const VALID_ENDPOINT = /^(https?|udp|tcp):\/\/.+/i;
+/**
+ * So http(s). O runtime das edge functions nao abre socket cru, entao `udp://`
+ * e `tcp://` eram aceitos no cadastro e o encaminhador descartava 100% dos
+ * eventos em `dead_letter` na primeira tentativa (siemFormat.ts:prepareRequest),
+ * sem replay em tela nenhuma. Para syslog CEF, aponte para um coletor HTTP(S)
+ * (Splunk HEC, Syslog-ng com modulo HTTP, Vector, Logstash).
+ */
+const VALID_ENDPOINT = /^https?:\/\/.+/i;
+const ENDPOINT_SEM_SOCKET = /^(udp|tcp):\/\//i;
 
 export function validateConnectorForm(form: ConnectorFormData): string[] {
   const errors: string[] = [];
   if (!form.name.trim()) errors.push("Informe um nome para o conector.");
-  if (!VALID_ENDPOINT.test(form.endpoint.trim())) {
-    errors.push("Informe o endereço completo (http://, https://, udp:// ou tcp://).");
+  if (ENDPOINT_SEM_SOCKET.test(form.endpoint.trim())) {
+    errors.push(
+      "udp:// e tcp:// não são entregáveis: o encaminhador só fala HTTP(S). " +
+        "Aponte para um coletor HTTP(S) (Splunk HEC, Syslog-ng com módulo HTTP, Vector)."
+    );
+  } else if (!VALID_ENDPOINT.test(form.endpoint.trim())) {
+    errors.push("Informe o endereço completo começando com http:// ou https://.");
   }
   if (form.eventFilters.length === 0) {
     errors.push("Escolha pelo menos um tipo de evento.");

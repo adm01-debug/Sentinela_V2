@@ -74,14 +74,57 @@ Deno.test("credencial ausente e erro de configuracao, com o nome do secret na me
   }
 });
 
-Deno.test("config.token_env sobrepoe o nome derivado", () => {
+Deno.test("config.token_env sobrepoe o nome derivado quando segue SIEM_TOKEN_*", () => {
   const r = prepareRequest(
-    conn({ config: { token_env: "MEU_TOKEN" } }),
+    conn({ config: { token_env: "SIEM_TOKEN_MEU" } }),
     event(),
-    envWith({ MEU_TOKEN: "abc" })
+    envWith({ SIEM_TOKEN_MEU: "abc" })
   );
   assert(r.ok);
   if (r.ok) assertEquals(r.request.headers.Authorization, "Splunk abc");
+});
+
+// O admin da empresa escreve `siem_connectors.config` pela tela de conectores.
+// Sem lista branca, token_env = "SUPABASE_SERVICE_ROLE_KEY" + endpoint proprio
+// entregava a chave mestra do banco no header Authorization.
+Deno.test("token_env fora de SIEM_TOKEN_* e recusado: nao da para exfiltrar outro secret", () => {
+  for (const nome of [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_ANON_KEY",
+    "RESEND_API_KEY",
+    "siem_token_minusculo",
+    "SIEM_TOKEN",
+    "SIEM_TOKEN_A B",
+    "SIEM_TOKEN_A;B",
+  ]) {
+    const r = prepareRequest(
+      conn({ config: { token_env: nome } }),
+      event(),
+      envWith({
+        [nome]: "segredo-que-nao-deve-sair",
+        SIEM_TOKEN_SPLUNK_HEC_PROD: "tok",
+      })
+    );
+    assert(!r.ok, `${nome} deveria ser recusado`);
+    if (!r.ok) {
+      assertEquals(r.retriable, false);
+      assertStringIncludes(r.reason, "recusado");
+      assert(
+        !r.reason.includes("segredo-que-nao-deve-sair"),
+        "o motivo nao pode conter o valor do secret"
+      );
+    }
+  }
+});
+
+Deno.test("token_env vazio ou em branco cai no nome derivado, sem recusar", () => {
+  const r = prepareRequest(
+    conn({ config: { token_env: "   " } }),
+    event(),
+    envWith({ SIEM_TOKEN_SPLUNK_HEC_PROD: "tok" })
+  );
+  assert(r.ok);
+  if (r.ok) assertEquals(r.request.headers.Authorization, "Splunk tok");
 });
 
 Deno.test("splunk_hec: envelope HEC com time em segundos e index opcional", () => {
@@ -221,4 +264,23 @@ Deno.test("excerpt corta sem estourar a coluna de log", () => {
 Deno.test("limites documentados batem com o que a funcao usa", () => {
   assertEquals(MAX_ATTEMPTS, 6);
   assertEquals(CIRCUIT_BREAKER_FAILURES, 10);
+});
+
+// No cabecalho CEF o separador e o `|`. Um `classifier_code` com pipe criava
+// campos a mais, o coletor recusava a linha e o painel seguia mostrando 100%
+// de entrega.
+Deno.test("cefLine escapa o pipe no cabecalho e mantem 7 campos", () => {
+  const linha = cefLine({
+    id: "1",
+    event_type: "violation.created",
+    source_table: "security_violations",
+    source_id: "s",
+    enqueued_at: "2026-12-02T10:00:00.000Z",
+    payload: { classifier_code: "CPF|CNPJ=mascarado", severity: "critical" },
+  });
+  const cabecalho = linha.slice(0, linha.lastIndexOf("|"));
+  const campos = cabecalho.split(/(?<!\\)\|/);
+  assertEquals(campos.length, 7, `cabecalho partido em ${campos.length}: ${cabecalho}`);
+  assertStringIncludes(campos[5], "CPF\\|CNPJ");
+  assert(!campos[5].includes("\\="), "no cabecalho o = e literal, nao escapado");
 });

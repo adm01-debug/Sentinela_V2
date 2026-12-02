@@ -216,7 +216,7 @@ export default function SIEMPage() {
               {outboxSummary.failed + outboxSummary.deadLetter}
             </div>
             <p className="text-muted-foreground text-xs">
-              {outboxSummary.deadLetter} descartados após as tentativas
+              {outboxSummary.deadLetter} descartados (tentativas esgotadas ou erro de configuração)
             </p>
           </CardContent>
         </Card>
