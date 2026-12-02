@@ -1,19 +1,38 @@
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { useMemo } from 'react';
+import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
-interface ComplianceRule {
-  id: string;
+/**
+ * Painel de conformidade de /compliance.
+ *
+ * Regra desta tela: **cada item diz de onde veio**. Antes, 4 dos 10 itens eram
+ * `status: 'compliant'` escrito no codigo — "LGPD - Transparencia",
+ * "Criptografia em Transito", "Criptografia em Repouso" e "Backup Automatico" —
+ * e um quinto ("Retencao de Dados") lia `monitoring_settings`, que tem 4 linhas
+ * de seed e por isso respondia "conforme" sempre. O percentual geral exibido no
+ * topo da tela era, na pratica, inflado por construcao.
+ *
+ * Agora cada item carrega `evidence` com o que foi medido, e a origem e
+ * explicita em tres niveis:
+ *  - `medido`: contagem/consulta real no banco ou probe da edge;
+ *  - `plataforma`: garantia do Supabase/PostgreSQL, nao medida pelo app;
+ *  - `nao_verificavel`: depende de configuracao fora do alcance do app.
+ *
+ * `nao_verificavel` NUNCA conta como conforme: afirmar conformidade sem prova e
+ * exatamente o que invalida um painel de compliance numa auditoria.
+ */
+
+export type ComplianceStatus = "compliant" | "non-compliant" | "partial";
+export type ComplianceSource = "medido" | "plataforma" | "nao_verificavel";
+
+export interface ComplianceRule {
   name: string;
   category: string;
   description: string;
-  status: 'compliant' | 'non-compliant' | 'partial';
-  checkFn: () => Promise<boolean>;
-}
-
-async function checkTableExists(tableName: string): Promise<boolean> {
-  const { count } = await supabase.from(tableName).select('id', { count: 'exact', head: true });
-  return count !== null;
+  status: ComplianceStatus;
+  source: ComplianceSource;
+  /** O que sustenta o status — e o que a auditoria pede. */
+  evidence: string;
 }
 
 /**
@@ -21,17 +40,16 @@ async function checkTableExists(tableName: string): Promise<boolean> {
  *
  * Mesma semantica do workflow `prune-edge-functions.yml` (a fonte oficial do
  * repositorio): o gateway responde 404 para function fora do ar e outro status
- * (401/200) para function viva. Sem isso a regra "Direito ao Esquecimento"
- * afirmava conformidade por um valor constante, mesmo com a edge removida.
+ * (401/200) para function viva.
  */
 async function checkEdgeFunctionPublished(functionName: string): Promise<boolean | null> {
-  const base = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/+$/, '');
+  const base = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/+$/, "");
   if (!base) return null;
   const apiKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 
   try {
     const response = await fetch(`${base}/functions/v1/${functionName}`, {
-      method: 'OPTIONS',
+      method: "OPTIONS",
       headers: apiKey ? { apikey: apiKey } : undefined,
     });
     return response.status !== 404;
@@ -40,49 +58,184 @@ async function checkEdgeFunctionPublished(functionName: string): Promise<boolean
   }
 }
 
+const countOf = (result: PromiseSettledResult<unknown>): number | null =>
+  result.status === "fulfilled" ? ((result.value as { count: number | null }).count ?? null) : null;
+
+const dataOf = <T>(result: PromiseSettledResult<unknown>): T | null =>
+  result.status === "fulfilled" ? (((result.value as { data: T | null }).data as T) ?? null) : null;
+
+const plural = (n: number, singular: string, pluralWord: string) =>
+  `${n} ${n === 1 ? singular : pluralWord}`;
+
 export function useCompliance() {
-  const query = useQuery({
-    queryKey: ['compliance-status'],
+  const query = useQuery<ComplianceRule[]>({
+    queryKey: ["compliance-status"],
     queryFn: async () => {
-      // Run real checks against the database
       const checks = await Promise.allSettled([
-        // LGPD Consent — check if policy_acknowledgments exist
-        supabase.from('policy_acknowledgments').select('id', { count: 'exact', head: true }),
-        // Audit Log — check if settings_audit_log has entries
-        supabase.from('settings_audit_log').select('id', { count: 'exact', head: true }),
-        // Geo blocking — check if enabled
-        supabase.from('geo_blocking_settings').select('enabled').maybeSingle(),
-        // IP blocking active
-        supabase.from('blocked_ips').select('id', { count: 'exact', head: true }).eq('is_active', true),
-        // RLS check - user_roles table exists and has data
-        supabase.from('user_roles').select('id', { count: 'exact', head: true }),
-        // Data retention — check session_recordings retention (30 days)
-        supabase.from('monitoring_settings').select('*').maybeSingle(),
-        // Encryption in transit — always true (Supabase uses TLS)
-        Promise.resolve({ status: 'fulfilled', value: true }),
-        // Direito ao esquecimento — a edge precisa estar publicada e responder
-        checkEdgeFunctionPublished('delete-user-data'),
+        // 0 — aceites de politica registrados
+        supabase.from("policy_acknowledgments").select("id", { count: "exact", head: true }),
+        // 1 — auditoria de configuracao
+        supabase.from("settings_audit_log").select("id", { count: "exact", head: true }),
+        // 2 — geobloqueio
+        supabase.from("geo_blocking_settings").select("enabled").maybeSingle(),
+        // 3 — papeis atribuidos (RBAC em uso)
+        supabase.from("user_roles").select("id", { count: "exact", head: true }),
+        // 4 — politicas de retencao ATIVAS: e a tabela que a edge
+        //     expire-recordings le de verdade, nao monitoring_settings
+        supabase
+          .from("data_retention_policies")
+          .select("data_type, retention_days", { count: "exact" })
+          .eq("is_active", true),
+        // 5 — politica de seguranca publicada e habilitada (transparencia)
+        supabase
+          .from("security_policies")
+          .select("id", { count: "exact", head: true })
+          .eq("enabled", true),
+        // 6 — trilha de auditoria de negocio
+        supabase.from("audit_logs").select("id", { count: "exact", head: true }),
+        // 7 — direito ao esquecimento
+        checkEdgeFunctionPublished("delete-user-data"),
       ]);
 
-      const policyAcks = checks[0].status === 'fulfilled' ? (checks[0].value as { count: number | null }).count : 0;
-      const auditLogs = checks[1].status === 'fulfilled' ? (checks[1].value as { count: number | null }).count : 0;
-      const geoSettings = checks[2].status === 'fulfilled' ? (checks[2].value as { data: { enabled: boolean } | null }).data : null;
-      const blockedIPs = checks[3].status === 'fulfilled' ? (checks[3].value as { count: number | null }).count : 0;
-      const userRoles = checks[4].status === 'fulfilled' ? (checks[4].value as { count: number | null }).count : 0;
-      const monSettings = checks[5].status === 'fulfilled' ? (checks[5].value as { data: unknown | null }).data : null;
-      const deleteEdge = checks[7].status === 'fulfilled' ? (checks[7].value as boolean | null) : null;
+      const policyAcks = countOf(checks[0]);
+      const settingsAudit = countOf(checks[1]);
+      const geo = dataOf<{ enabled: boolean | null }>(checks[2]);
+      const userRoles = countOf(checks[3]);
+      const retention = countOf(checks[4]);
+      const retentionRows =
+        dataOf<Array<{ data_type: string | null; retention_days: number | null }>>(checks[4]) ?? [];
+      const enabledPolicies = countOf(checks[5]);
+      const auditLogs = countOf(checks[6]);
+      const deleteEdge =
+        checks[7].status === "fulfilled" ? (checks[7].value as boolean | null) : null;
 
-      const rules: Array<{ name: string; category: string; description: string; status: 'compliant' | 'non-compliant' | 'partial' }> = [
-        { name: 'LGPD - Consentimento', category: 'Dados Pessoais', description: 'Coleta de consentimento para monitoramento', status: (policyAcks ?? 0) > 0 ? 'compliant' : 'partial' },
-        { name: 'LGPD - Transparência', category: 'Dados Pessoais', description: 'Política de privacidade e notificação aos funcionários', status: 'compliant' },
-        { name: 'Retenção de Dados', category: 'Armazenamento', description: 'Dados retidos por no máximo 30 dias', status: monSettings ? 'compliant' : 'partial' },
-        { name: 'Criptografia em Trânsito', category: 'Segurança', description: 'TLS/SSL em todas as comunicações', status: 'compliant' },
-        { name: 'Criptografia em Repouso', category: 'Segurança', description: 'Dados criptografados no banco', status: 'compliant' },
-        { name: 'Controle de Acesso', category: 'Segurança', description: 'RBAC com Row Level Security', status: (userRoles ?? 0) > 0 ? 'compliant' : 'partial' },
-        { name: 'Log de Auditoria', category: 'Auditoria', description: 'Registro de ações administrativas', status: (auditLogs ?? 0) > 0 ? 'compliant' : 'partial' },
-        { name: 'Backup Automático', category: 'Armazenamento', description: 'Backups diários automatizados', status: 'compliant' },
-        { name: 'Direito ao Esquecimento', category: 'Dados Pessoais', description: 'Edge Function para exclusao de dados do titular', status: deleteEdge === true ? 'compliant' : deleteEdge === false ? 'non-compliant' : 'partial' },
-        { name: 'Geobloqueio', category: 'Segurança', description: 'Restrição de acesso por localização geográfica', status: geoSettings?.enabled ? 'compliant' : 'partial' },
+      const semLeitura = "consulta negada ou indisponivel (sem permissao ou tabela ausente)";
+
+      const rules: ComplianceRule[] = [
+        {
+          name: "LGPD - Consentimento",
+          category: "Dados Pessoais",
+          description: "Coleta de consentimento para monitoramento",
+          source: "medido",
+          status: (policyAcks ?? 0) > 0 ? "compliant" : "partial",
+          evidence:
+            policyAcks === null
+              ? semLeitura
+              : `${plural(policyAcks, "aceite registrado", "aceites registrados")} em policy_acknowledgments`,
+        },
+        {
+          name: "LGPD - Transparência",
+          category: "Dados Pessoais",
+          description: "Política de monitoramento publicada e vigente",
+          source: "medido",
+          // Antes era 'compliant' fixo. Transparencia exige politica vigente:
+          // sem nenhuma habilitada, nao ha o que o funcionario possa ler.
+          status: (enabledPolicies ?? 0) > 0 ? "compliant" : "non-compliant",
+          evidence:
+            enabledPolicies === null
+              ? semLeitura
+              : `${plural(enabledPolicies, "política habilitada", "políticas habilitadas")} em security_policies`,
+        },
+        {
+          name: "Retenção de Dados",
+          category: "Armazenamento",
+          description: "Prazo de descarte definido por tipo de dado",
+          source: "medido",
+          // Antes lia monitoring_settings (chave/valor com seed), que respondia
+          // "conforme" sempre. A tabela que o expurgo usa e esta.
+          status: (retention ?? 0) > 0 ? "compliant" : "non-compliant",
+          evidence:
+            retention === null
+              ? semLeitura
+              : retention === 0
+                ? "nenhuma política ativa em data_retention_policies — nada é descartado"
+                : `${plural(retention, "política ativa", "políticas ativas")}: ${retentionRows
+                    .slice(0, 4)
+                    .map((r) => `${r.data_type ?? "?"} ${r.retention_days ?? "?"}d`)
+                    .join(", ")}`,
+        },
+        {
+          name: "Criptografia em Trânsito",
+          category: "Segurança",
+          description: "TLS em todas as comunicações com a API",
+          source: "plataforma",
+          status: "compliant",
+          evidence: "garantia do gateway Supabase (HTTPS obrigatório) — não medida pelo aplicativo",
+        },
+        {
+          name: "Criptografia em Repouso",
+          category: "Segurança",
+          description: "Volume do banco criptografado",
+          source: "plataforma",
+          status: "compliant",
+          evidence: "garantia da infraestrutura Supabase/PostgreSQL — não medida pelo aplicativo",
+        },
+        {
+          name: "Controle de Acesso",
+          category: "Segurança",
+          description: "RBAC com Row Level Security",
+          source: "medido",
+          status: (userRoles ?? 0) > 0 ? "compliant" : "partial",
+          evidence:
+            userRoles === null
+              ? semLeitura
+              : `${plural(userRoles, "papel atribuído", "papéis atribuídos")} em user_roles`,
+        },
+        {
+          name: "Log de Auditoria",
+          category: "Auditoria",
+          description: "Registro de ações administrativas e de negócio",
+          source: "medido",
+          status:
+            (settingsAudit ?? 0) > 0 && (auditLogs ?? 0) > 0
+              ? "compliant"
+              : (settingsAudit ?? 0) > 0 || (auditLogs ?? 0) > 0
+                ? "partial"
+                : "non-compliant",
+          evidence:
+            settingsAudit === null && auditLogs === null
+              ? semLeitura
+              : `settings_audit_log: ${settingsAudit ?? "—"} · audit_logs: ${auditLogs ?? "—"}`,
+        },
+        {
+          name: "Backup Automático",
+          category: "Armazenamento",
+          description: "Backups diários do banco de dados",
+          source: "nao_verificavel",
+          // Antes era 'compliant' fixo. O app nao enxerga a politica de backup:
+          // ela depende do plano do projeto Supabase. Afirmar conformidade aqui
+          // era a declaracao mais arriscada do painel.
+          status: "partial",
+          evidence:
+            "não verificável pelo aplicativo: depende do plano do projeto Supabase — confirme no painel do provedor",
+        },
+        {
+          name: "Direito ao Esquecimento",
+          category: "Dados Pessoais",
+          description: "Exclusão dos dados do titular sob demanda",
+          source: "medido",
+          status:
+            deleteEdge === true ? "compliant" : deleteEdge === false ? "non-compliant" : "partial",
+          evidence:
+            deleteEdge === true
+              ? "edge delete-user-data responde no gateway"
+              : deleteEdge === false
+                ? "edge delete-user-data responde 404: fora do ar"
+                : "não foi possível consultar o gateway (VITE_SUPABASE_URL ausente ou rede bloqueada)",
+        },
+        {
+          name: "Geobloqueio",
+          category: "Segurança",
+          description: "Restrição de acesso por localização geográfica",
+          source: "medido",
+          status: geo?.enabled ? "compliant" : "partial",
+          evidence:
+            geo === null
+              ? semLeitura
+              : geo.enabled
+                ? "geo_blocking_settings.enabled = true"
+                : "geo_blocking_settings.enabled = false",
+        },
       ];
 
       return rules;
@@ -92,11 +245,39 @@ export function useCompliance() {
 
   const rules = useMemo(() => query.data ?? [], [query.data]);
   const checking = query.isLoading;
-  const isCompliant = useMemo(() => rules.length > 0 && rules.every(r => r.status === 'compliant'), [rules]);
-  const compliancePercentage = useMemo(() => {
-    if (rules.length === 0) return 0;
-    return Math.round((rules.filter(r => r.status === 'compliant').length / rules.length) * 100);
+
+  const counts = useMemo(() => {
+    const compliant = rules.filter((r) => r.status === "compliant").length;
+    const nonCompliant = rules.filter((r) => r.status === "non-compliant").length;
+    return {
+      total: rules.length,
+      compliant,
+      partial: rules.length - compliant - nonCompliant,
+      nonCompliant,
+      /** Itens cujo status vem de medicao real, nao de garantia da plataforma. */
+      measured: rules.filter((r) => r.source === "medido").length,
+    };
   }, [rules]);
 
-  return { rules, checking, isCompliant, compliancePercentage, refetch: query.refetch, error: query.error };
+  const isCompliant = useMemo(
+    () => rules.length > 0 && rules.every((r) => r.status === "compliant"),
+    [rules]
+  );
+
+  // Criterio estrito: so `compliant` conta. Dar credito parcial a item parcial
+  // sobe o numero do topo da tela sem nenhum fato novo no banco.
+  const compliancePercentage = useMemo(
+    () => (rules.length === 0 ? 0 : Math.round((counts.compliant / rules.length) * 100)),
+    [counts.compliant, rules.length]
+  );
+
+  return {
+    rules,
+    counts,
+    checking,
+    isCompliant,
+    compliancePercentage,
+    refetch: query.refetch,
+    error: query.error,
+  };
 }
