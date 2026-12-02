@@ -8,6 +8,15 @@ import { supabase } from "@/integrations/supabase/client";
 type Resposta = { count?: number | null; data?: unknown; error?: unknown };
 let respostas: Record<string, Resposta> = {};
 let edgeStatus = 200;
+/** Retorno de audit_chain_status; null simula a recusa por falta de admin. */
+let cadeia: Record<string, unknown> | null = {
+  selados: 12,
+  sem_selo: 3,
+  problemas: 0,
+  redigidos: 0,
+  primeiro_elo: 1,
+  ultimo_elo: 12,
+};
 
 function builder(table: string) {
   const b: Record<string, unknown> = {};
@@ -32,10 +41,28 @@ const envOriginal = import.meta.env.VITE_SUPABASE_URL;
 beforeEach(() => {
   respostas = {};
   edgeStatus = 200;
+  cadeia = {
+    selados: 12,
+    sem_selo: 3,
+    problemas: 0,
+    redigidos: 0,
+    primeiro_elo: 1,
+    ultimo_elo: 12,
+  };
   // Sem a URL, checkEdgeFunctionPublished devolve null (status "partial") e o
   // caso do 404 nao poderia ser exercitado.
   (import.meta.env as Record<string, unknown>).VITE_SUPABASE_URL = "https://projeto.supabase.co";
   vi.spyOn(supabase, "from").mockImplementation(((t: string) => builder(t)) as never);
+  vi.spyOn(supabase, "rpc").mockImplementation(((fn: string) => {
+    if (fn === "audit_chain_status") {
+      return Promise.resolve(
+        cadeia === null
+          ? { data: null, error: { message: "verify_audit_chain exige papel de admin" } }
+          : { data: [cadeia], error: null }
+      );
+    }
+    return Promise.resolve({ data: null, error: null });
+  }) as never);
   vi.stubGlobal(
     "fetch",
     vi.fn(() => Promise.resolve({ status: edgeStatus } as Response))
@@ -48,6 +75,79 @@ afterEach(() => {
 });
 
 describe("useCompliance", () => {
+  it("a trilha imutavel entra como item medido quando a cadeia esta intacta", async () => {
+    const { result } = renderHook(() => useCompliance(), { wrapper });
+    await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
+
+    const r = regra(result.current.rules, "Trilha de Auditoria Imutável");
+    expect(r.status).toBe("compliant");
+    expect(r.source).toBe("medido");
+    expect(r.evidence).toBe("12 elos verificados (1–12), 0 adulterados");
+  });
+
+  it("cadeia adulterada e NAO CONFORME, com o numero de elos", async () => {
+    cadeia = {
+      selados: 12,
+      sem_selo: 0,
+      problemas: 2,
+      redigidos: 1,
+      primeiro_elo: 1,
+      ultimo_elo: 12,
+    };
+    const { result } = renderHook(() => useCompliance(), { wrapper });
+    await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
+
+    const r = regra(result.current.rules, "Trilha de Auditoria Imutável");
+    expect(r.status).toBe("non-compliant");
+    expect(r.evidence).toBe("2 elos adulterados de 12 — trilha comprometida");
+  });
+
+  it("registro redigido pelo titular nao conta como adulteracao", async () => {
+    cadeia = {
+      selados: 5,
+      sem_selo: 0,
+      problemas: 0,
+      redigidos: 2,
+      primeiro_elo: 1,
+      ultimo_elo: 5,
+    };
+    const { result } = renderHook(() => useCompliance(), { wrapper });
+    await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
+
+    const r = regra(result.current.rules, "Trilha de Auditoria Imutável");
+    expect(r.status).toBe("compliant");
+    expect(r.evidence).toContain("2 redigidos por pedido do titular");
+  });
+
+  it("sem registro selado ainda, explica que o selo comeca no proximo", async () => {
+    cadeia = {
+      selados: 0,
+      sem_selo: 40,
+      problemas: 0,
+      redigidos: 0,
+      primeiro_elo: null,
+      ultimo_elo: null,
+    };
+    const { result } = renderHook(() => useCompliance(), { wrapper });
+    await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
+
+    const r = regra(result.current.rules, "Trilha de Auditoria Imutável");
+    expect(r.status).toBe("partial");
+    expect(r.evidence).toContain("40 anteriores à cadeia");
+    expect(r.evidence).toContain("o selo começa no próximo registro");
+  });
+
+  it("usuario sem papel de admin ve 'nao verificavel', nunca 'conforme'", async () => {
+    cadeia = null;
+    const { result } = renderHook(() => useCompliance(), { wrapper });
+    await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
+
+    const r = regra(result.current.rules, "Trilha de Auditoria Imutável");
+    expect(r.source).toBe("nao_verificavel");
+    expect(r.status).not.toBe("compliant");
+    expect(r.evidence).toContain("exige papel de admin");
+  });
+
   it("todo item declara de onde veio o status", async () => {
     const { result } = renderHook(() => useCompliance(), { wrapper });
     await waitFor(() => expect(result.current.rules.length).toBeGreaterThan(0));
@@ -154,7 +254,7 @@ describe("useCompliance", () => {
     // Com banco vazio o painel NAO pode anunciar conformidade alta: antes, 4
     // itens fixos em "conforme" garantiam 40% sem medir nada.
     expect(compliancePercentage).toBeLessThan(40);
-    expect(counts.measured).toBe(7);
+    expect(counts.measured).toBe(8);
   });
 
   it("consulta negada aparece como tal, nao como conformidade", async () => {
