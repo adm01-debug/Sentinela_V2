@@ -67,6 +67,41 @@ const dataOf = <T>(result: PromiseSettledResult<unknown>): T | null =>
 const plural = (n: number, singular: string, pluralWord: string) =>
   `${n} ${n === 1 ? singular : pluralWord}`;
 
+interface AuditChainStatus {
+  selados: number;
+  sem_selo: number;
+  problemas: number;
+  redigidos: number;
+  primeiro_elo: number | null;
+  ultimo_elo: number | null;
+}
+
+/**
+ * Estado da cadeia de hash de `audit_logs`.
+ *
+ * A RPC exige papel de admin (migration 20261202070000): usuario comum recebe
+ * erro de permissao, e o item aparece como nao verificavel em vez de conforme.
+ */
+async function fetchAuditChainStatus(): Promise<AuditChainStatus | null> {
+  // `types.ts` e gerado e nao conhece as funcoes criadas nas migrations
+  // 20261202050000/20261202070000; nao existe script de regeneracao no repo
+  // (docs/agentes/banco.md). O cast fica isolado nesta funcao e o formato do
+  // retorno e validado em runtime abaixo, campo por campo.
+  const rpc = supabase.rpc as unknown as (fn: string) => Promise<{ data: unknown; error: unknown }>;
+  const { data, error } = await rpc("audit_chain_status");
+  if (error || !data) return null;
+  const row = (Array.isArray(data) ? data[0] : data) as Partial<AuditChainStatus> | undefined;
+  if (!row || typeof row.selados === "undefined") return null;
+  return {
+    selados: Number(row.selados ?? 0),
+    sem_selo: Number(row.sem_selo ?? 0),
+    problemas: Number(row.problemas ?? 0),
+    redigidos: Number(row.redigidos ?? 0),
+    primeiro_elo: row.primeiro_elo ?? null,
+    ultimo_elo: row.ultimo_elo ?? null,
+  };
+}
+
 export function useCompliance() {
   const query = useQuery<ComplianceRule[]>({
     queryKey: ["compliance-status"],
@@ -95,6 +130,8 @@ export function useCompliance() {
         supabase.from("audit_logs").select("id", { count: "exact", head: true }),
         // 7 — direito ao esquecimento
         checkEdgeFunctionPublished("delete-user-data"),
+        // 8 — integridade da trilha de auditoria (cadeia de hash)
+        fetchAuditChainStatus(),
       ]);
 
       const policyAcks = countOf(checks[0]);
@@ -108,6 +145,8 @@ export function useCompliance() {
       const auditLogs = countOf(checks[6]);
       const deleteEdge =
         checks[7].status === "fulfilled" ? (checks[7].value as boolean | null) : null;
+      const chain =
+        checks[8].status === "fulfilled" ? (checks[8].value as AuditChainStatus | null) : null;
 
       const semLeitura = "consulta negada ou indisponivel (sem permissao ou tabela ausente)";
 
@@ -196,6 +235,31 @@ export function useCompliance() {
             settingsAudit === null && auditLogs === null
               ? semLeitura
               : `settings_audit_log: ${settingsAudit ?? "—"} · audit_logs: ${auditLogs ?? "—"}`,
+        },
+        {
+          name: "Trilha de Auditoria Imutável",
+          category: "Auditoria",
+          description: "Registros selados em cadeia de hash, sem alteração nem exclusão",
+          // A cadeia existe no banco desde a migration 20261202050000; esta regra e o
+          // que faz a integridade APARECER como prova. Sem ela a garantia existia e
+          // nenhuma tela mostrava.
+          source: chain === null ? "nao_verificavel" : "medido",
+          status:
+            chain === null
+              ? "partial"
+              : chain.problemas > 0
+                ? "non-compliant"
+                : chain.selados > 0
+                  ? "compliant"
+                  : "partial",
+          evidence:
+            chain === null
+              ? "exige papel de admin: audit_chain_status recusou a consulta"
+              : chain.problemas > 0
+                ? `${plural(chain.problemas, "elo adulterado", "elos adulterados")} de ${chain.selados} — trilha comprometida`
+                : chain.selados === 0
+                  ? `nenhum registro selado ainda (${chain.sem_selo} anteriores à cadeia); o selo começa no próximo registro`
+                  : `${chain.selados} elos verificados (${chain.primeiro_elo}–${chain.ultimo_elo}), 0 adulterados${chain.redigidos > 0 ? `, ${chain.redigidos} redigidos por pedido do titular` : ""}`,
         },
         {
           name: "Backup Automático",

@@ -17,9 +17,22 @@ create table public.audit_logs (
   created_at timestamp with time zone not null default now()
 );
 
+-- Dubles do ambiente Supabase, para a guarda de papel poder ser exercitada.
+create schema if not exists auth;
+create table if not exists public.papel_do_teste (uid uuid, admin boolean);
+create or replace function auth.uid() returns uuid language sql stable as $$
+  select uid from public.papel_do_teste limit 1
+$$;
+create or replace function public.has_role(_user_id uuid, _role text) returns boolean
+language sql stable as $$
+  select coalesce((select admin from public.papel_do_teste limit 1), false)
+$$;
+
 \i supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql
+\i supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql
 -- Reaplicacao: o deploy roda `supabase db push --include-all`.
 \i supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql
+\i supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql
 
 \set QUIET off
 create or replace function pg_temp.esperar_erro(_sql text, _caso text) returns void
@@ -39,6 +52,8 @@ do $t$
 declare
   v_id    uuid;
   v_n     int;
+  v_red   int;
+  v_sel   int;
   v_txt   text;
   v_bool  boolean;
 begin
@@ -133,6 +148,24 @@ begin
   select max(chain_seq) into v_n from public.audit_logs;
   assert v_n = 5, format('chain_seq nao continuou: %s', v_n);
   raise notice 'ok   novo insert continua a cadeia apos remocao';
+
+  -- 18) resumo da cadeia: o que a tela de conformidade consome
+  select problemas, redigidos, selados into v_n, v_red, v_sel from public.audit_chain_status();
+  assert v_red = 1, format('deveria contar 1 redigido, contou %s', v_red);
+  assert v_n >= 1, 'o resumo deveria contar os problemas reais da cadeia adulterada';
+  assert v_sel >= 1, 'o resumo deveria contar os registros selados';
+  raise notice 'ok   audit_chain_status separa problema real de registro redigido';
+
+  -- 19) GUARDA DE PAPEL: usuario logado sem admin nao le a trilha
+  insert into public.papel_do_teste (uid, admin) values ('11111111-1111-1111-1111-111111111111', false);
+  perform pg_temp.esperar_erro('select * from public.verify_audit_chain()', 'verify sem papel de admin');
+  perform pg_temp.esperar_erro('select * from public.audit_chain_status()', 'resumo sem papel de admin');
+
+  -- 20) admin volta a ler
+  update public.papel_do_teste set admin = true;
+  select count(*) into v_n from public.verify_audit_chain();
+  assert v_n >= 1, 'admin deveria conseguir ler a verificacao';
+  raise notice 'ok   admin le a trilha; usuario comum recebe erro de permissao';
 
   raise notice '%', 'TODOS OS CASOS PASSARAM';
 end
