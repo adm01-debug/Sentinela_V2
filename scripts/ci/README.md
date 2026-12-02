@@ -11,6 +11,7 @@ se surgir ocorrência **nova** — permite destravar CI sem corrigir tudo de uma
 | `deno-check-ratchet.mjs`        | `deno check` nas edge functions (`deno test` nao checa tipo)                      | `deno-check-baseline.json` (49 erros, 24/11/2026)       |
 | `edge-gate-guard.mjs`           | gate de credencial + cobertura do `config.toml` nas edge functions                | `edge-gate-baseline.json` (2 exceções, 25/11/2026)      |
 | `schema-drift-guard.mjs`        | objeto no banco (`types.ts` gerado) sem `CREATE TABLE`/`CREATE VIEW` em migration | `schema-drift-baseline.json` (11 objetos, 26/11/2026)   |
+| `view-ddl-guard.mjs`            | DDL de tabela (índice, trigger, policy, FK) sobre relação que é VIEW em produção  | — (ratchet por data: migration ≥ 20261203000000)        |
 | `check-claude-md-integrity.mjs` | integridade do AGENTS.md/CLAUDE.md/docs/agentes                                   | — (git, sem baseline)                                   |
 
 Uso:
@@ -26,6 +27,8 @@ node scripts/ci/schema-drift-guard.mjs      # objeto no banco sem migration
 node --test scripts/ci/schema-drift-guard.unit.mjs   # testes do analisador
 node scripts/ci/edge-gate-guard.mjs         # gate de credencial nas edge functions
 node --test scripts/ci/edge-gate-guard.unit.mjs      # testes do analisador
+node scripts/ci/view-ddl-guard.mjs          # DDL de tabela sobre view em migration nova
+node --test scripts/ci/view-ddl-guard.unit.mjs       # testes do analisador
 
 # atualizar baseline só com aprovação explícita, depois de revisar toda a diferença:
 node scripts/ci/lint-ratchet.mjs --update-baseline
