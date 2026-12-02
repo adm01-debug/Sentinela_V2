@@ -1602,7 +1602,7 @@
     },
     {
       "path": "src/pages/__tests__/Dashboard.test.tsx",
-      "sha256": "afb3586829ad6b9a47ae138c2b6a0d2319ac67f8eec9b1f5a884f7f56a61ead6"
+      "sha256": "9dfe40088254d07fec08fccdd1ebcb4c5b8e397ec6ae778f7f2d1729b2d62a6b"
     },
     {
       "path": "src/pages/__tests__/Devices.test.tsx",
@@ -1739,14 +1739,6 @@
     {
       "path": "src/pages/dashboard/DashboardCards.tsx",
       "sha256": "c88c6897706b78061eadfa994df4c049bd71c55be00610c851e6ec04b7006076"
-    },
-    {
-      "path": "src/pages/dashboard/DashboardCharts.tsx",
-      "sha256": "fe120c888d928a39952a5bd01ad10ce70af5f15f240f9688d91be5b5322af276"
-    },
-    {
-      "path": "src/pages/DashboardPage.tsx",
-      "sha256": "d4001b48e0bd59521b2e7632c65779a2e886e86fd8c2947cf9c0f3fe2869ad44"
     },
     {
       "path": "src/pages/DepartmentsPage.tsx",
@@ -13678,9 +13670,9 @@
     },
     {
       "file": "src/pages/__tests__/Dashboard.test.tsx",
-      "line": 57,
+      "line": 101,
       "column": 32,
-      "endLine": 57,
+      "endLine": 101,
       "endColumn": 35,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13692,9 +13684,9 @@
     },
     {
       "file": "src/pages/__tests__/Dashboard.test.tsx",
-      "line": 63,
+      "line": 107,
       "column": 33,
-      "endLine": 63,
+      "endLine": 107,
       "endColumn": 36,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13706,9 +13698,9 @@
     },
     {
       "file": "src/pages/__tests__/Dashboard.test.tsx",
-      "line": 71,
+      "line": 115,
       "column": 34,
-      "endLine": 71,
+      "endLine": 115,
       "endColumn": 37,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -14963,76 +14955,6 @@
       "spanHash": "033b7129e44b52728074f2a4746c213d44ef619b679e3f0b109801df5e936cff",
       "lineHash": "033b7129e44b52728074f2a4746c213d44ef619b679e3f0b109801df5e936cff",
       "contextHash": "4b0241cad1bef5baecf91b20a51ef996688538cc9c6fcafaf0848a331f5f54ab"
-    },
-    {
-      "file": "src/pages/dashboard/DashboardCharts.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 82,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./dashboardData` import should occur before import of `@/components/ui/card`",
-      "spanHash": "94c0be9fde1b77478c9ffdce4c556f8a396069661b85d4c05a3bee6e2dcc59f0",
-      "lineHash": "94c0be9fde1b77478c9ffdce4c556f8a396069661b85d4c05a3bee6e2dcc59f0",
-      "contextHash": "7b08cd399edf91b61331c054ed84643c8028c36228e727cdc88b7c3938cff62d"
-    },
-    {
-      "file": "src/pages/DashboardPage.tsx",
-      "line": 14,
-      "column": 1,
-      "endLine": 14,
-      "endColumn": 93,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./dashboard/dashboardData` import should occur before import of `@/hooks/useDashboard`",
-      "spanHash": "d530b2396c0b202e5a8f7a5f15b6b4f025208ba14f24ddbd63b14bac556200cc",
-      "lineHash": "d530b2396c0b202e5a8f7a5f15b6b4f025208ba14f24ddbd63b14bac556200cc",
-      "contextHash": "85332facef2f85d52e435b3b6b57e7a99f1b2cdbb15d2ad376800fa50164ad57"
-    },
-    {
-      "file": "src/pages/DashboardPage.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 15,
-      "endColumn": 86,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./dashboard/DashboardCharts` import should occur before import of `@/hooks/useDashboard`",
-      "spanHash": "1069bf582a7772ed24a1057dfe406603e5af3e92783530b3cb85e852a13541d2",
-      "lineHash": "1069bf582a7772ed24a1057dfe406603e5af3e92783530b3cb85e852a13541d2",
-      "contextHash": "a62c45b5a1098198545d550fab461180561803e545ffa3663a162a52ed170086"
-    },
-    {
-      "file": "src/pages/DashboardPage.tsx",
-      "line": 16,
-      "column": 1,
-      "endLine": 16,
-      "endColumn": 89,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./dashboard/DashboardCards` import should occur before import of `@/hooks/useDashboard`",
-      "spanHash": "998139af35968d4bd41e1823c3f71e0c9f448c201f1002213369d75173073570",
-      "lineHash": "998139af35968d4bd41e1823c3f71e0c9f448c201f1002213369d75173073570",
-      "contextHash": "9823dbbb2a84f15b98127fd1fcd93c834ba80f220e24e46064d5a48e75fc07cc"
-    },
-    {
-      "file": "src/pages/DashboardPage.tsx",
-      "line": 17,
-      "column": 1,
-      "endLine": 17,
-      "endColumn": 67,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./dashboard/DashboardSkeleton` import should occur before import of `@/hooks/useDashboard`",
-      "spanHash": "c7d759223592606e8a711e0b3920f7f8b3933aecc26dcefd5a080a9a6ed5fd72",
-      "lineHash": "c7d759223592606e8a711e0b3920f7f8b3933aecc26dcefd5a080a9a6ed5fd72",
-      "contextHash": "d8a919c9a9f34d3225d1fdf2b4a34b960b6a17c1692167506ef710f2fdad438e"
     },
     {
       "file": "src/pages/DepartmentsPage.tsx",

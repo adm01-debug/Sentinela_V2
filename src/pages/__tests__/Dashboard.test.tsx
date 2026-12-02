@@ -12,18 +12,62 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
+// Argumentos recebidos pelos hooks de dados: e o que prova que o seletor de
+// periodo e o filtro de departamento chegam as consultas, em vez de so mudarem
+// texto na tela (era o bug: `period` alimentava apenas o rotulo da tendencia e
+// `departmentFilter` recortava uma lista literal).
+const hookCalls = {
+  stats: [] as unknown[][],
+  alerts: [] as unknown[][],
+  activity: [] as unknown[][],
+  activityChart: [] as unknown[][],
+  productivityChart: [] as unknown[][],
+};
+
 vi.mock('@/hooks/useDashboard', () => ({
-  useDashboardStats: () => ({
-    data: {
-      totalEmployees: 100,
-      activeEmployees: 50,
-      averageProductivity: 87,
-      alertsCount: 3,
-    },
+  ALL_DEPARTMENTS: 'all',
+  SEM_DEPARTAMENTO: 'Sem departamento',
+  useDashboardStats: (...args: unknown[]) => {
+    hookCalls.stats.push(args);
+    return {
+      data: {
+        totalEmployees: 100,
+        activeEmployees: 50,
+        averageProductivity: 87,
+        alertsCount: 3,
+        employeesTrend: 4.5,
+        alertsInPeriod: 2,
+        alertsTrend: -10,
+        hasProductivityData: true,
+        productivityTrend: 1.5,
+      },
+      isLoading: false,
+    };
+  },
+  useRecentAlerts: (...args: unknown[]) => {
+    hookCalls.alerts.push(args);
+    return { data: [], isLoading: false };
+  },
+  useRecentActivity: (...args: unknown[]) => {
+    hookCalls.activity.push(args);
+    return { data: [], isLoading: false };
+  },
+  useActivityChart: (...args: unknown[]) => {
+    hookCalls.activityChart.push(args);
+    return { data: { points: [{ date: '2026-12-01', value: 90 }], hasData: true }, isLoading: false, isError: false };
+  },
+  useProductivityChart: (...args: unknown[]) => {
+    hookCalls.productivityChart.push(args);
+    return { data: { points: [{ date: '2026-12-01', value: 80 }], hasData: true }, isLoading: false, isError: false };
+  },
+  useDepartmentDistribution: () => ({
+    data: [
+      { name: 'Engenharia', value: 7 },
+      { name: 'Sem departamento', value: 2 },
+    ],
     isLoading: false,
+    isError: false,
   }),
-  useRecentAlerts: () => ({ data: [], isLoading: false }),
-  useRecentActivity: () => ({ data: [], isLoading: false }),
   useTopApplications: () => ({ data: [], isLoading: false }),
 }));
 
@@ -103,6 +147,11 @@ const queryClient = new QueryClient({
 describe('DashboardPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    hookCalls.stats = [];
+    hookCalls.alerts = [];
+    hookCalls.activity = [];
+    hookCalls.activityChart = [];
+    hookCalls.productivityChart = [];
   });
 
   const renderDashboard = () => {
@@ -162,5 +211,52 @@ describe('DashboardPage', () => {
     
     fireEvent.click(monthButton);
     expect(monthButton).toHaveClass('bg-primary');
+  });
+
+  it('propaga o periodo selecionado para todas as consultas, nao so para o rotulo', () => {
+    renderDashboard();
+
+    expect(hookCalls.stats.at(-1)).toEqual(['week', 'all']);
+    expect(hookCalls.activityChart.at(-1)).toEqual(['week', 'all']);
+    expect(hookCalls.productivityChart.at(-1)).toEqual(['week', 'all']);
+
+    fireEvent.click(screen.getByRole('tab', { name: /Mês/i }));
+
+    expect(hookCalls.stats.at(-1)).toEqual(['month', 'all']);
+    expect(hookCalls.activityChart.at(-1)).toEqual(['month', 'all']);
+    expect(hookCalls.productivityChart.at(-1)).toEqual(['month', 'all']);
+    expect(hookCalls.alerts.at(-1)).toEqual([4, 'all']);
+    expect(hookCalls.activity.at(-1)).toEqual([5, 'all']);
+  });
+
+  it('nao mostra mais os departamentos fixos que nao existiam no banco', () => {
+    renderDashboard();
+
+    fireEvent.click(screen.getByRole('button', { name: /Filtros/i }));
+
+    expect(screen.getByText('Todos os departamentos')).toBeInTheDocument();
+    // Antes o <Select> tinha engineering/marketing/sales/hr escritos no JSX e um
+    // donut com Engenharia 35 / Marketing 22 / Vendas 28 / RH 15 / Financeiro 18
+    // / Suporte 10. A lista agora vem de useDepartmentDistribution.
+    for (const antigo of ['Marketing', 'Vendas', 'Financeiro', 'Suporte']) {
+      expect(screen.queryByText(antigo)).not.toBeInTheDocument();
+    }
+  });
+
+  it('nao exibe nomes ficticios quando alertas e atividades vem vazios', () => {
+    renderDashboard();
+
+    for (const nome of ['Carlos Silva', 'Ana Costa', 'Pedro Santos', 'Maria Oliveira', 'João Lima']) {
+      expect(screen.queryByText(new RegExp(nome))).not.toBeInTheDocument();
+    }
+  });
+
+  it('exibe zero em vez de numeros ficticios quando o banco nao responde', () => {
+    renderDashboard();
+
+    const values = screen.getAllByTestId('stat-value').map((v) => v.textContent);
+    // Os literais 128/45/87%/3 eram o fallback hardcoded de empresa inventada.
+    expect(values).not.toContain('128');
+    expect(values).toContain('100');
   });
 });

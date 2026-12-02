@@ -1,7 +1,19 @@
 ﻿import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Users, Activity, TrendingUp, AlertTriangle, Filter, X } from 'lucide-react';
-import { useDashboardStats, useRecentAlerts, useRecentActivity } from '@/hooks/useDashboard';
+import { type Period } from './dashboard/dashboardData';
+import { DashboardChartsRow, DepartmentPieChart, type ChartPoint } from './dashboard/DashboardCharts';
+import { DashboardAlertsCard, DashboardActivityCard } from './dashboard/DashboardCards';
+import { DashboardSkeleton } from './dashboard/DashboardSkeleton';
+import {
+  ALL_DEPARTMENTS,
+  useActivityChart,
+  useDashboardStats,
+  useDepartmentDistribution,
+  useProductivityChart,
+  useRecentActivity,
+  useRecentAlerts,
+} from '@/hooks/useDashboard';
 import { useChartColors } from '@/hooks/useChartColors';
 import { StatCard } from '@/components/StatCard';
 import { DashboardCustomizer } from '@/components/DashboardCustomizer';
@@ -11,32 +23,45 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { WelcomeBanner } from '@/components/WelcomeBanner';
 import { PageHeader } from '@/components/layout/PageHeader';
 
-import { type Period, fallbackAlerts, fallbackActivities } from './dashboard/dashboardData';
-import { DashboardChartsRow, DepartmentPieChart } from './dashboard/DashboardCharts';
-import { DashboardAlertsCard, DashboardActivityCard } from './dashboard/DashboardCards';
-import { DashboardSkeleton } from './dashboard/DashboardSkeleton';
 import { PresentationMode } from '@/components/dashboard/PresentationMode';
 import { useDashboardLayout } from '@/hooks/useDashboardLayout';
 import { AIInsights } from '@/components/dashboard/AIInsights';
 import { TopApplicationsCard } from '@/components/dashboard/TopApplicationsCard';
 import { OnboardingChecklist } from '@/components/onboarding/OnboardingChecklist';
 
-const DEPARTMENT_MAP: Record<string, string> = {
-  engineering: 'Engenharia',
-  marketing: 'Marketing',
-  sales: 'Vendas',
-  hr: 'RH',
+/** Rotulo curto para o eixo X das series diarias: 2026-12-02 -> 02/12. */
+const dayLabel = (iso: string) => {
+  const [, m, d] = iso.split('-');
+  return d && m ? `${d}/${m}` : iso;
 };
 
 export const DashboardPage = () => {
   const [period, setPeriod] = useState<Period>('week');
   const [showFilters, setShowFilters] = useState(false);
-  const [departmentFilter, setDepartmentFilter] = useState('all');
+  const [departmentFilter, setDepartmentFilter] = useState(ALL_DEPARTMENTS);
   const [now, setNow] = useState(() => new Date());
 
-  const { data: stats, isLoading: statsLoading } = useDashboardStats();
-  const { data: realAlerts } = useRecentAlerts();
-  const { data: realActivity } = useRecentActivity();
+  // Periodo e departamento alimentam TODAS as consultas — antes o seletor de
+  // periodo so trocava o texto da tendencia e o filtro de departamento so
+  // recortava uma lista literal, sem tocar em KPI, grafico, alerta ou atividade.
+  const { data: stats, isLoading: statsLoading } = useDashboardStats(period, departmentFilter);
+  const { data: realAlerts } = useRecentAlerts(4, departmentFilter);
+  const { data: realActivity } = useRecentActivity(5, departmentFilter);
+  const {
+    data: activityChart,
+    isLoading: activityLoading,
+    isError: activityError,
+  } = useActivityChart(period, departmentFilter);
+  const {
+    data: productivityChart,
+    isLoading: productivityLoading,
+    isError: productivityError,
+  } = useProductivityChart(period, departmentFilter);
+  const {
+    data: departments,
+    isLoading: departmentsLoading,
+    isError: departmentsError,
+  } = useDepartmentDistribution();
   const colors = useChartColors();
   const { t } = useTranslation();
   const { widgets } = useDashboardLayout();
@@ -52,39 +77,59 @@ export const DashboardPage = () => {
     return () => window.clearInterval(id);
   }, []);
 
+  const palette = useMemo(
+    () => [colors.primary, colors.accent, colors.success, colors.info, colors.warning, colors.destructive],
+    [colors],
+  );
+
+  // Distribuicao real por departamento (employees ativos agrupados por
+  // `department`), com a cor atribuida por posicao na paleta do tema.
   const departmentData = useMemo(() => {
-    const base = [
-      { name: 'Engenharia', value: 35, color: colors.primary },
-      { name: 'Marketing', value: 22, color: colors.accent },
-      { name: 'Vendas', value: 28, color: colors.success },
-      { name: 'RH', value: 15, color: colors.info },
-      { name: 'Financeiro', value: 18, color: colors.warning },
-      { name: 'Suporte', value: 10, color: colors.destructive },
-    ];
-    if (departmentFilter === 'all') return base;
-    const target = DEPARTMENT_MAP[departmentFilter];
-    return target ? base.filter((d) => d.name === target) : base;
-  }, [colors, departmentFilter]);
+    const rows = departments ?? [];
+    const visible =
+      departmentFilter === ALL_DEPARTMENTS ? rows : rows.filter((d) => d.name === departmentFilter);
+    return visible.map((d, i) => ({ ...d, color: palette[i % palette.length] }));
+  }, [departments, departmentFilter, palette]);
 
-  // Períodos afetam labels de tendência exibidos nos cards
-  const trendLabel = period === 'day' ? 'desde ontem' : period === 'month' ? 'este mês' : 'esta semana';
+  const departmentOptions = useMemo(() => (departments ?? []).map((d) => d.name), [departments]);
 
+  const activityPoints = useMemo<ChartPoint[]>(
+    () =>
+      activityChart?.hasData
+        ? activityChart.points.map((p) => ({ label: dayLabel(p.date), value: p.value }))
+        : [],
+    [activityChart],
+  );
+
+  const productivityPoints = useMemo<ChartPoint[]>(
+    () =>
+      productivityChart?.hasData
+        ? productivityChart.points.map((p) => ({ label: dayLabel(p.date), value: p.value }))
+        : [],
+    [productivityChart],
+  );
+
+  const trendLabel = period === 'day' ? 'vs. dia anterior' : period === 'month' ? 'vs. 30 dias anteriores' : 'vs. semana anterior';
+
+  // Tendencia so aparece quando ha serie historica para calcula-la. "Ativos
+  // agora" nao tem: `employees` guarda status atual, sem historico — por isso o
+  // card sai sem tendencia em vez de exibir um numero inventado.
   const statsCards = useMemo(() => [
-    { title: t('dashboard.totalEmployees'), value: stats?.totalEmployees ?? 128, icon: Users, iconColor: 'bg-primary/10 text-primary', trend: { value: 5.2, label: trendLabel }, accentColor: 'primary' as const },
-    { title: t('dashboard.activeNow'), value: stats?.activeEmployees ?? 45, icon: Activity, iconColor: 'bg-success/10 text-success', trend: { value: 12, label: trendLabel }, accentColor: 'success' as const, pulse: true },
-    { title: t('dashboard.productivity'), value: (stats?.averageProductivity ?? 87) + '%', icon: TrendingUp, iconColor: 'bg-warning/10 text-warning', trend: { value: 3.8, label: trendLabel }, accentColor: 'warning' as const },
-    { title: t('dashboard.alerts'), value: stats?.alertsCount ?? 3, icon: AlertTriangle, iconColor: 'bg-destructive/10 text-destructive', trend: { value: -25, label: 'vs período anterior', isPositive: true }, accentColor: 'destructive' as const },
+    { title: t('dashboard.totalEmployees'), value: stats?.totalEmployees ?? 0, icon: Users, iconColor: 'bg-primary/10 text-primary', trend: stats ? { value: stats.employeesTrend, label: `admissoes ${trendLabel}` } : undefined, accentColor: 'primary' as const },
+    { title: t('dashboard.activeNow'), value: stats?.activeEmployees ?? 0, icon: Activity, iconColor: 'bg-success/10 text-success', accentColor: 'success' as const, pulse: true },
+    { title: t('dashboard.productivity'), value: (stats?.averageProductivity ?? 0) + '%', icon: TrendingUp, iconColor: 'bg-warning/10 text-warning', trend: stats?.hasProductivityData ? { value: stats.productivityTrend, label: trendLabel } : undefined, accentColor: 'warning' as const },
+    { title: t('dashboard.alerts'), value: stats?.alertsCount ?? 0, icon: AlertTriangle, iconColor: 'bg-destructive/10 text-destructive', trend: stats ? { value: stats.alertsTrend, label: trendLabel, isPositive: stats.alertsTrend <= 0 } : undefined, accentColor: 'destructive' as const },
   ], [stats, t, trendLabel]);
 
-  const alerts = useMemo(() => realAlerts && realAlerts.length > 0 ? realAlerts : fallbackAlerts, [realAlerts]);
-  const activities = useMemo(() => realActivity && realActivity.length > 0 ? realActivity : fallbackActivities, [realActivity]);
+  const alerts = useMemo(() => realAlerts ?? [], [realAlerts]);
+  const activities = useMemo(() => realActivity ?? [], [realActivity]);
 
   if (statsLoading) return <DashboardSkeleton />;
 
-  const totalEmployees = stats?.totalEmployees ?? 128;
-  const activeEmployees = stats?.activeEmployees ?? 45;
-  const productivity = stats?.averageProductivity ?? 87;
-  const alertsCount = stats?.alertsCount ?? 3;
+  const totalEmployees = stats?.totalEmployees ?? 0;
+  const activeEmployees = stats?.activeEmployees ?? 0;
+  const productivity = stats?.averageProductivity ?? 0;
+  const alertsCount = stats?.alertsCount ?? 0;
 
   return (
     <div className="space-y-6">
@@ -123,12 +168,12 @@ export const DashboardPage = () => {
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
               className="min-h-11 min-w-11"
-              aria-label={departmentFilter !== 'all' ? 'Filtros (1 ativo)' : 'Filtros'}
+              aria-label={departmentFilter !== ALL_DEPARTMENTS ? 'Filtros (1 ativo)' : 'Filtros'}
               aria-expanded={showFilters}
             >
               <Filter className="h-4 w-4 mr-1.5" />
               Filtros
-              {departmentFilter !== 'all' && <Badge variant="secondary" className="ml-1.5 h-5 min-w-5 px-1 flex items-center justify-center">1</Badge>}
+              {departmentFilter !== ALL_DEPARTMENTS && <Badge variant="secondary" className="ml-1.5 h-5 min-w-5 px-1 flex items-center justify-center">1</Badge>}
             </Button>
             <PresentationMode
               slides={[
@@ -146,7 +191,16 @@ export const DashboardPage = () => {
                 {
                   id: 'charts',
                   title: 'Tendências & Performance',
-                  content: <DashboardChartsRow colors={colors} />,
+                  content: (
+                    <DashboardChartsRow
+                      colors={colors}
+                      period={period}
+                      activity={activityPoints}
+                      productivity={productivityPoints}
+                      isLoading={activityLoading || productivityLoading}
+                      isError={activityError || productivityError}
+                    />
+                  ),
                 },
                 {
                   id: 'ops',
@@ -155,7 +209,11 @@ export const DashboardPage = () => {
                     <div className="grid gap-4 grid-cols-1 lg:grid-cols-12">
                       <DashboardAlertsCard alerts={alerts} />
                       <DashboardActivityCard activities={activities} />
-                      <DepartmentPieChart departmentData={departmentData} />
+                      <DepartmentPieChart
+                        departmentData={departmentData}
+                        isLoading={departmentsLoading}
+                        isError={departmentsError}
+                      />
                     </div>
                   ),
                 },
@@ -171,15 +229,14 @@ export const DashboardPage = () => {
           <Select value={departmentFilter} onValueChange={setDepartmentFilter}>
             <SelectTrigger className="w-[180px]"><SelectValue placeholder="Departamento" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todos os departamentos</SelectItem>
-              <SelectItem value="engineering">Engenharia</SelectItem>
-              <SelectItem value="marketing">Marketing</SelectItem>
-              <SelectItem value="sales">Vendas</SelectItem>
-              <SelectItem value="hr">RH</SelectItem>
+              <SelectItem value={ALL_DEPARTMENTS}>Todos os departamentos</SelectItem>
+              {departmentOptions.map((name) => (
+                <SelectItem key={name} value={name}>{name}</SelectItem>
+              ))}
             </SelectContent>
           </Select>
-          {departmentFilter !== 'all' && (
-            <Button variant="ghost" size="sm" onClick={() => setDepartmentFilter('all')}>
+          {departmentFilter !== ALL_DEPARTMENTS && (
+            <Button variant="ghost" size="sm" onClick={() => setDepartmentFilter(ALL_DEPARTMENTS)}>
               <X className="h-4 w-4 mr-1" />Limpar
             </Button>
           )}
@@ -206,13 +263,28 @@ export const DashboardPage = () => {
       />
       )}
 
-      {isVisible('charts') && <DashboardChartsRow colors={colors} />}
+      {isVisible('charts') && (
+        <DashboardChartsRow
+          colors={colors}
+          period={period}
+          activity={activityPoints}
+          productivity={productivityPoints}
+          isLoading={activityLoading || productivityLoading}
+          isError={activityError || productivityError}
+        />
+      )}
 
       {/* Bottom Row */}
       <div className="grid gap-4 grid-cols-1 lg:grid-cols-12">
         {isVisible('alerts') && <DashboardAlertsCard alerts={alerts} />}
         {isVisible('activity') && <DashboardActivityCard activities={activities} />}
-        {isVisible('department') && <DepartmentPieChart departmentData={departmentData} />}
+        {isVisible('department') && (
+          <DepartmentPieChart
+            departmentData={departmentData}
+            isLoading={departmentsLoading}
+            isError={departmentsError}
+          />
+        )}
         {isVisible('apps') && <TopApplicationsCard />}
       </div>
     </div>
