@@ -3,6 +3,7 @@ import {
   callerCompanyId,
   callerCompanyScope,
   companyScope,
+  requireCronOrServiceRole,
   requireServiceRole,
   requireUserOrServiceRole,
   withCompanyScope,
@@ -184,3 +185,70 @@ for (const edge of EDGES_DE_ANALISE) {
     assertEquals(escopos, consultas, "consulta com service_role sem escopo de empresa");
   });
 }
+
+// requireCronOrServiceRole precisa FALHAR FECHADA. Antes, linha ausente em
+// cron_secrets ou erro de consulta devolviam { cron: false, isServiceRole:
+// false } em vez de lancar, e os 7 chamadores confiam na excecao: com
+// verify_jwt = false, cada funcao de cron virava endpoint aberto enquanto a
+// migration do segredo nao tivesse rodado. Aqui SUPABASE_URL aponta para host
+// inexistente, entao a consulta a cron_secrets sempre falha — exatamente o
+// cenario de "segredo indisponivel".
+function semSegredo() {
+  Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", SERVICE_KEY);
+  Deno.env.set("SUPABASE_URL", "https://project-inexistente.invalid");
+}
+
+Deno.test("requireCronOrServiceRole - segredo indisponivel e anon key recusa", async () => {
+  semSegredo();
+  await assertRejects(() =>
+    requireCronOrServiceRole(req({ apikey: "chave-publicavel" }), "data-retention-enforcer")
+  );
+});
+
+Deno.test(
+  "requireCronOrServiceRole - segredo indisponivel e x-cron-secret falso recusa",
+  async () => {
+    semSegredo();
+    await assertRejects(() =>
+      requireCronOrServiceRole(
+        req({ apikey: "chave-publicavel", "x-cron-secret": "chute" }),
+        "data-retention-enforcer"
+      )
+    );
+  }
+);
+
+Deno.test("requireCronOrServiceRole - service_role passa mesmo sem segredo", async () => {
+  semSegredo();
+  const ctx = await requireCronOrServiceRole(
+    req({ Authorization: `Bearer ${SERVICE_KEY}` }),
+    "data-retention-enforcer"
+  );
+  assertEquals(ctx.isServiceRole, true);
+  assertEquals(ctx.cron, false);
+});
+
+Deno.test(
+  "requireCronOrServiceRole - sem allowUser, JWT de usuario nao passa (expurgo nao e acao de usuario)",
+  async () => {
+    semSegredo();
+    await assertRejects(() =>
+      requireCronOrServiceRole(
+        req({ Authorization: "Bearer jwt-de-usuario-logado", apikey: "chave-publicavel" }),
+        "data-retention-enforcer"
+      )
+    );
+  }
+);
+
+Deno.test(
+  "requireCronOrServiceRole - allowUser nao afrouxa para quem nao tem credencial",
+  async () => {
+    semSegredo();
+    await assertRejects(() =>
+      requireCronOrServiceRole(req({ apikey: "chave-publicavel" }), "slack-weekly-digest", {
+        allowUser: true,
+      })
+    );
+  }
+);
