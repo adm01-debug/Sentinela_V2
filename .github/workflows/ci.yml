@@ -238,3 +238,22 @@ jobs:
         run: node scripts/ci/schema-drift-guard.mjs
       - name: Schema drift guard (testes do analisador)
         run: node --test scripts/ci/schema-drift-guard.unit.mjs
+
+  # Guarda de DDL incompatível com o tipo real da relação. O deploy de `main` do
+  # run 46804295439 morreu com `cannot create index on relation "activities"
+  # (SQLSTATE 42809) / This operation is not supported for views`: a relação é
+  # VIEW em produção. Como `supabase db push` roda cada migration em transação, a
+  # migration abortou inteira — a correção de FK e o agendamento do expurgo não
+  # foram aplicados e a migration seguinte ficou presa atrás dela. Um CREATE INDEX
+  # errado travou o pipeline de DDL de produção. Ratchet por data: só migration a
+  # partir de 20261203000000 é conferida. Sem `npm ci`: node puro.
+  view-ddl-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: DDL de tabela sobre view em migration nova
+        run: node scripts/ci/view-ddl-guard.mjs
+      - name: View DDL guard (testes do analisador)
+        run: node --test scripts/ci/view-ddl-guard.unit.mjs

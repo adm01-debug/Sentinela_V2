@@ -85,7 +85,7 @@ Corrigiu algo desta lista → atualize esta seção no mesmo PR.
 
 | Arquivo | `name:` | Gatilho | O que faz | Estado |
 |---|---|---|---|---|
-| `ci.yml` | `CI` | push/PR em `main` | 4 jobs paralelos: `quality` (eslint `src/` max-warnings 0 → `tsc --noEmit` → `npm audit \|\| true` → bundle-check), `build` (+artifact `dist/`), `test` (`vitest run`), `deno-contract-tests` | `build`/`deno-contract-tests` passam desde #90/#91; `quality`/`test` ainda vermelhos por débito real (ver causas). `npm audit` neutralizado por `\|\| true` (`:33`) |
+| `ci.yml` | `CI` | push/PR em `main` | 12 jobs paralelos: `quality` (eslint `src/` max-warnings 0 → `tsc --noEmit` → `npm audit \|\| true` → bundle-check), `build` (+artifact `dist/`), `test` (`vitest run`), `deno-contract-tests`, `deno-behavior-tests`, `deno-typecheck-ratchet`, `agent-instructions-guard`, `edge-gate-guard`, `edge-functions-covered`, `role-enum-guard`, `schema-drift-guard`, `view-ddl-guard` | todos os 12 verdes no run 46220707579 (os ratchets congelaram o débito histórico; só ocorrência nova quebra). `npm audit` neutralizado por `\|\| true` (`:33`) |
 | `lint.yml` | `Lint` | push `main`/`develop`, PR `main` | `npm run lint` + `format:check` + `type-check` | roda justamente o `npm run lint` que o `ci.yml:24-25` abandonou por causa do `--ext`. É o **único** lugar que checa Prettier |
 | `deploy.yml` | `Deploy` | push `main` + dispatch | Vercel `--prod` via `amondnet/vercel-action@v25` | secrets inexistentes; sem gate de CI |
 | `cd.yml` | *(sem `name:`)* | tag `v*` | build + `aws s3 sync dist/` + invalidação CloudFront (`us-east-1` hardcoded) | secrets inexistentes |
