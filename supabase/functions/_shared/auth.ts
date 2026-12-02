@@ -217,6 +217,52 @@ export function withCompanyScope<T>(query: T, scope: string | null): T {
 }
 
 /**
+ * Dono do recurso, para decidir se o chamador pode AGIR sobre uma linha.
+ *
+ * `callerCompanyId` devolve `null` em dois casos diferentes — service_role e
+ * usuario sem empresa — e confundir os dois numa decisao de autorizacao daria
+ * acesso de interno a quem nao tem empresa. Aqui os dois casos ficam
+ * separados: `internal` e credencial de servidor, `companyId` e a empresa do
+ * usuario (pode ser null).
+ */
+export async function callerTenant(
+  admin: {
+    rpc: (fn: string, args?: Record<string, unknown>) => PromiseLike<{ data?: unknown }>;
+  },
+  ctx: { user: { id: string } | null; isServiceRole: boolean },
+): Promise<{ internal: boolean; companyId: string | null }> {
+  if (ctx.isServiceRole) return { internal: true, companyId: null };
+  if (!ctx.user) return { internal: false, companyId: null };
+
+  return {
+    internal: false,
+    companyId: await callerCompanyId(admin, { user: ctx.user, isServiceRole: false }),
+  };
+}
+
+/**
+ * `true` quando o chamador pode agir sobre um recurso dessa empresa.
+ *
+ * Regras, nesta ordem: credencial de servidor pode tudo; recurso sem empresa
+ * (`company_id IS NULL`) e global e segue acessivel, como nas policies do
+ * banco; fora disso, so a propria empresa.
+ *
+ * Por que importa: webhook, device e integracao do Slack eram buscados por id
+ * com service_role (que ignora RLS) depois de um `has_role('admin')` GLOBAL —
+ * entao o admin da empresa A disparava o webhook da B, mandava push para o
+ * aparelho da B e reenviava a notificacao da B.
+ */
+export function mayActOnCompany(
+  tenant: { internal: boolean; companyId: string | null },
+  rowCompanyId: string | null | undefined,
+): boolean {
+  if (tenant.internal) return true;
+  if (!rowCompanyId) return true;
+
+  return tenant.companyId === rowCompanyId;
+}
+
+/**
  * Client que fala como o chamador (token dele), entao as policies (RLS) valem
  * exatamente como valem para o front. Usar service_role ignora RLS; usar este
  * client e o caminho certo em tabela sem company_id, cuja policy escopa por

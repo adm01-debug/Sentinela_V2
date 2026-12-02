@@ -9,7 +9,7 @@
  */
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { requireUserOrServiceRole } from "../_shared/auth.ts";
+import { callerTenant, mayActOnCompany, requireUserOrServiceRole } from "../_shared/auth.ts";
 
 const SEVERITY_RANK: Record<string, number> = { warning: 1, critical: 2, breached: 3 };
 const SEVERITY_COLOR: Record<string, string> = {
@@ -64,8 +64,9 @@ Deno.serve(async (req) => {
 
   // verify_jwt = true aceita a chave publicavel no gateway; o gate real
   // acontece aqui (ver _shared/auth.ts).
+  let caller: { user: { id: string } | null; isServiceRole: boolean };
   try {
-    await requireUserOrServiceRole(req);
+    caller = await requireUserOrServiceRole(req);
   } catch {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
@@ -111,6 +112,14 @@ Deno.serve(async (req) => {
     query = query.or(`company_id.eq.${company_id},company_id.is.null`);
   } else {
     query = query.is("company_id", null);
+  }
+
+  // `company_id` vem do CORPO da requisicao e decidia para qual empresa a
+  // notificacao ia. Sem validar contra o chamador, um usuario da empresa A
+  // mandava mensagem para o Slack da B informando o id dela.
+  const tenant = await callerTenant(supabase, caller);
+  if (company_id && !mayActOnCompany(tenant, company_id)) {
+    return json({ error: "forbidden_company" }, 403);
   }
 
   const { data: integrations, error } = await query;

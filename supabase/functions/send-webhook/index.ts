@@ -3,7 +3,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { checkRateLimit } from '../_shared/rateLimiting.ts';
 import { validateInput, createValidationErrorResponse, getApiVersion, sendWebhookSchemaV1, sendWebhookSchemaV2 } from '../_shared/validation.ts';
-import { requireUserOrServiceRole } from '../_shared/auth.ts';
+import { callerTenant, mayActOnCompany, requireUserOrServiceRole } from '../_shared/auth.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -99,6 +99,19 @@ serve(async (req) => {
       .single();
 
     if (webhookError || !webhook) {
+      return new Response(
+        JSON.stringify({ error: 'Webhook not found' }),
+        { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Escopo de empresa. O `has_role('admin')` que protege esta edge e GLOBAL
+    // e a configuracao e lida por id com service_role, que ignora RLS: sem esta
+    // checagem o admin da empresa A disparava o webhook cadastrado pela B, com
+    // event_type e payload a escolha dele. `webhooks.company_id` existe desde
+    // a migration 20261125193000.
+    const tenant = await callerTenant(supabase, auth);
+    if (!mayActOnCompany(tenant, webhook.company_id as string | null)) {
       return new Response(
         JSON.stringify({ error: 'Webhook not found' }),
         { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }

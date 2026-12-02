@@ -3,6 +3,8 @@ import {
   callerCompanyId,
   callerCompanyScope,
   companyScope,
+  callerTenant,
+  mayActOnCompany,
   requireCronOrServiceRole,
   requireServiceRole,
   requireUserOrServiceRole,
@@ -186,6 +188,31 @@ for (const edge of EDGES_DE_ANALISE) {
   });
 }
 
+// Contrato: as edges que buscam um recurso POR ID com service_role depois de um
+// `has_role('admin')` GLOBAL precisam checar de qual empresa o recurso e. Sem
+// isso, o admin da empresa A disparava o webhook da B, mandava push para o
+// aparelho da B, reenviava a notificacao da B e, informando
+// `target_integration_id`, redirecionava a mensagem da B para o Slack dele.
+const EDGES_COM_RECURSO_POR_ID = [
+  "send-webhook",
+  "send-push-notification",
+  "slack-notify",
+  "slack-dlq-replay",
+  "slack-dlq-bulk-replay",
+];
+
+for (const edge of EDGES_COM_RECURSO_POR_ID) {
+  Deno.test(`${edge} - confere a empresa do recurso antes de agir`, async () => {
+    const fonte = await Deno.readTextFile(new URL(`../${edge}/index.ts`, import.meta.url));
+    assertEquals(
+      fonte.includes("mayActOnCompany("),
+      true,
+      "edge age sobre recurso de outra empresa sem checar o dono"
+    );
+    assertEquals(fonte.includes("callerTenant("), true, "sem resolver a empresa do chamador");
+  });
+}
+
 // requireCronOrServiceRole precisa FALHAR FECHADA. Antes, linha ausente em
 // cron_secrets ou erro de consulta devolviam { cron: false, isServiceRole:
 // false } em vez de lancar, e os 7 chamadores confiam na excecao: com
@@ -252,3 +279,47 @@ Deno.test(
     );
   }
 );
+
+// `callerCompanyId` devolve null para service_role E para usuario sem empresa.
+// Confundir os dois numa decisao de autorizacao daria acesso de interno a quem
+// nao tem empresa, e era por esse caminho que o admin da empresa A disparava o
+// webhook da B (busca por id com service_role apos `has_role('admin')` global).
+const rpcVazio = { rpc: () => Promise.resolve({ data: null }) };
+const rpcEmpresa = (id: string) => ({ rpc: () => Promise.resolve({ data: id }) });
+
+Deno.test("callerTenant separa credencial de servidor de usuario sem empresa", async () => {
+  assertEquals(await callerTenant(rpcVazio, { user: null, isServiceRole: true }), {
+    internal: true,
+    companyId: null,
+  });
+  assertEquals(await callerTenant(rpcVazio, { user: { id: "u1" }, isServiceRole: false }), {
+    internal: false,
+    companyId: null,
+  });
+  assertEquals(
+    await callerTenant(rpcEmpresa("empresa-A"), { user: { id: "u1" }, isServiceRole: false }),
+    { internal: false, companyId: "empresa-A" }
+  );
+});
+
+Deno.test("mayActOnCompany: servidor pode tudo", () => {
+  const interno = { internal: true, companyId: null };
+  assertEquals(mayActOnCompany(interno, "empresa-B"), true);
+  assertEquals(mayActOnCompany(interno, null), true);
+});
+
+Deno.test("mayActOnCompany: usuario age na propria empresa e nos recursos globais", () => {
+  const a = { internal: false, companyId: "empresa-A" };
+  assertEquals(mayActOnCompany(a, "empresa-A"), true);
+  assertEquals(mayActOnCompany(a, null), true);
+  assertEquals(mayActOnCompany(a, undefined), true);
+  assertEquals(mayActOnCompany(a, "empresa-B"), false);
+});
+
+Deno.test("mayActOnCompany: usuario SEM empresa nao vira interno", () => {
+  const semEmpresa = { internal: false, companyId: null };
+  assertEquals(mayActOnCompany(semEmpresa, "empresa-A"), false);
+  assertEquals(mayActOnCompany(semEmpresa, "empresa-B"), false);
+  // Recurso global continua acessivel, como nas policies do banco.
+  assertEquals(mayActOnCompany(semEmpresa, null), true);
+});
