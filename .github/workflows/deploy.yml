@@ -71,7 +71,16 @@ jobs:
   # mergeada na main ficava no GitHub e a producao continuava rodando o bundle
   # antigo (foi o que aconteceu com send-password-reset, que precisou de deploy
   # manual em 261122).
+  #
+  # `needs: [migrate]` e obrigatorio: os dois jobs rodavam em PARALELO e a edge
+  # function era publicada antes da migration de que ela depende. Medido no run
+  # 46804295439: deploy-functions=success as 03:46:33 (publicou a nova
+  # data-retention-enforcer) e migrate=failure as 03:45:39 (a 20261202060000
+  # abortou). Producao ficou com codigo novo rodando contra banco antigo, e a
+  # funcao publicada sem o segredo de cron que a migration criaria — que era
+  # exatamente o buraco de autenticacao corrigido na #442.
   deploy-functions:
+    needs: [migrate]
     runs-on: ubuntu-latest
     concurrency:
       group: supabase-functions-production

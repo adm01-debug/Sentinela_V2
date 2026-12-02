@@ -9,9 +9,13 @@ on:
 permissions:
   contents: read
 
+# Na `main` NAO cancela: medido em 261202, 17 das 30 ultimas execucoes do CI na
+# main terminaram `cancelled` porque cada merge matava a execucao do commit
+# anterior — mais da metade dos commits de producao sem veredito nenhum das 12
+# guardas. Em PR o cancelamento continua (push novo invalida o anterior).
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   lint:
