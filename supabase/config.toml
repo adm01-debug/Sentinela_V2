@@ -17,6 +17,8 @@ verify_jwt = true
 verify_jwt = true
 [functions.behavior-pattern]
 verify_jwt = true
+[functions.behavioral-baseline-builder]
+verify_jwt = false
 [functions.check-geofence]
 verify_jwt = true
 [functions.delete-user-data]

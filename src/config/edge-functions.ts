@@ -22,6 +22,11 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "analyze-activity", group: "Analise", label: "Analise de atividade" },
   { name: "award-gamification-points", group: "Gamificacao", label: "Pontuação" },
   { name: "behavior-pattern", group: "Analise", label: "Padrao de comportamento" },
+  {
+    name: "behavioral-baseline-builder",
+    group: "Analise",
+    label: "Baseline comportamental (UEBA)",
+  },
   { name: "check-geofence", group: "Monitoramento", label: "Cerca virtual" },
   { name: "delete-user-data", group: "Funcao essencial", label: "Exclusão LGPD" },
   { name: "dlp-incident-report", group: "Funcao essencial", label: "Relato DLP" },

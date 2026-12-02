@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { HalfSpaceTrees, normalize, zScore } from "../_shared/halfSpaceTrees.ts";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
+import { averageDailyFeatures } from "../_shared/behavioralFeatures.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -61,66 +62,60 @@ function levelFromScore(score: number): string {
   return "low";
 }
 
+/**
+ * Metricas da janela atual, na MESMA unidade do baseline: media por dia.
+ *
+ * Antes esta funcao devolvia o TOTAL da janela e comparava com a media diaria
+ * de `behavioral_baselines`. Para period "7d" (168h) isso inflava toda feature
+ * de contagem em ~7x, levando z-score e score de risco para cima de qualquer
+ * funcionario com atividade normal. Tambem faltavam `work_hours_start` e
+ * `work_hours_end`, que o `FEATURE_TO_FACTOR` mapeia: sem a chave, o calculo
+ * usava `?? 0` contra media ~13h e dava z ~= -3,2 para todos. As duas pontas
+ * agora saem da mesma funcao (`_shared/behavioralFeatures.ts`).
+ */
 async function computeCurrentMetrics(
   supabase: SupabaseClient,
   employeeName: string,
   hours: number
 ): Promise<Record<string, number>> {
   const since = new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
-  const metrics: Record<string, number> = {
-    daily_keystrokes: 0,
-    daily_clicks: 0,
-    daily_apps_used: 0,
-    weekend_activity_ratio: 0,
-    night_activity_ratio: 0,
-    clipboard_dlp_matches_per_day: 0,
-    screenshot_violations_per_day: 0,
-  };
 
-  const { data: keys } = await supabase
-    .from("keystroke_logs")
-    .select("keystrokes_count, recorded_at")
-    .eq("employee_name", employeeName)
-    .gte("recorded_at", since)
-    .limit(5000);
+  const [keysRes, clicksRes, dlpRes, shotsRes] = await Promise.all([
+    supabase
+      .from("keystroke_logs")
+      .select("recorded_at, keystrokes_count")
+      .eq("employee_name", employeeName)
+      .gte("recorded_at", since)
+      .limit(5000),
+    supabase
+      .from("click_logs")
+      .select("recorded_at, app_name")
+      .eq("employee_name", employeeName)
+      .gte("recorded_at", since)
+      .limit(5000),
+    supabase
+      .from("dlp_incidents")
+      .select("detected_at")
+      .eq("employee_name", employeeName)
+      .gte("detected_at", since)
+      .limit(5000),
+    supabase
+      .from("security_violations")
+      .select("created_at")
+      .eq("employee_name", employeeName)
+      .not("screenshot_url", "is", null)
+      .gte("created_at", since)
+      .limit(5000),
+  ]);
 
-  let nightCount = 0;
-  let weekendCount = 0;
-  const startHours: number[] = [];
-  for (const k of (keys as Array<{ keystrokes_count: number; recorded_at: string }> | null) || []) {
-    metrics.daily_keystrokes += k.keystrokes_count || 0;
-    const d = new Date(k.recorded_at);
-    const h = d.getUTCHours();
-    const dow = d.getUTCDay();
-    if (h < 6 || h > 22) nightCount++;
-    if (dow === 0 || dow === 6) weekendCount++;
-    startHours.push(h);
-  }
-
-  const { data: clicks } = await supabase
-    .from("click_logs")
-    .select("recorded_at, app_name")
-    .eq("employee_name", employeeName)
-    .gte("recorded_at", since)
-    .limit(5000);
-
-  const apps = new Set<string>();
-  for (const c of (clicks as Array<{ recorded_at: string; app_name: string | null }> | null) || []) {
-    metrics.daily_clicks++;
-    if (c.app_name) apps.add(c.app_name);
-  }
-  metrics.daily_apps_used = apps.size;
-  metrics.night_activity_ratio = nightCount;
-  metrics.weekend_activity_ratio = weekendCount;
-
-  const { data: dlp } = await supabase
-    .from("dlp_incidents")
-    .select("id")
-    .eq("employee_name", employeeName)
-    .gte("detected_at", since);
-  metrics.clipboard_dlp_matches_per_day = ((dlp as unknown[]) || []).length;
-
-  return metrics;
+  return averageDailyFeatures({
+    keystrokes: ((keysRes.data as Array<{ recorded_at: string; keystrokes_count: number | null }> | null) ?? []),
+    clicks: ((clicksRes.data as Array<{ recorded_at: string; app_name: string | null }> | null) ?? []),
+    dlpIncidents: (((dlpRes.data as Array<{ detected_at: string }> | null) ?? [])).map((r) => ({ at: r.detected_at })),
+    screenshotViolations: (((shotsRes.data as Array<{ created_at: string }> | null) ?? [])).map((r) => ({
+      at: r.created_at,
+    })),
+  });
 }
 
 async function processEmployee(
