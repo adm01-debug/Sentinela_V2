@@ -1,8 +1,9 @@
 # Mapa do repositório — referência para agentes
 
-Ler quando precisar saber onde fica algo, **antes** de buscar por texto. Não há grafo de código nem
-inventário gerado neste repo (verificado: nenhuma ocorrência de `graphify`, `ai-context`, `inventario`
-ou `contexto`), então este arquivo é o índice.
+Ler quando precisar saber onde fica algo, **antes** de buscar por texto. Este arquivo é o mapa escrito à
+mão; **há também um retrato gerado do código**, mais detalhado e refeito a cada 30 min, na branch
+`contexto` (`git show origin/contexto:docs/contexto/codigo/INDEX.md`) — ver `AGENTS.md`, seção "Grafo de
+código". A afirmação anterior, de que não havia grafo nem inventário gerado neste repo, estava errada.
 
 ## Onde olhar primeiro
 
