@@ -7,6 +7,7 @@
  */
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { callerTenant, mayActOnCompany } from '../_shared/auth.ts';
 
 const MAX_BATCH = 50;
 const DELAY_MS = 300;
@@ -113,11 +114,20 @@ Deno.serve(async (req) => {
 
   const { data: integration, error: intErr } = await admin
     .from('slack_integrations')
-    .select('id, name, webhook_url, is_active, auto_paused_at')
+    .select('id, name, webhook_url, is_active, auto_paused_at, company_id')
     .eq('id', integrationId)
     .maybeSingle();
   if (intErr) return json({ error: intErr.message }, 500);
   if (!integration) return json({ error: 'integration_not_found' }, 404);
+  // Escopo de empresa. O `has_role('admin')` acima e GLOBAL e a integracao e
+  // buscada por id com service_role, que ignora RLS. Sem isto o admin da
+  // empresa A reenviava a notificacao da B para o Slack da B — e, informando
+  // `target_integration_id`, redirecionava a mensagem da B para o Slack dele.
+  const tenant = await callerTenant(admin, { user: userRes.user, isServiceRole: false });
+  if (!mayActOnCompany(tenant, (integration as { company_id: string | null }).company_id)) {
+    return json({ error: 'integration_not_found' }, 404);
+  }
+
   if (!integration.is_active || integration.auto_paused_at) {
     return json(
       { error: 'integration_inactive', hint: 'Reative a integração antes de reenviar.' },

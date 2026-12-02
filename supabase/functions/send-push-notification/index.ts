@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
-import { requireUserOrServiceRole } from "../_shared/auth.ts";
+import { callerTenant, mayActOnCompany, requireUserOrServiceRole } from "../_shared/auth.ts";
 import {
   createWebPushServer,
   isGoneSubscription,
@@ -211,12 +211,24 @@ serve(async (req) => {
 
     let deviceTokens = [...legacyDeviceTokens];
     if (requestedDeviceId) {
+      // Escopo de empresa: o aparelho e buscado por id com service_role, que
+      // ignora RLS. Sem isto, admin/gerente da empresa A mandava push para o
+      // aparelho de alguem da B. `mobile_devices.company_id` existe desde a
+      // migration 20261125193000.
       const { data: device, error: deviceError } = await admin
         .from("mobile_devices")
-        .select("push_token")
+        .select("push_token, company_id")
         .eq("id", requestedDeviceId)
         .maybeSingle();
       if (deviceError) throw deviceError;
+
+      const tenant = await callerTenant(admin, caller);
+      if (
+        device &&
+        !mayActOnCompany(tenant, (device as { company_id: string | null }).company_id)
+      ) {
+        return json({ error: "Forbidden: aparelho de outra empresa" }, 403);
+      }
       if (device?.push_token) deviceTokens.push(device.push_token);
     }
     deviceTokens = [...new Set(deviceTokens)];
