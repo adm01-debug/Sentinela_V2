@@ -99,9 +99,12 @@ describe("IntegrationsHealthPage", () => {
     // O nome aparece no canal essencial e, por consequencia, no canal completo.
     expect(screen.getAllByText(/delete-user-data/).length).toBeGreaterThan(0);
   });
-  it("confere no gateway as 51 funcoes publicadas do catalogo", async () => {
+  it("confere no gateway todas as funcoes publicadas do catalogo", async () => {
+    // Derivado de EDGE_FUNCTIONS: o numero estava escrito a mao (51) e
+    // quebrava a cada edge nova, sem apontar nada de errado no produto.
+    const total = EDGE_FUNCTIONS.length;
     renderPage();
-    await waitFor(() => expect(screen.getByText("51/51")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(`${total}/${total}`)).toBeTruthy());
     const alvos = (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.map((c) =>
       String(c[0])
     );
