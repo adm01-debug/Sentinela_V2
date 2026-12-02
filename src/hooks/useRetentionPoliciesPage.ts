@@ -11,9 +11,11 @@ import { useToast } from "@/hooks/use-toast";
  *    e grava `recording_sessions.expires_at`; sem politica, cai para 30 dias.
  *  - `expire-recordings` usa `data_type = 'file_transfers'` para apagar eventos
  *    vencidos; sem politica, cai para 90 dias (DEFAULT_FILE_TRANSFER_DAYS).
- *
- * Os outros quatro tipos ainda nao tem job de expurgo: a politica fica guardada
- * e a tela marca explicitamente "ainda nao aplicada" em vez de prometer efeito.
+ *  - `data-retention-enforcer` (cron diario 03:40 UTC) aplica os outros quatro:
+ *    `screenshots` -> screen_captures, `keystrokes` -> keystroke_logs,
+ *    `activity_logs` -> activities e `violations` -> security_violations.
+ *    Diferente dos dois acima, ele NAO tem padrao embutido: sem politica ativa
+ *    nada e descartado, porque dado apagado nao volta.
  *
  * Regra de precedencia (identica a das edges): politica ativa da empresa vence a
  * global (`company_id IS NULL`), que vence o padrao embutido no codigo.

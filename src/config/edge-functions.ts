@@ -28,6 +28,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
     label: "Baseline comportamental (UEBA)",
   },
   { name: "check-geofence", group: "Monitoramento", label: "Cerca virtual" },
+  { name: "data-retention-enforcer", group: "Retencao", label: "Expurgo por retencao" },
   { name: "delete-user-data", group: "Funcao essencial", label: "Exclusão LGPD" },
   { name: "dlp-incident-report", group: "Funcao essencial", label: "Relato DLP" },
   { name: "dlp-policy-sync", group: "DLP", label: "Sincronizacao de politica" },
