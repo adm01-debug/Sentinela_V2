@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
-    await requireCronOrServiceRole(req, 'slack-mttr-monitor');
+    await requireCronOrServiceRole(req, 'slack-mttr-monitor', { allowUser: true });
   } catch {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,

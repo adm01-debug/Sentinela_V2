@@ -119,7 +119,7 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
-    await requireCronOrServiceRole(req, 'slack-weekly-digest');
+    await requireCronOrServiceRole(req, 'slack-weekly-digest', { allowUser: true });
   } catch {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,

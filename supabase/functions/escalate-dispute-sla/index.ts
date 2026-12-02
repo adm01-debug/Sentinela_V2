@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
   const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
   try {
-    await requireCronOrServiceRole(req, 'escalate-dispute-sla');
+    await requireCronOrServiceRole(req, 'escalate-dispute-sla', { allowUser: true });
   } catch {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,

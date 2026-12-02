@@ -118,11 +118,27 @@ export async function requireServiceRole(req: Request) {
  * mora em public.cron_secrets (RLS sem policy: so service_role le). O job
  * recebe o header pela migration que re-agenda o cron.
  *
- * Enquanto a tabela/linha nao existir (migration pendente) o comportamento
- * anterior e mantido, para o deploy da funcao poder chegar antes do DDL sem
- * derrubar o job por 401.
+ * FALHA FECHADA. Antes, linha ausente em cron_secrets ou erro na consulta
+ * devolviam `{ cron: false, isServiceRole: false }` em vez de lancar — e os 7
+ * chamadores confiam na excecao, descartando o retorno. Com `verify_jwt = false`
+ * no config.toml e a chave publicavel embutida no bundle do front, isso
+ * transformava cada funcao de cron em endpoint ABERTO enquanto a migration do
+ * segredo nao tivesse rodado. Foi o caso de `data-retention-enforcer`, cujo
+ * segredo ficou preso atras da migration 20261202060000 que abortou: qualquer
+ * pessoa com a anon key podia disparar DELETE em massa em screen_captures,
+ * keystroke_logs, activities e security_violations. Agora, sem segredo valido,
+ * a credencial de servidor e exigida.
+ *
+ * `allowUser` existe porque tres funcoes tambem tem botao "executar agora" na
+ * tela de admin (slack-mttr-monitor, slack-weekly-digest e escalate-dispute-sla,
+ * invocadas com o JWT do usuario). As demais sao so cron/servidor: usuario
+ * logado nao dispara expurgo, recalculo de baseline nem drenagem da fila SIEM.
  */
-export async function requireCronOrServiceRole(req: Request, cronName: string) {
+export async function requireCronOrServiceRole(
+  req: Request,
+  cronName: string,
+  opts: { allowUser?: boolean } = {},
+) {
   const provided = req.headers.get('x-cron-secret') ?? '';
   const admin = createClient(
     Deno.env.get('SUPABASE_URL') ?? '',
@@ -130,18 +146,21 @@ export async function requireCronOrServiceRole(req: Request, cronName: string) {
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
 
-  const { data, error } = await admin
+  const { data } = await admin
     .from('cron_secrets')
     .select('secret')
     .eq('name', cronName)
     .maybeSingle();
 
   const expected = typeof data?.secret === 'string' ? data.secret : '';
-  if (error || !expected) return { cron: false, isServiceRole: false };
+  if (expected && provided && provided === expected) {
+    return { cron: true, isServiceRole: false };
+  }
 
-  if (provided && provided === expected) return { cron: true, isServiceRole: false };
-
-  return requireUserOrServiceRole(req);
+  const ctx = opts.allowUser
+    ? await requireUserOrServiceRole(req)
+    : await requireServiceRole(req);
+  return { cron: false, isServiceRole: ctx.isServiceRole };
 }
 
 /**
