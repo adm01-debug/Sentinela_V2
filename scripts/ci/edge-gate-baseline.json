@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-12-02",
   "exceptions": [
     {
       "function": "health-check",
@@ -9,6 +9,10 @@
     {
       "function": "mcp-query",
       "reason": "gate proprio comparado com env: exige header x-mcp-secret igual a MCP_SECRET antes de qualquer consulta"
+    },
+    {
+      "function": "verify-report",
+      "reason": "publico por desenho: portal de verificacao do QR impresso no PDF, lido por auditor externo sem conta. Responde apenas found/signature_matches e metadado nao sensivel; a assinatura armazenada nunca e devolvida, e ha limite de 20 verificacoes por minuto por IP"
     }
   ]
 }
