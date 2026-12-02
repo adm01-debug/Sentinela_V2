@@ -64,8 +64,13 @@ describe("Codificação dos textos", () => {
   it("os textos do Dashboard usam acentuação correta", () => {
     const dashboard = readFileSync("src/pages/DashboardPage.tsx", "utf-8");
 
-    expect(dashboard).toContain("vs período anterior");
+    // Ancoras de acentuacao independentes de redacao: a guarda e de BYTE, nao
+    // de texto. A versao anterior checava a frase literal "vs período anterior"
+    // e quebrava quando o rotulo mudava, sem nada de errado na codificacao.
     expect(dashboard).toContain('aria-label="Período"');
+    expect(dashboard).toContain("Mês");
+    expect(dashboard).toContain("anterior");
+    expect(dashboard).toMatch(/[áâãàéêíóôõúüç]/i);
     expect(MOJIBAKE.test(dashboard)).toBe(false);
   });
 });
