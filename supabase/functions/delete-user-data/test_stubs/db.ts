@@ -15,13 +15,31 @@ export const state: {
   authenticated: boolean;
   calls: Call[];
   adminId: string;
-} = { tables: {}, company: null, authenticated: true, calls: [], adminId: "admin-1" };
+  // Tabelas que este projeto nao tem (o repo nao rastreia migrations e a camada
+  // particionada pode nao existir): o PostgREST responde erro, nao lista vazia.
+  ausentes: Set<string>;
+} = {
+  tables: {},
+  company: null,
+  authenticated: true,
+  calls: [],
+  adminId: "admin-1",
+  ausentes: new Set(),
+};
 
-export function resetState(seed: Record<string, Row[]>) {
+export function resetState(seed: Record<string, Row[]>, ausentes: string[] = []) {
   state.tables = seed;
   state.company = "company-1";
   state.authenticated = true;
   state.calls = [];
+  state.ausentes = new Set(ausentes);
+}
+
+function erroTabelaAusente(table: string) {
+  return {
+    message: `Could not find the table 'public.${table}' in the schema cache`,
+    code: "42P01",
+  };
 }
 
 function matches(row: Row, filters: Array<[string, unknown]>) {
@@ -52,6 +70,9 @@ function query(table: string) {
         eq(column: string, value: unknown) {
           const all: Array<[string, unknown]> = [...filters, [column, value]];
           state.calls.push({ table, op: "delete", filters: all });
+          if (state.ausentes.has(table)) {
+            return Promise.resolve({ error: erroTabelaAusente(table) });
+          }
           state.tables[table] = (state.tables[table] ?? []).filter((row) => !matches(row, all));
           return Promise.resolve({ error: null });
         },
@@ -64,6 +85,13 @@ function query(table: string) {
     },
     then(resolve: (value: unknown) => unknown, reject?: (reason: unknown) => unknown) {
       state.calls.push({ table, op: countMode ? "count" : "select", filters: [...filters] });
+      if (state.ausentes.has(table)) {
+        return Promise.resolve({
+          data: null,
+          count: null,
+          error: erroTabelaAusente(table),
+        }).then(resolve, reject);
+      }
       const rows = (state.tables[table] ?? []).filter((row) => matches(row, filters));
       const data = headMode ? null : rows;
       return Promise.resolve({ data, count: countMode ? rows.length : null, error: null }).then(

@@ -48,6 +48,16 @@ function seed(): Record<string, Row[]> {
       { id: "k3", employee_name: "Maria Souza Lima" },
     ],
     click_logs: [{ id: "c1", employee_name: "Maria Souza" }],
+    // O defeito: produtividade ficava no banco depois do expurgo.
+    productivity_logs: [
+      { id: "pr1", employee_name: "Maria Souza" },
+      { id: "pr2", employee_name: "Maria Souza Lima" },
+    ],
+    dlp_incidents: [{ id: "d1", employee_name: "Maria Souza" }],
+    user_risk_scores: [{ id: "r1", employee_id: EMPLOYEE_ID }],
+    // Jornada de trabalho tem guarda legal propria: NAO deve ser apagada.
+    attendance_records: [{ id: "a1", employee_id: EMPLOYEE_ID }],
+    time_entries: [{ id: "t1", employee_id: EMPLOYEE_ID }],
     employee_points: [{ id: "p1", employee_id: EMPLOYEE_ID }],
     audit_logs: [],
   };
@@ -83,8 +93,19 @@ test("dry_run conta por tabela e nunca apaga", async () => {
   assertEquals(body.counts.find((c: { table: string }) => c.table === "keystroke_logs").rows, 2);
   assertEquals(body.counts.find((c: { table: string }) => c.table === "click_logs").rows, 1);
   assertEquals(body.counts.find((c: { table: string }) => c.table === "employee_points").rows, 1);
-  // 2 teclas + 1 clique + 1 ponto + o proprio cadastro: tabelas vazias contam 0.
-  assertEquals(body.total_rows, 5);
+  assertEquals(body.counts.find((c: { table: string }) => c.table === "productivity_logs").rows, 1);
+  // 2 teclas + 1 clique + 1 produtividade + 1 DLP + 1 score + 1 ponto + o
+  // proprio cadastro: tabelas vazias contam 0.
+  assertEquals(body.total_rows, 8);
+  // Jornada nem aparece na contagem: nao e alvo do expurgo.
+  assertEquals(
+    body.counts.some((c: { table: string }) => c.table === "attendance_records"),
+    false
+  );
+  assertEquals(
+    body.retained.map((r: { table: string }) => r.table).includes("attendance_records"),
+    true
+  );
   assertEquals(deletes().length, 0);
   assertEquals(state.tables.keystroke_logs.length, 3);
 });
@@ -128,6 +149,88 @@ test("apaga so os dados do titular e registra a trilha", async () => {
   assertEquals(audit.entity_id, EMPLOYEE_ID);
   assertEquals(audit.module, "compliance");
   assertStringIncludes(String(audit.description), "LGPD");
+  const novos = audit.new_values as { tables: string[]; retained_tables: string[] };
+  assertEquals(novos.tables.includes("productivity_logs"), true);
+  assertEquals(novos.retained_tables.includes("attendance_records"), true);
+});
+
+// O pedido respondia `success: true` deixando a produtividade inteira do
+// titular no banco: a lista cobria 9 tabelas por nome num banco com 74.
+test("apaga produtividade, DLP e perfil de risco do titular", async () => {
+  resetState(seed());
+  const response = await call({ employee_id: EMPLOYEE_ID, confirm_name: "Maria Souza" });
+  assertEquals(response.status, 200);
+
+  assertEquals(state.tables.productivity_logs.length, 1);
+  assertEquals(state.tables.productivity_logs[0].employee_name, "Maria Souza Lima");
+  assertEquals(state.tables.dlp_incidents.length, 0);
+  assertEquals(state.tables.user_risk_scores.length, 0);
+});
+
+// Apagar ponto a pedido do titular trocaria um problema de privacidade por um
+// problema trabalhista (LGPD art. 16, I: obrigacao legal).
+test("nao toca em jornada de trabalho, e diz na resposta que retiveu", async () => {
+  resetState(seed());
+  const response = await call({ employee_id: EMPLOYEE_ID, confirm_name: "Maria Souza" });
+  const body = await response.json();
+
+  assertEquals(state.tables.attendance_records.length, 1);
+  assertEquals(state.tables.time_entries.length, 1);
+  const tabelasApagadas = deletes().map((c) => c.table);
+  assertEquals(tabelasApagadas.includes("attendance_records"), false);
+  assertEquals(tabelasApagadas.includes("time_entries"), false);
+  assertEquals(tabelasApagadas.includes("dsar_requests"), false);
+  assertEquals(tabelasApagadas.includes("audit_logs"), false);
+
+  const retidas: Array<{ table: string; reason: string }> = body.retained;
+  for (const r of retidas) assertEquals(typeof r.reason, "string");
+  assertEquals(retidas.length >= 5, true);
+});
+
+// Sem isto, uma tabela ausente (o repo nao rastreia migrations, e a camada
+// particionada pode nao existir) derrubava a resposta inteira para 500 e o
+// titular ficava sem saber se os dados dele sairam.
+test("tabela que nao existe neste projeto nao reprova o expurgo", async () => {
+  resetState(seed(), [
+    "keystroke_logs_partitioned",
+    "click_logs_partitioned",
+    "mobile_activity_logs_partitioned",
+    "productivity_logs_partitioned",
+    "agent_keys",
+  ]);
+  const response = await call({ employee_id: EMPLOYEE_ID, confirm_name: "Maria Souza" });
+  assertEquals(response.status, 200);
+  const body = await response.json();
+  assertEquals(body.success, true);
+  assertEquals(body.failures, 0);
+
+  const puladas = (body.results as Array<{ table: string; skipped?: boolean }>)
+    .filter((r) => r.skipped)
+    .map((r) => r.table);
+  assertEquals(puladas.includes("agent_keys"), true);
+  assertEquals(puladas.includes("productivity_logs_partitioned"), true);
+
+  // O que existe continua sendo apagado.
+  assertEquals(state.tables.productivity_logs.length, 1);
+  const novos = state.tables.audit_logs.at(-1)!.new_values as {
+    tables: string[];
+    skipped_tables: string[];
+  };
+  assertEquals(novos.tables.includes("agent_keys"), false);
+  assertEquals(novos.skipped_tables.includes("agent_keys"), true);
+});
+
+// Erro real (permissao, FK) TEM de continuar reprovando: senao o titular recebe
+// "apagado" com dado dele ainda no banco.
+test("dry_run com tabela ausente ainda responde sucesso e conta zero", async () => {
+  resetState(seed(), ["agent_keys"]);
+  const response = await call({ employee_id: EMPLOYEE_ID, dry_run: true });
+  assertEquals(response.status, 200);
+  const body = await response.json();
+  const linha = body.counts.find((c: { table: string }) => c.table === "agent_keys");
+  assertEquals(linha.rows, 0);
+  assertEquals(linha.skipped, true);
+  assertEquals(deletes().length, 0);
 });
 
 test("recusa funcionario de outra empresa", async () => {

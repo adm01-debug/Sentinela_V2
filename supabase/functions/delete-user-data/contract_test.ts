@@ -3,6 +3,7 @@ import {
   assertEquals,
   assertStringIncludes,
 } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { alvosDeExpurgo, RETIDAS_POR_LEI } from "../_shared/lgpdPurge.ts";
 
 // Contrato estatico da edge `delete-user-data` (LGPD - direito ao esquecimento).
 //
@@ -17,13 +18,6 @@ const TYPES = new URL("../../../src/integrations/supabase/types.ts", import.meta
 
 async function fonteEdge(): Promise<string> {
   return await Deno.readTextFile(EDGE);
-}
-
-/** Extrai os itens de um array `const NOME = [ "a", "b" ]` do fonte. */
-function listaConstante(fonte: string, nome: string): string[] {
-  const bloco = fonte.match(new RegExp(`const ${nome} = \\[([\\s\\S]*?)\\];`));
-  assert(bloco, `lista ${nome} nao encontrada na edge`);
-  return [...bloco[1].matchAll(/"([a-z_]+)"/g)].map((m) => m[1]);
 }
 
 Deno.test(
@@ -79,9 +73,12 @@ Deno.test("delete-user-data - registra a exclusao em audit_logs", async () => {
 });
 
 Deno.test("delete-user-data - toda tabela apagada existe no schema tipado", async () => {
-  const fonte = await fonteEdge();
   const tipos = await Deno.readTextFile(TYPES);
-  const tabelas = [...listaConstante(fonte, "BY_NAME"), ...listaConstante(fonte, "BY_ID")];
+  // A lista saiu do handler para `_shared/lgpdPurge.ts` (que tem teste proprio):
+  // importar o modulo le o valor de verdade, em vez de casar regex no fonte.
+  const tabelas = alvosDeExpurgo("Fulano", "11111111-1111-1111-1111-111111111111").map(
+    (a) => a.table
+  );
 
   assert(tabelas.length >= 15, `esperava ao menos 15 tabelas, achei ${tabelas.length}`);
   assertEquals(new Set(tabelas).size, tabelas.length, "tabela repetida na lista de exclusao");
@@ -101,14 +98,46 @@ Deno.test("delete-user-data - toda tabela apagada existe no schema tipado", asyn
 
 Deno.test("delete-user-data - nome, coluna e escopo de cada alvo sao coerentes", async () => {
   const fonte = await fonteEdge();
-  const alvos = fonte.match(/const targets = \[[\s\S]*?\n {4}\];/);
-  assert(alvos, "montagem de alvos nao encontrada");
-  const bloco = alvos[0];
-  assertStringIncludes(bloco, "employee_name");
-  assertStringIncludes(bloco, "employeeName");
-  assertStringIncludes(bloco, "employee_id");
-  assertStringIncludes(bloco, 'table === "employees" ? "id" : "employee_id"');
+  assertStringIncludes(fonte, 'from "../_shared/lgpdPurge.ts"');
+  assertStringIncludes(fonte, "alvosDeExpurgo(String(employeeName), employeeId)");
+
+  const alvos = alvosDeExpurgo("Fulano", "11111111-1111-1111-1111-111111111111");
+  for (const alvo of alvos) {
+    assertEquals(["employee_name", "employee_id", "id"].includes(alvo.column), true, alvo.table);
+    // Nome de funcionario filtra por nome; id filtra por id. `employees` e o
+    // unico cujo id esta na coluna `id`, nao em `employee_id`.
+    if (alvo.column === "employee_name") {
+      assertEquals(alvo.value, "Fulano");
+    } else {
+      assertEquals(alvo.value, "11111111-1111-1111-1111-111111111111");
+      assertEquals(alvo.column, alvo.table === "employees" ? "id" : "employee_id");
+    }
+  }
+  assertEquals(
+    alvos.filter((a) => a.column === "id").map((a) => a.table),
+    ["employees"]
+  );
 });
+
+// O expurgo cobria 9 tabelas por nome num banco com 74: a produtividade inteira
+// do titular ficava la com o pedido respondendo sucesso.
+Deno.test(
+  "delete-user-data - a telemetria do titular entra, a jornada de trabalho nao",
+  async () => {
+    const tabelas = alvosDeExpurgo("Fulano", "11111111-1111-1111-1111-111111111111").map(
+      (a) => a.table
+    );
+    for (const t of ["productivity_logs", "dlp_incidents", "user_risk_scores", "points_history"]) {
+      assert(tabelas.includes(t), `faltou ${t} no expurgo`);
+    }
+    for (const { table, reason } of RETIDAS_POR_LEI) {
+      assertEquals(tabelas.includes(table), false, `${table} nao devia ser apagada`);
+      assert(reason.trim().length > 10, `retencao de ${table} sem motivo escrito`);
+    }
+    const fonte = await fonteEdge();
+    assertStringIncludes(fonte, "retained: RETIDAS_POR_LEI");
+  }
+);
 
 Deno.test("delete-user-data - declarada no config.toml com verify_jwt explicito", async () => {
   const config = await Deno.readTextFile(new URL("../../config.toml", import.meta.url));
