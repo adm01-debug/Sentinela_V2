@@ -23,6 +23,15 @@ interface RecentActivityItem {
 const periodDays = (period: 'day' | 'week' | 'month') =>
   period === 'day' ? 1 : period === 'week' ? 7 : 30;
 
+/**
+ * Janela dos graficos. `productivity_logs.recorded_date` e `date`, nao
+ * timestamp: a granularidade mais fina do banco e DIARIA. Por isso "Dia" nao
+ * gera serie por hora — cai para 7 dias, e o titulo do card informa a janela
+ * real em vez de preencher o grafico com dado inventado.
+ */
+export const chartDays = (period: 'day' | 'week' | 'month') =>
+  period === 'month' ? 30 : 7;
+
 const startDateISO = (days: number) => {
   const d = new Date();
   d.setDate(d.getDate() - (days - 1));
@@ -30,26 +39,109 @@ const startDateISO = (days: number) => {
   return d.toISOString().slice(0, 10);
 };
 
-export const useDashboardStats = () => {
-  return useQuery({
-    queryKey: queryKeys.dashboard.stats(),
-    queryFn: async () => {
-      const since = startDateISO(7);
-      const prevSince = startDateISO(14);
+export const ALL_DEPARTMENTS = 'all';
+export const SEM_DEPARTAMENTO = 'Sem departamento';
 
-      const [employeesRes, violationsRes, prodRes, prodPrevRes] = await Promise.all([
-        supabase.from('employees').select('id, status', { count: 'exact' }),
-        supabase.from('security_violations').select('id', { count: 'exact' }).eq('read', false),
-        supabase
-          .from('productivity_logs')
-          .select('productive_time_seconds, unproductive_time_seconds, neutral_time_seconds')
-          .gte('recorded_date', since),
-        supabase
-          .from('productivity_logs')
-          .select('productive_time_seconds, unproductive_time_seconds, neutral_time_seconds')
-          .gte('recorded_date', prevSince)
-          .lt('recorded_date', since),
-      ]);
+/**
+ * Resolve o filtro de departamento para a lista de nomes de funcionario.
+ * `productivity_logs` e `security_violations` nao tem `employee_id` nem
+ * `department` — so `employee_name` —, entao filtrar por departamento exige
+ * resolver os nomes em `employees` antes. Retorna `null` quando o filtro e
+ * "todos" (nenhuma restricao) e `[]` quando o departamento nao tem ninguem.
+ */
+const resolveDepartmentEmployeeNames = async (
+  department?: string,
+): Promise<string[] | null> => {
+  if (!department || department === ALL_DEPARTMENTS) return null;
+  const query = supabase.from('employees').select('name');
+  const { data, error } =
+    department === SEM_DEPARTAMENTO
+      ? await query.is('department', null)
+      : await query.eq('department', department);
+  if (error) throw error;
+  return (data || []).map((r) => r.name as string).filter(Boolean);
+};
+
+const pctChange = (current: number, previous: number) => {
+  if (previous > 0) return Number((((current - previous) / previous) * 100).toFixed(1));
+  return current > 0 ? 100 : 0;
+};
+
+/**
+ * Distribuicao real de funcionarios ativos por departamento — substitui a lista
+ * literal que alimentava o donut "Por Departamento" no dashboard.
+ */
+export const useDepartmentDistribution = () => {
+  return useQuery<Array<{ name: string; value: number }>>({
+    queryKey: [...queryKeys.dashboard.all, 'department-distribution'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('employees')
+        .select('department, status')
+        .eq('status', 'active');
+
+      if (error) throw error;
+
+      const counts = new Map<string, number>();
+      for (const row of data || []) {
+        const dep = ((row.department as string | null) || '').trim() || SEM_DEPARTAMENTO;
+        counts.set(dep, (counts.get(dep) || 0) + 1);
+      }
+      return Array.from(counts.entries())
+        .map(([name, value]) => ({ name, value }))
+        .sort((a, b) => b.value - a.value);
+    },
+    ...queryPresets.dashboard,
+  });
+};
+
+export const useDashboardStats = (
+  period: 'day' | 'week' | 'month' = 'week',
+  department: string = ALL_DEPARTMENTS,
+) => {
+  return useQuery({
+    queryKey: [...queryKeys.dashboard.stats(), period, department],
+    queryFn: async () => {
+      const days = periodDays(period);
+      const since = startDateISO(days);
+      const prevSince = startDateISO(days * 2);
+      const names = await resolveDepartmentEmployeeNames(department);
+
+      const employeesQuery = supabase
+        .from('employees')
+        .select('id, status, created_at', { count: 'exact' });
+      const unreadQuery = supabase
+        .from('security_violations')
+        .select('id', { count: 'exact' })
+        .eq('read', false);
+      const violNowQuery = supabase
+        .from('security_violations')
+        .select('id', { count: 'exact' })
+        .gte('created_at', `${since}T00:00:00.000Z`);
+      const violPrevQuery = supabase
+        .from('security_violations')
+        .select('id', { count: 'exact' })
+        .gte('created_at', `${prevSince}T00:00:00.000Z`)
+        .lt('created_at', `${since}T00:00:00.000Z`);
+      const prodQuery = supabase
+        .from('productivity_logs')
+        .select('productive_time_seconds, unproductive_time_seconds, neutral_time_seconds')
+        .gte('recorded_date', since);
+      const prodPrevQuery = supabase
+        .from('productivity_logs')
+        .select('productive_time_seconds, unproductive_time_seconds, neutral_time_seconds')
+        .gte('recorded_date', prevSince)
+        .lt('recorded_date', since);
+
+      const [employeesRes, violationsRes, violationsNowRes, violationsPrevRes, prodRes, prodPrevRes] =
+        await Promise.all([
+          names === null ? employeesQuery : employeesQuery.in('name', names),
+          names === null ? unreadQuery : unreadQuery.in('employee_name', names),
+          names === null ? violNowQuery : violNowQuery.in('employee_name', names),
+          names === null ? violPrevQuery : violPrevQuery.in('employee_name', names),
+          names === null ? prodQuery : prodQuery.in('employee_name', names),
+          names === null ? prodPrevQuery : prodPrevQuery.in('employee_name', names),
+        ]);
 
       const employees = employeesRes.data || [];
       const activeEmployees = employees.filter((e) => e.status === 'active').length;
@@ -74,27 +166,47 @@ export const useDashboardStats = () => {
         ? Number((((currentAvg - prevAvg) / prevAvg) * 100).toFixed(1))
         : 0;
 
+      // Admissoes no periodo vs periodo anterior: e a unica serie historica que
+      // `employees` oferece (nao ha historico de status, por isso "ativos agora"
+      // nao tem tendencia e o card nao exibe nenhuma).
+      const hiredIn = (fromISO: string, toISO?: string) =>
+        employees.filter((e) => {
+          const c = (e.created_at as string | null) || '';
+          if (!c) return false;
+          const day = c.slice(0, 10);
+          return day >= fromISO && (toISO === undefined || day < toISO);
+        }).length;
+
+      const alertsNow = violationsNowRes.count ?? 0;
+      const alertsPrev = violationsPrevRes.count ?? 0;
+
       return {
         totalEmployees: employeesRes.count ?? 0,
         activeEmployees,
         averageProductivity: currentAvg ?? 0,
         productivityTrend: trend,
         alertsCount: violationsRes.count ?? 0,
+        employeesTrend: pctChange(hiredIn(since), hiredIn(prevSince, since)),
+        alertsInPeriod: alertsNow,
+        alertsTrend: pctChange(alertsNow, alertsPrev),
+        hasProductivityData: (prodRes.data || []).length > 0,
       };
     },
     ...queryPresets.dashboard,
   });
 };
 
-export const useRecentAlerts = (limit = 4) => {
+export const useRecentAlerts = (limit = 4, department: string = ALL_DEPARTMENTS) => {
   return useQuery<RecentAlert[]>({
-    queryKey: queryKeys.dashboard.recentViolations(),
+    queryKey: [...queryKeys.dashboard.recentViolations(), limit, department],
     queryFn: async () => {
-      const { data, error } = await supabase
+      const names = await resolveDepartmentEmployeeNames(department);
+      const base = supabase
         .from('security_violations')
         .select('id, violation_type, severity, created_at, employee_name')
         .order('created_at', { ascending: false })
         .limit(limit);
+      const { data, error } = await (names === null ? base : base.in('employee_name', names));
 
       if (error) throw error;
       if (!data || data.length === 0) return [];
@@ -117,25 +229,30 @@ export const useRecentAlerts = (limit = 4) => {
   });
 };
 
-export const useRecentActivity = (limit = 5) => {
+export const useRecentActivity = (limit = 5, department: string = ALL_DEPARTMENTS) => {
   return useQuery<RecentActivityItem[]>({
-    queryKey: queryKeys.dashboard.recentActivity(),
+    queryKey: [...queryKeys.dashboard.recentActivity(), limit, department],
     queryFn: async () => {
-      const { data, error } = await supabase
+      const names = await resolveDepartmentEmployeeNames(department);
+      const base = supabase
         .from('productivity_logs')
         .select('id, employee_name, recorded_date, productive_time_seconds')
         .order('recorded_date', { ascending: false })
         .limit(limit);
+      const { data, error } = await (names === null ? base : base.in('employee_name', names));
 
       if (error) throw error;
       if (!data || data.length === 0) return [];
 
-      return data.map((item) => ({
-        id: item.id as string,
-        user: (item.employee_name as string) || 'Desconhecido',
-        action: `registrou ${Math.round(((item.productive_time_seconds as number) || 0) / 60)} min produtivo`,
-        time: (item.recorded_date as string) || '',
-      }));
+      return data.map((item) => {
+        const day = (item.recorded_date as string) || '';
+        return {
+          id: item.id as string,
+          user: (item.employee_name as string) || 'Desconhecido',
+          action: `registrou ${Math.round(((item.productive_time_seconds as number) || 0) / 60)} min produtivo`,
+          time: day ? new Date(`${day}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) : '',
+        };
+      });
     },
     ...queryPresets.dashboard,
   });
@@ -145,17 +262,22 @@ export const useRecentActivity = (limit = 5) => {
  * Séries diárias de atividade (soma de segundos produtivos + neutros por dia).
  * Retorna valor em MINUTOS para melhor legibilidade no eixo Y.
  */
-export const useActivityChart = (period: 'day' | 'week' | 'month' = 'week') => {
+export const useActivityChart = (
+  period: 'day' | 'week' | 'month' = 'week',
+  department: string = ALL_DEPARTMENTS,
+) => {
   return useQuery({
-    queryKey: ['activity-chart', period],
+    queryKey: ['activity-chart', period, department],
     queryFn: async () => {
-      const days = periodDays(period);
+      const days = chartDays(period);
       const since = startDateISO(days);
-      const { data, error } = await supabase
+      const names = await resolveDepartmentEmployeeNames(department);
+      const base = supabase
         .from('productivity_logs')
         .select('recorded_date, productive_time_seconds, neutral_time_seconds')
         .gte('recorded_date', since)
         .order('recorded_date', { ascending: true });
+      const { data, error } = await (names === null ? base : base.in('employee_name', names));
 
       if (error) throw error;
       const buckets = new Map<string, number>();
@@ -170,10 +292,13 @@ export const useActivityChart = (period: 'day' | 'week' | 'month' = 'week') => {
         const secs = ((row.productive_time_seconds as number) || 0) + ((row.neutral_time_seconds as number) || 0);
         buckets.set(key, (buckets.get(key) || 0) + secs);
       }
-      return Array.from(buckets.entries()).map(([date, seconds]) => ({
-        date,
-        value: Math.round(seconds / 60),
-      })) as ChartDataPoint[];
+      return {
+        points: Array.from(buckets.entries()).map(([date, seconds]) => ({
+          date,
+          value: Math.round(seconds / 60),
+        })) as ChartDataPoint[],
+        hasData: (data || []).length > 0,
+      };
     },
     ...queryPresets.dashboard,
   });
@@ -182,17 +307,22 @@ export const useActivityChart = (period: 'day' | 'week' | 'month' = 'week') => {
 /**
  * Percentual médio de produtividade por dia no período selecionado.
  */
-export const useProductivityChart = (period: 'day' | 'week' | 'month' = 'week') => {
+export const useProductivityChart = (
+  period: 'day' | 'week' | 'month' = 'week',
+  department: string = ALL_DEPARTMENTS,
+) => {
   return useQuery({
-    queryKey: ['productivity-chart', period],
+    queryKey: ['productivity-chart', period, department],
     queryFn: async () => {
-      const days = periodDays(period);
+      const days = chartDays(period);
       const since = startDateISO(days);
-      const { data, error } = await supabase
+      const names = await resolveDepartmentEmployeeNames(department);
+      const base = supabase
         .from('productivity_logs')
         .select('recorded_date, productive_time_seconds, unproductive_time_seconds, neutral_time_seconds')
         .gte('recorded_date', since)
         .order('recorded_date', { ascending: true });
+      const { data, error } = await (names === null ? base : base.in('employee_name', names));
 
       if (error) throw error;
       const buckets = new Map<string, { prod: number; total: number }>();
@@ -211,10 +341,13 @@ export const useProductivityChart = (period: 'day' | 'week' | 'month' = 'week') 
         b.total += p + u + n;
         buckets.set(key, b);
       }
-      return Array.from(buckets.entries()).map(([date, { prod, total }]) => ({
-        date,
-        value: total > 0 ? Math.round((prod / total) * 100) : 0,
-      })) as ChartDataPoint[];
+      return {
+        points: Array.from(buckets.entries()).map(([date, { prod, total }]) => ({
+          date,
+          value: total > 0 ? Math.round((prod / total) * 100) : 0,
+        })) as ChartDataPoint[],
+        hasData: (data || []).length > 0,
+      };
     },
     ...queryPresets.dashboard,
   });
