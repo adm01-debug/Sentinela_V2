@@ -27,6 +27,13 @@ export function useAlertSettings() {
         .from('alert_notification_settings')
         .select('*')
         .eq('setting_type', 'email')
+        // A configuracao passou a ser por empresa (20261202090000) e a RLS
+        // deixa visiveis DUAS linhas: a da empresa e a global, que vale como
+        // padrao. `maybeSingle()` com duas linhas estoura PGRST116, por isso o
+        // desempate explicito: `company_id` descendente com NULL no fim faz a
+        // linha da propria empresa vencer a global.
+        .order('company_id', { ascending: false, nullsFirst: false })
+        .limit(1)
         .maybeSingle();
 
       if (error) throw error;
@@ -47,6 +54,9 @@ export function useAlertSettings() {
       } else {
         const { error } = await supabase
           .from('alert_notification_settings')
+          // `company_id` nao vai no payload de proposito: o trigger
+          // `preenche_company_id` (20261202090000) o resolve a partir de quem
+          // esta logado, e a policy de escrita so aceita a propria empresa.
           .insert({ setting_type: 'email', ...updates });
         if (error) throw error;
       }

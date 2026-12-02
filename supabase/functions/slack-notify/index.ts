@@ -9,7 +9,12 @@
  */
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { callerTenant, mayActOnCompany, requireUserOrServiceRole } from "../_shared/auth.ts";
+import {
+  callerTenant,
+  companyScope,
+  mayActOnCompany,
+  requireUserOrServiceRole,
+} from "../_shared/auth.ts";
 
 const SEVERITY_RANK: Record<string, number> = { warning: 1, critical: 2, breached: 3 };
 const SEVERITY_COLOR: Record<string, string> = {
@@ -389,14 +394,25 @@ Deno.serve(async (req) => {
         reason: "resend_key_missing",
       };
     } else {
-      const { data: fbSettings } = await supabase
+      // A linha de fallback passou a ser por empresa (20261202090000): sem o
+      // escopo, esta consulta com service_role mandaria o alerta critico de uma
+      // empresa para os destinatarios de outra. `company_id` descendente com
+      // NULL no fim faz a linha da empresa vencer a global.
+      const { data: fbSettings, error: fbSettingsError } = await supabase
         .from("alert_notification_settings")
         .select(
           "recipient_emails, enabled, notify_critical, notify_high, notify_medium, notify_low"
         )
         .eq("setting_type", "slack_fallback")
+        .or(companyScope(company_id ?? null))
+        .order("company_id", { ascending: false, nullsFirst: false })
+        .limit(1)
         .maybeSingle();
 
+      // O `error` era descartado no destructuring: qualquer falha de consulta
+      // deixava `fbSettings` undefined e a funcao registrava
+      // `reason: "fallback_disabled"` — alerta critico perdido, com motivo
+      // errado no log e nenhum sintoma.
       const passesSeverity = (() => {
         if (!fbSettings) return false;
         if (severity === "breached" || severity === "critical") return fbSettings.notify_critical;
@@ -408,16 +424,22 @@ Deno.serve(async (req) => {
         (e: string) => typeof e === "string" && e.includes("@")
       );
 
-      if (!fbSettings?.enabled || !passesSeverity || recipients.length === 0) {
+      if (fbSettingsError || !fbSettings?.enabled || !passesSeverity || recipients.length === 0) {
         fallbackResult = {
           attempted: true,
           delivered: 0,
           recipients: recipients.length,
-          reason: !fbSettings?.enabled
-            ? "fallback_disabled"
-            : !passesSeverity
-              ? "severity_filtered"
-              : "no_recipients",
+          // Falha de consulta nao e "fallback desabilitado": o `error` era
+          // descartado no destructuring e o alerta critico sumia com o motivo
+          // errado no log.
+          reason: fbSettingsError
+            ? "fallback_settings_query_failed"
+            : !fbSettings?.enabled
+              ? "fallback_disabled"
+              : !passesSeverity
+                ? "severity_filtered"
+                : "no_recipients",
+          ...(fbSettingsError ? { error: fbSettingsError.message } : {}),
         };
       } else {
         const fieldsHtml =
