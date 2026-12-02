@@ -32,15 +32,15 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
 - Diagnóstico antes de patch: logs e estado real, ponto exato (arquivo:linha), causa; várias causas → liste
   todas, corrija a pedida.
 - Antes da PR: lint e teste **do que você tocou** (`npx eslint <arquivos>`, `npx vitest run <caminho>`).
-  Só erro seu conta. Herdado da `main` (verificado via logs do CI em `d4fdbb3`, não mais por suposição):
-  `npm ci` e `npx eslint` já funcionam (fix em #90/#91), mas os jobs `lint`/`quality` continuam vermelhos
-  com >1000 erros/avisos reais pré-existentes; `test` falha porque o runner força Node 24 mesmo pedindo
-  Node 20 (`undici`/`markAsUncloneable`); `deploy` (workflow) falha por secret `vercel-token` ausente — o
-  deploy real acontece pela integração nativa Vercel↔GitHub, fora desse workflow. Detalhe em
-  `docs/agentes/github-ci.md`.
+  Só erro seu conta. **A `main` está verde** (medido em `1b21b30`: workflow CI run 46220707579 e
+  workflow Deploy run 46220707500, ambos `success`; `npm test` = 115 arquivos / 2.104 testes passando;
+  `npx tsc --noEmit` sem erro; `node scripts/ci/lint-ratchet.mjs` = baseline 1.163, atual 1.163, 0 novas).
+  Lint e type-check entram no CI como **ratchet**: a dívida herdada está congelada em
+  `scripts/ci/*-baseline.json` e só **erro novo seu** quebra o job. Detalhe em `docs/agentes/github-ci.md`.
 - "Pronto" = PR mergeada + deploy confirmado + comportamento verificado (log, query ou request real); faltou
-  um → diga onde parou. Aqui "deploy confirmado" exige olhar a Vercel: o workflow de deploy usa secrets que
-  não existem (`docs/agentes/deploy-infra.md`).
+  um → diga onde parou. O workflow `Deploy` **funciona** e é o caminho real: a cada push na `main` ele roda
+  `migrate` (`supabase db push`), `deploy-functions` e `verify-production-deploy` — confirme pelo run do
+  workflow e, no front, pela Vercel (`docs/agentes/deploy-infra.md`).
 - Funcionalidade pronta = integrada ponta a ponta (rota em `src/constants/routes.ts` + `<Route>` em
   `src/routes/AppRoutes.tsx` + entrada na UI, hook/edge chamados, tabela existindo **com RLS**, estados
   erro/loading/vazio, submit), sem mock, hardcode ou TODO. Pela metade não é pronto; não cabe na sessão →
@@ -77,7 +77,8 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência.
 - Mergeie sem aprovação (squash) PR sua pronta: sem conflito, escopo comum (front, edge, config).
   **Auto-merge está desligado** neste repo e `delete_branch_on_merge=false` — mergeie explicitamente e
-  **apague a branch**. "CI verde" hoje é impossível: use "sem erro novo seu" como critério e diga isso na PR.
+  **apague a branch**. **CI verde é o critério** — a `main` está verde, então job vermelho na sua PR é
+  dívida sua até prova em contrário; não mergeie no vermelho.
   **Deixe aberta e chame o dono**: DDL/migration em produção; CI/workflows, segredos, Dockerfile, k8s/Helm/
   Terraform; deleção de dado, arquitetura ou custo; conflito com PR de outro agente.
 - **PR de outra sessão** (não criada por você nesta sessão): nunca mergeie sem aprovação explícita do
@@ -119,9 +120,10 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
 
-- Vite + React 19 + TS (`src/`), Supabase (`supabase/functions/` com 85 edges, `supabase/migrations/` com
-  102 SQL), Playwright (`e2e/`, 1 spec), Electron (`desktop-agent/`), **npm** (Node 20).
-- `npm install --legacy-peer-deps` (**`npm ci` falha**: ERESOLVE eslint 10 × `eslint-plugin-import`);
+- Vite + React 19 + TS (`src/`), Supabase (`supabase/functions/` com 51 edges, `supabase/migrations/` com
+  136 SQL), Playwright (`e2e/`, 1 spec), Electron (`desktop-agent/`), **npm** (Node 20).
+- **`npm ci`** (é o que o CI usa e funciona; `npm install --legacy-peer-deps` **omite a peer dep
+  `@testing-library/dom`** e faz `tsc --noEmit` acusar ~111 erros falsos em `*.test.tsx`);
   `npx tsc --noEmit`; `npx eslint src/ --max-warnings 0` (**não** `npm run lint`: usa `--ext`, inválido no
   flat config); `npx vitest run <caminho>` (config do vitest mora em `vite.config.ts:41-48`);
   `npx playwright test` (ciente de que o config aponta 5173 e o Vite serve 8081);
