@@ -110,17 +110,47 @@ describe("filtro de departamento nas consultas do dashboard", () => {
     ]);
   });
 
-  it("usa `is null` para o grupo 'Sem departamento' em vez de comparar com o rotulo", async () => {
+  // O donut "Por Departamento" agrupa por `department` com trim, entao quem
+  // tem string vazia ou so espaco cai em "Sem departamento". O filtro usava
+  // `.is('department', null)` e deixava essas pessoas de fora: dois cards
+  // vizinhos da mesma tela se contradiziam.
+  it("'Sem departamento' usa a MESMA regra do donut: nulo, vazio ou so espaco", async () => {
     results = {
-      employees: [{ data: [{ name: "Ciclano" }], error: null }],
+      employees: [
+        {
+          data: [
+            { name: "Nulo", department: null },
+            { name: "Vazio", department: "" },
+            { name: "Espaco", department: "   " },
+            { name: "ComDepto", department: "TI" },
+          ],
+          error: null,
+        },
+      ],
       productivity_logs: [{ data: [], error: null }],
     };
 
     const { result } = renderHook(() => useRecentActivity(5, SEM_DEPARTAMENTO), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-    expect(callsTo("employees", "is")[0]?.args).toEqual(["department", null]);
+    expect(callsTo("employees", "is")).toHaveLength(0);
     expect(callsTo("employees", "eq")).toHaveLength(0);
+    expect(callsTo("productivity_logs", "in")[0]?.args).toEqual([
+      "employee_name",
+      ["Nulo", "Vazio", "Espaco"],
+    ]);
+  });
+
+  it("departamento nomeado continua filtrando por igualdade no banco", async () => {
+    results = {
+      employees: [{ data: [{ name: "Ciclano" }], error: null }],
+      productivity_logs: [{ data: [], error: null }],
+    };
+
+    const { result } = renderHook(() => useRecentActivity(5, "TI"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(callsTo("employees", "eq")[0]?.args).toEqual(["department", "TI"]);
     expect(callsTo("productivity_logs", "in")[0]?.args).toEqual(["employee_name", ["Ciclano"]]);
   });
 });

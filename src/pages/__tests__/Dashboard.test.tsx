@@ -186,7 +186,11 @@ describe('DashboardPage', () => {
     expect(values.some(v => v.textContent === '100')).toBe(true);
     expect(values.some(v => v.textContent === '50')).toBe(true);
     expect(values.some(v => v.textContent === '87%')).toBe(true);
-    expect(values.some(v => v.textContent === '3')).toBe(true);
+    // O card de alertas mostra `alertsInPeriod` (2), a grandeza que a propria
+    // tendencia "vs periodo anterior" descreve. Antes mostrava `alertsCount`
+    // (3), o total acumulado de nao lidas, que ignora o filtro de periodo.
+    expect(values.some(v => v.textContent === '2')).toBe(true);
+    expect(values.some(v => v.textContent === '3')).toBe(false);
   });
 
   it('toggles filters visibility', () => {
