@@ -182,17 +182,81 @@ export function dailyFeatureSeries(src: FeatureSources): DailySeries {
 }
 
 /**
- * Media diaria de cada feature na janela — o valor comparavel diretamente com
- * `behavioral_baselines.mean`. Feature sem nenhum dia observado devolve 0.
+ * Metricas da janela, na mesma unidade do baseline (media por dia) e com
+ * "sem dado" distinto de zero.
+ *
+ * Por que `null` em vez de 0: janela sem coleta (folga, feriado, agente
+ * desligado) nao e atividade zero. Com 0, `work_hours_start`/`work_hours_end`
+ * passavam a significar "jornada comecou e terminou a meia-noite" e o z-score
+ * contra media ~13h ia para a casa de -26: score ~98, nivel critical, alerta
+ * disparado. Toda segunda-feira e todo feriado, o painel acusava quem tirou
+ * folga.
  */
-export function averageDailyFeatures(src: FeatureSources): Record<BehavioralFeature, number> {
+export interface WindowMetrics {
+  /** Media diaria por feature. `null` = nenhum dia observado para ela. */
+  features: Record<BehavioralFeature, number | null>;
+  /** Quantidade de dias (UTC) com atividade na janela. 0 = sem dado nenhum. */
+  observedDays: number;
+}
+
+export function windowMetrics(src: FeatureSources): WindowMetrics {
   const series = dailyFeatureSeries(src);
-  const out = {} as Record<BehavioralFeature, number>;
+  const features = {} as Record<BehavioralFeature, number | null>;
+  let observedDays = 0;
   for (const feature of BEHAVIORAL_FEATURES) {
     const values = series[feature];
-    out[feature] = values.length > 0 ? values.reduce((a, b) => a + b, 0) / values.length : 0;
+    features[feature] =
+      values.length > 0 ? values.reduce((a, b) => a + b, 0) / values.length : null;
+    if (values.length > observedDays) observedDays = values.length;
   }
-  return out;
+  return { features, observedDays };
+}
+
+/**
+ * Leitura por nome vindo do banco (`behavioral_baselines.feature_name` e
+ * `string`). Nome desconhecido devolve `null` — "sem dado", nunca 0.
+ */
+export function featureValue(
+  features: Record<BehavioralFeature, number | null>,
+  name: string
+): number | null {
+  const v = (features as Record<string, number | null | undefined>)[name];
+  return v === undefined ? null : v;
+}
+
+/**
+ * Features que sao RAZAO em [0,1]. Desvio zero nelas nao pode virar 1: com
+ * `std_dev || 1`, funcionario de horario comercial (baseline mean=0, std=0)
+ * tinha |z| <= 1 por construcao e nunca passava do limiar 1,5 — um sabado
+ * inteiro trabalhado de madrugada nao contribuia nada e a tecnica MITRE T1078
+ * nunca era gravada.
+ */
+export const RATIO_FEATURES: readonly BehavioralFeature[] = [
+  "weekend_activity_ratio",
+  "night_activity_ratio",
+];
+
+/** Piso de desvio por tipo de feature: 0,05 para razao, 1 para o resto. */
+export function effectiveStdDev(feature: string, stdDev: number | null | undefined): number {
+  if (typeof stdDev === "number" && stdDev > 0) return stdDev;
+  return (RATIO_FEATURES as readonly string[]).includes(feature) ? 0.05 : 1;
+}
+
+/**
+ * Limites da janela de comparacao: `days` dias UTC COMPLETOS, terminando no
+ * inicio do dia UTC de `now`.
+ *
+ * Por que dia inteiro: o baseline e por dia UTC. Uma janela rolante de 24h
+ * atravessa a meia-noite UTC e parte em dois baldes parciais, e a media divide
+ * a atividade de um dia por 2 — metade do valor real contra a media cheia do
+ * baseline. Com o Brasil em UTC-3, o horario comercial cai sempre nessa faixa.
+ */
+export function utcDayWindow(now: Date, days: number): { since: string; until: string } {
+  const until = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 0, 0, 0)
+  );
+  const since = new Date(until.getTime() - Math.max(1, days) * 86_400_000);
+  return { since: since.toISOString(), until: until.toISOString() };
 }
 
 export interface FeatureStats {
