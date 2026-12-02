@@ -4,6 +4,13 @@ import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { checkRateLimit } from '../_shared/rateLimiting.ts';
 import { Logger } from '../_shared/logger.ts';
 import { validateInput, createValidationErrorResponse, getApiVersion } from '../_shared/validation.ts';
+import {
+  attendanceDate,
+  attendancePatch,
+  idleRow,
+  keystrokeRow,
+  violationFromActiveWindow,
+} from '../_shared/agentEvents.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -27,6 +34,23 @@ const ActivityDataSchema = z.object({
   scroll_events: z.number().int().min(0).optional(),
   active_window: z.string().optional(),
   idle_time: z.number().min(0).optional(),
+});
+
+const IdleDataSchema = z.object({
+  duration_seconds: z.number().min(0),
+});
+
+/** `local_date` e opcional: o agente instalado hoje nao envia. */
+const SessionDataSchema = z.object({
+  timestamp: z.string().optional(),
+  local_date: z.string().optional(),
+});
+
+const SystemInfoDataSchema = z.object({
+  os: z.string().optional(),
+  os_version: z.string().optional(),
+  hostname: z.string().optional(),
+  agent_version: z.string().optional(),
 });
 
 const ApplicationDataSchema = z.object({
@@ -206,6 +230,29 @@ serve(async (req) => {
 
       case 'activity': {
         const aData = ActivityDataSchema.parse(data);
+
+        // Violacao de USB e bloqueio de PrintScreen chegam como `activity` com
+        // o motivo em `active_window` (usbBlocker.ts:82,
+        // printScreenBlocker.ts:35,74), campo que o insert abaixo nao grava: a
+        // evidencia desaparecia. Vira violacao de seguranca de verdade, sem
+        // depender de atualizar o agente que ja esta instalado.
+        const violacao = violationFromActiveWindow(aData.active_window);
+        if (violacao) {
+          const { error: violErr } = await supabase.from('security_violations').insert({
+            employee_name: authData.employee_name || 'Unknown',
+            violation_type: violacao.violation_type,
+            severity: violacao.severity,
+            policy_name: violacao.policy_name,
+            description: violacao.description,
+            device: agentKeyId,
+            company_id: companyId,
+            read: false,
+            notified_admin: false,
+            notified_employee: false,
+          });
+          if (violErr) throw new Error(`Database error: ${violErr.message}`);
+        }
+
         result = await supabase.from('keystroke_logs').insert({
           employee_name: authData.employee_name || 'Unknown',
           device: agentKeyId,
@@ -247,12 +294,97 @@ serve(async (req) => {
         break;
       }
 
-      default:
+      case 'keystroke': {
+        // `KeystrokeDataSchema` existia no arquivo desde sempre e nunca era
+        // usado: a digitacao relatada pelo agente (keystroke.ts:87) caia no
+        // `default` e a funcao respondia 200.
+        const kData = KeystrokeDataSchema.parse(data);
+        result = await supabase.from('keystroke_logs').insert(
+          keystrokeRow(kData, {
+            employeeName: authData.employee_name || 'Unknown',
+            device: agentKeyId ?? null,
+            companyId: companyId ?? null,
+            at: now,
+          }),
+        );
+        break;
+      }
+
+      case 'idle': {
+        const iData = IdleDataSchema.parse(data);
+        result = await supabase.from('keystroke_logs').insert(
+          idleRow(iData.duration_seconds, {
+            employeeName: authData.employee_name || 'Unknown',
+            device: agentKeyId ?? null,
+            companyId: companyId ?? null,
+            at: now,
+          }),
+        );
+        break;
+      }
+
+      case 'login':
+      case 'logout': {
+        const sData = SessionDataSchema.parse(data);
+        // `attendance_records` e a tabela de jornada (UNIQUE(employee_id, date))
+        // e e o que `employeeService.ts:80` le para a metrica de presenca.
+        // Sem employee_id nao ha onde gravar: a chave do agente nao esta
+        // vinculada a um funcionario.
+        if (!employeeId) {
+          result = { error: null };
+          break;
+        }
+
+        const quando = sData.timestamp || now;
+        const dia = attendanceDate(quando, sData.local_date);
+
+        const { data: existente, error: leituraErr } = await supabase
+          .from('attendance_records')
+          .select('actual_start, actual_end, total_worked_minutes')
+          .eq('employee_id', employeeId)
+          .eq('date', dia)
+          .maybeSingle();
+        if (leituraErr) throw new Error(`Database error: ${leituraErr.message}`);
+
+        const patch = attendancePatch(data_type, quando, existente);
+        // Patch vazio = login repetido no mesmo dia: nada a mudar.
+        result = Object.keys(patch).length === 0
+          ? { error: null }
+          : await supabase
+              .from('attendance_records')
+              .upsert(
+                { employee_id: employeeId, date: dia, ...patch },
+                { onConflict: 'employee_id,date' },
+              );
+        break;
+      }
+
+      case 'system_info': {
+        // Sem produtor no agente hoje. O que ha para guardar e o sinal de vida,
+        // que a atualizacao de `last_seen_at` abaixo ja cobre para TODO tipo de
+        // evento; o conteudo fica no log da funcao.
+        SystemInfoDataSchema.parse(data);
         result = { error: null };
+        break;
+      }
     }
 
     if (result?.error) {
       throw new Error(`Database error: ${result.error.message}`);
+    }
+
+    // Sinal de vida da estacao. `agent_keys.last_seen_at` so era gravado no
+    // registro da chave, entao congelava no primeiro contato e nao dava para
+    // distinguir estacao desligada de estacao rodando. O erro aqui nao derruba
+    // a coleta: o dado do evento ja esta gravado.
+    if (agentKeyId) {
+      const { error: heartbeatErr } = await supabase
+        .from('agent_keys')
+        .update({ last_seen_at: new Date().toISOString() })
+        .eq('id', agentKeyId);
+      if (heartbeatErr) {
+        console.error('agent-collector last_seen_at:', heartbeatErr.message);
+      }
     }
 
     await logger.log(supabase, { 
