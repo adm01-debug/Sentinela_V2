@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { AlertTriangle, FileText, Search } from 'lucide-react';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+import { useVirtualizer } from '@tanstack/react-virtual';
+import { useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { FileText, Search } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -10,10 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { AuditTrailPanel } from '@/components/audit/AuditTrailPanel';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import { useVirtualizer } from '@tanstack/react-virtual';
-import { useRef } from 'react';
+import { getErrorMessage } from '@/utils/error';
 
 interface AuditEvent {
   id: string;
@@ -29,7 +30,7 @@ export default function AuditLogPage() {
   const [eventType, setEventType] = useState('all');
   const [tab, setTab] = useState('all');
 
-  const { data: events, isLoading } = useQuery({
+  const { data: events, isLoading, isError, error } = useQuery({
     queryKey: ['audit-log-combined', eventType],
     queryFn: async (): Promise<AuditEvent[]> => {
       const results: AuditEvent[] = [];
@@ -39,7 +40,13 @@ export default function AuditLogPage() {
       if (eventType !== 'all' && ['login', 'logout', 'failed_login', 'password_reset'].includes(eventType)) {
         secQuery = secQuery.eq('event_type', eventType);
       }
-      const { data: secData } = await secQuery;
+      // O erro NAO pode ser descartado: `data: null` com `error` preenchido
+      // (falta de permissao na RLS, por exemplo) fazia a tela dizer "Nenhum
+      // evento encontrado". Num log de auditoria, "nao houve evento" e "voce
+      // nao pode ver os eventos" sao coisas diferentes, e confundir as duas e
+      // risco de conformidade.
+      const { data: secData, error: secError } = await secQuery;
+      if (secError) throw secError;
       for (const e of secData ?? []) {
         results.push({
           id: e.id,
@@ -56,7 +63,8 @@ export default function AuditLogPage() {
       if (eventType !== 'all' && ['create', 'update', 'delete'].includes(eventType)) {
         settingsQuery = settingsQuery.eq('action', eventType);
       }
-      const { data: settingsData } = await settingsQuery;
+      const { data: settingsData, error: settingsError } = await settingsQuery;
+      if (settingsError) throw settingsError;
       for (const e of settingsData ?? []) {
         results.push({
           id: e.id,
@@ -127,6 +135,19 @@ export default function AuditLogPage() {
 
       {tab === 'data' ? (
         <AuditTrailPanel />
+      ) : isError ? (
+        <Card>
+          <CardContent className="text-destructive py-12 text-center">
+            <AlertTriangle className="mx-auto mb-4 h-12 w-12 opacity-70" aria-hidden />
+            <p className="font-medium">Não foi possível carregar a trilha de auditoria.</p>
+            <p className="text-muted-foreground mt-1 text-sm">
+              {getErrorMessage(error)}
+            </p>
+            <p className="text-muted-foreground mt-3 text-xs">
+              Isto não significa que não houve eventos — a consulta falhou.
+            </p>
+          </CardContent>
+        </Card>
       ) : filtered.length === 0 ? (
         <Card><CardContent className="py-12 text-center text-muted-foreground"><FileText className="h-12 w-12 mx-auto mb-4 opacity-50" /><p>Nenhum evento encontrado.</p></CardContent></Card>
       ) : (

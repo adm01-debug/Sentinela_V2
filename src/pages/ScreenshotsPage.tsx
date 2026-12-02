@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { format } from 'date-fns';
-import { Grid, List, Search } from 'lucide-react';
+import { AlertTriangle, Grid, List, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -9,6 +9,7 @@ import { ImageGallery } from '@/components/ui/ImageGallery';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useScreenshots } from '@/hooks/useScreenshots';
 import { useEmployees } from '@/hooks/useEmployees';
+import { getErrorMessage } from '@/utils/error';
 
 interface EmployeeItem {
   id: string;
@@ -23,9 +24,19 @@ export default function ScreenshotsPage() {
 
   const { data: employeesData } = useEmployees();
   const employees: EmployeeItem[] = Array.isArray(employeesData) ? employeesData : [];
-  const { data: screenshots, isLoading } = useScreenshots(employeeId, date?.toISOString() || '');
+  const { data: screenshots, isLoading, isError, error } = useScreenshots(employeeId, date?.toISOString() || '');
 
-  const images = (screenshots || []).map((s) => ({ src: s.url, alt: s.app_name || '', title: `${s.employee_name} - ${format(new Date(s.captured_at), 'HH:mm')}` }));
+  // O campo prometia "Buscar por aplicação" e o valor era lido apenas no
+  // proprio `value=`: digitar nao filtrava nada. Busca sem acento e sem
+  // diferenciar caixa, sobre aplicacao e nome do colaborador.
+  const termo = search.trim().toLowerCase();
+  const filtrados = (screenshots || []).filter((s) => {
+    if (!termo) return true;
+    const alvo = `${s.app_name ?? ''} ${s.employee_name ?? ''}`.toLowerCase();
+    return alvo.includes(termo);
+  });
+
+  const images = filtrados.map((s) => ({ src: s.url, alt: s.app_name || '', title: `${s.employee_name} - ${format(new Date(s.captured_at), 'HH:mm')}` }));
 
   return (
     <div className="p-6 space-y-6">
@@ -49,10 +60,28 @@ export default function ScreenshotsPage() {
       </div>
       {isLoading ? (
         <div className="grid grid-cols-4 gap-4">{[1,2,3,4,5,6,7,8].map(i => <Skeleton key={i} className="aspect-video" />)}</div>
+      ) : isError ? (
+        <div className="text-destructive py-12 text-center">
+          <AlertTriangle className="mx-auto mb-3 h-10 w-10 opacity-70" aria-hidden />
+          <p className="font-medium">Não foi possível carregar as capturas.</p>
+          <p className="text-muted-foreground mt-1 text-sm">
+            {getErrorMessage(error)}
+          </p>
+        </div>
       ) : images.length === 0 ? (
-        <div className="text-center py-12 text-muted-foreground">Nenhum screenshot encontrado.</div>
+        <div className="text-center py-12 text-muted-foreground">
+          {termo || employeeId || date
+            ? 'Nenhuma captura corresponde aos filtros.'
+            : 'Nenhum screenshot encontrado.'}
+        </div>
       ) : (
-        <ImageGallery images={images} columns={view === 'grid' ? 4 : 2} />
+        <>
+          <p className="text-muted-foreground text-sm">
+            {images.length === 1 ? '1 captura' : `${images.length} capturas`}
+            {termo ? ` para "${search.trim()}"` : ''}
+          </p>
+          <ImageGallery images={images} columns={view === 'grid' ? 4 : 2} />
+        </>
       )}
     </div>
   );
