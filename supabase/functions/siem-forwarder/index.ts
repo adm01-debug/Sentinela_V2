@@ -32,6 +32,26 @@ const corsHeaders = {
 /** Teto por execucao: o cron roda a cada 5 min, entao 200 cobre 40 eventos/min. */
 const BATCH_SIZE = 200;
 
+/**
+ * Arrendamento do lote. `next_retry_at` e empurrado para frente ANTES do POST,
+ * o que reserva a linha: o proprio SELECT exige `next_retry_at <= agora`.
+ *
+ * Sem reserva, duas execucoes concorrentes (o cron de 5 min nao sabe se a
+ * anterior terminou) pegavam o mesmo lote e entregavam o mesmo alerta 2-3
+ * vezes ao SIEM do cliente. 10 min cobrem com folga um lote de 200.
+ */
+const LEASE_MS = 10 * 60 * 1000;
+
+/** Colunas do outbox que o laco de entrega usa. */
+const OUTBOX_COLS =
+  "id, connector_id, company_id, event_type, source_table, source_id, payload, attempts, enqueued_at";
+
+type ConnectorRow = SiemConnectorLike & {
+  is_active: boolean;
+  paused_until: string | null;
+  consecutive_failures: number;
+};
+
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -73,63 +93,99 @@ serve(async (req) => {
   try {
     const nowISO = new Date().toISOString();
 
+    // So conector ENTREGAVEL entra na janela. Antes, o SELECT pegava os 200
+    // eventos mais antigos sem olhar o conector, e o "pulo" do laco nao gravava
+    // coluna nenhuma (attempts, status e next_retry_at ficavam intactos): um
+    // unico conector desligado com 200 eventos na fila devolvia as MESMAS 200
+    // linhas em toda execucao e a janela nunca avancava — o encaminhamento de
+    // todas as violacoes, de todos os conectores, parava indefinidamente, com
+    // o painel mostrando `sent: 0, skipped: 200`.
+    const { data: deliverableRows, error: deliverableErr } = await supabase
+      .from("siem_connectors")
+      .select(
+        "id, name, connector_type, endpoint, timeout_ms, config, is_active, paused_until, consecutive_failures"
+      )
+      .eq("is_active", true)
+      .or(`paused_until.is.null,paused_until.lte.${nowISO}`);
+
+    if (deliverableErr) throw deliverableErr;
+
+    const connectors = new Map<string, ConnectorRow>();
+    for (const c of (deliverableRows ?? []) as ConnectorRow[]) connectors.set(c.id, c);
+
+    if (connectors.size === 0) {
+      const result = {
+        success: true,
+        picked: 0,
+        sent: 0,
+        retried: 0,
+        dead_letter: 0,
+        connectors: 0,
+        motivo: "nenhum conector ativo e fora de pausa",
+      };
+      await logger.log(supabase, { status: 200, method: req.method, payload_summary: result });
+      return json({ ...result, duration_ms: Date.now() - startedAt });
+    }
+
     // `pending` e `failed` com retry vencido. O retry continua como `failed` de
     // proposito: e assim que o painel de /admin/siem mostra "em retry" separado
     // de "na fila" (summarizeOutbox em useSIEMPage.ts:155).
-    const { data: queue, error: queueErr } = await supabase
+    const { data: candidatos, error: queueErr } = await supabase
       .from("siem_event_outbox")
-      .select(
-        "id, connector_id, company_id, event_type, source_table, source_id, payload, attempts, enqueued_at"
-      )
+      .select("id")
       .in("status", ["pending", "failed"])
+      .in("connector_id", [...connectors.keys()])
       .lte("next_retry_at", nowISO)
       .order("enqueued_at", { ascending: true })
       .limit(BATCH_SIZE);
 
     if (queueErr) throw queueErr;
 
-    const rows = (queue ?? []) as OutboxRow[];
-    if (rows.length === 0) {
-      const result = { success: true, picked: 0, sent: 0, retried: 0, dead_letter: 0, skipped: 0 };
-      await logger.log(supabase, { status: 200, method: req.method, payload_summary: result });
-      return json({ ...result, duration_ms: Date.now() - startedAt });
+    const candidateIds = ((candidatos ?? []) as Array<{ id: string }>).map((r) => r.id);
+
+    // Reserva atomica: so as linhas que AINDA satisfazem `next_retry_at <=
+    // agora` sao atualizadas e devolvidas, entao duas execucoes concorrentes
+    // nunca ficam com a mesma linha.
+    let rows: OutboxRow[] = [];
+    if (candidateIds.length > 0) {
+      const { data: claimed, error: claimErr } = await supabase
+        .from("siem_event_outbox")
+        .update({ next_retry_at: new Date(Date.now() + LEASE_MS).toISOString() })
+        .in("id", candidateIds)
+        .in("status", ["pending", "failed"])
+        .lte("next_retry_at", nowISO)
+        .select(OUTBOX_COLS);
+      if (claimErr) throw claimErr;
+      rows = (claimed ?? []) as OutboxRow[];
     }
 
-    const connectorIds = [...new Set(rows.map((r) => r.connector_id))];
-    const { data: connectorRows, error: connErr } = await supabase
-      .from("siem_connectors")
-      .select(
-        "id, name, connector_type, endpoint, timeout_ms, config, is_active, paused_until, consecutive_failures"
-      )
-      .in("id", connectorIds);
-
-    if (connErr) throw connErr;
-
-    const connectors = new Map<
-      string,
-      SiemConnectorLike & {
-        is_active: boolean;
-        paused_until: string | null;
-        consecutive_failures: number;
-      }
-    >();
-    for (const c of (connectorRows ?? []) as Array<
-      SiemConnectorLike & {
-        is_active: boolean;
-        paused_until: string | null;
-        consecutive_failures: number;
-      }
-    >) {
-      connectors.set(c.id, c);
+    if (rows.length === 0) {
+      const result = {
+        success: true,
+        picked: 0,
+        sent: 0,
+        retried: 0,
+        dead_letter: 0,
+        connectors: connectors.size,
+      };
+      await logger.log(supabase, { status: 200, method: req.method, payload_summary: result });
+      return json({ ...result, duration_ms: Date.now() - startedAt });
     }
 
     let sent = 0;
     let retried = 0;
     let deadLetter = 0;
-    let skipped = 0;
 
-    /** Falhas por conector nesta execucao, para o circuito abrir uma vez so. */
-    const failuresInRun = new Map<string, number>();
+    /**
+     * Falhas por conector DESDE A ULTIMA ENTREGA bem-sucedida nesta execucao.
+     * Antes o circuito somava `consecutive_failures` lido no inicio do lote com
+     * todas as falhas da rodada: um conector com 9 falhas antigas que entregou
+     * 100 eventos e falhou 1 no fim chegava a 10 e era pausado 15 minutos,
+     * apesar de estar entregando. A entrega zera o contador, aqui e no banco.
+     */
+    const failuresSinceSuccess = new Map<string, number>();
+    /** Conectores que entregaram algo nesta execucao. */
+    const deliveredInRun = new Set<string>();
 
     const recordDelivery = async (
       row: OutboxRow,
@@ -172,23 +228,21 @@ serve(async (req) => {
         error: excerpt(reason, 1000),
       });
 
-      failuresInRun.set(row.connector_id, (failuresInRun.get(row.connector_id) ?? 0) + 1);
+      failuresSinceSuccess.set(
+        row.connector_id,
+        (failuresSinceSuccess.get(row.connector_id) ?? 0) + 1
+      );
     };
 
     for (const row of rows) {
       const connector = connectors.get(row.connector_id);
 
+      // Nao deve acontecer: a janela foi montada a partir dos conectores
+      // entregaveis e o FK do outbox e ON DELETE CASCADE. Guarda defensiva.
       if (!connector) {
         await fail(row, "conector removido", false);
         continue;
       }
-      // Conector desligado ou com circuito aberto: o evento espera, nao queima
-      // tentativa. `attempts` fica intacto.
-      if (!connector.is_active || (connector.paused_until && connector.paused_until > nowISO)) {
-        skipped++;
-        continue;
-      }
-
       const prepared = prepareRequest(connector, row as unknown as SiemEventLike, env);
       if (!prepared.ok) {
         await fail(row, prepared.reason, prepared.retriable);
@@ -207,7 +261,11 @@ serve(async (req) => {
         const text = await response.text().catch(() => "");
 
         if (response.ok) {
-          await supabase
+          // O erro deste update NAO pode ser engolido: POST entregue com
+          // update falho deixa a linha elegivel de novo e o mesmo alerta sai a
+          // cada execucao, indefinidamente. Falhando aqui, vira falha de
+          // entrega com retry: reenvio controlado em vez de reenvio eterno.
+          const { error: marcarEnviado } = await supabase
             .from("siem_event_outbox")
             .update({
               status: "sent",
@@ -216,6 +274,19 @@ serve(async (req) => {
               last_error: null,
             })
             .eq("id", row.id);
+
+          if (marcarEnviado) {
+            await fail(
+              row,
+              `entregue (HTTP ${response.status}) mas a fila nao foi marcada: ${excerpt(
+                marcarEnviado.message,
+                300
+              )}`,
+              true,
+              response.status
+            );
+            continue;
+          }
 
           await recordDelivery(row, {
             status: "success",
@@ -234,6 +305,8 @@ serve(async (req) => {
             .eq("id", connector.id);
 
           sent++;
+          deliveredInRun.add(connector.id);
+          failuresSinceSuccess.set(connector.id, 0);
           continue;
         }
 
@@ -251,10 +324,14 @@ serve(async (req) => {
     }
 
     // Estado do conector apos a rodada: contador de falhas e circuito.
-    for (const [connectorId, count] of failuresInRun) {
+    for (const [connectorId, count] of failuresSinceSuccess) {
+      if (count === 0) continue;
       const connector = connectors.get(connectorId);
       if (!connector) continue;
-      const total = (connector.consecutive_failures ?? 0) + count;
+      // Quem entregou algo nesta execucao teve o contador zerado pela entrega
+      // (aqui e no banco): sobram so as falhas POSTERIORES a ela.
+      const anterior = deliveredInRun.has(connectorId) ? 0 : (connector.consecutive_failures ?? 0);
+      const total = anterior + count;
       const patch: Record<string, unknown> = {
         consecutive_failures: total,
         last_error_at: new Date().toISOString(),
@@ -271,7 +348,6 @@ serve(async (req) => {
       sent,
       retried,
       dead_letter: deadLetter,
-      skipped,
       connectors: connectors.size,
     };
     await logger.log(supabase, { status: 200, method: req.method, payload_summary: result });
