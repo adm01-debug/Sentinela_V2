@@ -14,8 +14,13 @@ vi.mock("@/hooks/useCompliance", () => ({
         category: "Dados Pessoais",
         description: "x",
         status: "partial",
+        source: "medido",
+        evidence: "0 aceites registrados em policy_acknowledgments",
       },
     ],
+    // `counts` passou a vir do hook para a tela separar "parcial" de
+    // "nao conforme" e mostrar quantos itens sao medidos de verdade.
+    counts: { total: 1, compliant: 0, partial: 1, nonCompliant: 0, measured: 1 },
     checking: false,
     compliancePercentage: 0,
   }),
