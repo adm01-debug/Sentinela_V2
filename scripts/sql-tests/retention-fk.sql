@@ -34,10 +34,23 @@ create table public.keystroke_logs (
   id uuid primary key default gen_random_uuid(), company_id uuid,
   recorded_at timestamptz not null default now()
 );
-create table public.activities (
+-- Em producao `activities` NAO e tabela: e view auto-atualizavel sobre
+-- activity_logs (types.ts gera Insert/Update para ela). A fixture anterior a
+-- criava como tabela e por isso o teste passava enquanto o deploy real
+-- quebrava com SQLSTATE 42809.
+create table public.activity_logs (
   id uuid primary key default gen_random_uuid(),
+  activity_type text not null,
+  description text not null,
+  entity_id uuid not null default gen_random_uuid(),
+  entity_type text not null,
+  user_id uuid,
   created_at timestamptz not null default now()
 );
+create view public.activities as
+  select id, activity_type, description, entity_id, entity_type,
+         user_id as employee_id, created_at, 0::numeric as productivity_score
+    from public.activity_logs;
 create table public.data_retention_policies (
   id uuid primary key default gen_random_uuid(), company_id uuid,
   data_type text not null, retention_days integer not null,
@@ -102,9 +115,19 @@ begin
 
   select count(*) into v_n from pg_indexes
    where schemaname = 'public' and indexname in
-     ('screen_captures_captured_at_idx','keystroke_logs_recorded_at_idx','activities_created_at_idx');
+     ('screen_captures_captured_at_idx','keystroke_logs_recorded_at_idx','activity_logs_created_at_idx');
   assert v_n = 3, format('indices de expurgo faltando: %s de 3', v_n);
-  raise notice 'ok   os 3 indices que o expurgo usa existem';
+  raise notice 'ok   os 3 indices que o expurgo usa existem (o de activities vai para a tabela base)';
+
+  assert (select relkind from pg_class where oid = 'public.activities'::regclass) = 'v',
+    'a fixture deve manter activities como VIEW, como em producao';
+  assert not exists (select 1 from pg_indexes
+                      where schemaname = 'public' and indexname = 'activities_created_at_idx'),
+    'nao deve existir indice com nome da view';
+  raise notice 'ok   nenhum indice foi tentado sobre a view';
+
+  delete from public.activities where created_at < now() - interval '1 day';
+  raise notice 'ok   DELETE pela view activities funciona (view auto-atualizavel)';
 
   select count(*) into v_n from public.cron_secrets where name = 'data-retention-enforcer';
   assert v_n = 1, 'segredo do cron nao foi criado';

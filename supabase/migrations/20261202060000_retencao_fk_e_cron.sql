@@ -56,8 +56,60 @@ CREATE INDEX IF NOT EXISTS screen_captures_captured_at_idx
   ON public.screen_captures (captured_at);
 CREATE INDEX IF NOT EXISTS keystroke_logs_recorded_at_idx
   ON public.keystroke_logs (recorded_at);
-CREATE INDEX IF NOT EXISTS activities_created_at_idx
-  ON public.activities (created_at);
+
+-- `public.activities` e uma VIEW auto-atualizavel em producao, nao tabela:
+-- indice em view e proibido (SQLSTATE 42809 "cannot create index on relation
+-- activities / This operation is not supported for views", visto no deploy
+-- 46804295439, que abortou a migration inteira). Evidencia do tipo:
+-- src/integrations/supabase/types.ts gera `Insert`/`Update` para `activities` e
+-- apenas `Row` para as views nao atualizaveis (all_keystroke_logs,
+-- recent_activities, ...). O bloco abaixo indexa a TABELA BASE da view,
+-- resolvida por pg_rewrite/pg_depend, e serve tambem ao caso de `activities`
+-- virar tabela um dia.
+DO $idx$
+DECLARE
+  v_target regclass := to_regclass('public.activities');
+  v_kind   "char";
+  v_base   oid;
+  v_name   text;
+BEGIN
+  IF v_target IS NULL THEN
+    RAISE NOTICE 'public.activities ausente: nada a indexar';
+    RETURN;
+  END IF;
+
+  SELECT relkind INTO v_kind FROM pg_class WHERE oid = v_target;
+
+  IF v_kind IN ('r', 'p') THEN
+    v_base := v_target;
+  ELSE
+    -- Tabela base da view: dependencia da regra de reescrita (_RETURN) para uma
+    -- relacao real que tenha a coluna de tempo usada pelo expurgo.
+    SELECT d.refobjid INTO v_base
+      FROM pg_depend d
+      JOIN pg_rewrite r ON r.oid = d.objid
+      JOIN pg_class   c ON c.oid = d.refobjid
+      JOIN pg_attribute a
+        ON a.attrelid = c.oid AND a.attname = 'created_at' AND a.attnum > 0 AND NOT a.attisdropped
+     WHERE r.ev_class = v_target
+       AND d.classid = 'pg_rewrite'::regclass
+       AND d.refclassid = 'pg_class'::regclass
+       AND d.refobjid <> v_target
+       AND c.relkind IN ('r', 'p')
+     ORDER BY d.refobjid
+     LIMIT 1;
+  END IF;
+
+  IF v_base IS NULL THEN
+    RAISE NOTICE 'tabela base de public.activities nao resolvida: indice nao criado';
+    RETURN;
+  END IF;
+
+  v_name := (SELECT relname FROM pg_class WHERE oid = v_base) || '_created_at_idx';
+  EXECUTE format('CREATE INDEX IF NOT EXISTS %I ON %s (created_at)', v_name, v_base::regclass);
+  RAISE NOTICE 'indice % criado em %', v_name, v_base::regclass;
+END
+$idx$;
 
 -- 3) Segredo e agendamento do job. Diario as 03:40 UTC: depois dos cleanups de
 --    03:00/03:10 e antes do baseline de 04:12.
