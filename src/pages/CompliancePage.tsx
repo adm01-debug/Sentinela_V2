@@ -25,6 +25,7 @@ import { useCompliance } from "@/hooks/useCompliance";
 import { useChartColors } from "@/hooks/useChartColors";
 import { useAuth } from "@/hooks/useAuth";
 import { PolicyAcknowledgmentDialog } from "@/components/PolicyAcknowledgmentDialog";
+import { MyDsarRequestsCard } from "@/components/compliance/MyDsarRequestsCard";
 
 export default function CompliancePage() {
   const { rules, counts, checking, compliancePercentage } = useCompliance();
@@ -128,6 +129,11 @@ export default function CompliancePage() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Autoatendimento do titular (LGPD art. 18). Fica aqui, e nao numa tela
+          separada, porque e onde o funcionario ja vem ler o que o sistema coleta
+          sobre ele. */}
+      <MyDsarRequestsCard />
 
       {/* Charts */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

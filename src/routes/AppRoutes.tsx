@@ -89,6 +89,7 @@ const DlpFingerprintsPage = lazy(() => import("@/pages/admin/DlpFingerprintsPage
 const FeatureFlagsPage = lazy(() => import("@/pages/admin/FeatureFlagsPage"));
 const AppConfigPage = lazy(() => import("@/pages/admin/AppConfigPage"));
 const PlanRequestsPage = lazy(() => import("@/pages/admin/PlanRequestsPage"));
+const DsarRequestsPage = lazy(() => import("@/pages/admin/DsarRequestsPage"));
 const MessageTemplatesPage = lazy(() => import("@/pages/admin/MessageTemplatesPage"));
 const RateLimitDashboardPage = lazy(() => import("@/pages/admin/RateLimitDashboardPage"));
 const MobileMonitoringPage = lazy(() => import("@/pages/admin/MobileMonitoringPage"));
@@ -456,6 +457,16 @@ export const AppRoutes = () => (
           />
           {/* plan_change_requests guarda os pedidos de plano feitos em
               /settings/billing; a triagem (contato/aprovar/recusar) e do admin. */}
+          {/* Pedidos do titular (LGPD art. 18): o titular abre em /compliance e a
+              triagem, com prazo legal de 15 dias, e do admin aqui. */}
+          <Route
+            path="/admin/dsar"
+            element={
+              <AdminGuard>
+                <DsarRequestsPage />
+              </AdminGuard>
+            }
+          />
           <Route
             path="/admin/plan-requests"
             element={
