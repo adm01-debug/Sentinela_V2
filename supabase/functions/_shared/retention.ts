@@ -63,7 +63,7 @@ export const PURGE_TARGETS: Record<RetentionDataType, PurgeTarget> = {
     table: "activities",
     timeColumn: "created_at",
     companyScoped: false,
-    nota: "activities nao tem company_id: so a politica global se aplica.",
+    nota: "activities e VIEW auto-atualizavel (nao tabela) e nao tem company_id: so a politica global se aplica, e o DELETE passa pela view. Nao tente criar indice nela (SQLSTATE 42809).",
   },
   violations: { table: "security_violations", timeColumn: "created_at", companyScoped: true },
 };
