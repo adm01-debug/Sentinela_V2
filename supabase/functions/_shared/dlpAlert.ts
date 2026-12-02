@@ -23,6 +23,10 @@ export type DlpSeverity = "low" | "medium" | "high" | "critical";
 
 export interface DlpIncidentLike {
   id?: string;
+  /** Empresa dona do incidente. As duas edges de DLP conhecem; sem ela a
+   * violacao nasce com company_id NULL e a policy RESTRICTIVE de
+   * 20261125193000 libera `company_id IS NULL` para qualquer autenticado. */
+  company_id?: string | null;
   severity?: string | null;
   classifier_code?: string | null;
   source_type?: string | null;
@@ -42,6 +46,7 @@ export interface ViolationAlertPayload {
   policy_name: string;
   description?: string;
   device?: string;
+  company_id?: string;
   notify_managers: boolean;
 }
 
@@ -82,6 +87,12 @@ export function buildDlpAlert(incident: DlpIncidentLike): ViolationAlertPayload 
     policy_name: classifier ? `Politica DLP ${classifier}` : "Politica DLP",
     description: detalhes.length > 0 ? detalhes.join(" · ").slice(0, 2000) : undefined,
     device: incident.device_name ?? undefined,
+    // Sem isto, o trigger `preenche_company_id` (20261125200000:28) e a unica
+    // chance de dono — e ele casa `employees.name = NEW.employee_name` por
+    // igualdade exata. Nome vindo do agente ("DESKTOP-01\\joao") ou o fallback
+    // "Desconhecido" nao casam, a violacao fica com company_id NULL e passa a
+    // ser legivel por qualquer usuario autenticado de qualquer empresa.
+    company_id: incident.company_id ?? undefined,
     notify_managers: true,
   };
 }
