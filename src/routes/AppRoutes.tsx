@@ -88,6 +88,7 @@ const MitreMappingPage = lazy(() => import("@/pages/admin/MitreMappingPage"));
 const DlpFingerprintsPage = lazy(() => import("@/pages/admin/DlpFingerprintsPage"));
 const FeatureFlagsPage = lazy(() => import("@/pages/admin/FeatureFlagsPage"));
 const AppConfigPage = lazy(() => import("@/pages/admin/AppConfigPage"));
+const PlanRequestsPage = lazy(() => import("@/pages/admin/PlanRequestsPage"));
 const MessageTemplatesPage = lazy(() => import("@/pages/admin/MessageTemplatesPage"));
 const RateLimitDashboardPage = lazy(() => import("@/pages/admin/RateLimitDashboardPage"));
 const MobileMonitoringPage = lazy(() => import("@/pages/admin/MobileMonitoringPage"));
@@ -450,6 +451,16 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <AppConfigPage />
+              </AdminGuard>
+            }
+          />
+          {/* plan_change_requests guarda os pedidos de plano feitos em
+              /settings/billing; a triagem (contato/aprovar/recusar) e do admin. */}
+          <Route
+            path="/admin/plan-requests"
+            element={
+              <AdminGuard>
+                <PlanRequestsPage />
               </AdminGuard>
             }
           />

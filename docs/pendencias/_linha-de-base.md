@@ -570,3 +570,20 @@ mas sem consumidor e sem isencao. Agora:
 
 Verificado: `policy-ack-pendings.test.ts` 6/6, suite de politicas 18/18,
 `tsc --noEmit` limpo, `format-ratchet` sem novos arquivos fora do padrao.
+
+## Atualizacao 28/11/2026 - solicitacao de plano persistida
+
+- `BillingSettingsPage` tinha botao "Solicitar contato" que **so mostrava um toast**:
+  nenhum pedido era gravado e o comercial nunca ficava sabendo.
+- Solucao: tabela `plan_change_requests` (migration
+  `20261128120000_plan_change_requests.sql`), hook `usePlanChangeRequests`,
+  card de "Solicitacao em andamento" (com cancelamento) em `/settings/billing`
+  e tela de triagem `/admin/plan-requests` (contato / aprovar / recusar +
+  anotacao interna), com entrada "Solicitacoes de Plano" no menu admin.
+- Indice unico parcial garante **um pedido pendente por usuario**; o segundo
+  clique reaproveita o pedido aberto em vez de duplicar a fila.
+- RLS: usuario le/cria os proprios pedidos e so cancela enquanto `pending`;
+  admin tem `FOR ALL`. `anon` revogado.
+- Evidencia: `tsc` limpo, `eslint` 0 problemas nos arquivos tocados,
+  `src/test/plan-change-requests.test.tsx` 7/7, ratchets de formato /
+  schema-drift / edge-functions / edge-gate / role-enum em OK.

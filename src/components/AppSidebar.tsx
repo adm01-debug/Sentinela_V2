@@ -39,6 +39,7 @@ import {
   DownloadCloud,
   Gavel,
   ClipboardCheck,
+  CreditCard,
   Video,
   FileSymlink,
   Lock,
@@ -188,6 +189,7 @@ const navSections: NavSection[] = [
       { icon: FileKey, labelKey: "Fingerprints DLP", path: "/admin/dlp/fingerprints" },
       { icon: Flag, labelKey: "Feature Flags", path: "/admin/feature-flags" },
       { icon: Settings2, labelKey: "Configurações Globais", path: "/admin/app-config" },
+      { icon: CreditCard, labelKey: "Solicitações de Plano", path: "/admin/plan-requests" },
       { icon: Fingerprint, labelKey: "Analise de Comportamento (UEBA)", path: "/admin/ueba" },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
