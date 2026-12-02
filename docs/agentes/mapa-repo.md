@@ -6,23 +6,23 @@ ou `contexto`), então este arquivo é o índice.
 
 ## Onde olhar primeiro
 
-| Precisa de | Leia |
-|---|---|
+| Precisa de                                                                                                        | Leia                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Estado real medido (drift banco↔repo, tabelas sem RLS, funções invocadas inexistentes, dados zerados em produção) | **`ESTADO_ATUAL.md`** (114 KB; marca cada item como `VERIFICADO` / `NAO_VERIFICADO`) — é a fonte mais confiável do repo |
-| Qual banco, migrations, RLS, edge functions, segredos | `AGENTS.md` + `docs/agentes/banco.md` |
-| CI, workflows, perímetro do GitHub, por que o CI está vermelho | `docs/agentes/github-ci.md` |
-| Para onde o front vai, Docker/k8s/Helm/Terraform, monitoramento | `docs/agentes/deploy-infra.md` |
-| Agente desktop (Electron) | `docs/agentes/desktop-agent.md` |
-| Regras de domínio que o código não deixa óbvio | `docs/agentes/regras-dominio.md` |
-| Plano de SQL/migração rodado em sessões anteriores | `MIGRATION_PLAN_FOR_CLAUDE_WEB.md` |
-| Decisões de arquitetura | `docs/adr/001`…`008` |
+| Qual banco, migrations, RLS, edge functions, segredos                                                             | `AGENTS.md` + `docs/agentes/banco.md`                                                                                   |
+| CI, workflows, perímetro do GitHub, por que o CI está vermelho                                                    | `docs/agentes/github-ci.md`                                                                                             |
+| Para onde o front vai, Docker/k8s/Helm/Terraform, monitoramento                                                   | `docs/agentes/deploy-infra.md`                                                                                          |
+| Agente desktop (Electron)                                                                                         | `docs/agentes/desktop-agent.md`                                                                                         |
+| Regras de domínio que o código não deixa óbvio                                                                    | `docs/agentes/regras-dominio.md`                                                                                        |
+| Plano de SQL/migração rodado em sessões anteriores                                                                | `MIGRATION_PLAN_FOR_CLAUDE_WEB.md`                                                                                      |
+| Decisões de arquitetura                                                                                           | `docs/adr/001`…`008`                                                                                                    |
 
 **`docs/` tem 136 arquivos e não é fonte de verdade.** Há duplicação sistemática de nome entre níveis
 (`docs/INSTALLATION.md` × `docs/guides/INSTALLATION.md` × `docs/installation.md`; `ARCHITECTURE.md` ×
 `architecture.md`; `API_REFERENCE.md` × `api-reference.md`), vários planos sobrepostos
 (`PLANO_IMPLEMENTACAO_*` v14/v18/v20) e afirmações contraditas pelo código (ex.:
 `docs/FUNCIONALIDADES_COMPLETAS.md:158` diz que o OCR não precisa de API key, mas
-`supabase/functions/ocr-screenshot/index.ts:67` usa `LOVABLE_API_KEY`). Trate `docs/` como contexto
+`supabase/functions/ocr-screenshot/index.ts:81` usa `LOVABLE_API_KEY`). Trate `docs/` como contexto
 histórico; confirme no código.
 
 **`README.md` está desatualizado**: anuncia versão 19.0.0, React 18, "4.525 arquivos", "1.888 testes",
@@ -32,25 +32,25 @@ commits. Não há configuração de cobertura no repo.
 
 ## Mapa rápido
 
-| Onde | O que tem |
-|---|---|
-| `src/` | front Vite + React 19. Entradas: `src/main.tsx`, `src/App.tsx`. Rotas em **`src/routes/AppRoutes.tsx`** (87 `<Route>`, 81 páginas via `lazy()`), paths em `src/constants/routes.ts`, guards em `src/guards/index.tsx` (`AuthGuard`/`GuestGuard`/`AdminGuard`/`SupervisorGuard`) |
-| `src/hooks/` | **479 arquivos, tudo plano, sem subpastas** — é o maior diretório do repo; use `ls src/hooks \| grep` antes de criar hook novo (risco alto de duplicata) |
-| `src/components/` | 388 arquivos: 99 na raiz + 24 subpastas; `ui/` tem 120 (shadcn/radix) |
-| `src/pages/` | 104 arquivos + `admin/`, `dashboard/`, `dev/`, `__tests__/` |
-| `src/integrations/supabase/` | `client.ts` (único `createClient`) e `types.ts` (6.368 linhas, gerado) |
-| `src/stores/` (34) · `src/types/` (58) · `src/utils/` (64) · `src/lib/` (42) | estado Zustand, tipos, utilitários |
-| `supabase/functions/` | 85 edge functions + `_shared/` (`cors`, `auth`, `logger`, `rateLimiting`, `schemas`, `validation`, `halfSpaceTrees`) |
-| `supabase/migrations/` | 102 `.sql`, tudo plano — ver `docs/agentes/banco.md` antes de tocar |
-| `e2e/` | **1 spec** (`e2e/auth.spec.ts`, 2 testes). Nenhum workflow roda Playwright |
-| `desktop-agent/` | app Electron separado, Windows-only, **não é workspace do root** |
-| `scripts/` | 23 scripts soltos, **sem README**, 11 deles apontando para alvos inexistentes — ver abaixo |
-| `seed/` · `sql/` | fixtures JSON + scripts `.cjs` que escrevem **direto em produção**, e SQL de sondagem |
-| `k8s/` `helm/` `terraform/` `monitoring/` `prometheus/` `grafana/` | infraestrutura declarada e **não acionada por nenhum workflow** — ver `docs/agentes/deploy-infra.md` |
-| `examples/` | 10 subpastas contendo **só README.md**, zero código |
-| `benchmarks/` | 3 arquivos TS que ninguém importa |
-| `_smoke/` | 1 PNG, resíduo de screenshot |
-| raiz | 12 scripts `.cjs`/`.ps1` de smoke/debug manuais, **com credenciais do projeto escritas dentro** — ver `docs/agentes/banco.md`, seção "Segredos comitados" |
+| Onde                                                                         | O que tem                                                                                                                                                                                                                                                                       |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/`                                                                       | front Vite + React 19. Entradas: `src/main.tsx`, `src/App.tsx`. Rotas em **`src/routes/AppRoutes.tsx`** (87 `<Route>`, 81 páginas via `lazy()`), paths em `src/constants/routes.ts`, guards em `src/guards/index.tsx` (`AuthGuard`/`GuestGuard`/`AdminGuard`/`SupervisorGuard`) |
+| `src/hooks/`                                                                 | **479 arquivos, tudo plano, sem subpastas** — é o maior diretório do repo; use `ls src/hooks \| grep` antes de criar hook novo (risco alto de duplicata)                                                                                                                        |
+| `src/components/`                                                            | 388 arquivos: 99 na raiz + 24 subpastas; `ui/` tem 120 (shadcn/radix)                                                                                                                                                                                                           |
+| `src/pages/`                                                                 | 104 arquivos + `admin/`, `dashboard/`, `dev/`, `__tests__/`                                                                                                                                                                                                                     |
+| `src/integrations/supabase/`                                                 | `client.ts` (único `createClient`) e `types.ts` (6.368 linhas, gerado)                                                                                                                                                                                                          |
+| `src/stores/` (34) · `src/types/` (58) · `src/utils/` (64) · `src/lib/` (42) | estado Zustand, tipos, utilitários                                                                                                                                                                                                                                              |
+| `supabase/functions/`                                                        | 85 edge functions + `_shared/` (`cors`, `auth`, `logger`, `rateLimiting`, `schemas`, `validation`, `halfSpaceTrees`)                                                                                                                                                            |
+| `supabase/migrations/`                                                       | 102 `.sql`, tudo plano — ver `docs/agentes/banco.md` antes de tocar                                                                                                                                                                                                             |
+| `e2e/`                                                                       | **1 spec** (`e2e/auth.spec.ts`, 2 testes). Nenhum workflow roda Playwright                                                                                                                                                                                                      |
+| `desktop-agent/`                                                             | app Electron separado, Windows-only, **não é workspace do root**                                                                                                                                                                                                                |
+| `scripts/`                                                                   | 23 scripts soltos, **sem README**, 11 deles apontando para alvos inexistentes — ver abaixo                                                                                                                                                                                      |
+| `seed/` · `sql/`                                                             | fixtures JSON + scripts `.cjs` que escrevem **direto em produção**, e SQL de sondagem                                                                                                                                                                                           |
+| `k8s/` `helm/` `terraform/` `monitoring/` `prometheus/` `grafana/`           | infraestrutura declarada e **não acionada por nenhum workflow** — ver `docs/agentes/deploy-infra.md`                                                                                                                                                                            |
+| `examples/`                                                                  | 10 subpastas contendo **só README.md**, zero código                                                                                                                                                                                                                             |
+| `benchmarks/`                                                                | 3 arquivos TS que ninguém importa                                                                                                                                                                                                                                               |
+| `_smoke/`                                                                    | 1 PNG, resíduo de screenshot                                                                                                                                                                                                                                                    |
+| raiz                                                                         | 12 scripts `.cjs`/`.ps1` de smoke/debug manuais, **com credenciais do projeto escritas dentro** — ver `docs/agentes/banco.md`, seção "Segredos comitados"                                                                                                                       |
 
 ## Comandos
 

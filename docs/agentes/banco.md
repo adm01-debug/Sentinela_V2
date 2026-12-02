@@ -160,7 +160,7 @@ Funções invocadas pelo front que **não existem** em `supabase/functions/`:
 1. **Lovable Cloud (auth de terceiro):** `@lovable.dev/cloud-auth-js` em `package.json`,
    `src/integrations/lovable/index.ts:1-15`, usado no OAuth Google em `src/pages/Auth.tsx:13,419`.
 2. **Lovable AI:** `supabase/functions/ocr-screenshot/index.ts:27` chama `api.lovable.dev`, com
-   `LOVABLE_API_KEY` (`:67,118,176-177`). `docs/FUNCIONALIDADES_COMPLETAS.md:158` afirma "sem API key
+   `LOVABLE_API_KEY` (`:81`, conferido em 02/12/2026; desde essa data a ausência da chave devolve 503 em vez de gravar o nome da variável em `extracted_text`). `docs/FUNCIONALIDADES_COMPLETAS.md:158` afirma "sem API key
    necessária" — está errado.
 3. **`https://lovable.dev` como fallback de reset de senha:**
    `supabase/functions/send-password-reset/index.ts:48` usa `SITE_URL` ou, sem ela, o domínio de

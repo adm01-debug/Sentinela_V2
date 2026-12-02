@@ -89,10 +89,22 @@ Deno.serve(async (req) => {
     .eq('function_name', 'escalate-dispute-sla')
     .gte('created_at', since);
 
+  // O dedup lia QUALQUER linha com `dedup_key`, inclusive a de uma rodada que
+  // nao entregou nada (sem FCM_SERVER_KEY, `push_delivered` era 0). Resultado:
+  // uma rodada falha bloqueava a reescalada do mesmo caso pelas DEDUP_HOURS
+  // seguintes e a contestacao ficava orfa, sem ninguem ser avisado. So conta
+  // como "ja avisado" a rodada que entregou por algum canal.
   const alreadySent = new Set<string>();
-  for (const r of (recent as any[]) ?? []) {
-    const key = r?.payload_summary?.dedup_key;
-    if (typeof key === 'string') alreadySent.add(key);
+  type ResumoLog = {
+    dedup_key?: unknown;
+    push_delivered?: number;
+    slack_delivered?: number;
+  };
+  for (const r of (recent as Array<{ payload_summary?: ResumoLog }> | null) ?? []) {
+    const resumo: ResumoLog = r?.payload_summary ?? {};
+    const key = resumo.dedup_key;
+    const entregou = (resumo.push_delivered ?? 0) > 0 || (resumo.slack_delivered ?? 0) > 0;
+    if (typeof key === 'string' && entregou) alreadySent.add(key);
   }
 
   // 3) Fetch admin push tokens (once).
@@ -111,7 +123,14 @@ Deno.serve(async (req) => {
   }
 
   let escalated = 0;
-  const results: Array<{ id: string; severity: Severity; delivered: number }> = [];
+  let semEntrega = 0;
+  const results: Array<{
+    id: string;
+    severity: Severity;
+    delivered: number;
+    push_failed: number;
+    slack_delivered: number;
+  }> = [];
 
   for (const d of atRisk) {
     const dedupKey = `${d.id}:${d.severity}`;
@@ -128,6 +147,7 @@ Deno.serve(async (req) => {
     const message = `Contestação ${d.id.slice(0, 8)} (${d.category ?? 'sem categoria'}) do colaborador ${d.employee_name ?? '—'} precisa de julgamento imediato.`;
 
     // Push FCM (critical + breached).
+    let pushFalhas = 0;
     if (FCM_SERVER_KEY && (d.severity === 'critical' || d.severity === 'breached') && adminTokens.length > 0) {
       for (const token of adminTokens) {
         try {
@@ -150,8 +170,11 @@ Deno.serve(async (req) => {
             }),
           });
           if (res.ok) delivered += 1;
+          else pushFalhas += 1;
         } catch {
-          /* swallow per-token errors */
+          // O erro por token era engolido sem contagem: com a chave invalida o
+          // resultado ficava igual ao de "nenhum aparelho cadastrado".
+          pushFalhas += 1;
         }
       }
     }
@@ -202,15 +225,35 @@ Deno.serve(async (req) => {
         severity: d.severity,
         hours_until_breach: d.hoursUntilBreach,
         push_delivered: delivered,
+        push_failed: pushFalhas,
         slack_delivered: slackDelivered,
+        fcm_configured: !!FCM_SERVER_KEY,
       },
     });
 
-    escalated += 1;
-    results.push({ id: d.id, severity: d.severity, delivered });
+    // `escalated` era incrementado mesmo sem entrega nenhuma: a resposta dizia
+    // "escalei N" e ninguem havia sido avisado.
+    if (delivered > 0 || slackDelivered > 0) escalated += 1;
+    else semEntrega += 1;
+    results.push({
+      id: d.id,
+      severity: d.severity,
+      delivered,
+      push_failed: pushFalhas,
+      slack_delivered: slackDelivered,
+    });
   }
 
-  return json({ ok: true, checked: (disputes ?? []).length, escalated, results });
+  return json({
+    ok: semEntrega === 0,
+    checked: (disputes ?? []).length,
+    escalated,
+    // Caso que precisava de aviso e nao recebeu nenhum. Fica no corpo em vez de
+    // sumir num `ok: true`, e nao bloqueia a proxima rodada.
+    sem_entrega: semEntrega,
+    fcm_configured: !!FCM_SERVER_KEY,
+    results,
+  });
 });
 
 function json(body: unknown, status = 200): Response {
