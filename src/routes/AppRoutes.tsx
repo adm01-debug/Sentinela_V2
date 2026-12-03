@@ -81,6 +81,7 @@ const DLPIncidentsPage = lazy(() => import("@/pages/admin/DLPIncidentsPage"));
 const DLPRedactionLogPage = lazy(() => import("@/pages/admin/DLPRedactionLogPage"));
 const SensitiveKeywordsPage = lazy(() => import("@/pages/admin/SensitiveKeywordsPage"));
 const RetentionPoliciesPage = lazy(() => import("@/pages/admin/RetentionPoliciesPage"));
+const ComplianceFrameworksPage = lazy(() => import("@/pages/admin/ComplianceFrameworksPage"));
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
 const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
 const SIEMPage = lazy(() => import("@/pages/admin/SIEMPage"));
@@ -396,6 +397,17 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <RetentionPoliciesPage />
+              </AdminGuard>
+            }
+          />
+          {/* compliance_frameworks/compliance_controls sao catalogo global
+              (leitura authenticated) e compliance_evidence e por empresa
+              ("compliance_evidence_admin_write"); a tela e de admin. */}
+          <Route
+            path="/admin/compliance-frameworks"
+            element={
+              <AdminGuard>
+                <ComplianceFrameworksPage />
               </AdminGuard>
             }
           />

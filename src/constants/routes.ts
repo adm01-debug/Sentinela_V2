@@ -5,84 +5,85 @@
 
 export const ROUTES = {
   // Auth routes
-  HOME: '/',
-  LOGIN: '/login',
-  REGISTER: '/register',
-  FORGOT_PASSWORD: '/forgot-password',
-  RESET_PASSWORD: '/reset-password',
-  VERIFY_EMAIL: '/verify-email',
-  
+  HOME: "/",
+  LOGIN: "/login",
+  REGISTER: "/register",
+  FORGOT_PASSWORD: "/forgot-password",
+  RESET_PASSWORD: "/reset-password",
+  VERIFY_EMAIL: "/verify-email",
+
   // Main routes
-  DASHBOARD: '/dashboard',
-  
+  DASHBOARD: "/dashboard",
+
   // Employee routes
-  EMPLOYEES: '/employees',
-  EMPLOYEE_DETAIL: '/employees/:id',
-  EMPLOYEE_CREATE: '/employees/new',
-  EMPLOYEE_EDIT: '/employees/:id/edit',
-  
+  EMPLOYEES: "/employees",
+  EMPLOYEE_DETAIL: "/employees/:id",
+  EMPLOYEE_CREATE: "/employees/new",
+  EMPLOYEE_EDIT: "/employees/:id/edit",
+
   // Activity routes
-  ACTIVITIES: '/activities',
-  ACTIVITY_DETAIL: '/activities/:id',
-  
+  ACTIVITIES: "/activities",
+  ACTIVITY_DETAIL: "/activities/:id",
+
   // Monitoring routes
-  SCREENSHOTS: '/screenshots',
-  ALERTS: '/alerts',
-  ALERT_DETAIL: '/alerts/:id',
-  
+  SCREENSHOTS: "/screenshots",
+  ALERTS: "/alerts",
+  ALERT_DETAIL: "/alerts/:id",
+
   // Analytics routes
-  ANALYTICS: '/analytics',
-  ANALYTICS_PRODUCTIVITY: '/analytics/productivity',
-  ANALYTICS_APPLICATIONS: '/analytics/applications',
-  ANALYTICS_TRENDS: '/analytics/trends',
+  ANALYTICS: "/analytics",
+  ANALYTICS_PRODUCTIVITY: "/analytics/productivity",
+  ANALYTICS_APPLICATIONS: "/analytics/applications",
+  ANALYTICS_TRENDS: "/analytics/trends",
 
   // AI insights routes
-  AI_RECOMMENDATIONS: '/ai/recommendations',
-  AI_TRENDS: '/ai/trends',
+  AI_RECOMMENDATIONS: "/ai/recommendations",
+  AI_TRENDS: "/ai/trends",
 
   // Reports routes
-  REPORTS: '/reports',
-  REPORT_DETAIL: '/reports/:id',
-  REPORT_CREATE: '/reports/new',
-  
+  REPORTS: "/reports",
+  REPORT_DETAIL: "/reports/:id",
+  REPORT_CREATE: "/reports/new",
+
   // Settings routes
-  SETTINGS: '/settings',
-  SETTINGS_PROFILE: '/settings/profile',
-  SETTINGS_SECURITY: '/settings/security',
-  SETTINGS_NOTIFICATIONS: '/settings/notifications',
-  SETTINGS_INTEGRATIONS: '/settings/integrations',
-  SETTINGS_BILLING: '/settings/billing',
-  SETTINGS_API: '/settings/api',
-  
+  SETTINGS: "/settings",
+  SETTINGS_PROFILE: "/settings/profile",
+  SETTINGS_SECURITY: "/settings/security",
+  SETTINGS_NOTIFICATIONS: "/settings/notifications",
+  SETTINGS_INTEGRATIONS: "/settings/integrations",
+  SETTINGS_BILLING: "/settings/billing",
+  SETTINGS_API: "/settings/api",
+
   // Admin routes
-  ADMIN: '/admin',
-  ADMIN_USERS: '/admin/users',
-  ADMIN_USER_INVITE: '/admin/users/invite',
-  ADMIN_USER_DETAIL: '/admin/users/:id',
-  ADMIN_ROLES: '/admin/roles',
-  ADMIN_DEPARTMENTS: '/admin/departments',
-  ADMIN_TEAMS: '/admin/teams',
-  ADMIN_AUDIT: '/admin/audit',
-  ADMIN_SECURITY: '/admin/security',
-  ADMIN_TELEMETRY: '/admin/telemetria',
-  
+  ADMIN: "/admin",
+  ADMIN_USERS: "/admin/users",
+  ADMIN_USER_INVITE: "/admin/users/invite",
+  ADMIN_USER_DETAIL: "/admin/users/:id",
+  ADMIN_ROLES: "/admin/roles",
+  ADMIN_DEPARTMENTS: "/admin/departments",
+  ADMIN_TEAMS: "/admin/teams",
+  ADMIN_AUDIT: "/admin/audit",
+  ADMIN_SECURITY: "/admin/security",
+  ADMIN_TELEMETRY: "/admin/telemetria",
+  ADMIN_COMPLIANCE_FRAMEWORKS: "/admin/compliance-frameworks",
+
   // Organization routes
-  TEAMS: '/admin/teams',
-  TEAM_DETAIL: '/admin/teams/:id',
-  DEPARTMENTS: '/admin/departments',
-  DEPARTMENT_DETAIL: '/admin/departments/:id',
-  
+  TEAMS: "/admin/teams",
+  TEAM_DETAIL: "/admin/teams/:id",
+  DEPARTMENTS: "/admin/departments",
+  DEPARTMENT_DETAIL: "/admin/departments/:id",
+
   // Time & Projects routes
-  TIME_CLOCK: '/time-clock',
-  PROJECTS: '/projects',
-  TIMESHEETS: '/timesheets',
-  ATTENDANCE: '/attendance',
-  HOURS_TRACKING: '/hours-tracking',
+  TIME_CLOCK: "/time-clock",
+  PROJECTS: "/projects",
+  TIMESHEETS: "/timesheets",
+  ATTENDANCE: "/attendance",
+  HOURS_TRACKING: "/hours-tracking",
 
   // Other routes
-  MAINTENANCE: '/maintenance',
-  NOT_FOUND: '/404',
-  FORBIDDEN: '/403',
+  MAINTENANCE: "/maintenance",
+  NOT_FOUND: "/404",
+  FORBIDDEN: "/403",
 } as const;
 
 // Helper function to generate dynamic routes
@@ -114,6 +115,7 @@ export const ADMIN_ROUTES = [
   ROUTES.ADMIN_TEAMS,
   ROUTES.ADMIN_AUDIT,
   ROUTES.ADMIN_SECURITY,
+  ROUTES.ADMIN_COMPLIANCE_FRAMEWORKS,
 ] as const;
 
 export const SETTINGS_ROUTES = [
