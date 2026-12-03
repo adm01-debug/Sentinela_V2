@@ -10,6 +10,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { requireUserOrServiceRole } from '../_shared/auth.ts';
+import { acaoDeEntrega, credencialAusente } from '../_shared/env.ts';
 
 interface Body {
   dispute_id: string;
@@ -89,10 +90,31 @@ Deno.serve(async (req) => {
     return json({ error: 'not_decided_yet' }, 400);
   }
 
-  let delivered = 0;
-  const results: any[] = [];
+  // Antes: `if (FCM_SERVER_KEY && ...)` pulava o envio inteiro em silencio e a
+  // funcao respondia HTTP 200 `{ ok: true, delivered: 0 }`. O funcionario nunca
+  // sabia que a contestacao dele foi julgada, e nada no sistema registrava a
+  // falta da credencial como problema.
+  const semChave = credencialAusente('FCM_SERVER_KEY');
+  if (semChave) {
+    await supabase.from('settings_audit_log').insert({
+      action: acaoDeEntrega('dispute_decision_notification', 0),
+      entity_type: 'violation_disputes',
+      entity_id: dispute.id,
+      new_value: {
+        status: dispute.status,
+        violation_id: dispute.violation_id,
+        delivered: 0,
+        fcm_configured: false,
+        code: semChave.code,
+      } as unknown as Record<string, unknown>,
+    });
+    return json(semChave, 503);
+  }
 
-  if (FCM_SERVER_KEY && dispute.employee_name) {
+  let delivered = 0;
+  const results: Array<Record<string, unknown>> = [];
+
+  if (dispute.employee_name) {
     const { data: devices } = await supabase
       .from('mobile_devices')
       .select('id, push_token')
@@ -137,20 +159,25 @@ Deno.serve(async (req) => {
     }
   }
 
+  // A acao gravada era sempre `..._sent`, mesmo com `delivered = 0`: a trilha
+  // de auditoria afirmava um envio que nao houve e ninguem conseguiria auditar
+  // o canal depois.
   await supabase.from('settings_audit_log').insert({
-    action: 'dispute_decision_notification_sent',
+    action: acaoDeEntrega('dispute_decision_notification', delivered),
     entity_type: 'violation_disputes',
     entity_id: dispute.id,
     new_value: {
       status: dispute.status,
       violation_id: dispute.violation_id,
       delivered,
-      fcm_configured: !!FCM_SERVER_KEY,
+      fcm_configured: true,
       results,
     } as any,
   });
 
-  return json({ ok: true, delivered, results });
+  // `ok` passa a refletir a entrega: antes era `true` com zero aparelhos
+  // notificados, e a tela anunciava sucesso.
+  return json({ ok: delivered > 0, delivered, results }, delivered > 0 ? 200 : 207);
 });
 
 function json(body: unknown, status = 200) {
