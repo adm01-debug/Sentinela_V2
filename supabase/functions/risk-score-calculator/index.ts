@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { HalfSpaceTrees, normalize, zScore } from "../_shared/halfSpaceTrees.ts";
-import { requireUserOrServiceRole } from "../_shared/auth.ts";
+import { callerCompanyId, requireUserOrServiceRole } from "../_shared/auth.ts";
 import {
   effectiveStdDev,
   featureValue,
@@ -84,44 +84,78 @@ function levelFromScore(score: number): string {
  * 3. janela sem coleta entrava como zero. Para `work_hours_start`/`_end` isso
  *    significa "jornada da meia-noite a meia-noite" e dava z ~ -26.
  */
+/**
+ * Filtro de empresa nas leituras de telemetria.
+ *
+ * `employee_name` NAO e unico entre empresas: o backfill de `company_id` da
+ * migration 20261202100000 deixa o homonimo em NULL exatamente porque nao da
+ * para decidir de quem a linha e. Este client e `service_role` e ignora RLS,
+ * entao sem este filtro a digitacao, os cliques, os incidentes de DLP e as
+ * capturas de um Joao da empresa A entravam no score do Joao da empresa B — e o
+ * score errado dispara alerta de seguranca para o gestor errado.
+ *
+ * `null` (chamador `service_role`/cron, ou funcionario sem empresa) mantem o
+ * comportamento antigo: nao ha empresa pela qual escopar.
+ */
+function porEmpresa<T>(query: T, companyId: string | null): T {
+  if (!companyId) return query;
+  return (query as unknown as { eq: (coluna: string, valor: string) => T }).eq(
+    "company_id",
+    companyId
+  );
+}
+
 async function computeCurrentMetrics(
   supabase: SupabaseClient,
   employeeName: string,
+  companyId: string | null,
   days: number,
   now: Date
 ): Promise<WindowMetrics> {
   const { since, until } = utcDayWindow(now, days);
 
   const [keysRes, clicksRes, dlpRes, shotsRes] = await Promise.all([
-    supabase
-      .from("keystroke_logs")
-      .select("recorded_at, keystrokes_count")
-      .eq("employee_name", employeeName)
-      .gte("recorded_at", since)
-      .lt("recorded_at", until)
-      .limit(5000),
-    supabase
-      .from("click_logs")
-      .select("recorded_at, app_name")
-      .eq("employee_name", employeeName)
-      .gte("recorded_at", since)
-      .lt("recorded_at", until)
-      .limit(5000),
-    supabase
-      .from("dlp_incidents")
-      .select("detected_at")
-      .eq("employee_name", employeeName)
-      .gte("detected_at", since)
-      .lt("detected_at", until)
-      .limit(5000),
-    supabase
-      .from("security_violations")
-      .select("created_at")
-      .eq("employee_name", employeeName)
-      .not("screenshot_url", "is", null)
-      .gte("created_at", since)
-      .lt("created_at", until)
-      .limit(5000),
+    porEmpresa(
+      supabase
+        .from("keystroke_logs")
+        .select("recorded_at, keystrokes_count")
+        .eq("employee_name", employeeName)
+        .gte("recorded_at", since)
+        .lt("recorded_at", until)
+        .limit(5000),
+      companyId
+    ),
+    porEmpresa(
+      supabase
+        .from("click_logs")
+        .select("recorded_at, app_name")
+        .eq("employee_name", employeeName)
+        .gte("recorded_at", since)
+        .lt("recorded_at", until)
+        .limit(5000),
+      companyId
+    ),
+    porEmpresa(
+      supabase
+        .from("dlp_incidents")
+        .select("detected_at")
+        .eq("employee_name", employeeName)
+        .gte("detected_at", since)
+        .lt("detected_at", until)
+        .limit(5000),
+      companyId
+    ),
+    porEmpresa(
+      supabase
+        .from("security_violations")
+        .select("created_at")
+        .eq("employee_name", employeeName)
+        .not("screenshot_url", "is", null)
+        .gte("created_at", since)
+        .lt("created_at", until)
+        .limit(5000),
+      companyId
+    ),
   ]);
 
   return windowMetrics({
@@ -151,7 +185,13 @@ async function processEmployee(
   const baselines: Baseline[] = (baselineRows as Baseline[]) || [];
   if (baselines.length === 0 || baselines.every((b) => b.insufficient_data)) return null;
 
-  const metrics = await computeCurrentMetrics(supabase, employee.name, days, new Date());
+  const metrics = await computeCurrentMetrics(
+    supabase,
+    employee.name,
+    employee.company_id,
+    days,
+    new Date()
+  );
   // Sem nenhum dia observado na janela nao existe comparacao possivel: antes,
   // folga/feriado/agente desligado virava zero em toda feature e o funcionario
   // ausente saia como `critical` com alerta disparado. O builder do baseline ja
@@ -280,8 +320,9 @@ serve(async (req) => {
   try {
     // verify_jwt = true aceita a chave publicavel no gateway; o gate real
     // acontece aqui (ver _shared/auth.ts).
+    let auth: { user: { id: string } | null; isServiceRole: boolean };
     try {
-      await requireUserOrServiceRole(req);
+      auth = await requireUserOrServiceRole(req);
     } catch {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
@@ -293,6 +334,13 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
+
+    // Empresa do chamador; `null` para `service_role`/cron, que varre todas de
+    // proposito. O resultado de requireUserOrServiceRole era descartado, e como
+    // este client e service_role (ignora RLS), um admin autenticado de qualquer
+    // empresa recalculava o score de TODAS: gravava linha em `user_risk_scores`
+    // de outra empresa e disparava alerta de seguranca para o gestor dela.
+    const escopoEmpresa = await callerCompanyId(supabase, auth);
 
     const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
     const { employeeId, period = "24h", shadowMode = false } = body;
@@ -316,13 +364,22 @@ serve(async (req) => {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      employees = [data as { id: string; name: string; company_id: string | null }];
+      const alvo = data as { id: string; name: string; company_id: string | null };
+      if (escopoEmpresa && alvo.company_id !== escopoEmpresa) {
+        return new Response(JSON.stringify({ error: "Funcionario de outra empresa" }), {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      employees = [alvo];
     } else {
-      const { data } = await supabase
+      let listaQuery = supabase
         .from("employees")
         .select("id, name, company_id")
         .eq("status", "active")
         .limit(100);
+      if (escopoEmpresa) listaQuery = listaQuery.eq("company_id", escopoEmpresa);
+      const { data } = await listaQuery;
       employees = (data as Array<{ id: string; name: string; company_id: string | null }>) || [];
     }
 

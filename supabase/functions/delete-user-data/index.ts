@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimitInMemory } from "../_shared/rateLimiting.ts";
 import { callerCompanyId, requireUserOrServiceRole } from "../_shared/auth.ts";
+import { alvosDeExpurgo, RETIDAS_POR_LEI, tabelaInexistente } from "../_shared/lgpdPurge.ts";
 
 // Direito ao esquecimento (LGPD) do titular monitorado, por funcionario.
 //
@@ -28,29 +29,6 @@ const PayloadSchema = z.object({
   confirm_name: z.string().min(1).optional(),
   dry_run: z.boolean().optional(),
 });
-
-// Tabelas de telemetria escopadas pelo nome do funcionario.
-const BY_NAME = [
-  "keystroke_logs",
-  "keystroke_details",
-  "click_logs",
-  "screen_captures",
-  "session_recordings",
-  "security_violations",
-  "mobile_activity_logs",
-  "internet_access_settings",
-  "geofence_violations",
-];
-
-// Tabelas escopadas pelo id do funcionario (`employees` fica por ultimo).
-const BY_ID = [
-  "employee_badges",
-  "employee_points",
-  "employee_geofences",
-  "employee_schedules",
-  "employee_devices",
-  "employees",
-];
 
 // Exportado para o teste de comportamento (src/test/delete-user-data-edge.test.ts).
 // Em producao o Deno liga este handler ao gateway pelo serve() abaixo.
@@ -143,27 +121,29 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       }
     }
 
-    const targets = [
-      ...BY_NAME.map((table) => ({ table, column: "employee_name", value: employeeName })),
-      ...BY_ID.map((table) => ({
-        table,
-        column: table === "employees" ? "id" : "employee_id",
-        value: employeeId,
-      })),
-    ];
+    const targets = alvosDeExpurgo(String(employeeName), employeeId);
 
     if (dryRun) {
-      const counts: Array<{ table: string; rows: number | null; error?: string }> = [];
+      const counts: Array<{
+        table: string;
+        rows: number | null;
+        error?: string;
+        skipped?: boolean;
+      }> = [];
       for (const target of targets) {
+        // `*` em vez de `id`: ha tabela de telemetria sem coluna `id`, e com
+        // `head: true` nenhuma linha volta de qualquer forma.
         const { count, error } = await admin
           .from(target.table)
-          .select("id", { count: "exact", head: true })
+          .select("*", { count: "exact", head: true })
           .eq(target.column, target.value);
-        counts.push(
-          error
-            ? { table: target.table, rows: null, error: error.message }
-            : { table: target.table, rows: count ?? 0 }
-        );
+        if (!error) {
+          counts.push({ table: target.table, rows: count ?? 0 });
+        } else if (tabelaInexistente(error.message)) {
+          counts.push({ table: target.table, rows: 0, skipped: true, error: error.message });
+        } else {
+          counts.push({ table: target.table, rows: null, error: error.message });
+        }
       }
       return respond({
         success: true,
@@ -171,22 +151,26 @@ export const handleRequest = async (req: Request): Promise<Response> => {
         employee_id: employeeId,
         employee_name: employeeName,
         counts,
+        retained: RETIDAS_POR_LEI,
         total_rows: counts.reduce((sum, row) => sum + (row.rows ?? 0), 0),
       });
     }
 
-    const results: Array<{ table: string; ok: boolean; error?: string }> = [];
+    const results: Array<{ table: string; ok: boolean; error?: string; skipped?: boolean }> = [];
     for (const target of targets) {
       const { error } = await admin.from(target.table).delete().eq(target.column, target.value);
-      results.push(
-        error
-          ? { table: target.table, ok: false, error: error.message }
-          : { table: target.table, ok: true }
-      );
+      if (!error) {
+        results.push({ table: target.table, ok: true });
+      } else if (tabelaInexistente(error.message)) {
+        results.push({ table: target.table, ok: true, skipped: true, error: error.message });
+      } else {
+        results.push({ table: target.table, ok: false, error: error.message });
+      }
     }
 
     const failures = results.filter((row) => !row.ok);
-    const clearedTables = results.filter((row) => row.ok).map((row) => row.table);
+    const clearedTables = results.filter((row) => row.ok && !row.skipped).map((row) => row.table);
+    const skippedTables = results.filter((row) => row.skipped).map((row) => row.table);
 
     // Trilha da exclusao: quem pediu, de quem e quais tabelas foram limpas.
     const { error: auditError } = await admin.from("audit_logs").insert({
@@ -198,7 +182,12 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       severity: "high",
       description: "Exclusao de dados do titular (LGPD - direito ao esquecimento)",
       user_id: user.id,
-      new_values: { lgpd: "direito_ao_esquecimento", tables: clearedTables },
+      new_values: {
+        lgpd: "direito_ao_esquecimento",
+        tables: clearedTables,
+        skipped_tables: skippedTables,
+        retained_tables: RETIDAS_POR_LEI.map((row) => row.table),
+      },
     });
 
     if (failures.length) {
@@ -221,6 +210,7 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       tablesProcessed: results.length,
       failures: 0,
       audit_logged: !auditError,
+      retained: RETIDAS_POR_LEI,
       results,
     });
   } catch (error) {
