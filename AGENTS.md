@@ -61,7 +61,11 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
 
 ## Fluxo Git — detalhe em `docs/agentes/github-ci.md`
 
-- Repo `adm01-debug/Sentinela_V2`, `main`, **privado**. Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`**
+- Repo `adm01-debug/Sentinela_V2`, `main`, **PÚBLICO** — medido em 02/12/2026 com
+  `gh api repos/adm01-debug/Sentinela_V2 --jq .visibility`, que responde `public`; este arquivo dizia
+  "privado". Consequência: o histórico é legível por qualquer um, e os segredos comitados que a seção
+  Postura cita **seguem recuperáveis por `git log -p`** mesmo tendo saído do HEAD na #91 — remover do HEAD
+  não revoga chave. Rotação: só o dono. Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`**
   (`github_push_files`: `files` + `delete` num commit); `git push`/`gh` só em repo autorizado na sessão.
 - **Trabalhe em cópia isolada, nunca no checkout primário do dono** (`git worktree add` ou clone em
   diretório da sessão). O checkout primário é somente leitura: vários agentes no mesmo repo = colisão de
@@ -96,7 +100,7 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
   (`desktop-agent/src/config.ts:3`). MCPs "GESTÃO DE CLIENTES"/"GESTÃO DE PRODUTOS" são de outros produtos.
 - Diagnóstico = produção só leitura; teste = Postgres descartável. O dev server **aponta para produção**
   (não há desvio para banco local no client). DDL: arquivo → PR → merge → apply; nunca de branch aberta.
-- **O ledger `supabase_migrations.schema_migrations` não existe** e as 102 migrations não são rastreadas
+- **O ledger `supabase_migrations.schema_migrations` não existe** e as 143 migrations não são rastreadas
   (`ESTADO_ATUAL.md:263-264`): o banco ao vivo é a verdade, o repo é aproximação. Confirme estrutura por
   `pg_get_functiondef`/`pg_indexes`/`information_schema`, nunca por leitura de migration.
 - Destrutivo, segredos e rotação: só com o dono.
@@ -120,8 +124,8 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
 
-- Vite + React 19 + TS (`src/`), Supabase (`supabase/functions/` com 51 edges, `supabase/migrations/` com
-  136 SQL), Playwright (`e2e/`, 1 spec), Electron (`desktop-agent/`), **npm** (Node 20).
+- Vite + React 19 + TS (`src/`), Supabase (`supabase/functions/` com 55 edges, `supabase/migrations/` com
+  143 SQL), Playwright (`e2e/`, 1 spec), Electron (`desktop-agent/`), **npm** (Node 20).
 - **`npm ci`** (é o que o CI usa e funciona; `npm install --legacy-peer-deps` **omite a peer dep
   `@testing-library/dom`** e faz `tsc --noEmit` acusar ~111 erros falsos em `*.test.tsx`);
   `npx tsc --noEmit`; `npx eslint src/ --max-warnings 0` (**não** `npm run lint`: usa `--ext`, inválido no
@@ -135,7 +139,30 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
 
 ## Grafo de código
 
-**Não existe grafo de código, inventário gerado nem branch de contexto neste repo** (verificado: nenhuma
-ocorrência de `graphify`, `ai-context`, `inventario` ou `contexto`). O índice é `docs/agentes/mapa-repo.md`:
-leia a tabela "Onde olhar primeiro" e o "Mapa rápido" **antes** de `grep` amplo, e `ESTADO_ATUAL.md` antes
-de concluir qualquer coisa sobre o banco. `src/hooks/` tem 479 arquivos planos — procure antes de criar.
+**Existe, sim.** A afirmação anterior desta seção ("não existe grafo de código, inventário gerado nem
+branch de contexto") estava errada e custava tokens de todo agente, que partia para `grep` amplo tendo um
+índice pronto ao lado. Gerador: `scripts/ai-context/gerar.mjs` + `ai-context.config.json` (README em
+`scripts/ai-context/`). Workflow: `.github/workflows/contexto.yml` (push em `main` e a cada 30 min). O
+retrato sai em `docs/contexto/codigo/` **na branch gerada `contexto`**, órfã de propósito: nunca abra PR
+dela nem a mergeie em `main`.
+
+Leia **antes** de `grep` amplo, sem fazer checkout da branch:
+
+```bash
+git fetch --no-tags origin contexto
+git show origin/contexto:docs/contexto/codigo/INDEX.md            # como usar + números do dia
+git show origin/contexto:docs/contexto/codigo/rotas.json | jq ...  # 17 arquivos no total
+```
+
+Por necessidade: `rotas.json` (url → arquivo → hooks → tabelas → edges), `modulos.json`, `hooks.json` e
+`logica.json`, `edge-functions.json` (com `verify_jwt`, env lidas e órfãs), `banco.json` (colunas, RLS,
+policies, índices, FKs, triggers, drift migration×types), `convencoes.json`, `componentes.json`,
+`grafo.json` e `grafo-graphify.json` (grafo por AST), `ferramentas.json`, `scripts.json`, `testes.json`,
+`baseline.json`. São arquivos grandes: filtre com `grep`/`jq`, não carregue inteiros.
+
+O outro inventário gerado é `inventario/estado/` (na `main`, publicado pela branch
+`automation/inventario-estado`), pelos workflows `inventario-estado-semanal.yml` e `estado-cron.yml`.
+
+Os dois são retratos do **código**; para o banco vivo use o MCP. `docs/agentes/mapa-repo.md` continua
+valendo como mapa escrito à mão, e `ESTADO_ATUAL.md` antes de concluir qualquer coisa sobre o banco.
+`src/hooks/` tem 503 arquivos planos (`find src/hooks -maxdepth 1 -type f | wc -l`) — procure antes de criar.
