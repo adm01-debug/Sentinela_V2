@@ -55,6 +55,8 @@ describe("modo privacy-first das capturas", () => {
   it("agent-collector persiste privacidade e aceita incidente de DLP do agente", () => {
     expect(collector).toContain("privacy_mode:");
     expect(collector).toContain("watermark_id:");
-    expect(collector).toContain("case 'dlp_incident'");
+    // O `prettier` do repo converte o arquivo do collector para aspas duplas;
+    // o caso vale nas duas formas.
+    expect(collector).toMatch(/case ["']dlp_incident["']:/);
   });
 });
