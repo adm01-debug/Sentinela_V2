@@ -82,6 +82,7 @@ const DLPRedactionLogPage = lazy(() => import("@/pages/admin/DLPRedactionLogPage
 const SensitiveKeywordsPage = lazy(() => import("@/pages/admin/SensitiveKeywordsPage"));
 const RetentionPoliciesPage = lazy(() => import("@/pages/admin/RetentionPoliciesPage"));
 const ComplianceFrameworksPage = lazy(() => import("@/pages/admin/ComplianceFrameworksPage"));
+const ScreenCapturePrivacyPage = lazy(() => import("@/pages/admin/ScreenCapturePrivacyPage"));
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
 const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
 const SIEMPage = lazy(() => import("@/pages/admin/SIEMPage"));
@@ -408,6 +409,14 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <ComplianceFrameworksPage />
+              </AdminGuard>
+            }
+          />
+          <Route
+            path="/admin/screen-capture-privacy"
+            element={
+              <AdminGuard>
+                <ScreenCapturePrivacyPage />
               </AdminGuard>
             }
           />

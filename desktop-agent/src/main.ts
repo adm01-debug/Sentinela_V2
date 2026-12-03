@@ -288,7 +288,8 @@ async function _initializeServicesImpl(): Promise<void> {
 
   // Screenshot service
   screenshotService = new ScreenshotService(dataSender);
-  screenshotService.start();
+  // A primeira captura so sai depois de `policySync.start()` (abaixo): antes
+  // disso o agente nao sabia o modo de privacidade e mandava a tela crua.
 
   // Keystroke service
   keystrokeService = new KeystrokeService(dataSender);
@@ -313,6 +314,12 @@ async function _initializeServicesImpl(): Promise<void> {
   // DLP — policy sync + clipboard interceptor
   policySync = new PolicySync(agentKey);
   await policySync.start();
+  // A politica de privacidade da captura e aplicada ANTES da proxima captura:
+  // sem isso o `blur_sensitive` do servidor nunca chegava ao agente.
+  policySync.onScreenCapturePolicy((policy) => {
+    screenshotService?.setPrivacyPolicy(policy);
+  });
+  screenshotService.start();
   clipboardDLP = new ClipboardDLP(agentKey);
   clipboardDLP.start();
 

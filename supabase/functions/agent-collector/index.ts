@@ -1,20 +1,24 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient, SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
-import { checkRateLimit } from '../_shared/rateLimiting.ts';
-import { Logger } from '../_shared/logger.ts';
-import { validateInput, createValidationErrorResponse, getApiVersion } from '../_shared/validation.ts';
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
+import { checkRateLimit } from "../_shared/rateLimiting.ts";
+import { Logger } from "../_shared/logger.ts";
+import {
+  validateInput,
+  createValidationErrorResponse,
+  getApiVersion,
+} from "../_shared/validation.ts";
 import {
   attendanceDate,
   attendancePatch,
   idleRow,
   keystrokeRow,
   violationFromActiveWindow,
-} from '../_shared/agentEvents.ts';
+} from "../_shared/agentEvents.ts";
 
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-agent-key',
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-agent-key",
 };
 
 // ============================================================
@@ -26,6 +30,29 @@ const ScreenshotDataSchema = z.object({
   window_title: z.string().optional(),
   active_app: z.string().optional(),
   url: z.string().url().optional(),
+  // Privacidade/procedencia (agente >= 1.0.0 com privacy-first). Todos
+  // opcionais: agente antigo continua enviando so os 4 campos acima.
+  privacy_mode: z.enum(["off", "blur"]).optional(),
+  redacted: z.boolean().optional(),
+  redaction_classifiers: z.array(z.string()).max(50).optional(),
+  redaction_regions: z.number().int().min(0).optional(),
+  watermark_id: z.string().uuid().optional(),
+  content_hash: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
+});
+
+const DlpIncidentDataSchema = z.object({
+  source_type: z.enum(["clipboard", "screenshot", "file", "email", "upload"]),
+  action_taken: z.enum(["alert", "redact", "block"]),
+  severity: z.enum(["low", "medium", "high", "critical"]),
+  classifiers: z.array(z.string()).min(1).max(50),
+  match_count: z.number().int().min(0).optional(),
+  match_summary: z.string().max(2000).optional(),
+  window_title: z.string().max(1000).optional(),
+  active_app: z.string().max(500).optional(),
+  metadata: z.record(z.any()).optional(),
 });
 
 const ActivityDataSchema = z.object({
@@ -81,15 +108,16 @@ const KeystrokeDataSchema = z.object({
 
 const AgentDataSchema = z.object({
   data_type: z.enum([
-    'screenshot',
-    'activity',
-    'application',
-    'url',
-    'keystroke',
-    'system_info',
-    'idle',
-    'login',
-    'logout',
+    "screenshot",
+    "activity",
+    "application",
+    "url",
+    "keystroke",
+    "system_info",
+    "idle",
+    "login",
+    "logout",
+    "dlp_incident",
   ]),
   data: z.record(z.unknown()),
   timestamp: z.string().datetime().optional(),
@@ -102,14 +130,14 @@ const AgentDataSchema = z.object({
 // ============================================================
 
 serve(async (req) => {
-  const logger = new Logger('agent-collector');
-  
-  if (req.method === 'OPTIONS') {
+  const logger = new Logger("agent-collector");
+
+  if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
-  const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-  const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+  const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+  const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const supabase = createClient(supabaseUrl, supabaseKey);
 
   let agentKeyId: string | undefined;
@@ -118,28 +146,36 @@ serve(async (req) => {
 
   try {
     // 1. Authenticate via Agent Key
-    const agentKey = req.headers.get('x-agent-key');
-    
+    const agentKey = req.headers.get("x-agent-key");
+
     if (!agentKey) {
-      await logger.log(supabase, { status: 401, method: req.method, error_message: 'Agent key required' });
-      return new Response(
-        JSON.stringify({ error: 'Agent key required', code: 'AUTH_REQUIRED' }),
-        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+      await logger.log(supabase, {
+        status: 401,
+        method: req.method,
+        error_message: "Agent key required",
+      });
+      return new Response(JSON.stringify({ error: "Agent key required", code: "AUTH_REQUIRED" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const { data: authData, error: authError } = await supabase
-      .from('agent_keys')
-      .select('id, company_id, employee_name, is_active')
-      .eq('agent_key', agentKey)
-      .eq('is_active', true)
+      .from("agent_keys")
+      .select("id, company_id, employee_name, is_active")
+      .eq("agent_key", agentKey)
+      .eq("is_active", true)
       .single();
 
     if (authError || !authData) {
-      await logger.log(supabase, { status: 403, method: req.method, error_message: 'Invalid or inactive agent key' });
+      await logger.log(supabase, {
+        status: 403,
+        method: req.method,
+        error_message: "Invalid or inactive agent key",
+      });
       return new Response(
-        JSON.stringify({ error: 'Invalid or inactive agent key', code: 'AUTH_FAILED' }),
-        { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: "Invalid or inactive agent key", code: "AUTH_FAILED" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
@@ -149,30 +185,30 @@ serve(async (req) => {
     // 2. Resolve Employee
     if (authData.employee_name) {
       const { data: employee } = await supabase
-        .from('employees')
-        .select('id')
-        .eq('name', authData.employee_name)
-        .eq('company_id', companyId)
+        .from("employees")
+        .select("id")
+        .eq("name", authData.employee_name)
+        .eq("company_id", companyId)
         .single();
-      
+
       if (employee) {
         employeeId = employee.id;
       }
     }
 
     // 3. Rate Limiting
-    const rateLimitResult = await checkRateLimit(`agent:${agentKeyId}`, 'agent-collector', 100, 60);
+    const rateLimitResult = await checkRateLimit(`agent:${agentKeyId}`, "agent-collector", 100, 60);
     if (!rateLimitResult.allowed) {
-      await logger.log(supabase, { 
-        status: 429, 
-        method: req.method, 
-        agent_key_id: agentKeyId, 
+      await logger.log(supabase, {
+        status: 429,
+        method: req.method,
+        agent_key_id: agentKeyId,
         company_id: companyId,
-        error_message: 'Rate limit exceeded' 
+        error_message: "Rate limit exceeded",
       });
       return new Response(
-        JSON.stringify({ error: 'Rate limit exceeded', retry_after: rateLimitResult.retryAfter }),
-        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: "Rate limit exceeded", retry_after: rateLimitResult.retryAfter }),
+        { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
@@ -180,15 +216,15 @@ serve(async (req) => {
     const apiVersion = getApiVersion(req);
     const body = await req.json();
     const validation = validateInput(AgentDataSchema, body);
-    
+
     if (!validation.success) {
-      await logger.log(supabase, { 
-        status: 422, 
-        method: req.method, 
-        agent_key_id: agentKeyId, 
+      await logger.log(supabase, {
+        status: 422,
+        method: req.method,
+        agent_key_id: agentKeyId,
         company_id: companyId,
         error_message: validation.error,
-        payload_summary: { issues: validation.details, version: apiVersion }
+        payload_summary: { issues: validation.details, version: apiVersion },
       });
       return createValidationErrorResponse(validation.error, validation.details, corsHeaders);
     }
@@ -198,29 +234,35 @@ serve(async (req) => {
 
     // 5. Type-specific processing
     let result: { error: any } | null = null;
-    
+
     switch (data_type) {
-      case 'screenshot': {
+      case "screenshot": {
         const sValidation = ScreenshotDataSchema.safeParse(data);
-        if (!sValidation.success) throw new Error('Invalid screenshot data');
+        if (!sValidation.success) throw new Error("Invalid screenshot data");
         const sData = sValidation.data;
-        
-        const fileName = `${employeeId || 'unknown'}/${agentKeyId}/${Date.now()}.jpg`;
-        const imageBuffer = Uint8Array.from(atob(sData.image_base64), c => c.charCodeAt(0));
-        
+
+        const fileName = `${employeeId || "unknown"}/${agentKeyId}/${Date.now()}.jpg`;
+        const imageBuffer = Uint8Array.from(atob(sData.image_base64), (c) => c.charCodeAt(0));
+
         const { error: uploadError } = await supabase.storage
-          .from('violation-screenshots')
-          .upload(fileName, imageBuffer, { contentType: 'image/jpeg' });
+          .from("violation-screenshots")
+          .upload(fileName, imageBuffer, { contentType: "image/jpeg" });
 
         if (!uploadError) {
-          result = await supabase.from('screen_captures').insert({
-            employee_name: authData.employee_name || 'Unknown',
+          result = await supabase.from("screen_captures").insert({
+            employee_name: authData.employee_name || "Unknown",
             device: agentKeyId,
             capture_url: fileName,
             window_title: sData.window_title,
             app_name: sData.active_app,
             captured_at: now,
             company_id: companyId, // Ensuring company_id context
+            privacy_mode: sData.privacy_mode ?? "off",
+            redacted: sData.redacted ?? false,
+            redaction_classifiers: sData.redaction_classifiers ?? [],
+            redaction_regions: sData.redaction_regions ?? 0,
+            watermark_id: sData.watermark_id ?? null,
+            content_hash: sData.content_hash ?? null,
           });
         } else {
           result = { error: uploadError };
@@ -228,7 +270,32 @@ serve(async (req) => {
         break;
       }
 
-      case 'activity': {
+      // Incidente de DLP gerado no proprio agente (captura de tela redigida).
+      // Vai para `dlp_incidents` — a mesma tabela que a edge
+      // `dlp-incident-report` usa e que o painel lê — para nao existir um
+      // caminho paralelo de incidente que ninguem enxerga.
+      case "dlp_incident": {
+        const iData = DlpIncidentDataSchema.parse(data);
+        const { error: incidentError } = await supabase.from("dlp_incidents").insert({
+          company_id: companyId,
+          agent_key_id: agentKeyId,
+          employee_name: authData.employee_name || null,
+          source_type: iData.source_type,
+          action_taken: iData.action_taken,
+          severity: iData.severity,
+          classifier_code: iData.classifiers[0] ?? null,
+          app_name: iData.active_app ?? null,
+          window_title: iData.window_title ?? null,
+          match_count: iData.match_count ?? iData.classifiers.length,
+          match_summary: iData.match_summary ?? null,
+          metadata: iData.metadata ?? {},
+          detected_at: now,
+        });
+        result = { error: incidentError };
+        break;
+      }
+
+      case "activity": {
         const aData = ActivityDataSchema.parse(data);
 
         // Violacao de USB e bloqueio de PrintScreen chegam como `activity` com
@@ -238,8 +305,8 @@ serve(async (req) => {
         // depender de atualizar o agente que ja esta instalado.
         const violacao = violationFromActiveWindow(aData.active_window);
         if (violacao) {
-          const { error: violErr } = await supabase.from('security_violations').insert({
-            employee_name: authData.employee_name || 'Unknown',
+          const { error: violErr } = await supabase.from("security_violations").insert({
+            employee_name: authData.employee_name || "Unknown",
             violation_type: violacao.violation_type,
             severity: violacao.severity,
             policy_name: violacao.policy_name,
@@ -253,8 +320,8 @@ serve(async (req) => {
           if (violErr) throw new Error(`Database error: ${violErr.message}`);
         }
 
-        result = await supabase.from('keystroke_logs').insert({
-          employee_name: authData.employee_name || 'Unknown',
+        result = await supabase.from("keystroke_logs").insert({
+          employee_name: authData.employee_name || "Unknown",
           device: agentKeyId,
           keystrokes_count: aData.keystrokes || 0,
           active_time_seconds: 60 - (aData.idle_time || 0),
@@ -265,66 +332,74 @@ serve(async (req) => {
         break;
       }
 
-      case 'application': {
+      case "application": {
         const appData = ApplicationDataSchema.parse(data);
-        result = await supabase.from('productivity_logs').insert({
-          employee_name: authData.employee_name || 'Unknown',
+        result = await supabase.from("productivity_logs").insert({
+          employee_name: authData.employee_name || "Unknown",
           device: agentKeyId,
-          productive_time_seconds: appData.is_productive ? (appData.duration_seconds || 0) : 0,
-          unproductive_time_seconds: appData.is_productive === false ? (appData.duration_seconds || 0) : 0,
-          neutral_time_seconds: appData.is_productive === undefined ? (appData.duration_seconds || 0) : 0,
-          apps_used: [{ app_name: appData.app_name, category: appData.category, duration: appData.duration_seconds }],
-          recorded_date: now.split('T')[0],
+          productive_time_seconds: appData.is_productive ? appData.duration_seconds || 0 : 0,
+          unproductive_time_seconds:
+            appData.is_productive === false ? appData.duration_seconds || 0 : 0,
+          neutral_time_seconds:
+            appData.is_productive === undefined ? appData.duration_seconds || 0 : 0,
+          apps_used: [
+            {
+              app_name: appData.app_name,
+              category: appData.category,
+              duration: appData.duration_seconds,
+            },
+          ],
+          recorded_date: now.split("T")[0],
           company_id: companyId,
         });
         break;
       }
 
-      case 'url': {
+      case "url": {
         const urlData = UrlDataSchema.parse(data);
-        result = await supabase.from('click_logs').insert({
-          employee_name: authData.employee_name || 'Unknown',
+        result = await supabase.from("click_logs").insert({
+          employee_name: authData.employee_name || "Unknown",
           device: agentKeyId,
           url: urlData.url,
           window_title: urlData.title,
-          click_type: 'navigation',
+          click_type: "navigation",
           recorded_at: now,
           company_id: companyId,
         });
         break;
       }
 
-      case 'keystroke': {
+      case "keystroke": {
         // `KeystrokeDataSchema` existia no arquivo desde sempre e nunca era
         // usado: a digitacao relatada pelo agente (keystroke.ts:87) caia no
         // `default` e a funcao respondia 200.
         const kData = KeystrokeDataSchema.parse(data);
-        result = await supabase.from('keystroke_logs').insert(
+        result = await supabase.from("keystroke_logs").insert(
           keystrokeRow(kData, {
-            employeeName: authData.employee_name || 'Unknown',
+            employeeName: authData.employee_name || "Unknown",
             device: agentKeyId ?? null,
             companyId: companyId ?? null,
             at: now,
-          }),
+          })
         );
         break;
       }
 
-      case 'idle': {
+      case "idle": {
         const iData = IdleDataSchema.parse(data);
-        result = await supabase.from('keystroke_logs').insert(
+        result = await supabase.from("keystroke_logs").insert(
           idleRow(iData.duration_seconds, {
-            employeeName: authData.employee_name || 'Unknown',
+            employeeName: authData.employee_name || "Unknown",
             device: agentKeyId ?? null,
             companyId: companyId ?? null,
             at: now,
-          }),
+          })
         );
         break;
       }
 
-      case 'login':
-      case 'logout': {
+      case "login":
+      case "logout": {
         const sData = SessionDataSchema.parse(data);
         // `attendance_records` e a tabela de jornada (UNIQUE(employee_id, date))
         // e e o que `employeeService.ts:80` le para a metrica de presenca.
@@ -339,27 +414,28 @@ serve(async (req) => {
         const dia = attendanceDate(quando, sData.local_date);
 
         const { data: existente, error: leituraErr } = await supabase
-          .from('attendance_records')
-          .select('actual_start, actual_end, total_worked_minutes')
-          .eq('employee_id', employeeId)
-          .eq('date', dia)
+          .from("attendance_records")
+          .select("actual_start, actual_end, total_worked_minutes")
+          .eq("employee_id", employeeId)
+          .eq("date", dia)
           .maybeSingle();
         if (leituraErr) throw new Error(`Database error: ${leituraErr.message}`);
 
         const patch = attendancePatch(data_type, quando, existente);
         // Patch vazio = login repetido no mesmo dia: nada a mudar.
-        result = Object.keys(patch).length === 0
-          ? { error: null }
-          : await supabase
-              .from('attendance_records')
-              .upsert(
-                { employee_id: employeeId, date: dia, ...patch },
-                { onConflict: 'employee_id,date' },
-              );
+        result =
+          Object.keys(patch).length === 0
+            ? { error: null }
+            : await supabase
+                .from("attendance_records")
+                .upsert(
+                  { employee_id: employeeId, date: dia, ...patch },
+                  { onConflict: "employee_id,date" }
+                );
         break;
       }
 
-      case 'system_info': {
+      case "system_info": {
         // Sem produtor no agente hoje. O que ha para guardar e o sinal de vida,
         // que a atualizacao de `last_seen_at` abaixo ja cobre para TODO tipo de
         // evento; o conteudo fica no log da funcao.
@@ -379,39 +455,41 @@ serve(async (req) => {
     // a coleta: o dado do evento ja esta gravado.
     if (agentKeyId) {
       const { error: heartbeatErr } = await supabase
-        .from('agent_keys')
+        .from("agent_keys")
         .update({ last_seen_at: new Date().toISOString() })
-        .eq('id', agentKeyId);
+        .eq("id", agentKeyId);
       if (heartbeatErr) {
-        console.error('agent-collector last_seen_at:', heartbeatErr.message);
+        console.error("agent-collector last_seen_at:", heartbeatErr.message);
       }
     }
 
-    await logger.log(supabase, { 
-      status: 200, 
-      method: req.method, 
-      agent_key_id: agentKeyId, 
-      employee_id: employeeId, 
+    await logger.log(supabase, {
+      status: 200,
+      method: req.method,
+      agent_key_id: agentKeyId,
+      employee_id: employeeId,
       company_id: companyId,
-      payload_summary: { data_type }
+      payload_summary: { data_type },
     });
 
-    return new Response(
-      JSON.stringify({ success: true, timestamp: now }),
-      { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
-
-  } catch (error: any) {
-    await logger.log(supabase, { 
-      status: 500, 
-      method: req.method, 
-      agent_key_id: agentKeyId, 
+    return new Response(JSON.stringify({ success: true, timestamp: now }), {
+      status: 200,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  } catch (error) {
+    await logger.log(supabase, {
+      status: 500,
+      method: req.method,
+      agent_key_id: agentKeyId,
       company_id: companyId,
-      error_message: error.message 
+      error_message: error instanceof Error ? error.message : String(error),
     });
     return new Response(
-      JSON.stringify({ error: error.message }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      JSON.stringify({ error: error instanceof Error ? error.message : String(error) }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
     );
   }
 });
