@@ -9,14 +9,14 @@ delas está comprovadamente funcionando por pipeline. O único caminho com actio
 
 ## Vercel (o caminho real do front)
 
-| O que | Valor |
-|---|---|
-| Projeto | `sentinela-v2` (ID `prj_…`: Vercel → Settings → General, ou `mcp__Vercel__list_projects`) |
-| Team | `juca1` (ID `team_…`: Vercel → Team Settings, ou `mcp__Vercel__list_teams`) |
-| URL | `https://sentinela-v2.vercel.app` (é a `homepage` registrada no GitHub) |
-| Framework / build / output | Vite + React 19 · `npm run build` · `dist/` |
-| `vercel.json` | **não existe no repo** — toda a configuração de build/rotas/headers está só no dashboard |
-| MCP Vercel | `mcp__Vercel__*` — escrita = ação de produção |
+| O que                      | Valor                                                                                     |
+| -------------------------- | ----------------------------------------------------------------------------------------- |
+| Projeto                    | `sentinela-v2` (ID `prj_…`: Vercel → Settings → General, ou `mcp__Vercel__list_projects`) |
+| Team                       | `juca1` (ID `team_…`: Vercel → Team Settings, ou `mcp__Vercel__list_teams`)               |
+| URL                        | `https://sentinela-v2.vercel.app` (é a `homepage` registrada no GitHub)                   |
+| Framework / build / output | Vite + React 19 · `npm run build` · `dist/`                                               |
+| `vercel.json`              | **não existe no repo** — toda a configuração de build/rotas/headers está só no dashboard  |
+| MCP Vercel                 | `mcp__Vercel__*` — escrita = ação de produção                                             |
 
 - **O deploy real vem da integração nativa Git↔Vercel, não do workflow.** Evidência: o app
   `vercel[bot]` comenta em PR deste repo com a tabela de deployment do projeto `sentinela-v2`
@@ -42,17 +42,47 @@ delas está comprovadamente funcionando por pipeline. O único caminho com actio
 - **Nunca** coloque segredo de servidor na Vercel (`SUPABASE_SERVICE_KEY`, `JWT_SECRET`, `SMTP_*`,
   `AWS_*`): não há serverless neste projeto. Toda var `VITE_*` entra no bundle e **é pública**.
 
+## Secrets das edge functions — onde o dono cola cada chave
+
+Não ficam na Vercel nem no repositório. Entram em **Supabase → Project Settings → Edge Functions →
+Secrets** do projeto `jgnmwvzephsozsqmcpzb`, ou pelo CLI:
+
+```sh
+npx supabase secrets set NOME=valor --project-ref jgnmwvzephsozsqmcpzb
+```
+
+O catálogo vive em `supabase/functions/_shared/env.ts` (`SEGREDOS`), e é dele que sai a mensagem de
+erro de cada função. **Credencial ausente = HTTP 503 com `code` e `hint`** — nunca 200 nem dado
+falso no banco (corrigido em 02/12/2026; antes o OCR gravava o nome da variável dentro de
+`screen_captures.extracted_text` e o push respondia sucesso sem notificar ninguém).
+
+| Secret                                        | O que destrava se faltar                                                            | Sem ele, hoje                                                                                            |
+| --------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`                              | e-mail de alerta de violação, aviso de dispositivo novo, fallback de alerta crítico | **nenhum e-mail sai**; as funções respondem 503 `resend_not_configured`                                  |
+| `FCM_SERVER_KEY`                              | push no aparelho (Android/iOS): decisão de contestação, escalada de SLA             | nenhum push; 503 `fcm_not_configured`, e a escalada reporta `sem_entrega` em vez de contar como escalada |
+| `VAPID_PUBLIC_KEY` + `VAPID_PRIVATE_KEY`      | push no navegador                                                                   | 503 `web_push_not_configured`                                                                            |
+| `VAPID_SUBJECT`                               | remetente do push no navegador                                                      | opcional; cai em `mailto:suporte@sentinela.app`                                                          |
+| `LOVABLE_API_KEY`                             | OCR do texto das capturas de tela (alimenta busca e DLP)                            | 503 `ocr_not_configured`; nenhuma captura é marcada como processada                                      |
+| `SLACK_WEBHOOK_URL`                           | notificação no Slack                                                                | a função reporta o motivo no corpo                                                                       |
+| `MAPBOX_PUBLIC_TOKEN` / `MAPBOX_SECRET_TOKEN` | mapa da geolocalização                                                              | 500 `Mapbox token not configured`                                                                        |
+| `TURN_CREDENTIALS`                            | visualização ao vivo atrás de NAT                                                   | degrada para STUN público e **reporta** o `skipped`                                                      |
+| `MCP_SECRET`                                  | acesso de agente ao banco pela `mcp-query`                                          | fecha, não abre: sem ele nada passa                                                                      |
+| `SITE_URL`, `RESEND_FROM_EMAIL`               | link e remetente nos e-mails                                                        | caem em valor padrão                                                                                     |
+| `WHATSAPP_*` / `EVOLUTION_*`                  | canal WhatsApp                                                                      | 500 nomeando as variáveis                                                                                |
+
+Nenhum deles é `VITE_*`: **nenhum vai para o bundle do front**.
+
 ## Variáveis de ambiente — os três `.env*.example` discordam entre si e do código
 
 O código lê (medido em `src/`): `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`
 (`src/integrations/supabase/client.ts:5-6`), `VITE_API_URL` (2 usos), `VITE_SENTRY_DSN`,
 `VITE_VAPID_PUBLIC_KEY`.
 
-| Arquivo | O que traz | Problema |
-|---|---|---|
-| `.env.local.example` | `VITE_SUPABASE_URL=http://localhost:54321`, **`VITE_SUPABASE_ANON_KEY`**, `VITE_API_URL=http://localhost:3000`, flags | o nome da chave está errado: o código lê `VITE_SUPABASE_PUBLISHABLE_KEY`. Seguindo este arquivo, o client sobe com chave placeholder |
-| `.env.production.example` | `VITE_API_URL=https://api.sentinela.app`, `VITE_APP_NAME`, `VITE_SENTRY_DSN` | não traz nenhuma var do Supabase |
-| `.env.example` | `DATABASE_URL`, `REDIS_URL`, `SUPABASE_URL`/`ANON_KEY`/`SERVICE_KEY` (**sem** `VITE_`), `JWT_SECRET`, `SESSION_SECRET`, `SMTP_*`, `S3_*`, `AWS_*`, `PORT` | descreve um backend que **não existe neste repo**. Sem prefixo `VITE_`, o Vite não expõe nada disso ao front. `scripts/setup.sh:5` copia este arquivo para `.env.local` — o setup não produz ambiente funcional |
+| Arquivo                   | O que traz                                                                                                                                                | Problema                                                                                                                                                                                                        |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.env.local.example`      | `VITE_SUPABASE_URL=http://localhost:54321`, **`VITE_SUPABASE_ANON_KEY`**, `VITE_API_URL=http://localhost:3000`, flags                                     | o nome da chave está errado: o código lê `VITE_SUPABASE_PUBLISHABLE_KEY`. Seguindo este arquivo, o client sobe com chave placeholder                                                                            |
+| `.env.production.example` | `VITE_API_URL=https://api.sentinela.app`, `VITE_APP_NAME`, `VITE_SENTRY_DSN`                                                                              | não traz nenhuma var do Supabase                                                                                                                                                                                |
+| `.env.example`            | `DATABASE_URL`, `REDIS_URL`, `SUPABASE_URL`/`ANON_KEY`/`SERVICE_KEY` (**sem** `VITE_`), `JWT_SECRET`, `SESSION_SECRET`, `SMTP_*`, `S3_*`, `AWS_*`, `PORT` | descreve um backend que **não existe neste repo**. Sem prefixo `VITE_`, o Vite não expõe nada disso ao front. `scripts/setup.sh:5` copia este arquivo para `.env.local` — o setup não produz ambiente funcional |
 
 Para rodar local: `.env.local` com `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` apontando
 para o projeto de produção (`docs/agentes/banco.md`) — **ciente de que o dev server fala com
@@ -114,15 +144,15 @@ Aplicado só por `scripts/deploy.sh:6` (`kubectl apply -f k8s/`), à mão.
 
 ## Monitoramento — tudo declarado, nada ligado
 
-| Arquivo | Estado |
-|---|---|
-| `monitoring/prometheus.yml` (job → `api:8080`) × `prometheus/prometheus.yml` (job → `localhost:3000`) | **duplicados e divergentes**; nenhum carrega `rule_files:` |
-| `prometheus/alerts.yml` | 2 regras (`HighErrorRate`, `HighLatency`) que **nunca são lidas**; `HighLatency` sem `annotations` |
-| `monitoring/alertmanager.yml` | receiver Slack `#alerts` **sem `slack_api_url`** → não envia |
-| `monitoring/grafana-dashboard.json` × `grafana/dashboards/{main,performance}.json` | duplicados; sem `uid`/`schemaVersion`/`targets` — não são dashboards importáveis |
-| `sentry.properties` (org `sentinela`, project `sentinela-web`) | nenhum workflow define `SENTRY_AUTH_TOKEN` nem sobe sourcemap. `@sentry/vite-plugin` está em `package.json` mas **não é usado em `vite.config.ts`** (plugins = só `react()`), apesar de `sourcemap: true` |
-| `codecov.yml` (target 80%) | nenhum job gera coverage → o status nunca chega |
-| `release.config.js` (semantic-release) | **nenhum workflow o roda**; usa `module.exports` em repo `"type": "module"`; nenhum plugin de semantic-release está instalado; e `package.json` **não tem `"private": true`** — se alguém rodar, o plugin npm tenta publicar o pacote |
+| Arquivo                                                                                               | Estado                                                                                                                                                                                                                                |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `monitoring/prometheus.yml` (job → `api:8080`) × `prometheus/prometheus.yml` (job → `localhost:3000`) | **duplicados e divergentes**; nenhum carrega `rule_files:`                                                                                                                                                                            |
+| `prometheus/alerts.yml`                                                                               | 2 regras (`HighErrorRate`, `HighLatency`) que **nunca são lidas**; `HighLatency` sem `annotations`                                                                                                                                    |
+| `monitoring/alertmanager.yml`                                                                         | receiver Slack `#alerts` **sem `slack_api_url`** → não envia                                                                                                                                                                          |
+| `monitoring/grafana-dashboard.json` × `grafana/dashboards/{main,performance}.json`                    | duplicados; sem `uid`/`schemaVersion`/`targets` — não são dashboards importáveis                                                                                                                                                      |
+| `sentry.properties` (org `sentinela`, project `sentinela-web`)                                        | nenhum workflow define `SENTRY_AUTH_TOKEN` nem sobe sourcemap. `@sentry/vite-plugin` está em `package.json` mas **não é usado em `vite.config.ts`** (plugins = só `react()`), apesar de `sourcemap: true`                             |
+| `codecov.yml` (target 80%)                                                                            | nenhum job gera coverage → o status nunca chega                                                                                                                                                                                       |
+| `release.config.js` (semantic-release)                                                                | **nenhum workflow o roda**; usa `module.exports` em repo `"type": "module"`; nenhum plugin de semantic-release está instalado; e `package.json` **não tem `"private": true`** — se alguém rodar, o plugin npm tenta publicar o pacote |
 
 ## Regras
 

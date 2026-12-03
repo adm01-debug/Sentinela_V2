@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
+import { credencialAusente } from "../_shared/env.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
@@ -168,6 +169,19 @@ const handler = async (req: Request): Promise<Response> => {
       </html>
     `;
 
+    // A chave era lida em `:5` e NUNCA conferida: sem ela o cabecalho ia como
+    // `Bearer undefined`, a Resend respondia 401, e o `response.ok` nao era
+    // checado — a funcao devolvia HTTP 200 com `success: true` e o corpo de erro
+    // da Resend embrulhado como se fosse resultado. O usuario nunca era avisado
+    // de que um dispositivo novo entrou na conta dele.
+    const semChave = credencialAusente("RESEND_API_KEY");
+    if (semChave) {
+      return new Response(JSON.stringify(semChave), {
+        status: 503,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+
     const emailResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -183,7 +197,20 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     const emailResult = await emailResponse.json();
-    console.log("Email notification sent:", emailResult);
+
+    // `response.ok` nunca era checado: erro do provedor virava `success: true`.
+    if (!emailResponse.ok) {
+      console.error("notify-new-device: Resend recusou o envio", emailResponse.status);
+      return new Response(
+        JSON.stringify({
+          error: "o provedor de e-mail recusou o envio",
+          code: "resend_upstream_error",
+          upstream_status: emailResponse.status,
+          detail: emailResult,
+        }),
+        { status: 502, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
 
     return new Response(
       JSON.stringify({ success: true, emailResult }),

@@ -4,6 +4,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { checkRateLimit } from '../_shared/rateLimiting.ts';
 import { callerCompanyScope, requireUserOrServiceRole, withCompanyScope } from '../_shared/auth.ts';
+import { credencialAusente } from '../_shared/env.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -79,6 +80,20 @@ serve(async (req) => {
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const lovableApiKey = Deno.env.get('LOVABLE_API_KEY');
     const supabase = createClient(supabaseUrl, supabaseKey);
+
+    // Sem a chave, o caminho antigo (`:198-202`) gravava o texto literal
+    // `[OCR service not configured - LOVABLE_API_KEY missing]` em
+    // `screen_captures.extracted_text`, respondia `success: true` e marcava
+    // `ocr_processed_at` — a captura ficava com dado falso no banco e NUNCA
+    // seria reprocessada quando a chave chegasse, porque ja "parecia"
+    // processada. Agora falha explicito, antes de baixar imagem alguma.
+    const semChave = credencialAusente('LOVABLE_API_KEY');
+    if (semChave) {
+      return new Response(JSON.stringify(semChave), {
+        status: 503,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     let imageData: string | null = null;
     let imageMimeType = 'image/png';
@@ -192,13 +207,21 @@ ONLY return the extracted text, nothing else. If no text is visible, return "[NO
         confidence = extractedText && extractedText !== '[NO TEXT DETECTED]' ? 0.95 : 0;
         console.log('[OCR] Text extracted successfully, length:', extractedText.length);
       } else {
+        // Antes: so `console.error`, e a funcao seguia para responder
+        // `success: true` com texto vazio. Falha do provedor nao e "nenhum
+        // texto na imagem".
         const errorText = await visionResponse.text();
         console.error('[OCR] Vision API error:', errorText);
+        return new Response(
+          JSON.stringify({
+            error: 'o servico de OCR recusou a requisicao',
+            code: 'ocr_upstream_error',
+            upstream_status: visionResponse.status,
+            detail: errorText.slice(0, 500),
+          }),
+          { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
       }
-    } else {
-      console.warn('[OCR] LOVABLE_API_KEY not configured');
-      extractedText = '[OCR service not configured - LOVABLE_API_KEY missing]';
-      confidence = 0;
     }
 
     // Keyword detection
@@ -261,7 +284,11 @@ ONLY return the extracted text, nothing else. If no text is visible, return "[NO
       }
     }
 
-    // Update screenshot with OCR result
+    // Update screenshot with OCR result.
+    // `extractedText` truthy nao bastava: o placeholder de credencial ausente
+    // tambem era truthy e por isso entrava no banco. Hoje nao existe mais
+    // placeholder, e `[NO TEXT DETECTED]` e resposta legitima do provedor
+    // (imagem sem texto), por isso continua sendo gravada.
     if (screenshot_id && extractedText) {
       console.log('[OCR] Updating screenshot record with extracted text');
       await supabase
