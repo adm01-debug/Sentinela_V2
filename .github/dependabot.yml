@@ -8,6 +8,15 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
+    ignore:
+      # ESLint 10 (major) sem suporte no ecossistema de plugins: o `npm ci` falha
+      # com ERESOLVE porque eslint-plugin-import, jsx-a11y e react declaram peer
+      # eslint ^9 ou menor (PR #457 fechada por isso, em 03/12/2026).
+      # Remover este ignore quando os plugins publicarem suporte ao 10.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
     groups:
       # Os grupos abaixo existem para manter juntos os pacotes que têm peer
       # dependency entre si. Quando eles sobem separados, o `npm ci` quebra —
