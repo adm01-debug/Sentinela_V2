@@ -164,6 +164,7 @@ const navSections: NavSection[] = [
       { icon: ScrollText, labelKey: "nav.audit", path: ROUTES.ADMIN_AUDIT },
       { icon: Lock, labelKey: "nav.security", path: ROUTES.ADMIN_SECURITY },
       { icon: FileCheck, labelKey: "nav.compliance", path: "/compliance" },
+      { icon: FileCheck, labelKey: "Normas de Conformidade", path: "/admin/compliance-frameworks" },
       {
         icon: ClipboardCheck,
         labelKey: "Relatório de Ciência LGPD",
