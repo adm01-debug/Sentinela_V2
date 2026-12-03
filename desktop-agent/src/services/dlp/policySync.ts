@@ -1,6 +1,6 @@
-import log from 'electron-log';
-import { CONFIG } from '../../config';
-import { dlpEngine, DLPClassifier, DLPPolicy } from './dlpEngine';
+import log from "electron-log";
+import { CONFIG } from "../../config";
+import { dlpEngine, DLPClassifier, DLPPolicy } from "./dlpEngine";
 
 // ============================================================
 // Policy Sync — pulls active policies + classifiers periodically
@@ -8,20 +8,51 @@ import { dlpEngine, DLPClassifier, DLPPolicy } from './dlpEngine';
 
 const REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 min
 
+/**
+ * Politica de captura de tela vinda do servidor
+ * (`monitoring_settings.setting_key = 'screen_capture'`).
+ */
+export interface ScreenCapturePolicy {
+  blurSensitive: boolean;
+  companyName: string | null;
+  employeeName: string | null;
+}
+
 export class PolicySync {
   private agentKey: string;
   private timer: NodeJS.Timeout | null = null;
+  private screenCapturePolicy: ScreenCapturePolicy = {
+    blurSensitive: false,
+    companyName: null,
+    employeeName: null,
+  };
+  private listeners: Array<(policy: ScreenCapturePolicy) => void> = [];
 
   constructor(agentKey: string) {
     this.agentKey = agentKey;
   }
 
+  /**
+   * Ultima politica de captura recebida. `blurSensitive` comeca em FALSE:
+   * sem resposta do servidor o agente nao inventa modo privacy-first, e o
+   * comportamento continua o de antes (imagem crua, mas marcada).
+   */
+  getScreenCapturePolicy(): ScreenCapturePolicy {
+    return this.screenCapturePolicy;
+  }
+
+  /** Notifica a cada sincronizacao, para o ScreenshotService atualizar o modo. */
+  onScreenCapturePolicy(listener: (policy: ScreenCapturePolicy) => void): void {
+    this.listeners.push(listener);
+    listener(this.screenCapturePolicy);
+  }
+
   async start(): Promise<void> {
     await this.refresh();
     this.timer = setInterval(() => {
-      this.refresh().catch((err) => log.warn('DLP policy refresh failed', err));
+      this.refresh().catch((err) => log.warn("DLP policy refresh failed", err));
     }, REFRESH_INTERVAL_MS);
-    log.info('DLP policy sync started');
+    log.info("DLP policy sync started");
   }
 
   stop(): void {
@@ -34,10 +65,10 @@ export class PolicySync {
   async refresh(): Promise<void> {
     try {
       const res = await fetch(`${CONFIG.API_URL}/dlp-policy-sync`, {
-        method: 'GET',
+        method: "GET",
         headers: {
-          'x-agent-key': this.agentKey,
-          'Content-Type': 'application/json',
+          "x-agent-key": this.agentKey,
+          "Content-Type": "application/json",
         },
       });
       if (!res.ok) {
@@ -47,14 +78,24 @@ export class PolicySync {
       const json = (await res.json()) as {
         classifiers: DLPClassifier[];
         policies: DLPPolicy[];
+        screen_capture?: { blur_sensitive?: boolean };
+        company_name?: string | null;
+        employee_name?: string | null;
       };
       dlpEngine.loadClassifiers(json.classifiers || []);
       dlpEngine.loadPolicies(json.policies || []);
       log.info(
         `DLP loaded: ${json.classifiers?.length || 0} classifiers, ${json.policies?.length || 0} policies`
       );
+
+      this.screenCapturePolicy = {
+        blurSensitive: json.screen_capture?.blur_sensitive === true,
+        companyName: json.company_name ?? this.screenCapturePolicy.companyName,
+        employeeName: json.employee_name ?? this.screenCapturePolicy.employeeName,
+      };
+      for (const listener of this.listeners) listener(this.screenCapturePolicy);
     } catch (err) {
-      log.warn('DLP policy sync error', err);
+      log.warn("DLP policy sync error", err);
     }
   }
 }

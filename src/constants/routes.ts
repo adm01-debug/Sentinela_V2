@@ -66,6 +66,7 @@ export const ROUTES = {
   ADMIN_SECURITY: "/admin/security",
   ADMIN_TELEMETRY: "/admin/telemetria",
   ADMIN_COMPLIANCE_FRAMEWORKS: "/admin/compliance-frameworks",
+  ADMIN_SCREEN_PRIVACY: "/admin/screen-capture-privacy",
 
   // Organization routes
   TEAMS: "/admin/teams",
@@ -116,6 +117,7 @@ export const ADMIN_ROUTES = [
   ROUTES.ADMIN_AUDIT,
   ROUTES.ADMIN_SECURITY,
   ROUTES.ADMIN_COMPLIANCE_FRAMEWORKS,
+  ROUTES.ADMIN_SCREEN_PRIVACY,
 ] as const;
 
 export const SETTINGS_ROUTES = [

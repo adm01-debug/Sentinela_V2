@@ -59,6 +59,7 @@ import {
   Wifi,
   CalendarClock,
   ShieldOff,
+  EyeOff,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useUIStore } from "@/stores";
@@ -165,6 +166,7 @@ const navSections: NavSection[] = [
       { icon: Lock, labelKey: "nav.security", path: ROUTES.ADMIN_SECURITY },
       { icon: FileCheck, labelKey: "nav.compliance", path: "/compliance" },
       { icon: FileCheck, labelKey: "Normas de Conformidade", path: "/admin/compliance-frameworks" },
+      { icon: EyeOff, labelKey: "Privacidade das Capturas", path: "/admin/screen-capture-privacy" },
       {
         icon: ClipboardCheck,
         labelKey: "Relatório de Ciência LGPD",

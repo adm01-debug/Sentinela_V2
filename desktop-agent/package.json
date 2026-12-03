@@ -20,6 +20,7 @@
     "electron-store": "^8.2.0",
     "electron-updater": "^6.1.7",
     "iohook": "^0.9.3",
+    "jpeg-js": "^0.4.4",
     "screenshot-desktop": "^1.15.0",
     "uuid": "^9.0.0"
   },
@@ -38,7 +39,9 @@
       "output": "release"
     },
     "win": {
-      "target": ["nsis"],
+      "target": [
+        "nsis"
+      ],
       "icon": "resources/icon.ico",
       "requestedExecutionLevel": "requireAdministrator"
     },

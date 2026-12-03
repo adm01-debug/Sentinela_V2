@@ -9,7 +9,7 @@ Deno.test("Agent Collector Contract - Valid Payload", () => {
     data: { keystrokes: 10 },
     timestamp: new Date().toISOString(),
   };
-  
+
   const result = agentCollectorSchema.safeParse(validPayload);
   assertEquals(result.success, true);
 });
@@ -21,12 +21,15 @@ Deno.test("Agent Collector Contract - Invalid Payload (Missing Field)", () => {
     data_type: "activity",
     data: {},
   };
-  
+
   const result = agentCollectorSchema.safeParse(invalidPayload);
   assertEquals(result.success, false);
   if (!result.success) {
     const issues = result.error.issues;
-    assertEquals(issues.some(i => i.path.includes("device_id")), true);
+    assertEquals(
+      issues.some((i) => i.path.includes("device_id")),
+      true
+    );
   }
 });
 
@@ -37,7 +40,7 @@ Deno.test("Agent Collector Contract - Invalid Data Type", () => {
     data_type: "invalid_type",
     data: {},
   };
-  
+
   const result = agentCollectorSchema.safeParse(invalidPayload);
   assertEquals(result.success, false);
 });
@@ -53,20 +56,22 @@ Deno.test("Agent Collector Contract - Invalid Data Type", () => {
  * silencio — este teste quebra antes.
  */
 Deno.test("Agent Collector - todo data_type do schema tem case no switch", async () => {
-  const fonte = await Deno.readTextFile(
-    new URL("./index.ts", import.meta.url).pathname,
-  );
+  const fonte = await Deno.readTextFile(new URL("./index.ts", import.meta.url).pathname);
 
   const enumBloco = fonte.match(/data_type: z\.enum\(\[([\s\S]*?)\]\)/);
   assertEquals(Boolean(enumBloco), true, "nao achei o enum de data_type");
-  const tipos = [...enumBloco![1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
-  assertEquals(tipos.length >= 9, true, `enum com ${tipos.length} tipos, esperava 9+`);
+  // Aspas simples ou duplas: o `prettier` do repo converte o arquivo para
+  // aspas duplas, e so casar aspas simples fazia o parser achar 0 tipos.
+  const tipos = [...enumBloco![1].matchAll(/["']([a-z_]+)["']/g)].map((m) => m[1]);
+  assertEquals(tipos.length >= 10, true, `enum com ${tipos.length} tipos, esperava 10+`);
 
-  const semCase = tipos.filter((t) => !fonte.includes(`case '${t}':`));
+  const semCase = tipos.filter(
+    (t) => !fonte.includes(`case '${t}':`) && !fonte.includes(`case "${t}":`)
+  );
   assertEquals(
     semCase,
     [],
-    `data_type sem tratamento (cairia no default respondendo 200): ${semCase.join(", ")}`,
+    `data_type sem tratamento (cairia no default respondendo 200): ${semCase.join(", ")}`
   );
 });
 
@@ -74,8 +79,6 @@ Deno.test("Agent Collector - todo data_type do schema tem case no switch", async
 // Com todos os tipos cobertos ele some: tipo fora do enum ja e recusado com 422
 // na validacao, antes de chegar ao switch.
 Deno.test("Agent Collector - nao existe mais default devolvendo sucesso", async () => {
-  const fonte = await Deno.readTextFile(
-    new URL("./index.ts", import.meta.url).pathname,
-  );
+  const fonte = await Deno.readTextFile(new URL("./index.ts", import.meta.url).pathname);
   assertEquals(fonte.includes("default:\n        result = { error: null };"), false);
 });
