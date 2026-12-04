@@ -72,6 +72,7 @@ export const ROUTES = {
   ADMIN_FORENSICS: "/admin/forensics",
   ADMIN_FOCUS_TIME: "/admin/focus-time",
   ADMIN_SSO: "/admin/sso",
+  ADMIN_BENCHMARKING: "/admin/benchmarking",
 
   // Organization routes
   TEAMS: "/admin/teams",
@@ -126,6 +127,7 @@ export const ADMIN_ROUTES = [
   ROUTES.ADMIN_FINOPS,
   ROUTES.ADMIN_DISASTER_RECOVERY,
   ROUTES.ADMIN_FORENSICS,
+  ROUTES.ADMIN_BENCHMARKING,
 ] as const;
 
 export const SETTINGS_ROUTES = [
