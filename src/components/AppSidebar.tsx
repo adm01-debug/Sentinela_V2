@@ -61,6 +61,7 @@ import {
   ShieldOff,
   EyeOff,
   Coins,
+  FileSearch,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useUIStore } from "@/stores";
@@ -170,6 +171,7 @@ const navSections: NavSection[] = [
       { icon: EyeOff, labelKey: "Privacidade das Capturas", path: "/admin/screen-capture-privacy" },
       { icon: Coins, labelKey: "FinOps e Residência", path: ROUTES.ADMIN_FINOPS },
       { icon: ShieldAlert, labelKey: "Alta Disponibilidade", path: ROUTES.ADMIN_DISASTER_RECOVERY },
+      { icon: FileSearch, labelKey: "Custódia da Prova", path: ROUTES.ADMIN_FORENSICS },
       {
         icon: ClipboardCheck,
         labelKey: "Relatório de Ciência LGPD",

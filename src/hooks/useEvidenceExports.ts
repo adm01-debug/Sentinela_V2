@@ -72,10 +72,10 @@ export function useEvidenceExports() {
         p_reason: req.reason,
         p_from_seq: req.fromSeq,
         p_to_seq: req.toSeq,
-        p_company_id: null,
-        p_filter_module: req.module ?? null,
-        p_filter_action: req.action ?? null,
-        p_filter_entity_id: req.entityId ?? null,
+        p_company_id: undefined,
+        p_filter_module: req.module ?? undefined,
+        p_filter_action: req.action ?? undefined,
+        p_filter_entity_id: req.entityId ?? undefined,
       });
       if (error) throw error;
       return data as string;

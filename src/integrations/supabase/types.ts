@@ -1440,6 +1440,115 @@ export type Database = {
         };
         Relationships: [];
       };
+      evidence_export_items: {
+        Row: {
+          audit_log_id: string;
+          chain_seq: number;
+          created_at: string;
+          export_id: string;
+          prev_hash: string;
+          record_hash: string;
+        };
+        Insert: {
+          audit_log_id: string;
+          chain_seq: number;
+          created_at: string;
+          export_id: string;
+          prev_hash: string;
+          record_hash: string;
+        };
+        Update: {
+          audit_log_id?: string;
+          chain_seq?: number;
+          created_at?: string;
+          export_id?: string;
+          prev_hash?: string;
+          record_hash?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "evidence_export_items_export_id_fkey";
+            columns: ["export_id"];
+            isOneToOne: false;
+            referencedRelation: "evidence_exports";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      evidence_exports: {
+        Row: {
+          company_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          filter_action: string | null;
+          filter_entity_id: string | null;
+          filter_module: string | null;
+          first_record_hash: string | null;
+          id: string;
+          item_count: number;
+          last_record_hash: string | null;
+          last_verification: Json | null;
+          last_verified_at: string | null;
+          manifest: Json;
+          manifest_hash: string | null;
+          reason: string;
+          scope_from_seq: number;
+          scope_to_seq: number;
+          status: string;
+          title: string;
+        };
+        Insert: {
+          company_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          filter_action?: string | null;
+          filter_entity_id?: string | null;
+          filter_module?: string | null;
+          first_record_hash?: string | null;
+          id?: string;
+          item_count?: number;
+          last_record_hash?: string | null;
+          last_verification?: Json | null;
+          last_verified_at?: string | null;
+          manifest?: Json;
+          manifest_hash?: string | null;
+          reason: string;
+          scope_from_seq: number;
+          scope_to_seq: number;
+          status?: string;
+          title: string;
+        };
+        Update: {
+          company_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          filter_action?: string | null;
+          filter_entity_id?: string | null;
+          filter_module?: string | null;
+          first_record_hash?: string | null;
+          id?: string;
+          item_count?: number;
+          last_record_hash?: string | null;
+          last_verification?: Json | null;
+          last_verified_at?: string | null;
+          manifest?: Json;
+          manifest_hash?: string | null;
+          reason?: string;
+          scope_from_seq?: number;
+          scope_to_seq?: number;
+          status?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "evidence_exports_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       finops_monthly_snapshots: {
         Row: {
           ai_analyses: number;
@@ -8502,6 +8611,32 @@ export type Database = {
       };
     };
     Functions: {
+      create_evidence_export: {
+        Args: {
+          p_title: string;
+          p_reason: string;
+          p_from_seq: number;
+          p_to_seq: number;
+          p_company_id?: string;
+          p_filter_module?: string;
+          p_filter_action?: string;
+          p_filter_entity_id?: string;
+        };
+        Returns: string;
+      };
+      evidence_manifest_for: { Args: { p_export_id: string }; Returns: string };
+      verify_evidence_export: {
+        Args: { p_export_id: string };
+        Returns: {
+          status: string;
+          expected_hash: string;
+          actual_hash: string;
+          items: number;
+          missing: number;
+          redacted_after: number;
+          checked_at: string;
+        }[];
+      };
       compute_company_finops: {
         Args: { _company_id: string; _from?: string; _to?: string };
         Returns: Json;

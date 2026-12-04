@@ -69,6 +69,7 @@ export const ROUTES = {
   ADMIN_SCREEN_PRIVACY: "/admin/screen-capture-privacy",
   ADMIN_FINOPS: "/admin/finops",
   ADMIN_DISASTER_RECOVERY: "/admin/disaster-recovery",
+  ADMIN_FORENSICS: "/admin/forensics",
 
   // Organization routes
   TEAMS: "/admin/teams",
@@ -122,6 +123,7 @@ export const ADMIN_ROUTES = [
   ROUTES.ADMIN_SCREEN_PRIVACY,
   ROUTES.ADMIN_FINOPS,
   ROUTES.ADMIN_DISASTER_RECOVERY,
+  ROUTES.ADMIN_FORENSICS,
 ] as const;
 
 export const SETTINGS_ROUTES = [

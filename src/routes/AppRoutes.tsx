@@ -94,6 +94,7 @@ const PlanRequestsPage = lazy(() => import("@/pages/admin/PlanRequestsPage"));
 const DsarRequestsPage = lazy(() => import("@/pages/admin/DsarRequestsPage"));
 const FinopsPage = lazy(() => import("@/pages/admin/FinopsPage"));
 const DisasterRecoveryPage = lazy(() => import("@/pages/admin/DisasterRecoveryPage"));
+const ForensicsPage = lazy(() => import("@/pages/admin/ForensicsPage"));
 const MessageTemplatesPage = lazy(() => import("@/pages/admin/MessageTemplatesPage"));
 const RateLimitDashboardPage = lazy(() => import("@/pages/admin/RateLimitDashboardPage"));
 const MobileMonitoringPage = lazy(() => import("@/pages/admin/MobileMonitoringPage"));
@@ -199,20 +200,16 @@ export const AppRoutes = () => (
         >
           <Route path={ROUTES.HOME} element={<Navigate to={ROUTES.DASHBOARD} replace />} />
           <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
-
           <Route path={ROUTES.EMPLOYEES} element={<EmployeesPage />} />
           <Route path={ROUTES.EMPLOYEE_DETAIL} element={<EmployeeDetailPage />} />
           <Route path={ROUTES.EMPLOYEE_CREATE} element={<EmployeeCreatePage />} />
-
           <Route path={ROUTES.ACTIVITIES} element={<ActivitiesPage />} />
           <Route path="/activities/:id" element={<ActivityDetailPage />} />
           <Route path="/activities/timeline" element={<ActivityTimelinePage />} />
-
           <Route path={ROUTES.ANALYTICS} element={<AnalyticsPage />} />
           <Route path={ROUTES.ANALYTICS_PRODUCTIVITY} element={<AnalyticsProductivityPage />} />
           <Route path={ROUTES.ANALYTICS_APPLICATIONS} element={<AnalyticsApplicationsPage />} />
           <Route path={ROUTES.ANALYTICS_TRENDS} element={<AnalyticsTrendsPage />} />
-
           <Route path={ROUTES.REPORTS} element={<ReportsPage />} />
           <Route path="/reports/:id" element={<ReportDetailPage />} />
           <Route path="/reports/custom" element={<CustomReportsPage />} />
@@ -227,7 +224,6 @@ export const AppRoutes = () => (
               </AdminGuard>
             }
           />
-
           <Route path={ROUTES.ALERTS} element={<AlertsPage />} />
           <Route path="/alerts/:id" element={<AlertDetailPage />} />
           <Route path="/alerts/rules" element={<AlertRulesPage />} />
@@ -235,7 +231,6 @@ export const AppRoutes = () => (
           <Route path="/monitoring" element={<MonitoringPage />} />
           <Route path="/violations" element={<ViolationsPage />} />
           <Route path="/violations/:id" element={<ViolationDetailPage />} />
-
           <Route path={ROUTES.SETTINGS} element={<SettingsPage />} />
           <Route path={ROUTES.SETTINGS_PROFILE} element={<ProfileSettingsPage />} />
           <Route path={ROUTES.SETTINGS_SECURITY} element={<SecuritySettingsPage />} />
@@ -243,7 +238,6 @@ export const AppRoutes = () => (
           <Route path={ROUTES.SETTINGS_INTEGRATIONS} element={<IntegrationSettingsPage />} />
           <Route path={ROUTES.SETTINGS_BILLING} element={<BillingSettingsPage />} />
           <Route path={ROUTES.SETTINGS_API} element={<ApiKeysPage />} />
-
           <Route
             path={ROUTES.ADMIN_USERS}
             element={
@@ -288,7 +282,6 @@ export const AppRoutes = () => (
               </AdminGuard>
             }
           />
-
           {/* Subrotas de usuarios: /admin/users/invite e /admin/users/:id cobrem os
               links que UsersPage ja usava (/users/invite e /users/:id) e que nao
               existiam em nenhum lugar - davam 404. */}
@@ -308,15 +301,12 @@ export const AppRoutes = () => (
               </AdminGuard>
             }
           />
-
           <Route path="/devices" element={<DevicesPage />} />
           <Route path={ROUTES.SCREENSHOTS} element={<ScreenshotsPage />} />
           <Route path="/screenshots/:id" element={<ScreenshotDetailPage />} />
-
           <Route path="/integrations" element={<IntegrationsPage />} />
           <Route path="/integrations/webhooks" element={<WebhooksPage />} />
           <Route path="/integrations/whatsapp" element={<WhatsAppIntegrationPage />} />
-
           <Route path="/calendar" element={<CalendarPage />} />
           <Route
             path="/geofencing"
@@ -342,7 +332,6 @@ export const AppRoutes = () => (
           <Route path={ROUTES.AI_TRENDS} element={<TrendForecastPage />} />
           <Route path="/gamification" element={<GamificationPage />} />
           <Route path="/internet-access" element={<InternetAccessPage />} />
-
           <Route path="/time-clock" element={<TimeClockPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/timesheets" element={<TimesheetsPage />} />
@@ -427,6 +416,14 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <DisasterRecoveryPage />
+              </AdminGuard>
+            }
+          />{" "}
+          <Route
+            path={ROUTES.ADMIN_FORENSICS}
+            element={
+              <AdminGuard>
+                <ForensicsPage />
               </AdminGuard>
             }
           />
