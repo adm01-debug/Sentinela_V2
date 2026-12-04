@@ -5461,6 +5461,35 @@ export type Database = {
           },
         ];
       };
+      process_mining_settings: {
+        Row: {
+          company_id: string;
+          custo_hora: number;
+          sla_horas: number;
+          updated_at: string;
+        };
+        Insert: {
+          company_id: string;
+          custo_hora?: number;
+          sla_horas?: number;
+          updated_at?: string;
+        };
+        Update: {
+          company_id?: string;
+          custo_hora?: number;
+          sla_horas?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "process_mining_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: true;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -8716,6 +8745,53 @@ export type Database = {
         Returns: string;
       };
       exec_sql: { Args: { query: string }; Returns: Json[] };
+      process_funnel: {
+        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+        Returns: {
+          etapa: string;
+          ordem: number;
+          incidentes: number;
+          pct_do_anterior: number;
+          media_horas_etapa: number | null;
+          p95_horas_etapa: number | null;
+        }[];
+      };
+      process_incident_paths: {
+        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+        Returns: {
+          violation_id: string;
+          caminho: string;
+          etapas: number;
+          completa: boolean;
+          com_quebra_ordem: boolean;
+          horas_ate_notificar: number | null;
+          horas_ate_reconhecer: number | null;
+          horas_ate_resolver: number | null;
+          horas_total: number | null;
+        }[];
+      };
+      process_mining_settings_for: {
+        Args: { _company_id: string };
+        Returns: { custo_hora: number; sla_horas: number }[];
+      };
+      process_risk_alerts: {
+        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+        Returns: { codigo: string; descricao: string; afetados: number; ordem: number }[];
+      };
+      process_roi: {
+        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+        Returns: {
+          incidentes: number;
+          incidentes_resolvidos: number;
+          horas_economizadas: number;
+          valor_economizado: number;
+          custo_hora: number;
+          sla_horas: number;
+          dentro_do_sla: number;
+          pct_dentro_do_sla: number | null;
+          horas_por_incidente: number;
+        }[];
+      };
       get_geo_blocking_info: { Args: { p_country_code: string }; Returns: Json };
       get_ip_whitelist_info: { Args: { p_ip_address: string }; Returns: Json };
       get_user_company_id: { Args: { _user_id: string }; Returns: string };

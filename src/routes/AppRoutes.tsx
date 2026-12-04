@@ -83,6 +83,7 @@ const SensitiveKeywordsPage = lazy(() => import("@/pages/admin/SensitiveKeywords
 const RetentionPoliciesPage = lazy(() => import("@/pages/admin/RetentionPoliciesPage"));
 const ComplianceFrameworksPage = lazy(() => import("@/pages/admin/ComplianceFrameworksPage"));
 const ScreenCapturePrivacyPage = lazy(() => import("@/pages/admin/ScreenCapturePrivacyPage"));
+const ProcessMiningPage = lazy(() => import("@/pages/admin/ProcessMiningPage"));
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
 const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
 const SIEMPage = lazy(() => import("@/pages/admin/SIEMPage"));
@@ -432,6 +433,16 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <ScreenCapturePrivacyPage />
+              </AdminGuard>
+            }
+          />{" "}
+          {/* process_mining_settings: leitura por user_in_company, escrita admin
+              da empresa; as RPCs process_* filtram por p_company_id. */}
+          <Route
+            path={ROUTES.ADMIN_PROCESS_MINING}
+            element={
+              <AdminGuard>
+                <ProcessMiningPage />
               </AdminGuard>
             }
           />

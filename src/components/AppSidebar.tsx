@@ -22,6 +22,7 @@ import {
   Smartphone,
   MapPin,
   Clock,
+  Route,
   Download,
   Key,
   Webhook,
@@ -200,6 +201,7 @@ const navSections: NavSection[] = [
       { icon: CreditCard, labelKey: "Solicitações de Plano", path: "/admin/plan-requests" },
       { icon: ShieldCheck, labelKey: "Pedidos do Titular (LGPD)", path: "/admin/dsar" },
       { icon: Fingerprint, labelKey: "Analise de Comportamento (UEBA)", path: "/admin/ueba" },
+      { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,

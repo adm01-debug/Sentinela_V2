@@ -70,6 +70,7 @@ export const ROUTES = {
   ADMIN_FINOPS: "/admin/finops",
   ADMIN_DISASTER_RECOVERY: "/admin/disaster-recovery",
   ADMIN_FORENSICS: "/admin/forensics",
+  ADMIN_PROCESS_MINING: "/admin/process-mining",
 
   // Organization routes
   TEAMS: "/admin/teams",
@@ -124,6 +125,7 @@ export const ADMIN_ROUTES = [
   ROUTES.ADMIN_FINOPS,
   ROUTES.ADMIN_DISASTER_RECOVERY,
   ROUTES.ADMIN_FORENSICS,
+  ROUTES.ADMIN_PROCESS_MINING,
 ] as const;
 
 export const SETTINGS_ROUTES = [
