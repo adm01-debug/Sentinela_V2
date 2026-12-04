@@ -60,6 +60,7 @@ import {
   CalendarClock,
   ShieldOff,
   EyeOff,
+  Coins,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useUIStore } from "@/stores";
@@ -167,6 +168,7 @@ const navSections: NavSection[] = [
       { icon: FileCheck, labelKey: "nav.compliance", path: "/compliance" },
       { icon: FileCheck, labelKey: "Normas de Conformidade", path: "/admin/compliance-frameworks" },
       { icon: EyeOff, labelKey: "Privacidade das Capturas", path: "/admin/screen-capture-privacy" },
+      { icon: Coins, labelKey: "FinOps e Residência", path: ROUTES.ADMIN_FINOPS },
       {
         icon: ClipboardCheck,
         labelKey: "Relatório de Ciência LGPD",
