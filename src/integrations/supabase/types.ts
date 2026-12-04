@@ -426,6 +426,35 @@ export type Database = {
           },
         ];
       };
+      benchmark_settings: {
+        Row: {
+          company_id: string;
+          janela_dias: number;
+          minimo_registros: number;
+          updated_at: string;
+        };
+        Insert: {
+          company_id: string;
+          janela_dias?: number;
+          minimo_registros?: number;
+          updated_at?: string;
+        };
+        Update: {
+          company_id?: string;
+          janela_dias?: number;
+          minimo_registros?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "benchmark_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: true;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       audit_logs: {
         Row: {
           action: string;
@@ -8653,6 +8682,7 @@ export type Database = {
         Args: { _company_id: string; _period_start?: string };
         Returns: string;
       };
+      HEAD;
       backup_health: {
         Args: never;
         Returns: {
@@ -8692,6 +8722,33 @@ export type Database = {
           p_details?: Json;
         };
         Returns: string;
+      };
+      benchmark_sector_series: {
+        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+        Returns: {
+          dia: string;
+          setor: string;
+          produtivo_pct: number;
+          colaboradores: number;
+        }[];
+      };
+      benchmark_sectors: {
+        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+        Returns: {
+          setor: string;
+          headcount: number;
+          dias_com_registro: number;
+          produtivo_seg: number;
+          improdutivo_seg: number;
+          neutro_seg: number;
+          produtivo_pct: number;
+          jornada_ativa_diaria_seg: number;
+          indice: number | null;
+        }[];
+      };
+      benchmark_settings_for: {
+        Args: { _company_id: string };
+        Returns: { janela_dias: number; minimo_registros: number }[];
       };
       check_rate_limit: {
         Args: {

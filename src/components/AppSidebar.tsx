@@ -200,6 +200,7 @@ const navSections: NavSection[] = [
       { icon: CreditCard, labelKey: "Solicitações de Plano", path: "/admin/plan-requests" },
       { icon: ShieldCheck, labelKey: "Pedidos do Titular (LGPD)", path: "/admin/dsar" },
       { icon: Fingerprint, labelKey: "Analise de Comportamento (UEBA)", path: "/admin/ueba" },
+      { icon: BarChart3, labelKey: "Benchmarking Setorial", path: "/admin/benchmarking" },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,

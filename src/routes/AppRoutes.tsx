@@ -83,6 +83,7 @@ const SensitiveKeywordsPage = lazy(() => import("@/pages/admin/SensitiveKeywords
 const RetentionPoliciesPage = lazy(() => import("@/pages/admin/RetentionPoliciesPage"));
 const ComplianceFrameworksPage = lazy(() => import("@/pages/admin/ComplianceFrameworksPage"));
 const ScreenCapturePrivacyPage = lazy(() => import("@/pages/admin/ScreenCapturePrivacyPage"));
+const BenchmarkingPage = lazy(() => import("@/pages/admin/BenchmarkingPage"));
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
 const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
 const SIEMPage = lazy(() => import("@/pages/admin/SIEMPage"));
@@ -432,6 +433,16 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <ScreenCapturePrivacyPage />
+              </AdminGuard>
+            }
+          />{" "}
+          {/* benchmark_settings e lida por user_in_company e escrita por admin
+              da propria empresa; as RPCs benchmark_* filtram por p_company_id. */}
+          <Route
+            path={ROUTES.ADMIN_BENCHMARKING}
+            element={
+              <AdminGuard>
+                <BenchmarkingPage />
               </AdminGuard>
             }
           />
