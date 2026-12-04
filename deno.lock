@@ -1,0 +1,273 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@negrel/http-ece@0.7.0": "0.7.0",
+    "jsr:@negrel/webpush@*": "0.5.0",
+    "jsr:@std/bytes@1": "1.0.6",
+    "jsr:@std/encoding@1": "1.0.11",
+    "npm:@supabase/supabase-js@2": "2.120.0"
+  },
+  "jsr": {
+    "@negrel/http-ece@0.7.0": {
+      "integrity": "068e61ba6f52da5454051a283cc19621607f8dd6e74d55c01bb365b8c6644076",
+      "dependencies": [
+        "jsr:@std/bytes",
+        "jsr:@std/encoding"
+      ]
+    },
+    "@negrel/webpush@0.5.0": {
+      "integrity": "919ed5bf4d676923667c5278093f36ffb2efe7fe2f155b6d32723ea3b73fa693",
+      "dependencies": [
+        "jsr:@negrel/http-ece",
+        "jsr:@std/bytes",
+        "jsr:@std/encoding"
+      ]
+    },
+    "@std/bytes@1.0.6": {
+      "integrity": "f6ac6adbd8ccd99314045f5703e23af0a68d7f7e58364b47d2c7f408aeb5820a"
+    },
+    "@std/encoding@1.0.11": {
+      "integrity": "e7cef2f0b3153bccc17431e7c864a1de03a4b6d9647389c43e08aaa775d37385"
+    }
+  },
+  "npm": {
+    "@supabase/auth-js@2.120.0": {
+      "integrity": "sha512-gORJ9uYl2pmREaLi54wGWeFisPibvbYPEzMrzH1DKbdGBDiDRJ1Us0nVGkwCBQ9xt24ETD5TO+3tjKHaVNd2Gg==",
+      "dependencies": [
+        "tslib"
+      ]
+    },
+    "@supabase/functions-js@2.120.0": {
+      "integrity": "sha512-67++k8ZFik1Yg4101cuCJ0hrYKyFMZTjUaqrq+l2fFk1EEfeyiBkiTBeGjSEvJKp+3PtNsFT6YuXFIElHSRp+w==",
+      "dependencies": [
+        "tslib"
+      ]
+    },
+    "@supabase/phoenix@0.4.5": {
+      "integrity": "sha512-aAn9H9ovVyeApKy11OWOrrOGq8DV68yWeH4ud2lN9fzn4aO8Zb5GLL9m1pUg9nLqIcT+ZDfAcsZe0E/nqdv2lw=="
+    },
+    "@supabase/postgrest-js@2.120.0": {
+      "integrity": "sha512-ApkAXcTuDEFqbOqHt0hjxvK/+bp7uUJ11xoDJeeoVpMmGy//O9+ubeFQIboo0aV8q32QU6IhChNB8g2WGVrMBw==",
+      "dependencies": [
+        "tslib"
+      ]
+    },
+    "@supabase/realtime-js@2.120.0": {
+      "integrity": "sha512-7cR0pLGlc4hVNROTNeF0WidA+s/UgHKDqADY0fYdCif2rhQxkPmLYIwFnStkI+l9F4tbK+8LX0lsI671a/97Mw==",
+      "dependencies": [
+        "@supabase/phoenix",
+        "tslib"
+      ]
+    },
+    "@supabase/storage-js@2.120.0": {
+      "integrity": "sha512-NzjmKCVs8WLrvxCoNM1ubIdxT1rOv3X9CtBp3u6/FhhFxJfbGEd56Z92LyfurBcGRv5avVgrnO4O8hS1tL7UNw==",
+      "dependencies": [
+        "iceberg-js",
+        "tslib"
+      ]
+    },
+    "@supabase/supabase-js@2.120.0": {
+      "integrity": "sha512-OYTEJXaNElU3rx1lyIIsaA2kiGGN0yKDCWRhoYfL528hHyHAjiHaQw8Hulte+xRTaUkYLOCs2USyaGiL9xgRlA==",
+      "dependencies": [
+        "@supabase/auth-js",
+        "@supabase/functions-js",
+        "@supabase/postgrest-js",
+        "@supabase/realtime-js",
+        "@supabase/storage-js"
+      ],
+      "optionalPeers": [
+        "@opentelemetry/api@>=1.0.0"
+      ]
+    },
+    "iceberg-js@0.8.1": {
+      "integrity": "sha512-1dhVQZXhcHje7798IVM+xoo/1ZdVfzOMIc8/rgVSijRK38EDqOJoGula9N/8ZI5RD8QTxNQtK/Gozpr+qUqRRA=="
+    },
+    "tslib@2.8.1": {
+      "integrity": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="
+    }
+  },
+  "redirects": {
+    "https://esm.sh/@supabase/supabase-js@2": "https://esm.sh/@supabase/supabase-js@2.119.2",
+    "https://esm.sh/iceberg-js@^0.8.1?target=denonext": "https://esm.sh/iceberg-js@0.8.1?target=denonext"
+  },
+  "remote": {
+    "https://deno.land/std@0.168.0/async/abortable.ts": "80b2ac399f142cc528f95a037a7d0e653296352d95c681e284533765961de409",
+    "https://deno.land/std@0.168.0/async/deadline.ts": "2c2deb53c7c28ca1dda7a3ad81e70508b1ebc25db52559de6b8636c9278fd41f",
+    "https://deno.land/std@0.168.0/async/debounce.ts": "60301ffb37e730cd2d6f9dadfd0ecb2a38857681bd7aaf6b0a106b06e5210a98",
+    "https://deno.land/std@0.168.0/async/deferred.ts": "77d3f84255c3627f1cc88699d8472b664d7635990d5358c4351623e098e917d6",
+    "https://deno.land/std@0.168.0/async/delay.ts": "5a9bfba8de38840308a7a33786a0155a7f6c1f7a859558ddcec5fe06e16daf57",
+    "https://deno.land/std@0.168.0/async/mod.ts": "7809ad4bb223e40f5fdc043e5c7ca04e0e25eed35c32c3c32e28697c553fa6d9",
+    "https://deno.land/std@0.168.0/async/mux_async_iterator.ts": "770a0ff26c59f8bbbda6b703a2235f04e379f73238e8d66a087edc68c2a2c35f",
+    "https://deno.land/std@0.168.0/async/pool.ts": "6854d8cd675a74c73391c82005cbbe4cc58183bddcd1fbbd7c2bcda42b61cf69",
+    "https://deno.land/std@0.168.0/async/retry.ts": "e8e5173623915bbc0ddc537698fa418cf875456c347eda1ed453528645b42e67",
+    "https://deno.land/std@0.168.0/async/tee.ts": "3a47cc4e9a940904fd4341f0224907e199121c80b831faa5ec2b054c6d2eff5e",
+    "https://deno.land/std@0.168.0/fmt/colors.ts": "03ad95e543d2808bc43c17a3dd29d25b43d0f16287fe562a0be89bf632454a12",
+    "https://deno.land/std@0.168.0/http/server.ts": "e99c1bee8a3f6571ee4cdeb2966efad465b8f6fe62bec1bdb59c1f007cc4d155",
+    "https://deno.land/std@0.168.0/testing/_diff.ts": "a23e7fc2b4d8daa3e158fa06856bedf5334ce2a2831e8bf9e509717f455adb2c",
+    "https://deno.land/std@0.168.0/testing/_format.ts": "cd11136e1797791045e639e9f0f4640d5b4166148796cad37e6ef75f7d7f3832",
+    "https://deno.land/std@0.168.0/testing/asserts.ts": "51353e79437361d4b02d8e32f3fc83b22231bc8f8d4c841d86fd32b0b0afe940",
+    "https://deno.land/std@0.190.0/_util/asserts.ts": "178dfc49a464aee693a7e285567b3d0b555dc805ff490505a8aae34f9cfb1462",
+    "https://deno.land/std@0.190.0/async/abortable.ts": "fd682fa46f3b7b16b4606a5ab52a7ce309434b76f820d3221bdfb862719a15d7",
+    "https://deno.land/std@0.190.0/async/deadline.ts": "58f72a3cc0fcb731b2cc055ba046f4b5be3349ff6bf98f2e793c3b969354aab2",
+    "https://deno.land/std@0.190.0/async/debounce.ts": "adab11d04ca38d699444ac8a9d9856b4155e8dda2afd07ce78276c01ea5a4332",
+    "https://deno.land/std@0.190.0/async/deferred.ts": "42790112f36a75a57db4a96d33974a936deb7b04d25c6084a9fa8a49f135def8",
+    "https://deno.land/std@0.190.0/async/delay.ts": "73aa04cec034c84fc748c7be49bb15cac3dd43a57174bfdb7a4aec22c248f0dd",
+    "https://deno.land/std@0.190.0/async/mod.ts": "f04344fa21738e5ad6bea37a6bfffd57c617c2d372bb9f9dcfd118a1b622e576",
+    "https://deno.land/std@0.190.0/async/mux_async_iterator.ts": "70c7f2ee4e9466161350473ad61cac0b9f115cff4c552eaa7ef9d50c4cbb4cc9",
+    "https://deno.land/std@0.190.0/async/pool.ts": "f1b8d3df4d7fd3c73f8cbc91cc2e8b8e950910f1eab94230b443944d7584c657",
+    "https://deno.land/std@0.190.0/async/retry.ts": "c9248325ec08cc2cceb7618472e77589a51a25cee460e07b6096be34966c2ead",
+    "https://deno.land/std@0.190.0/async/tee.ts": "47e42d35f622650b02234d43803d0383a89eb4387e1b83b5a40106d18ae36757",
+    "https://deno.land/std@0.190.0/http/server.ts": "1b23463b5b36e4eebc495417f6af47a6f7d52e3294827a1226d2a1aab23d9d20",
+    "https://deno.land/std@0.99.0/_util/assert.ts": "2f868145a042a11d5ad0a3c748dcf580add8a0dbc0e876eaa0026303a5488f58",
+    "https://deno.land/std@0.99.0/_util/os.ts": "e282950a0eaa96760c0cf11e7463e66babd15ec9157d4c9ed49cc0925686f6a7",
+    "https://deno.land/std@0.99.0/path/_constants.ts": "1247fee4a79b70c89f23499691ef169b41b6ccf01887a0abd131009c5581b853",
+    "https://deno.land/std@0.99.0/path/_interface.ts": "1fa73b02aaa24867e481a48492b44f2598cd9dfa513c7b34001437007d3642e4",
+    "https://deno.land/std@0.99.0/path/_util.ts": "2e06a3b9e79beaf62687196bd4b60a4c391d862cfa007a20fc3a39f778ba073b",
+    "https://deno.land/std@0.99.0/path/common.ts": "eaf03d08b569e8a87e674e4e265e099f237472b6fd135b3cbeae5827035ea14a",
+    "https://deno.land/std@0.99.0/path/glob.ts": "314ad9ff263b895795208cdd4d5e35a44618ca3c6dd155e226fb15d065008652",
+    "https://deno.land/std@0.99.0/path/mod.ts": "4465dc494f271b02569edbb4a18d727063b5dbd6ed84283ff906260970a15d12",
+    "https://deno.land/std@0.99.0/path/posix.ts": "f56c3c99feb47f30a40ce9d252ef6f00296fa7c0fcb6dd81211bdb3b8b99ca3b",
+    "https://deno.land/std@0.99.0/path/separator.ts": "8fdcf289b1b76fd726a508f57d3370ca029ae6976fcde5044007f062e643ff1c",
+    "https://deno.land/std@0.99.0/path/win32.ts": "77f7b3604e0de40f3a7c698e8a79e7f601dc187035a1c21cb1e596666ce112f8",
+    "https://deno.land/x/media_types@v2.9.0/db.ts": "ba39cddbcefce47d577c0529066787a3a7b39d27750a6d32b5ad53ed487e7b7b",
+    "https://deno.land/x/media_types@v2.9.0/deps.ts": "364b24c35845cfd5c6903ab22b8ba9873bf1022bbbf6bf3d001695332d4bbb4f",
+    "https://deno.land/x/media_types@v2.9.0/mod.ts": "d63583b978d32eff8b76e1ae5d83cba2fb27baa90cc1bcb0ad15a06122ea8c19",
+    "https://deno.land/x/xhr@0.1.0/mod.ts": "5200325d879e571961f0927e8e32e66fd33f4ba0d29a219560cf9e0fe9bc6cdf",
+    "https://deno.land/x/zod@v3.22.4/ZodError.ts": "4de18ff525e75a0315f2c12066b77b5c2ae18c7c15ef7df7e165d63536fdf2ea",
+    "https://deno.land/x/zod@v3.22.4/errors.ts": "5285922d2be9700cc0c70c95e4858952b07ae193aa0224be3cbd5cd5567eabef",
+    "https://deno.land/x/zod@v3.22.4/external.ts": "a6cfbd61e9e097d5f42f8a7ed6f92f93f51ff927d29c9fbaec04f03cbce130fe",
+    "https://deno.land/x/zod@v3.22.4/helpers/enumUtil.ts": "54efc393cc9860e687d8b81ff52e980def00fa67377ad0bf8b3104f8a5bf698c",
+    "https://deno.land/x/zod@v3.22.4/helpers/errorUtil.ts": "7a77328240be7b847af6de9189963bd9f79cab32bbc61502a9db4fe6683e2ea7",
+    "https://deno.land/x/zod@v3.22.4/helpers/parseUtil.ts": "f791e6e65a0340d85ad37d26cd7a3ba67126cd9957eac2b7163162155283abb1",
+    "https://deno.land/x/zod@v3.22.4/helpers/partialUtil.ts": "998c2fe79795257d4d1cf10361e74492f3b7d852f61057c7c08ac0a46488b7e7",
+    "https://deno.land/x/zod@v3.22.4/helpers/typeAliases.ts": "0fda31a063c6736fc3cf9090dd94865c811dfff4f3cb8707b932bf937c6f2c3e",
+    "https://deno.land/x/zod@v3.22.4/helpers/util.ts": "8baf19b19b2fca8424380367b90364b32503b6b71780269a6e3e67700bb02774",
+    "https://deno.land/x/zod@v3.22.4/index.ts": "d27aabd973613985574bc31f39e45cb5d856aa122ef094a9f38a463b8ef1a268",
+    "https://deno.land/x/zod@v3.22.4/locales/en.ts": "a7a25cd23563ccb5e0eed214d9b31846305ddbcdb9c5c8f508b108943366ab4c",
+    "https://deno.land/x/zod@v3.22.4/mod.ts": "64e55237cb4410e17d968cd08975566059f27638ebb0b86048031b987ba251c4",
+    "https://deno.land/x/zod@v3.22.4/types.ts": "724185522fafe43ee56a52333958764c8c8cd6ad4effa27b42651df873fc151e",
+    "https://esm.sh/@supabase/auth-js@2.119.2/denonext/auth-js.mjs": "0732bb8902c05fd8b72fd72dc6676b45b54b0daf6e6fb683c68858176a112e66",
+    "https://esm.sh/@supabase/functions-js@2.119.2/denonext/functions-js.mjs": "75548f6b2c2017ba566fae400831fd181b2df2408d2c02502de3cc034c70c95a",
+    "https://esm.sh/@supabase/phoenix@0.4.5/denonext/phoenix.mjs": "40bd2a70829cd847848baac58e635bacd83fd62188f6624b44e2c295341004eb",
+    "https://esm.sh/@supabase/postgrest-js@2.119.2/denonext/postgrest-js.mjs": "a895ab4672102edc04cfa084460cdeb5f5e0bdf67847eafd9f493ce95e0b3756",
+    "https://esm.sh/@supabase/realtime-js@2.119.2/denonext/realtime-js.mjs": "c22aa641972b170e3eb8cb24f651d3a67b8a455e224df6385ae4f376a29ddcbe",
+    "https://esm.sh/@supabase/storage-js@2.119.2/denonext/storage-js.mjs": "c990980d22c66435e6cb76f00e453ce53ff6b608d32612e28b42eee8be9a8e2f",
+    "https://esm.sh/@supabase/supabase-js@2.119.2": "e7729dec88af13b1d17953717407c06705450383f619c26efa6d542b8f73f8c3",
+    "https://esm.sh/@supabase/supabase-js@2.119.2/denonext/dist/tracingRegistry.mjs": "529e146bb4d00e2bb8817718291608903aa9c23eacf3b13e14c9d7a0cd4d1949",
+    "https://esm.sh/@supabase/supabase-js@2.119.2/denonext/supabase-js.mjs": "014da52afdf1ae9ff710c94bba49a209946a7dfe2aa8cbd0868dd5237e4a1843",
+    "https://esm.sh/@supabase/supabase-js@2.39.3": "832d7714491bd1c8a9008a332b35cb099f24b451ad79e755ecf4d71985fd6610",
+    "https://esm.sh/@supabase/supabase-js@2.45.0": "36ae57c3f2dc3f94fd122a846b40a87114d29bb2f47e910cb46bee5575febf2e",
+    "https://esm.sh/@supabase/supabase-js@2.49.4": "d52c4d06946766d328fdd0ac2e007f52bb6d2ef7ce6103ad9f0f57d92b73e978",
+    "https://esm.sh/iceberg-js@0.8.1/denonext/iceberg-js.mjs": "d839d81a2e3966500ca2cdd0c1cb458e9608bacfc91f7bb67a69b2e878dcdb4f",
+    "https://esm.sh/iceberg-js@0.8.1?target=denonext": "58c849d7fe2bf4eca4a84eb501e83c161a7d8c34ca1bec15a962b3bec3062633",
+    "https://esm.sh/tslib@2.8.1/denonext/tslib.mjs": "c38da5dd6da6281964435002ce204cd586634fe3bdfb24a0ee116f48cf3292e9"
+  },
+  "workspace": {
+    "packageJson": {
+      "dependencies": [
+        "npm:@commitlint/cli@^21.2.2",
+        "npm:@commitlint/config-conventional@^21.2.0",
+        "npm:@dnd-kit/core@^6.1.0",
+        "npm:@dnd-kit/sortable@10",
+        "npm:@eslint/js@^9.39.5",
+        "npm:@hookform/resolvers@^7.0.6",
+        "npm:@lovable.dev/cloud-auth-js@^1.1.2",
+        "npm:@playwright/test@^1.65.0",
+        "npm:@radix-ui/react-accordion@^1.3.1",
+        "npm:@radix-ui/react-alert-dialog@^1.2.1",
+        "npm:@radix-ui/react-aspect-ratio@^1.2.0",
+        "npm:@radix-ui/react-avatar@^1.3.1",
+        "npm:@radix-ui/react-checkbox@^1.4.1",
+        "npm:@radix-ui/react-collapsible@^1.1.12",
+        "npm:@radix-ui/react-context-menu@^2.4.1",
+        "npm:@radix-ui/react-dialog@^1.0.5",
+        "npm:@radix-ui/react-dropdown-menu@^2.2.1",
+        "npm:@radix-ui/react-hover-card@^1.2.1",
+        "npm:@radix-ui/react-label@^2.1.17",
+        "npm:@radix-ui/react-menubar@^1.2.1",
+        "npm:@radix-ui/react-navigation-menu@^1.4.1",
+        "npm:@radix-ui/react-popover@^1.3.1",
+        "npm:@radix-ui/react-progress@^1.2.1",
+        "npm:@radix-ui/react-radio-group@^1.5.1",
+        "npm:@radix-ui/react-scroll-area@^1.4.0",
+        "npm:@radix-ui/react-select@^2.4.1",
+        "npm:@radix-ui/react-separator@^1.2.0",
+        "npm:@radix-ui/react-slider@^1.6.1",
+        "npm:@radix-ui/react-slot@^1.5.0",
+        "npm:@radix-ui/react-switch@^1.4.1",
+        "npm:@radix-ui/react-tabs@^1.2.1",
+        "npm:@radix-ui/react-toast@^1.3.1",
+        "npm:@radix-ui/react-toggle-group@^1.2.1",
+        "npm:@radix-ui/react-toggle@^1.2.1",
+        "npm:@radix-ui/react-tooltip@^1.4.1",
+        "npm:@sentry/browser@^11.21.0",
+        "npm:@sentry/react@^11.2.0",
+        "npm:@sentry/vite-plugin@^11.21.0",
+        "npm:@supabase/supabase-js@^2.117.2",
+        "npm:@tailwindcss/forms@~0.5.7",
+        "npm:@tailwindcss/typography@~0.5.10",
+        "npm:@tailwindcss/vite@^4.3.5",
+        "npm:@tanstack/react-query@^5.106.1",
+        "npm:@tanstack/react-table@^9.3.1",
+        "npm:@tanstack/react-virtual@^3.14.31",
+        "npm:@testing-library/jest-dom@8",
+        "npm:@testing-library/react@^16.3.3",
+        "npm:@testing-library/user-event@^14.6.8",
+        "npm:@types/node@^26.6.6",
+        "npm:@types/qrcode@^1.5.6",
+        "npm:@types/react-dom@^19.3.0",
+        "npm:@types/react@^19.3.0",
+        "npm:@typescript-eslint/eslint-plugin@^8.71.0",
+        "npm:@typescript-eslint/parser@^8.65.0",
+        "npm:@vitejs/plugin-react@^6.3.0",
+        "npm:axios@^1.19.0",
+        "npm:class-variance-authority@~0.7.1",
+        "npm:clsx@^2.1.0",
+        "npm:cmdk@^1.1.1",
+        "npm:date-fns@^4.4.0",
+        "npm:embla-carousel-react@^8.6.0",
+        "npm:eslint-config-prettier@^10.1.8",
+        "npm:eslint-plugin-import@^2.32.0",
+        "npm:eslint-plugin-jsx-a11y@^6.10.2",
+        "npm:eslint-plugin-react-hooks@^7.1.1",
+        "npm:eslint-plugin-react@^7.37.5",
+        "npm:eslint@^9.39.5",
+        "npm:framer-motion@^14.9.1",
+        "npm:globals@^17.12.0",
+        "npm:husky@^9.0.6",
+        "npm:i18next@^27.0.1",
+        "npm:input-otp@^1.4.2",
+        "npm:jpeg-js@~0.4.4",
+        "npm:jsdom@31",
+        "npm:jspdf-autotable@^5.0.7",
+        "npm:jspdf@^4.2.1",
+        "npm:lint-staged@^17.6.0",
+        "npm:lucide-react@^1.84.0",
+        "npm:prettier-plugin-tailwindcss@~0.8.1",
+        "npm:prettier@^3.9.9",
+        "npm:qrcode@^1.5.4",
+        "npm:react-day-picker@^10.0.1",
+        "npm:react-dom@^19.3.1",
+        "npm:react-hook-form@^7.89.0",
+        "npm:react-i18next@^18.0.1",
+        "npm:react-organizational-chart@^2.2.1",
+        "npm:react-resizable-panels@^4.12.2",
+        "npm:react-router-dom@^7.18.5",
+        "npm:react@^19.3.1",
+        "npm:recharts@^3.11.3",
+        "npm:rollup-plugin-visualizer@^7.1.1",
+        "npm:sonner@^2.0.8",
+        "npm:tailwind-merge@^3.6.0",
+        "npm:tailwindcss@^4.3.5",
+        "npm:tw-animate-css@^1.4.0",
+        "npm:typescript@^5.8.3",
+        "npm:vaul@^1.1.2",
+        "npm:vite@^8.3.7",
+        "npm:vitest@^5.1.0",
+        "npm:xlsx@~0.18.5",
+        "npm:zod@^4.4.3",
+        "npm:zustand@^5.0.15"
+      ]
+    }
+  }
+}
