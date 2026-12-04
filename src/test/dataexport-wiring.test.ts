@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 const page = readFileSync(resolve(__dirname, "../pages/DataExportPage.tsx"), "utf8");
 const edge = readFileSync(
   resolve(__dirname, "../../supabase/functions/export-data/index.ts"),
-  "utf8",
+  "utf8"
 );
 
 describe("exportacao de dados (wiring)", () => {
