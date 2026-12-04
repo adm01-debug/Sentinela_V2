@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Shield, Save, Lock, Plus, Pencil, Trash2 } from "lucide-react";
+import { Shield, Save, Lock, Plus, Pencil, Trash2, Users } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -163,9 +163,13 @@ export default function RolesPage() {
                       <Shield className="h-4 w-4" />
                       {role.name}
                     </CardTitle>
-                    <Badge variant="outline" className="shrink-0">
-                      {role.permissions.length} permissoes
-                    </Badge>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <Badge variant="outline">{role.permissions.length} permissoes</Badge>
+                      <Badge variant="secondary" className="gap-1">
+                        <Users className="h-3 w-3" />
+                        {role.userCount}
+                      </Badge>
+                    </div>
                   </div>
                   <CardDescription>{role.description ?? "Sem descricao"}</CardDescription>
                 </CardHeader>
