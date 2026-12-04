@@ -71,7 +71,9 @@
         "AppImage",
         "deb"
       ],
-      "category": "Utility"
+      "category": "Utility",
+      "maintainer": "Sentinela <ti@promobrindes.com.br>"
     }
-  }
+  },
+  "homepage": "https://sentinela.app"
 }
