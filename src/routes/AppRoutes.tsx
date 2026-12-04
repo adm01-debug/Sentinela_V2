@@ -84,7 +84,11 @@ const RetentionPoliciesPage = lazy(() => import("@/pages/admin/RetentionPolicies
 const ComplianceFrameworksPage = lazy(() => import("@/pages/admin/ComplianceFrameworksPage"));
 const SsoSettingsPage = lazy(() => import("@/pages/admin/SsoSettingsPage"));
 const ScreenCapturePrivacyPage = lazy(() => import("@/pages/admin/ScreenCapturePrivacyPage"));
+<<<<<<< HEAD
 const BenchmarkingPage = lazy(() => import("@/pages/admin/BenchmarkingPage"));
+=======
+const ProcessMiningPage = lazy(() => import("@/pages/admin/ProcessMiningPage"));
+>>>>>>> 3f8c38890 (feat(processos): mineracao do ciclo de incidentes e ROI)
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
 const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
 const SIEMPage = lazy(() => import("@/pages/admin/SIEMPage"));
@@ -456,6 +460,7 @@ export const AppRoutes = () => (
               </AdminGuard>
             }
           />{" "}
+<<<<<<< HEAD
           {/* benchmark_settings e lida por user_in_company e escrita por admin
               da propria empresa; as RPCs benchmark_* filtram por p_company_id. */}
           <Route
@@ -463,6 +468,15 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <BenchmarkingPage />
+=======
+          {/* process_mining_settings: leitura por user_in_company, escrita admin
+              da empresa; as RPCs process_* filtram por p_company_id. */}
+          <Route
+            path={ROUTES.ADMIN_PROCESS_MINING}
+            element={
+              <AdminGuard>
+                <ProcessMiningPage />
+>>>>>>> 3f8c38890 (feat(processos): mineracao do ciclo de incidentes e ROI)
               </AdminGuard>
             }
           />
