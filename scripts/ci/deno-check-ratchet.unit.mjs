@@ -6,6 +6,8 @@ import test from "node:test";
 import {
   assertUsableResult,
   buildCheckArgs,
+  isDenoVersionSupported,
+  parseDenoVersion,
   compareBaseline,
   createBaseline,
   describeOutput,
@@ -439,4 +441,21 @@ test("runDenoWithAttempts nao repete exit inesperado", () => {
     /exit 2/u
   );
   assert.equal(chamadas, 1);
+});
+
+test("parseDenoVersion le a versao do deno --version", () => {
+  assert.deepEqual(parseDenoVersion("deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)\n"), {
+    major: 2,
+    minor: 9,
+  });
+  assert.equal(parseDenoVersion("comando nao encontrado"), null);
+});
+
+test("versao anterior ao 2.2 e recusada antes de checar tipos", () => {
+  // Sem essa guarda, o TS embutido antigo acusa TS2315 em Uint8Array<ArrayBuffer>
+  // e o ratchet reporta divida que nao existe na CI.
+  assert.equal(isDenoVersionSupported(parseDenoVersion("deno 2.1.10 (stable)")), false);
+  assert.equal(isDenoVersionSupported(parseDenoVersion("deno 2.2.0 (stable)")), true);
+  assert.equal(isDenoVersionSupported(parseDenoVersion("deno 3.0.0 (stable)")), true);
+  assert.equal(isDenoVersionSupported(null), false);
 });

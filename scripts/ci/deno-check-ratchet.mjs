@@ -34,6 +34,12 @@ const CHECK_FLAGS = ["--node-modules-dir=none"];
 // Registry fora do ar nao e divida de tipo: uma tentativa extra evita vermelho
 // falso por 429/queda momentanea. Se a segunda tambem falhar, quebra (fail-closed).
 const MAX_ATTEMPTS = 2;
+// `Uint8Array` virou generico no TypeScript embutido do Deno 2.2+. Com um deno
+// mais antigo, `Uint8Array<ArrayBuffer>` vira "TS2315 not generic" e o ratchet
+// acusa divida que nao existe em lugar nenhum: a CI usa a versao do ci.yml.
+// Comparar antes de checar troca um vermelho confuso por um motivo claro.
+const MIN_DENO_MAJOR = 2;
+const MIN_DENO_MINOR = 2;
 
 // O deno escreve com cor mesmo quando a saida vai para um pipe/arquivo; sem
 // limpar os escapes o parser nao ve o inicio das linhas. Construido com
@@ -397,12 +403,45 @@ export function runDenoWithAttempts(runAttempt, root, options = {}) {
   }
 }
 
+export function parseDenoVersion(output) {
+  const match = /^deno (\d+)\.(\d+)\./m.exec(output || "");
+  if (!match) return null;
+  return { major: Number(match[1]), minor: Number(match[2]) };
+}
+
+export function isDenoVersionSupported(version) {
+  if (!version) return false;
+  return (
+    version.major > MIN_DENO_MAJOR ||
+    (version.major === MIN_DENO_MAJOR && version.minor >= MIN_DENO_MINOR)
+  );
+}
+
+function assertDenoVersion(denoBin) {
+  const result = spawnSync(denoBin, ["--version"], { encoding: "utf8" });
+  const parsed = parseDenoVersion(result.stdout);
+  if (!parsed) {
+    throw new Error(
+      `Nao foi possivel ler a versao de "${denoBin}". Instale o deno e rode de novo.`
+    );
+  }
+  const { major, minor } = parsed;
+  if (!isDenoVersionSupported(parsed)) {
+    throw new Error(
+      `deno ${major}.${minor} e antigo demais para este ratchet: a partir do 2.2 o ` +
+        "TypeScript embutido aceita Uint8Array generico, e nas versoes anteriores as " +
+        "edge functions acusam TS2315 falso. Use a versao do .github/workflows/ci.yml."
+    );
+  }
+}
+
 function runDeno(root, denoBin) {
   const entrypoints = listEntrypoints(root);
   if (entrypoints.length === 0) {
     throw new Error(`Nenhuma edge function encontrada em ${FUNCTIONS_DIR}/*/index.ts`);
   }
 
+  assertDenoVersion(denoBin);
   return runDenoWithAttempts(() => spawnDenoCheck(denoBin, entrypoints, root), root);
 }
 
