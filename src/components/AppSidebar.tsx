@@ -172,6 +172,7 @@ const navSections: NavSection[] = [
       { icon: Coins, labelKey: "FinOps e Residência", path: ROUTES.ADMIN_FINOPS },
       { icon: ShieldAlert, labelKey: "Alta Disponibilidade", path: ROUTES.ADMIN_DISASTER_RECOVERY },
       { icon: FileSearch, labelKey: "Custódia da Prova", path: ROUTES.ADMIN_FORENSICS },
+      { icon: Fingerprint, labelKey: "SSO e Provisionamento", path: ROUTES.ADMIN_SSO },
       {
         icon: ClipboardCheck,
         labelKey: "Relatório de Ciência LGPD",

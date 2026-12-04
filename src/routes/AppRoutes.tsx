@@ -82,6 +82,7 @@ const DLPRedactionLogPage = lazy(() => import("@/pages/admin/DLPRedactionLogPage
 const SensitiveKeywordsPage = lazy(() => import("@/pages/admin/SensitiveKeywordsPage"));
 const RetentionPoliciesPage = lazy(() => import("@/pages/admin/RetentionPoliciesPage"));
 const ComplianceFrameworksPage = lazy(() => import("@/pages/admin/ComplianceFrameworksPage"));
+const SsoSettingsPage = lazy(() => import("@/pages/admin/SsoSettingsPage"));
 const ScreenCapturePrivacyPage = lazy(() => import("@/pages/admin/ScreenCapturePrivacyPage"));
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
 const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
@@ -400,6 +401,16 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <ComplianceFrameworksPage />
+              </AdminGuard>
+            }
+          />
+          {/* sso_identity_providers, scim_tokens e sso_group_role_mappings
+              estao atras de has_role(admin) + user_in_company; a tela e de admin. */}
+          <Route
+            path="/admin/sso"
+            element={
+              <AdminGuard>
+                <SsoSettingsPage />
               </AdminGuard>
             }
           />

@@ -678,11 +678,13 @@ Endpoint `udp://`/`tcp://` e aceito no cadastro mas o runtime nao abre socket cr
 - **O repositorio esta PUBLICO** (`private=false`, `visibility=public` na API). O AGENTS.md diz
   "privado" e adverte sobre segredos comitados. Varredura por JWT/`eyJhbGciOi...` em `.cjs/.ts/.js/
 .md/.ps1` nao achou nenhum — mas a divergencia e decisao do dono.
-- Itens do roadmap ainda **ausentes** do codigo, conferidos por grep: SAML 2.0, SCIM 2.0, OIDC
-  enterprise, multi-region/data residency, FinOps, forensics/chain of custody, WORM + hash chain em
-  `audit_logs`, tabelas `compliance_frameworks/controls/evidence` (a `/compliance` usa regras
-  hardcoded em `useCompliance.ts:76-82`), DSAR self-service, privacy-first mode (blur),
-  watermarking, focus time, benchmarking normalizado, process mining/ROI, agente macOS/Linux
-  (`desktop-build.yml` so tem `ubuntu-latest` + typecheck) e OCR/fingerprint DLP dentro do agente.
+- Itens do roadmap ainda **ausentes** do codigo, conferidos por grep: multi-region/data residency,
+  FinOps, forensics/chain of custody (exportação WORM com cadeia de custódia), DSAR self-service,
+  focus time, benchmarking normalizado, process mining/ROI e OCR/fingerprint DLP dentro do agente.
+- **Já entregues** (antes listados aqui como ausentes): SAML 2.0 / OIDC / SCIM 2.0
+  (`sso_identity_providers`, `scim_tokens`, `sso_group_role_mappings`, edge `scim-v2` e a tela
+  `/admin/sso`); `compliance_frameworks/controls/evidence`; privacy-first (blur), watermarking e
+  trilha de redação; WORM + hash chain em `audit_logs` (`audit_logs_seal` / `audit_logs_worm`);
+  agente desktop compilando em Windows, macOS e Linux (`desktop-build.yml` com matriz).
 - 9 hooks `use*Page` e ~330 hooks utilitarios sem consumidor: codigo morto, nao trabalho inacabado.
   Apagar e churn de risco; registrado aqui para nao virar "achado" de novo.
