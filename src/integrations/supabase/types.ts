@@ -5510,6 +5510,138 @@ export type Database = {
         };
         Relationships: [];
       };
+      backup_probes: {
+        Row: {
+          backup_taken_at: string;
+          created_at: string;
+          details: Json;
+          id: string;
+          probe_ran_at: string;
+          restored_ok: boolean;
+          rows_checked: number | null;
+          source: string;
+        };
+        Insert: {
+          backup_taken_at: string;
+          created_at: string;
+          details: Json;
+          id: string;
+          probe_ran_at: string;
+          restored_ok: boolean;
+          rows_checked?: number;
+          source: string;
+        };
+        Update: {
+          backup_taken_at: string;
+          created_at: string;
+          details: Json;
+          id: string;
+          probe_ran_at: string;
+          restored_ok: boolean;
+          rows_checked?: number;
+          source: string;
+        };
+        Relationships: [];
+      };
+      dr_drills: {
+        Row: {
+          conducted_by: string | null;
+          created_at: string;
+          id: string;
+          kind: string;
+          last_write_before_failure: string | null;
+          last_write_restored: string | null;
+          notes: string | null;
+          passed: boolean | null;
+          recovered_at: string | null;
+          restore_began_at: string | null;
+          restore_finished_at: string | null;
+          rpo_minutes: number | null;
+          rto_minutes: number | null;
+          runbook_url: string | null;
+          service: string;
+          started_at: string;
+          within_rpo: boolean | null;
+          within_rto: boolean | null;
+        };
+        Insert: {
+          conducted_by?: string;
+          created_at: string;
+          id: string;
+          kind: string;
+          last_write_before_failure?: string;
+          last_write_restored?: string;
+          notes?: string;
+          passed?: boolean;
+          recovered_at?: string;
+          restore_began_at?: string;
+          restore_finished_at?: string;
+          rpo_minutes?: number;
+          rto_minutes?: number;
+          runbook_url?: string;
+          service: string;
+          started_at: string;
+          within_rpo?: boolean;
+          within_rto?: boolean;
+        };
+        Update: {
+          conducted_by?: string;
+          created_at: string;
+          id: string;
+          kind: string;
+          last_write_before_failure?: string;
+          last_write_restored?: string;
+          notes?: string;
+          passed?: boolean;
+          recovered_at?: string;
+          restore_began_at?: string;
+          restore_finished_at?: string;
+          rpo_minutes?: number;
+          rto_minutes?: number;
+          runbook_url?: string;
+          service: string;
+          started_at: string;
+          within_rpo?: boolean;
+          within_rto?: boolean;
+        };
+        Relationships: [];
+      };
+      dr_objectives: {
+        Row: {
+          created_at: string;
+          description: string | null;
+          drill_frequency_days: number;
+          id: string;
+          is_active: boolean;
+          rpo_minutes: number;
+          rto_minutes: number;
+          service: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at: string;
+          description?: string;
+          drill_frequency_days: number;
+          id: string;
+          is_active: boolean;
+          rpo_minutes: number;
+          rto_minutes: number;
+          service: string;
+          updated_at: string;
+        };
+        Update: {
+          created_at: string;
+          description?: string;
+          drill_frequency_days: number;
+          id: string;
+          is_active: boolean;
+          rpo_minutes: number;
+          rto_minutes: number;
+          service: string;
+          updated_at: string;
+        };
+        Relationships: [];
+      };
       rate_limit_alerts: {
         Row: {
           alerted_at: string;
@@ -8384,6 +8516,46 @@ export type Database = {
       };
       snapshot_company_finops: {
         Args: { _company_id: string; _period_start?: string };
+        Returns: string;
+      };
+      backup_health: {
+        Args: never;
+        Returns: {
+          source: string;
+          last_backup_at: string;
+          last_probe_at: string;
+          last_restored_ok: boolean;
+          age_minutes: number;
+          rpo_minutes: number;
+          within_rpo: boolean;
+          status: string;
+        }[];
+      };
+      dr_drill_status: {
+        Args: never;
+        Returns: {
+          service: string;
+          rto_minutes: number;
+          rpo_minutes: number;
+          drill_frequency_days: number;
+          last_drill_at: string | null;
+          last_drill_kind: string | null;
+          last_drill_passed: boolean;
+          last_rto_minutes: number | null;
+          last_rpo_minutes: number | null;
+          days_since_drill: number | null;
+          is_overdue: boolean;
+          conformance: string;
+        }[];
+      };
+      record_backup_probe: {
+        Args: {
+          p_source: string;
+          p_backup_taken_at: string;
+          p_restored_ok?: boolean;
+          p_rows_checked?: number | null;
+          p_details?: Json;
+        };
         Returns: string;
       };
       check_rate_limit: {
