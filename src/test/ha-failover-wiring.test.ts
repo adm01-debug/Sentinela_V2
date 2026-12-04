@@ -50,8 +50,8 @@ describe("alta disponibilidade e failover", () => {
   it("as metas da migration batem com as prometidas no runbook", () => {
     // O runbook promete RTO 1h / RPO 15min para banco. Se a migration divergir,
     // o painel diria "conforme" para algo que o cliente não contratou.
-    expect(doc).toContain("| RTO (Recovery Time Objective) | 1 hour | 4 hours |");
-    expect(doc).toContain("| RPO (Recovery Point Objective) | 15 min | 1 hour |");
+    expect(doc).toContain("| RTO (Recovery Time Objective)  | 1 hour | 4 hours |");
+    expect(doc).toContain("| RPO (Recovery Point Objective) | 15 min | 1 hour  |");
     expect(migration).toContain(
       "('database',        'Postgres primario e failover para replica', 60,  15, 90)"
     );
