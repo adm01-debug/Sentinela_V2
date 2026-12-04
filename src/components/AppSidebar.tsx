@@ -47,6 +47,7 @@ import {
   Keyboard,
   Crosshair,
   FileKey,
+  FileSearch,
   Flag,
   Settings2,
   ShieldAlert,
@@ -61,7 +62,6 @@ import {
   ShieldOff,
   EyeOff,
   Coins,
-  FileSearch,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useUIStore } from "@/stores";
@@ -172,6 +172,7 @@ const navSections: NavSection[] = [
       { icon: Coins, labelKey: "FinOps e Residência", path: ROUTES.ADMIN_FINOPS },
       { icon: ShieldAlert, labelKey: "Alta Disponibilidade", path: ROUTES.ADMIN_DISASTER_RECOVERY },
       { icon: FileSearch, labelKey: "Custódia da Prova", path: ROUTES.ADMIN_FORENSICS },
+      { icon: Clock, labelKey: "Tempo de Foco", path: ROUTES.ADMIN_FOCUS_TIME },
       {
         icon: ClipboardCheck,
         labelKey: "Relatório de Ciência LGPD",
