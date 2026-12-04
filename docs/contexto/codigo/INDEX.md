@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7d057d0ea683ffee494129d5df7b0594ee30e92e` (2026-12-04T19:50:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc69aa804cc4ca6ed3f4ced8f9650cfebc8f9a36` (2026-12-04T20:02:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -293,9 +293,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/routes/AppRoutes.tsx (43)
 - src/components/AppSidebar.tsx (32)
-- package-lock.json (30)
+- package-lock.json (31)
 - docs/pendencias/_linha-de-base.md (29)
-- package.json (28)
+- package.json (29)
 - scripts/ci/eslint-baseline.json (28)
 - scripts/ci/prettier-baseline.json (23)
 - .github/workflows/deploy.yml (22)
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-04 `fc69aa804` chore(deps): bump @supabase/supabase-js from 2.119.2 to 2.120.0 (#466)
 - 2026-12-04 `7d057d0ea` chore(ui): remove 25 componentes visuais sem nenhum consumidor (#495)
 - 2026-12-04 `8d3fae480` chore(hooks): remove 11 hooks e 1 servico sem nenhum consumidor (#494)
 - 2026-12-04 `b515d235b` chore(notificacoes): remove os 5 orfaos duplicados do sino (#493)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `5015e3297` fix(seguranca): reaplica revogacao de TRUNCATE em tabelas legadas recriadas (#484)
 - 2026-12-04 `90bf1d721` fix(seguranca): revoga TRUNCATE de anon e authenticated no schema public (#483)
 - 2026-12-04 `466581d98` fix(rls): habilita RLS em sso_provider_domains, que vazava dominios entre empresas (#482)
-- 2026-12-04 `30cfd39d8` feat(processos): mineracao do ciclo de incidentes e ROI (#478)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

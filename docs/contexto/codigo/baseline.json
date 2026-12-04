@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7d057d0ea683ffee494129d5df7b0594ee30e92e",
+  "commit": "fc69aa804cc4ca6ed3f4ced8f9650cfebc8f9a36",
   "branch": "main",
-  "data_commit": "2026-12-04T19:50:17-03:00",
+  "data_commit": "2026-12-04T20:02:35-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "fc69aa804",
+    "data": "2026-12-04",
+    "assunto": "chore(deps): bump @supabase/supabase-js from 2.119.2 to 2.120.0 (#466)"
+   },
    {
     "sha": "7d057d0ea",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "6f07fd3ea",
     "data": "2026-12-03",
     "assunto": "feat(privacidade): modo privacy-first e marca dagua nas capturas de tela (#464)"
-   },
-   {
-    "sha": "3d87d4650",
-    "data": "2026-12-03",
-    "assunto": "chore(banco): registra aplicacao direta da limpeza de OCR placeholder (#463)"
    }
   ],
   "arquivos_mudados_7d": 351,
@@ -172,11 +172,11 @@
     "mudancas": 22
    },
    {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "pasta": "package-lock.json",
+    "mudancas": 21
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": ".github/workflows/ci.yml",
     "mudancas": 20
    },
    {
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "pasta": "supabase/config.toml",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "docs/pendencias/_linha-de-base.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "scripts/ci/eslint-baseline.json",
@@ -305,7 +305,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 17
+    "commits": 18
    },
    {
     "autor": "github-actions[bot]",
