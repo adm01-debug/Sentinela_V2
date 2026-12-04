@@ -9,6 +9,54 @@ import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 
+// A edge `export-data` responde com o arquivo no corpo e
+// `Content-Disposition: attachment`. `functions.invoke` descarta esse corpo,
+// por isso a chamada usa fetch direto e converte a resposta em download.
+async function downloadExport(body: Record<string, string | undefined>) {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new Error('Sessão expirada. Faça login novamente.');
+
+  const url = `${import.meta.env.VITE_SUPABASE_URL as string}/functions/v1/export-data`;
+  const anonKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) ?? '';
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      apikey: anonKey,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+
+  if (!res.ok) {
+    let message = `Falha ao exportar (HTTP ${res.status})`;
+    try {
+      const payload = await res.json();
+      if (payload?.error) message = String(payload.error);
+    } catch {
+      // resposta sem JSON: mantém a mensagem do status
+    }
+    throw new Error(message);
+  }
+
+  const blob = await res.blob();
+  const disposition = res.headers.get('Content-Disposition') ?? '';
+  const match = /filename="?([^";]+)"?/.exec(disposition);
+  const filename = match?.[1] ?? `${body.type}_export.${body.format}`;
+
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = objectUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(objectUrl);
+
+  return filename;
+}
+
 const EXPORT_TYPES = [
   { value: 'employees', label: 'Funcionários', icon: FileText },
   { value: 'activities', label: 'Atividades', icon: FileSpreadsheet },
@@ -29,11 +77,16 @@ export default function DataExportPage() {
   const handleExport = async () => {
     setIsExporting(true);
     try {
-      const { error } = await supabase.functions.invoke('export-data', {
-        body: { type: dataType, format, date_from: dateFrom || undefined, date_to: dateTo || undefined },
+      const filename = await downloadExport({
+        type: dataType,
+        format,
+        date_from: dateFrom || undefined,
+        date_to: dateTo || undefined,
       });
-      if (error) throw error;
-      toast({ title: 'Exportação concluída!', description: `Dados de ${EXPORT_TYPES.find(t => t.value === dataType)?.label} exportados.` });
+      toast({
+        title: 'Exportação concluída!',
+        description: `Arquivo ${filename} baixado (${EXPORT_TYPES.find(t => t.value === dataType)?.label}).`,
+      });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Falha ao exportar dados';
       toast({ title: 'Erro na exportação', description: message, variant: 'destructive' });
@@ -57,7 +110,7 @@ export default function DataExportPage() {
             <Select value={dataType} onValueChange={setDataType}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{EXPORT_TYPES.map(t => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}</SelectContent></Select>
           </div>
           <div><Label>Formato</Label>
-            <Select value={format} onValueChange={setFormat}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="csv">CSV</SelectItem><SelectItem value="json">JSON</SelectItem><SelectItem value="excel">Excel</SelectItem></SelectContent></Select>
+            <Select value={format} onValueChange={setFormat}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="csv">CSV</SelectItem><SelectItem value="json">JSON</SelectItem></SelectContent></Select>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div><Label>Data Início</Label><Input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)} /></div>
