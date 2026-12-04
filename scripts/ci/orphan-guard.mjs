@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+/**
+ * Guarda contra componente/hook novo que nasce sem nenhum consumidor.
+ *
+ * O repo vinha acumulando arquivos que nenhuma tela importa: a cada rodada de
+ * auditoria apareciam dezenas de componentes, hooks e servicos orfaos, e cada
+ * um deles parecia "quase pronto" para quem olhava depois. O volume so
+ * crescia porque nada no CI reclamava.
+ *
+ * Esta guarda congela a divida atual em `scripts/ci/orphan-baseline.json` e
+ * falha quando um arquivo NOVO (fora do baseline) nao e alcancavel a partir
+ * dos entrypoints da aplicacao. Arquivo do baseline que passar a ter
+ * consumidor NAO falha, mas o `--update-baseline` o remove da lista, para o
+ * baseline so encolher.
+ *
+ * Alcance = fecho transitivo dos imports a partir de `src/main.tsx`,
+ * `src/App.tsx` e `src/routes/`, resolvendo `./` e o alias `@/`, incluindo
+ * barrels (`index.ts`). Testes tambem contam como consumidor: um arquivo que
+ * so um teste importa ainda e usado.
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const SCHEMA_VERSION = 1;
+const DEFAULT_BASELINE = "scripts/ci/orphan-baseline.json";
+const ENTRY_RE = /^src\/(main|App|index)\.tsx?$|^src\/routes\//;
+const TEST_RE = /\.(test|spec)\.(ts|tsx)$/;
+const SCAN_DIR = "src";
+const SKIP_DIRS = new Set(["node_modules", "dist", "build", "coverage", ".git"]);
+const MAX_REPORTED = 50;
+
+function walk(root, dir, out = []) {
+  for (const entry of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
+    if (SKIP_DIRS.has(entry.name)) continue;
+    const rel = path.posix.join(dir, entry.name);
+    if (entry.isDirectory()) walk(root, rel, out);
+    else if (/\.(ts|tsx)$/.test(entry.name)) out.push(rel);
+  }
+  return out;
+}
+
+export function resolveSpecifier(fromFile, specifier, fileSet) {
+  let base;
+  if (specifier.startsWith("@/")) {
+    base = path.posix.normalize(path.posix.join("src", specifier.slice(2)));
+  } else if (specifier.startsWith(".")) {
+    base = path.posix.normalize(path.posix.join(path.posix.dirname(fromFile), specifier));
+  } else {
+    return null;
+  }
+  for (const suffix of ["", ".ts", ".tsx", "/index.ts", "/index.tsx"]) {
+    const candidate = base + suffix;
+    if (fileSet.has(candidate)) return candidate;
+  }
+  return null;
+}
+
+// Cobre `from "x"`, `import("x")` e o import de efeito colateral
+// `import "x"`, que nao tem clausula `from` e por isso passava batido.
+export function importSpecifiers(text) {
+  const specs = [];
+  const pattern = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)['"]([^'"]+)['"]/g;
+  for (const match of text.matchAll(pattern)) {
+    specs.push(match[1]);
+  }
+  return specs;
+}
+
+export function collectGraph(root) {
+  const files = walk(root, SCAN_DIR);
+  const fileSet = new Set(files);
+  const prod = files.filter((f) => !TEST_RE.test(f));
+  const tests = files.filter((f) => TEST_RE.test(f));
+  const readCache = new Map();
+  const deps = (file) => {
+    if (!readCache.has(file)) {
+      let text = "";
+      try {
+        text = fs.readFileSync(path.join(root, file), "utf8");
+      } catch {
+        text = "";
+      }
+      const set = new Set();
+      for (const spec of importSpecifiers(text)) {
+        const resolved = resolveSpecifier(file, spec, fileSet);
+        if (resolved) set.add(resolved);
+      }
+      readCache.set(file, set);
+    }
+    return readCache.get(file);
+  };
+  return { files, prod, tests, deps };
+}
+
+export function findOrphans(root) {
+  const { prod, tests, deps } = collectGraph(root);
+  const reachable = new Set();
+  const queue = prod.filter((f) => ENTRY_RE.test(f));
+  if (queue.length === 0) return { orphans: [], prod, entryCount: 0 };
+  while (queue.length > 0) {
+    const file = queue.pop();
+    if (reachable.has(file)) continue;
+    reachable.add(file);
+    for (const dep of deps(file)) queue.push(dep);
+  }
+  const consumedByTest = new Set();
+  for (const test of tests) {
+    for (const dep of deps(test)) consumedByTest.add(dep);
+  }
+  const orphans = prod
+    .filter((f) => !reachable.has(f) && !consumedByTest.has(f))
+    .sort();
+  return { orphans, prod, entryCount: queue.length };
+}
+
+function readBaseline(filePath) {
+  if (!fs.existsSync(filePath)) return { schemaVersion: SCHEMA_VERSION, files: [] };
+  const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+  if (!Array.isArray(parsed.files)) throw new Error("baseline sem campo files[]");
+  return parsed;
+}
+
+function main() {
+  const root = process.cwd();
+  const baselinePath = path.join(root, DEFAULT_BASELINE);
+  const update = process.argv.includes("--update-baseline");
+  const { orphans } = findOrphans(root);
+
+  if (update) {
+    fs.writeFileSync(
+      baselinePath,
+      `${JSON.stringify({ schemaVersion: SCHEMA_VERSION, files: orphans }, null, 2)}\n`,
+    );
+    console.log(`orphan-baseline atualizado com ${orphans.length} arquivo(s).`);
+    return 0;
+  }
+
+  const baseline = readBaseline(baselinePath);
+  const known = new Set(baseline.files);
+  const knownCurrent = new Set(orphans);
+  const added = orphans.filter((f) => !known.has(f));
+  const fixed = baseline.files.filter((f) => !knownCurrent.has(f));
+
+  if (fixed.length > 0) {
+    console.log(
+      `${fixed.length} arquivo(s) do baseline agora tem consumidor — rode ` +
+        "`node scripts/ci/orphan-guard.mjs --update-baseline` para encolher a lista.",
+    );
+  }
+
+  if (added.length > 0) {
+    console.error(`\n${added.length} arquivo(s) sem nenhum consumidor (fora do baseline):\n`);
+    for (const file of added.slice(0, MAX_REPORTED)) console.error(`  ${file}`);
+    if (added.length > MAX_REPORTED) console.error(`  ... e mais ${added.length - MAX_REPORTED}`);
+    console.error(
+      "\nOu importe o arquivo de uma tela/hook/edge de verdade, ou apague. " +
+        "Nao registre no baseline: o baseline so encolhe.",
+    );
+    return 1;
+  }
+
+  console.log(`orphan-guard ok (${orphans.length} orfao(s) congelado(s) no baseline).`);
+  return 0;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.exit(main());
+}
