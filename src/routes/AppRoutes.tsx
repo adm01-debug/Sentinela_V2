@@ -31,8 +31,6 @@ const CustomMetricsPage = lazy(() => import("@/pages/CustomMetricsPage"));
 const ScheduledReportsPage = lazy(() => import("@/pages/ScheduledReportsPage"));
 const AlertsPage = lazy(() => import("@/pages/AlertsPage"));
 const AlertDetailPage = lazy(() => import("@/pages/AlertDetailPage"));
-const AlertRulesPage = lazy(() => import("@/pages/AlertRulesPage"));
-const AlertRuleCreatePage = lazy(() => import("@/pages/AlertRuleCreatePage"));
 const MonitoringPage = lazy(() => import("@/pages/MonitoringPage"));
 const ViolationsPage = lazy(() => import("@/pages/ViolationsPage"));
 const ViolationDetailPage = lazy(() => import("@/pages/ViolationDetailPage"));
@@ -237,8 +235,14 @@ export const AppRoutes = () => (
           />
           <Route path={ROUTES.ALERTS} element={<AlertsPage />} />
           <Route path="/alerts/:id" element={<AlertDetailPage />} />
-          <Route path="/alerts/rules" element={<AlertRulesPage />} />
-          <Route path="/alerts/rules/new" element={<AlertRuleCreatePage />} />
+          {/* Consolidado em /admin/violation-rules (PR #404), que tem criar,
+              editar, ativar/desativar, excluir e estatisticas. As rotas
+              antigas ficam como redirect para nao quebrar link salvo. */}
+          <Route path="/alerts/rules" element={<Navigate to="/admin/violation-rules" replace />} />
+          <Route
+            path="/alerts/rules/new"
+            element={<Navigate to="/admin/violation-rules" replace />}
+          />
           <Route path="/monitoring" element={<MonitoringPage />} />
           <Route path="/violations" element={<ViolationsPage />} />
           <Route path="/violations/:id" element={<ViolationDetailPage />} />
