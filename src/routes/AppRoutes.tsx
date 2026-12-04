@@ -115,6 +115,7 @@ const OrgChartPage = lazy(() => import("@/pages/OrgChartPage"));
 const AgentOnboardingPage = lazy(() => import("@/pages/AgentOnboardingPage"));
 const ApiDocsPage = lazy(() => import("@/pages/ApiDocsPage"));
 const VerifyReportPage = lazy(() => import("@/pages/VerifyReportPage"));
+const MonitoringPoliciesPublicPage = lazy(() => import("@/pages/MonitoringPoliciesPage"));
 const LiveViewPage = lazy(() => import("@/pages/LiveViewPage"));
 const LiveViewSimulatorPage = lazy(() => import("@/pages/dev/LiveViewSimulatorPage"));
 const IceDiagnosticsPage = lazy(() => import("@/pages/admin/IceDiagnosticsPage"));
@@ -162,6 +163,12 @@ export const AppRoutes = () => (
             /auth. A verificacao em si passa pela edge publica `verify-report`,
             porque a tabela e fechada por RLS. */}
         <Route path="/verify-report" element={<VerifyReportPage />} />
+
+        {/* Politica de Monitoramento — PUBLICA de proposito. O PolicyGate linka
+            para ca durante o aceite obrigatorio; a versao admin fica sob
+            AdminGuard e o RLS de monitoring_settings e so para admin, entao o
+            colaborador monitorado nao conseguiria abrir. */}
+        <Route path="/monitoring-policies" element={<MonitoringPoliciesPublicPage />} />
 
         {/* Auth */}
         <Route
