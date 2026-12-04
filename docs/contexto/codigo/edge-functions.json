@@ -1,0 +1,2026 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "pasta": "supabase/functions",
+ "total": 56,
+ "verify_jwt_false": [
+  "acknowledge-violation",
+  "behavioral-baseline-builder",
+  "data-retention-enforcer",
+  "dlp-incident-report",
+  "dlp-policy-sync",
+  "generate-report",
+  "health-check",
+  "ingest-file-transfer",
+  "live-view-authorize",
+  "pending-employee-violations",
+  "process-violation-alert",
+  "scim-v2",
+  "send-whatsapp",
+  "siem-forwarder",
+  "upload-recording-chunk",
+  "verify-report",
+  "webrtc-ice-config"
+ ],
+ "shared": [
+  "supabase/functions/_shared/agentEvents.ts",
+  "supabase/functions/_shared/agentEvents_test.ts",
+  "supabase/functions/_shared/auth.ts",
+  "supabase/functions/_shared/auth_test.ts",
+  "supabase/functions/_shared/behavioralFeatures.ts",
+  "supabase/functions/_shared/behavioralFeatures_test.ts",
+  "supabase/functions/_shared/cors.ts",
+  "supabase/functions/_shared/dlpAlert.ts",
+  "supabase/functions/_shared/dlpAlert_test.ts",
+  "supabase/functions/_shared/env.ts",
+  "supabase/functions/_shared/env_test.ts",
+  "supabase/functions/_shared/halfSpaceTrees.ts",
+  "supabase/functions/_shared/iceServers.ts",
+  "supabase/functions/_shared/iceServers_test.ts",
+  "supabase/functions/_shared/lgpdPurge.ts",
+  "supabase/functions/_shared/lgpdPurge_test.ts",
+  "supabase/functions/_shared/logger.ts",
+  "supabase/functions/_shared/rateLimitTiered.ts",
+  "supabase/functions/_shared/rateLimitTiered_test.ts",
+  "supabase/functions/_shared/rateLimiting.ts",
+  "supabase/functions/_shared/reportAccess.ts",
+  "supabase/functions/_shared/reportAccess_test.ts",
+  "supabase/functions/_shared/reportVerification.ts",
+  "supabase/functions/_shared/reportVerification_test.ts",
+  "supabase/functions/_shared/retention.ts",
+  "supabase/functions/_shared/retention_test.ts",
+  "supabase/functions/_shared/schemas.ts",
+  "supabase/functions/_shared/scim.ts",
+  "supabase/functions/_shared/scim_test.ts",
+  "supabase/functions/_shared/siemFormat.ts",
+  "supabase/functions/_shared/siemFormat_test.ts",
+  "supabase/functions/_shared/validation.ts",
+  "supabase/functions/_shared/webPush.ts",
+  "supabase/functions/_shared/webPush_test.ts",
+  "supabase/functions/_shared/whatsapp-evolution.ts"
+ ],
+ "edges": [
+  {
+   "nome": "acknowledge-violation",
+   "entrada": "supabase/functions/acknowledge-violation/index.ts",
+   "arquivos": 1,
+   "linhas": 189,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "agent_keys",
+    "security_violations",
+    "settings_audit_log"
+   ],
+   "rpcs": [
+    "has_role"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/violations/ViolationAcknowledgeDialog.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "admin-invite-user",
+   "entrada": "supabase/functions/admin-invite-user/index.ts",
+   "arquivos": 1,
+   "linhas": 163,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "profiles",
+    "user_companies",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "SITE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "sentinela-v2.vercel.app"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useUsers.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "admin-remove-user",
+   "entrada": "supabase/functions/admin-remove-user/index.ts",
+   "arquivos": 1,
+   "linhas": 130,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "user_companies",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useUsers.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "agent-collector",
+   "entrada": "supabase/functions/agent-collector/index.ts",
+   "arquivos": 3,
+   "linhas": 613,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "agent_keys",
+    "attendance_records",
+    "click_logs",
+    "dlp_incidents",
+    "employees",
+    "keystroke_logs",
+    "productivity_logs",
+    "screen_captures",
+    "security_violations"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "agentEvents.ts",
+    "logger.ts",
+    "rateLimiting.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "analyze-activity",
+   "entrada": "supabase/functions/analyze-activity/index.ts",
+   "arquivos": 1,
+   "linhas": 207,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "click_logs",
+    "keystroke_logs",
+    "productivity_logs"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useAIAnalysisPage.ts",
+    "src/hooks/useNaturalLanguageSearch.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "award-gamification-points",
+   "entrada": "supabase/functions/award-gamification-points/index.ts",
+   "arquivos": 1,
+   "linhas": 167,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "employee_points",
+    "employees",
+    "points_history",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useGamificationPage.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "behavior-pattern",
+   "entrada": "supabase/functions/behavior-pattern/index.ts",
+   "arquivos": 1,
+   "linhas": 221,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "keystroke_logs"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useBehaviorPatterns.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "behavioral-baseline-builder",
+   "entrada": "supabase/functions/behavioral-baseline-builder/index.ts",
+   "arquivos": 1,
+   "linhas": 194,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "behavioral_baselines",
+    "click_logs",
+    "dlp_incidents",
+    "employees",
+    "keystroke_logs",
+    "security_violations"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "behavioralFeatures.ts",
+    "logger.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "check-geofence",
+   "entrada": "supabase/functions/check-geofence/index.ts",
+   "arquivos": 2,
+   "linhas": 453,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "geofence_events",
+    "geofence_states",
+    "geofence_violations",
+    "geofences"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "process-violation-alert"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "cors.ts",
+    "logger.ts",
+    "rateLimiting.ts",
+    "schemas.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/services/geofenceService.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "data-retention-enforcer",
+   "entrada": "supabase/functions/data-retention-enforcer/index.ts",
+   "arquivos": 1,
+   "linhas": 210,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "data_retention_policies"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "logger.ts",
+    "retention.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "delete-user-data",
+   "entrada": "supabase/functions/delete-user-data/index.ts",
+   "arquivos": 9,
+   "linhas": 827,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "audit_logs",
+    "employees",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "DENO_TEST_IMPORT_MAP",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "edge.invalid"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "lgpdPurge.ts",
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useDeleteSubjectData.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "dlp-incident-report",
+   "entrada": "supabase/functions/dlp-incident-report/index.ts",
+   "arquivos": 1,
+   "linhas": 119,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "agent_keys",
+    "dlp_incidents",
+    "dlp_redaction_log"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "dlpAlert.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "dlp-policy-sync",
+   "entrada": "supabase/functions/dlp-policy-sync/index.ts",
+   "arquivos": 1,
+   "linhas": 161,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "agent_keys",
+    "companies",
+    "dlp_classifiers",
+    "dlp_policies",
+    "monitoring_settings"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "escalate-dispute-sla",
+   "entrada": "supabase/functions/escalate-dispute-sla/index.ts",
+   "arquivos": 1,
+   "linhas": 265,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "edge_function_logs",
+    "mobile_devices",
+    "violation_disputes"
+   ],
+   "rpcs": [],
+   "env": [
+    "FCM_SERVER_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "slack-notify"
+   ],
+   "hosts_externos": [
+    "fcm.googleapis.com"
+   ],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/admin/DisputeEscalationAuditPage.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "expire-recordings",
+   "entrada": "supabase/functions/expire-recordings/index.ts",
+   "arquivos": 1,
+   "linhas": 183,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "data_retention_policies",
+    "file_transfers",
+    "recording_chunks",
+    "recording_sessions"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "logger.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "export-data",
+   "entrada": "supabase/functions/export-data/index.ts",
+   "arquivos": 1,
+   "linhas": 118,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/DataExportPage.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "generate-insights",
+   "entrada": "supabase/functions/generate-insights/index.ts",
+   "arquivos": 1,
+   "linhas": 221,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "employees",
+    "keystroke_logs",
+    "security_violations"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [],
+   "chamada_pelo_front": [
+    "src/hooks/useAIInsights.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "generate-report",
+   "entrada": "supabase/functions/generate-report/index.ts",
+   "arquivos": 1,
+   "linhas": 287,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "ai_analysis_reports",
+    "attendance_records",
+    "keystroke_logs",
+    "productivity_logs",
+    "reports",
+    "security_violations"
+   ],
+   "rpcs": [
+    "has_role"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "reportAccess.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useReportsPage.ts",
+    "src/pages/CustomReportsPage.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "get-mapbox-token",
+   "entrada": "supabase/functions/get-mapbox-token/index.ts",
+   "arquivos": 1,
+   "linhas": 118,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "MAPBOX_PUBLIC_TOKEN",
+    "MAPBOX_SECRET_TOKEN",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useMapbox.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "health-check",
+   "entrada": "supabase/functions/health-check/index.ts",
+   "arquivos": 1,
+   "linhas": 155,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "employees"
+   ],
+   "rpcs": [],
+   "env": [
+    "FUNCTION_VERSION",
+    "HEALTH_STORAGE_BUCKET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "ingest-file-transfer",
+   "entrada": "supabase/functions/ingest-file-transfer/index.ts",
+   "arquivos": 1,
+   "linhas": 371,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "agent_keys",
+    "dlp_incidents",
+    "dlp_policies",
+    "employees",
+    "file_transfers"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "dlpAlert.ts",
+    "logger.ts",
+    "rateLimiting.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "live-view-authorize",
+   "entrada": "supabase/functions/live-view-authorize/index.ts",
+   "arquivos": 1,
+   "linhas": 126,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "agent_keys",
+    "live_view_audit",
+    "live_view_sessions"
+   ],
+   "rpcs": [
+    "has_role",
+    "user_in_company"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "TURN_CREDENTIALS"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "iceServers.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "mcp-query",
+   "entrada": "supabase/functions/mcp-query/index.ts",
+   "arquivos": 1,
+   "linhas": 91,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "MCP_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "mobile-collector",
+   "entrada": "supabase/functions/mobile-collector/index.ts",
+   "arquivos": 2,
+   "linhas": 257,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "agent_keys",
+    "mobile_activity_logs",
+    "mobile_devices"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "rateLimiting.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "natural-language-query",
+   "entrada": "supabase/functions/natural-language-query/index.ts",
+   "arquivos": 1,
+   "linhas": 225,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "employees",
+    "keystroke_logs",
+    "security_violations"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useCommandSearch.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "notify-dispute-decision",
+   "entrada": "supabase/functions/notify-dispute-decision/index.ts",
+   "arquivos": 1,
+   "linhas": 189,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "mobile_devices",
+    "settings_audit_log",
+    "violation_disputes"
+   ],
+   "rpcs": [
+    "has_role",
+    "user_in_company"
+   ],
+   "env": [
+    "FCM_SERVER_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "fcm.googleapis.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "env.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "notify-new-device",
+   "entrada": "supabase/functions/notify-new-device/index.ts",
+   "arquivos": 1,
+   "linhas": 235,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "login_security_events"
+   ],
+   "rpcs": [],
+   "env": [
+    "RESEND_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.resend.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "env.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useDeviceDetection.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "ocr-screenshot",
+   "entrada": "supabase/functions/ocr-screenshot/index.ts",
+   "arquivos": 1,
+   "linhas": 324,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "screen_captures",
+    "sensitive_keywords"
+   ],
+   "rpcs": [],
+   "env": [
+    "LOVABLE_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "process-violation-alert"
+   ],
+   "hosts_externos": [
+    "api.lovable.dev"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "env.ts",
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/ScreenCapturesCard.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "pending-employee-violations",
+   "entrada": "supabase/functions/pending-employee-violations/index.ts",
+   "arquivos": 1,
+   "linhas": 72,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "agent_keys",
+    "security_violations"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "predict-anomaly",
+   "entrada": "supabase/functions/predict-anomaly/index.ts",
+   "arquivos": 1,
+   "linhas": 167,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "keystroke_logs"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useAnomalyDetection.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "process-violation-alert",
+   "entrada": "supabase/functions/process-violation-alert/index.ts",
+   "arquivos": 1,
+   "linhas": 227,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "alert_notification_settings",
+    "security_violations",
+    "settings_audit_log",
+    "webhooks"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "send-email-notification",
+    "send-webhook"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "check-geofence",
+    "ocr-screenshot",
+    "risk-score-calculator"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "rate-limit-logs",
+   "entrada": "supabase/functions/rate-limit-logs/index.ts",
+   "arquivos": 1,
+   "linhas": 128,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "rate_limit_logs",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "risk-score-calculator",
+   "entrada": "supabase/functions/risk-score-calculator/index.ts",
+   "arquivos": 1,
+   "linhas": 419,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "behavioral_baselines",
+    "click_logs",
+    "dlp_incidents",
+    "employees",
+    "keystroke_logs",
+    "risk_score_factors",
+    "security_violations",
+    "user_risk_scores"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "process-violation-alert"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "behavioralFeatures.ts",
+    "halfSpaceTrees.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/admin/ueba/UEBADashboardPage.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "scim-v2",
+   "entrada": "supabase/functions/scim-v2/index.ts",
+   "arquivos": 1,
+   "linhas": 650,
+   "verify_jwt": false,
+   "metodos": [
+    "DELETE",
+    "GET",
+    "PATCH",
+    "POST",
+    "PUT"
+   ],
+   "tabelas": [
+    "profiles",
+    "scim_tokens",
+    "sso_group_role_mappings",
+    "sso_identity_providers",
+    "user_companies",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cors.ts",
+    "scim.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useSsoProviders.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-email-notification",
+   "entrada": "supabase/functions/send-email-notification/index.ts",
+   "arquivos": 1,
+   "linhas": 58,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "RESEND_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.resend.com"
+   ],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useEmailNotification.ts"
+   ],
+   "chamada_por_edges": [
+    "process-violation-alert"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-password-reset",
+   "entrada": "supabase/functions/send-password-reset/index.ts",
+   "arquivos": 1,
+   "linhas": 230,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "has_role"
+   ],
+   "env": [
+    "RESEND_API_KEY",
+    "SITE_URL",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.resend.com",
+    "sentinela-v2.vercel.app"
+   ],
+   "usa_shared": [],
+   "chamada_pelo_front": [
+    "src/hooks/usePasswordResetRequests.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-push-notification",
+   "entrada": "supabase/functions/send-push-notification/index.ts",
+   "arquivos": 1,
+   "linhas": 374,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "employees",
+    "mobile_devices",
+    "push_subscriptions",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "FCM_SERVER_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "fcm.googleapis.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "rateLimiting.ts",
+    "webPush.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useMobileDevices.ts",
+    "src/hooks/usePolicyAckPendings.ts",
+    "src/hooks/usePolicyAcknowledgments.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-scheduled-report",
+   "entrada": "supabase/functions/send-scheduled-report/index.ts",
+   "arquivos": 1,
+   "linhas": 198,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "productivity_logs",
+    "report_logs",
+    "scheduled_reports",
+    "security_violations",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useScheduledReports.ts",
+    "src/hooks/useScheduledReportsPage.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-slack-notification",
+   "entrada": "supabase/functions/send-slack-notification/index.ts",
+   "arquivos": 1,
+   "linhas": 60,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "SLACK_WEBHOOK_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useSlackNotification.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-webhook",
+   "entrada": "supabase/functions/send-webhook/index.ts",
+   "arquivos": 2,
+   "linhas": 286,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "user_roles",
+    "webhook_logs",
+    "webhooks"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "rateLimiting.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/WebhooksPage.tsx",
+    "src/services/webhookService.ts"
+   ],
+   "chamada_por_edges": [
+    "process-violation-alert"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-whatsapp",
+   "entrada": "supabase/functions/send-whatsapp/index.ts",
+   "arquivos": 2,
+   "linhas": 408,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "user_roles",
+    "whatsapp_config"
+   ],
+   "rpcs": [],
+   "env": [
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL",
+    "EVOLUTION_INSTANCE_NAME",
+    "EVOLUTION_INSTANCE_TOKEN",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_PHONE_NUMBER_ID",
+    "WHATSAPP_PROVIDER"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "graph.facebook.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "rateLimiting.ts",
+    "whatsapp-evolution.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useWhatsAppIntegrationPage.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "siem-forwarder",
+   "entrada": "supabase/functions/siem-forwarder/index.ts",
+   "arquivos": 1,
+   "linhas": 361,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "siem_connectors",
+    "siem_delivery_log",
+    "siem_event_outbox"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "logger.ts",
+    "siemFormat.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "slack-dlq-bulk-replay",
+   "entrada": "supabase/functions/slack-dlq-bulk-replay/index.ts",
+   "arquivos": 1,
+   "linhas": 227,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "edge_function_logs",
+    "slack_integrations",
+    "slack_notification_dlq"
+   ],
+   "rpcs": [
+    "has_role"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/SlackDlqCard.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "slack-dlq-replay",
+   "entrada": "supabase/functions/slack-dlq-replay/index.ts",
+   "arquivos": 1,
+   "linhas": 212,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "edge_function_logs",
+    "slack_integrations",
+    "slack_notification_dlq"
+   ],
+   "rpcs": [
+    "has_role"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/SlackDlqCard.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "slack-fallback-test",
+   "entrada": "supabase/functions/slack-fallback-test/index.ts",
+   "arquivos": 1,
+   "linhas": 268,
+   "verify_jwt": true,
+   "metodos": [
+    "GET",
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "alert_notification_settings",
+    "edge_function_logs"
+   ],
+   "rpcs": [
+    "check_rate_limit",
+    "has_role"
+   ],
+   "env": [
+    "RESEND_API_KEY",
+    "RESEND_FROM_EMAIL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.resend.com"
+   ],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/SlackFallbackSettingsCard.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "slack-mttr-monitor",
+   "entrada": "supabase/functions/slack-mttr-monitor/index.ts",
+   "arquivos": 1,
+   "linhas": 121,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "edge_function_logs",
+    "slack_webhook_mttr"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "slack-notify"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/SlackWebhookMttrCard.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "slack-notify",
+   "entrada": "supabase/functions/slack-notify/index.ts",
+   "arquivos": 1,
+   "linhas": 532,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "alert_notification_settings",
+    "edge_function_logs",
+    "slack_delivery_events",
+    "slack_integrations",
+    "slack_notification_dlq"
+   ],
+   "rpcs": [],
+   "env": [
+    "RESEND_API_KEY",
+    "RESEND_FROM_EMAIL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.resend.com"
+   ],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/SlackIntegrationsCard.tsx"
+   ],
+   "chamada_por_edges": [
+    "escalate-dispute-sla",
+    "slack-mttr-monitor",
+    "slack-weekly-digest"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "slack-weekly-digest",
+   "entrada": "supabase/functions/slack-weekly-digest/index.ts",
+   "arquivos": 1,
+   "linhas": 223,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "edge_function_logs",
+    "security_violations",
+    "slack_integrations",
+    "slack_notification_dlq",
+    "slack_webhook_mttr",
+    "violation_disputes"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "slack-notify"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/admin/SlackWebhookMttrCard.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "smart-recommendations",
+   "entrada": "supabase/functions/smart-recommendations/index.ts",
+   "arquivos": 1,
+   "linhas": 229,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "employees",
+    "keystroke_logs",
+    "security_violations"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useSmartSuggestions.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "summarize-activity",
+   "entrada": "supabase/functions/summarize-activity/index.ts",
+   "arquivos": 1,
+   "linhas": 231,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "keystroke_logs",
+    "security_violations"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useActivitySummary.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "sync-whatsapp-templates",
+   "entrada": "supabase/functions/sync-whatsapp-templates/index.ts",
+   "arquivos": 1,
+   "linhas": 134,
+   "verify_jwt": true,
+   "metodos": [],
+   "tabelas": [
+    "user_roles",
+    "whatsapp_config",
+    "whatsapp_templates"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "WHATSAPP_ACCESS_TOKEN",
+    "WHATSAPP_PHONE_NUMBER_ID"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "graph.facebook.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "cors.ts",
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useWhatsAppIntegrationPage.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "trend-forecasting",
+   "entrada": "supabase/functions/trend-forecasting/index.ts",
+   "arquivos": 1,
+   "linhas": 233,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "keystroke_logs",
+    "security_violations"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useTrendAnalysis.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "upload-recording-chunk",
+   "entrada": "supabase/functions/upload-recording-chunk/index.ts",
+   "arquivos": 1,
+   "linhas": 343,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "agent_keys",
+    "data_retention_policies",
+    "employees",
+    "recording_chunks",
+    "recording_sessions"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "logger.ts",
+    "rateLimitTiered.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "validate-agent-key",
+   "entrada": "supabase/functions/validate-agent-key/index.ts",
+   "arquivos": 1,
+   "linhas": 103,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "agent_keys"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "logger.ts",
+    "rateLimiting.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "verify-report",
+   "entrada": "supabase/functions/verify-report/index.ts",
+   "arquivos": 1,
+   "linhas": 103,
+   "verify_jwt": false,
+   "metodos": [
+    "GET",
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "report_signatures"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "rateLimiting.ts",
+    "reportVerification.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "webrtc-ice-config",
+   "entrada": "supabase/functions/webrtc-ice-config/index.ts",
+   "arquivos": 1,
+   "linhas": 72,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "has_role"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "TURN_CREDENTIALS"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "iceServers.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  }
+ ],
+ "chamadas_sem_pasta": [
+  "_gate"
+ ]
+}

@@ -1,0 +1,2326 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "frameworks": [
+  "vitest",
+  "playwright"
+ ],
+ "total": 158,
+ "por_tipo": {
+  "contrato": 3,
+  "e2e": 1,
+  "unit": 154
+ },
+ "onde_ficam": [
+  {
+   "padrao": "co-localizado (*.test)",
+   "arquivos": 122
+  },
+  {
+   "padrao": "co-localizado (__tests__)",
+   "arquivos": 22
+  },
+  {
+   "padrao": "outro",
+   "arquivos": 13
+  },
+  {
+   "padrao": "e2e/",
+   "arquivos": 1
+  }
+ ],
+ "arquivos": [
+  {
+   "arquivo": "e2e/auth.spec.ts",
+   "tipo": "e2e",
+   "linhas": 16,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.unit.mjs",
+   "tipo": "unit",
+   "linhas": 361,
+   "testa": [
+    "src/components/ui/index.ts",
+    "src/lib/supabase.ts",
+    "src/routes/AppRoutes.tsx"
+   ],
+   "casos": 18
+  },
+  {
+   "arquivo": "scripts/ci/checar-cron.unit.mjs",
+   "tipo": "unit",
+   "linhas": 110,
+   "testa": [
+    "scripts/ci/checar-cron.mjs"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "scripts/ci/deno-check-ratchet.unit.mjs",
+   "tipo": "unit",
+   "linhas": 462,
+   "testa": [
+    "scripts/ci/deno-check-ratchet.mjs"
+   ],
+   "casos": 33
+  },
+  {
+   "arquivo": "scripts/ci/edge-functions-covered.unit.mjs",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "scripts/ci/edge-functions-covered.mjs"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "scripts/ci/edge-gate-guard.unit.mjs",
+   "tipo": "unit",
+   "linhas": 130,
+   "testa": [
+    "scripts/ci/edge-gate-guard.mjs"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "scripts/ci/format-ratchet.unit.mjs",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "scripts/ci/format-ratchet.mjs"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "scripts/ci/lint-ratchet.unit.mjs",
+   "tipo": "unit",
+   "linhas": 751,
+   "testa": [
+    "scripts/ci/lint-ratchet.mjs",
+    "scripts/lib/seguranca-processo.mjs"
+   ],
+   "casos": 37
+  },
+  {
+   "arquivo": "scripts/ci/role-enum-guard.unit.mjs",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "scripts/ci/role-enum-guard.mjs"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "scripts/ci/schema-drift-guard.unit.mjs",
+   "tipo": "unit",
+   "linhas": 132,
+   "testa": [
+    "scripts/ci/schema-drift-guard.mjs"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "scripts/ci/typecheck-ratchet.unit.mjs",
+   "tipo": "unit",
+   "linhas": 399,
+   "testa": [
+    "scripts/ci/typecheck-ratchet.mjs"
+   ],
+   "casos": 24
+  },
+  {
+   "arquivo": "scripts/ci/view-ddl-guard.unit.mjs",
+   "tipo": "unit",
+   "linhas": 132,
+   "testa": [
+    "scripts/ci/view-ddl-guard.mjs"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "scripts/lib/seguranca-processo.test.mjs",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "scripts/lib/seguranca-processo.mjs"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "src/components/__tests__/AIInsightsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "src/components/AIInsightsPanel.tsx",
+    "src/hooks/useAIInsights.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/__tests__/AnomalyDetectionPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/components/AnomalyDetectionPanel.tsx",
+    "src/hooks/useAnomalyDetection.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/components/BehaviorPatternsPanel.tsx",
+    "src/hooks/useBehaviorPatterns.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/charts/__tests__/AreaChart.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/components/charts/BaseAreaChart.tsx",
+    "src/providers/ThemeProvider.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/charts/__tests__/Heatmap.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/components/charts/BaseHeatmap.tsx",
+    "src/providers/ThemeProvider.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/charts/__tests__/PieChart.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/components/charts/BasePieChart.tsx",
+    "src/providers/ThemeProvider.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/charts/__tests__/RadarChart.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/components/charts/BaseRadarChart.tsx",
+    "src/providers/ThemeProvider.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/charts/__tests__/ScatterChart.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/components/charts/BaseScatterChart.tsx",
+    "src/providers/ThemeProvider.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/Activities.test.tsx",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/pages/ActivitiesPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/Analytics.test.tsx",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [
+    "src/pages/AnalyticsPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/AuditLog.test.tsx",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/pages/AuditLogPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/Auth.test.tsx",
+   "tipo": "unit",
+   "linhas": 115,
+   "testa": [
+    "src/pages/Auth.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/Dashboard.test.tsx",
+   "tipo": "unit",
+   "linhas": 289,
+   "testa": [
+    "src/pages/DashboardPage.tsx"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/pages/__tests__/Devices.test.tsx",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "src/hooks/useDevicesPage.ts",
+    "src/pages/DevicesPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/Employees.test.tsx",
+   "tipo": "unit",
+   "linhas": 129,
+   "testa": [
+    "src/pages/EmployeesPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/ForgotPassword.test.tsx",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/pages/ForgotPasswordPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/Geofencing.test.tsx",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/hooks/useGeofencingPage.ts",
+    "src/pages/GeofencingPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/Monitoring.test.tsx",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "src/pages/MonitoringPage.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/pages/__tests__/Reports.test.tsx",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [
+    "src/hooks/useReports.ts",
+    "src/pages/ReportsPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/Settings.test.tsx",
+   "tipo": "unit",
+   "linhas": 188,
+   "testa": [
+    "src/hooks/useApplicationRules.ts",
+    "src/hooks/usePolicies.ts",
+    "src/pages/Settings.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/Users.test.tsx",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/hooks/useUsers.ts",
+    "src/pages/UsersPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/Violations.test.tsx",
+   "tipo": "unit",
+   "linhas": 134,
+   "testa": [
+    "src/pages/ViolationsPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/ai-analysis-page.test.tsx",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [
+    "src/hooks/useAIAnalysisPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/test/ai-insights.test.tsx",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/pages/SmartRecommendationsPage.tsx",
+    "src/pages/TrendForecastPage.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/test/alertas-por-empresa.test.tsx",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [
+    "src/hooks/useSettings.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/test/analysis-report-pdf.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/utils/analysisReportPdf.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/api-monitor.test.ts",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/lib/apiMonitor.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/test/app-config.test.tsx",
+   "tipo": "unit",
+   "linhas": 351,
+   "testa": [
+    "src/hooks/useAppConfig.ts",
+    "src/hooks/useAppConfigPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 25
+  },
+  {
+   "arquivo": "src/test/audit-trail.test.tsx",
+   "tipo": "unit",
+   "linhas": 274,
+   "testa": [
+    "src/components/audit/AuditTrailPanel.tsx",
+    "src/hooks/useAuditTrail.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "src/test/auth.test.ts",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "src/test/base-donut-chart.test.tsx",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/components/charts/BaseDonutChart.tsx"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/test/benchmarking-wiring.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/test/breadcrumbs.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/components/layout/Breadcrumbs.tsx"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/test/browser-push-card.test.tsx",
+   "tipo": "unit",
+   "linhas": 142,
+   "testa": [
+    "src/components/settings/BrowserPushCard.tsx",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/test/chart-tooltip.test.tsx",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "src/components/charts/ChartTooltip.tsx"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/test/charts.test.tsx",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "src/components/charts/BaseAreaChart.tsx",
+    "src/components/charts/BaseBarChart.tsx",
+    "src/components/charts/BaseDonutChart.tsx",
+    "src/components/charts/BaseLineChart.tsx",
+    "src/components/charts/ChartEmptyState.tsx",
+    "src/components/charts/Sparkline.tsx"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/test/circuit-breaker.test.ts",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/lib/circuitBreaker.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/test/command-palette-search.test.tsx",
+   "tipo": "unit",
+   "linhas": 96,
+   "testa": [
+    "src/components/CommandPalette.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/compliance-evidencia.test.tsx",
+   "tipo": "unit",
+   "linhas": 276,
+   "testa": [
+    "src/hooks/useCompliance.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "src/test/compliance-frameworks.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/compliance-policy-gate.test.tsx",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/pages/CompliancePage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/comprehensive-validation.test.ts",
+   "tipo": "unit",
+   "linhas": 487,
+   "testa": [
+    "src/constants/index.ts",
+    "src/constants/routes.ts",
+    "src/lib/error-handling/index.ts",
+    "src/lib/feature-flags/provider.tsx",
+    "src/lib/permissions/provider.tsx",
+    "src/stores/uiStore.ts",
+    "src/utils/auth.ts"
+   ],
+   "casos": 61
+  },
+  {
+   "arquivo": "src/test/credenciais-falham-explicito.test.ts",
+   "tipo": "unit",
+   "linhas": 117,
+   "testa": [],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/test/custom-metrics-page.test.tsx",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/pages/CustomMetricsPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/daily-journey-clicks.test.tsx",
+   "tipo": "unit",
+   "linhas": 120,
+   "testa": [
+    "src/hooks/useDailyJourney.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/dashboard-dados-reais.test.tsx",
+   "tipo": "unit",
+   "linhas": 255,
+   "testa": [
+    "src/hooks/useDashboard.ts",
+    "src/integrations/supabase/client.ts",
+    "src/pages/dashboard/DashboardCharts.tsx"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/test/dashboard-fuso-horario.test.tsx",
+   "tipo": "unit",
+   "linhas": 154,
+   "testa": [
+    "src/hooks/useDashboard.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/test/dashboard-skeleton.test.tsx",
+   "tipo": "unit",
+   "linhas": 137,
+   "testa": [
+    "src/components/dashboard/DashboardSkeleton.tsx"
+   ],
+   "casos": 21
+  },
+  {
+   "arquivo": "src/test/data-contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 130,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/data-operations.test.ts",
+   "tipo": "unit",
+   "linhas": 263,
+   "testa": [
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "src/test/dataexport-wiring.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/dlp-fingerprints.test.tsx",
+   "tipo": "unit",
+   "linhas": 532,
+   "testa": [
+    "src/hooks/useDlpFingerprintsPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 42
+  },
+  {
+   "arquivo": "src/test/dlp-redaction-log.test.tsx",
+   "tipo": "unit",
+   "linhas": 248,
+   "testa": [
+    "src/hooks/useDLPRedactionLogPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "src/test/dsar-requests.test.tsx",
+   "tipo": "unit",
+   "linhas": 267,
+   "testa": [
+    "src/hooks/useDsarRequests.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "src/test/edge-cases-advanced.test.ts",
+   "tipo": "unit",
+   "linhas": 409,
+   "testa": [],
+   "casos": 43
+  },
+  {
+   "arquivo": "src/test/edge-function-dashboard-metricas.test.tsx",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/pages/admin/EdgeFunctionDashboard.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/edge-functions.test.ts",
+   "tipo": "unit",
+   "linhas": 141,
+   "testa": [
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "src/test/edge-rate-limit-guard.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/employee-gamification.test.tsx",
+   "tipo": "unit",
+   "linhas": 170,
+   "testa": [
+    "src/hooks/useEmployeeGamification.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/employee-stats-panel.test.tsx",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/components/employees/EmployeeStatsPanel.tsx",
+    "src/lib/queryClient.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/test/employees.test.ts",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/test/empty-states.test.tsx",
+   "tipo": "unit",
+   "linhas": 183,
+   "testa": [
+    "src/components/EmptyStates.tsx"
+   ],
+   "casos": 24
+  },
+  {
+   "arquivo": "src/test/encoding.test.ts",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/test/error-tracker.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/lib/errorTracker.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/escopo-service-role.test.ts",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [],
+   "casos": 13
+  },
+  {
+   "arquivo": "src/test/expanded-validation.test.ts",
+   "tipo": "unit",
+   "linhas": 510,
+   "testa": [
+    "src/constants/routes.ts",
+    "src/lib/error-handling/boundary.tsx",
+    "src/lib/error-handling/handler.ts",
+    "src/lib/feature-flags/index.ts",
+    "src/lib/permissions/index.ts",
+    "src/stores/uiStore.ts",
+    "src/utils/auth.ts",
+    "src/utils/logger.ts"
+   ],
+   "casos": 70
+  },
+  {
+   "arquivo": "src/test/feature-flags.test.tsx",
+   "tipo": "unit",
+   "linhas": 334,
+   "testa": [
+    "src/hooks/useFeatureFlagsPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 29
+  },
+  {
+   "arquivo": "src/test/focus-time-wiring.test.ts",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/pages/admin/FocusTimePage.tsx"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/test/forensics-custody-wiring.test.ts",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/pages/admin/ForensicsPage.tsx"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/test/forms.test.tsx",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/components/forms/index.tsx"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/test/gamification-award-badge.test.tsx",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/hooks/useGamification.ts",
+    "src/hooks/useGamificationPage.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/gap-audit.test.ts",
+   "tipo": "unit",
+   "linhas": 233,
+   "testa": [
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "src/test/geofence-events.test.tsx",
+   "tipo": "unit",
+   "linhas": 138,
+   "testa": [
+    "src/components/geofence/GeofenceEventsPanel.tsx",
+    "src/hooks/useGeofenceEvents.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/test/geofence-occupancy-map.test.tsx",
+   "tipo": "unit",
+   "linhas": 119,
+   "testa": [
+    "src/components/geofence/GeofenceOccupancyMap.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/geofences.test.tsx",
+   "tipo": "unit",
+   "linhas": 117,
+   "testa": [
+    "src/components/geofence/GeofencePositionCheck.tsx",
+    "src/hooks/useGeofencePositionCheck.ts",
+    "src/services/geofenceService.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/test/ha-failover-wiring.test.ts",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/pages/admin/DisasterRecoveryPage.tsx"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/test/header-enhanced.test.tsx",
+   "tipo": "unit",
+   "linhas": 223,
+   "testa": [
+    "src/components/Header.tsx"
+   ],
+   "casos": 18
+  },
+  {
+   "arquivo": "src/test/hooks-core.test.ts",
+   "tipo": "unit",
+   "linhas": 644,
+   "testa": [
+    "src/hooks/useAccessControl.ts",
+    "src/hooks/useCounter.ts",
+    "src/hooks/useDebounce.ts",
+    "src/hooks/useFilter.ts",
+    "src/hooks/useList.ts",
+    "src/hooks/useLocalStorage.ts",
+    "src/hooks/usePagination.ts",
+    "src/hooks/useSchema.ts",
+    "src/hooks/useSort.ts",
+    "src/hooks/useToggle.ts",
+    "src/utils/auth.ts"
+   ],
+   "casos": 92
+  },
+  {
+   "arquivo": "src/test/i18n.test.ts",
+   "tipo": "unit",
+   "linhas": 142,
+   "testa": [
+    "src/i18n/index.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "src/test/improvements-verification.test.ts",
+   "tipo": "unit",
+   "linhas": 754,
+   "testa": [
+    "src/components/charts/BaseAreaChart.tsx",
+    "src/components/charts/BaseBarChart.tsx",
+    "src/components/charts/BaseDonutChart.tsx",
+    "src/components/charts/BaseLineChart.tsx",
+    "src/components/charts/ChartEmptyState.tsx",
+    "src/components/charts/Sparkline.tsx",
+    "src/components/charts/index.ts",
+    "src/components/forms/index.tsx",
+    "src/hooks/useChartColors.ts",
+    "src/hooks/useEmployees.ts"
+   ],
+   "casos": 80
+  },
+  {
+   "arquivo": "src/test/integrations-health-edges.test.tsx",
+   "tipo": "unit",
+   "linhas": 119,
+   "testa": [
+    "src/config/edge-functions.ts",
+    "src/pages/admin/IntegrationsHealthPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/internet-access-rules-contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 81,
+   "testa": [
+    "src/hooks/useInternetAccessPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/keystroke-details.test.tsx",
+   "tipo": "unit",
+   "linhas": 328,
+   "testa": [
+    "src/hooks/useKeystrokeDetailsPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 27
+  },
+  {
+   "arquivo": "src/test/lgpd-flow.test.ts",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "src/hooks/useDisputeMetrics.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/test/mfa-guard.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/guards/MFAGuard.tsx",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/mfa-simulator.test.ts",
+   "tipo": "unit",
+   "linhas": 298,
+   "testa": [
+    "src/lib/mfa/mfaSimulator.ts"
+   ],
+   "casos": 27
+  },
+  {
+   "arquivo": "src/test/mitre-mapping.test.tsx",
+   "tipo": "unit",
+   "linhas": 665,
+   "testa": [
+    "src/hooks/useMitreMappingPage.ts",
+    "src/hooks/useMitreTechniques.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 47
+  },
+  {
+   "arquivo": "src/test/monitoring-policies-page.test.tsx",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "src/pages/admin/MonitoringPoliciesPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/multiregion-finops-wiring.test.ts",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/pages/admin/FinopsPage.tsx"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/test/notificacoes-leitura.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/observability.test.ts",
+   "tipo": "unit",
+   "linhas": 173,
+   "testa": [
+    "src/lib/logger.ts",
+    "src/lib/webVitals.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "src/test/osm-map.test.tsx",
+   "tipo": "unit",
+   "linhas": 111,
+   "testa": [
+    "src/components/MobileDevicesMap.tsx",
+    "src/components/map/OsmMap.tsx"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "src/test/performance-budget.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [
+    "src/lib/performanceBudget.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/permission-guard.test.tsx",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/constants/permissions.ts",
+    "src/guards/index.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/plan-change-requests.test.tsx",
+   "tipo": "unit",
+   "linhas": 186,
+   "testa": [
+    "src/hooks/usePlanChangeRequests.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/test/policy-ack-pendings.test.ts",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "src/hooks/usePolicyAckPendings.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/test/policy-acknowledgment-insert.test.ts",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/components/PolicyAcknowledgmentDialog.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/policy-acknowledgment-upload.test.tsx",
+   "tipo": "unit",
+   "linhas": 198,
+   "testa": [
+    "src/components/PolicyAcknowledgmentDialog.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/policy-exemptions.test.tsx",
+   "tipo": "unit",
+   "linhas": 353,
+   "testa": [
+    "src/hooks/usePolicyExemptionsPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "src/test/policy-gate.test.tsx",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [
+    "src/components/PolicyGate.tsx"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/test/process-mining-wiring.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/test/productivity-comparison.test.tsx",
+   "tipo": "unit",
+   "linhas": 305,
+   "testa": [
+    "src/hooks/useProductivityComparison.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/test/pwa-instalavel.test.ts",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/test/rate-limit-alerts-contract.test.tsx",
+   "tipo": "contrato",
+   "linhas": 61,
+   "testa": [
+    "src/hooks/useRateLimitLogs.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/report-runs-panel.test.tsx",
+   "tipo": "unit",
+   "linhas": 125,
+   "testa": [
+    "src/components/reports/ReportRunsPanel.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/request-dedup.test.ts",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "src/lib/requestDedup.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/test/reset-password-page.test.tsx",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/pages/ResetPasswordPage.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/retention-policies.test.tsx",
+   "tipo": "unit",
+   "linhas": 219,
+   "testa": [
+    "src/hooks/useRetentionPoliciesPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/test/roles-crud.test.tsx",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/pages/RolesPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/roles.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/test/rota-politicas-monitoramento.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/routes.test.ts",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/test/scheduled-report-executions.test.tsx",
+   "tipo": "unit",
+   "linhas": 149,
+   "testa": [
+    "src/hooks/useScheduledReportsPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/test/schemas.test.ts",
+   "tipo": "unit",
+   "linhas": 184,
+   "testa": [
+    "src/lib/schemas.ts"
+   ],
+   "casos": 30
+  },
+  {
+   "arquivo": "src/test/screen-capture-privacy.test.ts",
+   "tipo": "unit",
+   "linhas": 149,
+   "testa": [
+    "desktop-agent/src/services/privacy/imagePrivacy.ts",
+    "desktop-agent/src/services/privacy/screenRedaction.ts"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/test/screen-privacy-wiring.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/security-extended.test.ts",
+   "tipo": "unit",
+   "linhas": 387,
+   "testa": [],
+   "casos": 41
+  },
+  {
+   "arquivo": "src/test/security-posture-card.test.tsx",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/components/security/SecurityPostureCard.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/security-posture.test.tsx",
+   "tipo": "unit",
+   "linhas": 465,
+   "testa": [
+    "src/components/dashboard/SecurityPostureCard.tsx",
+    "src/hooks/useDashboardLayout.ts",
+    "src/hooks/useSecurityPosture.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "src/test/security-score.test.ts",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/components/security/SecurityScoreCard.tsx"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/test/session-devices.test.tsx",
+   "tipo": "unit",
+   "linhas": 283,
+   "testa": [
+    "src/hooks/useSessionManager.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "src/test/setup.ts",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "src/test/shortcuts-seo.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/hooks/useGlobalShortcuts.ts",
+    "src/lib/structuredData.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/test/siem-page.test.tsx",
+   "tipo": "unit",
+   "linhas": 602,
+   "testa": [
+    "src/hooks/useSIEMPage.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 35
+  },
+  {
+   "arquivo": "src/test/slack-observability-cards.test.tsx",
+   "tipo": "unit",
+   "linhas": 130,
+   "testa": [
+    "src/components/admin/SlackDlqCard.tsx",
+    "src/components/admin/SlackFallbackSettingsCard.tsx",
+    "src/components/admin/SlackIntegrationsCard.tsx",
+    "src/components/admin/SlackUptimeHistoryCard.tsx",
+    "src/components/admin/SlackWebhookMttrCard.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/test/sso-empresarial-wiring.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/pages/admin/SsoSettingsPage.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/test/stats-card.test.tsx",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "src/components/Cards/StatsCard.tsx"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "src/test/supabase-integration.test.ts",
+   "tipo": "unit",
+   "linhas": 160,
+   "testa": [
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "src/test/supervisor-guard.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/guards/index.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/telas-erro-vs-vazio.test.tsx",
+   "tipo": "unit",
+   "linhas": 199,
+   "testa": [
+    "src/hooks/useScreenshots.ts",
+    "src/integrations/supabase/client.ts",
+    "src/pages/AuditLogPage.tsx",
+    "src/pages/ScreenshotsPage.tsx"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/test/telemetry.test.ts",
+   "tipo": "unit",
+   "linhas": 1242,
+   "testa": [],
+   "casos": 168
+  },
+  {
+   "arquivo": "src/test/test-utils.tsx",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "src/test/useCountUp.test.ts",
+   "tipo": "unit",
+   "linhas": 118,
+   "testa": [
+    "src/hooks/useCountUp.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/test/useEmployeesPage.test.ts",
+   "tipo": "unit",
+   "linhas": 120,
+   "testa": [
+    "src/hooks/useEmployeesPage.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "src/test/users-management.test.tsx",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/hooks/useUsers.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/utils-comprehensive.test.ts",
+   "tipo": "unit",
+   "linhas": 109,
+   "testa": [
+    "src/lib/utils/collections.ts",
+    "src/lib/utils/number.ts",
+    "src/lib/utils/string.ts"
+   ],
+   "casos": 18
+  },
+  {
+   "arquivo": "src/test/utils.test.ts",
+   "tipo": "unit",
+   "linhas": 193,
+   "testa": [],
+   "casos": 28
+  },
+  {
+   "arquivo": "src/test/validators.test.ts",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/validators/schemas.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/test/verify-report-publico.test.tsx",
+   "tipo": "unit",
+   "linhas": 176,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/pages/VerifyReportPage.tsx"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/test/violation-acknowledge.test.tsx",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/components/violations/ViolationAcknowledgeDialog.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/violation-actions.test.tsx",
+   "tipo": "unit",
+   "linhas": 240,
+   "testa": [
+    "src/hooks/useViolationActions.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "src/test/violation-rules-page.test.tsx",
+   "tipo": "unit",
+   "linhas": 141,
+   "testa": [
+    "src/hooks/useViolationRulesPage.ts",
+    "src/pages/admin/ViolationRulesPage.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/test/violations-bulk-resolve.test.tsx",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/hooks/useViolationsPage.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/violations.test.ts",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/test/work-schedules-operations.test.tsx",
+   "tipo": "unit",
+   "linhas": 345,
+   "testa": [
+    "src/hooks/useEmployeeSchedules.ts",
+    "src/hooks/useWorkSchedules.ts",
+    "src/hooks/useWorkSchedulesPage.ts"
+   ],
+   "casos": 14
+  }
+ ],
+ "sql": [],
+ "cobertura_por_arquivo": {
+  "desktop-agent/src/services/privacy/imagePrivacy.ts": 1,
+  "desktop-agent/src/services/privacy/screenRedaction.ts": 1,
+  "scripts/ci/checar-cron.mjs": 1,
+  "scripts/ci/deno-check-ratchet.mjs": 1,
+  "scripts/ci/edge-functions-covered.mjs": 1,
+  "scripts/ci/edge-gate-guard.mjs": 1,
+  "scripts/ci/format-ratchet.mjs": 1,
+  "scripts/ci/lint-ratchet.mjs": 1,
+  "scripts/ci/role-enum-guard.mjs": 1,
+  "scripts/ci/schema-drift-guard.mjs": 1,
+  "scripts/ci/typecheck-ratchet.mjs": 1,
+  "scripts/ci/view-ddl-guard.mjs": 1,
+  "scripts/lib/seguranca-processo.mjs": 2,
+  "src/components/AIInsightsPanel.tsx": 1,
+  "src/components/AnomalyDetectionPanel.tsx": 1,
+  "src/components/BehaviorPatternsPanel.tsx": 1,
+  "src/components/Cards/StatsCard.tsx": 1,
+  "src/components/CommandPalette.tsx": 1,
+  "src/components/EmptyStates.tsx": 1,
+  "src/components/Header.tsx": 1,
+  "src/components/MobileDevicesMap.tsx": 1,
+  "src/components/PolicyAcknowledgmentDialog.tsx": 2,
+  "src/components/PolicyGate.tsx": 1,
+  "src/components/admin/SlackDlqCard.tsx": 1,
+  "src/components/admin/SlackFallbackSettingsCard.tsx": 1,
+  "src/components/admin/SlackIntegrationsCard.tsx": 1,
+  "src/components/admin/SlackUptimeHistoryCard.tsx": 1,
+  "src/components/admin/SlackWebhookMttrCard.tsx": 1,
+  "src/components/audit/AuditTrailPanel.tsx": 1,
+  "src/components/charts/BaseAreaChart.tsx": 3,
+  "src/components/charts/BaseBarChart.tsx": 2,
+  "src/components/charts/BaseDonutChart.tsx": 3,
+  "src/components/charts/BaseHeatmap.tsx": 1,
+  "src/components/charts/BaseLineChart.tsx": 2,
+  "src/components/charts/BasePieChart.tsx": 1,
+  "src/components/charts/BaseRadarChart.tsx": 1,
+  "src/components/charts/BaseScatterChart.tsx": 1,
+  "src/components/charts/ChartEmptyState.tsx": 2,
+  "src/components/charts/ChartTooltip.tsx": 1,
+  "src/components/charts/Sparkline.tsx": 2,
+  "src/components/charts/index.ts": 1,
+  "src/components/dashboard/DashboardSkeleton.tsx": 1,
+  "src/components/dashboard/SecurityPostureCard.tsx": 1,
+  "src/components/employees/EmployeeStatsPanel.tsx": 1,
+  "src/components/forms/index.tsx": 2,
+  "src/components/geofence/GeofenceEventsPanel.tsx": 1,
+  "src/components/geofence/GeofenceOccupancyMap.tsx": 1,
+  "src/components/geofence/GeofencePositionCheck.tsx": 1,
+  "src/components/layout/Breadcrumbs.tsx": 1,
+  "src/components/map/OsmMap.tsx": 1,
+  "src/components/reports/ReportRunsPanel.tsx": 1,
+  "src/components/security/SecurityPostureCard.tsx": 1,
+  "src/components/security/SecurityScoreCard.tsx": 1,
+  "src/components/settings/BrowserPushCard.tsx": 1,
+  "src/components/ui/index.ts": 1,
+  "src/components/violations/ViolationAcknowledgeDialog.tsx": 1,
+  "src/config/edge-functions.ts": 1,
+  "src/constants/index.ts": 1,
+  "src/constants/permissions.ts": 1,
+  "src/constants/routes.ts": 2,
+  "src/guards/MFAGuard.tsx": 1,
+  "src/guards/index.tsx": 2,
+  "src/hooks/useAIAnalysisPage.ts": 1,
+  "src/hooks/useAIInsights.ts": 1,
+  "src/hooks/useAccessControl.ts": 1,
+  "src/hooks/useAnomalyDetection.ts": 1,
+  "src/hooks/useAppConfig.ts": 1,
+  "src/hooks/useAppConfigPage.ts": 1,
+  "src/hooks/useApplicationRules.ts": 1,
+  "src/hooks/useAuditTrail.ts": 1,
+  "src/hooks/useBehaviorPatterns.ts": 1,
+  "src/hooks/useChartColors.ts": 1,
+  "src/hooks/useCompliance.ts": 1,
+  "src/hooks/useCountUp.ts": 1,
+  "src/hooks/useCounter.ts": 1,
+  "src/hooks/useDLPRedactionLogPage.ts": 1,
+  "src/hooks/useDailyJourney.ts": 1,
+  "src/hooks/useDashboard.ts": 2,
+  "src/hooks/useDashboardLayout.ts": 1,
+  "src/hooks/useDebounce.ts": 1,
+  "src/hooks/useDevicesPage.ts": 1,
+  "src/hooks/useDisputeMetrics.ts": 1,
+  "src/hooks/useDlpFingerprintsPage.ts": 1,
+  "src/hooks/useDsarRequests.ts": 1,
+  "src/hooks/useEmployeeGamification.ts": 1,
+  "src/hooks/useEmployeeSchedules.ts": 1,
+  "src/hooks/useEmployees.ts": 1,
+  "src/hooks/useEmployeesPage.ts": 1,
+  "src/hooks/useFeatureFlagsPage.ts": 1,
+  "src/hooks/useFilter.ts": 1,
+  "src/hooks/useGamification.ts": 1,
+  "src/hooks/useGamificationPage.ts": 1,
+  "src/hooks/useGeofenceEvents.ts": 1,
+  "src/hooks/useGeofencePositionCheck.ts": 1,
+  "src/hooks/useGeofencingPage.ts": 1,
+  "src/hooks/useGlobalShortcuts.ts": 1,
+  "src/hooks/useInternetAccessPage.ts": 1,
+  "src/hooks/useKeystrokeDetailsPage.ts": 1,
+  "src/hooks/useList.ts": 1,
+  "src/hooks/useLocalStorage.ts": 1,
+  "src/hooks/useMitreMappingPage.ts": 1,
+  "src/hooks/useMitreTechniques.ts": 1,
+  "src/hooks/usePagination.ts": 1,
+  "src/hooks/usePlanChangeRequests.ts": 1,
+  "src/hooks/usePolicies.ts": 1,
+  "src/hooks/usePolicyAckPendings.ts": 1,
+  "src/hooks/usePolicyExemptionsPage.ts": 1,
+  "src/hooks/useProductivityComparison.ts": 1,
+  "src/hooks/useRateLimitLogs.ts": 1,
+  "src/hooks/useReports.ts": 1,
+  "src/hooks/useRetentionPoliciesPage.ts": 1,
+  "src/hooks/useSIEMPage.ts": 1,
+  "src/hooks/useScheduledReportsPage.ts": 1,
+  "src/hooks/useSchema.ts": 1,
+  "src/hooks/useScreenshots.ts": 1,
+  "src/hooks/useSecurityPosture.ts": 1,
+  "src/hooks/useSessionManager.ts": 1,
+  "src/hooks/useSettings.ts": 1,
+  "src/hooks/useSort.ts": 1,
+  "src/hooks/useToggle.ts": 1,
+  "src/hooks/useUsers.ts": 2,
+  "src/hooks/useViolationActions.ts": 1,
+  "src/hooks/useViolationRulesPage.ts": 1,
+  "src/hooks/useViolationsPage.ts": 1,
+  "src/hooks/useWorkSchedules.ts": 1,
+  "src/hooks/useWorkSchedulesPage.ts": 1,
+  "src/i18n/index.ts": 1,
+  "src/integrations/supabase/client.ts": 37,
+  "src/lib/apiMonitor.ts": 1,
+  "src/lib/circuitBreaker.ts": 1,
+  "src/lib/error-handling/boundary.tsx": 1,
+  "src/lib/error-handling/handler.ts": 1,
+  "src/lib/error-handling/index.ts": 1,
+  "src/lib/errorTracker.ts": 1,
+  "src/lib/feature-flags/index.ts": 1,
+  "src/lib/feature-flags/provider.tsx": 1,
+  "src/lib/logger.ts": 1,
+  "src/lib/mfa/mfaSimulator.ts": 1,
+  "src/lib/performanceBudget.ts": 1,
+  "src/lib/permissions/index.ts": 1,
+  "src/lib/permissions/provider.tsx": 1,
+  "src/lib/queryClient.ts": 1,
+  "src/lib/requestDedup.ts": 1,
+  "src/lib/schemas.ts": 1,
+  "src/lib/structuredData.ts": 1,
+  "src/lib/supabase.ts": 1,
+  "src/lib/utils/collections.ts": 1,
+  "src/lib/utils/number.ts": 1,
+  "src/lib/utils/string.ts": 1,
+  "src/lib/webVitals.ts": 1,
+  "src/pages/ActivitiesPage.tsx": 1,
+  "src/pages/AnalyticsPage.tsx": 1,
+  "src/pages/AuditLogPage.tsx": 2,
+  "src/pages/Auth.tsx": 1,
+  "src/pages/CompliancePage.tsx": 1,
+  "src/pages/CustomMetricsPage.tsx": 1,
+  "src/pages/DashboardPage.tsx": 1,
+  "src/pages/DevicesPage.tsx": 1,
+  "src/pages/EmployeesPage.tsx": 1,
+  "src/pages/ForgotPasswordPage.tsx": 1,
+  "src/pages/GeofencingPage.tsx": 1,
+  "src/pages/MonitoringPage.tsx": 1,
+  "src/pages/ReportsPage.tsx": 1,
+  "src/pages/ResetPasswordPage.tsx": 1,
+  "src/pages/RolesPage.tsx": 1,
+  "src/pages/ScreenshotsPage.tsx": 1,
+  "src/pages/Settings.tsx": 1,
+  "src/pages/SmartRecommendationsPage.tsx": 1,
+  "src/pages/TrendForecastPage.tsx": 1,
+  "src/pages/UsersPage.tsx": 1,
+  "src/pages/VerifyReportPage.tsx": 1,
+  "src/pages/ViolationsPage.tsx": 1,
+  "src/pages/admin/DisasterRecoveryPage.tsx": 1,
+  "src/pages/admin/EdgeFunctionDashboard.tsx": 1,
+  "src/pages/admin/FinopsPage.tsx": 1,
+  "src/pages/admin/FocusTimePage.tsx": 1,
+  "src/pages/admin/ForensicsPage.tsx": 1,
+  "src/pages/admin/IntegrationsHealthPage.tsx": 1,
+  "src/pages/admin/MonitoringPoliciesPage.tsx": 1,
+  "src/pages/admin/SsoSettingsPage.tsx": 1,
+  "src/pages/admin/ViolationRulesPage.tsx": 1,
+  "src/pages/dashboard/DashboardCharts.tsx": 1,
+  "src/providers/ThemeProvider.tsx": 5,
+  "src/routes/AppRoutes.tsx": 1,
+  "src/services/geofenceService.ts": 1,
+  "src/stores/uiStore.ts": 2,
+  "src/utils/analysisReportPdf.ts": 1,
+  "src/utils/auth.ts": 3,
+  "src/utils/logger.ts": 1,
+  "src/validators/schemas.ts": 1
+ },
+ "sem_teste": {
+  "telas": [
+   "src/pages/AIAnalysisPage.tsx",
+   "src/pages/ActivityDetailPage.tsx",
+   "src/pages/ActivityTimelinePage.tsx",
+   "src/pages/AdminTelemetriaPage.tsx",
+   "src/pages/AgentOnboardingPage.tsx",
+   "src/pages/AlertDetailPage.tsx",
+   "src/pages/ApiDocsPage.tsx",
+   "src/pages/AttendancePage.tsx",
+   "src/pages/CalendarPage.tsx",
+   "src/pages/CustomReportsPage.tsx",
+   "src/pages/DataExportPage.tsx",
+   "src/pages/GamificationPage.tsx",
+   "src/pages/GeofenceViolationsPage.tsx",
+   "src/pages/HoursTrackingPage.tsx",
+   "src/pages/IntegrationsPage.tsx",
+   "src/pages/InternetAccessPage.tsx",
+   "src/pages/LiveViewPage.tsx",
+   "src/pages/MonitoringPoliciesPage.tsx",
+   "src/pages/NotFoundPage.tsx",
+   "src/pages/OrgChartPage.tsx",
+   "src/pages/ProjectsPage.tsx",
+   "src/pages/ReportDetailPage.tsx",
+   "src/pages/ScheduledReportsPage.tsx",
+   "src/pages/ScreenshotDetailPage.tsx",
+   "src/pages/TimeClockPage.tsx",
+   "src/pages/TimesheetsPage.tsx",
+   "src/pages/ViolationDetailPage.tsx",
+   "src/pages/WebhooksPage.tsx",
+   "src/pages/WhatsAppIntegrationPage.tsx",
+   "src/pages/WorkSchedulesPage.tsx",
+   "src/pages/admin/AcknowledgmentReportPage.tsx",
+   "src/pages/admin/AppConfigPage.tsx",
+   "src/pages/admin/ComplianceFrameworksPage.tsx",
+   "src/pages/admin/DLPIncidentsPage.tsx",
+   "src/pages/admin/DLPPoliciesPage.tsx",
+   "src/pages/admin/DLPRedactionLogPage.tsx",
+   "src/pages/admin/DisputeEscalationAuditPage.tsx",
+   "src/pages/admin/DisputeMetricsPage.tsx",
+   "src/pages/admin/DlpFingerprintsPage.tsx",
+   "src/pages/admin/DsarRequestsPage.tsx",
+   "src/pages/admin/FeatureFlagsPage.tsx",
+   "src/pages/admin/FileTransfersPage.tsx",
+   "src/pages/admin/IceDiagnosticsPage.tsx",
+   "src/pages/admin/KeystrokeDetailsPage.tsx",
+   "src/pages/admin/LiveViewReportPage.tsx",
+   "src/pages/admin/MessageTemplatesPage.tsx",
+   "src/pages/admin/MitreMappingPage.tsx",
+   "src/pages/admin/MobileMonitoringPage.tsx",
+   "src/pages/admin/PlanRequestsPage.tsx",
+   "src/pages/admin/PolicyExemptionsPage.tsx",
+   "src/pages/admin/RateLimitDashboardPage.tsx",
+   "src/pages/admin/RetentionPoliciesPage.tsx",
+   "src/pages/admin/SIEMPage.tsx",
+   "src/pages/admin/ScreenCapturePrivacyPage.tsx",
+   "src/pages/admin/SensitiveKeywordsPage.tsx",
+   "src/pages/admin/SessionRecordingsPage.tsx",
+   "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
+   "src/pages/admin/ueba/UEBADashboardPage.tsx",
+   "src/pages/admin/ueba/UEBASettingsPage.tsx",
+   "src/pages/dev/ChartSimulationPage.tsx",
+   "src/pages/dev/LiveViewSimulatorPage.tsx",
+   "src/pages/dev/VerifyReportSimulatorPage.tsx"
+  ],
+  "hooks": [
+   "scripts/ai-context/cenarios.mjs",
+   "src/components/ui/form.tsx",
+   "src/components/ui/sidebar.tsx",
+   "src/hooks/api.ts",
+   "src/hooks/use-mobile.tsx",
+   "src/hooks/use-toast.ts",
+   "src/hooks/useA11y.ts",
+   "src/hooks/useAccordion.ts",
+   "src/hooks/useAcknowledgmentReport.ts",
+   "src/hooks/useActiveEmployees.ts",
+   "src/hooks/useActivities.ts",
+   "src/hooks/useActivitySummary.ts",
+   "src/hooks/useActivityTimeline.ts",
+   "src/hooks/useAdvancedFilters.ts",
+   "src/hooks/useAgentKeysPage.ts",
+   "src/hooks/useAggregate.ts",
+   "src/hooks/useAlert.ts",
+   "src/hooks/useAlerts.ts",
+   "src/hooks/useAlertSettings.ts",
+   "src/hooks/useAnalytics.ts",
+   "src/hooks/useAnimation.ts",
+   "src/hooks/useAnnounce.ts",
+   "src/hooks/useAPIKeys.ts",
+   "src/hooks/useAppCategories.ts",
+   "src/hooks/useAsync.ts",
+   "src/hooks/useAttachments.ts",
+   "src/hooks/useAudio.ts",
+   "src/hooks/useAuditLog.ts",
+   "src/hooks/useAuditLogs.ts",
+   "src/hooks/useAuth.ts",
+   "src/hooks/useAuthPage.ts",
+   "src/hooks/useAutoSaveDraft.ts",
+   "src/hooks/useBackgroundSync.ts",
+   "src/hooks/useBackup.ts",
+   "src/hooks/useBattery.ts",
+   "src/hooks/useBeforeUnload.ts",
+   "src/hooks/useBehavioralBaseline.ts",
+   "src/hooks/useBenchmarking.ts",
+   "src/hooks/useBilling.ts",
+   "src/hooks/useBlockedIPs.ts",
+   "src/hooks/useBlockNavigation.ts",
+   "src/hooks/useBoolean.ts",
+   "src/hooks/useBreadcrumbs.ts",
+   "src/hooks/useBreakpoint.ts",
+   "src/hooks/useBroadcastChannel.ts",
+   "src/hooks/useBulkActions.ts",
+   "src/hooks/useBuscaFulltext.ts",
+   "src/hooks/useCache.ts",
+   "src/hooks/useCalendar.ts",
+   "src/hooks/useCamera.ts",
+   "src/hooks/useCarousel.ts",
+   "src/hooks/useCategories.ts",
+   "src/hooks/useChart.ts",
+   "src/hooks/useChartAnnotations.ts",
+   "src/hooks/useChartExport.ts",
+   "src/hooks/useChartZoom.ts",
+   "src/hooks/useClickAway.ts",
+   "src/hooks/useClickOutside.ts",
+   "src/hooks/useClipboard.ts",
+   "src/hooks/useClock.ts",
+   "src/hooks/useClone.ts",
+   "src/hooks/useCohortAnalysis.ts",
+   "src/hooks/useCollapse.ts",
+   "src/hooks/useColorBlindMode.tsx",
+   "src/hooks/useColorScheme.ts",
+   "src/hooks/useCommandPalette.ts",
+   "src/hooks/useCommandSearch.ts",
+   "src/hooks/useComments.ts",
+   "src/hooks/useCompanyAppUsage.ts",
+   "src/hooks/useCompare.ts",
+   "src/hooks/useComplianceFrameworks.ts",
+   "src/hooks/useConfirm.ts",
+   "src/hooks/useConnectionQuality.ts",
+   "src/hooks/useConsent.ts",
+   "src/hooks/useConst.ts",
+   "src/hooks/useConstant.ts",
+   "src/hooks/useContextAwareDefaults.ts",
+   "src/hooks/useContextMenu.ts",
+   "src/hooks/useCookie.ts",
+   "src/hooks/useCopyToClipboard.ts",
+   "src/hooks/useCountdown.ts",
+   "src/hooks/useCurrencyFormat.ts",
+   "src/hooks/useDarkMode.ts",
+   "src/hooks/useDataGrid.ts",
+   "src/hooks/useDataRetention.ts",
+   "src/hooks/useDateFormat.ts",
+   "src/hooks/useDebounceCallback.ts",
+   "src/hooks/useDebugValue.ts",
+   "src/hooks/useDeepCompareEffect.ts",
+   "src/hooks/useDeepMerge.ts",
+   "src/hooks/useDeferredValue.ts",
+   "src/hooks/useDeleteSubjectData.ts",
+   "src/hooks/useDenormalize.ts",
+   "src/hooks/useDepartments.ts",
+   "src/hooks/useDeviceDetection.ts",
+   "src/hooks/useDeviceMotion.ts",
+   "src/hooks/useDeviceOrientation.ts",
+   "src/hooks/useDeviceStats.ts",
+   "src/hooks/useDeviceTrust.ts",
+   "src/hooks/useDialog.ts",
+   "src/hooks/useDiff.ts",
+   "src/hooks/useDisasterRecovery.ts",
+   "src/hooks/useDisclosure.ts",
+   "src/hooks/useDisputeSlaAlerts.ts",
+   "src/hooks/useDocumentTitle.ts",
+   "src/hooks/useDoubleClick.ts",
+   "src/hooks/useDownload.ts",
+   "src/hooks/useDrag.ts",
+   "src/hooks/useDragAndDrop.ts",
+   "src/hooks/useDrawer.ts",
+   "src/hooks/useDrop.ts",
+   "src/hooks/useDropdown.ts",
+   "src/hooks/useDropzone.ts",
+   "src/hooks/useDuplicate.ts",
+   "src/hooks/useEffectOnce.ts",
+   "src/hooks/useElementSize.ts",
+   "src/hooks/useEmailNotification.ts",
+   "src/hooks/useEmployeeDetailPage.ts",
+   "src/hooks/useErrorBoundary.ts",
+   "src/hooks/useErrorState.ts",
+   "src/hooks/useEvent.ts",
+   "src/hooks/useEventListener.ts",
+   "src/hooks/useEventSource.ts",
+   "src/hooks/useEvidenceExports.ts",
+   "src/hooks/useExport.ts",
+   "src/hooks/useFeatureFlags.ts",
+   "src/hooks/useFetch.ts",
+   "src/hooks/useField.ts",
+   "src/hooks/useFieldArray.ts",
+   "src/hooks/useFileDrop.ts",
+   "src/hooks/useFileReader.ts",
+   "src/hooks/useFileTransfers.ts",
+   "src/hooks/useFileUpload.ts",
+   "src/hooks/useFinops.ts",
+   "src/hooks/useFirstMountState.ts",
+   "src/hooks/useFirstRender.ts",
+   "src/hooks/useFocus.ts",
+   "src/hooks/useFocusReturn.ts",
+   "src/hooks/useFocusTime.ts",
+   "src/hooks/useFocusTrap.ts",
+   "src/hooks/useFocusVisible.ts",
+   "src/hooks/useFocusWithin.ts",
+   "src/hooks/useForceUpdate.ts",
+   "src/hooks/useForm.ts",
+   "src/hooks/useFormContext.ts",
+   "src/hooks/useFormState.ts",
+   "src/hooks/useFormValidation.ts",
+   "src/hooks/useFullscreen.ts",
+   "src/hooks/useFunnelAnalysis.ts",
+   "src/hooks/useGeoBlocking.ts",
+   "src/hooks/useGeofenceDashboardStats.ts",
+   "src/hooks/useGeofenceOccupancy.ts",
+   "src/hooks/useGeofences.ts",
+   "src/hooks/useGeofenceViolations.ts",
+   "src/hooks/useGeolocation.ts",
+   "src/hooks/useGeolocationWatch.ts",
+   "src/hooks/useGesture.ts",
+   "src/hooks/useGetSet.ts",
+   "src/hooks/useGetSetState.ts",
+   "src/hooks/useGranularPermissions.ts",
+   "src/hooks/useGroupBy.ts",
+   "src/hooks/useHapticFeedback.ts",
+   "src/hooks/useHash.ts",
+   "src/hooks/useHeatmap.ts",
+   "src/hooks/useHierarchy.ts",
+   "src/hooks/useHighContrast.ts",
+   "src/hooks/useHistory.ts",
+   "src/hooks/useHotkeys.ts",
+   "src/hooks/useHover.ts",
+   "src/hooks/useI18n.ts",
+   "src/hooks/useIdle.ts",
+   "src/hooks/useIdleDetection.ts",
+   "src/hooks/useImage.ts",
+   "src/hooks/useImagePreload.ts",
+   "src/hooks/useImageUpload.ts",
+   "src/hooks/useImmer.ts",
+   "src/hooks/useImport.ts",
+   "src/hooks/useIndexedDB.ts",
+   "src/hooks/useInfiniteQuery.ts",
+   "src/hooks/useInfiniteScroll.ts",
+   "src/hooks/useInput.ts",
+   "src/hooks/useInstallPage.ts",
+   "src/hooks/useIntegrations.ts",
+   "src/hooks/useInternetAccess.ts",
+   "src/hooks/useIntersection.ts",
+   "src/hooks/useIntersectionObserver.ts",
+   "src/hooks/useInterval.ts",
+   "src/hooks/useInView.ts",
+   "src/hooks/useIPWhitelist.ts",
+   "src/hooks/useIsFirstRender.ts",
+   "src/hooks/useIsMounted.ts",
+   "src/hooks/useIsomorphicLayoutEffect.ts",
+   "src/hooks/useKeyboardShortcut.ts",
+   "src/hooks/useKeyboardShortcuts.ts",
+   "src/hooks/useKeyDown.ts",
+   "src/hooks/useKeyPress.ts",
+   "src/hooks/useLatest.ts",
+   "src/hooks/useLazyImage.ts",
+   "src/hooks/useLazyRef.ts",
+   "src/hooks/useLifecycle.ts",
+   "src/hooks/useLiveViewReport.ts",
+   "src/hooks/useLiveViewSession.ts",
+   "src/hooks/useLoadingState.ts",
+   "src/hooks/useLocale.ts",
+   "src/hooks/useLockBodyScroll.ts",
+   "src/hooks/useLogger.ts",
+   "src/hooks/useLongPress.ts",
+   "src/hooks/useMap.ts",
+   "src/hooks/useMapbox.ts",
+   "src/hooks/useMeasure.ts",
+   "src/hooks/useMediaDevices.ts",
+   "src/hooks/useMediaQuery.ts",
+   "src/hooks/useMediaRecorder.ts",
+   "src/hooks/useMemoizedCallback.ts",
+   "src/hooks/useMerge.ts",
+   "src/hooks/useMessageTemplates.ts",
+   "src/hooks/useMessageTemplatesPage.ts",
+   "src/hooks/useMetrics.ts",
+   "src/hooks/useMFA.ts",
+   "src/hooks/useMFAPhone.ts",
+   "src/hooks/useMicrophone.ts",
+   "src/hooks/useMobileDevices.ts",
+   "src/hooks/useMobileMonitoringPage.ts",
+   "src/hooks/useModal.ts",
+   "src/hooks/useMonitoringPage.ts",
+   "src/hooks/useMonitoringPoliciesPage.ts",
+   "src/hooks/useMonitoringSettings.ts",
+   "src/hooks/useMount.ts",
+   "src/hooks/useMounted.ts",
+   "src/hooks/useMountedState.ts",
+   "src/hooks/useMouse.ts",
+   "src/hooks/useMultiSelect.ts",
+   "src/hooks/useMultiStepWizard.ts",
+   "src/hooks/useMutation.ts",
+   "src/hooks/useMutationObserver.ts",
+   "src/hooks/useNaturalLanguageSearch.ts",
+   "src/hooks/useNavigation.ts",
+   "src/hooks/useNetwork.ts",
+   "src/hooks/useNetworkState.ts",
+   "src/hooks/useNetworkStatus.ts",
+   "src/hooks/useNormalize.ts",
+   "src/hooks/useNotification.ts",
+   "src/hooks/useNotifications.ts",
+   "src/hooks/useNow.ts",
+   "src/hooks/useNumber.ts",
+   "src/hooks/useNumberFormat.ts",
+   "src/hooks/useOffline.ts",
+   "src/hooks/useOfflineFirst.ts",
+   "src/hooks/useOfflineStorage.ts",
+   "src/hooks/useOnClickOutside.ts",
+   "src/hooks/useOnline.ts",
+   "src/hooks/useOnlineStatus.ts",
+   "src/hooks/useOnScreen.ts",
+   "src/hooks/useOptimistic.ts",
+   "src/hooks/useOptimisticUpdate.ts",
+   "src/hooks/useOrganization.ts",
+   "src/hooks/useOrientation.ts",
+   "src/hooks/useOvertimeNotifications.ts",
+   "src/hooks/useOvertimeRequests.ts",
+   "src/hooks/usePageLeave.ts",
+   "src/hooks/usePageVisibility.ts",
+   "src/hooks/usePan.ts",
+   "src/hooks/usePasswordResetRequests.ts",
+   "src/hooks/usePaste.ts",
+   "src/hooks/usePerformanceMonitor.ts",
+   "src/hooks/usePerformanceObserver.ts",
+   "src/hooks/usePermission.ts",
+   "src/hooks/usePermissions.ts",
+   "src/hooks/usePinch.ts",
+   "src/hooks/usePinchToZoom.ts",
+   "src/hooks/usePointer.ts",
+   "src/hooks/usePolicyAcknowledgments.ts",
+   "src/hooks/usePolling.ts",
+   "src/hooks/usePopover.ts",
+   "src/hooks/usePortal.ts",
+   "src/hooks/usePreferredLanguage.ts",
+   "src/hooks/usePrevious.ts",
+   "src/hooks/usePrivacy.ts",
+   "src/hooks/useProcessMining.ts",
+   "src/hooks/useProductivity.ts",
+   "src/hooks/useProjects.ts",
+   "src/hooks/usePrompt.ts",
+   "src/hooks/usePullToRefresh.ts",
+   "src/hooks/usePWA.ts",
+   "src/hooks/usePWAPushNotifications.ts",
+   "src/hooks/useQuery.ts",
+   "src/hooks/useQueryClient.ts",
+   "src/hooks/useQueryString.ts",
+   "src/hooks/useQueue.ts",
+   "src/hooks/useRaf.ts",
+   "src/hooks/useRafState.ts",
+   "src/hooks/useRateLimitByIP.ts",
+   "src/hooks/useRateLimitDashboardPage.ts",
+   "src/hooks/useRateLimitSettings.ts",
+   "src/hooks/useRealtime.ts",
+   "src/hooks/useRealtimeActivity.ts",
+   "src/hooks/useRealTimeMonitor.ts",
+   "src/hooks/useRealtimeSync.ts",
+   "src/hooks/useReauthentication.ts",
+   "src/hooks/useRecentValues.ts",
+   "src/hooks/useRecordingSessions.ts",
+   "src/hooks/useRecordingStorageCost.ts",
+   "src/hooks/useReducedMotion.ts",
+   "src/hooks/useReducerWithMiddleware.ts",
+   "src/hooks/useRelativeTime.ts",
+   "src/hooks/useRenderCount.ts",
+   "src/hooks/useReportsPage.ts",
+   "src/hooks/useRerender.ts",
+   "src/hooks/useResize.ts",
+   "src/hooks/useResizeObserver.ts",
+   "src/hooks/useRetry.ts",
+   "src/hooks/useRiskScores.ts",
+   "src/hooks/useRole.ts",
+   "src/hooks/useRoles.ts",
+   "src/hooks/useRotate.ts",
+   "src/hooks/useRouteParams.ts",
+   "src/hooks/useRovingTabIndex.ts",
+   "src/hooks/useRules.ts",
+   "src/hooks/useSafeState.ts",
+   "src/hooks/useSavedFilters.ts",
+   "src/hooks/useSchedule.ts",
+   "src/hooks/useScheduledReports.ts",
+   "src/hooks/useScreenCapturePrivacy.ts",
+   "src/hooks/useScreenWakeLock.ts",
+   "src/hooks/useScript.ts",
+   "src/hooks/useScroll.ts",
+   "src/hooks/useScrollDirection.ts",
+   "src/hooks/useScrollIntoView.ts",
+   "src/hooks/useScrollLock.ts",
+   "src/hooks/useScrollPosition.ts",
+   "src/hooks/useScrollTo.ts",
+   "src/hooks/useSearch.ts",
+   "src/hooks/useSearchParams.ts",
+   "src/hooks/useSecurity.ts",
+   "src/hooks/useSecurityHeaders.ts",
+   "src/hooks/useSecurityMetrics.ts",
+   "src/hooks/useSecurityNotifications.ts",
+   "src/hooks/useSecurityPage.ts",
+   "src/hooks/useSecurityScore.ts",
+   "src/hooks/useSecurityViolations.ts",
+   "src/hooks/useSelection.ts",
+   "src/hooks/useSensitiveKeywordsPage.ts",
+   "src/hooks/useServerSentEvents.ts",
+   "src/hooks/useServiceWorker.ts",
+   "src/hooks/useSession.ts",
+   "src/hooks/useSessionActivity.ts",
+   "src/hooks/useSessionStorage.ts",
+   "src/hooks/useSet.ts",
+   "src/hooks/useShare.ts",
+   "src/hooks/useShifts.ts",
+   "src/hooks/useSingleton.ts",
+   "src/hooks/useSkipLinks.ts",
+   "src/hooks/useSkipLinks.tsx",
+   "src/hooks/useSlackNotification.ts",
+   "src/hooks/useSmartRecommendations.ts",
+   "src/hooks/useSmartRecommendationsPage.ts",
+   "src/hooks/useSmartSuggestions.ts",
+   "src/hooks/useSnackbar.ts",
+   "src/hooks/useSoftDelete.ts",
+   "src/hooks/useSortable.ts",
+   "src/hooks/useSoundAlerts.ts",
+   "src/hooks/useSpeechRecognition.ts",
+   "src/hooks/useSpeechSynthesis.ts",
+   "src/hooks/useSpring.ts",
+   "src/hooks/useSSE.ts",
+   "src/hooks/useSsoProviders.ts",
+   "src/hooks/useStack.ts",
+   "src/hooks/useStateHistory.ts",
+   "src/hooks/useStateMachine.ts",
+   "src/hooks/useStateWithHistory.ts",
+   "src/hooks/useStep.ts",
+   "src/hooks/useStepper.ts",
+   "src/hooks/useSteps.ts",
+   "src/hooks/useStopwatch.ts",
+   "src/hooks/useStorage.ts",
+   "src/hooks/useStylesheet.ts",
+   "src/hooks/useSubscription.ts",
+   "src/hooks/useSummarize.ts",
+   "src/hooks/useSwipe.ts",
+   "src/hooks/useSwipeGestures.ts",
+   "src/hooks/useSync.ts",
+   "src/hooks/useTable.ts",
+   "src/hooks/useTabs.ts",
+   "src/hooks/useTags.ts",
+   "src/hooks/useTasks.ts",
+   "src/hooks/useTeamProductivityAverage.ts",
+   "src/hooks/useTeams.ts",
+   "src/hooks/useTextSelection.ts",
+   "src/hooks/useTheme.ts",
+   "src/hooks/useThreatLevel.ts",
+   "src/hooks/useThrottle.ts",
+   "src/hooks/useThrottleCallback.ts",
+   "src/hooks/useTick.ts",
+   "src/hooks/useTimeAgo.ts",
+   "src/hooks/useTimeout.ts",
+   "src/hooks/useTimer.ts",
+   "src/hooks/useTimeTracking.ts",
+   "src/hooks/useToast.ts",
+   "src/hooks/useTooltip.ts",
+   "src/hooks/useTouch.ts",
+   "src/hooks/useTransform.ts",
+   "src/hooks/useTransition.ts",
+   "src/hooks/useTranslation.ts",
+   "src/hooks/useTreeData.ts",
+   "src/hooks/useTrendAnalysis.ts",
+   "src/hooks/useTrendForecastPage.ts",
+   "src/hooks/useUndo.ts",
+   "src/hooks/useUndoRedo.ts",
+   "src/hooks/useUnmount.ts",
+   "src/hooks/useUpdateEffect.ts",
+   "src/hooks/useUser.ts",
+   "src/hooks/useValidation.ts",
+   "src/hooks/useVersions.ts",
+   "src/hooks/useVibrate.ts",
+   "src/hooks/useVibration.ts",
+   "src/hooks/useVideo.ts",
+   "src/hooks/useViolationComments.ts",
+   "src/hooks/useViolationDisputes.ts",
+   "src/hooks/useViolationsRealtime.ts",
+   "src/hooks/useVirtualList.ts",
+   "src/hooks/useVirtualScroll.ts",
+   "src/hooks/useVisibility.ts",
+   "src/hooks/useVoiceControl.ts",
+   "src/hooks/useWatch.ts",
+   "src/hooks/useWebAuthn.ts",
+   "src/hooks/useWebhooks.ts",
+   "src/hooks/useWebSocket.ts",
+   "src/hooks/useWeeklyProductivityInsights.ts",
+   "src/hooks/useWeeklyProductivityRanking.ts",
+   "src/hooks/useWhatsAppIntegrationPage.ts",
+   "src/hooks/useWhyDidYouUpdate.ts",
+   "src/hooks/useWindowFocus.ts",
+   "src/hooks/useWindowSize.ts",
+   "src/hooks/useWorker.ts",
+   "src/hooks/useWorkerFn.ts",
+   "src/hooks/useWorkHours.ts",
+   "src/hooks/useZoom.ts",
+   "src/lib/feature-flags/exports.ts",
+   "src/lib/permissions/exports.ts",
+   "src/lib/stores.ts",
+   "src/providers/AnalyticsProvider.tsx",
+   "src/providers/AuthProvider.tsx",
+   "src/providers/FeatureFlagsProvider.tsx",
+   "src/providers/TenantThemeProvider.tsx",
+   "src/stores/activityStore.ts",
+   "src/stores/alertStore.ts",
+   "src/stores/analyticsStore.ts",
+   "src/stores/appStore.ts",
+   "src/stores/auditStore.ts",
+   "src/stores/billingStore.ts",
+   "src/stores/breadcrumbStore.ts",
+   "src/stores/cacheStore.ts",
+   "src/stores/clipboardStore.ts",
+   "src/stores/commandStore.ts",
+   "src/stores/dashboardStore.ts",
+   "src/stores/departmentStore.ts",
+   "src/stores/employeeStore.ts",
+   "src/stores/filterStore.ts",
+   "src/stores/integrationStore.ts",
+   "src/stores/modalStore.ts",
+   "src/stores/notificationStore.ts",
+   "src/stores/paginationStore.ts",
+   "src/stores/preferencesStore.ts",
+   "src/stores/projectStore.ts",
+   "src/stores/reportStore.ts",
+   "src/stores/screenshotStore.ts",
+   "src/stores/searchStore.ts",
+   "src/stores/selectionStore.ts",
+   "src/stores/settingsStore.ts",
+   "src/stores/sidebarStore.ts",
+   "src/stores/sortStore.ts",
+   "src/stores/teamStore.ts",
+   "src/stores/themeStore.ts",
+   "src/stores/toastStore.ts",
+   "src/stores/userStore.ts",
+   "src/stores/websocketStore.ts"
+  ],
+  "edges": [
+   "acknowledge-violation",
+   "admin-invite-user",
+   "admin-remove-user",
+   "agent-collector",
+   "analyze-activity",
+   "award-gamification-points",
+   "behavior-pattern",
+   "behavioral-baseline-builder",
+   "check-geofence",
+   "data-retention-enforcer",
+   "delete-user-data",
+   "dlp-incident-report",
+   "dlp-policy-sync",
+   "escalate-dispute-sla",
+   "expire-recordings",
+   "export-data",
+   "generate-insights",
+   "generate-report",
+   "get-mapbox-token",
+   "health-check",
+   "ingest-file-transfer",
+   "live-view-authorize",
+   "mcp-query",
+   "mobile-collector",
+   "natural-language-query",
+   "notify-dispute-decision",
+   "notify-new-device",
+   "ocr-screenshot",
+   "pending-employee-violations",
+   "predict-anomaly",
+   "process-violation-alert",
+   "rate-limit-logs",
+   "risk-score-calculator",
+   "scim-v2",
+   "send-email-notification",
+   "send-password-reset",
+   "send-push-notification",
+   "send-scheduled-report",
+   "send-slack-notification",
+   "send-webhook",
+   "send-whatsapp",
+   "siem-forwarder",
+   "slack-dlq-bulk-replay",
+   "slack-dlq-replay",
+   "slack-fallback-test",
+   "slack-mttr-monitor",
+   "slack-notify",
+   "slack-weekly-digest",
+   "smart-recommendations",
+   "summarize-activity",
+   "sync-whatsapp-templates",
+   "trend-forecasting",
+   "upload-recording-chunk",
+   "validate-agent-key",
+   "verify-report",
+   "webrtc-ice-config"
+  ],
+  "servicos": [
+   "src/services/analyticsService.ts",
+   "src/services/employeeService.ts",
+   "src/services/notificationService.ts",
+   "src/services/reportService.ts",
+   "src/services/webhookService.ts"
+  ]
+ }
+}
