@@ -1440,6 +1440,115 @@ export type Database = {
         };
         Relationships: [];
       };
+      evidence_export_items: {
+        Row: {
+          audit_log_id: string;
+          chain_seq: number;
+          created_at: string;
+          export_id: string;
+          prev_hash: string;
+          record_hash: string;
+        };
+        Insert: {
+          audit_log_id: string;
+          chain_seq: number;
+          created_at: string;
+          export_id: string;
+          prev_hash: string;
+          record_hash: string;
+        };
+        Update: {
+          audit_log_id?: string;
+          chain_seq?: number;
+          created_at?: string;
+          export_id?: string;
+          prev_hash?: string;
+          record_hash?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "evidence_export_items_export_id_fkey";
+            columns: ["export_id"];
+            isOneToOne: false;
+            referencedRelation: "evidence_exports";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      evidence_exports: {
+        Row: {
+          company_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          filter_action: string | null;
+          filter_entity_id: string | null;
+          filter_module: string | null;
+          first_record_hash: string | null;
+          id: string;
+          item_count: number;
+          last_record_hash: string | null;
+          last_verification: Json | null;
+          last_verified_at: string | null;
+          manifest: Json;
+          manifest_hash: string | null;
+          reason: string;
+          scope_from_seq: number;
+          scope_to_seq: number;
+          status: string;
+          title: string;
+        };
+        Insert: {
+          company_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          filter_action?: string | null;
+          filter_entity_id?: string | null;
+          filter_module?: string | null;
+          first_record_hash?: string | null;
+          id?: string;
+          item_count?: number;
+          last_record_hash?: string | null;
+          last_verification?: Json | null;
+          last_verified_at?: string | null;
+          manifest?: Json;
+          manifest_hash?: string | null;
+          reason: string;
+          scope_from_seq: number;
+          scope_to_seq: number;
+          status?: string;
+          title: string;
+        };
+        Update: {
+          company_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          filter_action?: string | null;
+          filter_entity_id?: string | null;
+          filter_module?: string | null;
+          first_record_hash?: string | null;
+          id?: string;
+          item_count?: number;
+          last_record_hash?: string | null;
+          last_verification?: Json | null;
+          last_verified_at?: string | null;
+          manifest?: Json;
+          manifest_hash?: string | null;
+          reason?: string;
+          scope_from_seq?: number;
+          scope_to_seq?: number;
+          status?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "evidence_exports_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       finops_monthly_snapshots: {
         Row: {
           ai_analyses: number;
@@ -5510,123 +5619,159 @@ export type Database = {
         };
         Relationships: [];
       };
-      company_rate_limit_overrides: {
+      backup_probes: {
+        Row: {
+          backup_taken_at: string;
+          created_at: string;
+          details: Json;
+          id: string;
+          probe_ran_at: string;
+          restored_ok: boolean;
+          rows_checked: number | null;
+          source: string;
+        };
+        Insert: {
+          backup_taken_at: string;
+          created_at: string;
+          details: Json;
+          id: string;
+          probe_ran_at: string;
+          restored_ok: boolean;
+          rows_checked?: number;
+          source: string;
+        };
+        Update: {
+          backup_taken_at: string;
+          created_at: string;
+          details: Json;
+          id: string;
+          probe_ran_at: string;
+          restored_ok: boolean;
+          rows_checked?: number;
+          source: string;
+        };
+        Relationships: [];
+      };
+      focus_settings: {
         Row: {
           company_id: string;
           created_at: string;
-          endpoint: string;
-          max_requests: number;
-          note: string | null;
+          focus_min_block_seconds: number;
+          focus_min_break_seconds: number;
           updated_at: string;
-          window_seconds: number | null;
         };
         Insert: {
           company_id: string;
           created_at?: string;
-          endpoint: string;
-          max_requests: number;
-          note?: string | null;
+          focus_min_block_seconds?: number;
+          focus_min_break_seconds?: number;
           updated_at?: string;
-          window_seconds?: number | null;
         };
         Update: {
           company_id?: string;
           created_at?: string;
-          endpoint?: string;
-          max_requests?: number;
-          note?: string | null;
+          focus_min_block_seconds?: number;
+          focus_min_break_seconds?: number;
           updated_at?: string;
-          window_seconds?: number | null;
         };
         Relationships: [];
       };
-      plan_rate_limits: {
+      dr_drills: {
         Row: {
+          conducted_by: string | null;
           created_at: string;
-          endpoint: string;
-          max_requests: number;
-          plan: string;
-          updated_at: string;
-          window_seconds: number;
-        };
-        Insert: {
-          created_at?: string;
-          endpoint: string;
-          max_requests: number;
-          plan: string;
-          updated_at?: string;
-          window_seconds?: number;
-        };
-        Update: {
-          created_at?: string;
-          endpoint?: string;
-          max_requests?: number;
-          plan?: string;
-          updated_at?: string;
-          window_seconds?: number;
-        };
-        Relationships: [];
-      };
-      rate_limit_buckets: {
-        Row: {
-          bucket_key: string;
-          bucket_start: string;
-          created_at: string;
-          endpoint: string;
-          hits: number;
-          window_seconds: number;
-        };
-        Insert: {
-          bucket_key: string;
-          bucket_start: string;
-          created_at?: string;
-          endpoint: string;
-          hits?: number;
-          window_seconds: number;
-        };
-        Update: {
-          bucket_key?: string;
-          bucket_start?: string;
-          created_at?: string;
-          endpoint?: string;
-          hits?: number;
-          window_seconds?: number;
-        };
-        Relationships: [];
-      };
-      rate_limit_violations: {
-        Row: {
-          bucket_key: string;
-          company_id: string | null;
-          created_at: string;
-          endpoint: string;
-          hits: number;
           id: string;
-          limit_max: number;
-          plan: string | null;
-          window_seconds: number;
+          kind: string;
+          last_write_before_failure: string | null;
+          last_write_restored: string | null;
+          notes: string | null;
+          passed: boolean | null;
+          recovered_at: string | null;
+          restore_began_at: string | null;
+          restore_finished_at: string | null;
+          rpo_minutes: number | null;
+          rto_minutes: number | null;
+          runbook_url: string | null;
+          service: string;
+          started_at: string;
+          within_rpo: boolean | null;
+          within_rto: boolean | null;
         };
         Insert: {
-          bucket_key: string;
-          company_id?: string | null;
-          created_at?: string;
-          endpoint: string;
-          hits?: number;
-          id?: string;
-          limit_max?: number;
-          plan?: string | null;
-          window_seconds?: number;
+          conducted_by?: string;
+          created_at: string;
+          id: string;
+          kind: string;
+          last_write_before_failure?: string;
+          last_write_restored?: string;
+          notes?: string;
+          passed?: boolean;
+          recovered_at?: string;
+          restore_began_at?: string;
+          restore_finished_at?: string;
+          rpo_minutes?: number;
+          rto_minutes?: number;
+          runbook_url?: string;
+          service: string;
+          started_at: string;
+          within_rpo?: boolean;
+          within_rto?: boolean;
         };
         Update: {
-          bucket_key?: string;
-          company_id?: string | null;
-          created_at?: string;
-          endpoint?: string;
-          hits?: number;
-          id?: string;
-          limit_max?: number;
-          plan?: string | null;
-          window_seconds?: number;
+          conducted_by?: string;
+          created_at: string;
+          id: string;
+          kind: string;
+          last_write_before_failure?: string;
+          last_write_restored?: string;
+          notes?: string;
+          passed?: boolean;
+          recovered_at?: string;
+          restore_began_at?: string;
+          restore_finished_at?: string;
+          rpo_minutes?: number;
+          rto_minutes?: number;
+          runbook_url?: string;
+          service: string;
+          started_at: string;
+          within_rpo?: boolean;
+          within_rto?: boolean;
+        };
+        Relationships: [];
+      };
+      dr_objectives: {
+        Row: {
+          created_at: string;
+          description: string | null;
+          drill_frequency_days: number;
+          id: string;
+          is_active: boolean;
+          rpo_minutes: number;
+          rto_minutes: number;
+          service: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at: string;
+          description?: string;
+          drill_frequency_days: number;
+          id: string;
+          is_active: boolean;
+          rpo_minutes: number;
+          rto_minutes: number;
+          service: string;
+          updated_at: string;
+        };
+        Update: {
+          created_at: string;
+          description?: string;
+          drill_frequency_days: number;
+          id: string;
+          is_active: boolean;
+          rpo_minutes: number;
+          rto_minutes: number;
+          service: string;
+          updated_at: string;
         };
         Relationships: [];
       };
@@ -8243,247 +8388,6 @@ export type Database = {
           },
         ];
       };
-      backup_probes: {
-        Row: {
-          backup_taken_at: string;
-          created_at: string;
-          details: Json;
-          id: string;
-          probe_ran_at: string;
-          restored_ok: boolean;
-          rows_checked: number | null;
-          source: string;
-        };
-        Insert: {
-          backup_taken_at: string;
-          created_at: string;
-          details: Json;
-          id: string;
-          probe_ran_at: string;
-          restored_ok: boolean;
-          rows_checked?: number;
-          source: string;
-        };
-        Update: {
-          backup_taken_at: string;
-          created_at: string;
-          details: Json;
-          id: string;
-          probe_ran_at: string;
-          restored_ok: boolean;
-          rows_checked?: number;
-          source: string;
-        };
-        Relationships: [];
-      };
-      dr_drills: {
-        Row: {
-          conducted_by: string | null;
-          created_at: string;
-          id: string;
-          kind: string;
-          last_write_before_failure: string | null;
-          last_write_restored: string | null;
-          notes: string | null;
-          passed: boolean | null;
-          recovered_at: string | null;
-          restore_began_at: string | null;
-          restore_finished_at: string | null;
-          rpo_minutes: number | null;
-          rto_minutes: number | null;
-          runbook_url: string | null;
-          service: string;
-          started_at: string;
-          within_rpo: boolean | null;
-          within_rto: boolean | null;
-        };
-        Insert: {
-          conducted_by?: string;
-          created_at: string;
-          id: string;
-          kind: string;
-          last_write_before_failure?: string;
-          last_write_restored?: string;
-          notes?: string;
-          passed?: boolean;
-          recovered_at?: string;
-          restore_began_at?: string;
-          restore_finished_at?: string;
-          rpo_minutes?: number;
-          rto_minutes?: number;
-          runbook_url?: string;
-          service: string;
-          started_at: string;
-          within_rpo?: boolean;
-          within_rto?: boolean;
-        };
-        Update: {
-          conducted_by?: string;
-          created_at: string;
-          id: string;
-          kind: string;
-          last_write_before_failure?: string;
-          last_write_restored?: string;
-          notes?: string;
-          passed?: boolean;
-          recovered_at?: string;
-          restore_began_at?: string;
-          restore_finished_at?: string;
-          rpo_minutes?: number;
-          rto_minutes?: number;
-          runbook_url?: string;
-          service: string;
-          started_at: string;
-          within_rpo?: boolean;
-          within_rto?: boolean;
-        };
-        Relationships: [];
-      };
-      dr_objectives: {
-        Row: {
-          created_at: string;
-          description: string | null;
-          drill_frequency_days: number;
-          id: string;
-          is_active: boolean;
-          rpo_minutes: number;
-          rto_minutes: number;
-          service: string;
-          updated_at: string;
-        };
-        Insert: {
-          created_at: string;
-          description?: string;
-          drill_frequency_days: number;
-          id: string;
-          is_active: boolean;
-          rpo_minutes: number;
-          rto_minutes: number;
-          service: string;
-          updated_at: string;
-        };
-        Update: {
-          created_at: string;
-          description?: string;
-          drill_frequency_days: number;
-          id: string;
-          is_active: boolean;
-          rpo_minutes: number;
-          rto_minutes: number;
-          service: string;
-          updated_at: string;
-        };
-        Relationships: [];
-      };
-      evidence_export_items: {
-        Row: {
-          audit_log_id: string;
-          chain_seq: number;
-          created_at: string;
-          export_id: string;
-          prev_hash: string;
-          record_hash: string;
-        };
-        Insert: {
-          audit_log_id: string;
-          chain_seq: number;
-          created_at: string;
-          export_id: string;
-          prev_hash: string;
-          record_hash: string;
-        };
-        Update: {
-          audit_log_id?: string;
-          chain_seq?: number;
-          created_at?: string;
-          export_id?: string;
-          prev_hash?: string;
-          record_hash?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "evidence_export_items_export_id_fkey";
-            columns: ["export_id"];
-            isOneToOne: false;
-            referencedRelation: "evidence_exports";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      evidence_exports: {
-        Row: {
-          company_id: string | null;
-          created_at: string;
-          created_by: string | null;
-          filter_action: string | null;
-          filter_entity_id: string | null;
-          filter_module: string | null;
-          first_record_hash: string | null;
-          id: string;
-          item_count: number;
-          last_record_hash: string | null;
-          last_verification: Json | null;
-          last_verified_at: string | null;
-          manifest: Json;
-          manifest_hash: string | null;
-          reason: string;
-          scope_from_seq: number;
-          scope_to_seq: number;
-          status: string;
-          title: string;
-        };
-        Insert: {
-          company_id?: string | null;
-          created_at?: string;
-          created_by?: string | null;
-          filter_action?: string | null;
-          filter_entity_id?: string | null;
-          filter_module?: string | null;
-          first_record_hash?: string | null;
-          id?: string;
-          item_count?: number;
-          last_record_hash?: string | null;
-          last_verification?: Json | null;
-          last_verified_at?: string | null;
-          manifest?: Json;
-          manifest_hash?: string | null;
-          reason: string;
-          scope_from_seq: number;
-          scope_to_seq: number;
-          status?: string;
-          title: string;
-        };
-        Update: {
-          company_id?: string | null;
-          created_at?: string;
-          created_by?: string | null;
-          filter_action?: string | null;
-          filter_entity_id?: string | null;
-          filter_module?: string | null;
-          first_record_hash?: string | null;
-          id?: string;
-          item_count?: number;
-          last_record_hash?: string | null;
-          last_verification?: Json | null;
-          last_verified_at?: string | null;
-          manifest?: Json;
-          manifest_hash?: string | null;
-          reason?: string;
-          scope_from_seq?: number;
-          scope_to_seq?: number;
-          status?: string;
-          title?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "evidence_exports_company_id_fkey";
-            columns: ["company_id"];
-            isOneToOne: false;
-            referencedRelation: "companies";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
     };
     Views: {
       activities: {
@@ -8731,6 +8635,32 @@ export type Database = {
       };
     };
     Functions: {
+      create_evidence_export: {
+        Args: {
+          p_title: string;
+          p_reason: string;
+          p_from_seq: number;
+          p_to_seq: number;
+          p_company_id?: string;
+          p_filter_module?: string;
+          p_filter_action?: string;
+          p_filter_entity_id?: string;
+        };
+        Returns: string;
+      };
+      evidence_manifest_for: { Args: { p_export_id: string }; Returns: string };
+      verify_evidence_export: {
+        Args: { p_export_id: string };
+        Returns: {
+          status: string;
+          expected_hash: string;
+          actual_hash: string;
+          items: number;
+          missing: number;
+          redacted_after: number;
+          checked_at: string;
+        }[];
+      };
       compute_company_finops: {
         Args: { _company_id: string; _from?: string; _to?: string };
         Returns: Json;
@@ -8747,48 +8677,71 @@ export type Database = {
         Args: { _company_id: string; _period_start?: string };
         Returns: string;
       };
-      company_plan: {
-        Args: { p_company_id: string };
-        Returns: string;
-      };
-      consume_rate_limit: {
-        Args: {
-          p_bucket_key: string;
-          p_endpoint: string;
-          p_company_id?: string | null;
-          p_max_override?: number | null;
-          p_window_override?: number | null;
-        };
+      backup_health: {
+        Args: never;
         Returns: {
-          allowed: boolean;
-          hits: number;
-          max_requests: number;
-          remaining: number;
-          reset_at: string;
-          retry_after: number | null;
-          plan: string;
           source: string;
+          last_backup_at: string;
+          last_probe_at: string;
+          last_restored_ok: boolean;
+          age_minutes: number;
+          rpo_minutes: number;
+          within_rpo: boolean;
+          status: string;
         }[];
       };
-      log_rate_limit_violation: {
-        Args: {
-          p_bucket_key: string;
-          p_endpoint: string;
-          p_company_id?: string | null;
-          p_hits?: number | null;
-          p_limit_max?: number | null;
-          p_window_seconds?: number | null;
-          p_plan?: string | null;
-        };
-        Returns: undefined;
-      };
-      resolve_rate_limit: {
-        Args: { p_company_id: string | null; p_endpoint: string };
+      dr_drill_status: {
+        Args: never;
         Returns: {
-          max_requests: number;
-          window_seconds: number;
-          plan: string;
-          source: string;
+          service: string;
+          rto_minutes: number;
+          rpo_minutes: number;
+          drill_frequency_days: number;
+          last_drill_at: string | null;
+          last_drill_kind: string | null;
+          last_drill_passed: boolean;
+          last_rto_minutes: number | null;
+          last_rpo_minutes: number | null;
+          days_since_drill: number | null;
+          is_overdue: boolean;
+          conformance: string;
+        }[];
+      };
+      record_backup_probe: {
+        Args: {
+          p_source: string;
+          p_backup_taken_at: string;
+          p_restored_ok?: boolean;
+          p_rows_checked?: number | null;
+          p_details?: Json;
+        };
+        Returns: string;
+      };
+      focus_thresholds: {
+        Args: { p_company: string };
+        Returns: { min_block_seconds: number; min_break_seconds: number }[];
+      };
+      focus_blocks_for_day: {
+        Args: { p_employee: string; p_day: string; p_company?: string | null };
+        Returns: {
+          block_start: string;
+          block_end: string;
+          duration_seconds: number;
+          active_seconds: number;
+          apps: string[] | null;
+        }[];
+      };
+      focus_daily_summary: {
+        Args: { p_day?: string; p_company?: string | null };
+        Returns: {
+          employee_name: string;
+          company_id: string;
+          focus_seconds: number;
+          active_seconds: number;
+          blocks: number;
+          longest_block_seconds: number;
+          interruptions: number;
+          focus_ratio: number;
         }[];
       };
       check_rate_limit: {
@@ -8866,72 +8819,6 @@ export type Database = {
       user_in_company: {
         Args: { _company_id: string; _user_id: string };
         Returns: boolean;
-      };
-      backup_health: {
-        Args: never;
-        Returns: {
-          source: string;
-          last_backup_at: string;
-          last_probe_at: string;
-          last_restored_ok: boolean;
-          age_minutes: number;
-          rpo_minutes: number;
-          within_rpo: boolean;
-          status: string;
-        }[];
-      };
-      dr_drill_status: {
-        Args: never;
-        Returns: {
-          service: string;
-          rto_minutes: number;
-          rpo_minutes: number;
-          drill_frequency_days: number;
-          last_drill_at: string | null;
-          last_drill_kind: string | null;
-          last_drill_passed: boolean;
-          last_rto_minutes: number | null;
-          last_rpo_minutes: number | null;
-          days_since_drill: number | null;
-          is_overdue: boolean;
-          conformance: string;
-        }[];
-      };
-      record_backup_probe: {
-        Args: {
-          p_source: string;
-          p_backup_taken_at: string;
-          p_restored_ok?: boolean;
-          p_rows_checked?: number | null;
-          p_details?: Json;
-        };
-        Returns: string;
-      };
-      create_evidence_export: {
-        Args: {
-          p_title: string;
-          p_reason: string;
-          p_from_seq: number;
-          p_to_seq: number;
-          p_company_id?: string;
-          p_filter_module?: string;
-          p_filter_action?: string;
-          p_filter_entity_id?: string;
-        };
-        Returns: string;
-      };
-      evidence_manifest_for: { Args: { p_export_id: string }; Returns: string };
-      verify_evidence_export: {
-        Args: { p_export_id: string };
-        Returns: {
-          status: string;
-          expected_hash: string;
-          actual_hash: string;
-          items: number;
-          missing: number;
-          redacted_after: number;
-          checked_at: string;
-        }[];
       };
     };
     Enums: {

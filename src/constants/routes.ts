@@ -70,6 +70,7 @@ export const ROUTES = {
   ADMIN_FINOPS: "/admin/finops",
   ADMIN_DISASTER_RECOVERY: "/admin/disaster-recovery",
   ADMIN_FORENSICS: "/admin/forensics",
+  ADMIN_FOCUS_TIME: "/admin/focus-time",
 
   // Organization routes
   TEAMS: "/admin/teams",

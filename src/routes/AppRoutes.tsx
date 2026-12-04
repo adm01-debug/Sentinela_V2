@@ -95,6 +95,7 @@ const DsarRequestsPage = lazy(() => import("@/pages/admin/DsarRequestsPage"));
 const FinopsPage = lazy(() => import("@/pages/admin/FinopsPage"));
 const DisasterRecoveryPage = lazy(() => import("@/pages/admin/DisasterRecoveryPage"));
 const ForensicsPage = lazy(() => import("@/pages/admin/ForensicsPage"));
+const FocusTimePage = lazy(() => import("@/pages/admin/FocusTimePage"));
 const MessageTemplatesPage = lazy(() => import("@/pages/admin/MessageTemplatesPage"));
 const RateLimitDashboardPage = lazy(() => import("@/pages/admin/RateLimitDashboardPage"));
 const MobileMonitoringPage = lazy(() => import("@/pages/admin/MobileMonitoringPage"));
@@ -418,12 +419,20 @@ export const AppRoutes = () => (
                 <DisasterRecoveryPage />
               </AdminGuard>
             }
-          />{" "}
+          />
           <Route
             path={ROUTES.ADMIN_FORENSICS}
             element={
               <AdminGuard>
                 <ForensicsPage />
+              </AdminGuard>
+            }
+          />
+          <Route
+            path={ROUTES.ADMIN_FOCUS_TIME}
+            element={
+              <AdminGuard>
+                <FocusTimePage />
               </AdminGuard>
             }
           />
