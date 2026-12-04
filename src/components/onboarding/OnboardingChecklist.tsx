@@ -1,10 +1,10 @@
-import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
-import { Check, ChevronRight, X } from 'lucide-react';
-import { useLocalStorage } from '@/hooks/useLocalStorage';
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
+import { Check, ChevronRight, X } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 
 interface Step {
   id: string;
@@ -14,10 +14,30 @@ interface Step {
 }
 
 const STEPS: Step[] = [
-  { id: 'invite', title: 'Convidar colaboradores', description: 'Adicione sua equipe ao sistema.', to: '/employees' },
-  { id: 'agent', title: 'Instalar o agente desktop', description: 'Baixe e distribua o agente para as estações.', to: '/devices' },
-  { id: 'schedule', title: 'Definir jornadas de trabalho', description: 'Configure horários e regras de hora extra.', to: '/work-schedules' },
-  { id: 'alerts', title: 'Configurar alertas', description: 'Ative notificações de violações e eventos críticos.', to: '/alerts/rules' },
+  {
+    id: "invite",
+    title: "Convidar colaboradores",
+    description: "Adicione sua equipe ao sistema.",
+    to: "/employees",
+  },
+  {
+    id: "agent",
+    title: "Instalar o agente desktop",
+    description: "Baixe e distribua o agente para as estações.",
+    to: "/devices",
+  },
+  {
+    id: "schedule",
+    title: "Definir jornadas de trabalho",
+    description: "Configure horários e regras de hora extra.",
+    to: "/work-schedules",
+  },
+  {
+    id: "alerts",
+    title: "Configurar alertas",
+    description: "Ative notificações de violações e eventos críticos.",
+    to: "/admin/violation-rules",
+  },
 ];
 
 interface State {
@@ -28,11 +48,11 @@ interface State {
 const DEFAULT: State = { completed: [], dismissed: false };
 
 export function OnboardingChecklist() {
-  const [state, setState] = useLocalStorage<State>('sentinela.onboarding', DEFAULT);
+  const [state, setState] = useLocalStorage<State>("sentinela.onboarding", DEFAULT);
 
   const progress = useMemo(
     () => Math.round((state.completed.length / STEPS.length) * 100),
-    [state.completed.length],
+    [state.completed.length]
   );
 
   if (state.dismissed || progress === 100) return null;
@@ -49,7 +69,7 @@ export function OnboardingChecklist() {
       <CardHeader className="flex flex-row items-start justify-between space-y-0">
         <div>
           <CardTitle>Comece em 4 passos</CardTitle>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-muted-foreground mt-1 text-sm">
             {state.completed.length} de {STEPS.length} concluídos
           </p>
         </div>
@@ -70,29 +90,37 @@ export function OnboardingChecklist() {
             return (
               <li
                 key={step.id}
-                className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:bg-muted/50"
+                className="hover:bg-muted/50 flex items-center gap-3 rounded-lg border p-3 transition-colors"
               >
                 <button
                   type="button"
-                  aria-label={done ? `Desmarcar ${step.title}` : `Marcar ${step.title} como concluído`}
+                  aria-label={
+                    done ? `Desmarcar ${step.title}` : `Marcar ${step.title} como concluído`
+                  }
                   onClick={() => toggle(step.id)}
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
                     done
-                      ? 'border-success bg-success text-success-foreground'
-                      : 'border-muted-foreground'
+                      ? "border-success bg-success text-success-foreground"
+                      : "border-muted-foreground"
                   }`}
                 >
-                  {done ? <Check className="h-3.5 w-3.5" /> : <span className="text-xs">{i + 1}</span>}
+                  {done ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    <span className="text-xs">{i + 1}</span>
+                  )}
                 </button>
-                <div className="flex-1 min-w-0">
-                  <p className={`text-sm font-medium ${done ? 'line-through text-muted-foreground' : ''}`}>
+                <div className="min-w-0 flex-1">
+                  <p
+                    className={`text-sm font-medium ${done ? "text-muted-foreground line-through" : ""}`}
+                  >
                     {step.title}
                   </p>
-                  <p className="text-xs text-muted-foreground truncate">{step.description}</p>
+                  <p className="text-muted-foreground truncate text-xs">{step.description}</p>
                 </div>
                 <Button asChild variant="ghost" size="sm">
                   <Link to={step.to} aria-label={`Ir para ${step.title}`}>
-                    Ir <ChevronRight className="h-4 w-4 ml-1" />
+                    Ir <ChevronRight className="ml-1 h-4 w-4" />
                   </Link>
                 </Button>
               </li>

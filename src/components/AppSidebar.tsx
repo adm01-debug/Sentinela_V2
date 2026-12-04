@@ -118,7 +118,6 @@ const navSections: NavSection[] = [
     items: [
       { icon: Shield, labelKey: "nav.violations", path: "/violations" },
       { icon: Bell, labelKey: "nav.alerts", path: ROUTES.ALERTS },
-      { icon: Bell, labelKey: "Regras de Alerta", path: "/alerts/rules" },
       { icon: Camera, labelKey: "nav.screenshots", path: ROUTES.SCREENSHOTS },
       { icon: Video, labelKey: "Gravações de Sessão", path: "/admin/session-recordings" },
       { icon: FileSymlink, labelKey: "Transferências de Arquivos", path: "/admin/file-transfers" },
