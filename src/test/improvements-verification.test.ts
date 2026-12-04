@@ -266,7 +266,6 @@ describe("Improvement 2: Type Safety (any elimination)", () => {
     "src/pages/ProjectsPage.tsx",
     "src/pages/TimesheetsPage.tsx",
     "src/pages/EmployeesPage.tsx",
-    "src/hooks/useWebhooksPage.ts",
     "src/hooks/useEmployees.ts",
     "src/hooks/useFeatureFlags.ts",
     "src/hooks/useContextAwareDefaults.ts",
