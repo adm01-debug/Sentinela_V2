@@ -678,9 +678,17 @@ Endpoint `udp://`/`tcp://` e aceito no cadastro mas o runtime nao abre socket cr
 - **O repositorio esta PUBLICO** (`private=false`, `visibility=public` na API). O AGENTS.md diz
   "privado" e adverte sobre segredos comitados. Varredura por JWT/`eyJhbGciOi...` em `.cjs/.ts/.js/
 .md/.ps1` nao achou nenhum — mas a divergencia e decisao do dono.
-- Itens do roadmap ainda **ausentes** do codigo, conferidos por grep: multi-region/data residency,
-  FinOps, forensics/chain of custody (exportação WORM com cadeia de custódia), DSAR self-service,
-  focus time, benchmarking normalizado, process mining/ROI e OCR/fingerprint DLP dentro do agente.
+- Itens que este arquivo listava como **ausentes** e que ja estao em producao (conferido em
+  `475b7d0`): residencia de dados multi-regiao e painel de custo por empresa (#472,
+  `src/pages/admin/FinopsPage.tsx`), RTO/RPO medido e custodia da prova (#474,
+  `src/pages/admin/ForensicsPage.tsx`), benchmarking normalizado entre setores (#477,
+  `src/pages/admin/BenchmarkingPage.tsx`), tempo de foco derivado da atividade coletada (#476,
+  `src/pages/admin/FocusTimePage.tsx`), mineracao do ciclo de incidentes e ROI (#478,
+  `src/pages/admin/ProcessMiningPage.tsx`) e pedidos do titular LGPD / DSAR ponta a ponta (#438,
+  `src/pages/admin/DsarRequestsPage.tsx`). **Nao reimplementar**: qualquer plano que ainda peca
+  esses itens esta lendo uma versao velha deste arquivo.
+- Item ainda **ausente**, conferido por grep em `src/` e `supabase/`: OCR/fingerprint DLP dentro do
+  agente desktop.
 - **Já entregues** (antes listados aqui como ausentes): SAML 2.0 / OIDC / SCIM 2.0
   (`sso_identity_providers`, `scim_tokens`, `sso_group_role_mappings`, edge `scim-v2` e a tela
   `/admin/sso`); `compliance_frameworks/controls/evidence`; privacy-first (blur), watermarking e
