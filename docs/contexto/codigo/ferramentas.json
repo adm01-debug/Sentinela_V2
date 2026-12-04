@@ -1298,7 +1298,7 @@
    {
     "pacote": "@sentry/react",
     "servico": "Sentry",
-    "versao": "^11.2.0"
+    "versao": "^11.21.0"
    },
    {
     "pacote": "@supabase/supabase-js",

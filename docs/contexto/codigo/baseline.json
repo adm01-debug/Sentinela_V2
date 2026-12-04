@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fc69aa804cc4ca6ed3f4ced8f9650cfebc8f9a36",
+  "commit": "629c1beeacb774182e4071792f4ce2f4ddd2419c",
   "branch": "main",
-  "data_commit": "2026-12-04T20:02:35-03:00",
+  "data_commit": "2026-12-04T20:02:42-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "629c1beea",
+    "data": "2026-12-04",
+    "assunto": "chore(deps): bump @sentry/react from 11.20.0 to 11.21.0 (#469)"
+   },
+   {
+    "sha": "2d057b52b",
+    "data": "2026-12-04",
+    "assunto": "chore(deps): bump @hookform/resolvers from 7.0.9 to 7.0.10 (#468)"
+   },
    {
     "sha": "fc69aa804",
     "data": "2026-12-04",
@@ -121,16 +131,6 @@
     "sha": "7adc90e51",
     "data": "2026-12-04",
     "assunto": "feat(infra): RTO/RPO medido dos drills e custodia da prova (#474)"
-   },
-   {
-    "sha": "bf8431f25",
-    "data": "2026-12-04",
-    "assunto": "feat(finops): residencia de dados multi-regiao e painel de custo por empresa (#472)"
-   },
-   {
-    "sha": "6f07fd3ea",
-    "data": "2026-12-03",
-    "assunto": "feat(privacidade): modo privacy-first e marca dagua nas capturas de tela (#464)"
    }
   ],
   "arquivos_mudados_7d": 351,
@@ -164,6 +164,10 @@
     "mudancas": 28
    },
    {
+    "pasta": "package-lock.json",
+    "mudancas": 23
+   },
+   {
     "pasta": "scripts/ci/prettier-baseline.json",
     "mudancas": 23
    },
@@ -172,20 +176,16 @@
     "mudancas": 22
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 21
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 20
    },
    {
-    "pasta": ".github/workflows/ci.yml",
+    "pasta": "package.json",
     "mudancas": 20
    },
    {
     "pasta": "supabase/functions/delete-user-data",
     "mudancas": 20
-   },
-   {
-    "pasta": "package.json",
-    "mudancas": 18
    },
    {
     "pasta": "supabase/config.toml",
@@ -202,19 +202,19 @@
     "mudancas": 43
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 33
+   },
+   {
     "arquivo": "src/components/AppSidebar.tsx",
     "mudancas": 32
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "package.json",
     "mudancas": 31
    },
    {
     "arquivo": "docs/pendencias/_linha-de-base.md",
-    "mudancas": 29
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 29
    },
    {
@@ -305,7 +305,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 18
+    "commits": 20
    },
    {
     "autor": "github-actions[bot]",
