@@ -5181,23 +5181,41 @@ export type Database = {
       profiles: {
         Row: {
           created_at: string;
+          department: string | null;
+          deprovisioned_at: string | null;
           email: string;
+          external_id: string | null;
           full_name: string | null;
           id: string;
+          idp_id: string | null;
+          last_sso_login_at: string | null;
+          provisioned_by: string;
           updated_at: string;
         };
         Insert: {
           created_at?: string;
+          department?: string | null;
+          deprovisioned_at?: string | null;
           email: string;
+          external_id?: string | null;
           full_name?: string | null;
           id: string;
+          idp_id?: string | null;
+          last_sso_login_at?: string | null;
+          provisioned_by?: string;
           updated_at?: string;
         };
         Update: {
           created_at?: string;
+          department?: string | null;
+          deprovisioned_at?: string | null;
           email?: string;
+          external_id?: string | null;
           full_name?: string | null;
           id?: string;
+          idp_id?: string | null;
+          last_sso_login_at?: string | null;
+          provisioned_by?: string;
           updated_at?: string;
         };
         Relationships: [];
@@ -5931,6 +5949,153 @@ export type Database = {
           recipients?: string[];
           report_type?: string;
           schedule?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      scim_tokens: {
+        Row: {
+          company_id: string;
+          created_at: string;
+          created_by: string | null;
+          expires_at: string | null;
+          id: string;
+          label: string;
+          last_used_at: string | null;
+          revoked_at: string | null;
+          scopes: string[];
+          token_hash: string;
+          token_prefix: string;
+        };
+        Insert: {
+          company_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          expires_at?: string | null;
+          id?: string;
+          label: string;
+          last_used_at?: string | null;
+          revoked_at?: string | null;
+          scopes?: string[];
+          token_hash: string;
+          token_prefix: string;
+        };
+        Update: {
+          company_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          expires_at?: string | null;
+          id?: string;
+          label?: string;
+          last_used_at?: string | null;
+          revoked_at?: string | null;
+          scopes?: string[];
+          token_hash?: string;
+          token_prefix?: string;
+        };
+        Relationships: [];
+      };
+      sso_group_role_mappings: {
+        Row: {
+          app_role: Database["public"]["Enums"]["app_role"];
+          company_id: string;
+          company_role: string | null;
+          created_at: string;
+          id: string;
+          idp_group: string;
+          provider_id: string;
+        };
+        Insert: {
+          app_role?: Database["public"]["Enums"]["app_role"];
+          company_id: string;
+          company_role?: string | null;
+          created_at?: string;
+          id?: string;
+          idp_group: string;
+          provider_id: string;
+        };
+        Update: {
+          app_role?: Database["public"]["Enums"]["app_role"];
+          company_id?: string;
+          company_role?: string | null;
+          created_at?: string;
+          id?: string;
+          idp_group?: string;
+          provider_id?: string;
+        };
+        Relationships: [];
+      };
+      sso_identity_providers: {
+        Row: {
+          acs_url: string | null;
+          attribute_mapping: Json;
+          auto_provision: boolean;
+          client_id: string | null;
+          client_secret_ref: string | null;
+          company_id: string;
+          created_at: string;
+          created_by: string | null;
+          default_company_role: string | null;
+          default_role: string;
+          domains: string[];
+          entity_id: string | null;
+          id: string;
+          idp_certificate: string | null;
+          idp_metadata_url: string | null;
+          idp_metadata_xml: string | null;
+          is_active: boolean;
+          issuer_url: string | null;
+          name: string;
+          protocol: string;
+          scopes: string;
+          updated_at: string;
+        };
+        Insert: {
+          acs_url?: string | null;
+          attribute_mapping?: Json;
+          auto_provision?: boolean;
+          client_id?: string | null;
+          client_secret_ref?: string | null;
+          company_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          default_company_role?: string | null;
+          default_role?: string;
+          domains?: string[];
+          entity_id?: string | null;
+          id?: string;
+          idp_certificate?: string | null;
+          idp_metadata_url?: string | null;
+          idp_metadata_xml?: string | null;
+          is_active?: boolean;
+          issuer_url?: string | null;
+          name: string;
+          protocol: string;
+          scopes?: string;
+          updated_at?: string;
+        };
+        Update: {
+          acs_url?: string | null;
+          attribute_mapping?: Json;
+          auto_provision?: boolean;
+          client_id?: string | null;
+          client_secret_ref?: string | null;
+          company_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          default_company_role?: string | null;
+          default_role?: string;
+          domains?: string[];
+          entity_id?: string | null;
+          id?: string;
+          idp_certificate?: string | null;
+          idp_metadata_url?: string | null;
+          idp_metadata_xml?: string | null;
+          is_active?: boolean;
+          issuer_url?: string | null;
+          name?: string;
+          protocol?: string;
+          scopes?: string;
           updated_at?: string;
         };
         Relationships: [];
@@ -8211,6 +8376,12 @@ export type Database = {
         Args: { p_days_to_keep?: number };
         Returns: number;
       };
+      create_scim_token: {
+        Args: { _company_id: string; _label: string; _expires_at?: string | null };
+        Returns: Json;
+      };
+      resolve_sso_provider: { Args: { _email: string }; Returns: Json };
+      revoke_scim_token: { Args: { _token_id: string }; Returns: undefined };
       cleanup_old_edge_function_logs: { Args: never; Returns: number };
       cleanup_rate_limit_logs: { Args: never; Returns: number };
       cleanup_slack_dlq_old_items: { Args: never; Returns: number };

@@ -167,6 +167,7 @@ const navSections: NavSection[] = [
       { icon: FileCheck, labelKey: "nav.compliance", path: "/compliance" },
       { icon: FileCheck, labelKey: "Normas de Conformidade", path: "/admin/compliance-frameworks" },
       { icon: EyeOff, labelKey: "Privacidade das Capturas", path: "/admin/screen-capture-privacy" },
+      { icon: Fingerprint, labelKey: "SSO e Provisionamento", path: ROUTES.ADMIN_SSO },
       {
         icon: ClipboardCheck,
         labelKey: "Relatório de Ciência LGPD",
