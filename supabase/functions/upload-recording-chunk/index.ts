@@ -1,11 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
-<<<<<<< HEAD
 import { consumeTieredRateLimit, tiered429 } from "../_shared/rateLimitTiered.ts";
-=======
-import { checkRateLimit } from "../_shared/rateLimiting.ts";
->>>>>>> 162d07ddf (fix(edge): remove o parametro generico de Uint8Array que o deno nao resolve)
 import { Logger } from "../_shared/logger.ts";
 import { validateInput, createValidationErrorResponse } from "../_shared/validation.ts";
 
@@ -47,18 +43,14 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
-function decodeBase64(value: string): Uint8Array {
+function decodeBase64(value: string): Uint8Array<ArrayBuffer> {
   const binary = atob(value);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return bytes;
 }
 
-<<<<<<< HEAD
-async function sha256Hex(bytes: Uint8Array): Promise<string> {
-=======
-async function sha256Hex(bytes: Uint8Array): Promise<string> {
->>>>>>> 162d07ddf (fix(edge): remove o parametro generico de Uint8Array que o deno nao resolve)
+async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(digest))
     .map((b) => b.toString(16).padStart(2, "0"))
@@ -111,7 +103,6 @@ serve(async (req) => {
     agentKeyId = authData.id;
     companyId = authData.company_id ?? undefined;
 
-<<<<<<< HEAD
     // 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de
     // fila offline com 30/min e o enterprise sobe para 300/min sem deploy).
     const rateLimit = await consumeTieredRateLimit(supabase, {
@@ -121,25 +112,15 @@ serve(async (req) => {
       companyId,
       logViolation: true,
     });
-=======
-    // 2. Rate limit (1 trecho/min esperado; 30/min cobre replay de fila offline)
-    const rateLimit = await checkRateLimit(`agent:${agentKeyId}`, "upload-recording-chunk", 30, 60);
->>>>>>> 162d07ddf (fix(edge): remove o parametro generico de Uint8Array que o deno nao resolve)
     if (!rateLimit.allowed) {
       await logger.log(supabase, {
         status: 429,
         method: req.method,
         agent_key_id: agentKeyId,
         company_id: companyId,
-<<<<<<< HEAD
         error_message: `Rate limit exceeded (plano ${rateLimit.plan}, teto ${rateLimit.maxRequests})`,
       });
       return tiered429(rateLimit, corsHeaders);
-=======
-        error_message: "Rate limit exceeded",
-      });
-      return json({ error: "Rate limit exceeded", retry_after: rateLimit.retryAfter }, 429);
->>>>>>> 162d07ddf (fix(edge): remove o parametro generico de Uint8Array que o deno nao resolve)
     }
 
     // 3. Validação de entrada
@@ -158,7 +139,7 @@ serve(async (req) => {
     const payload = validation.data;
 
     // 4. Decodificação + verificação de integridade
-    let bytes: Uint8Array;
+    let bytes: Uint8Array<ArrayBuffer>;
     try {
       bytes = decodeBase64(payload.chunk_base64);
     } catch {
