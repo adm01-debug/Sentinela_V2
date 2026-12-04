@@ -1,23 +1,42 @@
 name: Desktop Build
 on:
   push:
-    paths: ['desktop-agent/**']
+    paths: ["desktop-agent/**"]
+  pull_request:
+    paths: ["desktop-agent/**"]
 permissions:
   contents: read
 jobs:
   # The desktop agent depends on native modules (iohook, screenshot-desktop,
-  # active-win) and is packaged with electron-builder --win, none of which can
-  # run on hosted CI runners. We therefore validate the agent by type-checking
-  # it (deps installed with --ignore-scripts to skip native compilation).
-  # Packaging the installer happens in the release pipeline on a Windows host.
-  typecheck:
-    runs-on: ubuntu-latest
+  # active-win), so it is type-checked and bundled on each of the three target
+  # operating systems. `--ignore-scripts` skips native compilation (not needed
+  # for typecheck or for the Vite bundle, which keeps those modules external)
+  # and `electron-builder --dir` produces an unpacked app for the current OS —
+  # no installer is signed or published from CI.
+  #
+  # Before 261203 this job ran only on ubuntu-latest and never bundled, so a
+  # broken `electron-vite` config (missing entry points) went unnoticed: the
+  # agent could not be packaged at all.
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop-agent
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: '20'
-      - run: cd desktop-agent && npm ci --ignore-scripts
-      - run: cd desktop-agent && npm run typecheck
+          node-version: "20"
+      - run: npm ci --ignore-scripts
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Bundle (main, preload, renderer)
+        run: npx electron-vite build
+      - name: Pacote nao assinado para este sistema
+        run: npx electron-builder --dir --publish never
