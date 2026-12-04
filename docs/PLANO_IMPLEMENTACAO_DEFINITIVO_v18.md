@@ -1,5 +1,19 @@
 # 🎯 PLANO DE IMPLEMENTAÇÃO DEFINITIVO - SENTINELA v18
 
+> **AVISO (revisado em 04/12/2026) - este documento esta OBSOLETO como fonte de trabalho.**
+>
+> Ele foi gerado em 13/01/2026 por um agente que leu o repositorio **errado**
+> (`https://github.com/adm01-debug/sentinela`, nao `Sentinela_V2`), e as metricas da
+> secao abaixo nao correspondem a este projeto.
+>
+> Os "gaps criticos" que ele aponta nao existem: `src/guards/index.tsx` existe e protege
+> as rotas, e a maioria dos itens de "componentes faltando" (`src/components/charts/*`,
+> `components/forms/*`) esta em producao.
+>
+> **Nao implemente nada deste arquivo sem conferir no codigo antes.** A fonte atual de
+> pendencias reais e `docs/pendencias/_linha-de-base.md`. Este texto fica no repositorio
+> apenas como registro historico.
+
 **Data:** 12/01/2026  
 **Versão Atual:** v17.x  
 **Versão Alvo:** v18.0.0  
