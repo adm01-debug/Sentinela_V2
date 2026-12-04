@@ -1,0 +1,287 @@
+import { useState } from "react";
+import { BarChart3, Clock, TrendingUp, Zap } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { EmptyState } from "@/components/EmptyState";
+import { diaLocal, useFocusBlocks, useFocusTime } from "@/hooks/useFocusTime";
+import { useToast } from "@/hooks/use-toast";
+
+function duration(seg: number): string {
+  if (!seg) return "—";
+  const h = Math.floor(seg / 3600);
+  const m = Math.round((seg % 3600) / 60);
+  if (h) return `${h}h${String(m).padStart(2, "0")}`;
+  return `${m}min`;
+}
+
+function hora(iso: string): string {
+  return new Date(iso).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
+
+/**
+ * Focus time.
+ *
+ * Os numeros vem de `focus_daily_summary` / `focus_blocks_for_day`, derivados
+ * das amostras de `keystroke_logs` que o agente ja enviava. Nao ha coleta nova
+ * nem metrica inventada: dia sem amostra aparece vazio, nao com zero.
+ */
+export default function FocusTimePage() {
+  const { toast } = useToast();
+  const [companyId, setCompanyId] = useState<string | null>(null);
+  const [day, setDay] = useState(diaLocal());
+  const [selected, setSelected] = useState<string | null>(null);
+
+  const focus = useFocusTime(companyId, day);
+  const { companies, empresa, summary, isLoading, error, settings, saveSettings } = focus;
+  const { data: blocks, error: blocksError } = useFocusBlocks(selected, empresa, day);
+
+  const totalFoco = summary.reduce((s, r) => s + r.focus_seconds, 0);
+  const mediaRatio =
+    summary.length > 0
+      ? summary.reduce((s, r) => s + Number(r.focus_ratio), 0) / summary.length
+      : 0;
+  const maiorBloco = summary.reduce((m, r) => Math.max(m, r.longest_block_seconds), 0);
+
+  const handleSave = async (minBlock: number, minBreak: number) => {
+    try {
+      await saveSettings.mutateAsync({ minBlock, minBreak });
+      toast({ title: "Limiares salvos", description: "O recalculo usa os novos valores." });
+    } catch (e) {
+      toast({
+        title: "Nao foi possivel salvar",
+        description: e instanceof Error ? e.message : String(e),
+        variant: "destructive",
+      });
+    }
+  };
+
+  return (
+    <div className="space-y-6 p-6">
+      <div>
+        <h1 className="flex items-center gap-2 text-2xl font-semibold">
+          <Zap className="h-6 w-6" />
+          Tempo de Foco
+        </h1>
+        <p className="text-muted-foreground text-sm">
+          Derivado das amostras de atividade que o agente ja coletava. Nao ha monitoramento novo.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-end gap-4">
+        {companies.length > 1 && (
+          <div className="space-y-1">
+            <Label>Empresa</Label>
+            <Select value={empresa ?? ""} onValueChange={setCompanyId}>
+              <SelectTrigger className="w-56">
+                <SelectValue placeholder="Selecione" />
+              </SelectTrigger>
+              <SelectContent>
+                {companies.map((c) => (
+                  <SelectItem key={c.id} value={c.id}>
+                    {c.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
+        <div className="space-y-1">
+          <Label htmlFor="ft-day">Dia</Label>
+          <Input
+            id="ft-day"
+            type="date"
+            value={day}
+            max={diaLocal()}
+            onChange={(e) => setDay(e.target.value)}
+            className="w-44"
+          />
+        </div>
+        <div className="space-y-1">
+          <Label>Bloco minimo (min)</Label>
+          <Input
+            type="number"
+            min={1}
+            max={240}
+            defaultValue={Math.round((settings?.focus_min_block_seconds ?? 900) / 60)}
+            onBlur={(e) => {
+              const v = Number(e.target.value);
+              if (Number.isFinite(v) && v > 0)
+                void handleSave(v * 60, settings?.focus_min_break_seconds ?? 300);
+            }}
+            className="w-32"
+          />
+        </div>
+        <div className="space-y-1">
+          <Label>Pausa que quebra (min)</Label>
+          <Input
+            type="number"
+            min={0}
+            max={60}
+            defaultValue={Math.round((settings?.focus_min_break_seconds ?? 300) / 60)}
+            onBlur={(e) => {
+              const v = Number(e.target.value);
+              if (Number.isFinite(v) && v >= 0)
+                void handleSave(settings?.focus_min_block_seconds ?? 900, v * 60);
+            }}
+            className="w-32"
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription>Tempo em foco no dia</CardDescription>
+            <CardTitle className="text-2xl">{duration(totalFoco)}</CardTitle>
+          </CardHeader>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription>Proporcao do tempo ativo</CardDescription>
+            <CardTitle className="text-2xl">{mediaRatio.toFixed(1)}%</CardTitle>
+          </CardHeader>
+        </Card>
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription>Maior bloco ininterrupto</CardDescription>
+            <CardTitle className="text-2xl">{duration(maiorBloco)}</CardTitle>
+          </CardHeader>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <BarChart3 className="h-4 w-4" />
+            Por colaborador
+          </CardTitle>
+          <CardDescription>Clique em uma linha para ver os blocos do dia.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <div className="space-y-2">
+              {[0, 1, 2].map((i) => (
+                <Skeleton key={i} className="h-10 w-full" />
+              ))}
+            </div>
+          ) : error ? (
+            <p className="text-destructive text-sm">
+              Nao foi possivel carregar: {error instanceof Error ? error.message : String(error)}
+            </p>
+          ) : summary.length === 0 ? (
+            <EmptyState
+              icon={Clock}
+              title="Sem atividade neste dia"
+              description="Nenhuma amostra de atividade coletada. Escolha outro dia ou verifique o agente."
+            />
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Colaborador</TableHead>
+                  <TableHead>Foco</TableHead>
+                  <TableHead>Ativo</TableHead>
+                  <TableHead>Blocos</TableHead>
+                  <TableHead>Maior bloco</TableHead>
+                  <TableHead>Interrupcoes</TableHead>
+                  <TableHead>% em foco</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {summary.map((r) => (
+                  <TableRow
+                    key={r.employee_name}
+                    className="cursor-pointer"
+                    onClick={() => setSelected(r.employee_name)}
+                  >
+                    <TableCell className="font-medium">{r.employee_name}</TableCell>
+                    <TableCell>{duration(r.focus_seconds)}</TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {duration(r.active_seconds)}
+                    </TableCell>
+                    <TableCell>{r.blocks}</TableCell>
+                    <TableCell>{duration(r.longest_block_seconds)}</TableCell>
+                    <TableCell>
+                      <Badge variant={r.interruptions > 5 ? "destructive" : "secondary"}>
+                        {r.interruptions}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-1">
+                        <TrendingUp className="text-muted-foreground h-3 w-3" />
+                        {Number(r.focus_ratio).toFixed(1)}%
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+
+      {selected && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Blocos de {selected}</CardTitle>
+            <CardDescription>
+              {blocksError
+                ? `Erro: ${blocksError instanceof Error ? blocksError.message : String(blocksError)}`
+                : "Periodos continuos com interrupcao menor que a pausa configurada."}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {!blocks?.length ? (
+              <p className="text-muted-foreground text-sm">
+                Nenhum bloco acima do minimo neste dia.
+              </p>
+            ) : (
+              <div className="space-y-2">
+                {blocks.map((b) => (
+                  <div
+                    key={b.block_start}
+                    className="flex items-center justify-between rounded-md border px-3 py-2 text-sm"
+                  >
+                    <span className="font-mono">
+                      {hora(b.block_start)} — {hora(b.block_end)}
+                    </span>
+                    <span className="text-muted-foreground">{duration(b.duration_seconds)}</span>
+                    <div className="flex gap-1">
+                      {(b.apps ?? []).slice(0, 3).map((a) => (
+                        <Badge key={a} variant="outline" className="text-xs">
+                          {a}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            <Button variant="ghost" size="sm" className="mt-3" onClick={() => setSelected(null)}>
+              Fechar
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}

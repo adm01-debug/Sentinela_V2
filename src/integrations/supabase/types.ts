@@ -5652,6 +5652,30 @@ export type Database = {
         };
         Relationships: [];
       };
+      focus_settings: {
+        Row: {
+          company_id: string;
+          created_at: string;
+          focus_min_block_seconds: number;
+          focus_min_break_seconds: number;
+          updated_at: string;
+        };
+        Insert: {
+          company_id: string;
+          created_at?: string;
+          focus_min_block_seconds?: number;
+          focus_min_break_seconds?: number;
+          updated_at?: string;
+        };
+        Update: {
+          company_id?: string;
+          created_at?: string;
+          focus_min_block_seconds?: number;
+          focus_min_break_seconds?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       dr_drills: {
         Row: {
           conducted_by: string | null;
@@ -8692,6 +8716,33 @@ export type Database = {
           p_details?: Json;
         };
         Returns: string;
+      };
+      focus_thresholds: {
+        Args: { p_company: string };
+        Returns: { min_block_seconds: number; min_break_seconds: number }[];
+      };
+      focus_blocks_for_day: {
+        Args: { p_employee: string; p_day: string; p_company?: string | null };
+        Returns: {
+          block_start: string;
+          block_end: string;
+          duration_seconds: number;
+          active_seconds: number;
+          apps: string[] | null;
+        }[];
+      };
+      focus_daily_summary: {
+        Args: { p_day?: string; p_company?: string | null };
+        Returns: {
+          employee_name: string;
+          company_id: string;
+          focus_seconds: number;
+          active_seconds: number;
+          blocks: number;
+          longest_block_seconds: number;
+          interruptions: number;
+          focus_ratio: number;
+        }[];
       };
       check_rate_limit: {
         Args: {
