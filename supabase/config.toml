@@ -69,6 +69,8 @@ verify_jwt = false
 verify_jwt = true
 [functions.process-violation-alert]
 verify_jwt = false
+[functions.scim-v2]
+verify_jwt = false
 [functions.rate-limit-logs]
 verify_jwt = true
 [functions.risk-score-calculator]

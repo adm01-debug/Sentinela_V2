@@ -1,0 +1,310 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+
+/**
+ * SSO corporativo: provedores de identidade (SAML 2.0 / OIDC) e tokens SCIM 2.0.
+ *
+ * Por que existe: `docs/guides/SSO_SETUP.md` e `docs/ROADMAP_2026.md` prometem
+ * login federado e provisionamento automático, e nenhuma das duas coisas existia
+ * no código. As tabelas (`sso_identity_providers`, `scim_tokens`,
+ * `sso_group_role_mappings`) e o endpoint `/functions/v1/scim-v2` já existem; esta
+ * é a camada que liga a tela a eles.
+ *
+ * Regra de segurança: o token SCIM é devolvido pelo RPC `create_scim_token` uma
+ * única vez. O banco guarda só o SHA-256 — se o admin perder o valor, cria outro.
+ */
+
+export type SsoProtocol = "saml" | "oidc";
+
+export interface SsoProvider {
+  id: string;
+  company_id: string;
+  name: string;
+  protocol: SsoProtocol;
+  entity_id: string | null;
+  acs_url: string | null;
+  idp_metadata_url: string | null;
+  idp_certificate: string | null;
+  issuer_url: string | null;
+  client_id: string | null;
+  scopes: string;
+  domains: string[];
+  default_role: string;
+  auto_provision: boolean;
+  default_company_role: string | null;
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface ScimToken {
+  id: string;
+  company_id: string;
+  label: string;
+  token_prefix: string;
+  last_used_at: string | null;
+  expires_at: string | null;
+  revoked_at: string | null;
+  created_at: string;
+}
+
+export interface GroupRoleMapping {
+  id: string;
+  provider_id: string;
+  company_id: string;
+  idp_group: string;
+  app_role: string;
+  company_role: string | null;
+}
+
+export interface ProviderFormValues {
+  name: string;
+  protocol: SsoProtocol;
+  domains: string;
+  entity_id?: string;
+  acs_url?: string;
+  idp_metadata_url?: string;
+  idp_certificate?: string;
+  issuer_url?: string;
+  client_id?: string;
+  default_role: string;
+  auto_provision: boolean;
+  is_active: boolean;
+}
+
+/** Endereços que o IdP do cliente precisa cadastrar. */
+export function scimEndpoints(supabaseUrl: string) {
+  const base = `${supabaseUrl.replace(/\/$/, "")}/functions/v1/scim-v2`;
+  return { base, users: `${base}/Users`, groups: `${base}/Groups` };
+}
+
+/** URL do ACS/Redirect que o Supabase Auth usa no login federado. */
+export function ssoCallbackUrl(supabaseUrl: string) {
+  return `${supabaseUrl.replace(/\/$/, "")}/auth/v1/sso`;
+}
+
+export function splitDomains(value: string): string[] {
+  return value
+    .split(/[,\s;]+/)
+    .map((d) => d.trim().toLowerCase().replace(/^@/, ""))
+    .filter(Boolean);
+}
+
+export function useSsoProviders(companyId: string | null) {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+  const queryKey = ["sso-providers", companyId];
+
+  const providersQuery = useQuery({
+    queryKey,
+    enabled: Boolean(companyId),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("sso_identity_providers")
+        .select("*")
+        .eq("company_id", companyId as string)
+        .order("created_at");
+      if (error) throw error;
+      return (data ?? []) as SsoProvider[];
+    },
+  });
+
+  const tokensQuery = useQuery({
+    queryKey: ["scim-tokens", companyId],
+    enabled: Boolean(companyId),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("scim_tokens")
+        .select(
+          "id, company_id, label, token_prefix, last_used_at, expires_at, revoked_at, created_at"
+        )
+        .eq("company_id", companyId as string)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as ScimToken[];
+    },
+  });
+
+  const mappingsQuery = useQuery({
+    queryKey: ["sso-group-mappings", companyId],
+    enabled: Boolean(companyId),
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("sso_group_role_mappings")
+        .select("id, provider_id, company_id, idp_group, app_role, company_role")
+        .eq("company_id", companyId as string)
+        .order("idp_group");
+      if (error) throw error;
+      return (data ?? []) as GroupRoleMapping[];
+    },
+  });
+
+  const saveProvider = useMutation({
+    mutationFn: async (args: { id?: string; values: ProviderFormValues }) => {
+      if (!companyId) throw new Error("Selecione a empresa.");
+      const { values } = args;
+      const payload = {
+        company_id: companyId,
+        name: values.name.trim(),
+        protocol: values.protocol,
+        domains: splitDomains(values.domains),
+        default_role: values.default_role,
+        auto_provision: values.auto_provision,
+        is_active: values.is_active,
+        entity_id: values.entity_id?.trim() || null,
+        acs_url: values.acs_url?.trim() || null,
+        idp_metadata_url: values.idp_metadata_url?.trim() || null,
+        idp_certificate: values.idp_certificate?.trim() || null,
+        issuer_url: values.issuer_url?.trim() || null,
+        client_id: values.client_id?.trim() || null,
+        updated_at: new Date().toISOString(),
+      };
+
+      if (args.id) {
+        const { error } = await supabase
+          .from("sso_identity_providers")
+          .update(payload)
+          .eq("id", args.id);
+        if (error) throw error;
+        return;
+      }
+
+      const { data: userData } = await supabase.auth.getUser();
+      const { error } = await supabase
+        .from("sso_identity_providers")
+        .insert({ ...payload, created_by: userData.user?.id ?? null });
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey });
+      toast({ title: "Provedor de identidade salvo" });
+    },
+    onError: (error: Error) =>
+      toast({
+        title: "Não foi possível salvar o provedor",
+        description: error.message,
+        variant: "destructive",
+      }),
+  });
+
+  const removeProvider = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("sso_identity_providers").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey });
+      toast({ title: "Provedor removido" });
+    },
+    onError: (error: Error) =>
+      toast({
+        title: "Não foi possível remover",
+        description: error.message,
+        variant: "destructive",
+      }),
+  });
+
+  const createToken = useMutation({
+    mutationFn: async (label: string) => {
+      if (!companyId) throw new Error("Selecione a empresa.");
+      const { data, error } = await supabase.rpc("create_scim_token", {
+        _company_id: companyId,
+        _label: label.trim() || "SCIM",
+      });
+      if (error) throw error;
+      const parsed = data as { id: string; token: string; prefix: string } | null;
+      if (!parsed?.token) throw new Error("O servidor não devolveu o token.");
+      return parsed;
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["scim-tokens", companyId] });
+    },
+    onError: (error: Error) =>
+      toast({
+        title: "Não foi possível criar o token SCIM",
+        description: error.message,
+        variant: "destructive",
+      }),
+  });
+
+  const revokeToken = useMutation({
+    mutationFn: async (tokenId: string) => {
+      const { error } = await supabase.rpc("revoke_scim_token", { _token_id: tokenId });
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["scim-tokens", companyId] });
+      toast({ title: "Token SCIM revogado" });
+    },
+    onError: (error: Error) =>
+      toast({
+        title: "Não foi possível revogar",
+        description: error.message,
+        variant: "destructive",
+      }),
+  });
+
+  const saveMapping = useMutation({
+    mutationFn: async (args: {
+      providerId: string;
+      idpGroup: string;
+      appRole: string;
+      companyRole: string;
+    }) => {
+      if (!companyId) throw new Error("Selecione a empresa.");
+      const { error } = await supabase.from("sso_group_role_mappings").upsert(
+        {
+          provider_id: args.providerId,
+          company_id: companyId,
+          idp_group: args.idpGroup.trim(),
+          app_role: args.appRole,
+          company_role: args.companyRole.trim() || null,
+        },
+        { onConflict: "provider_id,idp_group" }
+      );
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["sso-group-mappings", companyId] });
+      toast({ title: "Mapeamento de grupo salvo" });
+    },
+    onError: (error: Error) =>
+      toast({
+        title: "Não foi possível salvar o mapeamento",
+        description: error.message,
+        variant: "destructive",
+      }),
+  });
+
+  const removeMapping = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("sso_group_role_mappings").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["sso-group-mappings", companyId] });
+      toast({ title: "Mapeamento removido" });
+    },
+    onError: (error: Error) =>
+      toast({
+        title: "Não foi possível remover",
+        description: error.message,
+        variant: "destructive",
+      }),
+  });
+
+  return {
+    providers: providersQuery.data ?? [],
+    tokens: tokensQuery.data ?? [],
+    mappings: mappingsQuery.data ?? [],
+    isLoading: providersQuery.isLoading || tokensQuery.isLoading || mappingsQuery.isLoading,
+    isError: providersQuery.isError || tokensQuery.isError || mappingsQuery.isError,
+    error: (providersQuery.error ?? tokensQuery.error ?? mappingsQuery.error) as Error | null,
+    saveProvider,
+    removeProvider,
+    createToken,
+    revokeToken,
+    saveMapping,
+    removeMapping,
+  };
+}

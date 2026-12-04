@@ -55,6 +55,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "predict-anomaly", group: "Analise", label: "Previsao de anomalia" },
   { name: "process-violation-alert", group: "Funcao essencial", label: "Alerta de violação" },
   { name: "rate-limit-logs", group: "Infraestrutura", label: "Limite de logs" },
+  { name: "scim-v2", group: "Integracoes", label: "Provisionamento SCIM" },
   { name: "risk-score-calculator", group: "Analise", label: "Score de risco" },
   { name: "send-email-notification", group: "Comunicacao", label: "E-mail" },
   { name: "send-password-reset", group: "Autenticacao", label: "Redefinicao de senha" },
