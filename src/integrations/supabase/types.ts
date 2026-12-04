@@ -1317,6 +1317,180 @@ export type Database = {
         };
         Relationships: [];
       };
+      company_region_history: {
+        Row: {
+          bucket_id: string | null;
+          changed_at: string;
+          changed_by: string | null;
+          company_id: string;
+          id: string;
+          reason: string | null;
+          region_code: string;
+        };
+        Insert: {
+          bucket_id?: string | null;
+          changed_at?: string;
+          changed_by?: string | null;
+          company_id: string;
+          id?: string;
+          reason?: string | null;
+          region_code: string;
+        };
+        Update: {
+          bucket_id?: string | null;
+          changed_at?: string;
+          changed_by?: string | null;
+          company_id?: string;
+          id?: string;
+          reason?: string | null;
+          region_code?: string;
+        };
+        Relationships: [];
+      };
+      company_regions: {
+        Row: {
+          bucket_id: string | null;
+          company_id: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          is_default: boolean;
+          notes: string | null;
+          region_code: string;
+          updated_at: string;
+        };
+        Insert: {
+          bucket_id?: string | null;
+          company_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          is_default?: boolean;
+          notes?: string | null;
+          region_code: string;
+          updated_at?: string;
+        };
+        Update: {
+          bucket_id?: string | null;
+          company_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          is_default?: boolean;
+          notes?: string | null;
+          region_code?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      cost_rates: {
+        Row: {
+          category: string;
+          company_id: string | null;
+          created_at: string;
+          effective_from: string;
+          id: string;
+          unit: string;
+          unit_price_usd: number;
+        };
+        Insert: {
+          category: string;
+          company_id?: string | null;
+          created_at?: string;
+          effective_from?: string;
+          id?: string;
+          unit: string;
+          unit_price_usd: number;
+        };
+        Update: {
+          category?: string;
+          company_id?: string | null;
+          created_at?: string;
+          effective_from?: string;
+          id?: string;
+          unit?: string;
+          unit_price_usd?: number;
+        };
+        Relationships: [];
+      };
+      data_regions: {
+        Row: {
+          code: string;
+          created_at: string;
+          is_active: boolean;
+          legal_basis: string | null;
+          name: string;
+          storage_endpoint: string | null;
+        };
+        Insert: {
+          code: string;
+          created_at?: string;
+          is_active?: boolean;
+          legal_basis?: string | null;
+          name: string;
+          storage_endpoint?: string | null;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          is_active?: boolean;
+          legal_basis?: string | null;
+          name?: string;
+          storage_endpoint?: string | null;
+        };
+        Relationships: [];
+      };
+      finops_monthly_snapshots: {
+        Row: {
+          ai_analyses: number;
+          ai_usd: number;
+          company_id: string;
+          cost_per_employee_usd: number;
+          edge_invocations: number;
+          edge_usd: number;
+          generated_at: string;
+          generated_by: string | null;
+          headcount: number;
+          id: string;
+          period_start: string;
+          storage_bytes: number;
+          storage_usd: number;
+          total_usd: number;
+        };
+        Insert: {
+          ai_analyses?: number;
+          ai_usd?: number;
+          company_id: string;
+          cost_per_employee_usd?: number;
+          edge_invocations?: number;
+          edge_usd?: number;
+          generated_at?: string;
+          generated_by?: string | null;
+          headcount?: number;
+          id?: string;
+          period_start: string;
+          storage_bytes?: number;
+          storage_usd?: number;
+          total_usd?: number;
+        };
+        Update: {
+          ai_analyses?: number;
+          ai_usd?: number;
+          company_id?: string;
+          cost_per_employee_usd?: number;
+          edge_invocations?: number;
+          edge_usd?: number;
+          generated_at?: string;
+          generated_by?: string | null;
+          headcount?: number;
+          id?: string;
+          period_start?: string;
+          storage_bytes?: number;
+          storage_usd?: number;
+          total_usd?: number;
+        };
+        Relationships: [];
+      };
       companies: {
         Row: {
           created_at: string;
@@ -8196,6 +8370,22 @@ export type Database = {
       };
     };
     Functions: {
+      compute_company_finops: {
+        Args: { _company_id: string; _from?: string; _to?: string };
+        Returns: Json;
+      };
+      get_company_finops: {
+        Args: { _company_id: string; _from?: string; _to?: string };
+        Returns: Json;
+      };
+      resolve_storage_region: {
+        Args: { _bucket_id?: string; _company_id: string };
+        Returns: Json;
+      };
+      snapshot_company_finops: {
+        Args: { _company_id: string; _period_start?: string };
+        Returns: string;
+      };
       check_rate_limit: {
         Args: {
           p_endpoint: string;

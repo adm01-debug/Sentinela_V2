@@ -92,6 +92,7 @@ const FeatureFlagsPage = lazy(() => import("@/pages/admin/FeatureFlagsPage"));
 const AppConfigPage = lazy(() => import("@/pages/admin/AppConfigPage"));
 const PlanRequestsPage = lazy(() => import("@/pages/admin/PlanRequestsPage"));
 const DsarRequestsPage = lazy(() => import("@/pages/admin/DsarRequestsPage"));
+const FinopsPage = lazy(() => import("@/pages/admin/FinopsPage"));
 const MessageTemplatesPage = lazy(() => import("@/pages/admin/MessageTemplatesPage"));
 const RateLimitDashboardPage = lazy(() => import("@/pages/admin/RateLimitDashboardPage"));
 const MobileMonitoringPage = lazy(() => import("@/pages/admin/MobileMonitoringPage"));
@@ -409,6 +410,14 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <ComplianceFrameworksPage />
+              </AdminGuard>
+            }
+          />
+          <Route
+            path="/admin/finops"
+            element={
+              <AdminGuard>
+                <FinopsPage />
               </AdminGuard>
             }
           />
