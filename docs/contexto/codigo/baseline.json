@@ -133,7 +133,7 @@
     "assunto": "docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)"
    }
   ],
-  "arquivos_mudados_7d": 417,
+  "arquivos_mudados_7d": 413,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
