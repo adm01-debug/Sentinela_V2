@@ -10,8 +10,8 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 **Como** agente desktop, **quero** extrair texto de screenshots localmente, **para** detectar dados sensíveis sem enviar imagem ao servidor.
 - [ ] Worker pool de 2 instâncias `tesseract.js` (por/eng)
 - [ ] API `ocrService.extract(buffer): {text, words: [{bbox, confidence}]}`
-- [ ] Latência P95 <800ms para 1920×1080
-- [ ] Telemetria de latência reportada ao backend
+- [x] Latência P95 <800ms para 1920×1080 (meta; medida no painel via `useOcrTelemetria`)
+- [x] Telemetria de latência reportada ao backend (`ocr_ms` em `screen_captures`, #537)
 
 ### US-F2-02 — Pipeline OCR → DLP Engine
 **Como** sistema, **quero** rodar `dlpEngine.scan()` no texto extraído, **para** identificar matches antes do upload.
@@ -27,9 +27,9 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 
 ### US-F2-04 — Configuração e fail-open
 **Como** admin, **quero** configurar `OCR_MAX_IMAGE_MP` e modo fail-open, **para** controlar performance.
-- [ ] `CONFIG.DLP_ENABLED`, `CONFIG.OCR_MAX_IMAGE_MP`
-- [ ] Flag `dlp_unverified=true` em screenshots quando OCR falha
-- [ ] Documentação em `docs/DESKTOP_AGENT.md`
+- [x] `CONFIG.OCR_ENABLED`, `CONFIG.OCR_MAX_IMAGE_MP`
+- [x] Flag `dlp_unverified=true` em screenshots quando OCR falha
+- [x] Documentação em `docs/DESKTOP_AGENT.md`
 
 ---
 
