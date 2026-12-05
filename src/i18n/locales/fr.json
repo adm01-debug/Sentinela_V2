@@ -39,7 +39,10 @@
     "enabled": "Activé",
     "disabled": "Désactivé",
     "profile": "Profil",
-    "none": "Aucun"
+    "none": "Aucun",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "clearField": "Effacer le champ"
   },
   "nav": {
     "dashboard": "Tableau de bord",

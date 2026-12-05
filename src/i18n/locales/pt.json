@@ -39,7 +39,10 @@
     "enabled": "Habilitado",
     "disabled": "Desabilitado",
     "profile": "Perfil",
-    "none": "Nenhum"
+    "none": "Nenhum",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "clearField": "Limpar campo"
   },
   "nav": {
     "dashboard": "Dashboard",
