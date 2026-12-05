@@ -41,6 +41,11 @@ const ScreenshotDataSchema = z.object({
     .string()
     .regex(/^[a-f0-9]{64}$/)
     .optional(),
+  // Hash da imagem antes da redacao (US-F2-03): prova qual tela foi capturada.
+  original_hash: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
   // Telemetria do OCR (US-F2-01 / US-F3-03). O agente ja enviava e o schema
   // descartava: sem estes campos a metrica de latencia morria aqui.
   dlp_unverified: z.boolean().optional(),
@@ -271,6 +276,7 @@ serve(async (req) => {
             redaction_regions: sData.redaction_regions ?? 0,
             watermark_id: sData.watermark_id ?? null,
             content_hash: sData.content_hash ?? null,
+            original_hash: sData.original_hash ?? null,
             // Default `true`: agente antigo nao manda o campo e nao roda OCR,
             // entao a captura dele realmente nao foi verificada.
             dlp_unverified: sData.dlp_unverified ?? true,
