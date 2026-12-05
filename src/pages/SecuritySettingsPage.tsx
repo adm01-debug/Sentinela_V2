@@ -5,6 +5,7 @@ import { BlockedIPsPanel } from "@/components/BlockedIPsPanel";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ChangePasswordForm } from "@/components/security/ChangePasswordForm";
 import { SessionDevicesPanel } from "@/components/security/SessionDevicesPanel";
+import { ColorBlindModePanel } from "@/components/security/ColorBlindModePanel";
 
 export default function SecuritySettingsPage() {
   return (
@@ -60,6 +61,8 @@ export default function SecuritySettingsPage() {
           <SessionDevicesPanel />
         </CardContent>
       </Card>
+
+      <ColorBlindModePanel />
 
       <Card>
         <CardHeader>
