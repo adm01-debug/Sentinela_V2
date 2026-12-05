@@ -23,7 +23,9 @@ describe("pendingPermissionSteps", () => {
 
   it("nao pede nada quando ja esta pronto", () => {
     expect(
-      pendingPermissionSteps(relatorio({ screen: "granted", accessibility: "granted", ready: true }))
+      pendingPermissionSteps(
+        relatorio({ screen: "granted", accessibility: "granted", ready: true })
+      )
     ).toEqual([]);
   });
 

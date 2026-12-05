@@ -12,9 +12,7 @@
  * o teste rodar sem o portal real.
  */
 
-export type PortalResultado =
-  | { ok: true; uri: string }
-  | { ok: false; motivo: string };
+export type PortalResultado = { ok: true; uri: string } | { ok: false; motivo: string };
 
 /**
  * `Screenshot(parent_window, options)` devolve um `handle` (objeto) e o
@@ -59,7 +57,10 @@ export function interpretarRespostaPortal(saida: string): PortalResultado {
     // 1 = cancelado pelo usuario; 2 = outro erro do portal
     return {
       ok: false,
-      motivo: codigo === 1 ? "captura cancelada pelo usuario no portal" : `portal recusou (codigo ${codigo})`,
+      motivo:
+        codigo === 1
+          ? "captura cancelada pelo usuario no portal"
+          : `portal recusou (codigo ${codigo})`,
     };
   }
   const uri = saida.match(/'(file:\/\/[^']+)'/);

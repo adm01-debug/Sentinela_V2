@@ -87,13 +87,15 @@ export class ScreenshotService {
     const display = detectDisplayServer(process.platform, process.env);
     if (display === "wayland") {
       const { execFile } = await import("child_process");
-      const resultado = await capturarPeloPortal(display, (args) =>
-        new Promise((resolve, reject) => {
-          execFile(args[0], args.slice(1), { timeout: 60_000 }, (err, stdout, stderr) => {
-            if (err) reject(err);
-            else resolve({ stdout: String(stdout), stderr: String(stderr) });
-          });
-        })
+      const resultado = await capturarPeloPortal(
+        display,
+        (args) =>
+          new Promise((resolve, reject) => {
+            execFile(args[0], args.slice(1), { timeout: 60_000 }, (err, stdout, stderr) => {
+              if (err) reject(err);
+              else resolve({ stdout: String(stdout), stderr: String(stderr) });
+            });
+          })
       );
       if (!resultado.ok) {
         throw new Error(`captura Wayland falhou: ${resultado.motivo}`);

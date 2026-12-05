@@ -29,11 +29,7 @@ import { PolicySync } from "./services/dlp/policySync";
 import { ViolationNotifier } from "./services/violationNotifier";
 import { requestPermissions, buildPermissionReport } from "./services/permissions";
 import { detectDisplayServer, captureDiagnosis } from "./services/displayServer";
-import {
-  pendingPermissionSteps,
-  settingsUrl,
-  describePending,
-} from "./services/onboarding";
+import { pendingPermissionSteps, settingsUrl, describePending } from "./services/onboarding";
 
 // ============================================================
 // GLOBALS
