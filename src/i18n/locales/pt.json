@@ -184,5 +184,10 @@
     "unauthorized": "Acesso não autorizado",
     "networkError": "Erro de conexão",
     "tryAgain": "Tente novamente"
+  },
+  "a11y": {
+    "skipToContent": "Pular para o conteúdo principal",
+    "skipToNav": "Pular para a navegação",
+    "a11yLinksLabel": "Links de acessibilidade"
   }
 }

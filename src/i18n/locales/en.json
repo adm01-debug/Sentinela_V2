@@ -184,5 +184,10 @@
     "unauthorized": "Unauthorized access",
     "networkError": "Connection error",
     "tryAgain": "Try again"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "skipToNav": "Skip to navigation",
+    "a11yLinksLabel": "Accessibility links"
   }
 }
