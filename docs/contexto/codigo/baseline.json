@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "962cb2e1978dec6cd0a20f19b620b47e24495c2e",
+  "commit": "77df2ec81afc0d98ff70649ca7c733db7ef3331d",
   "branch": "main",
-  "data_commit": "2026-12-05T09:21:09-03:00",
+  "data_commit": "2026-12-05T10:58:13-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "77df2ec81",
+    "data": "2026-12-05",
+    "assunto": "fix(i18n): completar traducao de fr, de e it e travar a paridade no CI (#504)"
+   },
    {
     "sha": "962cb2e19",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "90bf1d721",
     "data": "2026-12-04",
     "assunto": "fix(seguranca): revoga TRUNCATE de anon e authenticated no schema public (#483)"
-   },
-   {
-    "sha": "466581d98",
-    "data": "2026-12-04",
-    "assunto": "fix(rls): habilita RLS em sso_provider_domains, que vazava dominios entre empresas (#482)"
    }
   ],
-  "arquivos_mudados_7d": 371,
+  "arquivos_mudados_7d": 376,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 375
+    "commits": 376
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2066,
   "arquivos_codigo": 1560,
-  "linhas_codigo": 201114,
+  "linhas_codigo": 201190,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -500,7 +500,7 @@
   },
   "src/test": {
    "arquivos": 123,
-   "linhas": 21698
+   "linhas": 21774
   },
   "src/types": {
    "arquivos": 57,
@@ -626,7 +626,7 @@
   }
  ],
  "qualidade": {
-  "any": 157,
+  "any": 156,
   "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 1,

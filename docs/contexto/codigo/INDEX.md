@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `962cb2e1978dec6cd0a20f19b620b47e24495c2e` (2026-12-05T09:21:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `77df2ec81afc0d98ff70649ca7c733db7ef3331d` (2026-12-05T10:58:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2066 |
 | arquivos_codigo | 1560 |
-| linhas_codigo | 201114 |
+| linhas_codigo | 201190 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
@@ -399,7 +399,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/HOOKS.md` — React Hooks Catalog (19 linhas)
 - `docs/HOOKS_GUIDE.md` — Hooks Guide (68 linhas)
 - `docs/HOTFIX_GUIDE.md` — Hotfix Guide (67 linhas)
-- `docs/I18N.md` — Internationalization (i18n) (58 linhas)
+- `docs/I18N.md` — Internationalization (i18n) (65 linhas)
 - `docs/IMPLEMENTATION_COMPLETE_v20.md` — 🎉 SENTINELA v20 - IMPLEMENTAÇÃO COMPLETA (91 linhas)
 - `docs/INCIDENT_RESPONSE.md` — Incident Response Guide (152 linhas)
 - `docs/INTEGRATIONS.md` — Integrations Guide (14 linhas)
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `77df2ec81` fix(i18n): completar traducao de fr, de e it e travar a paridade no CI (#504)
 - 2026-12-05 `962cb2e19` docs(dlp): refletir o estado real do epico F3 no roadmap (#503)
 - 2026-12-05 `fbeb7ae50` feat(dlp): completar o epico F4 do roadmap (KPIs e templates de alerta) (#502)
 - 2026-12-05 `9b8901ac4` ci(e2e): rodar os testes de login no CI (#498)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `7d057d0ea` chore(ui): remove 25 componentes visuais sem nenhum consumidor (#495)
 - 2026-12-04 `8d3fae480` chore(hooks): remove 11 hooks e 1 servico sem nenhum consumidor (#494)
 - 2026-12-04 `b515d235b` chore(notificacoes): remove os 5 orfaos duplicados do sino (#493)
-- 2026-12-04 `43a237f4d` docs(pendencias): corrige o que a linha de base dava como ausente (#492)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

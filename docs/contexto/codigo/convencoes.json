@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(i18n): completar traducao de fr, de e it e travar a paridade no CI (#504)",
    "docs(dlp): refletir o estado real do epico F3 no roadmap (#503)",
    "feat(dlp): completar o epico F4 do roadmap (KPIs e templates de alerta) (#502)",
    "ci(e2e): rodar os testes de login no CI (#498)",
-   "feat(dlp): ligar fingerprints de documento no agente desktop (#501)",
-   "docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)"
+   "feat(dlp): ligar fingerprints de documento no agente desktop (#501)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

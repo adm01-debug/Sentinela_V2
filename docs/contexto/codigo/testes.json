@@ -938,11 +938,11 @@
   {
    "arquivo": "src/test/i18n.test.ts",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 218,
    "testa": [
     "src/i18n/index.ts"
    ],
-   "casos": 15
+   "casos": 25
   },
   {
    "arquivo": "src/test/improvements-verification.test.ts",
