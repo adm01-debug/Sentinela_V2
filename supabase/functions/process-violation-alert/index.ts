@@ -3,6 +3,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { checkRateLimit } from '../_shared/rateLimiting.ts';
 import { companyScope, requireServiceRole } from '../_shared/auth.ts';
+import { buildViolationEmail, resolveLocale } from '../_shared/violationEmail.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -27,6 +28,8 @@ const ViolationAlertSchema = z.object({
   // agente. A policy RESTRICTIVE de 20261125193000 libera `company_id IS NULL`
   // para qualquer autenticado: a violacao ficava legivel por outra empresa.
   company_id: z.string().uuid().optional(),
+  /** Idioma do template de e-mail (`pt-BR` | `en-US` | `es`); ausente = pt-BR. */
+  locale: z.string().optional(),
   notify_managers: z.boolean().default(true),
 });
 
@@ -70,7 +73,7 @@ serve(async (req) => {
     const {
       employee_name, violation_type, severity, policy_name,
       description, device, ip_address, location, screenshot_url,
-      company_id, notify_managers,
+      company_id, notify_managers, locale,
     } = validation.data;
 
     const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
@@ -121,6 +124,11 @@ serve(async (req) => {
         .limit(1)
         .maybeSingle();
 
+      // Idioma do e-mail: vem no payload de quem detectou a violacao, porque
+      // nenhuma tabela guarda o idioma do gestor hoje. Sem ele, pt-BR (que era
+      // o unico comportamento antes dos templates).
+      const emailLocale = resolveLocale(locale);
+
       // Falha de consulta nao e "sem destinatario configurado": sem isto o
       // alerta morre em silencio e o motivo registrado fica errado.
       if (alertSettingsError) throw alertSettingsError;
@@ -135,16 +143,18 @@ serve(async (req) => {
         if (shouldNotify && alertSettings.recipient_emails?.length) {
           // Send email notification
           try {
-            const { error: notifyError } = await supabase.functions.invoke('send-email-notification', {
-              body: {
-                to: alertSettings.recipient_emails,
-                subject: `🚨 Violação ${severity.toUpperCase()}: ${violation_type}`,
-                html: `<p><strong>Funcionário:</strong> ${employee_name}</p>
-                       <p><strong>Tipo:</strong> ${violation_type}</p>
-                       <p><strong>Severidade:</strong> ${severity}</p>
-                       <p><strong>Política:</strong> ${policy_name}</p>
-                       <p>${description || ''}</p>`,
+            const { subject, html } = buildViolationEmail(
+              {
+                employeeName: employee_name,
+                violationType: violation_type,
+                severity,
+                policyName: policy_name,
+                description,
               },
+              emailLocale,
+            );
+            const { error: notifyError } = await supabase.functions.invoke('send-email-notification', {
+              body: { to: alertSettings.recipient_emails, subject, html },
             });
             if (notifyError) throw notifyError;
             notificationsSent++;

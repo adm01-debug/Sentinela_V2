@@ -47,6 +47,40 @@ function PanelError({ texto }: { texto: string }) {
   );
 }
 
+/**
+ * Sparkline da serie diaria. SVG puro de proposito: o card ja e pesado e
+ * `recharts` (ResponsiveContainer) nao rende bem em 7 pontos.
+ */
+function Sparkline({ pontos, rotulo }: { pontos: number[]; rotulo: string }) {
+  if (pontos.length < 2) return null;
+  const largura = 100;
+  const altura = 28;
+  const max = Math.max(...pontos, 1);
+  const passo = largura / (pontos.length - 1);
+  const coords = pontos.map(
+    (v, i) => `${(i * passo).toFixed(2)},${(altura - (v / max) * altura).toFixed(2)}`
+  );
+  return (
+    <svg
+      viewBox={`0 0 ${largura} ${altura}`}
+      className="h-7 w-full"
+      preserveAspectRatio="none"
+      role="img"
+      aria-label={rotulo}
+    >
+      <polyline
+        points={coords.join(" ")}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
 function Linhas({ n }: { n: number }) {
   return (
     <div className="space-y-2">
@@ -180,6 +214,77 @@ export function SecurityPostureCard() {
                   </div>
                 ))}
               </div>
+
+              {dlp && dlp.total > 0 && (
+                <div className="space-y-3 border-t pt-3">
+                  <div>
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-muted-foreground text-[10px] uppercase">
+                        Tend?ncia (7 dias)
+                      </span>
+                      <span className="text-muted-foreground text-[10px]">
+                        pico {Math.max(...dlp.daily.map((d) => d.count))}/dia
+                      </span>
+                    </div>
+                    <div className="text-destructive mt-1">
+                      <Sparkline
+                        pontos={dlp.daily.map((d) => d.count)}
+                        rotulo={`Incidentes DLP por dia nos ?ltimos 7 dias: ${dlp.daily
+                          .map((d) => `${d.day}: ${d.count}`)
+                          .join(", ")}`}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    <div className="rounded-lg border p-2">
+                      <div className="text-lg leading-none font-bold">{dlp.blocked}</div>
+                      <div className="text-muted-foreground mt-1 text-[10px] uppercase">
+                        Bloqueios
+                      </div>
+                    </div>
+                    <div className="rounded-lg border p-2">
+                      <div className="text-lg leading-none font-bold">{dlp.redacted}</div>
+                      <div className="text-muted-foreground mt-1 text-[10px] uppercase">
+                        Reda??es
+                      </div>
+                    </div>
+                    <div className="rounded-lg border p-2">
+                      <div className="text-lg leading-none font-bold">{dlp.alertOnly}</div>
+                      <div className="text-muted-foreground mt-1 text-[10px] uppercase">
+                        S? alerta
+                      </div>
+                    </div>
+                  </div>
+
+                  {dlp.topClassifiers.length > 0 && (
+                    <div>
+                      <span className="text-muted-foreground text-[10px] uppercase">
+                        Classificadores mais acionados
+                      </span>
+                      <ul className="mt-1 space-y-1">
+                        {dlp.topClassifiers.map(({ classifier, count }) => {
+                          const maior = dlp.topClassifiers[0]?.count || 1;
+                          return (
+                            <li key={classifier} className="flex items-center gap-2 text-xs">
+                              <span className="w-28 shrink-0 truncate">{classifier}</span>
+                              <span className="bg-muted h-1.5 flex-1 overflow-hidden rounded-full">
+                                <span
+                                  className="bg-destructive block h-full rounded-full"
+                                  style={{ width: `${Math.round((count / maior) * 100)}%` }}
+                                />
+                              </span>
+                              <span className="text-muted-foreground w-6 shrink-0 text-right tabular-nums">
+                                {count}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {dlp && dlp.total === 0 ? (
                 <p className="text-muted-foreground py-4 text-center text-sm">

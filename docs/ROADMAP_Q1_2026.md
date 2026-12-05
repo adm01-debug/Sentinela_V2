@@ -59,15 +59,15 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 
 ### US-F4-01 — Widget DLP no dashboard
 **Como** admin, **quero** ver KPIs DLP no dashboard principal, **para** monitorar saúde do programa.
-- [ ] Top 5 classifiers acionados (7d)
-- [ ] Total bloqueios vs. alertas
-- [ ] Trend de incidentes (sparkline)
+- [x] Top 5 classifiers acionados (7d)
+- [x] Total bloqueios vs. alertas
+- [x] Trend de incidentes (sparkline)
 
 ### US-F4-02 — Integração com `alert-engine`
 **Como** sistema, **quero** que incidentes DLP gerem alertas via canais existentes (email, push, WhatsApp).
-- [ ] Trigger em `dlp_incidents` invoca `process-violation-alert`
-- [ ] Templates específicos pt-BR/en-US/es para DLP
-- [ ] Severity → canal (critical → todos, low → só dashboard)
+- [x] Trigger em `dlp_incidents` invoca `process-violation-alert`
+- [x] Templates específicos pt-BR/en-US/es para DLP
+- [x] Severity → canal (critical → todos, low → só dashboard)
 
 ---
 
