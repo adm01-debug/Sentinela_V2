@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "46a17298f047130ebcf824fa66ce5a79ab8d5e20",
+  "commit": "daffe2e52f48e43326ef5a313c4c93871a0bde6b",
   "branch": "main",
-  "data_commit": "2026-12-04T23:01:57-03:00",
+  "data_commit": "2026-12-05T00:34:39-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "daffe2e52",
+    "data": "2026-12-05",
+    "assunto": "docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)"
+   },
    {
     "sha": "46a17298f",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "34b297a09",
     "data": "2026-12-04",
     "assunto": "feat(focus): tempo de foco derivado da atividade ja coletada (#476)"
-   },
-   {
-    "sha": "d485fb7cb",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): ratchet exige deno da versao da CI (#481)"
    }
   ],
-  "arquivos_mudados_7d": 361,
+  "arquivos_mudados_7d": 362,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -250,6 +250,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "scripts/ci/deno-check-baseline.json",
     "mudancas": 8
    },
@@ -267,10 +271,6 @@
    },
    {
     "arquivo": ".github/workflows/update-deps.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/prod-readiness.md",
     "mudancas": 7
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 370
+    "commits": 371
    },
    {
     "autor": "dependabot[bot]",

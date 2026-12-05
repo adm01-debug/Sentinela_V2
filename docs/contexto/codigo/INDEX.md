@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46a17298f047130ebcf824fa66ce5a79ab8d5e20` (2026-12-04T23:01:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `daffe2e52f48e43326ef5a313c4c93871a0bde6b` (2026-12-05T00:34:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -304,8 +304,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/constants/routes.ts (13)
 - src/integrations/supabase/types.ts (11)
 - docs/agentes/banco.md (8)
+- docs/prod-readiness.md (8)
 - scripts/ci/deno-check-baseline.json (8)
-- supabase/functions/_shared/auth.ts (8)
 
 ## Workflows
 - `ci.yml` — CI (pull_request, push)
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `daffe2e52` docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)
 - 2026-12-04 `46a17298f` fix(worker): destravar o Worker bloqueado pela CSP (#499)
 - 2026-12-04 `3f2ce2767` fix(auth): destravar o splash infinito da tela de login (#497)
 - 2026-12-04 `f6e6414e5` infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `475b7d0ca` feat(pwa): torna o app instalavel e conserta os icones corrompidos (#490)
 - 2026-12-04 `e95e169ec` fix(regras): consolida as duas telas de regra de violacao em uma (#489)
 - 2026-12-04 `93b490521` fix(compliance): cria a rota /monitoring-policies que o PolicyGate linkava (#488)
-- 2026-12-04 `f5d4e2585` fix(notificacoes): persiste a leitura do sino no banco (#487)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)",
    "fix(worker): destravar o Worker bloqueado pela CSP (#499)",
    "fix(auth): destravar o splash infinito da tela de login (#497)",
    "infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)",
-   "chore(deps): bump @sentry/react from 11.20.0 to 11.21.0 (#469)",
-   "chore(deps): bump @hookform/resolvers from 7.0.9 to 7.0.10 (#468)"
+   "chore(deps): bump @sentry/react from 11.20.0 to 11.21.0 (#469)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
