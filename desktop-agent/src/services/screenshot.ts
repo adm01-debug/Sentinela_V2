@@ -13,6 +13,7 @@ import {
 } from "./privacy/imagePrivacy";
 import { findSensitiveScreenMatches, fullScreenRegion } from "./privacy/screenRedaction";
 import { extractText, sensitiveRegions, type OcrEngine } from "./ocrService";
+import { decidirFallbackNuvem, extractTextCloud } from "./ocrCloud";
 
 export class ScreenshotService {
   private dataSender: DataSender;
@@ -21,6 +22,7 @@ export class ScreenshotService {
   private companyName: string | null = null;
   private employeeName: string | null = null;
   private ocrEngine: OcrEngine | null = null;
+  private agentKey: string | null = null;
 
   /**
    * Motor de OCR (epico DLP F2). Sem ele o agente continua funcionando: o
@@ -28,6 +30,14 @@ export class ScreenshotService {
    */
   setOcrEngine(engine: OcrEngine | null): void {
     this.ocrEngine = engine;
+  }
+
+  /**
+   * Chave do agente para o OCR em nuvem (US-F3-03). Sem ela o fallback fica
+   * desligado e a captura segue como antes.
+   */
+  setAgentKey(key: string): void {
+    this.agentKey = key;
   }
 
   constructor(dataSender: DataSender) {
@@ -105,6 +115,8 @@ export class ScreenshotService {
         redaction_regions: privacy.regions,
         dlp_unverified: privacy.dlpUnverified,
         ocr_ms: privacy.ocrMs,
+        ocr_cloud_ms: privacy.ocrCloudMs,
+        ocr_cloud_reason: privacy.ocrCloudReason,
         watermark_id: watermarkId,
         content_hash: privacy.contentHash,
       });
@@ -134,6 +146,10 @@ export class ScreenshotService {
     contentHash: string;
     /** `true` quando o OCR nao rodou ou falhou: a imagem nao foi verificada. */
     dlpUnverified: boolean;
+    /** Latencia do OCR em nuvem, ou `null` quando nem foi chamado. */
+    ocrCloudMs: number | null;
+    /** Por que a nuvem foi acionada (US-F3-03). */
+    ocrCloudReason: string | null;
     /** Latencia do OCR em ms, `null` quando nao rodou. */
     ocrMs: number | null;
   }> {
@@ -157,6 +173,8 @@ export class ScreenshotService {
         contentHash: hashBuffer(imgBuffer),
         dlpUnverified: true,
         ocrMs: null,
+        ocrCloudMs: null,
+        ocrCloudReason: null,
       };
     }
 
@@ -169,6 +187,9 @@ export class ScreenshotService {
     // da para julgar o titulo da janela, o que deixa passar dado sensivel
     // dentro de uma janela de titulo inocente.
     let ocr: Awaited<ReturnType<typeof extractText>> | null = null;
+    let ocrNuvem: { ok: boolean; text: string; durationMs: number; error?: string } | null = null;
+    let motivoNuvem: string | null = null;
+
     if (privacyMode === "blur" && this.ocrEngine) {
       ocr = await extractText(
         Buffer.from(jpeg.encode(imagem, CONFIG.SCREENSHOT_QUALITY).data),
@@ -181,6 +202,36 @@ export class ScreenshotService {
       if (!ocr.ok) log.warn(`OCR indisponivel nesta captura: ${ocr.error}`);
     }
 
+    // US-F3-03: quando o local nao leu (pacote ausente, imagem acima do teto)
+    // ou leu sem confianca, a imagem grande e densa — exatamente a que mais
+    // interessa — ficava `dlp_unverified`. Aqui ela passa pelo Gemini Vision.
+    if (privacyMode === "blur" && CONFIG.OCR_CLOUD_FALLBACK && this.agentKey) {
+      const decisao = decidirFallbackNuvem({
+        ocrEnabled: CONFIG.OCR_CLOUD_FALLBACK,
+        temMotorLocal: this.ocrEngine !== null,
+        megapixels: (imagem.width * imagem.height) / 1_000_000,
+        maxMegapixels: CONFIG.OCR_MAX_IMAGE_MP,
+        confiancaLocal: ocr?.ok ? confiancaOcr(ocr) : null,
+        minMegapixelsCloud: CONFIG.OCR_CLOUD_MIN_MP,
+        minConfidenceLocal: CONFIG.OCR_CLOUD_MIN_CONFIDENCE,
+      });
+
+      if (decisao.usar) {
+        motivoNuvem = decisao.reason ?? null;
+        ocrNuvem = await extractTextCloud(
+          Buffer.from(jpeg.encode(imagem, CONFIG.SCREENSHOT_QUALITY).data),
+          {
+            apiUrl: CONFIG.API_URL,
+            agentKey: this.agentKey,
+            timeoutMs: CONFIG.OCR_CLOUD_TIMEOUT_MS,
+          }
+        );
+        if (!ocrNuvem.ok) {
+          log.warn(`OCR em nuvem falhou (${motivoNuvem}): ${ocrNuvem.error}`);
+        }
+      }
+    }
+
     if (privacyMode === "blur") {
       const sensivel = findSensitiveScreenMatches(
         { windowTitle: ctx.windowTitle, url: ctx.url },
@@ -190,6 +241,15 @@ export class ScreenshotService {
       // Regioes sensiveis apontadas pelo OCR (bbox por linha casada).
       const regioesOcr = ocr?.ok
         ? sensitiveRegions(ocr.words, (texto) => dlpEngine.scan(texto, "screenshot"))
+        : [];
+
+      // O Gemini devolve texto sem coordenada: da para achar o dado e abrir
+      // incidente, nao para pintar retangulo. Complementa o bbox local.
+      const textoNuvem = ocrNuvem?.ok && ocrNuvem.text ? ocrNuvem.text : "";
+      const classificadoresNuvem = textoNuvem
+        ? dlpEngine
+            .scan(textoNuvem, "screenshot")
+            .matches.map((m) => m.classifier_code)
         : [];
 
       if (regioesOcr.length > 0) {
@@ -212,8 +272,10 @@ export class ScreenshotService {
         );
         regions = redactImage(imagem, regioesOcr);
         this.reportScreenshotIncident(classifiers, ctx);
-      } else if (sensivel.length > 0) {
-        classifiers = sensivel.map((m) => m.classifierCode);
+      } else if (sensivel.length > 0 || classificadoresNuvem.length > 0) {
+        classifiers = Array.from(
+          new Set([...sensivel.map((m) => m.classifierCode), ...classificadoresNuvem])
+        );
         const band = Math.min(28, Math.max(12, Math.floor(imagem.height / 4)));
         regions = redactImage(
           imagem,
@@ -243,8 +305,12 @@ export class ScreenshotService {
       classifiers,
       regions,
       contentHash: hashBuffer(final),
-      dlpUnverified: ocr?.ok !== true,
+      // A nuvem tambem verifica: so fica "nao verificado" quando nenhuma das
+      // duas vias conseguiu ler.
+      dlpUnverified: ocr?.ok !== true && ocrNuvem?.ok !== true,
       ocrMs: ocr ? ocr.durationMs : null,
+      ocrCloudMs: ocrNuvem ? ocrNuvem.durationMs : null,
+      ocrCloudReason: motivoNuvem,
     };
   }
 
@@ -278,4 +344,17 @@ export class ScreenshotService {
 
 function hashBuffer(buffer: Buffer): string {
   return createHash("sha256").update(buffer).digest("hex");
+}
+
+/**
+ * Confianca media das palavras lidas, em 0..100.
+ *
+ * O Tesseract ja devolve 0..100 por palavra. Imagem sem nenhuma palavra conta
+ * como 0: "leu e nao achou nada" numa captura de tela inteira quase sempre e
+ * falha de leitura, e vale a segunda tentativa.
+ */
+function confiancaOcr(resultado: { words: Array<{ confidence: number }> }): number {
+  if (resultado.words.length === 0) return 0;
+  const soma = resultado.words.reduce((acc, w) => acc + (w.confidence || 0), 0);
+  return soma / resultado.words.length;
 }

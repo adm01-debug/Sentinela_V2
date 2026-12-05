@@ -12,6 +12,15 @@ export const CONFIG = {
   // travar a maquina do usuario; a captura sobe marcada como nao verificada.
   OCR_ENABLED: process.env.SENTINELA_OCR_ENABLED !== "false",
   OCR_MAX_IMAGE_MP: Number(process.env.SENTINELA_OCR_MAX_IMAGE_MP || 4),
+  // US-F3-03: quando o OCR local falha (pacote ausente, imagem acima do teto)
+  // ou devolve confianca baixa, o texto da captura e lido no servidor. Sem
+  // isso uma imagem grande fica sem verificacao nenhuma.
+  OCR_CLOUD_FALLBACK: process.env.SENTINELA_OCR_CLOUD_FALLBACK !== "false",
+  /** Abaixo disto o resultado local conta como ilegivel. */
+  OCR_CLOUD_MIN_CONFIDENCE: Number(process.env.SENTINELA_OCR_CLOUD_MIN_CONF || 60),
+  /** Acima disto nem tenta local: manda direto para o servidor. */
+  OCR_CLOUD_MIN_MP: Number(process.env.SENTINELA_OCR_CLOUD_MIN_MP || 2),
+  OCR_CLOUD_TIMEOUT_MS: Number(process.env.SENTINELA_OCR_CLOUD_TIMEOUT_MS || 20000),
 
   // Activity reporting interval
   ACTIVITY_REPORT_INTERVAL_MS: 60 * 1000, // 1 minute

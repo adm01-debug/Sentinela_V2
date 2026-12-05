@@ -289,6 +289,8 @@ async function _initializeServicesImpl(): Promise<void> {
 
   // Screenshot service
   screenshotService = new ScreenshotService(dataSender);
+  // OCR em nuvem (US-F3-03) precisa da chave do agente para falar com a edge.
+  screenshotService.setAgentKey(agentKey);
   // Epico DLP F2: OCR local antes do upload. Sem o pacote o motor vem null e
   // a captura sobe marcada `dlp_unverified`, sem derrubar o agente.
   if (CONFIG.OCR_ENABLED) {
