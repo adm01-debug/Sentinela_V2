@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   Search,
   ShieldAlert,
@@ -52,6 +53,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { useViolationsPage, type ViolationStatus } from "@/hooks/useViolationsPage";
+import { PullToRefresh } from "@/components/ui/PullToRefresh";
 import { useBulkActions } from "@/hooks/useBulkActions";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useViolationsRealtime } from "@/hooks/useViolationsRealtime";
@@ -108,6 +110,11 @@ export default function ViolationsPage() {
     handleResolve,
     VIOLATION_TYPES,
   } = useViolationsPage();
+
+  const queryClient = useQueryClient();
+  const atualizarLista = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ['violations'] });
+  }, [queryClient]);
 
   const {
     selectedIds: selectedViolationIds,
@@ -184,6 +191,7 @@ export default function ViolationsPage() {
   }
 
   return (
+    <PullToRefresh onRefresh={atualizarLista} disabled={isLoading} className="min-h-full">
     <div className="space-y-6 p-6">
       <div className="flex items-center justify-between">
         <div>
@@ -775,6 +783,7 @@ export default function ViolationsPage() {
 
       <EmployeeViolationsRanking />
     </div>
+    </PullToRefresh>
   );
 }
 

@@ -22,9 +22,9 @@ export function PullToRefresh({
   maxPull = 120,
   className,
   disabled = false,
-  refreshingText = 'Refreshing...',
-  pullingText = 'Pull to refresh',
-  releaseText = 'Release to refresh',
+  refreshingText = 'Atualizando...',
+  pullingText = 'Puxe para atualizar',
+  releaseText = 'Solte para atualizar',
 }: PullToRefreshProps) {
   const [pullDistance, setPullDistance] = useState(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
