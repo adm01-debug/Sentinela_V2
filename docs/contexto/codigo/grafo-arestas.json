@@ -2132,6 +2132,10 @@
   "src/hooks/use-toast.ts": [
    "src/components/ui/toast.tsx"
   ],
+  "src/hooks/useA11y.ts": [
+   "src/hooks/useAnnounce.ts",
+   "src/hooks/useFocusTrap.ts"
+  ],
   "src/hooks/useAIAnalysisPage.ts": [
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",

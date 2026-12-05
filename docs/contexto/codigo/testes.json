@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 171,
+ "total": 172,
  "por_tipo": {
   "contrato": 3,
   "e2e": 5,
-  "unit": 163
+  "unit": 164
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 24
+   "arquivos": 25
   },
   {
    "padrao": "outro",
@@ -307,6 +307,15 @@
    "linhas": 46,
    "testa": [
     "src/components/ui/SkipLinks.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/toast-a11y.test.tsx",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [
+    "src/components/ui/sonner.tsx"
    ],
    "casos": 2
   },
@@ -1695,6 +1704,7 @@
   "src/components/settings/BrowserPushCard.tsx": 1,
   "src/components/ui/SkipLinks.tsx": 1,
   "src/components/ui/index.ts": 1,
+  "src/components/ui/sonner.tsx": 1,
   "src/components/violations/ViolationAcknowledgeDialog.tsx": 1,
   "src/config/edge-functions.ts": 1,
   "src/constants/index.ts": 1,

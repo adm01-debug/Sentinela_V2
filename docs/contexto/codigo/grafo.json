@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1401,
- "arestas": 3372,
+ "arestas": 3374,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -290,7 +290,6 @@
   "src/hooks/useAggregate.ts",
   "src/hooks/useAlert.ts",
   "src/hooks/useAnimation.ts",
-  "src/hooks/useAnnounce.ts",
   "src/hooks/useAsync.ts",
   "src/hooks/useAttachments.ts",
   "src/hooks/useAudio.ts",
@@ -385,7 +384,6 @@
   "src/hooks/useFirstRender.ts",
   "src/hooks/useFocus.ts",
   "src/hooks/useFocusReturn.ts",
-  "src/hooks/useFocusTrap.ts",
   "src/hooks/useFocusVisible.ts",
   "src/hooks/useFocusWithin.ts",
   "src/hooks/useForceUpdate.ts",
@@ -491,7 +489,9 @@
   "src/hooks/usePan.ts",
   "src/hooks/usePaste.ts",
   "src/hooks/usePerformanceMonitor.ts",
-  "src/hooks/usePerformanceObserver.ts"
+  "src/hooks/usePerformanceObserver.ts",
+  "src/hooks/usePermission.ts",
+  "src/hooks/usePinch.ts"
  ],
  "modulos_mais_acoplados": [
   {
