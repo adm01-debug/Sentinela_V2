@@ -85,10 +85,7 @@ export function decidirFallbackNuvem(input: {
     return { usar: true, reason: "imagem_grande" };
   }
   if (!input.temMotorLocal) return { usar: true, reason: "sem_motor_local" };
-  if (
-    input.confiancaLocal !== null &&
-    input.confiancaLocal < input.minConfidenceLocal
-  ) {
+  if (input.confiancaLocal !== null && input.confiancaLocal < input.minConfidenceLocal) {
     return { usar: true, reason: "confianca_baixa" };
   }
   return { usar: false };

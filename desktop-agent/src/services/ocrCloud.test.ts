@@ -1,9 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import {
-  decidirFallbackNuvem,
-  extractTextCloud,
-  palavrasSemBbox,
-} from "./ocrCloud";
+import { decidirFallbackNuvem, extractTextCloud, palavrasSemBbox } from "./ocrCloud";
 
 const base = {
   ocrEnabled: true,
@@ -69,7 +65,10 @@ describe("extractTextCloud", () => {
       ok: true,
       json: async () => ({ success: true, text: "CPF 123.456.789-00", confidence: 0.95 }),
     });
-    const r = await extractTextCloud(Buffer.from("img"), opts(fetchImpl as unknown as typeof fetch));
+    const r = await extractTextCloud(
+      Buffer.from("img"),
+      opts(fetchImpl as unknown as typeof fetch)
+    );
     expect(r.ok).toBe(true);
     expect(r.text).toBe("CPF 123.456.789-00");
     expect(r.confidence).toBe(0.95);
@@ -87,7 +86,10 @@ describe("extractTextCloud", () => {
       ok: true,
       json: async () => ({ success: true, text: "[NO TEXT DETECTED]", confidence: 0 }),
     });
-    const r = await extractTextCloud(Buffer.from("img"), opts(fetchImpl as unknown as typeof fetch));
+    const r = await extractTextCloud(
+      Buffer.from("img"),
+      opts(fetchImpl as unknown as typeof fetch)
+    );
     expect(r).toEqual(expect.objectContaining({ ok: true, text: "" }));
   });
 
@@ -97,14 +99,20 @@ describe("extractTextCloud", () => {
       status: 502,
       json: async () => ({ error: "o servico de OCR recusou a requisicao" }),
     });
-    const r = await extractTextCloud(Buffer.from("img"), opts(fetchImpl as unknown as typeof fetch));
+    const r = await extractTextCloud(
+      Buffer.from("img"),
+      opts(fetchImpl as unknown as typeof fetch)
+    );
     expect(r.ok).toBe(false);
     expect(r.error).toContain("recusou");
   });
 
   it("erro de rede nao lanca", async () => {
     const fetchImpl = vi.fn().mockRejectedValue(new Error("ECONNREFUSED"));
-    const r = await extractTextCloud(Buffer.from("img"), opts(fetchImpl as unknown as typeof fetch));
+    const r = await extractTextCloud(
+      Buffer.from("img"),
+      opts(fetchImpl as unknown as typeof fetch)
+    );
     expect(r.ok).toBe(false);
     expect(r.error).toBe("ECONNREFUSED");
   });
