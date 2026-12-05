@@ -4217,7 +4217,9 @@
    "flags": [
     "FEATURE_FLAGS"
    ],
-   "papeis": [],
+   "papeis": [
+    "alert"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -4269,10 +4271,38 @@
    ]
   },
   {
+   "modulo": "lib/__tests__",
+   "arquivos": 0,
+   "testes": 1,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "lib/error-handling",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 96,
+   "linhas": 118,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4284,9 +4314,13 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "DEV"
+   ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alert"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -5461,13 +5495,15 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
    "papeis": [
     "Admin",
-    "admin"
+    "admin",
+    "alert"
    ],
    "diretos": {
     "edges": [],

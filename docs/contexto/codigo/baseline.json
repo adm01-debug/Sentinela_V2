@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5c5bcf77358d5e45d3a2570649e9cc822d6644e",
+  "commit": "e1f1992d5d0faf434046fa65e136f9086842a8a0",
   "branch": "main",
-  "data_commit": "2026-12-05T15:03:57-03:00",
+  "data_commit": "2026-12-05T15:43:35-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "e1f1992d5",
+    "data": "2026-12-05",
+    "assunto": "fix(app): mostrar erro amigavel no boundary global em vez de detalhe tecnico (#524)"
+   },
    {
     "sha": "f5c5bcf77",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "fc69aa804",
     "data": "2026-12-04",
     "assunto": "chore(deps): bump @supabase/supabase-js from 2.119.2 to 2.120.0 (#466)"
-   },
-   {
-    "sha": "7d057d0ea",
-    "data": "2026-12-04",
-    "assunto": "chore(ui): remove 25 componentes visuais sem nenhum consumidor (#495)"
    }
   ],
-  "arquivos_mudados_7d": 402,
+  "arquivos_mudados_7d": 401,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 388
+    "commits": 389
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2080,
-  "arquivos_codigo": 1574,
-  "linhas_codigo": 202534,
+  "arquivos_total": 2081,
+  "arquivos_codigo": 1575,
+  "linhas_codigo": 202584,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
   "itens_menu": 0,
-  "modulos": 67,
+  "modulos": 68,
   "componentes": 484,
   "hooks": 545,
   "edge_functions": 56,
   "tabelas": 206,
   "migrations": 162,
   "cron_jobs": 5,
-  "testes": 173,
+  "testes": 174,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -487,8 +487,8 @@
    "linhas": 112
   },
   "src/lib": {
-   "arquivos": 42,
-   "linhas": 3058
+   "arquivos": 43,
+   "linhas": 3108
   },
   "src/main.tsx": {
    "arquivos": 1,

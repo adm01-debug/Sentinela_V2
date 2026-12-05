@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (128)",
-   "co-localizado (__tests__) (26)",
+   "co-localizado (__tests__) (27)",
    "outro (14)"
   ],
   "edge_functions": "supabase/functions",
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(app): mostrar erro amigavel no boundary global em vez de detalhe tecnico (#524)",
    "feat(screenshots): trilha de navegacao na tela de detalhe da captura (#519)",
    "feat(departments): busca com limpar e estado vazio (#521)",
    "feat(violations): puxar para atualizar, erro real e variacao semanal (#518)",
-   "feat(a11y): anunciar avisos do sistema para leitores de tela (#520)",
-   "feat(screenshots): abrir a captura num lightbox com zoom (#513)"
+   "feat(a11y): anunciar avisos do sistema para leitores de tela (#520)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

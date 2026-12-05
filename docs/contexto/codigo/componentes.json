@@ -5903,7 +5903,7 @@
     "ErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 32,
+   "linhas": 54,
    "dominio": "lib/error-handling",
    "hooks_locais": [],
    "tabelas": [],
