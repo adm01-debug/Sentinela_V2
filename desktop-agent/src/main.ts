@@ -8,6 +8,7 @@ import AutoLaunch from "auto-launch";
 import { CONFIG } from "./config";
 import { AuthService } from "./services/auth";
 import { ScreenshotService } from "./services/screenshot";
+import { createTesseractEngine } from "./services/ocrTesseract";
 import { KeystrokeService } from "./services/keystroke";
 import { AppTrackerService } from "./services/appTracker";
 import { UsbBlockerService } from "./services/usbBlocker";
@@ -288,6 +289,11 @@ async function _initializeServicesImpl(): Promise<void> {
 
   // Screenshot service
   screenshotService = new ScreenshotService(dataSender);
+  // Epico DLP F2: OCR local antes do upload. Sem o pacote o motor vem null e
+  // a captura sobe marcada `dlp_unverified`, sem derrubar o agente.
+  if (CONFIG.OCR_ENABLED) {
+    screenshotService.setOcrEngine(createTesseractEngine());
+  }
   // A primeira captura so sai depois de `policySync.start()` (abaixo): antes
   // disso o agente nao sabia o modo de privacidade e mandava a tela crua.
 

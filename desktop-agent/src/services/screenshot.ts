@@ -12,6 +12,7 @@ import {
   ImageBufferData,
 } from "./privacy/imagePrivacy";
 import { findSensitiveScreenMatches, fullScreenRegion } from "./privacy/screenRedaction";
+import { extractText, sensitiveRegions, type OcrEngine } from "./ocrService";
 
 export class ScreenshotService {
   private dataSender: DataSender;
@@ -19,6 +20,15 @@ export class ScreenshotService {
   private blurSensitive = false;
   private companyName: string | null = null;
   private employeeName: string | null = null;
+  private ocrEngine: OcrEngine | null = null;
+
+  /**
+   * Motor de OCR (epico DLP F2). Sem ele o agente continua funcionando: o
+   * pipeline marca `dlp_unverified` e so a redacao por titulo de janela roda.
+   */
+  setOcrEngine(engine: OcrEngine | null): void {
+    this.ocrEngine = engine;
+  }
 
   constructor(dataSender: DataSender) {
     this.dataSender = dataSender;
@@ -93,6 +103,8 @@ export class ScreenshotService {
         redacted: privacy.redacted,
         redaction_classifiers: privacy.classifiers,
         redaction_regions: privacy.regions,
+        dlp_unverified: privacy.dlpUnverified,
+        ocr_ms: privacy.ocrMs,
         watermark_id: watermarkId,
         content_hash: privacy.contentHash,
       });
@@ -120,6 +132,10 @@ export class ScreenshotService {
     classifiers: string[];
     regions: number;
     contentHash: string;
+    /** `true` quando o OCR nao rodou ou falhou: a imagem nao foi verificada. */
+    dlpUnverified: boolean;
+    /** Latencia do OCR em ms, `null` quando nao rodou. */
+    ocrMs: number | null;
   }> {
     const privacyMode = this.blurSensitive ? "blur" : "off";
     const marcaId = ctx.watermarkId;
@@ -139,6 +155,8 @@ export class ScreenshotService {
         classifiers: [],
         regions: 0,
         contentHash: hashBuffer(imgBuffer),
+        dlpUnverified: true,
+        ocrMs: null,
       };
     }
 
@@ -147,13 +165,54 @@ export class ScreenshotService {
     let classifiers: string[] = [];
     let regions = 0;
 
+    // Epico DLP F2: le o texto da imagem na maquina do usuario. Sem OCR so
+    // da para julgar o titulo da janela, o que deixa passar dado sensivel
+    // dentro de uma janela de titulo inocente.
+    let ocr: Awaited<ReturnType<typeof extractText>> | null = null;
+    if (privacyMode === "blur" && this.ocrEngine) {
+      ocr = await extractText(
+        Buffer.from(jpeg.encode(imagem, CONFIG.SCREENSHOT_QUALITY).data),
+        this.ocrEngine,
+        {
+          maxImageMegapixels: CONFIG.OCR_MAX_IMAGE_MP,
+          imageSize: { width: imagem.width, height: imagem.height },
+        }
+      );
+      if (!ocr.ok) log.warn(`OCR indisponivel nesta captura: ${ocr.error}`);
+    }
+
     if (privacyMode === "blur") {
       const sensivel = findSensitiveScreenMatches(
         { windowTitle: ctx.windowTitle, url: ctx.url },
         (texto, escopo) => dlpEngine.scan(texto, escopo)
       );
 
-      if (sensivel.length > 0) {
+      // Regioes sensiveis apontadas pelo OCR (bbox por linha casada).
+      const regioesOcr = ocr?.ok
+        ? sensitiveRegions(ocr.words, (texto) => dlpEngine.scan(texto, "screenshot"))
+        : [];
+
+      if (regioesOcr.length > 0) {
+        classifiers = Array.from(
+          new Set(
+            ocr!.words
+              .filter((w) =>
+                regioesOcr.some(
+                  (r) =>
+                    w.bbox.x >= r.x - 1 &&
+                    w.bbox.y >= r.y - 1 &&
+                    w.bbox.x + w.bbox.width <= r.x + r.width + 1 &&
+                    w.bbox.y + w.bbox.height <= r.y + r.height + 1
+                )
+              )
+              .flatMap((w) =>
+                dlpEngine.scan(w.text, "screenshot").matches.map((m) => m.classifier_code)
+              )
+          )
+        );
+        regions = redactImage(imagem, regioesOcr);
+        this.reportScreenshotIncident(classifiers, ctx);
+      } else if (sensivel.length > 0) {
         classifiers = sensivel.map((m) => m.classifierCode);
         const band = Math.min(28, Math.max(12, Math.floor(imagem.height / 4)));
         regions = redactImage(
@@ -184,6 +243,8 @@ export class ScreenshotService {
       classifiers,
       regions,
       contentHash: hashBuffer(final),
+      dlpUnverified: ocr?.ok !== true,
+      ocrMs: ocr ? ocr.durationMs : null,
     };
   }
 
