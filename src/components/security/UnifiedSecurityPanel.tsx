@@ -4,15 +4,6 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
-import { useMFA } from "@/hooks/useMFA";
-import { useDeviceDetection } from "@/hooks/useDeviceDetection";
-import { useBlockedIPs } from "@/hooks/useBlockedIPs";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
 import {
   Lock,
   AlertTriangle,
@@ -30,7 +21,6 @@ import {
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { queryKeys, queryPresets } from "@/lib/queryClient";
 
 /** Format ISO date safely; returns null on invalid input to avoid "Invalid Date". */
 function safeRelativeDate(iso: string | null | undefined): string | null {
@@ -50,6 +40,16 @@ import { NotificationSettings } from "./NotificationSettings";
 import { WebAuthnSettings } from "./WebAuthnSettings";
 import { IPWhitelistManager } from "./IPWhitelistManager";
 import { GeoBlockingManager } from "./GeoBlockingManager";
+import { queryKeys, queryPresets } from "@/lib/queryClient";
+import { Separator } from "@/components/ui/separator";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { supabase } from "@/integrations/supabase/client";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useBlockedIPs } from "@/hooks/useBlockedIPs";
+import { useDeviceDetection } from "@/hooks/useDeviceDetection";
+import { useMFA } from "@/hooks/useMFA";
 import { useToast } from "@/hooks/use-toast";
 
 // ============================================================
