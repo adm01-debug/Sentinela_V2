@@ -7,6 +7,9 @@ node_modules/
 dist/
 build/
 .next/
+# Saida do electron-builder (desktop-agent): .deb, .rpm, .AppImage e o app
+# despacotado passam de 300 MB e nunca vao para o repositorio.
+release/
 
 # Environment
 .env

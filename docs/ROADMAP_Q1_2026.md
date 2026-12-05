@@ -28,14 +28,15 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 **Como** sistema, **quero** aplicar blur nos retângulos sensíveis via `sharp`, **para** evidência subir já redatada.
 
 - [x] Módulo `screenshotRedactor.ts` usa `sharp.blur(20)` nas bbox
-- [x] Hash da imagem original mantido em metadata (`screen_captures.original_hash`)
+- [x] Hash da imagem original em `screen_captures.original_hash` (SHA-256 do buffer cru)
 - [x] Imagem redatada substitui original na fila de upload
+- [x] Redação por bbox sensível em `screenshot.ts` (`applyPrivacy` + `redactImage`)
 
 ### US-F2-04 — Configuração e fail-open
 
 **Como** admin, **quero** configurar `OCR_MAX_IMAGE_MP` e modo fail-open, **para** controlar performance.
 
-- [x] `CONFIG.OCR_MAX_IMAGE_MP`
+- [x] `CONFIG.OCR_ENABLED`, `CONFIG.OCR_MAX_IMAGE_MP`
 - [x] Flag `dlp_unverified=true` em screenshots quando OCR falha (`screen_captures.dlp_unverified`)
 - [x] Documentação em `docs/DESKTOP_AGENT.md`
 
@@ -94,7 +95,7 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 ### US-MAC-01 — Build Electron universal
 
 - [x] Targets `darwin-x64` + `darwin-arm64` no `electron-builder`
-- [ ] Notarization via Apple Developer ID _(exige conta Apple Developer do dono)_
+- [ ] Notarization via Apple Developer ID _(exige conta Apple Developer e certificado — pendência do dono)_
 - [x] DMG + .pkg distributables
 
 ### US-MAC-02 — Permissões macOS
@@ -105,7 +106,7 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 
 ### US-MAC-03 — QA em hardware real
 
-- [ ] Testes em ≥1 Intel Mac e ≥1 Apple Silicon
+- [ ] Testes em ≥1 Intel Mac e ≥1 Apple Silicon (não verificado: sem hardware Apple)
 - [ ] Validação de captura, clipboard, idle detection
 - [ ] Documentação de troubleshooting
 
@@ -117,7 +118,7 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 
 - [x] `electron-builder` config para Ubuntu/Debian, RHEL/Fedora
 - [x] AppImage portátil para distros não suportadas
-- [ ] Repositório APT/YUM (opcional Q1, obrigatório Q2) _(exige hospedagem/assinatura do dono)_
+- [ ] Repositório APT/YUM (opcional Q1, obrigatório Q2) — depende de hospedagem e assinatura do `publish.url`
 
 ### US-LIN-02 — Suporte Wayland + X11
 
