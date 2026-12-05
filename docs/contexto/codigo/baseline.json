@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9260aff7f540dd664f8ef7eaccffa5d2694fecb5",
+  "commit": "6b1911b397d3a410a755c678370996bde44a6b71",
   "branch": "main",
-  "data_commit": "2026-12-05T16:34:44-03:00",
+  "data_commit": "2026-12-05T17:09:58-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "6b1911b39",
+    "data": "2026-12-05",
+    "assunto": "chore(filters): remover mock morto do useSavedFilters (#530)"
+   },
    {
     "sha": "9260aff7f",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "46a17298f",
     "data": "2026-12-04",
     "assunto": "fix(worker): destravar o Worker bloqueado pela CSP (#499)"
-   },
-   {
-    "sha": "3f2ce2767",
-    "data": "2026-12-04",
-    "assunto": "fix(auth): destravar o splash infinito da tela de login (#497)"
    }
   ],
   "arquivos_mudados_7d": 414,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 393
+    "commits": 394
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2092,
   "arquivos_codigo": 1585,
-  "linhas_codigo": 203039,
+  "linhas_codigo": 203024,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -472,7 +472,7 @@
   },
   "src/hooks": {
    "arquivos": 502,
-   "linhas": 40242
+   "linhas": 40227
   },
   "src/i18n": {
    "arquivos": 1,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9260aff7f540dd664f8ef7eaccffa5d2694fecb5` (2026-12-05T16:34:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6b1911b397d3a410a755c678370996bde44a6b71` (2026-12-05T17:09:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2092 |
 | arquivos_codigo | 1585 |
-| linhas_codigo | 203039 |
+| linhas_codigo | 203024 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `6b1911b39` chore(filters): remover mock morto do useSavedFilters (#530)
 - 2026-12-05 `9260aff7f` feat(admin): registrar em audit_logs quem foi removido da conta (#526)
 - 2026-12-05 `f44c0d29e` feat(users): exportar a lista de usuarios em CSV (#522)
 - 2026-12-05 `fd7d04fb7` fix(security): tirar dominio de terceiro da CSP (#523)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `552159dbe` fix(a11y): traduzir os skip links e liberar o tabindex apos o foco (#511)
 - 2026-12-05 `924ac6ec2` fix(desktop): declarar tesseract.js e mante-lo externo no bundle (#510)
 - 2026-12-05 `407d510d6` feat(a11y): auditar as telas publicas com axe-core (#509)
-- 2026-12-05 `306a172d3` docs: corrigir arquitetura, deploy e troubleshooting que descreviam outro sistema (#507)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
