@@ -53,6 +53,9 @@ export default defineConfig(({ mode: _mode }) => ({
   } as Record<string, unknown>),
   server: {
     port: 8081,
+    // O Playwright sobe o dev server e aponta para esta porta. Sem strictPort,
+    // se ela estiver ocupada o Vite troca para 8082 e o webServer nunca responde.
+    strictPort: true,
     host: "0.0.0.0",
     allowedHosts: true,
   },
