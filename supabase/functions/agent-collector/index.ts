@@ -41,6 +41,14 @@ const ScreenshotDataSchema = z.object({
     .string()
     .regex(/^[a-f0-9]{64}$/)
     .optional(),
+  // Telemetria do OCR (US-F2-01 / US-F3-03). O agente ja enviava e o schema
+  // descartava: sem estes campos a metrica de latencia morria aqui.
+  dlp_unverified: z.boolean().optional(),
+  ocr_ms: z.number().int().min(0).max(600_000).optional(),
+  ocr_cloud_ms: z.number().int().min(0).max(600_000).optional(),
+  ocr_cloud_reason: z
+    .enum(["sem_motor_local", "imagem_grande", "confianca_baixa"])
+    .optional(),
 });
 
 const DlpIncidentDataSchema = z.object({
@@ -263,6 +271,12 @@ serve(async (req) => {
             redaction_regions: sData.redaction_regions ?? 0,
             watermark_id: sData.watermark_id ?? null,
             content_hash: sData.content_hash ?? null,
+            // Default `true`: agente antigo nao manda o campo e nao roda OCR,
+            // entao a captura dele realmente nao foi verificada.
+            dlp_unverified: sData.dlp_unverified ?? true,
+            ocr_ms: sData.ocr_ms ?? null,
+            ocr_cloud_ms: sData.ocr_cloud_ms ?? null,
+            ocr_cloud_reason: sData.ocr_cloud_reason ?? null,
           });
         } else {
           result = { error: uploadError };
