@@ -1182,6 +1182,12 @@
    "src/lib/logger.ts",
    "src/lib/schemas.ts"
   ],
+  "src/components/security/ColorBlindModePanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useColorBlindMode.tsx"
+  ],
   "src/components/security/GeoBlockingManager.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
@@ -3539,6 +3545,7 @@
    "src/components/MFASettings.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/security/ChangePasswordForm.tsx",
+   "src/components/security/ColorBlindModePanel.tsx",
    "src/components/security/SessionDevicesPanel.tsx",
    "src/components/ui/card.tsx"
   ],

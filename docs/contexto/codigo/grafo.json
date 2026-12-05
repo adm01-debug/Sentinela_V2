@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1400,
- "arestas": 3366,
+ "nos": 1401,
+ "arestas": 3371,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 219
+   "importado_por": 220
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 216
+   "importado_por": 217
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 85
+   "importado_por": 86
   },
   {
    "arquivo": "src/components/layout/PageHeader.tsx",
@@ -322,7 +322,6 @@
   "src/hooks/useClone.ts",
   "src/hooks/useCohortAnalysis.ts",
   "src/hooks/useCollapse.ts",
-  "src/hooks/useColorBlindMode.tsx",
   "src/hooks/useColorScheme.ts",
   "src/hooks/useCommandPalette.ts",
   "src/hooks/useComments.ts",
@@ -491,7 +490,8 @@
   "src/hooks/usePagination.ts",
   "src/hooks/usePan.ts",
   "src/hooks/usePaste.ts",
-  "src/hooks/usePerformanceMonitor.ts"
+  "src/hooks/usePerformanceMonitor.ts",
+  "src/hooks/usePerformanceObserver.ts"
  ],
  "modulos_mais_acoplados": [
   {

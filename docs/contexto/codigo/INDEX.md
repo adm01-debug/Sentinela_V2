@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `552159dbe8aa1da840498c2f69e1d04320ae4066` (2026-12-05T13:36:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ef310bfc9da2f30eea7bc6ecc54e6456a6de7ca4` (2026-12-05T13:46:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1532), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1534), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2075 |
-| arquivos_codigo | 1569 |
-| linhas_codigo | 201924 |
+| arquivos_total | 2077 |
+| arquivos_codigo | 1571 |
+| linhas_codigo | 202046 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
 | itens_menu | 0 |
 | modulos | 67 |
-| componentes | 483 |
+| componentes | 484 |
 | hooks | 545 |
 | edge_functions | 56 |
 | tabelas | 206 |
 | migrations | 162 |
 | cron_jobs | 5 |
-| testes | 169 |
+| testes | 170 |
 | workflows | 14 |
 | scripts | 49 |
 | docs_md | 177 |
 
 ## Onde ficam as coisas
 - telas: src/pages (77)
-- componentes: src/components (346), src/pages (119), src/providers (8)
+- componentes: src/components (347), src/pages (119), src/providers (8)
 - hooks: src/hooks (498), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
-- testes: co-localizado (*.test) (126), co-localizado (__tests__) (24), outro (14)
+- testes: co-localizado (*.test) (127), co-localizado (__tests__) (24), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
@@ -79,14 +79,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/geofence | 0 | 0 | 5 | 9 | 1 | 5 |
 | components/layout | 0 | 0 | 6 | 1 | 0 | 1 |
 | components/productivity | 0 | 0 | 6 | 10 | 0 | 4 |
-| components/security | 0 | 0 | 33 | 28 | 1 | 14 |
+| components/security | 0 | 0 | 34 | 29 | 1 | 14 |
 | components/skeletons | 0 | 0 | 11 | 15 | 0 | 5 |
 | components/ui | 0 | 0 | 127 | 13 | 0 | 0 |
 | constants | 0 | 0 | 7 | 0 | 0 | 0 |
 | hooks | 0 | 0 | 500 | 522 | 25 | 119 |
 | lib | 0 | 0 | 18 | 0 | 0 | 3 |
 | lib/utils | 0 | 0 | 13 | 0 | 0 | 0 |
-| pages | 0 | 38 | 72 | 209 | 21 | 85 |
+| pages | 0 | 38 | 72 | 210 | 21 | 85 |
 | pages/admin | 0 | 36 | 42 | 92 | 10 | 72 |
 | pages/dev | 0 | 3 | 3 | 16 | 0 | 3 |
 | providers | 0 | 0 | 9 | 6 | 0 | 2 |
@@ -280,7 +280,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 16 — ex.: audit_logs, badges, click_logs
 - rpcs_sem_definicao: 0
-- componentes_orfaos: 59 — ex.: src/components/Cards.tsx, src/components/Cards/StatsCard.tsx, src/components/dashboard/DashboardSkeleton.tsx
+- componentes_orfaos: 58 — ex.: src/components/Cards.tsx, src/components/Cards/StatsCard.tsx, src/components/dashboard/DashboardSkeleton.tsx
 - componentes_com_nome_duplicado: 48 — ex.: AnalyticsProvider, AppProviders, AvatarGroup
 - scripts_orfaos: 2 — ex.: scripts/generate-vapid-keys.ts, scripts/release.sh
 - env_usadas_nao_declaradas: 9 — ex.: DEV, MODE, PROD
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `ef310bfc9` feat(a11y): ligar o modo daltonismo nas configuracoes de seguranca (#512)
 - 2026-12-05 `552159dbe` fix(a11y): traduzir os skip links e liberar o tabindex apos o foco (#511)
 - 2026-12-05 `924ac6ec2` fix(desktop): declarar tesseract.js e mante-lo externo no bundle (#510)
 - 2026-12-05 `407d510d6` feat(a11y): auditar as telas publicas com axe-core (#509)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `daffe2e52` docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)
 - 2026-12-04 `46a17298f` fix(worker): destravar o Worker bloqueado pela CSP (#499)
 - 2026-12-04 `3f2ce2767` fix(auth): destravar o splash infinito da tela de login (#497)
-- 2026-12-04 `f6e6414e5` infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

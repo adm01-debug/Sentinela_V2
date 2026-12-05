@@ -6,7 +6,7 @@
    "src/pages (77)"
   ],
   "componentes": [
-   "src/components (346)",
+   "src/components (347)",
    "src/pages (119)",
    "src/providers (8)"
   ],
@@ -21,7 +21,7 @@
    "src/stores (34)"
   ],
   "testes": [
-   "co-localizado (*.test) (126)",
+   "co-localizado (*.test) (127)",
    "co-localizado (__tests__) (24)",
    "outro (14)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 21,
  "extensao_componentes": [
-  ".tsx (483)"
+  ".tsx (484)"
  ],
  "alias_imports": {
   "desktop-agent/": {},
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(a11y): ligar o modo daltonismo nas configuracoes de seguranca (#512)",
    "fix(a11y): traduzir os skip links e liberar o tabindex apos o foco (#511)",
    "fix(desktop): declarar tesseract.js e mante-lo externo no bundle (#510)",
    "feat(a11y): auditar as telas publicas com axe-core (#509)",
-   "docs: corrigir arquitetura, deploy e troubleshooting que descreviam outro sistema (#507)",
-   "feat(dlp): OCR local no agente para redigir dado sensivel dentro do print (#506)"
+   "docs: corrigir arquitetura, deploy e troubleshooting que descreviam outro sistema (#507)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "552159dbe8aa1da840498c2f69e1d04320ae4066",
+  "commit": "ef310bfc9da2f30eea7bc6ecc54e6456a6de7ca4",
   "branch": "main",
-  "data_commit": "2026-12-05T13:36:09-03:00",
+  "data_commit": "2026-12-05T13:46:51-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "ef310bfc9",
+    "data": "2026-12-05",
+    "assunto": "feat(a11y): ligar o modo daltonismo nas configuracoes de seguranca (#512)"
+   },
    {
     "sha": "552159dbe",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "475b7d0ca",
     "data": "2026-12-04",
     "assunto": "feat(pwa): torna o app instalavel e conserta os icones corrompidos (#490)"
-   },
-   {
-    "sha": "e95e169ec",
-    "data": "2026-12-04",
-    "assunto": "fix(regras): consolida as duas telas de regra de violacao em uma (#489)"
    }
   ],
-  "arquivos_mudados_7d": 389,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 382
+    "commits": 383
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2075,
-  "arquivos_codigo": 1569,
-  "linhas_codigo": 201924,
+  "arquivos_total": 2077,
+  "arquivos_codigo": 1571,
+  "linhas_codigo": 202046,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
   "itens_menu": 0,
   "modulos": 67,
-  "componentes": 483,
+  "componentes": 484,
   "hooks": 545,
   "edge_functions": 56,
   "tabelas": 206,
   "migrations": 162,
   "cron_jobs": 5,
-  "testes": 169,
+  "testes": 170,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -447,8 +447,8 @@
    "linhas": 19
   },
   "src/components": {
-   "arquivos": 382,
-   "linhas": 44143
+   "arquivos": 383,
+   "linhas": 44204
   },
   "src/config": {
    "arquivos": 1,
@@ -496,7 +496,7 @@
   },
   "src/pages": {
    "arquivos": 135,
-   "linhas": 34620
+   "linhas": 34623
   },
   "src/providers": {
    "arquivos": 9,
@@ -515,8 +515,8 @@
    "linhas": 2547
   },
   "src/test": {
-   "arquivos": 123,
-   "linhas": 21774
+   "arquivos": 124,
+   "linhas": 21832
   },
   "src/types": {
    "arquivos": 57,
@@ -792,7 +792,6 @@
    "src/components/ui/TrendIndicators.tsx",
    "src/components/ui/VirtualizedList.tsx",
    "src/components/user/UserMenu.tsx",
-   "src/hooks/useColorBlindMode.tsx",
    "src/hooks/useSkipLinks.tsx",
    "src/providers/index.tsx"
   ],

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 483,
- "orfaos": 59,
+ "total": 484,
+ "orfaos": 58,
  "nomes_duplicados": {
   "AnalyticsProvider": [
    "src/providers/AnalyticsProvider.tsx",
@@ -2716,6 +2716,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/security/ColorBlindModePanel.tsx",
+   "exports": [
+    "ColorBlindModePanel"
+   ],
+   "export_default": null,
+   "linhas": 61,
+   "dominio": "components/security",
+   "hooks_locais": [
+    "useColorBlindMode"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/security/GeoBlockingManager.tsx",
    "exports": [
     "GeoBlockingManager"
@@ -3688,7 +3704,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 219,
+   "usado_por": 220,
    "orfao": false
   },
   {
@@ -3723,7 +3739,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 216,
+   "usado_por": 217,
    "orfao": false
   },
   {
@@ -4993,7 +5009,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 85,
+   "usado_por": 86,
    "orfao": false
   },
   {
@@ -5843,8 +5859,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/hooks/useSkipLinks.tsx",
@@ -7734,7 +7750,7 @@
     "SecuritySettingsPage"
    ],
    "export_default": "SecuritySettingsPage",
-   "linhas": 83,
+   "linhas": 86,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
