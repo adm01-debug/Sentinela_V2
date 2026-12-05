@@ -1,5 +1,10 @@
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
+// Teto de linhas de fingerprint por sync. Um documento grande gera ate 2000
+// chunks (MAX_CHUNKS_PER_DOCUMENT no cliente), entao 5000 cobre ~2 documentos
+// inteiros e mantem a resposta na casa de centenas de KB.
+const FINGERPRINT_ROW_LIMIT = 5000;
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-agent-key",
@@ -87,6 +92,19 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Fingerprints de documento cadastrados em /admin/dlp/fingerprints. Sem
+    // isso o matcher local do agente nao tem com o que comparar e a feature
+    // nunca dispara. So o hash sai daqui: o texto original do documento nao
+    // trafega nem fica no agente.
+    const { data: fingerprints } = await supabase
+      .from("dlp_fingerprints")
+      .select(
+        "id, document_name, document_type, chunk_hash, chunk_index, total_chunks, severity, action"
+      )
+      .eq("company_id", keyRow.company_id)
+      .eq("is_active", true)
+      .limit(FINGERPRINT_ROW_LIMIT);
+
     const screenCapture = await loadScreenCapturePolicy(supabase, keyRow.company_id);
     const companyName = await loadCompanyName(supabase, keyRow.company_id);
 
@@ -94,6 +112,7 @@ Deno.serve(async (req) => {
       JSON.stringify({
         classifiers: classifiers || [],
         policies,
+        fingerprints: fingerprints || [],
         // Politica de privacidade da captura: o agente so redigia nada porque
         // `blur_sensitive` existia em `monitoring_settings` sem consumidor.
         screen_capture: screenCapture,

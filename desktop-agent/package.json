@@ -14,7 +14,8 @@
     "build:linux": "electron-vite build && electron-builder --linux",
     "build:dir": "electron-vite build && electron-builder --win --dir",
     "preview": "electron-vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
     "active-win": "^8.1.0",
@@ -33,7 +34,8 @@
     "electron": "^28.1.0",
     "electron-builder": "^24.9.1",
     "electron-vite": "^2.0.0",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "vitest": "^2.1.9"
   },
   "build": {
     "appId": "com.sentinela.agent",

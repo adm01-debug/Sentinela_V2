@@ -1,6 +1,7 @@
 import log from "electron-log";
 import { CONFIG } from "../../config";
 import { dlpEngine, DLPClassifier, DLPPolicy } from "./dlpEngine";
+import { setFingerprints, Fingerprint } from "./fingerprintMatcher";
 
 // ============================================================
 // Policy Sync — pulls active policies + classifiers periodically
@@ -78,14 +79,16 @@ export class PolicySync {
       const json = (await res.json()) as {
         classifiers: DLPClassifier[];
         policies: DLPPolicy[];
+        fingerprints?: Fingerprint[];
         screen_capture?: { blur_sensitive?: boolean };
         company_name?: string | null;
         employee_name?: string | null;
       };
       dlpEngine.loadClassifiers(json.classifiers || []);
       dlpEngine.loadPolicies(json.policies || []);
+      setFingerprints(json.fingerprints || []);
       log.info(
-        `DLP loaded: ${json.classifiers?.length || 0} classifiers, ${json.policies?.length || 0} policies`
+        `DLP loaded: ${json.classifiers?.length || 0} classifiers, ${json.policies?.length || 0} policies, ${json.fingerprints?.length || 0} fingerprint chunks`
       );
 
       this.screenCapturePolicy = {
