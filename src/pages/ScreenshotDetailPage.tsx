@@ -7,6 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useScreenshot } from "@/hooks/useScreenshots";
 import { Lightbox } from "@/components/ui/Lightbox";
+import { Breadcrumb } from "@/components/ui/Headers";
+import { ROUTES } from "@/constants";
 
 export default function ScreenshotDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -36,6 +38,12 @@ export default function ScreenshotDetailPage() {
           </Button>
         </a>
       </div>
+      <Breadcrumb
+        items={[
+          { label: "Capturas", href: ROUTES.SCREENSHOTS },
+          { label: screenshot.employee_name },
+        ]}
+      />
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <button
