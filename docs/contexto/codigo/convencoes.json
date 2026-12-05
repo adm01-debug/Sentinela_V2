@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (128)",
-   "co-localizado (__tests__) (25)",
+   "co-localizado (__tests__) (26)",
    "outro (14)"
   ],
   "edge_functions": "supabase/functions",
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(departments): busca com limpar e estado vazio (#521)",
    "feat(violations): puxar para atualizar, erro real e variacao semanal (#518)",
    "feat(a11y): anunciar avisos do sistema para leitores de tela (#520)",
    "feat(screenshots): abrir a captura num lightbox com zoom (#513)",
-   "feat(a11y): ligar o modo daltonismo nas configuracoes de seguranca (#512)",
-   "fix(a11y): traduzir os skip links e liberar o tabindex apos o foco (#511)"
+   "feat(a11y): ligar o modo daltonismo nas configuracoes de seguranca (#512)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 172,
+ "total": 173,
  "por_tipo": {
   "contrato": 3,
   "e2e": 5,
-  "unit": 164
+  "unit": 165
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 25
+   "arquivos": 26
   },
   {
    "padrao": "outro",
@@ -300,6 +300,15 @@
     "src/providers/ThemeProvider.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/search-input.test.tsx",
+   "tipo": "unit",
+   "linhas": 24,
+   "testa": [
+    "src/components/ui/SearchInput.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/ui/__tests__/SkipLinks.test.tsx",
@@ -1702,6 +1711,7 @@
   "src/components/security/SecurityPostureCard.tsx": 1,
   "src/components/security/SecurityScoreCard.tsx": 1,
   "src/components/settings/BrowserPushCard.tsx": 1,
+  "src/components/ui/SearchInput.tsx": 1,
   "src/components/ui/SkipLinks.tsx": 1,
   "src/components/ui/index.ts": 1,
   "src/components/ui/sonner.tsx": 1,

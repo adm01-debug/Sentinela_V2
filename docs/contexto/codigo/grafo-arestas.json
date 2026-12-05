@@ -3217,6 +3217,7 @@
   ],
   "src/pages/DepartmentsPage.tsx": [
    "src/components/PageTransition.tsx",
+   "src/components/ui/SearchInput.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",

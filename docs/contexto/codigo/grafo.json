@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1401,
- "arestas": 3380,
+ "arestas": 3381,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -257,7 +257,6 @@
   "src/components/ui/Portal.tsx",
   "src/components/ui/ProgressIndicator.tsx",
   "src/components/ui/Radio.tsx",
-  "src/components/ui/SearchInput.tsx",
   "src/components/ui/Spinner.tsx",
   "src/components/ui/Text.tsx",
   "src/components/ui/TimePicker.tsx",
@@ -491,7 +490,8 @@
   "src/hooks/usePolling.ts",
   "src/hooks/usePopover.ts",
   "src/hooks/usePortal.ts",
-  "src/hooks/usePreferredLanguage.ts"
+  "src/hooks/usePreferredLanguage.ts",
+  "src/hooks/usePrevious.ts"
  ],
  "modulos_mais_acoplados": [
   {

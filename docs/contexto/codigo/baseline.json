@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7c735bef4080cc00fa8b538953d4c735319eb6d5",
+  "commit": "f012aa05dafb1dde6bc918a3c1246f932d996884",
   "branch": "main",
-  "data_commit": "2026-12-05T14:34:57-03:00",
+  "data_commit": "2026-12-05T14:41:40-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "f012aa05d",
+    "data": "2026-12-05",
+    "assunto": "feat(departments): busca com limpar e estado vazio (#521)"
+   },
    {
     "sha": "7c735bef4",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "8d3fae480",
     "data": "2026-12-04",
     "assunto": "chore(hooks): remove 11 hooks e 1 servico sem nenhum consumidor (#494)"
-   },
-   {
-    "sha": "b515d235b",
-    "data": "2026-12-04",
-    "assunto": "chore(notificacoes): remove os 5 orfaos duplicados do sino (#493)"
    }
   ],
-  "arquivos_mudados_7d": 400,
+  "arquivos_mudados_7d": 403,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 386
+    "commits": 387
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2079,
-  "arquivos_codigo": 1573,
-  "linhas_codigo": 202416,
+  "arquivos_total": 2080,
+  "arquivos_codigo": 1574,
+  "linhas_codigo": 202526,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 206,
   "migrations": 162,
   "cron_jobs": 5,
-  "testes": 172,
+  "testes": 173,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -447,8 +447,8 @@
    "linhas": 19
   },
   "src/components": {
-   "arquivos": 384,
-   "linhas": 44425
+   "arquivos": 385,
+   "linhas": 44455
   },
   "src/config": {
    "arquivos": 1,
@@ -496,7 +496,7 @@
   },
   "src/pages": {
    "arquivos": 135,
-   "linhas": 34786
+   "linhas": 34866
   },
   "src/providers": {
    "arquivos": 9,
@@ -778,7 +778,6 @@
    "src/components/ui/PageContainer.tsx",
    "src/components/ui/Radio.tsx",
    "src/components/ui/responsive.tsx",
-   "src/components/ui/SearchInput.tsx",
    "src/components/ui/Spinner.tsx",
    "src/components/ui/Text.tsx",
    "src/components/ui/TimePicker.tsx",

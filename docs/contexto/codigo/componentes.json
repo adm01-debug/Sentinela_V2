@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 484,
- "orfaos": 52,
+ "orfaos": 51,
  "nomes_duplicados": {
   "AnalyticsProvider": [
    "src/providers/AnalyticsProvider.tsx",
@@ -4965,13 +4965,13 @@
     "SearchInput"
    ],
    "export_default": null,
-   "linhas": 50,
+   "linhas": 56,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/SecurityScoreDashboard.tsx",
@@ -7203,7 +7203,7 @@
     "DepartmentsPage"
    ],
    "export_default": "DepartmentsPage",
-   "linhas": 46,
+   "linhas": 126,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartments"
