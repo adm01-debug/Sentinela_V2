@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (128)",
-   "co-localizado (__tests__) (29)",
+   "co-localizado (__tests__) (30)",
    "outro (14)"
   ],
   "edge_functions": "supabase/functions",
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(users): exportar a lista de usuarios em CSV (#522)",
    "fix(security): tirar dominio de terceiro da CSP (#523)",
    "fix(ui): trocar stubs de erro e carregamento por componentes reais (#525)",
    "fix(app): mostrar erro amigavel no boundary global em vez de detalhe tecnico (#524)",
-   "feat(screenshots): trilha de navegacao na tela de detalhe da captura (#519)",
-   "feat(departments): busca com limpar e estado vazio (#521)"
+   "feat(screenshots): trilha de navegacao na tela de detalhe da captura (#519)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

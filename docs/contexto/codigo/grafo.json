@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1401,
- "arestas": 3386,
+ "arestas": 3387,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -362,7 +362,6 @@
   "src/hooks/useEvent.ts",
   "src/hooks/useEventListener.ts",
   "src/hooks/useEventSource.ts",
-  "src/hooks/useExport.ts",
   "src/hooks/useFeatureFlags.ts",
   "src/hooks/useFetch.ts",
   "src/hooks/useField.ts",
@@ -491,7 +490,8 @@
   "src/hooks/usePreferredLanguage.ts",
   "src/hooks/usePrevious.ts",
   "src/hooks/usePrivacy.ts",
-  "src/hooks/useProductivity.ts"
+  "src/hooks/useProductivity.ts",
+  "src/hooks/useProjects.ts"
  ],
  "modulos_mais_acoplados": [
   {

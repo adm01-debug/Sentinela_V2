@@ -3392,7 +3392,7 @@
    "hooks_exportados": [
     "useExport"
    ],
-   "linhas": 330,
+   "linhas": 322,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3402,9 +3402,11 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/UsersPage.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useFeatureFlags.ts",
