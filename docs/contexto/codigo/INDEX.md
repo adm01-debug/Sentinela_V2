@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `77df2ec81afc0d98ff70649ca7c733db7ef3331d` (2026-12-05T10:58:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `407d510d60cee88083b1a99183db7cfb1cad9c25` (2026-12-05T13:21:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1523), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1531), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2066 |
-| arquivos_codigo | 1560 |
-| linhas_codigo | 201190 |
+| arquivos_total | 2074 |
+| arquivos_codigo | 1568 |
+| linhas_codigo | 201865 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 206 |
 | migrations | 162 |
 | cron_jobs | 5 |
-| testes | 162 |
+| testes | 168 |
 | workflows | 14 |
 | scripts | 49 |
 | docs_md | 177 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (346), src/pages (119), src/providers (8)
 - hooks: src/hooks (498), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
-- testes: co-localizado (*.test) (124), co-localizado (__tests__) (23), outro (14)
+- testes: co-localizado (*.test) (126), co-localizado (__tests__) (23), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
@@ -292,9 +292,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/routes/AppRoutes.tsx (43)
-- package-lock.json (33)
+- package-lock.json (34)
+- package.json (32)
 - src/components/AppSidebar.tsx (32)
-- package.json (31)
 - docs/pendencias/_linha-de-base.md (29)
 - scripts/ci/eslint-baseline.json (28)
 - scripts/ci/prettier-baseline.json (23)
@@ -443,17 +443,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/VPAT.md` — Voluntary Product Accessibility Template (VPAT) (17 linhas)
 - `docs/WEBHOOKS.md` — Webhooks (50 linhas)
 - `docs/api-reference.md` — API Reference (91 linhas)
-- `docs/architecture.md` — Architecture (61 linhas)
-- `docs/deployment.md` — Deployment Guide (81 linhas)
+- `docs/architecture.md` — Architecture (104 linhas)
+- `docs/deployment.md` — Deployment Guide (118 linhas)
 - `docs/faq.md` — FAQ (52 linhas)
 - `docs/installation.md` — Installation Guide (53 linhas)
 - `docs/prod-readiness.md` (126 linhas)
-- `docs/troubleshooting.md` — Troubleshooting Guide (60 linhas)
+- `docs/troubleshooting.md` — Troubleshooting (146 linhas)
 - `docs/user-guide.md` — User Guide (67 linhas)
 - subpastas de docs/: docs/guides (10), docs/tutorials (10), docs/adr (9), docs/examples (8), docs/agentes (7), docs/pendencias (2), docs/agent (1)
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `407d510d6` feat(a11y): auditar as telas publicas com axe-core (#509)
+- 2026-12-05 `306a172d3` docs: corrigir arquitetura, deploy e troubleshooting que descreviam outro sistema (#507)
+- 2026-12-05 `b3cb5964a` feat(dlp): OCR local no agente para redigir dado sensivel dentro do print (#506)
+- 2026-12-05 `ae43bb885` test(e2e): cobrir 404, verificacao publica de relatorio e recuperacao de senha (#505)
 - 2026-12-05 `77df2ec81` fix(i18n): completar traducao de fr, de e it e travar a paridade no CI (#504)
 - 2026-12-05 `962cb2e19` docs(dlp): refletir o estado real do epico F3 no roadmap (#503)
 - 2026-12-05 `fbeb7ae50` feat(dlp): completar o epico F4 do roadmap (KPIs e templates de alerta) (#502)
@@ -465,10 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `f6e6414e5` infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)
 - 2026-12-04 `629c1beea` chore(deps): bump @sentry/react from 11.20.0 to 11.21.0 (#469)
 - 2026-12-04 `2d057b52b` chore(deps): bump @hookform/resolvers from 7.0.9 to 7.0.10 (#468)
-- 2026-12-04 `fc69aa804` chore(deps): bump @supabase/supabase-js from 2.119.2 to 2.120.0 (#466)
-- 2026-12-04 `7d057d0ea` chore(ui): remove 25 componentes visuais sem nenhum consumidor (#495)
-- 2026-12-04 `8d3fae480` chore(hooks): remove 11 hooks e 1 servico sem nenhum consumidor (#494)
-- 2026-12-04 `b515d235b` chore(notificacoes): remove os 5 orfaos duplicados do sino (#493)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

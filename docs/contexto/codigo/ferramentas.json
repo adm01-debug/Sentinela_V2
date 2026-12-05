@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1523)",
+   "TypeScript (1531)",
    "Markdown (177)",
    "SQL (173)",
    "JSON (48)",
@@ -63,7 +63,7 @@
    "type-check": "tsc --noEmit"
   },
   "dependencias": 70,
-  "dev_dependencias": 32,
+  "dev_dependencias": 33,
   "principais": {
    "@supabase/supabase-js": "^2.120.0",
    "@tanstack/react-query": "^5.106.1",
@@ -1080,12 +1080,12 @@
   {
    "arquivo": "docs/architecture.md",
    "titulo": "Architecture",
-   "linhas": 61
+   "linhas": 104
   },
   {
    "arquivo": "docs/deployment.md",
    "titulo": "Deployment Guide",
-   "linhas": 81
+   "linhas": 118
   },
   {
    "arquivo": "docs/faq.md",
@@ -1104,8 +1104,8 @@
   },
   {
    "arquivo": "docs/troubleshooting.md",
-   "titulo": "Troubleshooting Guide",
-   "linhas": 60
+   "titulo": "Troubleshooting",
+   "linhas": 146
   },
   {
    "arquivo": "docs/user-guide.md",

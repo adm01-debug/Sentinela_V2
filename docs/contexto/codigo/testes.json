@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 162,
+ "total": 168,
  "por_tipo": {
   "contrato": 3,
-  "e2e": 1,
-  "unit": 158
+  "e2e": 5,
+  "unit": 160
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 124
+   "arquivos": 126
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -26,7 +26,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 1
+   "arquivos": 5
   }
  ],
  "arquivos": [
@@ -49,9 +49,55 @@
    "casos": 4
   },
   {
+   "arquivo": "desktop-agent/src/services/ocrService.test.ts",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "desktop-agent/src/services/ocrService.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "desktop-agent/src/services/ocrTesseract.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "desktop-agent/src/services/ocrTesseract.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "e2e/a11y.spec.ts",
+   "tipo": "e2e",
+   "linhas": 58,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "e2e/auth.spec.ts",
    "tipo": "e2e",
    "linhas": 46,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "e2e/forgot-password.spec.ts",
+   "tipo": "e2e",
+   "linhas": 32,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "e2e/not-found.spec.ts",
+   "tipo": "e2e",
+   "linhas": 17,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "e2e/verify-report.spec.ts",
+   "tipo": "e2e",
+   "linhas": 41,
    "testa": [],
    "casos": 4
   },
@@ -1561,6 +1607,8 @@
  "sql": [],
  "cobertura_por_arquivo": {
   "desktop-agent/src/services/dlp/fingerprintMatcher.ts": 2,
+  "desktop-agent/src/services/ocrService.ts": 1,
+  "desktop-agent/src/services/ocrTesseract.ts": 1,
   "desktop-agent/src/services/privacy/imagePrivacy.ts": 1,
   "desktop-agent/src/services/privacy/screenRedaction.ts": 1,
   "scripts/ci/checar-cron.mjs": 1,
@@ -2351,7 +2399,6 @@
    "trend-forecasting",
    "upload-recording-chunk",
    "validate-agent-key",
-   "verify-report",
    "webrtc-ice-config"
   ],
   "servicos": [

@@ -21,7 +21,7 @@
    "src/stores (34)"
   ],
   "testes": [
-   "co-localizado (*.test) (124)",
+   "co-localizado (*.test) (126)",
    "co-localizado (__tests__) (23)",
    "outro (14)"
   ],
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "fix(i18n): completar traducao de fr, de e it e travar a paridade no CI (#504)",
-   "docs(dlp): refletir o estado real do epico F3 no roadmap (#503)",
-   "feat(dlp): completar o epico F4 do roadmap (KPIs e templates de alerta) (#502)",
-   "ci(e2e): rodar os testes de login no CI (#498)",
-   "feat(dlp): ligar fingerprints de documento no agente desktop (#501)"
+   "feat(a11y): auditar as telas publicas com axe-core (#509)",
+   "docs: corrigir arquitetura, deploy e troubleshooting que descreviam outro sistema (#507)",
+   "feat(dlp): OCR local no agente para redigir dado sensivel dentro do print (#506)",
+   "test(e2e): cobrir 404, verificacao publica de relatorio e recuperacao de senha (#505)",
+   "fix(i18n): completar traducao de fr, de e it e travar a paridade no CI (#504)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

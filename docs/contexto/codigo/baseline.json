@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "77df2ec81afc0d98ff70649ca7c733db7ef3331d",
+  "commit": "407d510d60cee88083b1a99183db7cfb1cad9c25",
   "branch": "main",
-  "data_commit": "2026-12-05T10:58:13-03:00",
+  "data_commit": "2026-12-05T13:21:16-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "407d510d6",
+    "data": "2026-12-05",
+    "assunto": "feat(a11y): auditar as telas publicas com axe-core (#509)"
+   },
+   {
+    "sha": "306a172d3",
+    "data": "2026-12-05",
+    "assunto": "docs: corrigir arquitetura, deploy e troubleshooting que descreviam outro sistema (#507)"
+   },
+   {
+    "sha": "b3cb5964a",
+    "data": "2026-12-05",
+    "assunto": "feat(dlp): OCR local no agente para redigir dado sensivel dentro do print (#506)"
+   },
+   {
+    "sha": "ae43bb885",
+    "data": "2026-12-05",
+    "assunto": "test(e2e): cobrir 404, verificacao publica de relatorio e recuperacao de senha (#505)"
+   },
    {
     "sha": "77df2ec81",
     "data": "2026-12-05",
@@ -111,29 +131,9 @@
     "sha": "f5d4e2585",
     "data": "2026-12-04",
     "assunto": "fix(notificacoes): persiste a leitura do sino no banco (#487)"
-   },
-   {
-    "sha": "11992c0ed",
-    "data": "2026-12-04",
-    "assunto": "feat(papeis): mostra quantos usuarios possuem cada papel (#486)"
-   },
-   {
-    "sha": "cbc234c82",
-    "data": "2026-12-04",
-    "assunto": "fix(exportacao): baixa de fato o arquivo gerado pela edge export-data (#485)"
-   },
-   {
-    "sha": "5015e3297",
-    "data": "2026-12-04",
-    "assunto": "fix(seguranca): reaplica revogacao de TRUNCATE em tabelas legadas recriadas (#484)"
-   },
-   {
-    "sha": "90bf1d721",
-    "data": "2026-12-04",
-    "assunto": "fix(seguranca): revoga TRUNCATE de anon e authenticated no schema public (#483)"
    }
   ],
-  "arquivos_mudados_7d": 376,
+  "arquivos_mudados_7d": 386,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -165,6 +165,10 @@
    },
    {
     "pasta": "package-lock.json",
+    "mudancas": 24
+   },
+   {
+    "pasta": "desktop-agent/src/services",
     "mudancas": 23
    },
    {
@@ -181,15 +185,11 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "supabase/functions/delete-user-data",
     "mudancas": 20
-   },
-   {
-    "pasta": "desktop-agent/src/services",
-    "mudancas": 18
    },
    {
     "pasta": "supabase/config.toml",
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 33
+    "mudancas": 34
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 32
    },
    {
     "arquivo": "src/components/AppSidebar.tsx",
     "mudancas": 32
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 31
    },
    {
     "arquivo": "docs/pendencias/_linha-de-base.md",
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "desktop-agent/src/main.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/__tests__/Dashboard.test.tsx",
     "mudancas": 7
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "AGENTS.md",
     "mudancas": 6
-   },
-   {
-    "arquivo": "desktop-agent/src/main.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 376
+    "commits": 380
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2066,
-  "arquivos_codigo": 1560,
-  "linhas_codigo": 201190,
+  "arquivos_total": 2074,
+  "arquivos_codigo": 1568,
+  "linhas_codigo": 201865,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 206,
   "migrations": 162,
   "cron_jobs": 5,
-  "testes": 162,
+  "testes": 168,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -355,8 +355,8 @@
    "linhas": 48
   },
   "desktop-agent/src": {
-   "arquivos": 23,
-   "linhas": 3383
+   "arquivos": 27,
+   "linhas": 3835
   },
   "desktop-agent/vitest.config.ts": {
    "arquivos": 1,
@@ -366,9 +366,25 @@
    "arquivos": 1,
    "linhas": 11
   },
+  "e2e/a11y.spec.ts": {
+   "arquivos": 1,
+   "linhas": 58
+  },
   "e2e/auth.spec.ts": {
    "arquivos": 1,
    "linhas": 46
+  },
+  "e2e/forgot-password.spec.ts": {
+   "arquivos": 1,
+   "linhas": 32
+  },
+  "e2e/not-found.spec.ts": {
+   "arquivos": 1,
+   "linhas": 17
+  },
+  "e2e/verify-report.spec.ts": {
+   "arquivos": 1,
+   "linhas": 41
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -480,7 +496,7 @@
   },
   "src/pages": {
    "arquivos": 135,
-   "linhas": 34545
+   "linhas": 34620
   },
   "src/providers": {
    "arquivos": 9,
@@ -613,16 +629,16 @@
    "linhas": 562
   },
   {
+   "arquivo": "src/pages/Auth.tsx",
+   "linhas": 561
+  },
+  {
    "arquivo": "src/pages/WorkSchedulesPage.tsx",
    "linhas": 541
   },
   {
    "arquivo": "supabase/functions/slack-notify/index.ts",
    "linhas": 532
-  },
-  {
-   "arquivo": "src/pages/admin/DlpFingerprintsPage.tsx",
-   "linhas": 530
   }
  ],
  "qualidade": {
@@ -631,7 +647,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 27
+  "arquivos_acima_500_linhas": 28
  },
  "todos": [
   {
