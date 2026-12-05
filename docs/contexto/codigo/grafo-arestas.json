@@ -3529,10 +3529,12 @@
    "src/hooks/useScheduledReportsPage.ts"
   ],
   "src/pages/ScreenshotDetailPage.tsx": [
+   "src/components/ui/Headers.tsx",
    "src/components/ui/Lightbox.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/constants/index.ts",
    "src/hooks/useScreenshots.ts"
   ],
   "src/pages/ScreenshotsPage.tsx": [

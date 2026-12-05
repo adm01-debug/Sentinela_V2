@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f012aa05dafb1dde6bc918a3c1246f932d996884",
+  "commit": "f5c5bcf77358d5e45d3a2570649e9cc822d6644e",
   "branch": "main",
-  "data_commit": "2026-12-05T14:41:40-03:00",
+  "data_commit": "2026-12-05T15:03:57-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "f5c5bcf77",
+    "data": "2026-12-05",
+    "assunto": "feat(screenshots): trilha de navegacao na tela de detalhe da captura (#519)"
+   },
    {
     "sha": "f012aa05d",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "7d057d0ea",
     "data": "2026-12-04",
     "assunto": "chore(ui): remove 25 componentes visuais sem nenhum consumidor (#495)"
-   },
-   {
-    "sha": "8d3fae480",
-    "data": "2026-12-04",
-    "assunto": "chore(hooks): remove 11 hooks e 1 servico sem nenhum consumidor (#494)"
    }
   ],
-  "arquivos_mudados_7d": 403,
+  "arquivos_mudados_7d": 402,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 387
+    "commits": 388
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2080,
   "arquivos_codigo": 1574,
-  "linhas_codigo": 202526,
+  "linhas_codigo": 202534,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -496,7 +496,7 @@
   },
   "src/pages": {
    "arquivos": 135,
-   "linhas": 34866
+   "linhas": 34874
   },
   "src/providers": {
    "arquivos": 9,
@@ -765,7 +765,6 @@
    "src/components/ui/FormItem.tsx",
    "src/components/ui/FormMessage.tsx",
    "src/components/ui/GridList.tsx",
-   "src/components/ui/Headers.tsx",
    "src/components/ui/IconBadge.tsx",
    "src/components/ui/InfiniteScrollList.tsx",
    "src/components/ui/InfoCard.tsx",

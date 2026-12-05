@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(screenshots): trilha de navegacao na tela de detalhe da captura (#519)",
    "feat(departments): busca com limpar e estado vazio (#521)",
    "feat(violations): puxar para atualizar, erro real e variacao semanal (#518)",
    "feat(a11y): anunciar avisos do sistema para leitores de tela (#520)",
-   "feat(screenshots): abrir a captura num lightbox com zoom (#513)",
-   "feat(a11y): ligar o modo daltonismo nas configuracoes de seguranca (#512)"
+   "feat(screenshots): abrir a captura num lightbox com zoom (#513)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

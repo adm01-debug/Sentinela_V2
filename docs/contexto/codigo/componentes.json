@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 484,
- "orfaos": 51,
+ "orfaos": 50,
  "nomes_duplicados": {
   "AnalyticsProvider": [
    "src/providers/AnalyticsProvider.tsx",
@@ -4265,8 +4265,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/Heading.tsx",
@@ -7717,7 +7717,7 @@
     "ScreenshotDetailPage"
    ],
    "export_default": "ScreenshotDetailPage",
-   "linhas": 86,
+   "linhas": 94,
    "dominio": "pages",
    "hooks_locais": [
     "useScreenshot"

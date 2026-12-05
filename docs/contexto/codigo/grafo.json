@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1401,
- "arestas": 3381,
+ "arestas": 3383,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -243,7 +243,6 @@
   "src/components/ui/FormItem.tsx",
   "src/components/ui/FormMessage.tsx",
   "src/components/ui/GridList.tsx",
-  "src/components/ui/Headers.tsx",
   "src/components/ui/IconBadge.tsx",
   "src/components/ui/InfiniteScrollList.tsx",
   "src/components/ui/InfoCard.tsx",
@@ -491,7 +490,8 @@
   "src/hooks/usePopover.ts",
   "src/hooks/usePortal.ts",
   "src/hooks/usePreferredLanguage.ts",
-  "src/hooks/usePrevious.ts"
+  "src/hooks/usePrevious.ts",
+  "src/hooks/usePrivacy.ts"
  ],
  "modulos_mais_acoplados": [
   {
