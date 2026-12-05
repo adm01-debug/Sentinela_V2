@@ -18,6 +18,8 @@ describe("applySecurityHeaders", () => {
   it("nao duplica a meta ao ser chamado duas vezes", () => {
     applySecurityHeaders();
     applySecurityHeaders();
-    expect(document.head.querySelectorAll('meta[http-equiv="Content-Security-Policy"]').length).toBe(1);
+    expect(
+      document.head.querySelectorAll('meta[http-equiv="Content-Security-Policy"]').length
+    ).toBe(1);
   });
 });
