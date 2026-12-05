@@ -181,5 +181,10 @@
     "unauthorized": "Zugriff nicht autorisiert",
     "networkError": "Verbindungsfehler",
     "tryAgain": "Erneut versuchen"
+  },
+  "a11y": {
+    "skipToContent": "Zum Hauptinhalt springen",
+    "skipToNav": "Zur Navigation springen",
+    "a11yLinksLabel": "Barrierefreiheits-Links"
   }
 }
