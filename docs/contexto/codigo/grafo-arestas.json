@@ -4750,6 +4750,9 @@
   "supabase/functions/_shared/siemFormat_test.ts": [
    "supabase/functions/_shared/siemFormat.ts"
   ],
+  "supabase/functions/_shared/violationEmail_test.ts": [
+   "supabase/functions/_shared/violationEmail.ts"
+  ],
   "supabase/functions/_shared/webPush_test.ts": [
    "supabase/functions/_shared/webPush.ts"
   ],
@@ -4883,7 +4886,8 @@
   ],
   "supabase/functions/process-violation-alert/index.ts": [
    "supabase/functions/_shared/auth.ts",
-   "supabase/functions/_shared/rateLimiting.ts"
+   "supabase/functions/_shared/rateLimiting.ts",
+   "supabase/functions/_shared/violationEmail.ts"
   ],
   "supabase/functions/rate-limit-logs/index.ts": [
    "supabase/functions/_shared/auth.ts"

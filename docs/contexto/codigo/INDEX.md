@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7be083d22f11578ad5897bd67b127bc08404a1c1` (2026-12-05T08:18:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fbeb7ae500a2643a959f5a1b9526909d667101a5` (2026-12-05T09:09:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1521), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1523), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2064 |
-| arquivos_codigo | 1558 |
-| linhas_codigo | 200775 |
+| arquivos_total | 2066 |
+| arquivos_codigo | 1560 |
+| linhas_codigo | 201114 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
@@ -265,7 +265,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): AWS_SECRET_ACCESS_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, HEALTH_STORAGE_BUCKET, JWT_SECRET, LOVABLE_API_KEY, MAPBOX_PUBLIC_TOKEN, MAPBOX_SECRET_TOKEN, MCP_SECRET, REDIS_URL, RESEND_API_KEY, RESEND_FROM_EMAIL, S3_BUCKET, S3_REGION, SENTRY_DSN, SESSION_SECRET, SLACK_WEBHOOK_URL, SMTP_HOST, SMTP_PASS, SMTP_PORT, SMTP_USER, VITE_SENTRY_DSN, WHATSAPP_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_PROVIDER
 
 ## Permissões / papéis
-- papéis no código: status (22), admin (20), alert (19), user (9), button (7), Admin (6), combobox (3), presentation (3), progressbar (3), dialog (2), group (2), list (2), region (2), agent (1), application (1), developer (1), editor (1), img (1), inactive (1), link (1), main (1), navigation (1), null (1), object (1), separator (1), string (1), sup (1), super_admin (1), supervisor (1), tab (1), tablist (1), timer (1), viewer (1)
+- papéis no código: status (22), admin (20), alert (19), user (9), button (7), Admin (6), combobox (3), presentation (3), progressbar (3), dialog (2), group (2), img (2), list (2), region (2), agent (1), application (1), developer (1), editor (1), inactive (1), link (1), main (1), navigation (1), null (1), object (1), separator (1), string (1), sup (1), super_admin (1), supervisor (1), tab (1), tablist (1), timer (1), viewer (1)
 - enums de papel: app_role: admin|user; user_role_type: viewer|supervisor|manager|admin|super_admin
 - guards: src/guards/MFAGuard.tsx, src/guards/index.tsx · rotas protegidas: 43 · públicas: /*, /activities/:id, /activities/timeline, /ai-analysis, /alerts/:id, /attendance, /calendar, /compliance, /dev/chart-simulation, /dev/live-view-simulator, /dev/verify-simulator, /devices, /docs/api, /export, /gamification, /hours-tracking, /integrations, /integrations/webhooks, /integrations/whatsapp, /internet-access, /monitoring, /monitoring-policies, /organization/chart, /projects, /reports/:id, /reports/custom, /reports/metrics, /screenshots/:id, /time-clock, /timesheets, /verify-report, /violations, /violations/:id, /work-schedules
 - feature flags: FEATURE_FLAGS, FEATURE_KEYS, FEATURE_TO_FACTOR, FEATURE_X, advancedReports, darkMode, exportPDF, mobileApp, newDashboard, nova-tela, novo-inbox
@@ -298,8 +298,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_linha-de-base.md (29)
 - scripts/ci/eslint-baseline.json (28)
 - scripts/ci/prettier-baseline.json (23)
+- .github/workflows/ci.yml (22)
 - .github/workflows/deploy.yml (22)
-- .github/workflows/ci.yml (21)
 - supabase/config.toml (16)
 - src/constants/routes.ts (13)
 - src/integrations/supabase/types.ts (11)
@@ -454,6 +454,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `fbeb7ae50` feat(dlp): completar o epico F4 do roadmap (KPIs e templates de alerta) (#502)
+- 2026-12-05 `9b8901ac4` ci(e2e): rodar os testes de login no CI (#498)
 - 2026-12-05 `7be083d22` feat(dlp): ligar fingerprints de documento no agente desktop (#501)
 - 2026-12-05 `daffe2e52` docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)
 - 2026-12-04 `46a17298f` fix(worker): destravar o Worker bloqueado pela CSP (#499)
@@ -467,8 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `b515d235b` chore(notificacoes): remove os 5 orfaos duplicados do sino (#493)
 - 2026-12-04 `43a237f4d` docs(pendencias): corrige o que a linha de base dava como ausente (#492)
 - 2026-12-04 `18ba46a17` chore(dashboard): remove orfaos que geravam numeros falsos (#491)
-- 2026-12-04 `475b7d0ca` feat(pwa): torna o app instalavel e conserta os icones corrompidos (#490)
-- 2026-12-04 `e95e169ec` fix(regras): consolida as duas telas de regra de violacao em uma (#489)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1521)",
+   "TypeScript (1523)",
    "Markdown (177)",
    "SQL (173)",
    "JSON (48)",
@@ -143,7 +143,8 @@
     "role-enum-guard",
     "schema-drift-guard",
     "view-ddl-guard",
-    "sql-behavior-tests"
+    "sql-behavior-tests",
+    "e2e"
    ],
    "permissoes": [
     "contents: read"
@@ -1591,6 +1592,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "img",
+    "ocorrencias": 2
+   },
+   {
     "papel": "list",
     "ocorrencias": 2
    },
@@ -1612,10 +1617,6 @@
    },
    {
     "papel": "editor",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "img",
     "ocorrencias": 1
    },
    {

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7be083d22f11578ad5897bd67b127bc08404a1c1",
+  "commit": "fbeb7ae500a2643a959f5a1b9526909d667101a5",
   "branch": "main",
-  "data_commit": "2026-12-05T08:18:10-03:00",
+  "data_commit": "2026-12-05T09:09:48-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "fbeb7ae50",
+    "data": "2026-12-05",
+    "assunto": "feat(dlp): completar o epico F4 do roadmap (KPIs e templates de alerta) (#502)"
+   },
+   {
+    "sha": "9b8901ac4",
+    "data": "2026-12-05",
+    "assunto": "ci(e2e): rodar os testes de login no CI (#498)"
+   },
    {
     "sha": "7be083d22",
     "data": "2026-12-05",
@@ -121,23 +131,13 @@
     "sha": "30cfd39d8",
     "data": "2026-12-04",
     "assunto": "feat(processos): mineracao do ciclo de incidentes e ROI (#478)"
-   },
-   {
-    "sha": "d8a3c1536",
-    "data": "2026-12-04",
-    "assunto": "feat(benchmarking): comparativo normalizado entre setores (#477)"
-   },
-   {
-    "sha": "3fa544592",
-    "data": "2026-12-04",
-    "assunto": "feat(sso): login federado SAML 2.0/OIDC e provisionamento SCIM 2.0 (#471)"
    }
   ],
-  "arquivos_mudados_7d": 367,
+  "arquivos_mudados_7d": 371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "pasta": "src/pages/admin",
@@ -172,12 +172,12 @@
     "mudancas": 23
    },
    {
-    "pasta": ".github/workflows/deploy.yml",
+    "pasta": ".github/workflows/ci.yml",
     "mudancas": 22
    },
    {
-    "pasta": ".github/workflows/ci.yml",
-    "mudancas": 21
+    "pasta": ".github/workflows/deploy.yml",
+    "mudancas": 22
    },
    {
     "pasta": "package.json",
@@ -226,12 +226,12 @@
     "mudancas": 23
    },
    {
-    "arquivo": ".github/workflows/deploy.yml",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 22
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 21
+    "arquivo": ".github/workflows/deploy.yml",
+    "mudancas": 22
    },
    {
     "arquivo": "supabase/config.toml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 372
+    "commits": 374
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2064,
-  "arquivos_codigo": 1558,
-  "linhas_codigo": 200775,
+  "arquivos_total": 2066,
+  "arquivos_codigo": 1560,
+  "linhas_codigo": 201114,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/components": {
    "arquivos": 381,
-   "linhas": 43992
+   "linhas": 44097
   },
   "src/config": {
    "arquivos": 1,
@@ -456,7 +456,7 @@
   },
   "src/hooks": {
    "arquivos": 501,
-   "linhas": 40178
+   "linhas": 40259
   },
   "src/i18n": {
    "arquivos": 1,
@@ -515,12 +515,12 @@
    "linhas": 180
   },
   "supabase/functions": {
-   "arquivos": 105,
-   "linhas": 19331
+   "arquivos": 107,
+   "linhas": 19481
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 94
+   "linhas": 97
   }
  },
  "maiores_arquivos": [

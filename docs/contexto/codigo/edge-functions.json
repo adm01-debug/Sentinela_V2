@@ -55,6 +55,8 @@
   "supabase/functions/_shared/siemFormat.ts",
   "supabase/functions/_shared/siemFormat_test.ts",
   "supabase/functions/_shared/validation.ts",
+  "supabase/functions/_shared/violationEmail.ts",
+  "supabase/functions/_shared/violationEmail_test.ts",
   "supabase/functions/_shared/webPush.ts",
   "supabase/functions/_shared/webPush_test.ts",
   "supabase/functions/_shared/whatsapp-evolution.ts"
@@ -1092,7 +1094,7 @@
    "nome": "process-violation-alert",
    "entrada": "supabase/functions/process-violation-alert/index.ts",
    "arquivos": 1,
-   "linhas": 227,
+   "linhas": 237,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1116,7 +1118,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
-    "rateLimiting.ts"
+    "rateLimiting.ts",
+    "violationEmail.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [

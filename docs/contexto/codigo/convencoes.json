@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(dlp): completar o epico F4 do roadmap (KPIs e templates de alerta) (#502)",
+   "ci(e2e): rodar os testes de login no CI (#498)",
    "feat(dlp): ligar fingerprints de documento no agente desktop (#501)",
    "docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)",
-   "fix(worker): destravar o Worker bloqueado pela CSP (#499)",
-   "fix(auth): destravar o splash infinito da tela de login (#497)",
-   "infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)"
+   "fix(worker): destravar o Worker bloqueado pela CSP (#499)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -8539,7 +8539,7 @@
     "useDlpIncidentSummary",
     "useTopRiskEmployees"
    ],
-   "linhas": 257,
+   "linhas": 338,
    "dominio": "hooks",
    "tabelas": [
     "dlp_incidents",
