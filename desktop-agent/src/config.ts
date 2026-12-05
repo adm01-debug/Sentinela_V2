@@ -8,6 +8,11 @@ export const CONFIG = {
   SCREENSHOT_INTERVAL_MS: 5 * 60 * 1000, // 5 minutes
   SCREENSHOT_QUALITY: 80,
 
+  // OCR local (epico DLP F2). Acima do teto a imagem e recusada em vez de
+  // travar a maquina do usuario; a captura sobe marcada como nao verificada.
+  OCR_ENABLED: process.env.SENTINELA_OCR_ENABLED !== "false",
+  OCR_MAX_IMAGE_MP: Number(process.env.SENTINELA_OCR_MAX_IMAGE_MP || 4),
+
   // Activity reporting interval
   ACTIVITY_REPORT_INTERVAL_MS: 60 * 1000, // 1 minute
 
