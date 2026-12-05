@@ -54,6 +54,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { useViolationsPage, type ViolationStatus } from "@/hooks/useViolationsPage";
 import { PullToRefresh } from "@/components/ui/PullToRefresh";
+import { StaleDataIndicator } from "@/components/ui/StaleDataIndicator";
 import { useBulkActions } from "@/hooks/useBulkActions";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useViolationsRealtime } from "@/hooks/useViolationsRealtime";
@@ -102,6 +103,9 @@ export default function ViolationsPage() {
     allViolations,
     stats,
     isLoading,
+    isFetching,
+    isStale,
+    lastUpdated,
     isResolving,
     isBulkResolving,
     handleBulkResolve,
@@ -280,6 +284,7 @@ export default function ViolationsPage() {
               <span className="text-muted-foreground text-sm">Total</span>
             </div>
             <p className="mt-2 text-3xl font-bold">{stats.total}</p>
+            <StaleDataIndicator isStale={isStale} isFetching={isFetching} lastUpdated={lastUpdated} className="mt-2" />
           </CardContent>
         </Card>
         <Card>
