@@ -25,9 +25,11 @@ const mockViolations = [
 ];
 
 const mockHandleOpenResolve = vi.fn();
+const mockHookOverride = vi.hoisted(() => ({ atual: {} as Record<string, unknown> }));
 
 vi.mock("@/hooks/useViolationsPage", () => ({
   useViolationsPage: () => ({
+    ...mockHookOverride.atual,
     searchTerm: "",
     setSearchTerm: vi.fn(),
     severityFilter: "all",
@@ -129,5 +131,18 @@ describe("ViolationsPage", () => {
     const resolveButton = screen.getByText("Resolver");
     fireEvent.click(resolveButton);
     expect(mockHandleOpenResolve).toHaveBeenCalled();
+  });
+
+  it("mostra a mensagem de erro e o botao de tentar novamente quando a query falha", () => {
+    mockHookOverride.atual = { isError: true, error: new Error("permission denied") };
+    try {
+      renderViolations();
+      expect(screen.getByText("Nao foi possivel carregar as violacoes")).toBeInTheDocument();
+      expect(screen.getByText("permission denied")).toBeInTheDocument();
+      expect(screen.getByText("Tentar novamente")).toBeInTheDocument();
+      expect(screen.queryByText("John Doe")).not.toBeInTheDocument();
+    } finally {
+      mockHookOverride.atual = {};
+    }
   });
 });
