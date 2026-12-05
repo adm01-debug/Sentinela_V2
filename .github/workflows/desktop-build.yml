@@ -41,7 +41,16 @@ jobs:
         # cliente; sem teste, uma divergencia entre os dois faz o DLP parar de
         # detectar documentos sem gerar erro nenhum.
         run: npm test
+      # `rpm` gera pacote via `rpmbuild`, que nao vem no ubuntu-latest. Sem
+      # isto o target rpm do electron-builder falha com ERR_ELECTRON_BUILDER_
+      # CANNOT_EXECUTE so no CI, depois de 2 minutos de build.
+      - name: Dependencias de empacotamento (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm
       - name: Bundle (main, preload, renderer)
         run: npx electron-vite build
+      # --dir gera o app despacotado dos alvos daquele sistema. Prova que a
+      # configuracao de mac (dmg/pkg) e linux (deb/rpm/AppImage) e valida, sem
+      # assinar nem publicar nada.
       - name: Pacote nao assinado para este sistema
         run: npx electron-builder --dir --publish never

@@ -1,7 +1,15 @@
 import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import * as path from "path";
 import * as os from "os";
-import { app, BrowserWindow, Tray, Menu, globalShortcut, ipcMain } from "electron";
+import {
+  app,
+  BrowserWindow,
+  Tray,
+  Menu,
+  globalShortcut,
+  ipcMain,
+  systemPreferences,
+} from "electron";
 import log from "electron-log";
 import Store from "electron-store";
 import AutoLaunch from "auto-launch";
@@ -18,6 +26,8 @@ import { IdleDetector } from "./services/idleDetector";
 import { ClipboardDLP } from "./services/dlp/clipboardDLP";
 import { PolicySync } from "./services/dlp/policySync";
 import { ViolationNotifier } from "./services/violationNotifier";
+import { requestPermissions } from "./services/permissions";
+import { detectDisplayServer, captureDiagnosis } from "./services/displayServer";
 
 // ============================================================
 // GLOBALS
@@ -446,6 +456,28 @@ if (!gotTheLock) {
 
   app.whenReady().then(async () => {
     log.info(`Sentinela Agent v${app.getVersion()} starting...`);
+
+    // macOS: sem estas permissoes o agente captura tela preta e teclado vazio
+    // sem erro. Pedir aqui e a unica chance de o usuario ver o dialogo.
+    const perms = requestPermissions(process.platform, systemPreferences);
+    if (!perms.ready) {
+      log.warn(
+        `permissoes pendentes no macOS (screen=${perms.screen}, accessibility=${perms.accessibility}) — ` +
+          `captura de tela e teclado nao vao funcionar ate o usuario autorizar em Ajustes do Sistema`
+      );
+    } else if (perms.platform === "darwin") {
+      log.info("permissoes de tela e acessibilidade concedidas");
+    }
+
+    // Linux: em Wayland a captura depende do xdg-desktop-portal. Avisar no log
+    // evita suporte investigando "agente sem screenshot" que nunca ia funcionar.
+    const display = detectDisplayServer(process.platform, process.env);
+    const portalHint = Boolean(
+      process.env.XDG_DESKTOP_PORTAL_DIR || process.env.DBUS_SESSION_BUS_ADDRESS
+    );
+    const diagnosis = captureDiagnosis(display, portalHint);
+    if (diagnosis) log.warn(diagnosis);
+    else if (display !== "not-linux") log.info(`display server: ${display}`);
 
     // Setup auto-launch
     try {
