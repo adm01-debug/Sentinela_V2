@@ -123,7 +123,7 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 ### US-LIN-02 — Suporte Wayland + X11
 
 - [x] Detecção automática de display server (`services/displayServer.ts`)
-- [x] Captura via `xdg-desktop-portal` (Wayland) ou `screenshot-desktop` (X11)
+- [x] Captura via `xdg-desktop-portal` (Wayland) ou `screenshot-desktop` (X11) — `services/portalScreenshot.ts` chama o portal via D-Bus (portal real não verificado em hardware)
 - [x] Fallback documentado (`docs/AGENTE_MACOS_LINUX.md`)
 
 ### US-LIN-03 — Auto-start systemd

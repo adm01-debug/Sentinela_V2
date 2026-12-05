@@ -13,7 +13,9 @@ import {
 } from "./privacy/imagePrivacy";
 import { findSensitiveScreenMatches, fullScreenRegion } from "./privacy/screenRedaction";
 import { extractText, sensitiveRegions, type OcrEngine } from "./ocrService";
+import { detectDisplayServer } from "./displayServer";
 import { decidirFallbackNuvem, extractTextCloud } from "./ocrCloud";
+import { capturarPeloPortal } from "./portalScreenshot";
 
 export class ScreenshotService {
   private dataSender: DataSender;
@@ -76,9 +78,41 @@ export class ScreenshotService {
     log.info("Screenshot service stopped");
   }
 
+  /**
+   * Captura o frame. Em Wayland o framebuffer nao e acessivel ao processo:
+   * `screenshot-desktop` so entende X11 e devolveria tela preta sem erro
+   * (US-LIN-02), por isso a captura passa pelo xdg-desktop-portal.
+   */
+  private async capturarTela(): Promise<Buffer> {
+    const display = detectDisplayServer(process.platform, process.env);
+    if (display === "wayland") {
+      const { execFile } = await import("child_process");
+      const resultado = await capturarPeloPortal(display, (args) =>
+        new Promise((resolve, reject) => {
+          execFile(args[0], args.slice(1), { timeout: 60_000 }, (err, stdout, stderr) => {
+            if (err) reject(err);
+            else resolve({ stdout: String(stdout), stderr: String(stderr) });
+          });
+        })
+      );
+      if (!resultado.ok) {
+        throw new Error(`captura Wayland falhou: ${resultado.motivo}`);
+      }
+      const { readFile, unlink } = await import("fs/promises");
+      try {
+        return await readFile(resultado.uri);
+      } finally {
+        // O portal grava num arquivo temporario; sem apagar, a pasta /tmp do
+        // usuario cresce a cada captura.
+        void unlink(resultado.uri).catch(() => undefined);
+      }
+    }
+    return (await screenshot({ format: "jpg" })) as Buffer;
+  }
+
   private async capture(): Promise<void> {
     try {
-      const imgBuffer = (await screenshot({ format: "jpg" })) as Buffer;
+      const imgBuffer = await this.capturarTela();
       const capturedAt = new Date();
 
       // Get active window info
