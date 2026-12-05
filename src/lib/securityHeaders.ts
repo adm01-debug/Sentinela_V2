@@ -34,14 +34,14 @@ export function applySecurityHeaders(): void {
     csp.httpEquiv = "Content-Security-Policy";
     csp.content = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.gpteng.co",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: blob: https:",
       // useWorker/useWorkerFn criam o Worker a partir de um Blob. Sem worker-src
       // a CSP cai em script-src, que nao lista blob:, e o navegador bloqueia.
       "worker-src 'self' blob:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.mapbox.com https://cdn.gpteng.co",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.mapbox.com",
       "frame-src 'none'",
       "object-src 'none'",
       "base-uri 'self'",
