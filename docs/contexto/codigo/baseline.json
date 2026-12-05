@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b1911b397d3a410a755c678370996bde44a6b71",
+  "commit": "819b4aa9b0a26823a95aa9475eaf5d2053d053f3",
   "branch": "main",
-  "data_commit": "2026-12-05T17:09:58-03:00",
+  "data_commit": "2026-12-05T17:10:45-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "819b4aa9b",
+    "data": "2026-12-05",
+    "assunto": "fix(ui): expor os componentes de carregamento no barril do ui (#529)"
+   },
    {
     "sha": "6b1911b39",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "daffe2e52",
     "data": "2026-12-05",
     "assunto": "docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)"
-   },
-   {
-    "sha": "46a17298f",
-    "data": "2026-12-04",
-    "assunto": "fix(worker): destravar o Worker bloqueado pela CSP (#499)"
    }
   ],
-  "arquivos_mudados_7d": 414,
+  "arquivos_mudados_7d": 417,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -184,16 +184,16 @@
     "mudancas": 22
    },
    {
+    "pasta": "src/components/ui",
+    "mudancas": 22
+   },
+   {
     "pasta": "package.json",
     "mudancas": 21
    },
    {
     "pasta": "src/i18n/locales",
     "mudancas": 21
-   },
-   {
-    "pasta": "supabase/functions/delete-user-data",
-    "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 394
+    "commits": 395
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2092,
-  "arquivos_codigo": 1585,
-  "linhas_codigo": 203024,
+  "arquivos_total": 2093,
+  "arquivos_codigo": 1586,
+  "linhas_codigo": 203072,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 206,
   "migrations": 162,
   "cron_jobs": 5,
-  "testes": 177,
+  "testes": 178,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -447,8 +447,8 @@
    "linhas": 19
   },
   "src/components": {
-   "arquivos": 386,
-   "linhas": 44509
+   "arquivos": 387,
+   "linhas": 44557
   },
   "src/config": {
    "arquivos": 1,

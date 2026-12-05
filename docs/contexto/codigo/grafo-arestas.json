@@ -1865,6 +1865,7 @@
    "src/components/ui/ImageGallery.tsx",
    "src/components/ui/KanbanBoard.tsx",
    "src/components/ui/LoadingSpinner.tsx",
+   "src/components/ui/LoadingStates.tsx",
    "src/components/ui/PasswordStrengthMeter.tsx",
    "src/components/ui/SearchAutocomplete.tsx",
    "src/components/ui/SecurityScoreDashboard.tsx",

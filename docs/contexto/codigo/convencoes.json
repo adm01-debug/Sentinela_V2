@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (128)",
-   "co-localizado (__tests__) (30)",
+   "co-localizado (__tests__) (31)",
    "outro (14)"
   ],
   "edge_functions": "supabase/functions",
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ui): expor os componentes de carregamento no barril do ui (#529)",
    "chore(filters): remover mock morto do useSavedFilters (#530)",
    "feat(admin): registrar em audit_logs quem foi removido da conta (#526)",
    "feat(users): exportar a lista de usuarios em CSV (#522)",
-   "fix(security): tirar dominio de terceiro da CSP (#523)",
-   "fix(ui): trocar stubs de erro e carregamento por componentes reais (#525)"
+   "fix(security): tirar dominio de terceiro da CSP (#523)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

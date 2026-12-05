@@ -65,7 +65,7 @@
    "hooks_exportados": [
     "useFormField"
    ],
-   "linhas": 104,
+   "linhas": 113,
    "dominio": "components/ui",
    "tabelas": [],
    "rpcs": [],
@@ -77,7 +77,7 @@
     "scripts/ai-context/cenarios.mjs",
     "src/components/index.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/components/ui/sidebar.tsx",
