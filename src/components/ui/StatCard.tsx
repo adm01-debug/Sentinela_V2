@@ -1,47 +1,28 @@
-import { memo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { LucideIcon } from 'lucide-react';
-import { cn } from '@/lib/utils';
+/**
+ * @deprecated Importe de `@/components/StatCard`, que e o componente canonico
+ * (count-up com prefers-reduced-motion, skeletons, accentColor, pulse, a11y).
+ *
+ * Este arquivo era uma segunda implementacao, mais pobre e sem consumidores,
+ * mas o barril `@/components/ui` a exportava como `StatCard` - quem importasse
+ * de la recebia a versao errada. Agora ele adapta a API antiga (`subtitle`)
+ * para a canonica e delega a renderizacao.
+ */
+import { StatCard as CanonicalStatCard } from "@/components/StatCard";
 
-interface StatCardProps {
+export interface StatCardProps {
   title: string;
   value: string | number;
+  /** Nome antigo de `description` no componente canonico. */
   subtitle?: string;
-  icon?: LucideIcon;
+  description?: string;
+  icon?: React.ComponentType<{ className?: string }>;
   iconColor?: string;
-  trend?: {
-    value: number;
-    isPositive: boolean;
-  };
+  trend?: { value: number; isPositive?: boolean; label?: string };
   className?: string;
 }
 
-function StatCardComponent({
-  title,
-  value,
-  subtitle,
-  icon: Icon,
-  iconColor = 'text-muted-foreground',
-  trend,
-  className,
-}: StatCardProps) {
+export function StatCard({ subtitle, description, icon, ...resto }: StatCardProps) {
   return (
-    <Card className={className}>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
-        {Icon && <Icon className={cn("h-4 w-4", iconColor)} />}
-      </CardHeader>
-      <CardContent>
-        <div className="text-2xl font-bold">{value}</div>
-        {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
-        {trend && (
-          <p className={cn("text-xs mt-1", trend.isPositive ? "text-green-600" : "text-red-600")}>
-            {trend.isPositive ? "+" : ""}{trend.value}%
-          </p>
-        )}
-      </CardContent>
-    </Card>
+    <CanonicalStatCard {...resto} icon={icon as never} description={description ?? subtitle} />
   );
 }
-
-export const StatCard = memo(StatCardComponent);

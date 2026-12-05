@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Clock, TrendingUp, Users, Target, Search, BarChart3 } from 'lucide-react';
+import { Clock, TrendingUp, Users, Target, BarChart3 } from 'lucide-react';
 import { format, subDays, startOfWeek, endOfWeek, eachDayOfInterval, startOfMonth, endOfMonth } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Line, Legend } from 'recharts';
@@ -8,7 +8,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
+import { SearchInput } from '@/components/ui/SearchInput';
 
 function HoursTrackingPage() {
   const [period, setPeriod] = useState('week');
@@ -137,10 +137,12 @@ function HoursTrackingPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2"><Users className="h-5 w-5" /> Ranking por Funcionário</CardTitle>
-            <div className="relative max-w-xs">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input placeholder="Buscar..." value={search} onChange={e => setSearch(e.target.value)} className="pl-10 h-8" />
-            </div>
+            <SearchInput
+              placeholder="Buscar..."
+              value={search}
+              onChange={setSearch}
+              className="max-w-xs"
+            />
           </CardHeader>
           <CardContent>
             <div className="space-y-2 max-h-80 overflow-auto">

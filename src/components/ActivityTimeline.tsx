@@ -1,6 +1,7 @@
-import { format } from 'date-fns';
-import { useActivityTimeline } from '@/hooks';
-import { Skeleton } from './Skeleton';
+import { format } from "date-fns";
+import { Activity } from "lucide-react";
+import { Skeleton } from "./Skeleton";
+import { useActivityTimeline } from "@/hooks";
 
 type TimelineActivity = {
   id: string;
@@ -10,12 +11,18 @@ type TimelineActivity = {
   duration: number;
 };
 
+const ACOES: Record<string, string> = {
+  create: "Criado",
+  insert: "Criado",
+  update: "Alterado",
+  delete: "Excluido",
+  restore: "Restaurado",
+};
+
 interface Props {
-  // New/legacy usage (used by EmployeeDetail page)
+  /** Lista pronta; quando ausente, o componente busca pelo `employeeId`. */
   activities?: TimelineActivity[];
   isLoading?: boolean;
-
-  // API-driven usage (kept for compatibility)
   employeeId?: string;
   date?: string;
 }
@@ -24,12 +31,15 @@ export const ActivityTimeline = ({
   activities: activitiesProp,
   isLoading: isLoadingProp,
   employeeId,
-  date = format(new Date(), 'yyyy-MM-dd'),
+  date,
 }: Props) => {
   const enabled = !activitiesProp && !!employeeId;
-  const { data: activitiesQuery, isLoading: isLoadingQuery } = useActivityTimeline(employeeId ?? '', date);
+  const {
+    data: entries,
+    isLoading: isLoadingQuery,
+    error,
+  } = useActivityTimeline(employeeId ?? "", date);
 
-  const activities = activitiesProp ?? (enabled ? activitiesQuery : []);
   const isLoading = isLoadingProp ?? (enabled ? isLoadingQuery : false);
 
   if (isLoading) {
@@ -42,16 +52,58 @@ export const ActivityTimeline = ({
     );
   }
 
-  return (
-    <div className="space-y-4">
-      {activities?.map((activity) => (
-        <div key={activity.id} className="flex gap-4 p-4 bg-card rounded-lg">
-          <div className="w-16 text-sm text-muted-foreground">{format(new Date(activity.timestamp), 'HH:mm')}</div>
-          <div>
-            <p className="font-medium">{activity.application}</p>
-            <p className="text-sm text-muted-foreground">{activity.title}</p>
+  if (activitiesProp) {
+    return (
+      <div className="space-y-4">
+        {activitiesProp.map((activity) => (
+          <div key={activity.id} className="bg-card flex gap-4 rounded-lg p-4">
+            <div className="text-muted-foreground w-16 text-sm">
+              {format(new Date(activity.timestamp), "HH:mm")}
+            </div>
+            <div>
+              <p className="font-medium">{activity.application}</p>
+              <p className="text-muted-foreground text-sm">{activity.title}</p>
+            </div>
+            <div className="ml-auto text-sm">{Math.round(activity.duration / 60)}min</div>
           </div>
-          <div className="ml-auto text-sm">{Math.round(activity.duration / 60)}min</div>
+        ))}
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <p role="alert" className="text-destructive text-sm">
+        Nao foi possivel carregar o historico do colaborador.
+      </p>
+    );
+  }
+
+  const lista = entries ?? [];
+
+  if (lista.length === 0) {
+    return (
+      <div className="bg-card flex flex-col items-center gap-2 rounded-lg border p-8 text-center">
+        <Activity className="text-muted-foreground h-8 w-8" aria-hidden="true" />
+        <p className="text-sm font-medium">Nenhuma atividade registrada</p>
+        <p className="text-muted-foreground text-xs">
+          Criacoes e alteracoes deste colaborador aparecem aqui.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-2">
+      {lista.map((e) => (
+        <div key={e.id} className="bg-card flex items-center gap-4 rounded-lg border p-4">
+          <time dateTime={e.created_at} className="text-muted-foreground w-32 shrink-0 text-sm">
+            {format(new Date(e.created_at), "dd/MM/yyyy HH:mm")}
+          </time>
+          <div>
+            <p className="font-medium">{ACOES[e.action] ?? e.action}</p>
+            <p className="text-muted-foreground text-sm">{e.user_email || "sistema"}</p>
+          </div>
         </div>
       ))}
     </div>

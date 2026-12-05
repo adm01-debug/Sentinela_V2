@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Search, CalendarDays, UserCheck, UserX, AlertTriangle, TrendingUp } from 'lucide-react';
+import { CalendarDays, UserCheck, UserX, AlertTriangle, TrendingUp } from 'lucide-react';
 import { format, subDays, startOfMonth, endOfMonth, eachDayOfInterval } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
@@ -13,7 +13,7 @@ import { XlsxExportButton } from '@/components/exports/XlsxExportButton';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
+import { SearchInput } from '@/components/ui/SearchInput';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useChartColors } from '@/hooks/useChartColors';
@@ -251,10 +251,12 @@ function AttendancePage() {
 
       {/* Filters */}
       <div className="flex gap-4 flex-wrap">
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Buscar funcionário..." value={search} onChange={e => setSearch(e.target.value)} className="pl-10" />
-        </div>
+        <SearchInput
+          placeholder="Buscar funcionário..."
+          value={search}
+          onChange={setSearch}
+          className="flex-1 max-w-md"
+        />
         <Select value={dateRange} onValueChange={setDateRange}>
           <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
           <SelectContent>

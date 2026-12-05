@@ -1,9 +1,10 @@
-import { Globe, Plus, Edit, Trash2, Search, Shield, ShieldOff, ShieldCheck } from 'lucide-react';
+import { Globe, Plus, Edit, Trash2, Shield, ShieldOff, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { SearchInput } from '@/components/ui/SearchInput';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -55,10 +56,12 @@ export default function InternetAccessPage() {
 
       {/* Filters */}
       <div className="flex gap-4 flex-wrap">
-        <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Buscar regras..." className="pl-9" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
-        </div>
+        <SearchInput
+          placeholder="Buscar regras..."
+          value={searchTerm}
+          onChange={setSearchTerm}
+          className="flex-1 min-w-[200px]"
+        />
         <Select value={typeFilter} onValueChange={setTypeFilter}>
           <SelectTrigger className="w-[150px]"><SelectValue placeholder="Tipo" /></SelectTrigger>
           <SelectContent>

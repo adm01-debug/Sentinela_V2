@@ -5,6 +5,7 @@ interface Props {
   children: ReactNode;
   fallback?: ReactNode;
   onError?: (error: Error, info: ErrorInfo) => void;
+  onReset?: () => void;
 }
 interface State {
   hasError: boolean;
@@ -21,6 +22,10 @@ export class ErrorBoundary extends Component<Props, State> {
     handleError(error);
     this.props.onError?.(error, info);
   }
+  handleReset = () => {
+    this.setState({ hasError: false, error: null });
+    this.props.onReset?.();
+  };
   render() {
     if (this.state.hasError) {
       return (
@@ -39,7 +44,7 @@ export class ErrorBoundary extends Component<Props, State> {
               </pre>
             )}
             <button
-              onClick={() => this.setState({ hasError: false, error: null })}
+              onClick={this.handleReset}
               className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm font-medium"
             >
               Tentar novamente

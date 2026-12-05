@@ -1,17 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { queryKeys, queryPresets, REFETCH_INTERVALS } from '@/lib/queryClient';
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { queryKeys, queryPresets, REFETCH_INTERVALS } from "@/lib/queryClient";
+
+// `activity_logs` e trilha obsoleta - a migration 20261127090000 registra que a
+// oficial e `settings_audit_log`/`audit_logs`. As duas consultas abaixo foram
+// movidas para a trilha oficial; sem isso elas sempre voltavam vazias.
 
 export interface RealtimeActivity {
   id: string;
   user_id: string | null;
-  activity_type: string;
-  description: string;
+  user_email: string;
+  action: string;
   entity_type: string;
   entity_id: string;
   created_at: string;
-  metadata?: unknown;
-  employee?: { name: string };
 }
 
 export function useRealtimeActivity(limit = 50) {
@@ -19,9 +21,9 @@ export function useRealtimeActivity(limit = 50) {
     queryKey: queryKeys.activity.realtime(),
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('activity_logs')
-        .select('*')
-        .order('created_at', { ascending: false })
+        .from("settings_audit_log")
+        .select("id, created_at, action, entity_type, entity_id, user_id, user_email")
+        .order("created_at", { ascending: false })
         .limit(limit);
 
       if (error) throw error;
@@ -34,15 +36,15 @@ export function useRealtimeActivity(limit = 50) {
 
 export function useEmployeeActivity(entityId: string | undefined) {
   return useQuery({
-    queryKey: queryKeys.activity.employee(entityId || ''),
+    queryKey: queryKeys.activity.employee(entityId || ""),
     queryFn: async () => {
       if (!entityId) return [];
 
       const { data, error } = await supabase
-        .from('activity_logs')
-        .select('*')
-        .eq('entity_id', entityId)
-        .order('created_at', { ascending: false })
+        .from("settings_audit_log")
+        .select("id, created_at, action, entity_type, entity_id, user_id, user_email")
+        .eq("entity_id", entityId)
+        .order("created_at", { ascending: false })
         .limit(100);
 
       if (error) throw error;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { AlertTriangle, FileText, Search } from 'lucide-react';
+import { AlertTriangle, FileText } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useVirtualizer } from '@tanstack/react-virtual';
@@ -8,7 +8,7 @@ import { useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
+import { SearchInput } from '@/components/ui/SearchInput';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -105,10 +105,12 @@ export default function AuditLogPage() {
 
 
       <div className="flex gap-4 flex-wrap" hidden={tab === 'data'}>
-        <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Buscar por tipo, detalhe ou IP..." className="pl-9" value={search} onChange={e => setSearch(e.target.value)} />
-        </div>
+        <SearchInput
+          placeholder="Buscar por tipo, detalhe ou IP..."
+          value={search}
+          onChange={setSearch}
+          className="flex-1 min-w-[200px]"
+        />
         <Select value={eventType} onValueChange={setEventType}>
           <SelectTrigger className="w-[180px]"><SelectValue placeholder="Tipo" /></SelectTrigger>
           <SelectContent>

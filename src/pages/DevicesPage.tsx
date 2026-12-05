@@ -1,7 +1,13 @@
 import { useMemo } from 'react';
+import { Monitor, Smartphone, Tablet, RefreshCw, MoreVertical, Trash2, Power, PowerOff, Eye, HardDrive } from 'lucide-react';
+import { formatDistanceToNow } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+import {
+  PieChart, Pie, Cell, BarChart, Bar,
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+} from 'recharts';
 import { EmptyState } from '@/components/EmptyState';
-import { Search, Monitor, Smartphone, Tablet, RefreshCw, MoreVertical, Trash2, Power, PowerOff, Eye, HardDrive } from 'lucide-react';
-import { Input } from '@/components/ui/input';
+import { SearchInput } from '@/components/ui/SearchInput';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -12,12 +18,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { useDevicesPage } from '@/hooks/useDevicesPage';
 import { useChartColors } from '@/hooks/useChartColors';
-import { formatDistanceToNow } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import {
-  PieChart, Pie, Cell, BarChart, Bar,
-  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-} from 'recharts';
 
 const typeIcons: Record<string, React.ReactNode> = {
   desktop: <Monitor className="h-5 w-5" />,
@@ -163,10 +163,12 @@ export default function DevicesPage() {
 
       {/* Filters */}
       <div className="flex gap-4 flex-wrap">
-        <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Buscar por nome ou IP..." className="pl-9" value={filters.search} onChange={e => handleFilterChange('search', e.target.value)} />
-        </div>
+        <SearchInput
+          value={filters.search}
+          onChange={value => handleFilterChange('search', value)}
+          placeholder="Buscar por nome ou IP..."
+          className="flex-1 min-w-[200px]"
+        />
         <Select value={filters.type} onValueChange={v => handleFilterChange('type', v)}>
           <SelectTrigger className="w-[140px]"><SelectValue placeholder="Tipo" /></SelectTrigger>
           <SelectContent>

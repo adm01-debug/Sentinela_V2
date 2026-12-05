@@ -14,11 +14,11 @@ export function useEmployeeDetailPage() {
   const employeeQuery = useQuery({
     queryKey: ["employee", id],
     queryFn: async () => {
-      if (!id) throw new Error('Employee ID required');
+      if (!id) throw new Error("Employee ID required");
       const { data, error } = await supabase
-        .from('employees')
-        .select('*')
-        .eq('id', id)
+        .from("employees")
+        .select("*")
+        .eq("id", id)
         .maybeSingle();
       if (error) throw error;
       return data;
@@ -30,10 +30,12 @@ export function useEmployeeDetailPage() {
     queryKey: ["employee-activities", id],
     queryFn: async () => {
       if (!id) return [];
+      // `activity_logs` e trilha obsoleta (ver COMMENT da migration 20261127090000);
+      // a oficial e settings_audit_log, onde o trigger grava TG_TABLE_NAME.
       const { data, error } = await supabase
-        .from("activity_logs")
+        .from("settings_audit_log")
         .select("*")
-        .eq("entity_type", "employee")
+        .eq("entity_type", "employees")
         .eq("entity_id", id)
         .order("created_at", { ascending: false })
         .limit(50);
