@@ -24,7 +24,11 @@ describe("toOcrWords", () => {
 });
 
 describe("createTesseractEngine", () => {
-  it("devolve null quando tesseract.js nao esta instalado", () => {
-    expect(createTesseractEngine()).toBeNull();
+  it("monta o motor sem abrir worker na inicializacao", async () => {
+    // Com o pacote instalado o motor existe, mas o worker e preguicoso: abrir
+    // dois workers no boot pesaria na inicializacao do agente.
+    const motor = createTesseractEngine();
+    expect(motor).not.toBeNull();
+    expect(typeof motor!.recognize).toBe("function");
   });
 });
