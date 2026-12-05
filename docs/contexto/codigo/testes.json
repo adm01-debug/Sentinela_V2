@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 170,
+ "total": 171,
  "por_tipo": {
   "contrato": 3,
   "e2e": 5,
-  "unit": 162
+  "unit": 163
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 127
+   "arquivos": 128
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1067,6 +1067,15 @@
    "casos": 12
   },
   {
+   "arquivo": "src/test/lightbox-screenshot.test.tsx",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/pages/ScreenshotDetailPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/mfa-guard.test.tsx",
    "tipo": "unit",
    "linhas": 78,
@@ -1799,6 +1808,7 @@
   "src/pages/ReportsPage.tsx": 1,
   "src/pages/ResetPasswordPage.tsx": 1,
   "src/pages/RolesPage.tsx": 1,
+  "src/pages/ScreenshotDetailPage.tsx": 1,
   "src/pages/ScreenshotsPage.tsx": 1,
   "src/pages/Settings.tsx": 1,
   "src/pages/SmartRecommendationsPage.tsx": 1,
@@ -1850,7 +1860,6 @@
    "src/pages/ProjectsPage.tsx",
    "src/pages/ReportDetailPage.tsx",
    "src/pages/ScheduledReportsPage.tsx",
-   "src/pages/ScreenshotDetailPage.tsx",
    "src/pages/TimeClockPage.tsx",
    "src/pages/TimesheetsPage.tsx",
    "src/pages/ViolationDetailPage.tsx",

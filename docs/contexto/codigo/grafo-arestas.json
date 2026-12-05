@@ -3524,6 +3524,7 @@
    "src/hooks/useScheduledReportsPage.ts"
   ],
   "src/pages/ScreenshotDetailPage.tsx": [
+   "src/components/ui/Lightbox.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",

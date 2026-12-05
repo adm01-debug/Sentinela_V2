@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ef310bfc9da2f30eea7bc6ecc54e6456a6de7ca4",
+  "commit": "2d0e47ccb8015cacd83c60a8c94d23f7b0c04807",
   "branch": "main",
-  "data_commit": "2026-12-05T13:46:51-03:00",
+  "data_commit": "2026-12-05T14:01:52-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "2d0e47ccb",
+    "data": "2026-12-05",
+    "assunto": "feat(screenshots): abrir a captura num lightbox com zoom (#513)"
+   },
    {
     "sha": "ef310bfc9",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "18ba46a17",
     "data": "2026-12-04",
     "assunto": "chore(dashboard): remove orfaos que geravam numeros falsos (#491)"
-   },
-   {
-    "sha": "475b7d0ca",
-    "data": "2026-12-04",
-    "assunto": "feat(pwa): torna o app instalavel e conserta os icones corrompidos (#490)"
    }
   ],
-  "arquivos_mudados_7d": 392,
+  "arquivos_mudados_7d": 394,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 383
+    "commits": 384
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2077,
-  "arquivos_codigo": 1571,
-  "linhas_codigo": 202046,
+  "arquivos_total": 2078,
+  "arquivos_codigo": 1572,
+  "linhas_codigo": 202140,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 206,
   "migrations": 162,
   "cron_jobs": 5,
-  "testes": 170,
+  "testes": 171,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -496,7 +496,7 @@
   },
   "src/pages": {
    "arquivos": 135,
-   "linhas": 34623
+   "linhas": 34671
   },
   "src/providers": {
    "arquivos": 9,
@@ -515,8 +515,8 @@
    "linhas": 2547
   },
   "src/test": {
-   "arquivos": 124,
-   "linhas": 21832
+   "arquivos": 125,
+   "linhas": 21878
   },
   "src/types": {
    "arquivos": 57,

@@ -4472,7 +4472,7 @@
    "modulo": "pages",
    "arquivos": 72,
    "testes": 0,
-   "linhas": 16693,
+   "linhas": 16741,
    "itens_menu": [],
    "telas": [
     "/*",
@@ -6245,7 +6245,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 124,
+   "testes": 125,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

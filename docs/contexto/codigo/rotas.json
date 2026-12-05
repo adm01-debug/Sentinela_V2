@@ -3186,11 +3186,13 @@
    "definida_em": "src/routes/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useEffect",
     "useMutation",
     "useNavigate",
     "useQuery",
     "useQueryClient",
-    "useScreenshot"
+    "useScreenshot",
+    "useState"
    ],
    "hooks_locais": [
     "useMutation",
@@ -3207,7 +3209,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,
