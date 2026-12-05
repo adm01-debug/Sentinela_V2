@@ -9,8 +9,14 @@ contextBridge.exposeInMainWorld('sentinelaAPI', {
   acknowledgeViolation: (id: string, reason?: string) =>
     ipcRenderer.invoke('violation:acknowledge', { id, reason }),
 
+  // US-MAC-02: onboarding guiado das permissoes do macOS
+  sentinelaOnboarding: {
+    pending: () => ipcRenderer.invoke('onboarding:pending'),
+    openSettings: (kind: string) => ipcRenderer.invoke('onboarding:open-settings', kind),
+    request: (kind: string) => ipcRenderer.invoke('onboarding:request', kind),
+    close: () => ipcRenderer.invoke('onboarding:close'),
+  },
 
-  
   // Event listeners
   onAuthSuccess: (callback: (data: unknown) => void) => {
     ipcRenderer.on('auth-success', (_event, data) => callback(data));

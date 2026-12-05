@@ -9,6 +9,7 @@ import {
   globalShortcut,
   ipcMain,
   systemPreferences,
+  shell,
 } from "electron";
 import log from "electron-log";
 import Store from "electron-store";
@@ -26,13 +27,19 @@ import { IdleDetector } from "./services/idleDetector";
 import { ClipboardDLP } from "./services/dlp/clipboardDLP";
 import { PolicySync } from "./services/dlp/policySync";
 import { ViolationNotifier } from "./services/violationNotifier";
-import { requestPermissions } from "./services/permissions";
+import { requestPermissions, buildPermissionReport } from "./services/permissions";
 import { detectDisplayServer, captureDiagnosis } from "./services/displayServer";
+import {
+  pendingPermissionSteps,
+  settingsUrl,
+  describePending,
+} from "./services/onboarding";
 
 // ============================================================
 // GLOBALS
 // ============================================================
 let mainWindow: BrowserWindow | null = null;
+let onboardingWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let isAuthenticated = false;
 let stealthMode = false;
@@ -79,6 +86,38 @@ const autoLauncher = new AutoLaunch({
 // ============================================================
 // WINDOW CREATION
 // ============================================================
+function abrirOnboardingPermissoes(): void {
+  if (onboardingWindow && !onboardingWindow.isDestroyed()) {
+    onboardingWindow.show();
+    onboardingWindow.focus();
+    return;
+  }
+  onboardingWindow = new BrowserWindow({
+    width: 680,
+    height: 640,
+    resizable: false,
+    minimizable: false,
+    maximizable: false,
+    title: "Sentinela — permissoes",
+    show: false,
+    webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
+      nodeIntegration: false,
+      contextIsolation: true,
+    },
+  });
+  onboardingWindow.loadFile(path.join(__dirname, "../renderer/permission-onboarding.html"));
+  onboardingWindow.once("ready-to-show", () => onboardingWindow?.show());
+  onboardingWindow.on("closed", () => {
+    onboardingWindow = null;
+  });
+}
+
+function fecharOnboardingPermissoes(): void {
+  if (onboardingWindow && !onboardingWindow.isDestroyed()) onboardingWindow.close();
+  onboardingWindow = null;
+}
+
 function createWindow(): void {
   mainWindow = new BrowserWindow({
     width: 480,
@@ -397,6 +436,42 @@ const MAX_PASSWORD_ATTEMPTS = 5;
 const LOCKOUT_DURATION_MS = 60_000;
 
 function setupIPC(): void {
+  // US-MAC-02: onboarding guiado das permissoes do macOS
+  ipcMain.handle("onboarding:pending", () =>
+    pendingPermissionSteps(buildPermissionReport(process.platform, systemPreferences))
+  );
+
+  ipcMain.handle("onboarding:open-settings", async (_event, kind: string) => {
+    if (kind !== "screen" && kind !== "accessibility") return false;
+    try {
+      await shell.openExternal(settingsUrl(kind));
+      return true;
+    } catch (err) {
+      log.warn(`nao foi possivel abrir os Ajustes do Sistema: ${String(err)}`);
+      return false;
+    }
+  });
+
+  ipcMain.handle("onboarding:request", (_event, kind: string) => {
+    if (kind !== "screen" && kind !== "accessibility") return false;
+    // Acessibilidade tem pedido programatico; captura de tela o macOS so
+    // pergunta na primeira tentativa de captura, entao levamos ao painel.
+    if (kind === "accessibility") {
+      systemPreferences.isTrustedAccessibilityClient(true);
+    } else {
+      void shell.openExternal(settingsUrl("screen"));
+    }
+    const report = buildPermissionReport(process.platform, systemPreferences);
+    log.info(describePending(report));
+    if (report.ready) fecharOnboardingPermissoes();
+    return report;
+  });
+
+  ipcMain.handle("onboarding:close", () => {
+    fecharOnboardingPermissoes();
+    return true;
+  });
+
   ipcMain.handle("get-status", () => ({
     authenticated: isAuthenticated,
     stealthMode,
@@ -474,6 +549,12 @@ if (!gotTheLock) {
       );
     } else if (perms.platform === "darwin") {
       log.info("permissoes de tela e acessibilidade concedidas");
+    }
+    // O dialogo do TCC aparece uma vez so. Depois disso o usuario precisa de
+    // instrucao do que abrir e onde — senao o agente fica mudo.
+    if (pendingPermissionSteps(perms).length > 0) {
+      log.info(describePending(perms));
+      setTimeout(() => abrirOnboardingPermissoes(), 1500);
     }
 
     // Linux: em Wayland a captura depende do xdg-desktop-portal. Avisar no log
