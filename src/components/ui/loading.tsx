@@ -1,3 +1,10 @@
+/**
+ * @deprecated Use `@/components/ui/LoadingStates` (reexportado por
+ * `@/components/ui`): `Spinner`, `PulseDots`, `Shimmer`, `LoadingOverlay`,
+ * `PageLoading`, `InlineLoading`, `ButtonLoading`. Este arquivo mantem APIs
+ * diferentes (`size="default"`, `LoadingOverlay` com `loading` + `children`)
+ * e existe so por compatibilidade; nao adicionar consumidor novo.
+ */
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
