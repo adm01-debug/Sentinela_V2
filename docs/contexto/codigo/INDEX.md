@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fbeb7ae500a2643a959f5a1b9526909d667101a5` (2026-12-05T09:09:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `962cb2e1978dec6cd0a20f19b620b47e24495c2e` (2026-12-05T09:21:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `962cb2e19` docs(dlp): refletir o estado real do epico F3 no roadmap (#503)
 - 2026-12-05 `fbeb7ae50` feat(dlp): completar o epico F4 do roadmap (KPIs e templates de alerta) (#502)
 - 2026-12-05 `9b8901ac4` ci(e2e): rodar os testes de login no CI (#498)
 - 2026-12-05 `7be083d22` feat(dlp): ligar fingerprints de documento no agente desktop (#501)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `8d3fae480` chore(hooks): remove 11 hooks e 1 servico sem nenhum consumidor (#494)
 - 2026-12-04 `b515d235b` chore(notificacoes): remove os 5 orfaos duplicados do sino (#493)
 - 2026-12-04 `43a237f4d` docs(pendencias): corrige o que a linha de base dava como ausente (#492)
-- 2026-12-04 `18ba46a17` chore(dashboard): remove orfaos que geravam numeros falsos (#491)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

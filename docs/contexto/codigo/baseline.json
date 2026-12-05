@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fbeb7ae500a2643a959f5a1b9526909d667101a5",
+  "commit": "962cb2e1978dec6cd0a20f19b620b47e24495c2e",
   "branch": "main",
-  "data_commit": "2026-12-05T09:09:48-03:00",
+  "data_commit": "2026-12-05T09:21:09-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "962cb2e19",
+    "data": "2026-12-05",
+    "assunto": "docs(dlp): refletir o estado real do epico F3 no roadmap (#503)"
+   },
    {
     "sha": "fbeb7ae50",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "466581d98",
     "data": "2026-12-04",
     "assunto": "fix(rls): habilita RLS em sso_provider_domains, que vazava dominios entre empresas (#482)"
-   },
-   {
-    "sha": "30cfd39d8",
-    "data": "2026-12-04",
-    "assunto": "feat(processos): mineracao do ciclo de incidentes e ROI (#478)"
    }
   ],
   "arquivos_mudados_7d": 371,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 374
+    "commits": 375
    },
    {
     "autor": "dependabot[bot]",
