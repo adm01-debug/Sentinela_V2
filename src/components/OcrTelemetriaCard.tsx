@@ -1,8 +1,8 @@
-import { ScanEye } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
-import { useOcrTelemetria, OCR_P95_TARGET_MS } from '@/hooks/useOcrTelemetria';
+import { ScanEye } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { useOcrTelemetria, OCR_P95_TARGET_MS } from "@/hooks/useOcrTelemetria";
 
 function ms(v: number) {
   return `${Math.round(v)} ms`;
@@ -19,27 +19,28 @@ export function OcrTelemetriaCard() {
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium flex items-center gap-2">
-          <ScanEye className="h-4 w-4 text-primary" />
+        <CardTitle className="flex items-center gap-2 text-sm font-medium">
+          <ScanEye className="text-primary h-4 w-4" />
           OCR das capturas de tela
           {t && t.amostras > 0 && (
-            <Badge variant={dentroDaMeta ? 'default' : 'destructive'} className="ml-auto text-xs">
-              {dentroDaMeta ? 'dentro da meta' : 'acima da meta'}
+            <Badge variant={dentroDaMeta ? "default" : "destructive"} className="ml-auto text-xs">
+              {dentroDaMeta ? "dentro da meta" : "acima da meta"}
             </Badge>
           )}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
         {isLoading ? (
-          <p className="text-xs text-muted-foreground">Carregando telemetria…</p>
+          <p className="text-muted-foreground text-xs">Carregando telemetria…</p>
         ) : !t || t.amostras === 0 ? (
-          <p className="text-xs text-muted-foreground">
-            Nenhuma captura com OCR processado ainda. Os números aparecem assim que os agentes enviarem capturas.
+          <p className="text-muted-foreground text-xs">
+            Nenhuma captura com OCR processado ainda. Os números aparecem assim que os agentes
+            enviarem capturas.
           </p>
         ) : (
           <>
             <div>
-              <div className="flex justify-between text-xs mb-1">
+              <div className="mb-1 flex justify-between text-xs">
                 <span className="text-muted-foreground">P95 (meta {OCR_P95_TARGET_MS} ms)</span>
                 <span className="font-semibold">{ms(t.p95Ms)}</span>
               </div>
@@ -48,32 +49,34 @@ export function OcrTelemetriaCard() {
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div>
                 <p className="text-muted-foreground">Latência média</p>
-                <p className="font-semibold text-sm">{ms(t.mediaMs)}</p>
+                <p className="text-sm font-semibold">{ms(t.mediaMs)}</p>
               </div>
               <div>
                 <p className="text-muted-foreground">Acima da meta</p>
-                <p className="font-semibold text-sm">
+                <p className="text-sm font-semibold">
                   {t.acimaDaMeta} de {t.amostras}
                 </p>
               </div>
               <div>
                 <p className="text-muted-foreground">Sem verificação DLP</p>
-                <p className="font-semibold text-sm">{t.semVerificacao}</p>
+                <p className="text-sm font-semibold">{t.semVerificacao}</p>
               </div>
               <div>
                 <p className="text-muted-foreground">OCR em nuvem</p>
-                <p className="font-semibold text-sm">
-                  {t.nuvem.total > 0 ? `${t.nuvem.total} · ${ms(t.nuvem.mediaMs)}` : '0'}
+                <p className="text-sm font-semibold">
+                  {t.nuvem.total > 0 ? `${t.nuvem.total} · ${ms(t.nuvem.mediaMs)}` : "0"}
                 </p>
               </div>
             </div>
             {motivos.length > 0 && (
               <div className="border-t pt-2">
-                <p className="text-xs text-muted-foreground mb-1">Motivos do fallback para a nuvem</p>
+                <p className="text-muted-foreground mb-1 text-xs">
+                  Motivos do fallback para a nuvem
+                </p>
                 <div className="flex flex-wrap gap-1">
                   {motivos.map(([motivo, qtd]) => (
                     <Badge key={motivo} variant="secondary" className="text-xs">
-                      {motivo.replace(/_/g, ' ')} · {qtd}
+                      {motivo.replace(/_/g, " ")} · {qtd}
                     </Badge>
                   ))}
                 </div>
