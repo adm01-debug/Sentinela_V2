@@ -32,7 +32,9 @@ describe("useExport", () => {
   it("nao carrega script de CDN externo (dado do cliente nao sai do app)", () => {
     const { result } = renderHook(() => useExport<Record<string, unknown>>());
     act(() => {
-      void result.current.exportExcel([{ nome: "Ana" }], { includeTimestamp: false }).catch(() => {});
+      void result.current
+        .exportExcel([{ nome: "Ana" }], { includeTimestamp: false })
+        .catch(() => {});
     });
     const scripts = Array.from(document.head.querySelectorAll("script")).map((s) => s.src);
     expect(scripts.some((s) => s.includes("cdnjs.cloudflare.com"))).toBe(false);
