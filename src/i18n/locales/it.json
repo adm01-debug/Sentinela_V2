@@ -104,7 +104,7 @@
     "notifications": "Notifiche",
     "userMenu": "Menu utente",
     "myProfile": "Il mio profilo",
-    "help": "Aiuto",
+    "help": "Aiuto e feedback",
     "logout": "Esci",
     "collapseSidebar": "Riduci la barra laterale",
     "mainNavigation": "Navigazione principale"
@@ -189,5 +189,14 @@
     "skipToContent": "Vai al contenuto principale",
     "skipToNav": "Vai alla navigazione",
     "a11yLinksLabel": "Link di accessibilità"
+  },
+  "feedback": {
+    "title": "Invia feedback",
+    "subtitle": "Com'è andata la tua esperienza?",
+    "placeholder": "Raccontaci di più sulla tua esperienza...",
+    "submit": "Invia feedback",
+    "error": "Impossibile inviare il feedback. Riprova.",
+    "sending": "Invio...",
+    "done": "Grazie! Il tuo feedback è stato registrato."
   }
 }

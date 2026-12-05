@@ -104,7 +104,7 @@
     "notifications": "Notifications",
     "userMenu": "User menu",
     "myProfile": "My Profile",
-    "help": "Help",
+    "help": "Help and feedback",
     "logout": "Sign Out",
     "collapseSidebar": "Collapse sidebar",
     "mainNavigation": "Main navigation"
@@ -189,5 +189,14 @@
     "skipToContent": "Skip to main content",
     "skipToNav": "Skip to navigation",
     "a11yLinksLabel": "Accessibility links"
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "subtitle": "How was your experience?",
+    "placeholder": "Tell us more about your experience...",
+    "submit": "Send feedback",
+    "error": "Could not send your feedback. Try again.",
+    "sending": "Sending...",
+    "done": "Thank you! Your feedback was recorded."
   }
 }

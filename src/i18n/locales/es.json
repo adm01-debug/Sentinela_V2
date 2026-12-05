@@ -104,7 +104,7 @@
     "notifications": "Notificaciones",
     "userMenu": "Menú de usuario",
     "myProfile": "Mi Perfil",
-    "help": "Ayuda",
+    "help": "Ayuda y comentarios",
     "logout": "Salir",
     "collapseSidebar": "Colapsar barra lateral",
     "mainNavigation": "Navegación principal"
@@ -189,5 +189,14 @@
     "skipToContent": "Saltar al contenido principal",
     "skipToNav": "Saltar a la navegación",
     "a11yLinksLabel": "Enlaces de accesibilidad"
+  },
+  "feedback": {
+    "title": "Enviar comentarios",
+    "subtitle": "¿Cómo fue tu experiencia?",
+    "placeholder": "Cuéntanos más sobre tu experiencia...",
+    "submit": "Enviar comentario",
+    "error": "No se pudo enviar tu comentario. Inténtalo de nuevo.",
+    "sending": "Enviando...",
+    "done": "¡Gracias! Tu comentario fue registrado."
   }
 }
