@@ -1,14 +1,23 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef, ReactNode } from 'react';
-import { supabase } from '@/integrations/supabase/client';
-import type { Session as SupaSession, User as SupaUser } from '@supabase/supabase-js';
-import { logger } from '@/lib/logger';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+  useRef,
+  ReactNode,
+} from "react";
+import type { Session as SupaSession, User as SupaUser } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
+import { logger } from "@/lib/logger";
 
 /**
  * Papeis elevados de `public.app_role` (enum real: admin, user, Admin, Analyst,
  * Manager, User). Mesma lista de ELEVATED_ROLES em send-push-notification e das
  * permissoes de 'manager' no seed granular de roles.
  */
-const ELEVATED_ROLES = ['admin', 'Admin', 'Manager'] as const;
+const ELEVATED_ROLES = ["admin", "Admin", "Manager"] as const;
 
 // ============================================================
 // TYPES
@@ -54,10 +63,13 @@ function mapSupabaseUser(supaUser: SupaUser | undefined | null): User | null {
   if (!supaUser) return null;
   return {
     id: supaUser.id,
-    email: supaUser.email || '',
-    name: supaUser.user_metadata?.full_name || supaUser.user_metadata?.name || supaUser.email?.split('@')[0],
+    email: supaUser.email || "",
+    name:
+      supaUser.user_metadata?.full_name ||
+      supaUser.user_metadata?.name ||
+      supaUser.email?.split("@")[0],
     avatar: supaUser.user_metadata?.avatar_url,
-    role: supaUser.user_metadata?.role || 'user',
+    role: supaUser.user_metadata?.role || "user",
     isAdmin: false,
     createdAt: supaUser.created_at,
   };
@@ -102,13 +114,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       let queryDone = false;
       let resolvedIsAdmin = false;
-      let resolvedRole = 'user';
+      let resolvedRole = "user";
       let resolvedRoleFromDb = false;
 
       supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', mapped.id)
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", mapped.id)
         // `public.app_role` (produção) = admin | user | Admin | Analyst | Manager
         // | User. Nao existe 'supervisor': o filtro inteiro abortava com 22P02
         // ("invalid input value for enum app_role"), o catch deixava isAdmin=false
@@ -116,22 +128,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         // `order('role').limit(1)` mantem 1 linha quando o usuario acumula mais de
         // um papel elevado (UNIQUE e (user_id, role)) — sem isso o maybeSingle
         // devolvia PGRST116 e o admin tambem caia para 'user'.
-        .in('role', [...ELEVATED_ROLES])
-        .order('role')
+        .in("role", [...ELEVATED_ROLES])
+        .order("role")
         .limit(1)
         .maybeSingle()
         .then((res) => {
-          if (res.error && res.error.code !== 'PGRST116') {
+          if (res.error && res.error.code !== "PGRST116") {
             logger.warn(`[AuthProvider] Role check warning for ${mapped.id}:`, res.error.message);
           }
-          resolvedIsAdmin = res.data?.role === 'admin' || res.data?.role === 'Admin';
-          resolvedRole = res.data?.role ?? 'user';
+          resolvedIsAdmin = res.data?.role === "admin" || res.data?.role === "Admin";
+          resolvedRole = res.data?.role ?? "user";
           // Só papel elevado de user_roles marca a flag: o SupervisorGuard
           // libera area de gestor por ela, e usuario comum precisa ficar false.
           resolvedRoleFromDb = !!res.data?.role;
         })
         .catch((err) => {
-          logger.error('[AuthProvider] checkAdminRole failed:', err);
+          logger.error("[AuthProvider] checkAdminRole failed:", err);
         })
         .finally(() => {
           queryDone = true;
@@ -172,22 +184,30 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     mountedRef.current = true;
+    // Declarado no escopo do effect para o cleanup abaixo poder cancela-lo.
+    let safetyTimeout: ReturnType<typeof setTimeout> | undefined;
 
     // Initial session check
     const initSession = async () => {
       // Safety timeout: if getSession() hangs (bad token in localStorage, slow
       // network, stuck supabase-js), unblock the UI after 8s so the user can
       // reach the login screen instead of staring at the splash forever.
-      const safetyTimeout = setTimeout(() => {
-        if (mountedRef.current) {
-          logger.warn('[AuthProvider] getSession() timed out after 8s, releasing loading state');
+      // O timer e criado fora do try/finally de proposito: se `getSession()`
+      // nunca resolver, o `finally` tambem nunca roda e o splash ficaria preso
+      // para sempre. Aqui ele e limpo apenas quando o fluxo termina de fato.
+      let settled = false;
+      safetyTimeout = setTimeout(() => {
+        if (mountedRef.current && !settled) {
+          logger.warn("[AuthProvider] getSession() timed out after 8s, releasing loading state");
           setIsLoading(false);
+          setIsRoleLoading(false);
         }
       }, 8000);
 
       try {
         const { data, error } = await supabase.auth.getSession();
         if (error) throw error;
+        settled = true;
 
         if (mountedRef.current) {
           setSession(data.session);
@@ -195,29 +215,35 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             await resolveUser(data.session.user);
           } else {
             setUser(null);
+            setIsRoleLoading(false);
             setIsLoading(false);
           }
         }
       } catch (err) {
-        logger.error('[AuthProvider] Initial session error:', err);
-        if (mountedRef.current) setIsLoading(false);
-      } finally {
-        clearTimeout(safetyTimeout);
+        settled = true;
+        logger.error("[AuthProvider] Initial session error:", err);
+        if (mountedRef.current) {
+          setIsLoading(false);
+          setIsRoleLoading(false);
+        }
       }
     };
 
     initSession();
 
     // Listen for changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, newSession) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(async (event, newSession) => {
       logger.info(`[AuthProvider] Auth event: ${event}`);
-      
+
       if (mountedRef.current) {
         setSession(newSession);
         if (newSession?.user) {
           await resolveUser(newSession.user);
         } else {
           setUser(null);
+          setIsRoleLoading(false);
           setIsLoading(false);
         }
       }
@@ -225,6 +251,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     return () => {
       mountedRef.current = false;
+      if (safetyTimeout) clearTimeout(safetyTimeout);
       subscription.unsubscribe();
     };
   }, [resolveUser]);
@@ -242,7 +269,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     try {
       await supabase.auth.signOut();
     } catch (err) {
-      logger.error('[AuthProvider] Logout error:', err);
+      logger.error("[AuthProvider] Logout error:", err);
     } finally {
       setUser(null);
       setSession(null);
@@ -256,21 +283,24 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setSession(data.session);
       await resolveUser(data.session?.user);
     } catch (err) {
-      logger.error('[AuthProvider] Session refresh error:', err);
+      logger.error("[AuthProvider] Session refresh error:", err);
     }
   }, [resolveUser]);
 
-  const value = useMemo<AuthContextType>(() => ({
-    user,
-    session,
-    isAuthenticated,
-    isLoading,
-    isRoleLoading,
-    error,
-    login,
-    logout,
-    refresh,
-  }), [user, session, isAuthenticated, isLoading, isRoleLoading, error, login, logout, refresh]);
+  const value = useMemo<AuthContextType>(
+    () => ({
+      user,
+      session,
+      isAuthenticated,
+      isLoading,
+      isRoleLoading,
+      error,
+      login,
+      logout,
+      refresh,
+    }),
+    [user, session, isAuthenticated, isLoading, isRoleLoading, error, login, logout, refresh]
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
@@ -282,7 +312,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
 };
