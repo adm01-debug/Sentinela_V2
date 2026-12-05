@@ -27,7 +27,7 @@ const ToolbarButton = ({ icon, onClick, active, disabled, title }: ToolbarButton
   <Button type="button" variant={active ? 'secondary' : 'ghost'} size="icon" className="h-8 w-8" onClick={onClick} disabled={disabled} title={title}>{icon}</Button>
 );
 
-export function RichTextEditor({ value = '', onChange, placeholder = 'Start typing...', className, disabled = false, minHeight = 150, maxHeight = 400 }: RichTextEditorProps) {
+export function RichTextEditor({ value = '', onChange, placeholder = 'Digite aqui...', className, disabled = false, minHeight = 150, maxHeight = 400 }: RichTextEditorProps) {
   const editorRef = useRef<HTMLDivElement>(null);
   const [isFocused, setIsFocused] = useState(false);
 
@@ -53,39 +53,39 @@ export function RichTextEditor({ value = '', onChange, placeholder = 'Start typi
   }, [execCommand]);
 
   const insertLink = useCallback(() => {
-    const url = prompt('Enter URL:');
+    const url = prompt('Endereco do link:');
     if (url) execCommand('createLink', url);
   }, [execCommand]);
 
   const insertImage = useCallback(() => {
-    const url = prompt('Enter image URL:');
+    const url = prompt('Endereco da imagem:');
     if (url) execCommand('insertImage', url);
   }, [execCommand]);
 
   return (
     <div className={cn('border rounded-lg overflow-hidden', isFocused && 'ring-2 ring-ring', disabled && 'opacity-50', className)}>
       <div className="flex flex-wrap items-center gap-1 p-2 bg-muted/50 border-b">
-        <ToolbarButton icon={<Bold className="h-4 w-4" />} onClick={() => execCommand('bold')} title="Bold (Ctrl+B)" disabled={disabled} />
-        <ToolbarButton icon={<Italic className="h-4 w-4" />} onClick={() => execCommand('italic')} title="Italic (Ctrl+I)" disabled={disabled} />
-        <ToolbarButton icon={<Underline className="h-4 w-4" />} onClick={() => execCommand('underline')} title="Underline (Ctrl+U)" disabled={disabled} />
-        <ToolbarButton icon={<Strikethrough className="h-4 w-4" />} onClick={() => execCommand('strikeThrough')} title="Strikethrough" disabled={disabled} />
+        <ToolbarButton icon={<Bold className="h-4 w-4" />} onClick={() => execCommand('bold')} title="Negrito (Ctrl+B)" disabled={disabled} />
+        <ToolbarButton icon={<Italic className="h-4 w-4" />} onClick={() => execCommand('italic')} title="Italico (Ctrl+I)" disabled={disabled} />
+        <ToolbarButton icon={<Underline className="h-4 w-4" />} onClick={() => execCommand('underline')} title="Sublinhado (Ctrl+U)" disabled={disabled} />
+        <ToolbarButton icon={<Strikethrough className="h-4 w-4" />} onClick={() => execCommand('strikeThrough')} title="Tachado" disabled={disabled} />
         <Separator orientation="vertical" className="h-6 mx-1" />
-        <ToolbarButton icon={<List className="h-4 w-4" />} onClick={() => execCommand('insertUnorderedList')} title="Bullet List" disabled={disabled} />
-        <ToolbarButton icon={<ListOrdered className="h-4 w-4" />} onClick={() => execCommand('insertOrderedList')} title="Numbered List" disabled={disabled} />
+        <ToolbarButton icon={<List className="h-4 w-4" />} onClick={() => execCommand('insertUnorderedList')} title="Lista com marcadores" disabled={disabled} />
+        <ToolbarButton icon={<ListOrdered className="h-4 w-4" />} onClick={() => execCommand('insertOrderedList')} title="Lista numerada" disabled={disabled} />
         <Separator orientation="vertical" className="h-6 mx-1" />
-        <ToolbarButton icon={<AlignLeft className="h-4 w-4" />} onClick={() => execCommand('justifyLeft')} title="Align Left" disabled={disabled} />
-        <ToolbarButton icon={<AlignCenter className="h-4 w-4" />} onClick={() => execCommand('justifyCenter')} title="Align Center" disabled={disabled} />
-        <ToolbarButton icon={<AlignRight className="h-4 w-4" />} onClick={() => execCommand('justifyRight')} title="Align Right" disabled={disabled} />
+        <ToolbarButton icon={<AlignLeft className="h-4 w-4" />} onClick={() => execCommand('justifyLeft')} title="Alinhar a esquerda" disabled={disabled} />
+        <ToolbarButton icon={<AlignCenter className="h-4 w-4" />} onClick={() => execCommand('justifyCenter')} title="Centralizar" disabled={disabled} />
+        <ToolbarButton icon={<AlignRight className="h-4 w-4" />} onClick={() => execCommand('justifyRight')} title="Alinhar a direita" disabled={disabled} />
         <Separator orientation="vertical" className="h-6 mx-1" />
-        <ToolbarButton icon={<Link className="h-4 w-4" />} onClick={insertLink} title="Insert Link" disabled={disabled} />
-        <ToolbarButton icon={<Image className="h-4 w-4" />} onClick={insertImage} title="Insert Image" disabled={disabled} />
-        <ToolbarButton icon={<Code className="h-4 w-4" />} onClick={() => execCommand('formatBlock', 'pre')} title="Code Block" disabled={disabled} />
-        <ToolbarButton icon={<Quote className="h-4 w-4" />} onClick={() => execCommand('formatBlock', 'blockquote')} title="Quote" disabled={disabled} />
+        <ToolbarButton icon={<Link className="h-4 w-4" />} onClick={insertLink} title="Inserir link" disabled={disabled} />
+        <ToolbarButton icon={<Image className="h-4 w-4" />} onClick={insertImage} title="Inserir imagem" disabled={disabled} />
+        <ToolbarButton icon={<Code className="h-4 w-4" />} onClick={() => execCommand('formatBlock', 'pre')} title="Bloco de codigo" disabled={disabled} />
+        <ToolbarButton icon={<Quote className="h-4 w-4" />} onClick={() => execCommand('formatBlock', 'blockquote')} title="Citacao" disabled={disabled} />
         <div className="flex-1" />
-        <ToolbarButton icon={<Undo className="h-4 w-4" />} onClick={() => execCommand('undo')} title="Undo (Ctrl+Z)" disabled={disabled} />
-        <ToolbarButton icon={<Redo className="h-4 w-4" />} onClick={() => execCommand('redo')} title="Redo (Ctrl+Shift+Z)" disabled={disabled} />
+        <ToolbarButton icon={<Undo className="h-4 w-4" />} onClick={() => execCommand('undo')} title="Desfazer (Ctrl+Z)" disabled={disabled} />
+        <ToolbarButton icon={<Redo className="h-4 w-4" />} onClick={() => execCommand('redo')} title="Refazer (Ctrl+Shift+Z)" disabled={disabled} />
       </div>
-      <div ref={editorRef} contentEditable={!disabled} className={cn('p-4 outline-none overflow-auto prose prose-sm max-w-none', 'focus:outline-none')} style={{ minHeight, maxHeight }} onInput={handleInput} onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)} onKeyDown={handleKeyDown} dangerouslySetInnerHTML={{ __html: value }} data-placeholder={placeholder} />
+      <div ref={editorRef} contentEditable={!disabled} role="textbox" aria-multiline="true" aria-label={placeholder} className={cn('p-4 outline-none overflow-auto prose prose-sm max-w-none', 'focus:outline-none')} style={{ minHeight, maxHeight }} onInput={handleInput} onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)} onKeyDown={handleKeyDown} dangerouslySetInnerHTML={{ __html: value }} data-placeholder={placeholder} />
       <style>{`[data-placeholder]:empty:before { content: attr(data-placeholder); color: #9ca3af; pointer-events: none; }`}</style>
     </div>
   );

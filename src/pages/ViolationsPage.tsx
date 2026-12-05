@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   Search,
   ShieldAlert,
@@ -52,6 +53,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { useViolationsPage, type ViolationStatus } from "@/hooks/useViolationsPage";
+import { PullToRefresh } from "@/components/ui/PullToRefresh";
+import { DataError } from "@/components/ui/DataState";
+import { RichTextEditor } from "@/components/ui/RichTextEditor";
+import { StaleDataIndicator } from "@/components/ui/StaleDataIndicator";
+import { DotIndicator } from "@/components/ui/StatusBadge";
 import { useBulkActions } from "@/hooks/useBulkActions";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useViolationsRealtime } from "@/hooks/useViolationsRealtime";
@@ -100,6 +106,11 @@ export default function ViolationsPage() {
     allViolations,
     stats,
     isLoading,
+    isError,
+    error,
+    isFetching,
+    isStale,
+    lastUpdated,
     isResolving,
     isBulkResolving,
     handleBulkResolve,
@@ -108,6 +119,11 @@ export default function ViolationsPage() {
     handleResolve,
     VIOLATION_TYPES,
   } = useViolationsPage();
+
+  const queryClient = useQueryClient();
+  const atualizarLista = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ['violations'] });
+  }, [queryClient]);
 
   const {
     selectedIds: selectedViolationIds,
@@ -169,6 +185,18 @@ export default function ViolationsPage() {
     return Object.entries(days).map(([date, count]) => ({ date, count }));
   }, [allViolations]);
 
+  if (isError) {
+    return (
+      <div className="p-6">
+        <DataError
+          title="Nao foi possivel carregar as violacoes"
+          error={error}
+          onRetry={() => void atualizarLista()}
+        />
+      </div>
+    );
+  }
+
   if (isLoading) {
     return (
       <div className="space-y-6 p-6">
@@ -184,6 +212,7 @@ export default function ViolationsPage() {
   }
 
   return (
+    <PullToRefresh onRefresh={atualizarLista} disabled={isLoading} className="min-h-full">
     <div className="space-y-6 p-6">
       <div className="flex items-center justify-between">
         <div>
@@ -272,6 +301,7 @@ export default function ViolationsPage() {
               <span className="text-muted-foreground text-sm">Total</span>
             </div>
             <p className="mt-2 text-3xl font-bold">{stats.total}</p>
+            <StaleDataIndicator isStale={isStale} isFetching={isFetching} lastUpdated={lastUpdated} className="mt-2" />
           </CardContent>
         </Card>
         <Card>
@@ -552,6 +582,9 @@ export default function ViolationsPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium">{violation.employee_name}</span>
+                      {violation.status === "open" && (
+                        <DotIndicator status="error" pulse size="sm" aria-hidden="true" />
+                      )}
                       <Badge variant="outline" className={severityColors[violation.severity]}>
                         {violation.severity}
                       </Badge>
@@ -686,11 +719,12 @@ export default function ViolationsPage() {
           <div className="space-y-4">
             <div>
               <label className="text-sm font-medium">Notas de Resolução</label>
-              <Textarea
-                placeholder="Descreva as ações tomadas..."
+              <RichTextEditor
+                placeholder="Descreva as acoes tomadas..."
                 value={resolutionNotes}
-                onChange={(e) => setResolutionNotes(e.target.value)}
-                rows={4}
+                onChange={setResolutionNotes}
+                minHeight={120}
+                maxHeight={280}
               />
             </div>
           </div>
@@ -775,6 +809,7 @@ export default function ViolationsPage() {
 
       <EmployeeViolationsRanking />
     </div>
+    </PullToRefresh>
   );
 }
 
