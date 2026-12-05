@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(violations): puxar para atualizar, erro real e variacao semanal (#518)",
    "feat(a11y): anunciar avisos do sistema para leitores de tela (#520)",
    "feat(screenshots): abrir a captura num lightbox com zoom (#513)",
    "feat(a11y): ligar o modo daltonismo nas configuracoes de seguranca (#512)",
-   "fix(a11y): traduzir os skip links e liberar o tabindex apos o foco (#511)",
-   "fix(desktop): declarar tesseract.js e mante-lo externo no bundle (#510)"
+   "fix(a11y): traduzir os skip links e liberar o tabindex apos o foco (#511)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

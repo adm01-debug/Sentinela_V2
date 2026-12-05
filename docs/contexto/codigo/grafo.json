@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1401,
- "arestas": 3374,
+ "arestas": 3380,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -238,7 +238,6 @@
   "src/components/security/index.ts",
   "src/components/ui/Cards.tsx",
   "src/components/ui/Combobox.tsx",
-  "src/components/ui/DataState.tsx",
   "src/components/ui/Dropdown.tsx",
   "src/components/ui/Feedback.tsx",
   "src/components/ui/FormItem.tsx",
@@ -257,17 +256,12 @@
   "src/components/ui/PageContainer.tsx",
   "src/components/ui/Portal.tsx",
   "src/components/ui/ProgressIndicator.tsx",
-  "src/components/ui/PullToRefresh.tsx",
   "src/components/ui/Radio.tsx",
-  "src/components/ui/RichTextEditor.tsx",
   "src/components/ui/SearchInput.tsx",
   "src/components/ui/Spinner.tsx",
-  "src/components/ui/StaleDataIndicator.tsx",
-  "src/components/ui/StatusBadge.tsx",
   "src/components/ui/Text.tsx",
   "src/components/ui/TimePicker.tsx",
   "src/components/ui/TreeView.tsx",
-  "src/components/ui/TrendIndicators.tsx",
   "src/components/ui/VirtualizedList.tsx",
   "src/components/ui/a11y-button.tsx",
   "src/components/ui/a11y-input.tsx",
@@ -491,7 +485,13 @@
   "src/hooks/usePerformanceMonitor.ts",
   "src/hooks/usePerformanceObserver.ts",
   "src/hooks/usePermission.ts",
-  "src/hooks/usePinch.ts"
+  "src/hooks/usePinch.ts",
+  "src/hooks/usePinchToZoom.ts",
+  "src/hooks/usePointer.ts",
+  "src/hooks/usePolling.ts",
+  "src/hooks/usePopover.ts",
+  "src/hooks/usePortal.ts",
+  "src/hooks/usePreferredLanguage.ts"
  ],
  "modulos_mais_acoplados": [
   {

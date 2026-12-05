@@ -1676,6 +1676,10 @@
     "ocorrencias": 1
    },
    {
+    "papel": "textbox",
+    "ocorrencias": 1
+   },
+   {
     "papel": "timer",
     "ocorrencias": 1
    },

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "448d2da00a1fdd4528f42a4d43898529089ad18d",
+  "commit": "7c735bef4080cc00fa8b538953d4c735319eb6d5",
   "branch": "main",
-  "data_commit": "2026-12-05T14:33:23-03:00",
+  "data_commit": "2026-12-05T14:34:57-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "7c735bef4",
+    "data": "2026-12-05",
+    "assunto": "feat(violations): puxar para atualizar, erro real e variacao semanal (#518)"
+   },
    {
     "sha": "448d2da00",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "b515d235b",
     "data": "2026-12-04",
     "assunto": "chore(notificacoes): remove os 5 orfaos duplicados do sino (#493)"
-   },
-   {
-    "sha": "43a237f4d",
-    "data": "2026-12-04",
-    "assunto": "docs(pendencias): corrige o que a linha de base dava como ausente (#492)"
    }
   ],
-  "arquivos_mudados_7d": 398,
+  "arquivos_mudados_7d": 400,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/components/AppSidebar.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 385
+    "commits": 386
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2079,
   "arquivos_codigo": 1573,
-  "linhas_codigo": 202136,
+  "linhas_codigo": 202416,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -448,7 +448,7 @@
   },
   "src/components": {
    "arquivos": 384,
-   "linhas": 44265
+   "linhas": 44425
   },
   "src/config": {
    "arquivos": 1,
@@ -472,7 +472,7 @@
   },
   "src/hooks": {
    "arquivos": 501,
-   "linhas": 40202
+   "linhas": 40207
   },
   "src/i18n": {
    "arquivos": 1,
@@ -496,7 +496,7 @@
   },
   "src/pages": {
    "arquivos": 135,
-   "linhas": 34671
+   "linhas": 34786
   },
   "src/providers": {
    "arquivos": 9,
@@ -550,7 +550,7 @@
   },
   {
    "arquivo": "src/pages/ViolationsPage.tsx",
-   "linhas": 782
+   "linhas": 846
   },
   {
    "arquivo": "src/pages/ProjectsPage.tsx",
@@ -760,7 +760,6 @@
    "src/components/ui/Cards.tsx",
    "src/components/ui/Combobox.tsx",
    "src/components/ui/data-display.tsx",
-   "src/components/ui/DataState.tsx",
    "src/components/ui/Dropdown.tsx",
    "src/components/ui/Feedback.tsx",
    "src/components/ui/FormItem.tsx",
@@ -777,19 +776,14 @@
    "src/components/ui/Modal.tsx",
    "src/components/ui/Overlay.tsx",
    "src/components/ui/PageContainer.tsx",
-   "src/components/ui/PullToRefresh.tsx",
    "src/components/ui/Radio.tsx",
    "src/components/ui/responsive.tsx",
-   "src/components/ui/RichTextEditor.tsx",
    "src/components/ui/SearchInput.tsx",
    "src/components/ui/Spinner.tsx",
-   "src/components/ui/StaleDataIndicator.tsx",
-   "src/components/ui/StatusBadge.tsx",
    "src/components/ui/Text.tsx",
    "src/components/ui/TimePicker.tsx",
    "src/components/ui/toaster.tsx",
    "src/components/ui/TreeView.tsx",
-   "src/components/ui/TrendIndicators.tsx",
    "src/components/ui/VirtualizedList.tsx",
    "src/components/user/UserMenu.tsx",
    "src/hooks/useSkipLinks.tsx",

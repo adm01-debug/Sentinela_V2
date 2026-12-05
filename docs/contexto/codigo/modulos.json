@@ -1746,7 +1746,7 @@
    "modulo": "components/ui",
    "arquivos": 127,
    "testes": 2,
-   "linhas": 12172,
+   "linhas": 12332,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1790,7 +1790,8 @@
     "presentation",
     "region",
     "separator",
-    "status"
+    "status",
+    "textbox"
    ],
    "diretos": {
     "edges": [],
@@ -2241,7 +2242,7 @@
    "modulo": "hooks",
    "arquivos": 500,
    "testes": 0,
-   "linhas": 40105,
+   "linhas": 40110,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4470,7 +4471,7 @@
    "modulo": "pages",
    "arquivos": 72,
    "testes": 0,
-   "linhas": 16741,
+   "linhas": 16805,
    "itens_menu": [],
    "telas": [
     "/*",
@@ -4878,7 +4879,8 @@
     "region",
     "status",
     "tab",
-    "tablist"
+    "tablist",
+    "textbox"
    ],
    "diretos": {
     "edges": [
@@ -6041,7 +6043,8 @@
     "region",
     "status",
     "tab",
-    "tablist"
+    "tablist",
+    "textbox"
    ],
    "diretos": {
     "edges": [],

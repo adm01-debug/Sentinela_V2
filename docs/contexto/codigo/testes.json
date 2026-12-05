@@ -456,11 +456,11 @@
   {
    "arquivo": "src/pages/__tests__/Violations.test.tsx",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 185,
    "testa": [
     "src/pages/ViolationsPage.tsx"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/test/ai-analysis-page.test.tsx",

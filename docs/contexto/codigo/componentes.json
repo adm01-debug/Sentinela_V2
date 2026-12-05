@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 484,
- "orfaos": 58,
+ "orfaos": 52,
  "nomes_duplicados": {
   "AnalyticsProvider": [
    "src/providers/AnalyticsProvider.tsx",
@@ -3970,8 +3970,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/DatePicker.tsx",
@@ -4844,8 +4844,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/radio-group.tsx",
@@ -4918,13 +4918,13 @@
     "RichTextEditorProps"
    ],
    "export_default": "RichTextEditor",
-   "linhas": 94,
+   "linhas": 254,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -5191,8 +5191,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/StatCard.tsx",
@@ -5222,8 +5222,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/Stepper.tsx",
@@ -5463,8 +5463,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/TwoFactorWizard.tsx",
@@ -7968,10 +7968,11 @@
     "ViolationsPage"
    ],
    "export_default": "ViolationsPage",
-   "linhas": 782,
+   "linhas": 846,
    "dominio": "pages",
    "hooks_locais": [
     "useChartColors",
+    "useQueryClient",
     "useViolationsPage",
     "useViolationsRealtime"
    ],
