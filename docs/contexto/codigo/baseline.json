@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f44c0d29e7b22b56c74eb9efbc9299f4dbdcdf15",
+  "commit": "9260aff7f540dd664f8ef7eaccffa5d2694fecb5",
   "branch": "main",
-  "data_commit": "2026-12-05T16:34:38-03:00",
+  "data_commit": "2026-12-05T16:34:44-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "9260aff7f",
+    "data": "2026-12-05",
+    "assunto": "feat(admin): registrar em audit_logs quem foi removido da conta (#526)"
+   },
    {
     "sha": "f44c0d29e",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "3f2ce2767",
     "data": "2026-12-04",
     "assunto": "fix(auth): destravar o splash infinito da tela de login (#497)"
-   },
-   {
-    "sha": "f6e6414e5",
-    "data": "2026-12-04",
-    "assunto": "infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)"
    }
   ],
-  "arquivos_mudados_7d": 408,
+  "arquivos_mudados_7d": 414,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 392
+    "commits": 393
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2084,
-  "arquivos_codigo": 1578,
-  "linhas_codigo": 202725,
+  "arquivos_total": 2092,
+  "arquivos_codigo": 1585,
+  "linhas_codigo": 203039,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -531,8 +531,8 @@
    "linhas": 180
   },
   "supabase/functions": {
-   "arquivos": 107,
-   "linhas": 19481
+   "arquivos": 114,
+   "linhas": 19795
   },
   "vite.config.ts": {
    "arquivos": 1,

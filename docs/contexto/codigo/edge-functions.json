@@ -137,24 +137,29 @@
   {
    "nome": "admin-remove-user",
    "entrada": "supabase/functions/admin-remove-user/index.ts",
-   "arquivos": 1,
-   "linhas": 130,
+   "arquivos": 8,
+   "linhas": 444,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "audit_logs",
+    "profiles",
     "user_companies",
     "user_roles"
    ],
    "rpcs": [],
    "env": [
+    "DENO_TEST_IMPORT_MAP",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [],
+   "hosts_externos": [
+    "edge.local"
+   ],
    "usa_shared": [
     "auth.ts",
     "rateLimiting.ts"

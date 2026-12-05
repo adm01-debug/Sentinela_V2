@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1541)",
+   "TypeScript (1548)",
    "Markdown (177)",
    "SQL (173)",
-   "JSON (48)",
+   "JSON (49)",
    "JavaScript (39)",
    "YAML (37)",
    "Shell (23)",
@@ -1414,6 +1414,10 @@
     "arquivos": 1
    },
    {
+    "host": "edge.local",
+    "arquivos": 1
+   },
+   {
     "host": "evolution-go-rxj2.srv1481814.hstgr.cloud",
     "arquivos": 1
    },
@@ -1548,16 +1552,16 @@
     "ocorrencias": 22
    },
    {
+    "papel": "admin",
+    "ocorrencias": 21
+   },
+   {
     "papel": "alert",
     "ocorrencias": 21
    },
    {
-    "papel": "admin",
-    "ocorrencias": 20
-   },
-   {
     "papel": "user",
-    "ocorrencias": 9
+    "ocorrencias": 10
    },
    {
     "papel": "button",

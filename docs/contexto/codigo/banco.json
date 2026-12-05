@@ -2122,6 +2122,7 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [
+    "admin-remove-user",
     "delete-user-data"
    ],
    "triggers": [
@@ -13118,6 +13119,7 @@
    "usada_no_front": 4,
    "usada_em_edges": [
     "admin-invite-user",
+    "admin-remove-user",
     "scim-v2"
    ],
    "triggers": [

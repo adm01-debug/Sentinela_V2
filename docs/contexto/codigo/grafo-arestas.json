@@ -4803,9 +4803,19 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/rateLimiting.ts"
   ],
+  "supabase/functions/admin-remove-user/behavior_test.ts": [
+   "supabase/functions/admin-remove-user/index.ts",
+   "supabase/functions/admin-remove-user/test_stubs/db.ts"
+  ],
   "supabase/functions/admin-remove-user/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/rateLimiting.ts"
+  ],
+  "supabase/functions/admin-remove-user/test_stubs/auth.ts": [
+   "supabase/functions/admin-remove-user/test_stubs/db.ts"
+  ],
+  "supabase/functions/admin-remove-user/test_stubs/supabase_js.ts": [
+   "supabase/functions/admin-remove-user/test_stubs/db.ts"
   ],
   "supabase/functions/agent-collector/contract_test.ts": [
    "supabase/functions/_shared/validation.ts"

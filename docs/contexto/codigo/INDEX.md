@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f44c0d29e7b22b56c74eb9efbc9299f4dbdcdf15` (2026-12-05T16:34:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9260aff7f540dd664f8ef7eaccffa5d2694fecb5` (2026-12-05T16:34:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1541), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1548), Markdown (177), SQL (173), JSON (49), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2084 |
-| arquivos_codigo | 1578 |
-| linhas_codigo | 202725 |
+| arquivos_total | 2092 |
+| arquivos_codigo | 1585 |
+| linhas_codigo | 203039 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
@@ -196,7 +196,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Edge functions
 - `acknowledge-violation` (verify_jwt=false) — tabelas: agent_keys, security_violations, settings_audit_log; chamada por 1 arquivo(s) do front
 - `admin-invite-user` — tabelas: profiles, user_companies, user_roles; chamada por 1 arquivo(s) do front
-- `admin-remove-user` — tabelas: user_companies, user_roles; chamada por 1 arquivo(s) do front
+- `admin-remove-user` — tabelas: audit_logs, profiles, user_companies, user_roles; chamada por 1 arquivo(s) do front
 - `agent-collector` — tabelas: agent_keys, attendance_records, click_logs, dlp_incidents, employees, keystroke_logs, productivity_logs, screen_captures, security_violations; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `analyze-activity` — tabelas: click_logs, keystroke_logs, productivity_logs; chamada por 2 arquivo(s) do front
 - `award-gamification-points` — tabelas: employee_points, employees, points_history, user_roles; chamada por 1 arquivo(s) do front
@@ -265,7 +265,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): AWS_SECRET_ACCESS_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, HEALTH_STORAGE_BUCKET, JWT_SECRET, LOVABLE_API_KEY, MAPBOX_PUBLIC_TOKEN, MAPBOX_SECRET_TOKEN, MCP_SECRET, REDIS_URL, RESEND_API_KEY, RESEND_FROM_EMAIL, S3_BUCKET, S3_REGION, SENTRY_DSN, SESSION_SECRET, SLACK_WEBHOOK_URL, SMTP_HOST, SMTP_PASS, SMTP_PORT, SMTP_USER, VITE_SENTRY_DSN, WHATSAPP_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_PROVIDER
 
 ## Permissões / papéis
-- papéis no código: status (22), alert (21), admin (20), user (9), button (7), Admin (6), combobox (3), presentation (3), progressbar (3), dialog (2), group (2), img (2), list (2), region (2), agent (1), application (1), developer (1), editor (1), inactive (1), link (1), main (1), navigation (1), null (1), object (1), separator (1), string (1), sup (1), super_admin (1), supervisor (1), tab (1), tablist (1), textbox (1), timer (1), viewer (1)
+- papéis no código: status (22), admin (21), alert (21), user (10), button (7), Admin (6), combobox (3), presentation (3), progressbar (3), dialog (2), group (2), img (2), list (2), region (2), agent (1), application (1), developer (1), editor (1), inactive (1), link (1), main (1), navigation (1), null (1), object (1), separator (1), string (1), sup (1), super_admin (1), supervisor (1), tab (1), tablist (1), textbox (1), timer (1), viewer (1)
 - enums de papel: app_role: admin|user; user_role_type: viewer|supervisor|manager|admin|super_admin
 - guards: src/guards/MFAGuard.tsx, src/guards/index.tsx · rotas protegidas: 43 · públicas: /*, /activities/:id, /activities/timeline, /ai-analysis, /alerts/:id, /attendance, /calendar, /compliance, /dev/chart-simulation, /dev/live-view-simulator, /dev/verify-simulator, /devices, /docs/api, /export, /gamification, /hours-tracking, /integrations, /integrations/webhooks, /integrations/whatsapp, /internet-access, /monitoring, /monitoring-policies, /organization/chart, /projects, /reports/:id, /reports/custom, /reports/metrics, /screenshots/:id, /time-clock, /timesheets, /verify-report, /violations, /violations/:id, /work-schedules
 - feature flags: FEATURE_FLAGS, FEATURE_KEYS, FEATURE_TO_FACTOR, FEATURE_X, advancedReports, darkMode, exportPDF, mobileApp, newDashboard, nova-tela, novo-inbox
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `9260aff7f` feat(admin): registrar em audit_logs quem foi removido da conta (#526)
 - 2026-12-05 `f44c0d29e` feat(users): exportar a lista de usuarios em CSV (#522)
 - 2026-12-05 `fd7d04fb7` fix(security): tirar dominio de terceiro da CSP (#523)
 - 2026-12-05 `e6689fea6` fix(ui): trocar stubs de erro e carregamento por componentes reais (#525)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `924ac6ec2` fix(desktop): declarar tesseract.js e mante-lo externo no bundle (#510)
 - 2026-12-05 `407d510d6` feat(a11y): auditar as telas publicas com axe-core (#509)
 - 2026-12-05 `306a172d3` docs: corrigir arquitetura, deploy e troubleshooting que descreviam outro sistema (#507)
-- 2026-12-05 `b3cb5964a` feat(dlp): OCR local no agente para redigir dado sensivel dentro do print (#506)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
