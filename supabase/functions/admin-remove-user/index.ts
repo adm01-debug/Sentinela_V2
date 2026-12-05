@@ -28,7 +28,7 @@ const RemoveSchema = z.object({
   user_id: z.string().uuid(),
 });
 
-serve(async (req) => {
+export const handleRequest = async (req: Request): Promise<Response> => {
   const respond = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), {
       status,
@@ -115,15 +115,49 @@ serve(async (req) => {
       return respond({ error: "Falha ao desvincular empresa" }, 500);
     }
 
+    // Os dados que identificam o removido somem no deleteUser (cascade), entao
+    // sao lidos antes. Sem isso a tela dizia "Usuario removido" e o sistema
+    // ficava sem saber quem saiu, quando e por quem - ao contrario do SCIM,
+    // que preserva historico marcando `deprovisioned_at`.
+    const { data: alvo } = await admin
+      .from("profiles")
+      .select("email, full_name, department")
+      .eq("id", targetId)
+      .maybeSingle();
+    const perfil = (alvo ?? {}) as {
+      email?: string | null;
+      full_name?: string | null;
+      department?: string | null;
+    };
+
     const { error: deleteError } = await admin.auth.admin.deleteUser(targetId);
     if (deleteError) {
       return respond({ error: deleteError.message }, 500);
     }
 
-    return respond({ success: true, removed_user_id: targetId });
+    const { error: auditError } = await admin.from("audit_logs").insert({
+      action: "delete",
+      entity_type: "profiles",
+      entity_id: targetId,
+      entity_name: perfil.full_name || perfil.email || targetId,
+      module: "admin",
+      severity: "high",
+      description: "Remocao de usuario da conta pela tela /users",
+      user_id: user.id,
+      old_values: {
+        email: perfil.email ?? null,
+        full_name: perfil.full_name ?? null,
+        department: perfil.department ?? null,
+        company_ids: companies,
+      },
+    });
+
+    return respond({ success: true, removed_user_id: targetId, audit_logged: !auditError });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Erro interno";
     const status = message.includes("authorization") || message.includes("token") ? 401 : 500;
     return respond({ error: message }, status);
   }
-});
+};
+
+serve(handleRequest);
