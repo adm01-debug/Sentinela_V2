@@ -27,21 +27,6 @@ interface UseSavedFiltersOptions {
 }
 
 // ============================================================
-// MOCK DATA (quando Supabase não está configurado)
-// ============================================================
-
-const mockFilters: SavedFilter[] = [
-  {
-    id: 'mock-1',
-    name: 'Filtro Padrão',
-    filters: { status: 'active' },
-    is_default: true,
-    created_at: new Date().toISOString(),
-    entity_type: 'default',
-  },
-];
-
-// ============================================================
 // HOOK PRINCIPAL
 // ============================================================
 
