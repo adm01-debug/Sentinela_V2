@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/lib/utils";
 import { Eye, EyeOff, X, Search, AlertCircle, CheckCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
   "flex w-full rounded-md border bg-background text-foreground ring-offset-background transition-all duration-200 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
@@ -11,7 +11,8 @@ const inputVariants = cva(
         default: "border-input",
         ghost: "border-transparent bg-muted/50 focus-visible:bg-background",
         outline: "border-2 border-input focus-visible:border-primary",
-        filled: "border-transparent bg-muted focus-visible:bg-background focus-visible:border-input",
+        filled:
+          "border-transparent bg-muted focus-visible:bg-background focus-visible:border-input",
         success: "border-success/50 bg-success/5 focus-visible:ring-success",
         error: "border-destructive/50 bg-destructive/5 focus-visible:ring-destructive",
         warning: "border-warning/50 bg-warning/5 focus-visible:ring-warning",
@@ -31,8 +32,7 @@ const inputVariants = cva(
 );
 
 export interface InputProps
-  extends Omit<React.ComponentProps<"input">, "size">,
-    VariantProps<typeof inputVariants> {
+  extends Omit<React.ComponentProps<"input">, "size">, VariantProps<typeof inputVariants> {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   clearable?: boolean;
@@ -90,9 +90,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     };
 
     const StatusIcon = () => {
-      if (status === "success") return <CheckCircle className="h-4 w-4 text-success" />;
-      if (status === "error") return <AlertCircle className="h-4 w-4 text-destructive" />;
-      if (status === "warning") return <AlertCircle className="h-4 w-4 text-warning" />;
+      if (status === "success") return <CheckCircle className="text-success h-4 w-4" />;
+      if (status === "error") return <AlertCircle className="text-destructive h-4 w-4" />;
+      if (status === "warning") return <AlertCircle className="text-warning h-4 w-4" />;
       return null;
     };
 
@@ -102,7 +102,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <div className="relative w-full">
         <div className="relative">
           {leftIcon && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+            <div className="text-muted-foreground absolute top-1/2 left-3 -translate-y-1/2">
               {leftIcon}
             </div>
           )}
@@ -120,11 +120,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
           {hasRightContent && (
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+            <div className="absolute top-1/2 right-3 flex -translate-y-1/2 items-center gap-1.5">
               {clearable && String(internalValue).length > 0 && (
                 <button
                   type="button"
                   onClick={handleClear}
+                  aria-label="Limpar campo"
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <X className="h-4 w-4" />
@@ -134,13 +135,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                  aria-pressed={showPassword}
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               )}
               {status && <StatusIcon />}
