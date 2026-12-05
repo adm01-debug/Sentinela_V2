@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 482,
- "orfaos": 48,
+ "orfaos": 47,
  "nomes_duplicados": {
   "AnalyticsProvider": [
    "src/providers/AnalyticsProvider.tsx",
@@ -1984,11 +1984,12 @@
     "Header"
    ],
    "export_default": "Header",
-   "linhas": 319,
+   "linhas": 425,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
     "useHeaderNotifications",
+    "useSendFeedback",
     "useTheme",
     "useTranslation",
     "useUIStore"
@@ -4006,7 +4007,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 67,
+   "usado_por": 68,
    "orfao": false
   },
   {
@@ -4151,8 +4152,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/FilterBar.tsx",

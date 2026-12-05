@@ -11,7 +11,7 @@
    "src/providers (8)"
   ],
   "hooks": [
-   "src/hooks (498)",
+   "src/hooks (499)",
    "src/stores (33)",
    "src/lib (5)"
   ],
@@ -21,7 +21,7 @@
    "src/stores (34)"
   ],
   "testes": [
-   "co-localizado (*.test) (128)",
+   "co-localizado (*.test) (129)",
    "co-localizado (__tests__) (34)",
    "outro (14)"
   ],
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(feedback): ligar o formulario de feedback no menu da conta (#528)",
    "feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)",
    "fix(ui): expor os componentes de carregamento no barril do ui (#529)",
    "chore(filters): remover mock morto do useSavedFilters (#530)",
-   "feat(admin): registrar em audit_logs quem foi removido da conta (#526)",
-   "feat(users): exportar a lista de usuarios em CSV (#522)"
+   "feat(admin): registrar em audit_logs quem foi removido da conta (#526)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

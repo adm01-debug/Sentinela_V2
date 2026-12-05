@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1408,
- "arestas": 3392,
+ "nos": 1409,
+ "arestas": 3397,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 261
+   "importado_por": 262
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 67
+   "importado_por": 68
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.ts",
-   "importado_por": 34
+   "importado_por": 35
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -239,7 +239,6 @@
   "src/components/ui/Cards.tsx",
   "src/components/ui/Combobox.tsx",
   "src/components/ui/Dropdown.tsx",
-  "src/components/ui/Feedback.tsx",
   "src/components/ui/FormItem.tsx",
   "src/components/ui/FormMessage.tsx",
   "src/components/ui/GridList.tsx",
@@ -491,7 +490,8 @@
   "src/hooks/usePrevious.ts",
   "src/hooks/usePrivacy.ts",
   "src/hooks/useProductivity.ts",
-  "src/hooks/useProjects.ts"
+  "src/hooks/useProjects.ts",
+  "src/hooks/usePrompt.ts"
  ],
  "modulos_mais_acoplados": [
   {

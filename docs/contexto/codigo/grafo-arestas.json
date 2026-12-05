@@ -294,15 +294,18 @@
    "src/types/index.ts"
   ],
   "src/components/Header.tsx": [
+   "src/components/ui/Feedback.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/separator.tsx",
    "src/hooks/useAuth.ts",
+   "src/hooks/useFeedback.ts",
    "src/hooks/useNotifications.ts",
    "src/providers/ThemeProvider.tsx",
    "src/stores/uiStore.ts"
@@ -2380,6 +2383,10 @@
   ],
   "src/hooks/useFeatureFlagsPage.ts": [
    "src/hooks/use-toast.ts",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useFeedback.ts": [
+   "src/hooks/useAuth.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useFileTransfers.ts": [

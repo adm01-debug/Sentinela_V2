@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 181,
+ "total": 182,
  "por_tipo": {
   "contrato": 3,
   "e2e": 5,
-  "unit": 173
+  "unit": 174
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 128
+   "arquivos": 129
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1076,6 +1076,15 @@
    "casos": 18
   },
   {
+   "arquivo": "src/test/header-feedback.test.tsx",
+   "tipo": "unit",
+   "linhas": 132,
+   "testa": [
+    "src/components/Header.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/hooks-core.test.ts",
    "tipo": "unit",
    "linhas": 644,
@@ -1751,7 +1760,7 @@
   "src/components/Cards/StatsCard.tsx": 1,
   "src/components/CommandPalette.tsx": 1,
   "src/components/EmptyStates.tsx": 1,
-  "src/components/Header.tsx": 1,
+  "src/components/Header.tsx": 2,
   "src/components/MobileDevicesMap.tsx": 1,
   "src/components/PolicyAcknowledgmentDialog.tsx": 2,
   "src/components/PolicyGate.tsx": 1,
@@ -2128,6 +2137,7 @@
    "src/hooks/useEventSource.ts",
    "src/hooks/useEvidenceExports.ts",
    "src/hooks/useFeatureFlags.ts",
+   "src/hooks/useFeedback.ts",
    "src/hooks/useFetch.ts",
    "src/hooks/useField.ts",
    "src/hooks/useFieldArray.ts",

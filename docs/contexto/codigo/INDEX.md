@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d184aa2e125281ccbd1e2aed7ede886acf830d0` (2026-12-05T18:58:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cfad25d6ecfbbe88ab74bac437fbd5de54ea1687` (2026-12-05T18:59:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1552), Markdown (177), SQL (173), JSON (49), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1554), Markdown (177), SQL (174), JSON (49), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2096 |
-| arquivos_codigo | 1589 |
-| linhas_codigo | 203496 |
+| arquivos_total | 2099 |
+| arquivos_codigo | 1591 |
+| linhas_codigo | 203799 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
 | itens_menu | 0 |
 | modulos | 68 |
 | componentes | 482 |
-| hooks | 545 |
+| hooks | 546 |
 | edge_functions | 56 |
-| tabelas | 206 |
-| migrations | 162 |
+| tabelas | 207 |
+| migrations | 163 |
 | cron_jobs | 5 |
-| testes | 181 |
+| testes | 182 |
 | workflows | 14 |
 | scripts | 49 |
 | docs_md | 177 |
@@ -56,9 +56,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (77)
 - componentes: src/components (345), src/pages (119), src/providers (8)
-- hooks: src/hooks (498), src/stores (33), src/lib (5)
+- hooks: src/hooks (499), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
-- testes: co-localizado (*.test) (128), co-localizado (__tests__) (34), outro (14)
+- testes: co-localizado (*.test) (129), co-localizado (__tests__) (34), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 0 | 0 | 78 | 84 | 5 | 23 |
+| components | 0 | 0 | 78 | 85 | 5 | 25 |
 | components/admin | 0 | 0 | 8 | 5 | 6 | 7 |
 | components/auth | 0 | 0 | 5 | 9 | 1 | 4 |
 | components/charts | 0 | 0 | 13 | 2 | 0 | 0 |
@@ -80,13 +80,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/layout | 0 | 0 | 6 | 1 | 0 | 1 |
 | components/productivity | 0 | 0 | 6 | 10 | 0 | 4 |
 | components/security | 0 | 0 | 34 | 29 | 1 | 14 |
-| components/skeletons | 0 | 0 | 11 | 15 | 0 | 5 |
+| components/skeletons | 0 | 0 | 11 | 16 | 0 | 7 |
 | components/ui | 0 | 0 | 127 | 14 | 0 | 0 |
 | constants | 0 | 0 | 7 | 0 | 0 | 0 |
-| hooks | 0 | 0 | 500 | 520 | 25 | 118 |
+| hooks | 0 | 0 | 501 | 521 | 25 | 119 |
 | lib | 0 | 0 | 18 | 0 | 0 | 3 |
 | lib/utils | 0 | 0 | 13 | 0 | 0 | 0 |
-| pages | 0 | 38 | 72 | 210 | 21 | 85 |
+| pages | 0 | 38 | 72 | 211 | 21 | 86 |
 | pages/admin | 0 | 36 | 42 | 92 | 10 | 72 |
 | pages/dev | 0 | 3 | 3 | 16 | 0 | 3 |
 | providers | 0 | 0 | 9 | 6 | 0 | 2 |
@@ -265,7 +265,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): AWS_SECRET_ACCESS_KEY, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, HEALTH_STORAGE_BUCKET, JWT_SECRET, LOVABLE_API_KEY, MAPBOX_PUBLIC_TOKEN, MAPBOX_SECRET_TOKEN, MCP_SECRET, REDIS_URL, RESEND_API_KEY, RESEND_FROM_EMAIL, S3_BUCKET, S3_REGION, SENTRY_DSN, SESSION_SECRET, SLACK_WEBHOOK_URL, SMTP_HOST, SMTP_PASS, SMTP_PORT, SMTP_USER, VITE_SENTRY_DSN, WHATSAPP_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_PROVIDER
 
 ## Permissões / papéis
-- papéis no código: alert (22), status (22), admin (21), user (10), button (7), Admin (6), combobox (3), presentation (3), progressbar (3), dialog (2), group (2), img (2), list (2), region (2), agent (1), application (1), developer (1), editor (1), inactive (1), link (1), main (1), navigation (1), null (1), object (1), separator (1), string (1), sup (1), super_admin (1), supervisor (1), tab (1), tablist (1), textbox (1), timer (1), viewer (1)
+- papéis no código: alert (23), status (23), admin (21), user (10), button (7), Admin (6), combobox (3), presentation (3), progressbar (3), dialog (2), group (2), img (2), list (2), region (2), agent (1), application (1), developer (1), editor (1), inactive (1), link (1), main (1), navigation (1), null (1), object (1), separator (1), string (1), sup (1), super_admin (1), supervisor (1), tab (1), tablist (1), textbox (1), timer (1), viewer (1)
 - enums de papel: app_role: admin|user; user_role_type: viewer|supervisor|manager|admin|super_admin
 - guards: src/guards/MFAGuard.tsx, src/guards/index.tsx · rotas protegidas: 43 · públicas: /*, /activities/:id, /activities/timeline, /ai-analysis, /alerts/:id, /attendance, /calendar, /compliance, /dev/chart-simulation, /dev/live-view-simulator, /dev/verify-simulator, /devices, /docs/api, /export, /gamification, /hours-tracking, /integrations, /integrations/webhooks, /integrations/whatsapp, /internet-access, /monitoring, /monitoring-policies, /organization/chart, /projects, /reports/:id, /reports/custom, /reports/metrics, /screenshots/:id, /time-clock, /timesheets, /verify-report, /violations, /violations/:id, /work-schedules
 - feature flags: FEATURE_FLAGS, FEATURE_KEYS, FEATURE_TO_FACTOR, FEATURE_X, advancedReports, darkMode, exportPDF, mobileApp, newDashboard, nova-tela, novo-inbox
@@ -280,7 +280,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 16 — ex.: audit_logs, badges, click_logs
 - rpcs_sem_definicao: 0
-- componentes_orfaos: 48 — ex.: src/components/Cards.tsx, src/components/Cards/StatsCard.tsx, src/components/dashboard/DashboardSkeleton.tsx
+- componentes_orfaos: 47 — ex.: src/components/Cards.tsx, src/components/Cards/StatsCard.tsx, src/components/dashboard/DashboardSkeleton.tsx
 - componentes_com_nome_duplicado: 47 — ex.: AnalyticsProvider, AppProviders, AvatarGroup
 - scripts_orfaos: 2 — ex.: scripts/generate-vapid-keys.ts, scripts/release.sh
 - env_usadas_nao_declaradas: 9 — ex.: DEV, MODE, PROD
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `cfad25d6e` feat(feedback): ligar o formulario de feedback no menu da conta (#528)
 - 2026-12-05 `3d184aa2e` feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)
 - 2026-12-05 `819b4aa9b` fix(ui): expor os componentes de carregamento no barril do ui (#529)
 - 2026-12-05 `6b1911b39` chore(filters): remover mock morto do useSavedFilters (#530)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `448d2da00` feat(a11y): anunciar avisos do sistema para leitores de tela (#520)
 - 2026-12-05 `2d0e47ccb` feat(screenshots): abrir a captura num lightbox com zoom (#513)
 - 2026-12-05 `ef310bfc9` feat(a11y): ligar o modo daltonismo nas configuracoes de seguranca (#512)
-- 2026-12-05 `552159dbe` fix(a11y): traduzir os skip links e liberar o tabindex apos o foco (#511)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 545,
+ "total": 546,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -918,7 +918,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "usado_por_arquivos": [
     "src/components/AppSidebar.tsx",
     "src/components/Header.tsx",
@@ -938,6 +938,7 @@
     "src/hooks/useComplianceFrameworks.ts",
     "src/hooks/useDashboardLayout.ts",
     "src/hooks/useDsarRequests.ts",
+    "src/hooks/useFeedback.ts",
     "src/hooks/useGranularPermissions.ts",
     "src/hooks/usePermissions.ts",
     "src/hooks/usePlanChangeRequests.ts",
@@ -948,8 +949,7 @@
     "src/pages/CompliancePage.tsx",
     "src/pages/DashboardPage.tsx",
     "src/pages/GamificationPage.tsx",
-    "src/pages/ProfileSettingsPage.tsx",
-    "src/pages/ResetPasswordPage.tsx"
+    "src/pages/ProfileSettingsPage.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -3461,6 +3461,30 @@
     "src/pages/admin/FeatureFlagsPage.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useFeedback.ts",
+   "hooks_exportados": [
+    "useSendFeedback"
+   ],
+   "linhas": 65,
+   "dominio": "hooks",
+   "tabelas": [
+    "product_feedback",
+    "user_companies"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/Header.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useFetch.ts",

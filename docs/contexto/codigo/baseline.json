@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d184aa2e125281ccbd1e2aed7ede886acf830d0",
+  "commit": "cfad25d6ecfbbe88ab74bac437fbd5de54ea1687",
   "branch": "main",
-  "data_commit": "2026-12-05T18:58:22-03:00",
+  "data_commit": "2026-12-05T18:59:51-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "cfad25d6e",
+    "data": "2026-12-05",
+    "assunto": "feat(feedback): ligar o formulario de feedback no menu da conta (#528)"
+   },
    {
     "sha": "3d184aa2e",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "9b8901ac4",
     "data": "2026-12-05",
     "assunto": "ci(e2e): rodar os testes de login no CI (#498)"
-   },
-   {
-    "sha": "7be083d22",
-    "data": "2026-12-05",
-    "assunto": "feat(dlp): ligar fingerprints de documento no agente desktop (#501)"
    }
   ],
-  "arquivos_mudados_7d": 423,
+  "arquivos_mudados_7d": 427,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -164,6 +164,10 @@
     "mudancas": 28
    },
    {
+    "pasta": "src/i18n/locales",
+    "mudancas": 27
+   },
+   {
     "pasta": "desktop-agent/src/services",
     "mudancas": 24
    },
@@ -189,10 +193,6 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 21
-   },
-   {
-    "pasta": "src/i18n/locales",
     "mudancas": 21
    }
   ],
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 396
+    "commits": 397
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2096,
-  "arquivos_codigo": 1589,
-  "linhas_codigo": 203496,
+  "arquivos_total": 2099,
+  "arquivos_codigo": 1591,
+  "linhas_codigo": 203799,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
   "itens_menu": 0,
   "modulos": 68,
   "componentes": 482,
-  "hooks": 545,
+  "hooks": 546,
   "edge_functions": 56,
-  "tabelas": 206,
-  "migrations": 162,
+  "tabelas": 207,
+  "migrations": 163,
   "cron_jobs": 5,
-  "testes": 181,
+  "testes": 182,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -448,7 +448,7 @@
   },
   "src/components": {
    "arquivos": 388,
-   "linhas": 44768
+   "linhas": 44874
   },
   "src/config": {
    "arquivos": 1,
@@ -471,8 +471,8 @@
    "linhas": 24
   },
   "src/hooks": {
-   "arquivos": 504,
-   "linhas": 40405
+   "arquivos": 505,
+   "linhas": 40470
   },
   "src/i18n": {
    "arquivos": 1,
@@ -515,8 +515,8 @@
    "linhas": 2547
   },
   "src/test": {
-   "arquivos": 125,
-   "linhas": 21878
+   "arquivos": 126,
+   "linhas": 22010
   },
   "src/types": {
    "arquivos": 57,
@@ -761,7 +761,6 @@
    "src/components/ui/Combobox.tsx",
    "src/components/ui/data-display.tsx",
    "src/components/ui/Dropdown.tsx",
-   "src/components/ui/Feedback.tsx",
    "src/components/ui/FormItem.tsx",
    "src/components/ui/FormMessage.tsx",
    "src/components/ui/GridList.tsx",
