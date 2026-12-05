@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 158,
+ "total": 159,
  "por_tipo": {
   "contrato": 3,
   "e2e": 1,
-  "unit": 154
+  "unit": 155
  },
  "onde_ficam": [
   {
@@ -22,7 +22,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 13
+   "arquivos": 14
   },
   {
    "padrao": "e2e/",
@@ -33,9 +33,9 @@
   {
    "arquivo": "e2e/auth.spec.ts",
    "tipo": "e2e",
-   "linhas": 16,
+   "linhas": 46,
    "testa": [],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "scripts/ai-context/gerar.unit.mjs",
@@ -102,6 +102,15 @@
     "scripts/lib/seguranca-processo.mjs"
    ],
    "casos": 37
+  },
+  {
+   "arquivo": "scripts/ci/orphan-guard.unit.mjs",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "scripts/ci/orphan-guard.mjs"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "scripts/ci/role-enum-guard.unit.mjs",
@@ -1531,6 +1540,7 @@
   "scripts/ci/edge-gate-guard.mjs": 1,
   "scripts/ci/format-ratchet.mjs": 1,
   "scripts/ci/lint-ratchet.mjs": 1,
+  "scripts/ci/orphan-guard.mjs": 1,
   "scripts/ci/role-enum-guard.mjs": 1,
   "scripts/ci/schema-drift-guard.mjs": 1,
   "scripts/ci/typecheck-ratchet.mjs": 1,

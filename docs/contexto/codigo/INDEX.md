@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `629c1beeacb774182e4071792f4ce2f4ddd2419c` (2026-12-04T20:02:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3f2ce27670ff2d413189f5a5159c417f39c9d733` (2026-12-04T22:26:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1516), Markdown (177), SQL (173), JSON (47), JavaScript (37), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1516), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2056 |
-| arquivos_codigo | 1551 |
-| linhas_codigo | 199805 |
+| arquivos_total | 2059 |
+| arquivos_codigo | 1553 |
+| linhas_codigo | 200117 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
@@ -48,9 +48,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 206 |
 | migrations | 162 |
 | cron_jobs | 5 |
-| testes | 158 |
+| testes | 159 |
 | workflows | 14 |
-| scripts | 48 |
+| scripts | 49 |
 | docs_md | 177 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (346), src/pages (119), src/providers (8)
 - hooks: src/hooks (498), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
-- testes: co-localizado (*.test) (122), co-localizado (__tests__) (22), outro (13)
+- testes: co-localizado (*.test) (122), co-localizado (__tests__) (22), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (11), scripts/sql-tests (8), scripts/ai-context (2)
+- scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
 - docs: docs (94), (raiz) (16), .github (1)
 - nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (98%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -299,7 +299,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/ci/eslint-baseline.json (28)
 - scripts/ci/prettier-baseline.json (23)
 - .github/workflows/deploy.yml (22)
-- .github/workflows/ci.yml (20)
+- .github/workflows/ci.yml (21)
 - supabase/config.toml (16)
 - src/constants/routes.ts (13)
 - src/integrations/supabase/types.ts (11)
@@ -454,6 +454,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-04 `3f2ce2767` fix(auth): destravar o splash infinito da tela de login (#497)
+- 2026-12-04 `f6e6414e5` infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)
 - 2026-12-04 `629c1beea` chore(deps): bump @sentry/react from 11.20.0 to 11.21.0 (#469)
 - 2026-12-04 `2d057b52b` chore(deps): bump @hookform/resolvers from 7.0.9 to 7.0.10 (#468)
 - 2026-12-04 `fc69aa804` chore(deps): bump @supabase/supabase-js from 2.119.2 to 2.120.0 (#466)
@@ -467,8 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `93b490521` fix(compliance): cria a rota /monitoring-policies que o PolicyGate linkava (#488)
 - 2026-12-04 `f5d4e2585` fix(notificacoes): persiste a leitura do sino no banco (#487)
 - 2026-12-04 `11992c0ed` feat(papeis): mostra quantos usuarios possuem cada papel (#486)
-- 2026-12-04 `cbc234c82` fix(exportacao): baixa de fato o arquivo gerado pela edge export-data (#485)
-- 2026-12-04 `5015e3297` fix(seguranca): reaplica revogacao de TRUNCATE em tabelas legadas recriadas (#484)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

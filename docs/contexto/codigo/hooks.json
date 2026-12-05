@@ -11037,7 +11037,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 289,
+   "linhas": 319,
    "dominio": "providers",
    "tabelas": [
     "user_roles"

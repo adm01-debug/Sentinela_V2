@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "629c1beeacb774182e4071792f4ce2f4ddd2419c",
+  "commit": "3f2ce27670ff2d413189f5a5159c417f39c9d733",
   "branch": "main",
-  "data_commit": "2026-12-04T20:02:42-03:00",
+  "data_commit": "2026-12-04T22:26:50-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "3f2ce2767",
+    "data": "2026-12-04",
+    "assunto": "fix(auth): destravar o splash infinito da tela de login (#497)"
+   },
+   {
+    "sha": "f6e6414e5",
+    "data": "2026-12-04",
+    "assunto": "infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)"
+   },
    {
     "sha": "629c1beea",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "98680b88c",
     "data": "2026-12-04",
     "assunto": "feat(limites): rate limiting por plano (#473)"
-   },
-   {
-    "sha": "61805a55f",
-    "data": "2026-12-04",
-    "assunto": "feat(desktop): build multios Windows, macOS e Linux (#470)"
-   },
-   {
-    "sha": "7adc90e51",
-    "data": "2026-12-04",
-    "assunto": "feat(infra): RTO/RPO medido dos drills e custodia da prova (#474)"
    }
   ],
-  "arquivos_mudados_7d": 351,
+  "arquivos_mudados_7d": 357,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "package.json",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "supabase/config.toml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 367
+    "commits": 369
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2056,
-  "arquivos_codigo": 1551,
-  "linhas_codigo": 199805,
+  "arquivos_total": 2059,
+  "arquivos_codigo": 1553,
+  "linhas_codigo": 200117,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 206,
   "migrations": 162,
   "cron_jobs": 5,
-  "testes": 158,
+  "testes": 159,
   "workflows": 14,
-  "scripts": 48,
+  "scripts": 49,
   "docs_md": 177
  },
  "por_pasta": {
@@ -364,7 +364,7 @@
   },
   "e2e/auth.spec.ts": {
    "arquivos": 1,
-   "linhas": 16
+   "linhas": 46
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -376,7 +376,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 35
+   "linhas": 36
   },
   "public/push-sw.js": {
    "arquivos": 1,
@@ -399,8 +399,8 @@
    "linhas": 1458
   },
   "scripts/ci": {
-   "arquivos": 21,
-   "linhas": 5743
+   "arquivos": 23,
+   "linhas": 5994
   },
   "scripts/generate-audit-pdf.js": {
    "arquivos": 1,
@@ -480,7 +480,7 @@
   },
   "src/providers": {
    "arquivos": 9,
-   "linhas": 545
+   "linhas": 575
   },
   "src/routes": {
    "arquivos": 1,
@@ -623,7 +623,7 @@
  ],
  "qualidade": {
   "any": 157,
-  "console_log": 81,
+  "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,
@@ -644,7 +644,7 @@
   },
   {
    "arquivo": "src/providers/AuthProvider.tsx",
-   "linha": 115,
+   "linha": 127,
    "tipo": "TODO",
    "texto": "admin era rebaixado para 'user' na UI (AdminGuard -> /dashboard)."
   },

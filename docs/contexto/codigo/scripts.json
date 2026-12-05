@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 48,
+ "total": 49,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -157,6 +157,17 @@
    "workflows": [
     "ci.yml",
     "lint.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/orphan-guard.mjs",
+   "descricao": "* Guarda contra componente/hook novo que nasce sem nenhum consumidor.",
+   "linhas": 169,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
    ],
    "orfao": false
   },
