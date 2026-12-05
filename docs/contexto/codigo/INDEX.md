@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3f2ce27670ff2d413189f5a5159c417f39c9d733` (2026-12-04T22:26:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46a17298f047130ebcf824fa66ce5a79ab8d5e20` (2026-12-04T23:01:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1516), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1517), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2059 |
-| arquivos_codigo | 1553 |
-| linhas_codigo | 200117 |
+| arquivos_total | 2060 |
+| arquivos_codigo | 1554 |
+| linhas_codigo | 200254 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
 | itens_menu | 0 |
-| modulos | 66 |
+| modulos | 67 |
 | componentes | 483 |
 | hooks | 545 |
 | edge_functions | 56 |
 | tabelas | 206 |
 | migrations | 162 |
 | cron_jobs | 5 |
-| testes | 159 |
+| testes | 160 |
 | workflows | 14 |
 | scripts | 49 |
 | docs_md | 177 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (346), src/pages (119), src/providers (8)
 - hooks: src/hooks (498), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
-- testes: co-localizado (*.test) (122), co-localizado (__tests__) (22), outro (14)
+- testes: co-localizado (*.test) (122), co-localizado (__tests__) (23), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-04 `46a17298f` fix(worker): destravar o Worker bloqueado pela CSP (#499)
 - 2026-12-04 `3f2ce2767` fix(auth): destravar o splash infinito da tela de login (#497)
 - 2026-12-04 `f6e6414e5` infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)
 - 2026-12-04 `629c1beea` chore(deps): bump @sentry/react from 11.20.0 to 11.21.0 (#469)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `e95e169ec` fix(regras): consolida as duas telas de regra de violacao em uma (#489)
 - 2026-12-04 `93b490521` fix(compliance): cria a rota /monitoring-policies que o PolicyGate linkava (#488)
 - 2026-12-04 `f5d4e2585` fix(notificacoes): persiste a leitura do sino no banco (#487)
-- 2026-12-04 `11992c0ed` feat(papeis): mostra quantos usuarios possuem cada papel (#486)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3f2ce27670ff2d413189f5a5159c417f39c9d733",
+  "commit": "46a17298f047130ebcf824fa66ce5a79ab8d5e20",
   "branch": "main",
-  "data_commit": "2026-12-04T22:26:50-03:00",
+  "data_commit": "2026-12-04T23:01:57-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "46a17298f",
+    "data": "2026-12-04",
+    "assunto": "fix(worker): destravar o Worker bloqueado pela CSP (#499)"
+   },
    {
     "sha": "3f2ce2767",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "d485fb7cb",
     "data": "2026-12-04",
     "assunto": "fix(ci): ratchet exige deno da versao da CI (#481)"
-   },
-   {
-    "sha": "98680b88c",
-    "data": "2026-12-04",
-    "assunto": "feat(limites): rate limiting por plano (#473)"
    }
   ],
-  "arquivos_mudados_7d": 357,
+  "arquivos_mudados_7d": 361,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 369
+    "commits": 370
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2059,
-  "arquivos_codigo": 1553,
-  "linhas_codigo": 200117,
+  "arquivos_total": 2060,
+  "arquivos_codigo": 1554,
+  "linhas_codigo": 200254,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
   "itens_menu": 0,
-  "modulos": 66,
+  "modulos": 67,
   "componentes": 483,
   "hooks": 545,
   "edge_functions": 56,
   "tabelas": 206,
   "migrations": 162,
   "cron_jobs": 5,
-  "testes": 159,
+  "testes": 160,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -451,8 +451,8 @@
    "linhas": 24
   },
   "src/hooks": {
-   "arquivos": 500,
-   "linhas": 40043
+   "arquivos": 501,
+   "linhas": 40178
   },
   "src/i18n": {
    "arquivos": 1,
@@ -468,7 +468,7 @@
   },
   "src/lib": {
    "arquivos": 42,
-   "linhas": 3056
+   "linhas": 3058
   },
   "src/main.tsx": {
    "arquivos": 1,

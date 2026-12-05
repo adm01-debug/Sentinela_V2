@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (122)",
-   "co-localizado (__tests__) (22)",
+   "co-localizado (__tests__) (23)",
    "outro (14)"
   ],
   "edge_functions": "supabase/functions",
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(worker): destravar o Worker bloqueado pela CSP (#499)",
    "fix(auth): destravar o splash infinito da tela de login (#497)",
    "infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)",
    "chore(deps): bump @sentry/react from 11.20.0 to 11.21.0 (#469)",
-   "chore(deps): bump @hookform/resolvers from 7.0.9 to 7.0.10 (#468)",
-   "chore(deps): bump @supabase/supabase-js from 2.119.2 to 2.120.0 (#466)"
+   "chore(deps): bump @hookform/resolvers from 7.0.9 to 7.0.10 (#468)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

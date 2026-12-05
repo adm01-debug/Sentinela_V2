@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 159,
+ "total": 160,
  "por_tipo": {
   "contrato": 3,
   "e2e": 1,
-  "unit": 155
+  "unit": 156
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 22
+   "arquivos": 23
   },
   {
    "padrao": "outro",
@@ -236,6 +236,16 @@
     "src/providers/ThemeProvider.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useWorker.test.tsx",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/hooks/useWorker.ts",
+    "src/hooks/useWorkerFn.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/pages/__tests__/Activities.test.tsx",
@@ -1659,6 +1669,8 @@
   "src/hooks/useViolationsPage.ts": 1,
   "src/hooks/useWorkSchedules.ts": 1,
   "src/hooks/useWorkSchedulesPage.ts": 1,
+  "src/hooks/useWorker.ts": 1,
+  "src/hooks/useWorkerFn.ts": 1,
   "src/i18n/index.ts": 1,
   "src/integrations/supabase/client.ts": 37,
   "src/lib/apiMonitor.ts": 1,
@@ -2223,8 +2235,6 @@
    "src/hooks/useWhyDidYouUpdate.ts",
    "src/hooks/useWindowFocus.ts",
    "src/hooks/useWindowSize.ts",
-   "src/hooks/useWorker.ts",
-   "src/hooks/useWorkerFn.ts",
    "src/hooks/useWorkHours.ts",
    "src/hooks/useZoom.ts",
    "src/lib/feature-flags/exports.ts",

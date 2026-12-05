@@ -10771,7 +10771,7 @@
    "hooks_exportados": [
     "useWorker"
    ],
-   "linhas": 22,
+   "linhas": 35,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -10784,14 +10784,14 @@
    "canais_realtime": [],
    "usado_por": 0,
    "usado_por_arquivos": [],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useWorkerFn.ts",
    "hooks_exportados": [
     "useWorkerFn"
    ],
-   "linhas": 17,
+   "linhas": 42,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -10802,7 +10802,7 @@
    "canais_realtime": [],
    "usado_por": 0,
    "usado_por_arquivos": [],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useWorkHours.ts",
