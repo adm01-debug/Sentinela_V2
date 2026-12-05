@@ -23,6 +23,7 @@ export default defineConfig({
           "active-win",
           "screenshot-desktop",
           "uuid",
+          "tesseract.js",
         ],
       },
     },
