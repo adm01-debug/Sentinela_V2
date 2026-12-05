@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 175,
+ "total": 176,
  "por_tipo": {
   "contrato": 3,
   "e2e": 5,
-  "unit": 167
+  "unit": 168
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 28
+   "arquivos": 29
   },
   {
    "padrao": "outro",
@@ -356,6 +356,15 @@
     "src/lib/error-handling/boundary.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/lib/__tests__/securityHeaders.test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/lib/securityHeaders.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/pages/__tests__/Activities.test.tsx",
@@ -1828,6 +1837,7 @@
   "src/lib/queryClient.ts": 1,
   "src/lib/requestDedup.ts": 1,
   "src/lib/schemas.ts": 1,
+  "src/lib/securityHeaders.ts": 1,
   "src/lib/structuredData.ts": 1,
   "src/lib/supabase.ts": 1,
   "src/lib/utils/collections.ts": 1,

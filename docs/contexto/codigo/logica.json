@@ -883,7 +883,7 @@
    "papeis": [],
    "usado_por": 1,
    "usado_por_modulos": [],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
