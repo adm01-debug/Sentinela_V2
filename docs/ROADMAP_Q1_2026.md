@@ -27,10 +27,9 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 
 **Como** sistema, **quero** aplicar blur nos retângulos sensíveis via `sharp`, **para** evidência subir já redatada.
 
-- [x] Módulo `screenshotRedactor.ts` usa `sharp.blur(20)` nas bbox
-- [x] Hash da imagem original em `screen_captures.original_hash` (SHA-256 do buffer cru)
+- [x] Módulo de redação em `screenshot.ts` (`applyPrivacy` + `redactImage`, blur por bbox em `screenshotRedactor.ts`)
+- [x] Hash da imagem original mantido em metadata (`screen_captures.original_hash`, SHA-256 do buffer cru)
 - [x] Imagem redatada substitui original na fila de upload
-- [x] Redação por bbox sensível em `screenshot.ts` (`applyPrivacy` + `redactImage`)
 
 ### US-F2-04 — Configuração e fail-open
 
@@ -131,6 +130,19 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 - [x] Unit file `sentinela-agent.service`
 - [x] Instalação automática no postinst do .deb/.rpm (`scripts/postinst.sh`, `scripts/install-systemd.sh`)
 - [x] Logs em `journalctl`
+
+---
+
+## Cronograma Q1
+
+| Semana | Foco                                     |
+| ------ | ---------------------------------------- |
+| 1-2    | DLP F2 (OCR + redação)                   |
+| 3-4    | DLP F3 (fingerprinting + cloud fallback) |
+| 5-6    | DLP F4 (dashboard + alertas)             |
+| 7-9    | macOS Agent                              |
+| 10-12  | Linux Agent + QA cruzado                 |
+| 13     | Demo Q1 + retrospectiva                  |
 
 ---
 

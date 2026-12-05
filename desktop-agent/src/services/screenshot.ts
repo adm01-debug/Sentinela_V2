@@ -155,6 +155,7 @@ export class ScreenshotService {
         ocr_cloud_reason: privacy.ocrCloudReason,
         watermark_id: watermarkId,
         content_hash: privacy.contentHash,
+        original_hash: privacy.originalHash,
       });
 
       log.debug("Screenshot captured successfully");
@@ -180,6 +181,8 @@ export class ScreenshotService {
     classifiers: string[];
     regions: number;
     contentHash: string;
+    /** SHA-256 da imagem antes de redacao e marca d'agua (US-F2-03). */
+    originalHash: string;
     /** `true` quando o OCR nao rodou ou falhou: a imagem nao foi verificada. */
     dlpUnverified: boolean;
     /** Latencia do OCR em nuvem, ou `null` quando nem foi chamado. */
@@ -191,6 +194,9 @@ export class ScreenshotService {
   }> {
     const privacyMode = this.blurSensitive ? "blur" : "off";
     const marcaId = ctx.watermarkId;
+    // Hash calculado antes de qualquer pixel mudar: depois da redacao e da
+    // marca d'agua a imagem ja e outra, e nao prova qual tela foi capturada.
+    const originalHash = hashBuffer(imgBuffer);
 
     // Sem `jpeg-js` instalado nao ha como tocar na imagem. Nesse caso a
     // politica continua valendo: a captura nao sobe.
@@ -207,6 +213,7 @@ export class ScreenshotService {
         classifiers: [],
         regions: 0,
         contentHash: hashBuffer(imgBuffer),
+        originalHash,
         dlpUnverified: true,
         ocrMs: null,
         ocrCloudMs: null,
@@ -341,6 +348,7 @@ export class ScreenshotService {
       classifiers,
       regions,
       contentHash: hashBuffer(final),
+      originalHash,
       // A nuvem tambem verifica: so fica "nao verificado" quando nenhuma das
       // duas vias conseguiu ler.
       dlpUnverified: ocr?.ok !== true && ocrNuvem?.ok !== true,
