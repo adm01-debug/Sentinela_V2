@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Search, MoreVertical, Mail, Shield, Trash2 } from "lucide-react";
+import { Plus, Search, MoreVertical, Mail, Shield, Trash2, Download } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,6 +24,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useUsers, useDeleteUser } from "@/hooks/useUsers";
+import { useExport } from "@/hooks/useExport";
 import { useToast } from "@/hooks/use-toast";
 import { ROUTES, generateRoute } from "@/constants/routes";
 
@@ -36,6 +37,20 @@ export default function UsersPage() {
   const filtered = (users || []).filter(
     (u) => !search || u.name?.toLowerCase().includes(search.toLowerCase())
   );
+
+  const { exportCSV: exportarCSV } = useExport<Record<string, unknown>>();
+  const exportarUsuarios = (linhas: typeof filtered) =>
+    exportarCSV(
+      linhas.map((u) => ({
+        nome: u.name ?? "",
+        email: u.email ?? "",
+        perfil:
+          typeof u.role === "object"
+            ? String((u.role as { name?: string })?.name ?? "")
+            : String(u.role ?? ""),
+      })),
+      { filename: "usuarios" }
+    );
 
   const handleDelete = () => {
     if (!deletingUserId) return;
@@ -57,12 +72,23 @@ export default function UsersPage() {
         title="Usuários"
         showBackButton={false}
         actions={
-          <Link to={ROUTES.ADMIN_USER_INVITE}>
-            <Button className="h-9 gap-2">
-              <Plus className="h-4 w-4" />
-              Convidar
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              className="h-9 gap-2"
+              onClick={() => exportarUsuarios(filtered)}
+              disabled={filtered.length === 0}
+            >
+              <Download className="h-4 w-4" />
+              Exportar
             </Button>
-          </Link>
+            <Link to={ROUTES.ADMIN_USER_INVITE}>
+              <Button className="h-9 gap-2">
+                <Plus className="h-4 w-4" />
+                Convidar
+              </Button>
+            </Link>
+          </div>
         }
       />
 
