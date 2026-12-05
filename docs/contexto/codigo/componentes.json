@@ -5111,7 +5111,10 @@
    "export_default": null,
    "linhas": 47,
    "dominio": "components/ui",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useSkipLinks",
+    "useTranslation"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

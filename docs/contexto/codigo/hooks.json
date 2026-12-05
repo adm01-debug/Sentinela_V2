@@ -8928,7 +8928,7 @@
    "hooks_exportados": [
     "useSkipLinks"
    ],
-   "linhas": 139,
+   "linhas": 147,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8939,8 +8939,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/ui/SkipLinks.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {

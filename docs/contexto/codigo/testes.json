@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 168,
+ "total": 169,
  "por_tipo": {
   "contrato": 3,
   "e2e": 5,
-  "unit": 160
+  "unit": 161
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 23
+   "arquivos": 24
   },
   {
    "padrao": "outro",
@@ -60,7 +60,7 @@
   {
    "arquivo": "desktop-agent/src/services/ocrTesseract.test.ts",
    "tipo": "unit",
-   "linhas": 31,
+   "linhas": 35,
    "testa": [
     "desktop-agent/src/services/ocrTesseract.ts"
    ],
@@ -298,6 +298,15 @@
    "testa": [
     "src/components/charts/BaseScatterChart.tsx",
     "src/providers/ThemeProvider.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/SkipLinks.test.tsx",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/components/ui/SkipLinks.tsx"
    ],
    "casos": 2
   },
@@ -1664,6 +1673,7 @@
   "src/components/security/SecurityPostureCard.tsx": 1,
   "src/components/security/SecurityScoreCard.tsx": 1,
   "src/components/settings/BrowserPushCard.tsx": 1,
+  "src/components/ui/SkipLinks.tsx": 1,
   "src/components/ui/index.ts": 1,
   "src/components/violations/ViolationAcknowledgeDialog.tsx": 1,
   "src/config/edge-functions.ts": 1,

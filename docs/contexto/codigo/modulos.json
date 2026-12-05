@@ -1744,7 +1744,7 @@
   {
    "modulo": "components/ui",
    "arquivos": 127,
-   "testes": 0,
+   "testes": 1,
    "linhas": 12139,
    "itens_menu": [],
    "telas": [],
@@ -1760,8 +1760,10 @@
     "useIsMobile",
     "useMediaQuery",
     "useSidebar",
+    "useSkipLinks",
     "useTheme",
-    "useToast"
+    "useToast",
+    "useTranslation"
    ],
    "hooks_definidos": [
     "useFormField",
@@ -1876,6 +1878,7 @@
     "lucide-react",
     "react-day-picker",
     "react-hook-form",
+    "react-i18next",
     "react-router-dom",
     "recharts",
     "sonner",
@@ -2237,7 +2240,7 @@
    "modulo": "hooks",
    "arquivos": 500,
    "testes": 0,
-   "linhas": 40162,
+   "linhas": 40170,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4118,6 +4121,7 @@
     "useQueryClient",
     "useReducedMotion",
     "useResolveDispute",
+    "useSkipLinks",
     "useTheme",
     "useTranslation",
     "useUIStore",
@@ -5739,6 +5743,7 @@
     "useSensitiveKeywordsPage",
     "useSessionManager",
     "useSettings",
+    "useSkipLinks",
     "useSmartRecommendationsPage",
     "useSsoProviders",
     "useSubjectDataPreview",

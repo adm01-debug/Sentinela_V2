@@ -1698,6 +1698,9 @@
    "src/components/ui/LoadingSpinner.tsx",
    "src/components/ui/table.tsx"
   ],
+  "src/components/ui/SkipLinks.tsx": [
+   "src/hooks/useSkipLinks.ts"
+  ],
   "src/components/ui/Spinner.tsx": [
    "src/utils/cn.ts"
   ],

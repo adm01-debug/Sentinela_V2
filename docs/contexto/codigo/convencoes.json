@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (126)",
-   "co-localizado (__tests__) (23)",
+   "co-localizado (__tests__) (24)",
    "outro (14)"
   ],
   "edge_functions": "supabase/functions",
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(a11y): traduzir os skip links e liberar o tabindex apos o foco (#511)",
+   "fix(desktop): declarar tesseract.js e mante-lo externo no bundle (#510)",
    "feat(a11y): auditar as telas publicas com axe-core (#509)",
    "docs: corrigir arquitetura, deploy e troubleshooting que descreviam outro sistema (#507)",
-   "feat(dlp): OCR local no agente para redigir dado sensivel dentro do print (#506)",
-   "test(e2e): cobrir 404, verificacao publica de relatorio e recuperacao de senha (#505)",
-   "fix(i18n): completar traducao de fr, de e it e travar a paridade no CI (#504)"
+   "feat(dlp): OCR local no agente para redigir dado sensivel dentro do print (#506)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
