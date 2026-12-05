@@ -32,7 +32,7 @@ test("resolveSpecifier resolve alias, relativo e barrel index", () => {
   assert.equal(resolveSpecifier("src/x.tsx", "./lib/a", files), "src/lib/a.ts");
   assert.equal(
     resolveSpecifier("src/x.tsx", "@/components/Foo", files),
-    "src/components/Foo/index.tsx",
+    "src/components/Foo/index.tsx"
   );
   assert.equal(resolveSpecifier("src/x.tsx", "react", files), null);
 });

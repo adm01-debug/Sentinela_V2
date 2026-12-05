@@ -109,9 +109,7 @@ export function findOrphans(root) {
   for (const test of tests) {
     for (const dep of deps(test)) consumedByTest.add(dep);
   }
-  const orphans = prod
-    .filter((f) => !reachable.has(f) && !consumedByTest.has(f))
-    .sort();
+  const orphans = prod.filter((f) => !reachable.has(f) && !consumedByTest.has(f)).sort();
   return { orphans, prod, entryCount: queue.length };
 }
 
@@ -131,7 +129,7 @@ function main() {
   if (update) {
     fs.writeFileSync(
       baselinePath,
-      `${JSON.stringify({ schemaVersion: SCHEMA_VERSION, files: orphans }, null, 2)}\n`,
+      `${JSON.stringify({ schemaVersion: SCHEMA_VERSION, files: orphans }, null, 2)}\n`
     );
     console.log(`orphan-baseline atualizado com ${orphans.length} arquivo(s).`);
     return 0;
@@ -146,7 +144,7 @@ function main() {
   if (fixed.length > 0) {
     console.log(
       `${fixed.length} arquivo(s) do baseline agora tem consumidor — rode ` +
-        "`node scripts/ci/orphan-guard.mjs --update-baseline` para encolher a lista.",
+        "`node scripts/ci/orphan-guard.mjs --update-baseline` para encolher a lista."
     );
   }
 
@@ -156,7 +154,7 @@ function main() {
     if (added.length > MAX_REPORTED) console.error(`  ... e mais ${added.length - MAX_REPORTED}`);
     console.error(
       "\nOu importe o arquivo de uma tela/hook/edge de verdade, ou apague. " +
-        "Nao registre no baseline: o baseline so encolhe.",
+        "Nao registre no baseline: o baseline so encolhe."
     );
     return 1;
   }
