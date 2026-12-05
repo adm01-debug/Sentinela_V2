@@ -36,6 +36,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Typecheck
         run: npm run typecheck
+      - name: Testes unitarios
+        # O matcher de fingerprint replica o particionamento e o hash do
+        # cliente; sem teste, uma divergencia entre os dois faz o DLP parar de
+        # detectar documentos sem gerar erro nenhum.
+        run: npm test
       - name: Bundle (main, preload, renderer)
         run: npx electron-vite build
       - name: Pacote nao assinado para este sistema
