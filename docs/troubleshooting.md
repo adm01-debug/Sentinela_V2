@@ -1,59 +1,145 @@
-# Troubleshooting Guide
+# Troubleshooting
 
-## Web Application
+Falhas reais do Sentinela_V2 e o diagnostico de cada uma. Nao ha app para
+celular: ignore qualquer guia que fale em mobile.
 
-### Login Issues
+## Deploy (CI)
 
-1. Clear browser cache
-2. Check credentials
-3. Verify API is running
-4. Check network connectivity
+Os sintomas abaixo estao documentados em `.github/workflows/deploy.yml` com a
+data e o run number onde aconteceram.
 
-### Dashboard Not Loading
+### `migrate` vermelho — "Confirmation required ... Nothing was changed"
 
-1. Check browser console for errors
-2. Verify API endpoint
-3. Clear local storage
-4. Try incognito mode
+O CLI abortou por falta de `--yes` em runner nao interativo. O comando correto
+ja esta no workflow:
+`supabase db push --remote --include-all --yes`. Aconteceu
+no deploy de 261122 (run 45052256730).
 
-### Charts Not Displaying
+### `migrate` vermelho — "Failed to resolve latest Supabase CLI release: rate limit exceeded"
 
-1. Ensure data exists for date range
-2. Check browser compatibility
-3. Disable ad blockers
+O `setup-cli` estava com `version: latest` e resolve a release pela API do
+GitHub, que rate-limita o runner. Fixado em `3.2.0`. Se voltar a acontecer
+depois de um bump, o rate limit do GitHub e o suspeito.
 
-## Desktop Agent
+### Deploy aborta com 502 do Cloudflare
 
-### Agent Won't Start
+`api.supabase.com` devolve 502 intermitente. Todo comando que fala com essa API
+deve passar por `scripts/lib/supabase-retry.sh`. Um 502 transitorio sem retry
+abortava o pipeline antes de publicar as functions.
 
-1. Check system requirements
-2. Run as administrator
-3. Check log files
-4. Reinstall agent
+### `deploy-functions` publicou mas a producao continua no codigo antigo
 
-### High CPU Usage
+Ja aconteceu: o job so aplicava migrations e uma correcao de edge function
+mergeada na `main` ficava no GitHub. Hoje `deploy-functions` publica **todas**
+as functions. Se a producao divergir, confira se o job rodou no commit.
 
-1. Increase tracking interval
-2. Reduce screenshot frequency
-3. Check for updates
+### Producao com codigo novo e banco antigo
 
-### Sync Failed
+Causa historica: `migrate` e `deploy-functions` rodavam **em paralelo** (run
+46804295439). A function subiu antes da migration que ela dependia. Hoje
+`deploy-functions` tem `needs: [migrate]`.
 
-1. Check internet connection
-2. Verify API URL
-3. Check authentication token
-4. Review log files
+### `verify-production-deploy` vermelho
 
-## Mobile App
+Nao ha deployment de `Production` na Vercel para o `sha` do commit depois de
+~6 minutos. Causas comuns: a integracao Vercel <-> GitHub falhou, ou o build da
+Vercel quebrou. **Rajada de merges nao e falha** — o deployment do commit
+anterior vira `inactive`, o que e esperado.
 
-### Push Notifications Not Working
+### Pipeline inteiro parece saudavel mas nada foi publicado
 
-1. Check notification permissions
-2. Verify device token registered
-3. Check Do Not Disturb mode
+Aconteceu em 261126 (run 45895830189): `verify=success` com `migrate=failure` e
+`deploy-functions=failure`, porque os tres jobs rodavam em paralelo. Hoje
+`verify` tem `needs: [migrate, deploy-functions]` e nao consegue mais fechar
+verde escondendo deploy quebrado.
 
-### App Crashes
+## Testes
 
-1. Update to latest version
-2. Clear app cache
-3. Reinstall app
+### `TypeError: it is not a function` no Vitest
+
+Uma variavel local chamada `it`, `test`, `describe` ou `expect` **sombreia a
+funcao global** do Vitest. O erro aponta a primeira chamada `it(...)` do bloco,
+nao a declaracao — o que torna o diagnostico enganoso. Renomeie a variavel
+(ex.: `itBundle`).
+
+### `lint-ratchet` acusa erros "novos" em arquivo que voce so editou
+
+O baseline (`scripts/ci/eslint-baseline.json`) indexa por **sha256 do arquivo**.
+Editar qualquer arquivo listado invalida as supressoes antigas e a divida
+antiga volta como "nova". **Corrija o problema de verdade** no arquivo — nao
+atualize o baseline.
+
+### `format-ratchet` vermelho
+
+Rode o Prettier **do repo** (`npx prettier --write <arquivo>`); o `.prettierrc`
+na raiz define o estilo. Prettier chamado sem config usa aspas duplas e
+reformata o arquivo inteiro.
+
+### E2E falhando so no CI
+
+O job instala **so chromium** (`--with-deps chromium`) e roda
+`--project=chromium`. Rodar `--project=webkit` ou `firefox` localmente passa,
+mas o CI nao os executa.
+
+## Banco
+
+### Tabela existe no repo mas o front recebe erro de relacao inexistente
+
+A migration nao foi aplicada em producao. Confira:
+
+```sql
+select version from supabase_migrations.schema_migrations
+order by version desc limit 10;
+```
+
+### Usuario nao ve dado que deveria ver
+
+Quase sempre e **RLS**, nao bug de tela. Teste com o JWT do usuario:
+
+```sql
+select auth.uid();
+```
+
+Se a policy filtra por tenant/empresa, um `auth.uid()` sem perfil associado
+devolve zero linhas sem erro.
+
+## Agente desktop
+
+### Captura nao sobe
+
+Se a politica de privacidade esta ligada e o `jpeg-js` nao carregou, o agente
+**bloqueia** a captura de proposito — mandar a tela crua e o que a politica
+existe para impedir. Procure no log:
+
+```
+jpeg-js indisponivel: captura bloqueada pela politica privacy-first
+```
+
+### OCR marcado como nao verificado (`dlp_unverified=true`)
+
+Significado: o OCR nao rodou ou falhou nesta captura. Causas, em ordem:
+
+1. `tesseract.js` nao instalado -> motor `null`, agente segue sem OCR
+2. imagem acima de `CONFIG.OCR_MAX_IMAGE_MP` (default 4MP)
+3. excecao do Tesseract (wasm sem memoria)
+
+O motivo exato vai para o log (`OCR indisponivel nesta captura: <motivo>`) e
+`ocr_ms` no payload fica `null`.
+
+### Agente nao atualiza
+
+`CONFIG.UPDATE_URL` aponta para `https://releases.sentinela.app/agent`. Se a
+release nao foi publicada, `release.yml` e o primeiro lugar a olhar.
+
+## Frontend
+
+### Rota interna devolve 404 ao recarregar a pagina
+
+O SPA fallback e `vercel.json` -> `rewrites: /(.*) -> /index.html`. Se esse
+arquivo sumir, toda rota que nao seja `/` da 404 no hard refresh.
+
+### Idioma errado depois do login
+
+As 6 locales precisam ter a mesma estrutura de `pt-BR`. O teste
+`src/test/i18n.test.ts` falha listando a chave faltante — rode-o antes de
+suspeitar da UI.
