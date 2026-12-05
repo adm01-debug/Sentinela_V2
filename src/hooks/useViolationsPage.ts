@@ -47,7 +47,7 @@ export function useViolationsPage() {
   const [selectedViolation, setSelectedViolation] = useState<Violation | null>(null);
   const [resolutionNotes, setResolutionNotes] = useState('');
 
-  const { data: violations = [], isLoading } = useQuery({
+  const { data: violations = [], isLoading, isError, error, isFetching, isStale, dataUpdatedAt } = useQuery({
     queryKey: ['violations'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -200,6 +200,11 @@ export function useViolationsPage() {
     violations: filteredViolations,
     allViolations: violations,
     stats, isLoading,
+    isError,
+    error: (error as Error | null) ?? null,
+    isFetching,
+    isStale,
+    lastUpdated: dataUpdatedAt ? new Date(dataUpdatedAt) : null,
     isResolving: resolveMutation.isPending,
     isBulkResolving: bulkResolveMutation.isPending,
     handleViewDetails, handleOpenResolve, handleResolve,
