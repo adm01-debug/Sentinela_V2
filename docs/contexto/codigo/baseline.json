@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "daffe2e52f48e43326ef5a313c4c93871a0bde6b",
+  "commit": "7be083d22f11578ad5897bd67b127bc08404a1c1",
   "branch": "main",
-  "data_commit": "2026-12-05T00:34:39-03:00",
+  "data_commit": "2026-12-05T08:18:10-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "7be083d22",
+    "data": "2026-12-05",
+    "assunto": "feat(dlp): ligar fingerprints de documento no agente desktop (#501)"
+   },
    {
     "sha": "daffe2e52",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "3fa544592",
     "data": "2026-12-04",
     "assunto": "feat(sso): login federado SAML 2.0/OIDC e provisionamento SCIM 2.0 (#471)"
-   },
-   {
-    "sha": "34b297a09",
-    "data": "2026-12-04",
-    "assunto": "feat(focus): tempo de foco derivado da atividade ja coletada (#476)"
    }
   ],
-  "arquivos_mudados_7d": 362,
+  "arquivos_mudados_7d": 367,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -188,12 +188,12 @@
     "mudancas": 20
    },
    {
-    "pasta": "supabase/config.toml",
-    "mudancas": 16
+    "pasta": "desktop-agent/src/services",
+    "mudancas": 18
    },
    {
-    "pasta": "desktop-agent/src/services",
-    "mudancas": 13
+    "pasta": "supabase/config.toml",
+    "mudancas": 16
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -282,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/desktop-build.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": ".github/workflows/release.yml",
     "mudancas": 6
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "desktop-agent/src/main.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/ci/README.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 371
+    "commits": 372
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2060,
-  "arquivos_codigo": 1554,
-  "linhas_codigo": 200254,
+  "arquivos_total": 2064,
+  "arquivos_codigo": 1558,
+  "linhas_codigo": 200775,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 206,
   "migrations": 162,
   "cron_jobs": 5,
-  "testes": 160,
+  "testes": 162,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -355,8 +355,12 @@
    "linhas": 48
   },
   "desktop-agent/src": {
-   "arquivos": 20,
-   "linhas": 2895
+   "arquivos": 23,
+   "linhas": 3383
+  },
+  "desktop-agent/vitest.config.ts": {
+   "arquivos": 1,
+   "linhas": 14
   },
   "docs/source": {
    "arquivos": 1,
@@ -512,7 +516,7 @@
   },
   "supabase/functions": {
    "arquivos": 105,
-   "linhas": 19312
+   "linhas": 19331
   },
   "vite.config.ts": {
    "arquivos": 1,

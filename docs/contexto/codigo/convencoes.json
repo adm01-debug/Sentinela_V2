@@ -21,7 +21,7 @@
    "src/stores (34)"
   ],
   "testes": [
-   "co-localizado (*.test) (122)",
+   "co-localizado (*.test) (124)",
    "co-localizado (__tests__) (23)",
    "outro (14)"
   ],
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(dlp): ligar fingerprints de documento no agente desktop (#501)",
    "docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)",
    "fix(worker): destravar o Worker bloqueado pela CSP (#499)",
    "fix(auth): destravar o splash infinito da tela de login (#497)",
-   "infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)",
-   "chore(deps): bump @sentry/react from 11.20.0 to 11.21.0 (#469)"
+   "infra(ci): guarda contra componente e hook que nasce sem consumidor (#496)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

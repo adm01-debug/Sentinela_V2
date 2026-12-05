@@ -488,7 +488,7 @@
    "nome": "dlp-policy-sync",
    "entrada": "supabase/functions/dlp-policy-sync/index.ts",
    "arquivos": 1,
-   "linhas": 161,
+   "linhas": 180,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -497,6 +497,7 @@
     "agent_keys",
     "companies",
     "dlp_classifiers",
+    "dlp_fingerprints",
     "dlp_policies",
     "monitoring_settings"
    ],

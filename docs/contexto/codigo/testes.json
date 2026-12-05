@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 160,
+ "total": 162,
  "por_tipo": {
   "contrato": 3,
   "e2e": 1,
-  "unit": 156
+  "unit": 158
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 122
+   "arquivos": 124
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -30,6 +30,24 @@
   }
  ],
  "arquivos": [
+  {
+   "arquivo": "desktop-agent/src/services/dlp/fingerprintMatcher.scan.test.ts",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "desktop-agent/src/services/dlp/fingerprintMatcher.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "desktop-agent/src/services/dlp/fingerprintMatcher.test.ts",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "desktop-agent/src/services/dlp/fingerprintMatcher.ts"
+   ],
+   "casos": 4
+  },
   {
    "arquivo": "e2e/auth.spec.ts",
    "tipo": "e2e",
@@ -1542,6 +1560,7 @@
  ],
  "sql": [],
  "cobertura_por_arquivo": {
+  "desktop-agent/src/services/dlp/fingerprintMatcher.ts": 2,
   "desktop-agent/src/services/privacy/imagePrivacy.ts": 1,
   "desktop-agent/src/services/privacy/screenRedaction.ts": 1,
   "scripts/ci/checar-cron.mjs": 1,

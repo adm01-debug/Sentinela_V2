@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1517)",
+   "TypeScript (1521)",
    "Markdown (177)",
    "SQL (173)",
    "JSON (48)",
@@ -256,7 +256,9 @@
     "contents: read"
    ],
    "scripts_usados": [],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "test"
+   ],
    "secrets": [],
    "actions": [
     "actions/checkout",

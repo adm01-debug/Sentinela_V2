@@ -34,9 +34,13 @@
    "desktop-agent/src/config.ts",
    "desktop-agent/src/services/dlp/dlpEngine.ts"
   ],
+  "desktop-agent/src/services/dlp/dlpEngine.ts": [
+   "desktop-agent/src/services/dlp/fingerprintMatcher.ts"
+  ],
   "desktop-agent/src/services/dlp/policySync.ts": [
    "desktop-agent/src/config.ts",
-   "desktop-agent/src/services/dlp/dlpEngine.ts"
+   "desktop-agent/src/services/dlp/dlpEngine.ts",
+   "desktop-agent/src/services/dlp/fingerprintMatcher.ts"
   ],
   "desktop-agent/src/services/fileTransferWatcher.ts": [
    "desktop-agent/src/config.ts"

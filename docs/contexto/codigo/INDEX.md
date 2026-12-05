@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `daffe2e52f48e43326ef5a313c4c93871a0bde6b` (2026-12-05T00:34:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7be083d22f11578ad5897bd67b127bc08404a1c1` (2026-12-05T08:18:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1517), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1521), Markdown (177), SQL (173), JSON (48), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2060 |
-| arquivos_codigo | 1554 |
-| linhas_codigo | 200254 |
+| arquivos_total | 2064 |
+| arquivos_codigo | 1558 |
+| linhas_codigo | 200775 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 206 |
 | migrations | 162 |
 | cron_jobs | 5 |
-| testes | 160 |
+| testes | 162 |
 | workflows | 14 |
 | scripts | 49 |
 | docs_md | 177 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (346), src/pages (119), src/providers (8)
 - hooks: src/hooks (498), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
-- testes: co-localizado (*.test) (122), co-localizado (__tests__) (23), outro (14)
+- testes: co-localizado (*.test) (124), co-localizado (__tests__) (23), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
@@ -206,7 +206,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `data-retention-enforcer` (verify_jwt=false) — tabelas: data_retention_policies; chamada por 0 arquivo(s) do front
 - `delete-user-data` — tabelas: audit_logs, employees, user_roles; chamada por 1 arquivo(s) do front
 - `dlp-incident-report` (verify_jwt=false) — tabelas: agent_keys, dlp_incidents, dlp_redaction_log; chamada por 0 arquivo(s) do front
-- `dlp-policy-sync` (verify_jwt=false) — tabelas: agent_keys, companies, dlp_classifiers, dlp_policies, monitoring_settings; chamada por 0 arquivo(s) do front
+- `dlp-policy-sync` (verify_jwt=false) — tabelas: agent_keys, companies, dlp_classifiers, dlp_fingerprints, dlp_policies, monitoring_settings; chamada por 0 arquivo(s) do front
 - `escalate-dispute-sla` — tabelas: edge_function_logs, mobile_devices, violation_disputes; chamada por 1 arquivo(s) do front
 - `expire-recordings` — tabelas: data_retention_policies, file_transfers, recording_chunks, recording_sessions; chamada por 0 arquivo(s) do front, por SQL/cron
 - `export-data` — tabelas: -; chamada por 1 arquivo(s) do front
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `7be083d22` feat(dlp): ligar fingerprints de documento no agente desktop (#501)
 - 2026-12-05 `daffe2e52` docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)
 - 2026-12-04 `46a17298f` fix(worker): destravar o Worker bloqueado pela CSP (#499)
 - 2026-12-04 `3f2ce2767` fix(auth): destravar o splash infinito da tela de login (#497)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `18ba46a17` chore(dashboard): remove orfaos que geravam numeros falsos (#491)
 - 2026-12-04 `475b7d0ca` feat(pwa): torna o app instalavel e conserta os icones corrompidos (#490)
 - 2026-12-04 `e95e169ec` fix(regras): consolida as duas telas de regra de violacao em uma (#489)
-- 2026-12-04 `93b490521` fix(compliance): cria a rota /monitoring-policies que o PolicyGate linkava (#488)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
