@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1401,
- "arestas": 3383,
+ "arestas": 3386,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 220
+   "importado_por": 221
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 153
+   "importado_por": 154
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -247,7 +247,6 @@
   "src/components/ui/InfiniteScrollList.tsx",
   "src/components/ui/InfoCard.tsx",
   "src/components/ui/LoadingOverlay.tsx",
-  "src/components/ui/LoadingStates.tsx",
   "src/components/ui/MetricTrend.tsx",
   "src/components/ui/MicroInteractions.tsx",
   "src/components/ui/Modal.tsx",
@@ -491,7 +490,8 @@
   "src/hooks/usePortal.ts",
   "src/hooks/usePreferredLanguage.ts",
   "src/hooks/usePrevious.ts",
-  "src/hooks/usePrivacy.ts"
+  "src/hooks/usePrivacy.ts",
+  "src/hooks/useProductivity.ts"
  ],
  "modulos_mais_acoplados": [
   {

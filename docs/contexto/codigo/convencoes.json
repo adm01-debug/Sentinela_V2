@@ -6,7 +6,7 @@
    "src/pages (77)"
   ],
   "componentes": [
-   "src/components (347)",
+   "src/components (346)",
    "src/pages (119)",
    "src/providers (8)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (128)",
-   "co-localizado (__tests__) (27)",
+   "co-localizado (__tests__) (28)",
    "outro (14)"
   ],
   "edge_functions": "supabase/functions",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 21,
  "extensao_componentes": [
-  ".tsx (484)"
+  ".tsx (483)"
  ],
  "alias_imports": {
   "desktop-agent/": {},
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ui): trocar stubs de erro e carregamento por componentes reais (#525)",
    "fix(app): mostrar erro amigavel no boundary global em vez de detalhe tecnico (#524)",
    "feat(screenshots): trilha de navegacao na tela de detalhe da captura (#519)",
    "feat(departments): busca com limpar e estado vazio (#521)",
-   "feat(violations): puxar para atualizar, erro real e variacao semanal (#518)",
-   "feat(a11y): anunciar avisos do sistema para leitores de tela (#520)"
+   "feat(violations): puxar para atualizar, erro real e variacao semanal (#518)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
