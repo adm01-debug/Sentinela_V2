@@ -15,9 +15,9 @@
 
 **Nota sobre o `npm run lint` direto (eslint):** 1028 erros/297 warnings existem no baseline, mas o CI **não** usa o eslint direto — usa o `lint-ratchet.mjs` que só falha em _novos_ erros. O gate real está verde. Dívida do baseline é rastreada pelo ratchet.
 
-## 2. Cobertura de funcionalidades no código (main `b7c5ffa8`)
+## 2. Cobertura de funcionalidades no código (main `46a17298f`)
 
-### 2.1 Frontend — 87 rotas em `src/routes/AppRoutes.tsx`
+### 2.1 Frontend — 121 rotas (`<Route>`) em `src/routes/AppRoutes.tsx`, 79 caminhos distintos
 
 Todas **OK**: cada rota resolve uma página existente em `src/pages`. Amostra:
 `/dashboard`, `/employees`, `/employee/:id`, `/employee/create`, `/activities`, `/activities/:id`, `/activities/timeline`, `/analytics`, `/reports`, `/reports/:id`, `/reports/custom`, `/reports/scheduled`, `/alerts`, `/alerts/:id`, `/alerts/rules`, `/monitoring`, `/violations`, `/violations/:id`, `/settings`, `/settings/profile`, `/settings/security`, `/settings/notifications`, `/settings/integrations`, `/settings/billing`, `/settings/api`, `/admin/users`, `/admin/roles`, `/admin/teams`, `/team/:id`, `/admin/departments`, `/department/:id`, `/admin/audit`, `/devices`, `/screenshots`, `/screenshots/:id`, `/integrations`, `/integrations/webhooks`, `/integrations/whatsapp`, `/calendar`, `/geofencing`, `/geofencing/alerts`, `/work-schedules`, `/export`, `/compliance`, `/ai-analysis`, `/gamification`, `/timesheets`, `/attendance`, `/hours-tracking`, `/admin/telemetria`, `/admin/dlp/policies`, `/admin/dlp/incidents`, `/admin/ueba`, `/admin/ueba/settings`, `/admin/ueba/:employeeId`, `/admin/edge-functions`, `/organization/chart`, `/docs/api`, `/verify-report`, `/agents/onboarding`, `/agents/:agentId/live`, `/admin/ice-diagnostics`, `/admin/live-view-report`, `/admin/acknowledgment-report`, `/admin/dispute-metrics`, `/admin/dispute-escalation-audit`, `/admin/integrations-health`, `/admin/session-recordings`, `/admin/file-transfers`, `/auth`, `/dev/chart-simulation`, `/dev/verify-simulator`, `/dev/live-view-simulator`, `*` (404).
@@ -25,18 +25,18 @@ Todas **OK**: cada rota resolve uma página existente em `src/pages`. Amostra:
 **Sem TODOs/FIXME/WIP:** 0 ocorrências reais (`TODO:`/`FIXME:`/`WIP:`) em `src` e `supabase/functions`.
 **Sem hardcode de segredo:** `src/integrations/supabase/client.ts` usa `import.meta.env.VITE_*` (fallback placeholder, sem key real).
 
-### 2.2 Edge functions — 87 no `supabase/functions`
+### 2.2 Edge functions — 57 no `supabase/functions`
 
 Listadas em anexo abaixo. Incluem: agent-collector, process-screenshot, analyze-activity, generate-report, send-whatsapp, send-slack-notification, send-webhook, sync-employee, sync-teams, import-employees, health, health-check, check-geofence, danger: verify-email, reset-password, webrtc-ice-config, trend-forecasting, risk-score-calculator, predict-anomaly.
 
-**Estado de deploy:** BLOQUEADO — precisa validar no Supabase real (ver seção 6). Projeto configurado no repo: `ybvdtjpyolbnjirjrthe`.
+**Estado de deploy:** BLOQUEADO — precisa validar no Supabase real (ver seção 6). Projeto configurado no repo: `jgnmwvzephsozsqmcpzb` (`supabase/config.toml:1`).
 
 ### 2.3 Banco — migrations e RLS
 
-- 102 arquivos de migration em `supabase/migrations`.
+- 162 arquivos de migration em `supabase/migrations`.
 - ~90 tabelas `create table` (anexo 2).
 - **121** verificações de `enable row level security` e **364** `create policy` nas migrations.
-- **OK** (item 6, validado 2026-11-14 via Supabase Management API): **158 tabelas em public, 100% com RLS habilitado (0 sem RLS), 391 RLS policies ativas** em 158 tabelas. REST com Accept-Profile: public responde 200 com dados reais (profiles, companies).
+- **OK** (item 6, validado 2026-11-14 via Supabase Management API): **197 tabelas em public, 100% com RLS habilitado (0 sem RLS), 488 RLS policies ativas** (revalidado em 2026-12-04 via psql direto no projeto). REST com Accept-Profile: public responde 200 com dados reais (profiles, companies).
 
 ### 2.4 Workflows do main (12 arquivos — `mobile-build.yml` removido pelo merge #130)
 
