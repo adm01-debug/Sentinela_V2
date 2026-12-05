@@ -835,11 +835,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "agent_keys": {
    "colunas": {
@@ -16590,7 +16590,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "acknowledge-violation",
     "notify-dispute-decision",

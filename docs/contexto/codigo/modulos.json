@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 78,
    "testes": 0,
-   "linhas": 10610,
+   "linhas": 10662,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -189,6 +189,7 @@
     "components/security",
     "components/skeletons",
     "components/timeline",
+    "components/ui",
     "components/versions",
     "components/violations",
     "guards",
@@ -1439,8 +1440,8 @@
   {
    "modulo": "components/security",
    "arquivos": 34,
-   "testes": 0,
-   "linhas": 5773,
+   "testes": 1,
+   "linhas": 5915,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1746,15 +1747,16 @@
    "modulo": "components/ui",
    "arquivos": 127,
    "testes": 5,
-   "linhas": 12386,
+   "linhas": 12306,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 120,
+   "componentes": 119,
    "hooks_locais": [
     "useCarousel",
     "useChart",
     "useChartColors",
+    "useCountUp",
     "useDebounce",
     "useFormContext",
     "useFormField",
@@ -1840,8 +1842,10 @@
     "routes"
    ],
    "depende_de_modulos": [
+    "components",
     "hooks",
     "lib",
+    "lib/error-handling",
     "utils"
    ],
    "pacotes_externos": [
@@ -2242,7 +2246,7 @@
    "modulo": "hooks",
    "arquivos": 500,
    "testes": 0,
-   "linhas": 40087,
+   "linhas": 40126,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3509,7 +3513,6 @@
     "trend-forecasting"
    ],
    "tabelas": [
-    "activity_logs",
     "agent_keys",
     "ai_analysis_reports",
     "alert_notification_settings",
@@ -3706,7 +3709,6 @@
      "trend-forecasting"
     ],
     "tabelas": [
-     "activity_logs",
      "agent_keys",
      "ai_analysis_reports",
      "alert_notification_settings",
@@ -3914,7 +3916,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 2,
+   "testes": 4,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -4302,7 +4304,7 @@
    "modulo": "lib/error-handling",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 118,
+   "linhas": 123,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4327,6 +4329,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/ui",
     "lib",
     "providers"
    ],
@@ -4505,7 +4508,7 @@
    "modulo": "pages",
    "arquivos": 72,
    "testes": 0,
-   "linhas": 16919,
+   "linhas": 16930,
    "itens_menu": [],
    "telas": [
     "/*",

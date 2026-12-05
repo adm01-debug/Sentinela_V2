@@ -160,7 +160,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 88,
+   "usado_por": 89,
    "usado_por_arquivos": [
     "src/components/AddEmployeeDialog.tsx",
     "src/components/PolicyAcknowledgmentDialog.tsx",
@@ -169,6 +169,7 @@
     "src/components/geofence/PolygonUpload.tsx",
     "src/components/productivity/AppCategoryManager.tsx",
     "src/components/security/ChangePasswordForm.tsx",
+    "src/components/security/UnifiedSecurityPanel.tsx",
     "src/components/settings/BrowserPushCard.tsx",
     "src/components/ui/toaster.tsx",
     "src/hooks/index.ts",
@@ -190,8 +191,7 @@
     "src/hooks/useFinops.ts",
     "src/hooks/useGamification.ts",
     "src/hooks/useGamificationPage.ts",
-    "src/hooks/useGeofences.ts",
-    "src/hooks/useGeofencingPage.ts"
+    "src/hooks/useGeofences.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -350,9 +350,11 @@
    "hooks_exportados": [
     "useActivityTimeline"
    ],
-   "linhas": 14,
+   "linhas": 49,
    "dominio": "hooks",
-   "tabelas": [],
+   "tabelas": [
+    "settings_audit_log"
+   ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
@@ -363,7 +365,7 @@
    "usado_por_arquivos": [
     "src/hooks/index.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAdvancedFilters.ts",
@@ -3108,12 +3110,12 @@
    "hooks_exportados": [
     "useEmployeeDetailPage"
    ],
-   "linhas": 96,
+   "linhas": 98,
    "dominio": "hooks",
    "tabelas": [
-    "activity_logs",
     "employees",
-    "security_violations"
+    "security_violations",
+    "settings_audit_log"
    ],
    "rpcs": [],
    "edges": [],
@@ -3126,7 +3128,7 @@
    "canais_realtime": [],
    "usado_por": 0,
    "usado_por_arquivos": [],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useEmployeeGamification.ts",
@@ -7506,10 +7508,10 @@
     "useEmployeeActivity",
     "useRealtimeActivity"
    ],
-   "linhas": 55,
+   "linhas": 57,
    "dominio": "hooks",
    "tabelas": [
-    "activity_logs"
+    "settings_audit_log"
    ],
    "rpcs": [],
    "edges": [],
@@ -7519,7 +7521,7 @@
    "canais_realtime": [],
    "usado_por": 0,
    "usado_por_arquivos": [],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRealTimeMonitor.ts",

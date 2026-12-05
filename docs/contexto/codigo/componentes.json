@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 483,
+ "total": 482,
  "orfaos": 48,
  "nomes_duplicados": {
   "AnalyticsProvider": [
@@ -79,10 +79,6 @@
    "src/components/EmptyStates.tsx",
    "src/components/ui/data-display.tsx",
    "src/components/ui/EmptyState.tsx"
-  ],
-  "ErrorBoundary": [
-   "src/components/ui/error-boundary.tsx",
-   "src/lib/error-handling/boundary.tsx"
   ],
   "FeatureFlagsProvider": [
    "src/lib/feature-flags/provider.tsx",
@@ -269,7 +265,7 @@
     "ActivityTimeline"
    ],
    "export_default": null,
-   "linhas": 60,
+   "linhas": 112,
    "dominio": "components",
    "hooks_locais": [
     "useActivityTimeline"
@@ -2981,7 +2977,7 @@
     "SecurityAlertsTab"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 191,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
@@ -3167,13 +3163,16 @@
     "UnifiedSecurityPanel"
    ],
    "export_default": null,
-   "linhas": 393,
+   "linhas": 503,
    "dominio": "components/security",
    "hooks_locais": [
     "useBlockedIPs",
     "useDeviceDetection",
     "useMFA",
-    "useQuery"
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useToast"
    ],
    "tabelas": [
     "monitoring_settings",
@@ -3414,7 +3413,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -3738,7 +3737,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 217,
+   "usado_por": 215,
    "orfao": false
   },
   {
@@ -4123,20 +4122,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/ui/error-boundary.tsx",
-   "exports": [
-    "ErrorBoundary"
-   ],
-   "export_default": null,
-   "linhas": 70,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/ui/ErrorFallback.tsx",
    "exports": [
     "ErrorFallback"
@@ -4403,7 +4388,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 114,
+   "usado_por": 110,
    "orfao": false
   },
   {
@@ -4955,7 +4940,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -5182,10 +5167,11 @@
   {
    "arquivo": "src/components/ui/StatCard.tsx",
    "exports": [
-    "StatCard"
+    "StatCard",
+    "StatCardProps"
    ],
    "export_default": null,
-   "linhas": 48,
+   "linhas": 29,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -5888,12 +5874,12 @@
     "ErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 54,
+   "linhas": 59,
    "dominio": "lib/error-handling",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6935,7 +6921,7 @@
     "AttendancePage"
    ],
    "export_default": "AttendancePage",
-   "linhas": 327,
+   "linhas": 329,
    "dominio": "pages",
    "hooks_locais": [
     "useChartColors",
@@ -6955,7 +6941,7 @@
     "AuditLogPage"
    ],
    "export_default": "AuditLogPage",
-   "linhas": 206,
+   "linhas": 208,
    "dominio": "pages",
    "hooks_locais": [
     "useQuery"
@@ -7249,7 +7235,7 @@
     "DevicesPage"
    ],
    "export_default": "DevicesPage",
-   "linhas": 276,
+   "linhas": 278,
    "dominio": "pages",
    "hooks_locais": [
     "useChartColors",
@@ -7389,7 +7375,7 @@
     "HoursTrackingPage"
    ],
    "export_default": "HoursTrackingPage",
-   "linhas": 189,
+   "linhas": 191,
    "dominio": "pages",
    "hooks_locais": [
     "useQuery"
@@ -7439,7 +7425,7 @@
     "InternetAccessPage"
    ],
    "export_default": "InternetAccessPage",
-   "linhas": 159,
+   "linhas": 162,
    "dominio": "pages",
    "hooks_locais": [
     "useInternetAccessPage"

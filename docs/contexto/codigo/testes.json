@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 178,
+ "total": 181,
  "por_tipo": {
   "contrato": 3,
   "e2e": 5,
-  "unit": 170
+  "unit": 173
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 31
+   "arquivos": 34
   },
   {
    "padrao": "outro",
@@ -302,6 +302,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/security/__tests__/painel-seguranca.test.tsx",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/components/security/SecurityAlertsTab.tsx",
+    "src/components/security/UnifiedSecurityPanel.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/ui/__tests__/loading-exports.test.tsx",
    "tipo": "unit",
    "linhas": 32,
@@ -348,6 +358,25 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/__tests__/activity-trilha-oficial.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/hooks/useEmployeeDetailPage.ts",
+    "src/hooks/useRealtimeActivity.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useActivityTimeline.test.tsx",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/hooks/useActivityTimeline.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/useExport.test.ts",
    "tipo": "unit",
    "linhas": 43,
@@ -369,11 +398,12 @@
   {
    "arquivo": "src/lib/__tests__/error-boundary.test.tsx",
    "tipo": "unit",
-   "linhas": 28,
+   "linhas": 47,
    "testa": [
+    "src/components/ui/error-boundary.tsx",
     "src/lib/error-handling/boundary.tsx"
    ],
-   "casos": 1
+   "casos": 3
   },
   {
    "arquivo": "src/lib/__tests__/securityHeaders.test.ts",
@@ -1754,13 +1784,16 @@
   "src/components/map/OsmMap.tsx": 1,
   "src/components/reports/ReportRunsPanel.tsx": 1,
   "src/components/security/ColorBlindModePanel.tsx": 1,
+  "src/components/security/SecurityAlertsTab.tsx": 1,
   "src/components/security/SecurityPostureCard.tsx": 1,
   "src/components/security/SecurityScoreCard.tsx": 1,
+  "src/components/security/UnifiedSecurityPanel.tsx": 1,
   "src/components/settings/BrowserPushCard.tsx": 1,
   "src/components/ui/ErrorFallback.tsx": 1,
   "src/components/ui/LoadingOverlay.tsx": 1,
   "src/components/ui/SearchInput.tsx": 1,
   "src/components/ui/SkipLinks.tsx": 1,
+  "src/components/ui/error-boundary.tsx": 1,
   "src/components/ui/index.ts": 2,
   "src/components/ui/sonner.tsx": 1,
   "src/components/violations/ViolationAcknowledgeDialog.tsx": 1,
@@ -1773,6 +1806,7 @@
   "src/hooks/useAIAnalysisPage.ts": 1,
   "src/hooks/useAIInsights.ts": 1,
   "src/hooks/useAccessControl.ts": 1,
+  "src/hooks/useActivityTimeline.ts": 1,
   "src/hooks/useAnomalyDetection.ts": 1,
   "src/hooks/useAppConfig.ts": 1,
   "src/hooks/useAppConfigPage.ts": 1,
@@ -1793,6 +1827,7 @@
   "src/hooks/useDisputeMetrics.ts": 1,
   "src/hooks/useDlpFingerprintsPage.ts": 1,
   "src/hooks/useDsarRequests.ts": 1,
+  "src/hooks/useEmployeeDetailPage.ts": 1,
   "src/hooks/useEmployeeGamification.ts": 1,
   "src/hooks/useEmployeeSchedules.ts": 1,
   "src/hooks/useEmployees.ts": 1,
@@ -1819,6 +1854,7 @@
   "src/hooks/usePolicyExemptionsPage.ts": 1,
   "src/hooks/useProductivityComparison.ts": 1,
   "src/hooks/useRateLimitLogs.ts": 1,
+  "src/hooks/useRealtimeActivity.ts": 1,
   "src/hooks/useReports.ts": 1,
   "src/hooks/useRetentionPoliciesPage.ts": 1,
   "src/hooks/useSIEMPage.ts": 1,
@@ -1982,7 +2018,6 @@
    "src/hooks/useActiveEmployees.ts",
    "src/hooks/useActivities.ts",
    "src/hooks/useActivitySummary.ts",
-   "src/hooks/useActivityTimeline.ts",
    "src/hooks/useAdvancedFilters.ts",
    "src/hooks/useAgentKeysPage.ts",
    "src/hooks/useAggregate.ts",
@@ -2086,7 +2121,6 @@
    "src/hooks/useEffectOnce.ts",
    "src/hooks/useElementSize.ts",
    "src/hooks/useEmailNotification.ts",
-   "src/hooks/useEmployeeDetailPage.ts",
    "src/hooks/useErrorBoundary.ts",
    "src/hooks/useErrorState.ts",
    "src/hooks/useEvent.ts",
@@ -2263,7 +2297,6 @@
    "src/hooks/useRateLimitDashboardPage.ts",
    "src/hooks/useRateLimitSettings.ts",
    "src/hooks/useRealtime.ts",
-   "src/hooks/useRealtimeActivity.ts",
    "src/hooks/useRealTimeMonitor.ts",
    "src/hooks/useRealtimeSync.ts",
    "src/hooks/useReauthentication.ts",

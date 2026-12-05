@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "819b4aa9b0a26823a95aa9475eaf5d2053d053f3",
+  "commit": "3d184aa2e125281ccbd1e2aed7ede886acf830d0",
   "branch": "main",
-  "data_commit": "2026-12-05T17:10:45-03:00",
+  "data_commit": "2026-12-05T18:58:22-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "3d184aa2e",
+    "data": "2026-12-05",
+    "assunto": "feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)"
+   },
    {
     "sha": "819b4aa9b",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "7be083d22",
     "data": "2026-12-05",
     "assunto": "feat(dlp): ligar fingerprints de documento no agente desktop (#501)"
-   },
-   {
-    "sha": "daffe2e52",
-    "data": "2026-12-05",
-    "assunto": "docs: corrigir numeros do prod-readiness contra o codigo e o banco (#500)"
    }
   ],
-  "arquivos_mudados_7d": 413,
+  "arquivos_mudados_7d": 423,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -172,6 +172,10 @@
     "mudancas": 24
    },
    {
+    "pasta": "src/components/ui",
+    "mudancas": 24
+   },
+   {
     "pasta": "scripts/ci/prettier-baseline.json",
     "mudancas": 23
    },
@@ -181,10 +185,6 @@
    },
    {
     "pasta": ".github/workflows/deploy.yml",
-    "mudancas": 22
-   },
-   {
-    "pasta": "src/components/ui",
     "mudancas": 22
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 395
+    "commits": 396
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2093,
-  "arquivos_codigo": 1586,
-  "linhas_codigo": 203072,
+  "arquivos_total": 2096,
+  "arquivos_codigo": 1589,
+  "linhas_codigo": 203496,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
   "itens_menu": 0,
   "modulos": 68,
-  "componentes": 483,
+  "componentes": 482,
   "hooks": 545,
   "edge_functions": 56,
   "tabelas": 206,
   "migrations": 162,
   "cron_jobs": 5,
-  "testes": 178,
+  "testes": 181,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -447,8 +447,8 @@
    "linhas": 19
   },
   "src/components": {
-   "arquivos": 387,
-   "linhas": 44557
+   "arquivos": 388,
+   "linhas": 44768
   },
   "src/config": {
    "arquivos": 1,
@@ -471,8 +471,8 @@
    "linhas": 24
   },
   "src/hooks": {
-   "arquivos": 502,
-   "linhas": 40227
+   "arquivos": 504,
+   "linhas": 40405
   },
   "src/i18n": {
    "arquivos": 1,
@@ -488,7 +488,7 @@
   },
   "src/lib": {
    "arquivos": 44,
-   "linhas": 3134
+   "linhas": 3158
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -496,7 +496,7 @@
   },
   "src/pages": {
    "arquivos": 135,
-   "linhas": 34900
+   "linhas": 34911
   },
   "src/providers": {
    "arquivos": 9,
@@ -647,7 +647,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 28
+  "arquivos_acima_500_linhas": 29
  },
  "todos": [
   {
@@ -804,7 +804,6 @@
    "ConnectionStatus",
    "DashboardSkeleton",
    "EmptyState",
-   "ErrorBoundary",
    "FeatureFlagsProvider",
    "FormItem",
    "FormMessage",

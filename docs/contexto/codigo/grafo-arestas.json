@@ -1260,6 +1260,7 @@
   ],
   "src/components/security/SecurityAlertsTab.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx"
   ],
@@ -1358,6 +1359,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/separator.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/use-toast.ts",
    "src/hooks/useBlockedIPs.ts",
    "src/hooks/useDeviceDetection.ts",
    "src/hooks/useMFA.ts",
@@ -1721,8 +1723,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/StatCard.tsx": [
-   "src/components/ui/card.tsx",
-   "src/lib/utils.ts"
+   "src/components/StatCard.tsx"
   ],
   "src/components/ui/StatusBadge.tsx": [
    "src/components/ui/badge.tsx",
@@ -1837,9 +1838,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/error-boundary.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/lib/logger.ts"
+   "src/lib/error-handling/boundary.tsx"
   ],
   "src/components/ui/form.tsx": [
    "src/components/ui/label.tsx",
@@ -3100,9 +3099,9 @@
   "src/pages/AttendancePage.tsx": [
    "src/components/exports/XlsxExportButton.tsx",
    "src/components/layout/PageHeader.tsx",
+   "src/components/ui/SearchInput.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useChartColors.ts",
@@ -3111,9 +3110,9 @@
   "src/pages/AuditLogPage.tsx": [
    "src/components/audit/AuditTrailPanel.tsx",
    "src/components/layout/PageHeader.tsx",
+   "src/components/ui/SearchInput.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
@@ -3237,12 +3236,12 @@
   "src/pages/DevicesPage.tsx": [
    "src/components/EmptyState.tsx",
    "src/components/layout/PageHeader.tsx",
+   "src/components/ui/SearchInput.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/dropdown-menu.tsx",
-   "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useChartColors.ts",
@@ -3356,8 +3355,8 @@
   ],
   "src/pages/HoursTrackingPage.tsx": [
    "src/components/layout/PageHeader.tsx",
+   "src/components/ui/SearchInput.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/integrations/supabase/client.ts"
   ],
@@ -3378,6 +3377,7 @@
   ],
   "src/pages/InternetAccessPage.tsx": [
    "src/components/layout/PageHeader.tsx",
+   "src/components/ui/SearchInput.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
