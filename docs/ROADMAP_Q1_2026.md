@@ -37,15 +37,15 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 
 ### US-F3-01 — Upload de documento sigiloso
 **Como** admin, **quero** enviar PDF/DOCX confidencial, **para** o sistema gerar hashes SHA-256 chunked.
-- [ ] Página `/admin/dlp/fingerprints` com upload
-- [ ] Edge function `dlp-fingerprint-upload` extrai texto e gera chunks de 256B
-- [ ] Hashes gravados em `dlp_fingerprints` (já existe)
+- [x] Página `/admin/dlp/fingerprints` com upload
+- [ ] Edge function `dlp-fingerprint-upload` extrai texto e gera chunks de 256B _(nao necessaria enquanto o hashing roda no navegador: o texto do documento nao sai do cliente)_
+- [x] Hashes gravados em `dlp_fingerprints` (grava pelo cliente, sem edge function)
 
 ### US-F3-02 — Matcher de fingerprints no agente
 **Como** agente, **quero** comparar conteúdo de clipboard/OCR contra fingerprints, **para** detectar vazamento de docs registrados.
-- [ ] Módulo `fingerprintMatcher.ts` com rolling hash
-- [ ] Cache local de fingerprints sincronizado via `policySync`
-- [ ] Match → incidente severity=critical
+- [x] Módulo `fingerprintMatcher.ts` com rolling hash
+- [x] Cache local de fingerprints sincronizado via `policySync`
+- [x] Match → incidente severity=critical
 
 ### US-F3-03 — Cloud OCR fallback (Gemini Vision)
 **Como** sistema, **quero** acionar `ocr-screenshot` (Gemini) quando local falha, **para** garantir cobertura.
