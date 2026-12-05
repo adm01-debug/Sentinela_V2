@@ -25,6 +25,7 @@ const mockViolations = [
 ];
 
 const mockHandleOpenResolve = vi.fn();
+const mockHookOverride = vi.hoisted(() => ({ atual: {} as Record<string, unknown> }));
 
 vi.mock("@/hooks/useViolationsPage", () => ({
   useViolationsPage: () => ({
@@ -58,6 +59,7 @@ vi.mock("@/hooks/useViolationsPage", () => ({
     handleOpenResolve: mockHandleOpenResolve,
     handleResolve: vi.fn(),
     VIOLATION_TYPES: [{ value: "usb_blocked", label: "USB Bloqueado" }],
+    ...mockHookOverride.atual,
   }),
 }));
 
@@ -129,5 +131,54 @@ describe("ViolationsPage", () => {
     const resolveButton = screen.getByText("Resolver");
     fireEvent.click(resolveButton);
     expect(mockHandleOpenResolve).toHaveBeenCalled();
+  });
+
+  it("mostra a mensagem de erro e o botao de tentar novamente quando a query falha", () => {
+    mockHookOverride.atual = { isError: true, error: new Error("permission denied") };
+    try {
+      renderViolations();
+      expect(screen.getByText("Nao foi possivel carregar as violacoes")).toBeInTheDocument();
+      expect(screen.getByText("permission denied")).toBeInTheDocument();
+      expect(screen.getByText("Tentar novamente")).toBeInTheDocument();
+      expect(screen.queryByText("John Doe")).not.toBeInTheDocument();
+    } finally {
+      mockHookOverride.atual = {};
+    }
+  });
+
+  it("mostra a variacao semanal em vermelho quando as violacoes aumentaram", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const dias = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
+    const base = {
+      employee_name: "John Doe",
+      severity: "critical",
+      violation_type: "usb_blocked",
+      status: "open",
+      description: "x",
+    };
+    const v = (id: string, at: string) => ({ ...base, id, created_at: at });
+    mockHookOverride.atual = {
+      allViolations: [v("a", dias(1)), v("b", dias(2)), v("c", dias(10))],
+      violations: [v("a", dias(1)), v("b", dias(2)), v("c", dias(10))],
+      stats: { total: 3, open: 3, investigating: 0, resolved: 0, bySeverity: {} },
+    };
+    try {
+      renderViolations();
+      expect(screen.getByText("+100%")).toBeInTheDocument();
+    } finally {
+      mockHookOverride.atual = {};
+      vi.useRealTimers();
+    }
+  });
+
+  it("nao mostra variacao quando nao ha periodo anterior para comparar", () => {
+    mockHookOverride.atual = { allViolations: [mockViolations[0]], violations: mockViolations };
+    try {
+      renderViolations();
+      expect(screen.queryByText("+100%")).not.toBeInTheDocument();
+      expect(screen.queryByText("-100%")).not.toBeInTheDocument();
+    } finally {
+      mockHookOverride.atual = {};
+    }
   });
 });
