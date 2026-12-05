@@ -39,4 +39,20 @@ jobs:
       - name: Bundle (main, preload, renderer)
         run: npx electron-vite build
       - name: Pacote nao assinado para este sistema
-        run: npx electron-builder --dir --publish never
+        run: npm run build:dir
+      # `--dir` valida o empacotamento, mas nao produz arquivo instalavel. Este
+      # passo gera o instalador do sistema corrente e o publica como artefato,
+      # para que o build possa ser baixado e testado numa maquina real.
+      - name: Instalador para este sistema
+        run: npx electron-builder --${{ startsWith(matrix.os, 'windows') && 'win' || startsWith(matrix.os, 'macos') && 'mac' || 'linux' }} --publish never
+      - uses: actions/upload-artifact@v6
+        with:
+          name: sentinela-agent-${{ startsWith(matrix.os, 'windows') && 'windows' || startsWith(matrix.os, 'macos') && 'macos' || 'linux' }}
+          path: |
+            desktop-agent/release/*.exe
+            desktop-agent/release/*.dmg
+            desktop-agent/release/*.zip
+            desktop-agent/release/*.AppImage
+            desktop-agent/release/*.deb
+          if-no-files-found: error
+          retention-days: 30

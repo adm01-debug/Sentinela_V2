@@ -12,7 +12,7 @@
     "build:win": "electron-vite build && electron-builder --win",
     "build:mac": "electron-vite build && electron-builder --mac",
     "build:linux": "electron-vite build && electron-builder --linux",
-    "build:dir": "electron-vite build && electron-builder --win --dir",
+    "build:dir": "electron-vite build && electron-builder --dir --publish never",
     "preview": "electron-vite preview",
     "typecheck": "tsc --noEmit"
   },
@@ -45,7 +45,6 @@
       "target": [
         "nsis"
       ],
-      "icon": "resources/icon.ico",
       "requestedExecutionLevel": "requireAdministrator"
     },
     "nsis": {
@@ -59,6 +58,22 @@
     "publish": {
       "provider": "generic",
       "url": "https://releases.sentinela.app/agent"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "maintainer": "Sentinela <ti@promobrindes.com.br>"
     }
-  }
+  },
+  "homepage": "https://sentinela.app"
 }
