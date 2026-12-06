@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `90b010815e3f11baa24b1105c4e2494d88df02f7` (2026-12-05T23:16:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6bebfeab9651aa51b808517bb40e84174dd866a2` (2026-12-06T01:03:27-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1557), Markdown (177), SQL (175), JSON (49), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1559), Markdown (177), SQL (175), JSON (49), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2103 |
-| arquivos_codigo | 1594 |
-| linhas_codigo | 204099 |
+| arquivos_total | 2105 |
+| arquivos_codigo | 1596 |
+| linhas_codigo | 204999 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 207 |
 | migrations | 164 |
 | cron_jobs | 5 |
-| testes | 183 |
+| testes | 184 |
 | workflows | 14 |
 | scripts | 49 |
 | docs_md | 177 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (346), src/pages (119), src/providers (8)
 - hooks: src/hooks (500), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
-- testes: co-localizado (*.test) (129), co-localizado (__tests__) (35), outro (14)
+- testes: co-localizado (*.test) (130), co-localizado (__tests__) (35), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
@@ -84,12 +84,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 127 | 14 | 0 | 0 |
 | constants | 0 | 0 | 7 | 0 | 0 | 0 |
 | hooks | 0 | 0 | 502 | 522 | 25 | 119 |
-| lib | 0 | 0 | 18 | 0 | 0 | 3 |
+| lib | 0 | 0 | 18 | 0 | 0 | 4 |
 | lib/utils | 0 | 0 | 13 | 0 | 0 | 0 |
 | pages | 0 | 38 | 72 | 212 | 21 | 86 |
 | pages/admin | 0 | 36 | 42 | 92 | 10 | 72 |
 | pages/dev | 0 | 3 | 3 | 16 | 0 | 3 |
-| providers | 0 | 0 | 9 | 6 | 0 | 2 |
+| providers | 0 | 0 | 9 | 6 | 0 | 3 |
 | services | 0 | 0 | 7 | 12 | 2 | 10 |
 | stores | 0 | 0 | 34 | 3 | 0 | 2 |
 | types | 0 | 0 | 57 | 0 | 0 | 0 |
@@ -298,14 +298,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_linha-de-base.md (29)
 - scripts/ci/eslint-baseline.json (28)
 - scripts/ci/prettier-baseline.json (24)
+- .github/workflows/deploy.yml (23)
 - .github/workflows/ci.yml (22)
-- .github/workflows/deploy.yml (22)
 - supabase/config.toml (16)
 - src/constants/routes.ts (13)
 - src/integrations/supabase/types.ts (11)
-- docs/agentes/banco.md (8)
-- docs/prod-readiness.md (8)
-- scripts/ci/deno-check-baseline.json (8)
+- docs/agentes/banco.md (9)
+- docs/prod-readiness.md (9)
+- desktop-agent/src/main.ts (8)
 
 ## Workflows
 - `ci.yml` — CI (pull_request, push)
@@ -427,7 +427,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/README.md` — Sentinela Documentation (23 linhas)
 - `docs/RELEASE_PROCESS.md` — Release Process Guide (69 linhas)
 - `docs/ROADMAP_2026.md` — Roadmap 2026 — SENTINELA Enterprise (128 linhas)
-- `docs/ROADMAP_Q1_2026.md` — Q1 2026 — Breakdown de User Stories (158 linhas)
+- `docs/ROADMAP_Q1_2026.md` — Q1 2026 — Breakdown de User Stories (149 linhas)
 - `docs/RUNBOOK.md` — Operations Runbook (140 linhas)
 - `docs/SCALING.md` — Scaling Guide (134 linhas)
 - `docs/SECURITY_AUDIT.md` — Security Audit Guide (52 linhas)
@@ -447,13 +447,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/deployment.md` — Deployment Guide (118 linhas)
 - `docs/faq.md` — FAQ (52 linhas)
 - `docs/installation.md` — Installation Guide (53 linhas)
-- `docs/prod-readiness.md` (126 linhas)
+- `docs/prod-readiness.md` (134 linhas)
 - `docs/troubleshooting.md` — Troubleshooting (146 linhas)
 - `docs/user-guide.md` — User Guide (67 linhas)
 - subpastas de docs/: docs/guides (10), docs/tutorials (10), docs/adr (9), docs/examples (8), docs/agentes (7), docs/pendencias (2), docs/agent (1)
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-06 `6bebfeab9` fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)
+- 2026-12-06 `3bfa8323b` chore(ci): atualizar supabase/setup-cli para v3 e action-gh-release para v3 (#538)
+- 2026-12-06 `e779cbc7d` feat(desktop): gerar e publicar o instalador de cada sistema no CI (#533)
+- 2026-12-06 `6cfecdeea` feat(dlp): OCR em nuvem quando o local não lê a captura (#536)
+- 2026-12-05 `cfa1c1dbc` docs(agentes): alinhar refs de projeto e estado do build do agente (#539)
 - 2026-12-05 `90b010815` chore(deps): atualizacao semanal com Prettier 3.10.2 e baseline do ratchet (#541)
 - 2026-12-05 `bf42d32f5` feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)
 - 2026-12-05 `cfad25d6e` feat(feedback): ligar o formulario de feedback no menu da conta (#528)
@@ -464,11 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `f44c0d29e` feat(users): exportar a lista de usuarios em CSV (#522)
 - 2026-12-05 `fd7d04fb7` fix(security): tirar dominio de terceiro da CSP (#523)
 - 2026-12-05 `e6689fea6` fix(ui): trocar stubs de erro e carregamento por componentes reais (#525)
-- 2026-12-05 `e1f1992d5` fix(app): mostrar erro amigavel no boundary global em vez de detalhe tecnico (#524)
-- 2026-12-05 `f5c5bcf77` feat(screenshots): trilha de navegacao na tela de detalhe da captura (#519)
-- 2026-12-05 `f012aa05d` feat(departments): busca com limpar e estado vazio (#521)
-- 2026-12-05 `7c735bef4` feat(violations): puxar para atualizar, erro real e variacao semanal (#518)
-- 2026-12-05 `448d2da00` feat(a11y): anunciar avisos do sistema para leitores de tela (#520)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -21,7 +21,7 @@
    "src/stores (34)"
   ],
   "testes": [
-   "co-localizado (*.test) (129)",
+   "co-localizado (*.test) (130)",
    "co-localizado (__tests__) (35)",
    "outro (14)"
   ],
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "chore(deps): atualizacao semanal com Prettier 3.10.2 e baseline do ratchet (#541)",
-   "feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)",
-   "feat(feedback): ligar o formulario de feedback no menu da conta (#528)",
-   "feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)",
-   "fix(ui): expor os componentes de carregamento no barril do ui (#529)"
+   "fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)",
+   "chore(ci): atualizar supabase/setup-cli para v3 e action-gh-release para v3 (#538)",
+   "feat(desktop): gerar e publicar o instalador de cada sistema no CI (#533)",
+   "feat(dlp): OCR em nuvem quando o local não lê a captura (#536)",
+   "docs(agentes): alinhar refs de projeto e estado do build do agente (#539)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

@@ -269,7 +269,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 226,
+   "usado_por": 227,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -283,6 +283,7 @@
     "integrations",
     "integrations/lovable",
     "lib",
+    "lib/feature-flags",
     "pages",
     "pages/admin",
     "providers",
@@ -520,11 +521,14 @@
     "getFeatureFlags",
     "initFeatureFlags",
     "isFeatureEnabled",
-    "setFeatureFlag"
+    "setFeatureFlag",
+    "subscribeFeatureFlags"
    ],
    "export_default": null,
-   "linhas": 10,
-   "tabelas": [],
+   "linhas": 56,
+   "tabelas": [
+    "feature_flags"
+   ],
    "rpcs": [],
    "edges": [],
    "env": [],

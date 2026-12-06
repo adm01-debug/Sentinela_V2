@@ -10992,7 +10992,7 @@
     "useFeature",
     "useFeatureFlags"
    ],
-   "linhas": 17,
+   "linhas": 50,
    "dominio": "lib/feature-flags",
    "tabelas": [],
    "rpcs": [],
@@ -11000,7 +11000,8 @@
    "hooks_internos": [
     "useContext",
     "useEffect",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "canais_realtime": [],
    "usado_por": 2,

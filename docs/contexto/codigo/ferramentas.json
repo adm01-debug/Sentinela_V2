@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1557)",
+   "TypeScript (1559)",
    "Markdown (177)",
    "SQL (175)",
    "JSON (49)",
@@ -263,7 +263,8 @@
    "secrets": [],
    "actions": [
     "actions/checkout",
-    "actions/setup-node"
+    "actions/setup-node",
+    "actions/upload-artifact"
    ]
   },
   {
@@ -1000,7 +1001,7 @@
   {
    "arquivo": "docs/ROADMAP_Q1_2026.md",
    "titulo": "Q1 2026 — Breakdown de User Stories",
-   "linhas": 158
+   "linhas": 149
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -1100,7 +1101,7 @@
   {
    "arquivo": "docs/prod-readiness.md",
    "titulo": null,
-   "linhas": 126
+   "linhas": 134
   },
   {
    "arquivo": "docs/troubleshooting.md",
@@ -1376,6 +1377,10 @@
    {
     "host": "x.com",
     "arquivos": 2
+   },
+   {
+    "host": "api.exemplo",
+    "arquivos": 1
    },
    {
     "host": "api.lovable.dev",

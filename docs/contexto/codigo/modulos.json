@@ -789,7 +789,7 @@
    "modulo": "components/employees",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 1034,
+   "linhas": 1061,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -859,7 +859,8 @@
    ],
    "pacotes_externos": [
     "lucide-react",
-    "react-i18next"
+    "react-i18next",
+    "react-router-dom"
    ]
   },
   {
@@ -1755,7 +1756,7 @@
    "modulo": "components/ui",
    "arquivos": 127,
    "testes": 5,
-   "linhas": 12306,
+   "linhas": 12349,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4100,6 +4101,7 @@
     "integrations",
     "integrations/lovable",
     "lib",
+    "lib/feature-flags",
     "pages",
     "pages/admin",
     "providers",
@@ -4221,6 +4223,7 @@
    "edges": [],
    "tabelas": [
     "error_reports",
+    "feature_flags",
     "geofences",
     "monitoring_settings"
    ],
@@ -4393,7 +4396,7 @@
    "modulo": "lib/feature-flags",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 30,
+   "linhas": 109,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4408,23 +4411,32 @@
     "useFeatureFlags"
    ],
    "edges": [],
-   "tabelas": [],
+   "tabelas": [
+    "feature_flags"
+   ],
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "feature_flags"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
     "lib",
     "providers"
    ],
-   "depende_de_modulos": [],
+   "depende_de_modulos": [
+    "integrations/supabase"
+   ],
    "pacotes_externos": []
   },
   {
@@ -4527,7 +4539,7 @@
    "modulo": "pages",
    "arquivos": 72,
    "testes": 0,
-   "linhas": 16933,
+   "linhas": 17250,
    "itens_menu": [],
    "telas": [
     "/*",
@@ -5512,6 +5524,7 @@
    "edges": [],
    "tabelas": [
     "companies",
+    "feature_flags",
     "user_roles"
    ],
    "rpcs": [

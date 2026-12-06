@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "90b010815e3f11baa24b1105c4e2494d88df02f7",
+  "commit": "6bebfeab9651aa51b808517bb40e84174dd866a2",
   "branch": "main",
-  "data_commit": "2026-12-05T23:16:10-03:00",
+  "data_commit": "2026-12-06T01:03:27-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "6bebfeab9",
+    "data": "2026-12-06",
+    "assunto": "fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)"
+   },
+   {
+    "sha": "3bfa8323b",
+    "data": "2026-12-06",
+    "assunto": "chore(ci): atualizar supabase/setup-cli para v3 e action-gh-release para v3 (#538)"
+   },
+   {
+    "sha": "e779cbc7d",
+    "data": "2026-12-06",
+    "assunto": "feat(desktop): gerar e publicar o instalador de cada sistema no CI (#533)"
+   },
+   {
+    "sha": "6cfecdeea",
+    "data": "2026-12-06",
+    "assunto": "feat(dlp): OCR em nuvem quando o local não lê a captura (#536)"
+   },
+   {
+    "sha": "cfa1c1dbc",
+    "data": "2026-12-05",
+    "assunto": "docs(agentes): alinhar refs de projeto e estado do build do agente (#539)"
+   },
    {
     "sha": "90b010815",
     "data": "2026-12-05",
@@ -106,34 +131,9 @@
     "sha": "407d510d6",
     "data": "2026-12-05",
     "assunto": "feat(a11y): auditar as telas publicas com axe-core (#509)"
-   },
-   {
-    "sha": "306a172d3",
-    "data": "2026-12-05",
-    "assunto": "docs: corrigir arquitetura, deploy e troubleshooting que descreviam outro sistema (#507)"
-   },
-   {
-    "sha": "b3cb5964a",
-    "data": "2026-12-05",
-    "assunto": "feat(dlp): OCR local no agente para redigir dado sensivel dentro do print (#506)"
-   },
-   {
-    "sha": "ae43bb885",
-    "data": "2026-12-05",
-    "assunto": "test(e2e): cobrir 404, verificacao publica de relatorio e recuperacao de senha (#505)"
-   },
-   {
-    "sha": "77df2ec81",
-    "data": "2026-12-05",
-    "assunto": "fix(i18n): completar traducao de fr, de e it e travar a paridade no CI (#504)"
-   },
-   {
-    "sha": "962cb2e19",
-    "data": "2026-12-05",
-    "assunto": "docs(dlp): refletir o estado real do epico F3 no roadmap (#503)"
    }
   ],
-  "arquivos_mudados_7d": 409,
+  "arquivos_mudados_7d": 408,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -164,6 +164,10 @@
     "mudancas": 28
    },
    {
+    "pasta": "desktop-agent/src/services",
+    "mudancas": 27
+   },
+   {
     "pasta": "src/i18n/locales",
     "mudancas": 27
    },
@@ -172,23 +176,19 @@
     "mudancas": 25
    },
    {
-    "pasta": "desktop-agent/src/services",
-    "mudancas": 24
+    "pasta": "src/components/ui",
+    "mudancas": 25
    },
    {
     "pasta": "scripts/ci/prettier-baseline.json",
     "mudancas": 24
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 24
+    "pasta": ".github/workflows/deploy.yml",
+    "mudancas": 23
    },
    {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 22
-   },
-   {
-    "pasta": ".github/workflows/deploy.yml",
     "mudancas": 22
    },
    {
@@ -226,11 +226,11 @@
     "mudancas": 24
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 22
+    "arquivo": ".github/workflows/deploy.yml",
+    "mudancas": 23
    },
    {
-    "arquivo": ".github/workflows/deploy.yml",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 22
    },
    {
@@ -247,10 +247,14 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "docs/prod-readiness.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "desktop-agent/src/main.ts",
     "mudancas": 8
    },
    {
@@ -266,15 +270,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/desktop-build.yml",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/lint.yml",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/update-deps.yml",
+    "arquivo": ".github/workflows/release.yml",
     "mudancas": 7
    },
    {
-    "arquivo": "desktop-agent/src/main.ts",
+    "arquivo": ".github/workflows/update-deps.yml",
     "mudancas": 7
    },
    {
@@ -286,14 +294,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/desktop-build.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/release.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 6
    }
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 399
+    "commits": 404
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2103,
-  "arquivos_codigo": 1594,
-  "linhas_codigo": 204099,
+  "arquivos_total": 2105,
+  "arquivos_codigo": 1596,
+  "linhas_codigo": 204999,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 207,
   "migrations": 164,
   "cron_jobs": 5,
-  "testes": 183,
+  "testes": 184,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -355,8 +355,8 @@
    "linhas": 49
   },
   "desktop-agent/src": {
-   "arquivos": 27,
-   "linhas": 3839
+   "arquivos": 29,
+   "linhas": 4273
   },
   "desktop-agent/vitest.config.ts": {
    "arquivos": 1,
@@ -448,7 +448,7 @@
   },
   "src/components": {
    "arquivos": 389,
-   "linhas": 44965
+   "linhas": 45035
   },
   "src/config": {
    "arquivos": 1,
@@ -488,7 +488,7 @@
   },
   "src/lib": {
    "arquivos": 44,
-   "linhas": 3158
+   "linhas": 3237
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -496,7 +496,7 @@
   },
   "src/pages": {
    "arquivos": 135,
-   "linhas": 34914
+   "linhas": 35231
   },
   "src/providers": {
    "arquivos": 9,
@@ -550,7 +550,7 @@
   },
   {
    "arquivo": "src/pages/ViolationsPage.tsx",
-   "linhas": 846
+   "linhas": 857
   },
   {
    "arquivo": "src/pages/ProjectsPage.tsx",
@@ -637,7 +637,7 @@
    "linhas": 541
   },
   {
-   "arquivo": "supabase/functions/slack-notify/index.ts",
+   "arquivo": "src/pages/DevicesPage.tsx",
    "linhas": 532
   }
  ],
@@ -647,7 +647,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 30
+  "arquivos_acima_500_linhas": 32
  },
  "todos": [
   {

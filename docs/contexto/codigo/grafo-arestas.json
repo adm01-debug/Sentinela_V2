@@ -73,6 +73,7 @@
    "desktop-agent/src/config.ts",
    "desktop-agent/src/services/dataSender.ts",
    "desktop-agent/src/services/dlp/dlpEngine.ts",
+   "desktop-agent/src/services/ocrCloud.ts",
    "desktop-agent/src/services/ocrService.ts",
    "desktop-agent/src/services/privacy/imagePrivacy.ts",
    "desktop-agent/src/services/privacy/screenRedaction.ts"
@@ -2906,6 +2907,9 @@
   "src/lib/feature-flags/exports.ts": [
    "src/lib/feature-flags/index.ts",
    "src/lib/feature-flags/provider.tsx"
+  ],
+  "src/lib/feature-flags/index.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/lib/feature-flags/provider.tsx": [
    "src/lib/feature-flags/index.ts"

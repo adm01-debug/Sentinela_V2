@@ -3345,6 +3345,7 @@
     "useEffect",
     "useMemo",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useRecordViolationAction",

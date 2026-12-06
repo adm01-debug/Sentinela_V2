@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 183,
+ "total": 184,
  "por_tipo": {
   "contrato": 3,
   "e2e": 5,
-  "unit": 175
+  "unit": 176
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 129
+   "arquivos": 130
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -47,6 +47,15 @@
     "desktop-agent/src/services/dlp/fingerprintMatcher.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "desktop-agent/src/services/ocrCloud.test.ts",
+   "tipo": "unit",
+   "linhas": 154,
+   "testa": [
+    "desktop-agent/src/services/ocrCloud.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "desktop-agent/src/services/ocrService.test.ts",
@@ -1747,6 +1756,7 @@
  "sql": [],
  "cobertura_por_arquivo": {
   "desktop-agent/src/services/dlp/fingerprintMatcher.ts": 2,
+  "desktop-agent/src/services/ocrCloud.ts": 1,
   "desktop-agent/src/services/ocrService.ts": 1,
   "desktop-agent/src/services/ocrTesseract.ts": 1,
   "desktop-agent/src/services/privacy/imagePrivacy.ts": 1,

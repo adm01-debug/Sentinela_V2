@@ -1736,7 +1736,7 @@
     "EmployeeTable"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 348,
    "dominio": "components/employees",
    "hooks_locais": [
     "useTranslation"
@@ -4334,7 +4334,7 @@
     "ImageGallery"
    ],
    "export_default": null,
-   "linhas": 40,
+   "linhas": 83,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -5905,7 +5905,7 @@
     "FeatureFlagsProvider"
    ],
    "export_default": null,
-   "linhas": 17,
+   "linhas": 50,
    "dominio": "lib/feature-flags",
    "hooks_locais": [
     "useFeatureFlags"
@@ -7252,7 +7252,7 @@
     "DevicesPage"
    ],
    "export_default": "DevicesPage",
-   "linhas": 278,
+   "linhas": 532,
    "dominio": "pages",
    "hooks_locais": [
     "useChartColors",
@@ -7721,7 +7721,7 @@
     "ScreenshotsPage"
    ],
    "export_default": "ScreenshotsPage",
-   "linhas": 89,
+   "linhas": 141,
    "dominio": "pages",
    "hooks_locais": [
     "useEmployees",
@@ -7956,7 +7956,7 @@
     "ViolationsPage"
    ],
    "export_default": "ViolationsPage",
-   "linhas": 846,
+   "linhas": 857,
    "dominio": "pages",
    "hooks_locais": [
     "useChartColors",
