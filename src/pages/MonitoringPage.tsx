@@ -24,6 +24,7 @@ import { KeystrokeActivityCard } from '@/components/KeystrokeActivityCard';
 import { ProductivityCard } from '@/components/ProductivityCard';
 import { LiveViewCard } from '@/components/LiveViewCard';
 import { ScreenCapturesCard } from '@/components/ScreenCapturesCard';
+import { OcrTelemetriaCard } from '@/components/OcrTelemetriaCard';
 
 const statusColors: Record<string, string> = {
   online: 'bg-success',
@@ -132,6 +133,8 @@ export default function MonitoringPage() {
         <Card><CardContent className="pt-4 text-center"><Monitor className="h-5 w-5 mx-auto text-destructive" /><p className="text-2xl font-bold mt-1">{stats.busy}</p><p className="text-xs text-muted-foreground">Ocupados</p></CardContent></Card>
         <Card><CardContent className="pt-4 text-center"><WifiOff className="h-5 w-5 mx-auto text-muted-foreground" /><p className="text-2xl font-bold mt-1">{stats.offline}</p><p className="text-xs text-muted-foreground">Offline</p></CardContent></Card>
       </div>
+
+      <OcrTelemetriaCard />
 
       {/* Charts */}
       <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
