@@ -157,6 +157,7 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
   );
 
   let empresasGravadas = 0;
+  const idsEspelhoEmpresa = new Set<string>();
   for (const e of (empresas ?? []) as Array<Record<string, unknown>>) {
     const id = e.id as string;
     const papeis: string[] = ["cliente"];
@@ -181,7 +182,21 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
       },
       p_origem_atualizada_em: e.updated_at,
     });
-    if (!erroEmpresa) empresasGravadas++;
+    if (!erroEmpresa) {
+      empresasGravadas++;
+      idsEspelhoEmpresa.add(id);
+    }
+  }
+
+  const espelhoPorOrigem = new Map<string, string>();
+  if (idsEspelhoEmpresa.size > 0) {
+    const { data: espelhos } = await destino
+      .from("empresas_espelho")
+      .select("id, origem_id")
+      .in("origem_id", [...idsEspelhoEmpresa]);
+    for (const e of (espelhos ?? []) as Array<{ id: string; origem_id: string }>) {
+      espelhoPorOrigem.set(e.origem_id, e.id);
+    }
   }
 
   const { data: contatos } = await origem
@@ -196,6 +211,7 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
     const { error: erroContato } = await destino.from("contatos_empresa_espelho").upsert(
       {
         origem_id: c.id,
+        empresa_espelho_id: espelhoPorOrigem.get(c.company_id as string) ?? null,
         empresa_origem_id: c.company_id,
         nome: c.first_name,
         sobrenome: c.last_name,
@@ -286,6 +302,7 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
   );
 
   let produtosGravados = 0;
+  const idsEspelhoProduto = new Set<string>();
   for (const p of (produtos ?? []) as Array<Record<string, unknown>>) {
     const materiais = Array.isArray(p.materials) ? (p.materials as string[]).join(", ") : null;
 
@@ -304,7 +321,21 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
       },
       { onConflict: "fonte,origem_id" }
     );
-    if (!erro) produtosGravados++;
+    if (!erro) {
+      produtosGravados++;
+      idsEspelhoProduto.add(p.id as string);
+    }
+  }
+
+  const espelhoProdutoPorOrigem = new Map<string, string>();
+  if (idsEspelhoProduto.size > 0) {
+    const { data: espelhos } = await destino
+      .from("produtos_espelho")
+      .select("id, origem_id")
+      .in("origem_id", [...idsEspelhoProduto]);
+    for (const e of (espelhos ?? []) as Array<{ id: string; origem_id: string }>) {
+      espelhoProdutoPorOrigem.set(e.origem_id, e.id);
+    }
   }
 
   const { data: opcoes } = await origem
@@ -333,6 +364,7 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
     const { error: erro } = await destino.from("produto_tecnicas_espelho").upsert(
       {
         origem_id: o.id,
+        produto_espelho_id: espelhoProdutoPorOrigem.get(o.product_id as string) ?? null,
         produto_origem_id: o.product_id,
         tecnica: nomeTecnica.get(o.technique_id as string) ?? "nao informada",
         local_aplicacao: posicoes,
