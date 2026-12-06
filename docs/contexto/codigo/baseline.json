@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c60e8714ac2a004e1f7995928ec3cd80e37c7fc1",
+  "commit": "0b37bc873d47d6db88f5e955582643ce2548f9cf",
   "branch": "main",
-  "data_commit": "2026-12-06T02:26:01-03:00",
+  "data_commit": "2026-12-06T14:54:56-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "0b37bc873",
+    "data": "2026-12-06",
+    "assunto": "test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)"
+   },
+   {
+    "sha": "231aeb790",
+    "data": "2026-12-06",
+    "assunto": "feat(desktop): empacotar e inicializar o agente no macOS e no Linux (#534)"
+   },
    {
     "sha": "c60e8714a",
     "data": "2026-12-06",
@@ -121,19 +131,9 @@
     "sha": "2d0e47ccb",
     "data": "2026-12-05",
     "assunto": "feat(screenshots): abrir a captura num lightbox com zoom (#513)"
-   },
-   {
-    "sha": "ef310bfc9",
-    "data": "2026-12-05",
-    "assunto": "feat(a11y): ligar o modo daltonismo nas configuracoes de seguranca (#512)"
-   },
-   {
-    "sha": "552159dbe",
-    "data": "2026-12-05",
-    "assunto": "fix(a11y): traduzir os skip links e liberar o tabindex apos o foco (#511)"
    }
   ],
-  "arquivos_mudados_7d": 412,
+  "arquivos_mudados_7d": 443,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -146,6 +146,10 @@
    {
     "pasta": "src/routes/AppRoutes.tsx",
     "mudancas": 43
+   },
+   {
+    "pasta": "desktop-agent/src/services",
+    "mudancas": 36
    },
    {
     "pasta": "src/pages/__tests__",
@@ -162,10 +166,6 @@
    {
     "pasta": "scripts/ci/eslint-baseline.json",
     "mudancas": 28
-   },
-   {
-    "pasta": "desktop-agent/src/services",
-    "mudancas": 27
    },
    {
     "pasta": "src/i18n/locales",
@@ -246,6 +246,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "desktop-agent/src/main.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/agentes/banco.md",
     "mudancas": 9
    },
@@ -254,7 +258,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "desktop-agent/src/main.ts",
+    "arquivo": ".github/workflows/desktop-build.yml",
     "mudancas": 8
    },
    {
@@ -268,10 +272,6 @@
    {
     "arquivo": "supabase/functions/delete-user-data/index.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/desktop-build.yml",
-    "mudancas": 7
    },
    {
     "arquivo": ".github/workflows/lint.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 406
+    "commits": 408
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2107,
-  "arquivos_codigo": 1598,
-  "linhas_codigo": 205103,
+  "arquivos_total": 2136,
+  "arquivos_codigo": 1610,
+  "linhas_codigo": 206087,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 207,
   "migrations": 164,
   "cron_jobs": 5,
-  "testes": 185,
+  "testes": 193,
   "workflows": 14,
   "scripts": 49,
-  "docs_md": 177
+  "docs_md": 178
  },
  "por_pasta": {
   "benchmarks/api-performance.ts": {
@@ -355,8 +355,8 @@
    "linhas": 49
   },
   "desktop-agent/src": {
-   "arquivos": 29,
-   "linhas": 4273
+   "arquivos": 37,
+   "linhas": 5066
   },
   "desktop-agent/vitest.config.ts": {
    "arquivos": 1,
@@ -471,8 +471,8 @@
    "linhas": 24
   },
   "src/hooks": {
-   "arquivos": 507,
-   "linhas": 40658
+   "arquivos": 511,
+   "linhas": 40849
   },
   "src/i18n": {
    "arquivos": 1,
@@ -601,6 +601,10 @@
    "linhas": 614
   },
   {
+   "arquivo": "desktop-agent/src/main.ts",
+   "linhas": 610
+  },
+  {
    "arquivo": "src/hooks/useSIEMPage.ts",
    "linhas": 604
   },
@@ -635,10 +639,6 @@
   {
    "arquivo": "src/pages/WorkSchedulesPage.tsx",
    "linhas": 541
-  },
-  {
-   "arquivo": "src/pages/DevicesPage.tsx",
-   "linhas": 532
   }
  ],
  "qualidade": {

@@ -2345,7 +2345,7 @@
     "src/components/ui/SearchAutocomplete.tsx",
     "src/hooks/index.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useDebounceCallback.ts",
@@ -3872,7 +3872,7 @@
    "canais_realtime": [],
    "usado_por": 0,
    "usado_por_arquivos": [],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useFormContext.ts",
@@ -5364,7 +5364,7 @@
     "src/components/onboarding/OnboardingChecklist.tsx",
     "src/hooks/index.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useLockBodyScroll.ts",
@@ -6655,7 +6655,7 @@
    "canais_realtime": [],
    "usado_por": 0,
    "usado_por_arquivos": [],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/usePan.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c60e8714ac2a004e1f7995928ec3cd80e37c7fc1` (2026-12-06T02:26:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b37bc873d47d6db88f5e955582643ce2548f9cf` (2026-12-06T14:54:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1561), Markdown (177), SQL (175), JSON (49), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1573), Markdown (178), SQL (175), JSON (49), JavaScript (39), YAML (37), Shell (25), HTML (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2107 |
-| arquivos_codigo | 1598 |
-| linhas_codigo | 205103 |
+| arquivos_total | 2136 |
+| arquivos_codigo | 1610 |
+| linhas_codigo | 206087 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
@@ -48,21 +48,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 207 |
 | migrations | 164 |
 | cron_jobs | 5 |
-| testes | 185 |
+| testes | 193 |
 | workflows | 14 |
 | scripts | 49 |
-| docs_md | 177 |
+| docs_md | 178 |
 
 ## Onde ficam as coisas
 - telas: src/pages (77)
 - componentes: src/components (346), src/pages (119), src/providers (9)
 - hooks: src/hooks (500), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
-- testes: co-localizado (*.test) (131), co-localizado (__tests__) (35), outro (14)
+- testes: co-localizado (*.test) (135), co-localizado (__tests__) (39), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
-- docs: docs (94), (raiz) (16), .github (1)
+- docs: docs (95), (raiz) (16), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (98%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -303,9 +303,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/config.toml (16)
 - src/constants/routes.ts (13)
 - src/integrations/supabase/types.ts (11)
+- desktop-agent/src/main.ts (9)
 - docs/agentes/banco.md (9)
 - docs/prod-readiness.md (9)
-- desktop-agent/src/main.ts (8)
 
 ## Workflows
 - `ci.yml` — CI (pull_request, push)
@@ -360,6 +360,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/ACCESSIBILITY.md` — Accessibility Guide (22 linhas)
 - `docs/ADMIN_GUIDE.md` — Admin Guide (7 linhas)
 - `docs/ADR.md` — 📐 Architecture Decision Records (ADRs) (58 linhas)
+- `docs/AGENTE_MACOS_LINUX.md` — Agente desktop no macOS e no Linux (115 linhas)
 - `docs/ANALYTICS.md` — Analytics & Monitoring (13 linhas)
 - `docs/API.md` — API Reference (43 linhas)
 - `docs/API_KEYS.md` — API Keys (40 linhas)
@@ -427,7 +428,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/README.md` — Sentinela Documentation (23 linhas)
 - `docs/RELEASE_PROCESS.md` — Release Process Guide (69 linhas)
 - `docs/ROADMAP_2026.md` — Roadmap 2026 — SENTINELA Enterprise (128 linhas)
-- `docs/ROADMAP_Q1_2026.md` — Q1 2026 — Breakdown de User Stories (149 linhas)
+- `docs/ROADMAP_Q1_2026.md` — Q1 2026 — Breakdown de User Stories (162 linhas)
 - `docs/RUNBOOK.md` — Operations Runbook (140 linhas)
 - `docs/SCALING.md` — Scaling Guide (134 linhas)
 - `docs/SECURITY_AUDIT.md` — Security Audit Guide (52 linhas)
@@ -454,6 +455,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-06 `0b37bc873` test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)
+- 2026-12-06 `231aeb790` feat(desktop): empacotar e inicializar o agente no macOS e no Linux (#534)
 - 2026-12-06 `c60e8714a` docs: troubleshooting do agente macOS/Linux (Gatekeeper, AppImage, deb) (#544)
 - 2026-12-06 `800360d20` feat(seguranca): aviso de inatividade e auto-logout da sessao ligados (#543)
 - 2026-12-06 `6bebfeab9` fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)
@@ -467,8 +470,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `3d184aa2e` feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)
 - 2026-12-05 `819b4aa9b` fix(ui): expor os componentes de carregamento no barril do ui (#529)
 - 2026-12-05 `6b1911b39` chore(filters): remover mock morto do useSavedFilters (#530)
-- 2026-12-05 `9260aff7f` feat(admin): registrar em audit_logs quem foi removido da conta (#526)
-- 2026-12-05 `f44c0d29e` feat(users): exportar a lista de usuarios em CSV (#522)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

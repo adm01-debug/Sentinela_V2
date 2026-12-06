@@ -8,11 +8,14 @@
    "desktop-agent/src/services/auth.ts",
    "desktop-agent/src/services/autoUpdater.ts",
    "desktop-agent/src/services/dataSender.ts",
+   "desktop-agent/src/services/displayServer.ts",
    "desktop-agent/src/services/dlp/clipboardDLP.ts",
    "desktop-agent/src/services/dlp/policySync.ts",
    "desktop-agent/src/services/idleDetector.ts",
    "desktop-agent/src/services/keystroke.ts",
    "desktop-agent/src/services/ocrTesseract.ts",
+   "desktop-agent/src/services/onboarding.ts",
+   "desktop-agent/src/services/permissions.ts",
    "desktop-agent/src/services/printScreenBlocker.ts",
    "desktop-agent/src/services/screenshot.ts",
    "desktop-agent/src/services/usbBlocker.ts",
@@ -60,6 +63,9 @@
   "desktop-agent/src/services/ocrTesseract.ts": [
    "desktop-agent/src/services/ocrService.ts"
   ],
+  "desktop-agent/src/services/onboarding.ts": [
+   "desktop-agent/src/services/permissions.ts"
+  ],
   "desktop-agent/src/services/printScreenBlocker.ts": [
    "desktop-agent/src/services/dataSender.ts"
   ],
@@ -72,9 +78,11 @@
   "desktop-agent/src/services/screenshot.ts": [
    "desktop-agent/src/config.ts",
    "desktop-agent/src/services/dataSender.ts",
+   "desktop-agent/src/services/displayServer.ts",
    "desktop-agent/src/services/dlp/dlpEngine.ts",
    "desktop-agent/src/services/ocrCloud.ts",
    "desktop-agent/src/services/ocrService.ts",
+   "desktop-agent/src/services/portalScreenshot.ts",
    "desktop-agent/src/services/privacy/imagePrivacy.ts",
    "desktop-agent/src/services/privacy/screenRedaction.ts"
   ],

@@ -3,14 +3,14 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1561)",
-   "Markdown (177)",
+   "TypeScript (1573)",
+   "Markdown (178)",
    "SQL (175)",
    "JSON (49)",
    "JavaScript (39)",
    "YAML (37)",
-   "Shell (23)",
-   "HTML (4)"
+   "Shell (25)",
+   "HTML (5)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -664,6 +664,11 @@
    "linhas": 58
   },
   {
+   "arquivo": "docs/AGENTE_MACOS_LINUX.md",
+   "titulo": "Agente desktop no macOS e no Linux",
+   "linhas": 115
+  },
+  {
    "arquivo": "docs/ANALYTICS.md",
    "titulo": "Analytics & Monitoring",
    "linhas": 13
@@ -1001,7 +1006,7 @@
   {
    "arquivo": "docs/ROADMAP_Q1_2026.md",
    "titulo": "Q1 2026 — Breakdown de User Stories",
-   "linhas": 149
+   "linhas": 162
   },
   {
    "arquivo": "docs/RUNBOOK.md",

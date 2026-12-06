@@ -5,20 +5,20 @@
   "vitest",
   "playwright"
  ],
- "total": 185,
+ "total": 193,
  "por_tipo": {
   "contrato": 3,
   "e2e": 5,
-  "unit": 177
+  "unit": 185
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 131
+   "arquivos": 135
   },
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 35
+   "arquivos": 39
   },
   {
    "padrao": "outro",
@@ -30,6 +30,15 @@
   }
  ],
  "arquivos": [
+  {
+   "arquivo": "desktop-agent/src/services/displayServer.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "desktop-agent/src/services/displayServer.ts"
+   ],
+   "casos": 10
+  },
   {
    "arquivo": "desktop-agent/src/services/dlp/fingerprintMatcher.scan.test.ts",
    "tipo": "unit",
@@ -74,6 +83,34 @@
     "desktop-agent/src/services/ocrTesseract.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "desktop-agent/src/services/onboarding.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "desktop-agent/src/services/onboarding.ts",
+    "desktop-agent/src/services/permissions.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "desktop-agent/src/services/permissions.test.ts",
+   "tipo": "unit",
+   "linhas": 94,
+   "testa": [
+    "desktop-agent/src/services/permissions.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "desktop-agent/src/services/portalScreenshot.test.ts",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [
+    "desktop-agent/src/services/portalScreenshot.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "e2e/a11y.spec.ts",
@@ -386,6 +423,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/hooks/__tests__/useDebounce.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/hooks/useDebounce.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/__tests__/useExport.test.ts",
    "tipo": "unit",
    "linhas": 43,
@@ -395,6 +441,24 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/__tests__/useForm.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/hooks/useForm.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useLocalStorage.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [
+    "src/hooks/useLocalStorage.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/useOcrTelemetria.test.ts",
    "tipo": "unit",
    "linhas": 77,
@@ -402,6 +466,15 @@
     "src/hooks/useOcrTelemetria.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/__tests__/usePagination.test.ts",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/hooks/usePagination.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useWorker.test.tsx",
@@ -1764,10 +1837,14 @@
  ],
  "sql": [],
  "cobertura_por_arquivo": {
+  "desktop-agent/src/services/displayServer.ts": 1,
   "desktop-agent/src/services/dlp/fingerprintMatcher.ts": 2,
   "desktop-agent/src/services/ocrCloud.ts": 1,
   "desktop-agent/src/services/ocrService.ts": 1,
   "desktop-agent/src/services/ocrTesseract.ts": 1,
+  "desktop-agent/src/services/onboarding.ts": 1,
+  "desktop-agent/src/services/permissions.ts": 2,
+  "desktop-agent/src/services/portalScreenshot.ts": 1,
   "desktop-agent/src/services/privacy/imagePrivacy.ts": 1,
   "desktop-agent/src/services/privacy/screenRedaction.ts": 1,
   "scripts/ci/checar-cron.mjs": 1,
@@ -1859,7 +1936,7 @@
   "src/hooks/useDailyJourney.ts": 1,
   "src/hooks/useDashboard.ts": 2,
   "src/hooks/useDashboardLayout.ts": 1,
-  "src/hooks/useDebounce.ts": 1,
+  "src/hooks/useDebounce.ts": 2,
   "src/hooks/useDevicesPage.ts": 1,
   "src/hooks/useDisputeMetrics.ts": 1,
   "src/hooks/useDlpFingerprintsPage.ts": 1,
@@ -1872,6 +1949,7 @@
   "src/hooks/useExport.ts": 1,
   "src/hooks/useFeatureFlagsPage.ts": 1,
   "src/hooks/useFilter.ts": 1,
+  "src/hooks/useForm.ts": 1,
   "src/hooks/useGamification.ts": 1,
   "src/hooks/useGamificationPage.ts": 1,
   "src/hooks/useGeofenceEvents.ts": 1,
@@ -1881,11 +1959,11 @@
   "src/hooks/useInternetAccessPage.ts": 1,
   "src/hooks/useKeystrokeDetailsPage.ts": 1,
   "src/hooks/useList.ts": 1,
-  "src/hooks/useLocalStorage.ts": 1,
+  "src/hooks/useLocalStorage.ts": 2,
   "src/hooks/useMitreMappingPage.ts": 1,
   "src/hooks/useMitreTechniques.ts": 1,
   "src/hooks/useOcrTelemetria.ts": 1,
-  "src/hooks/usePagination.ts": 1,
+  "src/hooks/usePagination.ts": 2,
   "src/hooks/usePlanChangeRequests.ts": 1,
   "src/hooks/usePolicies.ts": 1,
   "src/hooks/usePolicyAckPendings.ts": 1,
@@ -2185,7 +2263,6 @@
    "src/hooks/useFocusVisible.ts",
    "src/hooks/useFocusWithin.ts",
    "src/hooks/useForceUpdate.ts",
-   "src/hooks/useForm.ts",
    "src/hooks/useFormContext.ts",
    "src/hooks/useFormState.ts",
    "src/hooks/useFormValidation.ts",

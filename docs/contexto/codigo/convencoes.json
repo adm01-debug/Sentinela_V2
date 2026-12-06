@@ -21,8 +21,8 @@
    "src/stores (34)"
   ],
   "testes": [
-   "co-localizado (*.test) (131)",
-   "co-localizado (__tests__) (35)",
+   "co-localizado (*.test) (135)",
+   "co-localizado (__tests__) (39)",
    "outro (14)"
   ],
   "edge_functions": "supabase/functions",
@@ -33,7 +33,7 @@
    "scripts/ai-context (2)"
   ],
   "docs": [
-   "docs (94)",
+   "docs (95)",
    "(raiz) (16)",
    ".github (1)"
   ]
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)",
+   "feat(desktop): empacotar e inicializar o agente no macOS e no Linux (#534)",
    "docs: troubleshooting do agente macOS/Linux (Gatekeeper, AppImage, deb) (#544)",
    "feat(seguranca): aviso de inatividade e auto-logout da sessao ligados (#543)",
-   "fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)",
-   "chore(ci): atualizar supabase/setup-cli para v3 e action-gh-release para v3 (#538)",
-   "feat(desktop): gerar e publicar o instalador de cada sistema no CI (#533)"
+   "fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
