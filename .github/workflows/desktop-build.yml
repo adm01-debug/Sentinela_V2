@@ -6,6 +6,12 @@ on:
     paths: ["desktop-agent/**", ".github/workflows/desktop-build.yml"]
 permissions:
   contents: read
+# O workflow dispara em push e em pull_request, entao o mesmo commit rodava
+# duas vezes em paralelo. Os dois runs baixavam o `fpm` no mesmo instante e um
+# deles morria com "rename ... file exists". Um run por ref basta.
+concurrency:
+  group: desktop-build-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   # The desktop agent depends on native modules (iohook, screenshot-desktop,
   # active-win), so it is type-checked and bundled on each of the three target
@@ -52,13 +58,13 @@ jobs:
       # --dir gera o app despacotado dos alvos daquele sistema. Prova que a
       # configuracao de mac (dmg) e linux (deb/rpm/AppImage) e valida, sem
       # assinar nem publicar nada.
-      # Cache proprio: o cache compartilhado do electron-builder falha de forma
-      # intermitente ao baixar o `fpm` ("rename ... file exists") quando dois
-      # jobs resolvem a mesma versao ao mesmo tempo.
+      # Cache proprio por job: o cache compartilhado do electron-builder falha
+      # de forma intermitente ao baixar o `fpm` ("rename ... file exists")
+      # quando dois jobs do mesmo run resolvem a mesma versao ao mesmo tempo.
       - name: Pacote nao assinado para este sistema
         run: npx electron-builder --dir --publish never
         env:
-          ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
+          ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-${{ matrix.os }}-${{ strategy.job-index }}
       # `--dir` valida o empacotamento, mas nao produz arquivo instalavel. Este
       # passo gera o instalador do sistema corrente e o publica como artefato,
       # para que o build possa ser baixado e testado numa maquina real.
