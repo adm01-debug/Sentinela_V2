@@ -1,15 +1,6 @@
 {
   "alertas": [
     {
-      "detalhe": [
-        "_arquivo_gamification_leaderboard",
-        "_arquivo_productivity_metrics",
-        "cron_secrets",
-        "rate_limit_buckets"
-      ],
-      "tipo": "rls_sem_policy"
-    },
-    {
       "detalhe": ["singu: 2026-12-06T20:08Z"],
       "tipo": "fonte_sincronizacao_falhou"
     },
@@ -26,7 +17,7 @@
     },
     "historico": {
       "bytes": 19111936,
-      "linhas": 14387,
+      "linhas": 14388,
       "mais_antigo": "2026-09-11T17:00:00Z",
       "mais_de_7_dias": 11785
     },
@@ -122,7 +113,7 @@
         "chama": ["net.http_post"],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 288,
-        "execucoes_7d": 1402,
+        "execucoes_7d": 1403,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "siem-forwarder-every-5min",
@@ -597,7 +588,7 @@
     ],
     "whatsapp_config": []
   },
-  "medido_em": "2026-12-06T23:50:35Z",
+  "medido_em": "2026-12-06T23:53:37Z",
   "resumo": {
     "cron_ativos": 9,
     "cron_jobs": 9,
@@ -1457,7 +1448,7 @@
     {
       "bytes": 1245184,
       "citada_no_banco": true,
-      "linhas": 2168,
+      "linhas": 2169,
       "linhas_exatas": true,
       "nome": "edge_function_logs",
       "policies": 1,

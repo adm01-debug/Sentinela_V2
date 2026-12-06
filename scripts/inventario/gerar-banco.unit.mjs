@@ -86,6 +86,17 @@ test("versoesDoRepo ignora _foreign/ e _superseded/ e le so o prefixo numerico",
   assert.ok(versoes.every((v) => /^\d+$/.test(v)));
 });
 
+test("tabela com RLS e sem policy de proposito nao vira alerta", () => {
+  const tabelas = [
+    { nome: "cron_secrets", rls: true, policies: 0, linhas: 3, citada_no_banco: true },
+    { nome: "rate_limit_buckets", rls: true, policies: 0, linhas: 9, citada_no_banco: true },
+    { nome: "esquecida", rls: true, policies: 0, linhas: 1, citada_no_banco: true },
+  ];
+  const inv = montarInventario({ ...dado([]), tabelas }, {});
+  const alerta = inv.alertas.find((a) => a.tipo === "rls_sem_policy");
+  assert.deepEqual(alerta?.detalhe, ["esquecida"]);
+});
+
 test("montarInventario sinaliza fonte de sincronizacao que falhou", () => {
   const inv = montarInventario(
     {

@@ -126,6 +126,16 @@ export const LEDGER_TOLERANCIA = { versoesRecentes: 20, registrosPct: 10 };
 export const ehTabelaIgnorada = (nome) =>
   /_partitioned_\d{4}_\d{2}$/.test(nome) || nome.startsWith("_arquivo_");
 
+/**
+ * Tabela com RLS ligada e zero policy que e assim de proposito. As duas decisoes estao escritas
+ * nas migrations e nao sao esquecimento:
+ *  - `cron_secrets` (20261203190000, linha 232): segredo de cron, so service_role le.
+ *  - `rate_limit_buckets` (20261203230000, linha 219): contador, so SECURITY DEFINER toca.
+ * Sem esta lista o alerta acusaria as duas em todo run e ninguem olharia mais para ele.
+ */
+export const ehSemPolicyDeProposito = (nome) =>
+  nome === "cron_secrets" || nome === "rate_limit_buckets";
+
 /** Palavras que o regex de `CREATE TABLE` captura quando o SQL nao e um CREATE TABLE de verdade. */
 const NAO_E_TABELA = new Set(["for", "public", "to", "em", "as", "if", "not", "exists", "select"]);
 
@@ -291,7 +301,15 @@ export function montarInventario(dado, uso, edges = compararEdges(null, [])) {
   // cima, rolbypassrls). Pode ser de proposito (tabela so-interna), mas hoje fica invisivel: nem
   // tabela_sem_rls (tem RLS) nem nenhum outro alerta aponta — inclusive tabela vazia hoje (ex. um
   // cofre de credencial ainda sem linha) merece o aviso do mesmo jeito.
-  const rlsSemPolicy = tabelas.filter((t) => t.rls && t.policies === 0).map((t) => t.nome);
+  const rlsSemPolicy = tabelas
+    .filter(
+      (t) =>
+        t.rls &&
+        t.policies === 0 &&
+        !ehSemPolicyDeProposito(t.nome) &&
+        !t.nome.startsWith("_arquivo_")
+    )
+    .map((t) => t.nome);
   if (rlsSemPolicy.length) alertas.push({ tipo: "rls_sem_policy", detalhe: rlsSemPolicy });
   const cronRuim = dado.cron.jobs
     .filter((j) => j.ativo && j.taxa_falha_7d_pct >= LIMIARES.taxaFalhaCronPct)
