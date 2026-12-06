@@ -28,26 +28,26 @@ débito (`lint`, `quality`, `test`) foi resolvido trocando ESLint/Prettier estri
 
 Qualquer mudança nos campos abaixo atualiza **esta tabela** no mesmo PR.
 
-| Campo                       | Estado canônico (medido)                                                                                                                                                                                                     |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Branch protection em `main` | **NÃO EXISTE** — a API responde `404 Branch not protected`. Sem required check, sem revisão obrigatória, sem histórico linear. Push direto em `main` é tecnicamente possível: a proibição é regra do dono, não trava técnica |
-| Merge                       | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · **`allow_auto_merge=false`** · **`delete_branch_on_merge=false`** · `allow_update_branch=false`                                          |
-| Squash                      | `squash_merge_commit_message=COMMIT_MESSAGES` · `squash_merge_commit_title=COMMIT_OR_PR_TITLE`                                                                                                                               |
-| Environments                | **3**: `copilot` · `Preview` · `Production` — **nenhum** com protection rule, nenhum com deployment branch policy, `can_admins_bypass=true`, e **nenhum com secret**                                                         |
-| Actions                     | `enabled=true` · `allowed_actions=all` · **`sha_pinning_required=false`**                                                                                                                                                    |
-| Secrets do repo             | **3**: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY`                                                                                                                                                           |
-| Variables do repo           | **0**                                                                                                                                                                                                                        |
+| Campo                       | Estado canônico (medido)                                                                                                                                                                                                                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Branch protection em `main` | **NÃO EXISTE** — a API responde `404 Branch not protected`. Sem required check, sem revisão obrigatória, sem histórico linear. Push direto em `main` é tecnicamente possível: a proibição é regra do dono, não trava técnica                                                                                 |
+| Merge                       | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · **`allow_auto_merge=false`** · **`delete_branch_on_merge=false`** · `allow_update_branch=false`                                                                                                                          |
+| Squash                      | `squash_merge_commit_message=COMMIT_MESSAGES` · `squash_merge_commit_title=COMMIT_OR_PR_TITLE`                                                                                                                                                                                                               |
+| Environments                | **3**: `copilot` · `Preview` · `Production` — **nenhum** com protection rule, nenhum com deployment branch policy, `can_admins_bypass=true`, e **nenhum com secret**                                                                                                                                         |
+| Actions                     | `enabled=true` · `allowed_actions=all` · **`sha_pinning_required=false`**                                                                                                                                                                                                                                    |
+| Secrets do repo             | **8**: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` (`GET /actions/secrets`, 2026-12-06). Só os dois primeiros são consumidos por workflow (`deploy.yml`); `SNYK_TOKEN` **não** existe |
+| Variables do repo           | **0**                                                                                                                                                                                                                                                                                                        |
 
 Consequências que custam retrabalho se ignoradas:
 
 - **Auto-merge está desligado** (`allow_auto_merge=false`): não existe "marcar auto-merge e sair" neste
   repo. Merge é chamada explícita. E como `delete_branch_on_merge=false`, **apague a branch você**
   depois do squash.
-- **Os secrets que existem não são usados pelos workflows de deploy.** Os únicos `secrets.*` que
-  aparecem em `.github/workflows/` são `SUPABASE_ACCESS_TOKEN` e `SUPABASE_DB_PASSWORD` (`deploy.yml`,
-  migration + edge functions), `SNYK_TOKEN` (`security.yml`, opcional — o passo é condicional) e
-  `GITHUB_TOKEN`. `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_KEY` existem no repo mas não
-  são usados por nenhum workflow.
+- **Os secrets cadastrados não são todos usados.** Workflow consome só `SUPABASE_ACCESS_TOKEN` e
+  `SUPABASE_DB_PASSWORD` (`deploy.yml`), além de `GITHUB_TOKEN` automático. `SUPABASE_URL`,
+  `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY` e os três da Vercel (`VERCEL_TOKEN`, `VERCEL_ORG_ID`,
+  `VERCEL_PROJECT_ID`) estão cadastrados mas nenhum workflow os lê. `SNYK_TOKEN` não existe: o passo
+  do Snyk em `security.yml` é condicional e simplesmente não roda.
 - **`deploy.yml` não usa mais Vercel.** Desde 2026-11-21 ele **audita** o deployment de produção da
   Vercel (app `vercel[bot]`): confirma que existe deployment de produção para o commit e falha se não
   houver. Não publica nada, para não competir com a integração nativa. O workflow citado antes
