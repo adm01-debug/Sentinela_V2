@@ -8,10 +8,10 @@ Promo/Cliente precisa ter.
 
 ### Pacotes gerados
 
-| Formato     | Distribuicoes                  | Comando de instalacao                                                                             |
-| ----------- | ------------------------------ | ------------------------------------------------------------------------------------------------- |
-| `.deb`      | Ubuntu, Debian, Mint, Pop!_OS  | `sudo apt install ./sentinela-agent_<versao>_amd64.deb`                                           |
-| `.AppImage` | Qualquer distro x86_64         | `chmod +x Sentinela-Agent-<versao>-x86_64.AppImage && ./Sentinela-Agent-<versao>-x86_64.AppImage` |
+| Formato     | Distribuicoes                 | Comando de instalacao                                                                             |
+| ----------- | ----------------------------- | ------------------------------------------------------------------------------------------------- |
+| `.deb`      | Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./sentinela-agent_<versao>_amd64.deb`                                           |
+| `.AppImage` | Qualquer distro x86_64        | `chmod +x Sentinela-Agent-<versao>-x86_64.AppImage && ./Sentinela-Agent-<versao>-x86_64.AppImage` |
 
 O `.deb` instala em `/opt/Sentinela Agent/` e cria o atalho no menu.
 
