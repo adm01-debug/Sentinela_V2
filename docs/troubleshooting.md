@@ -126,6 +126,40 @@ Significado: o OCR nao rodou ou falhou nesta captura. Causas, em ordem:
 O motivo exato vai para o log (`OCR indisponivel nesta captura: <motivo>`) e
 `ocr_ms` no payload fica `null`.
 
+### macOS: "o app esta danificado e nao pode ser aberto"
+
+O `.dmg` do CI nao e assinado nem notarizado (depende da conta Apple Developer,
+pendencia declarada no `docs/ROADMAP_Q1_2026.md`). O Gatekeeper bloqueia o
+binario por atributo de quarentena. Remova o atributo **depois** de arrastar o
+app para `Applications`:
+
+```
+xattr -dr com.apple.quarantine /Applications/Sentinela\ Agent.app
+```
+
+Se o macOS ainda recusar, abra em Ajustes do Sistema -> Privacidade e Seguranca
+e clique em "Abrir mesmo assim". As permissoes de Gravacao de Tela e
+Acessibilidade continuam obrigatorias: sem elas o agente sobe e nao captura.
+
+### Linux: `.AppImage` nao executa
+
+Falta o bit de execucao ou o FUSE:
+
+```
+chmod +x sentinela-agent-*.AppImage
+./sentinela-agent-*.AppImage --appimage-extract-and-run
+```
+
+O segundo comando contorna a ausencia de `libfuse2`, comum em Ubuntu 22.04+.
+Se o agente subir sem capturar em Wayland, rode a sessao X11: o
+`screenshot-desktop` usa X11 e Wayland exige portal, ainda nao coberto.
+
+### Linux: `.deb` com dependencia faltando
+
+`sudo apt install -f` depois do `dpkg -i`. Se o `iohook` nao carregar, o agente
+segue sem contagem de teclado — nao perde captura nem idle detection. O aviso no
+log e `iohook not available, keystroke counting disabled:`.
+
 ### Agente nao atualiza
 
 `CONFIG.UPDATE_URL` aponta para `https://releases.sentinela.app/agent`. Se a
