@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1559)",
+   "TypeScript (1561)",
    "Markdown (177)",
    "SQL (175)",
    "JSON (49)",
@@ -1716,7 +1716,8 @@
   ],
   "guards": [
    "src/guards/MFAGuard.tsx",
-   "src/guards/index.tsx"
+   "src/guards/index.tsx",
+   "src/providers/SessionTimeoutGuard.tsx"
   ],
   "rotas_protegidas": 43,
   "rotas_publicas": [

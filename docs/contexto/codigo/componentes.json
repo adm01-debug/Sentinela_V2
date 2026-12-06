@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 483,
+ "total": 484,
  "orfaos": 47,
  "nomes_duplicados": {
   "AnalyticsProvider": [
@@ -3155,7 +3155,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -8058,7 +8058,7 @@
     "AuthDependentProviders"
    ],
    "export_default": null,
-   "linhas": 28,
+   "linhas": 39,
    "dominio": "providers",
    "hooks_locais": [
     "useAuth"
@@ -8128,6 +8128,23 @@
    "linhas": 7,
    "dominio": "providers",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/providers/SessionTimeoutGuard.tsx",
+   "exports": [
+    "SessionTimeoutGuard"
+   ],
+   "export_default": null,
+   "linhas": 20,
+   "dominio": "providers",
+   "hooks_locais": [
+    "useAuth",
+    "useSecurity"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

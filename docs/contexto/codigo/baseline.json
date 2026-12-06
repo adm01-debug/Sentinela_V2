@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6bebfeab9651aa51b808517bb40e84174dd866a2",
+  "commit": "800360d20dac681f16b4471ad4e7e6ae7444a6fa",
   "branch": "main",
-  "data_commit": "2026-12-06T01:03:27-03:00",
+  "data_commit": "2026-12-06T01:50:25-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "800360d20",
+    "data": "2026-12-06",
+    "assunto": "feat(seguranca): aviso de inatividade e auto-logout da sessao ligados (#543)"
+   },
    {
     "sha": "6bebfeab9",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "924ac6ec2",
     "data": "2026-12-05",
     "assunto": "fix(desktop): declarar tesseract.js e mante-lo externo no bundle (#510)"
-   },
-   {
-    "sha": "407d510d6",
-    "data": "2026-12-05",
-    "assunto": "feat(a11y): auditar as telas publicas com axe-core (#509)"
    }
   ],
-  "arquivos_mudados_7d": 408,
+  "arquivos_mudados_7d": 412,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 404
+    "commits": 405
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2105,
-  "arquivos_codigo": 1596,
-  "linhas_codigo": 204999,
+  "arquivos_total": 2107,
+  "arquivos_codigo": 1598,
+  "linhas_codigo": 205103,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
   "itens_menu": 0,
   "modulos": 68,
-  "componentes": 483,
+  "componentes": 484,
   "hooks": 547,
   "edge_functions": 56,
   "tabelas": 207,
   "migrations": 164,
   "cron_jobs": 5,
-  "testes": 184,
+  "testes": 185,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -472,7 +472,7 @@
   },
   "src/hooks": {
    "arquivos": 507,
-   "linhas": 40656
+   "linhas": 40658
   },
   "src/i18n": {
    "arquivos": 1,
@@ -499,8 +499,8 @@
    "linhas": 35231
   },
   "src/providers": {
-   "arquivos": 9,
-   "linhas": 575
+   "arquivos": 10,
+   "linhas": 606
   },
   "src/routes": {
    "arquivos": 1,
@@ -515,8 +515,8 @@
    "linhas": 2547
   },
   "src/test": {
-   "arquivos": 126,
-   "linhas": 22010
+   "arquivos": 127,
+   "linhas": 22081
   },
   "src/types": {
    "arquivos": 57,

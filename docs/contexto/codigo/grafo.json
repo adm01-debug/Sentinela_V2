@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1412,
- "arestas": 3405,
+ "nos": 1413,
+ "arestas": 3409,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -73,11 +73,11 @@
    "importado_por": 37
   },
   {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 35
+   "arquivo": "src/hooks/useAuth.ts",
+   "importado_por": 36
   },
   {
-   "arquivo": "src/hooks/useAuth.ts",
+   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 35
   },
   {
@@ -536,7 +536,7 @@
   },
   {
    "modulo": "providers",
-   "depende_de": 8,
+   "depende_de": 9,
    "importado_por": 5
   },
   {
@@ -552,7 +552,7 @@
   {
    "modulo": "components/security",
    "depende_de": 5,
-   "importado_por": 2
+   "importado_por": 3
   },
   {
    "modulo": "guards",

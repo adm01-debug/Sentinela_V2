@@ -4413,6 +4413,7 @@
    "src/lib/feature-flags/provider.tsx",
    "src/lib/permissions/index.ts",
    "src/lib/permissions/provider.tsx",
+   "src/providers/SessionTimeoutGuard.tsx",
    "src/providers/TenantThemeProvider.tsx"
   ],
   "src/providers/AuthProvider.tsx": [
@@ -4421,6 +4422,11 @@
   ],
   "src/providers/QueryProvider.tsx": [
    "src/lib/queryClient.ts"
+  ],
+  "src/providers/SessionTimeoutGuard.tsx": [
+   "src/components/security/SessionTimeoutWarning.tsx",
+   "src/hooks/useAuth.ts",
+   "src/hooks/useSecurity.ts"
   ],
   "src/providers/TenantThemeProvider.tsx": [
    "src/hooks/useAuth.ts",

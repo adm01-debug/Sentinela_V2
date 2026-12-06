@@ -918,7 +918,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "usado_por_arquivos": [
     "src/components/AppSidebar.tsx",
     "src/components/Header.tsx",
@@ -8479,7 +8479,7 @@
    "hooks_exportados": [
     "useSecurity"
    ],
-   "linhas": 276,
+   "linhas": 278,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8488,16 +8488,18 @@
     "useAuth",
     "useCallback",
     "useEffect",
+    "useRef",
     "useState",
     "useToast"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/security/SecurityBadge.tsx",
-    "src/components/security/SessionTimeoutWarning.tsx"
+    "src/components/security/SessionTimeoutWarning.tsx",
+    "src/providers/SessionTimeoutGuard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSecurityHeaders.ts",

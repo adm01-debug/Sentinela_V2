@@ -8,7 +8,7 @@
   "componentes": [
    "src/components (346)",
    "src/pages (119)",
-   "src/providers (8)"
+   "src/providers (9)"
   ],
   "hooks": [
    "src/hooks (500)",
@@ -21,7 +21,7 @@
    "src/stores (34)"
   ],
   "testes": [
-   "co-localizado (*.test) (130)",
+   "co-localizado (*.test) (131)",
    "co-localizado (__tests__) (35)",
    "outro (14)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 21,
  "extensao_componentes": [
-  ".tsx (483)"
+  ".tsx (484)"
  ],
  "alias_imports": {
   "desktop-agent/": {},
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(seguranca): aviso de inatividade e auto-logout da sessao ligados (#543)",
    "fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)",
    "chore(ci): atualizar supabase/setup-cli para v3 e action-gh-release para v3 (#538)",
    "feat(desktop): gerar e publicar o instalador de cada sistema no CI (#533)",
-   "feat(dlp): OCR em nuvem quando o local não lê a captura (#536)",
-   "docs(agentes): alinhar refs de projeto e estado do build do agente (#539)"
+   "feat(dlp): OCR em nuvem quando o local não lê a captura (#536)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

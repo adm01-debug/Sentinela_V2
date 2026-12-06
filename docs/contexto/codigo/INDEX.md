@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6bebfeab9651aa51b808517bb40e84174dd866a2` (2026-12-06T01:03:27-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `800360d20dac681f16b4471ad4e7e6ae7444a6fa` (2026-12-06T01:50:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1559), Markdown (177), SQL (175), JSON (49), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1561), Markdown (177), SQL (175), JSON (49), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2105 |
-| arquivos_codigo | 1596 |
-| linhas_codigo | 204999 |
+| arquivos_total | 2107 |
+| arquivos_codigo | 1598 |
+| linhas_codigo | 205103 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
 | itens_menu | 0 |
 | modulos | 68 |
-| componentes | 483 |
+| componentes | 484 |
 | hooks | 547 |
 | edge_functions | 56 |
 | tabelas | 207 |
 | migrations | 164 |
 | cron_jobs | 5 |
-| testes | 184 |
+| testes | 185 |
 | workflows | 14 |
 | scripts | 49 |
 | docs_md | 177 |
 
 ## Onde ficam as coisas
 - telas: src/pages (77)
-- componentes: src/components (346), src/pages (119), src/providers (8)
+- componentes: src/components (346), src/pages (119), src/providers (9)
 - hooks: src/hooks (500), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
-- testes: co-localizado (*.test) (130), co-localizado (__tests__) (35), outro (14)
+- testes: co-localizado (*.test) (131), co-localizado (__tests__) (35), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
@@ -89,7 +89,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages | 0 | 38 | 72 | 212 | 21 | 86 |
 | pages/admin | 0 | 36 | 42 | 92 | 10 | 72 |
 | pages/dev | 0 | 3 | 3 | 16 | 0 | 3 |
-| providers | 0 | 0 | 9 | 6 | 0 | 3 |
+| providers | 0 | 0 | 10 | 8 | 0 | 3 |
 | services | 0 | 0 | 7 | 12 | 2 | 10 |
 | stores | 0 | 0 | 34 | 3 | 0 | 2 |
 | types | 0 | 0 | 57 | 0 | 0 | 0 |
@@ -267,7 +267,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Permissões / papéis
 - papéis no código: alert (23), status (23), admin (21), user (10), button (7), Admin (6), combobox (3), presentation (3), progressbar (3), dialog (2), group (2), img (2), list (2), region (2), agent (1), application (1), developer (1), editor (1), inactive (1), link (1), main (1), navigation (1), null (1), object (1), separator (1), string (1), sup (1), super_admin (1), supervisor (1), tab (1), tablist (1), textbox (1), timer (1), viewer (1)
 - enums de papel: app_role: admin|user; user_role_type: viewer|supervisor|manager|admin|super_admin
-- guards: src/guards/MFAGuard.tsx, src/guards/index.tsx · rotas protegidas: 43 · públicas: /*, /activities/:id, /activities/timeline, /ai-analysis, /alerts/:id, /attendance, /calendar, /compliance, /dev/chart-simulation, /dev/live-view-simulator, /dev/verify-simulator, /devices, /docs/api, /export, /gamification, /hours-tracking, /integrations, /integrations/webhooks, /integrations/whatsapp, /internet-access, /monitoring, /monitoring-policies, /organization/chart, /projects, /reports/:id, /reports/custom, /reports/metrics, /screenshots/:id, /time-clock, /timesheets, /verify-report, /violations, /violations/:id, /work-schedules
+- guards: src/guards/MFAGuard.tsx, src/guards/index.tsx, src/providers/SessionTimeoutGuard.tsx · rotas protegidas: 43 · públicas: /*, /activities/:id, /activities/timeline, /ai-analysis, /alerts/:id, /attendance, /calendar, /compliance, /dev/chart-simulation, /dev/live-view-simulator, /dev/verify-simulator, /devices, /docs/api, /export, /gamification, /hours-tracking, /integrations, /integrations/webhooks, /integrations/whatsapp, /internet-access, /monitoring, /monitoring-policies, /organization/chart, /projects, /reports/:id, /reports/custom, /reports/metrics, /screenshots/:id, /time-clock, /timesheets, /verify-report, /violations, /violations/:id, /work-schedules
 - feature flags: FEATURE_FLAGS, FEATURE_KEYS, FEATURE_TO_FACTOR, FEATURE_X, advancedReports, darkMode, exportPDF, mobileApp, newDashboard, nova-tela, novo-inbox
 
 ## Alertas (baseline.json → alertas)
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-06 `800360d20` feat(seguranca): aviso de inatividade e auto-logout da sessao ligados (#543)
 - 2026-12-06 `6bebfeab9` fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)
 - 2026-12-06 `3bfa8323b` chore(ci): atualizar supabase/setup-cli para v3 e action-gh-release para v3 (#538)
 - 2026-12-06 `e779cbc7d` feat(desktop): gerar e publicar o instalador de cada sistema no CI (#533)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `9260aff7f` feat(admin): registrar em audit_logs quem foi removido da conta (#526)
 - 2026-12-05 `f44c0d29e` feat(users): exportar a lista de usuarios em CSV (#522)
 - 2026-12-05 `fd7d04fb7` fix(security): tirar dominio de terceiro da CSP (#523)
-- 2026-12-05 `e6689fea6` fix(ui): trocar stubs de erro e carregamento por componentes reais (#525)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

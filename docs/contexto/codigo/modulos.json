@@ -1535,7 +1535,8 @@
    },
    "importado_por_outros_modulos": [
     "components",
-    "pages"
+    "pages",
+    "providers"
    ],
    "depende_de_modulos": [
     "components",
@@ -2255,7 +2256,7 @@
    "modulo": "hooks",
    "arquivos": 502,
    "testes": 0,
-   "linhas": 40300,
+   "linhas": 40302,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5499,20 +5500,22 @@
   },
   {
    "modulo": "providers",
-   "arquivos": 9,
+   "arquivos": 10,
    "testes": 0,
-   "linhas": 575,
+   "linhas": 606,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 8,
+   "componentes": 9,
    "hooks_locais": [
     "useAuth",
     "useFeatureFlags",
     "usePermissions",
     "useQuery",
+    "useSecurity",
     "useTenantTheme",
-    "useTheme"
+    "useTheme",
+    "useToast"
    ],
    "hooks_definidos": [
     "useAnalytics",
@@ -5541,7 +5544,8 @@
    "papeis": [
     "Admin",
     "admin",
-    "alert"
+    "alert",
+    "timer"
    ],
    "diretos": {
     "edges": [],
@@ -5562,6 +5566,7 @@
    ],
    "depende_de_modulos": [
     "components",
+    "components/security",
     "components/ui",
     "hooks",
     "integrations/supabase",
@@ -6323,7 +6328,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 126,
+   "testes": 127,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
