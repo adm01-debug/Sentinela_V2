@@ -484,9 +484,15 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <BenchmarkingPage />
-                {/* process_mining_settings: leitura por user_in_company, escrita admin
+              </AdminGuard>
+            }
+          />
+          {/* process_mining_settings: leitura por user_in_company, escrita admin
               da empresa; as RPCs process_* filtram por p_company_id. */}
-                path={ROUTES.ADMIN_PROCESS_MINING}
+          <Route
+            path={ROUTES.ADMIN_PROCESS_MINING}
+            element={
+              <AdminGuard>
                 <ProcessMiningPage />
               </AdminGuard>
             }
