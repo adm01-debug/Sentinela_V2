@@ -1835,7 +1835,7 @@
    "nome": "sync-fonte-externa",
    "entrada": "supabase/functions/sync-fonte-externa/index.ts",
    "arquivos": 1,
-   "linhas": 333,
+   "linhas": 371,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1846,12 +1846,13 @@
     "companies",
     "contacts",
     "contatos_empresa_espelho",
+    "empresas_espelho",
     "fonte_sync_runs",
-    "product_personalization_options",
-    "products",
+    "product_print_positions",
     "produto_tecnicas_espelho",
     "produtos_espelho",
     "suppliers",
+    "v_products_complete",
     "vw_colaboradores_completo"
    ],
    "rpcs": [

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b1e900ce4d69a5cfc1abd8811eedc83ad7f6adcb` (2026-12-06T15:39:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dc0f25a79942f553a37b116ad43b3300c0a4d213` (2026-12-06T16:38:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2141 |
 | arquivos_codigo | 1613 |
-| linhas_codigo | 207089 |
+| linhas_codigo | 207127 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
@@ -244,7 +244,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `slack-weekly-digest` — tabelas: edge_function_logs, security_violations, slack_integrations, slack_notification_dlq, slack_webhook_mttr, violation_disputes; chamada por 1 arquivo(s) do front, por SQL/cron
 - `smart-recommendations` — tabelas: employees, keystroke_logs, security_violations; chamada por 1 arquivo(s) do front
 - `summarize-activity` — tabelas: keystroke_logs, security_violations; chamada por 1 arquivo(s) do front
-- `sync-fonte-externa` — tabelas: carriers, colaboradores_espelho, companies, contacts, contatos_empresa_espelho, fonte_sync_runs, product_personalization_options, products, produto_tecnicas_espelho, produtos_espelho, suppliers, vw_colaboradores_completo; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `sync-fonte-externa` — tabelas: carriers, colaboradores_espelho, companies, contacts, contatos_empresa_espelho, empresas_espelho, fonte_sync_runs, product_print_positions, produto_tecnicas_espelho, produtos_espelho, suppliers, v_products_complete, vw_colaboradores_completo; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `sync-whatsapp-templates` — tabelas: user_roles, whatsapp_config, whatsapp_templates; chamada por 1 arquivo(s) do front
 - `trend-forecasting` — tabelas: keystroke_logs, security_violations; chamada por 1 arquivo(s) do front
 - `upload-recording-chunk` (verify_jwt=false) — tabelas: agent_keys, data_retention_policies, employees, recording_chunks, recording_sessions; chamada por 0 arquivo(s) do front
@@ -278,7 +278,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_orfas: 7 — ex.: agent-collector, mcp-query, mobile-collector
 - edges_chamadas_sem_pasta: 1 — ex.: _gate
 - tabelas_sem_rls: 0
-- tabelas_usadas_sem_definicao: 6 — ex.: carriers, contacts, product_personalization_options
+- tabelas_usadas_sem_definicao: 6 — ex.: carriers, contacts, product_print_positions
 - tabelas_com_drift_migration_vs_types: 16 — ex.: audit_logs, badges, click_logs
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 47 — ex.: src/components/Cards.tsx, src/components/Cards/StatsCard.tsx, src/components/dashboard/DashboardSkeleton.tsx
@@ -456,6 +456,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-06 `dc0f25a79` fix(sync): destravar o deploy e corrigir o espelho das 3 fontes (#547)
 - 2026-12-06 `b1e900ce4` feat(sync): espelhar Singu, Departamento Pessoal e Promo Gifts (#546)
 - 2026-12-06 `0b37bc873` test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)
 - 2026-12-06 `231aeb790` feat(desktop): empacotar e inicializar o agente no macOS e no Linux (#534)
@@ -470,7 +471,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `bf42d32f5` feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)
 - 2026-12-05 `cfad25d6e` feat(feedback): ligar o formulario de feedback no menu da conta (#528)
 - 2026-12-05 `3d184aa2e` feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)
-- 2026-12-05 `819b4aa9b` fix(ui): expor os componentes de carregamento no barril do ui (#529)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

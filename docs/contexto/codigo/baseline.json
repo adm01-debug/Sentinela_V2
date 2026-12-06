@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b1e900ce4d69a5cfc1abd8811eedc83ad7f6adcb",
+  "commit": "dc0f25a79942f553a37b116ad43b3300c0a4d213",
   "branch": "main",
-  "data_commit": "2026-12-06T15:39:31-03:00",
+  "data_commit": "2026-12-06T16:38:04-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "dc0f25a79",
+    "data": "2026-12-06",
+    "assunto": "fix(sync): destravar o deploy e corrigir o espelho das 3 fontes (#547)"
+   },
    {
     "sha": "b1e900ce4",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "7c735bef4",
     "data": "2026-12-05",
     "assunto": "feat(violations): puxar para atualizar, erro real e variacao semanal (#518)"
-   },
-   {
-    "sha": "448d2da00",
-    "data": "2026-12-05",
-    "assunto": "feat(a11y): anunciar avisos do sistema para leitores de tela (#520)"
    }
   ],
   "arquivos_mudados_7d": 448,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 409
+    "commits": 410
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2141,
   "arquivos_codigo": 1613,
-  "linhas_codigo": 207089,
+  "linhas_codigo": 207127,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
@@ -532,7 +532,7 @@
   },
   "supabase/functions": {
    "arquivos": 115,
-   "linhas": 20148
+   "linhas": 20186
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -719,9 +719,9 @@
   "tabelas_usadas_sem_definicao": [
    "carriers",
    "contacts",
-   "product_personalization_options",
-   "products",
+   "product_print_positions",
    "suppliers",
+   "v_products_complete",
    "vw_colaboradores_completo"
   ],
   "tabelas_com_drift_migration_vs_types": [
