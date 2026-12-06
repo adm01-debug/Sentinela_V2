@@ -157,6 +157,7 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
   );
 
   let empresasGravadas = 0;
+  const idsEspelhoEmpresa = new Set<string>();
   for (const e of (empresas ?? []) as Array<Record<string, unknown>>) {
     const id = e.id as string;
     const papeis: string[] = ["cliente"];
@@ -181,7 +182,21 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
       },
       p_origem_atualizada_em: e.updated_at,
     });
-    if (!erroEmpresa) empresasGravadas++;
+    if (!erroEmpresa) {
+      empresasGravadas++;
+      idsEspelhoEmpresa.add(id);
+    }
+  }
+
+  const espelhoPorOrigem = new Map<string, string>();
+  if (idsEspelhoEmpresa.size > 0) {
+    const { data: espelhos } = await destino
+      .from("empresas_espelho")
+      .select("id, origem_id")
+      .in("origem_id", [...idsEspelhoEmpresa]);
+    for (const e of (espelhos ?? []) as Array<{ id: string; origem_id: string }>) {
+      espelhoPorOrigem.set(e.origem_id, e.id);
+    }
   }
 
   const { data: contatos } = await origem
@@ -196,6 +211,7 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
     const { error: erroContato } = await destino.from("contatos_empresa_espelho").upsert(
       {
         origem_id: c.id,
+        empresa_espelho_id: espelhoPorOrigem.get(c.company_id as string) ?? null,
         empresa_origem_id: c.company_id,
         nome: c.first_name,
         sobrenome: c.last_name,
@@ -235,8 +251,8 @@ async function sincronizarDepartamentoPessoal(
   let gravados = 0;
   let ignorados = 0;
   for (const c of (colaboradores ?? []) as Array<Record<string, unknown>>) {
-    const origemId = (c.id ?? c.colaborador_id) as string | undefined;
-    const nome = c.nome as string | undefined;
+    const origemId = c.id as string | undefined;
+    const nome = c.nome_completo as string | undefined;
     if (!origemId || !nome) {
       ignorados++;
       continue;
@@ -245,13 +261,11 @@ async function sincronizarDepartamentoPessoal(
       {
         origem_id: origemId,
         nome,
-        email_corporativo: c.email_corporativo ?? c.email,
-        celular: c.celular,
-        matricula: c.matricula,
+        email_corporativo: c.email,
+        celular: c.telefone_celular,
         cpf_mascarado: mascararCpf(c.cpf as string | undefined),
-        cargo: c.cargo_nome ?? c.cargo,
-        departamento: c.departamento_nome ?? c.departamento,
-        gestor_nome: c.gestor_nome,
+        cargo: c.cargo,
+        departamento: c.departamento,
         foto_url: c.foto_url,
         data_admissao: c.data_admissao,
         data_desligamento: c.data_desligamento,
@@ -275,23 +289,29 @@ async function sincronizarDepartamentoPessoal(
 
 /** Promo_Gifts_V4: catalogo de produtos e tecnicas de personalizacao. */
 async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise<Resultado> {
+  // v_products_complete ja entrega categoria e materiais resolvidos pelo Promo
+  // Gifts. A tabela products crua devolveria category_id (uuid) e materials
+  // (JSONB array), obrigando o Sentinela a reimplementar a regra de negocio
+  // deles — e a view e a mesma que o site do Promo usa.
   const { data: produtos, error } = await origem
-    .from("products")
-    .select("id, sku, name, category, description, material, image_url, active, updated_at");
-  if (error) throw new Error(`Promo Gifts products: ${error.message}`);
+    .from("v_products_complete")
+    .select(
+      "product_id, product_name, sku, category_name, materials_list, product_active, updated_at"
+    )
+    .range(0, 9999);
+  if (error) throw new Error(`Promo Gifts v_products_complete: ${error.message}`);
 
   let produtosGravados = 0;
   for (const p of (produtos ?? []) as Array<Record<string, unknown>>) {
+    if (!p.product_id) continue;
     const { error: erro } = await destino.from("produtos_espelho").upsert(
       {
-        origem_id: p.id,
+        origem_id: p.product_id,
         sku: p.sku,
-        nome: p.name,
-        categoria: p.category,
-        descricao: p.description,
-        material: p.material,
-        imagem_url: p.image_url,
-        ativo: p.active !== false,
+        nome: p.product_name,
+        categoria: p.category_name,
+        material: p.materials_list,
+        ativo: p.product_active !== false,
         origem_atualizada_em: p.updated_at,
         sincronizado_em: new Date().toISOString(),
       },
@@ -300,22 +320,40 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
     if (!erro) produtosGravados++;
   }
 
-  const { data: opcoes } = await origem.from("product_personalization_options").select("*");
+  const espelhoProdutoPorOrigem = new Map<string, string>();
+  if (produtosGravados > 0) {
+    const { data: espelhos } = await destino.from("produtos_espelho").select("id, origem_id");
+    for (const e of (espelhos ?? []) as Array<{ id: string; origem_id: string }>) {
+      espelhoProdutoPorOrigem.set(e.origem_id, e.id);
+    }
+  }
+
+  // Como cada produto pode ser personalizado: posicao, area e tecnicas.
+  // technique_list e max_colors sao TEXT[] no Promo (ex.: ["Transfer"]),
+  // por isso viram texto no espelho — o Sentinela nao faz join nem parse.
+  const { data: posicoes, error: erroPos } = await origem
+    .from("product_print_positions")
+    .select("id, product_id, location, area_label, technique_list, max_colors")
+    .range(0, 4999);
+  if (erroPos) throw new Error(`Promo Gifts product_print_positions: ${erroPos.message}`);
 
   let tecnicasGravadas = 0;
-  for (const o of (opcoes ?? []) as Array<Record<string, unknown>>) {
-    const produtoOrigem = (o.product_id ?? o.produto_id) as string | undefined;
-    if (!o.id || !produtoOrigem) continue;
+  for (const o of (posicoes ?? []) as Array<Record<string, unknown>>) {
+    if (!o.id || !o.product_id) continue;
+    const tecnicas = Array.isArray(o.technique_list)
+      ? (o.technique_list as unknown[]).join(", ")
+      : null;
+    const cores = Array.isArray(o.max_colors) ? (o.max_colors as unknown[]).join(", ") : null;
 
     const { error: erro } = await destino.from("produto_tecnicas_espelho").upsert(
       {
         origem_id: o.id,
-        produto_origem_id: produtoOrigem,
-        tecnica: (o.technique_name ?? o.technique ?? o.tecnica ?? "nao informada") as string,
-        local_aplicacao: o.location_name ?? o.location,
-        area_maxima: o.max_area,
-        prazo_dias: o.lead_time_days,
-        quantidade_minima: o.min_quantity,
+        produto_espelho_id: espelhoProdutoPorOrigem.get(o.product_id as string) ?? null,
+        produto_origem_id: o.product_id,
+        tecnica: tecnicas ?? "nao informada",
+        max_cores: cores,
+        local_aplicacao: o.location,
+        area_maxima: o.area_label,
         sincronizado_em: new Date().toISOString(),
       },
       { onConflict: "fonte,origem_id" }
@@ -324,9 +362,9 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
   }
 
   return {
-    lidos: (produtos?.length ?? 0) + (opcoes?.length ?? 0),
+    lidos: (produtos?.length ?? 0) + (posicoes?.length ?? 0),
     gravados: produtosGravados + tecnicasGravadas,
-    ignorados: 0,
-    detalhes: { produtos: produtosGravados, tecnicas: tecnicasGravadas },
+    ignorados: (produtos?.length ?? 0) - produtosGravados,
+    detalhes: { produtos: produtosGravados, posicoes: tecnicasGravadas },
   };
 }
