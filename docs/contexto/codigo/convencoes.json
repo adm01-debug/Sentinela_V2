@@ -6,12 +6,12 @@
    "src/pages (77)"
   ],
   "componentes": [
-   "src/components (345)",
+   "src/components (346)",
    "src/pages (119)",
    "src/providers (8)"
   ],
   "hooks": [
-   "src/hooks (499)",
+   "src/hooks (500)",
    "src/stores (33)",
    "src/lib (5)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (*.test) (129)",
-   "co-localizado (__tests__) (34)",
+   "co-localizado (__tests__) (35)",
    "outro (14)"
   ],
   "edge_functions": "supabase/functions",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 21,
  "extensao_componentes": [
-  ".tsx (482)"
+  ".tsx (483)"
  ],
  "alias_imports": {
   "desktop-agent/": {},
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)",
    "feat(feedback): ligar o formulario de feedback no menu da conta (#528)",
    "feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)",
    "fix(ui): expor os componentes de carregamento no barril do ui (#529)",
-   "chore(filters): remover mock morto do useSavedFilters (#530)",
-   "feat(admin): registrar em audit_logs quem foi removido da conta (#526)"
+   "chore(filters): remover mock morto do useSavedFilters (#530)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

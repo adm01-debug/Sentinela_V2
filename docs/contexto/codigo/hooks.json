@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 546,
+ "total": 547,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -6314,6 +6314,28 @@
    "usado_por": 0,
    "usado_por_arquivos": [],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useOcrTelemetria.ts",
+   "hooks_exportados": [
+    "useOcrTelemetria"
+   ],
+   "linhas": 109,
+   "dominio": "hooks",
+   "tabelas": [
+    "screen_captures"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/OcrTelemetriaCard.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useOffline.ts",

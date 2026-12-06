@@ -389,6 +389,12 @@
    "src/hooks/useNetworkStatus.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/OcrTelemetriaCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/progress.tsx",
+   "src/hooks/useOcrTelemetria.ts"
+  ],
   "src/components/PWAInstallPrompt.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx"
@@ -2546,6 +2552,9 @@
    "src/lib/queryClient.ts",
    "src/services/notificationService.ts"
   ],
+  "src/hooks/useOcrTelemetria.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useOfflineFirst.ts": [
    "src/lib/logger.ts"
   ],
@@ -3421,6 +3430,7 @@
    "src/components/EmptyState.tsx",
    "src/components/KeystrokeActivityCard.tsx",
    "src/components/LiveViewCard.tsx",
+   "src/components/OcrTelemetriaCard.tsx",
    "src/components/ProductivityCard.tsx",
    "src/components/ScreenCapturesCard.tsx",
    "src/components/layout/PageHeader.tsx",

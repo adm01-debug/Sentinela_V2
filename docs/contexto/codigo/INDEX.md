@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cfad25d6ecfbbe88ab74bac437fbd5de54ea1687` (2026-12-05T18:59:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bf42d32f5d661e504794b9926ee1ca55eb60c427` (2026-12-05T21:29:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1554), Markdown (177), SQL (174), JSON (49), JavaScript (39), YAML (37), Shell (23), HTML (4)
+- linguagens: TypeScript (1557), Markdown (177), SQL (175), JSON (49), JavaScript (39), YAML (37), Shell (23), HTML (4)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2099 |
-| arquivos_codigo | 1591 |
-| linhas_codigo | 203799 |
+| arquivos_total | 2103 |
+| arquivos_codigo | 1594 |
+| linhas_codigo | 204099 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
 | itens_menu | 0 |
 | modulos | 68 |
-| componentes | 482 |
-| hooks | 546 |
+| componentes | 483 |
+| hooks | 547 |
 | edge_functions | 56 |
 | tabelas | 207 |
-| migrations | 163 |
+| migrations | 164 |
 | cron_jobs | 5 |
-| testes | 182 |
+| testes | 183 |
 | workflows | 14 |
 | scripts | 49 |
 | docs_md | 177 |
 
 ## Onde ficam as coisas
 - telas: src/pages (77)
-- componentes: src/components (345), src/pages (119), src/providers (8)
-- hooks: src/hooks (499), src/stores (33), src/lib (5)
+- componentes: src/components (346), src/pages (119), src/providers (8)
+- hooks: src/hooks (500), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
-- testes: co-localizado (*.test) (129), co-localizado (__tests__) (34), outro (14)
+- testes: co-localizado (*.test) (129), co-localizado (__tests__) (35), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 0 | 0 | 78 | 85 | 5 | 25 |
+| components | 0 | 0 | 79 | 86 | 5 | 25 |
 | components/admin | 0 | 0 | 8 | 5 | 6 | 7 |
 | components/auth | 0 | 0 | 5 | 9 | 1 | 4 |
 | components/charts | 0 | 0 | 13 | 2 | 0 | 0 |
@@ -83,10 +83,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/skeletons | 0 | 0 | 11 | 16 | 0 | 7 |
 | components/ui | 0 | 0 | 127 | 14 | 0 | 0 |
 | constants | 0 | 0 | 7 | 0 | 0 | 0 |
-| hooks | 0 | 0 | 501 | 521 | 25 | 119 |
+| hooks | 0 | 0 | 502 | 522 | 25 | 119 |
 | lib | 0 | 0 | 18 | 0 | 0 | 3 |
 | lib/utils | 0 | 0 | 13 | 0 | 0 | 0 |
-| pages | 0 | 38 | 72 | 211 | 21 | 86 |
+| pages | 0 | 38 | 72 | 212 | 21 | 86 |
 | pages/admin | 0 | 36 | 42 | 92 | 10 | 72 |
 | pages/dev | 0 | 3 | 3 | 16 | 0 | 3 |
 | providers | 0 | 0 | 9 | 6 | 0 | 2 |
@@ -384,7 +384,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/DATA_PRIVACY.md` — Data Privacy Guide (74 linhas)
 - `docs/DEPENDENCY_UPDATES.md` — Dependency Update Status (53 linhas)
 - `docs/DESIGN_SYSTEM.md` — Sentinela Design System (161 linhas)
-- `docs/DESKTOP_AGENT.md` — Sentinela Desktop Agent (13 linhas)
+- `docs/DESKTOP_AGENT.md` — Sentinela Desktop Agent (62 linhas)
 - `docs/DEVELOPMENT.md` — Sentinela Development Guide (225 linhas)
 - `docs/DISASTER_RECOVERY.md` — Disaster Recovery Plan (165 linhas)
 - `docs/DOCKER.md` — Docker Deployment Guide (28 linhas)
@@ -427,7 +427,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/README.md` — Sentinela Documentation (23 linhas)
 - `docs/RELEASE_PROCESS.md` — Release Process Guide (69 linhas)
 - `docs/ROADMAP_2026.md` — Roadmap 2026 — SENTINELA Enterprise (128 linhas)
-- `docs/ROADMAP_Q1_2026.md` — Q1 2026 — Breakdown de User Stories (133 linhas)
+- `docs/ROADMAP_Q1_2026.md` — Q1 2026 — Breakdown de User Stories (158 linhas)
 - `docs/RUNBOOK.md` — Operations Runbook (140 linhas)
 - `docs/SCALING.md` — Scaling Guide (134 linhas)
 - `docs/SECURITY_AUDIT.md` — Security Audit Guide (52 linhas)
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `bf42d32f5` feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)
 - 2026-12-05 `cfad25d6e` feat(feedback): ligar o formulario de feedback no menu da conta (#528)
 - 2026-12-05 `3d184aa2e` feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)
 - 2026-12-05 `819b4aa9b` fix(ui): expor os componentes de carregamento no barril do ui (#529)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `7c735bef4` feat(violations): puxar para atualizar, erro real e variacao semanal (#518)
 - 2026-12-05 `448d2da00` feat(a11y): anunciar avisos do sistema para leitores de tela (#520)
 - 2026-12-05 `2d0e47ccb` feat(screenshots): abrir a captura num lightbox com zoom (#513)
-- 2026-12-05 `ef310bfc9` feat(a11y): ligar o modo daltonismo nas configuracoes de seguranca (#512)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cfad25d6ecfbbe88ab74bac437fbd5de54ea1687",
+  "commit": "bf42d32f5d661e504794b9926ee1ca55eb60c427",
   "branch": "main",
-  "data_commit": "2026-12-05T18:59:51-03:00",
+  "data_commit": "2026-12-05T21:29:45-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "bf42d32f5",
+    "data": "2026-12-05",
+    "assunto": "feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)"
+   },
    {
     "sha": "cfad25d6e",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "fbeb7ae50",
     "data": "2026-12-05",
     "assunto": "feat(dlp): completar o epico F4 do roadmap (KPIs e templates de alerta) (#502)"
-   },
-   {
-    "sha": "9b8901ac4",
-    "data": "2026-12-05",
-    "assunto": "ci(e2e): rodar os testes de login no CI (#498)"
    }
   ],
-  "arquivos_mudados_7d": 427,
+  "arquivos_mudados_7d": 418,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 397
+    "commits": 398
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2099,
-  "arquivos_codigo": 1591,
-  "linhas_codigo": 203799,
+  "arquivos_total": 2103,
+  "arquivos_codigo": 1594,
+  "linhas_codigo": 204099,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
   "itens_menu": 0,
   "modulos": 68,
-  "componentes": 482,
-  "hooks": 546,
+  "componentes": 483,
+  "hooks": 547,
   "edge_functions": 56,
   "tabelas": 207,
-  "migrations": 163,
+  "migrations": 164,
   "cron_jobs": 5,
-  "testes": 182,
+  "testes": 183,
   "workflows": 14,
   "scripts": 49,
   "docs_md": 177
@@ -447,8 +447,8 @@
    "linhas": 19
   },
   "src/components": {
-   "arquivos": 388,
-   "linhas": 44874
+   "arquivos": 389,
+   "linhas": 44965
   },
   "src/config": {
    "arquivos": 1,
@@ -471,8 +471,8 @@
    "linhas": 24
   },
   "src/hooks": {
-   "arquivos": 505,
-   "linhas": 40470
+   "arquivos": 507,
+   "linhas": 40656
   },
   "src/i18n": {
    "arquivos": 1,
@@ -496,7 +496,7 @@
   },
   "src/pages": {
    "arquivos": 135,
-   "linhas": 34911
+   "linhas": 34914
   },
   "src/providers": {
    "arquivos": 9,
@@ -532,7 +532,7 @@
   },
   "supabase/functions": {
    "arquivos": 114,
-   "linhas": 19795
+   "linhas": 19815
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -647,7 +647,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 29
+  "arquivos_acima_500_linhas": 30
  },
  "todos": [
   {
@@ -694,7 +694,7 @@
   },
   {
    "arquivo": "supabase/functions/agent-collector/index.ts",
-   "linha": 440,
+   "linha": 460,
    "tipo": "TODO",
    "texto": "tipo de"
   }

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 163,
+ "migrations": 164,
  "seeds": [],
  "avisos": [
   "24 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -15791,6 +15791,13 @@
      "default": null,
      "ref": null
     },
+    "dlp_unverified": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
     "employee_name": {
      "tipo": "text",
      "nn": true,
@@ -15812,8 +15819,36 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "ocr_cloud_ms": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ocr_cloud_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ocr_ms": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "ocr_processed_at": {
      "tipo": "timestamp with time zone",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "original_hash": {
+     "tipo": "text",
      "nn": false,
      "pk": false,
      "default": null,
@@ -15896,6 +15931,11 @@
      "unico": false
     },
     {
+     "nome": "idx_screen_captures_ocr_latencia",
+     "colunas": "company_id, captured_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_screen_captures_redacted",
      "colunas": "company_id, captured_at DESC",
      "unico": false
@@ -15928,12 +15968,18 @@
     "window_title": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "dlp_unverified",
+     "ocr_ms",
+     "ocr_cloud_ms",
+     "ocr_cloud_reason",
+     "original_hash"
+    ],
     "so_no_types": [
      "company_id"
     ]
    },
-   "usada_no_front": 7,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "agent-collector",
     "ocr-screenshot"

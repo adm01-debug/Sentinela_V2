@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1554)",
+   "TypeScript (1557)",
    "Markdown (177)",
-   "SQL (174)",
+   "SQL (175)",
    "JSON (49)",
    "JavaScript (39)",
    "YAML (37)",
@@ -785,7 +785,7 @@
   {
    "arquivo": "docs/DESKTOP_AGENT.md",
    "titulo": "Sentinela Desktop Agent",
-   "linhas": 13
+   "linhas": 62
   },
   {
    "arquivo": "docs/DEVELOPMENT.md",
@@ -1000,7 +1000,7 @@
   {
    "arquivo": "docs/ROADMAP_Q1_2026.md",
    "titulo": "Q1 2026 — Breakdown de User Stories",
-   "linhas": 133
+   "linhas": 158
   },
   {
    "arquivo": "docs/RUNBOOK.md",

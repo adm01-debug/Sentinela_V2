@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 482,
+ "total": 483,
  "orfaos": 47,
  "nomes_duplicados": {
   "AnalyticsProvider": [
@@ -2316,6 +2316,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/OcrTelemetriaCard.tsx",
+   "exports": [
+    "OcrTelemetriaCard"
+   ],
+   "export_default": null,
+   "linhas": 91,
+   "dominio": "components",
+   "hooks_locais": [
+    "useOcrTelemetria"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/onboarding/OnboardingChecklist.tsx",
    "exports": [
     "OnboardingChecklist"
@@ -3640,7 +3656,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 171,
+   "usado_por": 172,
    "orfao": false
   },
   {
@@ -3738,7 +3754,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 215,
+   "usado_por": 216,
    "orfao": false
   },
   {
@@ -4729,7 +4745,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -7474,7 +7490,7 @@
     "MonitoringPage"
    ],
    "export_default": "MonitoringPage",
-   "linhas": 311,
+   "linhas": 314,
    "dominio": "pages",
    "hooks_locais": [
     "useChartColors",
