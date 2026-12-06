@@ -107,7 +107,7 @@ Detalhamento dos épicos do Q1 2026 (Foundation P0). Cada user story segue forma
 
 - [ ] Testes em ≥1 Intel Mac e ≥1 Apple Silicon
 - [ ] Validação de captura, clipboard, idle detection
-- [ ] Documentação de troubleshooting
+- [x] Documentação de troubleshooting _(docs/troubleshooting.md, seção macOS/Linux)_
 
 ---
 
