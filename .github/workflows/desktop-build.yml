@@ -68,9 +68,11 @@ jobs:
       # `--dir` valida o empacotamento, mas nao produz arquivo instalavel. Este
       # passo gera o instalador do sistema corrente e o publica como artefato,
       # para que o build possa ser baixado e testado numa maquina real.
-      # Uma arquitetura so: o macos-latest e arm64 e monta dois DMGs em
-      # paralelo, que disputam o mesmo volume e falham no `hdiutil detach`.
-      # O instalador da outra arquitetura sai na release, nao no CI.
+      # Uma arquitetura so. Na mesma maquina o electron-builder empacota x64 e
+      # arm64 em paralelo: no macOS os dois DMGs disputam o volume e falham no
+      # `hdiutil detach`; no Linux os dois baixam o `fpm` ao mesmo tempo e um
+      # morre com "rename ... file exists". O CI valida o alvo; a release
+      # publica as duas arquiteturas.
       - name: Instalador para este sistema
         run: npx electron-builder --${{ startsWith(matrix.os, 'windows') && 'win' || startsWith(matrix.os, 'macos') && 'mac' || 'linux' }} --publish never
         env:
