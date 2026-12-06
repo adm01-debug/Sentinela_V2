@@ -316,7 +316,10 @@ async function sincronizarDepartamentoPessoal(
   const { data: colaboradores, error } = await origem.from("vw_colaboradores_completo").select("*");
   if (error) throw new Error(`DP vw_colaboradores_completo: ${error.message}`);
 
-  let gravados = 0;
+  // A view tem 11 colunas: nao existe telefone, foto nem data de desligamento.
+  // Cargo e departamento chegam como cargo_nome e departamento_nome.
+  const sincronizadoEm = new Date().toISOString();
+  const linhas: Array<Record<string, unknown>> = [];
   let ignorados = 0;
   for (const c of (colaboradores ?? []) as Array<Record<string, unknown>>) {
     const origemId = c.id as string | undefined;
@@ -325,31 +328,27 @@ async function sincronizarDepartamentoPessoal(
       ignorados++;
       continue;
     }
-    const { error: erro } = await destino.from("colaboradores_espelho").upsert(
-      {
-        fonte: "departamento_pessoal",
-        origem_id: origemId,
-        nome,
-        email_corporativo: c.email_corporativo,
-        cpf_mascarado: mascararCpf(c.cpf as string | undefined),
-        cargo: c.cargo_nome,
-        departamento: c.departamento_nome,
-        data_admissao: c.data_admissao,
-        status: c.status,
-        sincronizado_em: new Date().toISOString(),
-        ativo: c.status !== "desligado",
-      },
-      { onConflict: "fonte,origem_id" }
-    );
-    if (erro) ignorados++;
-    else gravados++;
+    linhas.push({
+      fonte: "departamento_pessoal",
+      origem_id: origemId,
+      nome,
+      email_corporativo: c.email_corporativo ?? null,
+      cpf_mascarado: mascararCpf(c.cpf as string | undefined),
+      cargo: c.cargo_nome ?? null,
+      departamento: c.departamento_nome ?? null,
+      data_admissao: c.data_admissao ?? null,
+      status: c.status ?? null,
+      sincronizado_em: sincronizadoEm,
+      ativo: c.status !== "desligado",
+    });
   }
+  const escrita = await gravarEmLotes(destino, "colaboradores_espelho", linhas);
 
   return {
     lidos: colaboradores?.length ?? 0,
-    gravados,
-    ignorados,
-    detalhes: { colaboradores: gravados },
+    gravados: escrita.gravados,
+    ignorados: ignorados + escrita.ignorados,
+    detalhes: { colaboradores: escrita.gravados },
   };
 }
 
