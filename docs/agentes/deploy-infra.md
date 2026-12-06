@@ -21,24 +21,20 @@ delas está comprovadamente funcionando por pipeline. O único caminho com actio
 - **O deploy real vem da integração nativa Git↔Vercel, não do workflow.** Evidência: o app
   `vercel[bot]` comenta em PR deste repo com a tabela de deployment do projeto `sentinela-v2`
   (team `juca1`) — visto na PR #89.
-- O workflow `deploy.yml` roda `amondnet/vercel-action@v25` com `--prod` em **todo push para `main`**,
-  sem depender do CI. Mas usa `VERCEL_TOKEN`/`VERCEL_ORG_ID`/`VERCEL_PROJECT_ID`, que **não estão
-  cadastrados** (nem no repo nem nos 3 environments): é redundante com a integração nativa e inerte.
+- **O workflow `deploy.yml` não publica mais nada — ele audita.** Desde 2026-11-21 os jobs são
+  `migrate` (aplica no banco de produção as migrations pendentes do repo) → `deploy-functions` (publica
+  as edge functions) → `verify-production-deploy` (confere, pela API de Deployments do GitHub, que existe
+  deployment de **produção** da Vercel para o commit da `main`, e falha se não houver). O
+  `amondnet/vercel-action@v25` saiu do arquivo. Verde no run `47588041432`.
 - **Commit com e-mail de autor que a Vercel não reconhece = deploy `Blocked`.** O `vercel[bot]`
   responde "GitHub couldn't verify an account for commit …" e nenhum preview sai. Commits deste repo
   (e do Zapp) usam `adm01@promobrindes.com.br`; use esse autor, ou o dono conecta o outro e-mail à
   conta Vercel. Não é falha de CI nem do seu código — não "conserte" com empty commit.
-- **O deploy de produção está falhando, não só o de preview.** A API de Deployments do GitHub registra
-  o deployment `Production` do HEAD atual da `main` (`239f18a`, 03/10/2026) com
-  `state: failure` — "Deployment has failed" — e o mesmo para os outros deployments de `main`
-  daquele dia. Ou seja: **o que está no ar em `sentinela-v2.vercel.app` não é a `main`**, e um merge
-  não publica nada hoje. Ao dizer "deploy confirmado", confira isto primeiro.
-- Causa provável, não confirmada: a instalação de dependências. A Vercel usa `npm ci` quando há
-  `package-lock.json`, e `npm ci` quebra com ERESOLVE (`docs/agentes/github-ci.md`); depois dela,
-  `npm run build` ainda exigiria `bun`. **NÃO VERIFICADO** — não consegui ler o log de build:
-  `list_deployment_events` e `get_project` respondem `404` e `list_deployments` `403` com o token da
-  sessão. Para confirmar: `npx vercel inspect <dpl_…> --logs` ou o dashboard.
-- Qual foi o último deploy que funcionou: **NÃO VERIFICADO** pelo mesmo motivo.
+- **Histórico (não é o estado atual):** até 2026-11 o deployment `Production` do HEAD da `main`
+  (`239f18a`, 03/10) estava com `state: failure` e o ar não correspondia à `main`. Causa apontada
+  naquela época: `npm ci` quebrando com ERESOLVE e `npm run build` exigindo `bun` — as duas coisas foram
+  resolvidas (`docs/agentes/github-ci.md`). A partir daí o `Deploy` passou a fechar verde, mas **o que
+  está no ar só se confirma pelo próprio `verify-production-deploy`** e pelo `vercel[bot]` na PR.
 - **Nunca** coloque segredo de servidor na Vercel (`SUPABASE_SERVICE_KEY`, `JWT_SECRET`, `SMTP_*`,
   `AWS_*`): não há serverless neste projeto. Toda var `VITE_*` entra no bundle e **é pública**.
 
@@ -139,8 +135,8 @@ Aplicado só por `scripts/deploy.sh:6` (`kubectl apply -f k8s/`), à mão.
   `package.json:3` `17.0.0`.
 - `terraform/main.tf:5-6` referencia `./modules/vpc` e `./modules/ecs` — **`terraform/modules/` não
   existe**, e a sintaxe de módulo em uma linha com `;` não é HCL válido. `terraform init` falha. Sem
-  backend, sem outputs. Descreve ECS, enquanto `k8s/` descreve Kubernetes e `cd.yml` descreve
-  S3/CloudFront: **três arquiteturas incompatíveis versionadas juntas**.
+  backend, sem outputs. Descreve ECS, enquanto `k8s/` descreve Kubernetes: **duas arquiteturas
+  incompatíveis versionadas juntas**. (O antigo `cd.yml` com S3/CloudFront foi removido.)
 
 ## Monitoramento — tudo declarado, nada ligado
 
