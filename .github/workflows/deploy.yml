@@ -166,6 +166,9 @@ jobs:
               # aparece um deployment de producao mais novo com success, vermelho so
               # no fim se nenhum apareceu.
               inactive)
+                motivo=$(gh api "repos/$REPO/deployments/$latest/statuses" \
+                  | jq -r '[.[] | select(.state == "inactive")][0].description // empty')
+                echo "Deployment $latest 'inactive'${motivo:+ (motivo: $motivo)}."
                 criado=$(gh api "repos/$REPO/deployments/$latest" | jq -r '.created_at // empty')
                 novo=""
                 if [ -n "$criado" ]; then
@@ -193,7 +196,16 @@ jobs:
             echo "Deployment $latest foi superado pelo deployment de producao $superseded_por (success). Nao e falha."
           fi
           if [ "$state" != "success" ] && [ "$state" != "superseded" ]; then
-            echo "::error::Deployment $latest nao concluiu em ~8 min (ultimo estado: ${state:-vazio}) e nenhum deployment de producao mais novo subiu."
+            # Antes de declarar regressao, confirma que $SHA ainda esta na main.
+            # Commit que saiu da main (revert) nao precisa estar em producao.
+            # A checagem usa a API porque este job nao faz actions/checkout: nao ha
+            # repositorio git no runner, entao `git merge-base` nao serve.
+            if ! gh api "repos/$REPO/compare/$SHA...main" --jq '.status' 2>/dev/null \
+                | grep -qE '^(ahead|identical)$'; then
+              echo "::warning::Commit $SHA nao e ancestral da main atual; deployment cancelado nao afeta producao."
+              exit 0
+            fi
+            echo "::error::Deployment $latest nao concluiu em ~8 min (ultimo estado: ${state:-vazio}) e nenhum deployment de producao mais novo subiu. Se o deploy foi cancelado no painel da Vercel, republique ou abra um commit novo."
             exit 1
           fi
       - name: Verifica bundle de producao sem placeholder
