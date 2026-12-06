@@ -47,7 +47,7 @@ jobs:
       # ("Failed to resolve latest Supabase CLI release: rate limit exceeded").
       # Pinar tambem torna o deploy reproduzivel. Atualizar junto com o
       # `supabase` local (package.json) quando houver motivo.
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with:
           version: 3.2.0
       - name: Aplicar migrations pendentes
@@ -89,7 +89,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with:
           version: 3.2.0
       - name: Publicar edge functions
