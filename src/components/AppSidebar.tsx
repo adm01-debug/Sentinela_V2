@@ -23,6 +23,7 @@ import {
   MapPin,
   Clock,
   Route,
+  RefreshCw,
   Download,
   Key,
   Webhook,
@@ -174,6 +175,11 @@ const navSections: NavSection[] = [
       { icon: FileSearch, labelKey: "Custódia da Prova", path: ROUTES.ADMIN_FORENSICS },
       { icon: Clock, labelKey: "Tempo de Foco", path: ROUTES.ADMIN_FOCUS_TIME },
       { icon: Fingerprint, labelKey: "SSO e Provisionamento", path: ROUTES.ADMIN_SSO },
+      {
+        icon: RefreshCw,
+        labelKey: "Sincronização de Fontes",
+        path: ROUTES.ADMIN_FONTES_SINCRONIZACAO,
+      },
       {
         icon: ClipboardCheck,
         labelKey: "Relatório de Ciência LGPD",

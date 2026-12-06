@@ -1,0 +1,432 @@
+import { useState } from "react";
+import {
+  Building2,
+  Users,
+  Package,
+  RefreshCw,
+  Search,
+  AlertCircle,
+  CheckCircle2,
+} from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/ui/EmptyState";
+import {
+  useEmpresasEspelho,
+  useColaboradoresEspelho,
+  useProdutosEspelho,
+  useFontesSyncRuns,
+  type PapelEmpresa,
+} from "@/hooks/useFontesEspelho";
+
+const PAPEL_LABEL: Record<PapelEmpresa, string> = {
+  cliente: "Cliente",
+  fornecedor: "Fornecedor",
+  transportadora: "Transportadora",
+};
+
+const PAPEL_VARIANTE: Record<PapelEmpresa, "default" | "secondary" | "outline"> = {
+  cliente: "default",
+  fornecedor: "secondary",
+  transportadora: "outline",
+};
+
+const STATUS_RUN = {
+  sucesso: { icone: CheckCircle2, classe: "text-green-600", rotulo: "Sucesso" },
+  parcial: { icone: AlertCircle, classe: "text-amber-600", rotulo: "Parcial" },
+  falha: { icone: AlertCircle, classe: "text-red-600", rotulo: "Falha" },
+  em_andamento: { icone: RefreshCw, classe: "text-blue-600", rotulo: "Em andamento" },
+} as const;
+
+function formatarData(iso: string | null): string {
+  if (!iso) return "—";
+  return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+}
+
+function LinhaCarregando({ colunas }: { colunas: number }) {
+  return (
+    <TableRow>
+      {Array.from({ length: colunas }).map((_, i) => (
+        <TableCell key={i}>
+          <Skeleton className="h-4 w-full" />
+        </TableCell>
+      ))}
+    </TableRow>
+  );
+}
+
+export default function FontesSincronizacaoPage() {
+  const [buscaEmpresa, setBuscaEmpresa] = useState("");
+  const [buscaColaborador, setBuscaColaborador] = useState("");
+  const [buscaProduto, setBuscaProduto] = useState("");
+
+  const empresas = useEmpresasEspelho({ busca: buscaEmpresa });
+  const colaboradores = useColaboradoresEspelho(buscaColaborador);
+  const produtos = useProdutosEspelho(buscaProduto);
+  const runs = useFontesSyncRuns();
+
+  const ultimaPorFonte = (fonte: string) => (runs.data ?? []).find((r) => r.fonte === fonte);
+
+  return (
+    <div className="container mx-auto space-y-6 py-6">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">Sincronização de Fontes</h1>
+        <p className="text-muted-foreground mt-1">
+          Dados espelhados de sistemas externos. A fonte da verdade permanece em cada sistema de
+          origem — aqui a leitura é somente consulta.
+        </p>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        {[
+          {
+            fonte: "singu" as const,
+            titulo: "Singu",
+            descricao: "Clientes, fornecedores e transportadoras",
+            icone: Building2,
+          },
+          {
+            fonte: "departamento_pessoal" as const,
+            titulo: "Departamento Pessoal",
+            descricao: "Colaboradores e cargos",
+            icone: Users,
+          },
+          {
+            fonte: "promo_gifts" as const,
+            titulo: "Promo Gifts",
+            descricao: "Produtos e personalização",
+            icone: Package,
+          },
+        ].map(({ fonte, titulo, descricao, icone: Icone }) => {
+          const run = ultimaPorFonte(fonte);
+          const status = run ? STATUS_RUN[run.status] : null;
+          const StatusIcone = status?.icone;
+
+          return (
+            <Card key={fonte}>
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Icone className="h-4 w-4" />
+                  {titulo}
+                </CardTitle>
+                <CardDescription>{descricao}</CardDescription>
+              </CardHeader>
+              <CardContent className="text-sm">
+                {runs.isLoading ? (
+                  <Skeleton className="h-4 w-32" />
+                ) : status && StatusIcone ? (
+                  <div className="space-y-1">
+                    <div className={`flex items-center gap-1.5 font-medium ${status.classe}`}>
+                      <StatusIcone
+                        className={`h-4 w-4 ${run?.status === "em_andamento" ? "animate-spin" : ""}`}
+                      />
+                      {status.rotulo}
+                    </div>
+                    <p className="text-muted-foreground">
+                      {run?.registros_gravados ?? 0} registros ·{" "}
+                      {formatarData(run?.finalizado_em ?? null)}
+                    </p>
+                    {run?.erro && <p className="text-xs text-red-600">{run.erro}</p>}
+                  </div>
+                ) : (
+                  <p className="text-muted-foreground">Nunca sincronizado</p>
+                )}
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+
+      <Tabs defaultValue="empresas">
+        <TabsList>
+          <TabsTrigger value="empresas">Empresas e contatos</TabsTrigger>
+          <TabsTrigger value="colaboradores">Colaboradores</TabsTrigger>
+          <TabsTrigger value="produtos">Catálogo</TabsTrigger>
+          <TabsTrigger value="historico">Histórico</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="empresas">
+          <Card>
+            <CardHeader>
+              <CardTitle>Empresas</CardTitle>
+              <CardDescription>
+                Clientes, fornecedores e transportadoras espelhados do Singu.
+              </CardDescription>
+              <div className="relative mt-2 max-w-sm">
+                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
+                <Input
+                  placeholder="Buscar por razão social"
+                  className="pl-8"
+                  value={buscaEmpresa}
+                  onChange={(e) => setBuscaEmpresa(e.target.value)}
+                />
+              </div>
+            </CardHeader>
+            <CardContent>
+              {empresas.isError ? (
+                <EmptyState
+                  icon={<AlertCircle className="h-10 w-10" />}
+                  title="Não foi possível carregar as empresas"
+                  description="Verifique a conexão e tente novamente."
+                />
+              ) : !empresas.isLoading && (empresas.data ?? []).length === 0 ? (
+                <EmptyState
+                  icon={<Building2 className="h-10 w-10" />}
+                  title="Nenhuma empresa sincronizada"
+                  description="As empresas aparecem aqui após a primeira sincronização do Singu."
+                />
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Razão social</TableHead>
+                      <TableHead>Papéis</TableHead>
+                      <TableHead>Contato</TableHead>
+                      <TableHead>Local</TableHead>
+                      <TableHead>Sincronizado</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {empresas.isLoading
+                      ? Array.from({ length: 5 }).map((_, i) => (
+                          <LinhaCarregando key={i} colunas={5} />
+                        ))
+                      : (empresas.data ?? []).map((e) => (
+                          <TableRow key={e.id}>
+                            <TableCell className="font-medium">{e.razao_social}</TableCell>
+                            <TableCell>
+                              <div className="flex flex-wrap gap-1">
+                                {(e.papeis ?? []).map((p) => (
+                                  <Badge key={p} variant={PAPEL_VARIANTE[p] ?? "outline"}>
+                                    {PAPEL_LABEL[p] ?? p}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </TableCell>
+                            <TableCell className="text-muted-foreground text-sm">
+                              {e.email ?? e.telefone ?? "—"}
+                            </TableCell>
+                            <TableCell className="text-muted-foreground text-sm">
+                              {[e.cidade, e.uf].filter(Boolean).join(" / ") || "—"}
+                            </TableCell>
+                            <TableCell className="text-muted-foreground text-sm">
+                              {formatarData(e.sincronizado_em)}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                  </TableBody>
+                </Table>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="colaboradores">
+          <Card>
+            <CardHeader>
+              <CardTitle>Colaboradores</CardTitle>
+              <CardDescription>
+                Colaboradores da Promo Brindes espelhados do Departamento Pessoal. CPF sempre
+                mascarado.
+              </CardDescription>
+              <div className="relative mt-2 max-w-sm">
+                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
+                <Input
+                  placeholder="Buscar por nome ou cargo"
+                  className="pl-8"
+                  value={buscaColaborador}
+                  onChange={(e) => setBuscaColaborador(e.target.value)}
+                />
+              </div>
+            </CardHeader>
+            <CardContent>
+              {colaboradores.isError ? (
+                <EmptyState
+                  icon={<AlertCircle className="h-10 w-10" />}
+                  title="Não foi possível carregar os colaboradores"
+                  description="Verifique a conexão e tente novamente."
+                />
+              ) : !colaboradores.isLoading && (colaboradores.data ?? []).length === 0 ? (
+                <EmptyState
+                  icon={<Users className="h-10 w-10" />}
+                  title="Nenhum colaborador sincronizado"
+                  description="Os colaboradores aparecem aqui após a primeira sincronização do Departamento Pessoal."
+                />
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Nome</TableHead>
+                      <TableHead>Cargo</TableHead>
+                      <TableHead>Departamento</TableHead>
+                      <TableHead>Gestor</TableHead>
+                      <TableHead>Admissão</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {colaboradores.isLoading
+                      ? Array.from({ length: 5 }).map((_, i) => (
+                          <LinhaCarregando key={i} colunas={5} />
+                        ))
+                      : (colaboradores.data ?? []).map((c) => (
+                          <TableRow key={c.id}>
+                            <TableCell className="font-medium">{c.nome}</TableCell>
+                            <TableCell className="text-sm">{c.cargo ?? "—"}</TableCell>
+                            <TableCell className="text-sm">{c.departamento ?? "—"}</TableCell>
+                            <TableCell className="text-muted-foreground text-sm">
+                              {c.gestor_nome ?? "—"}
+                            </TableCell>
+                            <TableCell className="text-muted-foreground text-sm">
+                              {c.data_admissao ? formatarData(c.data_admissao) : "—"}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                  </TableBody>
+                </Table>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="produtos">
+          <Card>
+            <CardHeader>
+              <CardTitle>Catálogo de produtos</CardTitle>
+              <CardDescription>
+                Produtos e técnicas de personalização espelhados do Promo Gifts.
+              </CardDescription>
+              <div className="relative mt-2 max-w-sm">
+                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
+                <Input
+                  placeholder="Buscar por nome ou SKU"
+                  className="pl-8"
+                  value={buscaProduto}
+                  onChange={(e) => setBuscaProduto(e.target.value)}
+                />
+              </div>
+            </CardHeader>
+            <CardContent>
+              {produtos.isError ? (
+                <EmptyState
+                  icon={<AlertCircle className="h-10 w-10" />}
+                  title="Não foi possível carregar o catálogo"
+                  description="Verifique a conexão e tente novamente."
+                />
+              ) : !produtos.isLoading && (produtos.data ?? []).length === 0 ? (
+                <EmptyState
+                  icon={<Package className="h-10 w-10" />}
+                  title="Nenhum produto sincronizado"
+                  description="O catálogo aparece aqui após a primeira sincronização do Promo Gifts."
+                />
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Produto</TableHead>
+                      <TableHead>SKU</TableHead>
+                      <TableHead>Categoria</TableHead>
+                      <TableHead>Material</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {produtos.isLoading
+                      ? Array.from({ length: 5 }).map((_, i) => (
+                          <LinhaCarregando key={i} colunas={4} />
+                        ))
+                      : (produtos.data ?? []).map((p) => (
+                          <TableRow key={p.id}>
+                            <TableCell className="font-medium">{p.nome}</TableCell>
+                            <TableCell className="font-mono text-sm">{p.sku ?? "—"}</TableCell>
+                            <TableCell className="text-sm">{p.categoria ?? "—"}</TableCell>
+                            <TableCell className="text-muted-foreground text-sm">
+                              {p.material ?? "—"}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                  </TableBody>
+                </Table>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="historico">
+          <Card>
+            <CardHeader>
+              <CardTitle>Histórico de sincronização</CardTitle>
+              <CardDescription>Últimas 50 execuções, mais recentes primeiro.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {runs.isLoading ? (
+                <div className="space-y-2">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <Skeleton key={i} className="h-10 w-full" />
+                  ))}
+                </div>
+              ) : (runs.data ?? []).length === 0 ? (
+                <EmptyState
+                  icon={<RefreshCw className="h-10 w-10" />}
+                  title="Nenhuma sincronização executada"
+                  description="O histórico registra cada execução por fonte."
+                />
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Fonte</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Lidos</TableHead>
+                      <TableHead>Gravados</TableHead>
+                      <TableHead>Início</TableHead>
+                      <TableHead>Fim</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {(runs.data ?? []).map((r) => {
+                      const s = STATUS_RUN[r.status];
+                      const Icone = s.icone;
+                      return (
+                        <TableRow key={r.id}>
+                          <TableCell className="font-medium capitalize">
+                            {r.fonte.replace(/_/g, " ")}
+                          </TableCell>
+                          <TableCell>
+                            <span className={`flex items-center gap-1.5 text-sm ${s.classe}`}>
+                              <Icone
+                                className={`h-4 w-4 ${r.status === "em_andamento" ? "animate-spin" : ""}`}
+                              />
+                              {s.rotulo}
+                            </span>
+                          </TableCell>
+                          <TableCell className="text-sm">{r.registros_lidos}</TableCell>
+                          <TableCell className="text-sm">{r.registros_gravados}</TableCell>
+                          <TableCell className="text-muted-foreground text-sm">
+                            {formatarData(r.iniciado_em)}
+                          </TableCell>
+                          <TableCell className="text-muted-foreground text-sm">
+                            {formatarData(r.finalizado_em)}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}

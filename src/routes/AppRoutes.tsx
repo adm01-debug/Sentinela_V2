@@ -74,6 +74,7 @@ const TimesheetsPage = lazy(() => import("@/pages/TimesheetsPage"));
 const AttendancePage = lazy(() => import("@/pages/AttendancePage"));
 const HoursTrackingPage = lazy(() => import("@/pages/HoursTrackingPage"));
 const AdminTelemetriaPage = lazy(() => import("@/pages/AdminTelemetriaPage"));
+const FontesSincronizacaoPage = lazy(() => import("@/pages/FontesSincronizacaoPage"));
 const DLPPoliciesPage = lazy(() => import("@/pages/admin/DLPPoliciesPage"));
 const DLPIncidentsPage = lazy(() => import("@/pages/admin/DLPIncidentsPage"));
 const DLPRedactionLogPage = lazy(() => import("@/pages/admin/DLPRedactionLogPage"));
@@ -357,6 +358,14 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <AdminTelemetriaPage />
+              </AdminGuard>
+            }
+          />
+          <Route
+            path={ROUTES.ADMIN_FONTES_SINCRONIZACAO}
+            element={
+              <AdminGuard>
+                <FontesSincronizacaoPage />
               </AdminGuard>
             }
           />
