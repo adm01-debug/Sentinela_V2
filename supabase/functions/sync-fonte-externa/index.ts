@@ -289,88 +289,71 @@ async function sincronizarDepartamentoPessoal(
 
 /** Promo_Gifts_V4: catalogo de produtos e tecnicas de personalizacao. */
 async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise<Resultado> {
+  // v_products_complete ja entrega categoria e materiais resolvidos pelo Promo
+  // Gifts. A tabela products crua devolveria category_id (uuid) e materials
+  // (JSONB array), obrigando o Sentinela a reimplementar a regra de negocio
+  // deles — e a view e a mesma que o site do Promo usa.
   const { data: produtos, error } = await origem
-    .from("products")
+    .from("v_products_complete")
     .select(
-      "id, sku, name, description, category_id, materials, primary_image_url, is_active, updated_at"
-    );
-  if (error) throw new Error(`Promo Gifts products: ${error.message}`);
-
-  const { data: categorias } = await origem.from("categories").select("id, name");
-  const nomeCategoria = new Map(
-    ((categorias ?? []) as Array<{ id: string; name: string }>).map((c) => [c.id, c.name])
-  );
+      "product_id, product_name, sku, category_name, materials_list, product_active, updated_at"
+    )
+    .range(0, 9999);
+  if (error) throw new Error(`Promo Gifts v_products_complete: ${error.message}`);
 
   let produtosGravados = 0;
-  const idsEspelhoProduto = new Set<string>();
   for (const p of (produtos ?? []) as Array<Record<string, unknown>>) {
-    const materiais = Array.isArray(p.materials) ? (p.materials as string[]).join(", ") : null;
-
+    if (!p.product_id) continue;
     const { error: erro } = await destino.from("produtos_espelho").upsert(
       {
-        origem_id: p.id,
+        origem_id: p.product_id,
         sku: p.sku,
-        nome: p.name,
-        categoria: nomeCategoria.get(p.category_id as string) ?? null,
-        descricao: p.description,
-        material: materiais,
-        imagem_url: p.primary_image_url,
-        ativo: p.is_active !== false,
+        nome: p.product_name,
+        categoria: p.category_name,
+        material: p.materials_list,
+        ativo: p.product_active !== false,
         origem_atualizada_em: p.updated_at,
         sincronizado_em: new Date().toISOString(),
       },
       { onConflict: "fonte,origem_id" }
     );
-    if (!erro) {
-      produtosGravados++;
-      idsEspelhoProduto.add(p.id as string);
-    }
+    if (!erro) produtosGravados++;
   }
 
   const espelhoProdutoPorOrigem = new Map<string, string>();
-  if (idsEspelhoProduto.size > 0) {
-    const { data: espelhos } = await destino
-      .from("produtos_espelho")
-      .select("id, origem_id")
-      .in("origem_id", [...idsEspelhoProduto]);
+  if (produtosGravados > 0) {
+    const { data: espelhos } = await destino.from("produtos_espelho").select("id, origem_id");
     for (const e of (espelhos ?? []) as Array<{ id: string; origem_id: string }>) {
       espelhoProdutoPorOrigem.set(e.origem_id, e.id);
     }
   }
 
-  const { data: opcoes } = await origem
-    .from("product_personalization_options")
-    .select(
-      "id, product_id, technique_id, min_quantity, max_print_area, available_positions, production_days, is_available"
-    );
-
-  const { data: tecnicas } = await origem.from("personalization_techniques").select("id, name");
-  const nomeTecnica = new Map(
-    ((tecnicas ?? []) as Array<{ id: string; name: string }>).map((t) => [t.id, t.name])
-  );
+  // Como cada produto pode ser personalizado: posicao, area e tecnicas.
+  // technique_list e max_colors sao TEXT[] no Promo (ex.: ["Transfer"]),
+  // por isso viram texto no espelho — o Sentinela nao faz join nem parse.
+  const { data: posicoes, error: erroPos } = await origem
+    .from("product_print_positions")
+    .select("id, product_id, location, area_label, technique_list, max_colors")
+    .range(0, 4999);
+  if (erroPos) throw new Error(`Promo Gifts product_print_positions: ${erroPos.message}`);
 
   let tecnicasGravadas = 0;
-  for (const o of (opcoes ?? []) as Array<Record<string, unknown>>) {
+  for (const o of (posicoes ?? []) as Array<Record<string, unknown>>) {
     if (!o.id || !o.product_id) continue;
-
-    const posicoes = Array.isArray(o.available_positions)
-      ? (o.available_positions as unknown[]).join(", ")
+    const tecnicas = Array.isArray(o.technique_list)
+      ? (o.technique_list as unknown[]).join(", ")
       : null;
-    const areaMaxima =
-      o.max_print_area && typeof o.max_print_area === "object"
-        ? JSON.stringify(o.max_print_area)
-        : null;
+    const cores = Array.isArray(o.max_colors) ? (o.max_colors as unknown[]).join(", ") : null;
 
     const { error: erro } = await destino.from("produto_tecnicas_espelho").upsert(
       {
         origem_id: o.id,
         produto_espelho_id: espelhoProdutoPorOrigem.get(o.product_id as string) ?? null,
         produto_origem_id: o.product_id,
-        tecnica: nomeTecnica.get(o.technique_id as string) ?? "nao informada",
-        local_aplicacao: posicoes,
-        area_maxima: areaMaxima,
-        prazo_dias: o.production_days,
-        quantidade_minima: o.min_quantity,
+        tecnica: tecnicas ?? "nao informada",
+        max_cores: cores,
+        local_aplicacao: o.location,
+        area_maxima: o.area_label,
         sincronizado_em: new Date().toISOString(),
       },
       { onConflict: "fonte,origem_id" }
@@ -379,9 +362,9 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
   }
 
   return {
-    lidos: (produtos?.length ?? 0) + (opcoes?.length ?? 0),
+    lidos: (produtos?.length ?? 0) + (posicoes?.length ?? 0),
     gravados: produtosGravados + tecnicasGravadas,
-    ignorados: 0,
-    detalhes: { produtos: produtosGravados, tecnicas: tecnicasGravadas },
+    ignorados: (produtos?.length ?? 0) - produtosGravados,
+    detalhes: { produtos: produtosGravados, posicoes: tecnicasGravadas },
   };
 }

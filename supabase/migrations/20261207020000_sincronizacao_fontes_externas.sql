@@ -134,6 +134,7 @@ CREATE TABLE IF NOT EXISTS public.produto_tecnicas_espelho (
   produto_espelho_id UUID REFERENCES public.produtos_espelho (id) ON DELETE CASCADE,
   produto_origem_id UUID NOT NULL,
   tecnica TEXT NOT NULL,
+  max_cores TEXT,
   local_aplicacao TEXT,
   area_maxima TEXT,
   prazo_dias INTEGER,
