@@ -235,8 +235,8 @@ async function sincronizarDepartamentoPessoal(
   let gravados = 0;
   let ignorados = 0;
   for (const c of (colaboradores ?? []) as Array<Record<string, unknown>>) {
-    const origemId = (c.id ?? c.colaborador_id) as string | undefined;
-    const nome = c.nome as string | undefined;
+    const origemId = c.id as string | undefined;
+    const nome = c.nome_completo as string | undefined;
     if (!origemId || !nome) {
       ignorados++;
       continue;
@@ -245,13 +245,11 @@ async function sincronizarDepartamentoPessoal(
       {
         origem_id: origemId,
         nome,
-        email_corporativo: c.email_corporativo ?? c.email,
-        celular: c.celular,
-        matricula: c.matricula,
+        email_corporativo: c.email,
+        celular: c.telefone_celular,
         cpf_mascarado: mascararCpf(c.cpf as string | undefined),
-        cargo: c.cargo_nome ?? c.cargo,
-        departamento: c.departamento_nome ?? c.departamento,
-        gestor_nome: c.gestor_nome,
+        cargo: c.cargo,
+        departamento: c.departamento,
         foto_url: c.foto_url,
         data_admissao: c.data_admissao,
         data_desligamento: c.data_desligamento,
@@ -277,21 +275,30 @@ async function sincronizarDepartamentoPessoal(
 async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise<Resultado> {
   const { data: produtos, error } = await origem
     .from("products")
-    .select("id, sku, name, category, description, material, image_url, active, updated_at");
+    .select(
+      "id, sku, name, description, category_id, materials, primary_image_url, is_active, updated_at"
+    );
   if (error) throw new Error(`Promo Gifts products: ${error.message}`);
+
+  const { data: categorias } = await origem.from("categories").select("id, name");
+  const nomeCategoria = new Map(
+    ((categorias ?? []) as Array<{ id: string; name: string }>).map((c) => [c.id, c.name])
+  );
 
   let produtosGravados = 0;
   for (const p of (produtos ?? []) as Array<Record<string, unknown>>) {
+    const materiais = Array.isArray(p.materials) ? (p.materials as string[]).join(", ") : null;
+
     const { error: erro } = await destino.from("produtos_espelho").upsert(
       {
         origem_id: p.id,
         sku: p.sku,
         nome: p.name,
-        categoria: p.category,
+        categoria: nomeCategoria.get(p.category_id as string) ?? null,
         descricao: p.description,
-        material: p.material,
-        imagem_url: p.image_url,
-        ativo: p.active !== false,
+        material: materiais,
+        imagem_url: p.primary_image_url,
+        ativo: p.is_active !== false,
         origem_atualizada_em: p.updated_at,
         sincronizado_em: new Date().toISOString(),
       },
@@ -300,21 +307,37 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
     if (!erro) produtosGravados++;
   }
 
-  const { data: opcoes } = await origem.from("product_personalization_options").select("*");
+  const { data: opcoes } = await origem
+    .from("product_personalization_options")
+    .select(
+      "id, product_id, technique_id, min_quantity, max_print_area, available_positions, production_days, is_available"
+    );
+
+  const { data: tecnicas } = await origem.from("personalization_techniques").select("id, name");
+  const nomeTecnica = new Map(
+    ((tecnicas ?? []) as Array<{ id: string; name: string }>).map((t) => [t.id, t.name])
+  );
 
   let tecnicasGravadas = 0;
   for (const o of (opcoes ?? []) as Array<Record<string, unknown>>) {
-    const produtoOrigem = (o.product_id ?? o.produto_id) as string | undefined;
-    if (!o.id || !produtoOrigem) continue;
+    if (!o.id || !o.product_id) continue;
+
+    const posicoes = Array.isArray(o.available_positions)
+      ? (o.available_positions as unknown[]).join(", ")
+      : null;
+    const areaMaxima =
+      o.max_print_area && typeof o.max_print_area === "object"
+        ? JSON.stringify(o.max_print_area)
+        : null;
 
     const { error: erro } = await destino.from("produto_tecnicas_espelho").upsert(
       {
         origem_id: o.id,
-        produto_origem_id: produtoOrigem,
-        tecnica: (o.technique_name ?? o.technique ?? o.tecnica ?? "nao informada") as string,
-        local_aplicacao: o.location_name ?? o.location,
-        area_maxima: o.max_area,
-        prazo_dias: o.lead_time_days,
+        produto_origem_id: o.product_id,
+        tecnica: nomeTecnica.get(o.technique_id as string) ?? "nao informada",
+        local_aplicacao: posicoes,
+        area_maxima: areaMaxima,
+        prazo_dias: o.production_days,
         quantidade_minima: o.min_quantity,
         sincronizado_em: new Date().toISOString(),
       },
