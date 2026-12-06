@@ -50,7 +50,7 @@ jobs:
       - name: Bundle (main, preload, renderer)
         run: npx electron-vite build
       # --dir gera o app despacotado dos alvos daquele sistema. Prova que a
-      # configuracao de mac (dmg/pkg) e linux (deb/rpm/AppImage) e valida, sem
+      # configuracao de mac (dmg) e linux (deb/rpm/AppImage) e valida, sem
       # assinar nem publicar nada.
       - name: Pacote nao assinado para este sistema
         run: npx electron-builder --dir --publish never

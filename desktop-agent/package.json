@@ -71,13 +71,6 @@
             "x64",
             "arm64"
           ]
-        },
-        {
-          "target": "pkg",
-          "arch": [
-            "x64",
-            "arm64"
-          ]
         }
       ],
       "icon": "resources/icon.icns",
@@ -95,14 +88,21 @@
     },
     "dmg": {
       "title": "Sentinela Agent",
+      "icon": "resources/icon.icns",
+      "iconSize": 96,
+      "window": {
+        "width": 540,
+        "height": 380
+      },
       "contents": [
         {
           "x": 130,
-          "y": 220
+          "y": 190,
+          "type": "file"
         },
         {
           "x": 410,
-          "y": 220,
+          "y": 190,
           "type": "link",
           "path": "/Applications"
         }
