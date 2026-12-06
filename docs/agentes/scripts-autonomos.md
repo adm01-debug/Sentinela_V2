@@ -41,9 +41,14 @@ Os comandos rodam direto (`node scripts/ai-context/gerar.mjs`), sem script de np
 
 ## Fase 2 — falta (precisa de credencial ou adaptação)
 
-1. `scripts/inventario/gerar-banco.mjs` + `banco.sql` → `inventario/estado/banco.json`. Trocar o
-   project ref fixo (`tnnnlkbymytvtqngbbqh` → `jgnmwvzephsozsqmcpzb`) e ter `SUPABASE_ACCESS_TOKEN`
-   como secret, ou alimentar por `--entrada` com a resposta do MCP.
+1. ~~`scripts/inventario/gerar-banco.mjs` + `banco.sql`~~ → **portado.** `inventario/estado/banco.json`:
+   tabelas (colunas, RLS, policies, triggers, tamanho), cron jobs, ledger de migrations, edges
+   publicadas vs. as do repo, e `alertas` (tabela com RLS e sem policy, fonte externa que falhou ou
+   nunca sincronizou, edge publicada sem código, tabela fora das migrations). Exige
+   `SUPABASE_ACCESS_TOKEN`; no workflow semanal o step pula quando o secret falta. Não há
+   `supabase/schema-manifest.json` aqui (o Zapp tem): a conferência de origem deriva as tabelas
+   esperadas de `supabase/migrations/*.sql` e ignora as partições (`*_partitioned_AAAA_MM`, criadas
+   por SQL dinâmico) e o backup do vigia (`_arquivo_*`).
 2. ~~`scripts/inventario/gerar-rotas.mjs`~~ → **portado.** `inventario/estado/rotas.json`: as 120 URLs
    de `AppRoutes.tsx` (componente, arquivo, guards, permissão, rota só de dev), o menu do `AppSidebar`,
    e para cada tela os hooks, tabelas, buckets, RPCs e edge functions que ela alcança, mais `problemas`
