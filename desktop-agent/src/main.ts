@@ -17,6 +17,7 @@ import AutoLaunch from "auto-launch";
 import { CONFIG } from "./config";
 import { AuthService } from "./services/auth";
 import { ScreenshotService } from "./services/screenshot";
+import { createTesseractEngine } from "./services/ocrTesseract";
 import { KeystrokeService } from "./services/keystroke";
 import { AppTrackerService } from "./services/appTracker";
 import { UsbBlockerService } from "./services/usbBlocker";
