@@ -1,4 +1,5 @@
 import { memo, useCallback, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { CreateFirstEmptyState } from '@/components/EmptyStates';
 import { useTranslation } from 'react-i18next';
 import { Edit, Trash2, Monitor, Smartphone, Link2, Mail, Phone, Building2, Briefcase } from 'lucide-react';
@@ -75,7 +76,12 @@ function EmployeeTableComponent({
             <AvatarFallback className="text-xs">{getInitials(employee.name)}</AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <p className="font-medium truncate">{employee.name}</p>
+            <Link
+              to={`/employees/${employee.id}`}
+              className="font-medium truncate hover:text-primary hover:underline"
+            >
+              {employee.name}
+            </Link>
             {employee.position && (
               <p className="text-xs text-muted-foreground flex items-center gap-1 truncate">
                 <Briefcase className="h-3 w-3 flex-shrink-0" />

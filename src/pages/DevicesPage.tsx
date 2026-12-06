@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { Monitor, Smartphone, Tablet, RefreshCw, MoreVertical, Trash2, Power, PowerOff, Eye, HardDrive } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Monitor, Smartphone, Tablet, RefreshCw, MoreVertical, Trash2, Power, PowerOff, Eye, HardDrive, Radio } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
@@ -33,6 +34,7 @@ export default function DevicesPage() {
     handleDeactivate, handleReactivate, handleDelete, handleRefresh,
     isDeactivating, isDeleting,
   } = useDevicesPage();
+  const navigate = useNavigate();
   const colors = useChartColors();
 
   const typeData = useMemo(() => [
@@ -227,6 +229,7 @@ export default function DevicesPage() {
                     <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreVertical className="h-4 w-4" /></Button></DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => handleViewDetails(device)}><Eye className="mr-2 h-4 w-4" />Detalhes</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => navigate(`/agents/${device.id}/live`)}><Radio className="mr-2 h-4 w-4" />Visualização remota</DropdownMenuItem>
                       {device.is_active ? (
                         <DropdownMenuItem onClick={() => handleDeactivate(device.id)}><PowerOff className="mr-2 h-4 w-4" />Desativar</DropdownMenuItem>
                       ) : (

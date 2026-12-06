@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
 import { AlertTriangle, Grid, List, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -17,6 +18,7 @@ interface EmployeeItem {
 }
 
 export default function ScreenshotsPage() {
+  const navigate = useNavigate();
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [employeeId, setEmployeeId] = useState('');
   const [date, setDate] = useState<Date>();
@@ -36,7 +38,7 @@ export default function ScreenshotsPage() {
     return alvo.includes(termo);
   });
 
-  const images = filtrados.map((s) => ({ src: s.url, alt: s.app_name || '', title: `${s.employee_name} - ${format(new Date(s.captured_at), 'HH:mm')}` }));
+  const images = filtrados.map((s) => ({ id: s.id, src: s.url, alt: s.app_name || '', title: `${s.employee_name} - ${format(new Date(s.captured_at), 'HH:mm')}` }));
 
   return (
     <div className="p-6 space-y-6">
@@ -80,7 +82,14 @@ export default function ScreenshotsPage() {
             {images.length === 1 ? '1 captura' : `${images.length} capturas`}
             {termo ? ` para "${search.trim()}"` : ''}
           </p>
-          <ImageGallery images={images} columns={view === 'grid' ? 4 : 2} />
+          <ImageGallery
+            images={images}
+            columns={view === 'grid' ? 4 : 2}
+            onSelect={(index) => {
+              const alvo = images[index]?.id;
+              if (alvo) navigate(`/screenshots/${alvo}`);
+            }}
+          />
         </>
       )}
     </div>

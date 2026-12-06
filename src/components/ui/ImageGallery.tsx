@@ -4,21 +4,29 @@ import { Lightbox } from './Lightbox';
 
 interface GalleryImage { src: string; alt?: string; title?: string; thumbnail?: string; }
 
+interface GridImage extends GalleryImage { id?: string; }
+
 interface ImageGalleryProps {
-  images: GalleryImage[];
+  images: GridImage[];
   columns?: 2 | 3 | 4 | 5 | 6;
   gap?: 'sm' | 'md' | 'lg';
   className?: string;
+  /** Quando presente, o clique abre a captura (ex.: página de detalhe) em vez do lightbox. */
+  onSelect?: (index: number) => void;
 }
 
 const columnClasses = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4', 5: 'grid-cols-5', 6: 'grid-cols-6' };
 const gapClasses = { sm: 'gap-2', md: 'gap-4', lg: 'gap-6' };
 
-export function ImageGallery({ images, columns = 4, gap = 'md', className }: ImageGalleryProps) {
+export function ImageGallery({ images, columns = 4, gap = 'md', className, onSelect }: ImageGalleryProps) {
   const [lightboxOpen, setLightboxOpen] = React.useState(false);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
 
   const openLightbox = (index: number) => {
+    if (onSelect) {
+      onSelect(index);
+      return;
+    }
     setSelectedIndex(index);
     setLightboxOpen(true);
   };
@@ -33,7 +41,9 @@ export function ImageGallery({ images, columns = 4, gap = 'md', className }: Ima
           </button>
         ))}
       </div>
-      <Lightbox images={images} initialIndex={selectedIndex} open={lightboxOpen} onOpenChange={setLightboxOpen} />
+      {!onSelect && (
+        <Lightbox images={images.map(({ src, alt, title }) => ({ src, alt, title }))} initialIndex={selectedIndex} open={lightboxOpen} onOpenChange={setLightboxOpen} />
+      )}
     </>
   );
 }
