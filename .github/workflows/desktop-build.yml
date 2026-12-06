@@ -6,6 +6,12 @@ on:
     paths: ["desktop-agent/**", ".github/workflows/desktop-build.yml"]
 permissions:
   contents: read
+# O workflow dispara em push e em pull_request, entao o mesmo commit rodava
+# duas vezes em paralelo. Os dois runs baixavam o `fpm` no mesmo instante e um
+# deles morria com "rename ... file exists". Um run por ref basta.
+concurrency:
+  group: desktop-build-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   # The desktop agent depends on native modules (iohook, screenshot-desktop,
   # active-win), so it is type-checked and bundled on each of the three target
@@ -43,13 +49,28 @@ jobs:
         run: npm test
       - name: Bundle (main, preload, renderer)
         run: npx electron-vite build
+      # --dir gera o app despacotado dos alvos daquele sistema. Prova que a
+      # configuracao de mac (dmg) e linux (deb/AppImage) e valida, sem
+      # assinar nem publicar nada.
+      # Cache proprio por job: o cache compartilhado do electron-builder falha
+      # de forma intermitente ao baixar o `fpm` ("rename ... file exists")
+      # quando dois jobs do mesmo run resolvem a mesma versao ao mesmo tempo.
       - name: Pacote nao assinado para este sistema
-        run: npx electron-builder --dir --publish never
+        run: npx electron-builder --dir --${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }} --publish never
+        env:
+          ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-${{ matrix.os }}-${{ strategy.job-index }}
       # `--dir` valida o empacotamento, mas nao produz arquivo instalavel. Este
       # passo gera o instalador do sistema corrente e o publica como artefato,
       # para que o build possa ser baixado e testado numa maquina real.
+      # Uma arquitetura so. Na mesma maquina o electron-builder empacota x64 e
+      # arm64 em paralelo: no macOS os dois DMGs disputam o volume e falham no
+      # `hdiutil detach`; no Linux os dois baixam o `fpm` ao mesmo tempo e um
+      # morre com "rename ... file exists". O CI valida o alvo; a release
+      # publica as duas arquiteturas.
       - name: Instalador para este sistema
-        run: npx electron-builder --${{ startsWith(matrix.os, 'windows') && 'win' || startsWith(matrix.os, 'macos') && 'mac' || 'linux' }} --publish never
+        run: npx electron-builder --${{ startsWith(matrix.os, 'windows') && 'win' || startsWith(matrix.os, 'macos') && 'mac' || 'linux' }} --${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }} --publish never
+        env:
+          ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
       - uses: actions/upload-artifact@v6
         with:
           name: sentinela-agent-${{ startsWith(matrix.os, 'windows') && 'windows' || startsWith(matrix.os, 'macos') && 'macos' || 'linux' }}
