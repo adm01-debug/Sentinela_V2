@@ -11,10 +11,9 @@ Promo/Cliente precisa ter.
 | Formato     | Distribuicoes                  | Comando de instalacao                                                                             |
 | ----------- | ------------------------------ | ------------------------------------------------------------------------------------------------- |
 | `.deb`      | Ubuntu, Debian, Mint, Pop!_OS  | `sudo apt install ./sentinela-agent_<versao>_amd64.deb`                                           |
-| `.rpm`      | Fedora, RHEL, AlmaLinux, Rocky | `sudo dnf install ./sentinela-agent-<versao>.x86_64.rpm`                                          |
 | `.AppImage` | Qualquer distro x86_64         | `chmod +x Sentinela-Agent-<versao>-x86_64.AppImage && ./Sentinela-Agent-<versao>-x86_64.AppImage` |
 
-O `.deb`/`.rpm` instala em `/opt/Sentinela Agent/` e cria o atalho no menu.
+O `.deb` instala em `/opt/Sentinela Agent/` e cria o atalho no menu.
 
 ### Servico systemd (inicia junto com o desktop)
 
@@ -63,7 +62,7 @@ numa sessao X11 (no GDM, o icone de engrenagem antes de entrar tem "No Xorg").
 
 - Captura real em sessao Wayland (exige desktop grafico Wayland, nao existe no
   ambiente de build).
-- Instalacao `.rpm` em Fedora/RHEL real.
+- Instalacao em Fedora/RHEL real (`.rpm` nao e gerado; use o AppImage).
 - Autostart no login via `~/.config/autostart` (hoje usa `auto-launch`, que no
   Linux escreve o `.desktop` — nao testado).
 
