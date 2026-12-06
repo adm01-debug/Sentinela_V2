@@ -64,13 +64,13 @@ Supabase (URL/anon/service), Redis (REDIS_URL), JWT, SESSION_SECRET, SMTP (email
 
 ## 3. Itens BLOQUEADOS e por quê
 
-1. **RLS/policies no banco real** (req 6) — falta credencial/acesso ao Supabase atual (projeto `ybvdtjpyolbnjirjrthe` do config; tokens `sb_*` passados retornaram 401 e não batem com o projeto).
+1. **RLS/policies no banco real** (req 6) — **RESOLVIDO**: o `config.toml` foi corrigido para `jgnmwvzephsozsqmcpzb` (#138) e a revalidação de 2026-12-04 (ANEXO 3 / 2.3) confirmou 197 tabelas 100% com RLS e 488 policies ativas.
 2. **Fluxos no ar** (req 7) — parcialmente OK: produção no ar via Vercel; edge functions/banco no Supabase exigem acesso `sbp_`.
-3. **Update Dependencies verde** (req 4) — node 22 já resolveu o `edgesOut` (#129); agora falha nas 12 vulns sem fix. **PR #132** com `npm audit fix || true` aberta aguardando seu aval (regra 8).
+3. **Update Dependencies verde** (req 4) — **RESOLVIDO**: a #132 foi mergeada e o workflow está **success** (último run agendado 2026-11-29, `46206437774`).
 
 ## 4. PRs abertas aguardando decisão (regra 8)
 
-- **#132** — `ci: torna npm audit fix tolerante no update-deps` (workflow; regra 8). Depois: redespachar update-deps e confirmar verde.
+- Nenhuma. A #132 (`ci: torna npm audit fix tolerante no update-deps`) foi mergeada e o workflow está verde (run `46206437774`).
 - Mergeadas: **#129** (update-deps node 22), **#130** (remover mobile-build), **#131** (prod-readiness). Main atual: `fcb31ffd5`.
 
 ## ANEXO 1 — Edge functions (87)
@@ -84,7 +84,7 @@ _shared, acknowledge-violation, agent-collector, analyze-activity, archive-data,
 
 ## ANEXO 3 — Estado de validação do Supabase/Vercel
 
-- **Config do repo**: `supabase/config.toml` → `project_id = "ybvdtjpyolbnjirjrthe"`.
+- **Config do repo**: `supabase/config.toml` → `project_id = "jgnmwvzephsozsqmcpzb"` (corrigido na #138; antes apontava para o ref legado `ybvdtjpyolbnjirjrthe`).
 - **Secrets presentes no repo**: SUPABASE_ACCESS_TOKEN, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY, VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID.
 - **Deploy Vercel no main `60779c3b9` (merge #122)** foi SUCCESS (evidência de contexto anterior).
 - **VALIDADO (2026-11-14) com token `sbp_`**: project `jgnmwvzephsozsqmcpzb` é o real do repo (config corrigido na #138). Banco: 158 tabelas public 100% RLS / 391 policies. Edge functions: 35 deployadas (9 originais + 26 recém-deployadas); `health-check` respondeu HTTP 200. Vercel: produção HTTP 200.

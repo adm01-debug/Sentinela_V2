@@ -95,9 +95,11 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
 ## Banco — ler `docs/agentes/banco.md` antes de SQL, migration, RLS ou deploy de edge function
 
 - Oficial: Supabase Cloud **`jgnmwvzephsozsqmcpzb`** ("Sentinela - V2").
-- **NÃO escrever** em `ybvdtjpyolbnjirjrthe` (está no `supabase/config.toml:1` e é o default do CLI — todo
-  comando precisa de `--project-ref jgnmwvzephsozsqmcpzb`) nem em `rmiznlzpbwqpbzaiyydw`
-  (`desktop-agent/src/config.ts:3`). MCPs "GESTÃO DE CLIENTES"/"GESTÃO DE PRODUTOS" são de outros produtos.
+- `supabase/config.toml:1`, o agente desktop (`desktop-agent/src/config.ts`) e os workflows apontam para ele.
+  Todo comando de CLI passa `--project-ref jgnmwvzephsozsqmcpzb` explicitamente mesmo assim, para que um
+  `config.toml` alterado nunca redirecione um deploy. Refs antigos (`ybvdtjpyolbnjirjrthe`,
+  `rmiznlzpbwqpbzaiyydw`) não estão mais no código e **não devem voltar**. MCPs "GESTÃO DE CLIENTES"/"GESTÃO
+  DE PRODUTOS" são de outros produtos.
 - Diagnóstico = produção só leitura; teste = Postgres descartável. O dev server **aponta para produção**
   (não há desvio para banco local no client). DDL: arquivo → PR → merge → apply; nunca de branch aberta.
 - **O ledger `supabase_migrations.schema_migrations` não existe** e as 143 migrations não são rastreadas

@@ -10,28 +10,28 @@ do funcionário.
 | Build | `electron-vite build && electron-builder --win` — **Windows-only** |
 | Instalador | NSIS com `requestedExecutionLevel: requireAdministrator` |
 | Canal de update | `publish: { provider: generic, url: https://releases.sentinela.app/agent }` — **nenhum pipeline publica aí** |
-| Backend que ele chama | `https://rmiznlzpbwqpbzaiyydw.supabase.co/functions/v1` (`desktop-agent/src/config.ts:3`, literal, sem fallback de env) — **projeto Supabase diferente** do front e do CLI (`docs/agentes/banco.md`) |
+| Backend que ele chama | `https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1` (`desktop-agent/src/config.ts`, com `SENTINELA_API_URL` como override) — **o mesmo projeto do front e do CLI** desde a #154 (`docs/agentes/banco.md`) |
 | Coleta | 20 arquivos TS em `desktop-agent/src/`: `screenRecorder`, `keystroke`, `appTracker`, `idleDetector`, `usbBlocker`, `printScreenBlocker`, `dlp/dlpEngine`, `dlp/clipboardDLP`, `dataSender`, `autoUpdater` |
 | Intervalo de screenshot | `SCREENSHOT_INTERVAL_MS: 5 * 60 * 1000` (5 min), qualidade 80 (`src/config.ts`) |
 
-## O que está quebrado
+## Estado do build (conferido no `main`)
 
-- **`desktop-build.yml` não pode passar:** o job roda `cd desktop-agent && npm ci`, mas
-  `desktop-agent/` **não tem lockfile** (`ls desktop-agent/` → `README.md`, `package.json`,
-  `tsconfig.json`, `renderer/`, `src/`). `npm ci` exige lockfile.
-- A matriz do workflow é `macos-latest, windows-latest, ubuntu-latest`, mas o `build` é
-  `electron-builder --win` — dois dos três jobs não fazem sentido.
-- `actions/setup-node@v4` no workflow **sem `node-version:`** — usa o Node do runner, enquanto o
-  `README.md` do agente e o `.nvmrc` pedem 20.
-- `scripts/update-desktop-deps.sh` existe e não é chamado por nada.
+- `desktop-agent/package-lock.json` existe e o workflow roda `npm ci --ignore-scripts`, com
+  `node-version: "20"` — igual ao `.nvmrc`. O comentário antigo que dizia "não pode passar" descrevia
+  o estado anterior ao lockfile e não vale mais.
+- A matriz (`ubuntu-latest`, `windows-latest`, `macos-latest`) roda `electron-vite build` (typecheck do
+  bundle) e depois `electron-builder --dir` **no sistema do runner** — três empacotamentos reais, um por
+  OS. A entrega de instalador `.exe/.dmg/.AppImage/.deb` sobe como artefato do mesmo job (PR #533).
+- `scripts/update-desktop-deps.sh` é chamado manualmente pelo fluxo de `docs/DEPENDENCY_UPDATES.md`;
+  não é órfão.
 
 ## Regras
 
 1. O agente roda na máquina do funcionário, como administrador, e captura tela/teclas. **Mudança no
    que é coletado é decisão de negócio** — chame o dono.
-2. O endpoint do agente aponta para um terceiro projeto Supabase. Antes de "corrigir" para o projeto
-   de produção, confirme com o dono qual é o certo: trocar isso redireciona telemetria de todas as
-   instalações ativas.
+2. O endpoint do agente aponta para `jgnmwvzephsozsqmcpzb`, o mesmo projeto do front, desde a #154, e
+   `SENTINELA_API_URL` permite override. Trocar o default redireciona telemetria de todas as instalações
+   ativas — é decisão de negócio.
 3. Build e publicação do instalador são manuais hoje. Não prometa release do agente por merge.
 4. O front tem telas de live view (`supabase/functions/live-view-authorize`, `webrtc-ice-config`,
    `docs/agent/live-view.md`) que dependem do agente estar instalado e pareado — não é testável só
