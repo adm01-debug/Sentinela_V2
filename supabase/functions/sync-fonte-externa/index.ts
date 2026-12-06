@@ -29,6 +29,12 @@ function mascararCpf(cpf: string | null | undefined): string | null {
   return `${digitos.slice(0, 3)}.***.***-${digitos.slice(9)}`;
 }
 
+/** Junta um array da origem (TEXT[]) em texto unico; null quando vazio. */
+function paraTexto(valor: unknown): string | null {
+  if (!Array.isArray(valor) || valor.length === 0) return null;
+  return valor.filter((v) => v != null && String(v).trim() !== "").join(", ") || null;
+}
+
 function envDaFonte(fonte: Fonte): { url?: string; key?: string } {
   if (fonte === "singu") {
     return { url: Deno.env.get("SINGU_SUPABASE_URL"), key: Deno.env.get("SINGU_SERVICE_KEY") };
@@ -321,16 +327,14 @@ async function sincronizarDepartamentoPessoal(
     }
     const { error: erro } = await destino.from("colaboradores_espelho").upsert(
       {
+        fonte: "departamento_pessoal",
         origem_id: origemId,
         nome,
-        email_corporativo: c.email,
-        celular: c.telefone_celular,
+        email_corporativo: c.email_corporativo,
         cpf_mascarado: mascararCpf(c.cpf as string | undefined),
-        cargo: c.cargo,
-        departamento: c.departamento,
-        foto_url: c.foto_url,
+        cargo: c.cargo_nome,
+        departamento: c.departamento_nome,
         data_admissao: c.data_admissao,
-        data_desligamento: c.data_desligamento,
         status: c.status,
         sincronizado_em: new Date().toISOString(),
         ativo: c.status !== "desligado",
@@ -355,78 +359,71 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
   // Gifts. A tabela products crua devolveria category_id (uuid) e materials
   // (JSONB array), obrigando o Sentinela a reimplementar a regra de negocio
   // deles — e a view e a mesma que o site do Promo usa.
-  const { data: produtos, error } = await origem
-    .from("v_products_complete")
-    .select(
-      "product_id, product_name, sku, category_name, materials_list, product_active, updated_at"
-    )
-    .range(0, 9999);
-  if (error) throw new Error(`Promo Gifts v_products_complete: ${error.message}`);
+  const produtos = await lerPaginado<Record<string, unknown>>(
+    origem,
+    "v_products_complete",
+    "product_id, product_name, sku, category_name, materials_list, product_active, updated_at"
+  );
 
-  let produtosGravados = 0;
-  for (const p of (produtos ?? []) as Array<Record<string, unknown>>) {
-    if (!p.product_id) continue;
-    const { error: erro } = await destino.from("produtos_espelho").upsert(
-      {
-        origem_id: p.product_id,
-        sku: p.sku,
-        nome: p.product_name,
-        categoria: p.category_name,
-        material: p.materials_list,
-        ativo: p.product_active !== false,
-        origem_atualizada_em: p.updated_at,
-        sincronizado_em: new Date().toISOString(),
-      },
-      { onConflict: "fonte,origem_id" }
-    );
-    if (!erro) produtosGravados++;
-  }
-
-  const espelhoProdutoPorOrigem = new Map<string, string>();
-  if (produtosGravados > 0) {
-    const { data: espelhos } = await destino.from("produtos_espelho").select("id, origem_id");
-    for (const e of (espelhos ?? []) as Array<{ id: string; origem_id: string }>) {
-      espelhoProdutoPorOrigem.set(e.origem_id, e.id);
+  const sincronizadoEm = new Date().toISOString();
+  const linhasProduto: Array<Record<string, unknown>> = [];
+  let produtosIgnorados = 0;
+  for (const p of produtos) {
+    if (!p.product_id) {
+      produtosIgnorados++;
+      continue;
     }
+    linhasProduto.push({
+      fonte: "promo_gifts",
+      origem_id: p.product_id,
+      sku: p.sku ?? null,
+      nome: p.product_name ?? null,
+      categoria: p.category_name ?? null,
+      material: p.materials_list ?? null,
+      ativo: p.product_active !== false,
+      origem_atualizada_em: p.updated_at ?? null,
+      sincronizado_em: sincronizadoEm,
+    });
   }
+  const gravProdutos = await gravarEmLotes(destino, "produtos_espelho", linhasProduto);
 
   // Como cada produto pode ser personalizado: posicao, area e tecnicas.
   // technique_list e max_colors sao TEXT[] no Promo (ex.: ["Transfer"]),
   // por isso viram texto no espelho — o Sentinela nao faz join nem parse.
-  const { data: posicoes, error: erroPos } = await origem
-    .from("product_print_positions")
-    .select("id, product_id, location, area_label, technique_list, max_colors")
-    .range(0, 4999);
-  if (erroPos) throw new Error(`Promo Gifts product_print_positions: ${erroPos.message}`);
+  const posicoes = await lerPaginado<Record<string, unknown>>(
+    origem,
+    "product_print_positions",
+    "id, product_id, location, area_label, technique_list, max_colors"
+  );
 
-  let tecnicasGravadas = 0;
-  for (const o of (posicoes ?? []) as Array<Record<string, unknown>>) {
-    if (!o.id || !o.product_id) continue;
-    const tecnicas = Array.isArray(o.technique_list)
-      ? (o.technique_list as unknown[]).join(", ")
-      : null;
-    const cores = Array.isArray(o.max_colors) ? (o.max_colors as unknown[]).join(", ") : null;
-
-    const { error: erro } = await destino.from("produto_tecnicas_espelho").upsert(
-      {
-        origem_id: o.id,
-        produto_espelho_id: espelhoProdutoPorOrigem.get(o.product_id as string) ?? null,
-        produto_origem_id: o.product_id,
-        tecnica: tecnicas ?? "nao informada",
-        max_cores: cores,
-        local_aplicacao: o.location,
-        area_maxima: o.area_label,
-        sincronizado_em: new Date().toISOString(),
-      },
-      { onConflict: "fonte,origem_id" }
-    );
-    if (!erro) tecnicasGravadas++;
+  const linhasTecnica: Array<Record<string, unknown>> = [];
+  let posicoesIgnoradas = 0;
+  for (const o of posicoes) {
+    if (!o.id || !o.product_id) {
+      posicoesIgnoradas++;
+      continue;
+    }
+    linhasTecnica.push({
+      fonte: "promo_gifts",
+      origem_id: o.id,
+      produto_origem_id: o.product_id,
+      tecnica: paraTexto(o.technique_list) ?? "nao informada",
+      max_cores: paraTexto(o.max_colors),
+      local_aplicacao: o.location ?? null,
+      area_maxima: o.area_label ?? null,
+      sincronizado_em: sincronizadoEm,
+    });
   }
+  const gravTecnicas = await gravarEmLotes(destino, "produto_tecnicas_espelho", linhasTecnica);
+
+  // Resolve a FK produto_tecnicas_espelho -> produtos_espelho em lote.
+  await destino.rpc("fn_vincular_tecnicas_espelho", { p_fonte: "promo_gifts" });
 
   return {
-    lidos: (produtos?.length ?? 0) + (posicoes?.length ?? 0),
-    gravados: produtosGravados + tecnicasGravadas,
-    ignorados: (produtos?.length ?? 0) - produtosGravados,
-    detalhes: { produtos: produtosGravados, posicoes: tecnicasGravadas },
+    lidos: produtos.length + posicoes.length,
+    gravados: gravProdutos.gravados + gravTecnicas.gravados,
+    ignorados:
+      produtosIgnorados + posicoesIgnoradas + gravProdutos.ignorados + gravTecnicas.ignorados,
+    detalhes: { produtos: gravProdutos.gravados, posicoes: gravTecnicas.gravados },
   };
 }
