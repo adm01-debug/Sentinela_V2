@@ -123,3 +123,11 @@ agent_keys, ai_analysis_reports, alert_notification_settings, app_categories, ap
 - **Causa**: os secrets VERCEL_ORG_ID/VERCEL_PROJECT_ID apontam para scope que o VERCEL_TOKEN do repo nao acessa (token do scope juca1; projeto real sentinela-v2 sob outro scope). Nao e regression de codigo - o build sobe, a falha e na leitura das settings do CLI.
 - **Ultimo deploy bem-sucedido do main**: 61048d99f (run 43588969437), anexo 5; producao atual ainda serve esse main.
 - **Acao necessaria (regra 8)**: corrigir os secrets Vercel no repo (gerar token de escopo correto ou corrigir ORG/PROJECT_ID) para o Deploy de main voltar a subir. Ate la, producao continua no main antigo.
+
+### Resolvido em 2026-11-21 — o workflow deixou de fazer deploy
+
+O `deploy.yml` não chama mais a Vercel: virou **auditoria** (aplica migrations, publica edge functions e
+confere que existe deployment de produção para o commit da `main`). Quem publica é a **integração nativa
+Vercel↔GitHub** (`vercel[bot]`), então os três secrets `VERCEL_*` continuam cadastrados mas ficaram sem uso.
+Estado medido no run `47588041432` (2026-12-06): **success**. Ver `docs/agentes/github-ci.md` e
+`docs/agentes/deploy-infra.md`.

@@ -6,15 +6,17 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Neste repo errar o banco
 
 ## Os três refs — qual é qual
 
-| Ref                        | Onde está                                                                                                                                                                                               | O que é                                                                                                                                                                                        |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`jgnmwvzephsozsqmcpzb`** | `supabase/.temp/linked-project.json:1` (`"name":"Sentinela - V2"`); 29 ocorrências em `seed/*.cjs`, `smoke_*.cjs`, `test_*.cjs`, `schema2.cjs`, `temp_schema.ps1`, `MIGRATION_PLAN_FOR_CLAUDE_WEB.md:6` | **Produção. É este o banco do projeto.** É o projeto linkado pelo CLI e o alvo de todo script de seed/smoke do repo.                                                                           |
-| `ybvdtjpyolbnjirjrthe`     | `supabase/config.toml:1` (`project_id`)                                                                                                                                                                 | **NÃO é produção.** Ref legado da era Lovable. É o default do Supabase CLI: `supabase db push` / `supabase functions deploy` **sem `--project-ref` explícito aponta para cá**. Nunca escrever. |
-| `rmiznlzpbwqpbzaiyydw`     | `desktop-agent/src/config.ts:3` (`API_URL`, literal, sem fallback de env)                                                                                                                               | **NÃO é produção.** O agente desktop chama edge functions de um terceiro projeto. Nunca escrever.                                                                                              |
+| Ref                        | Onde está                                                                                                                                                                                                                                                                                                         | O que é                                                                                                                                       |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`jgnmwvzephsozsqmcpzb`** | `supabase/config.toml:1` (`project_id`), `desktop-agent/src/config.ts` (`API_URL`, com `SENTINELA_API_URL` como override), `.github/workflows/deploy.yml` (`--project-ref`) e 29 ocorrências em `seed/*.cjs`, `smoke_*.cjs`, `test_*.cjs`, `schema2.cjs`, `temp_schema.ps1`, `MIGRATION_PLAN_FOR_CLAUDE_WEB.md:6` | **Produção. É este o banco do projeto.** É o projeto do `config.toml`, do CLI e dos workflows, e o alvo de todo script de seed/smoke do repo. |
 
-Nenhum dos três está em `.env.example`, `.env.local.example` ou `.env.production.example` — esses
-arquivos não trazem URL real. Consequência prática: **sempre passe `--project-ref jgnmwvzephsozsqmcpzb`**
-em qualquer comando do CLI, ou corrija o `config.toml` antes (mudança de perímetro → chame o dono).
+| Ref antigo             | Situação                                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| `ybvdtjpyolbnjirjrthe` | Era o `project_id` do `config.toml` até a #138. Não aparece mais no código. **Não usar.** |
+| `rmiznlzpbwqpbzaiyydw` | Era a `API_URL` literal do agente até a #154. Não aparece mais no código. **Não usar.**   |
+
+Esses refs não aparecem em `.env.example`, `.env.local.example` nem `.env.production.example` — esses arquivos não trazem URL real. Consequência prática: **sempre passe `--project-ref jgnmwvzephsozsqmcpzb`**
+em qualquer comando do CLI, mesmo que o `config.toml` já aponte para ele (mudança de perímetro → chame o dono).
 
 ## Onde se trabalha
 

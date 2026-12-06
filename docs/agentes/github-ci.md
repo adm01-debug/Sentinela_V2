@@ -1,10 +1,10 @@
 # GitHub (perímetro, CI, workflows) — referência para agentes
 
-Ler quando mexer em `.github/`, abrir/mergear PR, ou quando um workflow falhar. Estado atual (logs reais
-do run em `d4fdbb3`, não suposição): `build`, `deno-contract-tests` e `agent-instructions-guard` passam
-desde #90/#91 (eram os bloqueios de instalação/build). `lint`, `quality`/`test`, `deploy` (workflow),
-`scan` e `lighthouse` continuam vermelhos por débito pré-existente (ver causas atualizadas abaixo) — não
-por falha de instalação. "Esperar CI verde" ainda não é critério utilizável aqui; use "sem erro novo seu".
+Ler quando mexer em `.github/`, abrir/mergear PR, ou quando um workflow falhar. Estado atual medido no
+run `47588041404` (merge da #537, 2026-12-06): **CI verde nos 15 jobs** e **Lint verde**. O que antes era
+débito (`lint`, `quality`, `test`) foi resolvido trocando ESLint/Prettier estritos por **ratchets**
+(`scripts/ci/*-ratchet.mjs`): a dívida histórica fica congelada e só ocorrência **nova** quebra.
+`npm audit` continua neutralizado por `|| true`.
 
 ## Escrita no GitHub
 
@@ -28,31 +28,33 @@ por falha de instalação. "Esperar CI verde" ainda não é critério utilizáve
 
 Qualquer mudança nos campos abaixo atualiza **esta tabela** no mesmo PR.
 
-| Campo | Estado canônico (medido) |
-|---|---|
-| Branch protection em `main` | **NÃO EXISTE** — a API responde `404 Branch not protected`. Sem required check, sem revisão obrigatória, sem histórico linear. Push direto em `main` é tecnicamente possível: a proibição é regra do dono, não trava técnica |
-| Merge | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · **`allow_auto_merge=false`** · **`delete_branch_on_merge=false`** · `allow_update_branch=false` |
-| Squash | `squash_merge_commit_message=COMMIT_MESSAGES` · `squash_merge_commit_title=COMMIT_OR_PR_TITLE` |
-| Environments | **3**: `copilot` · `Preview` · `Production` — **nenhum** com protection rule, nenhum com deployment branch policy, `can_admins_bypass=true`, e **nenhum com secret** |
-| Actions | `enabled=true` · `allowed_actions=all` · **`sha_pinning_required=false`** |
-| Secrets do repo | **3**: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY` |
-| Variables do repo | **0** |
+| Campo                       | Estado canônico (medido)                                                                                                                                                                                                                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Branch protection em `main` | **NÃO EXISTE** — a API responde `404 Branch not protected`. Sem required check, sem revisão obrigatória, sem histórico linear. Push direto em `main` é tecnicamente possível: a proibição é regra do dono, não trava técnica                                                                                 |
+| Merge                       | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · **`allow_auto_merge=false`** · **`delete_branch_on_merge=false`** · `allow_update_branch=false`                                                                                                                          |
+| Squash                      | `squash_merge_commit_message=COMMIT_MESSAGES` · `squash_merge_commit_title=COMMIT_OR_PR_TITLE`                                                                                                                                                                                                               |
+| Environments                | **3**: `copilot` · `Preview` · `Production` — **nenhum** com protection rule, nenhum com deployment branch policy, `can_admins_bypass=true`, e **nenhum com secret**                                                                                                                                         |
+| Actions                     | `enabled=true` · `allowed_actions=all` · **`sha_pinning_required=false`**                                                                                                                                                                                                                                    |
+| Secrets do repo             | **8**: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` (`GET /actions/secrets`, 2026-12-06). Só os dois primeiros são consumidos por workflow (`deploy.yml`); `SNYK_TOKEN` **não** existe |
+| Variables do repo           | **0**                                                                                                                                                                                                                                                                                                        |
 
 Consequências que custam retrabalho se ignoradas:
 
 - **Auto-merge está desligado** (`allow_auto_merge=false`): não existe "marcar auto-merge e sair" neste
   repo. Merge é chamada explícita. E como `delete_branch_on_merge=false`, **apague a branch você**
   depois do squash.
-- **Os 3 secrets que existem não são usados por nenhum workflow** (nenhum `.github/workflows/*`
-  menciona `SUPABASE`).
-- **Os 8 secrets que os workflows usam não existem**: `VERCEL_TOKEN`, `VERCEL_ORG_ID`,
-  `VERCEL_PROJECT_ID` (`deploy.yml:22-24`), `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_BUCKET`,
-  `CLOUDFRONT_ID` (`cd.yml:15-17`), `SNYK_TOKEN` (`security.yml:14`). Nem no repo, nem nos
-  environments. Portanto **nenhum deploy automatizado pode estar funcionando por workflow** — ver
-  `docs/agentes/deploy-infra.md`.
-- ~~**Nenhum workflow declara `permissions:`.**~~ `ci.yml`, `lint.yml` e `deploy.yml` declaram
-  (medido em 261202). CodeQL ainda precisa de `security-events: write`, `release.yml` de
-  `contents: write`, `update-deps.yml` de `contents: write` + `pull-requests: write`.
+- **Os secrets cadastrados não são todos usados.** Workflow consome só `SUPABASE_ACCESS_TOKEN` e
+  `SUPABASE_DB_PASSWORD` (`deploy.yml`), além de `GITHUB_TOKEN` automático. `SUPABASE_URL`,
+  `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY` e os três da Vercel (`VERCEL_TOKEN`, `VERCEL_ORG_ID`,
+  `VERCEL_PROJECT_ID`) estão cadastrados mas nenhum workflow os lê. `SNYK_TOKEN` não existe: o passo
+  do Snyk em `security.yml` é condicional e simplesmente não roda.
+- **`deploy.yml` não usa mais Vercel.** Desde 2026-11-21 ele **audita** o deployment de produção da
+  Vercel (app `vercel[bot]`): confirma que existe deployment de produção para o commit e falha se não
+  houver. Não publica nada, para não competir com a integração nativa. O workflow citado antes
+  (`amondnet/vercel-action@v25`) saiu do arquivo.
+- ~~**Nenhum workflow declara `permissions:`.**~~ `ci.yml`, `lint.yml`, `deploy.yml`, `release.yml`,
+  `security.yml`, `update-deps.yml`, `estado-cron.yml`, `inventario-estado-semanal.yml` e `preview.yml`
+  declaram (medido em 2026-12-06).
 - **`deploy.yml` usa `needs:` desde 261202**: `deploy-functions` depende de `migrate` e
   `verify-production-deploy` depende dos dois. Antes `migrate` e `deploy-functions` rodavam em
   paralelo e a edge function era publicada antes da migration de que dependia (run 46804295439:
@@ -64,59 +66,58 @@ Consequências que custam retrabalho se ignoradas:
 
 ## Por que está vermelho (causa raiz reproduzida)
 
-**Corrigidos em #90/#91** (confirmado via log do run `d4fdbb3`, não suposição):
+**Todos os bloqueios históricos foram fechados.** Estado medido no run `47588041404` (2026-12-06):
+`CI` 15/15 success, `Lint` success, `Deploy` success.
+
 1. ~~`npm ci` morria com ERESOLVE (`eslint@^10.11.0` × `eslint-plugin-import`)~~ — eslint voltou para
-   `^9.39.5` em `package.json`; `npm ci` e `npx eslint` já rodam.
-2. ~~`npm run build` sem o binário `bun`~~ — `oven-sh/setup-bun@v2` adicionado em `ci.yml`, `cd.yml`,
-   `deploy.yml`, `release.yml`, `preview.yml`.
+   `^9.39.5`.
+2. ~~`npm run build` sem o binário `bun`~~ — `oven-sh/setup-bun@v2` em `ci.yml`, `deploy.yml`,
+   `release.yml`, `preview.yml` e `desktop-build.yml`.
 3. ~~`deno-contract-tests` morria com `Connection refused` contra `localhost:54321`~~ —
    `agent-collector_test.ts` ganhou `ignore: !Deno.env.get('SUPABASE_URL')`.
+4. ~~`lint`/`quality` com >1000 erros reais de ESLint~~ — `quality` virou ratchet (typecheck + lint das
+   regras que já estão limpas) e `lint.yml` usa `lint-ratchet.mjs`/`typecheck-ratchet.mjs`/
+   `format-ratchet.mjs`: a dívida antiga está no baseline e **só ocorrência nova reprova**. Pagar a
+   dívida é opcional e incremental (`--update-baseline` após formatar).
+5. ~~`test` com `TypeError: webidl.util.markAsUncloneable` do `undici`~~ — o `ci.yml` passou a fixar
+   `node-version: 20` no `test` e o job ficou verde no run acima.
+6. ~~`deploy` falhando em `amondnet/vercel-action@v25` (`vercel-token` ausente)~~ — o workflow foi
+   reescrito como **auditoria** do deployment da Vercel; não depende de secret Vercel.
 
-**Ainda vermelho, débito real (não é falha de instalação):**
-4. `lint`/`quality` falham no passo `eslint` em si: >1000 erros/avisos reais pré-existentes em
-   `src/`, `supabase/functions/` e configs (`@typescript-eslint/no-unused-vars`, `no-explicit-any`,
-   `no-console`, `import/order` etc. — ver log do job para a lista).
-5. `test` falha com `TypeError: webidl.util.markAsUncloneable is not a function` em `node_modules/undici`
-   — o runner força Node 24 mesmo com `setup-node@v4` pedindo Node 20 (aviso do próprio runner:
-   "Node.js 20 is deprecated... being forced to run on Node.js 24"). Causa é da infra do runner, não do
-   `package.json`.
-6. `deploy` (workflow) falha em `amondnet/vercel-action@v25` com `Input required and not supplied:
-   vercel-token` — secret `VERCEL_TOKEN` não existe no repo (ver tabela de perímetro). O deploy real da
-   `main` acontece pela integração nativa Vercel↔GitHub (commit status `Vercel: success`), independente
-   deste workflow.
-7. `scan`/`lighthouse` não foram reinvestigados nesta rodada — tratar como débito até next check.
+**O que ainda pode reprovar sem ser seu erro:** fila do GitHub Actions na `main` (já ficou ~40 min com
+um único job travado), runs de `push` em branch própria que não disparam, e PR de bot que altera
+`.github/workflows/` entrando com `action_required` (o bot não aprova workflow que ele mesmo mudou).
 
-Corrigiu algo desta lista → atualize esta seção no mesmo PR.
+## Workflows — 14 arquivos (+ Dependabot e Copilot, dinâmicos)
 
-## Workflows — 12 arquivos (+ Dependabot e Copilot, dinâmicos)
+| Arquivo                         | `name:`                                | Gatilho                           | O que faz                                                                                                                                                                                                                                                                                                                                                                     | Estado                                                                                                                       |
+| ------------------------------- | -------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`                        | `CI`                                   | push/PR em `main`                 | 15 jobs: `quality` (typecheck + ratchets de lint), `build` (+artifact `dist/`), `test` (vitest), `e2e` (Playwright público), `deno-contract-tests`, `deno-behavior-tests`, `deno-typecheck-ratchet`, `agent-instructions-guard`, `orphan-guard`, `edge-gate-guard`, `edge-functions-covered`, `role-enum-guard`, `schema-drift-guard`, `view-ddl-guard`, `sql-behavior-tests` | verde no run `47588041404`. `npm audit` neutralizado por `\|\| true`                                                         |
+| `lint.yml`                      | `Lint`                                 | push `main`/`develop`, PR `main`  | `lint-ratchet.mjs` + `typecheck-ratchet.mjs` + `format-ratchet.mjs`                                                                                                                                                                                                                                                                                                           | verde. Os três congelam a dívida antiga e falham só no que é novo                                                            |
+| `deploy.yml`                    | `Deploy`                               | push `main` + dispatch            | `migrate` (aplica migrations pendentes no banco de produção) → `deploy-functions` → `verify-production-deploy` (audita o deployment da Vercel)                                                                                                                                                                                                                                | verde no run `47588041432`                                                                                                   |
+| `release.yml`                   | `Release`                              | tag `v*`                          | `npm ci` + build + GitHub Release com `dist/*`                                                                                                                                                                                                                                                                                                                                | `contents: write` declarado; sem PR-tag recente para confirmar                                                               |
+| `preview.yml`                   | `Preview`                              | PR opened/synchronize             | `npm ci` + build                                                                                                                                                                                                                                                                                                                                                              | **placeholder**: o passo final é `echo "Preview deployment would happen here"`. Preview real vem da integração Vercel↔GitHub |
+| `desktop-build.yml`             | `Desktop Build`                        | push em `desktop-agent/**`        | matriz macOS/Windows/Ubuntu: `npm ci --ignore-scripts` + `npx electron-builder --dir --publish never`                                                                                                                                                                                                                                                                         | verde; empacota por OS                                                                                                       |
+| `performance.yml`               | `Performance`                          | push `main`                       | Lighthouse CI contra `https://sentinela-v2.vercel.app`                                                                                                                                                                                                                                                                                                                        | mede produção, não o commit; sem budget que reprove                                                                          |
+| `security.yml`                  | `Security Scan`                        | push `main` + cron domingo        | CodeQL v4 + Snyk (condicional a `SNYK_TOKEN`) + `npm audit`                                                                                                                                                                                                                                                                                                                   | dois workflows com o mesmo `name:`                                                                                           |
+| `security-scan.yml`             | `Security Scan`                        | push `main` + cron diário         | CodeQL v4                                                                                                                                                                                                                                                                                                                                                                     | mesmo `name:` de `security.yml`                                                                                              |
+| `update-deps.yml`               | `Update Dependencies`                  | cron domingo + dispatch           | `npm update` + PR `deps/weekly-update` (é a origem da #540)                                                                                                                                                                                                                                                                                                                   | redundante com Dependabot; abre PR sem rodar CI antes                                                                        |
+| `contexto.yml`                  | `Contexto para agentes de IA (30 min)` | cron + push                       | gera/atualiza o contexto dos agentes com `[skip ci]`                                                                                                                                                                                                                                                                                                                          | verde                                                                                                                        |
+| `estado-cron.yml`               | `Estado do agendador`                  | cron segunda 11:17 UTC + dispatch | compara `cron.job` do banco com `supabase/functions/`                                                                                                                                                                                                                                                                                                                         | verde                                                                                                                        |
+| `inventario-estado-semanal.yml` | `Inventário do estado real (semanal)`  | cron segunda 10:31 UTC + dispatch | inventário semanal do estado do repo                                                                                                                                                                                                                                                                                                                                          | verde                                                                                                                        |
+| `prune-edge-functions.yml`      | `Prune edge functions`                 | dispatch/cron                     | remove edge functions que saíram do repo                                                                                                                                                                                                                                                                                                                                      | —                                                                                                                            |
 
-| Arquivo | `name:` | Gatilho | O que faz | Estado |
-|---|---|---|---|---|
-| `ci.yml` | `CI` | push/PR em `main` | 13 jobs paralelos: `quality` (eslint `src/` max-warnings 0 → `tsc --noEmit` → `npm audit \|\| true` → bundle-check), `build` (+artifact `dist/`), `test` (`vitest run`), `deno-contract-tests`, `deno-behavior-tests`, `deno-typecheck-ratchet`, `agent-instructions-guard`, `edge-gate-guard`, `edge-functions-covered`, `role-enum-guard`, `schema-drift-guard`, `view-ddl-guard`, `sql-behavior-tests` | todos os 12 verdes no run 46220707579 (os ratchets congelaram o débito histórico; só ocorrência nova quebra). `npm audit` neutralizado por `\|\| true` (`:33`) |
-| `lint.yml` | `Lint` | push `main`/`develop`, PR `main` | `npm run lint` + `format:check` + `type-check` | roda justamente o `npm run lint` que o `ci.yml:24-25` abandonou por causa do `--ext`. É o **único** lugar que checa Prettier |
-| `deploy.yml` | `Deploy` | push `main` + dispatch | Vercel `--prod` via `amondnet/vercel-action@v25` | secrets inexistentes; sem gate de CI |
-| `cd.yml` | *(sem `name:`)* | tag `v*` | build + `aws s3 sync dist/` + invalidação CloudFront (`us-east-1` hardcoded) | secrets inexistentes |
-| `release.yml` | `Release` | tag `v*` — **idêntico ao `cd.yml`** | GitHub Release com `dist/*` | sem `permissions: contents: write` |
-| `preview.yml` | `Preview` | PR opened/synchronize | build e… `echo "Preview deployment would happen here"` (`:17-18`) | **placeholder**; só queima runner |
-| `desktop-build.yml` | `Desktop Build` | push em `desktop-agent/**` | matriz macOS/Windows/Ubuntu: `npm ci` + `npm run build` | **quebrado**: `desktop-agent/` não tem lockfile (`npm ci` exige um) e o build é `electron-builder --win`, rodado nos 3 OS |
-| `mobile-build.yml` | `Mobile Build` | push em `mobile-app/**` | Expo export | **morto**: `mobile-app/` não existe no repo |
-| `performance.yml` | `Performance` | push `main` | Lighthouse CI contra `https://sentinela.app` (hardcoded) | mede produção, não o commit; sem budgets, não reprova nada |
-| `security-scan.yml` | `Security Scan` | push `main` + cron diário `0 0 * * *` | CodeQL v3, **sem input `languages:`** | falha: configuration error |
-| `security.yml` | `Security Scan` *(nome duplicado)* | push `main` + cron domingo `0 0 * * 0` | `npm audit` bloqueante + Snyk (`@master`) + CodeQL **v2** (`languages: javascript`) | dois workflows com o mesmo `name:` na aba Actions; sem `setup-node`/`npm ci` antes do Snyk |
-| `update-deps.yml` | `Update Dependencies` | cron domingo + dispatch | `npm update` + `npm audit fix` + PR `deps/weekly-update` | redundante com Dependabot **e** Renovate; sem validação antes de abrir PR |
+**Não existem mais** `cd.yml` (deploy S3/CloudFront) e `mobile-build.yml` (Expo) — foram removidos;
+`mobile-app/` não existe no repo.
 
-**Atualização de dependências está quadruplicada:** `.github/dependabot.yml` (npm semanal segunda, 5
+**Atualização de dependências está triplicada:** `.github/dependabot.yml` (npm semanal segunda, 5
 grupos — `lint`, `test`, `react`, `i18n`, `types` — + github-actions), `renovate.json` (agrupa **tudo**
-num PR só, automerge de minor/patch), `update-deps.yml` e `scripts/update-deps.sh`. **Só o Dependabot
-tem evidência de uso**: os 12 commits mais recentes da `main` são merges dele. Os 10 PRs abertos de
-dependência também são dele.
+num PR só, automerge de minor/patch) e `update-deps.yml`. **Só o Dependabot tem evidência de uso**
+consistente; as branches do `update-deps` abrem PR sem checks verdes (a #540 rodou o CI só depois de
+reexecução manual).
 
-**Varredura de segurança triplicada e divergente:** CodeQL roda em v3 (`security-scan.yml`) e v2
-(`security.yml`) sobre o mesmo repo, e `npm audit` aparece 3 vezes, uma delas desarmada com `|| true`.
-
-**Não existe no CI:** E2E (Playwright não é invocado por nenhum workflow, apesar de `playwright.config.ts`
-e `e2e/auth.spec.ts` existirem), cobertura (`codecov.yml` existe mas nenhum job gera/sobe coverage),
-benchmarks, validação de mensagem de commit/título de PR, e nenhum guard que rode `scripts/` ou `make`.
+**Não existe no CI:** cobertura (`codecov.yml` existe mas nenhum job gera/sobe coverage), benchmarks e
+validação de mensagem de commit/título de PR.
 
 ## `.github/` — o resto
 
