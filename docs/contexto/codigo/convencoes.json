@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(deps): atualizacao semanal com Prettier 3.10.2 e baseline do ratchet (#541)",
    "feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)",
    "feat(feedback): ligar o formulario de feedback no menu da conta (#528)",
    "feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)",
-   "fix(ui): expor os componentes de carregamento no barril do ui (#529)",
-   "chore(filters): remover mock morto do useSavedFilters (#530)"
+   "fix(ui): expor os componentes de carregamento no barril do ui (#529)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

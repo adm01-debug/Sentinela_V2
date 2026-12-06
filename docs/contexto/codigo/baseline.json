@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bf42d32f5d661e504794b9926ee1ca55eb60c427",
+  "commit": "90b010815e3f11baa24b1105c4e2494d88df02f7",
   "branch": "main",
-  "data_commit": "2026-12-05T21:29:45-03:00",
+  "data_commit": "2026-12-05T23:16:10-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "90b010815",
+    "data": "2026-12-05",
+    "assunto": "chore(deps): atualizacao semanal com Prettier 3.10.2 e baseline do ratchet (#541)"
+   },
    {
     "sha": "bf42d32f5",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "962cb2e19",
     "data": "2026-12-05",
     "assunto": "docs(dlp): refletir o estado real do epico F3 no roadmap (#503)"
-   },
-   {
-    "sha": "fbeb7ae50",
-    "data": "2026-12-05",
-    "assunto": "feat(dlp): completar o epico F4 do roadmap (KPIs e templates de alerta) (#502)"
    }
   ],
-  "arquivos_mudados_7d": 418,
+  "arquivos_mudados_7d": 409,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -168,20 +168,20 @@
     "mudancas": 27
    },
    {
+    "pasta": "package-lock.json",
+    "mudancas": 25
+   },
+   {
     "pasta": "desktop-agent/src/services",
     "mudancas": 24
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "scripts/ci/prettier-baseline.json",
     "mudancas": 24
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 24
-   },
-   {
-    "pasta": "scripts/ci/prettier-baseline.json",
-    "mudancas": 23
    },
    {
     "pasta": ".github/workflows/ci.yml",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "package.json",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "scripts/ci/prettier-baseline.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 398
+    "commits": 399
    },
    {
     "autor": "dependabot[bot]",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bf42d32f5d661e504794b9926ee1ca55eb60c427` (2026-12-05T21:29:45-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `90b010815e3f11baa24b1105c4e2494d88df02f7` (2026-12-05T23:16:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -292,12 +292,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/routes/AppRoutes.tsx (43)
-- package-lock.json (34)
+- package-lock.json (35)
 - package.json (32)
 - src/components/AppSidebar.tsx (32)
 - docs/pendencias/_linha-de-base.md (29)
 - scripts/ci/eslint-baseline.json (28)
-- scripts/ci/prettier-baseline.json (23)
+- scripts/ci/prettier-baseline.json (24)
 - .github/workflows/ci.yml (22)
 - .github/workflows/deploy.yml (22)
 - supabase/config.toml (16)
@@ -454,6 +454,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-05 `90b010815` chore(deps): atualizacao semanal com Prettier 3.10.2 e baseline do ratchet (#541)
 - 2026-12-05 `bf42d32f5` feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)
 - 2026-12-05 `cfad25d6e` feat(feedback): ligar o formulario de feedback no menu da conta (#528)
 - 2026-12-05 `3d184aa2e` feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `f012aa05d` feat(departments): busca com limpar e estado vazio (#521)
 - 2026-12-05 `7c735bef4` feat(violations): puxar para atualizar, erro real e variacao semanal (#518)
 - 2026-12-05 `448d2da00` feat(a11y): anunciar avisos do sistema para leitores de tela (#520)
-- 2026-12-05 `2d0e47ccb` feat(screenshots): abrir a captura num lightbox com zoom (#513)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
