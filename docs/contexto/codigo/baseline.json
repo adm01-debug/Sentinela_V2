@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0b37bc873d47d6db88f5e955582643ce2548f9cf",
+  "commit": "b1e900ce4d69a5cfc1abd8811eedc83ad7f6adcb",
   "branch": "main",
-  "data_commit": "2026-12-06T14:54:56-03:00",
+  "data_commit": "2026-12-06T15:39:31-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "b1e900ce4",
+    "data": "2026-12-06",
+    "assunto": "feat(sync): espelhar Singu, Departamento Pessoal e Promo Gifts (#546)"
+   },
    {
     "sha": "0b37bc873",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "448d2da00",
     "data": "2026-12-05",
     "assunto": "feat(a11y): anunciar avisos do sistema para leitores de tela (#520)"
-   },
-   {
-    "sha": "2d0e47ccb",
-    "data": "2026-12-05",
-    "assunto": "feat(screenshots): abrir a captura num lightbox com zoom (#513)"
    }
   ],
-  "arquivos_mudados_7d": 443,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/routes/AppRoutes.tsx",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "desktop-agent/src/services",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/AppSidebar.tsx",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "docs/pendencias/_linha-de-base.md",
@@ -199,18 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/routes/AppRoutes.tsx",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 35
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 32
+    "arquivo": "src/components/AppSidebar.tsx",
+    "mudancas": 33
    },
    {
-    "arquivo": "src/components/AppSidebar.tsx",
+    "arquivo": "package.json",
     "mudancas": 32
    },
    {
@@ -235,11 +235,11 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/constants/routes.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -286,22 +286,22 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/config/edge-functions.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/__tests__/Dashboard.test.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/_shared/auth_test.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 408
+    "commits": 409
    },
    {
     "autor": "dependabot[bot]",
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2136,
-  "arquivos_codigo": 1610,
-  "linhas_codigo": 206087,
+  "arquivos_total": 2141,
+  "arquivos_codigo": 1613,
+  "linhas_codigo": 207089,
   "rotas": 79,
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
   "itens_menu": 0,
   "modulos": 68,
-  "componentes": 484,
-  "hooks": 547,
-  "edge_functions": 56,
-  "tabelas": 207,
-  "migrations": 164,
+  "componentes": 485,
+  "hooks": 548,
+  "edge_functions": 57,
+  "tabelas": 213,
+  "migrations": 165,
   "cron_jobs": 5,
   "testes": 193,
   "workflows": 14,
   "scripts": 49,
-  "docs_md": 178
+  "docs_md": 179
  },
  "por_pasta": {
   "benchmarks/api-performance.ts": {
@@ -448,15 +448,15 @@
   },
   "src/components": {
    "arquivos": 389,
-   "linhas": 45035
+   "linhas": 45041
   },
   "src/config": {
    "arquivos": 1,
-   "linhas": 89
+   "linhas": 90
   },
   "src/constants": {
    "arquivos": 7,
-   "linhas": 293
+   "linhas": 294
   },
   "src/data": {
    "arquivos": 4,
@@ -471,8 +471,8 @@
    "linhas": 24
   },
   "src/hooks": {
-   "arquivos": 511,
-   "linhas": 40849
+   "arquivos": 512,
+   "linhas": 41068
   },
   "src/i18n": {
    "arquivos": 1,
@@ -495,8 +495,8 @@
    "linhas": 28
   },
   "src/pages": {
-   "arquivos": 135,
-   "linhas": 35231
+   "arquivos": 136,
+   "linhas": 35664
   },
   "src/providers": {
    "arquivos": 10,
@@ -504,7 +504,7 @@
   },
   "src/routes": {
    "arquivos": 1,
-   "linhas": 740
+   "linhas": 749
   },
   "src/services": {
    "arquivos": 7,
@@ -531,8 +531,8 @@
    "linhas": 180
   },
   "supabase/functions": {
-   "arquivos": 114,
-   "linhas": 19815
+   "arquivos": 115,
+   "linhas": 20148
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -558,7 +558,7 @@
   },
   {
    "arquivo": "src/routes/AppRoutes.tsx",
-   "linhas": 740
+   "linhas": 749
   },
   {
    "arquivo": "src/components/ui/sidebar.tsx",
@@ -709,13 +709,21 @@
    "mobile-collector",
    "notify-dispute-decision",
    "rate-limit-logs",
+   "sync-fonte-externa",
    "validate-agent-key"
   ],
   "edges_chamadas_sem_pasta": [
    "_gate"
   ],
   "tabelas_sem_rls": [],
-  "tabelas_usadas_sem_definicao": [],
+  "tabelas_usadas_sem_definicao": [
+   "carriers",
+   "contacts",
+   "product_personalization_options",
+   "products",
+   "suppliers",
+   "vw_colaboradores_completo"
+  ],
   "tabelas_com_drift_migration_vs_types": [
    "audit_logs",
    "badges",

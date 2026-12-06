@@ -2414,6 +2414,9 @@
   "src/hooks/useFocusTime.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useFontesEspelho.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useGamification.ts": [
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
@@ -3320,6 +3323,16 @@
    "src/components/ui/card.tsx",
    "src/hooks/useChartColors.ts",
    "src/hooks/useEmployeesPage.ts"
+  ],
+  "src/pages/FontesSincronizacaoPage.tsx": [
+   "src/components/ui/EmptyState.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/hooks/useFontesEspelho.ts"
   ],
   "src/pages/ForgotPasswordPage.tsx": [
    "src/components/auth/PasswordResetRequestForm.tsx",
@@ -4488,6 +4501,7 @@
    "src/pages/EmployeeCreatePage.tsx",
    "src/pages/EmployeeDetailPage.tsx",
    "src/pages/EmployeesPage.tsx",
+   "src/pages/FontesSincronizacaoPage.tsx",
    "src/pages/ForgotPasswordPage.tsx",
    "src/pages/GamificationPage.tsx",
    "src/pages/GeofenceViolationsPage.tsx",
@@ -5046,6 +5060,10 @@
   ],
   "supabase/functions/summarize-activity/index.ts": [
    "supabase/functions/_shared/auth.ts"
+  ],
+  "supabase/functions/sync-fonte-externa/index.ts": [
+   "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/sync-whatsapp-templates/index.ts": [
    "supabase/functions/_shared/auth.ts",

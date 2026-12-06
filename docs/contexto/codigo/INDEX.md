@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b37bc873d47d6db88f5e955582643ce2548f9cf` (2026-12-06T14:54:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b1e900ce4d69a5cfc1abd8811eedc83ad7f6adcb` (2026-12-06T15:39:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1573), Markdown (178), SQL (175), JSON (49), JavaScript (39), YAML (37), Shell (25), HTML (5)
+- linguagens: TypeScript (1576), Markdown (179), SQL (176), JSON (49), JavaScript (39), YAML (37), Shell (25), HTML (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,36 +34,36 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2136 |
-| arquivos_codigo | 1610 |
-| linhas_codigo | 206087 |
+| arquivos_total | 2141 |
+| arquivos_codigo | 1613 |
+| linhas_codigo | 207089 |
 | rotas | 79 |
 | rotas_http_backend | 12 |
 | vistas_por_id | 0 |
 | itens_menu | 0 |
 | modulos | 68 |
-| componentes | 484 |
-| hooks | 547 |
-| edge_functions | 56 |
-| tabelas | 207 |
-| migrations | 164 |
+| componentes | 485 |
+| hooks | 548 |
+| edge_functions | 57 |
+| tabelas | 213 |
+| migrations | 165 |
 | cron_jobs | 5 |
 | testes | 193 |
 | workflows | 14 |
 | scripts | 49 |
-| docs_md | 178 |
+| docs_md | 179 |
 
 ## Onde ficam as coisas
 - telas: src/pages (77)
-- componentes: src/components (346), src/pages (119), src/providers (9)
-- hooks: src/hooks (500), src/stores (33), src/lib (5)
+- componentes: src/components (346), src/pages (120), src/providers (9)
+- hooks: src/hooks (501), src/stores (33), src/lib (5)
 - servicos_logica: src/utils (65), src/lib (39), src/stores (34)
 - testes: co-localizado (*.test) (135), co-localizado (__tests__) (39), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
 - docs: docs (95), (raiz) (16), .github (1)
-- nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (98%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
+- nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (98%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -83,10 +83,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/skeletons | 0 | 0 | 11 | 16 | 0 | 7 |
 | components/ui | 0 | 0 | 127 | 14 | 0 | 0 |
 | constants | 0 | 0 | 7 | 0 | 0 | 0 |
-| hooks | 0 | 0 | 502 | 522 | 25 | 119 |
+| hooks | 0 | 0 | 503 | 528 | 25 | 125 |
 | lib | 0 | 0 | 18 | 0 | 0 | 4 |
 | lib/utils | 0 | 0 | 13 | 0 | 0 | 0 |
-| pages | 0 | 38 | 72 | 212 | 21 | 86 |
+| pages | 0 | 38 | 73 | 218 | 21 | 92 |
 | pages/admin | 0 | 36 | 42 | 92 | 10 | 72 |
 | pages/dev | 0 | 3 | 3 | 16 | 0 | 3 |
 | providers | 0 | 0 | 10 | 8 | 0 | 3 |
@@ -244,6 +244,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `slack-weekly-digest` — tabelas: edge_function_logs, security_violations, slack_integrations, slack_notification_dlq, slack_webhook_mttr, violation_disputes; chamada por 1 arquivo(s) do front, por SQL/cron
 - `smart-recommendations` — tabelas: employees, keystroke_logs, security_violations; chamada por 1 arquivo(s) do front
 - `summarize-activity` — tabelas: keystroke_logs, security_violations; chamada por 1 arquivo(s) do front
+- `sync-fonte-externa` — tabelas: carriers, colaboradores_espelho, companies, contacts, contatos_empresa_espelho, fonte_sync_runs, product_personalization_options, products, produto_tecnicas_espelho, produtos_espelho, suppliers, vw_colaboradores_completo; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `sync-whatsapp-templates` — tabelas: user_roles, whatsapp_config, whatsapp_templates; chamada por 1 arquivo(s) do front
 - `trend-forecasting` — tabelas: keystroke_logs, security_violations; chamada por 1 arquivo(s) do front
 - `upload-recording-chunk` (verify_jwt=false) — tabelas: agent_keys, data_retention_policies, employees, recording_chunks, recording_sessions; chamada por 0 arquivo(s) do front
@@ -274,10 +275,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rotas_sem_arquivo: 0
 - componentes_ambiguos: 0
 - menu_sem_destino: 0
-- edges_orfas: 6 — ex.: agent-collector, mcp-query, mobile-collector
+- edges_orfas: 7 — ex.: agent-collector, mcp-query, mobile-collector
 - edges_chamadas_sem_pasta: 1 — ex.: _gate
 - tabelas_sem_rls: 0
-- tabelas_usadas_sem_definicao: 0
+- tabelas_usadas_sem_definicao: 6 — ex.: carriers, contacts, product_personalization_options
 - tabelas_com_drift_migration_vs_types: 16 — ex.: audit_logs, badges, click_logs
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 47 — ex.: src/components/Cards.tsx, src/components/Cards/StatsCard.tsx, src/components/dashboard/DashboardSkeleton.tsx
@@ -291,17 +292,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/routes/AppRoutes.tsx (43)
+- src/routes/AppRoutes.tsx (44)
 - package-lock.json (35)
+- src/components/AppSidebar.tsx (33)
 - package.json (32)
-- src/components/AppSidebar.tsx (32)
 - docs/pendencias/_linha-de-base.md (29)
 - scripts/ci/eslint-baseline.json (28)
 - scripts/ci/prettier-baseline.json (24)
 - .github/workflows/deploy.yml (23)
 - .github/workflows/ci.yml (22)
-- supabase/config.toml (16)
-- src/constants/routes.ts (13)
+- supabase/config.toml (17)
+- src/constants/routes.ts (14)
 - src/integrations/supabase/types.ts (11)
 - desktop-agent/src/main.ts (9)
 - docs/agentes/banco.md (9)
@@ -451,10 +452,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/prod-readiness.md` (134 linhas)
 - `docs/troubleshooting.md` — Troubleshooting (180 linhas)
 - `docs/user-guide.md` — User Guide (67 linhas)
-- subpastas de docs/: docs/guides (10), docs/tutorials (10), docs/adr (9), docs/examples (8), docs/agentes (7), docs/pendencias (2), docs/agent (1)
+- subpastas de docs/: docs/guides (11), docs/tutorials (10), docs/adr (9), docs/examples (8), docs/agentes (7), docs/pendencias (2), docs/agent (1)
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-06 `b1e900ce4` feat(sync): espelhar Singu, Departamento Pessoal e Promo Gifts (#546)
 - 2026-12-06 `0b37bc873` test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)
 - 2026-12-06 `231aeb790` feat(desktop): empacotar e inicializar o agente no macOS e no Linux (#534)
 - 2026-12-06 `c60e8714a` docs: troubleshooting do agente macOS/Linux (Gatekeeper, AppImage, deb) (#544)
@@ -469,7 +471,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `cfad25d6e` feat(feedback): ligar o formulario de feedback no menu da conta (#528)
 - 2026-12-05 `3d184aa2e` feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)
 - 2026-12-05 `819b4aa9b` fix(ui): expor os componentes de carregamento no barril do ui (#529)
-- 2026-12-05 `6b1911b39` chore(filters): remover mock morto do useSavedFilters (#530)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

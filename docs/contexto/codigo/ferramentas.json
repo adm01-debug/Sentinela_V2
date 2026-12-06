@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1573)",
-   "Markdown (178)",
-   "SQL (175)",
+   "TypeScript (1576)",
+   "Markdown (179)",
+   "SQL (176)",
    "JSON (49)",
    "JavaScript (39)",
    "YAML (37)",
@@ -1122,7 +1122,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/guides",
-   "arquivos_md": 10
+   "arquivos_md": 11
   },
   {
    "pasta": "docs/tutorials",
@@ -1185,6 +1185,8 @@
   ],
   "usadas_nas_edges": [
    "DENO_TEST_IMPORT_MAP",
+   "DP_SERVICE_KEY",
+   "DP_SUPABASE_URL",
    "EVOLUTION_API_KEY",
    "EVOLUTION_API_URL",
    "EVOLUTION_INSTANCE_NAME",
@@ -1196,8 +1198,12 @@
    "MAPBOX_PUBLIC_TOKEN",
    "MAPBOX_SECRET_TOKEN",
    "MCP_SECRET",
+   "PROMO_GIFTS_SERVICE_KEY",
+   "PROMO_GIFTS_SUPABASE_URL",
    "RESEND_API_KEY",
    "RESEND_FROM_EMAIL",
+   "SINGU_SERVICE_KEY",
+   "SINGU_SUPABASE_URL",
    "SITE_URL",
    "SLACK_WEBHOOK_URL",
    "SUPABASE_ANON_KEY",

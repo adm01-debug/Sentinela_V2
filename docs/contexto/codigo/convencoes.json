@@ -7,11 +7,11 @@
   ],
   "componentes": [
    "src/components (346)",
-   "src/pages (119)",
+   "src/pages (120)",
    "src/providers (9)"
   ],
   "hooks": [
-   "src/hooks (500)",
+   "src/hooks (501)",
    "src/stores (33)",
    "src/lib (5)"
   ],
@@ -43,11 +43,11 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (98%)",
   "edge_functions": "kebab-case (100%)",
-  "tabelas": "snake_case (90%)"
+  "tabelas": "snake_case (91%)"
  },
  "barrels_index": 21,
  "extensao_componentes": [
-  ".tsx (484)"
+  ".tsx (485)"
  ],
  "alias_imports": {
   "desktop-agent/": {},
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(sync): espelhar Singu, Departamento Pessoal e Promo Gifts (#546)",
    "test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)",
    "feat(desktop): empacotar e inicializar o agente no macOS e no Linux (#534)",
    "docs: troubleshooting do agente macOS/Linux (Gatekeeper, AppImage, deb) (#544)",
-   "feat(seguranca): aviso de inatividade e auto-logout da sessao ligados (#543)",
-   "fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)"
+   "feat(seguranca): aviso de inatividade e auto-logout da sessao ligados (#543)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",

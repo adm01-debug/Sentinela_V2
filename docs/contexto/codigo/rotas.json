@@ -6,7 +6,7 @@
   "rotas_http_backend": 12,
   "vistas_por_id": 0,
   "itens_menu": 0,
-  "lazy": 114
+  "lazy": 115
  },
  "urls": [
   {
@@ -3919,6 +3919,7 @@
   "FileTransfersPage": "src/pages/admin/FileTransfersPage.tsx",
   "FinopsPage": "src/pages/admin/FinopsPage.tsx",
   "FocusTimePage": "src/pages/admin/FocusTimePage.tsx",
+  "FontesSincronizacaoPage": "src/pages/FontesSincronizacaoPage.tsx",
   "ForensicsPage": "src/pages/admin/ForensicsPage.tsx",
   "ForgotPasswordPage": "src/pages/ForgotPasswordPage.tsx",
   "GamificationPage": "src/pages/GamificationPage.tsx",

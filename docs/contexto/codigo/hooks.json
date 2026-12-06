@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 547,
+ "total": 548,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -3834,6 +3834,38 @@
    "canais_realtime": [],
    "usado_por": 0,
    "usado_por_arquivos": [],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useFontesEspelho.ts",
+   "hooks_exportados": [
+    "useColaboradoresEspelho",
+    "useContatosEmpresa",
+    "useEmpresasEspelho",
+    "useFontesSyncRuns",
+    "useProdutosEspelho",
+    "useTecnicasProduto"
+   ],
+   "linhas": 219,
+   "dominio": "hooks",
+   "tabelas": [
+    "colaboradores_espelho",
+    "contatos_empresa_espelho",
+    "empresas_espelho",
+    "fonte_sync_runs",
+    "produto_tecnicas_espelho",
+    "produtos_espelho"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/FontesSincronizacaoPage.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {

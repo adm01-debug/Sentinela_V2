@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 484,
+ "total": 485,
  "orfaos": 47,
  "nomes_duplicados": {
   "AnalyticsProvider": [
@@ -598,7 +598,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 471,
+   "linhas": 477,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -3656,7 +3656,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -3754,7 +3754,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 216,
+   "usado_por": 217,
    "orfao": false
   },
   {
@@ -4103,7 +4103,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -4405,7 +4405,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 110,
+   "usado_por": 111,
    "orfao": false
   },
   {
@@ -5103,7 +5103,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 92,
+   "usado_por": 93,
    "orfao": false
   },
   {
@@ -5260,7 +5260,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 48,
+   "usado_por": 49,
    "orfao": false
   },
   {
@@ -5277,7 +5277,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -7319,6 +7319,25 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/FontesSincronizacaoPage.tsx",
+   "exports": [
+    "FontesSincronizacaoPage"
+   ],
+   "export_default": "FontesSincronizacaoPage",
+   "linhas": 433,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useColaboradoresEspelho",
+    "useEmpresasEspelho",
+    "useFontesSyncRuns",
+    "useProdutosEspelho"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/ForgotPasswordPage.tsx",
    "exports": [
     "ForgotPasswordPage"
@@ -8170,7 +8189,7 @@
     "AppRoutes"
    ],
    "export_default": null,
-   "linhas": 740,
+   "linhas": 749,
    "dominio": "routes",
    "hooks_locais": [],
    "tabelas": [],

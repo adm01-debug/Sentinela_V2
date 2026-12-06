@@ -25,7 +25,7 @@
     "edgeFunctionsByGroup"
    ],
    "export_default": null,
-   "linhas": 89,
+   "linhas": 90,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -269,7 +269,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 227,
+   "usado_por": 228,
    "usado_por_modulos": [
     "components",
     "components/admin",
