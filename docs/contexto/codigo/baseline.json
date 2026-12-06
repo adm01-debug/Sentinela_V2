@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "800360d20dac681f16b4471ad4e7e6ae7444a6fa",
+  "commit": "c60e8714ac2a004e1f7995928ec3cd80e37c7fc1",
   "branch": "main",
-  "data_commit": "2026-12-06T01:50:25-03:00",
+  "data_commit": "2026-12-06T02:26:01-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "c60e8714a",
+    "data": "2026-12-06",
+    "assunto": "docs: troubleshooting do agente macOS/Linux (Gatekeeper, AppImage, deb) (#544)"
+   },
    {
     "sha": "800360d20",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "552159dbe",
     "data": "2026-12-05",
     "assunto": "fix(a11y): traduzir os skip links e liberar o tabindex apos o foco (#511)"
-   },
-   {
-    "sha": "924ac6ec2",
-    "data": "2026-12-05",
-    "assunto": "fix(desktop): declarar tesseract.js e mante-lo externo no bundle (#510)"
    }
   ],
   "arquivos_mudados_7d": 412,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 405
+    "commits": 406
    },
    {
     "autor": "dependabot[bot]",

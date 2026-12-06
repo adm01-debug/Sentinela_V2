@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `800360d20dac681f16b4471ad4e7e6ae7444a6fa` (2026-12-06T01:50:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c60e8714ac2a004e1f7995928ec3cd80e37c7fc1` (2026-12-06T02:26:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -448,12 +448,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/faq.md` — FAQ (52 linhas)
 - `docs/installation.md` — Installation Guide (53 linhas)
 - `docs/prod-readiness.md` (134 linhas)
-- `docs/troubleshooting.md` — Troubleshooting (146 linhas)
+- `docs/troubleshooting.md` — Troubleshooting (180 linhas)
 - `docs/user-guide.md` — User Guide (67 linhas)
 - subpastas de docs/: docs/guides (10), docs/tutorials (10), docs/adr (9), docs/examples (8), docs/agentes (7), docs/pendencias (2), docs/agent (1)
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-06 `c60e8714a` docs: troubleshooting do agente macOS/Linux (Gatekeeper, AppImage, deb) (#544)
 - 2026-12-06 `800360d20` feat(seguranca): aviso de inatividade e auto-logout da sessao ligados (#543)
 - 2026-12-06 `6bebfeab9` fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)
 - 2026-12-06 `3bfa8323b` chore(ci): atualizar supabase/setup-cli para v3 e action-gh-release para v3 (#538)
@@ -468,7 +469,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `6b1911b39` chore(filters): remover mock morto do useSavedFilters (#530)
 - 2026-12-05 `9260aff7f` feat(admin): registrar em audit_logs quem foi removido da conta (#526)
 - 2026-12-05 `f44c0d29e` feat(users): exportar a lista de usuarios em CSV (#522)
-- 2026-12-05 `fd7d04fb7` fix(security): tirar dominio de terceiro da CSP (#523)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
