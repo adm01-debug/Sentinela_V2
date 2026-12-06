@@ -16,10 +16,6 @@
     {
       "detalhe": ["departamento_pessoal", "promo_gifts"],
       "tipo": "fonte_nunca_sincronizada"
-    },
-    {
-      "detalhe": ["get-employee-schedule", "get-employee-timeline"],
-      "tipo": "edge_publicada_sem_codigo"
     }
   ],
   "cron": {
@@ -29,10 +25,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 19087360,
-      "linhas": 14370,
+      "bytes": 19111936,
+      "linhas": 14387,
       "mais_antigo": "2026-09-11T17:00:00Z",
-      "mais_de_7_dias": 11778
+      "mais_de_7_dias": 11785
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -126,7 +122,7 @@
         "chama": ["net.http_post"],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 288,
-        "execucoes_7d": 1392,
+        "execucoes_7d": 1402,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "siem-forwarder-every-5min",
@@ -293,20 +289,6 @@
         "status": "ACTIVE",
         "verify_jwt": false,
         "versao": 309
-      },
-      {
-        "atualizada_em": "2026-11-25T22:29Z",
-        "slug": "get-employee-schedule",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 136
-      },
-      {
-        "atualizada_em": "2026-11-25T22:29Z",
-        "slug": "get-employee-timeline",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 139
       },
       {
         "atualizada_em": "2026-12-06T19:53Z",
@@ -582,7 +564,7 @@
         "versao": 355
       }
     ],
-    "publicadas_sem_codigo_no_repo": ["get-employee-schedule", "get-employee-timeline"]
+    "publicadas_sem_codigo_no_repo": []
   },
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "fontes_externas": [
@@ -615,7 +597,7 @@
     ],
     "whatsapp_config": []
   },
-  "medido_em": "2026-12-06T22:58:26Z",
+  "medido_em": "2026-12-06T23:50:35Z",
   "resumo": {
     "cron_ativos": 9,
     "cron_jobs": 9,
@@ -627,7 +609,7 @@
     "postgres": "17.6",
     "tabelas_public": 208,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 49106067,
+    "tamanho_bytes": 49130643,
     "triggers_public": 74,
     "views_public": 7
   },
@@ -1475,7 +1457,7 @@
     {
       "bytes": 1245184,
       "citada_no_banco": true,
-      "linhas": 2156,
+      "linhas": 2168,
       "linhas_exatas": true,
       "nome": "edge_function_logs",
       "policies": 1,
