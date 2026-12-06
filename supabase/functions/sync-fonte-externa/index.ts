@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, handleCors } from "../_shared/cors.ts";
+import { requireCronOrServiceRole } from "../_shared/auth.ts";
 
 type Fonte = "singu" | "departamento_pessoal" | "promo_gifts";
 
@@ -11,8 +12,7 @@ const FONTES_VALIDAS: Fonte[] = ["singu", "departamento_pessoal", "promo_gifts"]
  * versao fixa conflita com o tipo generico que cada edge function monta, e as
  * tabelas de espelho nascem nesta mesma migration (sem tipos gerados ainda).
  */
-// deno-lint-ignore no-explicit-any
-type Cliente = any;
+type Cliente = SupabaseClient;
 
 interface Resultado {
   lidos: number;
@@ -55,9 +55,11 @@ serve(async (req) => {
 
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
-  const tokenEsperado = Deno.env.get("SYNC_FONTE_TOKEN") ?? "";
-  const authHeader = req.headers.get("Authorization") ?? "";
-  if (!tokenEsperado || authHeader !== `Bearer ${tokenEsperado}`) {
+  // Só a rotina agendada (secret do cron) ou a service_role podem disparar uma
+  // sincronização: é uma operação de sistema, não uma ação de usuário.
+  try {
+    await requireCronOrServiceRole(req, "sync-fonte-externa");
+  } catch {
     return json({ error: "Unauthorized" }, 401);
   }
 

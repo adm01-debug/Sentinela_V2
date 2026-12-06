@@ -74,6 +74,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "smart-recommendations", group: "Analise", label: "Recomendacoes" },
   { name: "summarize-activity", group: "Analise", label: "Resumo de atividade" },
   { name: "sync-whatsapp-templates", group: "Comunicacao", label: "Sincronizacao de templates" },
+  { name: "sync-fonte-externa", group: "Integracoes", label: "Sincronizacao entre sistemas" },
   { name: "trend-forecasting", group: "Analise", label: "Previsao de tendencia" },
   { name: "upload-recording-chunk", group: "Retencao", label: "Upload de gravação" },
   { name: "validate-agent-key", group: "Coleta do agente", label: "Validar chave do agente" },
