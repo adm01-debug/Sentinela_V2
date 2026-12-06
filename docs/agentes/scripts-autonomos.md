@@ -7,11 +7,11 @@ redescobrindo o projeto nem trabalhe sobre documentação velha.
 
 ## As três engrenagens do Zapp Web V2
 
-| engrenagem | cadência | o que regenera | como entrega | portada aqui? |
-|---|---|---|---|---|
-| **Contexto para IA** (`contexto.yml`) | a cada 10 min + push em main | `docs/contexto/codigo/` (gerador de 923 linhas: rotas, menu, módulos, componentes, hooks, edges, banco, testes, CI, convenções), `docs/contexto/supabase/` (snapshot do banco vivo), `docs/contexto/regras/` (regras de negócio), `00-INDEX.md` | push direto na branch gerada `contexto` (commit `[skip ci]`) | **parcial** — só a fonte `codigo/` (Fase 1) |
-| **Inventário do estado** (`inventario-estado-semanal.yml`) | segunda 10:23 UTC | `inventario/estado/{banco,rotas,edges}.json` | PR em `automation/inventario-estado`, só se mudou de verdade | **parcial** — só `edges.json` (Fase 1) |
-| **Sincronia com o banco** (`types-sync.yml`) | segunda 05:49 UTC + push em migrations | `src/integrations/supabase/types.ts`, `supabase/schema-catalog.json`, `supabase/schema-manifest.json`, `grants-baseline.json`, `known-violations.json`, validados por 3 gates antes de propor | PR em `automation/types-sync` | **não** (Fase 3) |
+| engrenagem                                                 | cadência                               | o que regenera                                                                                                                                                                                                                                  | como entrega                                                 | portada aqui?                               |
+| ---------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------- |
+| **Contexto para IA** (`contexto.yml`)                      | a cada 10 min + push em main           | `docs/contexto/codigo/` (gerador de 923 linhas: rotas, menu, módulos, componentes, hooks, edges, banco, testes, CI, convenções), `docs/contexto/supabase/` (snapshot do banco vivo), `docs/contexto/regras/` (regras de negócio), `00-INDEX.md` | push direto na branch gerada `contexto` (commit `[skip ci]`) | **parcial** — só a fonte `codigo/` (Fase 1) |
+| **Inventário do estado** (`inventario-estado-semanal.yml`) | segunda 10:23 UTC                      | `inventario/estado/{banco,rotas,edges}.json`                                                                                                                                                                                                    | PR em `automation/inventario-estado`, só se mudou de verdade | **parcial** — só `edges.json` (Fase 1)      |
+| **Sincronia com o banco** (`types-sync.yml`)               | segunda 05:49 UTC + push em migrations | `src/integrations/supabase/types.ts`, `supabase/schema-catalog.json`, `supabase/schema-manifest.json`, `grants-baseline.json`, `known-violations.json`, validados por 3 gates antes de propor                                                   | PR em `automation/types-sync`                                | **não** (Fase 3)                            |
 
 Complementos do Zapp: `talkx-status-regen.yml` (placar por PR), `db-live-guard.yml` (contrato do banco de
 produção semanal, só leitura, reporta por issue), `settings-guard.yml` (perímetro do GitHub contra baseline
@@ -22,16 +22,16 @@ provas que sobem um PostgreSQL 17 descartável em Docker, nunca tocando produç�
 
 ## Fase 1 — portada (esta PR)
 
-| arquivo | origem no Zapp | estado |
-|---|---|---|
-| `scripts/ai-context/gerar.mjs` | idêntico | roda sem adaptação; mediu 1829 arquivos, 54 rotas, 56 módulos, 523 hooks, 85 edges, 138 tabelas, 65 arquivos de teste |
-| `scripts/ai-context/gerar.unit.mjs` | idêntico | 17 testes, todos passando aqui |
-| `scripts/ai-context/cenarios.mjs` | idêntico | fuzz do gerador contra repos sintéticos (manual) |
-| `scripts/inventario/gerar-repo.mjs` | idêntico | roda sem adaptação; 85 edges, 47 sem chamador no código |
-| `scripts/inventario/mudou-conteudo.mjs` | idêntico | decide se vale abrir PR |
-| `ai-context.config.json` | adaptado | só o rodapé de publicação |
-| `.github/workflows/contexto.yml` | reescrito, 1 job | gera `codigo/` e publica na branch `contexto`; cron `7-59/30` para não colidir com `security-scan` (0 0 * * *) |
-| `.github/workflows/inventario-estado-semanal.yml` | reescrito, 1 job | cron `31 10 * * 1`, PR em `automation/inventario-estado` |
+| arquivo                                           | origem no Zapp   | estado                                                                                                                |
+| ------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `scripts/ai-context/gerar.mjs`                    | idêntico         | roda sem adaptação; mediu 1829 arquivos, 54 rotas, 56 módulos, 523 hooks, 85 edges, 138 tabelas, 65 arquivos de teste |
+| `scripts/ai-context/gerar.unit.mjs`               | idêntico         | 17 testes, todos passando aqui                                                                                        |
+| `scripts/ai-context/cenarios.mjs`                 | idêntico         | fuzz do gerador contra repos sintéticos (manual)                                                                      |
+| `scripts/inventario/gerar-repo.mjs`               | idêntico         | roda sem adaptação; 85 edges, 47 sem chamador no código                                                               |
+| `scripts/inventario/mudou-conteudo.mjs`           | idêntico         | decide se vale abrir PR                                                                                               |
+| `ai-context.config.json`                          | adaptado         | só o rodapé de publicação                                                                                             |
+| `.github/workflows/contexto.yml`                  | reescrito, 1 job | gera `codigo/` e publica na branch `contexto`; cron `7-59/30` para não colidir com `security-scan` (0 0 * * *)        |
+| `.github/workflows/inventario-estado-semanal.yml` | reescrito, 1 job | cron `31 10 * * 1`, PR em `automation/inventario-estado`                                                              |
 
 Como consultar o contexto depois do primeiro run, sem clonar nada:
 `https://raw.githubusercontent.com/adm01-debug/Sentinela_V2/contexto/docs/contexto/codigo/INDEX.md`
@@ -44,9 +44,12 @@ Os comandos rodam direto (`node scripts/ai-context/gerar.mjs`), sem script de np
 1. `scripts/inventario/gerar-banco.mjs` + `banco.sql` → `inventario/estado/banco.json`. Trocar o
    project ref fixo (`tnnnlkbymytvtqngbbqh` → `jgnmwvzephsozsqmcpzb`) e ter `SUPABASE_ACCESS_TOKEN`
    como secret, ou alimentar por `--entrada` com a resposta do MCP.
-2. `scripts/inventario/gerar-rotas.mjs` → `inventario/estado/rotas.json`. **Precisa reescrita**: lê
-   `src/pages/ViewRouter.tsx`, `lazyViews.ts` e `navigation.service.ts`, que não existem aqui
-   (este repo usa `src/routes/AppRoutes.tsx` + `src/constants/routes.ts`).
+2. ~~`scripts/inventario/gerar-rotas.mjs`~~ → **portado.** `inventario/estado/rotas.json`: as 120 URLs
+   de `AppRoutes.tsx` (componente, arquivo, guards, permissão, rota só de dev), o menu do `AppSidebar`,
+   e para cada tela os hooks, tabelas, buckets, RPCs e edge functions que ela alcança, mais `problemas`
+   (menu sem rota, rota sem arquivo, constante de `ROUTES` morta, import quebrado). Aceita `--check`.
+   Foi reescrito para `AppRoutes.tsx` + `constants/routes.ts` + `AppSidebar.tsx`; não existe aqui
+   `ViewRouter.tsx`, `lazyViews.ts` nem `navigation.service.ts`.
 3. `scripts/supabase_snapshot/snapshot.py` → `docs/contexto/supabase/**` (retrato do banco vivo:
    catálogo, RLS, functions, cron, storage, grants, lints). Exige `SUPABASE_DB_URL` em sessão read-only.
 4. `scripts/regras_negocio/{generate,indice}.py` → `docs/contexto/regras/` + `00-INDEX.md`.
@@ -56,18 +59,18 @@ Os comandos rodam direto (`node scripts/ai-context/gerar.mjs`), sem script de np
 Da lista de 40 executáveis de `scripts/ci/` do Zapp, os que valem aqui porque este repo tem a mesma
 dívida (`npm ci` falhando, 356 erros de `tsc`, 15 arquivos de teste quebrados, workflows vermelhos):
 
-| script | para quê |
-|---|---|
-| `lint-ratchet.mjs` | congela a dívida de ESLint num baseline e falha só em ocorrência nova |
-| `typecheck-ratchet.mjs` | o mesmo para os erros de tipo — permite PR verde sem consertar os 356 de uma vez |
-| `implicit-any-ratchet.mjs` | impede novo `any` implícito |
-| `check-test-inventory.mjs` | todo arquivo de teste tem de ser citado em algum workflow (hoje ninguém sabe o que roda) |
-| `render-workflow-docs.mjs` | projeta `docs/ci/README.md` dos cabeçalhos dos workflows, com `--check` |
-| `check-workflow-pins.mjs` + `allowed-actions.json` | exige action pinada por SHA de 40 hex |
-| `github-settings-guard.mjs` + baseline | perímetro do GitHub versionado (este repo **não tem branch protection**) |
-| `check-bundle-secrets.mjs` | reprova JWT `service_role` no bundle publicado |
-| `check-edge-error-exposure.mjs` | nenhuma edge devolve `err.message`/stack cru em 5xx |
-| `commit-msg-lint.mjs` | Conventional Commits sem dependência (o repo usa commitlint hoje) |
+| script                                             | para quê                                                                                 |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `lint-ratchet.mjs`                                 | congela a dívida de ESLint num baseline e falha só em ocorrência nova                    |
+| `typecheck-ratchet.mjs`                            | o mesmo para os erros de tipo — permite PR verde sem consertar os 356 de uma vez         |
+| `implicit-any-ratchet.mjs`                         | impede novo `any` implícito                                                              |
+| `check-test-inventory.mjs`                         | todo arquivo de teste tem de ser citado em algum workflow (hoje ninguém sabe o que roda) |
+| `render-workflow-docs.mjs`                         | projeta `docs/ci/README.md` dos cabeçalhos dos workflows, com `--check`                  |
+| `check-workflow-pins.mjs` + `allowed-actions.json` | exige action pinada por SHA de 40 hex                                                    |
+| `github-settings-guard.mjs` + baseline             | perímetro do GitHub versionado (este repo **não tem branch protection**)                 |
+| `check-bundle-secrets.mjs`                         | reprova JWT `service_role` no bundle publicado                                           |
+| `check-edge-error-exposure.mjs`                    | nenhuma edge devolve `err.message`/stack cru em 5xx                                      |
+| `commit-msg-lint.mjs`                              | Conventional Commits sem dependência (o repo usa commitlint hoje)                        |
 
 `check-claude-md-integrity.mjs` já existe aqui (`scripts/ci/`), portado antes.
 

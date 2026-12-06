@@ -44,13 +44,18 @@ jobs:
       - name: Inventário das edge functions (lado repositório)
         run: node scripts/inventario/gerar-repo.mjs < /dev/null
 
+      - name: Inventário das rotas, telas e menu
+        run: node scripts/inventario/gerar-rotas.mjs
+
       - name: Mudou de verdade? (ignora carimbos de data)
         id: mudou
         run: |
           set -euo pipefail
-          RESULTADO="$(node scripts/inventario/mudou-conteudo.mjs inventario/estado/edges.json)"
+          A="$(node scripts/inventario/mudou-conteudo.mjs inventario/estado/edges.json)"
+          B="$(node scripts/inventario/mudou-conteudo.mjs inventario/estado/rotas.json)"
+          if [ "$A" = "true" ] || [ "$B" = "true" ]; then RESULTADO=true; else RESULTADO=false; fi
           echo "mudou=${RESULTADO}" >> "$GITHUB_OUTPUT"
-          echo "mudou=${RESULTADO}"
+          echo "mudou=${RESULTADO} (edges=${A} rotas=${B})"
 
       - name: Abrir PR com o inventário
         if: steps.mudou.outputs.mudou == 'true'
@@ -73,3 +78,4 @@ jobs:
           labels: inventario
           add-paths: |
             inventario/estado/edges.json
+            inventario/estado/rotas.json
