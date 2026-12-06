@@ -62,7 +62,7 @@ jobs:
       # de forma intermitente ao baixar o `fpm` ("rename ... file exists")
       # quando dois jobs do mesmo run resolvem a mesma versao ao mesmo tempo.
       - name: Pacote nao assinado para este sistema
-        run: npx electron-builder --dir --publish never
+        run: npx electron-builder --dir --${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }} --publish never
         env:
           ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-${{ matrix.os }}-${{ strategy.job-index }}
       # `--dir` valida o empacotamento, mas nao produz arquivo instalavel. Este
@@ -74,10 +74,9 @@ jobs:
       # morre com "rename ... file exists". O CI valida o alvo; a release
       # publica as duas arquiteturas.
       - name: Instalador para este sistema
-        run: npx electron-builder --${{ startsWith(matrix.os, 'windows') && 'win' || startsWith(matrix.os, 'macos') && 'mac' || 'linux' }} --publish never
+        run: npx electron-builder --${{ startsWith(matrix.os, 'windows') && 'win' || startsWith(matrix.os, 'macos') && 'mac' || 'linux' }} --${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }} --publish never
         env:
           ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
-          npm_config_arch: ${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
       - uses: actions/upload-artifact@v6
         with:
           name: sentinela-agent-${{ startsWith(matrix.os, 'windows') && 'windows' || startsWith(matrix.os, 'macos') && 'macos' || 'linux' }}
