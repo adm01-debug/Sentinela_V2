@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Search,
@@ -12,7 +13,7 @@ import {
   Loader2,
   XCircle,
 } from "lucide-react";
-import { FileDown, Users } from "lucide-react";
+import { ExternalLink, FileDown, Users } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -87,6 +88,7 @@ const statusIcons: Record<string, React.ReactNode> = {
 };
 
 export default function ViolationsPage() {
+  const navigate = useNavigate();
   const {
     searchTerm,
     setSearchTerm,
@@ -626,6 +628,15 @@ export default function ViolationsPage() {
                     </div>
                   </div>
                   <div className="ml-4 flex gap-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      title="Ver página completa"
+                      aria-label="Ver página completa da violação"
+                      onClick={() => navigate(`/violations/${violation.id}`)}
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </Button>
                     <Button variant="ghost" size="sm" onClick={() => handleViewDetails(violation)}>
                       <Eye className="h-4 w-4" />
                     </Button>
