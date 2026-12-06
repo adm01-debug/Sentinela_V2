@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -59,12 +59,16 @@ export function useSecurity() {
     activeSessions: 1,
   });
   const [showIdleWarning, setShowIdleWarning] = useState(false);
+  const lastActivityRef = useRef(securityState.lastActivity);
+  const idleRef = useRef(false);
 
   // ============================================================
   // ACTIVITY TRACKING
   // ============================================================
 
   const updateActivity = useCallback(() => {
+    lastActivityRef.current = new Date();
+    idleRef.current = false;
     setSecurityState((prev) => ({
       ...prev,
       lastActivity: new Date(),
@@ -95,34 +99,32 @@ export function useSecurity() {
   useEffect(() => {
     if (!user) return;
 
+    // `lastActivity` é lido de uma ref para o intervalo não ser recriado a cada
+    // movimento do mouse — recriar zerava o timer e o aviso nunca disparava.
     const checkIdle = setInterval(() => {
-      const now = new Date();
-      const timeSinceActivity = now.getTime() - securityState.lastActivity.getTime();
+      const now = Date.now();
+      const timeSinceActivity = now - lastActivityRef.current.getTime();
 
-      // Show warning before timeout
-      if (timeSinceActivity >= IDLE_TIMEOUT - SESSION_WARNING && !securityState.isIdle) {
-        setShowIdleWarning(true);
-        toast({
-          title: "Sessão expirando",
-          description: "Você será desconectado por inatividade em 5 minutos",
-          variant: "destructive",
-        });
-      }
-
-      // Auto logout after idle timeout
-      if (timeSinceActivity >= IDLE_TIMEOUT) {
+      if (timeSinceActivity >= IDLE_TIMEOUT && !idleRef.current) {
+        idleRef.current = true;
         setSecurityState((prev) => ({ ...prev, isIdle: true }));
-        signOut();
+        setShowIdleWarning(false);
+        void signOut();
         toast({
           title: "Sessão expirada",
           description: "Você foi desconectado por inatividade",
           variant: "destructive",
         });
+        return;
       }
-    }, 60000); // Check every minute
+
+      if (timeSinceActivity >= IDLE_TIMEOUT - SESSION_WARNING && !idleRef.current) {
+        setShowIdleWarning(true);
+      }
+    }, 15000);
 
     return () => clearInterval(checkIdle);
-  }, [user, securityState.lastActivity, securityState.isIdle, signOut, toast]);
+  }, [user, signOut, toast]);
 
   // ============================================================
   // SECURITY CHECKS
