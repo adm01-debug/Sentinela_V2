@@ -109,6 +109,8 @@ verify_jwt = true
 verify_jwt = true
 [functions.sync-whatsapp-templates]
 verify_jwt = true
+[functions.sync-fonte-externa]
+verify_jwt = true
 [functions.trend-forecasting]
 verify_jwt = true
 [functions.upload-recording-chunk]
