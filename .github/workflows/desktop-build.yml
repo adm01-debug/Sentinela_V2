@@ -79,8 +79,14 @@ jobs:
       # `hdiutil detach`; no Linux os dois baixam o `fpm` ao mesmo tempo e um
       # morre com "rename ... file exists". O CI valida o alvo; a release
       # publica as duas arquiteturas.
+      # --mac arm64 nao basta: a CLI SOMA a arquitetura a build.mac.target[].arch do
+      # desktop-agent/package.json, que declara [x64, arm64]. O run 47748421315 provou
+      # isso - pedido arm64, o log mostrou packaging arch=x64 e um segundo DMG
+      # "Sentinela Agent-1.0.0.dmg" (sem sufixo de arquitetura), e o hdiutil detach
+      # falhou no volume disputado. --config.<plat>.target substitui o bloco inteiro
+      # em vez de somar, entao o CI gera uma arquitetura so.
       - name: Instalador para este sistema
-        run: npx electron-builder --${{ startsWith(matrix.os, 'windows') && 'win' || startsWith(matrix.os, 'macos') && 'mac' || 'linux' }} --${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }} --publish never
+        run: npx electron-builder --${{ startsWith(matrix.os, 'windows') && 'win' || startsWith(matrix.os, 'macos') && 'mac' || 'linux' }} --${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }} --config.${{ startsWith(matrix.os, 'macos') && 'mac.target=dmg' || startsWith(matrix.os, 'windows') && 'win.target=nsis' || 'linux.target=AppImage' }} --publish never
         env:
           ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
