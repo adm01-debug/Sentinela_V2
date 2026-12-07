@@ -27,11 +27,11 @@
 // Uso:
 //   node scripts/ci/check-bundle-secrets.mjs [--dist dist] [--env .env.production]
 
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
-const EXTENSOES = ['.js', '.mjs', '.cjs'];
+const EXTENSOES = [".js", ".mjs", ".cjs"];
 
 // JWT = "eyJ" + base64url "." base64url "." base64url. O lookbehind impede casar
 // um "eyJ" que seja o inicio de uma sequencia base64url maior (ex.: um hash
@@ -45,11 +45,11 @@ export function extrairTokens(texto) {
 
 /** Decodifica SO o payload (base64url) do JWT; devolve null se nao for um JWT valido. */
 export function decodificarPayload(token) {
-  const partes = token.split('.');
+  const partes = token.split(".");
   if (partes.length < 2) return null;
   try {
-    const payload = JSON.parse(Buffer.from(partes[1], 'base64url').toString('utf8'));
-    return payload && typeof payload === 'object' ? payload : null;
+    const payload = JSON.parse(Buffer.from(partes[1], "base64url").toString("utf8"));
+    return payload && typeof payload === "object" ? payload : null;
   } catch {
     return null;
   }
@@ -64,7 +64,9 @@ export function ehArquivoVarrido(nome) {
 export function listarArquivosVarridos(dir) {
   const arquivos = [];
   const percorrer = (atual) => {
-    const entradas = readdirSync(atual, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+    const entradas = readdirSync(atual, { withFileTypes: true }).sort((a, b) =>
+      a.name.localeCompare(b.name)
+    );
     for (const entrada of entradas) {
       const caminho = path.join(atual, entrada.name);
       if (entrada.isDirectory()) percorrer(caminho);
@@ -79,12 +81,12 @@ export function listarArquivosVarridos(dir) {
 export function varrer(distDir) {
   const violacoes = [];
   for (const arquivo of listarArquivosVarridos(distDir)) {
-    const conteudo = readFileSync(arquivo, 'utf8');
+    const conteudo = readFileSync(arquivo, "utf8");
     conteudo.split(/\r?\n/u).forEach((linha, indice) => {
       for (const token of extrairTokens(linha)) {
         const payload = decodificarPayload(token);
-        if (payload?.role === 'service_role') {
-          violacoes.push({ arquivo, linha: indice + 1, tipo: 'bundle', role: 'service_role' });
+        if (payload?.role === "service_role") {
+          violacoes.push({ arquivo, linha: indice + 1, tipo: "bundle", role: "service_role" });
         }
       }
     });
@@ -96,14 +98,19 @@ export function varrer(distDir) {
 export function varrerEnv(caminhoEnv) {
   if (!existsSync(caminhoEnv) || !statSync(caminhoEnv).isFile()) return [];
   const violacoes = [];
-  readFileSync(caminhoEnv, 'utf8')
+  readFileSync(caminhoEnv, "utf8")
     .split(/\r?\n/u)
     .forEach((linha, indice) => {
       for (const token of extrairTokens(linha)) {
         const payload = decodificarPayload(token);
         const role = payload?.role;
-        if (role !== 'anon') {
-          violacoes.push({ arquivo: caminhoEnv, linha: indice + 1, tipo: 'env', role: role ?? 'ausente' });
+        if (role !== "anon") {
+          violacoes.push({
+            arquivo: caminhoEnv,
+            linha: indice + 1,
+            tipo: "env",
+            role: role ?? "ausente",
+          });
         }
       }
     });
@@ -113,22 +120,22 @@ export function varrerEnv(caminhoEnv) {
 /** Formata as violacoes em uma linha legivel cada (nunca imprime o token). */
 export function avaliar(violacoes) {
   return violacoes.map((v) =>
-    v.tipo === 'bundle'
+    v.tipo === "bundle"
       ? `${v.arquivo}:${v.linha} — JWT com role=service_role no bundle publicado`
-      : `${v.arquivo}:${v.linha} — JWT em .env.production com role=${v.role} (so a chave anon e aceita)`,
+      : `${v.arquivo}:${v.linha} — JWT em .env.production com role=${v.role} (so a chave anon e aceita)`
   );
 }
 
 /** Avalia o bundle e o .env.production reais: varre + formata. */
-export function guarda(distDir, caminhoEnv = '.env.production') {
+export function guarda(distDir, caminhoEnv = ".env.production") {
   return avaliar([...varrer(distDir), ...varrerEnv(caminhoEnv)]);
 }
 
 function parseArgs(argv) {
-  const args = { dist: 'dist', env: '.env.production' };
+  const args = { dist: "dist", env: ".env.production" };
   for (let i = 0; i < argv.length; i += 1) {
-    if (argv[i] === '--dist') args.dist = argv[++i];
-    else if (argv[i] === '--env') args.env = argv[++i];
+    if (argv[i] === "--dist") args.dist = argv[++i];
+    else if (argv[i] === "--env") args.env = argv[++i];
     else throw new Error(`Argumento desconhecido: ${argv[i]}`);
   }
   return args;
@@ -150,22 +157,22 @@ export function main(argv = process.argv.slice(2), root = process.cwd()) {
   const arquivos = listarArquivosVarridos(distDir);
   if (arquivos.length === 0) {
     console.error(
-      `ERRO: ${distDir} nao tem nenhum arquivo .js/.mjs/.cjs — a varredura nao leu nada e nao pode se declarar OK (fail-closed).`,
+      `ERRO: ${distDir} nao tem nenhum arquivo .js/.mjs/.cjs — a varredura nao leu nada e nao pode se declarar OK (fail-closed).`
     );
     return 2;
   }
   const caminhoEnv = path.resolve(root, args.env);
   const listadas = avaliar([...varrer(distDir), ...varrerEnv(caminhoEnv)]);
   if (listadas.length > 0) {
-    console.error('VIOLACAO: o bundle publicado expoe chave secreta do Supabase\n');
+    console.error("VIOLACAO: o bundle publicado expoe chave secreta do Supabase\n");
     for (const v of listadas) console.error(` - ${v}`);
     console.error(
-      `\n${listadas.length} ocorrencia(s). A chave service_role nunca vai para o cliente: use a anon/publica (VITE_SUPABASE_PUBLISHABLE_KEY) e reconstrua o bundle.`,
+      `\n${listadas.length} ocorrencia(s). A chave service_role nunca vai para o cliente: use a anon/publica (VITE_SUPABASE_PUBLISHABLE_KEY) e reconstrua o bundle.`
     );
     return 1;
   }
   console.log(
-    `OK: nenhum JWT service_role no bundle (${arquivos.length} arquivo(s) .js/.mjs/.cjs varrido(s)) e .env.production so com chave anon.`,
+    `OK: nenhum JWT service_role no bundle (${arquivos.length} arquivo(s) .js/.mjs/.cjs varrido(s)) e .env.production so com chave anon.`
   );
   return 0;
 }

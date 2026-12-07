@@ -75,7 +75,9 @@ test("conta a linha certa quando o achado está no meio do arquivo", () => {
 // webhook-diagnostic, mais as mutações equivalentes.
 
 test("resposta 500 montada à mão com .message ANTES do status é achado (searchbox-budget-alert)", () => {
-  const achados = acharExposicoes("return new Response(JSON.stringify({ ok: false, erro: error.message }), { status: 500 });");
+  const achados = acharExposicoes(
+    "return new Response(JSON.stringify({ ok: false, erro: error.message }), { status: 500 });"
+  );
   assert.equal(achados.length, 1, `esperava 1 achado, veio ${JSON.stringify(achados)}`);
   assert.equal(achados[0].padrao, ".message em resposta 5xx");
 });
@@ -99,13 +101,17 @@ test("resposta 500 montada à mão em VÁRIAS LINHAS é achada (webhook-diagnost
 });
 
 test("resposta 500 com template em volta do .message é achada (talkx-send)", () => {
-  const achados = acharExposicoes("return new Response(JSON.stringify({ error: `claim_failed: ${claimError.message}` }), { status: 500, headers });");
+  const achados = acharExposicoes(
+    "return new Response(JSON.stringify({ error: `claim_failed: ${claimError.message}` }), { status: 500, headers });"
+  );
   assert.equal(achados.length, 1, `esperava 1 achado, veio ${JSON.stringify(achados)}`);
   assert.equal(achados[0].padrao, ".message em resposta 5xx");
 });
 
 test("resposta 500 com stack é achada mesmo montada à mão", () => {
-  const achados = acharExposicoes("return new Response(JSON.stringify({ erro: err.stack }), { status: 500 });");
+  const achados = acharExposicoes(
+    "return new Response(JSON.stringify({ erro: err.stack }), { status: 500 });"
+  );
   assert.equal(achados.length, 1, `esperava 1 achado, veio ${JSON.stringify(achados)}`);
   assert.equal(achados[0].padrao, ".stack na resposta HTTP");
 });
@@ -121,15 +127,19 @@ test("jsonResponse com .message no corpo num 5xx é achado (o status é o SEGUND
 test("jsonResponse com envelope documentado NÃO é achado (IA-026/IA-027: contrato, não catch)", () => {
   // O campo `error` do envelope é mensagem de capacidade escrita no call site — a lista
   // de construtores aceitos é fechada e por nome (buildAiEnvelope / persistenceFailureEnvelope).
-  const fonte = "return jsonResponse(persistenceFailureEnvelope({ capability, error: input.message, context }), 502, req);";
+  const fonte =
+    "return jsonResponse(persistenceFailureEnvelope({ capability, error: input.message, context }), 502, req);";
   assert.deepEqual(acharExposicoes(fonte), []);
-  const fonteBuild = "return jsonResponse(buildAiEnvelope({ capability, status: 'error', error: input.message, context }), 502, req);";
+  const fonteBuild =
+    "return jsonResponse(buildAiEnvelope({ capability, status: 'error', error: input.message, context }), 502, req);";
   assert.deepEqual(acharExposicoes(fonteBuild), []);
 });
 
 test("jsonResponse com builder NÃO documentado carregando .message num 5xx é achado", () => {
   // A exceção é por NOME de função: uma fábrica qualquer não herda a fronteira da IA.
-  const achados = acharExposicoes("return jsonResponse(meuBuilder({ error: err.message }), 500, req);");
+  const achados = acharExposicoes(
+    "return jsonResponse(meuBuilder({ error: err.message }), 500, req);"
+  );
   assert.equal(achados.length, 1, `esperava 1 achado, veio ${JSON.stringify(achados)}`);
   assert.equal(achados[0].padrao, ".message em resposta 5xx");
 });
@@ -140,12 +150,16 @@ test("jsonResponse com .message fora de 5xx NÃO é achado (2xx/4xx seguem liber
 });
 
 test("resposta 500 montada à mão SEM detalhe interno não é achado", () => {
-  const achados = acharExposicoes('return new Response(JSON.stringify({ error: "Internal server error" }), { status: 500 });');
+  const achados = acharExposicoes(
+    'return new Response(JSON.stringify({ error: "Internal server error" }), { status: 500 });'
+  );
   assert.deepEqual(achados, []);
 });
 
 test("resposta 4xx montada à mão com .message não é achado (convenção do repo)", () => {
-  const achados = acharExposicoes("return new Response(JSON.stringify({ error: err.message }), { status: 400 });");
+  const achados = acharExposicoes(
+    "return new Response(JSON.stringify({ error: err.message }), { status: 400 });"
+  );
   assert.deepEqual(achados, []);
 });
 
@@ -155,31 +169,38 @@ test("os dois edges corrigidos neste repo estão limpos — e a regressão deles
   const alvos = [
     {
       caminho: "supabase/functions/validate-agent-key/index.ts",
-      atual: "JSON.stringify({ error: 'Internal server error' }),",
-      antigo: "JSON.stringify({ error: error.message }),",
+      atual: /JSON\.stringify\(\{\s*error:\s*["']Internal server error["']\s*\}\)/u,
+      antigo: "JSON.stringify({ error: error.message })",
     },
     {
       caminho: "supabase/functions/dlp-incident-report/index.ts",
-      atual: 'JSON.stringify({ error: "Internal server error" })',
+      atual: /JSON\.stringify\(\{\s*error:\s*["']Internal server error["']\s*\}\)/u,
       antigo: 'JSON.stringify({ error: err instanceof Error ? err.message : "Unknown" })',
     },
   ];
   for (const { caminho, atual, antigo } of alvos) {
     const fonte = readFileSync(caminho, "utf8");
-    assert.ok(fonte.includes(atual), `${caminho} deveria devolver mensagem generica no 5xx`);
-    assert.deepEqual(acharExposicoes(fonte, caminho), [], `${caminho} nao deveria expor detalhe interno`);
-    const comRegressao = fonte.replace(atual, antigo);
+    // o prettier troca aspas conforme a config; casar só o par genérico evita
+    // que o teste quebre por formatação em vez de por comportamento
+    const trecho = fonte.match(atual)?.[0];
+    assert.ok(trecho, `${caminho} deveria devolver mensagem generica no 5xx`);
+    assert.deepEqual(
+      acharExposicoes(fonte, caminho),
+      [],
+      `${caminho} nao deveria expor detalhe interno`
+    );
+    const comRegressao = fonte.replace(trecho, antigo);
     assert.notEqual(comRegressao, fonte, `${caminho}: a forma antiga precisa ser substituivel`);
     assert.equal(
       acharExposicoes(comRegressao, caminho).length,
       1,
-      `${caminho}: a guarda deveria reprovar o arquivo REAL se ele voltasse a devolver err.message`,
+      `${caminho}: a guarda deveria reprovar o arquivo REAL se ele voltasse a devolver err.message`
     );
   }
 });
 
 test("logger.log com status 500 e error_message nao e resposta HTTP", () => {
-  const fonte = 'await logger.log(supabase, { status: 500, error_message: error.message });';
+  const fonte = "await logger.log(supabase, { status: 500, error_message: error.message });";
   assert.deepEqual(acharExposicoes(fonte), []);
 });
 
@@ -195,7 +216,7 @@ test("MUTAÇÃO: as duas formas reais (searchbox e webhook-diagnostic) reprovam 
   mkdirSync(path.join(raiz, "webhook-diagnostic"), { recursive: true });
   writeFileSync(
     path.join(raiz, "searchbox-budget-alert", "index.ts"),
-    "export const x = (err) => new Response(JSON.stringify({ ok: false, erro: err.message }), { status: 500 });\n",
+    "export const x = (err) => new Response(JSON.stringify({ ok: false, erro: err.message }), { status: 500 });\n"
   );
   writeFileSync(
     path.join(raiz, "webhook-diagnostic", "index.ts"),
@@ -207,12 +228,18 @@ test("MUTAÇÃO: as duas formas reais (searchbox e webhook-diagnostic) reprovam 
       "  );",
       "};",
       "",
-    ].join("\n"),
+    ].join("\n")
   );
   assert.equal(main(raiz, []), 1, "a guarda deveria reprovar as duas formas reais");
   // Sanitizadas pelo helper, as duas passam: prova que a reprovação vem do corpo, não do caminho.
-  writeFileSync(path.join(raiz, "searchbox-budget-alert", "index.ts"), "export const x = (err, req) => internalErrorResponse(err, req);\n");
-  writeFileSync(path.join(raiz, "webhook-diagnostic", "index.ts"), "export const y = (err, req) => internalErrorResponse(err, req);\n");
+  writeFileSync(
+    path.join(raiz, "searchbox-budget-alert", "index.ts"),
+    "export const x = (err, req) => internalErrorResponse(err, req);\n"
+  );
+  writeFileSync(
+    path.join(raiz, "webhook-diagnostic", "index.ts"),
+    "export const y = (err, req) => internalErrorResponse(err, req);\n"
+  );
   assert.equal(main(raiz, []), 0, "as duas fontes sanitizadas deveriam passar");
 });
 
@@ -224,11 +251,14 @@ test("MUTAÇÃO: vazamento injetado num edge de verdade é detectado (e o diret�
   mkdirSync(path.join(raiz, "create-user"), { recursive: true });
   writeFileSync(
     path.join(raiz, "create-user", "index.ts"),
-    "export const x = (err) => errorResponse(err.message, 500, req);\n",
+    "export const x = (err) => errorResponse(err.message, 500, req);\n"
   );
   assert.equal(main(raiz, []), 1, "a guarda deveria reprovar a mutação injetada");
   // O mesmo diretório, sem a linha, passa: prova que a falha acima é do conteúdo, não do caminho.
-  writeFileSync(path.join(raiz, "create-user", "index.ts"), "export const x = (err) => internalErrorResponse(err, req);\n");
+  writeFileSync(
+    path.join(raiz, "create-user", "index.ts"),
+    "export const x = (err) => internalErrorResponse(err, req);\n"
+  );
   assert.equal(main(raiz, []), 0, "fonte limpa deveria passar");
 });
 
@@ -238,7 +268,7 @@ test("MUTAÇÃO: vazamento injetado num edge de verdade é detectado (e o diret�
 
 test("#2880: error.message do PostgREST num 409 é achado (forma da main antes da correção)", () => {
   const fonte = [
-    "const { data, error } = await supabase.rpc(\"transition_talkx_campaign\", { p_campaign_id: id });",
+    'const { data, error } = await supabase.rpc("transition_talkx_campaign", { p_campaign_id: id });',
     "if (error) {",
     "  return new Response(JSON.stringify({ error: error.message }), { status: 409, headers });",
     "}",
@@ -251,17 +281,20 @@ test("#2880: error.message do PostgREST num 409 é achado (forma da main antes d
 
 test("#2880: alias do erro (`error: retryError`) e jsonResponse também são achados", () => {
   const fonte = [
-    "const { data: retried, error: retryError } = await supabase.rpc(\"retry_talkx_recipient\", { p_recipient_id: id });",
+    'const { data: retried, error: retryError } = await supabase.rpc("retry_talkx_recipient", { p_recipient_id: id });',
     "if (retryError) return jsonResponse({ error: retryError.message }, 409, req);",
-    "const { error: transitionError } = await supabase.from(\"x\").update({}).eq(\"id\", id);",
+    'const { error: transitionError } = await supabase.from("x").update({}).eq("id", id);',
     "if (transitionError) return new Response(JSON.stringify({ error: transitionError?.message }), { status: 409 });",
   ].join("\n");
-  assert.deepEqual(acharExposicoes(fonte).map((a) => a.linha), [2, 4]);
+  assert.deepEqual(
+    acharExposicoes(fonte).map((a) => a.linha),
+    [2, 4]
+  );
 });
 
 test("#2880: código saneado não é achado; catch (error) que sombreia o nome não é erro do banco", () => {
   const fonte = [
-    "const { error } = await supabase.rpc(\"transition_multiplix_dispatch\", { p_dispatch_id: id });",
+    'const { error } = await supabase.rpc("transition_multiplix_dispatch", { p_dispatch_id: id });',
     "if (error) return new Response(JSON.stringify({ error: safeDbErrorCode(error) }), { status: 409, headers });",
     "try { await x(); } catch (error) {",
     "  if (error instanceof PolicyError) return jsonResponse({ error: 'policy', message: error.message }, 400, req);",
@@ -275,7 +308,7 @@ test("#2880 MUTAÇÃO: os três pontos reais revertidos reprovam a varredura do 
   mkdirSync(path.join(raiz, "talkx-send"), { recursive: true });
   const vazando = [
     "export async function h(supabase, headers) {",
-    "  const { error: transitionError } = await supabase.rpc(\"transition_talkx_campaign\", {});",
+    '  const { error: transitionError } = await supabase.rpc("transition_talkx_campaign", {});',
     "  if (transitionError) {",
     "    return new Response(JSON.stringify({ error: transitionError.message }), { status: 409, headers });",
     "  }",
@@ -283,6 +316,9 @@ test("#2880 MUTAÇÃO: os três pontos reais revertidos reprovam a varredura do 
   ].join("\n");
   writeFileSync(path.join(raiz, "talkx-send", "index.ts"), vazando);
   assert.equal(main(raiz, []), 1, "a guarda deveria reprovar o 409 com error.message");
-  writeFileSync(path.join(raiz, "talkx-send", "index.ts"), vazando.replace("transitionError.message", "safeDbErrorCode(transitionError)"));
+  writeFileSync(
+    path.join(raiz, "talkx-send", "index.ts"),
+    vazando.replace("transitionError.message", "safeDbErrorCode(transitionError)")
+  );
   assert.equal(main(raiz, []), 0, "com o código saneado a varredura passa");
 });

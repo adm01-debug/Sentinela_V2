@@ -31,7 +31,10 @@ const RAIZ_PADRAO = "supabase/functions";
 // `auth.admin.createUser` num 400). O que nao pode vazar e detalhe interno num 5xx, ou stack trace
 // em qualquer status. O alerta #13 era exatamente disso: err.message indo ao corpo da resposta.
 const PADROES = [
-  { nome: ".stack na resposta HTTP", re: /errorResponse\s*\([^;]*\.stack\b|JSON\.stringify\s*\([^;]*\.stack\b/ },
+  {
+    nome: ".stack na resposta HTTP",
+    re: /errorResponse\s*\([^;]*\.stack\b|JSON\.stringify\s*\([^;]*\.stack\b/,
+  },
   { nome: ".message em resposta 5xx", re: /errorResponse\s*\([^,;]*\.message\s*,\s*5\d\d\b/ },
   { nome: ".message em corpo 500", re: /status\s*:\s*5\d\d[^\n]{0,120}?\b\w+\.message\b/ },
 ];
@@ -53,7 +56,8 @@ const RESPOSTAS_MANUAIS = /\bnew\s+Response\s*\(|\bjsonResponse\s*\(/gu;
 
 // Construtores de envelope documentados aceitos como corpo do `jsonResponse`
 // (lista fechada, por nome de função — envelope novo precisa entrar aqui).
-const ENVELOPES_DOCUMENTADOS = /^\s*(?:[\w$]+\.)*(?:buildAiEnvelope|persistenceFailureEnvelope)\s*\(/u;
+const ENVELOPES_DOCUMENTADOS =
+  /^\s*(?:[\w$]+\.)*(?:buildAiEnvelope|persistenceFailureEnvelope)\s*\(/u;
 
 /**
  * Troca comentários por espaços preservando as quebras de linha (o número da linha não muda).
@@ -275,7 +279,12 @@ function exposicoesDeErroDoBanco(limpo) {
         .filter((d) => d.nome === nome && d.indice < chamada.index)
         .sort((a, b) => b.indice - a.indice)[0];
       if (!maisProxima?.doBanco) continue;
-      achados.push({ arquivo: "", linha, padrao: "error.message do banco na resposta", trecho: textoLinha.slice(0, 120) });
+      achados.push({
+        arquivo: "",
+        linha,
+        padrao: "error.message do banco na resposta",
+        trecho: textoLinha.slice(0, 120),
+      });
       break;
     }
   }
@@ -303,11 +312,15 @@ export function acharExposicoes(fonte, arquivo = "arquivo.ts") {
     // `error_message: err.message`.
     if (/\blogger\.log\s*\(/u.test(linha)) continue;
     for (const { nome, re } of PADROES) {
-      if (re.test(linha)) achados.push({ arquivo, linha: i + 1, padrao: nome, trecho: semEspaco.slice(0, 120) });
+      if (re.test(linha))
+        achados.push({ arquivo, linha: i + 1, padrao: nome, trecho: semEspaco.slice(0, 120) });
     }
   }
 
-  for (const achado of [...exposicoesEmRespostasManuais(limpo), ...exposicoesDeErroDoBanco(limpo)]) {
+  for (const achado of [
+    ...exposicoesEmRespostasManuais(limpo),
+    ...exposicoesDeErroDoBanco(limpo),
+  ]) {
     // A varredura por linha já apontou esta linha: não conta duas vezes o mesmo vazamento.
     if (achados.some((a) => a.linha === achado.linha)) continue;
     achados.push({ ...achado, arquivo });
@@ -340,13 +353,17 @@ export function main(raiz = RAIZ_PADRAO, argv = process.argv.slice(2)) {
   }
   const achados = fontes.flatMap((f) => acharExposicoes(readFileSync(f, "utf8"), f));
   if (achados.length === 0) {
-    console.log(`OK: nenhuma exposicao de stack/mensagem interna em ${fontes.length} arquivos de edge.`);
+    console.log(
+      `OK: nenhuma exposicao de stack/mensagem interna em ${fontes.length} arquivos de edge.`
+    );
     return 0;
   }
   console.error(`FALHA: ${achados.length} exposicao(oes) de detalhe interno na resposta HTTP:`);
   for (const a of achados) console.error(`  ${a.arquivo}:${a.linha} [${a.padrao}] ${a.trecho}`);
   console.error("Use internalErrorResponse(err, req) de _shared/validation.ts nos catch de 5xx;");
-  console.error("erro do banco em 4xx: responda o codigo saneado (/^[a-z0-9_]{1,80}$/), nunca error.message.");
+  console.error(
+    "erro do banco em 4xx: responda o codigo saneado (/^[a-z0-9_]{1,80}$/), nunca error.message."
+  );
   return 1;
 }
 
