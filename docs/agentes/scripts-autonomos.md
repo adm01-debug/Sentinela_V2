@@ -70,25 +70,42 @@ Os comandos rodam direto (`node scripts/ai-context/gerar.mjs`), sem script de np
      com `--no-pointer` para não reescrever `AGENTS.md`/`CLAUDE.md` do repo. 20 testes + 138 subtests.
      O índice distingue `ok`, `parcial`, `desatualizado` e fonte ausente.
 
-## Fase 3 — falta (guards e ratchets)
+## Fase 3 — em curso (guards e ratchets)
 
 Da lista de 40 executáveis de `scripts/ci/` do Zapp, os que valem aqui porque este repo tem a mesma
 dívida (`npm ci` falhando, 356 erros de `tsc`, 15 arquivos de teste quebrados, workflows vermelhos):
 
-| script                                             | para quê                                                                                 |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `lint-ratchet.mjs`                                 | congela a dívida de ESLint num baseline e falha só em ocorrência nova                    |
-| `typecheck-ratchet.mjs`                            | o mesmo para os erros de tipo — permite PR verde sem consertar os 356 de uma vez         |
-| `implicit-any-ratchet.mjs`                         | impede novo `any` implícito                                                              |
-| `check-test-inventory.mjs`                         | todo arquivo de teste tem de ser citado em algum workflow (hoje ninguém sabe o que roda) |
-| `render-workflow-docs.mjs`                         | projeta `docs/ci/README.md` dos cabeçalhos dos workflows, com `--check`                  |
-| `check-workflow-pins.mjs` + `allowed-actions.json` | exige action pinada por SHA de 40 hex                                                    |
-| `github-settings-guard.mjs` + baseline             | perímetro do GitHub versionado (este repo **não tem branch protection**)                 |
-| `check-bundle-secrets.mjs`                         | reprova JWT `service_role` no bundle publicado                                           |
-| `check-edge-error-exposure.mjs`                    | nenhuma edge devolve `err.message`/stack cru em 5xx                                      |
-| `commit-msg-lint.mjs`                              | Conventional Commits sem dependência (o repo usa commitlint hoje)                        |
+| script                                             | situação                                                                                                                                      |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lint-ratchet.mjs`                                 | **já existia** (`scripts/ci/`) — a lista acima estava desatualizada                                                                           |
+| `typecheck-ratchet.mjs`                            | **já existia**                                                                                                                                |
+| `format-ratchet.mjs`                               | **já existia**                                                                                                                                |
+| `check-bundle-secrets.mjs`                         | **portado** — roda no job `build` depois do `npm run build`, onde o `dist/` existe. 27 testes do analisador verdes                            |
+| `render-workflow-docs.mjs`                         | **portado** — 12 dos 14 workflows ganharam o bloco `# docs:`; `lint.yml` roda `--check` para o README não desatualizar                        |
+| `check-edge-error-exposure.mjs`                    | **portado + 11 vazamentos corrigidos** em 9 edges. Job `edge-error-exposure-guard`. 27 testes verdes                                          |
+| `implicit-any-ratchet.mjs`                         | **não portado** — o `tsconfig.app.json` tem `noImplicitAny: false`; ligar hoje abre 430 erros em 138 arquivos                                 |
+| `check-test-inventory.mjs`                         | **não portado** — depende de `scripts/db-audit/` e `db-guard.yml`, que este repo não tem, e de `.test.ts` em `supabase/functions` (zero aqui) |
+| `check-workflow-pins.mjs` + `allowed-actions.json` | **não portado** — exige `.github/toolchain.json` com as versões pinadas; a lista de actions permitidas não existe aqui                        |
+| `github-settings-guard.mjs` + baseline             | **não portado** — o script e os testes foram escritos sob medida para o Zapp (fixtures, assinatura de causa, issue de dedupe)                 |
+| `commit-msg-lint.mjs`                              | **não portado** — trocar o hook `.husky/commit-msg` (hoje `commitlint`) é decisão de tooling, não desta PR                                    |
 
 `check-claude-md-integrity.mjs` já existe aqui (`scripts/ci/`), portado antes.
+
+### O que o guard de settings encontrou antes de ser descartado
+
+O `github-settings-guard` foi descartado como **script**, mas a medição que ele fez em 07/12/2026 vale
+como auditoria e foi corrigida à mão na API:
+
+| item                                          | antes                         | depois                                   |
+| --------------------------------------------- | ----------------------------- | ---------------------------------------- |
+| branch protection da `main`                   | **inexistente** (404)         | 17 checks obrigatórios, `strict`, linear |
+| `allow_merge_commit` / `allow_rebase_merge`   | ligados (commit sem PR)       | desligados; só squash                    |
+| `delete_branch_on_merge` / `allow_auto_merge` | desligados                    | ligados                                  |
+| `sha_pinning_required`                        | `false`                       | `true`                                   |
+| secret scanning + push protection             | **desligados** (repo público) | ligados                                  |
+
+Enquanto a `main` não tiver protection, qualquer push direto entra em produção sem passar por check
+nenhum — que é o que este guard existia para detectar.
 
 ## Armadilhas medidas no Zapp (não repetir)
 
