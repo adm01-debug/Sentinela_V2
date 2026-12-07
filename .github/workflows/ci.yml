@@ -69,6 +69,14 @@ jobs:
       # o runner ubuntu-latest não traz bun por padrão.
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: npm run build
+      # O artefato publicado vai para a Vercel sem ninguém olhar o conteúdo: um
+      # import indireto ou um alias pode levar a service_role para o JS
+      # minificado sem aparecer como leitura literal em src/. Varre o dist/ e
+      # reprova qualquer JWT com role != anon. Nunca imprime a chave.
+      - name: Nenhum segredo no bundle publicado
+        run: node scripts/ci/check-bundle-secrets.mjs --dist dist
+      - name: Guard do bundle (testes)
+        run: node --test scripts/ci/check-bundle-secrets.unit.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: build
