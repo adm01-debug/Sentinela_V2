@@ -220,7 +220,7 @@ const handler = async (req: Request): Promise<Response> => {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error in notify-new-device:", error);
     return new Response(JSON.stringify({ error: "Internal server error" }), {
       status: 500,

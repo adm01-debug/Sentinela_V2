@@ -217,7 +217,7 @@ test('main: exit 1 quando ha chave secreta no bundle', () => {
 });
 
 test('main: exit 0 com bundle e env limpos', () => {
-  const { raiz, dist, env } = novoCaso();
+  const { raiz, dist } = novoCaso();
   escrever(raiz, '.env.production', `VITE_SUPABASE_PUBLISHABLE_KEY=${JWT_ANON}\n`);
   escrever(dist, 'assets/index.js', 'var a=1;\n');
   assert.equal(main([], raiz), 0);
