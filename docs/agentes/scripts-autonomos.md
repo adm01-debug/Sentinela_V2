@@ -101,11 +101,25 @@ como auditoria e foi corrigida à mão na API:
 | branch protection da `main`                   | **inexistente** (404)         | 17 checks obrigatórios, `strict`, linear |
 | `allow_merge_commit` / `allow_rebase_merge`   | ligados (commit sem PR)       | desligados; só squash                    |
 | `delete_branch_on_merge` / `allow_auto_merge` | desligados                    | ligados                                  |
-| `sha_pinning_required`                        | `false`                       | `true`                                   |
+| `sha_pinning_required`                        | `false`                       | `true` (as 14 actions pinadas por SHA)   |
 | secret scanning + push protection             | **desligados** (repo público) | ligados                                  |
 
 Enquanto a `main` não tiver protection, qualquer push direto entra em produção sem passar por check
 nenhum — que é o que este guard existia para detectar.
+
+**Efeito colateral, e o que ele ensinou:** ligar `sha_pinning_required` derrubou o CI na hora — 12 workflows
+usavam tag móvel (`@v7`) e o runner recusou a ação. Havia também um SHA de mentira herdado
+(`e797f83e...e0e0e0e0` para `actions/setup-python`, terminando em `e0e0e0e0`), escondido num job que nunca
+chegava ao `setup-python`. Duas lições: **setting do GitHub não entra sem conferir se os workflows vão
+passar**, e **SHA copiado de outro workflow precisa ser validado na API** antes de ser reusado.
+
+## Armadilhas medidas neste repo (não repetir)
+
+- `.lintstagedrc` cobria só `*.{ts,tsx}` e `*.{json,md}`: `*.mjs` e `*.yml` passavam sem formatação e o
+  `format-ratchet` do CI reprovava depois. O hook foi alinhado ao que o CI exige.
+- O `render-workflow-docs` grava `docs/ci/README.md`; se a saída não passar pelo prettier, o
+  `lint-staged` realinha no commit e o `--check` seguinte acusa divergência sem ninguém ter editado
+  workflow. O gerador agora formata antes de gravar.
 
 ## Armadilhas medidas no Zapp (não repetir)
 
