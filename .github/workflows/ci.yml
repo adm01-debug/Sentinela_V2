@@ -163,6 +163,22 @@ jobs:
   # Guard das instruções para agentes (AGENTS.md + CLAUDE.md + docs/agentes/*.md).
   # Job próprio e sem `npm ci` de propósito: o script é node puro, sem dependências,
   # e precisa continuar reportando mesmo quando a instalação do projeto falha.
+  # Produtores do contexto para agentes (docs/contexto na branch `contexto`): o coletor do banco
+  # e o gerador de regras de negócio são Python puro. Os testes são offline (nenhum toca o banco):
+  # o que eles protegem é a coleta parcial não destruir o retrato já publicado. Sem `pip install`:
+  # snapshot.py degrada para a via Management API quando psycopg falta.
+  contexto-scripts-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes do coletor do banco
+        run: python3 -m pytest scripts/supabase_snapshot/test_snapshot.py -q
+      - name: Testes do gerador de regras
+        run: python3 -m pytest scripts/regras_negocio/test_generate.py -q
+
   agent-instructions-guard:
     runs-on: ubuntu-latest
     steps:

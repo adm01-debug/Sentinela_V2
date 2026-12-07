@@ -55,9 +55,20 @@ Os comandos rodam direto (`node scripts/ai-context/gerar.mjs`), sem script de np
    (menu sem rota, rota sem arquivo, constante de `ROUTES` morta, import quebrado). Aceita `--check`.
    Foi reescrito para `AppRoutes.tsx` + `constants/routes.ts` + `AppSidebar.tsx`; não existe aqui
    `ViewRouter.tsx`, `lazyViews.ts` nem `navigation.service.ts`.
-3. `scripts/supabase_snapshot/snapshot.py` → `docs/contexto/supabase/**` (retrato do banco vivo:
-   catálogo, RLS, functions, cron, storage, grants, lints). Exige `SUPABASE_DB_URL` em sessão read-only.
-4. `scripts/regras_negocio/{generate,indice}.py` → `docs/contexto/regras/` + `00-INDEX.md`.
+3. ~~`scripts/supabase_snapshot/snapshot.py`~~ → **portado.** `docs/contexto/supabase/**` na branch
+   `contexto` (job `snapshot-banco` do `contexto.yml`): catálogo completo (tabelas, colunas,
+   constraints, índices, views, functions, triggers, policies, types, grants, roles), pg_cron, filas,
+   storage, vault (só nomes), ledger de migrations com SQL, lints, relacionamentos com ER Mermaid,
+   referências de cada função cruzadas com o código, configs da Management API (segredos redigidos) e
+   métricas voláteis separadas em `stats.*`/`cron-runs.md` (a saída estrutural é determinística: duas
+   coletas seguidas só mudam os voláteis). Duas vias de coleta, sem DSN obrigatório:
+   `SUPABASE_DB_URL` (session pooler) ou `SUPABASE_PROJECT_REF` + `SUPABASE_ACCESS_TOKEN` via
+   Management API — esta última existe porque o host direto é só IPv6 e a senha do banco pode ser
+   rotacionada. Trava de segredo antes de publicar; 111 testes offline (`pytest`).
+4. ~~`scripts/regras_negocio/{generate,indice}.py`~~ → **portado.** `docs/contexto/regras/` (07, 10, 11
+   - `manifest.json`) e `docs/contexto/00-INDEX.md` (jobs `regras` e `publicar` do `contexto.yml`),
+     com `--no-pointer` para não reescrever `AGENTS.md`/`CLAUDE.md` do repo. 20 testes + 138 subtests.
+     O índice distingue `ok`, `parcial`, `desatualizado` e fonte ausente.
 
 ## Fase 3 — falta (guards e ratchets)
 

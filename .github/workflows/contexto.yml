@@ -13,6 +13,8 @@ on:
       - 'src/**'
       - 'supabase/**'
       - 'scripts/ai-context/**'
+      - 'scripts/supabase_snapshot/**'
+      - 'scripts/regras_negocio/**'
       - 'ai-context.config.json'
       - 'package.json'
       - 'tsconfig*.json'
@@ -38,8 +40,167 @@ env:
   CONTEXTO_DIR: docs/contexto
 
 jobs:
+  snapshot-banco:
+    name: Produtor supabase/ (snapshot.py)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # A senha do banco pode ter sido rotacionada: com o token da Management API a coleta sai sem DSN.
+    env:
+      SNAPSHOT_DIR: docs/contexto/supabase
+      PGDUMP: 'false'
+      GEN_TYPES: 'false'
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - name: Checkout (main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@e797f83e80ed8d7b7d1ec5c8e2a4fb0c5e0e0e0e # v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependências
+        run: python3 -m pip install --quiet -r scripts/supabase_snapshot/requirements.txt
+
+      - name: Testar o coletor (fail-closed)
+        run: python3 -m pytest scripts/supabase_snapshot/test_snapshot.py -q
+
+      - name: Recuperar snapshot anterior (o CHANGELOG precisa do estado anterior)
+        run: |
+          set -euo pipefail
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir -p "$SNAPSHOT_DIR"
+          if git ls-remote -q --exit-code --heads "$REMOTE" "$CONTEXTO_BRANCH" >/dev/null 2>&1; then
+            git fetch --depth=1 "$REMOTE" "$CONTEXTO_BRANCH"
+            git archive FETCH_HEAD -- "$SNAPSHOT_DIR" 2>/dev/null | tar -x || true
+          fi
+
+      - name: Coletar o banco de produção
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_DB_URL:-}" ] && { [ -z "${SUPABASE_PROJECT_REF:-}" ] || [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; }; then
+            echo "::warning::Sem SUPABASE_DB_URL nem SUPABASE_PROJECT_REF+SUPABASE_ACCESS_TOKEN — snapshot pulado (ver scripts/supabase_snapshot/README.md)"
+            exit 0
+          fi
+          python3 scripts/supabase_snapshot/snapshot.py || echo "::warning::coleta incompleta — veja $SNAPSHOT_DIR/errors.md"
+          # Trava: nenhum segredo pode chegar à branch gerada.
+          if grep -rIEl 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|sb_secret_|sbp_[A-Za-z0-9]{20,}|postgres(ql)?://[^ ]*:[^ @]+@' "$SNAPSHOT_DIR"; then
+            echo "::error::Possível segredo detectado no snapshot — publicação abortada"; exit 1
+          fi
+
+      - name: Publicar supabase/ na branch contexto
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          test -f "$SNAPSHOT_DIR/snapshot.json" || { echo "::warning::sem snapshot.json — nada a publicar"; exit 0; }
+          HEAD_MAIN="$(git rev-parse HEAD)"
+          TMP="$(mktemp -d)"
+          cp -r "$SNAPSHOT_DIR" "$TMP/supabase"
+
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads "$REMOTE" "$CONTEXTO_BRANCH" >/dev/null 2>&1; then
+            git fetch --depth=1 "$REMOTE" "$CONTEXTO_BRANCH"
+            git checkout -q -f -B "$CONTEXTO_BRANCH" FETCH_HEAD
+          else
+            git checkout -q --orphan "$CONTEXTO_BRANCH"
+            git rm -rq --cached . || true
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+
+          mkdir -p "$CONTEXTO_DIR"
+          rm -rf "${CONTEXTO_DIR}/supabase"
+          cp -r "$TMP/supabase" "${CONTEXTO_DIR}/supabase"
+          git add -A "${CONTEXTO_DIR}/supabase"
+
+          # Métricas voláteis e o manifest carregam data: mudança só neles não é mudança real.
+          ESTRUTURAL="$(git diff --cached --name-only | grep -vE '/(manifest\.json|stats\.md|stats\.json|cron-runs\.md)$' || true)"
+          if [ -z "$ESTRUTURAL" ] && [ "$FORCE" != "true" ]; then
+            echo "Nada estrutural mudou; não publica."
+            exit 0
+          fi
+          git commit --quiet -m "chore(contexto): banco real @ main ${HEAD_MAIN:0:7} [skip ci]"
+          git push --quiet "$REMOTE" "HEAD:refs/heads/${CONTEXTO_BRANCH}"
+          echo "Publicado em ${CONTEXTO_BRANCH}:${CONTEXTO_DIR}/supabase/"
+
+  regras:
+    name: Produtor regras/ + índice 00-INDEX.md
+    needs: snapshot-banco
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout (main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@e797f83e80ed8d7b7d1ec5c8e2a4fb0c5e0e0e0e # v5
+        with:
+          python-version: '3.12'
+
+      - name: Testar o gerador (fail-closed)
+        run: python3 -m pytest scripts/regras_negocio/test_generate.py -q
+
+      - name: Gerar regras/ e o índice
+        run: |
+          set -euo pipefail
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          TMP="$(mktemp -d)"
+          if git ls-remote -q --exit-code --heads "$REMOTE" "$CONTEXTO_BRANCH" >/dev/null 2>&1; then
+            git fetch --depth=1 "$REMOTE" "$CONTEXTO_BRANCH"
+            git archive FETCH_HEAD -- "$CONTEXTO_DIR" 2>/dev/null | tar -x -C "$TMP" || true
+          fi
+          mkdir -p "$TMP/${CONTEXTO_DIR}"
+          # O snapshot pode não ter ido nesta rodada: aponta o gerador para o que existir.
+          SNAP_ARG=()
+          [ -f "$TMP/${CONTEXTO_DIR}/supabase/snapshot.json" ] && SNAP_ARG=(--schema-snapshot "$TMP/${CONTEXTO_DIR}/supabase")
+          python3 scripts/regras_negocio/generate.py --repo . --out "$TMP/${CONTEXTO_DIR}/regras" \
+            --profile regras --no-pointer "${SNAP_ARG[@]}" || echo "::warning::geração de regras incompleta"
+          python3 scripts/regras_negocio/indice.py --repo . --out "$TMP/${CONTEXTO_DIR}/00-INDEX.md" \
+            --fonte "banco real=${CONTEXTO_DIR}/supabase" \
+            --fonte "código=${CONTEXTO_DIR}/codigo" \
+            --fonte "regras de negócio=${CONTEXTO_DIR}/regras" || echo "::warning::índice incompleto"
+          echo "TMP_CTX=$TMP" >> "$GITHUB_ENV"
+
+      - name: Publicar regras/ + 00-INDEX.md na branch contexto
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          [ -f "$TMP_CTX/${CONTEXTO_DIR}/regras/manifest.json" ] || { echo "::warning::sem regras — nada a publicar"; exit 0; }
+          HEAD_MAIN="$(git rev-parse HEAD)"
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --depth=1 "$REMOTE" "$CONTEXTO_BRANCH"
+          git checkout -q -f -B "$CONTEXTO_BRANCH" FETCH_HEAD
+          rm -rf "${CONTEXTO_DIR}/regras"
+          cp -r "$TMP_CTX/${CONTEXTO_DIR}/regras" "${CONTEXTO_DIR}/regras"
+          [ -f "$TMP_CTX/${CONTEXTO_DIR}/00-INDEX.md" ] && cp "$TMP_CTX/${CONTEXTO_DIR}/00-INDEX.md" "${CONTEXTO_DIR}/00-INDEX.md"
+          git add -A "${CONTEXTO_DIR}/regras" "${CONTEXTO_DIR}/00-INDEX.md"
+          ESTRUTURAL="$(git diff --cached --name-only | grep -vE '/manifest\.json$' || true)"
+          if [ -z "$ESTRUTURAL" ] && [ "$FORCE" != "true" ]; then
+            echo "Nada estrutural mudou; não publica."
+            exit 0
+          fi
+          git commit --quiet -m "chore(contexto): regras de negócio @ main ${HEAD_MAIN:0:7} [skip ci]"
+          git push --quiet "$REMOTE" "HEAD:refs/heads/${CONTEXTO_BRANCH}"
+          echo "Publicado em ${CONTEXTO_BRANCH}:${CONTEXTO_DIR}/regras/"
+
   publicar:
     name: Gerar codigo/ e publicar na branch contexto
+    needs: regras
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -66,6 +227,25 @@ jobs:
           node scripts/ai-context/gerar.mjs --out "${CONTEXTO_DIR}/codigo" --quiet
           test -f "${CONTEXTO_DIR}/codigo/INDEX.md"
 
+      - name: Setup Python
+        uses: actions/setup-python@e797f83e80ed8d7b7d1ec5c8e2a4fb0c5e0e0e0e # v5
+        with:
+          python-version: '3.12'
+
+      - name: Índice único das três fontes (00-INDEX.md)
+        run: |
+          set -euo pipefail
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote -q --exit-code --heads "$REMOTE" "$CONTEXTO_BRANCH" >/dev/null 2>&1; then
+            git fetch --depth=1 "$REMOTE" "$CONTEXTO_BRANCH"
+            git archive FETCH_HEAD -- "$CONTEXTO_DIR" 2>/dev/null | tar -x || true
+          fi
+          mkdir -p "$CONTEXTO_DIR"
+          python3 scripts/regras_negocio/indice.py --repo . --out "${CONTEXTO_DIR}/00-INDEX.md" \
+            --fonte "banco real=${CONTEXTO_DIR}/supabase" \
+            --fonte "código=${CONTEXTO_DIR}/codigo" \
+            --fonte "regras de negócio=${CONTEXTO_DIR}/regras" || echo "::warning::índice incompleto"
+
       - name: Publicar na branch contexto (só se algo mudou)
         env:
           FORCE: ${{ inputs.force }}
@@ -91,7 +271,7 @@ jobs:
           mkdir -p "$CONTEXTO_DIR"
           rm -rf "${CONTEXTO_DIR}/codigo"
           cp -r "$TMP/codigo" "${CONTEXTO_DIR}/codigo"
-          git add -A "${CONTEXTO_DIR}/codigo"
+          git add -A "${CONTEXTO_DIR}/codigo" "${CONTEXTO_DIR}/00-INDEX.md"
 
           # manifest.json carrega a data da geração: mudança só nele não é mudança real
           ESTRUTURAL="$(git diff --cached --name-only | grep -v '/manifest\.json$' || true)"
