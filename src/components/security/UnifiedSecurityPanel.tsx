@@ -35,6 +35,7 @@ import { SecurityScoreCard, calculateSecurityScore } from "./SecurityScoreCard";
 import { SessionHistoryTab, type LoginEvent } from "./SessionHistoryTab";
 import { SecurityAlertsTab } from "./SecurityAlertsTab";
 import { MFAStatusTab } from "./MFAStatusTab";
+import { UnifiedMFAPanel } from "./UnifiedMFAPanel";
 import { KnownDevicesPanel } from "./KnownDevicesPanel";
 import { NotificationSettings } from "./NotificationSettings";
 import { WebAuthnSettings } from "./WebAuthnSettings";
@@ -309,8 +310,9 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
           )}
         </TabsContent>
 
-        <TabsContent value="mfa">
+        <TabsContent value="mfa" className="space-y-4">
           <MFAStatusTab isEnrolled={isEnrolled} factors={Array.isArray(factors) ? factors : []} />
+          <UnifiedMFAPanel />
         </TabsContent>
         <TabsContent value="passkeys">
           <WebAuthnSettings />
