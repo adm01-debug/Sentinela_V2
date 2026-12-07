@@ -127,6 +127,13 @@ passar**, e **SHA copiado de outro workflow precisa ser validado na API** antes 
 - `EMPLOYEE_EDIT` e `REPORT_CREATE` apontavam para telas que nunca existiram. Editar colaborador é
   feito pelo `EmployeeEditDialog` dentro do detalhe, e criar relatório vai para `/reports/custom`.
   As duas constantes foram removidas em vez de duplicar o fluxo.
+- 25 hooks declaram `useMutation` e nenhum arquivo os importa pelo caminho. Desses, 7 realmente não têm
+  consumidor: `useGeofences`, `useInternetAccess`, `useMonitoringSettings`, `useRateLimitSettings`,
+  `useScheduledReports` e `useTeams` são CRUD canônico, mas cada tela correspondente (GeofencingPage,
+  InternetAccessPage, RateLimitDashboardPage, ScheduledReportsPage, TeamsPage) usa um hook `*Page`
+  concorrente que faz o mesmo com estado próprio. Não é trabalho inacabado: é a segunda versão do mesmo
+  hook. `useSoftDelete` e `useDuplicate` são utilitários genéricos. Ligar o canônico exigiria reescrever
+  cinco telas funcionais — churn sem ganho, registrado aqui para não virar "achado" de novo.
 
 ## Armadilhas medidas no Zapp (não repetir)
 
