@@ -51,9 +51,7 @@ const ScreenshotDataSchema = z.object({
   dlp_unverified: z.boolean().optional(),
   ocr_ms: z.number().int().min(0).max(600_000).optional(),
   ocr_cloud_ms: z.number().int().min(0).max(600_000).optional(),
-  ocr_cloud_reason: z
-    .enum(["sem_motor_local", "imagem_grande", "confianca_baixa"])
-    .optional(),
+  ocr_cloud_reason: z.enum(["sem_motor_local", "imagem_grande", "confianca_baixa"]).optional(),
 });
 
 const DlpIncidentDataSchema = z.object({
@@ -504,12 +502,11 @@ serve(async (req) => {
       company_id: companyId,
       error_message: error instanceof Error ? error.message : String(error),
     });
-    return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : String(error) }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
-    );
+    // O detalhe ja vai para o logger (persistido e auditavel); devolver a
+    // mensagem crua ao cliente expoe schema e caminho interno.
+    return new Response(JSON.stringify({ error: "Internal server error" }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 });

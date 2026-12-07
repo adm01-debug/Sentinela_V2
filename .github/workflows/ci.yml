@@ -236,6 +236,19 @@ jobs:
       - name: Edge gate guard (testes do analisador)
         run: node --test scripts/ci/edge-gate-guard.unit.mjs
 
+  # Stack trace em resposta HTTP e detalhe interno de 5xx sao o alerta #13 do
+  # Code Scanning: schema de tabela e caminho de arquivo vazando para o cliente.
+  edge-error-exposure-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Nenhum detalhe interno na resposta das edges
+        run: node scripts/ci/check-edge-error-exposure.mjs
+      - name: Guard de exposicao (testes do analisador)
+        run: node --test scripts/ci/check-edge-error-exposure.unit.mjs
+
   # Cobertura do painel de integracoes: toda edge function publicada precisa
   # aparecer em src/config/edge-functions.ts e ser conferida no gateway, senao
   # uma funcao pode cair de producao sem ninguem notar (foi o caso das edges
