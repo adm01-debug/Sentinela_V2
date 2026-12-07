@@ -205,6 +205,17 @@ if (naoEBugGlobal.length > 0) {
 
 const conteudo = linhas.join('\n');
 
+// O `lint-staged` roda prettier nos `.md`; se o gerador gravassse antes dele, o
+// commit alinharia a tabela e o próximo `--check` acusaria divergência. Passa
+// pelo mesmo prettier para que a saída do gerador seja o estado estável.
+async function formatar(md) {
+  const { createRequire } = await import('node:module');
+  const require = createRequire(join(RAIZ, 'package.json'));
+  const prettier = require('prettier');
+  const opcoes = (await prettier.resolveConfig(README)) ?? {};
+  return prettier.format(md, { ...opcoes, parser: 'markdown' });
+}
+
 if (process.argv.includes('--check')) {
   let atual = '';
   try {
@@ -213,7 +224,7 @@ if (process.argv.includes('--check')) {
     console.error('ERRO: docs/ci/README.md não existe. Rode sem --check para gerar.');
     process.exit(1);
   }
-  if (atual !== conteudo) {
+  if (atual !== (await formatar(conteudo))) {
     console.error('ERRO: docs/ci/README.md divergiu dos blocos `# docs:` dos workflows.');
     console.error('Rode `node scripts/ci/render-workflow-docs.mjs` e commite o resultado.');
     process.exit(1);
@@ -223,6 +234,6 @@ if (process.argv.includes('--check')) {
 }
 
 await mkdir(dirname(README), { recursive: true });
-await writeFile(README, conteudo, 'utf8');
+await writeFile(README, await formatar(conteudo), 'utf8');
 console.log(`docs/ci/README.md gerado a partir de ${docs.length} workflows.`);
 }
