@@ -153,6 +153,16 @@ passar**, e **SHA copiado de outro workflow precisa ser validado na API** antes 
 - `src/components/ui/Cards.tsx`, `InfoCard.tsx`, `Cards/StatsCard.tsx` e `ui/MetricTrend.tsx` são
   biblioteca de variantes visuais sem uso. O `StatCard` canônico (`src/components/StatCard.tsx`) já
   faz count-up, trend e skeleton, e `ui/StatCard.tsx` é só um adaptador marcado `@deprecated`.
+- `UnifiedMFAPanel` estava órfão e o `MFAStatusTab` mandava para `/settings?tab=security`, onde **nada**
+  montava o `MFAEnroll`: o botão "Configurar MFA" não funcionava. Antes de dar a tela por pronta, confira
+  se o destino do `navigate()` existe de verdade — botão que navega para tela inexistente passa em teste
+  e falha com o usuário.
+- `src/services/analyticsService.ts` era fachada com número inventado (`productivity: 78`) alimentando as
+  4 telas de Analytics. **Serviço que devolve literal constante no `return` não é stub a terminar depois:
+  é dado falso na tela.** A conferência de órfãos por nome não pega isso; é preciso abrir cada método.
+- Varredura de órfão por `grep "pasta/Nome"` dá falso positivo em import relativo (`./Nome`). `KnownDevicesPanel`,
+  `MFAStatusTab`, `SessionHistoryTab` e `IPWhitelistManager`/`GeoBlockingManager` acusavam órfão e estão
+  montados no `UnifiedSecurityPanel`. Busque só o nome do símbolo e descarte o barrel `index.ts`.
 
 ## Armadilhas medidas no Zapp (não repetir)
 
