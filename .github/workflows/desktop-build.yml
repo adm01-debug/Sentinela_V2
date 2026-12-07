@@ -21,8 +21,14 @@ permissions:
 # O workflow dispara em push e em pull_request, entao o mesmo commit rodava
 # duas vezes em paralelo. Os dois runs baixavam o `fpm` no mesmo instante e um
 # deles morria com "rename ... file exists". Um run por ref basta.
+#
+# Mas push e pull_request SAO refs diferentes: `head_ref` nao existe no push,
+# entao as duas expressoes caem no mesmo valor e os dois runs entravam no
+# mesmo grupo, cancelando um ao outro. Medido em 25 runs: 14 cancelados
+# (11 de PR, 3 de push). O `event_name` separa os grupos sem perder o
+# cancelamento de push antigo na mesma branch.
 concurrency:
-  group: desktop-build-${{ github.head_ref || github.ref_name }}
+  group: desktop-build-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
   # The desktop agent depends on native modules (iohook, screenshot-desktop,
