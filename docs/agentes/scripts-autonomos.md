@@ -134,6 +134,25 @@ passar**, e **SHA copiado de outro workflow precisa ser validado na API** antes 
   concorrente que faz o mesmo com estado próprio. Não é trabalho inacabado: é a segunda versão do mesmo
   hook. `useSoftDelete` e `useDuplicate` são utilitários genéricos. Ligar o canônico exigiria reescrever
   cinco telas funcionais — churn sem ganho, registrado aqui para não virar "achado" de novo.
+- `analyticsService` devolvia número fixo (produtividade `78`, horas `6.5`, usuários `42`) e listas
+  vazias. As quatro telas de Analytics (visão geral, aplicações, produtividade, tendências) exibiam
+  informação inventada. Agora o serviço agrega `productivity_logs` (tempos produtivo/improdutivo/neutro
+  e `apps_used`) e agrupa por colaborador via `employees.department`. A projeção de tendência só é
+  calculada com 3+ meses de dado — sem base, devolve lista vazia em vez de inventar previsão.
+- 500 arquivos em `src/hooks`, 347 sem consumidor. Só **24** desses tocam o banco; o resto é utilitário
+  genérico (`useBoolean`, `useBreakpoint`, `useClickOutside`, `useClock`...). Antes de tratar um hook
+  órfão como pendência, filtre por `.from(`. Dentro dos 24, `useRoles`, `useFeatureFlags` e
+  `useBuscaFulltext` são versões superadas: `RolesPage` usa `useRolesWithPermissions` + CRUD,
+  `FeatureFlagsPage` usa `useFeatureFlagsPage` (rota `/admin/feature-flags` ativa) e `EmployeesPage`
+  filtra por `EmployeeFilters` nativo.
+- 6 widgets de dashboard (`NotificationsWidget`, `SystemStatusWidget`, `QuickTasksWidget`,
+  `UpcomingEventsWidget`, `RecentActivityWidget`, `RecentViolations`) estão prontos, em inglês e sem
+  consumidor. Não foram ligados por falta de dado real por trás: `SystemStatusWidget` espera
+  `latency`/`uptime` por serviço e o projeto não tem tabela nem endpoint de health. O dashboard já cobre
+  o mesmo assunto com `DashboardAlertsCard`, `DashboardActivityCard` e `useNotifications`.
+- `src/components/ui/Cards.tsx`, `InfoCard.tsx`, `Cards/StatsCard.tsx` e `ui/MetricTrend.tsx` são
+  biblioteca de variantes visuais sem uso. O `StatCard` canônico (`src/components/StatCard.tsx`) já
+  faz count-up, trend e skeleton, e `ui/StatCard.tsx` é só um adaptador marcado `@deprecated`.
 
 ## Armadilhas medidas no Zapp (não repetir)
 
