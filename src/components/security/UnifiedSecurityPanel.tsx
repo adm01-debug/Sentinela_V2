@@ -2,7 +2,7 @@
 // UNIFIED SECURITY PANEL - Refactored with sub-components
 // ============================================================
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Lock,
@@ -47,6 +47,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import { ReauthDialog } from "@/components/security/ReauthDialog";
+import { useReauthentication } from "@/hooks/useReauthentication";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useBlockedIPs } from "@/hooks/useBlockedIPs";
 import { useDeviceDetection } from "@/hooks/useDeviceDetection";
@@ -104,6 +106,9 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
   const { isEnrolled, factors, loading: mfaLoading, checkMFAStatus } = useMFA();
   const { getKnownDevices, getLoginEvents } = useDeviceDetection();
   const { data: blockedIPs } = useBlockedIPs();
+
+  const reauth = useReauthentication();
+  const pendingPatch = useRef<Partial<SecuritySettings> | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -197,6 +202,17 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
     },
   });
 
+  // Alterar MFA/whitelist muda quem entra no sistema: exige reautenticacao se
+  // a ultima verificacao passou dos 5 minutos.
+  const handleToggleSetting = (patch: Partial<SecuritySettings>) => {
+    if (reauth.requiresReauth("update_security_settings")) {
+      pendingPatch.current = patch;
+      reauth.requestReauth("update_security_settings");
+      return;
+    }
+    updateSettings.mutate(patch);
+  };
+
   const markAlertAsRead = useMutation({
     mutationFn: async (alertId: string) => {
       const { error } = await supabase
@@ -278,7 +294,7 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
             <OverviewSettingsCard
               settings={settings}
               blockedIPsCount={blockedIPs?.length ?? 0}
-              onToggle={(patch) => updateSettings.mutate(patch)}
+              onToggle={handleToggleSetting}
               isSaving={updateSettings.isPending}
             />
             <OverviewActivityCard loginEvents={eventsArr} />
@@ -320,6 +336,35 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
           <NotificationSettings />
         </TabsContent>
       </Tabs>
+
+      <ReauthDialog
+        open={reauth.isRequired}
+        onOpenChange={(open) => {
+          if (!open) {
+            pendingPatch.current = null;
+            reauth.cancelReauth();
+          }
+        }}
+        action={reauth.action}
+        onVerifyPassword={async (password) => {
+          const ok = await reauth.verifyPassword(password);
+          if (ok && pendingPatch.current) {
+            updateSettings.mutate(pendingPatch.current);
+            pendingPatch.current = null;
+          }
+          return ok;
+        }}
+        onVerifyMFA={async (code) => {
+          const ok = await reauth.verifyMFA(code);
+          if (ok && pendingPatch.current) {
+            updateSettings.mutate(pendingPatch.current);
+            pendingPatch.current = null;
+          }
+          return ok;
+        }}
+        isVerifying={reauth.isVerifying}
+        error={reauth.error}
+      />
     </div>
   );
 });
