@@ -1,4 +1,9 @@
 name: Performance
+# docs:
+#   gatilho: push na main
+#   prova: o score de Lighthouse da pagina publicada
+#   falha: nao bloqueia merge — e medicao, nao portao
+#   avisa: autor do push, pela aba Actions
 on:
   push:
     branches: [main]

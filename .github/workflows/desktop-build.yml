@@ -1,4 +1,9 @@
 name: Desktop Build
+# docs:
+#   gatilho: push e PR que tocam desktop-agent/
+#   prova: que o agente desktop compila para as plataformas alvo
+#   falha: o instalador gerado nao existe ou esta quebrado
+#   avisa: autor do push, pelo check da PR
 on:
   # `push` so na main, como no ci.yml. Sem o filtro de branch, cada push de PR
   # criava um run e o `pull_request` criava outro para o mesmo commit; o

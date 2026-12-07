@@ -11,6 +11,11 @@ name: Prune edge functions
 #
 # So disparo manual: nada aqui roda em push ou PR. A lista vazia e nome que ainda
 # existe no repo abortam antes de tocar em producao.
+# docs:
+#   gatilho: apenas disparo manual (workflow_dispatch)
+#   prova: nada automatico — apaga de proposito as edges listadas na entrada
+#   falha: a lista de entrada ficou vazia ou tem nome que ainda existe no repo
+#   avisa: quem disparou, pela aba Actions
 on:
   workflow_dispatch:
     inputs:

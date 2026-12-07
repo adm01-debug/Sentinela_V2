@@ -1,4 +1,9 @@
 name: Security Scan
+# docs:
+#   gatilho: push na main e semanalmente
+#   prova: achados de seguranca pelo ciclo semanal completo
+#   falha: nao bloqueia merge; achado critico entra na aba Security
+#   avisa: aba Security do repo
 on:
   push:
     branches: [main]

@@ -1,5 +1,10 @@
 name: CI
 
+# docs:
+#   gatilho: push na main e todo pull request
+#   prova: que o repo compila, que os guards de scripts/ci passam e que os testes de snapshot/regras nao regrediram
+#   falha: PR nao pode ser mergeada; a main fica vermelha para o proximo push
+#   avisa: autor do push, pela aba Actions e pelo check da PR
 on:
   push:
     branches: [main]

@@ -14,6 +14,11 @@ name: Deploy
 # push com "Could not retrieve Project Settings" porque o runner nao tem o
 # diretorio .vercel (nao versionado), e sem vercel pull/link o CLI nao sabe qual projeto usar.
 
+# docs:
+#   gatilho: push na main
+#   prova: que existe deployment de producao na Vercel para o commit exato; nao publica nada
+#   falha: o commit esta na main sem estar no ar; alguem precisa olhar a Vercel
+#   avisa: autor do push, pela aba Actions
 on:
   push:
     branches: [main]

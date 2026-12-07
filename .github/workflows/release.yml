@@ -1,4 +1,9 @@
 name: Release
+# docs:
+#   gatilho: push de tag v*
+#   prova: que o pacote de release e publicado a partir da tag
+#   falha: a tag existe sem release correspondente
+#   avisa: autor da tag, pela aba Actions
 on:
   push:
     tags: ['v*']
