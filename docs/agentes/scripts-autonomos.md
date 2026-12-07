@@ -120,6 +120,13 @@ passar**, e **SHA copiado de outro workflow precisa ser validado na API** antes 
 - O `render-workflow-docs` grava `docs/ci/README.md`; se a saída não passar pelo prettier, o
   `lint-staged` realinha no commit e o `--check` seguinte acusa divergência sem ninguém ter editado
   workflow. O gerador agora formata antes de gravar.
+- O coletor de rotas só reconhecia `ROUTES.X` como uso de uma constante. Mas o `AppRoutes` registra
+  muitas telas por caminho literal (`path="/time-clock"`), então 17 telas **publicadas e funcionando**
+  apareciam como "constante de rota morta". Agora o coletor também aceita o caminho como string
+  literal; das 19 pendências iniciais sobraram só as 3 rotas `/dev/*` (intencionais, fora do bundle).
+- `EMPLOYEE_EDIT` e `REPORT_CREATE` apontavam para telas que nunca existiram. Editar colaborador é
+  feito pelo `EmployeeEditDialog` dentro do detalhe, e criar relatório vai para `/reports/custom`.
+  As duas constantes foram removidas em vez de duplicar o fluxo.
 
 ## Armadilhas medidas no Zapp (não repetir)
 

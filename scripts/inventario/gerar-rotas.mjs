@@ -338,8 +338,14 @@ export function gerarRotas(raiz = RAIZ_PADRAO) {
     .join("\n")
     .replace(/\/\/[^\n]*/g, "")
     .replace(/\/\*[\s\S]*?\*\//g, "");
+  // `ROUTES.X` ou o proprio caminho como string literal no AppRoutes contam como uso:
+  // varias telas sao registradas por caminho literal, nao pela constante.
   const chavesMortas = Object.entries(consts)
-    .filter(([chave]) => !new RegExp(`ROUTES\\.${chave}\\b`).test(fonteSemComentario))
+    .filter(([chave, caminho]) => {
+      if (new RegExp(`ROUTES\\.${chave}\\b`).test(fonteSemComentario)) return false;
+      const literal = new RegExp(`["'\`]${caminho.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["'\`]`);
+      return !literal.test(fonteSemComentario);
+    })
     .map(([chave, caminho]) => ({ chave, caminho }));
 
   const problemas = [

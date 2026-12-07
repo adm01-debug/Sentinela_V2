@@ -8,7 +8,7 @@
     "telas_com_arquivo": 112,
     "itens_de_menu": 78,
     "hooks_distintos": 226,
-    "problemas": 19
+    "problemas": 3
   },
   "urls": [
     {
@@ -6217,86 +6217,6 @@
     }
   },
   "problemas": [
-    {
-      "tipo": "rota_constante_morta",
-      "id": "EMPLOYEE_EDIT",
-      "detalhe": "ROUTES.EMPLOYEE_EDIT (/employees/:id/edit) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "ACTIVITY_DETAIL",
-      "detalhe": "ROUTES.ACTIVITY_DETAIL (/activities/:id) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "ALERT_DETAIL",
-      "detalhe": "ROUTES.ALERT_DETAIL (/alerts/:id) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "REPORT_DETAIL",
-      "detalhe": "ROUTES.REPORT_DETAIL (/reports/:id) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "REPORT_CREATE",
-      "detalhe": "ROUTES.REPORT_CREATE (/reports/new) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "ADMIN_TELEMETRY",
-      "detalhe": "ROUTES.ADMIN_TELEMETRY (/admin/telemetria) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "TEAMS",
-      "detalhe": "ROUTES.TEAMS (/admin/teams) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "DEPARTMENTS",
-      "detalhe": "ROUTES.DEPARTMENTS (/admin/departments) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "TIME_CLOCK",
-      "detalhe": "ROUTES.TIME_CLOCK (/time-clock) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "PROJECTS",
-      "detalhe": "ROUTES.PROJECTS (/projects) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "TIMESHEETS",
-      "detalhe": "ROUTES.TIMESHEETS (/timesheets) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "ATTENDANCE",
-      "detalhe": "ROUTES.ATTENDANCE (/attendance) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "HOURS_TRACKING",
-      "detalhe": "ROUTES.HOURS_TRACKING (/hours-tracking) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "MAINTENANCE",
-      "detalhe": "ROUTES.MAINTENANCE (/maintenance) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "NOT_FOUND",
-      "detalhe": "ROUTES.NOT_FOUND (/404) declarada e nunca usada"
-    },
-    {
-      "tipo": "rota_constante_morta",
-      "id": "FORBIDDEN",
-      "detalhe": "ROUTES.FORBIDDEN (/403) declarada e nunca usada"
-    },
     {
       "tipo": "rota_dev",
       "id": "/dev/chart-simulation",

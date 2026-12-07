@@ -694,5 +694,7 @@ Endpoint `udp://`/`tcp://` e aceito no cadastro mas o runtime nao abre socket cr
   `/admin/sso`); `compliance_frameworks/controls/evidence`; privacy-first (blur), watermarking e
   trilha de redação; WORM + hash chain em `audit_logs` (`audit_logs_seal` / `audit_logs_worm`);
   agente desktop compilando em Windows, macOS e Linux (`desktop-build.yml` com matriz).
-- 9 hooks `use*Page` e ~330 hooks utilitarios sem consumidor: codigo morto, nao trabalho inacabado.
-  Apagar e churn de risco; registrado aqui para nao virar "achado" de novo.
+- 5 hooks `use*Page` sem consumidor direto (medido): `useInstallPage`, `usePageLeave`, `usePageVisibility`
+  e `useSecurityPage` / `useMessageTemplatesPage`, estes dois reimplementando o que a tela ativa ja faz com
+  outro hook (`UnifiedSecurityPanel`, `useMessageTemplates`). Nao e trabalho inacabado: e duplicata. A unica
+  funcao que faltava de verdade — alternar MFA e whitelist de IP — foi ligada no painel de seguranca.
