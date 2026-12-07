@@ -164,6 +164,27 @@ passar**, e **SHA copiado de outro workflow precisa ser validado na API** antes 
   `MFAStatusTab`, `SessionHistoryTab` e `IPWhitelistManager`/`GeoBlockingManager` acusavam órfão e estão
   montados no `UnifiedSecurityPanel`. Busque só o nome do símbolo e descarte o barrel `index.ts`.
 
+- `scripts/ci/orphan-guard.mjs` é guard **real**, não decorativo: resolve `./`, alias `@/`, barrels e
+  `import()` dinâmico, congela a dívida em `orphan-baseline.json` e falha para arquivo novo órfão.
+  Prova empírica do fix do MFA: com o import no painel, baseline = 575; sem ele, 576. Ao ligar um
+  componente, rode `--update-baseline` — o baseline só encolhe (esta vez 600 → 575).
+- `ci.yml:54` roda `npm run bundle-check` no job `quality`, e `scripts/check-bundle-size.sh:4` soma
+  **todos** os `.js` com `du -cb` contra um teto fixo de 5.000.000. O teto foi gravado em 09/11 quando
+  o repo tinha 3,8 MB. Os chunks lazy (`xlsx` 420 KB, `vendor-charts` 507 KB, `vendor-pdf` 431 KB,
+  `html2canvas` 199 KB) nunca coexistem na memória mas entram na conta. Medir antes de reagir:
+  caminho crítico = soma dos `.js` referenciados no `dist/index.html`. Tentar tirar o `xlsx` do import
+  estático rendeu **−97 bytes** (o bundler já o separava) — revertido.
+- `desktop-build.yml`: `electron-builder --mac --arm64` **soma** a arquitetura a
+  `build.mac.target[].arch` do `desktop-agent/package.json` (`["x64","arm64"]`). Saem dois DMGs, eles
+  disputam o mesmo mount e `hdiutil detach` falha depois de o instalador pronto. Use
+  `--config.mac.target=dmg`, que substitui o bloco em vez de somar.
+- `concurrency` com `${{ github.head_ref || github.ref_name }}` coloca push e pull_request no **mesmo
+  grupo**. Com `cancel-in-progress: true` os dois runs se cancelam (25 runs medidos: 14 cancelados).
+  Inclua `github.event_name` no grupo.
+- No painel da PR, run cancelado aparece como `X`, igual a falha. Antes de caçar bug em job vermelho,
+  confira `.conclusion` pela API do job: `cancelled` não é `failure`. `gh run view --log-failed` devolve
+  vazio para run cancelado.
+
 ## Armadilhas medidas no Zapp (não repetir)
 
 - `contexto.yml` sai **verde sem o banco**: sem o secret o job do snapshot só avisa e mantém o retrato
