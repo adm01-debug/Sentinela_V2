@@ -65,7 +65,7 @@ jobs:
           python-version: '3.12'
 
       - name: Instalar dependências
-        run: python3 -m pip install --quiet -r scripts/supabase_snapshot/requirements.txt
+        run: python3 -m pip install --quiet -r scripts/supabase_snapshot/requirements.txt pytest
 
       - name: Testar o coletor (fail-closed)
         run: python3 -m pytest scripts/supabase_snapshot/test_snapshot.py -q
