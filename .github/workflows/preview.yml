@@ -1,5 +1,10 @@
 name: Preview
 
+# docs:
+#   gatilho: PR aberta ou atualizada
+#   prova: que a build de preview sobe
+#   falha: a PR nao tem preview navegavel para revisao visual
+#   avisa: autor da PR, pelo check
 on:
   pull_request:
     types: [opened, synchronize]

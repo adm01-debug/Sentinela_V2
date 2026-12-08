@@ -92,10 +92,10 @@ const handler = async (req: Request): Promise<Response> => {
 
     if (linkError) {
       console.error("Error generating reset link:", linkError);
-      return new Response(
-        JSON.stringify({ error: "Failed to generate reset link", details: linkError.message }),
-        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
+      return new Response(JSON.stringify({ error: "Failed to generate reset link" }), {
+        status: 500,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
     }
 
     const resetLink = linkData?.properties?.action_link;
@@ -124,10 +124,10 @@ const handler = async (req: Request): Promise<Response> => {
 
       if (mailError) {
         console.error("Supabase native reset email error:", mailError);
-        return new Response(
-          JSON.stringify({ error: "Failed to send reset email", details: mailError.message }),
-          { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
-        );
+        return new Response(JSON.stringify({ error: "Failed to send reset email" }), {
+          status: 500,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        });
       }
 
       return new Response(

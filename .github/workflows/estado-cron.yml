@@ -6,6 +6,11 @@ name: Estado do agendador
 # apontar para funcao que saiu do repo. Este ciclo le o agendador pela Management
 # API, cruza com `supabase/functions/` e falha quando um job aponta para funcao
 # inexistente em producao (404).
+# docs:
+#   gatilho: agenda do proprio GitHub
+#   prova: que todo job do agendador aponta para edge existente, e que edge sem chamador no repo nao esta sendo chamada por job invisivel
+#   falha: ha job apontando para funcao que saiu do repo, ou edge orfa em uso
+#   avisa: issue automatica no repo
 on:
   workflow_dispatch:
   schedule:

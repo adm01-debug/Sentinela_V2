@@ -694,5 +694,55 @@ Endpoint `udp://`/`tcp://` e aceito no cadastro mas o runtime nao abre socket cr
   `/admin/sso`); `compliance_frameworks/controls/evidence`; privacy-first (blur), watermarking e
   trilha de redação; WORM + hash chain em `audit_logs` (`audit_logs_seal` / `audit_logs_worm`);
   agente desktop compilando em Windows, macOS e Linux (`desktop-build.yml` com matriz).
-- 9 hooks `use*Page` e ~330 hooks utilitarios sem consumidor: codigo morto, nao trabalho inacabado.
-  Apagar e churn de risco; registrado aqui para nao virar "achado" de novo.
+- 5 hooks `use*Page` sem consumidor direto (medido): `useInstallPage`, `usePageLeave`, `usePageVisibility`
+  e `useSecurityPage` / `useMessageTemplatesPage`, estes dois reimplementando o que a tela ativa ja faz com
+  outro hook (`UnifiedSecurityPanel`, `useMessageTemplates`). Nao e trabalho inacabado: e duplicata. A unica
+  funcao que faltava de verdade — alternar MFA e whitelist de IP — foi ligada no painel de seguranca.
+
+## Atualizacao 08/12/2026 - re-auditoria dos descartes (nada perdido, uma tela corrigida)
+
+Objetivo: varrer tudo que sessoes anteriores classificaram como "orfao/descartavel" e
+provar, com evidencia, se algum item era trabalho PARCIAL de outro agente que deveria
+ter sido concluido. Metodo: cruzar o `scripts/ci/orphan-baseline.json` (575 entradas)
+com `information_schema`/`pg_class` de producao e com o historico git de cada arquivo.
+
+### O que foi medido
+
+| Frente                                           | Resultado medido                                                                                                                                                                                                                                       |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Orfaos que consultam tabela real                 | **21 de 575**; todas as 21 tabelas e as 2 RPCs (`check_rate_limit`, `is_ip_blocked`) **existem em producao** — nenhum stub sobre tabela inexistente                                                                                                    |
+| Hooks `use*Page` + `useWebhooks`/`useGeofences`  | **duplicatas confirmadas**: `WebhooksPage` (504 linhas) cobre webhooks + webhook_logs + teste + toggle inline; `GeofencingPage`, `ScheduledReportsPage`, `RateLimitDashboardPage` e `MessageTemplatesPage` usam `use*Page` proprio. Sem funcao perdida |
+| 6 widgets de dashboard sem consumidor            | **scaffold em lote**, nao feature abandonada: `QuickTasksWidget` e `NotificationsWidget` nasceram no mesmo commit `Add *Widget` (06/01) e nunca foram tocados por feature                                                                              |
+| `ui/Cards.tsx`, `ui/InfoCard.tsx`, `MetricTrend` | biblioteca de UI com 1 commit cada (`Changes`, 30/12); nenhum dado de negocio                                                                                                                                                                          |
+| `src/data/*.ts`                                  | **so tipos**; nenhuma exportacao de valor. `mockData`/`employeeDetailData`/`reportData` sem consumidor                                                                                                                                                 |
+| Handlers vazios / `console.log` em componentes   | **zero**                                                                                                                                                                                                                                               |
+| `docs` afirmava OCR/fingerprint DLP **ausente**  | **FALSO — ja entregue**: `desktop-agent/src/services/ocrService.ts` (137 linhas) + `ocrTesseract.ts` + 2 testes, importado por `screenshot.ts`; `OcrTelemetriaCard` renderizado em `MonitoringPage.tsx:137`                                            |
+
+### Pendencia de cron fechada com query real
+
+A sessao de 02/12 nao tinha credencial de banco e pediu confirmacao por fora. Medido agora
+em producao (`cron.job` + `cron.job_run_details`): **9 jobs ativos, 0 falhas**, incluindo os
+dois que faltavam confirmar — `behavioral-baseline-builder-daily` (jobid 36, `12 4 * * *`) e
+`siem-forwarder-every-5min` (jobid 37, `2-59/5 * * * *`). Ultima execucao de cada um em
+08/12. `data-retention-enforcer-daily` (jobid 38) tambem ativo.
+
+### Unica tela realmente inacabada encontrada
+
+`DepartmentDetailPage` (`/departments/:id`) renderizava **dois cards com `N/A` fixo**
+(produtividade e horas ativas hoje) e o card de funcionarios lia `dept.employee_count`,
+campo que **nao existe** em `departments` (o count saia sempre `0`). Corrigido passando a
+consumir `useDashboardStats('day', dept.name)`, que ja resolve os colaboradores do
+departamento por nome. As horas ativas vem de `productiveSecondsInPeriod`, somado dos
+segundos ja carregados pela propria consulta — **nenhuma request extra**. Dado real
+conferido: `Comercial` tem 3 funcionarios (2 ativos), `Financeiro` 1, `Marketing` 1.
+Evidencia: `tsc --noEmit` limpo, `eslint` limpo, `department-detail-dados-reais.test.tsx`
+3/3 e `dashboard-dados-reais.test.tsx` 12/12.
+
+### Observacao de higiene de dado (nao corrigida aqui)
+
+`employees.department` e texto livre e **nao casa** com `departments.name` para todos os
+registros: existem `Administrativo`, `RH` e `TI` em `employees` sem departamento
+correspondente na tabela `departments` (que tem `Recursos Humanos`, `Tecnologia`,
+`Operacoes` e `Design` sem nenhum funcionario). Enquanto isso durar, a tela de detalhe
+mostra 0 para esses quatro departamentos — comportamento correto para o vinculo atual,
+mas o vinculo em si esta inconsistente.

@@ -19,7 +19,6 @@ export const ROUTES = {
   EMPLOYEES: "/employees",
   EMPLOYEE_DETAIL: "/employees/:id",
   EMPLOYEE_CREATE: "/employees/new",
-  EMPLOYEE_EDIT: "/employees/:id/edit",
 
   // Activity routes
   ACTIVITIES: "/activities",
@@ -43,7 +42,6 @@ export const ROUTES = {
   // Reports routes
   REPORTS: "/reports",
   REPORT_DETAIL: "/reports/:id",
-  REPORT_CREATE: "/reports/new",
 
   // Settings routes
   SETTINGS: "/settings",

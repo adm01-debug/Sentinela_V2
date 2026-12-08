@@ -120,7 +120,6 @@ Deno.serve(async (req) => {
       return new Response(
         JSON.stringify({
           error: "Não foi possível ler a configuração de fallback",
-          detail: settingsError.message,
         }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );

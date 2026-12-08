@@ -1,5 +1,10 @@
 name: Lint
 
+# docs:
+#   gatilho: push na main/develop e todo pull request
+#   prova: que ESLint e os ratchets de lint/format/typecheck nao regrediram
+#   falha: PR nao pode ser mergeada
+#   avisa: autor do push, pelo check da PR
 on:
   push:
     branches: [main, develop]
@@ -45,3 +50,8 @@ jobs:
       # scripts/ci/README.md.
       - name: Format (ratchet)
         run: node scripts/ci/format-ratchet.mjs
+
+      # docs/ci/README.md é projeção dos blocos `# docs:` de cada workflow.
+      # Sem o --check, o README desatualiza no primeiro PR que mexe num gatilho.
+      - name: Documentação dos workflows em dia
+        run: node scripts/ci/render-workflow-docs.mjs --check

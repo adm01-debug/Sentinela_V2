@@ -14,6 +14,11 @@ name: Deploy
 # push com "Could not retrieve Project Settings" porque o runner nao tem o
 # diretorio .vercel (nao versionado), e sem vercel pull/link o CLI nao sabe qual projeto usar.
 
+# docs:
+#   gatilho: push na main
+#   prova: que existe deployment de producao na Vercel para o commit exato; nao publica nada
+#   falha: o commit esta na main sem estar no ar; alguem precisa olhar a Vercel
+#   avisa: autor do push, pela aba Actions
 on:
   push:
     branches: [main]
@@ -166,18 +171,39 @@ jobs:
               # aparece um deployment de producao mais novo com success, vermelho so
               # no fim se nenhum apareceu.
               inactive)
-                criado=$(gh api "repos/$REPO/deployments/$latest" | jq -r '.created_at // empty')
-                novo=""
-                if [ -n "$criado" ]; then
-                  novo=$(gh api "repos/$REPO/deployments?environment=Production&per_page=100" \
-                    | jq -r --arg t "$criado" --arg id "$latest" \
-                      '[.[] | select(.environment == "Production") | select((.id|tostring) != $id) | select(.created_at > $t)] | sort_by(.created_at) | reverse | .[0].id // empty')
-                fi
+                # `inactive` sem sucessor e falha? Depende do motivo do cancelamento.
+                #
+                # Caso 1 (runs 47513765326 / 47443417014): o deployment do commit foi
+                # cancelado no painel da Vercel ("Canceled from the Vercel Dashboard")
+                # e nada subiu depois. Isso E regressao: o commit esta na main e nao
+                # esta em producao.
+                #
+                # Caso 2 (run 45395858597 e similares): em rajada de merges, a Vercel
+                # marca `inactive` o deployment do commit antigo porque o seguinte ja
+                # assumiu producao. Nao e falha.
+                #
+                # O sinal que separa os dois: a posicao do nosso deployment na lista
+                # de producao. Se ele e o MAIS RECENTE, nao houve sucessor que
+                # publicasse - falha. Se veio alguem depois com `success`, seguimos.
+                motivo=$(gh api "repos/$REPO/deployments/$latest/statuses" \
+                  | jq -r '[.[] | select(.state == "inactive")][0].description // empty')
+                echo "Deployment $latest 'inactive' (motivo: ${motivo:-sem descricao})."
+                # "ultimo" = o nosso deployment e o mais recente da lista de producao,
+                # isto e, nao ha nenhum deployment criado depois dele.
+                novo=$(gh api "repos/$REPO/deployments?environment=Production&per_page=100" \
+                  | jq -r --arg id "$latest" \
+                    'sort_by(.id) | reverse
+                     | (map(.id|tostring) | index($id)) as $pos
+                     | if $pos == null or $pos == 0 then empty
+                       else .[0].id end // empty')
                 if [ -z "$novo" ]; then
-                  echo "Deployment $latest 'inactive'; nenhum deployment de producao mais novo listado ainda. Aguardando 20s..."
+                  echo "Deployment $latest e o mais recente de producao e esta 'inactive'."
+                  echo "Ultimos deployments de producao (para referencia):"
+                  gh api "repos/$REPO/deployments?environment=Production&per_page=100" \
+                    | jq -r '[.[] | select(.environment == "Production")] | sort_by(.id) | reverse | .[0:3][] | "  \(.id) \(.created_at) \(.sha[0:8])"' || true
                 else
                   novo_state=$(gh api "repos/$REPO/deployments/$novo/statuses" | jq -r '.[0].state // empty')
-                  echo "Deployment $latest 'inactive'; mais novo=$novo estado=${novo_state:-sem status}."
+                  echo "Deployment $latest 'inactive'; mais recente da lista=$novo estado=${novo_state:-sem status}."
                   if [ "$novo_state" = "success" ]; then
                     superseded_por="$novo"
                     state=superseded
@@ -193,7 +219,16 @@ jobs:
             echo "Deployment $latest foi superado pelo deployment de producao $superseded_por (success). Nao e falha."
           fi
           if [ "$state" != "success" ] && [ "$state" != "superseded" ]; then
-            echo "::error::Deployment $latest nao concluiu em ~8 min (ultimo estado: ${state:-vazio}) e nenhum deployment de producao mais novo subiu."
+            # Antes de declarar regressao, confirma que $SHA ainda esta na main.
+            # Commit que saiu da main (revert) nao precisa estar em producao.
+            # A checagem usa a API porque este job nao faz actions/checkout: nao ha
+            # repositorio git no runner, entao `git merge-base` nao serve.
+            if ! gh api "repos/$REPO/compare/$SHA...main" --jq '.status' 2>/dev/null \
+                | grep -qE '^(ahead|identical)$'; then
+              echo "::warning::Commit $SHA nao e ancestral da main atual; deployment cancelado nao afeta producao."
+              exit 0
+            fi
+            echo "::error::Deployment $latest nao concluiu em ~8 min (ultimo estado: ${state:-vazio}) e nenhum deployment de producao mais novo subiu. Motivo provavel: deploy de producao cancelado no painel da Vercel. Republique o deploy ou abra um commit novo para publicar."
             exit 1
           fi
       - name: Verifica bundle de producao sem placeholder

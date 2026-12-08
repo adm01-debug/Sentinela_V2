@@ -1,4 +1,9 @@
 name: Update Dependencies
+# docs:
+#   gatilho: semanalmente e disparo manual
+#   prova: que existe PR de atualizacao de dependencia quando ha versao nova
+#   falha: dependencia fica parada sem PR — nao bloqueia nada
+#   avisa: PR automatica aberta no repo
 on:
   schedule:
     - cron: '0 0 * * 0'

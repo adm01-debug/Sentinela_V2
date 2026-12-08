@@ -29,6 +29,12 @@ function mascararCpf(cpf: string | null | undefined): string | null {
   return `${digitos.slice(0, 3)}.***.***-${digitos.slice(9)}`;
 }
 
+/** Junta um array da origem (TEXT[]) em texto unico; null quando vazio. */
+function paraTexto(valor: unknown): string | null {
+  if (!Array.isArray(valor) || valor.length === 0) return null;
+  return valor.filter((v) => v != null && String(v).trim() !== "").join(", ") || null;
+}
+
 function envDaFonte(fonte: Fonte): { url?: string; key?: string } {
   if (fonte === "singu") {
     return { url: Deno.env.get("SINGU_SUPABASE_URL"), key: Deno.env.get("SINGU_SERVICE_KEY") };
@@ -137,106 +143,168 @@ function sincronizar(fonte: Fonte, origem: Cliente, destino: Cliente): Promise<R
   return sincronizarPromoGifts(origem, destino);
 }
 
-/** Singu_V2: companies + suppliers/carriers definem o papel da empresa. */
+/**
+ * Tamanho de cada pagina lida da fonte e de cada lote gravado no destino.
+ *
+ * A primeira versao lia tudo de uma vez e chamava a RPC `fn_espelhar_empresa`
+ * dentro do loop: uma ida ao banco por empresa. Com 56.979 empresas no Singu
+ * isso estoura o timeout da edge function e nunca termina. Agora lê paginado e
+ * grava em lote com `upsert`.
+ */
+const PAGINA_FONTE = 500;
+const LOTE_ESCRITA = 500;
+
+/** Le uma tabela da fonte inteira, em paginas de PAGINA_FONTE. */
+async function lerPaginado<T>(
+  origem: Cliente,
+  tabela: string,
+  colunas: string,
+  soAtivos = false
+): Promise<T[]> {
+  const acumulado: T[] = [];
+  for (let inicio = 0; ; inicio += PAGINA_FONTE) {
+    let consulta = origem
+      .from(tabela)
+      .select(colunas)
+      .range(inicio, inicio + PAGINA_FONTE - 1);
+    // As duas tabelas do Singu usam soft delete (`deleted_at`).
+    if (soAtivos) consulta = consulta.is("deleted_at", null);
+    const { data, error } = await consulta;
+    if (error) throw new Error(`${tabela}: ${error.message}`);
+    const pagina = (data ?? []) as T[];
+    acumulado.push(...pagina);
+    if (pagina.length < PAGINA_FONTE) break;
+  }
+  return acumulado;
+}
+
+/** Grava um array em lotes de LOTE_ESCRITA. Devolve quantas linhas passaram. */
+async function gravarEmLotes(
+  destino: Cliente,
+  tabela: string,
+  linhas: Array<Record<string, unknown>>
+): Promise<{ gravados: number; ignorados: number }> {
+  let gravados = 0;
+  let ignorados = 0;
+  for (let i = 0; i < linhas.length; i += LOTE_ESCRITA) {
+    const lote = linhas.slice(i, i + LOTE_ESCRITA);
+    const { error } = await destino.from(tabela).upsert(lote, { onConflict: "fonte,origem_id" });
+    if (error) ignorados += lote.length;
+    else gravados += lote.length;
+  }
+  return { gravados, ignorados };
+}
+
+/**
+ * Singu_V2: a tabela `companies` real nao tem `name`/`phone`/`email`/`address`
+ * (a baseline antiga tem; producao migrou para `razao_social`/`nome_fantasia`).
+ * Os papeis vem das flags `is_customer`/`is_supplier`/`is_carrier`, nao das
+ * tabelas `suppliers`/`carriers` — uma empresa pode ser as tres coisas.
+ * `deleted_at` marca soft delete e o espelho so guarda o que esta vivo.
+ */
 async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resultado> {
-  const { data: empresas, error } = await origem
-    .from("companies")
-    .select(
-      "id, user_id, name, industry, website, phone, email, address, city, state, notes, tags, updated_at"
-    );
-  if (error) throw new Error(`Singu companies: ${error.message}`);
-
-  const { data: fornecedores } = await origem.from("suppliers").select("company_id");
-  const { data: transportadoras } = await origem.from("carriers").select("company_id");
-
-  const idsFornecedor = new Set(
-    ((fornecedores ?? []) as Array<{ company_id: string }>).map((r) => r.company_id)
-  );
-  const idsTransportadora = new Set(
-    ((transportadoras ?? []) as Array<{ company_id: string }>).map((r) => r.company_id)
+  const empresas = await lerPaginado<Record<string, unknown>>(
+    origem,
+    "companies",
+    "id, user_id, razao_social, nome_fantasia, cnpj, ramo_atividade, website, notes, tags_array, is_customer, is_supplier, is_carrier, status, updated_at",
+    true
   );
 
-  let empresasGravadas = 0;
-  const idsEspelhoEmpresa = new Set<string>();
-  for (const e of (empresas ?? []) as Array<Record<string, unknown>>) {
-    const id = e.id as string;
-    const papeis: string[] = ["cliente"];
-    if (idsFornecedor.has(id)) papeis.push("fornecedor");
-    if (idsTransportadora.has(id)) papeis.push("transportadora");
+  const sincronizadoEm = new Date().toISOString();
+  const linhasEmpresa: Array<Record<string, unknown>> = [];
+  let empresasIgnoradas = 0;
 
-    const { error: erroEmpresa } = await destino.rpc("fn_espelhar_empresa", {
-      p_origem_id: id,
-      p_razao_social: e.name,
-      p_papeis: papeis,
-      p_payload: {
-        email: e.email,
-        telefone: e.phone,
-        site: e.website,
-        endereco: e.address,
-        cidade: e.city,
-        uf: e.state,
-        segmento: e.industry,
-        tags: e.tags ?? [],
-        observacoes: e.notes,
-        metadata: { user_id: e.user_id },
-      },
-      p_origem_atualizada_em: e.updated_at,
+  for (const e of empresas) {
+    const id = e.id as string | undefined;
+    const razao = (e.razao_social as string) || (e.nome_fantasia as string) || "";
+    if (!id || !razao.trim()) {
+      empresasIgnoradas++;
+      continue;
+    }
+    const papeis: string[] = [];
+    if (e.is_customer) papeis.push("cliente");
+    if (e.is_supplier) papeis.push("fornecedor");
+    if (e.is_carrier) papeis.push("transportadora");
+    // Empresa sem nenhuma flag ainda e um cadastro do Singu: espelha como cliente
+    // para nao sumir da visao, mas mantem o papel marcado.
+    if (papeis.length === 0) papeis.push("cliente");
+
+    linhasEmpresa.push({
+      fonte: "singu",
+      origem_id: id,
+      razao_social: razao.trim(),
+      nome_fantasia: e.nome_fantasia ?? null,
+      papeis,
+      cnpj: e.cnpj ?? null,
+      site: e.website ?? null,
+      segmento: e.ramo_atividade ?? null,
+      tags: e.tags_array ?? [],
+      observacoes: e.notes ?? null,
+      origem_user_id: e.user_id ?? null,
+      metadata_json: { status: e.status ?? null },
+      origem_atualizada_em: e.updated_at ?? null,
+      sincronizado_em: sincronizadoEm,
+      ativo: true,
     });
-    if (!erroEmpresa) {
-      empresasGravadas++;
-      idsEspelhoEmpresa.add(id);
+  }
+
+  const gravEmpresas = await gravarEmLotes(destino, "empresas_espelho", linhasEmpresa);
+
+  const contatos = await lerPaginado<Record<string, unknown>>(
+    origem,
+    "contacts",
+    "id, company_id, first_name, last_name, full_name, role_title, role, email, phone, whatsapp, linkedin, birthday, notes, tags_array, updated_at",
+    true
+  );
+
+  const linhasContato: Array<Record<string, unknown>> = [];
+  let contatosIgnorados = 0;
+  for (const c of contatos) {
+    const id = c.id as string | undefined;
+    if (!id || !c.company_id) {
+      contatosIgnorados++;
+      continue;
     }
+    const nome =
+      (c.full_name as string) || [c.first_name, c.last_name].filter(Boolean).join(" ").trim();
+    linhasContato.push({
+      fonte: "singu",
+      origem_id: id,
+      empresa_origem_id: c.company_id,
+      nome: nome || null,
+      sobrenome: c.last_name ?? null,
+      cargo: c.role_title ?? null,
+      papel: c.role ?? null,
+      email: c.email ?? null,
+      telefone: c.phone ?? null,
+      whatsapp: c.whatsapp ?? null,
+      linkedin: c.linkedin ?? null,
+      aniversario: c.birthday ?? null,
+      observacoes: c.notes ?? null,
+      tags: c.tags_array ?? [],
+      sincronizado_em: sincronizadoEm,
+      ativo: true,
+    });
   }
 
-  const espelhoPorOrigem = new Map<string, string>();
-  if (idsEspelhoEmpresa.size > 0) {
-    const { data: espelhos } = await destino
-      .from("empresas_espelho")
-      .select("id, origem_id")
-      .in("origem_id", [...idsEspelhoEmpresa]);
-    for (const e of (espelhos ?? []) as Array<{ id: string; origem_id: string }>) {
-      espelhoPorOrigem.set(e.origem_id, e.id);
-    }
-  }
+  const gravContatos = await gravarEmLotes(destino, "contatos_empresa_espelho", linhasContato);
 
-  const { data: contatos } = await origem
-    .from("contacts")
-    .select(
-      "id, company_id, first_name, last_name, role_title, role, email, phone, whatsapp, linkedin, birthday, notes, tags"
-    );
+  // Liga o contato ao espelho da empresa pela origem_id (FK para id).
+  // Feito em SQL no destino: uma consulta, nao uma por contato.
+  await destino.rpc("fn_vincular_contatos_espelho", { p_fonte: "singu" });
 
-  let contatosGravados = 0;
-  for (const c of (contatos ?? []) as Array<Record<string, unknown>>) {
-    if (!c.company_id) continue;
-    const { error: erroContato } = await destino.from("contatos_empresa_espelho").upsert(
-      {
-        origem_id: c.id,
-        empresa_espelho_id: espelhoPorOrigem.get(c.company_id as string) ?? null,
-        empresa_origem_id: c.company_id,
-        nome: c.first_name,
-        sobrenome: c.last_name,
-        cargo: c.role_title,
-        papel: c.role,
-        email: c.email,
-        telefone: c.phone,
-        whatsapp: c.whatsapp,
-        linkedin: c.linkedin,
-        aniversario: c.birthday,
-        observacoes: c.notes,
-        tags: c.tags ?? [],
-        sincronizado_em: new Date().toISOString(),
-        ativo: true,
-      },
-      { onConflict: "fonte,origem_id" }
-    );
-    if (!erroContato) contatosGravados++;
-  }
+  const ignorados =
+    empresasIgnoradas + contatosIgnorados + gravEmpresas.ignorados + gravContatos.ignorados;
 
   return {
-    lidos: (empresas?.length ?? 0) + (contatos?.length ?? 0),
-    gravados: empresasGravadas + contatosGravados,
-    ignorados: 0,
-    detalhes: { empresas: empresasGravadas, contatos: contatosGravados },
+    lidos: empresas.length + contatos.length,
+    gravados: gravEmpresas.gravados + gravContatos.gravados,
+    ignorados,
+    detalhes: {
+      empresas: gravEmpresas.gravados,
+      contatos: gravContatos.gravados,
+      contatos_sem_empresa: contatosIgnorados,
+    },
   };
 }
 
@@ -248,7 +316,10 @@ async function sincronizarDepartamentoPessoal(
   const { data: colaboradores, error } = await origem.from("vw_colaboradores_completo").select("*");
   if (error) throw new Error(`DP vw_colaboradores_completo: ${error.message}`);
 
-  let gravados = 0;
+  // A view tem 11 colunas: nao existe telefone, foto nem data de desligamento.
+  // Cargo e departamento chegam como cargo_nome e departamento_nome.
+  const sincronizadoEm = new Date().toISOString();
+  const linhas: Array<Record<string, unknown>> = [];
   let ignorados = 0;
   for (const c of (colaboradores ?? []) as Array<Record<string, unknown>>) {
     const origemId = c.id as string | undefined;
@@ -257,33 +328,27 @@ async function sincronizarDepartamentoPessoal(
       ignorados++;
       continue;
     }
-    const { error: erro } = await destino.from("colaboradores_espelho").upsert(
-      {
-        origem_id: origemId,
-        nome,
-        email_corporativo: c.email,
-        celular: c.telefone_celular,
-        cpf_mascarado: mascararCpf(c.cpf as string | undefined),
-        cargo: c.cargo,
-        departamento: c.departamento,
-        foto_url: c.foto_url,
-        data_admissao: c.data_admissao,
-        data_desligamento: c.data_desligamento,
-        status: c.status,
-        sincronizado_em: new Date().toISOString(),
-        ativo: c.status !== "desligado",
-      },
-      { onConflict: "fonte,origem_id" }
-    );
-    if (erro) ignorados++;
-    else gravados++;
+    linhas.push({
+      fonte: "departamento_pessoal",
+      origem_id: origemId,
+      nome,
+      email_corporativo: c.email_corporativo ?? null,
+      cpf_mascarado: mascararCpf(c.cpf as string | undefined),
+      cargo: c.cargo_nome ?? null,
+      departamento: c.departamento_nome ?? null,
+      data_admissao: c.data_admissao ?? null,
+      status: c.status ?? null,
+      sincronizado_em: sincronizadoEm,
+      ativo: c.status !== "desligado",
+    });
   }
+  const escrita = await gravarEmLotes(destino, "colaboradores_espelho", linhas);
 
   return {
     lidos: colaboradores?.length ?? 0,
-    gravados,
-    ignorados,
-    detalhes: { colaboradores: gravados },
+    gravados: escrita.gravados,
+    ignorados: ignorados + escrita.ignorados,
+    detalhes: { colaboradores: escrita.gravados },
   };
 }
 
@@ -293,78 +358,71 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
   // Gifts. A tabela products crua devolveria category_id (uuid) e materials
   // (JSONB array), obrigando o Sentinela a reimplementar a regra de negocio
   // deles — e a view e a mesma que o site do Promo usa.
-  const { data: produtos, error } = await origem
-    .from("v_products_complete")
-    .select(
-      "product_id, product_name, sku, category_name, materials_list, product_active, updated_at"
-    )
-    .range(0, 9999);
-  if (error) throw new Error(`Promo Gifts v_products_complete: ${error.message}`);
+  const produtos = await lerPaginado<Record<string, unknown>>(
+    origem,
+    "v_products_complete",
+    "product_id, product_name, sku, category_name, materials_list, product_active, updated_at"
+  );
 
-  let produtosGravados = 0;
-  for (const p of (produtos ?? []) as Array<Record<string, unknown>>) {
-    if (!p.product_id) continue;
-    const { error: erro } = await destino.from("produtos_espelho").upsert(
-      {
-        origem_id: p.product_id,
-        sku: p.sku,
-        nome: p.product_name,
-        categoria: p.category_name,
-        material: p.materials_list,
-        ativo: p.product_active !== false,
-        origem_atualizada_em: p.updated_at,
-        sincronizado_em: new Date().toISOString(),
-      },
-      { onConflict: "fonte,origem_id" }
-    );
-    if (!erro) produtosGravados++;
-  }
-
-  const espelhoProdutoPorOrigem = new Map<string, string>();
-  if (produtosGravados > 0) {
-    const { data: espelhos } = await destino.from("produtos_espelho").select("id, origem_id");
-    for (const e of (espelhos ?? []) as Array<{ id: string; origem_id: string }>) {
-      espelhoProdutoPorOrigem.set(e.origem_id, e.id);
+  const sincronizadoEm = new Date().toISOString();
+  const linhasProduto: Array<Record<string, unknown>> = [];
+  let produtosIgnorados = 0;
+  for (const p of produtos) {
+    if (!p.product_id) {
+      produtosIgnorados++;
+      continue;
     }
+    linhasProduto.push({
+      fonte: "promo_gifts",
+      origem_id: p.product_id,
+      sku: p.sku ?? null,
+      nome: p.product_name ?? null,
+      categoria: p.category_name ?? null,
+      material: p.materials_list ?? null,
+      ativo: p.product_active !== false,
+      origem_atualizada_em: p.updated_at ?? null,
+      sincronizado_em: sincronizadoEm,
+    });
   }
+  const gravProdutos = await gravarEmLotes(destino, "produtos_espelho", linhasProduto);
 
   // Como cada produto pode ser personalizado: posicao, area e tecnicas.
   // technique_list e max_colors sao TEXT[] no Promo (ex.: ["Transfer"]),
   // por isso viram texto no espelho — o Sentinela nao faz join nem parse.
-  const { data: posicoes, error: erroPos } = await origem
-    .from("product_print_positions")
-    .select("id, product_id, location, area_label, technique_list, max_colors")
-    .range(0, 4999);
-  if (erroPos) throw new Error(`Promo Gifts product_print_positions: ${erroPos.message}`);
+  const posicoes = await lerPaginado<Record<string, unknown>>(
+    origem,
+    "product_print_positions",
+    "id, product_id, location, area_label, technique_list, max_colors"
+  );
 
-  let tecnicasGravadas = 0;
-  for (const o of (posicoes ?? []) as Array<Record<string, unknown>>) {
-    if (!o.id || !o.product_id) continue;
-    const tecnicas = Array.isArray(o.technique_list)
-      ? (o.technique_list as unknown[]).join(", ")
-      : null;
-    const cores = Array.isArray(o.max_colors) ? (o.max_colors as unknown[]).join(", ") : null;
-
-    const { error: erro } = await destino.from("produto_tecnicas_espelho").upsert(
-      {
-        origem_id: o.id,
-        produto_espelho_id: espelhoProdutoPorOrigem.get(o.product_id as string) ?? null,
-        produto_origem_id: o.product_id,
-        tecnica: tecnicas ?? "nao informada",
-        max_cores: cores,
-        local_aplicacao: o.location,
-        area_maxima: o.area_label,
-        sincronizado_em: new Date().toISOString(),
-      },
-      { onConflict: "fonte,origem_id" }
-    );
-    if (!erro) tecnicasGravadas++;
+  const linhasTecnica: Array<Record<string, unknown>> = [];
+  let posicoesIgnoradas = 0;
+  for (const o of posicoes) {
+    if (!o.id || !o.product_id) {
+      posicoesIgnoradas++;
+      continue;
+    }
+    linhasTecnica.push({
+      fonte: "promo_gifts",
+      origem_id: o.id,
+      produto_origem_id: o.product_id,
+      tecnica: paraTexto(o.technique_list) ?? "nao informada",
+      max_cores: paraTexto(o.max_colors),
+      local_aplicacao: o.location ?? null,
+      area_maxima: o.area_label ?? null,
+      sincronizado_em: sincronizadoEm,
+    });
   }
+  const gravTecnicas = await gravarEmLotes(destino, "produto_tecnicas_espelho", linhasTecnica);
+
+  // Resolve a FK produto_tecnicas_espelho -> produtos_espelho em lote.
+  await destino.rpc("fn_vincular_tecnicas_espelho", { p_fonte: "promo_gifts" });
 
   return {
-    lidos: (produtos?.length ?? 0) + (posicoes?.length ?? 0),
-    gravados: produtosGravados + tecnicasGravadas,
-    ignorados: (produtos?.length ?? 0) - produtosGravados,
-    detalhes: { produtos: produtosGravados, posicoes: tecnicasGravadas },
+    lidos: produtos.length + posicoes.length,
+    gravados: gravProdutos.gravados + gravTecnicas.gravados,
+    ignorados:
+      produtosIgnorados + posicoesIgnoradas + gravProdutos.ignorados + gravTecnicas.ignorados,
+    detalhes: { produtos: gravProdutos.gravados, posicoes: gravTecnicas.gravados },
   };
 }
