@@ -12,10 +12,10 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
       - run: npm update
@@ -23,7 +23,7 @@ jobs:
         # (xlsx/sheetjs não tem correção; @typescript-eslint/minimatch/postcss exigem --force = breaking).
         # O objetivo do workflow é abrir o PR de update revisável; o gate real de segurança é o npm audit no ci.yml.
       - run: npm audit fix || true
-      - uses: peter-evans/create-pull-request@v8
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
         with:
           title: 'chore: update dependencies'
           branch: deps/weekly-update

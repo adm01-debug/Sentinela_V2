@@ -34,7 +34,7 @@ Qualquer mudança nos campos abaixo atualiza **esta tabela** no mesmo PR.
 | Merge                       | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · **`allow_auto_merge=false`** · **`delete_branch_on_merge=false`** · `allow_update_branch=false`                                                                                                                          |
 | Squash                      | `squash_merge_commit_message=COMMIT_MESSAGES` · `squash_merge_commit_title=COMMIT_OR_PR_TITLE`                                                                                                                                                                                                               |
 | Environments                | **3**: `copilot` · `Preview` · `Production` — **nenhum** com protection rule, nenhum com deployment branch policy, `can_admins_bypass=true`, e **nenhum com secret**                                                                                                                                         |
-| Actions                     | `enabled=true` · `allowed_actions=all` · **`sha_pinning_required=false`**                                                                                                                                                                                                                                    |
+| Actions                     | `enabled=true` · `allowed_actions=all` · **`sha_pinning_required=true`** (medido em 2026-12-08)                                                                                                                                                                                                                                    |
 | Secrets do repo             | **8**: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` (`GET /actions/secrets`, 2026-12-06). Só os dois primeiros são consumidos por workflow (`deploy.yml`); `SNYK_TOKEN` **não** existe |
 | Variables do repo           | **0**                                                                                                                                                                                                                                                                                                        |
 
@@ -43,6 +43,10 @@ Consequências que custam retrabalho se ignoradas:
 - **Auto-merge está desligado** (`allow_auto_merge=false`): não existe "marcar auto-merge e sair" neste
   repo. Merge é chamada explícita. E como `delete_branch_on_merge=false`, **apague a branch você**
   depois do squash.
+- **Toda `uses:` precisa de SHA completo.** Com `sha_pinning_required=true`, referência por tag
+  (`@v7`) não roda: o job morre no `Set up job` em ~2s com
+  `all actions must be pinned to a full-length commit SHA`, e o resto do CI fica sem veredito.
+  Escreva `uses: owner/action@<sha> # vX`. Em 2026-12-08 o repo ficou todo vermelho por isso.
 - **Os secrets cadastrados não são todos usados.** Workflow consome só `SUPABASE_ACCESS_TOKEN` e
   `SUPABASE_DB_PASSWORD` (`deploy.yml`), além de `GITHUB_TOKEN` automático. `SUPABASE_URL`,
   `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY` e os três da Vercel (`VERCEL_TOKEN`, `VERCEL_ORG_ID`,
