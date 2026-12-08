@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dc0f25a79942f553a37b116ad43b3300c0a4d213",
+  "commit": "2205b0d22802a3092e25807e1dee3ac9a16c1159",
   "branch": "main",
-  "data_commit": "2026-12-06T16:38:04-03:00",
+  "data_commit": "2026-12-08T11:04:47-03:00",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "ultimos_commits": [
+   {
+    "sha": "2205b0d22",
+    "data": "2026-12-08",
+    "assunto": "fix(db): normaliza departamento dos funcionarios"
+   },
+   {
+    "sha": "2405314cb",
+    "data": "2026-12-08",
+    "assunto": "chore(ci): fixa todas as actions em SHA completo (destrava o CI do repo) (#552)"
+   },
    {
     "sha": "dc0f25a79",
     "data": "2026-12-06",
@@ -121,19 +131,9 @@
     "sha": "f5c5bcf77",
     "data": "2026-12-05",
     "assunto": "feat(screenshots): trilha de navegacao na tela de detalhe da captura (#519)"
-   },
-   {
-    "sha": "f012aa05d",
-    "data": "2026-12-05",
-    "assunto": "feat(departments): busca com limpar e estado vazio (#521)"
-   },
-   {
-    "sha": "7c735bef4",
-    "data": "2026-12-05",
-    "assunto": "feat(violations): puxar para atualizar, erro real e variacao semanal (#518)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 450,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -180,16 +180,16 @@
     "mudancas": 25
    },
    {
+    "pasta": ".github/workflows/deploy.yml",
+    "mudancas": 24
+   },
+   {
     "pasta": "scripts/ci/prettier-baseline.json",
     "mudancas": 24
    },
    {
-    "pasta": ".github/workflows/deploy.yml",
-    "mudancas": 23
-   },
-   {
     "pasta": ".github/workflows/ci.yml",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "package.json",
@@ -222,16 +222,16 @@
     "mudancas": 28
    },
    {
+    "arquivo": ".github/workflows/deploy.yml",
+    "mudancas": 24
+   },
+   {
     "arquivo": "scripts/ci/prettier-baseline.json",
     "mudancas": 24
    },
    {
-    "arquivo": ".github/workflows/deploy.yml",
-    "mudancas": 23
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "supabase/config.toml",
@@ -246,6 +246,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": ".github/workflows/desktop-build.yml",
+    "mudancas": 9
+   },
+   {
     "arquivo": "desktop-agent/src/main.ts",
     "mudancas": 9
    },
@@ -258,7 +262,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/desktop-build.yml",
+    "arquivo": ".github/workflows/lint.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/release.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/update-deps.yml",
     "mudancas": 8
    },
    {
@@ -274,15 +286,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/lint.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/release.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/update-deps.yml",
+    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 7
    },
    {
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/pages/__tests__/Dashboard.test.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/_shared/auth_test.ts",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 410
+    "commits": 412
    },
    {
     "autor": "dependabot[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2141,
+  "arquivos_total": 2143,
   "arquivos_codigo": 1613,
   "linhas_codigo": 207127,
   "rotas": 79,
@@ -326,11 +326,11 @@
   "hooks": 548,
   "edge_functions": 57,
   "tabelas": 213,
-  "migrations": 165,
+  "migrations": 166,
   "cron_jobs": 5,
   "testes": 193,
   "workflows": 14,
-  "scripts": 49,
+  "scripts": 50,
   "docs_md": 179
  },
  "por_pasta": {
@@ -843,7 +843,8 @@
   ],
   "scripts_orfaos": [
    "scripts/generate-vapid-keys.ts",
-   "scripts/release.sh"
+   "scripts/release.sh",
+   "scripts/sql-tests/departamento-normalizado.sql"
   ],
   "env_usadas_nao_declaradas": [
    "DEV",

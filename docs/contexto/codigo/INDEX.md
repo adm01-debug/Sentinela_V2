@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dc0f25a79942f553a37b116ad43b3300c0a4d213` (2026-12-06T16:38:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 30 minutos pelo workflow `contexto.yml`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2205b0d22802a3092e25807e1dee3ac9a16c1159` (2026-12-08T11:04:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1576), Markdown (179), SQL (176), JSON (49), JavaScript (39), YAML (37), Shell (25), HTML (5)
+- linguagens: TypeScript (1576), Markdown (179), SQL (178), JSON (49), JavaScript (39), YAML (37), Shell (25), HTML (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2141 |
+| arquivos_total | 2143 |
 | arquivos_codigo | 1613 |
 | linhas_codigo | 207127 |
 | rotas | 79 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 548 |
 | edge_functions | 57 |
 | tabelas | 213 |
-| migrations | 165 |
+| migrations | 166 |
 | cron_jobs | 5 |
 | testes | 193 |
 | workflows | 14 |
-| scripts | 49 |
+| scripts | 50 |
 | docs_md | 179 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (*.test) (135), co-localizado (__tests__) (39), outro (14)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (12), scripts/sql-tests (8), scripts/ai-context (2)
+- scripts: scripts/ci (12), scripts/sql-tests (9), scripts/ai-context (2)
 - docs: docs (95), (raiz) (16), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (98%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -283,7 +283,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 47 — ex.: src/components/Cards.tsx, src/components/Cards/StatsCard.tsx, src/components/dashboard/DashboardSkeleton.tsx
 - componentes_com_nome_duplicado: 47 — ex.: AnalyticsProvider, AppProviders, AvatarGroup
-- scripts_orfaos: 2 — ex.: scripts/generate-vapid-keys.ts, scripts/release.sh
+- scripts_orfaos: 3 — ex.: scripts/generate-vapid-keys.ts, scripts/release.sh, scripts/sql-tests/departamento-normalizado.sql
 - env_usadas_nao_declaradas: 9 — ex.: DEV, MODE, PROD
 - ciclos_de_import: 3
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:102
@@ -298,15 +298,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (32)
 - docs/pendencias/_linha-de-base.md (29)
 - scripts/ci/eslint-baseline.json (28)
+- .github/workflows/deploy.yml (24)
 - scripts/ci/prettier-baseline.json (24)
-- .github/workflows/deploy.yml (23)
-- .github/workflows/ci.yml (22)
+- .github/workflows/ci.yml (23)
 - supabase/config.toml (17)
 - src/constants/routes.ts (14)
 - src/integrations/supabase/types.ts (11)
+- .github/workflows/desktop-build.yml (9)
 - desktop-agent/src/main.ts (9)
 - docs/agentes/banco.md (9)
-- docs/prod-readiness.md (9)
 
 ## Workflows
 - `ci.yml` — CI (pull_request, push)
@@ -456,6 +456,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [19.0.0] - 2026-01-13
 
 ## Últimos commits
+- 2026-12-08 `2205b0d22` fix(db): normaliza departamento dos funcionarios
+- 2026-12-08 `2405314cb` chore(ci): fixa todas as actions em SHA completo (destrava o CI do repo) (#552)
 - 2026-12-06 `dc0f25a79` fix(sync): destravar o deploy e corrigir o espelho das 3 fontes (#547)
 - 2026-12-06 `b1e900ce4` feat(sync): espelhar Singu, Departamento Pessoal e Promo Gifts (#546)
 - 2026-12-06 `0b37bc873` test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)
@@ -469,8 +471,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `cfa1c1dbc` docs(agentes): alinhar refs de projeto e estado do build do agente (#539)
 - 2026-12-05 `90b010815` chore(deps): atualizacao semanal com Prettier 3.10.2 e baseline do ratchet (#541)
 - 2026-12-05 `bf42d32f5` feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)
-- 2026-12-05 `cfad25d6e` feat(feedback): ligar o formulario de feedback no menu da conta (#528)
-- 2026-12-05 `3d184aa2e` feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

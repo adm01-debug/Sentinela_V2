@@ -29,7 +29,7 @@
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/ci (12)",
-   "scripts/sql-tests (8)",
+   "scripts/sql-tests (9)",
    "scripts/ai-context (2)"
   ],
   "docs": [
@@ -68,11 +68,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(db): normaliza departamento dos funcionarios",
+   "chore(ci): fixa todas as actions em SHA completo (destrava o CI do repo) (#552)",
    "fix(sync): destravar o deploy e corrigir o espelho das 3 fontes (#547)",
    "feat(sync): espelhar Singu, Departamento Pessoal e Promo Gifts (#546)",
-   "test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)",
-   "feat(desktop): empacotar e inicializar o agente no macOS e no Linux (#534)",
-   "docs: troubleshooting do agente macOS/Linux (Gatekeeper, AppImage, deb) (#544)"
+   "test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)"
   ]
  },
  "pr_template": ".github/pull_request_template.md",
