@@ -64,15 +64,7 @@
       "url": "https://releases.sentinela.app/agent"
     },
     "mac": {
-      "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "x64",
-            "arm64"
-          ]
-        }
-      ],
+      "target": ["dmg"],
       "icon": "resources/icon.icns",
       "category": "public.app-category.business",
       "extendInfo": {
@@ -87,7 +79,7 @@
       "entitlementsInherit": "resources/entitlements.mac.plist"
     },
     "dmg": {
-      "title": "Sentinela Agent",
+      "title": "Sentinela Agent ${arch}",
       "icon": "resources/icon.icns",
       "iconSize": 96,
       "window": {
