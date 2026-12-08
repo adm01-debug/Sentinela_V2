@@ -1,0 +1,3557 @@
+# 07 · REGRAS DE NEGÓCIO
+
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3217273013` · branch `main` · 2026-12-08 22:46 UTC
+> Não edite à mão — regras humanas vão em `manual/`.
+
+## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
+
+_Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para `manual/regras.md` e preencha._
+
+## B. Quem pode ver/alterar o quê (RLS — conforme migrations do repo; schema real em `06`)
+
+| Tabela | Política | Comando | Roles | Modo | USING | WITH CHECK |
+|---|---|---|---|---|---|---|
+| `profiles` | Users can view own profile | SELECT | public | permissive | `auth.uid() = id` |  |
+| `profiles` | Users can update own profile | UPDATE | public | permissive | `auth.uid() = id` |  |
+| `user_roles` | Users can view own roles | SELECT | public | permissive | `auth.uid() = user_id` |  |
+| `user_roles` | Admins can view all roles | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `user_roles` | Admins can manage roles | ALL | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `security_policies` | Admins can view policies | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `application_rules` | Admins can view app rules | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `application_rules` | Admins can update app rules | UPDATE | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `application_rules` | Admins can delete app rules | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `security_violations` | Admins can view violations | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `security_violations` | Admins can insert violations | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `security_violations` | Admins can update violations | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `security_violations` | Admins can delete violations | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `settings_audit_log` | Admins can view audit log | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `keystroke_logs` | Admins can view keystroke logs | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `keystroke_logs` | Admins can insert keystroke logs | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `productivity_logs` | Admins can view productivity logs | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `productivity_logs` | Admins can insert productivity logs | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `screen_captures` | Admins can view screen captures | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `screen_captures` | Admins can insert screen captures | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `screen_captures` | Admins can delete screen captures | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `monitoring_settings` | Admins can view monitoring settings | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `monitoring_settings` | Admins can update monitoring settings | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `agent_keys` | Admins can view agent keys | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `agent_keys` | Admins can update agent keys | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `agent_keys` | Admins can delete agent keys | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `storage.objects` | Admins can view violation screenshots | SELECT | public | permissive | `bucket_id = 'violation-screenshots' AND has_role(auth.uid(), 'admin'::app_role)` |  |
+| `violation_rules` | Admins can view violation rules | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `violation_rules` | Admins can insert violation rules | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `violation_rules` | Admins can update violation rules | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `violation_rules` | Admins can delete violation rules | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `click_logs` | Admins can view click logs | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `click_logs` | Admins can insert click logs | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `keystroke_details` | Admins can view keystroke details | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `keystroke_details` | Admins can insert keystroke details | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `internet_access_settings` | Admins can view internet settings | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `internet_access_settings` | Admins can manage internet settings | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `ai_analysis_reports` | Admins can view AI reports | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `ai_analysis_reports` | Admins can delete AI reports | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `policy_exemptions` | Admins can view exemptions | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `policy_exemptions` | Admins can insert exemptions | INSERT | authenticated | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `policy_exemptions` | Admins can update exemptions | UPDATE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `policy_exemptions` | Admins can delete exemptions | DELETE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `session_recordings` | Admins can view session recordings | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `session_recordings` | Admins can insert session recordings | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `session_recordings` | Admins can delete session recordings | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `screen_captures` | Admins can update screen captures | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `teams` | Admins can view teams | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `teams` | Admins can insert teams | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `teams` | Admins can update teams | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `teams` | Admins can delete teams | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `team_members` | Admins can view team members | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `team_members` | Admins can insert team members | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `team_members` | Admins can update team members | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `team_members` | Admins can delete team members | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `employees` | Admins can view employees | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `employees` | Admins can update employees | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `employees` | Admins can delete employees | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `employee_devices` | Admins can view employee devices | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `employee_devices` | Admins can insert employee devices | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `employee_devices` | Admins can update employee devices | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `employee_devices` | Admins can delete employee devices | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `work_schedules` | Admins can view work schedules | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `work_schedules` | Admins can insert work schedules | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `work_schedules` | Admins can update work schedules | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `work_schedules` | Admins can delete work schedules | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `employee_schedules` | Admins can view employee schedules | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `employee_schedules` | Admins can insert employee schedules | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `employee_schedules` | Admins can update employee schedules | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `employee_schedules` | Admins can delete employee schedules | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `overtime_requests` | Admins can view overtime requests | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `overtime_requests` | Admins can insert overtime requests | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `overtime_requests` | Admins can update overtime requests | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `overtime_requests` | Admins can delete overtime requests | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `station_block_logs` | Admins can view station block logs | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `station_block_logs` | Admins can insert station block logs | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `scheduled_report_settings` | Admins can view scheduled report settings | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `scheduled_report_settings` | Admins can manage scheduled report settings | ALL | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `mobile_devices` | Admins can view mobile devices | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `mobile_devices` | Admins can manage mobile devices | ALL | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `mobile_activity_logs` | Admins can view mobile activity logs | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `alert_notification_settings` | Admins can view alert settings | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `alert_notification_settings` | Admins can update alert settings | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `alert_notification_settings` | Admins can delete alert settings | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `policy_exemptions` | Users can check own exemption | SELECT | public | permissive | `employee_name = (auth.jwt() ->> 'email')::text` |  |
+| `rate_limit_logs` | Service role only | ALL | public | permissive | `false` |  |
+| `rate_limit_logs` | Admins can view rate limit logs | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `blocked_ips` | Admins can view blocked IPs | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `blocked_ips` | Admins can update blocked IPs | UPDATE | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `blocked_ips` | Admins can delete blocked IPs | DELETE | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `webhooks` | Admins can view webhooks | SELECT | public | permissive | `EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin')` |  |
+| `webhooks` | Admins can create webhooks | INSERT | public | permissive |  | `EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin')` |
+| `webhooks` | Admins can update webhooks | UPDATE | public | permissive | `EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin')` |  |
+| `webhooks` | Admins can delete webhooks | DELETE | public | permissive | `EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin')` |  |
+| `webhook_logs` | Admins can view webhook logs | SELECT | public | permissive | `EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin')` |  |
+| `webhook_logs` | Admins can create webhook logs | INSERT | public | permissive |  | `EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin')` |
+| `role_permissions` | Users can view role permissions | SELECT | authenticated | permissive | `true` |  |
+| `role_permissions` | Only super_admin can modify permissions | ALL | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'super_admin' )` |  |
+| `audit_logs` | Only admins can view audit logs | SELECT | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'super_admin') )` |  |
+| `saved_filters` | Users can view own and shared filters | SELECT | authenticated | permissive | `user_id = auth.uid() OR is_shared = true` |  |
+| `saved_filters` | Users can create own filters | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `saved_filters` | Users can update own filters | UPDATE | authenticated | permissive | `user_id = auth.uid()` |  |
+| `saved_filters` | Users can delete own filters | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
+| `badges` | Anyone can view badges | SELECT | authenticated | permissive | `true` |  |
+| `violation_comments` | Users can create comments | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `violation_comments` | Users can edit own comments | UPDATE | authenticated | permissive | `user_id = auth.uid()` |  |
+| `violation_comments` | Users can delete own comments | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
+| `violation_actions` | Users can create actions | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `geofence_violations` | Admins can view geofence violations | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `geofence_violations` | Admins can insert geofence violations | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `mobile_activity_logs` | Admins can insert mobile activity logs | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `storage.objects` | Admins can view acknowledgment photos | SELECT | public | permissive | `bucket_id = 'acknowledgment-photos' AND has_role(auth.uid(), 'admin'::app_role)` |  |
+| `badges` | Admins can manage badges | ALL | public | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `badges` | Authenticated users can view badges | SELECT | public | permissive | `true` |  |
+| `employee_points` | Admins can manage employee points | ALL | public | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `employee_points` | Admins can view employee points | SELECT | public | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `employee_badges` | Admins can manage employee badges | ALL | public | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `employee_badges` | Admins can view employee badges | SELECT | public | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `points_history` | Admins can view points history | SELECT | public | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `points_history` | Admins can insert points history | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin')` |
+| `companies` | Users can view their companies | SELECT | public | permissive | `EXISTS ( SELECT 1 FROM public.user_companies WHERE user_companies.company_id = companies.id AND user_companies.user_id = auth.uid() )` |  |
+| `companies` | Company owners can update | UPDATE | public | permissive | `EXISTS ( SELECT 1 FROM public.user_companies WHERE user_companies.company_id = companies.id AND user_companies.user_id = auth.uid() AND user_companies.role = 'owner' )` |  |
+| `user_companies` | Users can view their company memberships | SELECT | public | permissive | `user_id = auth.uid()` |  |
+| `user_companies` | Company owners can manage memberships | ALL | public | permissive | `EXISTS ( SELECT 1 FROM public.user_companies uc WHERE uc.company_id = user_companies.company_id AND uc.user_id = auth.uid() AND uc.role = 'owner' )` |  |
+| `keystroke_logs_partitioned` | Admins can view keystroke logs partitioned | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `keystroke_logs_partitioned` | Admins can insert keystroke logs partitioned | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `click_logs_partitioned` | Admins can view click logs partitioned | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `click_logs_partitioned` | Admins can insert click logs partitioned | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `productivity_logs_partitioned` | Admins can view productivity logs partitioned | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `productivity_logs_partitioned` | Admins can insert productivity logs partitioned | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `mobile_activity_logs_partitioned` | Admins can view mobile activity logs partitioned | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `mobile_activity_logs_partitioned` | Admins can insert mobile activity logs partitioned | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `companies` | Admins can insert companies | INSERT | public | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `companies` | Admins can delete companies | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `devices` | Admins can view devices | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `devices` | Admins can update devices | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `devices` | Admins can delete devices | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `user_known_devices` | Users can view their own devices | SELECT | public | permissive | `auth.uid() = user_id` |  |
+| `user_known_devices` | Users can insert their own devices | INSERT | public | permissive |  | `auth.uid() = user_id` |
+| `user_known_devices` | Users can update their own devices | UPDATE | public | permissive | `auth.uid() = user_id` |  |
+| `user_known_devices` | Users can delete their own devices | DELETE | public | permissive | `auth.uid() = user_id` |  |
+| `login_security_events` | Users can view their own login events | SELECT | public | permissive | `auth.uid() = user_id` |  |
+| `webauthn_credentials` | Users can view their own WebAuthn credentials | SELECT | public | permissive | `auth.uid() = user_id` |  |
+| `webauthn_credentials` | Users can register their own WebAuthn credentials | INSERT | public | permissive |  | `auth.uid() = user_id` |
+| `webauthn_credentials` | Users can update their own WebAuthn credentials | UPDATE | public | permissive | `auth.uid() = user_id` |  |
+| `webauthn_credentials` | Users can delete their own WebAuthn credentials | DELETE | public | permissive | `auth.uid() = user_id` |  |
+| `permissions` | Authenticated users can view permissions | SELECT | authenticated | permissive | `true` |  |
+| `permissions` | Admins can manage permissions | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `roles` | Authenticated users can view roles | SELECT | authenticated | permissive | `true` |  |
+| `roles` | Admins can manage roles | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `role_permissions` | Authenticated users can view role_permissions | SELECT | authenticated | permissive | `true` |  |
+| `role_permissions` | Admins can manage role_permissions | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `whitelisted_ips` | Admins can view whitelisted IPs | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `whitelisted_ips` | Admins can insert whitelisted IPs | INSERT | authenticated | permissive |  | `has_role(auth.uid(), 'admin')` |
+| `whitelisted_ips` | Admins can update whitelisted IPs | UPDATE | authenticated | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `whitelisted_ips` | Admins can delete whitelisted IPs | DELETE | authenticated | permissive | `has_role(auth.uid(), 'admin')` |  |
+| `password_reset_requests` | Admins can view password reset requests | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `password_reset_requests` | Admins can update password reset requests | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `password_reset_requests` | Admins can delete password reset requests | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `saved_filters` | Users can manage own filters | ALL | public | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
+| `click_logs_partitioned_2026_04` | Admin access click_logs_2026_04 | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `click_logs_partitioned_2026_05` | Admin access click_logs_2026_05 | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `keystroke_logs_partitioned_2026_04` | Admin access keystroke_logs_2026_04 | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `keystroke_logs_partitioned_2026_05` | Admin access keystroke_logs_2026_05 | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `mobile_activity_logs_partitioned_2026_04` | Admin access mobile_activity_2026_04 | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `mobile_activity_logs_partitioned_2026_05` | Admin access mobile_activity_2026_05 | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `productivity_logs_partitioned_2026_04` | Admin access productivity_2026_04 | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `productivity_logs_partitioned_2026_05` | Admin access productivity_2026_05 | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `geofences` | Admin can manage geofences | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
+| `employee_geofences` | Admin can manage employee_geofences | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
+| `message_templates` | Admin can update message templates | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `whatsapp_notification_settings` | Admin can insert whatsapp settings | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
+| `whatsapp_notification_settings` | Admin can update whatsapp settings | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `whatsapp_message_logs` | Admin can insert whatsapp logs | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
+| `employees` | Users can view own company employees | SELECT | authenticated | permissive | `company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `devices` | Users can view own company devices | SELECT | authenticated | permissive | `company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `teams` | Users can view own company teams | SELECT | authenticated | permissive | `company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `geofences` | Users can view own company geofences | SELECT | authenticated | permissive | `company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `security_violations` | Users can view own company violations | SELECT | authenticated | permissive | `company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `violation_rules` | Users can view own company violation rules | SELECT | authenticated | permissive | `company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `work_schedules` | Users can view own company schedules | SELECT | authenticated | permissive | `company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `agent_keys` | Users can view own company agent keys | SELECT | authenticated | permissive | `company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `agent_keys` | Admins can insert agent keys | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
+| `employees` | Admins can insert employees | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
+| `devices` | Admins can insert devices | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
+| `geo_blocks` | Admins can insert geo blocks | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
+| `blocked_ips` | Admins can insert blocked IPs | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
+| `application_rules` | Admins can insert app rules | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
+| `alert_notification_settings` | Admins can insert alert settings | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
+| `monitoring_settings` | Admins can insert monitoring settings | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
+| `message_templates` | Admin can insert message templates | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
+| `ai_analysis_reports` | Admins can insert AI reports | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::app_role)` |
+| `dashboard_layouts` | Users can manage their own layouts | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `projects` | Admins can insert projects | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
+| `projects` | Admins can update projects | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `projects` | Admins can delete projects | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `tasks` | Admins can insert tasks | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
+| `tasks` | Admins can update tasks | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `tasks` | Admins can delete tasks | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `time_entries` | Admins can insert time_entries | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
+| `time_entries` | Admins can update time_entries | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `time_entries` | Admins can delete time_entries | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `employee_status` | Admins can insert employee_status | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
+| `employee_status` | Admins can update employee_status | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `employee_status` | Admins can delete employee_status | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `timesheets` | Admins can insert timesheets | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
+| `timesheets` | Admins can update timesheets | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `timesheets` | Admins can delete timesheets | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `attendance_records` | Admins can insert attendance | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
+| `attendance_records` | Admins can update attendance | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `attendance_records` | Admins can delete attendance | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `query_telemetry` | Admins can delete telemetry | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `error_reports` | Admins can view error reports | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `dlp_classifiers` | Authenticated can view classifiers | SELECT | authenticated | permissive | `true` |  |
+| `dlp_classifiers` | Admins can manage classifiers | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
+| `dlp_policies` | Admins view company policies | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.user_in_company(auth.uid(), company_id)` |  |
+| `dlp_policies` | Admins manage company policies | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.user_in_company(auth.uid(), company_id)` | `public.has_role(auth.uid(), 'admin') AND public.user_in_company(auth.uid(), company_id)` |
+| `dlp_fingerprints` | Admins view company fingerprints | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.user_in_company(auth.uid(), company_id)` |  |
+| `dlp_fingerprints` | Admins manage company fingerprints | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.user_in_company(auth.uid(), company_id)` | `public.has_role(auth.uid(), 'admin') AND public.user_in_company(auth.uid(), company_id)` |
+| `dlp_incidents` | Admins view company incidents | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.user_in_company(auth.uid(), company_id)` |  |
+| `dlp_incidents` | Admins update company incidents | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.user_in_company(auth.uid(), company_id)` | `public.has_role(auth.uid(), 'admin') AND public.user_in_company(auth.uid(), company_id)` |
+| `behavioral_baselines` | Admins manage all baselines | ALL | public | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
+| `behavioral_baselines` | Users view baselines in their company | SELECT | public | permissive | `company_id IS NULL OR user_in_company(auth.uid(), company_id)` |  |
+| `user_risk_scores` | Admins manage all risk scores | ALL | public | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
+| `user_risk_scores` | Users view risk scores in their company | SELECT | public | permissive | `company_id IS NULL OR user_in_company(auth.uid(), company_id)` |  |
+| `risk_score_factors` | Anyone authenticated can view risk factors | SELECT | authenticated | permissive | `true` |  |
+| `risk_score_factors` | Admins manage risk factors | ALL | public | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
+| `mitre_techniques` | Anyone authenticated can view MITRE techniques | SELECT | authenticated | permissive | `true` |  |
+| `mitre_techniques` | Admins manage MITRE techniques | ALL | public | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
+| `incident_mitre_mapping` | Admins manage incident MITRE mappings | ALL | public | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
+| `incident_mitre_mapping` | Users view incident MITRE mappings in their company | SELECT | public | permissive | `company_id IS NULL OR user_in_company(auth.uid(), company_id)` |  |
+| `siem_connectors` | Admins manage SIEM connectors in their company | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND (company_id IS NULL OR public.user_in_company(auth.uid(), company_id))` | `public.has_role(auth.uid(), 'admin') AND (company_id IS NULL OR public.user_in_company(auth.uid(), company_id))` |
+| `siem_event_outbox` | Admins view outbox in their company | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND (company_id IS NULL OR public.user_in_company(auth.uid(), company_id))` |  |
+| `siem_delivery_log` | Admins view delivery log in their company | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND (company_id IS NULL OR public.user_in_company(auth.uid(), company_id))` |  |
+| `edge_function_logs` | Admins can view their company logs | SELECT | public | permissive | `company_id IN ( SELECT company_id FROM public.user_companies WHERE user_id = auth.uid() ) OR EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin' )` |  |
+| `login_security_events` | Service role can insert login events | INSERT | service_role | permissive |  | `true` |
+| `webauthn_challenges` | Service role can manage challenges | ALL | service_role | permissive | `true` | `true` |
+| `error_reports` | Authenticated users can insert error reports | INSERT | authenticated | permissive |  | `auth.uid() IS NOT NULL` |
+| `query_telemetry` | Authenticated users can insert telemetry | INSERT | authenticated | permissive |  | `auth.uid() IS NOT NULL` |
+| `password_reset_requests` | Anyone can request password reset | INSERT | anon, authenticated | permissive |  | `user_email IS NOT NULL AND length(user_email) BETWEEN 3 AND 320 AND user_email LIKE '%_@_%'` |
+| `attendance_records` | View attendance in own company | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR EXISTS ( SELECT 1 FROM public.employees e WHERE e.id = attendance_records.employee_id AND e.company_id = get_user_company_id(auth.uid()) )` |  |
+| `time_entries` | View time_entries in own company | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR EXISTS ( SELECT 1 FROM public.employees e WHERE e.id = time_entries.employee_id AND e.company_id = get_user_company_id(auth.uid()) )` |  |
+| `timesheets` | View timesheets in own company | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR EXISTS ( SELECT 1 FROM public.employees e WHERE e.id = timesheets.employee_id AND e.company_id = get_user_company_id(auth.uid()) )` |  |
+| `employee_status` | View employee_status in own company | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR EXISTS ( SELECT 1 FROM public.employees e WHERE e.id = employee_status.employee_id AND e.company_id = get_user_company_id(auth.uid()) )` |  |
+| `employee_geofences` | View employee_geofences in own company | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR EXISTS ( SELECT 1 FROM public.employees e WHERE e.id = employee_geofences.employee_id AND e.company_id = get_user_company_id(auth.uid()) )` |  |
+| `tasks` | View tasks in own company | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR EXISTS ( SELECT 1 FROM public.projects p WHERE p.id = tasks.project_id AND p.company_id = get_user_company_id(auth.uid()) )` |  |
+| `projects` | View projects in own company | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR company_id = get_user_company_id(auth.uid())` |  |
+| `whatsapp_message_logs` | Admins can view whatsapp logs | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `whatsapp_notification_settings` | Admins can view whatsapp settings | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `message_templates` | Admins can view message templates | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `query_telemetry` | Admins can read telemetry | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `storage.objects` | service_role uploads violation screenshots | INSERT | service_role | permissive |  | `bucket_id = 'violation-screenshots'` |
+| `storage.objects` | service_role deletes violation screenshots | DELETE | service_role | permissive | `bucket_id = 'violation-screenshots'` |  |
+| `message_templates` | Only admins can delete message templates | DELETE | authenticated | permissive | `is_default = false AND public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `storage.objects` | Users can upload own acknowledgment photos | INSERT | authenticated | permissive |  | `bucket_id = 'acknowledgment-photos' AND (storage.foldername(name))[1] = auth.uid()::text` |
+| `storage.objects` | Users can read own acknowledgment photos | SELECT | authenticated | permissive | `bucket_id = 'acknowledgment-photos' AND ( (storage.foldername(name))[1] = auth.uid()::text OR public.has_role(auth.uid(), 'admin'::app_role) )` |  |
+| `app_categories` | Users read own company app_categories | SELECT | authenticated | permissive | `public.user_in_company(auth.uid(), company_id)` |  |
+| `app_categories` | Users insert own company app_categories | INSERT | authenticated | permissive |  | `public.user_in_company(auth.uid(), company_id)` |
+| `app_categories` | Users update own company app_categories | UPDATE | authenticated | permissive | `public.user_in_company(auth.uid(), company_id)` | `public.user_in_company(auth.uid(), company_id)` |
+| `app_categories` | Admins delete app_categories | DELETE | authenticated | permissive | `public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin')` |  |
+| `saved_filters` | Users manage own saved filters | ALL | authenticated | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
+| `report_signatures` | Users insert their own signatures | INSERT | authenticated | permissive |  | `generated_by = auth.uid()` |
+| `live_view_sessions` | Admins view sessions in their company | SELECT | authenticated | permissive | `public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin')` |  |
+| `live_view_sessions` | Admins create sessions in their company | INSERT | authenticated | permissive |  | `requested_by = auth.uid() AND public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin')` |
+| `live_view_sessions` | Requester or admin updates session | UPDATE | authenticated | permissive | `requested_by = auth.uid() OR public.has_role(auth.uid(), 'admin')` | `requested_by = auth.uid() OR public.has_role(auth.uid(), 'admin')` |
+| `live_view_audit` | Admins view audit in their company | SELECT | authenticated | permissive | `public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin')` |  |
+| `live_view_audit` | Authenticated in company insert audit | INSERT | authenticated | permissive |  | `public.user_in_company(auth.uid(), company_id)` |
+| `violation_disputes` | Company members can view disputes | SELECT | authenticated | permissive | `public.user_in_company(auth.uid(), company_id)` |  |
+| `violation_disputes` | Company members can create disputes | INSERT | authenticated | permissive |  | `public.user_in_company(auth.uid(), company_id)` |
+| `violation_disputes` | Admins can update disputes | UPDATE | authenticated | permissive | `public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin')` |  |
+| `slack_integrations` | Admins manage slack integrations | ALL | public | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
+| `slack_notification_dlq` | Admins can view DLQ | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `slack_notification_dlq` | Admins can update DLQ (replay) | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
+| `slack_notification_dlq` | Admins can delete DLQ | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `slack_delivery_events` | Admins view slack delivery events | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR (company_id IS NOT NULL AND public.user_in_company(auth.uid(), company_id))` |  |
+| `slack_delivery_events` | Service role inserts slack delivery events | INSERT | service_role | permissive |  | `true` |
+| `recording_sessions` | recording_sessions_select_company | SELECT | authenticated | permissive | `company_id IS NULL OR public.user_in_company(auth.uid(), company_id)` |  |
+| `recording_sessions` | recording_sessions_admin_write | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
+| `recording_chunks` | recording_chunks_select_company | SELECT | authenticated | permissive | `company_id IS NULL OR public.user_in_company(auth.uid(), company_id)` |  |
+| `recording_chunks` | recording_chunks_admin_write | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
+| `data_retention_policies` | retention_select_company | SELECT | authenticated | permissive | `company_id IS NULL OR public.user_in_company(auth.uid(), company_id)` |  |
+| `storage.objects` | session_recordings_read_authenticated | SELECT | authenticated | permissive | `bucket_id = 'session-recordings'` |  |
+| `storage.objects` | session_recordings_admin_insert | INSERT | authenticated | permissive |  | `bucket_id = 'session-recordings' AND public.has_role(auth.uid(), 'admin')` |
+| `storage.objects` | session_recordings_admin_update | UPDATE | authenticated | permissive | `bucket_id = 'session-recordings' AND public.has_role(auth.uid(), 'admin')` | `bucket_id = 'session-recordings' AND public.has_role(auth.uid(), 'admin')` |
+| `storage.objects` | session_recordings_admin_delete | DELETE | authenticated | permissive | `bucket_id = 'session-recordings' AND public.has_role(auth.uid(), 'admin')` |  |
+| `file_transfers` | Company members can view file transfers | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR (company_id IS NOT NULL AND public.user_in_company(auth.uid(), company_id))` |  |
+| `file_transfers` | Admins can update file transfers | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
+| `file_transfers` | Admins can delete file transfers | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `entity_versions` | Authenticated users can view versions | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
+| `whatsapp_config` | Admins can view whatsapp config | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `whatsapp_config` | Admins can insert whatsapp config | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
+| `whatsapp_config` | Admins can update whatsapp config | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
+| `whatsapp_message_logs` | Admins can insert whatsapp logs | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
+| `entity_versions` | Users can create versions | INSERT | authenticated | permissive |  | `auth.uid() = changed_by` |
+| `internet_access_rules` | Admins can view internet access rules | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `internet_access_rules` | Admins can manage internet access rules | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
+| `push_subscriptions` | Users can view own push subscriptions | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
+| `push_subscriptions` | Users can insert own push subscriptions | INSERT | authenticated | permissive |  | `user_id = auth.uid() OR user_id IS NULL` |
+| `push_subscriptions` | Users can update own push subscriptions | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `push_subscriptions` | Users can delete own push subscriptions | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
+| … +123 linhas — lista completa em `context.json` | | | | | | |
+
+## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
+
+| Tabela | Coluna | Regra |
+|---|---|---|
+| `profiles` | `id` | PK; FK → users.id ON DELETE CASCADE |
+| `profiles` | `email` | obrigatório |
+| `profiles` | `created_at` | default now() |
+| `profiles` | `updated_at` | default now() |
+| `profiles` | `provisioned_by` | obrigatório |
+| `user_roles` | `id` | PK; default gen_random_uuid() |
+| `user_roles` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `user_roles` | `role` | default 'user' |
+| `user_roles` | `created_at` | default now() |
+| `user_roles` | `team_scope` | default '{}' |
+| `user_roles` | `(tabela)` | UNIQUE (user_id, role) |
+| `security_policies` | `id` | PK; default gen_random_uuid() |
+| `security_policies` | `name` | obrigatório |
+| `security_policies` | `description` | obrigatório |
+| `security_policies` | `enabled` | default false |
+| `security_policies` | `category` | obrigatório; CHECK category IN ('device', 'screen', 'network') |
+| `security_policies` | `created_at` | default now() |
+| `security_policies` | `updated_at` | default now() |
+| `security_policies` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `application_rules` | `id` | PK; default gen_random_uuid() |
+| `application_rules` | `name` | obrigatório |
+| `application_rules` | `category` | obrigatório; CHECK category IN ('productivity', 'communication', 'entertainment', 'development', 'other') |
+| `application_rules` | `status` | default 'monitored'; CHECK status IN ('allowed', 'blocked', 'monitored') |
+| `application_rules` | `created_at` | default now() |
+| `application_rules` | `updated_at` | default now() |
+| `security_violations` | `id` | PK; default gen_random_uuid() |
+| `security_violations` | `employee_name` | obrigatório |
+| `security_violations` | `policy_name` | obrigatório |
+| `security_violations` | `violation_type` | obrigatório |
+| `security_violations` | `severity` | default 'medium' |
+| `security_violations` | `read` | default false |
+| `security_violations` | `created_at` | default now() |
+| `security_violations` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `security_violations` | `status` | default 'open'; CHECK status IN ('open','investigating','resolved','dismissed') |
+| `security_violations` | `dispute_status` | CHECK dispute_status IS NULL OR dispute_status IN ('pending','under_review','approved','rejected','withdrawn') |
+| `settings_audit_log` | `id` | PK; default gen_random_uuid() |
+| `settings_audit_log` | `user_id` | obrigatório |
+| `settings_audit_log` | `user_email` | obrigatório |
+| `settings_audit_log` | `action` | obrigatório |
+| `settings_audit_log` | `entity_type` | obrigatório |
+| `settings_audit_log` | `entity_id` | obrigatório |
+| `settings_audit_log` | `entity_name` | obrigatório |
+| `settings_audit_log` | `created_at` | default now() |
+| `keystroke_logs` | `id` | PK; default gen_random_uuid() |
+| `keystroke_logs` | `employee_name` | obrigatório |
+| `keystroke_logs` | `keystrokes_count` | default 0 |
+| `keystroke_logs` | `active_time_seconds` | default 0 |
+| `keystroke_logs` | `idle_time_seconds` | default 0 |
+| `keystroke_logs` | `recorded_at` | default now() |
+| `keystroke_logs` | `created_at` | default now() |
+| `productivity_logs` | `id` | PK; default gen_random_uuid() |
+| `productivity_logs` | `employee_name` | obrigatório |
+| `productivity_logs` | `productive_time_seconds` | default 0 |
+| `productivity_logs` | `unproductive_time_seconds` | default 0 |
+| `productivity_logs` | `neutral_time_seconds` | default 0 |
+| `productivity_logs` | `apps_used` | default '[]'::jsonb |
+| `productivity_logs` | `recorded_date` | default CURRENT_DATE |
+| `productivity_logs` | `created_at` | default now() |
+| `screen_captures` | `id` | PK; default gen_random_uuid() |
+| `screen_captures` | `employee_name` | obrigatório |
+| `screen_captures` | `capture_url` | obrigatório |
+| `screen_captures` | `captured_at` | default now() |
+| `screen_captures` | `created_at` | default now() |
+| `screen_captures` | `privacy_mode` | default 'off' |
+| `screen_captures` | `dlp_unverified` | default true |
+| `screen_captures` | `redacted` | obrigatório |
+| `screen_captures` | `redaction_classifiers` | obrigatório |
+| `screen_captures` | `redaction_regions` | obrigatório |
+| `monitoring_settings` | `id` | PK; default gen_random_uuid() |
+| `monitoring_settings` | `setting_key` | obrigatório; único |
+| `monitoring_settings` | `setting_value` | default '{}'::jsonb |
+| `monitoring_settings` | `updated_at` | default now() |
+| `monitoring_settings` | `created_at` | default now() |
+| `monitoring_settings` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `agent_keys` | `id` | PK; default gen_random_uuid() |
+| `agent_keys` | `key_name` | obrigatório |
+| `agent_keys` | `agent_key` | único; default encode(gen_random_bytes(32) |
+| `agent_keys` | `is_active` | default true |
+| `agent_keys` | `created_at` | default now() |
+| `agent_keys` | `created_by` | FK → users.id |
+| `agent_keys` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `violation_rules` | `id` | PK; default gen_random_uuid() |
+| `violation_rules` | `rule_type` | obrigatório |
+| `violation_rules` | `rule_value` | obrigatório |
+| `violation_rules` | `severity` | default 'medium'; CHECK severity IN ('low', 'medium', 'high', 'critical') |
+| `violation_rules` | `is_active` | default true |
+| `violation_rules` | `notify_employee` | default true |
+| `violation_rules` | `notify_admin` | default true |
+| `violation_rules` | `created_at` | default now() |
+| `violation_rules` | `updated_at` | default now() |
+| `violation_rules` | `created_by` | FK → users.id |
+| `violation_rules` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `click_logs` | `id` | PK; default gen_random_uuid() |
+| `click_logs` | `employee_name` | obrigatório |
+| `click_logs` | `click_type` | default 'left' |
+| `click_logs` | `recorded_at` | default now() |
+| `click_logs` | `created_at` | default now() |
+| `keystroke_details` | `id` | PK; default gen_random_uuid() |
+| `keystroke_details` | `employee_name` | obrigatório |
+| `keystroke_details` | `key_pressed` | obrigatório |
+| `keystroke_details` | `is_sensitive` | default false |
+| `keystroke_details` | `recorded_at` | default now() |
+| `keystroke_details` | `created_at` | default now() |
+| `internet_access_settings` | `id` | PK; default gen_random_uuid() |
+| `internet_access_settings` | `employee_name` | obrigatório; único |
+| `internet_access_settings` | `access_level` | default 'full'; CHECK access_level IN ('restricted', 'partial', 'full') |
+| `internet_access_settings` | `allowed_sites` | default '{}' |
+| `internet_access_settings` | `blocked_sites` | default '{}' |
+| `internet_access_settings` | `allowed_categories` | default '{}' |
+| `internet_access_settings` | `blocked_categories` | default '{}' |
+| `internet_access_settings` | `updated_by` | FK → users.id |
+| `internet_access_settings` | `created_at` | default now() |
+| `internet_access_settings` | `updated_at` | default now() |
+| `ai_analysis_reports` | `id` | PK; default gen_random_uuid() |
+| `ai_analysis_reports` | `report_type` | obrigatório |
+| `ai_analysis_reports` | `generated_by` | FK → users.id |
+| `ai_analysis_reports` | `created_at` | default now() |
+| `policy_acknowledgments` | `user_id` | FK → users.id on delete cascade |
+| `policy_acknowledgments` | `acknowledged_at` | obrigatório |
+| `policy_acknowledgments` | `employee_name` | obrigatório |
+| `policy_acknowledgments` | `id` | obrigatório |
+| `policy_exemptions` | `id` | PK; default gen_random_uuid() |
+| `policy_exemptions` | `employee_name` | obrigatório; único |
+| `policy_exemptions` | `exempted_by` | FK → users.id |
+| `policy_exemptions` | `created_at` | default now() |
+| `session_recordings` | `id` | PK; default gen_random_uuid() |
+| `session_recordings` | `employee_name` | obrigatório |
+| `session_recordings` | `session_date` | default CURRENT_DATE |
+| `session_recordings` | `screenshot_url` | obrigatório |
+| `session_recordings` | `events` | default '[]'::jsonb |
+| `session_recordings` | `recorded_at` | default now() |
+| `session_recordings` | `created_at` | default now() |
+| `teams` | `id` | PK; default gen_random_uuid() |
+| `teams` | `name` | obrigatório |
+| `teams` | `leader_id` | FK → users.id |
+| `teams` | `parent_team_id` | FK → teams.id |
+| `teams` | `created_at` | default now() |
+| `teams` | `updated_at` | default now() |
+| `teams` | `created_by` | FK → users.id |
+| `teams` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `team_members` | `id` | PK; default gen_random_uuid() |
+| `team_members` | `team_id` | obrigatório; FK → teams.id ON DELETE CASCADE |
+| `team_members` | `employee_name` | obrigatório |
+| `team_members` | `role` | default 'member' |
+| `team_members` | `joined_at` | default now() |
+| `team_members` | `(tabela)` | UNIQUE(team_id, employee_name) |
+| `employees` | `id` | PK; default gen_random_uuid() |
+| `employees` | `name` | obrigatório |
+| `employees` | `team_id` | FK → teams.id ON DELETE SET NULL |
+| `employees` | `status` | default 'active' |
+| `employees` | `created_at` | default now() |
+| `employees` | `updated_at` | default now() |
+| `employees` | `created_by` | FK → users.id |
+| `employees` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `employee_devices` | `id` | PK; default gen_random_uuid() |
+| `employee_devices` | `employee_id` | obrigatório; FK → employees.id ON DELETE CASCADE |
+| `employee_devices` | `device_name` | obrigatório |
+| `employee_devices` | `device_type` | default 'desktop' |
+| `employee_devices` | `agent_key_id` | FK → agent_keys.id ON DELETE SET NULL |
+| `employee_devices` | `is_primary` | default false |
+| `employee_devices` | `assigned_at` | default now() |
+| `employee_devices` | `(tabela)` | UNIQUE(employee_id, device_name) |
+| `work_schedules` | `id` | PK; default gen_random_uuid() |
+| `work_schedules` | `name` | obrigatório |
+| `work_schedules` | `work_days` | default '{1 |
+| `work_schedules` | `start_time` | default '08:00' |
+| `work_schedules` | `end_time` | default '18:00' |
+| `work_schedules` | `allow_overtime` | default false |
+| `work_schedules` | `auto_block_enabled` | default true |
+| `work_schedules` | `grace_period_minutes` | default 5 |
+| `work_schedules` | `created_at` | default now() |
+| `work_schedules` | `updated_at` | default now() |
+| `work_schedules` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `employee_schedules` | `id` | PK; default gen_random_uuid() |
+| `employee_schedules` | `employee_id` | obrigatório; FK → employees.id ON DELETE CASCADE |
+| `employee_schedules` | `schedule_id` | obrigatório; FK → work_schedules.id ON DELETE CASCADE |
+| `employee_schedules` | `effective_from` | default CURRENT_DATE |
+| `employee_schedules` | `created_at` | default now() |
+| `employee_schedules` | `(tabela)` | UNIQUE(employee_id, schedule_id, effective_from) |
+| `overtime_requests` | `id` | PK; default gen_random_uuid() |
+| `overtime_requests` | `employee_id` | obrigatório; FK → employees.id ON DELETE CASCADE |
+| `overtime_requests` | `requested_date` | obrigatório |
+| `overtime_requests` | `start_time` | obrigatório |
+| `overtime_requests` | `end_time` | obrigatório |
+| `overtime_requests` | `status` | default 'pending' |
+| `overtime_requests` | `created_at` | default now() |
+| `station_block_logs` | `id` | PK; default gen_random_uuid() |
+| `station_block_logs` | `employee_name` | obrigatório |
+| `station_block_logs` | `block_type` | obrigatório |
+| `station_block_logs` | `blocked_at` | default now() |
+| `geofences` | `id` | PK; default gen_random_uuid() |
+| `geofences` | `name` | obrigatório |
+| `geofences` | `latitude` | obrigatório |
+| `geofences` | `longitude` | obrigatório |
+| `geofences` | `radius_meters` | default 100 |
+| `geofences` | `is_active` | default true |
+| `geofences` | `created_at` | default now() |
+| `geofences` | `updated_at` | default now() |
+| `geofences` | `created_by` | FK → users.id |
+| `geofences` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `geofences` | `type` | default 'circle'; CHECK type IN ('circle', 'polygon') |
+| `employee_geofences` | `id` | PK; default gen_random_uuid() |
+| `employee_geofences` | `employee_id` | obrigatório; FK → employees.id ON DELETE CASCADE |
+| `employee_geofences` | `geofence_id` | obrigatório; FK → geofences.id ON DELETE CASCADE |
+| `employee_geofences` | `assigned_at` | default now() |
+| `employee_geofences` | `assigned_by` | FK → users.id |
+| `employee_geofences` | `(tabela)` | UNIQUE(employee_id, geofence_id) |
+| `geofence_violations` | `id` | PK; default gen_random_uuid() |
+| `geofence_violations` | `employee_name` | obrigatório |
+| `geofence_violations` | `latitude` | obrigatório |
+| `geofence_violations` | `longitude` | obrigatório |
+| `geofence_violations` | `nearest_geofence_id` | FK → geofences.id |
+| `geofence_violations` | `action_taken` | default 'alert' |
+| `geofence_violations` | `created_at` | default now() |
+| `geofence_violations` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `mobile_devices` | `id` | PK; default gen_random_uuid() |
+| `mobile_devices` | `employee_name` | obrigatório |
+| `mobile_devices` | `device_id` | obrigatório; único |
+| `mobile_devices` | `os_type` | obrigatório |
+| `mobile_devices` | `is_active` | default true |
+| `mobile_devices` | `created_at` | default now() |
+| `mobile_devices` | `updated_at` | default now() |
+| `mobile_devices` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `mobile_activity_logs` | `id` | PK; default gen_random_uuid() |
+| `mobile_activity_logs` | `device_id` | FK → mobile_devices.id ON DELETE CASCADE |
+| `mobile_activity_logs` | `employee_name` | obrigatório |
+| `mobile_activity_logs` | `activity_type` | obrigatório |
+| `mobile_activity_logs` | `recorded_at` | default now() |
+| `mobile_activity_logs` | `created_at` | default now() |
+| `alert_notification_settings` | `id` | PK; default gen_random_uuid() |
+| `alert_notification_settings` | `setting_type` | default 'violation_alerts' |
+| `alert_notification_settings` | `recipient_emails` | default '{}' |
+| `alert_notification_settings` | `notify_critical` | default true |
+| `alert_notification_settings` | `notify_high` | default true |
+| `alert_notification_settings` | `notify_medium` | default false |
+| `alert_notification_settings` | `notify_low` | default false |
+| `alert_notification_settings` | `enabled` | default true |
+| `alert_notification_settings` | `created_at` | default now() |
+| `alert_notification_settings` | `updated_at` | default now() |
+| `alert_notification_settings` | `created_by` | FK → users.id |
+| `alert_notification_settings` | `(tabela)` | UNIQUE(setting_type) |
+| `rate_limit_logs` | `id` | PK; default gen_random_uuid() |
+| `rate_limit_logs` | `identifier` | obrigatório |
+| `rate_limit_logs` | `identifier_type` | obrigatório |
+| `rate_limit_logs` | `endpoint` | obrigatório |
+| `rate_limit_logs` | `request_count` | default 1 |
+| `rate_limit_logs` | `window_start` | default now() |
+| `rate_limit_logs` | `created_at` | default now() |
+| `blocked_ips` | `id` | PK; default gen_random_uuid() |
+| `blocked_ips` | `ip_address` | obrigatório |
+| `blocked_ips` | `blocked_by` | FK → users.id |
+| `blocked_ips` | `blocked_at` | default now() |
+| `blocked_ips` | `is_active` | default true |
+| `blocked_ips` | `created_at` | default now() |
+| `webhooks` | `id` | PK; default gen_random_uuid() |
+| `webhooks` | `name` | obrigatório |
+| `webhooks` | `url` | obrigatório |
+| `webhooks` | `events` | default '{}' |
+| `webhooks` | `headers` | default '{}' |
+| `webhooks` | `is_active` | default true |
+| `webhooks` | `retry_count` | default 3 |
+| `webhooks` | `timeout_seconds` | default 30 |
+| `webhooks` | `created_at` | default now() |
+| `webhooks` | `updated_at` | default now() |
+| `webhooks` | `created_by` | FK → users.id |
+| `webhooks` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `webhook_logs` | `id` | PK; default gen_random_uuid() |
+| `webhook_logs` | `webhook_id` | obrigatório; FK → webhooks.id ON DELETE CASCADE |
+| `webhook_logs` | `event_type` | obrigatório |
+| `webhook_logs` | `payload` | obrigatório |
+| `webhook_logs` | `attempt_number` | default 1 |
+| `webhook_logs` | `status` | default 'pending' |
+| `webhook_logs` | `created_at` | default now() |
+| `whatsapp_notification_settings` | `id` | PK; default gen_random_uuid() |
+| `whatsapp_notification_settings` | `enabled` | default false |
+| `whatsapp_notification_settings` | `recipient_numbers` | default '{}' |
+| `whatsapp_notification_settings` | `notify_critical` | default true |
+| `whatsapp_notification_settings` | `notify_high` | default true |
+| `whatsapp_notification_settings` | `notify_medium` | default false |
+| `whatsapp_notification_settings` | `notify_low` | default false |
+| `whatsapp_notification_settings` | `created_by` | FK → users.id |
+| `whatsapp_notification_settings` | `created_at` | default now() |
+| `whatsapp_notification_settings` | `updated_at` | default now() |
+| `whatsapp_message_logs` | `id` | PK; default gen_random_uuid() |
+| `whatsapp_message_logs` | `recipient_number` | obrigatório |
+| `whatsapp_message_logs` | `message_type` | default 'alert' |
+| `whatsapp_message_logs` | `message_content` | obrigatório |
+| `whatsapp_message_logs` | `status` | default 'pending' |
+| `whatsapp_message_logs` | `violation_id` | FK → security_violations.id |
+| `whatsapp_message_logs` | `created_at` | default now() |
+| `message_templates` | `id` | PK; default gen_random_uuid() |
+| `message_templates` | `name` | obrigatório |
+| `message_templates` | `template_type` | default 'violation_alert' |
+| `message_templates` | `channel` | default 'whatsapp' |
+| `message_templates` | `body` | obrigatório |
+| `message_templates` | `variables` | default '{}' |
+| `message_templates` | `is_default` | default false |
+| `message_templates` | `is_active` | default true |
+| `message_templates` | `created_by` | FK → users.id |
+| `message_templates` | `created_at` | default now() |
+| … +1246 linhas — lista completa em `context.json` | | |
+
+## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
+
+| Trigger | Quando | Tabela | Executa | Condição |
+|---|---|---|---|---|
+| on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
+| update_profiles_updated_at | BEFORE UPDATE | `profiles` | `update_updated_at_column` |  |
+| update_security_policies_updated_at | BEFORE UPDATE | `security_policies` | `update_updated_at_column` |  |
+| update_application_rules_updated_at | BEFORE UPDATE | `application_rules` | `update_updated_at_column` |  |
+| update_monitoring_settings_updated_at | BEFORE UPDATE | `monitoring_settings` | `update_updated_at_column` |  |
+| update_violation_rules_updated_at | BEFORE UPDATE | `violation_rules` | `update_updated_at_column` |  |
+| update_internet_access_settings_updated_at | BEFORE UPDATE | `internet_access_settings` | `update_updated_at_column` |  |
+| update_teams_updated_at | BEFORE UPDATE | `teams` | `update_updated_at_column` |  |
+| update_employees_updated_at | BEFORE UPDATE | `employees` | `update_updated_at_column` |  |
+| update_work_schedules_updated_at | BEFORE UPDATE | `work_schedules` | `update_updated_at_column` |  |
+| update_geofences_updated_at | BEFORE UPDATE | `geofences` | `update_updated_at_column` |  |
+| update_scheduled_report_settings_updated_at | BEFORE UPDATE | `scheduled_report_settings` | `update_updated_at_column` |  |
+| update_mobile_devices_updated_at | BEFORE UPDATE | `mobile_devices` | `update_updated_at_column` |  |
+| update_webhooks_updated_at | BEFORE UPDATE | `webhooks` | `update_updated_at_column` |  |
+| update_whatsapp_notification_settings_updated_at | BEFORE UPDATE | `whatsapp_notification_settings` | `update_updated_at_column` |  |
+| update_message_templates_updated_at | BEFORE UPDATE | `message_templates` | `update_updated_at_column` |  |
+| audit_employees | AFTER INSERT OR UPDATE OR DELETE | `employees` | `audit_trigger_func` |  |
+| audit_teams | AFTER INSERT OR UPDATE OR DELETE | `teams` | `audit_trigger_func` |  |
+| audit_violation_rules | AFTER INSERT OR UPDATE OR DELETE | `violation_rules` | `audit_trigger_func` |  |
+| audit_work_schedules | AFTER INSERT OR UPDATE OR DELETE | `work_schedules` | `audit_trigger_func` |  |
+| audit_geofences | AFTER INSERT OR UPDATE OR DELETE | `geofences` | `audit_trigger_func` |  |
+| audit_webhooks | AFTER INSERT OR UPDATE OR DELETE | `webhooks` | `audit_trigger_func` |  |
+| trigger_saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_saved_filters_updated_at` |  |
+| trigger_single_default_filter | BEFORE INSERT OR UPDATE | `saved_filters` | `ensure_single_default_filter` |  |
+| trigger_violation_comment_updated | BEFORE UPDATE | `violation_comments` | `update_violation_comment_updated_at` |  |
+| update_badges_updated_at | BEFORE UPDATE | `badges` | `update_updated_at_column` |  |
+| update_employee_points_updated_at | BEFORE UPDATE | `employee_points` | `update_updated_at_column` |  |
+| update_companies_updated_at | BEFORE UPDATE | `companies` | `update_updated_at_column` |  |
+| update_devices_updated_at | BEFORE UPDATE | `devices` | `update_updated_at_column` |  |
+| update_roles_updated_at | BEFORE UPDATE | `roles` | `update_roles_updated_at` |  |
+| saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_saved_filters_updated_at` |  |
+| trg_dlp_classifiers_updated | BEFORE UPDATE | `dlp_classifiers` | `update_updated_at_column` |  |
+| trg_dlp_policies_updated | BEFORE UPDATE | `dlp_policies` | `update_updated_at_column` |  |
+| trg_behavioral_baselines_updated | BEFORE UPDATE | `behavioral_baselines` | `update_updated_at_column` |  |
+| trg_risk_score_factors_updated | BEFORE UPDATE | `risk_score_factors` | `update_updated_at_column` |  |
+| trg_siem_connectors_updated_at | BEFORE UPDATE | `siem_connectors` | `update_updated_at_column` |  |
+| trg_siem_dispatch_security_violation | AFTER INSERT | `security_violations` | `enqueue_siem_event` |  |
+| trg_siem_dispatch_dlp_incident | AFTER INSERT | `dlp_incidents` | `enqueue_siem_event` |  |
+| trg_siem_dispatch_ueba | AFTER INSERT | `user_risk_scores` | `enqueue_siem_event` |  |
+| trg_app_categories_updated_at | BEFORE UPDATE | `app_categories` | `update_updated_at_column` |  |
+| update_saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_updated_at_column` |  |
+| trg_lvs_updated | BEFORE UPDATE | `live_view_sessions` | `update_updated_at_column` |  |
+| update_violation_disputes_updated_at | BEFORE UPDATE | `violation_disputes` | `update_updated_at_column` |  |
+| trg_sync_violation_dispute_status | AFTER INSERT OR UPDATE OF STATUS | `violation_disputes` | `sync_violation_dispute_status` |  |
+| update_slack_integrations_updated_at | BEFORE UPDATE | `slack_integrations` | `update_updated_at_column` |  |
+| trg_recording_sessions_updated_at | BEFORE UPDATE | `recording_sessions` | `update_updated_at_column` |  |
+| trg_retention_updated_at | BEFORE UPDATE | `data_retention_policies` | `update_updated_at_column` |  |
+| update_file_transfers_updated_at | BEFORE UPDATE | `file_transfers` | `update_updated_at_column` |  |
+| version_employees | BEFORE UPDATE | `employees` | `create_entity_version` | `OLD.* IS DISTINCT FROM NEW.*` |
+| update_whatsapp_templates_updated_at | BEFORE UPDATE | `whatsapp_templates` | `update_updated_at_column` |  |
+| update_whatsapp_config_updated_at | BEFORE UPDATE | `whatsapp_config` | `update_updated_at_column` |  |
+| sensitive_keywords_updated_at | BEFORE UPDATE | `sensitive_keywords` | `set_sensitive_keywords_updated_at` |  |
+| preenche_company_id | BEFORE INSERT | `security_violations` | `preenche_company_id_do_funcionario` |  |
+| preenche_company_id | BEFORE INSERT | `geofence_violations` | `preenche_company_id_do_funcionario` |  |
+| preenche_company_id | BEFORE INSERT | `mobile_devices` | `preenche_company_id_do_funcionario` |  |
+| preenche_company_id | BEFORE INSERT | `webhooks` | `preenche_company_id_do_criador` |  |
+| audit_user_roles | AFTER INSERT OR UPDATE OR DELETE | `user_roles` | `audit_trigger_func` |  |
+| trg_plan_change_requests_updated_at | BEFORE UPDATE | `plan_change_requests` | `touch_plan_change_requests_updated_at` |  |
+| trg_audit_logs_seal | BEFORE INSERT | `audit_logs` | `audit_logs_seal` |  |
+| trg_audit_logs_worm_update | BEFORE UPDATE | `audit_logs` | `audit_logs_worm` |  |
+| trg_audit_logs_worm_delete | BEFORE DELETE | `audit_logs` | `audit_logs_worm` |  |
+| trg_dsar_requests_updated_at | BEFORE UPDATE | `dsar_requests` | `touch_dsar_requests_updated_at` |  |
+| preenche_company_id | BEFORE INSERT | `alert_notification_settings` | `preenche_company_id_do_chamador` |  |
+| trg_compliance_frameworks_touch | BEFORE UPDATE | `compliance_frameworks` | `touch_compliance_updated_at` |  |
+| trg_compliance_evidence_touch | BEFORE UPDATE | `compliance_evidence` | `touch_compliance_updated_at` |  |
+| trg_log_company_region_change | AFTER INSERT OR UPDATE | `company_regions` | `log_company_region_change` |  |
+| trg_log_company_region_delete | AFTER DELETE | `company_regions` | `log_company_region_change` |  |
+| trg_dr_fill_metrics | BEFORE INSERT OR UPDATE | `dr_drills` | `dr_fill_metrics` |  |
+
+Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
+
+| Função | Mensagem | Origem |
+|---|---|---|
+| `audit_logs_worm` | audit_logs e append-only: DELETE recusado (registro %). Para remover dado pessoal use public.redact_audit_log_pii(id, motivo). | `supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql` |
+| `audit_logs_worm` | audit_logs e imutavel: UPDATE de conteudo recusado (registro %). | `supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql` |
+| `audit_logs_worm` | audit_logs: UPDATE permitido apenas pela redacao de PII (use public.redact_audit_log_pii). | `supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql` |
+| `redact_audit_log_pii` | redacao de audit_logs exige motivo | `supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql` |
+| `redact_audit_log_pii` | registro % inexistente ou ja redigido | `supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql` |
+| `verify_audit_chain` | verify_audit_chain exige papel de admin | `supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql` |
+| `audit_chain_status` | audit_chain_status exige papel de admin | `supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql` |
+| `sso_sync_provider_domains` | dominio ja vinculado a outro provedor de SSO ativo | `supabase/migrations/20261203220000_sso_empresarial_saml_oidc_scim.sql` |
+| `create_scim_token` | Somente o admin da empresa cria token SCIM. | `supabase/migrations/20261203220000_sso_empresarial_saml_oidc_scim.sql` |
+| `revoke_scim_token` | Token SCIM inexistente. | `supabase/migrations/20261203220000_sso_empresarial_saml_oidc_scim.sql` |
+| `revoke_scim_token` | Somente o admin da empresa revoga token SCIM. | `supabase/migrations/20261203220000_sso_empresarial_saml_oidc_scim.sql` |
+| `get_company_finops` | Somente o admin da empresa consulta o FinOps. | `supabase/migrations/20261203223000_multiregion_finops.sql` |
+| `snapshot_company_finops` | Somente o admin da empresa fecha o FinOps. | `supabase/migrations/20261203223000_multiregion_finops.sql` |
+| `dr_fill_metrics` | recovered_at (%) anterior a started_at (%) | `supabase/migrations/20261203233000_ha_failover_rto_rpo.sql` |
+| `dr_fill_metrics` | last_write_restored anterior a last_write_before_failure | `supabase/migrations/20261203233000_ha_failover_rto_rpo.sql` |
+| `dr_fill_metrics` | servico % nao tem objetivo de RTO/RPO em dr_objectives | `supabase/migrations/20261203233000_ha_failover_rto_rpo.sql` |
+| `create_evidence_export` | insufficient_privilege: so admin cria pacote de custodia | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
+| `create_evidence_export` | titulo e motivo do pedido sao obrigatorios | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
+| `create_evidence_export` | intervalo invalido: % a % | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
+| `create_evidence_export` | nenhum registro de auditoria no intervalo/filtro informado | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
+| `verify_evidence_export` | insufficient_privilege: so admin verifica pacote de custodia | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
+| `verify_evidence_export` | pacote % nao existe | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
+| `focus_blocks_for_day` | insufficient_privilege: sem acesso a empresa do colaborador | `supabase/migrations/20261203241000_focus_time.sql` |
+| `focus_daily_summary` | insufficient_privilege: sem acesso a empresa | `supabase/migrations/20261203241000_focus_time.sql` |
+
+## E. Estados, máquinas de estado e transições
+
+### E.1 Colunas de status no banco
+
+| Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
+|---|---|---|---|
+| `application_rules` | `status` | `allowed`, `blocked`, `monitored` | `monitored` |
+| `security_violations` | `status` | `dismissed`, `investigating`, `open`, `resolved` | `open` |
+| `security_violations` | `dispute_status` | `approved`, `pending`, `rejected`, `under_review`, `withdrawn` |  |
+| `employees` | `status` | **livre (sem enum/CHECK)** | `active` |
+| `overtime_requests` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `webhooks` | `last_status` | **livre (sem enum/CHECK)** |  |
+| `webhook_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `whatsapp_message_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `violation_actions` | `previous_status` | **livre (sem enum/CHECK)** |  |
+| `violation_actions` | `new_status` | **livre (sem enum/CHECK)** |  |
+| `password_reset_requests` | `status` | `approved`, `pending`, `rejected` | `pending` |
+| `projects` | `status` | **livre (sem enum/CHECK)** | `active` |
+| `tasks` | `status` | **livre (sem enum/CHECK)** | `todo` |
+| `time_entries` | `status` | **livre (sem enum/CHECK)** | `active` |
+| `employee_status` | `status` | **livre (sem enum/CHECK)** | `offline` |
+| `timesheets` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `attendance_records` | `status` | **livre (sem enum/CHECK)** | `present` |
+| `siem_event_outbox` | `status` | `pending`, `sent`, `failed`, `dead_letter` | `pending` |
+| `siem_delivery_log` | `status` | **livre (sem enum/CHECK)** |  |
+| `edge_function_logs` | `status` | **livre (sem enum/CHECK)** |  |
+| `live_view_sessions` | `status` | `active`, `denied`, `ended`, `error`, `pending` | `pending` |
+| `live_view_sessions` | `consent_state` | `denied`, `granted`, `not_required`, `pending`, `timeout` | `pending` |
+| `violation_disputes` | `status` | `approved`, `pending`, `rejected`, `under_review`, `withdrawn` | `pending` |
+| `slack_notification_dlq` | `last_status` | **livre (sem enum/CHECK)** |  |
+| `recording_sessions` | `status` | `completed`, `expired`, `failed`, `recording` | `recording` |
+| `whatsapp_templates` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `reports` | `status` | `completed`, `failed`, `generating`, `pending` | `pending` |
+| `report_logs` | `status` | **livre (sem enum/CHECK)** | `success` |
+| `sync_logs` | `status` | **livre (sem enum/CHECK)** | `success` |
+| `subscriptions` | `status` | `active`, `cancelled`, `inactive`, `past_due`, `trialing` | `active` |
+| `plan_change_requests` | `status` | `approved`, `cancelled`, `contacted`, `pending`, `rejected` | `pending` |
+| `dsar_requests` | `status` | `cancelled`, `fulfilled`, `in_progress`, `pending`, `rejected` | `pending` |
+| `compliance_evidence` | `status` | `met`, `not_applicable`, `not_met`, `pending` | `pending` |
+| `evidence_exports` | `status` | `adulterado`, `pendente`, `selado`, `verificado` | `pendente` |
+| `fonte_sync_runs` | `status` | `em_andamento`, `falha`, `parcial`, `sucesso` | `em_andamento` |
+| `colaboradores_espelho` | `status` | **livre (sem enum/CHECK)** |  |
+
+### E.2 Mapas de transição declarados no código
+
+_nenhum mapa explícito encontrado — transições só existem implicitamente nos `if`s (veja E.3)_
+
+### E.3 Valores de status usados no código (escreve / compara / filtra)
+
+| Campo | Valor | Uso | Onde |
+|---|---|---|---|
+| `type` | `ADD_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
+| `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
+| `type` | `Feature` | compara | `src/components/geofence/PolygonUpload.tsx` |
+| `type` | `FeatureCollection` | compara | `src/components/geofence/PolygonUpload.tsx` |
+| `type` | `Polygon` | compara, escreve | `src/components/geofence/PolygonUpload.tsx`<br>`src/hooks/useGeofencingPage.ts`<br>`supabase/functions/check-geofence/index.ts` |
+| `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
+| `type` | `SKIP_WAITING` | compara, escreve | `public/sw-enhanced.js`<br>`src/hooks/useServiceWorker.ts` |
+| `type` | `Tipo` | escreve | `supabase/functions/_shared/violationEmail.ts` |
+| `type` | `Type` | escreve | `supabase/functions/_shared/violationEmail.ts` |
+| `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
+| `type` | `abnormal_user_activity` | escreve | `supabase/functions/predict-anomaly/index.ts` |
+| `type` | `action` | escreve | `src/hooks/useSmartSuggestions.ts` |
+| `type` | `actions` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `activity` | compara, escreve | `src/components/GenerateReportDialog.tsx`<br>`src/types/report.ts`<br>`supabase/functions/generate-report/index.ts`<br>`supabase/functions/natural-language-query/index.ts` |
+| `type` | `added` | compara, escreve | `src/components/versions/EntityVersionsPanel.tsx`<br>`src/hooks/useVersions.ts`<br>`src/types/subscription.ts` |
+| `type` | `alerts` | escreve | `src/hooks/useDashboardLayout.ts` |
+| `type` | `all` | compara, escreve | `src/hooks/useDevicesPage.ts`<br>`src/pages/IntegrationSettingsPage.tsx`<br>`src/utils/violationsPdf.ts` |
+| `type` | `allow` | compara | `src/hooks/useInternetAccessPage.ts` |
+| `type` | `anomaly` | compara, escreve | `src/hooks/useBehaviorPatterns.ts`<br>`supabase/functions/generate-insights/index.ts` |
+| `type` | `api` | compara, escreve | `src/pages/IntegrationSettingsPage.tsx` |
+| `type` | `application` | escreve | `src/hooks/useActivities.ts`<br>`src/types/activity.ts` |
+| `type` | `area` | escreve | `src/hooks/useChartAnnotations.ts` |
+| `type` | `array` | escreve | `src/hooks/useExport.ts` |
+| `type` | `attendance` | compara | `supabase/functions/generate-report/index.ts` |
+| `type` | `block` | compara, escreve | `src/hooks/useInternetAccessPage.ts`<br>`src/pages/InternetAccessPage.tsx` |
+| `type` | `blocked_site` | escreve | `src/hooks/useViolationRulesPage.ts` |
+| `type` | `body` | escreve | `supabase/functions/send-whatsapp/index.ts` |
+| `type` | `boolean` | escreve | `desktop-agent/src/main.ts` |
+| `type` | `broadcast` | escreve | `src/hooks/useLiveViewSession.ts` |
+| `type` | `button` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `candidate-pair` | compara | `src/hooks/useLiveViewSession.ts` |
+| `type` | `card` | escreve | `src/types/billing.ts` |
+| `type` | `changed` | compara, escreve | `src/components/versions/EntityVersionsPanel.tsx`<br>`src/hooks/useVersions.ts` |
+| `type` | `chart` | escreve | `src/hooks/useDashboardLayout.ts` |
+| `type` | `circle` | compara, escreve | `src/hooks/useGeofencingPage.ts`<br>`src/pages/GeofencingPage.tsx` |
+| `type` | `company` | compara, escreve | `src/pages/OrgChartPage.tsx` |
+| `type` | `context` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `custom` | compara, escreve | `src/components/EmptyStates.tsx`<br>`src/hooks/useDashboardLayout.ts` |
+| `type` | `department` | compara, escreve | `src/pages/OrgChartPage.tsx` |
+| `type` | `desktop` | escreve | `src/types/session.ts` |
+| `type` | `deviation` | compara, escreve | `src/hooks/useBehaviorPatterns.ts`<br>`supabase/functions/behavior-pattern/index.ts` |
+| `type` | `dlp_incident` | escreve | `src/hooks/useMitreMappingPage.ts` |
+| `type` | `dragenter` | compara | `src/components/geofence/PolygonUpload.tsx` |
+| `type` | `dragleave` | compara | `src/components/geofence/PolygonUpload.tsx` |
+| `type` | `dragover` | compara | `src/components/geofence/PolygonUpload.tsx` |
+| `type` | `email` | escreve | `src/hooks/useIntegrations.ts`<br>`src/pages/IntegrationsPage.tsx`<br>`src/types/alert.ts` |
+| `type` | `employee` | compara, escreve | `src/pages/OrgChartPage.tsx`<br>`supabase/functions/natural-language-query/index.ts` |
+| `type` | `employees` | escreve | `src/hooks/useDashboardLayout.ts` |
+| `type` | `entry` | escreve | `src/types/geofence.types.ts` |
+| `type` | `error` | escreve | `src/stores/toastStore.ts`<br>`src/types/async.types.ts` |
+| `type` | `header` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `image` | escreve | `src/types/attachment.ts` |
+| `type` | `image_url` | escreve | `supabase/functions/ocr-screenshot/index.ts` |
+| `type` | `inbound-rtp` | compara | `src/hooks/useLiveViewSession.ts` |
+| `type` | `info` | escreve | `src/components/dashboard/NotificationsWidget.tsx`<br>`src/hooks/useNotifications.ts`<br>`src/lib/stores.ts`<br>`src/stores/notificationStore.ts` |
+| `type` | `item` | escreve | `src/hooks/useSmartRecommendations.ts` |
+| `type` | `keystroke` | compara | `supabase/functions/generate-report/index.ts` |
+| `type` | `largest-contentful-paint` | escreve | `src/lib/performanceBudget.ts` |
+| `type` | `layout-shift` | escreve | `src/lib/performanceBudget.ts` |
+| `type` | `line` | escreve | `src/hooks/useChartAnnotations.ts` |
+| `type` | `loading` | compara, escreve | `src/stores/toastStore.ts`<br>`src/types/async.types.ts` |
+| `type` | `local` | compara, escreve | `src/hooks/useStorage.ts` |
+| `type` | `location_request` | escreve | `src/hooks/useMobileDevices.ts` |
+| `type` | `login` | escreve | `src/hooks/useSessionActivity.ts` |
+| `type` | `login_failed` | compara | `src/components/security/SessionHistoryTab.tsx` |
+| `type` | `login_success` | compara | `src/components/security/SessionHistoryTab.tsx` |
+| `type` | `logout` | compara | `src/components/security/SessionHistoryTab.tsx` |
+| `type` | `lowercase` | escreve | `src/types/import.ts` |
+| `type` | `mrkdwn` | escreve | `src/hooks/useSlackNotification.ts`<br>`supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `natural-language-search` | escreve | `src/hooks/useNaturalLanguageSearch.ts` |
+| `type` | `new_device` | compara | `src/components/security/SessionHistoryTab.tsx` |
+| `type` | `number` | escreve | `src/types/analytics.types.ts` |
+| `type` | `oauthbearertoken` | escreve | `supabase/functions/scim-v2/index.ts` |
+| `type` | `password` | compara | `src/components/ui/input.tsx` |
+| `type` | `percentage` | escreve | `src/types/subscription.ts` |
+| `type` | `phone` | compara | `src/components/security/MFAStatusTab.tsx`<br>`src/components/security/UnifiedMFAPanel.tsx`<br>`src/lib/mfa/mfaSimulator.ts` |
+| `type` | `plain_text` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `policy` | escreve | `supabase/functions/smart-recommendations/index.ts` |
+| `type` | `policy_acknowledgment` | escreve | `src/hooks/usePolicyAckPendings.ts`<br>`src/hooks/usePolicyAcknowledgments.ts` |
+| `type` | `polygon` | compara, escreve | `src/hooks/useGeofencingPage.ts`<br>`supabase/functions/check-geofence/index.ts` |
+| `type` | `positive` | escreve | `src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useSmartRecommendations.ts` |
+| `type` | `previous_period` | escreve | `src/types/analytics.types.ts` |
+| `type` | `print_attempt` | escreve | `src/data/mockData.ts` |
+| `type` | `private` | compara | `supabase/functions/_shared/webPush_test.ts` |
+| `type` | `productivity` | compara, escreve | `supabase/functions/generate-report/index.ts`<br>`supabase/functions/smart-recommendations/index.ts` |
+| `type` | `public-key` | escreve | `src/hooks/useWebAuthn.ts` |
+| `type` | `push` | escreve | `src/pages/IntegrationsPage.tsx` |
+| `type` | `ranking` | escreve | `src/hooks/useDashboardLayout.ts` |
+| `type` | `recent` | escreve | `src/types/search.types.ts` |
+| `type` | `recommendation` | escreve | `supabase/functions/generate-insights/index.ts` |
+| `type` | `recovery` | escreve | `supabase/functions/send-password-reset/index.ts` |
+| `type` | `refresh` | escreve | `src/types/widget.types.ts` |
+| `type` | `registration` | escreve, filtra | `src/hooks/useWebAuthn.ts` |
+| `type` | `relative` | escreve | `src/types/analytics.types.ts` |
+| `type` | `removed` | compara, escreve | `src/components/versions/EntityVersionsPanel.tsx`<br>`src/hooks/useVersions.ts` |
+| `type` | `resource` | escreve | `supabase/functions/smart-recommendations/index.ts` |
+| `type` | `routine` | compara, escreve | `src/hooks/useBehaviorPatterns.ts`<br>`supabase/functions/behavior-pattern/index.ts` |
+| `type` | `saml` | escreve | `src/types/auth.types.ts` |
+| `type` | `sawtooth` | escreve | `src/utils/notificationSound.ts` |
+| `type` | `screenshot` | escreve | `src/types/violation.types.ts` |
+| `type` | `section` | escreve | `src/hooks/useSlackNotification.ts`<br>`supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `security` | escreve | `src/hooks/useDashboardLayout.ts`<br>`src/types/alert.ts`<br>`supabase/functions/smart-recommendations/index.ts` |
+| `type` | `security_violation` | escreve | `src/hooks/useMitreMappingPage.ts` |
+| `type` | `separator` | escreve | `desktop-agent/src/main.ts` |
+| `type` | `sine` | escreve | `src/utils/notificationSound.ts` |
+| `type` | `spring` | escreve | `src/components/AppSidebar.tsx` |
+| `type` | `square` | escreve | `src/utils/notificationSound.ts` |
+| `type` | `stats` | escreve | `src/hooks/useDashboardLayout.ts` |
+| `type` | `string` | compara, escreve | `desktop-agent/src/main.ts`<br>`src/hooks/useCommandSearch.ts` |
+| `type` | `success` | escreve | `src/components/ui/alert.tsx`<br>`src/hooks/useAlert.ts`<br>`src/hooks/useSnackbar.ts`<br>`src/stores/toastStore.ts`<br>`src/types/async.types.ts` |
+| `type` | `summary` | compara | `supabase/functions/generate-report/index.ts` |
+| `type` | `sync` | escreve | `src/types/integration.ts` |
+| `type` | `team` | compara, escreve | `src/pages/OrgChartPage.tsx` |
+| `type` | `template` | escreve | `supabase/functions/send-whatsapp/index.ts` |
+| `type` | `text` | compara, escreve | `src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/stores/clipboardStore.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>`supabase/functions/send-whatsapp/index.ts` |
+| `type` | `time` | escreve | `src/types/application.ts` |
+| `type` | `timeZoneName` | compara | `src/utils/timezone.ts` |
+| `type` | `tipo` | escreve | `src/hooks/useSmartRecommendationsPage.ts` |
+| `type` | `totp` | compara | `src/components/MFAEnroll.tsx`<br>`src/components/security/MFAStatusTab.tsx`<br>`src/components/security/UnifiedMFAPanel.tsx`<br>`src/lib/mfa/mfaSimulator.ts` |
+| `type` | `trend` | escreve | `supabase/functions/behavior-pattern/index.ts`<br>`supabase/functions/generate-insights/index.ts` |
+| `type` | `up` | escreve | `src/components/ui/Feedback.tsx` |
+| `type` | `user` | escreve | `src/types/report.types.ts` |
+| `type` | `violation` | escreve | `supabase/functions/natural-language-query/index.ts` |
+| `type` | `violations` | compara | `supabase/functions/generate-report/index.ts` |
+| `type` | `webhook` | escreve | `src/hooks/useIntegrations.ts`<br>`src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
+| `type` | `whatsapp` | escreve | `src/hooks/useIntegrations.ts`<br>`src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
+| `type` | `window` | escreve | `public/push-sw.js` |
+| `type` | `work` | escreve | `supabase/functions/_shared/scim.ts` |
+| `status` | `CHANNEL_ERROR` | compara | `src/hooks/useViolationsRealtime.ts` |
+| `status` | `Excelente` | compara | `src/utils/pdfExport.ts` |
+| `status` | `Regular` | compara | `src/utils/pdfExport.ts` |
+| `status` | `SUBSCRIBED` | compara | `src/hooks/useRealtime.ts` |
+| `status` | `TIMED_OUT` | compara | `src/hooks/useViolationsRealtime.ts` |
+| `status` | `absent` | compara | `src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx` |
+| `status` | `acknowledged` | escreve | `src/pages/ViolationDetailPage.tsx` |
+| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/components/security/SessionIndicator.tsx`<br>`src/components/ui/data-display.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useAPIKeys.ts`<br>… +23 |
+| `status` | `adulterado` | compara | `src/pages/admin/ForensicsPage.tsx` |
+| `status` | `all` | compara, escreve | `src/components/ViolationsDrilldownDialog.tsx`<br>`src/hooks/useDevicesPage.ts`<br>`src/hooks/usePlanChangeRequests.ts`<br>`src/hooks/useRecordingSessions.ts`<br>`src/utils/violationsPdf.ts` |
+| `status` | `allowed` | compara, escreve | `src/components/ApplicationRuleRow.tsx`<br>`src/data/settingsData.ts`<br>`src/hooks/useSettings.ts`<br>`src/pages/Settings.tsx` |
+| `status` | `approved` | compara, escreve | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/hooks/useOvertimeRequests.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/hooks/useWorkSchedulesPage.ts`<br>… +2 |
+| `status` | `archived` | escreve | `src/hooks/useBulkActions.ts` |
+| `status` | `authorizing` | compara | `src/pages/LiveViewPage.tsx` |
+| `status` | `backing-up` | escreve | `src/hooks/useBackup.ts` |
+| `status` | `blocked` | compara | `src/pages/Settings.tsx` |
+| `status` | `busy` | compara | `src/hooks/useMonitoringPage.ts` |
+| `status` | `cancelled` | escreve | `src/hooks/useDsarRequests.ts`<br>`src/hooks/usePlanChangeRequests.ts` |
+| `status` | `completed` | compara, escreve, filtra | `seed/generate_time_entries.cjs`<br>`src/components/ScreenCapturesCard.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/hooks/useReportsPage.ts`<br>`src/pages/AttendancePage.tsx`<br>… +5 |
+| `status` | `compliant` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/CompliancePage.tsx` |
+| `status` | `configured` | compara | `src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
+| `status` | `connected` | compara, escreve | `src/hooks/useServerSentEvents.ts`<br>`src/hooks/useWebSocket.ts`<br>`src/stores/integrationStore.ts`<br>`src/stores/websocketStore.ts` |
+| `status` | `connecting` | compara, escreve | `src/pages/LiveViewPage.tsx`<br>`src/stores/websocketStore.ts` |
+| `status` | `contacted` | compara | `src/pages/admin/PlanRequestsPage.tsx` |
+| `status` | `current` | compara | `src/components/ui/progress/StepProgress.tsx` |
+| `status` | `dead_letter` | compara | `src/hooks/useSIEMPage.ts` |
+| `status` | `degraded` | compara | `src/components/dashboard/SystemStatusWidget.tsx`<br>`supabase/functions/health-check/index.ts` |
+| `status` | `delivered` | compara | `src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx` |
+| `status` | `desligado` | compara | `supabase/functions/sync-fonte-externa/index.ts` |
+| `status` | `disconnected` | escreve | `src/stores/websocketStore.ts` |
+| `status` | `dismissed` | compara | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts` |
+| `status` | `done` | compara | `src/pages/ProjectsPage.tsx` |
+| `status` | `down` | compara | `src/components/dashboard/SystemStatusWidget.tsx` |
+| `status` | `em_andamento` | compara, escreve | `src/hooks/useFontesEspelho.ts`<br>`src/pages/FontesSincronizacaoPage.tsx`<br>`supabase/functions/sync-fonte-externa/index.ts` |
+| `status` | `ended` | compara, escreve | `src/hooks/useLiveViewSession.ts`<br>`src/pages/LiveViewPage.tsx` |
+| `status` | `error` | compara, escreve | `src/components/ui/input.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useImage.ts`<br>`src/pages/VerifyReportPage.tsx`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>… +2 |
+| `status` | `expired` | compara, escreve, filtra | `src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingStorageCost.ts`<br>`supabase/functions/expire-recordings/index.ts` |
+| `status` | `expiring` | compara | `src/components/security/SessionIndicator.tsx` |
+| `status` | `failed` | compara, escreve | `src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingSessions.ts`<br>`src/hooks/useReportsPage.ts`<br>`src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>… +5 |
+| `status` | `failure` | escreve | `supabase/functions/siem-forwarder/index.ts` |
+| `status` | `falha` | escreve | `supabase/functions/sync-fonte-externa/index.ts` |
+| `status` | `found_only` | compara | `src/pages/VerifyReportPage.tsx` |
+| `status` | `fulfilled` | compara | `src/hooks/useCompliance.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>`supabase/functions/send-push-notification/index.ts` |
+| `status` | `generating` | compara, escreve | `src/hooks/useReportsPage.ts`<br>`supabase/functions/generate-report/index.ts` |
+| `status` | `good` | escreve | `src/components/ui/SecurityScoreDashboard.tsx` |
+| `status` | `granted` | compara | `desktop-agent/src/services/permissions.ts` |
+| `status` | `healthy` | compara, escreve | `src/types/api.types.ts`<br>`supabase/functions/health-check/index.ts` |
+| `status` | `idle` | compara, escreve | `src/hooks/useAsync.ts`<br>`src/hooks/useBackup.ts`<br>`src/hooks/useMonitoringPage.ts`<br>`src/pages/LiveViewPage.tsx` |
+| `status` | `in_progress` | compara, escreve | `src/hooks/useDsarRequests.ts`<br>`src/pages/admin/DsarRequestsPage.tsx` |
+| `status` | `inactive` | compara | `src/pages/IntegrationsPage.tsx` |
+| `status` | `investigating` | compara | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx` |
+| `status` | `late` | compara | `src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx` |
+| `status` | `live` | compara | `src/pages/LiveViewPage.tsx` |
+| `status` | `loaded` | compara | `src/hooks/useImage.ts` |
+| `status` | `loading` | compara | `src/components/ui/StatusBadge.tsx`<br>`src/hooks/useImage.ts`<br>`src/pages/VerifyReportPage.tsx` |
+| `status` | `met` | compara | `src/hooks/useComplianceFrameworks.ts` |
+| `status` | `mismatch` | compara | `src/pages/VerifyReportPage.tsx` |
+| `status` | `monitored` | compara | `src/pages/Settings.tsx` |
+| `status` | `no-text` | compara | `src/components/ScreenCapturesCard.tsx` |
+| `status` | `non-compliant` | compara | `src/hooks/useCompliance.ts`<br>`src/pages/CompliancePage.tsx` |
+| `status` | `none` | compara, escreve | `src/components/ui/avatar.tsx` |
+| `status` | `normal` | escreve | `src/hooks/useRealTimeMonitor.ts` |
+| `status` | `not_applicable` | compara | `src/hooks/useComplianceFrameworks.ts`<br>`src/pages/admin/ComplianceFrameworksPage.tsx` |
+| `status` | `not_found` | compara | `src/pages/VerifyReportPage.tsx` |
+| `status` | `not_met` | compara | `src/hooks/useComplianceFrameworks.ts` |
+| `status` | `offline` | compara, escreve | `src/hooks/useMonitoringPage.ts`<br>`src/pages/TimeClockPage.tsx` |
+| `status` | `ok` | compara, escreve | `src/hooks/useDisasterRecovery.ts`<br>`src/pages/admin/DisasterRecoveryPage.tsx`<br>`src/pages/admin/IceDiagnosticsPage.tsx`<br>`src/utils/escalationAuditPdf.ts` |
+| `status` | `online` | compara, escreve, filtra | `src/data/mockData.ts`<br>`src/hooks/useActiveEmployees.ts`<br>`src/hooks/useMonitoringPage.ts`<br>`src/pages/TimeClockPage.tsx` |
+| `status` | `open` | compara, escreve | `src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useSecurityMetrics.ts`<br>`src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx`<br>… +2 |
+| `status` | `operational` | escreve | `src/components/dashboard/SystemStatusWidget.tsx` |
+| `status` | `overdue` | compara | `src/stores/billingStore.ts` |
+| `status` | `partial` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/admin/IceDiagnosticsPage.tsx` |
+| `status` | `pass` | escreve | `src/types/api.types.ts` |
+| `status` | `pendente` | escreve | `src/hooks/useEvidenceExports.ts` |
+| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>… +24 |
+| `status` | `present` | compara, escreve | `src/hooks/useEmployees.ts`<br>`src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx`<br>`supabase/functions/_shared/agentEvents.ts`<br>`supabase/functions/_shared/agentEvents_test.ts` |
+| `status` | `processing` | compara | `src/components/ScreenCapturesCard.tsx` |
+| `status` | `rate_limited` | escreve | `supabase/functions/health-check/index.ts` |
+| `status` | `read` | compara | `src/hooks/useWhatsAppIntegrationPage.ts` |
+| `status` | `recording` | compara, escreve, filtra | `src/components/recordings/RecordingPlayer.tsx`<br>`src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingSessions.ts`<br>`supabase/functions/expire-recordings/index.ts`<br>`supabase/functions/upload-recording-chunk/index.ts` |
+| `status` | `redacted` | compara | `src/components/ScreenCapturesCard.tsx` |
+| `status` | `rejected` | compara, escreve | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/hooks/useDsarRequests.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useWorkSchedulesPage.ts`<br>`supabase/functions/send-push-notification/index.ts` |
+| `status` | `resolved` | compara, escreve | `src/hooks/useSecurityMetrics.ts`<br>`src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx` |
+| `status` | `restore_falhou` | compara | `src/pages/admin/DisasterRecoveryPage.tsx` |
+| `status` | `restoring` | escreve | `src/hooks/useBackup.ts` |
+| `status` | `revoked` | escreve | `src/hooks/useAPIKeys.ts` |
+| `status` | `sent` | compara, escreve | `src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>`supabase/functions/siem-forwarder/index.ts` |
+| `status` | `status` | escreve | `src/utils/accessibility.ts` |
+| `status` | `strict_ok` | compara | `src/pages/VerifyReportPage.tsx` |
+| `status` | `success` | compara, escreve | `src/components/admin/SlackFallbackSettingsCard.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`src/components/ui/input.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useSIEMPage.ts`<br>… +8 |
+| `status` | `trialing` | compara | `src/hooks/useSubscription.ts` |
+| `status` | `under_review` | compara | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useDisputeMetrics.ts` |
+| `status` | `unhealthy` | escreve | `supabase/functions/health-check/index.ts` |
+| `status` | `unknown` | compara | `desktop-agent/src/services/permissions.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>`src/pages/admin/ComplianceFrameworksPage.tsx` |
+| `status` | `unverified` | compara, escreve | `src/hooks/useMFA.ts`<br>`src/lib/mfa/mfaSimulator.ts` |
+| `status` | `verificado` | compara | `src/pages/admin/ForensicsPage.tsx` |
+| `status` | `verified` | compara, escreve | `src/components/MFASettings.tsx`<br>`src/components/security/MFAStatusTab.tsx`<br>`src/components/security/UnifiedMFAPanel.tsx`<br>`src/hooks/useMFA.ts`<br>`src/hooks/useReauthentication.ts`<br>… +1 |
+| `status` | `waiting_consent` | compara | `src/pages/LiveViewPage.tsx` |
+| `status` | `warn` | compara | `src/utils/escalationAuditPdf.ts` |
+| `status` | `warning` | compara | `src/components/ui/input.tsx` |
+| `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/index.ts`<br>`supabase/functions/admin-remove-user/index.ts`<br>`supabase/functions/delete-user-data/index.ts` |
+| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>`src/providers/AuthProvider.tsx`<br>… +12 |
+| `role` | `developer` | escreve | `src/components/AddEmployeeDialog.tsx` |
+| `role` | `inactive` | escreve | `supabase/functions/scim-v2/index.ts` |
+| `role` | `object` | compara | `src/pages/UsersPage.tsx` |
+| `role` | `super_admin` | compara | `supabase/functions/award-gamification-points/index.ts` |
+| `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`src/services/authService.ts`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts` |
+| `step` | `camera` | compara | `src/components/PolicyAcknowledgmentDialog.tsx` |
+| `step` | `choose` | compara | `src/components/MFAEnroll.tsx` |
+| `step` | `complete` | compara | `src/components/ui/TwoFactorWizard.tsx` |
+| `step` | `confirm` | compara | `src/components/PolicyAcknowledgmentDialog.tsx` |
+| `step` | `intro` | compara | `src/components/PolicyAcknowledgmentDialog.tsx`<br>`src/components/ui/TwoFactorWizard.tsx` |
+| `step` | `phone` | compara | `src/components/security/MFAPhoneEnroll.tsx` |
+| `step` | `qrcode` | compara | `src/components/MFAEnroll.tsx` |
+| `step` | `setup` | compara | `src/components/ui/TwoFactorWizard.tsx` |
+| `step` | `verify` | compara | `src/components/security/MFAPhoneEnroll.tsx`<br>`src/components/ui/TwoFactorWizard.tsx` |
+| `state` | `active` | compara | `src/pages/admin/PolicyExemptionsPage.tsx` |
+| `state` | `all` | compara | `src/hooks/usePolicyExemptionsPage.ts` |
+| `state` | `collapsed` | compara | `src/components/ui/sidebar.tsx` |
+| `state` | `denied` | compara, escreve | `src/hooks/useLiveViewSession.ts` |
+| `state` | `error` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
+| `state` | `expanded` | escreve | `src/components/ui/sidebar.tsx` |
+| `state` | `granted` | compara | `src/hooks/useLiveViewSession.ts` |
+| `state` | `half-open` | compara | `src/lib/circuitBreaker.ts` |
+| `state` | `idle` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
+| `state` | `inactive` | compara | `src/hooks/useMediaRecorder.ts` |
+| `state` | `installed` | compara | `src/hooks/useServiceWorker.ts` |
+| `state` | `loading` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
+| `state` | `met` | escreve | `src/hooks/useComplianceFrameworks.ts` |
+| `state` | `not_applicable` | escreve | `src/hooks/useComplianceFrameworks.ts` |
+| `state` | `not_met` | escreve | `src/hooks/useComplianceFrameworks.ts` |
+| `state` | `not_required` | compara | `src/hooks/useLiveViewSession.ts` |
+| `state` | `open` | compara | `src/lib/circuitBreaker.ts` |
+| `state` | `paused` | compara | `src/hooks/useMediaRecorder.ts` |
+| `state` | `pending` | compara, escreve | `src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useLiveViewSession.ts`<br>`src/pages/LiveViewPage.tsx` |
+| `state` | `recording` | compara | `src/hooks/useMediaRecorder.ts` |
+| `state` | `succeeded` | compara | `src/hooks/useLiveViewSession.ts` |
+| `state` | `success` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
+| `state` | `suspended` | compara | `src/utils/notificationSound.ts` |
+| `state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
+| `state` | `unknown` | escreve | `src/hooks/useComplianceFrameworks.ts` |
+| `consent_state` | `denied` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
+| `consent_state` | `granted` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
+| `consent_state` | `not_required` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
+| `consent_state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
+| `siem_outbox_status` | `pending` | escreve | `src/integrations/supabase/types.ts` |
+
+### E.4 Enums e listas de valores
+
+| Nome | Valores | Onde |
+|---|---|---|
+| app_role | `admin`, `user` | banco |
+| siem_connector_type | `splunk_hec`, `microsoft_sentinel`, `syslog_cef`, `generic_webhook` | banco |
+| siem_event_type | `security_violation`, `dlp_incident`, `ueba_anomaly`, `auth_event`, `policy_change` | banco |
+| siem_outbox_status | `pending`, `sent`, `failed`, `dead_letter` | banco |
+| user_role_type | `viewer`, `supervisor`, `manager`, `admin`, `super_admin` | banco |
+| violation_rule_type | `blocked_site`, `blocked_keyword`, `blocked_app`, `blocked_file_extension`, `work_hours` | banco |
+| DisplayServer | x11 \| wayland \| not-linux | `desktop-agent/src/services/displayServer.ts` |
+| CloudFallbackReason | sem_motor_local \| imagem_grande \| confianca_baixa | `desktop-agent/src/services/ocrCloud.ts` |
+| PermissionKind | screen \| accessibility | `desktop-agent/src/services/permissions.ts` |
+| PermissionStatus | granted \| denied \| not-applicable \| unknown | `desktop-agent/src/services/permissions.ts` |
+| EmptyStateType | no-data \| no-results \| no-users \| no-files \| no-activity \| no-violations \| no-reports \| no-settings \| error \| offline \| no-permission \| coming-soon \| no-database \| no-filters \| no-schedule \| custom | `src/components/EmptyStates.tsx` |
+| ChartType | line \| bar \| area \| pie | `src/components/dashboard/chart/ChartTypeSwitcher.tsx` |
+| AlertSeverity | critical \| high \| medium \| low | `src/components/security/SecurityAlertsTab.tsx` |
+| AuditCategory | auth \| data \| admin \| system \| security | `src/components/security/SecurityAuditLog.tsx` |
+| AuditSeverity | info \| warning \| error \| critical | `src/components/security/SecurityAuditLog.tsx` |
+| LoginEventType | login_success \| login_failed \| new_device \| logout | `src/components/security/SessionHistoryTab.tsx` |
+| ThreatLevel | critical \| high \| medium \| low \| none | `src/components/security/indicators/ThreatLevelBadge.tsx` |
+| StatusType | active \| inactive \| pending \| success \| error \| warning \| info \| loading \| paused \| stopped \| online \| offline \| visible \| hidden \| locked \| unlocked \| secure \| insecure \| verified \| idle \| busy \| default | `src/components/ui/StatusBadge.tsx` |
+| PUBLIC_ROUTES | ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.FORGOT_PASSWORD, ROUTES.RESET_PASSWORD, ROUTES.VERIFY_EMAIL, | `src/constants/routes.ts` |
+| ADMIN_ROUTES | ROUTES.ADMIN, ROUTES.ADMIN_USERS, ROUTES.ADMIN_ROLES, ROUTES.ADMIN_DEPARTMENTS, ROUTES.ADMIN_TEAMS, ROUTES.ADMIN_AUDIT, ROUTES.ADMIN_SECURITY, ROUTES.ADMIN_COMPLIANCE_FRAMEWORKS, ROUTES.ADMIN_SCREEN_PRIVACY, ROUTES.ADMIN_FINOPS, ROUTES.ADMIN_DISASTER_RECOVERY, ROUTES.ADMIN_FORENSICS, ROUTES.ADMIN_BE … | `src/constants/routes.ts` |
+| SETTINGS_ROUTES | ROUTES.SETTINGS, ROUTES.SETTINGS_PROFILE, ROUTES.SETTINGS_SECURITY, ROUTES.SETTINGS_NOTIFICATIONS, ROUTES.SETTINGS_INTEGRATIONS, ROUTES.SETTINGS_BILLING, ROUTES.SETTINGS_API, | `src/constants/routes.ts` |
+| ApplicationCategory | productive \| neutral \| unproductive | `src/data/employeeDetailData.ts` |
+| ReportSeverity | low \| medium \| high \| critical | `src/data/reportData.ts` |
+| AIInsightType | anomaly \| trend \| recommendation \| prediction | `src/hooks/useAIInsights.ts` |
+| FilterOperator | equals \| not_equals \| contains \| not_contains \| starts_with \| ends_with \| greater_than \| less_than \| greater_or_equal \| less_or_equal \| between \| in \| not_in \| is_empty \| is_not_empty | `src/hooks/useAdvancedFilters.ts` |
+| FilterValueType | string \| number \| date \| boolean \| select \| multi_select | `src/hooks/useAdvancedFilters.ts` |
+| AnomalySeverity | low \| medium \| high \| critical | `src/hooks/useAnomalyDetection.ts` |
+| ProductivityCategory | productive \| neutral \| unproductive | `src/hooks/useAppCategories.ts` |
+| AppType | application \| website \| domain | `src/hooks/useAppCategories.ts` |
+| LANGUAGES | "pt-BR", "en", "es" | `src/hooks/useAppConfigPage.ts` |
+| AppRuleStatus | allowed \| blocked \| monitored | `src/hooks/useApplicationRules.ts` |
+| AppRuleCategory | productivity \| communication \| entertainment \| development \| other | `src/hooks/useApplicationRules.ts` |
+| AUDIT_QUERY_KEY | "audit-trail" | `src/hooks/useAuditTrail.ts` |
+| AUDIT_ACTIONS | "create", "update", "delete", "view", "export" | `src/hooks/useAuditTrail.ts` |
+| BulkActionType | delete \| archive \| restore \| update \| export \| duplicate \| assign \| tag \| status | `src/hooks/useBulkActions.ts` |
+| ExportFormat | png \| svg \| pdf \| csv | `src/hooks/useChartExport.ts` |
+| ColorBlindMode | none \| protanopia \| deuteranopia \| tritanopia \| achromatopsia | `src/hooks/useColorBlindMode.tsx` |
+| CommandSearchResultType | employee \| violation \| activity | `src/hooks/useCommandSearch.ts` |
+| ComplianceStatus | compliant \| non-compliant \| partial | `src/hooks/useCompliance.ts` |
+| ComplianceSource | medido \| plataforma \| nao_verificavel | `src/hooks/useCompliance.ts` |
+| EvidenceStatus | pending \| met \| not_met \| not_applicable | `src/hooks/useComplianceFrameworks.ts` |
+| FingerprintAction | alert \| redact \| block | `src/hooks/useDlpFingerprintsPage.ts` |
+| FingerprintSeverity | low \| medium \| high \| critical | `src/hooks/useDlpFingerprintsPage.ts` |
+| DsarStatus | pending \| in_progress \| fulfilled \| rejected \| cancelled | `src/hooks/useDsarRequests.ts` |
+| DSAR_TYPES | { value: "access", label: "Acesso aos meus dados", artigo: "art. 18, II" }, { value: "portability", label: "Portabilidade", artigo: "art. 18, V" }, { value: "erasure", label: "Eliminação dos meus dados", artigo: "art. 18, VI" }, { value: "rectification", label: "Correção de dados", artigo: "art. 18, … | `src/hooks/useDsarRequests.ts` |
+| PeriodoPontos | 7 \| 30 \| all | `src/hooks/useEmployeeGamification.ts` |
+| SituacaoAtribuicao | vigente \| futura \| encerrada \| substituida | `src/hooks/useEmployeeSchedules.ts` |
+| ExportFormat | csv \| excel \| pdf \| json | `src/hooks/useExport.ts` |
+| FeedbackCategory | geral \| bug \| sugestao \| elogio | `src/hooks/useFeedback.ts` |
+| TransferVerdict | allowed \| blocked \| flagged | `src/hooks/useFileTransfers.ts` |
+| TransferSensitivity | unclassified \| public \| internal \| confidential \| restricted | `src/hooks/useFileTransfers.ts` |
+| TRANSFER_CHANNELS | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', | `src/hooks/useFileTransfers.ts` |
+| PapelEmpresa | cliente \| fornecedor \| transportadora | `src/hooks/useFontesEspelho.ts` |
+| HapticPattern | light \| medium \| heavy \| success \| warning \| error \| selection | `src/hooks/useHapticFeedback.ts` |
+| LiveViewStatus | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error | `src/hooks/useLiveViewSession.ts` |
+| ConsentState | pending \| granted \| denied \| not_required \| timeout | `src/hooks/useLiveViewSession.ts` |
+| TEMPLATE_CATEGORIES | { value: 'notification', label: 'Notificação', icon: 'Bell' }, { value: 'alert', label: 'Alerta', icon: 'AlertTriangle' }, { value: 'reminder', label: 'Lembrete', icon: 'Clock' }, { value: 'welcome', label: 'Boas-vindas', icon: 'UserPlus' }, { value: 'violation', label: 'Violação', icon: 'ShieldAler … | `src/hooks/useMessageTemplatesPage.ts` |
+| TEMPLATE_VARIABLES | { key: '{{employee_name}}', description: 'Nome do funcionário' }, { key: '{{employee_email}}', description: 'Email do funcionário' }, { key: '{{date}}', description: 'Data atual' }, { key: '{{time}}', description: 'Hora atual' }, { key: '{{company_name}}', description: 'Nome da empresa' }, { key: '{ … | `src/hooks/useMessageTemplatesPage.ts` |
+| IncidentType | dlp_incident \| security_violation | `src/hooks/useMitreMappingPage.ts` |
+| PlanKey | free \| starter \| professional \| enterprise | `src/hooks/usePlanChangeRequests.ts` |
+| PlanRequestStatus | pending \| contacted \| approved \| rejected \| cancelled | `src/hooks/usePlanChangeRequests.ts` |
+| POLICY_ACK_PENDING_QUERY_KEY | "policy-acknowledgments", "pending" | `src/hooks/usePolicyAckPendings.ts` |
+| ExemptionState | active \| expired | `src/hooks/usePolicyExemptionsPage.ts` |
+| RealtimeEntity | employees \| teams \| security_violations \| attendance_records | `src/hooks/useRealtime.ts` |
+| SensitiveAction | change_password \| change_email \| configure_mfa \| disable_mfa \| admin_action \| delete_account \| update_security_settings | `src/hooks/useReauthentication.ts` |
+| RecordingStatus | recording \| completed \| failed \| expired | `src/hooks/useRecordingSessions.ts` |
+| RetentionSource | empresa \| global \| padrao \| sem-padrao | `src/hooks/useRetentionPoliciesPage.ts` |
+| RETENTION_DATA_TYPES | "recordings", "screenshots", "keystrokes", "activity_logs", "violations", "file_transfers", | `src/hooks/useRetentionPoliciesPage.ts` |
+| SiemConnectorType | splunk_hec \| microsoft_sentinel \| syslog_cef \| generic_webhook | `src/hooks/useSIEMPage.ts` |
+| SiemEventType | security_violation \| dlp_incident \| ueba_anomaly \| auth_event \| policy_change | `src/hooks/useSIEMPage.ts` |
+| SiemOutboxStatus | pending \| sent \| failed \| dead_letter | `src/hooks/useSIEMPage.ts` |
+| ConnectorHealth | active \| paused \| failing \| inactive | `src/hooks/useSIEMPage.ts` |
+| SEVERITY_OPTIONS | { value: "low", label: "Baixa" }, { value: "medium", label: "Média" }, { value: "high", label: "Alta" }, { value: "critical", label: "Crítica" }, | `src/hooks/useSIEMPage.ts` |
+| RiskLevel | low \| medium \| high \| critical | `src/hooks/useSecurityPosture.ts` |
+| ViolationStatus | open \| acknowledged \| investigating \| resolved \| dismissed \| escalated | `src/hooks/useSecurityViolations.ts` |
+| SoundType | notification \| success \| error \| warning \| message | `src/hooks/useSoundAlerts.ts` |
+| SsoProtocol | saml \| oidc | `src/hooks/useSsoProviders.ts` |
+| ThreatLevel | low \| medium \| high \| critical | `src/hooks/useThreatLevel.ts` |
+| ViolationActionType | acknowledge \| investigate \| warn \| escalate \| resolve \| dismiss \| reopen | `src/hooks/useViolationActions.ts` |
+| DisputeCategory | false_positive \| misclassified \| context_missing \| policy_unclear \| technical_error \| other | `src/hooks/useViolationDisputes.ts` |
+| DisputeStatus | pending \| under_review \| approved \| rejected \| withdrawn | `src/hooks/useViolationDisputes.ts` |
+| RuleType | blocked_site \| blocked_keyword \| blocked_app \| blocked_file_extension \| work_hours | `src/hooks/useViolationRulesPage.ts` |
+| RuleSeverity | low \| medium \| high \| critical | `src/hooks/useViolationRulesPage.ts` |
+| ViolationSeverity | low \| medium \| high \| critical | `src/hooks/useViolationsPage.ts` |
+| ViolationStatus | open \| investigating \| resolved \| dismissed | `src/hooks/useViolationsPage.ts` |
+| InsightSeverity | positive \| warning \| critical \| info | `src/hooks/useWeeklyProductivityInsights.ts` |
+| WEEKDAYS | { value: 1, label: "Segunda", short: "Seg" }, { value: 2, label: "Terça", short: "Ter" }, { value: 3, label: "Quarta", short: "Qua" }, { value: 4, label: "Quinta", short: "Qui" }, { value: 5, label: "Sexta", short: "Sex" }, { value: 6, label: "Sábado", short: "Sáb" }, { value: 0, label: "Domingo", s … | `src/hooks/useWorkSchedulesPage.ts` |
+| SupportedLanguage | pt-BR \| en-US \| es \| fr \| de \| it | `src/i18n/index.ts` |
+| RiskLevel | low \| medium \| high \| critical | `src/lib/uebaLevels.ts` |
+| FactorType | totp \| phone | `src/lib/mfa/mfaSimulator.ts` |
+| FactorStatus | unverified \| verified | `src/lib/mfa/mfaSimulator.ts` |
+| MFAErrorCode | invalid_code \| expired \| locked \| not_found \| already_verified \| not_verified \| too_many_pending \| sms_cooldown \| invalid_input | `src/lib/mfa/mfaSimulator.ts` |
+| Permission | read \| write \| delete \| admin \| * | `src/lib/permissions/index.ts` |
+| Resource | employees \| activities \| reports \| alerts \| settings \| users \| geofences \| dlp \| ueba \| audit_logs \| devices \| integrations \| billing | `src/lib/permissions/index.ts` |
+| Role | admin \| manager \| analyst \| viewer \| security_officer \| hr | `src/lib/permissions/index.ts` |
+| Period | day \| week \| month | `src/pages/dashboard/dashboardData.ts` |
+| TimeGranularity | minute \| hour \| day \| week \| month \| quarter \| year | `src/types/analytics.types.ts` |
+| MetricType | count \| sum \| average \| min \| max \| percentile \| rate | `src/types/analytics.types.ts` |
+| TrendDirection | up \| down \| stable | `src/types/analytics.types.ts` |
+| WidgetType | metric_card \| line_chart \| bar_chart \| pie_chart \| area_chart \| heatmap \| table \| list \| map \| gauge \| sparkline \| custom | `src/types/analytics.types.ts` |
+| FilterOperator | eq \| neq \| gt \| gte \| lt \| lte \| in \| not_in \| like \| not_like \| between \| is_null \| is_not_null | `src/types/analytics.types.ts` |
+| HttpMethod | GET \| POST \| PUT \| PATCH \| DELETE | `src/types/api.types.ts` |
+| FilterOperatorType | eq \| neq \| gt \| gte \| lt \| lte \| like \| ilike \| in \| nin \| between \| is_null \| is_not_null | `src/types/api.types.ts` |
+| ApiErrorCode | BAD_REQUEST \| UNAUTHORIZED \| FORBIDDEN \| NOT_FOUND \| METHOD_NOT_ALLOWED \| CONFLICT \| UNPROCESSABLE_ENTITY \| TOO_MANY_REQUESTS \| INTERNAL_SERVER_ERROR \| SERVICE_UNAVAILABLE \| GATEWAY_TIMEOUT \| VALIDATION_ERROR \| AUTHENTICATION_ERROR \| AUTHORIZATION_ERROR \| RESOURCE_NOT_FOUND \| RESOURCE_CONFLICT \| RATE_LIMIT_EXCEEDED | `src/types/api.types.ts` |
+| ApiKeyType | live \| test \| restricted | `src/types/apiKey.ts` |
+| ApiKeyStatus | active \| expired \| revoked \| suspended | `src/types/apiKey.ts` |
+| ApiScope | employees:read \| employees:write \| activities:read \| activities:write \| screenshots:read \| screenshots:write \| alerts:read \| alerts:write \| reports:read \| reports:write \| users:read \| users:write \| teams:read \| teams:write \| settings:read \| settings:write \| webhooks:read \| webhooks:write \| analytics:read \| billing:read \| billing:write \| * | `src/types/apiKey.ts` |
+| ApplicationCategory | productivity \| communication \| development \| design \| entertainment \| social \| utilities \| browser \| office \| finance \| education \| other | `src/types/application.ts` |
+| ProductivityType | productive \| neutral \| unproductive \| custom | `src/types/application.ts` |
+| AttachmentResourceType | comment \| report \| alert \| employee \| project \| message \| document | `src/types/attachment.ts` |
+| AuditAction | create \| read \| update \| delete \| login \| logout \| export \| import \| enable \| disable \| approve \| reject \| invite \| revoke \| download \| upload \| archive \| restore | `src/types/auditLog.ts` |
+| AuditCategory | authentication \| authorization \| user_management \| team_management \| settings \| data_access \| report \| alert \| integration \| billing \| system \| security | `src/types/auditLog.ts` |
+| AuditResource | user \| team \| department \| project \| employee \| activity \| screenshot \| alert \| report \| setting \| integration \| api_key \| webhook \| role \| permission \| session \| export \| import | `src/types/auditLog.ts` |
+| AuthProvider | email \| google \| github \| microsoft \| saml \| oidc | `src/types/auth.types.ts` |
+| MFAMethod | totp \| sms \| email \| webauthn | `src/types/auth.types.ts` |
+| SessionStatus | active \| expired \| revoked | `src/types/auth.types.ts` |
+| UserRole | super_admin \| org_admin \| admin \| manager \| supervisor \| user \| viewer \| guest | `src/types/auth.types.ts` |
+| AuthErrorCode | invalid_credentials \| user_not_found \| email_not_verified \| account_disabled \| account_locked \| mfa_required \| mfa_invalid \| password_too_weak \| email_already_registered \| invalid_token \| token_expired \| rate_limited \| server_error | `src/types/auth.types.ts` |
+| PermissionAction | create \| read \| update \| delete \| manage \| export \| import \| * | `src/types/auth.types.ts` |
+| AuthAuditEvent | sign_in \| sign_out \| sign_up \| password_reset_request \| password_reset_complete \| password_change \| mfa_enable \| mfa_disable \| mfa_verify \| session_revoke \| role_change \| permission_change \| account_lock \| account_unlock | `src/types/auth.types.ts` |
+| BillingStatus | active \| past_due \| suspended \| cancelled | `src/types/billing.ts` |
+| InvoiceStatus | draft \| pending \| paid \| overdue \| cancelled \| refunded | `src/types/billing.ts` |
+| CategoryType | application \| activity \| alert \| report \| document \| project \| custom | `src/types/category.ts` |
+| ChartType | line \| bar \| area \| pie \| donut \| scatter \| radar \| heatmap \| treemap \| funnel \| gauge \| sparkline \| composed | `src/types/chart.ts` |
+| CommentResourceType | employee \| activity \| screenshot \| alert \| report \| project \| task | `src/types/comment.ts` |
+| Status | idle \| loading \| success \| error | `src/types/common.ts` |
+| Size | xs \| sm \| md \| lg \| xl | `src/types/common.ts` |
+| Variant | default \| primary \| secondary \| success \| warning \| danger \| info | `src/types/common.ts` |
+| Alignment | left \| center \| right | `src/types/common.ts` |
+| Direction | horizontal \| vertical | `src/types/common.ts` |
+| Position | top \| right \| bottom \| left | `src/types/common.ts` |
+| Theme | light \| dark \| system | `src/types/common.ts` |
+| DeviceType | desktop \| laptop \| mobile \| tablet \| workstation \| server | `src/types/device.ts` |
+| DevicePlatform | windows \| macos \| linux \| ios \| android \| chromeos | `src/types/device.ts` |
+| DeviceStatus | online \| offline \| idle \| busy \| maintenance \| suspended \| retired | `src/types/device.ts` |
+| EmployeeStatus | active \| inactive \| suspended \| pending | `src/types/employee.types.ts` |
+| EmployeeRole | admin \| manager \| supervisor \| employee \| contractor | `src/types/employee.types.ts` |
+| ActivityType | application \| website \| idle \| meeting \| break \| offline | `src/types/employee.types.ts` |
+| AttendanceStatus | present \| absent \| late \| half_day \| remote \| holiday \| sick_leave \| vacation | `src/types/employee.types.ts` |
+| DeviceType | desktop \| laptop \| mobile \| tablet | `src/types/employee.types.ts` |
+| ErrorCode | AUTH_INVALID_CREDENTIALS \| AUTH_EXPIRED_TOKEN \| AUTH_UNAUTHORIZED \| FORBIDDEN \| NOT_FOUND \| VALIDATION_ERROR \| SERVER_ERROR \| NETWORK_ERROR | `src/types/error.types.ts` |
+| Severity | low \| medium \| high \| critical | `src/types/error.types.ts` |
+| ExportType | manual \| scheduled \| automated | `src/types/export.ts` |
+| ExportResourceType | employees \| activities \| screenshots \| alerts \| reports \| users \| teams \| audit_logs \| analytics | `src/types/export.ts` |
+| ExportFormat | csv \| xlsx \| json \| pdf \| xml | `src/types/export.ts` |
+| ExportStatus | pending \| processing \| completed \| failed \| cancelled \| expired | `src/types/export.ts` |
+| FilterOperator | eq \| ne \| gt \| gte \| lt \| lte \| in \| nin \| contains \| startsWith \| endsWith \| between \| isNull \| isNotNull \| isEmpty \| isNotEmpty | `src/types/filter.ts` |
+| FilterType | string \| number \| boolean \| date \| datetime \| array \| enum | `src/types/filter.ts` |
+| FormFieldType | text \| email \| password \| number \| tel \| url \| textarea \| select \| multiselect \| checkbox \| radio \| switch \| date \| time \| datetime \| daterange \| file \| image \| color \| slider \| rating \| autocomplete \| tags \| richtext \| code \| json \| custom | `src/types/form.ts` |
+| FormMode | create \| edit \| view \| clone | `src/types/form.ts` |
+| GeofenceType | circle \| polygon \| rectangle | `src/types/geofence.types.ts` |
+| ImportResourceType | employees \| users \| teams \| departments \| projects \| applications \| categories | `src/types/import.ts` |
+| ImportFormat | csv \| xlsx \| json \| xml | `src/types/import.ts` |
+| ImportStatus | pending \| validating \| validated \| processing \| completed \| partial \| failed \| cancelled | `src/types/import.ts` |
+| IntegrationType | communication \| storage \| calendar \| project_management \| hr \| identity \| analytics \| notification \| custom | `src/types/integration.ts` |
+| IntegrationProvider | slack \| teams \| google_workspace \| microsoft_365 \| jira \| asana \| trello \| github \| gitlab \| okta \| azure_ad \| salesforce \| hubspot \| zapier \| webhook \| custom | `src/types/integration.ts` |
+| IntegrationStatus | pending \| connecting \| connected \| error \| disconnected \| suspended | `src/types/integration.ts` |
+| NotificationType | alert \| warning \| info \| success \| error \| system \| task \| mention \| reminder | `src/types/notification.ts` |
+| NotificationCategory | security \| productivity \| compliance \| system \| team \| report \| billing \| account | `src/types/notification.ts` |
+| NotificationPriority | low \| normal \| high \| urgent | `src/types/notification.ts` |
+| NotificationChannel | in_app \| email \| push \| sms \| slack \| webhook | `src/types/notification.ts` |
+| NotificationStatus | pending \| sent \| delivered \| read \| dismissed \| failed | `src/types/notification.ts` |
+| PermissionResource | users \| teams \| departments \| projects \| employees \| activities \| screenshots \| alerts \| reports \| settings \| integrations \| api_keys \| webhooks \| billing \| audit_logs \| roles \| permissions \| * | `src/types/permission.ts` |
+| PermissionAction | create \| read \| update \| delete \| manage \| export \| import \| approve \| * | `src/types/permission.ts` |
+| PermissionScope | own \| team \| department \| organization \| all | `src/types/permission.ts` |
+| PolicyType | privacy \| security \| acceptable_use \| monitoring \| compliance \| custom | `src/types/policy.types.ts` |
+| ProjectStatus | planning \| active \| on_hold \| completed \| cancelled \| archived | `src/types/project.ts` |
+| ProjectPriority | low \| medium \| high \| critical | `src/types/project.ts` |
+| ProjectRole | owner \| manager \| developer \| designer \| qa \| viewer | `src/types/project.ts` |
+| ReportType | productivity \| violations \| attendance \| activity \| security \| compliance \| executive \| custom | `src/types/report.types.ts` |
+| ReportFormat | pdf \| csv \| excel \| json \| html | `src/types/report.types.ts` |
+| ReportFrequency | once \| daily \| weekly \| biweekly \| monthly \| quarterly \| yearly | `src/types/report.types.ts` |
+| ReportStatus | draft \| generating \| completed \| failed \| scheduled | `src/types/report.types.ts` |
+| ColumnType | string \| number \| date \| datetime \| boolean \| currency \| percentage \| duration | `src/types/report.types.ts` |
+| AggregateFunction | sum \| avg \| min \| max \| count \| count_distinct | `src/types/report.types.ts` |
+| ChartType | bar \| line \| pie \| doughnut \| area \| scatter \| heatmap | `src/types/report.types.ts` |
+| HttpMethod | GET \| POST \| PUT \| PATCH \| DELETE | `src/types/request.types.ts` |
+| RoleType | super_admin \| admin \| manager \| supervisor \| analyst \| viewer \| custom | `src/types/role.ts` |
+| RuleType | monitoring \| alert \| automation \| violation \| security | `src/types/rule.types.ts` |
+| ConditionOperator | equals \| not_equals \| contains \| not_contains \| greater_than \| less_than \| in \| not_in \| regex | `src/types/rule.types.ts` |
+| ActionType | notify \| block \| log \| escalate \| webhook \| email \| slack | `src/types/rule.types.ts` |
+| ScheduleType | work \| break \| vacation \| holiday \| custom | `src/types/schedule.types.ts` |
+| ImageFormat | png \| jpg \| webp | `src/types/screenshot.ts` |
+| FlagType | inappropriate_content \| sensitive_data \| policy_violation \| suspicious_activity \| manual_review \| ai_flagged | `src/types/screenshot.ts` |
+| FilterOperator | eq \| ne \| gt \| gte \| lt \| lte \| in \| nin \| contains \| startsWith \| endsWith \| range | `src/types/search.types.ts` |
+| SessionType | web \| mobile \| desktop \| api \| oauth | `src/types/session.ts` |
+| SessionStatus | active \| expired \| revoked \| locked | `src/types/session.ts` |
+| SortDirection | asc \| desc | `src/types/sort.ts` |
+| NullsPosition | first \| last | `src/types/sort.ts` |
+| SortType | string \| number \| date \| boolean \| custom | `src/types/sort.ts` |
+| SubscriptionStatus | trialing \| active \| past_due \| paused \| cancelled \| expired \| incomplete | `src/types/subscription.ts` |
+| ChangeType | upgrade \| downgrade \| cancel \| pause \| resume \| renew | `src/types/subscription.ts` |
+| TagType | general \| priority \| status \| custom | `src/types/tag.ts` |
+| TeamRole | leader \| manager \| member \| viewer | `src/types/team.ts` |
+| TemplateType | email \| notification \| report \| document \| message \| webhook | `src/types/template.types.ts` |
+| VariableType | string \| number \| boolean \| date \| array \| object | `src/types/template.types.ts` |
+| UserStatus | active \| inactive \| pending \| suspended \| deleted | `src/types/user.ts` |
+| ViolationSeverity | low \| medium \| high \| critical | `src/types/violation.types.ts` |
+| ViolationStatus | open \| acknowledged \| investigating \| resolved \| dismissed \| false_positive | `src/types/violation.types.ts` |
+| ViolationCategory | security \| productivity \| policy \| compliance \| geofence \| time \| data \| behavior | `src/types/violation.types.ts` |
+| ConditionType | application \| website \| keyword \| time \| duration \| location \| productivity \| pattern \| file \| custom | `src/types/violation.types.ts` |
+| ConditionOperator | equals \| not_equals \| contains \| not_contains \| starts_with \| ends_with \| matches_regex \| greater_than \| less_than \| between \| in_list \| not_in_list | `src/types/violation.types.ts` |
+| ActionType | notify_manager \| notify_admin \| send_email \| send_slack \| send_webhook \| block_access \| log_only \| escalate \| take_screenshot \| custom | `src/types/violation.types.ts` |
+| ViolationHistoryAction | created \| status_changed \| severity_changed \| assigned \| escalated \| comment_added \| evidence_added \| resolved \| reopened | `src/types/violation.types.ts` |
+| WebhookEvent | employee.created \| employee.updated \| employee.deleted \| activity.created \| activity.updated \| screenshot.captured \| alert.triggered \| alert.resolved \| report.generated \| user.created \| user.updated \| user.deleted \| team.created \| team.updated \| violation.detected \| integration.connected \| integration.disconnected \| * | `src/types/webhook.ts` |
+| WebhookStatus | active \| paused \| failed \| disabled | `src/types/webhook.ts` |
+| DeliveryStatus | pending \| success \| failed \| retrying | `src/types/webhook.ts` |
+| WidgetType | stat \| chart \| list \| table \| map \| calendar \| activity \| alerts \| custom | `src/types/widget.types.ts` |
+| PAGE_SIZE_OPTIONS | 10, 20, 50, 100 | `src/utils/constants.ts` |
+| DEPARTMENTS | 'Engineering', 'Product', 'Design', 'Marketing', 'Sales', 'Customer Success', 'Human Resources', 'Finance', 'Operations', 'Legal', | `src/utils/constants.ts` |
+| REPORT_TYPES | { value: 'productivity', label: 'Produtividade' }, { value: 'violations', label: 'Violações' }, { value: 'attendance', label: 'Presença' }, { value: 'summary', label: 'Resumo Executivo' }, | `src/utils/constants.ts` |
+| EXPORT_FORMATS | { value: 'pdf', label: 'PDF', icon: '📄' }, { value: 'csv', label: 'CSV', icon: '📊' }, { value: 'xlsx', label: 'Excel', icon: '📈' }, | `src/utils/constants.ts` |
+| THEMES | 'light', 'dark', 'system' | `src/utils/constants.ts` |
+| SoundType | chime \| alert \| alarm \| bell \| none | `src/utils/notificationSound.ts` |
+| Severity | low \| medium \| high \| critical | `supabase/functions/_shared/agentEvents.ts` |
+| BEHAVIORAL_FEATURES | "daily_keystrokes", "daily_clicks", "daily_apps_used", "weekend_activity_ratio", "night_activity_ratio", "clipboard_dlp_matches_per_day", "screenshot_violations_per_day", "work_hours_start", "work_hours_end", | `supabase/functions/_shared/behavioralFeatures.ts` |
+| DlpSeverity | low \| medium \| high \| critical | `supabase/functions/_shared/dlpAlert.ts` |
+| Plan | free \| starter \| professional \| enterprise | `supabase/functions/_shared/rateLimitTiered.ts` |
+| RetentionDataType | recordings \| screenshots \| keystrokes \| activity_logs \| violations \| file_transfers | `supabase/functions/_shared/retention.ts` |
+| AppRole | admin \| user \| Admin \| Analyst \| Manager \| User | `supabase/functions/_shared/scim.ts` |
+| SCIM_USER_ATTRIBUTES | "userName", "name.givenName", "name.familyName", "displayName", "emails", "active", "externalId", "department", "groups", | `supabase/functions/_shared/scim.ts` |
+| SCIM_GROUP_ATTRIBUTES | "displayName", "members", "externalId" | `supabase/functions/_shared/scim.ts` |
+| SiemConnectorType | splunk_hec \| microsoft_sentinel \| syslog_cef \| generic_webhook | `supabase/functions/_shared/siemFormat.ts` |
+| AlertLocale | pt-BR \| en-US \| es | `supabase/functions/_shared/violationEmail.ts` |
+
+## F. Validações de entrada
+
+### F.1 Schemas Zod
+
+- **requestSchema** (`src/components/auth/PasswordResetRequestForm.tsx`, z.object):
+  ```ts
+  { email: z.string().email('Email inválido'), name: z.string().min(2, 'Nome muito curto').optional(), reason: z.string().optional(), }
+  ```
+- **changePasswordSchema** (`src/components/security/ChangePasswordForm.tsx`, z.object, encadeia refine):
+  ```ts
+  { currentPassword: z.string().min(1, 'Informe sua senha atual'), newPassword: passwordSchema, confirmPassword: z.string().min(1, 'Confirme a nova senha'), }
+  ```
+  - Regras cruzadas (refine): “As senhas não coincidem” · “A nova senha deve ser diferente da atual”
+- **emailSchema** (`src/lib/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **passwordSchema** (`src/lib/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **nameSchema** (`src/lib/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **idSchema** (`src/lib/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **dateSchema** (`src/lib/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **phoneSchema** (`src/lib/schemas.ts`, z.string, encadeia optional):
+  ```ts
+  
+  ```
+- **loginSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { email: emailSchema, password: z.string().min(1, 'Senha é obrigatória'), }
+  ```
+- **registerSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { name: nameSchema, email: emailSchema, password: passwordSchema, company: z.string().min(2, 'Nome da empresa é obrigatório').max(100), }
+  ```
+- **forgotPasswordSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { email: emailSchema, }
+  ```
+- **employeeSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { name: nameSchema, email: emailSchema.optional().or(z.literal('')), phone: phoneSchema, department: z.string().max(100).optional(), position: z.string().max(100).optional(), status: z.enum(['active', 'inactive', 'suspended']).default('active'), hire_date: dateSchema.optional(), notes: z.string().max(1000).optional(), }
+  ```
+- **teamSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { name: nameSchema, description: z.string().max(500, 'Máximo 500 caracteres').optional(), leader_id: z.string().uuid().optional().nullable(), }
+  ```
+- **departmentSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { name: nameSchema, description: z.string().max(500).optional(), manager_id: z.string().uuid().optional().nullable(), }
+  ```
+- **geofenceSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { name: nameSchema, description: z.string().max(500).optional(), latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), radius_meters: z.number().min(10, 'Mínimo 10m').max(50000, 'Máximo 50km'), is_active: z.boolean().default(true), }
+  ```
+- **alertRuleSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { name: nameSchema, description: z.string().max(500).optional(), severity: z.enum(['low', 'medium', 'high', 'critical']), condition_type: z.string().min(1, 'Tipo de condição obrigatório'), threshold: z.number().min(0).optional(), is_active: z.boolean().default(true), }
+  ```
+- **webhookSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { name: nameSchema, url: z.string().url('URL inválida'), events: z.array(z.string()).min(1, 'Selecione ao menos 1 evento'), is_active: z.boolean().default(true), secret: z.string().min(16, 'Mínimo 16 caracteres').optional(), }
+  ```
+- **internetAccessRuleSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { employee_name: z.string().min(1, 'Funcionário obrigatório'), access_level: z.enum(['full', 'restricted', 'blocked']), blocked_sites: z.array(z.string().url('URL inválida')).optional(), allowed_sites: z.array(z.string().url('URL inválida')).optional(), notes: z.string().max(500).optional(), }
+  ```
+- **securityPolicySchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { name: nameSchema, description: z.string().min(10, 'Mínimo 10 caracteres').max(1000), category: z.string().min(1, 'Categoria obrigatória'), enabled: z.boolean().default(true), }
+  ```
+- **workScheduleSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { name: nameSchema, description: z.string().max(500).optional(), start_time: z.string().regex(/^\d{2}:\d{2}$/, 'Formato HH:MM'), end_time: z.string().regex(/^\d{2}:\d{2}$/, 'Formato HH:MM'), days_of_week: z.array(z.number().min(0).max(6)).min(1, 'Selecione ao menos 1 dia'), is_active: z.boolean().default(true), }
+  ```
+- **reportSchema** (`src/lib/schemas.ts`, z.object):
+  ```ts
+  { title: nameSchema, description: z.string().max(500).optional(), type: z.enum(['productivity', 'security', 'attendance', 'custom']), date_range_start: dateSchema, date_range_end: dateSchema, format: z.enum(['pdf', 'csv', 'xlsx']).default('pdf'), }
+  ```
+- **schema** (`src/pages/EmployeeCreatePage.tsx`, z.object):
+  ```ts
+  { name: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres'), email: z.string().email('Email inválido'), department: z.string().min(1, 'Departamento é obrigatório'), position: z.string().min(1, 'Cargo é obrigatório'), status: z.enum(['active', 'inactive', 'vacation', 'leave']), phone: z.string().optional(), notes: z.string().optional(), }
+  ```
+- **schema** (`src/pages/ForgotPasswordPage.tsx`, z.object):
+  ```ts
+  { email: z.string().email("Email inválido"), }
+  ```
+- **EmployeeSchema** (`src/types/validation.types.ts`, z.object):
+  ```ts
+  { id: z.string().uuid().optional(), first_name: z.string().min(2, 'Nome muito curto'), last_name: z.string().min(2, 'Sobrenome muito curto'), email: z.string().email('Email inválido'), company_id: z.string().uuid(), role: z.enum(['admin', 'manager', 'employee']), status: z.enum(['active', 'inactive', 'suspended']).default('active'), }
+  ```
+- **LoginSchema** (`src/types/validation.types.ts`, z.object):
+  ```ts
+  { email: z.string().email('Email inválido'), password: z.string().min(6, 'Senha deve ter no mínimo 6 caracteres'), }
+  ```
+- **emailSchema** (`src/validators/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **phoneSchema** (`src/validators/schemas.ts`, z.string, encadeia optional):
+  ```ts
+  
+  ```
+- **uuidSchema** (`src/validators/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **dateStringSchema** (`src/validators/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **nonEmptyString** (`src/validators/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **passwordSchema** (`src/validators/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **employeeCreateSchema** (`src/validators/schemas.ts`, z.object):
+  ```ts
+  { name: nonEmptyString.max(255, 'Nome muito longo'), email: emailSchema.optional().or(z.literal('')), phone: phoneSchema, department: z.string().max(100).optional(), position: z.string().max(100).optional(), team_id: uuidSchema.optional().or(z.literal('')), status: z.enum(['active', 'inactive', 'suspended']).default('active'), avatar_url: z.string().url().optional().or(z.literal('')), hire_date: z.string().optional(), notes: z.string().max(1000).optional(), }
+  ```
+- **loginSchema** (`src/validators/schemas.ts`, z.object):
+  ```ts
+  { email: emailSchema, password: z.string().min(1, 'Senha obrigatória'), }
+  ```
+- **registerSchema** (`src/validators/schemas.ts`, z.object, encadeia refine):
+  ```ts
+  { email: emailSchema, password: passwordSchema, confirmPassword: z.string(), fullName: nonEmptyString.max(255), }
+  ```
+  - Regras cruzadas (refine): “Senhas não conferem”
+- **forgotPasswordSchema** (`src/validators/schemas.ts`, z.object):
+  ```ts
+  { email: emailSchema, }
+  ```
+- **teamCreateSchema** (`src/validators/schemas.ts`, z.object):
+  ```ts
+  { name: nonEmptyString.max(255), description: z.string().max(500).optional(), leader_id: uuidSchema.optional(), department: z.string().max(100).optional(), }
+  ```
+- **deviceCreateSchema** (`src/validators/schemas.ts`, z.object):
+  ```ts
+  { name: nonEmptyString.max(255), device_type: z.enum(['desktop', 'laptop', 'mobile', 'tablet']).default('desktop'), os_name: z.string().max(100).optional(), os_version: z.string().max(50).optional(), mac_address: z.string().regex(/^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$/, 'MAC address inválido').optional().or(z.literal('')), employee_id: uuidSchema.optional(), }
+  ```
+- **geofenceCreateSchema** (`src/validators/schemas.ts`, z.object):
+  ```ts
+  { name: nonEmptyString.max(255), description: z.string().max(500).optional(), latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), radius_meters: z.number().min(10).max(100000).default(500), is_active: z.boolean().default(true), address: z.string().max(500).optional(), }
+  ```
+- **workScheduleCreateSchema** (`src/validators/schemas.ts`, z.object):
+  ```ts
+  { name: nonEmptyString.max(255), description: z.string().max(500).optional(), employee_id: uuidSchema, day_of_week: z.number().min(0).max(6), start_time: z.string().regex(/^\d{2}:\d{2}$/, 'Formato HH:MM'), end_time: z.string().regex(/^\d{2}:\d{2}$/, 'Formato HH:MM'), is_active: z.boolean().default(true), }
+  ```
+- **applicationRuleSchema** (`src/validators/schemas.ts`, z.object):
+  ```ts
+  { name: nonEmptyString.max(255), category: z.enum(['development', 'productivity', 'communication', 'entertainment', 'social_media', 'blocked', 'neutral']), status: z.enum(['active', 'inactive']).default('active'), }
+  ```
+- **alertSchema** (`src/validators/schemas.ts`, z.object):
+  ```ts
+  { title: nonEmptyString.max(255), description: z.string().max(1000).optional(), severity: z.enum(['critical', 'high', 'medium', 'low']), status: z.enum(['open', 'investigating', 'resolved', 'dismissed']).default('open'), employee_name: z.string().optional(), }
+  ```
+- **paginationSchema** (`src/validators/schemas.ts`, z.object):
+  ```ts
+  { page: z.number().int().min(1).default(1), pageSize: z.number().int().min(1).max(100).default(20), sortBy: z.string().optional(), sortOrder: z.enum(['asc', 'desc']).default('desc'), }
+  ```
+- **dateRangeSchema** (`src/validators/schemas.ts`, z.object, encadeia refine):
+  ```ts
+  { from: dateStringSchema.optional(), to: dateStringSchema.optional(), }
+  ```
+  - Regras cruzadas (refine): “Data inicial deve ser anterior à final”
+- **uuidSchema** (`supabase/functions/_shared/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **emailSchema** (`supabase/functions/_shared/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **dateTimeSchema** (`supabase/functions/_shared/schemas.ts`, z.string):
+  ```ts
+  
+  ```
+- **ipAddressSchema** (`supabase/functions/_shared/schemas.ts`, z.string, encadeia optional):
+  ```ts
+  
+  ```
+- **agentCollectorSchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, device_id: z.string().min(1), data_type: z.enum(['screenshot', 'activity', 'keystroke', 'application', 'website']), data: z.record(z.unknown()), timestamp: dateTimeSchema.optional(), metadata: z.object({ os: z.string().optional(), app_version: z.string().optional(), screen_resolution: z.string().optional(), }).optional(), }
+  ```
+- **mobileCollectorSchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, device_id: z.string().min(1), location: z.object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().positive().optional(), altitude: z.number().optional(), speed: z.number().optional(), }).optional(), battery_level: z.number().min(0).max(100).optional(), app_usage: z.array(z.object({ app_name: z.string(), duration_seconds: z.number().positive(), })).optional(), timestamp: dateTimeSchema.optional(), }
+  ```
+- **locationSchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().min(0).optional(), altitude: z.number().optional(), speed: z.number().min(0).optional(), heading: z.number().min(0).max(360).optional(), }
+  ```
+- **checkGeofenceSchemaV1** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().positive().optional(), timestamp: dateTimeSchema.optional(), }
+  ```
+- **checkGeofenceSchemaV2** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, device_id: z.string().min(1).max(255), location: locationSchema, timestamp: dateTimeSchema.optional(), check_all: z.boolean().default(false), geofence_ids: z.array(uuidSchema).optional(), geometry: z.object({ type: z.literal('Polygon'), coordinates: z.array(z.array(z.array(z.number()))).min(1).refine( (coords) => { const ring = coords[0]; if (ring.length < 4) return false; const first = ring[0]; const last = ring[ring.length - 1]; return first[0] === last[0] && first[1] === last[1]; }, { message: "Polygon must be closed and have at least 4 points (including closure)" } ), }).nullable().optional(), }
+  ```
+  - Regras cruzadas (refine): “Polygon must be closed and have at least 4 points (including closure)”
+- **checkGeofenceSchema** (`supabase/functions/_shared/schemas.ts`, z.union):
+  ```ts
+  [checkGeofenceSchemaV1, checkGeofenceSchemaV2]
+  ```
+- **processViolationAlertSchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { violation_id: uuidSchema, employee_id: uuidSchema, violation_type: z.string().min(1), severity: z.enum(['low', 'medium', 'high', 'critical']), details: z.record(z.unknown()).optional(), notify_channels: z.array(z.enum(['email', 'whatsapp', 'push', 'webhook'])).optional(), }
+  ```
+- **sendWhatsAppSchema** (`supabase/functions/_shared/schemas.ts`, z.object, encadeia refine):
+  ```ts
+  { to: z.string().min(10).max(15), message: z.string().min(1).max(4096).optional(), template_name: z.string().optional(), template_params: z.record(z.string()).optional(), test: z.boolean().optional(), }
+  ```
+  - Regras cruzadas (refine): “Either message or template_name is required”
+- **ocrScreenshotSchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { screenshot_url: z.string().url(), employee_id: uuidSchema.optional(), check_sensitive: z.boolean().optional(), keywords: z.array(z.string()).optional(), }
+  ```
+- **sendWebhookSchemaV1** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { webhook_id: uuidSchema, event_type: z.string().min(1).optional(), payload: z.record(z.unknown()).optional(), test: z.boolean().optional(), }
+  ```
+- **sendWebhookSchema** (`supabase/functions/_shared/schemas.ts`, z.union):
+  ```ts
+  [sendWebhookSchemaV1, sendWebhookSchemaV2]
+  ```
+- **sendPushNotificationSchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { device_id: uuidSchema.optional(), employee_ids: z.array(uuidSchema).optional(), title: z.string().min(1).max(100), body: z.string().min(1).max(500), data: z.record(z.unknown()).optional(), type: z.string().optional(), }
+  ```
+- **sendScheduledReportSchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { report_id: uuidSchema, manual: z.boolean().optional(), }
+  ```
+- **requestOvertimeSchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, requested_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), start_time: z.string().regex(/^\d{2}:\d{2}$/), end_time: z.string().regex(/^\d{2}:\d{2}$/), reason: z.string().min(10).max(500), }
+  ```
+- **getEmployeeScheduleSchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, }
+  ```
+- **sendRateLimitAlertSchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { ip_address: z.string().ip(), endpoint: z.string().min(1), request_count: z.number().positive(), threshold: z.number().positive(), blocked: z.boolean(), }
+  ```
+- **analyzeActivitySchema** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, period: z.enum(['day', 'week', 'month']).optional(), start_date: dateTimeSchema.optional(), end_date: dateTimeSchema.optional(), include_screenshots: z.boolean().optional(), include_keystrokes: z.boolean().optional(), }
+  ```
+- **uuidSchema** (`supabase/functions/_shared/validation.ts`, z.string):
+  ```ts
+  
+  ```
+- **emailSchema** (`supabase/functions/_shared/validation.ts`, z.string):
+  ```ts
+  
+  ```
+- **dateTimeSchema** (`supabase/functions/_shared/validation.ts`, z.string):
+  ```ts
+  
+  ```
+- **ipAddressSchema** (`supabase/functions/_shared/validation.ts`, z.string, encadeia optional):
+  ```ts
+  
+  ```
+- **agentCollectorSchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, device_id: z.string().min(1), data_type: z.enum(['screenshot', 'activity', 'keystroke', 'application', 'website']), data: z.record(z.unknown()), timestamp: dateTimeSchema.optional(), metadata: z.object({ os: z.string().optional(), app_version: z.string().optional(), screen_resolution: z.string().optional(), }).optional(), }
+  ```
+- **mobileCollectorSchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, device_id: z.string().min(1), location: z.object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().positive().optional(), altitude: z.number().optional(), speed: z.number().optional(), }).optional(), battery_level: z.number().min(0).max(100).optional(), app_usage: z.array(z.object({ app_name: z.string(), duration_seconds: z.number().positive(), })).optional(), timestamp: dateTimeSchema.optional(), }
+  ```
+- **checkGeofenceSchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().positive().optional(), timestamp: dateTimeSchema.optional(), }
+  ```
+- **processViolationAlertSchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { violation_id: uuidSchema, employee_id: uuidSchema, violation_type: z.string().min(1), severity: z.enum(['low', 'medium', 'high', 'critical']), details: z.record(z.unknown()).optional(), notify_channels: z.array(z.enum(['email', 'whatsapp', 'push', 'webhook'])).optional(), }
+  ```
+- **sendWhatsAppSchema** (`supabase/functions/_shared/validation.ts`, z.object, encadeia refine):
+  ```ts
+  { to: z.string().min(10).max(15), message: z.string().min(1).max(4096).optional(), template_name: z.string().optional(), template_params: z.record(z.string()).optional(), test: z.boolean().optional(), }
+  ```
+  - Regras cruzadas (refine): “Either message or template_name is required”
+- **ocrScreenshotSchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { screenshot_url: z.string().url(), employee_id: uuidSchema.optional(), check_sensitive: z.boolean().optional(), keywords: z.array(z.string()).optional(), }
+  ```
+- **sendWebhookSchemaV1** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { webhook_id: uuidSchema, event_type: z.string().min(1).optional(), payload: z.record(z.unknown()).optional(), test: z.boolean().optional(), // send-webhook usa este campo como tentativa atual (attempt_number). Sem ele // no schema o valor enviado e descartado e `retry_count + 1` vira NaN. retry_count: z.number().int().min(0).max(10).default(0), }
+  ```
+- **sendWebhookSchema** (`supabase/functions/_shared/validation.ts`, z.union):
+  ```ts
+  [sendWebhookSchemaV1, sendWebhookSchemaV2]
+  ```
+- **sendPushNotificationSchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { device_id: uuidSchema.optional(), employee_ids: z.array(uuidSchema).optional(), title: z.string().min(1).max(100), body: z.string().min(1).max(500), data: z.record(z.unknown()).optional(), type: z.string().optional(), }
+  ```
+- **sendScheduledReportSchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { report_id: uuidSchema, manual: z.boolean().optional(), }
+  ```
+- **requestOvertimeSchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, requested_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), start_time: z.string().regex(/^\d{2}:\d{2}$/), end_time: z.string().regex(/^\d{2}:\d{2}$/), reason: z.string().min(10).max(500), }
+  ```
+- **getEmployeeScheduleSchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, }
+  ```
+- **sendRateLimitAlertSchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { ip_address: z.string().ip(), endpoint: z.string().min(1), request_count: z.number().positive(), threshold: z.number().positive(), blocked: z.boolean(), }
+  ```
+- **analyzeActivitySchema** (`supabase/functions/_shared/validation.ts`, z.object):
+  ```ts
+  { employee_id: uuidSchema, period: z.enum(['day', 'week', 'month']).optional(), start_date: dateTimeSchema.optional(), end_date: dateTimeSchema.optional(), include_screenshots: z.boolean().optional(), include_keystrokes: z.boolean().optional(), }
+  ```
+- **versionSchema** (`supabase/functions/_shared/validation.ts`, z.enum, encadeia default):
+  ```ts
+  ['v1', 'v2']
+  ```
+- **BodySchema** (`supabase/functions/acknowledge-violation/index.ts`, z.object):
+  ```ts
+  { violation_id: z.string().uuid(), action: z.enum(['notified', 'acknowledged']), reason: z.string().max(2000).optional(), device: z.string().max(200).optional(), }
+  ```
+- **InviteSchema** (`supabase/functions/admin-invite-user/index.ts`, z.object):
+  ```ts
+  { email: z.string().trim().toLowerCase().email(), role: z.enum(VALID_ROLES).optional(), full_name: z.string().trim().min(1).max(120).optional(), }
+  ```
+- **RemoveSchema** (`supabase/functions/admin-remove-user/index.ts`, z.object):
+  ```ts
+  { user_id: z.string().uuid(), }
+  ```
+- **ScreenshotDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
+  ```ts
+  { image_base64: z.string().min(1), window_title: z.string().optional(), active_app: z.string().optional(), url: z.string().url().optional(), // Privacidade/procedencia (agente >= 1.0.0 com privacy-first). Todos // opcionais: agente antigo continua enviando so os 4 campos acima. privacy_mode: z.enum(["off", "blur"]).optional(), redacted: z.boolean().optional(), redaction_classifiers: z.array(z.string()).max(50).optional(), redaction_regions: z.number().int().min(0).optional(), watermark_id: z.string().uuid().optional(), content_hash: z .string() .regex(/^[a-f0-9]{64}$/) .optional(), // Hash da imagem antes da redacao (US-F2-03): prova qual tela foi capturada. original_hash: z .string() .regex(/^[a-f0-9]{64}$/) .optional(), // Telemetria do OCR (US-F2-01 / US-F3-03). O agente ja enviava e o …
+  ```
+- **DlpIncidentDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
+  ```ts
+  { source_type: z.enum(["clipboard", "screenshot", "file", "email", "upload"]), action_taken: z.enum(["alert", "redact", "block"]), severity: z.enum(["low", "medium", "high", "critical"]), classifiers: z.array(z.string()).min(1).max(50), match_count: z.number().int().min(0).optional(), match_summary: z.string().max(2000).optional(), window_title: z.string().max(1000).optional(), active_app: z.string().max(500).optional(), metadata: z.record(z.any()).optional(), }
+  ```
+- **ActivityDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
+  ```ts
+  { mouse_clicks: z.number().int().min(0).optional(), keystrokes: z.number().int().min(0).optional(), scroll_events: z.number().int().min(0).optional(), active_window: z.string().optional(), idle_time: z.number().min(0).optional(), }
+  ```
+- **IdleDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
+  ```ts
+  { duration_seconds: z.number().min(0), }
+  ```
+- **SessionDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
+  ```ts
+  { timestamp: z.string().optional(), local_date: z.string().optional(), }
+  ```
+- **SystemInfoDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
+  ```ts
+  { os: z.string().optional(), os_version: z.string().optional(), hostname: z.string().optional(), agent_version: z.string().optional(), }
+  ```
+- **ApplicationDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
+  ```ts
+  { app_name: z.string().min(1), window_title: z.string().optional(), start_time: z.string().datetime().optional(), end_time: z.string().datetime().optional(), duration_seconds: z.number().int().min(0).optional(), is_productive: z.boolean().optional(), category: z.string().optional(), }
+  ```
+- **UrlDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
+  ```ts
+  { url: z.string().url(), title: z.string().optional(), visit_time: z.string().datetime().optional(), duration_seconds: z.number().int().min(0).optional(), is_productive: z.boolean().optional(), }
+  ```
+- **KeystrokeDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
+  ```ts
+  { total_keystrokes: z.number().int().min(0), words_typed: z.number().int().min(0).optional(), special_keys: z.number().int().min(0).optional(), window_title: z.string().optional(), app_name: z.string().optional(), }
+  ```
+- **AgentDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
+  ```ts
+  { data_type: z.enum([ "screenshot", "activity", "application", "url", "keystroke", "system_info", "idle", "login", "logout", "dlp_incident", ]), data: z.record(z.unknown()), timestamp: z.string().datetime().optional(), session_id: z.string().uuid().optional(), agent_version: z.string().optional(), }
+  ```
+- **AnalyzeActivitySchema** (`supabase/functions/analyze-activity/index.ts`, z.object):
+  ```ts
+  { employee_name: z.string().min(1), date_from: z.string().optional(), date_to: z.string().optional(), analysis_type: z.enum(['productivity', 'patterns', 'anomalies', 'summary', 'all']).default('summary'), include_apps: z.boolean().default(true), include_keystrokes: z.boolean().default(true), include_clicks: z.boolean().default(true), }
+  ```
+- **AwardSchema** (`supabase/functions/award-gamification-points/index.ts`, z.object):
+  ```ts
+  { employee_id: z.string().uuid(), points: z.number().int().positive(), reason: z.string().min(1).max(100).default("manual_award"), description: z.string().max(500).optional(), }
+  ```
+- **PayloadSchema** (`supabase/functions/delete-user-data/index.ts`, z.object):
+  ```ts
+  { employee_id: z.string().uuid(), confirm_name: z.string().min(1).optional(), dry_run: z.boolean().optional(), }
+  ```
+- **TokenRequestSchema** (`supabase/functions/get-mapbox-token/index.ts`, z.object):
+  ```ts
+  { scope: z.enum(["public", "temporary", "restricted"]).default("public"), duration_minutes: z.number().int().min(5).max(60).default(30), }
+  ```
+- **HealthCheckQuerySchema** (`supabase/functions/health-check/index.ts`, z.object):
+  ```ts
+  { detailed: z.enum(['true', 'false']).transform(v => v === 'true').optional(), include_db: z.enum(['true', 'false']).transform(v => v === 'true').optional(), include_storage: z.enum(['true', 'false']).transform(v => v === 'true').optional(), }
+  ```
+- **TransferSchema** (`supabase/functions/ingest-file-transfer/index.ts`, z.object):
+  ```ts
+  { file_name: z.string().trim().min(1).max(400), file_extension: z.string().trim().max(20).optional(), file_size_bytes: z.number().int().min(0).max(1_099_511_627_776).default(0), file_hash: z .string() .regex(/^[a-f0-9]{64}$/i, "file_hash deve ser SHA-256 hexadecimal") .optional(), source_path: z.string().max(1000).optional(), destination_path: z.string().max(1000).optional(), channel: z.enum(CHANNELS), direction: z.enum(["in", "out"]).default("out"), application: z.string().max(200).optional(), process_name: z.string().max(200).optional(), destination_domain: z.string().max(255).optional(), removable_device_label: z.string().max(200).optional(), removable_device_serial: z.string().max(200).optional(), sensitivity: z .enum(["unclassified", "public", "internal", "confidential", "restricted"] …
+  ```
+- **BodySchema** (`supabase/functions/ingest-file-transfer/index.ts`, z.object):
+  ```ts
+  { device: z.string().max(200).optional(), employee_name: z.string().max(200).optional(), events: z.array(TransferSchema).min(1).max(100), }
+  ```
+- **MobileDataSchema** (`supabase/functions/mobile-collector/index.ts`, z.object):
+  ```ts
+  { employee_id: z.string().uuid().optional(), device_id: z.string().min(1).optional(), location: z.object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().optional(), altitude: z.number().optional(), }).optional(), battery: z.object({ level: z.number().min(0).max(100), is_charging: z.boolean(), }).optional(), apps: z.array(z.object({ package_name: z.string(), app_name: z.string(), usage_time: z.number().optional(), })).optional(), network: z.object({ type: z.enum(['wifi', 'cellular', 'none']), ssid: z.string().optional(), }).optional(), timestamp: z.string().datetime().optional(), }
+  ```
+- **OCRRequestSchema** (`supabase/functions/ocr-screenshot/index.ts`, z.object, encadeia refine):
+  ```ts
+  { screenshot_id: z.string().uuid().optional(), image_base64: z.string().min(1).optional(), image_url: z.string().url().optional(), language: z.enum(['eng', 'por', 'spa', 'auto']).default('auto'), detect_keywords: z.boolean().default(true), keywords: z.array(z.string()).optional(), employee_id: z.string().uuid().optional(), }
+  ```
+  - Regras cruzadas (refine): “Either screenshot_id, image_base64, or image_url is required”
+- **ViolationAlertSchema** (`supabase/functions/process-violation-alert/index.ts`, z.object):
+  ```ts
+  { employee_name: z.string().min(1), violation_type: z.string().min(1), severity: z.enum(['low', 'medium', 'high', 'critical']), policy_name: z.string().min(1), description: z.string().max(2000).optional(), device: z.string().optional(), ip_address: z.string().optional(), location: z.string().optional(), screenshot_url: z.string().url().optional(), // Empresa dona do fato. Quem chama server-to-server (ocr-screenshot, // check-geofence, ri[REDACTED], dlp-incident-report e // ingest-file-transfer) sabe de qual empresa e; sem este campo a violacao // dependia do trigger `preenche_company_id` (20261125200000:28), que casa // `employees.name` por igualdade exata, e nascia NULL quando o nome vem do // agente. A policy RESTRICTIVE de 20261125193000 libera `company_id IS NULL` // para qualquer aute …
+  ```
+- **PushNotificationSchema** (`supabase/functions/send-push-notification/index.ts`, z.object, encadeia superRefine):
+  ```ts
+  { user_ids: z.array(z.string().min(1)).max(200).optional(), employee_ids: z.array(z.string().min(1)).max(200).optional(), device_id: z.string().min(1).optional(), device_tokens: z.array(z.string().min(1)).max(100).optional(), title: z.string().min(1).max(120).optional(), body: z.string().min(1).max(500).optional(), type: z.string().min(1).max(60).optional(), url: z.string().max(500).optional(), tag: z.string().max(60).optional(), data: z.record(z.unknown()).optional(), priority: z.enum(["high", "normal"]).default("normal"), }
+  ```
+  - Regras cruzadas (refine): “informe user_ids, employee_ids, device_id ou device_tokens”
+- **ScheduledReportSchema** (`supabase/functions/send-scheduled-report/index.ts`, z.object):
+  ```ts
+  { report_id: z.string().uuid(), manual: z.boolean().default(false), force: z.boolean().default(false), }
+  ```
+- **WebhookPayloadSchema** (`supabase/functions/send-webhook/index.ts`, z.object):
+  ```ts
+  { webhook_id: z.string().uuid(), event_type: z.string().min(1).max(100), payload: z.record(z.unknown()), retry_count: z.number().int().min(0).max(10).default(0), }
+  ```
+- **WhatsAppMessageSchema** (`supabase/functions/send-whatsapp/index.ts`, z.object, encadeia refine):
+  ```ts
+  { to: z.string().regex(/^\+?[1-9]\d{1,14}$/, "Invalid phone number format"), template_name: z.string().min(1).max(100).optional(), template_language: z.string().default("pt_BR"), template_params: z.array(z.string()).optional(), message: z.string().min(1).max(4096).optional(), media_url: z.string().url().optional(), media_type: z.enum(["image", "document", "video", "audio"]).optional(), reply_to: z.string().optional(), }
+  ```
+  - Regras cruzadas (refine): “Either template_name or message is required”
+- **BulkWhatsAppSchema** (`supabase/functions/send-whatsapp/index.ts`, z.object):
+  ```ts
+  { messages: z.array(WhatsAppMessageSchema).min(1).max(100), batch_id: z.string().uuid().optional(), }
+  ```
+- **ChunkSchema** (`supabase/functions/upload-recording-chunk/index.ts`, z.object):
+  ```ts
+  { session_id: z.string().uuid().optional(), employee_name: z.string().min(1).max(200).optional(), device: z.string().max(200).optional(), reason: z.string().max(500).optional(), consent_acknowledged: z.boolean().optional(), sequence: z.number().int().min(0).max(100000), started_at: z.string().datetime(), duration_seconds: z.number().int().min(1).max(600).default(60), mime_type: z.string().max(100).default("video/webm"), app_name: z.string().max(200).optional(), window_title: z.string().max(500).optional(), sha256: z .string() .regex(/^[a-f0-9]{64}$/i) .optional(), /** Conteúdo binário do trecho em base64. */ chunk_base64: z.string().min(1), /** Marca o encerramento da sessão após gravar este trecho. */ final: z.boolean().optional(), }
+  ```
+- **ValidateKeySchema** (`supabase/functions/validate-agent-key/index.ts`, z.object):
+  ```ts
+  { agentKey: z.string().min(1), deviceInfo: z.record(z.unknown()).optional(), }
+  ```
+
+### F.2 react-hook-form (register/rules)
+
+_nenhum item encontrado_
+
+### F.3 Restrições em inputs HTML (required/min/max/pattern)
+
+| Campo | Restrições | Arquivo |
+|---|---|---|
+| `start-date` | type=date | `src/components/ActivityFilters.tsx` |
+| `end-date` | type=date | `src/components/ActivityFilters.tsx` |
+| `email` | type=email | `src/components/AddEmployeeDialog.tsx` |
+| `verify-code` | pattern=[0-9]*, max | `src/components/MFAEnroll.tsx` |
+| `mfa-code` | pattern=[0-9]*, max | `src/components/MFAVerify.tsx` |
+| `email` | type=email | `src/components/auth/PasswordResetRequestForm.tsx` |
+| `dsar-detalhes` | max | `src/components/compliance/MyDsarRequestsCard.tsx` |
+| `email` | type=email | `src/components/employees/EmployeeFormDialog.tsx` |
+| `hire_date` | type=date | `src/components/employees/EmployeeFormDialog.tsx` |
+| `name` | required=required, disabled=disabled | `src/components/forms/index.tsx` |
+| `name` | required=required, disabled=disabled | `src/components/forms/index.tsx` |
+| `file-upload` | accept=.json,.geojson | `src/components/geofence/PolygonUpload.tsx` |
+| `json-input` | min, disabled, disabled | `src/components/geofence/PolygonUpload.tsx` |
+| `storage-price` | type=number, min=0, step=0.01 | `src/components/recordings/RecordingStorageCostCard.tsx` |
+| `current-password` | type=passwordType | `src/components/security/ChangePasswordForm.tsx` |
+| `new-password` | type=passwordType | `src/components/security/ChangePasswordForm.tsx` |
+| `confirm-password` | type=passwordType | `src/components/security/ChangePasswordForm.tsx` |
+| `wl-expires` | type=datetime-local | `src/components/security/IPWhitelistManager.tsx` |
+| `phone` | type=tel | `src/components/security/MFAPhoneEnroll.tsx` |
+| `sms-code` | pattern=[0-9]*, max | `src/components/security/MFAPhoneEnroll.tsx` |
+| `reauth-password` | type=password | `src/components/security/ReauthDialog.tsx` |
+| `reauth-mfa` | pattern=[0-9]*, max | `src/components/security/ReauthDialog.tsx` |
+| `email` | type=email | `src/pages/Auth.tsx` |
+| `email` | type=email | `src/pages/EmployeeCreatePage.tsx` |
+| `notes` | min, disabled, disabled | `src/pages/EmployeeCreatePage.tsx` |
+| `journey-date` | type=date, max=format(new Date(),  | `src/pages/EmployeeDetailPage.tsx` |
+| `email` | type=email | `src/pages/ForgotPasswordPage.tsx` |
+| `points` | type=number, min=1, max=1000 | `src/pages/GamificationPage.tsx` |
+| `invite-email` | type=email | `src/pages/InviteUserPage.tsx` |
+| `new-password` | type=password | `src/pages/ResetPasswordPage.tsx` |
+| `confirm-password` | type=password | `src/pages/ResetPasswordPage.tsx` |
+| `data-vigente` | type=date | `src/pages/WorkSchedulesPage.tsx` |
+| `from` | type=date | `src/pages/admin/AcknowledgmentReportPage.tsx` |
+| `to` | type=date | `src/pages/admin/AcknowledgmentReportPage.tsx` |
+| `maintenance-message` | max | `src/pages/admin/AppConfigPage.tsx` |
+| `max-upload` | max, max | `src/pages/admin/AppConfigPage.tsx` |
+| `backupEm` | type=datetime-local | `src/pages/admin/DisasterRecoveryPage.tsx` |
+| `inicio` | type=datetime-local | `src/pages/admin/DisasterRecoveryPage.tsx` |
+| `fim` | type=datetime-local | `src/pages/admin/DisasterRecoveryPage.tsx` |
+| `ultimaEscrita` | type=datetime-local | `src/pages/admin/DisasterRecoveryPage.tsx` |
+| `ultimaRestaurada` | type=datetime-local | `src/pages/admin/DisasterRecoveryPage.tsx` |
+| `from` | type=date | `src/pages/admin/DisputeMetricsPage.tsx` |
+| `to` | type=date | `src/pages/admin/DisputeMetricsPage.tsx` |
+| `fp-file` | accept=.txt,.csv,.md,.json,.log,.xml,.html,.sql,text/* | `src/pages/admin/DlpFingerprintsPage.tsx` |
+| `from` | type=date | `src/pages/admin/FinopsPage.tsx` |
+| `to` | type=date | `src/pages/admin/FinopsPage.tsx` |
+| `ft-day` | type=date, max=diaLocal() | `src/pages/admin/FocusTimePage.tsx` |
+| `fx-from` | type=number, min=1 | `src/pages/admin/ForensicsPage.tsx` |
+| `fx-to` | type=number, min=1 | `src/pages/admin/ForensicsPage.tsx` |
+| `keystroke-from` | type=date | `src/pages/admin/KeystrokeDetailsPage.tsx` |
+| `keystroke-to` | type=date | `src/pages/admin/KeystrokeDetailsPage.tsx` |
+| `from` | type=date | `src/pages/admin/LiveViewReportPage.tsx` |
+| `to` | type=date | `src/pages/admin/LiveViewReportPage.tsx` |
+| `mitre-notes` | max | `src/pages/admin/MitreMappingPage.tsx` |
+| `policy-interval` | type=number, min=0 | `src/pages/admin/MonitoringPoliciesPage.tsx` |
+| `policy-idle` | type=number, min=0 | `src/pages/admin/MonitoringPoliciesPage.tsx` |
+| `exemption-expires` | type=date | `src/pages/admin/PolicyExemptionsPage.tsx` |
+| `rate-limit-max` | max, type=number, min=1, max | `src/pages/admin/RateLimitDashboardPage.tsx` |
+| `rate-limit-window` | type=number, min=1 | `src/pages/admin/RateLimitDashboardPage.tsx` |
+| `rate-limit-block` | type=number, min=0 | `src/pages/admin/RateLimitDashboardPage.tsx` |
+| `retention-days` | type=number, min=1, max=3650 | `src/pages/admin/RetentionPoliciesPage.tsx` |
+| `siem-timeout` | type=number, min=1000, max=60000, step=500 | `src/pages/admin/SIEMPage.tsx` |
+| `interval` | type=number, min=1, max=60 | `src/pages/admin/ScreenCapturePrivacyPage.tsx` |
+| `perCat` | type=number, min=5, max=500 | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
+
+## G. Fórmulas e derivações (como valores são calculados)
+
+### G.1 Colunas calculadas no banco
+
+_nenhum item encontrado_
+
+### G.2 Views (consultas derivadas)
+
+| View | SELECT |
+|---|---|
+| `all_keystroke_logs` | `SELECT id, employee_name, keystrokes_count, active_time_seconds, idle_time_seconds, app_name, device, recorded_at, created_at FROM public.keystroke_logs UNION ALL SELECT id, employee_name, keystrokes_count, active_time_seconds, idle_time_seconds, app_name, device, recorded_at, created_at FROM public …` |
+| `all_click_logs` | `SELECT id, employee_name, click_type, x_position, y_position, target_element, url, window_title, app_name, device, recorded_at, created_at FROM public.click_logs UNION ALL SELECT id, employee_name, click_type, x_position, y_position, target_element, url, window_title, app_name, device, recorded_at, …` |
+| `all_productivity_logs` | `SELECT id, employee_name, productive_time_seconds, unproductive_time_seconds, neutral_time_seconds, apps_used, device, recorded_date, created_at FROM public.productivity_logs UNION ALL SELECT id, employee_name, productive_time_seconds, unproductive_time_seconds, neutral_time_seconds, apps_used, devi …` |
+| `all_mobile_activity_logs` | `SELECT id, employee_name, activity_type, app_name, duration_seconds, latitude, longitude, device_id, metadata, recorded_at, created_at FROM public.mobile_activity_logs UNION ALL SELECT id, employee_name, activity_type, app_name, duration_seconds, latitude, longitude, device_id, metadata, recorded_at …` |
+| `recent_activities` | `SELECT al.*, u.email as user_email, u.raw_user_meta_data->>'full_name' as user_name FROM activity_logs al LEFT JOIN auth.users u ON al.user_id = u.id ORDER BY al.created_at DESC LIMIT 100` |
+| `default_filters` | `SELECT DISTINCT ON (user_id, entity_type) id, user_id, entity_type, name, filters FROM saved_filters WHERE is_default = true ORDER BY user_id, entity_type, created_at DESC` |
+| `latest_versions` | `SELECT DISTINCT ON (entity_type, entity_id) id, entity_type, entity_id, version_number, data, changed_by, changed_at, change_summary FROM public.entity_versions ORDER BY entity_type, entity_id, version_number DESC` |
+| `slack_webhook_mttr` | `WITH recoveries AS ( SELECT d.integration_id, i.name AS integration_name, d.created_at AS pause_time, ( SELECT MIN(r.replayed_at) FROM public.slack_notification_dlq r WHERE r.integration_id = d.integration_id AND r.replay_success = true AND r.replayed_at > d.created_at ) AS recovered_at FROM public. …` |
+
+### G.3 Funções de cálculo/decisão no código
+
+- **validate()** — `desktop-agent/src/services/auth.ts`
+  ```
+  try { const response = await fetch(`${CONFIG.API_URL}/validate-agent-key`, { method: 'POST', headers: { 'Content-Type': 'application/json', }, body: JSON.stringify({ agentKey: this.agentKey, deviceInfo: { platform: process.platform, arch: process.arch, hostname: os.hostname(), }, }), }); if (!response.ok) { const error = (await response.json()) as { error?: string }; return { valid: false, error: error.error || 'Authentication failed' }; } const data = (await response.json()) as AuthResult; retu …
+  ```
+- **canCaptureDirectly(display: DisplayServer)** — `desktop-agent/src/services/displayServer.ts`
+  ```
+  return display === "x11" || display === "not-linux";
+  ```
+- **applyPrivacy(imgBuffer: Buffer, ctx: { windowTitle: string; url: string; watermarkId: string; capturedAt: Date })** — `desktop-agent/src/services/screenshot.ts`
+  ```
+  image: Buffer; privacyMode: "off" | "blur"; redacted: boolean; classifiers: string[]; regions: number; contentHash: string; /** SHA-256 da imagem antes de redacao e marca d'agua (US-F2-03). */ originalHash: string; /** `true` quando o OCR nao rodou ou falhou: a imagem nao foi verificada. */ dlpUnverified: boolean; /** Latencia do OCR em nuvem, ou `null` quando nem foi chamado. */ ocrCloudMs: number | null; /** Por que a nuvem foi acionada (US-F3-03). */ ocrCloudReason: string | null; /** Latenci …
+  ```
+- **validateCPF(value: string)** — `desktop-agent/src/services/dlp/dlpEngine.ts`
+  ```
+  const cpf = value.replace(/\D/g, ""); if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false; let sum = 0; for (let i = 0; i < 9; i++) sum += parseInt(cpf[i]) * (10 - i); let d1 = (sum * 10) % 11; if (d1 === 10) d1 = 0; if (d1 !== parseInt(cpf[9])) return false; sum = 0; for (let i = 0; i < 10; i++) sum += parseInt(cpf[i]) * (11 - i); let d2 = (sum * 10) % 11; if (d2 === 10) d2 = 0; return d2 === parseInt(cpf[10]);
+  ```
+- **validateCNPJ(value: string)** — `desktop-agent/src/services/dlp/dlpEngine.ts`
+  ```
+  const cnpj = value.replace(/\D/g, ""); if (cnpj.length !== 14 || /^(\d)\1+$/.test(cnpj)) return false; const calc = (slice: string, weights: number[]) => { const sum = slice.split("").reduce((acc, d, i) => acc + parseInt(d) * weights[i], 0); const r = sum % 11; return r < 2 ? 0 : 11 - r; }; const w1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; const w2 = [6, ...w1]; return ( calc(cnpj.slice(0, 12), w1) === parseInt(cnpj[12]) && calc(cnpj.slice(0, 13), w2) === parseInt(cnpj[13]) );
+  ```
+- **calc(slice: string, weights: number[])** — `desktop-agent/src/services/dlp/dlpEngine.ts`
+  ```
+  const sum = slice.split("").reduce((acc, d, i) => acc + parseInt(d) * weights[i], 0); const r = sum % 11; return r < 2 ? 0 : 11 - r;
+  ```
+- **validateLuhn(value: string)** — `desktop-agent/src/services/dlp/dlpEngine.ts`
+  ```
+  const digits = value.replace(/\D/g, ""); if (digits.length < 13 || digits.length > 19) return false; let sum = 0; let alt = false; for (let i = digits.length - 1; i >= 0; i--) { let n = parseInt(digits[i]); if (alt) { n *= 2; if (n > 9) n -= 9; } sum += n; alt = !alt; } return sum % 10 === 0;
+  ```
+- **runValidator(name: string | null | undefined, value: string)** — `desktop-agent/src/services/dlp/dlpEngine.ts`
+  ```
+  if (!name) return true; switch (name) { case "cpf": return validateCPF(value); case "cnpj": return validateCNPJ(value); case "luhn": return validateLuhn(value); default: return true; }
+  ```
+- **scanByWordBoundaries(text: string, matches: FingerprintMatch[], count: (n: number)** — `desktop-agent/src/services/dlp/fingerprintMatcher.ts`
+  ```
+  void
+  ```
+- **scanForFingerprints(text: string)** — `desktop-agent/src/services/dlp/fingerprintMatcher.ts`
+  ```
+  const empty: FingerprintScanResult = { matched: false, matches: [], highestAction: "none", highestSeverity: "none", scanned_chunks: 0, }; if (!text || index.size === 0) return empty; const normalized = normalizeText(text); if (!normalized) return empty; const matches: FingerprintMatch[] = []; let scanned = 0; // Para cada comprimento de chunk cadastrado, desliza uma janela desse tamanho // pelo texto. Sem isso a janela fixa de 256 nunca reproduz o hash de um chunk // menor (o ultimo de cada docu …
+  ```
+- **validate()** — `src/components/AddEmployeeDialog.tsx`
+  ```
+  const next: { name?: string; email?: string } = {}; if (!form.name.trim()) next.name = 'Name is required'; if (!EMAIL_RE.test(form.email)) next.email = 'Valid email is required'; setErrors(next); return Object.keys(next).length === 0;
+  ```
+- **GenerateReportDialog({ open, onClose, templates, onGenerate, }: Props)** — `src/components/GenerateReportDialog.tsx`
+  ```
+  const [form, setForm] = useState({ type: 'activity' as Report['type'], format: 'pdf' as Report['format'], startDate: format(subDays(new Date(), 30), 'yyyy-MM-dd'), endDate: format(new Date(), 'yyyy-MM-dd'), }); const handleSubmit = () => { onGenerate({ type: form.type, filters: { date_from: form.startDate, date_to: form.endDate }, format: form.format, }); }; return ( <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}> <DialogContent> <DialogHeader> <DialogTitle>Generate Report</ …
+  ```
+- **scoreTone(score: number)** — `src/components/analytics/ProductivityComparison.tsx`
+  ```
+  if (score >= 70) return "bg-success/10 text-success border-success/20"; if (score >= 50) return "bg-warning/10 text-warning border-warning/20"; return "bg-destructive/10 text-destructive border-destructive/20";
+  ```
+- **validateAndUpload(input: string)** — `src/components/geofence/PolygonUpload.tsx`
+  ```
+  { try { const data = JSON.parse(input); // Support GeoJSON format let coordinates: number[][] = []; if (data.type === 'Feature' && data.geometry?.type === 'Polygon') { coordinates = data.geometry.coordinates[0]; } else if (data.type === 'Polygon' && Array.isArray(data.coordinates)) { coordinates = data.coordinates[0]; } else if (data.type === 'FeatureCollection' && data.featur
+  ```
+- **rankIcon(index: number)** — `src/components/productivity/WeeklyRankingCard.tsx`
+  ```
+  if (index === 0) return <Trophy className="h-4 w-4 text-warning" aria-label="1º lugar" />; if (index === 1) return <Medal className="h-4 w-4 text-muted-foreground" aria-label="2º lugar" />; if (index === 2) return <Award className="h-4 w-4 text-warning/70" aria-label="3º lugar" />; return <span className="text-xs text-muted-foreground w-4 text-center">{index + 1}</span>;
+  ```
+- **validateForm()** — `src/components/security/IPWhitelistManager.tsx`
+  ```
+  const errors: Record<string, string> = {}; if (!formData.ip_address.trim()) { errors.ip_address = 'IP é obrigatório'; } else if (!isValidIP(formData.ip_address)) { errors.ip_address = 'IP inválido. Use IPv4, IPv6 ou notação CIDR.'; } else { // Duplicata (ignora o registro sendo editado) const duplicate = whitelistedIPs.some( (ip) => ip.ip_address === formData.ip_address.trim() && ip.id !== editingIP?.id, ); if (duplicate) errors.ip_address = 'Este IP já está na whitelist.'; } setFormErrors(error …
+  ```
+- **calculateSecurityScore(mfaEnabled: boolean, trustedDevices: number, totalDevices: number, unresolvedAlerts: number)** — `src/components/security/SecurityScoreCard.tsx`
+  ```
+  const mfa = mfaEnabled ? 25 : 0; const sessions = 25; const safeTrusted = clamp(trustedDevices, 0, Math.max(0, totalDevices)); const devices = totalDevices > 0 ? Math.round((safeTrusted / totalDevices) * 25) : 25; const alerts = clamp(25 - Math.max(0, unresolvedAlerts) * 5, 0, 25); const total = clamp(mfa + sessions + devices + alerts, 0, 100); return { total, mfa, sessions, devices, alerts };
+  ```
+- **FeedbackForm({ onSubmit, title = 'Como foi sua experiência?', placeholder = 'Conte-nos mais sobre sua experiência...', submitLabel = )** — `src/components/ui/Feedback.tsx`
+  ```
+  const [rating, setRating] = useState(0); const [feedback, setFeedback] = useState(''); const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); onSubmit({ rating, feedback }); }; return ( <form onSubmit={handleSubmit} className={cn('space-y-4', className)}> <div className="text-center space-y-3"> <p className="font-medium">{title}</p> <div className="flex justify-center"> {ratingType === 'stars' && ( <StarRating value={rating} onChange={setRating} size="lg" /> )} {ratingType === 'emoji …
+  ```
+- **FeedbackDialog({ onSubmit, trigger, title = 'Enviar feedback', }: FeedbackDialogProps)** — `src/components/ui/Feedback.tsx`
+  ```
+  const [open, setOpen] = useState(false); const handleSubmit = (data: { rating: number; feedback: string }) => { onSubmit(data); setOpen(false); }; return ( <Dialog open={open} onOpenChange={setOpen}> <DialogTrigger asChild> {trigger || ( <Button variant="outline" size="sm"> <MessageSquare className="h-4 w-4 mr-2" /> Feedback </Button> )} </DialogTrigger> <DialogContent> <DialogHeader> <DialogTitle>{title}</DialogTitle> </DialogHeader> <FeedbackForm onSubmit={handleSubmit} /> </DialogContent> </D …
+  ```
+- **generateId()** — `src/hooks/useAdvancedFilters.ts`
+  ```
+  return Math.random().toString(36).substring(2, 9);
+  ```
+- **validateAppConfigForm(form: AppConfigForm)** — `src/hooks/useAppConfigPage.ts`
+  ```
+  const errors: AppConfigFormErrors = {}; const message = form.maintenanceMessage.trim(); if (form.maintenanceMode && message.length === 0) { errors.maintenanceMessage = "Informe a mensagem que o usuario vera durante a manutencao"; } else if (message.length > MAINTENANCE_MESSAGE_MAX_LENGTH) { errors.maintenanceMessage = `Mensagem deve ter no maximo ${MAINTENANCE_MESSAGE_MAX_LENGTH} caracteres`; } const upload = parseBoundedInt( form.maxUploadMb, MIN_UPLOAD_MB, MAX_UPLOAD_MB, "Limite de upload (MB) …
+  ```
+- **invalidate()** — `src/hooks/useApplicationRules.ts`
+  ```
+  qc.invalidateQueries({ queryKey: KEY });
+  ```
+- **calculateLockoutDuration(level: number)** — `src/hooks/useAuthPage.ts`
+  ```
+  // Exponential backoff: 30s, 1min, 2min, 4min, 8min, 16min, 30min (capped) const duration = BASE_LOCKOUT_MS * Math.pow(2, level); return Math.min(duration, MAX_LOCKOUT_MS);
+  ```
+- **scoreFramework(framework: Framework, coverage: ControlCoverage[])** — `src/hooks/useComplianceFrameworks.ts`
+  ```
+  const applicable = coverage.filter((c) => c.status !== "not_applicable"); const met = applicable.filter((c) => c.status === "met").length; return { framework, total: coverage.length, met, notMet: applicable.filter((c) => c.status === "not_met").length, notApplicable: coverage.length - applicable.length, unknown: applicable.filter((c) => c.status === "unknown").length, pending: applicable.filter((c) => c.status === "pending").length, percent: applicable.length === 0 ? null : Math.round((met / app …
+  ```
+- **computeAvg(rows: Array<{ productive_time_seconds: number | null; unproductive_time_seconds: number | null; neutral_time_seconds: nu)** — `src/hooks/useDashboard.ts`
+  ```
+  if (!rows || rows.length === 0) return null; let prod = 0; let total = 0; for (const r of rows) { const p = r.productive_time_seconds ?? 0; const u = r.unproductive_time_seconds ?? 0; const n = r.neutral_time_seconds ?? 0; prod += p; total += p + u + n; } return total > 0 ? Math.round((prod / total) * 100) : null;
+  ```
+- **generateDeviceFingerprint()** — `src/hooks/useDeviceDetection.ts`
+  ```
+  const userAgent = navigator.userAgent; // Parse browser let browserName = 'Unknown'; if (userAgent.includes('Firefox')) browserName = 'Firefox'; else if (userAgent.includes('SamsungBrowser')) browserName = 'Samsung Browser'; else if (userAgent.includes('Opera') || userAgent.includes('OPR')) browserName = 'Opera'; else if (userAgent.includes('Trident')) browserName = 'Internet Explorer'; else if (userAgent.includes('Edge')) browserName = 'Edge Legacy'; else if (userAgent.includes('Edg')) browserN …
+  ```
+- **computeMetrics(rows: DisputeRow[])** — `src/hooks/useDisputeMetrics.ts`
+  ```
+  const byStatus: Record<DisputeStatus, number> = { pending: 0, under_review: 0, approved: 0, rejected: 0, withdrawn: 0, }; const byCategory: Record<string, number> = {}; const resolutionsMs: number[] = []; const timelineMap = new Map<string, { created: number; resolved: number }>(); const backlog = { '0-24h': 0, '24-72h': 0, '72h-7d': 0, '>7d': 0 }; const now = Date.now(); let resolvedWithinSla = 0; let resolvedBreachedSla = 0; for (const r of rows) { byStatus[r.status] = (byStatus[r.status] ?? 0 …
+  ```
+- **validateDocumentForm(form: DocumentFormData, existingNames: string[] = [])** — `src/hooks/useDlpFingerprintsPage.ts`
+  ```
+  const errors: DocumentFormErrors = {}; const name = form.documentName.trim(); if (name.length < 3) { errors.documentName = "Informe um nome de documento com pelo menos 3 caracteres."; } else if (existingNames.some((existing) => existing.toLowerCase() === name.toLowerCase())) { errors.documentName = "Ja existe um documento com esse nome. Remova o anterior antes."; } if (normalizeText(form.text).length < MIN_CHUNK_CHARS) { errors.text = `O texto precisa ter pelo menos ${MIN_CHUNK_CHARS} caracteres …
+  ```
+- **generateFilename(base: string, format: ExportFormat, includeTimestamp: boolean)** — `src/hooks/useExport.ts`
+  ```
+  const timestamp = includeTimestamp ? "_" + new Date().toISOString().slice(0, 10).replace(/-/g, "") : ""; const ext = format === "excel" ? "xlsx" : format; return (base + timestamp + "." + ext).replace(/\s+/g, "_");
+  ```
+- **validateFlagForm(form: FlagFormData, existing: FeatureFlag[] = [], ignoreId?: string)** — `src/hooks/useFeatureFlagsPage.ts`
+  ```
+  const errors: Record<string, string> = {}; const name = normalizeFlagName(form.name); if (form.name.trim() === "") { errors.name = "Informe o nome da flag"; } else if (!NAME_PATTERN.test(name)) { errors.name = "Use de 3 a 50 caracteres: letras minusculas, numeros e _ (comecando por letra)"; } else if (existing.some((flag) => flag.name === name && flag.id !== ignoreId)) { errors.name = "Ja existe uma flag com esse nome"; } if (form.description.length > DESCRIPTION_MAX_LENGTH) { errors.description …
+  ```
+- **invalidate()** — `src/hooks/useFinops.ts`
+  ```
+  void queryClient.invalidateQueries({ queryKey: keys.companyRegions(companyId) }); void queryClient.invalidateQueries({ queryKey: keys.history(companyId) });
+  ```
+- **calculateLevel(totalPoints: number)** — `src/hooks/useGamification.ts`
+  ```
+  // Every 1000 points = 1 level return Math.floor(totalPoints / 1000) + 1;
+  ```
+- **generateKey()** — `src/hooks/useInstallPage.ts`
+  ```
+  try { const key = crypto.randomUUID(); const { error } = await supabase .from('agent_keys') .insert({ agent_key: key, key_name: 'New Agent Key' }); if (error) throw error; setAgentKey(key); toast({ title: 'Chave gerada com sucesso' }); agentKeysQuery.refetch(); } catch (error) { const message = error instanceof Error ? error.message : 'Erro desconhecido'; toast({ title: 'Erro ao gerar chave', description: message, variant: 'destructive' }); }
+  ```
+- **validateMappingForm(form: MappingFormData)** — `src/hooks/useMitreMappingPage.ts`
+  ```
+  const errors: MappingFormErrors = {}; if (!INCIDENT_TYPES.includes(form.incidentType)) { errors.incidentType = "Selecione o tipo do incidente."; } if (form.incidentId.trim() === "") { errors.incidentId = "Selecione o incidente."; } else if (!isUuid(form.incidentId)) { errors.incidentId = "Identificador de incidente invalido."; } if (form.techniqueId.trim() === "") { errors.techniqueId = "Selecione a tecnica MITRE."; } if (parseConfidence(form.confidence) === null) { errors.confidence = "Confianc …
+  ```
+- **calcularOcrTelemetria(linhas: Array<{ ocr_ms: number | null; ocr_cloud_ms: number | null; ocr_cloud_reason: string | null; dlp_unverified: boo)** — `src/hooks/useOcrTelemetria.ts`
+  ```
+  if (linhas.length === 0) return OCR_TELEMETRIA_VAZIA; const locais = linhas .map((l) => l.ocr_ms) .filter((v): v is number => typeof v === "number" && v >= 0); const nuvens = linhas .map((l) => l.ocr_cloud_ms) .filter((v): v is number => typeof v === "number" && v >= 0); const porMotivo: Record<string, number> = {}; for (const linha of linhas) { if (!linha.ocr_cloud_reason) continue; porMotivo[linha.ocr_cloud_reason] = (porMotivo[linha.ocr_cloud_reason] ?? 0) + 1; } const soma = (v: number[]) => …
+  ```
+- **invalidate()** — `src/hooks/usePlanChangeRequests.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey: planChangeRequestKeys.all });
+  ```
+- **scoreOf(bucket: Bucket | undefined, violations: number)** — `src/hooks/useProductivityComparison.ts`
+  ```
+  if (!bucket || bucket.rows === 0) return null; const total = bucket.productive + bucket.unproductive + bucket.neutral; if (total <= 0) return 0; const ratio = bucket.productive / total; const penalty = Math.min(violations * 5, 30); return Math.max(0, Math.min(100, ratio * 100 - penalty));
+  ```
+- **validateConnectorForm(form: ConnectorFormData)** — `src/hooks/useSIEMPage.ts`
+  ```
+  const errors: string[] = []; if (!form.name.trim()) errors.push("Informe um nome para o conector."); if (ENDPOINT_SEM_SOCKET.test(form.endpoint.trim())) { errors.push( "udp:// e tcp:// não são entregáveis: o encaminhador só fala HTTP(S). " + "Aponte para um coletor HTTP(S) (Splunk HEC, Syslog-ng com módulo HTTP, Vector)." ); } else if (!VALID_ENDPOINT.test(form.endpoint.trim())) { errors.push("Informe o endereço completo começando com http:// ou https://."); } if (form.eventFilters.length === 0) …
+  ```
+- **applyFilter(filter: SavedFilter)** — `src/hooks/useSavedFilters.ts`
+  ```
+  if (onApply) { onApply(filter.filters as Record<string, unknown>); toast.info(`Filtro "${filter.name}" aplicado`); }
+  ```
+- **validatePasswordStrength(password: string)** — `src/hooks/useSecurity.ts`
+  ```
+  isValid: boolean; score: number; errors: string[];
+  ```
+- **generateSecureRandom(length = 32)** — `src/hooks/useSecurity.ts`
+  ```
+  const array = new Uint8Array(length); crypto.getRandomValues(array); return Array.from(array, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  ```
+- **generateChallenge()** — `src/hooks/useWebAuthn.ts`
+  ```
+  const array = new Uint8Array(32); crypto.getRandomValues(array); return bufferToBase64(array.buffer);
+  ```
+- **toScore(p: number, n: number, u: number)** — `src/hooks/useWeeklyProductivityInsights.ts`
+  ```
+  const total = p + n + u; return total > 0 ? Math.round((p / total) * 100) : 0;
+  ```
+- **calculateWorkHours(start: string, end: string, breakStart?: string, breakEnd?: string)** — `src/hooks/useWorkSchedulesPage.ts`
+  ```
+  const [startH, startM] = start.split(":").map(Number); const [endH, endM] = end.split(":").map(Number); let totalMinutes = endH * 60 + endM - (startH * 60 + startM); if (breakStart && breakEnd) { const [breakStartH, breakStartM] = breakStart.split(":").map(Number); const [breakEndH, breakEndM] = breakEnd.split(":").map(Number); const breakMinutes = breakEndH * 60 + breakEndM - (breakStartH * 60 + breakStartM); totalMinutes -= breakMinutes; } return totalMinutes / 60;
+  ```
+- **applySecurityHeaders()** — `src/lib/securityHeaders.ts`
+  ```
+  const head = document.head; const metas: Record<string, string> = { // Prevent MIME-type sniffing "X-Content-Type-Options": "nosniff", // Referrer policy - only send origin on cross-origin "Referrer-Policy": "strict-origin-when-cross-origin", // Permissions policy - restrict powerful features "Permissions-Policy": "camera=(), microphone=(), geolocation=(self), payment=(), usb=()", }; for (const [name, content] of Object.entries(metas)) { if (!head.querySelector(`meta[http-equiv="${name}"]`)) { c …
+  ```
+- **generateId(prefix = '')** — `src/lib/utils/async.ts`
+  ```
+  const timestamp = Date.now().toString(36); const randomPart = Math.random().toString(36).substring(2, 9); return prefix ? `${prefix}_${timestamp}${randomPart}` : `${timestamp}${randomPart}`;
+  ```
+- **generateUUID()** — `src/lib/utils/async.ts`
+  ```
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = (Math.random() * 16) | 0; const v = c === 'x' ? r : (r & 0x3) | 0x8; return v.toString(16); });
+  ```
+- **formatCurrency(value: number, currency = 'BRL', locale = 'pt-BR')** — `src/lib/utils/number.ts`
+  ```
+  return new Intl.NumberFormat(locale, { style: 'currency', currency, }).format(value);
+  ```
+- **round(value: number, decimals = 2)** — `src/lib/utils/number.ts`
+  ```
+  const factor = Math.pow(10, decimals); return Math.round(value * factor) / factor;
+  ```
+- **validateInputs()** — `src/pages/Auth.tsx`
+  ```
+  const errors: string[] = []; if (mode !== "reset") { const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; if (!email.trim()) { errors.push("Email é obrigatório"); } else if (!emailRegex.test(email)) { errors.push("Email inválido"); } else if (email.length > 255) { errors.push("Email muito longo (máx. 255 caracteres)"); } } if (mode === "login" || mode === "register" || mode === "reset") { if (!password) { errors.push("Senha é obrigatória"); } else if (mode !== "login") { if (password.length < 8) err …
+  ```
+- **formatarValor(valor: number | undefined)** — `src/pages/CustomMetricsPage.tsx`
+  ```
+  if (valor === undefined || Number.isNaN(valor)) return "-"; if (Number.isInteger(valor)) return valor.toLocaleString("pt-BR"); return valor.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+  ```
+- **aplicarMetrica(id: string)** — `src/pages/CustomMetricsPage.tsx`
+  ```
+  const definicao = definicoes.find((d) => d.id === id); if (!definicao) return; // O nome da metrica identifica o resultado; preenche com a tabela e a // agregacao quando o gestor nao deu um titulo. const nome = definicao.name.trim() || `${definicao.aggregation} ${definicao.table}`; const pronta = { ...definicao, name: nome }; setDefinicoes((prev) => prev.map((d) => (d.id === id ? pronta : d))); const dias = Number(periodoDias); setDateRange( dias ? { from: new Date(Date.now() - dias * 86_400_000 …
+  ```
+- **aplicarJanela()** — `src/pages/admin/BenchmarkingPage.tsx`
+  ```
+  setSalvando(true); setSalvo(null); try { if (!empresa) return; await salvarSettings(empresa, janela, minimo); const nova = janelaPadrao(janela); setDe(nova.de); setAte(nova.ate); await settingsQuery.refetch(); setJanelaEditada(null); setMinimoEditado(null); setSalvo("Preferências salvas."); } catch (e) { setSalvo(e instanceof Error ? e.message : "Falha ao salvar."); } finally { setSalvando(false); }
+  ```
+- **aplicar(id: string, status: "in_progress" | "fulfilled" | "rejected")** — `src/pages/admin/DsarRequestsPage.tsx`
+  ```
+  await review({ id, status, notes: notas, evidenceRef: evidencia }); setEmEdicao(null); setNotas(""); setEvidencia("");
+  ```
+- **generateViolations(seed: number, count: number)** — `src/pages/dev/ChartSimulationPage.tsx`
+  ```
+  const rnd = mulberry32(seed); const now = Date.now(); const distributionBias = rnd(); // some seeds skew heavy toward critical, others low const typeSubset = VIOLATION_TYPES.slice(0, 1 + Math.floor(rnd() * VIOLATION_TYPES.length)); return Array.from({ length: count }, (_, i) => { const sevRoll = rnd() * (1 + distributionBias); const severity = sevRoll > 1.4 ? 'critical' : sevRoll > 1.0 ? 'high' : sevRoll > 0.5 ? 'medium' : 'low'; return { id: `${seed}-${i}`, company_id: 'sim', employee_id: `emp- …
+  ```
+- **scoreOf(active: number, idle: number)** — `src/services/analyticsService.ts`
+  ```
+  const total = active + idle; return total > 0 ? Math.round((active / total) * 100) : 0;
+  ```
+- **generateReport(params: { type?: string; summary?: string })** — `src/services/reportService.ts`
+  ```
+  const { data, error } = await supabase .from('ai_analysis_reports') .insert({ report_type: params.type || 'general', summary: params.summary || 'Report generated', }) .select() .maybeSingle(); if (error) throw error; return data;
+  ```
+- **generateId()** — `src/stores/clipboardStore.ts`
+  ```
+  Math.random().toString(36).substring(2, 9);
+  ```
+- **generateId()** — `src/stores/toastStore.ts`
+  ```
+  Math.random().toString(36).substring(2, 9);
+  ```
+- **calculatePagination(page: number, pageSize: number, total: number)** — `src/types/pagination.ts`
+  ```
+  const totalPages = Math.ceil(total / pageSize); return { page, pageSize, total, totalPages, hasNext: page < totalPages, hasPrevious: page > 1, };
+  ```
+- **generatePageNumbers(currentPage: number, totalPages: number, siblingCount = 1)** — `src/types/pagination.ts`
+  ```
+  const pages: (number | 'ellipsis')[] = []; const leftSibling = Math.max(currentPage - siblingCount, 1); const rightSibling = Math.min(currentPage + siblingCount, totalPages); const showLeftEllipsis = leftSibling > 2; const showRightEllipsis = rightSibling < totalPages - 1; if (leftSibling > 1) pages.push(1); if (showLeftEllipsis) pages.push('ellipsis'); for (let i = leftSibling; i <= rightSibling; i++) { pages.push(i); } if (showRightEllipsis) pages.push('ellipsis'); if (rightSibling < totalPage …
+  ```
+- **generateAriaId(prefix: string = 'aria')** — `src/utils/accessibility.ts`
+  ```
+  return `${prefix}-${Math.random().toString(36).substring(2, 9)}`;
+  ```
+- **analysisReportPdf(data: AnalysisReportPdfData)** — `src/utils/analysisReportPdf.ts`
+  ```
+  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" }); const pageW = doc.internal.pageSize.getWidth(); const margin = 14; doc.setFillColor(colors.primary[0], colors.primary[1], colors.primary[2]); doc.rect(0, 0, pageW, 24, "F"); doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.setFont("helvetica", "bold"); doc.text("SecureWatch - Relatorio de Analise", margin, 13); doc.setFontSize(9); doc.setFont("helvetica", "normal"); doc.text(`Emitido em ${format(new Date(), "d …
+  ```
+- **generateAnalyticsPdf(payload: AnalyticsPdfPayload)** — `src/utils/analyticsPdf.ts`
+  ```
+  const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, 'F'); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont('helvetica', 'bold'); doc.text('Analytics de Produtividade', margin, 20); doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.t …
+  ```
+- **generateUUID()** — `src/utils/crypto.ts`
+  ```
+  crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16); });
+  ```
+- **formatCurrency(amount: number, options: CurrencyOptions = {})** — `src/utils/currency.ts`
+  ```
+  const { currency = "BRL", locale = "pt-BR", minimumFractionDigits = 2, maximumFractionDigits = 2, notation = "standard", } = options; return new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits, maximumFractionDigits, notation, }).format(amount);
+  ```
+- **convertCurrency(amount: number, fromRate: number, toRate: number)** — `src/utils/currency.ts`
+  ```
+  return (amount / fromRate) * toRate;
+  ```
+- **roundCurrency(amount: number, decimals = 2)** — `src/utils/currency.ts`
+  ```
+  const factor = Math.pow(10, decimals); return Math.round(amount * factor) / factor;
+  ```
+- **calculatePercentageChange(oldValue: number, newValue: number)** — `src/utils/currency.ts`
+  ```
+  if (oldValue === 0) return newValue === 0 ? 0 : 100; return ((newValue - oldValue) / Math.abs(oldValue)) * 100;
+  ```
+- **formatCurrency(amount: number, currency = 'BRL')** — `src/utils/formatters.ts`
+  ```
+  
+  ```
+- **generateGeofencePDFReport(violations: GeofenceViolationRow[], periodName: string)** — `src/utils/geofenceReport.ts`
+  ```
+  const doc = new jsPDF(); const now = format(new Date(), "dd/MM/yyyy HH:mm"); // Title doc.setFontSize(20); doc.setTextColor(44, 62, 80); doc.text('Relatório Mensal de Violações de Geofence', 14, 22); doc.setFontSize(10); doc.setTextColor(127, 140, 141); doc.text(`Período: ${periodName} | Gerado em: ${now}`, 14, 30); // Executive Summary doc.setFontSize(14); doc.setTextColor(44, 62, 80); doc.text('Resumo Executivo', 14, 45); const totalViolations = violations.length; const uniqueEmployees = new S …
+  ```
+- **generateChecksum(data)** — `src/utils/hash.ts`
+  ```
+  let checksum = 0; for (let i = 0; i < data.length; i++) { checksum = (checksum + data.charCodeAt(i)) & 0xFFFFFFFF; } return checksum.toString(16).padStart(8, '0');
+  ```
+- **generateJourneyPdf({ employeeName, date, events, summary, }: JourneyPdfPayload)** — `src/utils/journeyPdf.ts`
+  ```
+  const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; const parsedDate = parseISO(date); // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, "F"); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont("helvetica", "bold"); doc.text("Jornada Diária", margin, 20); doc.setFontSize(10); doc.setFont("helve …
+  ```
+- **applyMask(value: string, mask: string)** — `src/utils/mask.ts`
+  ```
+  let result = ''; let valueIndex = 0; const cleanValue = value.replace(/\D/g, ''); for (let i = 0; i < mask.length && valueIndex < cleanValue.length; i++) { if (mask[i] === '9') { result += cleanValue[valueIndex]; valueIndex++; } else { result += mask[i]; } } return result;
+  ```
+- **formatCurrency(amount: number, currency = 'USD', locale = 'en-US')** — `src/utils/number.ts`
+  ```
+  new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount);
+  ```
+- **roundTo(num: number, decimals: number)** — `src/utils/number.ts`
+  ```
+  Math.round(num * 10 ** decimals) / 10 ** decimals;
+  ```
+- **generatePDF(reportData: PdfReportData)** — `src/utils/pdfExport.ts`
+  ```
+  const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; // ==================== PAGE 1: COVER & SUMMARY ==================== doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 50, 'F'); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(28); doc.setFont('helvetica', 'bold'); doc.text('SecureWatch', margin, 25); doc.setFontSize(12 …
+  ```
+- **calculateDelay(attempt: number, options: Required<RetryOptions>)** — `src/utils/retry.ts`
+  ```
+  let delay: number; switch (options.backoff) { case 'linear': delay = options.delay * attempt; break; case 'exponential': delay = options.delay * Math.pow(options.backoffFactor, attempt - 1); break; case 'fixed': default: delay = options.delay; } return Math.min(delay, options.maxDelay);
+  ```
+- **convertToTimezone(date: Date, targetTimezone: string)** — `src/utils/timezone.ts`
+  ```
+  return new Date(date.toLocaleString('en-US', { timeZone: targetTimezone }));
+  ```
+- **generateViolationsPdf(payload: ViolationsPdfPayload)** — `src/utils/violationsPdf.ts`
+  ```
+  const { violations, periodLabel, filters, typeLabels, groupByEmployee } = payload; const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const margin = 14; // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, 'F'); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont('helvetica', 'bold'); doc.text('Relatório de Violações', margin, 20); doc.setFontSize(10); doc.setFont('hel …
+  ```
+- **drawRoundedRect(doc: jsPDF, x: number, y: number, w: number, h: number, r: number, style: 'F' | 'S' | 'FD' = 'F',)** — `src/utils/pdf/pdfHelpers.ts`
+  ```
+  doc.roundedRect(x, y, w, h, r, r, style);
+  ```
+- **computeStats(values: number[])** — `supabase/functions/_shared/behavioralFeatures.ts`
+  ```
+  if (values.length === 0) { return { mean: 0, std_dev: 0, min: 0, max: 0, p25: 0, p50: 0, p75: 0 }; } const sorted = [...values].sort((a, b) => a - b); const mean = values.reduce((a, b) => a + b, 0) / values.length; const variance = values.reduce((sum, v) => sum + (v - mean) ** 2, 0) / values.length; const pct = (p: number) => sorted[Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length))]; return { mean, std_dev: Math.sqrt(variance), min: sorted[0], max: sorted[sorted.length - 1], p25 …
+  ```
+- **shouldAlert(severity: string | null | undefined)** — `supabase/functions/_shared/dlpAlert.ts`
+  ```
+  return RANK[normalizeSeverity(severity)] >= RANK[DLP_ALERT_MIN_SEVERITY];
+  ```
+- **scoreNode(node: HSTNode, vec: number[])** — `supabase/functions/_shared/halfSpaceTrees.ts`
+  ```
+  // Score = mass * 2^depth at leaf (lower mass at deeper leaf = anomaly) if (node.isLeaf || node.feature === undefined || node.splitValue === undefined) { return node.rMass * Math.pow(2, node.depth); } const v = vec[node.feature] ?? 0.5; if (v < node.splitValue) return scoreNode(node.left!, vec); return scoreNode(node.right!, vec);
+  ```
+- **zScore(value: number, mean: number, stdDev: number)** — `supabase/functions/_shared/halfSpaceTrees.ts`
+  ```
+  if (stdDev === 0) return 0; return (value - mean) / stdDev;
+  ```
+- **canAccessReport(ctx: { isServiceRole: boolean; callerUserId: string | null; isAdmin: boolean; callerCompanyId: string | null; requestedB)** — `supabase/functions/_shared/reportAccess.ts`
+  ```
+  if (ctx.isServiceRole) return true; if (!ctx.callerUserId) return false; if (ctx.requestedBy === ctx.callerUserId) return true; if (!ctx.isAdmin) return false; // Relatorio orfao (solicitante removido) fica com o admin, como na policy. if (ctx.requestedBy === null) return true; // Admin de outra empresa nao mexe no relatorio alheio. return ctx.requesterCompanyId !== null && ctx.requesterCompanyId === ctx.callerCompanyId;
+  ```
+- **validateUserPayload(body: unknown)** — `supabase/functions/_shared/scim.ts`
+  ```
+  ok: true; payload: ScimUserPayload
+  ```
+- **validateGroupPayload(body: unknown)** — `supabase/functions/_shared/scim.ts`
+  ```
+  ok: true; payload: ScimGroupPayload
+  ```
+- **createValidationErrorResponse(error: string, details: z.ZodIssue[], corsHeaders: Record<string, string>)** — `supabase/functions/_shared/validation.ts`
+  ```
+  return new Response( JSON.stringify({ error: { code: 'VALIDATION_ERROR', message: error, details: details.map(issue => ({ field: issue.path.join('.'), message: issue.message, code: issue.code, })), } }), { status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' }, } );
+  ```
+- **gerarParP256()** — `supabase/functions/_shared/webPush_test.ts`
+  ```
+  const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, [ "sign", "verify", ]); const jwk = await crypto.subtle.exportKey("jwk", pair.privateKey); const raw = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey)); return { publicKey: bytesToBase64Url(raw), privateKey: jwk.d ?? "" };
+  ```
+- **validateAgentKey(supabase: SupabaseClient, agentKey: string)** — `supabase/functions/mobile-collector/index.ts`
+  ```
+  valid: boolean; data?: AgentKeyData; error?: string
+  ```
+- **computeCurrentMetrics(supabase: SupabaseClient, employeeName: string, companyId: string | null, days: number, now: Date)** — `supabase/functions/ri[REDACTED]/index.ts`
+  ```
+  const { since, until } = utcDayWindow(now, days); const [keysRes, clicksRes, dlpRes, shotsRes] = await Promise.all([ porEmpresa( supabase .from("keystroke_logs") .select("recorded_at, keystrokes_count") .eq("employee_name", employeeName) .gte("recorded_at", since) .lt("recorded_at", until) .limit(5000), companyId ), porEmpresa( supabase .from("click_logs") .select("recorded_at, app_name") .eq("employee_name", employeeName) .gte("recorded_at", since) .lt("recorded_at", until) .limit(5000), compan …
+  ```
+- **applyGroups(supabase: SupabaseClient, ctx: ScimContext, userId: string, idpGroups: string[])** — `supabase/functions/scim-v2/index.ts`
+  ```
+  const mappings = await groupMappings(supabase, ctx.companyId); const resolved = resolveRoleFromGroups(idpGroups, mappings, ctx.defaultRole); await supabase.from("user_companies").upsert( { user_id: userId, company_id: ctx.companyId, role: resolved.companyRole ?? resolved.appRole, }, { onConflict: "user_id,company_id" } ); await supabase.from("user_roles").delete().eq("user_id", userId); await supabase.from("user_roles").insert({ user_id: userId, role: resolved.appRole }); return resolved;
+  ```
+- **canTargetOthers(admin: SupabaseClient, userId: string)** — `supabase/functions/send-push-notification/index.ts`
+  ```
+  const { data, error } = await admin .from("user_roles") .select("role") .eq("user_id", userId) .in("role", ELEVATED_ROLES) .limit(1); if (error) return false; return (data?.length ?? 0) > 0;
+  ```
+- **dailyScore(s)** — `supabase/functions/trend-forecasting/index.ts`
+  ```
+  sum: number; count: number
+  ```
+
+### G.4 Percentuais e multiplicadores no código
+
+| Trecho | Arquivo |
+|---|---|
+| `/** Cor de fundo da tarja, RGBA. Preto 55% por padrao. */` | `desktop-agent/src/services/privacy/imagePrivacy.ts` |
+| `fillOpacity={0.1 + ratio * 0.9}` | `src/components/charts/BaseHeatmap.tsx` |
+| `transition={{ delay: weekIndex * 0.01 }}` | `src/components/dashboard/heatmaps.tsx` |
+| `const fitsHeight = bottomRight.y - topLeft.y <= VIEW_HEIGHT * 0.8;` | `src/components/map/OsmMap.tsx` |
+| `const fitsWidth = bottomRight.x - topLeft.x <= VIEW_WIDTH * 0.8;` | `src/components/map/OsmMap.tsx` |
+| `return Math.round(((productive + neutral * 0.5) / total) * 100);` | `src/components/productivity/ProductivityScoreCard.tsx` |
+| `const distance = Math.min(diff * 0.5, maxPull);` | `src/components/ui/PullToRefresh.tsx` |
+| `// STATUS BADGE — 100% semantic tokens` | `src/components/ui/StatusBadge.tsx` |
+| `const p90Idx = Math.floor(sorted.length * 0.9);` | `src/hooks/useDisputeMetrics.ts` |
+| `if (diff > 0) setPullDistance(Math.min(diff * 0.5, maxPull));` | `src/hooks/usePullToRefresh.ts` |
+| `* e `tcp://` eram aceitos no cadastro e o encaminhador descartava 100% dos` | `src/hooks/useSIEMPage.ts` |
+| `(e) => e.currentActiveDays > 0 && e.currentActiveDays < Math.max(2, Math.floor(days * 0.4)),` | `src/hooks/useWeeklyProductivityInsights.ts` |
+| `description: `Menos de ${Math.floor(days * 0.4)} dias ativos no período.`,` | `src/hooks/useWeeklyProductivityInsights.ts` |
+| `? durations.sort((a, b) => a - b)[Math.floor(durations.length * 0.95)] \|\| 0` | `src/lib/apiMonitor.ts` |
+| `transition={{ delay: 0.5 + index * 0.1 }}` | `src/pages/Auth.tsx` |
+| `// null quando nao ha base de comparacao - melhor nao mostrar do que mostrar +100% de nada.` | `src/pages/ViolationsPage.tsx` |
+| `doc.circle(centerX, centerY, radius * 0.5, 'F');` | `src/utils/pdf/pdfHelpers.ts` |
+| `* linha e a tela segue mostrando 100% de entrega) e escapava `=`, que no` | `supabase/functions/_shared/siemFormat.ts` |
+| `// campos a mais, o coletor recusava a linha e o painel seguia mostrando 100%` | `supabase/functions/_shared/siemFormat_test.ts` |
+| `([_, count]) => count > activities.length * 0.01` | `supabase/functions/behavior-pattern/index.ts` |
+| `if (weekendAvg > weekdayAvg * 0.3) {` | `supabase/functions/behavior-pattern/index.ts` |
+| `if (inactiveEmployees.length > employees.length * 0.1) {` | `supabase/functions/generate-insights/index.ts` |
+| `const probability = Math.min(0.99, 0.5 + zScore * 0.1);` | `supabase/functions/predict-anomaly/index.ts` |
+| `probability: Math.min(0.99, 0.6 + zScore * 0.08),` | `supabase/functions/predict-anomaly/index.ts` |
+| `if (employeesWithLowActivity > employees.length * 0.2) {` | `supabase/functions/smart-recommendations/index.ts` |
+
+## H. Parâmetros de negócio (constantes, prazos, limites)
+
+### H.1 Constantes
+
+| Constante | Valor | Arquivo |
+|---|---|---|
+| `PASSCONFIG_VERSION` | `1` | `desktop-agent/src/main.ts` |
+| `LOCKOUT_DURATION_MS` | `60` | `desktop-agent/src/main.ts` |
+| `MAX_HASH_BYTES` | `32` | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| `SETTLE_MS` | `1500` | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| `MEDIA_SCAN_MS` | `15` | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| `BATCH_SIZE` | `50` | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| `FLUSH_MS` | `20` | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| `MAX_QUEUE` | `500` | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| `POOL_SIZE` | `2` | `desktop-agent/src/services/ocrTesseract.ts` |
+| `POLL_INTERVAL_MS` | `20` | `desktop-agent/src/services/violationNotifier.ts` |
+| `OVERLAY_TIMEOUT_MS` | `5` | `desktop-agent/src/services/violationNotifier.ts` |
+| `POLL_INTERVAL_MS` | `500` | `desktop-agent/src/services/dlp/clipboardDLP.ts` |
+| `MAX_PATTERN_LENGTH` | `500` | `desktop-agent/src/services/dlp/dlpEngine.ts` |
+| `CHUNK_SIZE` | `256` | `desktop-agent/src/services/dlp/fingerprintMatcher.ts` |
+| `MIN_CHUNK_CHARS` | `32` | `desktop-agent/src/services/dlp/fingerprintMatcher.ts` |
+| `MAX_CHUNKS` | `2000` | `desktop-agent/src/services/dlp/fingerprintMatcher.ts` |
+| `MAX_BOUNDARY_SCAN_CHARS` | `20000` | `desktop-agent/src/services/dlp/fingerprintMatcher.ts` |
+| `REFRESH_INTERVAL_MS` | `15` | `desktop-agent/src/services/dlp/policySync.ts` |
+| `STATIC_CACHE` | `'sentinela-static-v2'` | `public/sw-enhanced.js` |
+| `DYNAMIC_CACHE` | `'sentinela-dynamic-v2'` | `public/sw-enhanced.js` |
+| `API_CACHE` | `'sentinela-api-v2'` | `public/sw-enhanced.js` |
+| `DEFAULT_FACTOR_LABEL` | `'Aplicativo autenticador'` | `src/components/MFASettings.tsx` |
+| `CODE_LENGTH` | `6` | `src/components/MFAVerify.tsx` |
+| `STALE_AFTER_MS` | `30` | `src/components/admin/ChaosCoverageCard.tsx` |
+| `SETTING_TYPE` | `"slack_fallback"` | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| `DAYS` | `7` | `src/components/admin/SlackUptimeHistoryCard.tsx` |
+| `ALL` | `"all"` | `src/components/analytics/ProductivityComparison.tsx` |
+| `VIRTUALIZATION_THRESHOLD` | `50` | `src/components/employees/EmployeeTable.tsx` |
+| `TILE_SIZE` | `256` | `src/components/map/OsmMap.tsx` |
+| `VIEW_WIDTH` | `640` | `src/components/map/OsmMap.tsx` |
+| `VIEW_HEIGHT` | `360` | `src/components/map/OsmMap.tsx` |
+| `MIN_ZOOM` | `3` | `src/components/map/OsmMap.tsx` |
+| `MAX_ZOOM` | `18` | `src/components/map/OsmMap.tsx` |
+| `RESEND_COOLDOWN_SECONDS` | `30` | `src/components/security/MFAPhoneEnroll.tsx` |
+| `PHONE_MAX_LEN` | `16` | `src/components/security/MFAPhoneEnroll.tsx` |
+| `CODE_LEN` | `6` | `src/components/security/MFAPhoneEnroll.tsx` |
+| `UA_MAX` | `80` | `src/components/security/SessionHistoryTab.tsx` |
+| `TOTAL_MINUTES` | `24` | `src/components/timeline/DailyJourneyTimeline.tsx` |
+| `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
+| `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
+| `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
+| `APP_VERSION` | `'20.0.0'` | `src/constants/index.ts` |
+| `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
+| `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
+| `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
+| `ONLINE_WINDOW_MS` | `5` | `src/hooks/useActiveEmployees.ts` |
+| `MIN_UPLOAD_MB` | `1` | `src/hooks/useAppConfigPage.ts` |
+| `MAX_UPLOAD_MB` | `1024` | `src/hooks/useAppConfigPage.ts` |
+| `MIN_SESSION_MINUTES` | `5` | `src/hooks/useAppConfigPage.ts` |
+| `MAX_SESSION_MINUTES` | `1440` | `src/hooks/useAppConfigPage.ts` |
+| `MAINTENANCE_MESSAGE_MAX_LENGTH` | `500` | `src/hooks/useAppConfigPage.ts` |
+| `BYTES_PER_MB` | `1048576` | `src/hooks/useAppConfigPage.ts` |
+| `SECONDS_PER_MINUTE` | `60` | `src/hooks/useAppConfigPage.ts` |
+| `AUDIT_TRAIL_LIMIT` | `200` | `src/hooks/useAuditTrail.ts` |
+| `MAX_ATTEMPTS` | `5` | `src/hooks/useAuthPage.ts` |
+| `BASE_LOCKOUT_MS` | `30` | `src/hooks/useAuthPage.ts` |
+| `MAX_LOCKOUT_MS` | `30` | `src/hooks/useAuthPage.ts` |
+| `DEBOUNCE_MS` | `350` | `src/hooks/useCommandSearch.ts` |
+| `MAX_RESULTS` | `6` | `src/hooks/useCommandSearch.ts` |
+| `DAY` | `86` | `src/hooks/useComplianceFrameworks.ts` |
+| `REDACTION_ALL` | `"__all__"` | `src/hooks/useDLPRedactionLogPage.ts` |
+| `ALL_DEPARTMENTS` | `'all'` | `src/hooks/useDashboard.ts` |
+| `SEM_DEPARTAMENTO` | `'Sem departamento'` | `src/hooks/useDashboard.ts` |
+| `DISPUTE_SLA_HOURS` | `72` | `src/hooks/useDisputeMetrics.ts` |
+| `WARNING_THRESHOLD_HOURS` | `12` | `src/hooks/useDisputeSlaAlerts.ts` |
+| `CRITICAL_THRESHOLD_HOURS` | `4` | `src/hooks/useDisputeSlaAlerts.ts` |
+| `CHUNK_SIZE` | `256` | `src/hooks/useDlpFingerprintsPage.ts` |
+| `MIN_CHUNK_CHARS` | `32` | `src/hooks/useDlpFingerprintsPage.ts` |
+| `MAX_CHUNKS_PER_DOCUMENT` | `2000` | `src/hooks/useDlpFingerprintsPage.ts` |
+| `ROW_LIMIT` | `5000` | `src/hooks/useDlpFingerprintsPage.ts` |
+| `BASE_TITLE` | `'Sentinela'` | `src/hooks/useDocumentTitle.ts` |
+| `DESCRIPTION_MAX_LENGTH` | `280` | `src/hooks/useFeatureFlagsPage.ts` |
+| `MAX_ROWS` | `1000` | `src/hooks/useFileTransfers.ts` |
+| `UNKNOWN_EMPLOYEE` | `"Funcionário não identificado"` | `src/hooks/useGeofenceEvents.ts` |
+| `REMOVED_AREA` | `"Área removida"` | `src/hooks/useGeofenceEvents.ts` |
+| `MAX_EVENTS` | `500` | `src/hooks/useGeofenceOccupancy.ts` |
+| `SENSITIVE_MASK` | `"•••"` | `src/hooks/useKeystrokeDetailsPage.ts` |
+| `INCIDENT_LIMIT` | `200` | `src/hooks/useMitreMappingPage.ts` |
+| `NOTES_MAX_LENGTH` | `280` | `src/hooks/useMitreMappingPage.ts` |
+| `OCR_P95_TARGET_MS` | `800` | `src/hooks/useOcrTelemetria.ts` |
+| `PENDING_UNIQUE_VIOLATION` | `"23505"` | `src/hooks/usePlanChangeRequests.ts` |
+| `DEFAULT_DAYS` | `7` | `src/hooks/useProductivityComparison.ts` |
+| `STABLE_BAND` | `2` | `src/hooks/useProductivityComparison.ts` |
+| `REAUTH_TIMEOUT_MS` | `5` | `src/hooks/useReauthentication.ts` |
+| `RECORDINGS_BUCKET` | `'session-recordings'` | `src/hooks/useRecordingSessions.ts` |
+| `OUTBOX_LIMIT` | `200` | `src/hooks/useSIEMPage.ts` |
+| `DELIVERY_LIMIT` | `100` | `src/hooks/useSIEMPage.ts` |
+| `PAUSE_MINUTES` | `15` | `src/hooks/useSIEMPage.ts` |
+| `EXECUTION_LIMIT` | `50` | `src/hooks/useScheduledReportsPage.ts` |
+| `CAPTURES_BUCKET` | `'violation-screenshots'` | `src/hooks/useScreenshots.ts` |
+| `CAPTURES_LIMIT` | `200` | `src/hooks/useScreenshots.ts` |
+| `IDLE_TIMEOUT` | `15` | `src/hooks/useSecurity.ts` |
+| `SESSION_WARNING` | `5` | `src/hooks/useSecurity.ts` |
+| `PAGE_SIZE` | `1000` | `src/hooks/useSecurityPosture.ts` |
+| `MAX_PAGES` | `50` | `src/hooks/useSecurityPosture.ts` |
+| `SUMMARY_SCAN_LIMIT` | `5000` | `src/hooks/useSecurityPosture.ts` |
+| `UNKNOWN_DEVICE` | `"Dispositivo desconhecido"` | `src/hooks/useSessionManager.ts` |
+| `UNKNOWN_BROWSER` | `"Navegador desconhecido"` | `src/hooks/useSessionManager.ts` |
+| `MAX_RECOMMENDATIONS` | `20` | `src/hooks/useSmartRecommendationsPage.ts` |
+| `DEFAULT_DAYS` | `7` | `src/hooks/useTrendForecastPage.ts` |
+| `SLOW_THRESHOLD_MS` | `3000` | `src/lib/apiMonitor.ts` |
+| `VERY_SLOW_THRESHOLD_MS` | `8000` | `src/lib/apiMonitor.ts` |
+| `MAX_HISTORY` | `200` | `src/lib/apiMonitor.ts` |
+| `CACHE_TTL_MS` | `60000` | `src/lib/featureFlags.ts` |
+| `ALL` | `"__all__"` | `src/pages/admin/KeystrokeDetailsPage.tsx` |
+| `WARNING_SECONDS` | `5` | `src/providers/SessionTimeoutGuard.tsx` |
+| `DAY_MS` | `86` | `src/services/analyticsService.ts` |
+| `MAX_RECENT` | `5` | `src/stores/commandStore.ts` |
+| `MAX_RECENT_SEARCHES` | `10` | `src/stores/searchStore.ts` |
+| `MAX_RECENT_RESULTS` | `5` | `src/stores/searchStore.ts` |
+| `API_TIMEOUT` | `30000` | `src/utils/constants.ts` |
+| `SESSION_DURATION` | `30` | `src/utils/constants.ts` |
+| `DEFAULT_PAGE_SIZE` | `20` | `src/utils/constants.ts` |
+| `DATE_FORMAT` | `'dd/MM/yyyy'` | `src/utils/constants.ts` |
+| `DATETIME_FORMAT` | `'dd/MM/yyyy HH:mm'` | `src/utils/constants.ts` |
+| `TIME_FORMAT` | `'HH:mm'` | `src/utils/constants.ts` |
+| `NIGHT_START_HOUR` | `22` | `supabase/functions/_shared/behavioralFeatures.ts` |
+| `NIGHT_END_HOUR` | `6` | `supabase/functions/_shared/behavioralFeatures.ts` |
+| `DLP_ALERT_MIN_SEVERITY` | `"high"` | `supabase/functions/_shared/dlpAlert.ts` |
+| `STUN` | `"stun:stun.l.google.com:19302"` | `supabase/functions/_shared/iceServers_test.ts` |
+| `SIG_A` | `"a"` | `supabase/functions/_shared/reportVerification_test.ts` |
+| `SIG_B` | `"b"` | `supabase/functions/_shared/reportVerification_test.ts` |
+| `SCIM_USER_SCHEMA` | `"urn:ietf:params:scim:schemas:core:2.0:User"` | `supabase/functions/_shared/scim.ts` |
+| `SCIM_GROUP_SCHEMA` | `"urn:ietf:params:scim:schemas:core:2.0:Group"` | `supabase/functions/_shared/scim.ts` |
+| `SCIM_LIST_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:ListResponse"` | `supabase/functions/_shared/scim.ts` |
+| `SCIM_ERROR_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:Error"` | `supabase/functions/_shared/scim.ts` |
+| `SCIM_PATCH_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:PatchOp"` | `supabase/functions/_shared/scim.ts` |
+| `MAX_ATTEMPTS` | `6` | `supabase/functions/_shared/siemFormat.ts` |
+| `CIRCUIT_BREAKER_FAILURES` | `10` | `supabase/functions/_shared/siemFormat.ts` |
+| `CIRCUIT_BREAKER_PAUSE_MS` | `15` | `supabase/functions/_shared/siemFormat.ts` |
+| `ALVO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/admin-remove-user/behavior_test.ts` |
+| `BASELINE_DAYS` | `30` | `supabase/functions/behavioral-baseline-builder/index.ts` |
+| `MIN_SAMPLES` | `7` | `supabase/functions/behavioral-baseline-builder/index.ts` |
+| `ROW_LIMIT` | `10000` | `supabase/functions/behavioral-baseline-builder/index.ts` |
+| `MAX_ROWS_PER_TARGET` | `5000` | `supabase/functions/data-retention-enforcer/index.ts` |
+| `FINGERPRINT_ROW_LIMIT` | `5000` | `supabase/functions/dlp-policy-sync/index.ts` |
+| `SLA_HOURS` | `72` | `supabase/functions/escalate-dispute-sla/index.ts` |
+| `WARNING_H` | `12` | `supabase/functions/escalate-dispute-sla/index.ts` |
+| `CRITICAL_H` | `4` | `supabase/functions/escalate-dispute-sla/index.ts` |
+| `DEDUP_HOURS` | `6` | `supabase/functions/escalate-dispute-sla/index.ts` |
+| `BUCKET` | `'session-recordings'` | `supabase/functions/expire-recordings/index.ts` |
+| `STALE_MINUTES` | `15` | `supabase/functions/expire-recordings/index.ts` |
+| `MAX_SESSIONS_PER_RUN` | `200` | `supabase/functions/expire-recordings/index.ts` |
+| `DEFAULT_FILE_TRANSFER_DAYS` | `90` | `supabase/functions/expire-recordings/index.ts` |
+| `HST_TREES` | `50` | `supabase/functions/ri[REDACTED]/index.ts` |
+| `HST_DEPTH` | `8` | `supabase/functions/ri[REDACTED]/index.ts` |
+| `ALERT_DELTA_SIGMA` | `2` | `supabase/functions/ri[REDACTED]/index.ts` |
+| `JSON_TYPE` | `"application/scim+json"` | `supabase/functions/scim-v2/index.ts` |
+| `MAX_AUTH_USERS_PAGES` | `5` | `supabase/functions/send-push-notification/index.ts` |
+| `AUTH_USERS_PER_PAGE` | `1000` | `supabase/functions/send-push-notification/index.ts` |
+| `TTL_SECONDS` | `3600` | `supabase/functions/send-push-notification/index.ts` |
+| `BATCH_SIZE` | `200` | `supabase/functions/siem-forwarder/index.ts` |
+| `LEASE_MS` | `10` | `supabase/functions/siem-forwarder/index.ts` |
+| `MAX_BATCH` | `50` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
+| `DELAY_MS` | `300` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
+| `WARNING_THRESHOLD` | `1800` | `supabase/functions/slack-mttr-monitor/index.ts` |
+| `CRITICAL_THRESHOLD` | `3600` | `supabase/functions/slack-mttr-monitor/index.ts` |
+| `DEDUP_WINDOW_HOURS` | `6` | `supabase/functions/slack-mttr-monitor/index.ts` |
+| `MAX_ATTEMPTS` | `3` | `supabase/functions/slack-notify/index.ts` |
+| `BASE_DELAY_MS` | `500` | `supabase/functions/slack-notify/index.ts` |
+| `MAX_DELAY_MS` | `4000` | `supabase/functions/slack-notify/index.ts` |
+| `PAGINA_FONTE` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
+| `LOTE_ESCRITA` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
+| `BUCKET` | `"session-recordings"` | `supabase/functions/upload-recording-chunk/index.ts` |
+| `MAX_CHUNK_BYTES` | `12` | `supabase/functions/upload-recording-chunk/index.ts` |
+| `RATE_LIMIT_MAX` | `20` | `supabase/functions/verify-report/index.ts` |
+| `RATE_LIMIT_WINDOW_SECONDS` | `60` | `supabase/functions/verify-report/index.ts` |
+
+### H.2 Prazos, expirações e janelas de tempo
+
+| Trecho | Arquivo |
+|---|---|
+| `timeout: 120_000,` | `playwright.config.ts` |
+| `AUTO_UPDATE_CHECK_INTERVAL_MS: 4 * 60 * 60 * 1000, // 4 hours` | `desktop-agent/src/config.ts` |
+| `LOCAL_CACHE_MAX_AGE_MS: 24 * 60 * 60 * 1000, // 24 hours` | `desktop-agent/src/config.ts` |
+| `SCREENSHOT_INTERVAL_MS: 5 * 60 * 1000, // 5 minutes` | `desktop-agent/src/config.ts` |
+| `setTimeout(() => abrirOnboardingPermissoes(), 1500);` | `desktop-agent/src/main.ts` |
+| `execFile(args[0], args.slice(1), { timeout: 60_000 }, (err, stdout, stderr) => {` | `desktop-agent/src/services/screenshot.ts` |
+| `const OVERLAY_TIMEOUT_MS = 5 * 60 * 1000;` | `desktop-agent/src/services/violationNotifier.ts` |
+| `const REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 min` | `desktop-agent/src/services/dlp/policySync.ts` |
+| `const start = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);` | `src/components/ActivityFilters.tsx` |
+| `const start = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);` | `src/components/ActivityFilters.tsx` |
+| `case '1h': expiresAt = addHours(now, 1).toISOString(); break;` | `src/components/BlockedIPsPanel.tsx` |
+| `case '24h': expiresAt = addHours(now, 24).toISOString(); break;` | `src/components/BlockedIPsPanel.tsx` |
+| `case '30d': expiresAt = addDays(now, 30).toISOString(); break;` | `src/components/BlockedIPsPanel.tsx` |
+| `case '7d': expiresAt = addDays(now, 7).toISOString(); break;` | `src/components/BlockedIPsPanel.tsx` |
+| `startDate: format(subDays(new Date(), 30), 'yyyy-MM-dd'),` | `src/components/GenerateReportDialog.tsx` |
+| `setTimeout(() => setCopied(false), 2000);` | `src/components/MFAEnroll.tsx` |
+| `const timer = setTimeout(() => setWasOffline(false), 5000);` | `src/components/NetworkStatusBanner.tsx` |
+| `setTimeout(() => { setShowPrompt(true); }, 30000);` | `src/components/PWAInstallPrompt.tsx` |
+| `timeout: 10000,` | `src/components/PolicyAcknowledgmentDialog.tsx` |
+| `const twoMinutes = 2 * 60 * 1000;` | `src/components/ScreenCapturesCard.tsx` |
+| `setTimeout(() => setCopied(false), 2000);` | `src/components/ScreenCapturesCard.tsx` |
+| `const STALE_AFTER_MS = 30 * 24 * 60 * 60 * 1000;` | `src/components/admin/ChaosCoverageCard.tsx` |
+| `if (timeFilter === "1h") return 5 * 60 * 1000;` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
+| `if (timeFilter === "24h") return 60 * 60 * 1000;` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
+| `if (timeFilter === "6h") return 30 * 60 * 1000;` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
+| `return 6 * 60 * 60 * 1000;` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
+| `if (idleTime > 10 * 60 * 1000) return 'idle'; // More than 10 minutes idle` | `src/components/security/SessionIndicator.tsx` |
+| `if (timeToExpire < 5 * 60 * 1000) return 'expiring'; // Less than 5 minutes` | `src/components/security/SessionIndicator.tsx` |
+| `setTimeout(() => setCopied(false), 2000);` | `src/components/ui/ActionButtons.tsx` |
+| `setTimeout(() => setCopied(false), 2000);` | `src/components/ui/TwoFactorWizard.tsx` |
+| `setTimeout(() => { node.remove(); }, 2000);` | `src/components/ui/sonner.tsx` |
+| `const timer = setTimeout(() => onComplete?.(), 2000);` | `src/components/ui/micro/AnimatedButton.tsx` |
+| `TIMEOUT: 30000,` | `src/constants/api.ts` |
+| `REFRESH_THRESHOLD: 5 * 60 * 1000, // 5 minutes before expiry` | `src/constants/index.ts` |
+| `TIMEOUT: 30 * 60 * 1000, // 30 minutes` | `src/constants/index.ts` |
+| `const ONLINE_WINDOW_MS = 5 * 60 * 1000;` | `src/hooks/useActiveEmployees.ts` |
+| `const MAX_LOCKOUT_MS = 30 * 60 * 1000; // 30 minutes max` | `src/hooks/useAuthPage.ts` |
+| `? new Date(Date.now() + input.duration_hours * 60 * 60 * 1000).toISOString()` | `src/hooks/useBlockedIPs.ts` |
+| `gcTime: 5 * 60 * 1000, // 5 minutos (era cacheTime)` | `src/hooks/useBuscaFulltext.ts` |
+| `export function useClipboard(timeout = 2000) {` | `src/hooks/useClipboard.ts` |
+| `setTimeout(() => setCopied(false), 2000);` | `src/hooks/useCopyToClipboard.ts` |
+| `const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);` | `src/hooks/useDeviceStats.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useFontesEspelho.ts` |
+| `.gte('created_at', subMonths(now, 1).toISOString());` | `src/hooks/useGeofenceDashboardStats.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useGeofenceEvents.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useGeofencePositionCheck.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useGranularPermissions.ts` |
+| `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/hooks/useGranularPermissions.ts` |
+| `export function useIdle(timeout = 60000) {` | `src/hooks/useIdle.ts` |
+| `timeout = 300000, // 5 minutes default` | `src/hooks/useIdleDetection.ts` |
+| `setTimeout(() => setCopied(false), 2000);` | `src/hooks/useInstallPage.ts` |
+| `const timer = setTimeout(() => { setIsLoaded(true); }, 1000);` | `src/hooks/useMapbox.ts` |
+| `staleTime: 1000 * 60 * 60, // 1 hour` | `src/hooks/useMapbox.ts` |
+| `setTimeout(() => { queryClient.invalidateQueries({ queryKey: queryKeys.mobileDevices.locations() }); queryClient.invalidateQueries({ queryKey: ["mobile-devices" …` | `src/hooks/useMobileDevices.ts` |
+| `(d) => d.last_seen && sessionStart - new Date(d.last_seen).getTime() < 24 * 60 * 60 * 1000` | `src/hooks/useMobileMonitoringPage.ts` |
+| `const { key, fetchData, staleTime = 5 * 60 * 1000 } = options;` | `src/hooks/useOfflineFirst.ts` |
+| `const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useOvertimeRequests.ts` |
+| `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useRateLimitLogs.ts` |
+| `const REAUTH_TIMEOUT_MS = 5 * 60 * 1000;` | `src/hooks/useReauthentication.ts` |
+| `const dayAgo = now.getTime() - 24 * 60 * 60 * 1000;` | `src/hooks/useSIEMPage.ts` |
+| `staleTime: 5 * 60 * 1000, // 5 minutos` | `src/hooks/useSavedFilters.ts` |
+| `const IDLE_TIMEOUT = 15 * 60 * 1000; // 15 minutes` | `src/hooks/useSecurity.ts` |
+| `const SESSION_WARNING = 5 * 60 * 1000; // 5 minutes before timeout` | `src/hooks/useSecurity.ts` |
+| `const { threshold = 50, timeout = 500, onSwipeLeft, onSwipeRight, onSwipeUp, onSwipeDown } = options;` | `src/hooks/useSwipeGestures.ts` |
+| `const hourAgo = now - 60 * 60 * 1000;` | `src/hooks/useThreatLevel.ts` |
+| `timeout: 60000,` | `src/hooks/useWebAuthn.ts` |
+| `const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;` | `src/hooks/useWorkHours.ts` |
+| `IMMUTABLE: 1000 * 60 * 60,` | `src/lib/queryClient.ts` |
+| `new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 5000)),` | `src/lib/feature-flags/index.ts` |
+| `startDate: format(subDays(new Date(), 7), 'yyyy-MM-dd'),` | `src/pages/ActivitiesPage.tsx` |
+| `const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetriaPage.tsx` |
+| `return { from: new Date(now.getTime() - h * 60 * 60 * 1000).toISOString(), to };` | `src/pages/AdminTelemetriaPage.tsx` |
+| `setTimeout(() => setCopied(false), 2500);` | `src/pages/AgentOnboardingPage.tsx` |
+| `if (dateRange === 'week') return { start: subDays(now, 7), end: now };` | `src/pages/AttendancePage.tsx` |
+| `return { start: subDays(now, 30), end: now };` | `src/pages/AttendancePage.tsx` |
+| `const startDate = format(subDays(new Date(), 7), "yyyy-MM-dd");` | `src/pages/EmployeeDetailPage.tsx` |
+| `return { start: subDays(now, 30), end: now };` | `src/pages/HoursTrackingPage.tsx` |
+| `periodEnd = endOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });` | `src/pages/TimesheetsPage.tsx` |
+| `periodStart = startOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });` | `src/pages/TimesheetsPage.tsx` |
+| `const [from, setFrom] = useState(format(subDays(new Date(), 30), "yyyy-MM-dd"));` | `src/pages/admin/AcknowledgmentReportPage.tsx` |
+| `const cutoff24h = subHours(new Date(), 24);` | `src/pages/admin/DisputeEscalationAuditPage.tsx` |
+| `const [from, setFrom] = useState(format(subDays(new Date(), 30), 'yyyy-MM-dd'));` | `src/pages/admin/DisputeMetricsPage.tsx` |
+| `setTimeout(finish, 6000);` | `src/pages/admin/IceDiagnosticsPage.tsx` |
+| `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/IntegrationsHealthPage.tsx` |
+| `setTimeout(() => setCopiado(null), 2000);` | `src/pages/admin/SsoSettingsPage.tsx` |
+| `setTimeout(() => { if (!queryDone) { logger.warn(`[AuthProvider] Role check timed out for ${mapped.id}; releasing UI`); } if (mountedRef.current) setIsRoleLoadi …` | `src/providers/AuthProvider.tsx` |
+| `staleTime: 5 * 60 * 1000,` | `src/providers/TenantThemeProvider.tsx` |
+| `const lastWeek = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `src/stores/analyticsStore.ts` |
+| `set: (key, data, ttl = 5 * 60 * 1000) => set((s) => {` | `src/stores/cacheStore.ts` |
+| `setTimeout(() => get().remove(id), 5000);` | `src/stores/toastStore.ts` |
+| `setTimeout(() => { set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })); }, 5000);` | `src/stores/uiStore.ts` |
+| `GATEWAY_TIMEOUT: 504,` | `src/types/api.types.ts` |
+| `setTimeout(() => document.body.removeChild(announcement), 1000);` | `src/utils/accessibility.ts` |
+| `export const API_TIMEOUT = 30000;` | `src/utils/constants.ts` |
+| `export const SESSION_DURATION = 30 * 60 * 1000; // 30 minutes` | `src/utils/constants.ts` |
+| `day: 24 * 60 * 60 * 1000,` | `src/utils/duration.ts` |
+| `hour: 60 * 60 * 1000,` | `src/utils/duration.ts` |
+| `month: 30 * 24 * 60 * 60 * 1000,` | `src/utils/duration.ts` |
+| `week: 7 * 24 * 60 * 60 * 1000,` | `src/utils/duration.ts` |
+| `year: 365 * 24 * 60 * 60 * 1000,` | `src/utils/duration.ts` |
+| `export function idleCallback(callback: () => void, timeout = 1000): void {` | `src/utils/performance.ts` |
+| `REPORT: { maxRequests: 5, windowMs: 60 * 60 * 1000 },` | `supabase/functions/_shared/rateLimiting.ts` |
+| `export const CIRCUIT_BREAKER_PAUSE_MS = 15 * 60 * 1000;` | `supabase/functions/_shared/siemFormat.ts` |
+| `const fromDate = date_from \|\| new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/analyze-activity/index.ts` |
+| `const since = new Date(Date.now() - analysisPeriod * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavior-pattern/index.ts` |
+| `const since = new Date(Date.now() - BASELINE_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavioral-baseline-builder/index.ts` |
+| `(a) => new Date(a.recorded_at ?? a.created_at) > new Date(Date.now() - 24 * 60 * 60 * 1000)` | `supabase/functions/generate-insights/index.ts` |
+| `d < new Date(Date.now() - 24 * 60 * 60 * 1000)` | `supabase/functions/generate-insights/index.ts` |
+| `d > new Date(Date.now() - 48 * 60 * 60 * 1000) &&` | `supabase/functions/generate-insights/index.ts` |
+| `expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString(),` | `supabase/functions/get-mapbox-token/index.ts` |
+| `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/pending-employee-violations/index.ts` |
+| `const since = new Date(Date.now() - hoursAgo * 60 * 60 * 1000).toISOString();` | `supabase/functions/predict-anomaly/index.ts` |
+| `.gte('created_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())` | `supabase/functions/send-scheduled-report/index.ts` |
+| `.gte('created_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),` | `supabase/functions/send-scheduled-report/index.ts` |
+| `const LEASE_MS = 10 * 60 * 1000;` | `supabase/functions/siem-forwarder/index.ts` |
+| `const timeout = setTimeout(() => controller.abort(), 5000);` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
+| `const timeout = setTimeout(() => controller.abort(), 5000);` | `supabase/functions/slack-dlq-replay/index.ts` |
+| `await new Promise((r) => setTimeout(r, 8000));` | `supabase/functions/slack-fallback-test/index.ts` |
+| `const timeout = setTimeout(() => controller.abort(), 5000);` | `supabase/functions/slack-notify/index.ts` |
+| `new Date(Date.now() - periodHours * 60 * 60 * 1000).toISOString();` | `supabase/functions/summarize-activity/index.ts` |
+| `const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/trend-forecasting/index.ts` |
+| `current_period_end timestamptz NOT NULL DEFAULT now() + interval '30 days',` | `supabase/migrations/20261122040000_create_missing_config_tables.sql` |
+| `due_at timestamptz NOT NULL DEFAULT (now() + interval '15 days'),` | `supabase/migrations/20261202080000_dsar_requests.sql` |
+
+### H.3 Limites de paginação
+
+| Limite | Arquivo |
+|---|---|
+| 10 | `src/components/KeystrokeActivityCard.tsx` |
+| 1 | `src/components/LiveViewCard.tsx` |
+| 10 | `src/components/ProductivityCard.tsx` |
+| 50 | `src/components/ScreenCapturesCard.tsx` |
+| 200 | `src/components/admin/ChaosCoverageCard.tsx` |
+| 50 | `src/components/admin/SlackDlqCard.tsx` |
+| 20 | `src/components/admin/SlackFallbackHistoryCard.tsx` |
+| 1 | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| 10 | `src/components/admin/SlackUptimeHistoryCard.tsx` |
+| 20 | `src/components/security/UnifiedSecurityPanel.tsx` |
+| 50 | `src/components/violations/ViolationTimelineDialog.tsx` |
+| 50 | `src/hooks/useAIAnalysisPage.ts` |
+| 5000 | `src/hooks/useAcknowledgmentReport.ts` |
+| 100 | `src/hooks/useActivities.ts` |
+| 100 | `src/hooks/useActivityTimeline.ts` |
+| 1 | `src/hooks/useAlertSettings.ts` |
+| 100 | `src/hooks/useAlerts.ts` |
+| 1 | `src/hooks/useAppConfigPage.ts` |
+| 100 | `src/hooks/useAuditLog.ts` |
+| 100 | `src/hooks/useAuditLogs.ts` |
+| 500 | `src/hooks/useDLPRedactionLogPage.ts` |
+| 200 | `src/hooks/useDailyJourney.ts` |
+| 20 | `src/hooks/useEmployeeDetailPage.ts` |
+| 50 | `src/hooks/useEmployeeDetailPage.ts` |
+| 100 | `src/hooks/useEmployeeGamification.ts` |
+| 100 | `src/hooks/useEvidenceExports.ts` |
+| 12 | `src/hooks/useFinops.ts` |
+| 20 | `src/hooks/useFinops.ts` |
+| 1000 | `src/hooks/useFontesEspelho.ts` |
+| 2000 | `src/hooks/useFontesEspelho.ts` |
+| 50 | `src/hooks/useFontesEspelho.ts` |
+| 500 | `src/hooks/useFontesEspelho.ts` |
+| 20 | `src/hooks/useGamificationPage.ts` |
+| 1 | `src/hooks/useGeoBlocking.ts` |
+| 1000 | `src/hooks/useGeofenceEvents.ts` |
+| 500 | `src/hooks/useGeofenceEvents.ts` |
+| 500 | `src/hooks/useGeofenceOccupancy.ts` |
+| 500 | `src/hooks/useGeofencePositionCheck.ts` |
+| 50 | `src/hooks/useGeofencingPage.ts` |
+| 10 | `src/hooks/useIntegrations.ts` |
+| 50 | `src/hooks/useIntegrations.ts` |
+| 1000 | `src/hooks/useLiveViewReport.ts` |
+| 100 | `src/hooks/useMobileMonitoringPage.ts` |
+| 50 | `src/hooks/useOvertimeRequests.ts` |
+| 20 | `src/hooks/usePlanChangeRequests.ts` |
+| 200 | `src/hooks/usePlanChangeRequests.ts` |
+| 500 | `src/hooks/useProductivity.ts` |
+| 200 | `src/hooks/useRateLimitLogs.ts` |
+| 500 | `src/hooks/useRateLimitLogs.ts` |
+| 100 | `src/hooks/useRealtimeActivity.ts` |
+| 200 | `src/hooks/useRecordingSessions.ts` |
+| 500 | `src/hooks/useRecordingStorageCost.ts` |
+| 5000 | `src/hooks/useRecordingStorageCost.ts` |
+| 20 | `src/hooks/useReportsPage.ts` |
+| 500 | `src/hooks/useRiskScores.ts` |
+| 50 | `src/hooks/useSecurityPage.ts` |
+| 1000 | `src/hooks/useSecurityPosture.ts` |
+| 500 | `src/hooks/useSecurityPosture.ts` |
+| 1 | `src/hooks/useSettings.ts` |
+| 200 | `src/hooks/useViolationsPage.ts` |
+| 100 | `src/hooks/useWhatsAppIntegrationPage.ts` |
+| 1 | `src/lib/apiMonitor.ts` |
+| 500 | `src/pages/AdminTelemetriaPage.tsx` |
+| 100 | `src/pages/AuditLogPage.tsx` |
+| 1 | `src/pages/NotificationSettingsPage.tsx` |
+| 1 | `src/pages/OrgChartPage.tsx` |
+| 2000 | `src/pages/OrgChartPage.tsx` |
+| 500 | `src/pages/OrgChartPage.tsx` |
+| 20 | `src/pages/WebhooksPage.tsx` |
+| 100 | `src/pages/admin/DLPIncidentsPage.tsx` |
+| 200 | `src/pages/admin/DisputeEscalationAuditPage.tsx` |
+| 100 | `src/pages/admin/EdgeFunctionDashboard.tsx` |
+| 1 | `src/pages/admin/IntegrationsHealthPage.tsx` |
+| 1 | `src/providers/AuthProvider.tsx` |
+| 100 | `src/services/webhookService.ts` |
+| 100 | `supabase/functions/generate-insights/index.ts` |
+| 500 | `supabase/functions/generate-insights/index.ts` |
+| 1 | `supabase/functions/health-check/index.ts` |
+| 200 | `supabase/functions/ingest-file-transfer/index.ts` |
+| 20 | `supabase/functions/pending-employee-violations/index.ts` |
+| 1000 | `supabase/functions/predict-anomaly/index.ts` |
+| 1 | `supabase/functions/process-violation-alert/index.ts` |
+| 1 | `supabase/functions/ri[REDACTED]/index.ts` |
+| 100 | `supabase/functions/ri[REDACTED]/index.ts` |
+| 5000 | `supabase/functions/ri[REDACTED]/index.ts` |
+| 0 | `supabase/functions/scim-v2/index.ts` |
+| 1 | `supabase/functions/scim-v2/index.ts` |
+| 1 | `supabase/functions/send-push-notification/index.ts` |
+| 1 | `supabase/functions/send-scheduled-report/index.ts` |
+| 1 | `supabase/functions/send-whatsapp/index.ts` |
+| 1 | `supabase/functions/slack-fallback-test/index.ts` |
+| 1 | `supabase/functions/slack-notify/index.ts` |
+| 1000 | `supabase/functions/smart-recommendations/index.ts` |
+| 200 | `supabase/functions/smart-recommendations/index.ts` |
+| 1 | `supabase/functions/sync-whatsapp-templates/index.ts` |
+
+## I. Regras implícitas em mensagens de erro/validação
+
+| Mensagem | Arquivo |
+|---|---|
+| captura Wayland falhou: ${resultado.motivo} | `desktop-agent/src/services/screenshot.ts` |
+| jpeg-js indisponivel: captura bloqueada pela politica privacy-first | `desktop-agent/src/services/screenshot.ts` |
+| par P-256 inesperado: nao gerou chave nao comprimida com escalar privado | `scripts/generate-vapid-keys.ts` |
+| ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
+| Argumento desconhecido: ${argv[i]} | `scripts/ci/check-bundle-secrets.mjs` |
+| ), { recursive: true });   mkdirSync(path.join(raiz,  | `scripts/ci/check-edge-error-exposure.unit.mjs` |
+| Argumento desconhecido: ${argument} | `scripts/ci/deno-check-ratchet.mjs` |
+| Baseline de deno check invalido ou com schema diferente de ${SCHEMA_VERSION}. | `scripts/ci/deno-check-ratchet.mjs` |
+| Diretorio de edge functions nao encontrado: ${directory} | `scripts/ci/deno-check-ratchet.mjs` |
+| Nao foi possivel executar  | `scripts/ci/deno-check-ratchet.mjs` |
+| Nao foi possivel ler ${description} em ${filePath}: ${error.message} | `scripts/ci/deno-check-ratchet.mjs` |
+| Nao foi possivel ler a versao de  | `scripts/ci/deno-check-ratchet.mjs` |
+| Nenhuma edge function encontrada em ${FUNCTIONS_DIR}/*/index.ts | `scripts/ci/deno-check-ratchet.mjs` |
+| Valor ausente para ${argument}. | `scripts/ci/deno-check-ratchet.mjs` |
+| deno ${major}.${minor} e antigo demais para este ratchet: a partir do 2.2 o  | `scripts/ci/deno-check-ratchet.mjs` |
+| deno check diz  | `scripts/ci/deno-check-ratchet.mjs` |
+| deno check falhou com exit ${status}: ${describeOutput(output)} | `scripts/ci/deno-check-ratchet.mjs` |
+| deno check reportou ${unanchored} diagnostico(s) sem ancora  | `scripts/ci/deno-check-ratchet.mjs` |
+| deno check saiu com exit ${status} sem nenhum diagnostico parseavel  | `scripts/ci/deno-check-ratchet.mjs` |
+| Diretorio nao encontrado: ${dir} | `scripts/ci/edge-functions-covered.mjs` |
+| Lista EDGE_FUNCTIONS nao encontrada | `scripts/ci/edge-functions-covered.mjs` |
+| Argumento desconhecido: ${argument} | `scripts/ci/edge-gate-guard.mjs` |
+| Arquivo nao encontrado: ${configPath} | `scripts/ci/edge-gate-guard.mjs` |
+| Diretorio nao encontrado: ${dir} | `scripts/ci/edge-gate-guard.mjs` |
+| Nao foi possivel ler ${description} em ${filePath}: ${error.message} | `scripts/ci/edge-gate-guard.mjs` |
+| Valor ausente para ${argument}. | `scripts/ci/edge-gate-guard.mjs` |
+| Argumento desconhecido: ${argument} | `scripts/ci/format-ratchet.mjs` |
+| Baseline de formatacao invalido ou com schema diferente de ${SCHEMA_VERSION}. | `scripts/ci/format-ratchet.mjs` |
+| Nao foi possivel ler ${description} em ${filePath}. | `scripts/ci/format-ratchet.mjs` |
+| O Prettier ou a config de formatacao mudou desde a geracao do baseline.  | `scripts/ci/format-ratchet.mjs` |
+| Prettier falhou com exit ${result.status}: ${normalizeWhitespace(result.stderr ??  | `scripts/ci/format-ratchet.mjs` |
+| Prettier local nao encontrado. Execute a instalacao das dependencias primeiro. | `scripts/ci/format-ratchet.mjs` |
+| Valor ausente para ${argument}. | `scripts/ci/format-ratchet.mjs` |
+| ${label} falhou com exit ${result.status}: ${normalizeWhitespace(result.stderr)} | `scripts/ci/lint-ratchet.mjs` |
+| --base nao combina com --staged. | `scripts/ci/lint-ratchet.mjs` |
+| --base nao combina com --update-baseline. | `scripts/ci/lint-ratchet.mjs` |
+| --staged nao combina com --update-baseline. | `scripts/ci/lint-ratchet.mjs` |
+| Argumento desconhecido: ${argument} | `scripts/ci/lint-ratchet.mjs` |
+| Baseline ESLint invalido ou com schema diferente de ${SCHEMA_VERSION}. | `scripts/ci/lint-ratchet.mjs` |
+| ESLint falhou com exit ${result.status}: ${normalizeWhitespace(result.stderr)} | `scripts/ci/lint-ratchet.mjs` |
+| ESLint local nao encontrado. Execute a instalacao das dependencias primeiro. | `scripts/ci/lint-ratchet.mjs` |
+| ESLint nao produziu JSON valido: ${error.message} | `scripts/ci/lint-ratchet.mjs` |
+| Entrada invalida no relatorio JSON do ESLint. | `scripts/ci/lint-ratchet.mjs` |
+| Nao foi possivel ler ${description} em ${filePath}: ${error.message} | `scripts/ci/lint-ratchet.mjs` |
+| O ESLint ou eslint.config.js mudou desde a geracao do baseline. Revise a mudanca e regenere o baseline. | `scripts/ci/lint-ratchet.mjs` |
+| O relatorio do ESLint deve ser um array JSON. | `scripts/ci/lint-ratchet.mjs` |
+| Valor ausente para ${argument}. | `scripts/ci/lint-ratchet.mjs` |
+| baseline sem campo files[] | `scripts/ci/orphan-guard.mjs` |
+| diretorio de migrations ausente: ${MIGRATIONS_DIR} | `scripts/ci/schema-drift-guard.mjs` |
+| nao foi possivel ler as tabelas de ${TYPES_FILE} | `scripts/ci/schema-drift-guard.mjs` |
+| Argumento desconhecido: ${argument} | `scripts/ci/typecheck-ratchet.mjs` |
+| Baseline de typecheck invalido ou com schema diferente de ${SCHEMA_VERSION}. | `scripts/ci/typecheck-ratchet.mjs` |
+| Nao foi possivel ler ${description} em ${filePath}: ${error.message} | `scripts/ci/typecheck-ratchet.mjs` |
+| TypeScript local nao encontrado. Execute a instalacao das dependencias primeiro. | `scripts/ci/typecheck-ratchet.mjs` |
+| Valor ausente para ${argument}. | `scripts/ci/typecheck-ratchet.mjs` |
+| tsc -b falhou com exit ${status}: ${normalizeWhitespace(output)} | `scripts/ci/typecheck-ratchet.mjs` |
+| tsc -b saiu com exit ${status} sem nenhum diagnostico TypeScript parseavel  | `scripts/ci/typecheck-ratchet.mjs` |
+| --entrada exige o caminho do arquivo com a resposta do banco.sql | `scripts/inventario/gerar-banco.mjs` |
+| Management API ${caminho} respondeu HTTP ${res.status} | `scripts/inventario/gerar-banco.mjs` |
+| SUPABASE_PROJECT_REF=${ref} nao e o banco oficial (${PROJETO_OFICIAL}). | `scripts/inventario/gerar-banco.mjs` |
+| a resposta nao parece ser do banco oficial: ${comuns} tabelas em comum com as migrations  | `scripts/inventario/gerar-banco.mjs` |
+| a resposta nao parece ser do banco oficial: ledger com ${registros} registros e maior versao ${max};  | `scripts/inventario/gerar-banco.mjs` |
+| a resposta nao traz resumo.ledger_versao_max/ledger_registros; rode o banco.sql atual. | `scripts/inventario/gerar-banco.mjs` |
+| a saida tem algo com cara de credencial; nada foi gravado. Revise banco.sql. | `scripts/inventario/gerar-banco.mjs` |
+| entrada sem as chaves: ${faltando.join( | `scripts/inventario/gerar-banco.mjs` |
+| entrada sem tabelas | `scripts/inventario/gerar-banco.mjs` |
+| format_version ${dado.format_version} desconhecido (esperado 1) | `scripts/inventario/gerar-banco.mjs` |
+| sem --entrada e sem SUPABASE_ACCESS_TOKEN: nada para ler (veja o cabecalho do script). | `scripts/inventario/gerar-banco.mjs` |
+| ripgrep (rg) falhou com exit ${status}; o inventário não foi gerado. | `scripts/inventario/gerar-repo.mjs` |
+| ripgrep (rg) não encontrado; o inventário não pode ser gerado com segurança. | `scripts/inventario/gerar-repo.mjs` |
+| caminho de  | `scripts/lib/seguranca-processo.mjs` |
+| comando nao encontrado no PATH:  | `scripts/lib/seguranca-processo.mjs` |
+| ,   message_content text not null,   status text not null default  | `scripts/sql-tests/retention-fk.sql` |
+| role sem USAGE em auth / SELECT em auth.users: agregados de auth indisponíveis nesta coleta | `scripts/supabase_snapshot/snapshot.py` |
+| O teste offline não permite consultas ao banco | `scripts/supabase_snapshot/test_snapshot.py` |
+| banco indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
+| catálogo indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
+| permission denied for schema auth | `scripts/supabase_snapshot/test_snapshot.py` |
+| relation  | `scripts/supabase_snapshot/test_snapshot.py` |
+| statement timeout simulado | `scripts/supabase_snapshot/test_snapshot.py` |
+| view removida depois da consulta ao catálogo | `scripts/supabase_snapshot/test_snapshot.py` |
+| view sem permissão na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
+| Root element not found | `src/main.tsx` |
+|  className= | `src/components/ActivityTimeline.tsx` |
+|  className= | `src/components/BlockedIPsPanel.tsx` |
+| Erro ao atualizar funcionário | `src/components/EmployeeEditDialog.tsx` |
+| Erro ao excluir funcionário | `src/components/EmployeeHeader.tsx` |
+|  className= | `src/components/Header.tsx` |
+| ; import { Tabs, TabsContent, TabsList, TabsTrigger } from  | `src/components/MFAEnroll.tsx` |
+| >               <AlertDescription>{error}</AlertDescription>             </Alert>           )}            <div className= | `src/components/MFAEnroll.tsx` |
+| Não foi possível copiar. Copie manualmente. | `src/components/MFAEnroll.tsx` |
+|                >                 <AlertTriangle className= | `src/components/MFASettings.tsx` |
+| Erro ao remover ${label}: ${error.message} | `src/components/MFASettings.tsx` |
+| ; import { Loader2, Shield, ArrowLeft } from  | `src/components/MFAVerify.tsx` |
+| >               <AlertDescription>{error}</AlertDescription>             </Alert>           )}            <div className= | `src/components/MFAVerify.tsx` |
+|        aria-live= | `src/components/NetworkStatusBanner.tsx` |
+| Dados incompletos | `src/components/PolicyAcknowledgmentDialog.tsx` |
+| Erro ao registrar | `src/components/PolicyAcknowledgmentDialog.tsx` |
+| Sessao sem usuario para registrar o aceite | `src/components/PolicyAcknowledgmentDialog.tsx` |
+| Este relatório ainda não possui arquivo gerado | `src/components/ReportList.tsx` |
+| Erro ao extrair texto da imagem | `src/components/ScreenCapturesCard.tsx` |
+| Falha no lote: ${e.message} | `src/components/admin/SlackDlqCard.tsx` |
+| Falha no reenvio: ${e.message} | `src/components/admin/SlackDlqCard.tsx` |
+| E-mail inválido | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| E-mail já adicionado | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| Erro ao salvar: ${e.message} | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| Falha: ${error.message} | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| Falha no teste: ${(e as Error).message} | `src/components/admin/SlackIntegrationsCard.tsx` |
+| Informe um nome para a integração. | `src/components/admin/SlackIntegrationsCard.tsx` |
+| Nenhuma integração ativa recebeu o teste. Verifique filtros e status. | `src/components/admin/SlackIntegrationsCard.tsx` |
+| Webhook inválido. Deve começar com https://hooks.slack.com/services/ | `src/components/admin/SlackIntegrationsCard.tsx` |
+| Falha ao enviar digest: ${err.message} | `src/components/admin/SlackWebhookMttrCard.tsx` |
+| Falha na verificação: ${err.message} | `src/components/admin/SlackWebhookMttrCard.tsx` |
+| Nao foi possivel excluir os dados | `src/components/compliance/DeleteSubjectDataDialog.tsx` |
+|              className= | `src/components/compliance/MyDsarRequestsCard.tsx` |
+|        className= | `src/components/dashboard/SecurityPostureCard.tsx` |
+|          className= | `src/components/employees/EmployeeStatsPanel.tsx` |
+| Erro ao exportar | `src/components/exports/XlsxExportButton.tsx` |
+| Sem dados | `src/components/exports/XlsxExportButton.tsx` |
+|  className= | `src/components/geofence/GeofenceEventsPanel.tsx` |
+| >               {error}             </span>           )}         </div>          <div aria-live= | `src/components/geofence/GeofencePositionCheck.tsx` |
+| Cada ponto deve ter pelo menos [longitude, latitude]. | `src/components/geofence/PolygonUpload.tsx` |
+| Coordenadas inválidas detectadas. Latitude deve estar entre -90 e 90, e Longitude entre -180 e 180. | `src/components/geofence/PolygonUpload.tsx` |
+| Erro no processamento | `src/components/geofence/PolygonUpload.tsx` |
+| Formato de coordenadas inválido. Use um array de [longitude, latitude] ou GeoJSON (Polygon). | `src/components/geofence/PolygonUpload.tsx` |
+| O polígono deve ter pelo menos 3 pontos. | `src/components/geofence/PolygonUpload.tsx` |
+| Erro ao atualizar | `src/components/productivity/AppCategoryManager.tsx` |
+| Erro ao salvar | `src/components/productivity/AppCategoryManager.tsx` |
+| >             {errors.confirmPassword}           </p>         )}       </div>        <div className= | `src/components/security/ChangePasswordForm.tsx` |
+| >             {errors.currentPassword}           </p>         )}       </div>        <div className= | `src/components/security/ChangePasswordForm.tsx` |
+| >             {errors.newPassword}           </p>         )}       </div>        <div className= | `src/components/security/ChangePasswordForm.tsx` |
+| Não foi possível alterar a senha | `src/components/security/ChangePasswordForm.tsx` |
+| Sessão inválida. Faça login novamente. | `src/components/security/ChangePasswordForm.tsx` |
+|  className= | `src/components/security/IPWhitelistManager.tsx` |
+| Erro ao atualizar dispositivo | `src/components/security/KnownDevicesPanel.tsx` |
+| Erro ao remover dispositivo | `src/components/security/KnownDevicesPanel.tsx` |
+| ; import { Loader2, Phone, MessageSquare, ArrowLeft, RefreshCw } from  | `src/components/security/MFAPhoneEnroll.tsx` |
+| >                 <AlertDescription>{error}</AlertDescription>               </Alert>             )}              <div className= | `src/components/security/MFAPhoneEnroll.tsx` |
+| >               <AlertDescription>{error}</AlertDescription>             </Alert>           )}            <div className= | `src/components/security/MFAPhoneEnroll.tsx` |
+|                >                 <AlertTriangle className= | `src/components/security/NotificationSettings.tsx` |
+| ; import { Tabs, TabsContent, TabsList, TabsTrigger } from  | `src/components/security/ReauthDialog.tsx` |
+| >             <AlertTriangle className= | `src/components/security/ReauthDialog.tsx` |
+| ; import { Badge } from  | `src/components/security/SessionDevicesPanel.tsx` |
+|            className= | `src/components/security/SessionIndicator.tsx` |
+| ; import { Skeleton } from  | `src/components/security/UnifiedMFAPanel.tsx` |
+| Não foi possível marcar o alerta como lido | `src/components/security/UnifiedSecurityPanel.tsx` |
+| Não foi possível salvar as configurações | `src/components/security/UnifiedSecurityPanel.tsx` |
+| Não foi possível ativar | `src/components/settings/BrowserPushCard.tsx` |
+| ;  export interface SystemAlertProps {   type?:  | `src/components/ui/EnhancedSystemAlert.tsx` |
+|      className={cn( | `src/components/ui/ErrorFallback.tsx` |
+| >{error}</p>}       </div>     );   } );  A11yInput.displayName =  | `src/components/ui/a11y-input.tsx` |
+| useCarousel must be used within a <Carousel /> | `src/components/ui/carousel.tsx` |
+| useChart must be used within a <ChartContainer /> | `src/components/ui/chart.tsx` |
+| useFormField should be used within <FormField> | `src/components/ui/form.tsx` |
+| ; export { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from  | `src/components/ui/index.ts` |
+| useSidebar must be used within a SidebarProvider. | `src/components/ui/sidebar.tsx` |
+| Descreva a contestação com pelo menos 10 caracteres. | `src/components/violations/ViolationDisputeDialog.tsx` |
+| , group:  | `src/config/edge-functions.ts` |
+| A análise não retornou dados. | `src/hooks/useAIAnalysisPage.ts` |
+| Erro na analise | `src/hooks/useAIAnalysisPage.ts` |
+| Erro ao criar chave | `src/hooks/useAgentKeysPage.ts` |
+| Erro ao reativar chave | `src/hooks/useAgentKeysPage.ts` |
+| Erro ao remover chave | `src/hooks/useAgentKeysPage.ts` |
+| Erro ao revogar chave | `src/hooks/useAgentKeysPage.ts` |
+| , id],     queryFn: async () => {       const { data, error } = await supabase.from( | `src/hooks/useAlerts.ts` |
+| Empresa não identificada | `src/hooks/useAppCategories.ts` |
+| Nao foi possivel salvar | `src/hooks/useAppConfigPage.ts` |
+| Max retries exceeded | `src/hooks/useAsync.ts` |
+| File too large | `src/hooks/useAttachments.ts` |
+| Max files reached | `src/hooks/useAttachments.ts` |
+| ${MAX_ATTEMPTS} tentativas falhas. Bloqueado por ${formatTimeRemaining(lockoutDuration)}. | `src/hooks/useAuthPage.ts` |
+| Cadastro desativado | `src/hooks/useAuthPage.ts` |
+| Email inválido | `src/hooks/useAuthPage.ts` |
+| Email já cadastrado | `src/hooks/useAuthPage.ts` |
+| Erro ao atualizar senha | `src/hooks/useAuthPage.ts` |
+| Erro de autenticação | `src/hooks/useAuthPage.ts` |
+| Erro no cadastro | `src/hooks/useAuthPage.ts` |
+| Muitas tentativas | `src/hooks/useAuthPage.ts` |
+| Muitas tentativas falhas. Aguarde ${formatTimeRemaining(remainingMs)} antes de tentar novamente. | `src/hooks/useAuthPage.ts` |
+| Senha inválida | `src/hooks/useAuthPage.ts` |
+| Erro ao bloquear IP | `src/hooks/useBlockedIPs.ts` |
+| Erro ao desbloquear IP | `src/hooks/useBlockedIPs.ts` |
+| Erro ao remover | `src/hooks/useBlockedIPs.ts` |
+| Erro ao arquivar itens | `src/hooks/useBulkActions.ts` |
+| Erro ao atualizar itens | `src/hooks/useBulkActions.ts` |
+| Erro ao duplicar itens | `src/hooks/useBulkActions.ts` |
+| Erro ao remover itens | `src/hooks/useBulkActions.ts` |
+| Erro ao restaurar itens | `src/hooks/useBulkActions.ts` |
+| Marcar como  | `src/hooks/useComplianceFrameworks.ts` |
+| Nao foi possivel registrar a evidencia | `src/hooks/useComplianceFrameworks.ts` |
+| Nao foi possivel remover | `src/hooks/useComplianceFrameworks.ts` |
+| Selecione a empresa antes de registrar evidencia. | `src/hooks/useComplianceFrameworks.ts` |
+| User not authenticated | `src/hooks/useDashboardLayout.ts` |
+| Erro ao desativar dispositivo | `src/hooks/useDevicesPage.ts` |
+| Erro ao reativar dispositivo | `src/hooks/useDevicesPage.ts` |
+| Erro ao remover dispositivo | `src/hooks/useDevicesPage.ts` |
+| Erro ao alterar documento | `src/hooks/useDlpFingerprintsPage.ts` |
+| Erro ao atualizar documento | `src/hooks/useDlpFingerprintsPage.ts` |
+| Erro ao registrar documento | `src/hooks/useDlpFingerprintsPage.ts` |
+| Erro ao remover documento | `src/hooks/useDlpFingerprintsPage.ts` |
+| Formato nao suportado nesta tela | `src/hooks/useDlpFingerprintsPage.ts` |
+| Ja existe um documento com esse nome. | `src/hooks/useDlpFingerprintsPage.ts` |
+| O texto do documento esta vazio | `src/hooks/useDlpFingerprintsPage.ts` |
+| Web Crypto indisponivel neste navegador | `src/hooks/useDlpFingerprintsPage.ts` |
+| Não foi possível atualizar | `src/hooks/useDsarRequests.ts` |
+| Não foi possível cancelar | `src/hooks/useDsarRequests.ts` |
+| Não foi possível registrar o pedido | `src/hooks/useDsarRequests.ts` |
+| Recusa exige justificativa: o titular tem direito a saber o motivo. | `src/hooks/useDsarRequests.ts` |
+| Sessão expirada: entre novamente. | `src/hooks/useDsarRequests.ts` |
+| Sua conta não tem e-mail: fale com o administrador. | `src/hooks/useDsarRequests.ts` |
+| Erro ao duplicar: ${insertError.message} | `src/hooks/useDuplicate.ts` |
+| Registro não encontrado | `src/hooks/useDuplicate.ts` |
+| Registros não encontrados | `src/hooks/useDuplicate.ts` |
+| Employee ID required | `src/hooks/useEmployeeDetailPage.ts` |
+| Erro ao atualizar | `src/hooks/useEmployeeDetailPage.ts` |
+| Erro ao conceder conquista | `src/hooks/useEmployeeGamification.ts` |
+| Erro ao remover conquista | `src/hooks/useEmployeeGamification.ts` |
+| Erro ao atribuir | `src/hooks/useEmployeeSchedules.ts` |
+| Erro ao remover | `src/hooks/useEmployeeSchedules.ts` |
+| Erro ao atualizar funcionário | `src/hooks/useEmployees.ts` |
+| Erro ao criar funcionário | `src/hooks/useEmployees.ts` |
+| Erro ao excluir funcionário | `src/hooks/useEmployees.ts` |
+| Erro ao remover dispositivo | `src/hooks/useEmployees.ts` |
+| Erro ao vincular dispositivo | `src/hooks/useEmployees.ts` |
+| O nome do funcionário é obrigatório | `src/hooks/useEmployeesPage.ts` |
+| Erro ao exportar CSV | `src/hooks/useExport.ts` |
+| Erro ao exportar Excel | `src/hooks/useExport.ts` |
+| Erro ao exportar JSON | `src/hooks/useExport.ts` |
+| Erro ao exportar PDF | `src/hooks/useExport.ts` |
+| Nao foi possivel alterar a flag | `src/hooks/useFeatureFlagsPage.ts` |
+| Nao foi possivel remover | `src/hooks/useFeatureFlagsPage.ts` |
+| Nao foi possivel salvar | `src/hooks/useFeatureFlagsPage.ts` |
+| Escolha uma nota de 1 a 5 estrelas. | `src/hooks/useFeedback.ts` |
+| Nao foi possivel identificar sua empresa. | `src/hooks/useFeedback.ts` |
+| Sessao expirada. Entre novamente para enviar o feedback. | `src/hooks/useFeedback.ts` |
+| Upload failed | `src/hooks/useFileUpload.ts` |
+| Nao foi possivel fechar o mes | `src/hooks/useFinops.ts` |
+| Nao foi possivel remover | `src/hooks/useFinops.ts` |
+| Nao foi possivel salvar a regiao | `src/hooks/useFinops.ts` |
+| Selecione a empresa antes de definir a regiao. | `src/hooks/useFinops.ts` |
+| Selecione a empresa antes de fechar o mes. | `src/hooks/useFinops.ts` |
+| useFormContext must be used within FormProvider | `src/hooks/useFormContext.ts` |
+| Erro ao conceder badge | `src/hooks/useGamification.ts` |
+| Erro ao conceder pontos | `src/hooks/useGamification.ts` |
+| Funcionário já possui este badge | `src/hooks/useGamification.ts` |
+| Erro ao adicionar país | `src/hooks/useGeoBlocking.ts` |
+| Erro ao atualizar configurações | `src/hooks/useGeoBlocking.ts` |
+| Erro ao atualizar status | `src/hooks/useGeoBlocking.ts` |
+| Erro ao remover país | `src/hooks/useGeoBlocking.ts` |
+| País já está na lista | `src/hooks/useGeoBlocking.ts` |
+| Erro ao alterar status | `src/hooks/useGeofences.ts` |
+| Erro ao atualizar geofence | `src/hooks/useGeofences.ts` |
+| Erro ao criar geofence | `src/hooks/useGeofences.ts` |
+| Erro ao excluir geofence | `src/hooks/useGeofences.ts` |
+| Erro ao atualizar | `src/hooks/useGeofencingPage.ts` |
+| Erro ao criar geofence | `src/hooks/useGeofencingPage.ts` |
+| Erro ao excluir | `src/hooks/useGeofencingPage.ts` |
+| Erro ao atualizar permissão:  | `src/hooks/useGranularPermissions.ts` |
+| Erro ao atualizar permissões:  | `src/hooks/useGranularPermissions.ts` |
+| Erro ao atualizar role:  | `src/hooks/useGranularPermissions.ts` |
+| Erro ao criar role:  | `src/hooks/useGranularPermissions.ts` |
+| Erro ao excluir role:  | `src/hooks/useGranularPermissions.ts` |
+| Erro ao adicionar IP:  | `src/hooks/useIPWhitelist.ts` |
+| Erro ao atualizar IP:  | `src/hooks/useIPWhitelist.ts` |
+| Erro ao remover IP:  | `src/hooks/useIPWhitelist.ts` |
+| Este IP já está na whitelist | `src/hooks/useIPWhitelist.ts` |
+| Erro ao copiar | `src/hooks/useInstallPage.ts` |
+| Erro ao gerar chave | `src/hooks/useInstallPage.ts` |
+| Erro ao atualizar | `src/hooks/useInternetAccess.ts` |
+| Erro ao criar regra | `src/hooks/useInternetAccess.ts` |
+| Erro ao excluir | `src/hooks/useInternetAccess.ts` |
+| Código inválido | `src/hooks/useMFA.ts` |
+| Erro ao configurar MFA | `src/hooks/useMFA.ts` |
+| Erro ao desativar MFA | `src/hooks/useMFA.ts` |
+| Nenhum fator de SMS configurado | `src/hooks/useMFAPhone.ts` |
+| Erro ao alterar status | `src/hooks/useMessageTemplates.ts` |
+| Erro ao atualizar template | `src/hooks/useMessageTemplates.ts` |
+| Erro ao criar template | `src/hooks/useMessageTemplates.ts` |
+| Erro ao duplicar template | `src/hooks/useMessageTemplates.ts` |
+| Erro ao excluir template | `src/hooks/useMessageTemplates.ts` |
+| , label:  | `src/hooks/useMessageTemplatesPage.ts` |
+| Erro ao atualizar template | `src/hooks/useMessageTemplatesPage.ts` |
+| Erro ao criar template | `src/hooks/useMessageTemplatesPage.ts` |
+| Erro ao excluir template | `src/hooks/useMessageTemplatesPage.ts` |
+| Erro ao remover classificacao | `src/hooks/useMitreMappingPage.ts` |
+| Erro ao salvar classificacao | `src/hooks/useMitreMappingPage.ts` |
+| Essa tecnica ja esta vinculada a este incidente. | `src/hooks/useMitreMappingPage.ts` |
+| Erro ao atualizar dispositivo | `src/hooks/useMobileDevices.ts` |
+| Erro ao enviar notificação | `src/hooks/useMobileDevices.ts` |
+| Erro ao remover dispositivo | `src/hooks/useMobileDevices.ts` |
+| Erro ao solicitar localização | `src/hooks/useMobileDevices.ts` |
+| Erro ao atualizar o dispositivo | `src/hooks/useMobileMonitoringPage.ts` |
+| Erro ao salvar | `src/hooks/useMonitoringSettings.ts` |
+| Erro ao atualizar | `src/hooks/useOvertimeRequests.ts` |
+| Erro ao aprovar solicitação | `src/hooks/usePasswordResetRequests.ts` |
+| Erro ao enviar solicitação | `src/hooks/usePasswordResetRequests.ts` |
+| Erro ao rejeitar solicitação | `src/hooks/usePasswordResetRequests.ts` |
+| Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
+| Request not found | `src/hooks/usePasswordResetRequests.ts` |
+| Entre na sua conta para solicitar mudanca de plano. | `src/hooks/usePlanChangeRequests.ts` |
+| … +291 linhas — lista completa em `context.json` | |
+
+## J. Controle de acesso no código (checagens de perfil/permissão)
+
+| Valor comparado | Arquivo |
+|---|---|
+| `denied` | `src/components/security/NotificationSettings.tsx` |
+| `granted` | `src/components/security/NotificationSettings.tsx` |
+| `denied` | `src/components/settings/BrowserPushCard.tsx` |
+| `admin` | `src/components/violations/ViolationDisputeDialog.tsx` |
+| `true` | `src/components/violations/ViolationDisputeDialog.tsx` |
+| `admin` | `src/guards/index.tsx` |
+| `true` | `src/guards/index.tsx` |
+| `roleKey` | `src/hooks/useGranularPermissions.ts` |
+| `granted` | `src/hooks/useNotification.ts` |
+| `granted` | `src/hooks/useNotifications.ts` |
+| `default` | `src/hooks/usePWAPushNotifications.ts` |
+| `granted` | `src/hooks/usePWAPushNotifications.ts` |
+| `admin` | `src/hooks/usePermissions.ts` |
+| `p` | `src/hooks/usePermissions.ts` |
+| `permission` | `src/hooks/usePermissions.ts` |
+| `admin` | `src/hooks/useRole.ts` |
+| `permission` | `src/hooks/useRoles.ts` |
+| `granted` | `src/hooks/useSecurityNotifications.ts` |
+| `admin` | `src/pages/DashboardPage.tsx` |
+| `true` | `src/pages/DashboardPage.tsx` |
+| `admin` | `src/pages/RolesPage.tsx` |
+| `true` | `src/pages/RolesPage.tsx` |
+| `object` | `src/pages/UsersPage.tsx` |
+| `Admin` | `src/providers/AuthProvider.tsx` |
+| `admin` | `src/providers/AuthProvider.tsx` |
+| `admin` | `supabase/functions/_shared/auth.ts` |
+| `admin` | `supabase/functions/_shared/auth_test.ts` |
+| `Admin` | `supabase/functions/admin-invite-user/index.ts` |
+| `admin` | `supabase/functions/admin-invite-user/index.ts` |
+| `Admin` | `supabase/functions/admin-remove-user/index.ts` |
+| `admin` | `supabase/functions/admin-remove-user/index.ts` |
+| `super_admin` | `supabase/functions/award-gamification-points/index.ts` |
+| `Admin` | `supabase/functions/delete-user-data/index.ts` |
+| `admin` | `supabase/functions/delete-user-data/index.ts` |
+| `admin` | `supabase/functions/rate-limit-logs/index.ts` |
+| `companyRole` | `supabase/functions/scim-v2/index.ts` |
+| `admin` | `supabase/functions/send-webhook/index.ts` |
+| `admin` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
+| `admin` | `supabase/functions/slack-dlq-replay/index.ts` |
+| `admin` | `supabase/migrations/20251231125719_770fd8a5-d0d1-4bf9-bb04-8af6db89ebe9.sql` |
+| `admin` | `supabase/migrations/20261122020000_fix_tenant_rpcs_and_permission_seed.sql` |
+| `admin` | `supabase/migrations/20261127130000_policies_departments_e_profiles.sql` |
+| `admin` | `supabase/migrations/20261202090000_alert_settings_por_empresa.sql` |
+| `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
+| `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
+
+## K. Testes como especificação (2342 testes em 181 arquivos — nomes completos em `context.json`)
+
+| Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
+|---|---|---|
+| `src/test/expanded-validation.test.ts` | 80 | Error Handling — handler · handleError · returns AppError for Error instance · returns generic error for non-Error … |
+| `src/test/hooks-core.test.ts` | 80 | useToggle · defaults to false · starts with initial value · toggles value … |
+| `src/test/improvements-verification.test.ts` | 80 | Improvement 1: Reusable Chart Library · Module exports · exports BaseLineChart · exports BaseAreaChart … |
+| `src/test/telemetry.test.ts` | 80 | Telemetria de Queries - Suite Completa · 1. TelemetryRow Interface · 1.01 - cria row com defaults corretos · 1.02 - override de campos funciona … |
+| `src/test/comprehensive-validation.test.ts` | 78 | Auth Utils · isTokenExpired · returns true for malformed token · returns true for empty string … |
+| `src/test/mitre-mapping.test.tsx` | 60 | confidence helpers · converte confianca em porcentagem inteira · nao quebra com valor invalido · rotula a confianca em faixas … |
+| `src/test/security-extended.test.ts` | 59 | Stress Tests · should handle 1000 violations in memory · should filter all resolved from large dataset · should correctly count mixed severity in large dataset … |
+| `src/test/dlp-fingerprints.test.tsx` | 53 | normalizeText · colapsa espacos e quebras de linha · texto vazio continua vazio · chunkText … |
+| `src/test/edge-cases-advanced.test.ts` | 52 | Multi-Tenancy Isolation · ${company.name} should only see own employees · should not leak data across companies · should isolate geofences by company … |
+| `src/test/schemas.test.ts` | 44 | Zod Schemas · emailSchema · accepts valid email · rejects invalid email … |
+| `src/test/siem-page.test.tsx` | 44 | connectorHealth · conector desativado nunca aparece saudavel · pausa intencional vence a contagem de falhas · pausa vencida nao segura o conector … |
+| `src/test/feature-flags.test.tsx` | 37 | normalizeFlagName · remove acentos, espacos e simbolos · corta em 50 caracteres · texto vazio continua vazio … |
+| `src/test/keystroke-details.test.tsx` | 34 | labelForKey · troca os nomes tecnicos pelos simbolos usados na tela · mantem a tecla comum como o agente enviou · formatKeystroke … |
+| `src/test/i18n.test.ts` | 33 | Internationalization (i18n) · Supported Languages · has pt-BR translations · has en-US translations … |
+| `src/test/mfa-simulator.test.ts` | 33 | MFA enroll · gera secret apenas para TOTP · rejeita friendlyName vazio · bloqueia mais de N pendências simultâneas … |
+| `src/test/app-config.test.tsx` | 31 | formFromConfig · converte bytes em MB e segundos em minutos · junta os IPs com quebra de linha e usa o tema salvo · parseIpList … |
+| `src/test/utils.test.ts` | 31 | Data Validation · Email Validation · should accept valid emails · should reject invalid emails … |
+| `src/test/empty-states.test.tsx` | 29 | EmptyState Component · Base EmptyState · renders default no-data state · renders with custom title and description … |
+| `src/test/dashboard-skeleton.test.tsx` | 27 | Dashboard Skeleton Components · StatsCardSkeleton · renders card structure · renders title skeleton … |
+| `src/test/data-operations.test.ts` | 27 | Dashboard Stats · should fetch employee counts · Alerts System · should fetch alerts ordered by date … |
+| `src/test/policy-exemptions.test.tsx` | 27 | exemptionKeyFor · usa o e-mail porque o JWT sempre carrega esse campo · cai para o nome quando o cadastro nao tem e-mail · isExemptionActive … |
+| `src/test/utils-comprehensive.test.ts` | 27 | formatDuration · formats seconds only · formats minutes and seconds · formats hours, minutes, seconds … |
+| `src/test/edge-functions.test.ts` | 26 | Edge Functions · analyze-activity · should invoke with correct params · should handle errors gracefully … |
+| `src/test/gap-audit.test.ts` | 26 | Gap Audit: ForgotPassword Integration · should call resetPasswordForEmail (not a stub) · Gap Audit: Employee Device Operations · assignDevice inserts into employee_devices table … |
+| `src/test/audit-trail.test.tsx` | 25 | rotulos · traduz acao, entidade e severidade conhecidas · changedFields · usa as chaves de changes e ignora chaves internas do trigger … |
+| `src/test/useEmployeesPage.test.ts` | 25 | useEmployeesPage Helpers & Constants · getInitials · returns initials for two-word name · returns initials for single name … |
+| `src/test/observability.test.ts` | 23 | Structured Logger · exports logger with all levels · creates scoped logger · logger.info calls console.info … |
+| `src/test/security-posture.test.tsx` | 22 | useTopRiskEmployees · usa o score MAIS RECENTE de cada colaborador, nao o maior do historico · colaborador apagado nao vira nome vazio · sem score no periodo devolve lista vazia e nao consulta employees … |
+| `src/test/violations.test.ts` | 21 | Violations System · Violation Data Model · should support all severity levels · should support all status values … |
+| `src/test/supabase-integration.test.ts` | 20 | Database Table Operations · Table: ${table} · should SELECT from table · should handle empty result … |
+| `src/test/auth.test.ts` | 19 | Authentication System · Login Flow · should call signInWithPassword with correct credentials · should reject login with empty email … |
+| `src/test/dsar-requests.test.tsx` | 19 | prazo legal · conta os dias restantes arredondando para cima · marca vencido com o numero de dias de atraso · pedido fechado nao mostra prazo … |
+| `src/test/header-enhanced.test.tsx` | 19 | Header Enhanced Features · renders the header element · renders search input · renders online status indicator … |
+| `desktop-agent/src/services/portalScreenshot.test.ts` | 18 | comandoPortal · so monta comando no Wayland · chama o metodo certo do portal no Wayland · passa parent_window vazio e interactive=true … |
+| `src/test/charts.test.tsx` | 18 | Chart Library · ChartEmptyState · renders default empty state · renders custom messages … |
+| `src/test/dlp-redaction-log.test.tsx` | 18 | labelForRedactionAction · traduz as tres acoes gravadas pela edge · mostra o valor cru quando a edge manda acao nova · sinceISO … |
+| `desktop-agent/src/services/ocrCloud.test.ts` | 17 | decidirFallbackNuvem · nao chama a nuvem quando o local deu conta · nao chama a nuvem com OCR desligado por configuracao · manda para a nuvem quando nao ha motor local … |
+| `src/test/screen-capture-privacy.test.ts` | 17 | redactImage · pinta só a região pedida e devolve quantos retângulos aplicou · recorta região que passa dos limites da imagem · ignora região de tamanho zero: nada é pintado e nada vira  … |
+| `src/test/work-schedules-operations.test.tsx` | 17 | Escalas de trabalho - camada de operacoes · converte o formulario para as colunas reais de work_schedules · le as atribuicoes com nome do funcionario e da escala · grava a atribuicao em employee_schedules … |
+| `src/test/compliance-evidencia.test.tsx` | 16 | useCompliance · a trilha imutavel entra como item medido quando a cadeia esta intacta · cadeia adulterada e NAO CONFORME, com o numero de elos · registro redigido pelo titular nao conta como adulteracao … |
+| `src/test/dashboard-dados-reais.test.tsx` | 16 | useDepartmentDistribution · agrupa funcionarios ativos por departamento e nomeia os sem departamento · filtro de departamento nas consultas do dashboard · nao restringe nada quando o filtro e  … |
+| `src/test/escopo-service-role.test.ts` | 16 | ri[REDACTED] não cruza empresa · usa o resultado de requireUserOrServiceRole em vez de descartá-lo · resolve a empresa do chamador · as quatro leituras de telemetria passam pelo filtro de empresa … |
+| `src/test/session-devices.test.tsx` | 16 | describeDevice · identifica Chrome no Windows · identifica Edge antes de Chrome · identifica iPhone com Safari … |
+| `src/test/stats-card.test.tsx` | 16 | StatsCard Component · renders title correctly · renders numeric value · renders string value … |
+| `src/test/forms.test.tsx` | 15 | Form Components · FormInput · renders with label and required indicator · shows error state … |
+| `src/test/lgpd-flow.test.ts` | 15 | LGPD — assinatura de contestação · gera hash SHA-256 determinístico para o mesmo payload · não colide entre categorias diferentes · preserva integridade com unicode (êã 中文) … |
+| `src/test/security-score.test.ts` | 15 | calculateSecurityScore · returns 100 when all conditions are perfect · returns 0 for mfa when not enrolled · calculates device score proportionally … |
+| `desktop-agent/src/services/ocrService.test.ts` | 14 | extractText · devolve texto e palavras quando o motor funciona · falha sem motor em vez de fingir sucesso · falha com buffer vazio … |
+| `desktop-agent/src/services/permissions.test.ts` | 14 | mapMediaAccess · granted vira granted · %s conta como negado · unknown e preservado para nao mentir … |
+| `src/test/employees.test.ts` | 14 | Employee Management · List Employees · should fetch all employees · should filter by department … |
+| `src/test/productivity-comparison.test.tsx` | 14 | useProductivityData · calcula score pela fracao produtiva e desconta 5 pontos por violacao · tendencia e real: compara o periodo atual com o anterior de mesmo tamanho · sem periodo anterior medido a tendencia e  … |
+| `desktop-agent/src/services/displayServer.test.ts` | 13 | detectDisplayServer · fora do linux nao se aplica · WAYLAND_DISPLAY indica wayland · XDG_SESSION_TYPE=wayland tambem indica wayland … |
+| `src/test/breadcrumbs.test.tsx` | 13 | Breadcrumbs Component · hides on dashboard route · hides on root route · shows home link on single-segment routes like /employees … |
+| `src/test/credenciais-falham-explicito.test.ts` | 13 | credencial ausente nao vira sucesso · nenhuma funcao grava o texto de erro do OCR como se fosse texto extraido · as funcoes que dependem da credencial consultam o helper · escalate-dispute-sla reporta a falta da chave em vez de recusar o ciclo … |
+| `src/test/routes.test.ts` | 13 | Route Configuration · should have ${ALL_ROUTES.length} routes defined · route ${route} should start with / · route ${route} should not have trailing slash … |
+| `desktop-agent/src/services/onboarding.test.ts` | 12 | pendingPermissionSteps · nao pede nada fora do macOS · nao pede nada quando ja esta pronto · lista tela antes de acessibilidade … |
+| `src/test/osm-map.test.tsx` | 12 | OsmMap · valida coordenadas dentro do intervalo do Web Mercator · projeta o centro do mundo no meio da imagem de tiles · escolhe o zoom para caber todos os marcadores … |
+| `src/test/policy-ack-pendings.test.ts` | 12 | normalizePersonName · ignora acento, caixa e espaco nas pontas · trata nulo como vazio · buildPendingAcks … |
+| `src/test/retention-policies.test.tsx` | 12 | resolveEffectiveRetention · usa o fallback do codigo quando nao existe politica nenhuma · nao inventa retencao para tipo sem job de expurgo · politica ativa da empresa vence a global … |
+| `src/test/telas-erro-vs-vazio.test.tsx` | 12 | Log de Auditoria · falha de permissão não vira  · falha na segunda consulta também é reportada · sem evento e sem erro continua dizendo que não há evento … |
+| `src/test/useCountUp.test.ts` | 12 | useCountUp Hook · should initialize with value 0 · should return ref object for DOM attachment · should format with prefix and suffix … |
+| `src/test/validators.test.ts` | 12 | employeeCreateSchema · validates correct employee data · rejects empty name · rejects invalid email … |
+| `src/hooks/__tests__/useOcrTelemetria.test.ts` | 11 | percentil · lista vazia devolve 0 · uma amostra devolve ela mesma · P95 fica entre o penultimo e o ultimo em 20 amostras … |
+| `src/test/alertas-por-empresa.test.tsx` | 11 | leitura da configuracao de alerta · filtra o tipo e faz a linha da empresa vencer a global · sem linha nenhuma devolve o padrao, sem quebrar a tela · falha de consulta propaga como erro, nao como ausencia de configuracao … |
+| `src/test/roles.test.ts` | 11 | Roles & Permissions · Role Membership Check · should check role membership · should handle empty roles … |
+| `src/test/shortcuts-seo.test.ts` | 11 | formatShortcutKey · formats simple key · formats alt combo · formats ctrl+shift combo … |
+| `src/test/violation-actions.test.tsx` | 11 | historico de acoes da violacao · mapeia cada status do app para a acao registrada · mantem acao e status coerentes nos dois sentidos · toda acao conhecida tem rotulo legivel … |
+| `desktop-agent/src/services/dlp/fingerprintMatcher.scan.test.ts` | 10 | scanForFingerprints · sem fingerprints carregados nao detecta nada · detecta o documento em texto copiado igual · detecta o documento no meio de um texto maior … |
+| `scripts/lib/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
+| `src/pages/__tests__/Dashboard.test.tsx` | 10 | DashboardPage · renders stats cards correctly · toggles filters visibility · esconde os widgets desmarcados no personalizador … |
+| `src/test/chart-tooltip.test.tsx` | 10 | ChartTooltipContent · returns null when not active · returns null with empty payload · renders label … |
+| `src/test/process-mining-wiring.test.ts` | 10 | mineracao de processos e ROI · deriva o caminho dos carimbos reais, sem coletar evento novo · expõe quebra de ordem em vez de escondê-la · ROI conta so incidente resolvido … |
+| `src/test/benchmarking-wiring.test.ts` | 9 | benchmarking normalizado entre setores · normaliza por jornada e nao por segundos absolutos · o indice compara com a media da empresa · setor vem de team_members -> teams, com bucket para quem nao tem equipe … |
+| `src/test/employee-stats-panel.test.tsx` | 9 | EmployeeStatsPanel · exibe as seis metricas reais em vez do texto  · distingue zero medido de ausencia de coleta · nao mostra o aviso de ausencia de coleta quando ha atividade … |
+| `src/test/focus-time-wiring.test.ts` | 9 | focus time - derivado da atividade ja coletada · deriva de keystroke_logs, nao cria coleta nova · isola por empresa e recusa quem nao pertence · usa os limiares configurados por empresa com default … |
+| `src/test/forensics-custody-wiring.test.ts` | 9 | forensics - pacote de custodia da prova · cria as tabelas do pacote com RLS e GRANT · exige admin nas RPCs que criam e verificam o pacote · o hash cobre a ordem e o recorte, nao so as linhas … |
+| `src/test/plan-change-requests.test.tsx` | 9 | usePlanChangeRequests · expõe o pedido pendente do usuário · grava o pedido com empresa, plano atual e status padrão do banco · não duplica pedido pendente: 23505 vira aviso, não erro … |
+| `src/test/pwa-instalavel.test.ts` | 9 | PWA instalavel · index.html linka o manifest · manifest tem os campos que o navegador exige para instalar · todo icone declarado no manifest existe de verdade … |
+| `src/test/api-monitor.test.ts` | 8 | apiMonitor · records a query metric · flags slow queries · tracks async operations … |
+| `src/test/dashboard-fuso-horario.test.tsx` | 8 | data civil local · localDateISO devolve o dia LOCAL, não o dia UTC · windowDates termina em hoje (local) e tem exatamente  · eixo X dos gráficos às 22:30 de Brasília … |
+| `src/test/geofence-events.test.tsx` | 8 | GeofenceEventsPanel · mostra os funcionários que estão dentro de uma área agora · lista entradas e saídas com área, dispositivo e horário · explica o vazio quando não há funcionário dentro de área … |
+| `src/test/verify-report-publico.test.tsx` | 8 | VerifyReportPage · verifica pela edge pública, não pela tabela · sem assinatura informada não afirma que a assinatura confere · assinatura divergente avisa que o documento pode ter sido alterado … |
+| `src/components/security/__tests__/painel-seguranca.test.tsx` | 7 | aba de alertas de seguranca · oferece marcar como lido quando a acao esta disponivel · nao mostra a acao em alerta ja lido · dispara onMarkAsRead com o id do alerta … |
+| `src/hooks/__tests__/usePagination.test.ts` | 7 | usePagination · fatia a primeira pagina e calcula totais · nextPage e prevPage respeitam os limites · ultima pagina pode ter menos itens … |
+| `src/pages/__tests__/Violations.test.tsx` | 7 | ViolationsPage · renders correctly · renders charts · opens resolve dialog on button click … |
+| `src/test/ai-analysis-page.test.tsx` | 7 | useAIAnalysisPage · filtra a lista pelo nome do funcionário, não pelo id · envia employee_name e o tipo aceito pela analyze-activity · grava o resultado para a análise aparecer na lista … |
+| `src/test/ai-insights.test.tsx` | 7 | SmartRecommendationsPage · lista as recomendações da edge com prioridade, ações e base analisada · mostra estado vazio quando a edge não retorna recomendações · mostra erro quando a edge falha … |
+| `src/test/base-donut-chart.test.tsx` | 7 | BaseDonutChart · renders chart with data · renders correct number of data entries · renders empty state when no data … |
+| `src/test/circuit-breaker.test.ts` | 7 | CircuitBreaker · starts in closed state · stays closed on successful calls · opens after reaching failure threshold … |
+| `src/test/geofences.test.tsx` | 7 | GeofencePositionCheck · mostra o estado inicial e os campos preenchidos · exibe o resultado com áreas dentro e fora e o total de violações · informa quando nenhuma cerca foi avaliada … |
+| `src/test/ha-failover-wiring.test.ts` | 7 | alta disponibilidade e failover · migration cria as tabelas e o cálculo que o front usa · RPCs do banco são as mesmas que o hook chama · as metas da migration batem com as prometidas no runbook … |
+| `src/test/multiregion-finops-wiring.test.ts` | 7 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
+| `src/test/policy-gate.test.tsx` | 7 | PolicyGate · libera quando o aceite de hoje existe · bloqueia quando nao ha aceite hoje · libera quando o usuario e isento … |
+| `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
+| `src/hooks/__tests__/useWorker.test.tsx` | 6 | useWorker / useWorkerFn · useWorker libera o loading quando o Worker falha · useWorker entrega o resultado e sai do loading no sucesso · useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha … |
+| `src/test/browser-push-card.test.tsx` | 6 | BrowserPushCard · avisa quando o navegador nao suporta push e deixa o switch desabilitado · avisa quando a chave VAPID publica nao esta configurada · bloqueia a ativacao quando a permissao esta negada … |
+| `src/test/performance-budget.test.ts` | 6 | performanceBudget · auditPerformanceBudget · returns empty array when DOM is within budget · createRenderTracker … |
+| `src/test/request-dedup.test.ts` | 6 | requestDedup · deduplicates concurrent identical requests · allows new request after previous completes · does not deduplicate different keys … |
+| `src/test/scheduled-report-executions.test.tsx` | 6 | useScheduledReportsPage - execucoes · carrega o historico de report_logs com o nome do agendamento · filtra report_logs pelos agendamentos visiveis · nao consulta report_logs quando nao existe agendamento … |
+| `src/test/slack-observability-cards.test.tsx` | 6 | observabilidade Slack - cards ligados a tabela real · integracoes le slack_integrations e mostra o nome da integracao · DLQ le slack_notification_dlq · uptime le slack_delivery_events e slack_integrations … |
+| `src/test/sso-empresarial-wiring.test.ts` | 6 | SSO empresarial · a tela de SSO está registrada na rota protegida de admin e no menu · a edge function scim-v2 está publicada, no catálogo do painel e aceita o token sem JWT · o endpoint SCIM autentica pelo token e nunca aceita token revogado … |
+| `src/test/supervisor-guard.test.tsx` | 6 | SupervisorGuard · bloqueia usuario que so se declarou supervisor no metadata · libera supervisor vindo de user_roles · libera admin … |
+| `desktop-agent/src/services/dlp/fingerprintMatcher.test.ts` | 5 | paridade cliente -> desktop · constantes iguais as do cliente · normalizeText colapsa espacos e apara pontas · hashes identicos: ${name} … |
+| `src/components/__tests__/AIInsightsPanel.test.tsx` | 5 | AIInsightsPanel · gera insights ao abrir pedindo apenas os tipos suportados · lista o insight com tipo, severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
+| `src/components/__tests__/AnomalyDetectionPanel.test.tsx` | 5 | AnomalyDetectionPanel · analisa ao abrir e mostra o estado vazio · lista a anomalia com severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
+| `src/components/__tests__/BehaviorPatternsPanel.test.tsx` | 5 | BehaviorPatternsPanel · analisa ao abrir e mostra o estado vazio · repassa o nome do funcionário para o filtro do backend · lista o padrão com tipo, confiança, frequência e recomendações … |
+| `src/hooks/__tests__/useActivityTimeline.test.tsx` | 5 | useActivityTimeline · le do settings_audit_log, nao do activity_logs obsoleto · filtra pelo colaborador e por entity_type employees · com data, recorta o dia inteiro no fuso de Sao Paulo … |
+| `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
+| `src/pages/__tests__/Monitoring.test.tsx` | 5 | MonitoringPage · renders correctly · renders stats · renders employee grid … |
+| `src/services/__tests__/analyticsService.test.ts` | 5 | analyticsService · calcula produtividade a partir dos tempos produtivo e improdutivo · retorna zeros quando não há registros · agrupa top performers por colaborador … |
+| `src/test/color-blind-mode.test.tsx` | 5 | useColorBlindMode · comeca em none e expoe os cinco modos · aplica o filtro SVG no root e persiste no localStorage · ColorBlindModePanel … |
+| `src/test/data-contract.test.ts` | 5 | Contrato de dados front x banco · os nomes extraidos do tipo gerado e das migrations sao plausiveis · toda tabela consultada pelo front existe no banco · toda funcao RPC chamada pelo front existe no banco … |
+| `src/test/dataexport-wiring.test.ts` | 5 | exportacao de dados (wiring) · baixa o arquivo devolvido pela edge em vez de descartar o corpo · envia o token da sessao e a apikey na chamada direta · so oferece formatos que a edge realmente produz … |
+| `src/test/employee-gamification.test.tsx` | 5 | Gamificacao por funcionario · carrega funcionarios ativos para o seletor · soma o historico do periodo e lista as conquistas do funcionario · concede conquista inserindo em employee_badges … |
+| `src/test/encoding.test.ts` | 5 | Codificação dos textos · a própria guarda detecta mojibake · Mês · ao vivo — ok · não há texto duplamente codificado nos arquivos de origem … |
+| `src/test/gamification-award-badge.test.tsx` | 5 | gamificação - conceder medalha · bloqueia medalha repetida para o mesmo colaborador · concede a medalha quando o colaborador ainda não tem · gamificação - contador de medalhas … |
+| `src/test/mfa-guard.test.tsx` | 5 | MFAGuard · libera o app quando a conta nao tem fator cadastrado · pede o codigo quando existe fator verificado e a sessao esta em aal1 · libera o app quando a sessao ja passou pelo segundo fator … |
+| `src/test/notificacoes-leitura.test.ts` | 5 | sino de notificacoes: leitura persistente · seleciona a coluna read de security_violations · grava a leitura no banco em vez de guardar so em memoria · nao inventa read no mapa da resposta … |
+| `src/test/policy-acknowledgment-insert.test.ts` | 5 | insertAcknowledgment · grava um aceite por politica vigente, vinculado pela policy_id · regrava sem policy_id quando a coluna ainda nao existe no banco · propaga erro que nao seja de coluna ausente … |
+| `src/test/reset-password-page.test.tsx` | 5 | ResetPasswordPage · mostra link invalido quando nao existe sessao de recovery · mostra erro quando o hash traz link expirado · troca a senha quando existe sessao de recovery … |
+| `src/test/rota-politicas-monitoramento.test.ts` | 5 | rota publica /monitoring-policies · registra a rota publica fora dos guards · a rota publica nao esta dentro do bloco protegido por AuthGuard · a pagina nao importa supabase: precisa abrir sem sessao … |
+| `src/test/screen-privacy-wiring.test.ts` | 5 | modo privacy-first das capturas · migration cria as colunas que o agente e a UI usam · agente aplica a política antes de enviar e não manda a tela crua se falhar · a política vem do servidor: edge devolve blur_sensitive e o agente consome … |
+| `src/test/violation-rules-page.test.tsx` | 5 | ViolationRulesPage · oferece os tipos aceitos pelo banco e nenhum tipo inexistente · abre o formulario de criacao e so salva com valor preenchido · lista a regra com severidade e permite alternar o status … |
+| `e2e/auth.spec.ts` | 4 | deve exibir o formulario de login · deve barrar o envio com campos vazios · deve rejeitar email com formato invalido · deve alternar a visibilidade da senha |
+| `e2e/verify-report.spec.ts` | 4 | exibe o formulario de verificacao sem exigir login · botao de verificar so habilita com ID preenchido · ID so com espacos mantem o botao desabilitado · a assinatura SHA-256 e opcional |
+| `src/components/ui/__tests__/loading-exports.test.tsx` | 4 | ui barrel - estados de carregamento · Spinner e exportado pelo barril do ui · PageLoading renderiza o esqueleto de pagina · InlineLoading e ButtonLoading renderizam o conteudo |
+| `src/components/ui/__tests__/search-input.test.tsx` | 4 | SearchInput · expõe o campo com nome acessível · limpa o texto pelo botão quando há conteúdo · não mostra botão de limpar com o campo vazio |
+| `src/hooks/__tests__/activity-trilha-oficial.test.ts` | 4 | trilha de auditoria oficial · useRealtimeActivity nao le a tabela obsoleta activity_logs · useEmployeeActivity nao le a tabela obsoleta activity_logs · useEmployeeDetailPage usa entity_type plural como o trigger grava |
+| `src/hooks/__tests__/useDebounce.test.ts` | 4 | useDebounce · devolve o valor inicial imediatamente · so propaga o valor depois do atraso · cancelar o timer anterior evita propagar valor intermediario |
+| `src/hooks/__tests__/useForm.test.ts` | 4 | useForm · comeca com os valores iniciais · handleChange atualiza apenas o campo informado · handleSubmit previne o padrao e envia os valores atuais |
+| `src/lib/__tests__/error-boundary.test.tsx` | 4 | ErrorBoundary global · mostra mensagem em portugues e nao vaza detalhe tecnico ao usuario · reporta o erro mesmo com DEV=false (producao) · reexport de ui/error-boundary aponta para o mesmo componente |
+| `src/pages/__tests__/Analytics.test.tsx` | 4 | AnalyticsPage · renders correctly · renders chart · changes period when select is used |
+| `src/pages/__tests__/Auth.test.tsx` | 4 | Auth Page · renders login mode by default · switches to register mode · redirects if authenticated |
+| `src/pages/__tests__/Devices.test.tsx` | 4 | DevicesPage · renders correctly · renders stats and charts · calls handleRefresh on button click |
+| `src/pages/__tests__/ForgotPassword.test.tsx` | 4 | ForgotPasswordPage · renders correctly · shows error for invalid email · calls supabase resetPasswordForEmail on valid submit |
+| `src/pages/__tests__/Settings.test.tsx` | 4 | Settings Page · renders tabs correctly · renders policies by default · filters applications by search |
+| `src/pages/__tests__/Users.test.tsx` | 4 | UsersPage · renders users list correctly · filters users by search · links de convidar e de detalhe apontam para rotas que existem |
+| `src/test/analysis-report-pdf.test.ts` | 4 | analysisReportPdf · gera o PDF com os dados do relatorio sem lancar · lida com relatorio sem summary, insights nem recommendations · nao quebra quando as datas sao invalidas |
+| `src/test/command-palette-search.test.tsx` | 4 | CommandPalette - busca em dados · nao chama a busca para termo curto · mostra o resultado da busca e fecha a paleta ao selecionar · ignora resultado de tipo desconhecido |
+| `src/test/compliance-frameworks.test.ts` | 4 | frameworks de conformidade · todo check_key do seed tem checador no hook · todo checador do hook esta referenciado no catalogo · a migration e reexecutavel e protege a evidencia |
+| `src/test/compliance-policy-gate.test.tsx` | 4 | CompliancePage · oferece o aceite de politicas com o nome do usuario logado · explica que o aceite muda a regra LGPD de parcial para conforme · leva o gestor ao caminho de exclusao de dados do titular |
+| `src/test/custom-metrics-page.test.tsx` | 4 | CustomMetricsPage · comeca sem indicador calculado · calcula o indicador e mostra o valor devolvido pelo hook · mostra loading durante o calculo |
+| `src/test/daily-journey-clicks.test.tsx` | 4 | Jornada do dia - detalhe dos cliques · devolve o detalhe de cada clique do dia · marca cada clique na jornada do dia · nao quebra a jornada quando a funcao nao tem nome |
+| `src/test/department-detail-dados-reais.test.tsx` | 4 | DepartmentDetailPage — metricas reais · mostra funcionarios ativos do departamento em vez de employee_count inexistente · consulta as estatisticas do departamento na janela do dia · mostra ausencia de registro quando nao ha produtividade no dia |
+| `src/test/edge-rate-limit-guard.test.ts` | 4 | rate limit das edge functions · declara os campos esperados em RateLimitResult · encontra as edge functions que aplicam rate limit · consome o resultado de checkRateLimit apenas por campos existentes |
+| `src/test/error-tracker.test.ts` | 4 | captureError · captures error without throwing · accepts severity levels · accepts context metadata |
+| `src/test/header-feedback.test.tsx` | 4 | Header - feedback · o item de ajuda abre o formulario de feedback · envia nota e texto ao backend e fecha o dialogo · mostra o erro quando o envio falha |
+| `src/test/integrations-health-edges.test.tsx` | 4 | IntegrationsHealthPage · verifica no gateway toda funcao de push monitorada · mostra o canal de funcoes fora do ar e expoe quais quebraram · confere no gateway todas as funcoes publicadas do catalogo |
+| `src/test/monitoring-policies-page.test.tsx` | 4 | MonitoringPoliciesPage · mostra estado vazio quando nao ha politica cadastrada · lista as politicas com captura, aplicacao e coleta · mostra loading enquanto carrega |
+| `src/test/permission-guard.test.tsx` | 4 | PermissionGuard · libera quando a permissao configurada esta atribuida · manda para o dashboard quando falta a permissao · as constantes usam o formato modulo.acao do banco |
+| `src/test/policy-acknowledgment-upload.test.tsx` | 4 | PolicyAcknowledgmentDialog - caminho do upload · envia a foto para a pasta do usuario autenticado · grava a URL assinada, e nao a URL publica de um bucket privado · grava o user_id do funcionario, senao o aceite fica anonimo e o gate nunca destrava |
+| `src/test/session-timeout-guard.test.tsx` | 4 | useSecurity - inatividade · avisa faltando 5 min e nao desloga cedo demais · desloga uma unica vez ao expirar (antes chamava signOut duas vezes) · atividade do usuario desfaz o aviso |
+| `src/test/users-management.test.tsx` | 4 | Gestao de usuarios - papeis reais e convite · useUsers mostra o papel de user_roles em vez do  · useInviteUser chama a edge admin-invite-user com o payload do formulario · useInviteUser propaga a mensagem real da edge (nao a generica do SDK) |
+| `src/test/violation-acknowledge.test.tsx` | 4 | ViolationAcknowledgeDialog · registra a ciência chamando a edge acknowledge-violation · avisa o usuário quando a edge recusa o registro · não oferece confirmar quando a ciência já foi registrada |
+| `e2e/forgot-password.spec.ts` | 3 | exibe o formulario de recuperacao de senha · barra o envio com email vazio · rejeita email com formato invalido |
+| `src/components/charts/__tests__/AreaChart.test.tsx` | 3 | BaseAreaChart · renders correctly with data · renders empty state when data is empty |
+| `src/components/charts/__tests__/Heatmap.test.tsx` | 3 | BaseHeatmap · renders correctly with data · renders empty state when data is empty |
+| `src/components/charts/__tests__/PieChart.test.tsx` | 3 | BasePieChart · renders correctly with data · renders empty state when data is empty |
+| `src/components/charts/__tests__/RadarChart.test.tsx` | 3 | BaseRadarChart · renders correctly with data · renders empty state when data is empty |
+| `src/components/charts/__tests__/ScatterChart.test.tsx` | 3 | BaseScatterChart · renders correctly with data · renders empty state when data is empty |
+| `src/components/ui/__tests__/SkipLinks.test.tsx` | 3 | SkipLinks · renderiza os alvos com os rotulos traduzidos · move o foco para o alvo e libera o tabindex ao sair |
+| `src/components/ui/__tests__/state-stubs.test.tsx` | 3 | estados de erro e carregamento · ErrorFallback nao renderiza texto placeholder e traz acao de tentar de novo · LoadingOverlay usa a implementacao real com spinner e mensagem |
+| `src/components/ui/__tests__/toast-a11y.test.tsx` | 3 | toast acessivel · anuncia erro de forma assertiva para leitores de tela · anuncia sucesso de forma educada |
+| `src/hooks/__tests__/useExport.test.ts` | 3 | useExport · exporta CSV com BOM e nome de arquivo · nao carrega script de CDN externo (dado do cliente nao sai do app) |
+| `src/lib/__tests__/securityHeaders.test.ts` | 3 | applySecurityHeaders · aplica a CSP e nao autoriza scripts de terceiros · nao duplica a meta ao ser chamado duas vezes |
+| `src/pages/__tests__/Activities.test.tsx` | 3 | ActivitiesPage · renders correctly · leva a distribuicao horaria e os aplicativos do resumo para os graficos |
+| `src/pages/__tests__/AuditLog.test.tsx` | 3 | AuditLogPage · renders correctly after loading · shows empty state when no events |
+| `src/pages/__tests__/Employees.test.tsx` | 3 | EmployeesPage · renders correctly · navigates to create page on button click |
+| `src/pages/__tests__/Geofencing.test.tsx` | 3 | GeofencingPage · renders correctly · opens create dialog |
+| `src/pages/__tests__/Reports.test.tsx` | 3 | ReportsPage · renders correctly · shows empty state when no reports |
+| `src/test/edge-function-dashboard-metricas.test.tsx` | 3 | EdgeFunctionDashboard · deriva a taxa de sucesso dos logs em vez do literal 99.9% · mostra tracos em vez de NaN quando nao ha nenhum log |
+| `src/test/geofence-occupancy-map.test.tsx` | 3 | GeofenceOccupancyMap · plota quem esta dentro usando a ultima coordenada do evento · explica quando quem esta dentro nao tem coordenada registrada |
+| `src/test/internet-access-rules-contract.test.tsx` | 3 | internet_access_rules - contrato com o banco · grava somente colunas que existem na tabela · le a tabela de regras e nao a tabela por colaborador |
+| `src/test/lightbox-screenshot.test.tsx` | 3 | ScreenshotDetailPage · abre a captura num lightbox com zoom · descreve a imagem para quem nao ve a foto |
+| `src/test/rate-limit-alerts-contract.test.tsx` | 3 | rate_limit_alerts - contrato com o banco · le a tabela rate_limit_alerts com as colunas que existem · propaga erro do banco em vez de devolver lista vazia |
+| `src/test/report-runs-panel.test.tsx` | 3 | Painel de execucoes do gerador de relatorios · lista as execucoes da tabela reports com status e estatisticas · dispara o gerador cria registro em reports e invoca a edge generate-report |
+| `src/test/roles-crud.test.tsx` | 3 | funcoes e permissoes - cadastro · cria uma funcao nova com nome e descricao · nao oferece excluir para funcao do sistema |
+| `src/test/security-posture-card.test.tsx` | 3 | SecurityPostureCard · mostra a nota e o nivel calculados · lista os controles e aponta os pendentes |
+| `src/test/violations-bulk-resolve.test.tsx` | 3 | useViolationsPage - resolução em lote · resolve todas as violações selecionadas em uma única chamada · descarta sem preencher resolved_at quando o status é dismissed |
+| `e2e/not-found.spec.ts` | 2 | rota inexistente mostra a pagina 404 · 404 oferece caminho de volta para o dashboard |
+| `e2e/a11y.spec.ts` | 1 | acessibilidade: ${tela.nome} |
+
+## L. Eventos de webhook tratados (contratos com sistemas externos)
+
+| Evento | Arquivo |
+|---|---|
+| `totp` | `src/components/MFAEnroll.tsx` |
+| `Feature` | `src/components/geofence/PolygonUpload.tsx` |
+| `FeatureCollection` | `src/components/geofence/PolygonUpload.tsx` |
+| `Polygon` | `src/components/geofence/PolygonUpload.tsx` |
+| `polygon` | `src/hooks/useGeofencingPage.ts` |
+
+## M. Efeitos colaterais (e-mail, SMS, cobrança, fila — não são idempotentes por padrão)
+
+| Chamada | Arquivo |
+|---|---|
+| `invoke(` | `desktop-agent/src/preload.ts` |
+| `enqueue(` | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| `notify` | `src/components/AlertSettingsPanel.tsx` |
+| `notify_critical` | `src/components/AlertSettingsPanel.tsx` |
+| `notify_high` | `src/components/AlertSettingsPanel.tsx` |
+| `notify_low` | `src/components/AlertSettingsPanel.tsx` |
+| `notify_medium` | `src/components/AlertSettingsPanel.tsx` |
+| `invoke(` | `src/components/ScreenCapturesCard.tsx` |
+| `invoke(` | `src/components/admin/SlackDlqCard.tsx` |
+| `notify` | `src/components/admin/SlackFallbackHistoryCard.tsx` |
+| `invoke(` | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| `notify_critical` | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| `notify_high` | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| `notify_low` | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| `notify_medium` | `src/components/admin/SlackFallbackSettingsCard.tsx` |
+| `invoke(` | `src/components/admin/SlackIntegrationsCard.tsx` |
+| `notify` | `src/components/admin/SlackIntegrationsCard.tsx` |
+| `slack.com` | `src/components/admin/SlackIntegrationsCard.tsx` |
+| `invoke(` | `src/components/admin/SlackWebhookMttrCard.tsx` |
+| `invoke(` | `src/components/violations/ViolationAcknowledgeDialog.tsx` |
+| `notify` | `src/config/edge-functions.ts` |
+| `invoke(` | `src/hooks/useAIAnalysisPage.ts` |
+| `invoke(` | `src/hooks/useAIInsights.ts` |
+| `invoke(` | `src/hooks/useActivitySummary.ts` |
+| `notify_critical` | `src/hooks/useAlertSettings.ts` |
+| `notify_high` | `src/hooks/useAlertSettings.ts` |
+| `notify_low` | `src/hooks/useAlertSettings.ts` |
+| `notify_medium` | `src/hooks/useAlertSettings.ts` |
+| `invoke(` | `src/hooks/useAnomalyDetection.ts` |
+| `invoke(` | `src/hooks/useBehaviorPatterns.ts` |
+| `invoke(` | `src/hooks/useCommandSearch.ts` |
+| `invoke(` | `src/hooks/useDeleteSubjectData.ts` |
+| `invoke(` | `src/hooks/useDeviceDetection.ts` |
+| `notify` | `src/hooks/useDeviceDetection.ts` |
+| `notifyError` | `src/hooks/useDeviceDetection.ts` |
+| `invoke(` | `src/hooks/useEmailNotification.ts` |
+| `sendEmail` | `src/hooks/useEmailNotification.ts` |
+| `invoke(` | `src/hooks/useGamificationPage.ts` |
+| `.add('high-contrast'` | `src/hooks/useHighContrast.ts` |
+| `invoke(` | `src/hooks/useMapbox.ts` |
+| `invoke(` | `src/hooks/useMobileDevices.ts` |
+| `invoke(` | `src/hooks/useNaturalLanguageSearch.ts` |
+| `notify` | `src/hooks/useNotification.ts` |
+| `invoke(` | `src/hooks/usePasswordResetRequests.ts` |
+| `invoke(` | `src/hooks/usePolicyAckPendings.ts` |
+| `invoke(` | `src/hooks/usePolicyAcknowledgments.ts` |
+| `invoke(` | `src/hooks/useReportsPage.ts` |
+| `invoke(` | `src/hooks/useScheduledReports.ts` |
+| `invoke(` | `src/hooks/useScheduledReportsPage.ts` |
+| `notify_critical` | `src/hooks/useSettings.ts` |
+| `notify_high` | `src/hooks/useSettings.ts` |
+| `notify_low` | `src/hooks/useSettings.ts` |
+| `notify_medium` | `src/hooks/useSettings.ts` |
+| `invoke(` | `src/hooks/useSlackNotification.ts` |
+| `invoke(` | `src/hooks/useSmartSuggestions.ts` |
+| `invoke(` | `src/hooks/useTrendAnalysis.ts` |
+| `invoke(` | `src/hooks/useUsers.ts` |
+| `invoke(` | `src/hooks/useViolationDisputes.ts` |
+| `notify` | `src/hooks/useViolationDisputes.ts` |
+| `notify_admin` | `src/hooks/useViolationRulesPage.ts` |
+| `notify_employee` | `src/hooks/useViolationRulesPage.ts` |
+| `invoke(` | `src/hooks/useWhatsAppIntegrationPage.ts` |
+| `notify_admin` | `src/integrations/supabase/types.ts` |
+| `notify_critical` | `src/integrations/supabase/types.ts` |
+| `notify_employee` | `src/integrations/supabase/types.ts` |
+| `notify_high` | `src/integrations/supabase/types.ts` |
+| `notify_low` | `src/integrations/supabase/types.ts` |
+| `notify_medium` | `src/integrations/supabase/types.ts` |
+| `notify` | `src/lib/feature-flags/index.ts` |
+| `invoke(` | `src/pages/CustomReportsPage.tsx` |
+| `notify_critical` | `src/pages/NotificationSettingsPage.tsx` |
+| `notify_high` | `src/pages/NotificationSettingsPage.tsx` |
+| `notify_low` | `src/pages/NotificationSettingsPage.tsx` |
+| `notify_medium` | `src/pages/NotificationSettingsPage.tsx` |
+| `invoke(` | `src/pages/WebhooksPage.tsx` |
+| `invoke(` | `src/pages/admin/DisputeEscalationAuditPage.tsx` |
+| `notify` | `src/pages/admin/IntegrationsHealthPage.tsx` |
+| `notifying` | `src/pages/admin/MobileMonitoringPage.tsx` |
+| `sendPush` | `src/pages/admin/MobileMonitoringPage.tsx` |
+| `notify` | `src/pages/admin/ViolationRulesPage.tsx` |
+| `notify_admin` | `src/pages/admin/ViolationRulesPage.tsx` |
+| `notify_employee` | `src/pages/admin/ViolationRulesPage.tsx` |
+| `invoke(` | `src/pages/admin/ueba/UEBADashboardPage.tsx` |
+| `invoke(` | `src/services/geofenceService.ts` |
+| `invoke(` | `src/services/webhookService.ts` |
+| `sendNotification` | `src/types/import.ts` |
+| `notify` | `src/types/rule.types.ts` |
+| `notify_admin` | `src/types/violation.types.ts` |
+| `notify_manager` | `src/types/violation.types.ts` |
+| `notify` | `supabase/functions/_shared/auth_test.ts` |
+| `invoke(` | `supabase/functions/_shared/dlpAlert.ts` |
+| `notify_managers` | `supabase/functions/_shared/dlpAlert.ts` |
+| `notify_managers` | `supabase/functions/_shared/dlpAlert_test.ts` |
+| `notify` | `supabase/functions/_shared/env.ts` |
+| `notify_channels` | `supabase/functions/_shared/schemas.ts` |
+| `sendPush` | `supabase/functions/_shared/schemas.ts` |
+| `sendWhatsAppSchema` | `supabase/functions/_shared/schemas.ts` |
+| `notify_channels` | `supabase/functions/_shared/validation.ts` |
+| `sendPush` | `supabase/functions/_shared/validation.ts` |
+| `sendWhatsAppSchema` | `supabase/functions/_shared/validation.ts` |
+| `invoke(` | `supabase/functions/check-geofence/index.ts` |
+| `invoke(` | `supabase/functions/dlp-incident-report/index.ts` |
+| `fcm.` | `supabase/functions/escalate-dispute-sla/index.ts` |
+| `notify` | `supabase/functions/escalate-dispute-sla/index.ts` |
+| `invoke(` | `supabase/functions/ingest-file-transfer/index.ts` |
+| `fcm.` | `supabase/functions/notify-dispute-decision/index.ts` |
+| `notify` | `supabase/functions/notify-dispute-decision/index.ts` |
+| `notify` | `supabase/functions/notify-new-device/index.ts` |
+| `invoke(` | `supabase/functions/ocr-screenshot/index.ts` |
+| `invoke(` | `supabase/functions/process-violation-alert/index.ts` |
+| `notify` | `supabase/functions/process-violation-alert/index.ts` |
+| `notifyError` | `supabase/functions/process-violation-alert/index.ts` |
+| `notify_critical` | `supabase/functions/process-violation-alert/index.ts` |
+| `notify_high` | `supabase/functions/process-violation-alert/index.ts` |
+| `notify_low` | `supabase/functions/process-violation-alert/index.ts` |
+| `notify_managers` | `supabase/functions/process-violation-alert/index.ts` |
+| `notify_medium` | `supabase/functions/process-violation-alert/index.ts` |
+| `invoke(` | `supabase/functions/ri[REDACTED]/index.ts` |
+| `notify_managers` | `supabase/functions/ri[REDACTED]/index.ts` |
+| `fcm.` | `supabase/functions/send-push-notification/index.ts` |
+| `notify` | `supabase/functions/slack-mttr-monitor/index.ts` |
+| `notifyRes` | `supabase/functions/slack-mttr-monitor/index.ts` |
+| `notify_status` | `supabase/functions/slack-mttr-monitor/index.ts` |
+| `notify` | `supabase/functions/slack-notify/index.ts` |
+| `notify_critical` | `supabase/functions/slack-notify/index.ts` |
+| `notify_high` | `supabase/functions/slack-notify/index.ts` |
+| `notify_low` | `supabase/functions/slack-notify/index.ts` |
+| `notify_medium` | `supabase/functions/slack-notify/index.ts` |
+| `notify` | `supabase/functions/slack-weekly-digest/index.ts` |
+| `notify_admin` | `supabase/migrations/20251217231614_f25792d2-2bd5-45e0-acb1-f1378cb11556.sql` |
+| `notify_employee` | `supabase/migrations/20251217231614_f25792d2-2bd5-45e0-acb1-f1378cb11556.sql` |
+| `notify_critical` | `supabase/migrations/20251218181011_cb0774eb-dc82-4592-b023-eed1681f9360.sql` |
+| `notify_high` | `supabase/migrations/20251218181011_cb0774eb-dc82-4592-b023-eed1681f9360.sql` |
+| `notify_low` | `supabase/migrations/20251218181011_cb0774eb-dc82-4592-b023-eed1681f9360.sql` |
+| `notify_medium` | `supabase/migrations/20251218181011_cb0774eb-dc82-4592-b023-eed1681f9360.sql` |
+| `notify_critical` | `supabase/migrations/20251219152952_3b94a55b-9574-438e-9036-5d69b26dc555.sql` |
+| `notify_high` | `supabase/migrations/20251219152952_3b94a55b-9574-438e-9036-5d69b26dc555.sql` |
+| `notify_low` | `supabase/migrations/20251219152952_3b94a55b-9574-438e-9036-5d69b26dc555.sql` |
+| `notify_medium` | `supabase/migrations/20251219152952_3b94a55b-9574-438e-9036-5d69b26dc555.sql` |
+| `notify` | `supabase/migrations/20261126223000_slack_integrations_escopo_empresa.sql` |
+| `notify` | `supabase/migrations/20261202090000_alert_settings_por_empresa.sql` |
+
+## N. Regras citadas em comentários do código
+
+| Comentário | Arquivo |
+|---|---|
+| no-undef é ruído em TypeScript: o compilador já cobre isso, e a regra | `eslint.config.js` |
+| Data sender (must be first - other services depend on it) | `desktop-agent/src/main.ts` |
+| - O veredito final é SEMPRE do servidor. O agente apenas reporta o fato; | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| - Hash SHA-256 é calculado somente até MAX_HASH_BYTES para não travar o | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| * Arquivos maiores que isto têm apenas o prefixo hasheado. */ | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| * Tamanho máximo do lote enviado por requisição. */ | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| * Limite defensivo da fila local para não consumir memória sem limite. */ | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| 4xx de validação é permanente: descartar evita fila envenenada. | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| * Regra de honestidade igual ao resto do pipeline: falha aqui NAO derruba a | `desktop-agent/src/services/ocrCloud.ts` |
+| nao pode segurar o pipeline de screenshot para sempre. | `desktop-agent/src/services/ocrCloud.ts` |
+| * Regra de honestidade, igual a `screenRedaction`: quando nao da para ler | `desktop-agent/src/services/ocrService.ts` |
+| * Reconhece o buffer. Deve lancar em falha; quem chama trata. */ | `desktop-agent/src/services/ocrService.ts` |
+| * Instrucoes de onboarding por permissao (US-MAC-02). | `desktop-agent/src/services/onboarding.ts` |
+| * Nome da permissao como aparece no painel do macOS. */ | `desktop-agent/src/services/onboarding.ts` |
+| * URL do painel de Ajustes que o botao "Abrir Ajustes" deve abrir. */ | `desktop-agent/src/services/onboarding.ts` |
+| * Texto unico para o log quando ainda falta permissao. */ | `desktop-agent/src/services/onboarding.ts` |
+| * Windows e Linux nao pedem permissao para capturar tela: o agente so precisa | `desktop-agent/src/services/permissions.ts` |
+| `interactive: true` como padrao; `false` exige permissao previa do usuario. | `desktop-agent/src/services/portalScreenshot.ts` |
+| 4xx de validação não se resolve com retry; só reagenda erros transitórios | `desktop-agent/src/services/screenRecorder.ts` |
+| overlay window; user must acknowledge to close. | `desktop-agent/src/services/violationNotifier.ts` |
+| fatias cujo inicio e uma palavra e cujo fim e o limite de uma palavra. Cobre | `desktop-agent/src/services/dlp/fingerprintMatcher.ts` |
+| * Regra de honestidade: quando nao da para identificar nada, devolve lista | `desktop-agent/src/services/privacy/screenRedaction.ts` |
+| Serial para não estourar rate limit da API de auth | `src/components/MFASettings.tsx` |
+| A RPC responde apenas pelo proprio usuario (security definer). Ler a tabela | `src/components/PolicyGate.tsx` |
+| chamada impura (regra react-hooks/purity). | `src/components/ScreenCapturesCard.tsx` |
+| prazo. Aqui o proprio titular abre o pedido e acompanha. | `src/components/compliance/MyDsarRequestsCard.tsx` |
+| Deterministic, rule-based insights generated from current KPIs. | `src/components/dashboard/AIInsights.tsx` |
+| * Por que existe: os dois subsistemas gravavam e exibiam apenas em | `src/components/dashboard/SecurityPostureCard.tsx` |
+| Basic coordinate validation | `src/components/geofence/PolygonUpload.tsx` |
+| Closure validation | `src/components/geofence/PolygonUpload.tsx` |
+| * Offset (em segundos desde o início) para o qual o player deve saltar. */ | `src/components/recordings/RecordingPlayer.tsx` |
+| Permission Request Button */} | `src/components/security/NotificationSettings.tsx` |
+| * Exige uma permissao da matriz granular (role_permissions -> permissions). | `src/guards/index.tsx` |
+| /admin/roles, que e o que o negocio realmente controla. | `src/guards/index.tsx` |
+| ').order('created_at', { ascending: false }).limit(100); | `src/hooks/useAlerts.ts` |
+| Persist rate limit state in localStorage to survive page refreshes | `src/hooks/useAuthPage.ts` |
+| * Regra desta tela: **cada item diz de onde veio**. Antes, 4 dos 10 itens eram | `src/hooks/useCompliance.ts` |
+| erro de permissao, e o item aparece como nao verificavel em vez de conforme. | `src/hooks/useCompliance.ts` |
+| 6 — trilha de auditoria de negocio | `src/hooks/useCompliance.ts` |
+| A cadeia existe no banco desde a migration 20261202050000; esta regra e o | `src/hooks/useCompliance.ts` |
+| * Regra de honestidade (a mesma de `useCompliance`): controle automatico que nao | `src/hooks/useComplianceFrameworks.ts` |
+| "Sem departamento" tem de usar a MESMA regra do donut | `src/hooks/useDashboard.ts` |
+| A mensagem util vem no corpo da resposta (ex.: "Apenas admin pode excluir | `src/hooks/useDeleteSubjectData.ts` |
+| registrado. O conteudo do documento nao sai do navegador -- apenas os hashes | `src/hooks/useDlpFingerprintsPage.ts` |
+| sem fila, sem prazo, sem responsavel e sem prova de atendimento. Numa | `src/hooks/useDsarRequests.ts` |
+| * Status em que o prazo legal ainda corre. */ | `src/hooks/useDsarRequests.ts` |
+| * Dias restantes do prazo legal. Negativo = vencido. | `src/hooks/useDsarRequests.ts` |
+| tem esse pedido na fila, e reabrir reiniciaria o prazo legal. | `src/hooks/useDsarRequests.ts` |
+| "open" junta os dois status em que o prazo corre: e a fila de trabalho. | `src/hooks/useDsarRequests.ts` |
+| `ingest-file-transfer`; o front apenas lê e reclassifica. | `src/hooks/useFileTransfers.ts` |
+| , permission:permissions(*)") | `src/hooks/useGranularPermissions.ts` |
+| Toggle permission for role | `src/hooks/useGranularPermissions.ts` |
+| Check if current user has permission | `src/hooks/useGranularPermissions.ts` |
+| User must click button to load more | `src/hooks/useInfiniteScroll.ts` |
+| linha da empresa e a global (20261202090000), e a lista deve mostrar | `src/hooks/useIntegrations.ts` |
+| @param modifiers - Array of modifier keys required | `src/hooks/useKeyboardShortcut.ts` |
+| Isencao e opcional: tabela ausente nao pode derrubar o relatorio inteiro. | `src/hooks/usePolicyAckPendings.ts` |
+| Client-side rate limit tracking | `src/hooks/useRateLimitByIP.ts` |
+| Check client-side rate limit first (fast path) | `src/hooks/useRateLimitByIP.ts` |
+| Initialize new rate limit window | `src/hooks/useRateLimitByIP.ts` |
+| Also check server-side rate limit for stricter control | `src/hooks/useRateLimitByIP.ts` |
+| rate_limit_logs e somente service_role por RLS, entao a leitura passa pela | `src/hooks/useRateLimitDashboardPage.ts` |
+| edge rate-limit-logs, que exige usuario admin (ou a propria service_role). | `src/hooks/useRateLimitDashboardPage.ts` |
+| company_id nulo = limite global, igual ao default da tabela. | `src/hooks/useRateLimitDashboardPage.ts` |
+| Reauth required every 5 minutes for sensitive actions | `src/hooks/useReauthentication.ts` |
+| - RLS por company_id no banco; aqui apenas consultamos. | `src/hooks/useRecordingSessions.ts` |
+| * Regra de precedencia (identica a das edges): politica ativa da empresa vence a | `src/hooks/useRetentionPoliciesPage.ts` |
+| ').order('calculated_at', { ascending: false }).limit(limit); | `src/hooks/useRiskScores.ts` |
+| Request notification permission | `src/hooks/useSecurityNotifications.ts` |
+| A janela e varrida POR PAGINAS. Antes era um `.limit(500)` unico, e o | `src/hooks/useSecurityPosture.ts` |
+| Antes isto era UMA consulta com `.limit(1000)` e `total: rows.length`: | `src/hooks/useSecurityPosture.ts` |
+| O status já foi gravado; falha de histórico não pode desfazer a operação. | `src/hooks/useSecurityViolations.ts` |
+| na tela). A tabela public.sensitive_keywords tem apenas keyword/is_active; | `src/hooks/useSensitiveKeywordsPage.ts` |
+| a leitura e liberada para autenticados e a escrita somente para admin por | `src/hooks/useSensitiveKeywordsPage.ts` |
+| Antes: `.select('*').limit(1)` sem filtro nenhum — devolvia uma linha | `src/hooks/useSettings.ts` |
+| O tabindex sintetico nao pode sobreviver ao foco: sem isto o alvo | `src/hooks/useSkipLinks.ts` |
+| * Regra de segurança: o token SCIM é devolvido pelo RPC `create_scim_token` uma | `src/hooks/useSsoProviders.ts` |
+| A mensagem util vem no corpo da resposta (ex.: "Apenas admin pode | `src/hooks/useUsers.ts` |
+| Placeholder if mobile specific sidebar is required */}</div> | `src/layouts/MainLayout.tsx` |
+| * Centralized Zod validation schemas for all major forms. | `src/lib/schemas.ts` |
+| INTERNET ACCESS RULE | `src/lib/schemas.ts` |
+| (enroll → verify → unenroll) com timers, rate-limit e falhas. | `src/lib/mfa/mfaSimulator.ts` |
+| * Deterministic OTP the caller must submit to succeed. */ | `src/lib/mfa/mfaSimulator.ts` |
+| ') \|\| perms.includes(permission); | `src/lib/permissions/index.ts` |
+| Validation utilities | `src/lib/utils/validation.ts` |
+| ").gte("created_at", from).lte("created_at", to).order("created_at", { ascending: false }).limit(500); | `src/pages/AdminTelemetriaPage.tsx` |
+| ').order('created_at', { ascending: false }).limit(100); | `src/pages/AuditLogPage.tsx` |
+| O erro NAO pode ser descartado: `data: null` com `error` preenchido | `src/pages/AuditLogPage.tsx` |
+| (falta de permissao na RLS, por exemplo) fazia a tela dizer "Nenhum | `src/pages/AuditLogPage.tsx` |
+| nao pode ver os eventos" sao coisas diferentes, e confundir as duas e | `src/pages/AuditLogPage.tsx` |
+| ').order('created_at', { ascending: false }).limit(100); | `src/pages/AuditLogPage.tsx` |
+| Somente tabelas com policy de SELECT para `authenticated` nas migrations. | `src/pages/CustomMetricsPage.tsx` |
+| permissao — por isso o widget so existe para admin. | `src/pages/DashboardPage.tsx` |
+| hor?rio) continua em monitoring_settings, vis?vel apenas para administradores. | `src/pages/MonitoringPoliciesPage.tsx` |
+| Antes: `.select("*").limit(1)` sem filtro nenhum — devolvia uma linha | `src/pages/NotificationSettingsPage.tsx` |
+| rota; edicao apenas para admin (as policies de roles/role_permissions no | `src/pages/RolesPage.tsx` |
+| O campo prometia "Buscar por aplicação" e o valor era lido apenas no | `src/pages/ScreenshotsPage.tsx` |
+| * Vermelho no prazo vencido: e o unico estado com consequencia legal. */ | `src/pages/admin/DsarRequestsPage.tsx` |
+| * Ordenada por prazo, nao por data de criacao: o que importa aqui e o que vence | `src/pages/admin/DsarRequestsPage.tsx` |
+| ").limit(1).maybeSingle(), | `src/pages/admin/IntegrationsHealthPage.tsx` |
+| Recomputar em nova serialização deve gerar mesmo hash (JSON estável no mesmo objeto). | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
+| Simular validação como o portal /verify-report faria: | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
+| `order('role').limit(1)` mantem 1 linha quando o usuario acumula mais de | `src/providers/AuthProvider.tsx` |
+| para sempre. Aqui ele e limpo apenas quando o fluxo termina de fato. | `src/providers/AuthProvider.tsx` |
+| Audit nao tem permissao propria no seed; exige admin como as demais telas de auditoria. */} | `src/routes/AppRoutes.tsx` |
+| dlp_fingerprints guarda apenas hashes SHA-256 dos chunks, escrita | `src/routes/AppRoutes.tsx` |
+| pelo proprio usuario via auth.updateUser, entao nao pode conceder acesso. | `src/services/authService.ts` |
+| Permission Types | `src/types/auth.types.ts` |
+| from './permission'; | `src/types/index.ts` |
+| from './validation.types'; | `src/types/index.ts` |
+| auth.types.ts — skip Permission, PermissionAction, PermissionCondition, Role, SessionFilters, UserSession (conflict with permission.ts, role.ts, session.ts) | `src/types/index.ts` |
+| rule.types.ts — skip RuleSchedule | `src/types/index.ts` |
+| Permission types for Sentinela v17 | `src/types/permission.ts` |
+| `Error`. Sem este ramo, uma falha de permissao na RLS virava | `src/utils/error.ts` |
+| Validation helpers | `src/utils/mask.ts` |
+| * Validation utility functions | `src/utils/validators.ts` |
+| Email validation | `src/utils/validators.ts` |
+| Password strength validation | `src/utils/validators.ts` |
+| CPF validation | `src/utils/validators.ts` |
+| CNPJ validation | `src/utils/validators.ts` |
+| Phone validation (BR) | `src/utils/validators.ts` |
+| URL validation | `src/utils/validators.ts` |
+| Required validation | `src/utils/validators.ts` |
+| Min length validation | `src/utils/validators.ts` |
+| Max length validation | `src/utils/validators.ts` |
+| Range validation | `src/utils/validators.ts` |
+| * Shared Zod validation schemas for frontend and backend. | `src/validators/schemas.ts` |
+| Single source of truth for data validation. | `src/validators/schemas.ts` |
+| APPLICATION RULE | `src/validators/schemas.ts` |
+| * `login` grava `actual_start` apenas na PRIMEIRA vez do dia: o agente reinicia | `supabase/functions/_shared/agentEvents.ts` |
+| * A service_role nao pode ser reconhecida so por comparacao com | `supabase/functions/_shared/auth.ts` |
+| proposito: nada menos que a credencial de servidor deve alcancar funcoes | `supabase/functions/_shared/auth.ts` |
+| publicavel embutida no bundle do front nao pode servir de credencial. | `supabase/functions/_shared/auth.ts` |
+| * A regra que este arquivo impoe: **uma funcao unica gera as duas pontas**. | `supabase/functions/_shared/behavioralFeatures.ts` |
+| * Features que sao RAZAO em [0,1]. Desvio zero nelas nao pode virar 1: com | `supabase/functions/_shared/behavioralFeatures.ts` |
+| "Sem dado" nao pode ser 0: com 0, work_hours_start/end significam "jornada | `supabase/functions/_shared/behavioralFeatures_test.ts` |
+| notificacao nao pode derrubar a ingestao do incidente, que ja esta gravado. | `supabase/functions/_shared/dlpAlert.ts` |
+| A distincao importa: erro de FK ou de permissao TEM de continuar sendo falha, | `supabase/functions/_shared/lgpdPurge_test.ts` |
+| do isolate — o limite efetivo era `N x (numero de isolates vivos)`, nao `N`. | `supabase/functions/_shared/rateLimitTiered.ts` |
+| * Regra de falha: se o banco de limite nao responder, **libera** (fail-open) e | `supabase/functions/_shared/rateLimitTiered.ts` |
+| * `true` quando o banco de limite falhou e o request passou sem controle. */ | `supabase/functions/_shared/rateLimitTiered.ts` |
+| Sem await de proposito: registrar nao pode atrasar a resposta 429. | `supabase/functions/_shared/rateLimitTiered.ts` |
+| Plano fora do CHECK caia em 'free' no banco; a mesma regra vale aqui, senao | `supabase/functions/_shared/rateLimitTiered_test.ts` |
+| Fail-open testado: se o RPC de limite falha, o collector continua. O custo | `supabase/functions/_shared/rateLimitTiered_test.ts` |
+| RATE LIMIT RESPONSE HELPERS | `supabase/functions/_shared/rateLimiting.ts` |
+| status dele. A regra abaixo espelha a policy da tabela: admin gerencia todos, | `supabase/functions/_shared/reportAccess.ts` |
+| * A verificacao passa a ser feita por uma edge publica que responde APENAS o | `supabase/functions/_shared/reportVerification.ts` |
+| `file_transfers`), mas apenas dois tinham efeito em producao — | `supabase/functions/_shared/retention.ts` |
+| `security_violations` cresciam sem limite e a politica cadastrada pelo admin | `supabase/functions/_shared/retention.ts` |
+| apagar nao pode depender de um teste de integracao que ninguem roda. | `supabase/functions/_shared/retention.ts` |
+| RATE LIMIT ALERT SCHEMAS | `supabase/functions/_shared/schemas.ts` |
+| RATE LIMIT ALERT SCHEMAS | `supabase/functions/_shared/validation.ts` |
+| VALIDATION HELPER | `supabase/functions/_shared/validation.ts` |
+| zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem | `supabase/functions/admin-remove-user/behavior_test.ts` |
+| na validacao, antes de chegar ao switch. | `supabase/functions/agent-collector/contract_test.ts` |
+| VALIDATION SCHEMAS | `supabase/functions/agent-collector/index.ts` |
+| * Antes desta funcao, dos seis `data_type` aceitos pela tabela apenas dois | `supabase/functions/data-retention-enforcer/index.ts` |
+| e `security_violations` cresciam sem limite, e a politica que o admin | `supabase/functions/data-retention-enforcer/index.ts` |
+| Seleciona os ids antes de apagar: `delete().select('id')` sem limite | `supabase/functions/data-retention-enforcer/index.ts` |
+| rate limit compartilhados) sao trocadas por stubs via import map | `supabase/functions/delete-user-data/behavior_test.ts` |
+| Jornada de trabalho tem guarda legal propria: NAO deve ser apagada. | `supabase/functions/delete-user-data/behavior_test.ts` |
+| Erro real (permissao, FK) TEM de continuar reprovando: senao o titular recebe | `supabase/functions/delete-user-data/behavior_test.ts` |
+| A validacao acontece somente fora do dry_run. | `supabase/functions/delete-user-data/contract_test.ts` |
+| mobile_devices não tem vínculo com usuário (apenas employee_name), então os | `supabase/functions/escalate-dispute-sla/index.ts` |
+| slack falha não deve bloquear o resto */ | `supabase/functions/escalate-dispute-sla/index.ts` |
+| 2. Expira sessões que passaram da retenção e apaga os binários | `supabase/functions/expire-recordings/index.ts` |
+| Remove em lotes de 100 para não estourar o limite da API de storage | `supabase/functions/expire-recordings/index.ts` |
+| exportaveis tem company_id; quem nao tem empresa ve apenas as linhas | `supabase/functions/export-data/index.ts` |
+| edge roda com service_role, entao a mesma regra e aplicada aqui. | `supabase/functions/generate-report/index.ts` |
+| Validation Schema for optional query params | `supabase/functions/get-mapbox-token/index.ts` |
+| Validation Schema for optional query params | `supabase/functions/health-check/index.ts` |
+| 2. Rate limit — 60 lotes/min cobre replay de fila offline sem abrir DoS | `supabase/functions/ingest-file-transfer/index.ts` |
+| 3. Validação de entrada | `supabase/functions/ingest-file-transfer/index.ts` |
+| Rate limit: max 3 active sessions per admin, 1 per agent | `supabase/functions/live-view-authorize/index.ts` |
+| sem LIMIT recebem `LIMIT <limit>` (default 100). | `supabase/functions/mcp-query/index.ts` |
+| Validation Schema | `supabase/functions/mobile-collector/index.ts` |
+| AGENT KEY AUTHENTICATION (REQUIRED) | `supabase/functions/mobile-collector/index.ts` |
+| Somente admin resolve contestacao (policy RLS "Admins can update disputes" | `supabase/functions/notify-dispute-decision/index.ts` |
+| Validation Schemas | `supabase/functions/ocr-screenshot/index.ts` |
+| A leitura anterior era `.eq('enabled', true).limit(1)` sem filtro de | `supabase/functions/process-violation-alert/index.ts` |
+| * rate_limit_logs e somente service_role por RLS (USING (false)), entao o | `supabase/functions/rate-limit-logs/index.ts` |
+| no vetor, em vez de zero, que o HST leria como desvio maximo. | `supabase/functions/ri[REDACTED]/index.ts` |
+| O schema v1 aceita body sem event_type, mas sem ele o evento nao pode ser | `supabase/functions/send-webhook/index.ts` |
+| Validation Schemas | `supabase/functions/send-whatsapp/index.ts` |
+| Nao deve acontecer: a janela foi montada a partir dos conectores | `supabase/functions/siem-forwarder/index.ts` |
+| O erro deste update NAO pode ser engolido: POST entregue com | `supabase/functions/siem-forwarder/index.ts` |
+| Aplica throttle (~300ms entre envios) para respeitar rate limit do Slack. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
+| Máximo 50 itens por invocação. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
+| * Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */ | `supabase/functions/slack-dlq-replay/index.ts` |
+| * Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */ | `supabase/functions/slack-fallback-test/index.ts` |
+| Rate limit: máx 5 testes / 10min por admin (previne abuso e custo Resend) | `supabase/functions/slack-fallback-test/index.ts` |
+| * Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */ | `supabase/functions/slack-notify/index.ts` |
+| + integrações globais (company_id IS NULL). Sem company_id, roteia apenas | `supabase/functions/slack-notify/index.ts` |
+| as métricas, roteando apenas para integrações globais. | `supabase/functions/slack-weekly-digest/index.ts` |
+| DLQ (global — não há company_id na DLQ; incluímos apenas no digest global) | `supabase/functions/slack-weekly-digest/index.ts` |
+| Sort by priority and limit | `supabase/functions/smart-recommendations/index.ts` |
+| (JSONB array), obrigando o Sentinela a reimplementar a regra de negocio | `supabase/functions/sync-fonte-externa/index.ts` |
+| graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=100`, | `supabase/functions/sync-whatsapp-templates/index.ts` |
+| 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de | `supabase/functions/upload-recording-chunk/index.ts` |
+| 3. Validação de entrada | `supabase/functions/upload-recording-chunk/index.ts` |
+| Rate-limit by IP to prevent brute-force enumeration of agent keys | `supabase/functions/validate-agent-key/index.ts` |
+| armazenada NAO e devolvida: quem tem apenas o identificador recebe | `supabase/functions/verify-report/index.ts` |
+| 9 policies de SELECT usavam USING (true), expondo dados de negocio de | `supabase/migrations/20261122030000_harden_violations_and_open_selects.sql` |
+| checagem no corpo: `has_role` nao pode ser contornada pelo chamador. | `supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql` |
