@@ -47,7 +47,13 @@ beforeEach(() => {
 describe("DepartmentDetailPage — metricas reais", () => {
   it("mostra funcionarios ativos do departamento em vez de employee_count inexistente", () => {
     vi.mocked(useDashboardStats).mockReturnValue({
-      data: { ...statsBase, activeEmployees: 12, hasProductivityData: true, averageProductivity: 73, productiveSecondsInPeriod: 23400 },
+      data: {
+        ...statsBase,
+        activeEmployees: 12,
+        hasProductivityData: true,
+        averageProductivity: 73,
+        productiveSecondsInPeriod: 23400,
+      },
       isLoading: false,
     } as never);
 
