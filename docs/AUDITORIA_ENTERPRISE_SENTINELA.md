@@ -73,7 +73,7 @@ O sistema **Sentinela SecurityWatch V2** é uma plataforma robusta de monitorame
 - [x] Monitoramento de Keystrokes (Implementado)
 - [x] Dashboard de Violações (Implementado)
 - [x] Exportação de Relatórios PDF/XLSX (Implementado)
-- [ ] Integração Direta com SIEM externo (A Implementar - Prioridade: Média)
+- [x] Integração Direta com SIEM externo (Implementado: `supabase/functions/siem-forwarder`, formatação em `supabase/functions/_shared/siemFormat.ts`, agendamento em `supabase/migrations/20261202030000_cron_siem_forwarder.sql`)
 - [ ] App Mobile Nativo (A Implementar - Prioridade: Alta)
 - [x] Geofencing de IPs e Localização (Implementado)
 
