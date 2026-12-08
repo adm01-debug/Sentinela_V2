@@ -39,7 +39,7 @@ jobs:
       group: supabase-migrate-production
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       # Versao fixada: `latest` faz o setup-cli resolver a release pela API do
@@ -47,7 +47,7 @@ jobs:
       # ("Failed to resolve latest Supabase CLI release: rate limit exceeded").
       # Pinar tambem torna o deploy reproduzivel. Atualizar junto com o
       # `supabase` local (package.json) quando houver motivo.
-      - uses: supabase/setup-cli@v3
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
         with:
           version: 3.2.0
       - name: Aplicar migrations pendentes
@@ -86,10 +86,10 @@ jobs:
       group: supabase-functions-production
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: supabase/setup-cli@v3
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
         with:
           version: 3.2.0
       - name: Publicar edge functions
