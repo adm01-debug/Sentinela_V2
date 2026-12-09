@@ -795,3 +795,37 @@ comportamento correto para o vinculo atual.
 O risco que sobra e estrutural, nao de dado: como `department` e texto, renomear um
 departamento em `departments` **quebra o vinculo em silencio**. Se entrar renomeacao de
 departamento no produto, precisa de FK (ou migracao dos dois lados).
+
+## Atualizacao 09/12/2026 - drawer mobile e orfaos de seguranca
+
+### Drawer mobile finalizado (era trabalho pela metade)
+
+`Header.tsx:137-147` mostra um botao de menu so no mobile (`md:hidden`), que em
+`/dashboard` chama `onMenuClick`. `MainLayout` recebia esse clique e escrevia
+`setIsMobileMenuOpen`, mas o estado **nao era lido em lugar nenhum**: a linha
+antiga era `const [, setIsMobileMenuOpen] = useState(false)` e o lugar do menu
+era um `<div className="hidden">` com um comentario de placeholder. Resultado:
+no celular, dentro do dashboard, o botao de menu nao fazia nada e a barra
+lateral (`hidden md:block`) era inalcancavel.
+
+Fechado: `AppSidebar` ganhou a prop `embedded` (fora do drawer continua `fixed`
+na viewport; dentro ele usa `relative w-full` e ignora o colapso do desktop,
+para nao abrir colapsado em 60px), e `MainLayout` monta um `Sheet` com o
+`AppSidebar embedded` controlado pelo estado que estava morto; navegar fecha o
+drawer. Coberto por `src/test/app-sidebar-drawer.test.tsx`.
+
+### `SecurityBadge` continua orfao — e nao deve ser montado como esta
+
+`src/components/security/SecurityBadge.tsx` importa `useSecurity` e nao tem
+nenhum consumidor (so aparece em `components/security/index.ts`). Montar no
+header parece a conclusao obvia, **mas hoje introduz regressao**: `useSecurity`
+nao e singleton e faz o auto-logout por inatividade (`useSecurity.ts:104-124`
+chama `signOut()` e emite toast). Uma segunda instancia dispara segundo
+`signOut()` (erro de sessao inexistente) e toast duplicado.
+
+Para exibir o selo e preciso antes tornar `useSecurity` compartilhado (contexto
+unico consumido por `SessionTimeoutGuard` e pelo selo). Enquanto isso, o
+componente fica orfao de proposito, nao por esquecimento.
+
+`SessionTimeoutWarning`, ao contrario, **esta montado**: `SessionTimeoutGuard.tsx:2`
+importa e `:18` renderiza, e o guard e montado em `AuthDependentProviders.tsx:32`.
