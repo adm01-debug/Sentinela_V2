@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { KeyRound, Plus, Copy, Trash2, Power, RotateCcw, Search, Eye } from "lucide-react";
+import { Link } from "react-router-dom";
+import { KeyRound, Plus, Copy, Trash2, Power, RotateCcw, Search, Eye, Video } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -33,6 +34,8 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { useAgentKeysPage } from "@/hooks/useAgentKeysPage";
+import { useAuth } from "@/hooks/useAuth";
+import { caminhoAoVivo, motivoIndisponivel } from "@/utils/agenteAoVivo";
 
 interface CreateForm {
   key_name: string;
@@ -42,7 +45,50 @@ interface CreateForm {
 
 const emptyForm: CreateForm = { key_name: "", employee_name: "", device_name: "" };
 
+/**
+ * Entrada para a sessao ao vivo do agente.
+ *
+ * A tela `/agents/:agentId/live` existia com hook, edge, consentimento, trilha e
+ * relatorio proprio, e nenhuma tela do sistema linkava para ela: a sessao ao
+ * vivo era inalcancavel pela interface. Esta e a lista de agentes, logo e daqui
+ * que se abre.
+ *
+ * Quando a edge recusaria (chave revogada ou agente offline) o botao fica
+ * desabilitado com o motivo no `title`, em vez de levar o operador a um 409.
+ */
+function BotaoAoVivo({
+  agente,
+}: {
+  agente: { id: string; is_active: boolean; last_seen_at: string | null };
+}) {
+  const motivo = motivoIndisponivel(agente);
+
+  if (motivo) {
+    return (
+      <Button variant="outline" size="sm" className="h-8 gap-1" disabled title={motivo}>
+        <Video className="h-3.5 w-3.5" />
+        Ao vivo
+      </Button>
+    );
+  }
+
+  return (
+    <Button variant="outline" size="sm" className="h-8 gap-1" asChild>
+      <Link to={caminhoAoVivo(agente.id)} title="Abrir sessao ao vivo deste agente">
+        <Video className="h-3.5 w-3.5" />
+        Ao vivo
+      </Link>
+    </Button>
+  );
+}
+
 export default function ApiKeysPage() {
+  // Mesmo predicado do AdminGuard (src/guards/index.tsx): a rota ao vivo e
+  // protegida por ele, entao oferecer o link a quem nao e admin levaria a um
+  // redirect para o dashboard.
+  const { user } = useAuth();
+  const podeVerAoVivo = user?.role === "admin" || user?.isAdmin === true;
+
   const {
     keys,
     stats,
@@ -182,6 +228,7 @@ export default function ApiKeysPage() {
                       <Badge variant={k.is_active ? "success" : "destructive"}>
                         {k.is_active ? "Ativa" : "Revogada"}
                       </Badge>
+                      {podeVerAoVivo ? <BotaoAoVivo agente={k} /> : null}
                       <Button
                         variant="outline"
                         size="sm"
