@@ -21,27 +21,54 @@ vi.mock('react-router-dom', async () => {
   };
 });
 
+const employeeFixture = {
+  id: '1', name: 'Employee One', department: 'IT', status: 'active',
+};
+
+// Estado controlavel: os testes de dialog precisam abrir/editar os flags
+// (isEditOpen, isDeleteOpen, isDeviceOpen) e ver a pagina reagir. Um objeto
+// fixo devolvido pelo mock nao permite isso.
+const defaultHookState = () => ({
+  employees: [employeeFixture],
+  filteredEmployees: [employeeFixture],
+  teams: [{ id: '1', name: 'Team Alpha' }],
+  stats: { total: 1, active: 1, inactive: 0 },
+  loading: false,
+  filters: { search: '', status: 'all', team: 'all' },
+  setSearchTerm: vi.fn(),
+  setStatusFilter: vi.fn(),
+  setTeamFilter: vi.fn(),
+  clearFilters: vi.fn(),
+  openEditDialog: vi.fn(),
+  openDeleteDialog: vi.fn(),
+  openDeviceDialog: vi.fn(),
+  handleUnassignDevice: vi.fn(),
+  selectedEmployee: null as typeof employeeFixture | null,
+  formData: {
+    name: '', email: '', department: '', position: '',
+    team_id: '', status: 'active', hire_date: '', phone: '', notes: '',
+  },
+  setFormData: vi.fn(),
+  deviceData: { device_name: '', device_type: 'desktop', is_primary: false },
+  setDeviceData: vi.fn(),
+  isEditOpen: false,
+  isDeleteOpen: false,
+  isDeviceOpen: false,
+  isUpdating: false,
+  isDeleting: false,
+  isAssigningDevice: false,
+  handleUpdate: vi.fn(),
+  handleDelete: vi.fn(),
+  handleAssignDevice: vi.fn(),
+  closeEditDialog: vi.fn(),
+  closeDeleteDialog: vi.fn(),
+  closeDeviceDialog: vi.fn(),
+});
+
+let mockHookState: ReturnType<typeof defaultHookState>;
+
 vi.mock('@/hooks/useEmployeesPage', () => ({
-  useEmployeesPage: () => ({
-    employees: [
-      { id: '1', name: 'Employee One', department: 'IT', status: 'active' },
-    ],
-    filteredEmployees: [
-      { id: '1', name: 'Employee One', department: 'IT', status: 'active' },
-    ],
-    teams: [{ id: '1', name: 'Team Alpha' }],
-    stats: { total: 1, active: 1, inactive: 0 },
-    loading: false,
-    filters: { search: '', status: 'all', team: 'all' },
-    setSearchTerm: vi.fn(),
-    setStatusFilter: vi.fn(),
-    setTeamFilter: vi.fn(),
-    clearFilters: vi.fn(),
-    openEditDialog: vi.fn(),
-    openDeleteDialog: vi.fn(),
-    openDeviceDialog: vi.fn(),
-    handleUnassignDevice: vi.fn(),
-  }),
+  useEmployeesPage: () => mockHookState,
 }));
 
 vi.mock('@/hooks/useChartColors', () => ({
@@ -96,6 +123,7 @@ const queryClient = new QueryClient({
 describe('EmployeesPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockHookState = defaultHookState();
   });
 
   const renderEmployees = () => {
@@ -124,5 +152,30 @@ describe('EmployeesPage', () => {
     const addButton = screen.getByText('employees.addEmployee');
     fireEvent.click(addButton);
     expect(mockNavigate).toHaveBeenCalledWith('/employees/new');
+  });
+
+  it('abre o dialog de edicao quando isEditOpen esta ligado', () => {
+    mockHookState.isEditOpen = true;
+    mockHookState.selectedEmployee = employeeFixture;
+    mockHookState.formData = { ...mockHookState.formData, name: 'Employee One' };
+    renderEmployees();
+    expect(screen.getByText('Editar Funcionário')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('Employee One')).toBeInTheDocument();
+  });
+
+  it('abre a confirmacao de exclusao nomeando o funcionario', () => {
+    mockHookState.isDeleteOpen = true;
+    mockHookState.selectedEmployee = employeeFixture;
+    renderEmployees();
+    expect(screen.getByText('Excluir funcionário')).toBeInTheDocument();
+    expect(screen.getByText(/Remover Employee One/)).toBeInTheDocument();
+  });
+
+  it('abre o dialog de vinculo de dispositivo quando isDeviceOpen esta ligado', () => {
+    mockHookState.isDeviceOpen = true;
+    mockHookState.selectedEmployee = employeeFixture;
+    renderEmployees();
+    expect(screen.getByText('Vincular Dispositivo')).toBeInTheDocument();
+    expect(screen.getByText(/Vincule um dispositivo a Employee One/)).toBeInTheDocument();
   });
 });
