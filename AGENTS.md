@@ -108,7 +108,7 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
 ## Serviços
 
 - **Vercel** — ler `docs/agentes/deploy-infra.md` ao confirmar deploy ou mexer em env/domínio. Projeto
-  `sentinela-v2`, team `tipromos-projects`; **não há `vercel.json`** no repo. Nunca segredo de servidor na Vercel;
+  `sentinela-v2`, team `promo-brindes-2027`; **não há `vercel.json`** no repo. Nunca segredo de servidor na Vercel;
   `VITE_*` é público. Os três `.env*.example` discordam entre si e do código.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em `.github/`, settings ou workflows. Perímetro
   medido lá (sem branch protection, 3 environments sem regra, 8 secrets referenciados que não existem).
