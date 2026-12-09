@@ -1,6 +1,6 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import { AppSidebar } from "@/components/AppSidebar";
 import { Header } from "@/components/Header";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -11,7 +11,6 @@ import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { useUIStore } from "@/stores/uiStore";
 import { cn } from "@/utils/cn";
 import { CommandPalette } from "@/components/CommandPalette";
-import { KeyboardShortcutsDialog } from "@/components/KeyboardShortcutsDialog";
 import { KeyboardShortcutsProvider } from "@/components/KeyboardShortcutsProvider";
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
@@ -20,25 +19,9 @@ export const MainLayout = () => {
   useDocumentTitle();
   const { sidebarCollapsed } = useUIStore();
   const location = useLocation();
-  const navigate = useNavigate();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [, setIsMobileMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const reduceMotion = useReducedMotion();
-
-  // Global "Back" keyboard shortcut
-  useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !isMobileMenuOpen && !isCommandPaletteOpen) {
-        // Only navigate back if no modals are open
-        const isDialogVisible = document.querySelector('[role="dialog"]');
-        if (!isDialogVisible && location.pathname !== "/dashboard") {
-          navigate(-1);
-        }
-      }
-    };
-    window.addEventListener("keydown", handleEsc);
-    return () => window.removeEventListener("keydown", handleEsc);
-  }, [location.pathname, navigate, isMobileMenuOpen, isCommandPaletteOpen]);
 
   const handleMobileMenuToggle = useCallback(() => {
     setIsMobileMenuOpen((prev) => !prev);
@@ -63,7 +46,6 @@ export const MainLayout = () => {
 
         {/* Command Palette */}
         <CommandPalette open={isCommandPaletteOpen} onOpenChange={setIsCommandPaletteOpen} />
-        <KeyboardShortcutsDialog />
         <PWAInstallPrompt />
 
         {/* Main Content Area */}
