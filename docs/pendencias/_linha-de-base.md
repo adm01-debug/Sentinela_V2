@@ -154,10 +154,18 @@ zero divergencia nas duas direcoes.
   screenshot, mapa, push mobile, TURN).
 - Anon key legada (JWT) embutida inline nos comandos de `cron.job`: se a chave for
   rotacionada, todos os crons passam a levar 401.
-- Codigo morto (hooks sem consumidor): useWhatsAppSettings, useRateLimitSettings,
-  useSubscription, useAppConfig, useScheduledReports, useSessionManager,
-  usePWAPushNotifications; tabelas `subscriptions`, `feature_flags`, `app_config`,
-  `rate_limit_settings`, `whatsapp_settings` nao existem e nao sao usadas em runtime.
+- Hooks que esta lista chamava de "codigo morto" (remedido em 09/12/2026): **5 dos 6
+  tem consumidor em tela registrada** - `useSubscription` em `BillingSettingsPage`
+  (`/settings/billing`), `useAppConfig` em `admin/AppConfigPage`, `useScheduledReports`
+  em `ScheduledReportsPage`, `useSessionManager` em `SessionDevicesPanel`
+  (`SecuritySettingsPage`) e `usePWAPushNotifications` em `BrowserPushCard`
+  (`NotificationSettingsPage`). As tabelas **existem em producao**, medidas em
+  `pg_class`: `app_config` (15 colunas), `subscriptions` (11), `scheduled_reports`
+  (13), `user_sessions` (8), `push_subscriptions` (7), `rate_limit_settings` (9),
+  `feature_flags` (8); `whatsapp_settings` existe em `types.ts`. **Nao apagar essas
+  telas** - a afirmacao anterior de que as tabelas nao existiam estava errada.
+  A unica duplicata real e `useRateLimitSettings`, sem consumidor: a tela
+  `RateLimitDashboardPage` usa `useRateLimitDashboardPage`, que le a mesma tabela.
 - Workflow Deploy: verde no run 45317165963 (commit fee6687be) - migrate,
   deploy-functions e verify-production-deploy todos success; rotacao do
   VERCEL_TOKEN nao e mais bloqueio observado.
@@ -381,6 +389,32 @@ sem consumidor de pagina — o codigo morto esconde a tabela faltante.
 `20261122021000_fix_departments_write_rls.sql`, que faz `ALTER TABLE` numa tabela
 que nenhuma migration deste repo cria — ou seja, ela existe em producao mas o
 DDL de origem esta fora do repo.
+
+**Remedido em 09/12/2026 — o drift voltou e nao esta resolvido.** Comparando
+`src/integrations/supabase/types.ts` com `information_schema.columns` de
+producao: 192 tabelas no arquivo contra 215 vivas. Faltam no arquivo de tipos 27
+tabelas, **12 delas usadas em `src/`**: `plan_change_requests` (5 chamadas),
+`dsar_requests` (6), `compliance_evidence` (5), `compliance_frameworks` e
+`compliance_controls` (`useComplianceFrameworks`), `empresas_espelho`,
+`contatos_empresa_espelho`, `colaboradores_espelho`, `produtos_espelho`,
+`produto_tecnicas_espelho` (`useFontesEspelho`), `fonte_sync_runs` e
+`product_feedback`. O contorno esta documentado no proprio codigo:
+`useComplianceFrameworks.ts:101-105` faz `const db = supabase as any` e explica
+que `types.ts` nao conhece as tabelas criadas em `20261203200000`.
+
+No sentido inverso, 4 tabelas constam em `types.ts` e **nao existem** no banco:
+`gamification_leaderboard` e `productivity_metrics` foram renomeadas para
+`_arquivo_gamification_leaderboard` / `_arquivo_productivity_metrics`;
+`scheduled_report_settings` e `whatsapp_settings` nao existem com esse nome.
+Nenhuma das 4 tem consumidor em `src/`.
+
+Medido nesta data: `npx tsc --noEmit` compila `supabase.from("tabela_que_nao_existe_xyz")`
+**sem erro** — o `SupabaseClient<Database>` nao estreita o nome da relacao. Ou
+seja, type-safety sobre nome de tabela/coluna e **nula**, nao parcial: nem
+`types.ts` nem o typecheck protegem uma query contra tabela inexistente, e o
+`schema-drift-guard` compara `types.ts` com migrations (nao com o banco), entao
+tambem nao pega. Regenerar o arquivo de tipos so compensa junto com um guard que
+valide os nomes usados no front contra o schema; hoje nenhum valida.
 
 ### Edge functions abertas ao publico (auditado 2026-11-23)
 
@@ -738,11 +772,26 @@ conferido: `Comercial` tem 3 funcionarios (2 ativos), `Financeiro` 1, `Marketing
 Evidencia: `tsc --noEmit` limpo, `eslint` limpo, `department-detail-dados-reais.test.tsx`
 3/3 e `dashboard-dados-reais.test.tsx` 12/12.
 
-### Observacao de higiene de dado (nao corrigida aqui)
+### Higiene de dado: `employees.department` (remedido em 09/12/2026)
 
-`employees.department` e texto livre e **nao casa** com `departments.name` para todos os
-registros: existem `Administrativo`, `RH` e `TI` em `employees` sem departamento
-correspondente na tabela `departments` (que tem `Recursos Humanos`, `Tecnologia`,
-`Operacoes` e `Design` sem nenhum funcionario). Enquanto isso durar, a tela de detalhe
-mostra 0 para esses quatro departamentos — comportamento correto para o vinculo atual,
-mas o vinculo em si esta inconsistente.
+`employees.department` e texto livre, sem FK para `departments.name`. Ja foi uma
+inconsistencia real — registros como `Administrativo`, `RH` e `TI` sem departamento
+correspondente — e **nao e mais**: remedido no banco de producao em 09/12/2026, os 8
+funcionarios apontam para nomes que existem em `departments`, com **zero orfaos**.
+
+| `employees.department` | Existe em `departments` | Ativos | Total |
+| ---------------------- | ----------------------- | ------ | ----- |
+| Administrativo         | sim                     | 1      | 1     |
+| Comercial              | sim                     | 2      | 3     |
+| Financeiro             | sim                     | 1      | 1     |
+| Marketing              | sim                     | 1      | 1     |
+| Recursos Humanos       | sim                     | 1      | 1     |
+| Tecnologia             | sim                     | 1      | 1     |
+
+Nenhum funcionario sem departamento (`null` ou vazio): 0. Dos 8 departamentos, 2 estao
+sem ninguem — `Design` e `Operacoes` — e a tela de detalhe mostra 0 para eles, que e o
+comportamento correto para o vinculo atual.
+
+O risco que sobra e estrutural, nao de dado: como `department` e texto, renomear um
+departamento em `departments` **quebra o vinculo em silencio**. Se entrar renomeacao de
+departamento no produto, precisa de FK (ou migracao dos dois lados).

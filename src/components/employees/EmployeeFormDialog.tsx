@@ -26,6 +26,11 @@ interface Team {
   name: string;
 }
 
+// Radix Select nao aceita SelectItem com value vazio ("") -- lanca em runtime.
+// A opcao "Nenhuma" precisa de um valor proprio, convertido de volta para "" no
+// onValueChange para o form continuar mandando team_id vazio ao banco.
+const SEM_EQUIPE = "sem-equipe";
+
 interface EmployeeFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -113,14 +118,14 @@ function EmployeeFormDialogComponent({
             <div className="space-y-2">
               <Label htmlFor="team">Equipe</Label>
               <Select
-                value={formData.team_id}
-                onValueChange={(value) => handleChange('team_id', value)}
+                value={formData.team_id || SEM_EQUIPE}
+                onValueChange={(value) => handleChange('team_id', value === SEM_EQUIPE ? '' : value)}
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Selecione uma equipe" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Nenhuma</SelectItem>
+                  <SelectItem value={SEM_EQUIPE}>Nenhuma</SelectItem>
                   {teams.map((team) => (
                     <SelectItem key={team.id} value={team.id}>
                       {team.name}

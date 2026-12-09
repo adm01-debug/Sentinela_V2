@@ -3,6 +3,7 @@ import { UserAvatar } from '@/components/user/UserAvatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { User, Settings, LogOut, HelpCircle } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/constants';
 import { supabase } from '@/integrations/supabase/client';
 
 export function UserMenu() {
@@ -33,7 +34,7 @@ export function UserMenu() {
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild><Link to="/settings/profile"><User className="mr-2 h-4 w-4" />Meu Perfil</Link></DropdownMenuItem>
         <DropdownMenuItem asChild><Link to="/settings"><Settings className="mr-2 h-4 w-4" />Configurações</Link></DropdownMenuItem>
-        <DropdownMenuItem asChild><Link to="/help"><HelpCircle className="mr-2 h-4 w-4" />Ajuda</Link></DropdownMenuItem>
+        <DropdownMenuItem asChild><Link to={ROUTES.HELP}><HelpCircle className="mr-2 h-4 w-4" />Ajuda</Link></DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout} className="text-destructive"><LogOut className="mr-2 h-4 w-4" />Sair</DropdownMenuItem>
       </DropdownMenuContent>
