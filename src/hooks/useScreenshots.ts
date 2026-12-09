@@ -1,5 +1,5 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 /**
  * Capturas de tela coletadas pelo agente.
@@ -13,7 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
  */
 
 /** Bucket onde o `agent-collector` grava a imagem (index.ts: 'violation-screenshots'). */
-export const CAPTURES_BUCKET = 'violation-screenshots';
+export const CAPTURES_BUCKET = "violation-screenshots";
 
 /** Teto por consulta. A tela é uma galeria, não um relatório. */
 export const CAPTURES_LIMIT = 200;
@@ -29,6 +29,8 @@ export interface Screenshot {
   captured_at: string;
   app_name?: string;
   window_title?: string;
+  device?: string | null;
+  extracted_text?: string | null;
 }
 
 interface CaptureRow {
@@ -38,6 +40,8 @@ interface CaptureRow {
   captured_at: string | null;
   app_name: string | null;
   window_title: string | null;
+  device?: string | null;
+  extracted_text?: string | null;
 }
 
 /**
@@ -61,45 +65,72 @@ export const dayBounds = (iso: string): { from: string; to: string } => {
   return { from: inicio.toISOString(), to: fim.toISOString() };
 };
 
-/** Resolve cada `capture_url` para algo que o navegador abre. */
-async function resolveUrls(rows: CaptureRow[]): Promise<Screenshot[]> {
-  const caminhos = rows
-    .map((r) => (r.capture_url ?? '').trim())
-    .filter((v) => v && !isAbsoluteUrl(v));
+/**
+ * Resolve um lote de `capture_url` (bruto) para o que o navegador abre: URL
+ * absoluta passa direto, caminho de bucket ganha URL assinada em lote (1
+ * chamada ao storage para N capturas, não N chamadas). A chave do mapa é o
+ * `capture_url` bruto exatamente como veio da linha, pronta para `.get()`.
+ *
+ * Exportado para os outros dois lugares do front que também desenham
+ * `<img src={capture_url}>` direto (`ScreenCapturesCard.tsx`,
+ * `ViolationTimelineDialog.tsx`): mesma tabela, mesma coluna, mesmo defeito —
+ * resolvido uma vez aqui em vez de reimplementado em cada um.
+ */
+export async function resolveDisplayUrls(
+  urls: Array<string | null | undefined>
+): Promise<Map<string, string>> {
+  const unicos = [...new Set(urls.map((u) => (u ?? "").trim()).filter(Boolean))];
+  const resolvidas = new Map<string, string>();
 
-  const assinadas = new Map<string, string>();
+  const caminhos: string[] = [];
+  for (const u of unicos) {
+    if (isAbsoluteUrl(u)) resolvidas.set(u, u);
+    else caminhos.push(u);
+  }
+
   if (caminhos.length > 0) {
     const { data } = await supabase.storage
       .from(CAPTURES_BUCKET)
-      .createSignedUrls([...new Set(caminhos)], SIGNED_URL_SECONDS);
+      .createSignedUrls(caminhos, SIGNED_URL_SECONDS);
     for (const entry of data ?? []) {
       // `path` volta no mesmo formato que foi pedido.
-      const path = (entry as { path?: string | null }).path ?? '';
-      if (path && entry.signedUrl) assinadas.set(path, entry.signedUrl);
+      const path = (entry as { path?: string | null }).path ?? "";
+      if (path && entry.signedUrl) resolvidas.set(path, entry.signedUrl);
     }
   }
 
-  return rows
-    .map((row) => {
-      const bruto = (row.capture_url ?? '').trim();
-      const url = !bruto ? '' : isAbsoluteUrl(bruto) ? bruto : (assinadas.get(bruto) ?? '');
-      return {
-        id: row.id,
-        employee_name: row.employee_name ?? 'Desconhecido',
-        url,
-        captured_at: row.captured_at ?? '',
-        app_name: row.app_name ?? undefined,
-        window_title: row.window_title ?? undefined,
-      };
-    })
-    // Captura cuja imagem não pôde ser resolvida sairia como quadro quebrado na
-    // galeria; melhor não listar do que listar um retângulo vazio.
-    .filter((s) => s.url !== '');
+  return resolvidas;
+}
+
+/** Resolve cada `capture_url` para algo que o navegador abre. */
+async function resolveUrls(rows: CaptureRow[]): Promise<Screenshot[]> {
+  const resolvidas = await resolveDisplayUrls(rows.map((r) => r.capture_url));
+
+  return (
+    rows
+      .map((row) => {
+        const bruto = (row.capture_url ?? "").trim();
+        const url = resolvidas.get(bruto) ?? "";
+        return {
+          id: row.id,
+          employee_name: row.employee_name ?? "Desconhecido",
+          url,
+          captured_at: row.captured_at ?? "",
+          app_name: row.app_name ?? undefined,
+          window_title: row.window_title ?? undefined,
+          device: row.device ?? null,
+          extracted_text: row.extracted_text ?? null,
+        };
+      })
+      // Captura cuja imagem não pôde ser resolvida sairia como quadro quebrado na
+      // galeria; melhor não listar do que listar um retângulo vazio.
+      .filter((s) => s.url !== "")
+  );
 }
 
 export const useScreenshots = (employeeId: string, date: string) => {
   return useQuery({
-    queryKey: ['screenshots', employeeId, date],
+    queryKey: ["screenshots", employeeId, date],
     queryFn: async (): Promise<Screenshot[]> => {
       // `screen_captures` guarda `employee_name`, não `employee_id`: o filtro da
       // tela vem como id e precisa ser resolvido antes (mesma situação de
@@ -107,9 +138,9 @@ export const useScreenshots = (employeeId: string, date: string) => {
       let nome: string | null = null;
       if (employeeId) {
         const { data, error } = await supabase
-          .from('employees')
-          .select('name')
-          .eq('id', employeeId)
+          .from("employees")
+          .select("name")
+          .eq("id", employeeId)
           .maybeSingle();
         if (error) throw error;
         nome = (data?.name as string | undefined) ?? null;
@@ -117,15 +148,15 @@ export const useScreenshots = (employeeId: string, date: string) => {
       }
 
       let query = supabase
-        .from('screen_captures')
-        .select('id, employee_name, capture_url, captured_at, app_name, window_title')
-        .order('captured_at', { ascending: false })
+        .from("screen_captures")
+        .select("id, employee_name, capture_url, captured_at, app_name, window_title")
+        .order("captured_at", { ascending: false })
         .limit(CAPTURES_LIMIT);
 
-      if (nome) query = query.eq('employee_name', nome);
+      if (nome) query = query.eq("employee_name", nome);
       if (date) {
         const { from, to } = dayBounds(date);
-        query = query.gte('captured_at', from).lt('captured_at', to);
+        query = query.gte("captured_at", from).lt("captured_at", to);
       }
 
       const { data, error } = await query;
@@ -147,11 +178,11 @@ export const useDeleteScreenshot = () => {
   return useMutation({
     mutationFn: async (_id: string): Promise<never> => {
       throw new Error(
-        'Exclusão individual de captura não está disponível: a remoção é feita pela política de retenção.'
+        "Exclusão individual de captura não está disponível: a remoção é feita pela política de retenção."
       );
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['screenshots'] });
+      queryClient.invalidateQueries({ queryKey: ["screenshots"] });
     },
   });
 };
@@ -159,12 +190,14 @@ export const useDeleteScreenshot = () => {
 /** Uma captura pelo id, com a URL já resolvida. */
 export const useScreenshot = (id: string | null | undefined) => {
   return useQuery({
-    queryKey: ['screenshot', id],
+    queryKey: ["screenshot", id],
     queryFn: async (): Promise<Screenshot | null> => {
       const { data, error } = await supabase
-        .from('screen_captures')
-        .select('id, employee_name, capture_url, captured_at, app_name, window_title')
-        .eq('id', id!)
+        .from("screen_captures")
+        .select(
+          "id, employee_name, capture_url, captured_at, app_name, window_title, device, extracted_text"
+        )
+        .eq("id", id!)
         .maybeSingle();
       if (error) throw error;
       if (!data) return null;
