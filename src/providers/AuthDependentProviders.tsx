@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { SessionTimeoutGuard } from "./SessionTimeoutGuard";
+import { SecurityProvider } from "./SecurityProvider";
 import { TenantThemeProvider } from "./TenantThemeProvider";
 import { useAuth } from "@/hooks/useAuth";
 import { FeatureFlagsProvider } from "@/lib/feature-flags/provider";
@@ -28,8 +29,10 @@ export const AuthDependentProviders = ({ children }: { children: ReactNode }) =>
       <FeatureFlagsProvider>
         <PermissionsProvider role={resolveRole(user?.role)}>
           <TenantThemeProvider>
-            {children}
-            <SessionTimeoutGuard />
+            <SecurityProvider>
+              {children}
+              <SessionTimeoutGuard />
+            </SecurityProvider>
           </TenantThemeProvider>
         </PermissionsProvider>
       </FeatureFlagsProvider>
