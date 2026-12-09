@@ -2,7 +2,7 @@
 
 **Date**: 2026-01-13 12:54:55  
 **Analyst**: AI Quality Assurance PhD System  
-**Repository**: github.com/adm01-debug/sentinela  
+**Repository**: github.com/adm01-debug/Sentinela_V2  
 
 ---
 
