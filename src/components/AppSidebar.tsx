@@ -130,6 +130,11 @@ const navSections: NavSection[] = [
     titleKey: "sections.analytics",
     items: [
       { icon: BarChart3, labelKey: "nav.analytics", path: ROUTES.ANALYTICS },
+      // As tres telas abaixo existem desde sempre e nao tinham entrada em menu
+      // nenhum: so a rota em AppRoutes.tsx. Eram inalcancaveis pela interface.
+      { icon: Timer, labelKey: "Produtividade", path: ROUTES.ANALYTICS_PRODUCTIVITY },
+      { icon: Monitor, labelKey: "Aplicativos", path: ROUTES.ANALYTICS_APPLICATIONS },
+      { icon: BarChart, labelKey: "Tendencias de Uso", path: ROUTES.ANALYTICS_TRENDS },
       { icon: FileText, labelKey: "nav.reports", path: ROUTES.REPORTS },
       { icon: FileText, labelKey: "Relatórios Agendados", path: "/reports/scheduled" },
       { icon: BarChart3, labelKey: "Métricas Personalizadas", path: "/reports/metrics" },
@@ -243,6 +248,11 @@ const navSections: NavSection[] = [
     titleKey: "sections.settings",
     items: [
       { icon: Settings, labelKey: "nav.settings", path: ROUTES.SETTINGS },
+      // Idem: telas completas (trocar senha, MFA, sessoes, IPs bloqueados;
+      // status das integracoes; plano e cobranca) sem entrada em menu nenhum.
+      { icon: Lock, labelKey: "Seguranca da Conta", path: ROUTES.SETTINGS_SECURITY },
+      { icon: Link2, labelKey: "Integracoes (Configuracoes)", path: ROUTES.SETTINGS_INTEGRATIONS },
+      { icon: CreditCard, labelKey: "Plano e Faturamento", path: ROUTES.SETTINGS_BILLING },
       { icon: Key, labelKey: "nav.apiKeys", path: ROUTES.SETTINGS_API },
       { icon: Book, labelKey: "Documentação API", path: "/docs/api" },
       { icon: DownloadCloud, labelKey: "Onboarding do Agente", path: "/agents/onboarding" },
