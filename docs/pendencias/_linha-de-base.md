@@ -390,6 +390,32 @@ sem consumidor de pagina — o codigo morto esconde a tabela faltante.
 que nenhuma migration deste repo cria — ou seja, ela existe em producao mas o
 DDL de origem esta fora do repo.
 
+**Remedido em 09/12/2026 — o drift voltou e nao esta resolvido.** Comparando
+`src/integrations/supabase/types.ts` com `information_schema.columns` de
+producao: 192 tabelas no arquivo contra 215 vivas. Faltam no arquivo de tipos 27
+tabelas, **12 delas usadas em `src/`**: `plan_change_requests` (5 chamadas),
+`dsar_requests` (6), `compliance_evidence` (5), `compliance_frameworks` e
+`compliance_controls` (`useComplianceFrameworks`), `empresas_espelho`,
+`contatos_empresa_espelho`, `colaboradores_espelho`, `produtos_espelho`,
+`produto_tecnicas_espelho` (`useFontesEspelho`), `fonte_sync_runs` e
+`product_feedback`. O contorno esta documentado no proprio codigo:
+`useComplianceFrameworks.ts:101-105` faz `const db = supabase as any` e explica
+que `types.ts` nao conhece as tabelas criadas em `20261203200000`.
+
+No sentido inverso, 4 tabelas constam em `types.ts` e **nao existem** no banco:
+`gamification_leaderboard` e `productivity_metrics` foram renomeadas para
+`_arquivo_gamification_leaderboard` / `_arquivo_productivity_metrics`;
+`scheduled_report_settings` e `whatsapp_settings` nao existem com esse nome.
+Nenhuma das 4 tem consumidor em `src/`.
+
+Medido nesta data: `npx tsc --noEmit` compila `supabase.from("tabela_que_nao_existe_xyz")`
+**sem erro** — o `SupabaseClient<Database>` nao estreita o nome da relacao. Ou
+seja, type-safety sobre nome de tabela/coluna e **nula**, nao parcial: nem
+`types.ts` nem o typecheck protegem uma query contra tabela inexistente, e o
+`schema-drift-guard` compara `types.ts` com migrations (nao com o banco), entao
+tambem nao pega. Regenerar o arquivo de tipos so compensa junto com um guard que
+valide os nomes usados no front contra o schema; hoje nenhum valida.
+
 ### Edge functions abertas ao publico (auditado 2026-11-23)
 
 Auditoria das 12 funcoes com `verify_jwt = false`, com POST `{}` real contra
