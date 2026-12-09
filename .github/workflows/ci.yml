@@ -1,7 +1,7 @@
 name: CI
 
 # docs:
-#   gatilho: push na main e todo pull request
+#   gatilho: push na main, todo pull request e disparo manual (workflow_dispatch)
 #   prova: que o repo compila, que os guards de scripts/ci passam e que os testes de snapshot/regras nao regrediram
 #   falha: PR nao pode ser mergeada; a main fica vermelha para o proximo push
 #   avisa: autor do push, pela aba Actions e pelo check da PR
@@ -10,6 +10,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Disparo manual: reexecuta o CI da main (roda no HEAD da branch escolhida)
+  # grupo de concurrency travar (um run cancelado volta como pending e bloqueia
+  # o proprio grupo). Sem isso so um push falso destrava.
+  workflow_dispatch:
 
 permissions:
   contents: read
