@@ -2,7 +2,7 @@
 
 **Date**: 2026-01-16 11:18:34  
 **Status**: ✅ OPTIMIZED & CLEAN  
-**Repository**: adm01-debug/sentinela
+**Repository**: adm01-debug/Sentinela_V2
 
 ---
 

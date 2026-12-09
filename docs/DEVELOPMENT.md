@@ -12,7 +12,7 @@ Before starting development, ensure you have the following installed:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/adm01-debug/sentinela.git
+   git clone https://github.com/adm01-debug/Sentinela_V2.git
    cd sentinela
    ```
 

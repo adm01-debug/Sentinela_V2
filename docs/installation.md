@@ -12,7 +12,7 @@
 ### Development
 
 ```bash
-git clone https://github.com/adm01-debug/sentinela.git
+git clone https://github.com/adm01-debug/Sentinela_V2.git
 cd sentinela
 npm install
 cp .env.example .env
