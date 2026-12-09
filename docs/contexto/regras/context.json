@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fd3c84093ff4909d87af6d59349c7584457caffe",
+  "sha": "80c945cc987aa672fa911b973bc8a55759fe046e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-09 21:10 UTC",
-  "files_total": 2158,
-  "code_files": 1815,
-  "code_lines": 232760
+  "generated_at": "2026-12-09 22:48 UTC",
+  "files_total": 2159,
+  "code_files": 1816,
+  "code_lines": 232859
  },
  "version": "1.3.2",
- "facts_hash": "b4133c6e260d9913",
+ "facts_hash": "789b40c15d1aef77",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 969,
-   ".tsx": 612,
+   ".tsx": 613,
    ".sql": 181,
    ".mjs": 38,
    ".js": 6,
@@ -35908,7 +35908,7 @@
   {
    "module": "src/components",
    "files": 389,
-   "lines": 45095,
+   "lines": 45108,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -36553,7 +36553,7 @@
   {
    "module": "src/layouts",
    "files": 2,
-   "lines": 94,
+   "lines": 104,
    "tables": [],
    "exports": [
     "MainLayout.tsx: MainLayout"
@@ -37105,8 +37105,8 @@
   },
   {
    "module": "src/test",
-   "files": 129,
-   "lines": 22247,
+   "files": 130,
+   "lines": 22323,
    "tables": [
     "application_rules",
     "badges",
@@ -37157,6 +37157,7 @@
     "src/lib",
     "src/pages",
     "src/services",
+    "src/stores",
     "src/utils",
     "src/validators"
    ],
@@ -37167,6 +37168,7 @@
     "src/test/analysis-report-pdf.test.ts",
     "src/test/api-monitor.test.ts",
     "src/test/app-config.test.tsx",
+    "src/test/app-sidebar-drawer.test.tsx",
     "src/test/audit-trail.test.tsx",
     "src/test/auth.test.ts",
     "src/test/base-donut-chart.test.tsx",
@@ -37239,8 +37241,7 @@
     "src/test/performance-budget.test.ts",
     "src/test/permission-guard.test.tsx",
     "src/test/plan-change-requests.test.tsx",
-    "src/test/policy-ack-pendings.test.ts",
-    "src/test/policy-acknowledgment-insert.test.ts"
+    "src/test/policy-ack-pendings.test.ts"
    ]
   },
   {
@@ -47124,10 +47125,6 @@
    {
     "file": "src/hooks/useUsers.ts",
     "text": "A mensagem util vem no corpo da resposta (ex.: \"Apenas admin pode"
-   },
-   {
-    "file": "src/layouts/MainLayout.tsx",
-    "text": "Placeholder if mobile specific sidebar is required */}</div>"
    },
    {
     "file": "src/lib/schemas.ts",
@@ -63969,6 +63966,26 @@
    {
     "file": "src/test/app-config.test.tsx",
     "name": "erro de leitura vira estado de erro com mensagem"
+   },
+   {
+    "file": "src/test/app-sidebar-drawer.test.tsx",
+    "name": "AppSidebar no drawer mobile"
+   },
+   {
+    "file": "src/test/app-sidebar-drawer.test.tsx",
+    "name": "sem embedded continua fixed na viewport"
+   },
+   {
+    "file": "src/test/app-sidebar-drawer.test.tsx",
+    "name": "embedded nao usa fixed e ocupa a largura do drawer"
+   },
+   {
+    "file": "src/test/app-sidebar-drawer.test.tsx",
+    "name": "embedded ignora o colapso do desktop e mostra os rotulos"
+   },
+   {
+    "file": "src/test/app-sidebar-drawer.test.tsx",
+    "name": "avisa ao navegar para o drawer poder fechar"
    },
    {
     "file": "src/test/audit-trail.test.tsx",
@@ -90804,7 +90821,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 477,
+   "lines": 490,
    "exports": [
     "const AppSidebar"
    ],
@@ -109318,12 +109335,9 @@
   },
   "src/layouts/MainLayout.tsx": {
    "path": "src/layouts/MainLayout.tsx",
-   "lines": 92,
+   "lines": 102,
    "exports": [
     "const MainLayout"
-   ],
-   "rule_comments": [
-    "Placeholder if mobile specific sidebar is required */}</div>"
    ]
   },
   "src/layouts/index.ts": {
@@ -115195,6 +115209,18 @@
     "avisa o usuario quando o banco recusa o salvamento",
     "descartar rascunho volta ao valor salvo",
     "erro de leitura vira estado de erro com mensagem"
+   ]
+  },
+  "src/test/app-sidebar-drawer.test.tsx": {
+   "path": "src/test/app-sidebar-drawer.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "AppSidebar no drawer mobile",
+    "sem embedded continua fixed na viewport",
+    "embedded nao usa fixed e ocupa a largura do drawer",
+    "embedded ignora o colapso do desktop e mostra os rotulos",
+    "avisa ao navegar para o drawer poder fechar"
    ]
   },
   "src/test/audit-trail.test.tsx": {
@@ -128056,10 +128082,22 @@
   }
  },
  "git": {
-  "sha": "fd3c84093ff4909d87af6d59349c7584457caffe",
+  "sha": "80c945cc987aa672fa911b973bc8a55759fe046e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "80c945cc9",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: montar o menu mobile que o Header ja disparava (#574)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md",
+     "src/components/AppSidebar.tsx",
+     "src/layouts/MainLayout.tsx",
+     "src/test/app-sidebar-drawer.test.tsx"
+    ]
+   },
    {
     "sha": "fd3c84093",
     "date": "2026-12-09",
@@ -128516,32 +128554,6 @@
      "src/test/header-feedback.test.tsx",
      "supabase/migrations/20261206250000_product_feedback.sql"
     ]
-   },
-   {
-    "sha": "3d184aa2e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)",
-    "files": [
-     "src/components/ActivityTimeline.tsx",
-     "src/components/security/SecurityAlertsTab.tsx",
-     "src/components/security/UnifiedSecurityPanel.tsx",
-     "src/components/security/__tests__/painel-seguranca.test.tsx",
-     "src/components/ui/StatCard.tsx",
-     "src/components/ui/error-boundary.tsx",
-     "src/hooks/__tests__/activity-trilha-oficial.test.ts",
-     "src/hooks/__tests__/useActivityTimeline.test.tsx",
-     "src/hooks/useActivityTimeline.ts",
-     "src/hooks/useEmployeeDetailPage.ts",
-     "src/hooks/useRealtimeActivity.ts",
-     "src/lib/__tests__/error-boundary.test.tsx",
-     "src/lib/error-handling/boundary.tsx",
-     "src/pages/AttendancePage.tsx",
-     "src/pages/AuditLogPage.tsx",
-     "src/pages/DevicesPage.tsx",
-     "src/pages/HoursTrackingPage.tsx",
-     "src/pages/InternetAccessPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -128560,6 +128572,10 @@
    [
     "docs/ROADMAP_Q1_2026.md",
     4
+   ],
+   [
+    "docs/pendencias/_linha-de-base.md",
+    3
    ],
    [
     "src/constants/routes.ts",
@@ -128590,11 +128606,15 @@
     3
    ],
    [
-    "docs/agentes/banco.md",
+    "src/components/AppSidebar.tsx",
     2
    ],
    [
-    "docs/pendencias/_linha-de-base.md",
+    "src/layouts/MainLayout.tsx",
+    2
+   ],
+   [
+    "docs/agentes/banco.md",
     2
    ],
    [
@@ -128615,14 +128635,6 @@
    ],
    [
     ".github/workflows/performance.yml",
-    2
-   ],
-   [
-    ".github/workflows/preview.yml",
-    2
-   ],
-   [
-    ".github/workflows/security-scan.yml",
     2
    ]
   ]

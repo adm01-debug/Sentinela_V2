@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd3c84093f` · branch `main` · 2026-12-09 21:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `80c945cc98` · branch `main` · 2026-12-09 22:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3006,7 +3006,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2354 testes em 183 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2359 testes em 184 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3121,6 +3121,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
 | `src/pages/__tests__/Monitoring.test.tsx` | 5 | MonitoringPage · renders correctly · renders stats · renders employee grid … |
 | `src/services/__tests__/analyticsService.test.ts` | 5 | analyticsService · calcula produtividade a partir dos tempos produtivo e improdutivo · retorna zeros quando não há registros · agrupa top performers por colaborador … |
+| `src/test/app-sidebar-drawer.test.tsx` | 5 | AppSidebar no drawer mobile · sem embedded continua fixed na viewport · embedded nao usa fixed e ocupa a largura do drawer · embedded ignora o colapso do desktop e mostra os rotulos … |
 | `src/test/color-blind-mode.test.tsx` | 5 | useColorBlindMode · comeca em none e expoe os cinco modos · aplica o filtro SVG no root e persiste no localStorage · ColorBlindModePanel … |
 | `src/test/data-contract.test.ts` | 5 | Contrato de dados front x banco · os nomes extraidos do tipo gerado e das migrations sao plausiveis · toda tabela consultada pelo front existe no banco · toda funcao RPC chamada pelo front existe no banco … |
 | `src/test/dataexport-wiring.test.ts` | 5 | exportacao de dados (wiring) · baixa o arquivo devolvido pela edge em vez de descartar o corpo · envia o token da sessao e a apikey na chamada direta · so oferece formatos que a edge realmente produz … |
@@ -3432,7 +3433,6 @@ _nenhum item encontrado_
 | O tabindex sintetico nao pode sobreviver ao foco: sem isto o alvo | `src/hooks/useSkipLinks.ts` |
 | * Regra de segurança: o token SCIM é devolvido pelo RPC `create_scim_token` uma | `src/hooks/useSsoProviders.ts` |
 | A mensagem util vem no corpo da resposta (ex.: "Apenas admin pode | `src/hooks/useUsers.ts` |
-| Placeholder if mobile specific sidebar is required */}</div> | `src/layouts/MainLayout.tsx` |
 | * Centralized Zod validation schemas for all major forms. | `src/lib/schemas.ts` |
 | INTERNET ACCESS RULE | `src/lib/schemas.ts` |
 | (enroll → verify → unenroll) com timers, rate-limit e falhas. | `src/lib/mfa/mfaSimulator.ts` |
