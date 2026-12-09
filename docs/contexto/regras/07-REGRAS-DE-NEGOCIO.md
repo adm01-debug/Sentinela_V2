@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `80c945cc98` · branch `main` · 2026-12-09 22:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fbb49a9275` · branch `main` · 2026-12-09 22:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2954,7 +2954,7 @@ _nenhum item encontrado_
 | Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Request not found | `src/hooks/usePasswordResetRequests.ts` |
 | Entre na sua conta para solicitar mudanca de plano. | `src/hooks/usePlanChangeRequests.ts` |
-| … +291 linhas — lista completa em `context.json` | |
+| … +292 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3006,7 +3006,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2359 testes em 184 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2362 testes em 185 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3191,6 +3191,7 @@ _nenhum item encontrado_
 | `src/test/report-runs-panel.test.tsx` | 3 | Painel de execucoes do gerador de relatorios · lista as execucoes da tabela reports com status e estatisticas · dispara o gerador cria registro em reports e invoca a edge generate-report |
 | `src/test/roles-crud.test.tsx` | 3 | funcoes e permissoes - cadastro · cria uma funcao nova com nome e descricao · nao oferece excluir para funcao do sistema |
 | `src/test/security-posture-card.test.tsx` | 3 | SecurityPostureCard · mostra a nota e o nivel calculados · lista os controles e aponta os pendentes |
+| `src/test/security-provider-singleton.test.tsx` | 3 | SecurityProvider - instancia unica do useSecurity · desloga e avisa uma unica vez com aviso e badge consumindo o mesmo estado · expoe o mesmo estado (mesma referencia) para todos os consumidores |
 | `src/test/violations-bulk-resolve.test.tsx` | 3 | useViolationsPage - resolução em lote · resolve todas as violações selecionadas em uma única chamada · descarta sem preencher resolved_at quando o status é dismissed |
 | `e2e/not-found.spec.ts` | 2 | rota inexistente mostra a pagina 404 · 404 oferece caminho de volta para o dashboard |
 | `e2e/a11y.spec.ts` | 1 | acessibilidade: ${tela.nome} |

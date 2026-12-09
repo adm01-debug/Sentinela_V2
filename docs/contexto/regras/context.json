@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "80c945cc987aa672fa911b973bc8a55759fe046e",
+  "sha": "fbb49a9275f791e9cf4bb83d970172175199ba47",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-09 22:48 UTC",
-  "files_total": 2159,
-  "code_files": 1816,
-  "code_lines": 232859
+  "generated_at": "2026-12-09 22:55 UTC",
+  "files_total": 2161,
+  "code_files": 1818,
+  "code_lines": 232997
  },
  "version": "1.3.2",
- "facts_hash": "789b40c15d1aef77",
+ "facts_hash": "f852c2380609d1e6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 969,
-   ".tsx": 613,
+   ".tsx": 615,
    ".sql": 181,
    ".mjs": 38,
    ".js": 6,
@@ -35294,6 +35294,14 @@
     "file": "src/providers/FeatureFlagsProvider.tsx"
    },
    {
+    "name": "useSecurityContext",
+    "file": "src/providers/SecurityProvider.tsx"
+   },
+   {
+    "name": "useOptionalSecurityContext",
+    "file": "src/providers/SecurityProvider.tsx"
+   },
+   {
     "name": "useTenantTheme",
     "file": "src/providers/TenantThemeProvider.tsx"
    },
@@ -35908,7 +35916,7 @@
   {
    "module": "src/components",
    "files": 389,
-   "lines": 45108,
+   "lines": 45118,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -36893,8 +36901,8 @@
   },
   {
    "module": "src/providers",
-   "files": 10,
-   "lines": 606,
+   "files": 11,
+   "lines": 650,
    "tables": [
     "companies",
     "user_roles"
@@ -36906,6 +36914,7 @@
     "AuthProvider.tsx: User, AuthContextType, AuthProvider, useAuth",
     "FeatureFlagsProvider.tsx: FeatureFlagsProvider, useFeatureFlags",
     "QueryProvider.tsx: QueryProvider",
+    "SecurityProvider.tsx: SecurityProvider, useSecurityContext, useOptionalSecurityContext",
     "SessionTimeoutGuard.tsx: SessionTimeoutGuard",
     "TenantThemeProvider.tsx: useTenantTheme, TenantThemeProvider",
     "ThemeProvider.tsx: ThemeProvider, useTheme",
@@ -36931,6 +36940,7 @@
     "src/providers/AuthProvider.tsx",
     "src/providers/FeatureFlagsProvider.tsx",
     "src/providers/QueryProvider.tsx",
+    "src/providers/SecurityProvider.tsx",
     "src/providers/SessionTimeoutGuard.tsx",
     "src/providers/TenantThemeProvider.tsx",
     "src/providers/ThemeProvider.tsx",
@@ -37105,8 +37115,8 @@
   },
   {
    "module": "src/test",
-   "files": 130,
-   "lines": 22323,
+   "files": 131,
+   "lines": 22407,
    "tables": [
     "application_rules",
     "badges",
@@ -46141,6 +46151,10 @@
    {
     "file": "src/providers/AuthProvider.tsx",
     "msg": "useAuth must be used within an AuthProvider"
+   },
+   {
+    "file": "src/providers/SecurityProvider.tsx",
+    "msg": "useSecurityContext deve ser usado dentro de SecurityProvider"
    },
    {
     "file": "src/types/index.ts",
@@ -70204,6 +70218,18 @@
     "name": "a lista de ultimos incidentes respeita o limite pedido"
    },
    {
+    "file": "src/test/security-provider-singleton.test.tsx",
+    "name": "SecurityProvider - instancia unica do useSecurity"
+   },
+   {
+    "file": "src/test/security-provider-singleton.test.tsx",
+    "name": "desloga e avisa uma unica vez com aviso e badge consumindo o mesmo estado"
+   },
+   {
+    "file": "src/test/security-provider-singleton.test.tsx",
+    "name": "expoe o mesmo estado (mesma referencia) para todos os consumidores"
+   },
+   {
     "file": "src/test/security-score.test.ts",
     "name": "calculateSecurityScore"
    },
@@ -91046,7 +91072,7 @@
   },
   "src/components/Header.tsx": {
    "path": "src/components/Header.tsx",
-   "lines": 425,
+   "lines": 429,
    "exports": [
     "const Header"
    ],
@@ -93438,7 +93464,7 @@
   },
   "src/components/security/SecurityBadge.tsx": {
    "path": "src/components/security/SecurityBadge.tsx",
-   "lines": 90,
+   "lines": 96,
    "exports": [
     "function SecurityBadge"
    ]
@@ -113290,7 +113316,7 @@
   },
   "src/providers/AuthDependentProviders.tsx": {
    "path": "src/providers/AuthDependentProviders.tsx",
-   "lines": 39,
+   "lines": 42,
    "exports": [
     "const AuthDependentProviders"
    ]
@@ -113370,6 +113396,22 @@
    "lines": 7,
    "exports": [
     "function QueryProvider"
+   ]
+  },
+  "src/providers/SecurityProvider.tsx": {
+   "path": "src/providers/SecurityProvider.tsx",
+   "lines": 41,
+   "exports": [
+    "function SecurityProvider",
+    "function useSecurityContext",
+    "function useOptionalSecurityContext"
+   ],
+   "errors": [
+    "useSecurityContext deve ser usado dentro de SecurityProvider"
+   ],
+   "hooks": [
+    "useSecurityContext",
+    "useOptionalSecurityContext"
    ]
   },
   "src/providers/SessionTimeoutGuard.tsx": {
@@ -117899,6 +117941,20 @@
    "pagination": [
     "1000",
     "500"
+   ]
+  },
+  "src/test/security-provider-singleton.test.tsx": {
+   "path": "src/test/security-provider-singleton.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "temporal": [
+    "vi.advanceTimersByTime(10 * 60 * 1000 + 15_000);",
+    "vi.advanceTimersByTime(16 * 60 * 1000);"
+   ],
+   "tests": [
+    "SecurityProvider - instancia unica do useSecurity",
+    "desloga e avisa uma unica vez com aviso e badge consumindo o mesmo estado",
+    "expoe o mesmo estado (mesma referencia) para todos os consumidores"
    ]
   },
   "src/test/security-score.test.ts": {
@@ -128082,10 +128138,25 @@
   }
  },
  "git": {
-  "sha": "80c945cc987aa672fa911b973bc8a55759fe046e",
+  "sha": "fbb49a9275f791e9cf4bb83d970172175199ba47",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "fbb49a927",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): instancia unica de useSecurity e SecurityBadge no header (#575)",
+    "files": [
+     "src/components/Header.tsx",
+     "src/components/security/SecurityBadge.tsx",
+     "src/components/security/SessionTimeoutWarning.tsx",
+     "src/providers/AuthDependentProviders.tsx",
+     "src/providers/SecurityProvider.tsx",
+     "src/providers/SessionTimeoutGuard.tsx",
+     "src/test/security-provider-singleton.test.tsx"
+    ]
+   },
    {
     "sha": "80c945cc9",
     "date": "2026-12-09",
@@ -128536,24 +128607,6 @@
      "supabase/functions/agent-collector/index.ts",
      "supabase/migrations/20261207010000_telemetria_ocr_capturas.sql"
     ]
-   },
-   {
-    "sha": "cfad25d6e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(feedback): ligar o formulario de feedback no menu da conta (#528)",
-    "files": [
-     "src/components/Header.tsx",
-     "src/hooks/useFeedback.ts",
-     "src/i18n/locales/de.json",
-     "src/i18n/locales/en.json",
-     "src/i18n/locales/es.json",
-     "src/i18n/locales/fr.json",
-     "src/i18n/locales/it.json",
-     "src/i18n/locales/pt.json",
-     "src/test/header-feedback.test.tsx",
-     "supabase/migrations/20261206250000_product_feedback.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -128606,6 +128659,14 @@
     3
    ],
    [
+    "src/providers/AuthDependentProviders.tsx",
+    2
+   ],
+   [
+    "src/providers/SessionTimeoutGuard.tsx",
+    2
+   ],
+   [
     "src/components/AppSidebar.tsx",
     2
    ],
@@ -128627,14 +128688,6 @@
    ],
    [
     ".github/workflows/estado-cron.yml",
-    2
-   ],
-   [
-    ".github/workflows/lint.yml",
-    2
-   ],
-   [
-    ".github/workflows/performance.yml",
     2
    ]
   ]
