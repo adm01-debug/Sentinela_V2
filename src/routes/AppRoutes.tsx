@@ -13,6 +13,7 @@ const Auth = lazy(() => import("@/pages/Auth"));
 const ForgotPasswordPage = lazy(() => import("@/pages/ForgotPasswordPage"));
 const ResetPasswordPage = lazy(() => import("@/pages/ResetPasswordPage"));
 const DashboardPage = lazy(() => import("@/pages/DashboardPage"));
+const HelpPage = lazy(() => import("@/pages/HelpPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 const EmployeesPage = lazy(() => import("@/pages/EmployeesPage"));
 const EmployeeDetailPage = lazy(() => import("@/pages/EmployeeDetailPage"));
@@ -210,6 +211,9 @@ export const AppRoutes = () => (
         >
           <Route path={ROUTES.HOME} element={<Navigate to={ROUTES.DASHBOARD} replace />} />
           <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
+          {/* O item "Ajuda" do menu do usuario apontava para /help e a rota nao
+              existia: o clique caia no 404. */}
+          <Route path={ROUTES.HELP} element={<HelpPage />} />
           <Route path={ROUTES.EMPLOYEES} element={<EmployeesPage />} />
           <Route path={ROUTES.EMPLOYEE_DETAIL} element={<EmployeeDetailPage />} />
           <Route path={ROUTES.EMPLOYEE_CREATE} element={<EmployeeCreatePage />} />
