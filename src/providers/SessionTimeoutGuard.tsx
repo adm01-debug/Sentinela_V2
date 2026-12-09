@@ -1,4 +1,4 @@
-import { useSecurity } from "@/hooks/useSecurity";
+import { useSecurityContext } from "@/providers/SecurityProvider";
 import { SessionTimeoutWarning } from "@/components/security/SessionTimeoutWarning";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -11,7 +11,7 @@ const WARNING_SECONDS = 5 * 60;
  */
 export function SessionTimeoutGuard() {
   const { isAuthenticated } = useAuth();
-  const { updateActivity } = useSecurity();
+  const { updateActivity } = useSecurityContext();
 
   if (!isAuthenticated) return null;
 
