@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3217273013` · branch `main` · 2026-12-09 07:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd3c84093f` · branch `main` · 2026-12-09 21:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2280,6 +2280,7 @@ _nenhum item encontrado_
 | `SETTING_TYPE` | `"slack_fallback"` | `src/components/admin/SlackFallbackSettingsCard.tsx` |
 | `DAYS` | `7` | `src/components/admin/SlackUptimeHistoryCard.tsx` |
 | `ALL` | `"all"` | `src/components/analytics/ProductivityComparison.tsx` |
+| `SEM_EQUIPE` | `"sem-equipe"` | `src/components/employees/EmployeeFormDialog.tsx` |
 | `VIRTUALIZATION_THRESHOLD` | `50` | `src/components/employees/EmployeeTable.tsx` |
 | `TILE_SIZE` | `256` | `src/components/map/OsmMap.tsx` |
 | `VIEW_WIDTH` | `640` | `src/components/map/OsmMap.tsx` |
@@ -3005,7 +3006,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2342 testes em 181 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2354 testes em 183 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3104,6 +3105,7 @@ _nenhum item encontrado_
 | `src/test/policy-gate.test.tsx` | 7 | PolicyGate · libera quando o aceite de hoje existe · bloqueia quando nao ha aceite hoje · libera quando o usuario e isento … |
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
 | `src/hooks/__tests__/useWorker.test.tsx` | 6 | useWorker / useWorkerFn · useWorker libera o loading quando o Worker falha · useWorker entrega o resultado e sai do loading no sucesso · useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha … |
+| `src/pages/__tests__/Employees.test.tsx` | 6 | EmployeesPage · renders correctly · navigates to create page on button click · abre o dialog de edicao quando isEditOpen esta ligado … |
 | `src/test/browser-push-card.test.tsx` | 6 | BrowserPushCard · avisa quando o navegador nao suporta push e deixa o switch desabilitado · avisa quando a chave VAPID publica nao esta configurada · bloqueia a ativacao quando a permissao esta negada … |
 | `src/test/performance-budget.test.ts` | 6 | performanceBudget · auditPerformanceBudget · returns empty array when DOM is within budget · createRenderTracker … |
 | `src/test/request-dedup.test.ts` | 6 | requestDedup · deduplicates concurrent identical requests · allows new request after previous completes · does not deduplicate different keys … |
@@ -3125,6 +3127,7 @@ _nenhum item encontrado_
 | `src/test/employee-gamification.test.tsx` | 5 | Gamificacao por funcionario · carrega funcionarios ativos para o seletor · soma o historico do periodo e lista as conquistas do funcionario · concede conquista inserindo em employee_badges … |
 | `src/test/encoding.test.ts` | 5 | Codificação dos textos · a própria guarda detecta mojibake · Mês · ao vivo — ok · não há texto duplamente codificado nos arquivos de origem … |
 | `src/test/gamification-award-badge.test.tsx` | 5 | gamificação - conceder medalha · bloqueia medalha repetida para o mesmo colaborador · concede a medalha quando o colaborador ainda não tem · gamificação - contador de medalhas … |
+| `src/test/keyboard-shortcuts-dialog.test.tsx` | 5 | KeyboardShortcutsDialog · mostra os atalhos que existem, formatados · nao documenta atalho que nao existe · KeyboardShortcutsProvider … |
 | `src/test/mfa-guard.test.tsx` | 5 | MFAGuard · libera o app quando a conta nao tem fator cadastrado · pede o codigo quando existe fator verificado e a sessao esta em aal1 · libera o app quando a sessao ja passou pelo segundo fator … |
 | `src/test/notificacoes-leitura.test.ts` | 5 | sino de notificacoes: leitura persistente · seleciona a coluna read de security_violations · grava a leitura no banco em vez de guardar so em memoria · nao inventa read no mapa da resposta … |
 | `src/test/policy-acknowledgment-insert.test.ts` | 5 | insertAcknowledgment · grava um aceite por politica vigente, vinculado pela policy_id · regrava sem policy_id quando a coluna ainda nao existe no banco · propaga erro que nao seja de coluna ausente … |
@@ -3144,6 +3147,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Auth.test.tsx` | 4 | Auth Page · renders login mode by default · switches to register mode · redirects if authenticated |
 | `src/pages/__tests__/Devices.test.tsx` | 4 | DevicesPage · renders correctly · renders stats and charts · calls handleRefresh on button click |
 | `src/pages/__tests__/ForgotPassword.test.tsx` | 4 | ForgotPasswordPage · renders correctly · shows error for invalid email · calls supabase resetPasswordForEmail on valid submit |
+| `src/pages/__tests__/HelpPage.test.tsx` | 4 | HelpPage · renderiza a central de ajuda · nao cria link para rota morta · lista os atalhos reais do sistema |
 | `src/pages/__tests__/Settings.test.tsx` | 4 | Settings Page · renders tabs correctly · renders policies by default · filters applications by search |
 | `src/pages/__tests__/Users.test.tsx` | 4 | UsersPage · renders users list correctly · filters users by search · links de convidar e de detalhe apontam para rotas que existem |
 | `src/test/analysis-report-pdf.test.ts` | 4 | analysisReportPdf · gera o PDF com os dados do relatorio sem lancar · lida com relatorio sem summary, insights nem recommendations · nao quebra quando as datas sao invalidas |
@@ -3176,7 +3180,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/securityHeaders.test.ts` | 3 | applySecurityHeaders · aplica a CSP e nao autoriza scripts de terceiros · nao duplica a meta ao ser chamado duas vezes |
 | `src/pages/__tests__/Activities.test.tsx` | 3 | ActivitiesPage · renders correctly · leva a distribuicao horaria e os aplicativos do resumo para os graficos |
 | `src/pages/__tests__/AuditLog.test.tsx` | 3 | AuditLogPage · renders correctly after loading · shows empty state when no events |
-| `src/pages/__tests__/Employees.test.tsx` | 3 | EmployeesPage · renders correctly · navigates to create page on button click |
 | `src/pages/__tests__/Geofencing.test.tsx` | 3 | GeofencingPage · renders correctly · opens create dialog |
 | `src/pages/__tests__/Reports.test.tsx` | 3 | ReportsPage · renders correctly · shows empty state when no reports |
 | `src/test/edge-function-dashboard-metricas.test.tsx` | 3 | EdgeFunctionDashboard · deriva a taxa de sucesso dos logs em vez do literal 99.9% · mostra tracos em vez de NaN quando nao ha nenhum log |
@@ -3444,7 +3447,7 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(100); | `src/pages/AuditLogPage.tsx` |
 | Somente tabelas com policy de SELECT para `authenticated` nas migrations. | `src/pages/CustomMetricsPage.tsx` |
 | permissao — por isso o widget so existe para admin. | `src/pages/DashboardPage.tsx` |
-| hor?rio) continua em monitoring_settings, vis?vel apenas para administradores. | `src/pages/MonitoringPoliciesPage.tsx` |
+| horário) continua em monitoring_settings, visível apenas para administradores. | `src/pages/MonitoringPoliciesPage.tsx` |
 | Antes: `.select("*").limit(1)` sem filtro nenhum — devolvia uma linha | `src/pages/NotificationSettingsPage.tsx` |
 | rota; edicao apenas para admin (as policies de roles/role_permissions no | `src/pages/RolesPage.tsx` |
 | O campo prometia "Buscar por aplicação" e o valor era lido apenas no | `src/pages/ScreenshotsPage.tsx` |
