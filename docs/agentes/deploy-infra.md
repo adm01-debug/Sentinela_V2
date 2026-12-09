@@ -12,7 +12,7 @@ delas está comprovadamente funcionando por pipeline. O único caminho com actio
 | O que                      | Valor                                                                                     |
 | -------------------------- | ----------------------------------------------------------------------------------------- |
 | Projeto                    | `sentinela-v2` (ID `prj_…`: Vercel → Settings → General, ou `mcp__Vercel__list_projects`) |
-| Team                       | `juca1` (ID `team_…`: Vercel → Team Settings, ou `mcp__Vercel__list_teams`)               |
+| Team                       | `tipromos-projects` (ID `team_…`: Vercel → Team Settings, ou `mcp__Vercel__list_teams`) |
 | URL                        | `https://sentinela-v2.vercel.app` (é a `homepage` registrada no GitHub)                   |
 | Framework / build / output | Vite + React 19 · `npm run build` · `dist/`                                               |
 | `vercel.json`              | **não existe no repo** — toda a configuração de build/rotas/headers está só no dashboard  |
@@ -20,7 +20,7 @@ delas está comprovadamente funcionando por pipeline. O único caminho com actio
 
 - **O deploy real vem da integração nativa Git↔Vercel, não do workflow.** Evidência: o app
   `vercel[bot]` comenta em PR deste repo com a tabela de deployment do projeto `sentinela-v2`
-  (team `juca1`) — visto na PR #89.
+  (team `tipromos-projects`) — visto na PR #89.
 - **O workflow `deploy.yml` não publica mais nada — ele audita.** Desde 2026-11-21 os jobs são
   `migrate` (aplica no banco de produção as migrations pendentes do repo) → `deploy-functions` (publica
   as edge functions) → `verify-production-deploy` (confere, pela API de Deployments do GitHub, que existe
