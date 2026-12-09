@@ -154,10 +154,18 @@ zero divergencia nas duas direcoes.
   screenshot, mapa, push mobile, TURN).
 - Anon key legada (JWT) embutida inline nos comandos de `cron.job`: se a chave for
   rotacionada, todos os crons passam a levar 401.
-- Codigo morto (hooks sem consumidor): useWhatsAppSettings, useRateLimitSettings,
-  useSubscription, useAppConfig, useScheduledReports, useSessionManager,
-  usePWAPushNotifications; tabelas `subscriptions`, `feature_flags`, `app_config`,
-  `rate_limit_settings`, `whatsapp_settings` nao existem e nao sao usadas em runtime.
+- Hooks que esta lista chamava de "codigo morto" (remedido em 09/12/2026): **5 dos 6
+  tem consumidor em tela registrada** - `useSubscription` em `BillingSettingsPage`
+  (`/settings/billing`), `useAppConfig` em `admin/AppConfigPage`, `useScheduledReports`
+  em `ScheduledReportsPage`, `useSessionManager` em `SessionDevicesPanel`
+  (`SecuritySettingsPage`) e `usePWAPushNotifications` em `BrowserPushCard`
+  (`NotificationSettingsPage`). As tabelas **existem em producao**, medidas em
+  `pg_class`: `app_config` (15 colunas), `subscriptions` (11), `scheduled_reports`
+  (13), `user_sessions` (8), `push_subscriptions` (7), `rate_limit_settings` (9),
+  `feature_flags` (8); `whatsapp_settings` existe em `types.ts`. **Nao apagar essas
+  telas** - a afirmacao anterior de que as tabelas nao existiam estava errada.
+  A unica duplicata real e `useRateLimitSettings`, sem consumidor: a tela
+  `RateLimitDashboardPage` usa `useRateLimitDashboardPage`, que le a mesma tabela.
 - Workflow Deploy: verde no run 45317165963 (commit fee6687be) - migrate,
   deploy-functions e verify-production-deploy todos success; rotacao do
   VERCEL_TOKEN nao e mais bloqueio observado.
