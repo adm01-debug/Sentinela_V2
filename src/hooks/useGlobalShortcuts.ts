@@ -50,6 +50,8 @@ export function useGlobalShortcuts(onToggleHelp: () => void) {
       const altMatch = s.alt ? e.altKey : !e.altKey;
 
       if (e.key.toLowerCase() === s.key.toLowerCase() && ctrlMatch && shiftMatch && altMatch) {
+        // Modal aberto: Esc fecha o modal, nao navega para tras.
+        if (s.key === 'Escape' && document.querySelector('[role="dialog"]')) return;
         e.preventDefault();
         s.action();
         return;

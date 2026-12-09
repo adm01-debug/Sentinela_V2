@@ -186,14 +186,16 @@ Funções invocadas pelo front que **não existem** em `supabase/functions/`:
 
 ## Segredos comitados — tratar como vazados
 
-Rastreados pelo git hoje (valores não reproduzidos aqui):
+A **HEAD não carrega credencial real** (verificado com `git grep`: `eyJ…`, `sbp_…` e `sb_publishable_`/`sb_secret_` só aparecem como regex de detector e exemplo em documentação). Mas o **histórico carrega**, e isso basta: segredo removido da HEAD continua no `git log` e continua válido até ser rotacionado.
 
-| Tipo                                 | Onde                                                                                                                                           |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| PAT de Management API (`sbp_…`)      | `schema2.cjs:2`, `seed/probe_emp_status.cjs:3`                                                                                                 |
-| JWT do projeto (anon e service_role) | 22 arquivos: `smoke-test.cjs`, `smoke_*.cjs` (6), `test_auth.cjs`, `test_severity.cjs`, `debug_fail.cjs`, `temp_schema.ps1`, `seed/*.cjs` (9+) |
-| Chave estática de acesso             | `supabase/functions/migrate-helper/index.ts:5`                                                                                                 |
-| Ref + `organization_id` do projeto   | `supabase/.temp/linked-project.json:1`                                                                                                         |
+| Tipo                                 | Onde já esteve comitado                                                                                                           |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| PAT de Management API (`sbp_…`)      | `schema2.cjs:2`, `seed/probe_emp_status.cjs:3`                                                                                    |
+| JWT do projeto (anon e service_role) | `smoke-test.cjs`, `smoke_*.cjs` (6), `test_auth.cjs`, `test_severity.cjs`, `debug_fail.cjs`, `temp_schema.ps1`, `seed/*.cjs` (9+) |
+| Chave estática de acesso             | `supabase/functions/migrate-helper/index.ts:5`                                                                                    |
+| Ref + `organization_id` do projeto   | `supabase/.temp/linked-project.json:1`                                                                                            |
+
+Nenhum desses arquivos existe na HEAD hoje — a coluna acima é histórico, não estado atual. A pendência real é confirmar a rotação dessas três credenciais com o dono: o repositório é **público** (`private=false`), então esse histórico é legível por qualquer pessoa.
 
 Regra: segredo novo **nunca** em código, commit ou resposta — só em env/secret do serviço
 (`supabase secrets set` ou painel). Achou segredo em commit → reporte `arquivo:linha` + tipo, nunca o

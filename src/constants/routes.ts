@@ -14,6 +14,7 @@ export const ROUTES = {
 
   // Main routes
   DASHBOARD: "/dashboard",
+  HELP: "/help",
 
   // Employee routes
   EMPLOYEES: "/employees",

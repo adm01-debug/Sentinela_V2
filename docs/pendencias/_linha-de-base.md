@@ -738,11 +738,26 @@ conferido: `Comercial` tem 3 funcionarios (2 ativos), `Financeiro` 1, `Marketing
 Evidencia: `tsc --noEmit` limpo, `eslint` limpo, `department-detail-dados-reais.test.tsx`
 3/3 e `dashboard-dados-reais.test.tsx` 12/12.
 
-### Observacao de higiene de dado (nao corrigida aqui)
+### Higiene de dado: `employees.department` (remedido em 09/12/2026)
 
-`employees.department` e texto livre e **nao casa** com `departments.name` para todos os
-registros: existem `Administrativo`, `RH` e `TI` em `employees` sem departamento
-correspondente na tabela `departments` (que tem `Recursos Humanos`, `Tecnologia`,
-`Operacoes` e `Design` sem nenhum funcionario). Enquanto isso durar, a tela de detalhe
-mostra 0 para esses quatro departamentos — comportamento correto para o vinculo atual,
-mas o vinculo em si esta inconsistente.
+`employees.department` e texto livre, sem FK para `departments.name`. Ja foi uma
+inconsistencia real — registros como `Administrativo`, `RH` e `TI` sem departamento
+correspondente — e **nao e mais**: remedido no banco de producao em 09/12/2026, os 8
+funcionarios apontam para nomes que existem em `departments`, com **zero orfaos**.
+
+| `employees.department` | Existe em `departments` | Ativos | Total |
+| ---------------------- | ----------------------- | ------ | ----- |
+| Administrativo         | sim                     | 1      | 1     |
+| Comercial              | sim                     | 2      | 3     |
+| Financeiro             | sim                     | 1      | 1     |
+| Marketing              | sim                     | 1      | 1     |
+| Recursos Humanos       | sim                     | 1      | 1     |
+| Tecnologia             | sim                     | 1      | 1     |
+
+Nenhum funcionario sem departamento (`null` ou vazio): 0. Dos 8 departamentos, 2 estao
+sem ninguem — `Design` e `Operacoes` — e a tela de detalhe mostra 0 para eles, que e o
+comportamento correto para o vinculo atual.
+
+O risco que sobra e estrutural, nao de dado: como `department` e texto, renomear um
+departamento em `departments` **quebra o vinculo em silencio**. Se entrar renomeacao de
+departamento no produto, precisa de FK (ou migracao dos dois lados).

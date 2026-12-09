@@ -154,26 +154,42 @@ function sincronizar(fonte: Fonte, origem: Cliente, destino: Cliente): Promise<R
 const PAGINA_FONTE = 500;
 const LOTE_ESCRITA = 500;
 
-/** Le uma tabela da fonte inteira, em paginas de PAGINA_FONTE. */
+/**
+ * Le uma tabela da fonte inteira, em paginas de PAGINA_FONTE.
+ *
+ * `ordenarPor` e obrigatorio: paginar por OFFSET sem ORDER BY e indefinido no
+ * Postgres (a mesma linha pode vir duas vezes ou nunca), e pular 57 mil linhas
+ * com OFFSET profundo derrubava o PostgREST da fonte. Aqui a pagina seguinte e
+ * buscada por keyset (`> ultimo valor`), entao cada pagina e um index scan de
+ * PAGINA_FONTE linhas, independente do tamanho da tabela.
+ */
 async function lerPaginado<T>(
   origem: Cliente,
   tabela: string,
   colunas: string,
+  ordenarPor: string,
   soAtivos = false
 ): Promise<T[]> {
   const acumulado: T[] = [];
-  for (let inicio = 0; ; inicio += PAGINA_FONTE) {
+  let ultimo: string | null = null;
+  for (;;) {
     let consulta = origem
       .from(tabela)
       .select(colunas)
-      .range(inicio, inicio + PAGINA_FONTE - 1);
+      .order(ordenarPor, { ascending: true })
+      .limit(PAGINA_FONTE);
     // As duas tabelas do Singu usam soft delete (`deleted_at`).
     if (soAtivos) consulta = consulta.is("deleted_at", null);
+    if (ultimo !== null) consulta = consulta.gt(ordenarPor, ultimo);
     const { data, error } = await consulta;
     if (error) throw new Error(`${tabela}: ${error.message}`);
     const pagina = (data ?? []) as T[];
     acumulado.push(...pagina);
     if (pagina.length < PAGINA_FONTE) break;
+    const proximo = (pagina[pagina.length - 1] as Record<string, unknown>)[ordenarPor];
+    // Chave de ordenacao nao textual (ou sem progresso) encerra em vez de repetir.
+    if (typeof proximo !== "string" || proximo === ultimo) break;
+    ultimo = proximo;
   }
   return acumulado;
 }
@@ -207,6 +223,7 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
     origem,
     "companies",
     "id, user_id, razao_social, nome_fantasia, cnpj, ramo_atividade, website, notes, tags_array, is_customer, is_supplier, is_carrier, status, updated_at",
+    "id",
     true
   );
 
@@ -254,6 +271,7 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
     origem,
     "contacts",
     "id, company_id, first_name, last_name, full_name, role_title, role, email, phone, whatsapp, linkedin, birthday, notes, tags_array, updated_at",
+    "id",
     true
   );
 
@@ -361,7 +379,8 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
   const produtos = await lerPaginado<Record<string, unknown>>(
     origem,
     "v_products_complete",
-    "product_id, product_name, sku, category_name, materials_list, product_active, updated_at"
+    "product_id, product_name, sku, category_name, materials_list, product_active, updated_at",
+    "product_id"
   );
 
   const sincronizadoEm = new Date().toISOString();
@@ -392,7 +411,8 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
   const posicoes = await lerPaginado<Record<string, unknown>>(
     origem,
     "product_print_positions",
-    "id, product_id, location, area_label, technique_list, max_colors"
+    "id, product_id, location, area_label, technique_list, max_colors",
+    "id"
   );
 
   const linhasTecnica: Array<Record<string, unknown>> = [];
