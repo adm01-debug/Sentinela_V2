@@ -14,12 +14,13 @@ import { CommandPalette } from "@/components/CommandPalette";
 import { KeyboardShortcutsProvider } from "@/components/KeyboardShortcutsProvider";
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 export const MainLayout = () => {
   useDocumentTitle();
   const { sidebarCollapsed } = useUIStore();
   const location = useLocation();
-  const [, setIsMobileMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const reduceMotion = useReducedMotion();
 
@@ -41,8 +42,17 @@ export const MainLayout = () => {
           <AppSidebar />
         </nav>
 
-        {/* Mobile Sidebar Removed (using AppSidebar or separate component if needed) */}
-        <div className="hidden">{/* Placeholder if mobile specific sidebar is required */}</div>
+        {/* Mobile drawer — o Header escrevia este estado e nada o lia */}
+        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+          <SheetContent
+            side="left"
+            className="w-[252px] p-0 sm:max-w-[252px]"
+            aria-describedby={undefined}
+          >
+            <SheetTitle className="sr-only">Navegação principal</SheetTitle>
+            <AppSidebar embedded onNavigate={() => setIsMobileMenuOpen(false)} />
+          </SheetContent>
+        </Sheet>
 
         {/* Command Palette */}
         <CommandPalette open={isCommandPaletteOpen} onOpenChange={setIsCommandPaletteOpen} />
