@@ -1005,3 +1005,66 @@ Dois registros deste arquivo estavam incompletos; ambos fechados:
 `screenRecorder.ts` continua **nao religado por decisao**, nao por
 esquecimento: ver a decisao de 10/12/2026 acima (gravacao de tela exige
 desenho de autorizacao/consentimento/retencao antes do gatilho).
+
+## Atualizacao 12/12/2026 - auditoria byte a byte de todas as branches (22)
+
+Regra aplicada: nenhuma branch sai do disco sem estar preservada no GitHub e
+sem comparacao por **conteudo** (nao por SHA — squash-merge esconde o commit
+original e faz branch incorporada parecer pendente). Metodo: para cada branch,
+`git diff --quiet origin/main <branch> -- <arquivo>`, arquivo por arquivo, e
+leitura do diff onde ele existia.
+
+Antes de qualquer remocao as 20 branches locais foram arquivadas como tags
+`arquivo/20261210/<branch>` enviadas ao remoto (`git ls-remote --tags` confirma
+presenca). Nada existe apenas no disco.
+
+### Classificacao final
+
+| Classe                                            | Qtd | Branches                                                                                                                                                                                                                                                                                                                                                      | Evidencia                                        |
+| ------------------------------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Ja na main                                        | 11  | `claude/chore-testes-hooks`, `copilot/chore-auditoria-docs`, `copilot/chore-auditoria-restante`, `copilot/chore-inventario-edges`, `copilot/docs-segredos-hist`, `copilot/feat-employees-dialogs`, `copilot/fix-acentos-politica`, `copilot/fix-docs-repo-errado`, `copilot/fix-help-rota`, `copilot/fix-intervalo-captura`, `copilot/fix-security-singleton` | todo arquivo alterado e identico a `origin/main` |
+| Superada (versao anterior do que a main corrigiu) | 9   | `claude/docs-vercel-equipe-nova`, `claude/docs-vercel-equipe-pro`, `copilot/chore-docs-vercel-team`, `copilot/fix-atalhos-duplicados`, `copilot/fix-linha-base-dept`, `copilot/feat-consolidada`, `copilot/feat-drawer-mobile`, `claude/feat-sincronizacao-fontes`, `claude/fix-sync-mapeamento-promo-gifts`                                                  | diff so remove                                   |
+| Gerada por workflow                               | 2   | `contexto`, `automation/inventario-estado`                                                                                                                                                                                                                                                                                                                    | ver abaixo                                       |
+
+Detalhe das superadas:
+
+- **3 branches do time Vercel** (`docs-vercel-equipe-nova`, `docs-vercel-equipe-pro`,
+  `chore-docs-vercel-team`): trocam `promo-brindes-2027` -> `tipromos-projects`.
+  A main hoje tem `promo-brindes-2027` (valor correto, confirmado no deploy real)
+  e `delete_branch_on_merge=true`; as tres revertem para o valor errado.
+- **`fix-atalhos-duplicados`**: em `MainLayout.tsx` desfaz o drawer mobile
+  entregue na #576 (volta o placeholder `hidden` e descarta o estado do menu).
+- **`fix-linha-base-dept`**: remove 4 correcoes documentais deste arquivo.
+- **`feat-consolidada` / `feat-drawer-mobile`**: diff so com remocoes — conteudo
+  ja incorporado e superado.
+- **`feat-sincronizacao-fontes` / `fix-sync-mapeamento-promo-gifts`**: versao
+  anterior da reescrita de `sync-fonte-externa` (371 linhas) que chama a RPC
+  `fn_espelhar_empresa`, **dropada** em
+  `20261210030000_dropar_funcoes_pg_orfas.sql` (#583). A main ja tem a versao
+  correta (448 linhas, `lerPaginado` com `ORDER BY` obrigatorio e filtro por
+  `is_customer/is_supplier/is_carrier`), ou seja, o defeito do `PGRST002` esta
+  corrigido ha mais tempo.
+
+Branches geradas por workflow (nao sao trabalho de agente):
+
+- `contexto` — gerada por `.github/workflows/contexto.yml` a cada 30 min. O
+  proprio workflow manda **nunca** abrir PR nem mergear.
+- `automation/inventario-estado` — gerada por
+  `.github/workflows/inventario-estado-semanal.yml`. Comparado por JSON: as
+  unicas diferencas sao contagens de linhas desatualizadas (snapshot de
+  `dc0f25a79`); a main tem snapshot mais novo. PR #550 foi fechada justamente
+  por isso.
+
+### O que esta auditoria NAO achou
+
+- Nenhuma tela sem rota (122 paginas / 122 rotas).
+- Nenhuma edge function sem chamador (57 arquivos).
+- Nenhum branch com feature, hook ou componente exclusivo vivo.
+- SSO empresarial esta **completo**: tabelas + RLS, `scim-v2`, hook, tela e rota
+  (registro anterior de 10/12 dizendo "zero leitor" estava errado).
+- Os tres `.env*.example` estao coerentes entre si (server-side em
+  `.env.example`, `VITE_*` nos outros dois).
+
+Pendencias que continuam dependendo de decisao do dono: rolagem das 3
+credenciais historicas do `git log`, secrets Vercel e de canal, drop de
+`session_recordings` e religar `screenRecorder` (desenho de consentimento).
