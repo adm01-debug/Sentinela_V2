@@ -52,6 +52,15 @@ describe("modo privacy-first das capturas", () => {
     expect(policySync).toContain("onScreenCapturePolicy");
   });
 
+  it("interval_minutes salvo no admin chega ao agendador de captura do agente", () => {
+    // A edge já devolvia `interval_minutes`; o agente descartava o campo e
+    // seguia no intervalo do build, então o valor salvo no painel não valia.
+    expect(edgeSync).toContain("interval_minutes");
+    expect(policySync).toContain("json.screen_capture?.interval_minutes");
+    expect(agente).toContain("aplicarIntervalo(policy.intervalMinutes)");
+    expect(agente).toContain("setInterval(() => this.capture(), this.captureIntervalMs)");
+  });
+
   it("agent-collector persiste privacidade e aceita incidente de DLP do agente", () => {
     expect(collector).toContain("privacy_mode:");
     expect(collector).toContain("watermark_id:");

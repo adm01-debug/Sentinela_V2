@@ -16,9 +16,9 @@ import { useScreenCapturePrivacy } from "@/hooks/useScreenCapturePrivacy";
  *  - `blur_sensitive`: o agente redige a tela quando a janela ativa casa com um
  *    classificador DLP (CPF, CNPJ, chave de API, palavra sensivel...). A
  *    deteccao roda no agente, antes do upload;
- *  - `interval_minutes`: intervalo de captura (leitura, o agente empacotado
- *    ainda usa o intervalo do build — o campo fica visivel e salvo para a
- *    proxima sincronizacao de politica).
+ *  - `interval_minutes`: intervalo de captura. O agente aplica o valor na
+ *    proxima sincronizacao de politica (`PolicySync` -> `ScreenshotService`),
+ *    sem precisar reinstalar nem reiniciar.
  */
 export default function ScreenCapturePrivacyPage() {
   const { policy, isLoading, save, isSaving } = useScreenCapturePrivacy();

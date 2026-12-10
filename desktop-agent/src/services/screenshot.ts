@@ -21,6 +21,7 @@ export class ScreenshotService {
   private dataSender: DataSender;
   private timer: NodeJS.Timeout | null = null;
   private blurSensitive = false;
+  private captureIntervalMs = CONFIG.SCREENSHOT_INTERVAL_MS;
   private companyName: string | null = null;
   private employeeName: string | null = null;
   private ocrEngine: OcrEngine | null = null;
@@ -53,6 +54,7 @@ export class ScreenshotService {
    */
   setPrivacyPolicy(policy: {
     blurSensitive: boolean;
+    intervalMinutes?: number | null;
     companyName?: string | null;
     employeeName?: string | null;
   }): void {
@@ -62,12 +64,32 @@ export class ScreenshotService {
     this.blurSensitive = policy.blurSensitive;
     this.companyName = policy.companyName ?? this.companyName;
     this.employeeName = policy.employeeName ?? this.employeeName;
+    this.aplicarIntervalo(policy.intervalMinutes);
+  }
+
+  /**
+   * `interval_minutes` cadastrado em `/admin/screen-capture-privacy`. Sem isso
+   * o admin salvava o intervalo e o agente continuava no valor do build.
+   */
+  private aplicarIntervalo(intervalMinutes: number | null | undefined): void {
+    if (typeof intervalMinutes !== "number" || !Number.isFinite(intervalMinutes)) return;
+    // Piso de 1 min (captura em rajada derruba o `agent-collector`) e teto de
+    // 24 h (valor absurdo nunca desliga a coleta de evidência por engano).
+    const minutos = Math.min(1440, Math.max(1, Math.round(intervalMinutes)));
+    const alvo = minutos * 60 * 1000;
+    if (alvo === this.captureIntervalMs) return;
+    this.captureIntervalMs = alvo;
+    log.info(`Screenshot interval: ${minutos} min`);
+    if (this.timer) {
+      clearInterval(this.timer);
+      this.timer = setInterval(() => this.capture(), this.captureIntervalMs);
+    }
   }
 
   start(): void {
     log.info("Screenshot service started");
     this.capture(); // Initial capture
-    this.timer = setInterval(() => this.capture(), CONFIG.SCREENSHOT_INTERVAL_MS);
+    this.timer = setInterval(() => this.capture(), this.captureIntervalMs);
   }
 
   stop(): void {
@@ -290,9 +312,7 @@ export class ScreenshotService {
       // incidente, nao para pintar retangulo. Complementa o bbox local.
       const textoNuvem = ocrNuvem?.ok && ocrNuvem.text ? ocrNuvem.text : "";
       const classificadoresNuvem = textoNuvem
-        ? dlpEngine
-            .scan(textoNuvem, "screenshot")
-            .matches.map((m) => m.classifier_code)
+        ? dlpEngine.scan(textoNuvem, "screenshot").matches.map((m) => m.classifier_code)
         : [];
 
       if (regioesOcr.length > 0) {
