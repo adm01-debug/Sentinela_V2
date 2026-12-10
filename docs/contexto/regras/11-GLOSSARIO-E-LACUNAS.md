@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2456de390` · branch `main` · 2026-12-10 02:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e493be0b3b` · branch `main` · 2026-12-10 02:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -426,7 +426,6 @@ _nenhum item encontrado_
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/export-data/index.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/sync-fonte-externa/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/upload-recording-chunk/index.ts` |
-| segurança | função `check_permission` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251219180000_granular_roles.sql` |
 | segurança | função `create_audit_log` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251219190000_complete_audit_system.sql` |
 | segurança | função `audit_trigger_func` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261127090000_auditoria_integridade_e_user_roles.sql` |
 | segurança | função `add_employee_points` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251219210000_gamification.sql` |

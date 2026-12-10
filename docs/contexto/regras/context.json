@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b2456de3904d94d91f7c0ecaf95f462a43c0732d",
+  "sha": "e493be0b3b3e03a5836d3e3d90e1f5daac5a147b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-10 02:09 UTC",
-  "files_total": 2168,
-  "code_files": 1825,
-  "code_lines": 233918
+  "generated_at": "2026-12-10 02:18 UTC",
+  "files_total": 2169,
+  "code_files": 1826,
+  "code_lines": 233934
  },
  "version": "1.3.2",
- "facts_hash": "93a4bd3fecc8af04",
+ "facts_hash": "b880752f69a6d94e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "languages": {
    ".ts": 973,
    ".tsx": 618,
-   ".sql": 181,
+   ".sql": 182,
    ".mjs": 38,
    ".js": 6,
    ".py": 6,
@@ -22633,22 +22633,6 @@
      "blocked_ips"
     ]
    },
-   "check_permission": {
-    "args": "p_user_id UUID, p_module TEXT, p_action TEXT DEFAULT 'view'",
-    "returns": "BOOLEAN",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251219180000_granular_roles.sql",
-    "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_role TEXT; v_has_permission BOOLEAN := false; BEGIN SELECT role INTO v_role FROM public.user_roles WHERE user_id = p_user_id LIMIT 1; IF v_role IS NULL THEN RETURN false; END IF; SELECT CASE p_action WHEN 'view' THEN can_view WHEN 'create' THEN can_create WHEN 'edit' THEN can_edit WHEN 'delete' THEN can_delete WHEN 'export' THEN can_export ELSE false END INTO v_has_permission FROM public.role_permissions WHERE role = v_role::user_role_type AND module = p_module; RETURN COALESCE(v_has_permission, false); END;",
-    "raises": [],
-    "tables": [
-     "role_permissions",
-     "user_roles",
-     "v_has_permission",
-     "v_role"
-    ]
-   },
    "create_audit_log": {
     "args": "p_action TEXT, p_entity_type TEXT, p_entity_id TEXT DEFAULT NULL, p_entity_name TEXT DEFAULT NULL, p_old_values JSONB DEFAULT NULL, p_new_values JSONB DEFAULT NULL, p_module TEXT DEFAULT NULL, p_descr …",
     "returns": "UUID",
@@ -23671,21 +23655,6 @@
      "process_incident_paths",
      "process_mining_settings_for",
      "security_violations"
-    ]
-   },
-   "fn_espelhar_empresa": {
-    "args": "p_origem_id UUID, p_razao_social TEXT, p_papeis TEXT[], p_payload JSONB DEFAULT '{}'::jsonb, p_origem_atualizada_em TIMESTAMPTZ DEFAULT NULL",
-    "returns": "UUID",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_id UUID; BEGIN INSERT INTO public.empresas_espelho ( origem_id, razao_social, papeis, nome_fantasia, email, telefone, site, endereco, cidade, uf, segmento, tags, observacoes, metadata_json, origem_atualizada_em, sincronizado_em, ativo ) VALUES ( p_origem_id, p_razao_social, COALESCE(p_papeis, '{}'), p_payload->>'nome_fantasia', p_payload->>'email', p_payload->>'telefone', p_payload->>'site', p_payload->>'endereco', p_payload->>'cidade', p_payload->>'uf', p_payload->>'segmento', COALESCE(ARRAY(SELECT jsonb_array_elements_text(COALESCE(p_payload->'tags', '[]'::jsonb))), '{}'), p_payload->>'observacoes', COALESCE(p_payload->'metadata', '{}'::jsonb), p_origem_atualizada_em, now(), true …",
-    "raises": [],
-    "tables": [
-     "SET",
-     "empresas_espelho",
-     "v_id"
     ]
    },
    "fn_vincular_contatos_espelho": {
@@ -26018,6 +25987,7 @@
    "supabase/migrations/20261207030000_cron_sync_fontes_externas.sql",
    "supabase/migrations/20261207040000_vincular_espelhos_em_lote.sql",
    "supabase/migrations/20261208100000_normaliza_departamento_funcionarios.sql",
+   "supabase/migrations/20261210030000_dropar_funcoes_pg_orfas.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -37746,8 +37716,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 168,
-   "lines": 14795,
+   "files": 169,
+   "lines": 14811,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -77612,22 +77582,6 @@
      "blocked_ips"
     ]
    },
-   "check_permission": {
-    "args": "p_user_id UUID, p_module TEXT, p_action TEXT DEFAULT 'view'",
-    "returns": "BOOLEAN",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251219180000_granular_roles.sql",
-    "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_role TEXT; v_has_permission BOOLEAN := false; BEGIN SELECT role INTO v_role FROM public.user_roles WHERE user_id = p_user_id LIMIT 1; IF v_role IS NULL THEN RETURN false; END IF; SELECT CASE p_action WHEN 'view' THEN can_view WHEN 'create' THEN can_create WHEN 'edit' THEN can_edit WHEN 'delete' THEN can_delete WHEN 'export' THEN can_export ELSE false END INTO v_has_permission FROM public.role_permissions WHERE role = v_role::user_role_type AND module = p_module; RETURN COALESCE(v_has_permission, false); END;",
-    "raises": [],
-    "tables": [
-     "role_permissions",
-     "user_roles",
-     "v_has_permission",
-     "v_role"
-    ]
-   },
    "create_audit_log": {
     "args": "p_action TEXT, p_entity_type TEXT, p_entity_id TEXT DEFAULT NULL, p_entity_name TEXT DEFAULT NULL, p_old_values JSONB DEFAULT NULL, p_new_values JSONB DEFAULT NULL, p_module TEXT DEFAULT NULL, p_descr …",
     "returns": "UUID",
@@ -78650,21 +78604,6 @@
      "process_incident_paths",
      "process_mining_settings_for",
      "security_violations"
-    ]
-   },
-   "fn_espelhar_empresa": {
-    "args": "p_origem_id UUID, p_razao_social TEXT, p_papeis TEXT[], p_payload JSONB DEFAULT '{}'::jsonb, p_origem_atualizada_em TIMESTAMPTZ DEFAULT NULL",
-    "returns": "UUID",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_id UUID; BEGIN INSERT INTO public.empresas_espelho ( origem_id, razao_social, papeis, nome_fantasia, email, telefone, site, endereco, cidade, uf, segmento, tags, observacoes, metadata_json, origem_atualizada_em, sincronizado_em, ativo ) VALUES ( p_origem_id, p_razao_social, COALESCE(p_papeis, '{}'), p_payload->>'nome_fantasia', p_payload->>'email', p_payload->>'telefone', p_payload->>'site', p_payload->>'endereco', p_payload->>'cidade', p_payload->>'uf', p_payload->>'segmento', COALESCE(ARRAY(SELECT jsonb_array_elements_text(COALESCE(p_payload->'tags', '[]'::jsonb))), '{}'), p_payload->>'observacoes', COALESCE(p_payload->'metadata', '{}'::jsonb), p_origem_atualizada_em, now(), true …",
-    "raises": [],
-    "tables": [
-     "SET",
-     "empresas_espelho",
-     "v_id"
     ]
    },
    "fn_vincular_contatos_espelho": {
@@ -83686,7 +83625,6 @@
    "benchmark_sector_series",
    "benchmark_sectors",
    "benchmark_settings_for",
-   "check_permission",
    "check_rate_limit",
    "cleanup_expired_webauthn_challenges",
    "cleanup_old_edge_function_logs",
@@ -83704,7 +83642,6 @@
    "dr_fill_metrics",
    "enqueue_siem_event",
    "evidence_manifest_for",
-   "fn_espelhar_empresa",
    "fn_vincular_contatos_espelho",
    "fn_vincular_tecnicas_espelho",
    "focus_blocks_for_day",
@@ -88033,13 +87970,6 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/upload-recording-chunk/index.ts"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `check_permission` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/migrations/20251219180000_granular_roles.sql"
     ]
    },
    {
@@ -128401,13 +128331,45 @@
   "supabase/migrations/20261208100000_normaliza_departamento_funcionarios.sql": {
    "path": "supabase/migrations/20261208100000_normaliza_departamento_funcionarios.sql",
    "lines": 40
+  },
+  "supabase/migrations/20261210030000_dropar_funcoes_pg_orfas.sql": {
+   "path": "supabase/migrations/20261210030000_dropar_funcoes_pg_orfas.sql",
+   "lines": 16
   }
  },
  "git": {
-  "sha": "b2456de3904d94d91f7c0ecaf95f462a43c0732d",
+  "sha": "e493be0b3b3e03a5836d3e3d90e1f5daac5a147b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "e493be0b3",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(banco): dropar 2 funções Postgres órfãs sem nenhum chamador (#583)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md",
+     "supabase/migrations/20261210030000_dropar_funcoes_pg_orfas.sql"
+    ]
+   },
+   {
+    "sha": "aa1f06368",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fechar SecurityBadge e registrar o defeito replicado de capture_url (#581)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
+   {
+    "sha": "4a95c1619",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): corrigir delete_branch_on_merge para true no AGENTS.md (#582)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "b2456de39",
     "date": "2026-12-09",
@@ -128831,47 +128793,13 @@
      "docs/ROADMAP_Q1_2026.md",
      "docs/troubleshooting.md"
     ]
-   },
-   {
-    "sha": "800360d20",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): aviso de inatividade e auto-logout da sessao ligados (#543)",
-    "files": [
-     "src/hooks/useSecurity.ts",
-     "src/providers/AuthDependentProviders.tsx",
-     "src/providers/SessionTimeoutGuard.tsx",
-     "src/test/session-timeout-guard.test.tsx"
-    ]
-   },
-   {
-    "sha": "6bebfeab9",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)",
-    "files": [
-     "src/components/employees/EmployeeTable.tsx",
-     "src/components/ui/ImageGallery.tsx",
-     "src/lib/feature-flags/index.ts",
-     "src/lib/feature-flags/provider.tsx",
-     "src/pages/DevicesPage.tsx",
-     "src/pages/ScreenshotsPage.tsx",
-     "src/pages/ViolationsPage.tsx"
-    ]
-   },
-   {
-    "sha": "3bfa8323b",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "chore(ci): atualizar supabase/setup-cli para v3 e action-gh-release para v3 (#538)",
-    "files": [
-     ".github/workflows/deploy.yml",
-     ".github/workflows/prune-edge-functions.yml",
-     ".github/workflows/release.yml"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/pendencias/_linha-de-base.md",
+    5
+   ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
     4
@@ -128885,11 +128813,11 @@
     4
    ],
    [
-    "src/components/AppSidebar.tsx",
+    "AGENTS.md",
     3
    ],
    [
-    "docs/pendencias/_linha-de-base.md",
+    "src/components/AppSidebar.tsx",
     3
    ],
    [
@@ -128905,35 +128833,11 @@
     3
    ],
    [
-    ".github/workflows/deploy.yml",
-    3
-   ],
-   [
-    ".github/workflows/prune-edge-functions.yml",
-    3
-   ],
-   [
-    ".github/workflows/release.yml",
-    3
-   ],
-   [
     "desktop-agent/src/main.ts",
     2
    ],
    [
-    "src/providers/AuthDependentProviders.tsx",
-    2
-   ],
-   [
-    "src/providers/SessionTimeoutGuard.tsx",
-    2
-   ],
-   [
     "src/layouts/MainLayout.tsx",
-    2
-   ],
-   [
-    "AGENTS.md",
     2
    ],
    [
@@ -128945,11 +128849,31 @@
     2
    ],
    [
+    ".github/workflows/deploy.yml",
+    2
+   ],
+   [
     ".github/workflows/estado-cron.yml",
     2
    ],
    [
     ".github/workflows/lint.yml",
+    2
+   ],
+   [
+    ".github/workflows/performance.yml",
+    2
+   ],
+   [
+    ".github/workflows/preview.yml",
+    2
+   ],
+   [
+    ".github/workflows/prune-edge-functions.yml",
+    2
+   ],
+   [
+    ".github/workflows/release.yml",
     2
    ]
   ]

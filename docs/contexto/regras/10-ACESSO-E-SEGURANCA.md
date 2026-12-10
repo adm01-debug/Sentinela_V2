@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2456de390` · branch `main` · 2026-12-10 02:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e493be0b3b` · branch `main` · 2026-12-10 02:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -368,7 +368,6 @@
 - `benchmark_sector_series`
 - `benchmark_sectors`
 - `benchmark_settings_for`
-- `check_permission`
 - `check_rate_limit`
 - `cleanup_expired_webauthn_challenges`
 - `cleanup_old_edge_function_logs`
@@ -386,7 +385,6 @@
 - `dr_fill_metrics`
 - `enqueue_siem_event`
 - `evidence_manifest_for`
-- `fn_espelhar_empresa`
 - `fn_vincular_contatos_espelho`
 - `fn_vincular_tecnicas_espelho`
 - `focus_blocks_for_day`
