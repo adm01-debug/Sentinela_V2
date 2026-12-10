@@ -931,3 +931,52 @@ As outras 155 tabelas/funcoes/edges auditadas tem consumidor real.
    `TELEMETRIA_POR_NOME` usada pelo DELETE condicional de exclusao LGPD.
    Dropar exige 2 passos (remover a linha em `lgpdPurge.ts` + migration de
    DROP), nao 1 so - e dado de producao, decisao do dono.
+
+## Atualizacao 10/12/2026 - auditoria de que nada do sandbox ficou fora do GitHub
+
+A pedido explicito do dono ("nenhuma correcao feita aqui no sandbox pode
+ficar fora do Github, para nao perder trabalho do agente"), varredura de
+todos os 18 worktrees usados nesta sessao e nas 2 sessoes anteriores
+(`w1`-`w17`, mais este `w18`), comparando cada branch local contra o estado
+real no GitHub via `gh api` e `git merge-base --is-ancestor`.
+
+**Resultado: zero commit local sem PR mergeada.** Para as 16 branches com PR
+nesta sessao (#449-#456, #576-#583), `git rev-parse HEAD` no worktree bate
+byte a byte com `head.sha` da PR no GitHub, e o merge-commit de cada PR e
+ancestral confirmado de `origin/main` (checagem exigiu `git fetch
+--deepen=200`: o clone era shallow em 113 commits e escondia os merges mais
+antigos).
+
+**Dois casos exigiram verificacao de conteudo em vez de SHA, por desenho do
+fluxo deste repo:**
+
+1. **PR #454** (`claude/fix-credencial-falha-explicita-261202-1446`, commit
+   `b30272378`) foi fechada **sem merge** - nao e ancestral de `main` e nunca
+   vai ser, porque a PR **#460** recriou o mesmo diff sobre um `main` mais
+   novo pra resolver um conflito em `scripts/sql-tests/README.md` (texto da
+   propria PR #454: "Fechada em favor da #460, que traz exatamente o commit
+   b30272378 desta branch... Nada do trabalho foi descartado"). Comparei os
+   14 arquivos de `b30272378` contra `origin/main` hoje: 8 byte-identicos; os
+   outros 6 (`ocr-screenshot/index.ts`, `notify-new-device/index.ts`,
+   `ScreenCapturesCard.tsx` e 4 docs) diferem so por formatacao Prettier ou
+   por features de PRs posteriores - a correcao original (503 por credencial
+   ausente, fix do `Bearer undefined`, leitura do campo `data.text` em vez de
+   `data.extracted_text`) esta intacta e confirmada presente em todas as
+   ocorrencias.
+2. **Worktree `w9`** (`claude/feat-telas-orfas-no-menu-261202-1630`) tinha um
+   rascunho nunca commitado (edicoes em `AppSidebar.tsx`/`ApiKeysPage.tsx` +
+   2 arquivos novos) de uma tentativa anterior da mesma feature que a PR
+   **#576** (mergeada) entregou de forma completa e testada (14 casos). Antes
+   de descartar o rascunho, confirmei: `agenteAoVivo.ts` byte-identico ao que
+   ja esta em `main`; toda rota/simbolo que o rascunho adicionava
+   (`ANALYTICS_PRODUCTIVITY/APPLICATIONS/TRENDS`,
+   `SETTINGS_SECURITY/INTEGRATIONS/BILLING`, `BotaoAoVivo`,
+   `motivoIndisponivel`, `caminhoAoVivo`) presente em `main`; o teste do
+   rascunho so diferia de `main` numa chave de rota (`"/*"` vs a rota real
+   `path="*"` em `AppRoutes.tsx:616`) que era bug do proprio rascunho, nunca
+   teria passado. Descartado (`git checkout --`/`rm`) por conter estritamente
+   menos (e pior) que o que ja estava em producao - nao ha capacidade unica
+   perdida.
+
+Nenhum outro worktree tinha estado uncommitted alem de ruido (`node_modules`,
+`deno.lock` de rodada local de teste).
