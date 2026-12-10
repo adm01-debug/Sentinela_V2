@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fbb49a9275` · branch `main` · 2026-12-10 00:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db6820c911` · branch `main` · 2026-12-10 01:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1001,7 +1001,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `warn` | compara | `src/utils/escalationAuditPdf.ts` |
 | `status` | `warning` | compara | `src/components/ui/input.tsx` |
 | `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/index.ts`<br>`supabase/functions/admin-remove-user/index.ts`<br>`supabase/functions/delete-user-data/index.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>`src/providers/AuthProvider.tsx`<br>… +12 |
+| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +13 |
 | `role` | `developer` | escreve | `src/components/AddEmployeeDialog.tsx` |
 | `role` | `inactive` | escreve | `supabase/functions/scim-v2/index.ts` |
 | `role` | `object` | compara | `src/pages/UsersPage.tsx` |
@@ -2364,6 +2364,7 @@ _nenhum item encontrado_
 | `MAX_RECENT` | `5` | `src/stores/commandStore.ts` |
 | `MAX_RECENT_SEARCHES` | `10` | `src/stores/searchStore.ts` |
 | `MAX_RECENT_RESULTS` | `5` | `src/stores/searchStore.ts` |
+| `AGENTE_ONLINE_MS` | `60` | `src/utils/agenteAoVivo.ts` |
 | `API_TIMEOUT` | `30000` | `src/utils/constants.ts` |
 | `SESSION_DURATION` | `30` | `src/utils/constants.ts` |
 | `DEFAULT_PAGE_SIZE` | `20` | `src/utils/constants.ts` |
@@ -2978,6 +2979,8 @@ _nenhum item encontrado_
 | `admin` | `src/hooks/useRole.ts` |
 | `permission` | `src/hooks/useRoles.ts` |
 | `granted` | `src/hooks/useSecurityNotifications.ts` |
+| `admin` | `src/pages/ApiKeysPage.tsx` |
+| `true` | `src/pages/ApiKeysPage.tsx` |
 | `admin` | `src/pages/DashboardPage.tsx` |
 | `true` | `src/pages/DashboardPage.tsx` |
 | `admin` | `src/pages/RolesPage.tsx` |
@@ -3006,7 +3009,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2362 testes em 185 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2376 testes em 186 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3061,6 +3064,7 @@ _nenhum item encontrado_
 | `desktop-agent/src/services/permissions.test.ts` | 14 | mapMediaAccess · granted vira granted · %s conta como negado · unknown e preservado para nao mentir … |
 | `src/test/employees.test.ts` | 14 | Employee Management · List Employees · should fetch all employees · should filter by department … |
 | `src/test/productivity-comparison.test.tsx` | 14 | useProductivityData · calcula score pela fracao produtiva e desconta 5 pontos por violacao · tendencia e real: compara o periodo atual com o anterior de mesmo tamanho · sem periodo anterior medido a tendencia e  … |
+| `src/test/sessao-ao-vivo-alcancavel.test.tsx` | 14 | a sessão ao vivo deixou de ser inalcançável · o agente online ganha link para /agents/<id>/live · agente offline e chave revogada aparecem desabilitados, com o motivo · quem não é admin não vê o botão: a rota é protegida por AdminGuard … |
 | `desktop-agent/src/services/displayServer.test.ts` | 13 | detectDisplayServer · fora do linux nao se aplica · WAYLAND_DISPLAY indica wayland · XDG_SESSION_TYPE=wayland tambem indica wayland … |
 | `src/test/breadcrumbs.test.tsx` | 13 | Breadcrumbs Component · hides on dashboard route · hides on root route · shows home link on single-segment routes like /employees … |
 | `src/test/credenciais-falham-explicito.test.ts` | 13 | credencial ausente nao vira sucesso · nenhuma funcao grava o texto de erro do OCR como se fosse texto extraido · as funcoes que dependem da credencial consultam o helper · escalate-dispute-sla reporta a falta da chave em vez de recusar o ciclo … |
@@ -3468,6 +3472,7 @@ _nenhum item encontrado_
 | auth.types.ts — skip Permission, PermissionAction, PermissionCondition, Role, SessionFilters, UserSession (conflict with permission.ts, role.ts, session.ts) | `src/types/index.ts` |
 | rule.types.ts — skip RuleSchedule | `src/types/index.ts` |
 | Permission types for Sentinela v17 | `src/types/permission.ts` |
+| * A regra de "online" e a MESMA da edge que autoriza | `src/utils/agenteAoVivo.ts` |
 | `Error`. Sem este ramo, uma falha de permissao na RLS virava | `src/utils/error.ts` |
 | Validation helpers | `src/utils/mask.ts` |
 | * Validation utility functions | `src/utils/validators.ts` |

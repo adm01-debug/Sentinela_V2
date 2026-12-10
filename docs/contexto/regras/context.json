@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fbb49a9275f791e9cf4bb83d970172175199ba47",
+  "sha": "db6820c911c6f429ce72dca5250108af7fdd8a3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-10 00:03 UTC",
-  "files_total": 2161,
-  "code_files": 1818,
-  "code_lines": 232997
+  "generated_at": "2026-12-10 01:17 UTC",
+  "files_total": 2163,
+  "code_files": 1820,
+  "code_lines": 233397
  },
  "version": "1.3.2",
- "facts_hash": "f852c2380609d1e6",
+ "facts_hash": "24ec87cc4fdb4a0a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -268,8 +268,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 969,
-   ".tsx": 615,
+   ".ts": 970,
+   ".tsx": 616,
    ".sql": 181,
    ".mjs": 38,
    ".js": 6,
@@ -29579,11 +29579,12 @@
     "file": "src/pages/ApiKeysPage.tsx",
     "component": "ApiKeysPage",
     "tables_transitive": [
-     "agent_keys"
+     "agent_keys",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 31
    },
    {
     "path": "ROUTES.SETTINGS_BILLING",
@@ -35916,7 +35917,7 @@
   {
    "module": "src/components",
    "files": 389,
-   "lines": 45118,
+   "lines": 45128,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -36705,7 +36706,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 36039,
+   "lines": 36086,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37115,8 +37116,8 @@
   },
   {
    "module": "src/test",
-   "files": 131,
-   "lines": 22407,
+   "files": 132,
+   "lines": 22698,
    "tables": [
     "application_rules",
     "badges",
@@ -37379,8 +37380,8 @@
   },
   {
    "module": "src/utils",
-   "files": 65,
-   "lines": 5464,
+   "files": 66,
+   "lines": 5516,
    "tables": [
     "report_signatures",
     "screen_captures"
@@ -37388,6 +37389,7 @@
    "exports": [
     "accessibility.ts: announceToScreenReader, trapFocus, getFocusableElements, isElementVisible, getContrastRatio, meetsWCAGAA",
     "acknowledgmentReportPdf.ts: exportAcknowledgmentCsv, exportAcknowledgmentPdf",
+    "agenteAoVivo.ts: AGENTE_ONLINE_MS, agenteOnline, caminhoAoVivo, motivoIndisponivel",
     "analysisReportPdf.ts: AnalysisReportPdfData, analysisReportPdf, exportAnalysisReportPdf",
     "analyticsPdf.ts: AnalyticsPdfPayload, generateAnalyticsPdf",
     "api-errors.ts: ValidationErrorDetail, ApiErrorResponse, handleApiError, isValidationError",
@@ -37424,8 +37426,7 @@
     "journeyPdf.ts: generateJourneyPdf",
     "liveViewReportPdf.ts: exportLiveViewCsv, exportLiveViewPdf",
     "logger.ts: logger",
-    "mask.ts: applyMask, removeMask, maskCPF, maskCNPJ, maskCPFCNPJ, maskPhone",
-    "memoize.ts: memoize, memoizeAsync, memoizeOne, MemoCache"
+    "mask.ts: applyMask, removeMask, maskCPF, maskCNPJ, maskCPFCNPJ, maskPhone"
    ],
    "docs": [
     "accessibility.ts: Accessibility utilities for Sentinela v17",
@@ -37453,6 +37454,7 @@
    "file_list": [
     "src/utils/accessibility.ts",
     "src/utils/acknowledgmentReportPdf.ts",
+    "src/utils/agenteAoVivo.ts",
     "src/utils/analysisReportPdf.ts",
     "src/utils/analyticsPdf.ts",
     "src/utils/api-errors.ts",
@@ -46719,6 +46721,14 @@
     "value": "granted"
    },
    {
+    "file": "src/pages/ApiKeysPage.tsx",
+    "value": "admin"
+   },
+   {
+    "file": "src/pages/ApiKeysPage.tsx",
+    "value": "true"
+   },
+   {
     "file": "src/pages/DashboardPage.tsx",
     "value": "admin"
    },
@@ -47275,6 +47285,10 @@
    {
     "file": "src/types/permission.ts",
     "text": "Permission types for Sentinela v17"
+   },
+   {
+    "file": "src/utils/agenteAoVivo.ts",
+    "text": "* A regra de \"online\" e a MESMA da edge que autoriza"
    },
    {
     "file": "src/utils/error.ts",
@@ -55930,6 +55944,11 @@
     "value": "5"
    },
    {
+    "file": "src/utils/agenteAoVivo.ts",
+    "name": "AGENTE_ONLINE_MS",
+    "value": "60"
+   },
+   {
     "file": "src/utils/constants.ts",
     "name": "API_TIMEOUT",
     "value": "30000"
@@ -59149,6 +59168,12 @@
     "file": "src/lib/mfa/mfaSimulator.ts",
     "field": "status",
     "value": "unverified",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/ApiKeysPage.tsx",
+    "field": "role",
+    "value": "admin",
     "kind": "compara"
    },
    {
@@ -70290,6 +70315,62 @@
     "name": "returns Crítico for < 40"
    },
    {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "a sessão ao vivo deixou de ser inalcançável"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "o agente online ganha link para /agents/<id>/live"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "agente offline e chave revogada aparecem desabilitados, com o motivo"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "quem não é admin não vê o botão: a rota é protegida por AdminGuard"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "a regra de online é a mesma do backend"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "a janela do front é a janela que a edge usa"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "agenteOnline respeita a borda do minuto"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "sem last_seen_at, ou com data inválida, não é online"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "motivoIndisponivel distingue revogada, offline e nunca conectou"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "caminhoAoVivo usa o id da chave do agente, que é o que a edge busca"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "nenhuma tela fica sem entrada na interface"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "toda rota de AppRoutes.tsx é alcançável, ou tem motivo escrito"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "as sete telas que estavam órfãs agora têm entrada"
+   },
+   {
+    "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "name": "toda exceção da lista traz motivo escrito"
+   },
+   {
     "file": "src/test/session-devices.test.tsx",
     "name": "describeDevice"
    },
@@ -80544,6 +80625,7 @@
      "admin": [
       "compara:src/components/violations/ViolationDisputeDialog.tsx",
       "compara:src/guards/index.tsx",
+      "compara:src/pages/ApiKeysPage.tsx",
       "compara:src/pages/DashboardPage.tsx",
       "compara:src/pages/RolesPage.tsx",
       "compara:src/providers/AuthProvider.tsx",
@@ -90847,7 +90929,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 490,
+   "lines": 500,
    "exports": [
     "const AppSidebar"
    ],
@@ -110415,9 +110497,20 @@
   },
   "src/pages/ApiKeysPage.tsx": {
    "path": "src/pages/ApiKeysPage.tsx",
-   "lines": 409,
+   "lines": 456,
    "exports": [
     "function ApiKeysPage"
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "admin",
+    "true"
    ]
   },
   "src/pages/AttendancePage.tsx": {
@@ -117983,6 +118076,33 @@
     "returns Crítico for < 40"
    ]
   },
+  "src/test/sessao-ao-vivo-alcancavel.test.tsx": {
+   "path": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+   "lines": 291,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EDGE",
+     "value": "\"supabase/functions/live-view-authorize/index.ts\""
+    }
+   ],
+   "tests": [
+    "a sessão ao vivo deixou de ser inalcançável",
+    "o agente online ganha link para /agents/<id>/live",
+    "agente offline e chave revogada aparecem desabilitados, com o motivo",
+    "quem não é admin não vê o botão: a rota é protegida por AdminGuard",
+    "a regra de online é a mesma do backend",
+    "a janela do front é a janela que a edge usa",
+    "agenteOnline respeita a borda do minuto",
+    "sem last_seen_at, ou com data inválida, não é online",
+    "motivoIndisponivel distingue revogada, offline e nunca conectou",
+    "caminhoAoVivo usa o id da chave do agente, que é o que a edge busca",
+    "nenhuma tela fica sem entrada na interface",
+    "toda rota de AppRoutes.tsx é alcançável, ou tem motivo escrito",
+    "as sete telas que estavam órfãs agora têm entrada",
+    "toda exceção da lista traz motivo escrito"
+   ]
+  },
   "src/test/session-devices.test.tsx": {
    "path": "src/test/session-devices.test.tsx",
    "lines": 283,
@@ -120631,6 +120751,25 @@
     "function exportAcknowledgmentPdf"
    ],
    "doc": "Exportadores (CSV + PDF) do Relatório de Ciência (LGPD) por colaborador."
+  },
+  "src/utils/agenteAoVivo.ts": {
+   "path": "src/utils/agenteAoVivo.ts",
+   "lines": 52,
+   "exports": [
+    "const AGENTE_ONLINE_MS",
+    "function agenteOnline",
+    "function caminhoAoVivo",
+    "function motivoIndisponivel"
+   ],
+   "params": [
+    {
+     "name": "AGENTE_ONLINE_MS",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "* A regra de \"online\" e a MESMA da edge que autoriza"
+   ]
   },
   "src/utils/analysisReportPdf.ts": {
    "path": "src/utils/analysisReportPdf.ts",
@@ -128138,10 +128277,22 @@
   }
  },
  "git": {
-  "sha": "fbb49a9275f791e9cf4bb83d970172175199ba47",
+  "sha": "db6820c911c6f429ce72dca5250108af7fdd8a3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "db6820c91",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(nav): abrir 7 telas prontas sem nenhuma entrada no menu (#576)",
+    "files": [
+     "src/components/AppSidebar.tsx",
+     "src/pages/ApiKeysPage.tsx",
+     "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+     "src/utils/agenteAoVivo.ts"
+    ]
+   },
    {
     "sha": "fbb49a927",
     "date": "2026-12-09",
@@ -128591,22 +128742,6 @@
      "package-lock.json",
      "scripts/ci/prettier-baseline.json"
     ]
-   },
-   {
-    "sha": "bf42d32f5",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)",
-    "files": [
-     "docs/DESKTOP_AGENT.md",
-     "docs/ROADMAP_Q1_2026.md",
-     "src/components/OcrTelemetriaCard.tsx",
-     "src/hooks/__tests__/useOcrTelemetria.test.ts",
-     "src/hooks/useOcrTelemetria.ts",
-     "src/pages/MonitoringPage.tsx",
-     "supabase/functions/agent-collector/index.ts",
-     "supabase/migrations/20261207010000_telemetria_ocr_capturas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -128623,8 +128758,8 @@
     4
    ],
    [
-    "docs/ROADMAP_Q1_2026.md",
-    4
+    "src/components/AppSidebar.tsx",
+    3
    ],
    [
     "docs/pendencias/_linha-de-base.md",
@@ -128659,15 +128794,15 @@
     3
    ],
    [
+    "docs/ROADMAP_Q1_2026.md",
+    3
+   ],
+   [
     "src/providers/AuthDependentProviders.tsx",
     2
    ],
    [
     "src/providers/SessionTimeoutGuard.tsx",
-    2
-   ],
-   [
-    "src/components/AppSidebar.tsx",
     2
    ],
    [
