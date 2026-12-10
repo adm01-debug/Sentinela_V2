@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e493be0b3b3e03a5836d3e3d90e1f5daac5a147b",
+  "sha": "021873ba6799df5da4a6f85ae4fdf1315a67da6f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-10 02:18 UTC",
+  "generated_at": "2026-12-10 11:33 UTC",
   "files_total": 2169,
   "code_files": 1826,
   "code_lines": 233934
@@ -128338,10 +128338,19 @@
   }
  },
  "git": {
-  "sha": "e493be0b3b3e03a5836d3e3d90e1f5daac5a147b",
+  "sha": "021873ba6799df5da4a6f85ae4fdf1315a67da6f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "021873ba6",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registrar auditoria de que nada do sandbox ficou fora do GitHub (#584)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "e493be0b3",
     "date": "2026-12-09",
@@ -128783,22 +128792,12 @@
      "docs/AGENTE_MACOS_LINUX.md",
      "docs/ROADMAP_Q1_2026.md"
     ]
-   },
-   {
-    "sha": "c60e8714a",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs: troubleshooting do agente macOS/Linux (Gatekeeper, AppImage, deb) (#544)",
-    "files": [
-     "docs/ROADMAP_Q1_2026.md",
-     "docs/troubleshooting.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    5
+    6
    ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
