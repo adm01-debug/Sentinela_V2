@@ -33,10 +33,10 @@ O front não tem desvio para banco local: `src/integrations/supabase/client.ts:5
 (`:20-21`). Tela branca não acontece; o que acontece é todo request falhando contra um host fake.
 Antes de testar tela, confira que as duas variáveis estão no `.env.local`.
 
-**Descasamento de nome de variável:** `.env.local.example:3` define `VITE_SUPABASE_ANON_KEY`, mas o
-código lê `VITE_SUPABASE_PUBLISHABLE_KEY`. Seguir o exemplo ao pé da letra produz client com chave
-placeholder. `.env.example` descreve um backend diferente (Postgres próprio + Redis,
-`DATABASE_URL`/`REDIS_URL`, e `SUPABASE_*` **sem** prefixo `VITE_`, que o Vite nunca expõe).
+**Nome de variável (corrigido em 12/12/2026):** `.env.local.example` define `VITE_SUPABASE_PUBLISHABLE_KEY`,
+igual ao código. O nome antigo `VITE_SUPABASE_ANON_KEY` produz client com chave placeholder.
+`.env.example` descreve o backend (Postgres próprio + Redis, `DATABASE_URL`/`REDIS_URL`, e `SUPABASE_*`
+**sem** prefixo `VITE_`, que o Vite nunca expõe).
 
 ## Estrutura
 
