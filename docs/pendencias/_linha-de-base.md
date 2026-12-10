@@ -917,14 +917,21 @@ As outras 155 tabelas/funcoes/edges auditadas tem consumidor real.
 **Duas pendencias que exigem decisao do dono, nao dropadas:**
 
 1. `sso_provider_domains` (criada em
-   `20261203220000_sso_empresarial_saml_oidc_scim.sql:91`): zero leitor e zero
-   escritor em todo o repo. As 3 tabelas-irmas da mesma feature SSO/SCIM
+   `20261203220000_sso_empresarial_saml_oidc_scim.sql:91`): **a nota anterior
+   deste arquivo ("zero leitor e zero escritor em todo o repo") estava
+   errada**, corrigida na auditoria de 12/12/2026. Escritor existe: trigger
+   `trg_sso_sync_provider_domains` (`:107`, `:133`) espelha
+   `sso_identity_providers.domains` a cada INSERT/UPDATE. Leitor existe: RPC
+   `resolve_sso_provider(_email)` (`:346`) responde provedor/empresa/issuer
+   por dominio do e-mail, com `GRANT SELECT` para `authenticated` (`:258`) e
+   tipo gerado em `types.ts:8989`. O gap real e de produto, nao de tabela:
+   **nenhuma tela nem edge chama `resolve_sso_provider`** — o front so
+   cadastra o provedor (`useSsoProviders.ts`), entao o usuario nunca e
+   redirecionado para o IdP. As 3 tabelas-irmas da mesma feature SSO/SCIM
    (`sso_identity_providers`, `scim_tokens`, `sso_group_role_mappings`) estao
    todas ligadas (`useSsoProviders.ts`, `AppRoutes.tsx`, `scim-v2/index.ts`) -
-   so essa ficou de fora. Parece feature SSO em andamento, faltando a
-   UI/RPC que cadastra dominios por provedor - nao e codigo morto para
-   dropar, e gap de implementacao. Nao reimplementar as pressas sem saber o
-   fluxo de verificacao de dominio que o dono quer.
+   esta nao e codigo morto para dropar. Falta desenhar o "entrar com SSO"
+   (quem redireciona, callback, mapeamento de papel) antes de escrever codigo.
 2. `session_recordings`: nunca recebe INSERT (confirmado de novo), mas **nao
    e mais totalmente orfa** como uma nota anterior deste arquivo supunha -
    `supabase/functions/_shared/lgpdPurge.ts:22` inclui essa tabela na lista
@@ -980,3 +987,21 @@ fluxo deste repo:**
 
 Nenhum outro worktree tinha estado uncommitted alem de ruido (`node_modules`,
 `deno.lock` de rodada local de teste).
+
+## Atualizacao 12/12/2026 - elos incompletos do Sentinela (auditoria de trabalho parcial)
+
+Dois registros deste arquivo estavam incompletos; ambos fechados:
+
+1. `interval_minutes` de `/admin/screen-capture-privacy`: o painel salvava,
+   a edge `dlp-policy-sync` devolvia e o agente **descartava** o campo (a
+   tela chegava a dizer isso em comentario). Agora `PolicySync` leva o valor
+   em `ScreenCapturePolicy.intervalMinutes` e `ScreenshotService`
+   reagenda o timer na hora (piso 1 min, teto 24 h). Verificado por
+   `src/test/screen-privacy-wiring.test.ts`.
+2. `sso_provider_domains`: a nota de 10/12/2026 afirmava zero leitor e zero
+   escritor; errado (trigger + RPC existem). Ver a correcao no item 1 da
+   secao anterior.
+
+`screenRecorder.ts` continua **nao religado por decisao**, nao por
+esquecimento: ver a decisao de 10/12/2026 acima (gravacao de tela exige
+desenho de autorizacao/consentimento/retencao antes do gatilho).

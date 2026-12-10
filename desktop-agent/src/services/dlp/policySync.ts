@@ -15,6 +15,8 @@ const REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 min
  */
 export interface ScreenCapturePolicy {
   blurSensitive: boolean;
+  /** `interval_minutes` do servidor; `null` mantém o intervalo do build. */
+  intervalMinutes: number | null;
   companyName: string | null;
   employeeName: string | null;
 }
@@ -24,6 +26,7 @@ export class PolicySync {
   private timer: NodeJS.Timeout | null = null;
   private screenCapturePolicy: ScreenCapturePolicy = {
     blurSensitive: false,
+    intervalMinutes: null,
     companyName: null,
     employeeName: null,
   };
@@ -80,7 +83,7 @@ export class PolicySync {
         classifiers: DLPClassifier[];
         policies: DLPPolicy[];
         fingerprints?: Fingerprint[];
-        screen_capture?: { blur_sensitive?: boolean };
+        screen_capture?: { blur_sensitive?: boolean; interval_minutes?: number | null };
         company_name?: string | null;
         employee_name?: string | null;
       };
@@ -93,6 +96,10 @@ export class PolicySync {
 
       this.screenCapturePolicy = {
         blurSensitive: json.screen_capture?.blur_sensitive === true,
+        intervalMinutes:
+          typeof json.screen_capture?.interval_minutes === "number"
+            ? json.screen_capture.interval_minutes
+            : null,
         companyName: json.company_name ?? this.screenCapturePolicy.companyName,
         employeeName: json.employee_name ?? this.screenCapturePolicy.employeeName,
       };
