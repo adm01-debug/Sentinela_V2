@@ -829,3 +829,75 @@ componente fica orfao de proposito, nao por esquecimento.
 
 `SessionTimeoutWarning`, ao contrario, **esta montado**: `SessionTimeoutGuard.tsx:2`
 importa e `:18` renderiza, e o guard e montado em `AuthDependentProviders.tsx:32`.
+
+## Atualizacao 10/12/2026 - sessao autopilot (varredura de defeito replicado + fechamentos)
+
+### `SecurityBadge` deixou de ser orfao (fechamento da pendencia acima)
+
+A pendencia registrada na secao anterior foi resolvida na mesma sessao, pela
+PR #575: `useSecurity` passou a ser consumido via contexto unico
+(`src/providers/SecurityProvider.tsx`, novo), `SessionTimeoutGuard` e o selo
+compartilham a mesma instancia, e `Header.tsx:222` monta `<SecurityBadge />`.
+Evidencia na propria PR: `src/test/security-provider-singleton.test.tsx` prova
+`signOut` 1x e `toast` 1x apos 16 min de inatividade com os dois consumidores
+montados. Confirmado em `db6820c91` (apos o merge de #575 e #576): import e
+render presentes em `Header.tsx`. Nao e mais pendencia.
+
+### Defeito replicado em 3 telas: `capture_url` bruto como `<img src>` (PRs #578/#579/#580)
+
+Mesma causa raiz do que a PR #451 (02/12) ja corrigira em `useScreenshots.ts`:
+`screen_captures.capture_url` guarda URL completa (linha antiga) OU caminho
+relativo ao bucket privado `violation-screenshots` (linha do
+`agent-collector`, a maioria em produção). Usar o valor bruto num `<img src>`
+so funciona no primeiro caso. A correcao de 02/12 ficou isolada na galeria
+`/screenshots` — tres outros consumidores da mesma coluna reimplementavam a
+leitura sem a resolucao:
+
+| Onde                                                         | Efeito medido                                                                                                                                   | PR   |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| `ScreenshotViewerDialog.tsx` (modal no `EmployeeDetailPage`) | imagem quebrada para toda captura do agente                                                                                                     | #578 |
+| `ScreenCapturesCard.tsx` (painel de capturas recentes)       | `onError` caia num placeholder silencioso — ninguem notava                                                                                      | #578 |
+| `ViolationTimelineDialog.tsx` (linha do tempo de violacao)   | imagem quebrada + `cap.capture_url ?` usava o bruto como "tem captura?"                                                                         | #578 |
+| `ocr-screenshot/index.ts` (servidor, nao front)              | `capture_url.split('/').slice(-2)` descartava o 1o segmento do caminho de 3 partes do agente; `.download()` falhava para toda captura do agente | #579 |
+| `LiveViewCard.tsx` (cartao "Live View" em `/monitoring`)     | lia `session_recordings`, tabela sem nenhum `INSERT` em todo o repositorio — nunca mostrou nada, para ninguem, desde sempre                     | #580 |
+
+`useScreenshots.ts` ganhou `resolveDisplayUrls` (exportada, resolucao em
+lote) para os consumidores do front; `ocr-screenshot` ganhou
+`capturePath.ts` (`resolveStoragePath`), equivalente do lado do servidor.
+`LiveViewCard` resolve localmente (`isAbsoluteUrl` + `createSignedUrl`, sem
+depender de #578 ainda nao mergeada) — reaproveitar `resolveDisplayUrls` ali
+fica marcado como pendencia pequena para quando #578 mergear.
+
+**As tres PRs (#578, #579, #580) estavam abertas, com CI em andamento, no
+momento em que esta nota foi escrita** — nenhuma delas mergeada ainda. Quem
+ler isto depois confira o estado real em `gh api .../pulls/578` (etc.) antes
+de assumir "resolvido"; o codigo so reflete a correcao apos o merge.
+
+Varredura feita para garantir que nao sobrou um 6o lugar com o mesmo defeito:
+`git grep` por `split\('/'\)\.slice\(-` e por toda coluna nomeada
+`*screenshot_url*`/`*storage_path*` em `src/` e `supabase/functions/`.
+`security_violations.screenshot_url` e `recording_chunks.storage_path` **nao
+tem o defeito**: o primeiro e validado por Zod (`z.string().url()`) na
+escrita, o segundo e sempre resolvido por `createSignedUrls` antes de usar.
+`notify-dispute-decision` e `notify-new-device` nao tocam caminho de storage.
+
+Pendencia pequena que sobra, fora de escopo das PRs acima: religar o
+`screenRecorder.ts` do agente desktop (gravacao em trechos,
+`upload-recording-chunk`) nao tem _nenhum_ ponto de disparo — nem botao no
+admin, nem edge de pedido, nem listener no agente. Diferente do caso do
+`LiveViewCard`, aqui nao basta trocar a fonte de dados: falta desenhar o
+fluxo de autorizacao (quem pede, quem consente, como o agente fica sabendo).
+Documentado para nao ser reimplementado as pressas sem esse desenho.
+
+**Decisao (10/12/2026, sob autorizacao do dono): nao religar agora.** Nao e
+pendencia aberta esperando execucao — e decisao tomada. Gravacao de tela e
+dado sensivel (LGPD); abrir o gatilho sem desenhar antes quem autoriza, como
+o funcionario e avisado e por quanto tempo o trecho fica guardado cria uma
+feature de vigilancia sem controle de acesso, pior que nao ter a feature.
+`live-view.md` ja cobre a necessidade real (ver tela em tempo real, via
+WebRTC) — `screenRecorder.ts` grava em disco para reproducao posterior, um
+produto diferente, nao um bug a terminar. Reabrir isto exige decisao de
+produto do dono (quem pode solicitar, retencao, consentimento do
+funcionario) antes de qualquer linha de codigo; sem isso, a instrucao
+permanente de "nao perder trabalho parcial" nao se aplica — nao ha trabalho
+parcial aqui, ha uma funcionalidade cujo desenho de autorizacao nunca existiu.
