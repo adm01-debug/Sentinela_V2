@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "021873ba6799df5da4a6f85ae4fdf1315a67da6f",
+  "sha": "26d71df686cfd3ef14e2406a25e1ffc486399c86",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-10 11:33 UTC",
+  "generated_at": "2026-12-10 21:09 UTC",
   "files_total": 2169,
   "code_files": 1826,
-  "code_lines": 233934
+  "code_lines": 233970
  },
  "version": "1.3.2",
- "facts_hash": "b880752f69a6d94e",
+ "facts_hash": "b05bd34d38323aa5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35515,7 +35515,7 @@
   {
    "module": "desktop-agent",
    "files": 40,
-   "lines": 5156,
+   "lines": 5183,
    "tables": [],
    "exports": [
     "electron.vite.config.ts: defineConfig",
@@ -37087,7 +37087,7 @@
   {
    "module": "src/test",
    "files": 135,
-   "lines": 22996,
+   "lines": 23005,
    "tables": [
     "application_rules",
     "badges",
@@ -61280,6 +61280,12 @@
    },
    {
     "file": "desktop-agent/src/services/screenshot.ts",
+    "name": "aplicarIntervalo",
+    "params": "intervalMinutes: number | null | undefined",
+    "body": "if (typeof intervalMinutes !== \"number\" || !Number.isFinite(intervalMinutes)) return; // Piso de 1 min (captura em rajada derruba o `agent-collector`) e teto de // 24 h (valor absurdo nunca desliga a coleta de evidência por engano). const minutos = Math.min(1440, Math.max(1, Math.round(intervalMinutes))); const alvo = minutos * 60 * 1000; if (alvo === this.captureIntervalMs) return; this.captureIntervalMs = alvo; log.info(`Screenshot interval: ${minutos} min`); if (this.timer) { clearInterval(th …"
+   },
+   {
+    "file": "desktop-agent/src/services/screenshot.ts",
     "name": "applyPrivacy",
     "params": "imgBuffer: Buffer, ctx: { windowTitle: string; url: string; watermarkId: string; capturedAt: Date }",
     "body": "image: Buffer; privacyMode: \"off\" | \"blur\"; redacted: boolean; classifiers: string[]; regions: number; contentHash: string; /** SHA-256 da imagem antes de redacao e marca d'agua (US-F2-03). */ originalHash: string; /** `true` quando o OCR nao rodou ou falhou: a imagem nao foi verificada. */ dlpUnverified: boolean; /** Latencia do OCR em nuvem, ou `null` quando nem foi chamado. */ ocrCloudMs: number | null; /** Por que a nuvem foi acionada (US-F3-03). */ ocrCloudReason: string | null; /** Latenci …"
@@ -69929,6 +69935,10 @@
    {
     "file": "src/test/screen-privacy-wiring.test.ts",
     "name": "a política vem do servidor: edge devolve blur_sensitive e o agente consome"
+   },
+   {
+    "file": "src/test/screen-privacy-wiring.test.ts",
+    "name": "interval_minutes salvo no admin chega ao agendador de captura do agente"
    },
    {
     "file": "src/test/screen-privacy-wiring.test.ts",
@@ -88647,7 +88657,7 @@
   },
   "desktop-agent/src/services/screenshot.ts": {
    "path": "desktop-agent/src/services/screenshot.ts",
-   "lines": 405,
+   "lines": 425,
    "exports": [
     "class ScreenshotService"
    ],
@@ -88656,6 +88666,11 @@
     "jpeg-js indisponivel: captura bloqueada pela politica privacy-first"
    ],
    "calc_fns": [
+    {
+     "name": "aplicarIntervalo",
+     "params": "intervalMinutes: number | null | undefined",
+     "body": "if (typeof intervalMinutes !== \"number\" || !Number.isFinite(intervalMinutes)) return; // Piso de 1 min (captura em rajada derruba o `agent-collector`) e teto de // 24 h (valor absurdo nunca desliga a coleta de evidência por engano). const minutos = Math.min(1440, Math.max(1, Math.round(intervalMinutes))); const alvo = minutos * 60 * 1000; if (alvo === this.captureIntervalMs) return; this.captureIntervalMs = alvo; log.info(`Screenshot interval: ${minutos} min`); if (this.timer) { clearInterval(th …"
+    },
     {
      "name": "applyPrivacy",
      "params": "imgBuffer: Buffer, ctx: { windowTitle: string; url: string; watermarkId: string; capturedAt: Date }",
@@ -88857,7 +88872,7 @@
   },
   "desktop-agent/src/services/dlp/policySync.ts": {
    "path": "desktop-agent/src/services/dlp/policySync.ts",
-   "lines": 105,
+   "lines": 112,
    "exports": [
     "interface ScreenCapturePolicy",
     "class PolicySync"
@@ -117935,13 +117950,14 @@
   },
   "src/test/screen-privacy-wiring.test.ts": {
    "path": "src/test/screen-privacy-wiring.test.ts",
-   "lines": 63,
+   "lines": 72,
    "is_test": true,
    "tests": [
     "modo privacy-first das capturas",
     "migration cria as colunas que o agente e a UI usam",
     "agente aplica a política antes de enviar e não manda a tela crua se falhar",
     "a política vem do servidor: edge devolve blur_sensitive e o agente consome",
+    "interval_minutes salvo no admin chega ao agendador de captura do agente",
     "agent-collector persiste privacidade e aceita incidente de DLP do agente"
    ]
   },
@@ -128338,10 +128354,23 @@
   }
  },
  "git": {
-  "sha": "021873ba6799df5da4a6f85ae4fdf1315a67da6f",
+  "sha": "26d71df686cfd3ef14e2406a25e1ffc486399c86",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "26d71df68",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix: intervalo de captura salvo no painel passa a valer no agente (#585)",
+    "files": [
+     "desktop-agent/src/services/dlp/policySync.ts",
+     "desktop-agent/src/services/screenshot.ts",
+     "docs/pendencias/_linha-de-base.md",
+     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
+     "src/test/screen-privacy-wiring.test.ts"
+    ]
+   },
    {
     "sha": "021873ba6",
     "date": "2026-12-10",
@@ -128752,52 +128781,12 @@
      "src/hooks/__tests__/useLocalStorage.test.ts",
      "src/hooks/__tests__/usePagination.test.ts"
     ]
-   },
-   {
-    "sha": "231aeb790",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(desktop): empacotar e inicializar o agente no macOS e no Linux (#534)",
-    "files": [
-     ".github/workflows/desktop-build.yml",
-     ".gitignore",
-     "desktop-agent/package.json",
-     "desktop-agent/renderer/permission-onboarding.html",
-     "desktop-agent/resources/entitlements.mac.plist",
-     "desktop-agent/resources/icon.icns",
-     "desktop-agent/resources/icon.ico",
-     "desktop-agent/resources/icon.png",
-     "desktop-agent/resources/icons/1024x1024.png",
-     "desktop-agent/resources/icons/128x128.png",
-     "desktop-agent/resources/icons/16x16.png",
-     "desktop-agent/resources/icons/256x256.png",
-     "desktop-agent/resources/icons/32x32.png",
-     "desktop-agent/resources/icons/48x48.png",
-     "desktop-agent/resources/icons/512x512.png",
-     "desktop-agent/resources/icons/64x64.png",
-     "desktop-agent/scripts/install-systemd.sh",
-     "desktop-agent/scripts/postinst.sh",
-     "desktop-agent/scripts/sentinela-agent.service",
-     "desktop-agent/src/main.ts",
-     "desktop-agent/src/preload.ts",
-     "desktop-agent/src/services/displayServer.test.ts",
-     "desktop-agent/src/services/displayServer.ts",
-     "desktop-agent/src/services/onboarding.test.ts",
-     "desktop-agent/src/services/onboarding.ts",
-     "desktop-agent/src/services/permissions.test.ts",
-     "desktop-agent/src/services/permissions.ts",
-     "desktop-agent/src/services/portalScreenshot.test.ts",
-     "desktop-agent/src/services/portalScreenshot.ts",
-     "desktop-agent/src/services/screenshot.ts",
-     "docs/AGENTE_MACOS_LINUX.md",
-     "docs/ROADMAP_Q1_2026.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    6
+    7
    ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
@@ -128805,10 +128794,6 @@
    ],
    [
     ".github/workflows/contexto.yml",
-    4
-   ],
-   [
-    ".github/workflows/desktop-build.yml",
     4
    ],
    [
@@ -128832,8 +128817,8 @@
     3
    ],
    [
-    "desktop-agent/src/main.ts",
-    2
+    ".github/workflows/desktop-build.yml",
+    3
    ],
    [
     "src/layouts/MainLayout.tsx",
@@ -128873,6 +128858,10 @@
    ],
    [
     ".github/workflows/release.yml",
+    2
+   ],
+   [
+    ".github/workflows/security-scan.yml",
     2
    ]
   ]

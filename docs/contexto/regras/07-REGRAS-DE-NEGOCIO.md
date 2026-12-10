@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `021873ba67` · branch `main` · 2026-12-10 11:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26d71df686` · branch `main` · 2026-12-10 21:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1844,6 +1844,10 @@ _nenhum item encontrado_
   ```
   return display === "x11" || display === "not-linux";
   ```
+- **aplicarIntervalo(intervalMinutes: number | null | undefined)** — `desktop-agent/src/services/screenshot.ts`
+  ```
+  if (typeof intervalMinutes !== "number" || !Number.isFinite(intervalMinutes)) return; // Piso de 1 min (captura em rajada derruba o `agent-collector`) e teto de // 24 h (valor absurdo nunca desliga a coleta de evidência por engano). const minutos = Math.min(1440, Math.max(1, Math.round(intervalMinutes))); const alvo = minutos * 60 * 1000; if (alvo === this.captureIntervalMs) return; this.captureIntervalMs = alvo; log.info(`Screenshot interval: ${minutos} min`); if (this.timer) { clearInterval(th …
+  ```
 - **applyPrivacy(imgBuffer: Buffer, ctx: { windowTitle: string; url: string; watermarkId: string; capturedAt: Date })** — `desktop-agent/src/services/screenshot.ts`
   ```
   image: Buffer; privacyMode: "off" | "blur"; redacted: boolean; classifiers: string[]; regions: number; contentHash: string; /** SHA-256 da imagem antes de redacao e marca d'agua (US-F2-03). */ originalHash: string; /** `true` quando o OCR nao rodou ou falhou: a imagem nao foi verificada. */ dlpUnverified: boolean; /** Latencia do OCR em nuvem, ou `null` quando nem foi chamado. */ ocrCloudMs: number | null; /** Por que a nuvem foi acionada (US-F3-03). */ ocrCloudReason: string | null; /** Latenci …
@@ -3009,7 +3013,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2398 testes em 189 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2399 testes em 189 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3116,6 +3120,7 @@ _nenhum item encontrado_
 | `src/test/performance-budget.test.ts` | 6 | performanceBudget · auditPerformanceBudget · returns empty array when DOM is within budget · createRenderTracker … |
 | `src/test/request-dedup.test.ts` | 6 | requestDedup · deduplicates concurrent identical requests · allows new request after previous completes · does not deduplicate different keys … |
 | `src/test/scheduled-report-executions.test.tsx` | 6 | useScheduledReportsPage - execucoes · carrega o historico de report_logs com o nome do agendamento · filtra report_logs pelos agendamentos visiveis · nao consulta report_logs quando nao existe agendamento … |
+| `src/test/screen-privacy-wiring.test.ts` | 6 | modo privacy-first das capturas · migration cria as colunas que o agente e a UI usam · agente aplica a política antes de enviar e não manda a tela crua se falhar · a política vem do servidor: edge devolve blur_sensitive e o agente consome … |
 | `src/test/screenshot-viewer-dialog.test.tsx` | 6 | ScreenshotViewerDialog · usa a URL já assinada (data.url), não o caminho bruto do bucket · chama o hook com o id recebido, e nenhuma consulta direta · passa null para o hook quando não há captura selecionada, e o diálogo fecha … |
 | `src/test/slack-observability-cards.test.tsx` | 6 | observabilidade Slack - cards ligados a tabela real · integracoes le slack_integrations e mostra o nome da integracao · DLQ le slack_notification_dlq · uptime le slack_delivery_events e slack_integrations … |
 | `src/test/sso-empresarial-wiring.test.ts` | 6 | SSO empresarial · a tela de SSO está registrada na rota protegida de admin e no menu · a edge function scim-v2 está publicada, no catálogo do painel e aceita o token sem JWT · o endpoint SCIM autentica pelo token e nunca aceita token revogado … |
@@ -3141,7 +3146,6 @@ _nenhum item encontrado_
 | `src/test/policy-acknowledgment-insert.test.ts` | 5 | insertAcknowledgment · grava um aceite por politica vigente, vinculado pela policy_id · regrava sem policy_id quando a coluna ainda nao existe no banco · propaga erro que nao seja de coluna ausente … |
 | `src/test/reset-password-page.test.tsx` | 5 | ResetPasswordPage · mostra link invalido quando nao existe sessao de recovery · mostra erro quando o hash traz link expirado · troca a senha quando existe sessao de recovery … |
 | `src/test/rota-politicas-monitoramento.test.ts` | 5 | rota publica /monitoring-policies · registra a rota publica fora dos guards · a rota publica nao esta dentro do bloco protegido por AuthGuard · a pagina nao importa supabase: precisa abrir sem sessao … |
-| `src/test/screen-privacy-wiring.test.ts` | 5 | modo privacy-first das capturas · migration cria as colunas que o agente e a UI usam · agente aplica a política antes de enviar e não manda a tela crua se falhar · a política vem do servidor: edge devolve blur_sensitive e o agente consome … |
 | `src/test/violation-rules-page.test.tsx` | 5 | ViolationRulesPage · oferece os tipos aceitos pelo banco e nenhum tipo inexistente · abre o formulario de criacao e so salva com valor preenchido · lista a regra com severidade e permite alternar o status … |
 | `e2e/auth.spec.ts` | 4 | deve exibir o formulario de login · deve barrar o envio com campos vazios · deve rejeitar email com formato invalido · deve alternar a visibilidade da senha |
 | `e2e/verify-report.spec.ts` | 4 | exibe o formulario de verificacao sem exigir login · botao de verificar so habilita com ID preenchido · ID so com espacos mantem o botao desabilitado · a assinatura SHA-256 e opcional |
