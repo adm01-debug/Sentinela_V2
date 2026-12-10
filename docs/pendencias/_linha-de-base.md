@@ -888,3 +888,16 @@ admin, nem edge de pedido, nem listener no agente. Diferente do caso do
 `LiveViewCard`, aqui nao basta trocar a fonte de dados: falta desenhar o
 fluxo de autorizacao (quem pede, quem consente, como o agente fica sabendo).
 Documentado para nao ser reimplementado as pressas sem esse desenho.
+
+**Decisao (10/12/2026, sob autorizacao do dono): nao religar agora.** Nao e
+pendencia aberta esperando execucao — e decisao tomada. Gravacao de tela e
+dado sensivel (LGPD); abrir o gatilho sem desenhar antes quem autoriza, como
+o funcionario e avisado e por quanto tempo o trecho fica guardado cria uma
+feature de vigilancia sem controle de acesso, pior que nao ter a feature.
+`live-view.md` ja cobre a necessidade real (ver tela em tempo real, via
+WebRTC) — `screenRecorder.ts` grava em disco para reproducao posterior, um
+produto diferente, nao um bug a terminar. Reabrir isto exige decisao de
+produto do dono (quem pode solicitar, retencao, consentimento do
+funcionario) antes de qualquer linha de codigo; sem isso, a instrucao
+permanente de "nao perder trabalho parcial" nao se aplica — nao ha trabalho
+parcial aqui, ha uma funcionalidade cujo desenho de autorizacao nunca existiu.
