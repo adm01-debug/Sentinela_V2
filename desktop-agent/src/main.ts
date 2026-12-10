@@ -28,6 +28,7 @@ import { IdleDetector } from "./services/idleDetector";
 import { ClipboardDLP } from "./services/dlp/clipboardDLP";
 import { PolicySync } from "./services/dlp/policySync";
 import { ViolationNotifier } from "./services/violationNotifier";
+import { FileTransferWatcher } from "./services/fileTransferWatcher";
 import { requestPermissions, buildPermissionReport } from "./services/permissions";
 import { detectDisplayServer, captureDiagnosis } from "./services/displayServer";
 import { pendingPermissionSteps, settingsUrl, describePending } from "./services/onboarding";
@@ -73,6 +74,7 @@ let idleDetector: IdleDetector;
 let clipboardDLP: ClipboardDLP;
 let policySync: PolicySync;
 let violationNotifier: ViolationNotifier;
+let fileTransferWatcher: FileTransferWatcher;
 
 // Auto-launch
 const autoLauncher = new AutoLaunch({
@@ -380,6 +382,15 @@ async function _initializeServicesImpl(): Promise<void> {
   violationNotifier = new ViolationNotifier(agentKey, os.hostname());
   violationNotifier.start();
 
+  // Vigia de transferencia de arquivo (DLP) — existia pronto, com edge
+  // (ingest-file-transfer) e tabela (file_transfers) do lado do servidor,
+  // nunca importado aqui. Mesmo gate de consentimento que as demais coletas
+  // (keystroke, app tracker etc.): nao tem overlay propria porque o aviso
+  // geral de monitoramento (TOS do funcionario) ja cobre a transferencia de
+  // arquivo, igual cobre digitacao e apps usados.
+  fileTransferWatcher = new FileTransferWatcher(agentKey);
+  fileTransferWatcher.start();
+
   // Auto-updater
   autoUpdaterService = new AutoUpdaterService();
   autoUpdaterService.start();
@@ -415,6 +426,7 @@ async function stopServices(): Promise<void> {
   clipboardDLP?.stop();
   policySync?.stop();
   violationNotifier?.stop();
+  fileTransferWatcher?.stop();
 
   if (isAuthenticated) {
     dataSender?.send("logout", {
