@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db6820c911` · branch `main` · 2026-12-10 01:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2456de390` · branch `main` · 2026-12-10 02:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -360,10 +360,10 @@ _nenhum item encontrado_
 | status | valor `installed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useServiceWorker.ts` |
 | status | valor `half-open` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/circuitBreaker.ts` |
 | coluna | coluna `role` usada no código não existe no schema de `reports` |  |
-| coluna | coluna `source` usada no código não existe no schema de `security_violations` |  |
 | coluna | coluna `ocr_cloud_ms` usada no código não existe no schema de `screen_captures` |  |
 | coluna | coluna `ocr_cloud_reason` usada no código não existe no schema de `screen_captures` |  |
 | coluna | coluna `ocr_ms` usada no código não existe no schema de `screen_captures` |  |
+| coluna | coluna `source` usada no código não existe no schema de `security_violations` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `employees` |  |
 | coluna | coluna `policy_id` usada no código não existe no schema de `policy_acknowledgments` |  |
 | coluna | coluna `company_id` usada no código não existe no schema de `profiles` |  |

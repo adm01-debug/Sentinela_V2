@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "db6820c911c6f429ce72dca5250108af7fdd8a3a",
+  "sha": "b2456de3904d94d91f7c0ecaf95f462a43c0732d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-10 01:17 UTC",
-  "files_total": 2163,
-  "code_files": 1820,
-  "code_lines": 233397
+  "generated_at": "2026-12-10 02:09 UTC",
+  "files_total": 2168,
+  "code_files": 1825,
+  "code_lines": 233918
  },
  "version": "1.3.2",
- "facts_hash": "24ec87cc4fdb4a0a",
+ "facts_hash": "93a4bd3fecc8af04",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -268,8 +268,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 970,
-   ".tsx": 616,
+   ".ts": 973,
+   ".tsx": 618,
    ".sql": 181,
    ".mjs": 38,
    ".js": 6,
@@ -29159,14 +29159,13 @@
      "keystroke_logs",
      "productivity_logs",
      "screen_captures",
-     "session_recordings",
      "violation_rules"
     ],
     "invokes_transitive": [
      "ocr-screenshot"
     ],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "/organization/chart",
@@ -29259,6 +29258,7 @@
     "file": "src/pages/ViolationsPage.tsx",
     "component": "ViolationsPage",
     "tables_transitive": [
+     "employees",
      "profiles",
      "report_signatures",
      "screen_captures",
@@ -29267,13 +29267,14 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 48
+    "deps_count": 49
    },
    {
     "path": "/violations/:id",
     "file": "src/pages/ViolationDetailPage.tsx",
     "component": "ViolationDetailPage",
     "tables_transitive": [
+     "employees",
      "profiles",
      "screen_captures",
      "security_violations",
@@ -29287,7 +29288,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 42
    },
    {
     "path": "/work-schedules",
@@ -29502,7 +29503,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 120
+    "deps_count": 121
    },
    {
     "path": "ROUTES.HELP",
@@ -35544,7 +35545,7 @@
   {
    "module": "desktop-agent",
    "files": 40,
-   "lines": 5144,
+   "lines": 5156,
    "tables": [],
    "exports": [
     "electron.vite.config.ts: defineConfig",
@@ -35917,7 +35918,7 @@
   {
    "module": "src/components",
    "files": 389,
-   "lines": 45128,
+   "lines": 45208,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -35929,7 +35930,6 @@
     "screen_captures",
     "security_policies",
     "security_violations",
-    "session_recordings",
     "slack_delivery_events",
     "slack_integrations",
     "slack_notification_dlq",
@@ -36232,7 +36232,7 @@
   {
    "module": "src/hooks",
    "files": 512,
-   "lines": 41082,
+   "lines": 41115,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37116,8 +37116,8 @@
   },
   {
    "module": "src/test",
-   "files": 132,
-   "lines": 22698,
+   "files": 135,
+   "lines": 22996,
    "tables": [
     "application_rules",
     "badges",
@@ -37241,6 +37241,7 @@
     "src/test/keystroke-details.test.tsx",
     "src/test/lgpd-flow.test.ts",
     "src/test/lightbox-screenshot.test.tsx",
+    "src/test/live-view-card.test.tsx",
     "src/test/mfa-guard.test.tsx",
     "src/test/mfa-simulator.test.ts",
     "src/test/mitre-mapping.test.tsx",
@@ -37251,8 +37252,7 @@
     "src/test/osm-map.test.tsx",
     "src/test/performance-budget.test.ts",
     "src/test/permission-guard.test.tsx",
-    "src/test/plan-change-requests.test.tsx",
-    "src/test/policy-ack-pendings.test.ts"
+    "src/test/plan-change-requests.test.tsx"
    ]
   },
   {
@@ -37541,8 +37541,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 115,
-   "lines": 20283,
+   "files": 117,
+   "lines": 20381,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37643,7 +37643,8 @@
     "auth.ts: requireUserOrServiceRole, callerCompanyId",
     "db.ts: Row, Call, state, resetState, createClient, deletes",
     "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit",
-    "serve.ts: serve"
+    "serve.ts: serve",
+    "capturePath.ts: resolveStoragePath"
    ],
    "docs": [
     "halfSpaceTrees.ts: Half-Space Trees (HST) — streaming variant of Isolation Forest. Anomaly score in [0,1]: higher = more anomalous. No external dependencies; works in Deno edge runtime. Reference: Tan, Ting, Liu (2011) \"Fast Anomaly Detection for Streaming Data\"",
@@ -39139,8 +39140,8 @@
    },
    "screen_captures": {
     "select": [
+     "src/components/LiveViewCard.tsx",
      "src/components/ScreenCapturesCard.tsx",
-     "src/components/timeline/ScreenshotViewerDialog.tsx",
      "src/components/violations/ViolationTimelineDialog.tsx",
      "src/hooks/useDailyJourney.ts",
      "src/hooks/useOcrTelemetria.ts",
@@ -39247,11 +39248,6 @@
     ],
     "delete": [
      "src/hooks/useSensitiveKeywordsPage.ts"
-    ]
-   },
-   "session_recordings": {
-    "select": [
-     "src/components/LiveViewCard.tsx"
     ]
    },
    "settings_audit_log": {
@@ -40449,9 +40445,6 @@
     "is_active",
     "keyword",
     "updated_at"
-   ],
-   "session_recordings": [
-    "employee_name"
    ],
    "settings_audit_log": [
     "action",
@@ -41870,6 +41863,7 @@
    "rate_limit_buckets",
    "rate_limit_violations",
    "scheduled_report_settings",
+   "session_recordings",
    "sso_provider_domains",
    "sync_logs",
    "team_members",
@@ -41879,10 +41873,6 @@
    {
     "table": "reports",
     "column": "role"
-   },
-   {
-    "table": "security_violations",
-    "column": "source"
    },
    {
     "table": "screen_captures",
@@ -41895,6 +41885,10 @@
    {
     "table": "screen_captures",
     "column": "ocr_ms"
+   },
+   {
+    "table": "security_violations",
+    "column": "source"
    },
    {
     "table": "employees",
@@ -55841,7 +55835,7 @@
    {
     "file": "src/hooks/useScreenshots.ts",
     "name": "CAPTURES_BUCKET",
-    "value": "'violation-screenshots'"
+    "value": "\"violation-screenshots\""
    },
    {
     "file": "src/hooks/useScreenshots.ts",
@@ -68351,6 +68345,30 @@
     "name": "descreve a imagem para quem nao ve a foto"
    },
    {
+    "file": "src/test/live-view-card.test.tsx",
+    "name": "LiveViewCard lê a tabela certa"
+   },
+   {
+    "file": "src/test/live-view-card.test.tsx",
+    "name": "mostra a captura real de screen_captures, não "
+   },
+   {
+    "file": "src/test/live-view-card.test.tsx",
+    "name": "resolve caminho de bucket (linha do agente) para URL assinada"
+   },
+   {
+    "file": "src/test/live-view-card.test.tsx",
+    "name": "URL absoluta (linha antiga) não chama o storage"
+   },
+   {
+    "file": "src/test/live-view-card.test.tsx",
+    "name": "assina a atualização em tempo real na tabela screen_captures, não session_recordings"
+   },
+   {
+    "file": "src/test/live-view-card.test.tsx",
+    "name": "sem captura nenhuma, continua dizendo "
+   },
+   {
     "file": "src/test/mfa-guard.test.tsx",
     "name": "MFAGuard"
    },
@@ -69443,6 +69461,46 @@
     "name": "bloqueia o envio enquanto as senhas nao coincidem"
    },
    {
+    "file": "src/test/resolve-display-urls.test.ts",
+    "name": "resolveDisplayUrls"
+   },
+   {
+    "file": "src/test/resolve-display-urls.test.ts",
+    "name": "URL absoluta passa direto, sem chamar o storage"
+   },
+   {
+    "file": "src/test/resolve-display-urls.test.ts",
+    "name": "caminho de bucket ganha URL assinada, em UMA chamada para N caminhos"
+   },
+   {
+    "file": "src/test/resolve-display-urls.test.ts",
+    "name": "mistura absoluta e caminho na mesma lista, cada uma resolvida do jeito certo"
+   },
+   {
+    "file": "src/test/resolve-display-urls.test.ts",
+    "name": "caminho repetido vira uma única entrada pedida ao storage"
+   },
+   {
+    "file": "src/test/resolve-display-urls.test.ts",
+    "name": "nulo, vazio e espaço em branco não entram no lote, e não aparecem no mapa"
+   },
+   {
+    "file": "src/test/resolve-display-urls.test.ts",
+    "name": "caminho que o storage não devolveu fica fora do mapa (chamador decide o fallback)"
+   },
+   {
+    "file": "src/test/resolve-display-urls.test.ts",
+    "name": "os outros dois lugares que desenham capture_url usam o resolvedor"
+   },
+   {
+    "file": "src/test/resolve-display-urls.test.ts",
+    "name": "ScreenCapturesCard não lê mais capture_url bruto para o <img>"
+   },
+   {
+    "file": "src/test/resolve-display-urls.test.ts",
+    "name": "ViolationTimelineDialog não lê mais capture_url bruto para o <img>"
+   },
+   {
     "file": "src/test/retention-policies.test.tsx",
     "name": "resolveEffectiveRetention"
    },
@@ -69905,6 +69963,30 @@
    {
     "file": "src/test/screen-privacy-wiring.test.ts",
     "name": "agent-collector persiste privacidade e aceita incidente de DLP do agente"
+   },
+   {
+    "file": "src/test/screenshot-viewer-dialog.test.tsx",
+    "name": "ScreenshotViewerDialog"
+   },
+   {
+    "file": "src/test/screenshot-viewer-dialog.test.tsx",
+    "name": "usa a URL já assinada (data.url), não o caminho bruto do bucket"
+   },
+   {
+    "file": "src/test/screenshot-viewer-dialog.test.tsx",
+    "name": "chama o hook com o id recebido, e nenhuma consulta direta"
+   },
+   {
+    "file": "src/test/screenshot-viewer-dialog.test.tsx",
+    "name": "passa null para o hook quando não há captura selecionada, e o diálogo fecha"
+   },
+   {
+    "file": "src/test/screenshot-viewer-dialog.test.tsx",
+    "name": "mostra o texto OCR quando existe, e nada quando não existe"
+   },
+   {
+    "file": "src/test/screenshot-viewer-dialog.test.tsx",
+    "name": "não encontrado é distinto de carregando"
    },
    {
     "file": "src/test/security-extended.test.ts",
@@ -87507,11 +87589,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `source` usada no código não existe no schema de `security_violations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `ocr_cloud_ms` usada no código não existe no schema de `screen_captures`",
     "where": []
    },
@@ -87523,6 +87600,11 @@
    {
     "kind": "coluna",
     "msg": "coluna `ocr_ms` usada no código não existe no schema de `screen_captures`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `source` usada no código não existe no schema de `security_violations`",
     "where": []
    },
    {
@@ -88149,7 +88231,7 @@
   },
   "desktop-agent/src/main.ts": {
    "path": "desktop-agent/src/main.ts",
-   "lines": 610,
+   "lines": 622,
    "env": [
     "DBUS_SESSION_BUS_ADDRESS",
     "XDG_DESKTOP_PORTAL_DIR"
@@ -91214,23 +91296,29 @@
   },
   "src/components/LiveViewCard.tsx": {
    "path": "src/components/LiveViewCard.tsx",
-   "lines": 214,
+   "lines": 259,
    "exports": [
     "const LiveViewCard"
    ],
    "tables": [
     {
-     "table": "session_recordings",
+     "table": "screen_captures",
      "op": "select"
     },
     {
-     "table": "session_recordings",
+     "table": "screen_captures",
      "op": "select"
     }
    ],
    "table_cols": {
-    "session_recordings": [
-     "employee_name"
+    "screen_captures": [
+     "app_name",
+     "capture_url",
+     "captured_at",
+     "device",
+     "employee_name",
+     "id",
+     "window_title"
     ]
    },
    "channels": [
@@ -91585,7 +91673,7 @@
   },
   "src/components/ScreenCapturesCard.tsx": {
    "path": "src/components/ScreenCapturesCard.tsx",
-   "lines": 621,
+   "lines": 635,
    "exports": [
     "const ScreenCapturesCard"
    ],
@@ -94010,28 +94098,10 @@
   },
   "src/components/timeline/ScreenshotViewerDialog.tsx": {
    "path": "src/components/timeline/ScreenshotViewerDialog.tsx",
-   "lines": 87,
+   "lines": 78,
    "exports": [
     "function ScreenshotViewerDialog"
-   ],
-   "tables": [
-    {
-     "table": "screen_captures",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "screen_captures": [
-     "app_name",
-     "capture_url",
-     "captured_at",
-     "device",
-     "employee_name",
-     "extracted_text",
-     "id",
-     "window_title"
-    ]
-   }
+   ]
   },
   "src/components/timeline/TeamComparisonCard.tsx": {
    "path": "src/components/timeline/TeamComparisonCard.tsx",
@@ -95420,7 +95490,7 @@
   },
   "src/components/violations/ViolationTimelineDialog.tsx": {
    "path": "src/components/violations/ViolationTimelineDialog.tsx",
-   "lines": 523,
+   "lines": 553,
    "exports": [
     "function ViolationTimelineDialog"
    ],
@@ -106291,13 +106361,14 @@
   },
   "src/hooks/useScreenshots.ts": {
    "path": "src/hooks/useScreenshots.ts",
-   "lines": 178,
+   "lines": 211,
    "exports": [
     "const CAPTURES_BUCKET",
     "const CAPTURES_LIMIT",
     "interface Screenshot",
     "const isAbsoluteUrl",
     "const dayBounds",
+    "function resolveDisplayUrls",
     "const useScreenshots",
     "const useDeleteScreenshot",
     "const useScreenshot"
@@ -106325,7 +106396,9 @@
      "app_name",
      "capture_url",
      "captured_at",
+     "device",
      "employee_name",
+     "extracted_text",
      "id",
      "window_title"
     ]
@@ -106337,7 +106410,7 @@
    "params": [
     {
      "name": "CAPTURES_BUCKET",
-     "value": "'violation-screenshots'"
+     "value": "\"violation-screenshots\""
     },
     {
      "name": "CAPTURES_LIMIT",
@@ -117247,6 +117320,19 @@
     "descreve a imagem para quem nao ve a foto"
    ]
   },
+  "src/test/live-view-card.test.tsx": {
+   "path": "src/test/live-view-card.test.tsx",
+   "lines": 113,
+   "is_test": true,
+   "tests": [
+    "LiveViewCard lê a tabela certa",
+    "mostra a captura real de screen_captures, não ",
+    "resolve caminho de bucket (linha do agente) para URL assinada",
+    "URL absoluta (linha antiga) não chama o storage",
+    "assina a atualização em tempo real na tabela screen_captures, não session_recordings",
+    "sem captura nenhuma, continua dizendo "
+   ]
+  },
   "src/test/mfa-guard.test.tsx": {
    "path": "src/test/mfa-guard.test.tsx",
    "lines": 78,
@@ -117710,6 +117796,23 @@
     "bloqueia o envio enquanto as senhas nao coincidem"
    ]
   },
+  "src/test/resolve-display-urls.test.ts": {
+   "path": "src/test/resolve-display-urls.test.ts",
+   "lines": 102,
+   "is_test": true,
+   "tests": [
+    "resolveDisplayUrls",
+    "URL absoluta passa direto, sem chamar o storage",
+    "caminho de bucket ganha URL assinada, em UMA chamada para N caminhos",
+    "mistura absoluta e caminho na mesma lista, cada uma resolvida do jeito certo",
+    "caminho repetido vira uma única entrada pedida ao storage",
+    "nulo, vazio e espaço em branco não entram no lote, e não aparecem no mapa",
+    "caminho que o storage não devolveu fica fora do mapa (chamador decide o fallback)",
+    "os outros dois lugares que desenham capture_url usam o resolvedor",
+    "ScreenCapturesCard não lê mais capture_url bruto para o <img>",
+    "ViolationTimelineDialog não lê mais capture_url bruto para o <img>"
+   ]
+  },
   "src/test/retention-policies.test.tsx": {
    "path": "src/test/retention-policies.test.tsx",
    "lines": 219,
@@ -117910,6 +118013,19 @@
     "agente aplica a política antes de enviar e não manda a tela crua se falhar",
     "a política vem do servidor: edge devolve blur_sensitive e o agente consome",
     "agent-collector persiste privacidade e aceita incidente de DLP do agente"
+   ]
+  },
+  "src/test/screenshot-viewer-dialog.test.tsx": {
+   "path": "src/test/screenshot-viewer-dialog.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "ScreenshotViewerDialog",
+    "usa a URL já assinada (data.url), não o caminho bruto do bucket",
+    "chama o hook com o id recebido, e nenhuma consulta direta",
+    "passa null para o hook quando não há captura selecionada, e o diálogo fecha",
+    "mostra o texto OCR quando existe, e nada quando não existe",
+    "não encontrado é distinto de carregando"
    ]
   },
   "src/test/security-extended.test.ts": {
@@ -125322,6 +125438,17 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/ocr-screenshot/capturePath.ts": {
+   "path": "supabase/functions/ocr-screenshot/capturePath.ts",
+   "lines": 40,
+   "exports": [
+    "function resolveStoragePath"
+   ]
+  },
+  "supabase/functions/ocr-screenshot/capturePath_test.ts": {
+   "path": "supabase/functions/ocr-screenshot/capturePath_test.ts",
+   "lines": 58
+  },
   "supabase/functions/ocr-screenshot/index.ts": {
    "path": "supabase/functions/ocr-screenshot/index.ts",
    "lines": 324,
@@ -128277,10 +128404,55 @@
   }
  },
  "git": {
-  "sha": "db6820c911c6f429ce72dca5250108af7fdd8a3a",
+  "sha": "b2456de3904d94d91f7c0ecaf95f462a43c0732d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "b2456de39",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(monitoramento): Live View lia tabela que nada escreve, nunca mostrava nada (#580)",
+    "files": [
+     "src/components/LiveViewCard.tsx",
+     "src/test/live-view-card.test.tsx"
+    ]
+   },
+   {
+    "sha": "976f56117",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ocr): OCR falhava para toda captura coletada pelo agente (#579)",
+    "files": [
+     "supabase/functions/ocr-screenshot/capturePath.ts",
+     "supabase/functions/ocr-screenshot/capturePath_test.ts",
+     "supabase/functions/ocr-screenshot/index.ts"
+    ]
+   },
+   {
+    "sha": "bdd4cd62c",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(telas): capturas do agente apareciam quebradas em 3 telas (#578)",
+    "files": [
+     "src/components/ScreenCapturesCard.tsx",
+     "src/components/timeline/ScreenshotViewerDialog.tsx",
+     "src/components/violations/ViolationTimelineDialog.tsx",
+     "src/hooks/useScreenshots.ts",
+     "src/test/resolve-display-urls.test.ts",
+     "src/test/screenshot-viewer-dialog.test.tsx"
+    ]
+   },
+   {
+    "sha": "421e0c9e6",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(desktop): conectar o vigia de transferência de arquivo, nunca importado (#577)",
+    "files": [
+     "ESTADO_ATUAL.md",
+     "desktop-agent/src/main.ts"
+    ]
+   },
    {
     "sha": "db6820c91",
     "date": "2026-12-09",
@@ -128697,64 +128869,19 @@
      ".github/workflows/prune-edge-functions.yml",
      ".github/workflows/release.yml"
     ]
-   },
-   {
-    "sha": "e779cbc7d",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(desktop): gerar e publicar o instalador de cada sistema no CI (#533)",
-    "files": [
-     ".github/workflows/desktop-build.yml"
-    ]
-   },
-   {
-    "sha": "6cfecdeea",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(dlp): OCR em nuvem quando o local não lê a captura (#536)",
-    "files": [
-     "desktop-agent/src/config.ts",
-     "desktop-agent/src/main.ts",
-     "desktop-agent/src/services/ocrCloud.test.ts",
-     "desktop-agent/src/services/ocrCloud.ts",
-     "desktop-agent/src/services/screenshot.ts"
-    ]
-   },
-   {
-    "sha": "cfa1c1dbc",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): alinhar refs de projeto e estado do build do agente (#539)",
-    "files": [
-     "docs/ROADMAP_Q1_2026.md",
-     "docs/agentes/banco.md",
-     "docs/agentes/deploy-infra.md",
-     "docs/agentes/github-ci.md",
-     "docs/prod-readiness.md"
-    ]
-   },
-   {
-    "sha": "90b010815",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "chore(deps): atualizacao semanal com Prettier 3.10.2 e baseline do ratchet (#541)",
-    "files": [
-     "package-lock.json",
-     "scripts/ci/prettier-baseline.json"
-    ]
    }
   ],
   "hot_files": [
-   [
-    ".github/workflows/desktop-build.yml",
-    5
-   ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
     4
    ],
    [
     ".github/workflows/contexto.yml",
+    4
+   ],
+   [
+    ".github/workflows/desktop-build.yml",
     4
    ],
    [
@@ -128774,10 +128901,6 @@
     3
    ],
    [
-    "docs/agentes/deploy-infra.md",
-    3
-   ],
-   [
     ".github/workflows/ci.yml",
     3
    ],
@@ -128794,8 +128917,8 @@
     3
    ],
    [
-    "docs/ROADMAP_Q1_2026.md",
-    3
+    "desktop-agent/src/main.ts",
+    2
    ],
    [
     "src/providers/AuthDependentProviders.tsx",
@@ -128810,11 +128933,11 @@
     2
    ],
    [
-    "docs/agentes/banco.md",
+    "AGENTS.md",
     2
    ],
    [
-    "AGENTS.md",
+    "docs/agentes/deploy-infra.md",
     2
    ],
    [
@@ -128823,6 +128946,10 @@
    ],
    [
     ".github/workflows/estado-cron.yml",
+    2
+   ],
+   [
+    ".github/workflows/lint.yml",
     2
    ]
   ]

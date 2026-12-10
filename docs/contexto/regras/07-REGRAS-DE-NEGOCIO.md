@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db6820c911` · branch `main` · 2026-12-10 01:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2456de390` · branch `main` · 2026-12-10 02:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2343,7 +2343,7 @@ _nenhum item encontrado_
 | `DELIVERY_LIMIT` | `100` | `src/hooks/useSIEMPage.ts` |
 | `PAUSE_MINUTES` | `15` | `src/hooks/useSIEMPage.ts` |
 | `EXECUTION_LIMIT` | `50` | `src/hooks/useScheduledReportsPage.ts` |
-| `CAPTURES_BUCKET` | `'violation-screenshots'` | `src/hooks/useScreenshots.ts` |
+| `CAPTURES_BUCKET` | `"violation-screenshots"` | `src/hooks/useScreenshots.ts` |
 | `CAPTURES_LIMIT` | `200` | `src/hooks/useScreenshots.ts` |
 | `IDLE_TIMEOUT` | `15` | `src/hooks/useSecurity.ts` |
 | `SESSION_WARNING` | `5` | `src/hooks/useSecurity.ts` |
@@ -3009,7 +3009,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2376 testes em 186 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2398 testes em 189 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3086,6 +3086,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Dashboard.test.tsx` | 10 | DashboardPage · renders stats cards correctly · toggles filters visibility · esconde os widgets desmarcados no personalizador … |
 | `src/test/chart-tooltip.test.tsx` | 10 | ChartTooltipContent · returns null when not active · returns null with empty payload · renders label … |
 | `src/test/process-mining-wiring.test.ts` | 10 | mineracao de processos e ROI · deriva o caminho dos carimbos reais, sem coletar evento novo · expõe quebra de ordem em vez de escondê-la · ROI conta so incidente resolvido … |
+| `src/test/resolve-display-urls.test.ts` | 10 | resolveDisplayUrls · URL absoluta passa direto, sem chamar o storage · caminho de bucket ganha URL assinada, em UMA chamada para N caminhos · mistura absoluta e caminho na mesma lista, cada uma resolvida do jeito certo … |
 | `src/test/benchmarking-wiring.test.ts` | 9 | benchmarking normalizado entre setores · normaliza por jornada e nao por segundos absolutos · o indice compara com a media da empresa · setor vem de team_members -> teams, com bucket para quem nao tem equipe … |
 | `src/test/employee-stats-panel.test.tsx` | 9 | EmployeeStatsPanel · exibe as seis metricas reais em vez do texto  · distingue zero medido de ausencia de coleta · nao mostra o aviso de ausencia de coleta quando ha atividade … |
 | `src/test/focus-time-wiring.test.ts` | 9 | focus time - derivado da atividade ja coletada · deriva de keystroke_logs, nao cria coleta nova · isola por empresa e recusa quem nao pertence · usa os limiares configurados por empresa com default … |
@@ -3111,9 +3112,11 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useWorker.test.tsx` | 6 | useWorker / useWorkerFn · useWorker libera o loading quando o Worker falha · useWorker entrega o resultado e sai do loading no sucesso · useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha … |
 | `src/pages/__tests__/Employees.test.tsx` | 6 | EmployeesPage · renders correctly · navigates to create page on button click · abre o dialog de edicao quando isEditOpen esta ligado … |
 | `src/test/browser-push-card.test.tsx` | 6 | BrowserPushCard · avisa quando o navegador nao suporta push e deixa o switch desabilitado · avisa quando a chave VAPID publica nao esta configurada · bloqueia a ativacao quando a permissao esta negada … |
+| `src/test/live-view-card.test.tsx` | 6 | LiveViewCard lê a tabela certa · mostra a captura real de screen_captures, não  · resolve caminho de bucket (linha do agente) para URL assinada · URL absoluta (linha antiga) não chama o storage … |
 | `src/test/performance-budget.test.ts` | 6 | performanceBudget · auditPerformanceBudget · returns empty array when DOM is within budget · createRenderTracker … |
 | `src/test/request-dedup.test.ts` | 6 | requestDedup · deduplicates concurrent identical requests · allows new request after previous completes · does not deduplicate different keys … |
 | `src/test/scheduled-report-executions.test.tsx` | 6 | useScheduledReportsPage - execucoes · carrega o historico de report_logs com o nome do agendamento · filtra report_logs pelos agendamentos visiveis · nao consulta report_logs quando nao existe agendamento … |
+| `src/test/screenshot-viewer-dialog.test.tsx` | 6 | ScreenshotViewerDialog · usa a URL já assinada (data.url), não o caminho bruto do bucket · chama o hook com o id recebido, e nenhuma consulta direta · passa null para o hook quando não há captura selecionada, e o diálogo fecha … |
 | `src/test/slack-observability-cards.test.tsx` | 6 | observabilidade Slack - cards ligados a tabela real · integracoes le slack_integrations e mostra o nome da integracao · DLQ le slack_notification_dlq · uptime le slack_delivery_events e slack_integrations … |
 | `src/test/sso-empresarial-wiring.test.ts` | 6 | SSO empresarial · a tela de SSO está registrada na rota protegida de admin e no menu · a edge function scim-v2 está publicada, no catálogo do painel e aceita o token sem JWT · o endpoint SCIM autentica pelo token e nunca aceita token revogado … |
 | `src/test/supervisor-guard.test.tsx` | 6 | SupervisorGuard · bloqueia usuario que so se declarou supervisor no metadata · libera supervisor vindo de user_roles · libera admin … |
