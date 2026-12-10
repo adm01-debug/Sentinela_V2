@@ -80,8 +80,10 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
   branch `infra` → `ci:`/`chore:`).
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência.
 - Mergeie sem aprovação (squash) PR sua pronta: sem conflito, escopo comum (front, edge, config).
-  **Auto-merge está desligado** neste repo e `delete_branch_on_merge=false` — mergeie explicitamente e
-  **apague a branch**. **CI verde é o critério** — a `main` está verde, então job vermelho na sua PR é
+  **Auto-merge está desligado** neste repo, mas `delete_branch_on_merge=true` (medido em 10/12/2026 com
+  `gh api repos/adm01-debug/Sentinela_V2 --jq .delete_branch_on_merge`; este arquivo dizia `false`) — o
+  GitHub já apaga a branch sozinho ao mergear; tentar apagar de novo retorna 422 "Reference does not
+  exist", não é erro. **CI verde é o critério** — a `main` está verde, então job vermelho na sua PR é
   dívida sua até prova em contrário; não mergeie no vermelho.
   **Deixe aberta e chame o dono**: DDL/migration em produção; CI/workflows, segredos, Dockerfile, k8s/Helm/
   Terraform; deleção de dado, arquitetura ou custo; conflito com PR de outro agente.
