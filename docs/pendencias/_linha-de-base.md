@@ -901,3 +901,33 @@ produto do dono (quem pode solicitar, retencao, consentimento do
 funcionario) antes de qualquer linha de codigo; sem isso, a instrucao
 permanente de "nao perder trabalho parcial" nao se aplica — nao ha trabalho
 parcial aqui, ha uma funcionalidade cujo desenho de autorizacao nunca existiu.
+
+## Atualizacao 10/12/2026 - varredura exaustiva de tabelas e funcoes orfas
+
+A pedido explicito do dono ("Nenhuma funcao ou tabela orfa!!!"), varredura
+completa por `git grep` de todas as 151 tabelas (`CREATE TABLE` nas
+migrations), 57 Edge Functions e 81 funcoes Postgres do repositorio, cruzando
+com uso real em `src/`, `supabase/functions/`, `desktop-agent/` e nas
+proprias migrations (trigger/RPC).
+
+**Fechado nesta varredura:** 2 funcoes Postgres mortas (`check_permission`,
+`fn_espelhar_empresa` - zero chamador confirmado) foram dropadas na PR #583.
+As outras 155 tabelas/funcoes/edges auditadas tem consumidor real.
+
+**Duas pendencias que exigem decisao do dono, nao dropadas:**
+
+1. `sso_provider_domains` (criada em
+   `20261203220000_sso_empresarial_saml_oidc_scim.sql:91`): zero leitor e zero
+   escritor em todo o repo. As 3 tabelas-irmas da mesma feature SSO/SCIM
+   (`sso_identity_providers`, `scim_tokens`, `sso_group_role_mappings`) estao
+   todas ligadas (`useSsoProviders.ts`, `AppRoutes.tsx`, `scim-v2/index.ts`) -
+   so essa ficou de fora. Parece feature SSO em andamento, faltando a
+   UI/RPC que cadastra dominios por provedor - nao e codigo morto para
+   dropar, e gap de implementacao. Nao reimplementar as pressas sem saber o
+   fluxo de verificacao de dominio que o dono quer.
+2. `session_recordings`: nunca recebe INSERT (confirmado de novo), mas **nao
+   e mais totalmente orfa** como uma nota anterior deste arquivo supunha -
+   `supabase/functions/_shared/lgpdPurge.ts:22` inclui essa tabela na lista
+   `TELEMETRIA_POR_NOME` usada pelo DELETE condicional de exclusao LGPD.
+   Dropar exige 2 passos (remover a linha em `lgpdPurge.ts` + migration de
+   DROP), nao 1 so - e dado de producao, decisao do dono.
