@@ -78,7 +78,7 @@ let fileTransferWatcher: FileTransferWatcher;
 
 // Auto-launch
 const autoLauncher = new AutoLaunch({
-  name: "Sentinela Agent",
+  name: "Sentinela-Agent",
   isHidden: true,
 });
 
@@ -173,7 +173,7 @@ function updateTrayMenu(): void {
     ? Menu.buildFromTemplate([]) // Empty menu in stealth
     : Menu.buildFromTemplate([
         {
-          label: `Sentinela Agent v${app.getVersion()}`,
+          label: `Sentinela-Agent v${app.getVersion()}`,
           enabled: false,
         },
         { type: "separator" },
@@ -546,7 +546,7 @@ if (!gotTheLock) {
   });
 
   app.whenReady().then(async () => {
-    log.info(`Sentinela Agent v${app.getVersion()} starting...`);
+    log.info(`Sentinela-Agent v${app.getVersion()} starting...`);
 
     // macOS: sem estas permissoes o agente captura tela preta e teclado vazio
     // sem erro. Pedir aqui e a unica chance de o usuario ver o dialogo.

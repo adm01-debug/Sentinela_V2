@@ -109,26 +109,6 @@ jobs:
       - name: Dependencia do alvo rpm
         if: matrix.os == 'ubuntu-latest'
         run: sudo apt-get update && sudo apt-get install -y rpm
-      # O rpm do runner (6.x) falha nesse alvo com "rpmbuild failed (exit code 1)"
-      # sem imprimir a causa real - o fpm do electron-builder (binario Go, nao
-      # roda em modo verbose) engole o stderr do rpmbuild. Este wrapper se
-      # posiciona antes do rpmbuild real no PATH, grava a saida completa (stdout
-      # + stderr) em arquivo e repassa o codigo de saida, para o proximo passo
-      # mostrar a causa exata caso o alvo falhe de novo.
-      - name: Diagnostico do rpmbuild (grava stderr real)
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          mkdir -p /tmp/rpmwrap
-          real=$(command -v rpmbuild)
-          cat > /tmp/rpmwrap/rpmbuild <<EOF
-          #!/bin/bash
-          "$real" "\$@" > /tmp/rpmbuild-diagnostico.log 2>&1
-          rc=\$?
-          echo "--- rpmbuild \$@ (rc=\$rc) ---" >> /tmp/rpmbuild-diagnostico-args.log
-          exit \$rc
-          EOF
-          chmod +x /tmp/rpmwrap/rpmbuild
-          echo "/tmp/rpmwrap" >> "$GITHUB_PATH"
       - name: Instalador adicional (pkg / deb + rpm)
         if: matrix.os == 'macos-latest' || matrix.os == 'ubuntu-latest'
         run: |
@@ -137,22 +117,10 @@ jobs:
             npx electron-builder --mac --$arch --config.mac.target=pkg --publish never
           else
             npx electron-builder --linux --$arch --config.linux.target=deb --publish never
-            # O rpm 6.0.1 do runner quebra o %files do spec que o fpm gera para
-            # caminhos com espaco (ex.: /opt/Sentinela Agent vira
-            # /opt/Sentinela?Agent, "File not found"). E incompatibilidade
-            # upstream entre o fpm do electron-builder e o rpm 6, so resolve de
-            # vez renomeando o produto sem espaco (decisao de branding, ver
-            # PR #591). Ate essa decisao, nao deixa o alvo rpm derrubar o
-            # Desktop Build inteiro - deb e AppImage continuam publicados.
-            npx electron-builder --linux --$arch --config.linux.target=rpm --publish never || echo "::warning::alvo rpm falhou (rpm 6 x fpm, ver PR #591) - deb e AppImage seguem publicados"
+            npx electron-builder --linux --$arch --config.linux.target=rpm --publish never
           fi
         env:
           ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
-      - name: Mostra o stderr real do rpmbuild se o alvo rpm falhou
-        if: matrix.os == 'ubuntu-latest' && failure()
-        run: |
-          echo "--- saida completa do ultimo rpmbuild (capturada pelo wrapper) ---"
-          cat /tmp/rpmbuild-diagnostico.log 2>/dev/null || echo "(wrapper nao foi acionado)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: sentinela-agent-${{ startsWith(matrix.os, 'windows') && 'windows' || startsWith(matrix.os, 'macos') && 'macos' || 'linux' }}

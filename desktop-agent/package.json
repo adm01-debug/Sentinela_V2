@@ -40,7 +40,7 @@
   },
   "build": {
     "appId": "com.sentinela.agent",
-    "productName": "Sentinela Agent",
+    "productName": "Sentinela-Agent",
     "directories": {
       "output": "release"
     },
@@ -82,7 +82,7 @@
       "entitlementsInherit": "resources/entitlements.mac.plist"
     },
     "dmg": {
-      "title": "Sentinela Agent ${arch}",
+      "title": "Sentinela-Agent ${arch}",
       "icon": "resources/icon.icns",
       "iconSize": 96,
       "window": {
@@ -130,7 +130,7 @@
       "synopsis": "Agente de monitoramento Sentinela",
       "description": "Registra atividade de trabalho, captura de tela e DLP conforme a politica da empresa.",
       "desktop": {
-        "Name": "Sentinela Agent",
+        "Name": "Sentinela-Agent",
         "Comment": "Monitoramento Sentinela",
         "StartupWMClass": "sentinela-agent"
       }
