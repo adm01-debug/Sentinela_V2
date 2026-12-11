@@ -1145,3 +1145,64 @@ Medido no HEAD `3aac4c69b`:
 
 **Nao reimplementar.** Qualquer plano que ainda peca "OCR/fingerprint DLP no agente
 desktop" esta lendo a versao anterior deste arquivo.
+
+## Atualizacao 12/12/2026 - widgets de dashboard orfaos ligados e empacotamento rpm/pkg
+
+Duas frentes de trabalho parcial de outros agentes foram terminadas nesta rodada. Nenhuma
+funcionalidade foi removida; os arquivos que ficaram sem consumidor continuam no repo.
+
+### 1. Quatro widgets de dashboard que existiam sem consumidor (PR #592)
+
+`QuickTasksWidget`, `NotificationsWidget`, `UpcomingEventsWidget` e `SystemStatusWidget` estavam em
+`src/components/dashboard` desde jan/2026 e nenhuma tela os importava: renderizavam `useState` local
+inventado. Agora cada um tem fonte real:
+
+| Widget | Fonte |
+| --- | --- |
+| Quick Tasks | tabela `tasks` (`useDashboardTasks`, com criar/concluir/remover e `project_id` resolvido) |
+| Notificacoes | `notificationService.getHeaderNotifications`, a mesma fonte do sino do cabecalho |
+| Prazos | fila DSAR (`useAdminDsarRequests` + `diasRestantes`), vermelho quando vencido |
+| Status do sistema | edge `health-check` com `include_db`/`include_storage` (so para admin) |
+
+Os quatro ids entraram em `DEFAULT_WIDGETS` (`useDashboardLayout`), para poderem ser ligados/desligados
+pelo customizador. `src/test/dashboard-operational-widgets.test.ts` trava o wiring: apagar o import do
+dashboard passa a quebrar teste.
+
+Limite herdado, nao introduzido: as RLS de `tasks`/`projects` permitem escrita apenas para admin — o
+widget cria e risca tarefas para admin e, para os demais perfis, apenas le.
+
+`RecentActivityWidget` e `RecentViolations` continuam arquivados de proposito: duplicam
+`DashboardAlertsCard`/`DashboardActivityCard` (mesma fonte, mesma funcao). Nao renderizados para nao
+duplicar a mesma informacao na tela.
+
+### 2. Instalador `.rpm` e `.pkg` no build multios (PR #591)
+
+A PR #508 (fechada sem merge) ja tinha sido quase toda absorvida pela `main` — `mac.icon/category/
+hardenedRuntime/entitlements`, `dmg.title` com `${arch}`, `linux.desktop/deb.depends/postinst`,
+`extraResources` e `appImage.artifactName` estao la. Faltavam apenas dois alvos: `mac.target` sem `pkg`
+e `linux.target` sem `rpm`. Corrigido em `desktop-agent/package.json` + passo de CI
+(`apt-get install -y rpm`, passo dedicado de pkg/deb/rpm, upload de `*.rpm`/`*.pkg`).
+
+### 3. Baseline de orfaos encolhido (PR #593)
+
+`node scripts/ci/orphan-guard.mjs --update-baseline` removeu tres arquivos que ja ganharam consumidor
+(`DeviceAssignDialog`, `EmployeeFormDialog`, `SecurityBadge`). Baseline: 572 congelados. A guarda nao
+muda de logica; a lista so encolhe.
+
+### 4. Varredura desta rodada (o que foi conferido e nao tinha perda)
+
+- **PRs fechadas sem merge (20)**: nenhuma perdeu trabalho funcional, exceto a #508 (tratada acima).
+- **Branches remotas orfas**: `automation/inventario-estado` so atualiza `inventario/estado/edges.json`
+  (dado gerado) e `contexto` so regenera o retrato do codigo ([skip ci]). Nenhum codigo de feature.
+- **Paginas orfas**: zero. Todas as 135 paginas sao alcancaveis a partir das rotas.
+- **Servicos orfaos**: `src/services/authService.ts` e `src/services/webhookService.ts` sao redundantes com
+  `AuthContext` e `useWebhooks` (a pagina usa o hook). Mantidos, nao integrados.
+- **Componentes orfaos com feature aparente**: `AddEmployeeDialog` duplica `EmployeeFormDialog` (usado por
+  `EmployeesPage`) e tem departamentos hardcoded em ingles; `SecurityAuditLog` duplica a tabela virtualizada
+  de `AuditLogPage`. Mantidos como arquivo, nao renderizados.
+- **`docs/PLANO_IMPLEMENTACAO_COMPLETO.md`**: o proprio cabecalho se declara historico (v13.0.0) e aponta
+  este arquivo como fonte real. Nao e lista de trabalho.
+
+### Pendente de decisao do dono (regra 8, PR aberta)
+
+- #589 guard do `contexto.yml`, #590 login SSO (SAML-only no provider), #591 alvos rpm/pkg do desktop.
