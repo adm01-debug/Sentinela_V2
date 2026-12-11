@@ -1,16 +1,16 @@
-# systemd unit do Sentinela Agent (epico Linux Agent, US-LIN-03).
+# systemd unit do Sentinela-Agent (epico Linux Agent, US-LIN-03).
 #
 # `Restart=always` e proposital: agente de monitoramento parado e buraco na
 # auditoria. `RestartSec=10` evita loop apertado quando o crash e imediato.
 [Unit]
-Description=Sentinela Agent - monitoramento de atividade
+Description=Sentinela-Agent - monitoramento de atividade
 Documentation=https://sentinela.app/docs/linux
 After=network-online.target graphical-session.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=/opt/Sentinela Agent/sentinela-agent --no-sandbox
+ExecStart=/opt/Sentinela-Agent/sentinela-agent --no-sandbox
 Restart=always
 RestartSec=10
 # O display real e injetado no install-systemd.sh a partir do usuario logado.

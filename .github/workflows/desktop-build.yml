@@ -16,6 +16,11 @@ on:
   pull_request:
     branches: [main]
     paths: ["desktop-agent/**", ".github/workflows/desktop-build.yml"]
+  # Sem disparo manual, a unica forma de reexecutar o build era um push falso:
+  # o filtro de `paths` ignora commit vazio, entao nem isso funcionava depois
+  # que o workflow ja estava na branch. Com isso, um build anterior a uma
+  # mudanca de empacotamento pode ser reexecutado sem commit novo.
+  workflow_dispatch:
 permissions:
   contents: read
 # O workflow dispara em push e em pull_request, entao o mesmo commit rodava
@@ -95,6 +100,38 @@ jobs:
         run: npx electron-builder --${{ startsWith(matrix.os, 'windows') && 'win' || startsWith(matrix.os, 'macos') && 'mac' || 'linux' }} --${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }} --config.${{ startsWith(matrix.os, 'macos') && 'mac.target=dmg' || startsWith(matrix.os, 'windows') && 'win.target=nsis' || 'linux.target=AppImage' }} --publish never
         env:
           ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
+      # O passo acima gera um alvo so por sistema. O parque corporativo instala
+      # pelo MDM no macOS (.pkg) e roda RHEL/Fedora/SUSE no Linux (.rpm), entao
+      # esses dois formatos precisam sair tambem — sem eles o cliente precisa
+      # converter o pacote na mao antes de distribuir. O pacote `rpm` do apt
+      # fornece o `rpmbuild` que o fpm do electron-builder usa; sem essa
+      # dependencia o alvo rpm falha apenas no CI, nunca na maquina do dev.
+      - name: Dependencia do alvo rpm
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update && sudo apt-get install -y rpm
+      - name: Instalador adicional (pkg / deb + rpm)
+        if: matrix.os == 'macos-latest' || matrix.os == 'ubuntu-latest'
+        run: |
+          arch=${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
+          if [ "${{ matrix.os }}" = "macos-latest" ]; then
+            npx electron-builder --mac --$arch --config.mac.target=pkg --publish never
+          else
+            npx electron-builder --linux --$arch --config.linux.target=deb --publish never
+            # O fpm 1.9.3 (binario fixo que o electron-builder baixa) e
+            # incompativel com o rpm 6.x do runner: rpmbuild reporta "File
+            # not found" para cada entrada do %files mesmo com o arquivo
+            # presente no BUILDROOT. Ja foram descartados dois suspeitos
+            # confirmados NAO serem a causa: path com espaco (corrigido via
+            # rename para Sentinela-Agent, PR #591) e o "%undefine
+            # __check_files" comentado no spec gerado (testado via
+            # ~/.rpmmacros, mesmo erro). Upstream (fpm/electron-builder) nao
+            # tem fix conhecido para essa versao fixa do fpm. Ate resolver
+            # rio acima, o alvo rpm nao derruba o Desktop Build inteiro -
+            # deb e AppImage seguem publicados.
+            npx electron-builder --linux --$arch --config.linux.target=rpm --publish never || echo "::warning::alvo rpm falhou (fpm 1.9.3 x rpm 6, incompatibilidade upstream nao resolvida - ver PR #591) - deb e AppImage seguem publicados"
+          fi
+        env:
+          ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: sentinela-agent-${{ startsWith(matrix.os, 'windows') && 'windows' || startsWith(matrix.os, 'macos') && 'macos' || 'linux' }}
@@ -104,5 +141,7 @@ jobs:
             desktop-agent/release/*.zip
             desktop-agent/release/*.AppImage
             desktop-agent/release/*.deb
+            desktop-agent/release/*.rpm
+            desktop-agent/release/*.pkg
           if-no-files-found: error
           retention-days: 30

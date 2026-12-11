@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala o Sentinela Agent como servico systemd (US-LIN-03).
+# Instala o Sentinela-Agent como servico systemd (US-LIN-03).
 #
 # Uso: sudo ./scripts/install-systemd.sh [usuario]
 # Sem argumento, instala para o usuario que chamou o sudo.
@@ -13,8 +13,8 @@ if [[ $EUID -ne 0 ]]; then
   exit 1
 fi
 
-if [[ ! -d "/opt/Sentinela Agent" ]]; then
-  echo "instale o pacote .deb/.rpm antes: /opt/Sentinela Agent nao existe" >&2
+if [[ ! -d "/opt/Sentinela-Agent" ]]; then
+  echo "instale o pacote .deb/.rpm antes: /opt/Sentinela-Agent nao existe" >&2
   exit 1
 fi
 
