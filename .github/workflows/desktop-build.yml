@@ -109,6 +109,16 @@ jobs:
       - name: Dependencia do alvo rpm
         if: matrix.os == 'ubuntu-latest'
         run: sudo apt-get update && sudo apt-get install -y rpm
+      # O fpm 1.9.3 (binario que o electron-builder baixa) grava
+      # "%undefine __check_files" como comentario no spec gerado (bug
+      # upstream, nao e interpretado pelo rpm). O rpm 6.x do runner, ao
+      # contrario de versoes antigas, roda o __check_files por padrao e
+      # falha com "File not found" em cada entrada do %files, mesmo com o
+      # arquivo presente no BUILDROOT. Como o spec nao consegue desligar a
+      # checagem, desligamos no nivel de usuario antes do build.
+      - name: Workaround rpm 6 ignora __check_files (bug fpm, ver PR #591)
+        if: matrix.os == 'ubuntu-latest'
+        run: echo '%__check_files %{nil}' >> ~/.rpmmacros
       - name: Diagnostico do rpmbuild (grava stderr real)
         if: matrix.os == 'ubuntu-latest'
         run: |
