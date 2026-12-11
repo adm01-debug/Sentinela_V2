@@ -109,6 +109,20 @@ jobs:
       - name: Dependencia do alvo rpm
         if: matrix.os == 'ubuntu-latest'
         run: sudo apt-get update && sudo apt-get install -y rpm
+      - name: Diagnostico do rpmbuild (grava stderr real)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          mkdir -p /tmp/rpmwrap
+          real=$(command -v rpmbuild)
+          cat > /tmp/rpmwrap/rpmbuild <<EOF
+          #!/bin/bash
+          "$real" "\$@" > /tmp/rpmbuild-diagnostico.log 2>&1
+          rc=\$?
+          echo "--- rpmbuild \$@ (rc=\$rc) ---" >> /tmp/rpmbuild-diagnostico-args.log
+          exit \$rc
+          EOF
+          chmod +x /tmp/rpmwrap/rpmbuild
+          echo "/tmp/rpmwrap" >> "$GITHUB_PATH"
       - name: Instalador adicional (pkg / deb + rpm)
         if: matrix.os == 'macos-latest' || matrix.os == 'ubuntu-latest'
         run: |
@@ -121,6 +135,11 @@ jobs:
           fi
         env:
           ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
+      - name: Mostra o stderr real do rpmbuild se o alvo rpm falhou
+        if: matrix.os == 'ubuntu-latest' && failure()
+        run: |
+          echo "--- saida completa do ultimo rpmbuild (capturada pelo wrapper) ---"
+          cat /tmp/rpmbuild-diagnostico.log 2>/dev/null || echo "(wrapper nao foi acionado)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: sentinela-agent-${{ startsWith(matrix.os, 'windows') && 'windows' || startsWith(matrix.os, 'macos') && 'macos' || 'linux' }}
