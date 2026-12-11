@@ -731,8 +731,8 @@ Endpoint `udp://`/`tcp://` e aceito no cadastro mas o runtime nao abre socket cr
   - fingerprint: `desktop-agent/src/services/dlp/fingerprintMatcher.ts` (`setFingerprints`,
     `scanForFingerprints`, chunking por SHA-256), carregado por `policySync.ts:92` e consumido por
     `dlpEngine.ts:2`; o clipboard passa pelo mesmo motor (`clipboardDLP.ts:58`).
-  **Nao reimplementar**: qualquer plano que ainda peca "OCR/fingerprint no agente desktop" esta lendo
-  uma versao velha deste arquivo.
+    **Nao reimplementar**: qualquer plano que ainda peca "OCR/fingerprint no agente desktop" esta lendo
+    uma versao velha deste arquivo.
 - **Já entregues** (antes listados aqui como ausentes): SAML 2.0 / OIDC / SCIM 2.0
   (`sso_identity_providers`, `scim_tokens`, `sso_group_role_mappings`, edge `scim-v2` e a tela
   `/admin/sso`); `compliance_frameworks/controls/evidence`; privacy-first (blur), watermarking e
