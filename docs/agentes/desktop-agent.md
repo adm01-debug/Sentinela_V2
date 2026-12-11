@@ -3,36 +3,43 @@
 Ler quando mexer em `desktop-agent/`, no workflow `desktop-build.yml` ou na coleta feita na máquina
 do funcionário.
 
-| O que | Valor |
-|---|---|
-| Pacote | `sentinela-agent` 1.0.0 (`desktop-agent/package.json`) — **não é workspace do root**, tem `package.json` e `tsconfig.json` próprios |
-| Stack | Electron 28 + `electron-vite` 2 + `electron-builder` 24, TypeScript 5.3 |
-| Build | `electron-vite build && electron-builder --win` — **Windows-only** |
-| Instalador | NSIS com `requestedExecutionLevel: requireAdministrator` |
-| Canal de update | `publish: { provider: generic, url: https://releases.sentinela.app/agent }` — **nenhum pipeline publica aí** |
-| Backend que ele chama | `https://rmiznlzpbwqpbzaiyydw.supabase.co/functions/v1` (`desktop-agent/src/config.ts:3`, literal, sem fallback de env) — **projeto Supabase diferente** do front e do CLI (`docs/agentes/banco.md`) |
-| Coleta | 20 arquivos TS em `desktop-agent/src/`: `screenRecorder`, `keystroke`, `appTracker`, `idleDetector`, `usbBlocker`, `printScreenBlocker`, `dlp/dlpEngine`, `dlp/clipboardDLP`, `dataSender`, `autoUpdater` |
-| Intervalo de screenshot | `SCREENSHOT_INTERVAL_MS: 5 * 60 * 1000` (5 min), qualidade 80 (`src/config.ts`) |
+| O que                   | Valor                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pacote                  | `sentinela-agent` 1.0.0, `private: true`, com `package.json`, `package-lock.json`, `tsconfig.json`, `electron.vite.config.ts` e `vitest.config.ts` próprios em `desktop-agent/`. O root **não declara `workspaces`**, então nada do root governa o agente                                                                                                                                          |
+| Stack                   | Electron 28 + `electron-vite` 2 + `electron-builder` 24, TypeScript 5.3, Vitest 2                                                                                                                                                                                                                                                                                                                  |
+| Build local             | `npm run build` = `electron-vite build && electron-builder --win`; `build:mac`, `build:linux` e `build:dir` para os outros alvos                                                                                                                                                                                                                                                                   |
+| Build no CI             | `desktop-build.yml`: matriz `ubuntu-latest, windows-latest, macos-latest`, Node **20** fixado, `npm ci --ignore-scripts` + `npm run typecheck`, depois `electron-builder --<os> --<arch> --config.<os>.target=<alvo> --publish never`                                                                                                                                                              |
+| Instaladores            | Windows: NSIS (`requestedExecutionLevel: requireAdministrator`); macOS: `dmg` + `pkg` (`hardenedRuntime`, `resources/entitlements.mac.plist`); Linux: `AppImage` + `deb` (`scripts/postinst.sh` como `afterInstall`) + `rpm`                                                                                                                                                                       |
+| Nome exibido            | `productName: "Sentinela-Agent"` — **sem espaço** desde a PR #591, condição para o alvo `rpm`                                                                                                                                                                                                                                                                                                      |
+| Canal de update         | `publish: { provider: generic, url: https://releases.sentinela.app/agent }` gera o `app-update.yml` que o `AutoUpdaterService` consulta, mas **nenhum workflow publica nessa URL**: o CI usa `--publish never` e só sobe artefato de 30 dias. Na prática o auto-update nunca encontra versão nova                                                                                                  |
+| Backend que ele chama   | `https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1`, com `SENTINELA_API_URL` como override (`src/config.ts:2-5`) — **é o projeto de produção**, o mesmo do front, do CLI e dos workflows (`docs/agentes/banco.md:11`)                                                                                                                                                                          |
+| Coleta                  | `desktop-agent/src/services/`: `screenshot`, `ocrService`/`ocrTesseract`/`ocrCloud`, `screenRecorder`, `keystroke`, `appTracker`, `idleDetector`, `usbBlocker`, `printScreenBlocker`, `fileTransferWatcher`, `displayServer`/`portalScreenshot` (Wayland), `dlp/` (`dlpEngine`, `clipboardDLP`), `privacy/`, `violationNotifier`, `dataSender`, `auth`, `onboarding`, `permissions`, `autoUpdater` |
+| Intervalo de screenshot | `SCREENSHOT_INTERVAL_MS: 5 * 60 * 1000` (5 min), qualidade 80 (`src/config.ts`)                                                                                                                                                                                                                                                                                                                    |
 
-## O que está quebrado
+## O que está pendente
 
-- **`desktop-build.yml` não pode passar:** o job roda `cd desktop-agent && npm ci`, mas
-  `desktop-agent/` **não tem lockfile** (`ls desktop-agent/` → `README.md`, `package.json`,
-  `tsconfig.json`, `renderer/`, `src/`). `npm ci` exige lockfile.
-- A matriz do workflow é `macos-latest, windows-latest, ubuntu-latest`, mas o `build` é
-  `electron-builder --win` — dois dos três jobs não fazem sentido.
-- `actions/setup-node@v4` no workflow **sem `node-version:`** — usa o Node do runner, enquanto o
-  `README.md` do agente e o `.nvmrc` pedem 20.
-- `scripts/update-desktop-deps.sh` existe e não é chamado por nada.
+- **Live View não existe no lado-agente.** O contrato está inteiro em `docs/agent/live-view.md` (canal
+  Realtime `live-view:{agent_id}`, mensagens `offer`/`answer`/`ice`/`consent`/`declined`/`metrics`/`bye`,
+  overlay de consentimento não-fechável, teto de 30 min) e o front está pronto — `src/pages/LiveViewPage.tsx`
+  (`src/routes/AppRoutes.tsx:684`), `src/hooks/useLiveViewSession.ts`,
+  `supabase/functions/live-view-authorize` e o botão em `src/pages/ApiKeysPage` via
+  `src/utils/agenteAoVivo.ts`. Mas `desktop-agent/src/` **não tem** nenhum `RTCPeerConnection`,
+  `getDisplayMedia`, canal Realtime nem overlay: a edge autoriza a sessão e o vídeo nunca sobe.
+  Quem mexer em Live View começa implementando o lado-agente, não o front.
+- **`.rpm` falha por incompatibilidade upstream.** `fpm` 1.9.3 (binário fixo que o electron-builder
+  baixa) × `rpm` 6 do `ubuntu-latest` devolve "File not found" para cada entrada do `%files`. O passo
+  é soft-fail (`|| echo "::warning::"`), então `deb` e `AppImage` saem normalmente e o Desktop Build
+  não fica vermelho. Já descartados como causa: path com espaço (resolvido na PR #591) e o
+  `%undefine __check_files` comentado no spec gerado.
+- **Auto-update sem feed** — ver a tabela: o serviço sobe, procura, loga erro e segue rodando.
 
 ## Regras
 
 1. O agente roda na máquina do funcionário, como administrador, e captura tela/teclas. **Mudança no
    que é coletado é decisão de negócio** — chame o dono.
-2. O endpoint do agente aponta para um terceiro projeto Supabase. Antes de "corrigir" para o projeto
-   de produção, confirme com o dono qual é o certo: trocar isso redireciona telemetria de todas as
-   instalações ativas.
-3. Build e publicação do instalador são manuais hoje. Não prometa release do agente por merge.
-4. O front tem telas de live view (`supabase/functions/live-view-authorize`, `webrtc-ice-config`,
-   `docs/agent/live-view.md`) que dependem do agente estar instalado e pareado — não é testável só
-   pelo front.
+2. O endpoint aponta para o projeto de produção, com `SENTINELA_API_URL` como override. Mexer nesse
+   valor redireciona a telemetria de todas as instalações ativas — decisão do dono.
+3. O CI valida typecheck e empacotamento nos três sistemas, e **não publica release**. Release do
+   agente continua manual: não prometa release por merge.
+4. Antes de afirmar que o agente contempla uma função do front, abra o código do agente: `docs/agent/*`
+   descreve contratos, não o que já está implementado.
