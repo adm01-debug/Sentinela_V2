@@ -107,13 +107,13 @@ jobs:
       # fornece o `rpmbuild` que o fpm do electron-builder usa; sem essa
       # dependencia o alvo rpm falha apenas no CI, nunca na maquina do dev.
       - name: Dependencia do alvo rpm
-        if: startsWith(matrix.os, 'linux')
+        if: matrix.os == 'ubuntu-latest'
         run: sudo apt-get update && sudo apt-get install -y rpm
       - name: Instalador adicional (pkg / deb + rpm)
-        if: startsWith(matrix.os, 'macos') || startsWith(matrix.os, 'linux')
+        if: matrix.os == 'macos-latest' || matrix.os == 'ubuntu-latest'
         run: |
           arch=${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
-          if [ "${{ startsWith(matrix.os, 'macos') }}" = "true" ]; then
+          if [ "${{ matrix.os }}" = "macos-latest" ]; then
             npx electron-builder --mac --$arch --config.mac.target=pkg --publish never
           else
             npx electron-builder --linux --$arch --config.linux.target=deb --publish never
