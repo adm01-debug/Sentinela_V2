@@ -44,3 +44,8 @@ do funcionário.
    agente continua manual: não prometa release por merge.
 4. Antes de afirmar que o agente contempla uma função do front, abra o código do agente: `docs/agent/*`
    descreve contratos, não o que já está implementado.
+5. Os HTML fora do bundle (`renderer/violation-overlay.html`, `permission-onboarding.html`,
+   `live-view-*.html`) moram em `desktop-agent/renderer/` e só chegam ao pacote porque
+   `electron.vite.config.ts` os copia via `publicDir` para `dist/renderer/`. Carregue sempre por
+   `path.join(__dirname, "../renderer/<arquivo>.html")` — `../../renderer` sai do pacote e a janela
+   abre em branco. `src/services/rendererAssets.test.ts` guarda essa regra.
