@@ -137,7 +137,14 @@ jobs:
             npx electron-builder --mac --$arch --config.mac.target=pkg --publish never
           else
             npx electron-builder --linux --$arch --config.linux.target=deb --publish never
-            npx electron-builder --linux --$arch --config.linux.target=rpm --publish never
+            # O rpm 6.0.1 do runner quebra o %files do spec que o fpm gera para
+            # caminhos com espaco (ex.: /opt/Sentinela Agent vira
+            # /opt/Sentinela?Agent, "File not found"). E incompatibilidade
+            # upstream entre o fpm do electron-builder e o rpm 6, so resolve de
+            # vez renomeando o produto sem espaco (decisao de branding, ver
+            # PR #591). Ate essa decisao, nao deixa o alvo rpm derrubar o
+            # Desktop Build inteiro - deb e AppImage continuam publicados.
+            npx electron-builder --linux --$arch --config.linux.target=rpm --publish never || echo "::warning::alvo rpm falhou (rpm 6 x fpm, ver PR #591) - deb e AppImage seguem publicados"
           fi
         env:
           ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
