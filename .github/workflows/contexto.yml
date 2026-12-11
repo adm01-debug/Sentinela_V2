@@ -44,6 +44,10 @@ jobs:
     name: Produtor supabase/ (snapshot.py)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # O produtor empurra docs/contexto/supabase para a branch gerada `contexto`;
+    # sem write no token o push leva 403 e o retrato do banco congela.
+    permissions:
+      contents: write
     # A senha do banco pode ter sido rotacionada: com o token da Management API a coleta sai sem DSN.
     env:
       SNAPSHOT_DIR: docs/contexto/supabase
