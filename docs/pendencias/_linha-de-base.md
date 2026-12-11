@@ -721,8 +721,18 @@ Endpoint `udp://`/`tcp://` e aceito no cadastro mas o runtime nao abre socket cr
   `src/pages/admin/ProcessMiningPage.tsx`) e pedidos do titular LGPD / DSAR ponta a ponta (#438,
   `src/pages/admin/DsarRequestsPage.tsx`). **Nao reimplementar**: qualquer plano que ainda peca
   esses itens esta lendo uma versao velha deste arquivo.
-- Item ainda **ausente**, conferido por grep em `src/` e `supabase/`: OCR/fingerprint DLP dentro do
-  agente desktop.
+- ~~Item ainda **ausente**~~ **OBSOLETO (remedido em 12/12/2026)**: OCR e fingerprint DLP **existem e
+  estao ligados** no agente desktop. O grep original olhou `src/` e `supabase/` (front e edges), e o
+  codigo mora em `desktop-agent/src/`:
+  - OCR local: `desktop-agent/src/services/ocrService.ts` (`extractText`, `sensitiveRegions`), motor
+    Tesseract em `ocrTesseract.ts` e fallback em nuvem `ocrCloud.ts` (`decidirFallbackNuvem`);
+  - consumo real em `desktop-agent/src/services/screenshot.ts:15,17` e `:303,308,315,332`, que roda
+    `dlpEngine.scan()` sobre o texto do OCR e marca as regioes sensiveis;
+  - fingerprint: `desktop-agent/src/services/dlp/fingerprintMatcher.ts` (`setFingerprints`,
+    `scanForFingerprints`, chunking por SHA-256), carregado por `policySync.ts:92` e consumido por
+    `dlpEngine.ts:2`; o clipboard passa pelo mesmo motor (`clipboardDLP.ts:58`).
+    **Nao reimplementar**: qualquer plano que ainda peca "OCR/fingerprint no agente desktop" esta lendo
+    uma versao velha deste arquivo.
 - **Já entregues** (antes listados aqui como ausentes): SAML 2.0 / OIDC / SCIM 2.0
   (`sso_identity_providers`, `scim_tokens`, `sso_group_role_mappings`, edge `scim-v2` e a tela
   `/admin/sso`); `compliance_frameworks/controls/evidence`; privacy-first (blur), watermarking e
@@ -1106,3 +1116,32 @@ a chave nova.
 (`src/pages/admin/SessionRecordingsPage.tsx`) e entra na purga LGPD por titular
 (`supabase/functions/_shared/lgpdPurge.ts:22`). "Limpar" significa `DELETE` das 6
 linhas de metadados sem midia, nunca `DROP TABLE`.
+
+---
+
+## Atualizacao 12/12/2026 - OCR e fingerprint DLP no agente desktop: existem e estao ligados
+
+O item da secao "Pendencias que esta sessao NAO resolveu" afirmava que OCR/fingerprint
+DLP dentro do agente desktop estava **ausente**, "conferido por grep em `src/` e
+`supabase/`". O grep olhou as pastas erradas: o agente desktop mora em
+`desktop-agent/src/`, nao em `src/`.
+
+Medido no HEAD `3aac4c69b`:
+
+- **OCR local** — `desktop-agent/src/services/ocrService.ts` exporta `extractText`
+  e `sensitiveRegions`; o motor Tesseract entra por `ocrTesseract.ts` e o fallback
+  em nuvem por `ocrCloud.ts` (`decidirFallbackNuvem`, `extractTextCloud`).
+- **Ligado no fluxo de captura** — `desktop-agent/src/services/screenshot.ts:15,17`
+  importa os tres; `:259` chama `extractText`, `:286` o fallback de nuvem,
+  `:303,308,315,332` roda `dlpEngine.scan()` sobre o texto e sobre cada palavra do
+  OCR para marcar regioes sensiveis. O payload leva `ocr_ms`, `ocr_cloud_ms` e
+  `ocr_cloud_reason` (`:176-177`), e o motivo de falha vai para o log
+  (`docs/troubleshooting.md`, secao "OCR indisponivel nesta captura").
+- **Fingerprint DLP** — `desktop-agent/src/services/dlp/fingerprintMatcher.ts`
+  (`setFingerprints`, `scanForFingerprints`, `hasFingerprints`, chunking por
+  SHA-256 em blocos de 256 chars) e carregado por `policySync.ts:92` a partir de
+  `dlp-policy-sync` e consumido por `dlpEngine.ts:2`. O clipboard usa o mesmo motor
+  (`clipboardDLP.ts:58`).
+
+**Nao reimplementar.** Qualquer plano que ainda peca "OCR/fingerprint DLP no agente
+desktop" esta lendo a versao anterior deste arquivo.
