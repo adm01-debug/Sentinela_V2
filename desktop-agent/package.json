@@ -135,6 +135,12 @@
         "StartupWMClass": "sentinela-agent"
       }
     },
+    "rpm": {
+      "fpm": [
+        "--rpm-compression",
+        "gzip"
+      ]
+    },
     "deb": {
       "depends": [
         "libgtk-3-0",
