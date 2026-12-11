@@ -89,7 +89,9 @@ jobs:
           fi
           python3 scripts/supabase_snapshot/snapshot.py || echo "::warning::coleta incompleta — veja $SNAPSHOT_DIR/errors.md"
           # Trava: nenhum segredo pode chegar à branch gerada.
-          if grep -rIEl 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|sb_secret_|sbp_[A-Za-z0-9]{20,}|postgres(ql)?://[^ ]*:[^ @]+@' "$SNAPSHOT_DIR"; then
+          # A senha não pode começar com "[" para que o placeholder "[REDACTED]" (já sanitizado
+          # pelo scrub do snapshot.py) não derrube a publicação com falso positivo.
+          if grep -rIEl 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|sb_secret_|sbp_[A-Za-z0-9]{20,}|postgres(ql)?://[^ ]*:[^[ @][^ @]*@' "$SNAPSHOT_DIR"; then
             echo "::error::Possível segredo detectado no snapshot — publicação abortada"; exit 1
           fi
 
