@@ -1157,12 +1157,12 @@ funcionalidade foi removida; os arquivos que ficaram sem consumidor continuam no
 `src/components/dashboard` desde jan/2026 e nenhuma tela os importava: renderizavam `useState` local
 inventado. Agora cada um tem fonte real:
 
-| Widget | Fonte |
-| --- | --- |
-| Quick Tasks | tabela `tasks` (`useDashboardTasks`, com criar/concluir/remover e `project_id` resolvido) |
-| Notificacoes | `notificationService.getHeaderNotifications`, a mesma fonte do sino do cabecalho |
-| Prazos | fila DSAR (`useAdminDsarRequests` + `diasRestantes`), vermelho quando vencido |
-| Status do sistema | edge `health-check` com `include_db`/`include_storage` (so para admin) |
+| Widget            | Fonte                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| Quick Tasks       | tabela `tasks` (`useDashboardTasks`, com criar/concluir/remover e `project_id` resolvido) |
+| Notificacoes      | `notificationService.getHeaderNotifications`, a mesma fonte do sino do cabecalho          |
+| Prazos            | fila DSAR (`useAdminDsarRequests` + `diasRestantes`), vermelho quando vencido             |
+| Status do sistema | edge `health-check` com `include_db`/`include_storage` (so para admin)                    |
 
 Os quatro ids entraram em `DEFAULT_WIDGETS` (`useDashboardLayout`), para poderem ser ligados/desligados
 pelo customizador. `src/test/dashboard-operational-widgets.test.ts` trava o wiring: apagar o import do
@@ -1206,3 +1206,43 @@ muda de logica; a lista so encolhe.
 ### Pendente de decisao do dono (regra 8, PR aberta)
 
 - #589 guard do `contexto.yml`, #590 login SSO (SAML-only no provider), #591 alvos rpm/pkg do desktop.
+
+## Atualizacao 12/12/2026 (2) - PRs fechadas, rotas orfas e RLS: nada perdido
+
+Varredura das 27 PRs **fechadas sem merge** (todas tiveram a branch apagada, mas
+os commits seguem em `refs/pull/<n>/head`). Metodo: `git diff` por merge-base,
+arquivo por arquivo, e leitura do diff onde ele nao era identico.
+
+| Grupo                           | PRs                                                     | Veredito                                                                                                                              |
+| ------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Dependabot                      | #549 #467 #465 #457 #422 #419 #418 #417 #416 #415, #540 | Superadas: a main ja esta em versao igual ou maior; #540 trocava `package-lock` inteiro e o repo usa `npm ci` na main                 |
+| Deploy cancelado no painel      | #535 #532 #527                                          | **Incorporadas** — `deploy.yml:173-230` ja tem a deteccao de sucessor, o motivo do cancelamento e o `merge-base --is-ancestor`        |
+| Violacoes (pull-to-refresh etc) | #514 #515 #516 #517                                     | **Incorporadas para navegador** — `PullToRefresh.tsx` identico; #517 tinha teste extra, mas o hook e a pagina ja tem o estado de erro |
+| Desktop macOS/Linux             | #508 #480                                               | **Incorporadas** — `displayServer`, `permissions`, `postinst.sh`, service do systemd e entitlements identicos                         |
+| OCR / credencial explicita      | #454                                                    | **Incorporadas** — `_shared/env.ts`, `env_test.ts`, migration do placeholder e o teste de credencial identicos                        |
+| Deno Uint8Array                 | #479                                                    | **Incorporada** — `upload-recording-chunk` ja converte o buffer; o `deno.lock` da PR e anterior ao atual                              |
+| Forensics / FinOps / DR         | #475                                                    | **Incorporadas** — hooks, paginas, migrations e testes identicos; rota `/admin/forensics` viva em `AppRoutes.tsx:464`                 |
+| Docs e ajustes do time Copilot  | #569 #570 #571 #572 #568 #567 #565                      | Superadas: toda correcao de codigo delas ja esta na main; `fix-atalhos-duplicados` desfazia o drawer mobile da #576                   |
+
+Conclusao: **nenhuma linha de trabalho de agente ficou so nas PRs fechadas.**
+
+### O que a varredura ACHOU faltando (corrigido nesta rodada)
+
+- `edge-functions-covered` quebrado no `main` desde a #590: `sso-provision` publicado
+  fora de `src/config/edge-functions.ts` (58 funcoes publicadas, 57 no catalogo).
+- Item de menu que a PR #475 adicionava ("Regras de Alerta" -> `/alerts/rules`):
+  nao precisa. A main consolidou a tela em `/admin/violation-rules`, que ja tem
+  entrada em `AppSidebar.tsx:231` ("Regras de Violacao") e dialogo proprio de
+  "Nova regra" (`ViolationRulesPage.tsx:110`); `/alerts/rules` e `/alerts/rules/new`
+  sao redirects de compatibilidade (`AppRoutes.tsx:246-250`).
+- Rotas de detalhe sem link na lista: nenhuma. `/admin/ueba/settings` sai do botao
+  em `UEBADashboardPage.tsx:67`, `/reports/custom` dos botoes em
+  `ReportsPage.tsx:64,97`, e as rotas `/:id` saem das listas correspondentes.
+
+### RLS conferida no banco (204 tabelas em `public`)
+
+Todas com `rowsecurity`; exatamente 4 sem policy, todas de proposito e com
+`REVOKE ALL ... FROM anon, authenticated`: `cron_secrets` (segredo do header
+`x-cron-secret`, lido so por `service_role` em `_shared/auth.ts:118-150`),
+`rate_limit_buckets` (contador do `rate_limitTiered.ts`) e os dois `_arquivo_*`
+(quarentena da migration `20261127140000`). Nenhuma tabela de negocio esta aberta.
