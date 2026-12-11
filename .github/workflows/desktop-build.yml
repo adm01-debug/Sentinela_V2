@@ -95,6 +95,27 @@ jobs:
         run: npx electron-builder --${{ startsWith(matrix.os, 'windows') && 'win' || startsWith(matrix.os, 'macos') && 'mac' || 'linux' }} --${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }} --config.${{ startsWith(matrix.os, 'macos') && 'mac.target=dmg' || startsWith(matrix.os, 'windows') && 'win.target=nsis' || 'linux.target=AppImage' }} --publish never
         env:
           ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
+      # O passo acima gera um alvo so por sistema. O parque corporativo instala
+      # pelo MDM no macOS (.pkg) e roda RHEL/Fedora/SUSE no Linux (.rpm), entao
+      # esses dois formatos precisam sair tambem — sem eles o cliente precisa
+      # converter o pacote na mao antes de distribuir. O pacote `rpm` do apt
+      # fornece o `rpmbuild` que o fpm do electron-builder usa; sem essa
+      # dependencia o alvo rpm falha apenas no CI, nunca na maquina do dev.
+      - name: Dependencia do alvo rpm
+        if: startsWith(matrix.os, 'linux')
+        run: sudo apt-get update && sudo apt-get install -y rpm
+      - name: Instalador adicional (pkg / deb + rpm)
+        if: startsWith(matrix.os, 'macos') || startsWith(matrix.os, 'linux')
+        run: |
+          arch=${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
+          if [ "${{ startsWith(matrix.os, 'macos') }}" = "true" ]; then
+            npx electron-builder --mac --$arch --config.mac.target=pkg --publish never
+          else
+            npx electron-builder --linux --$arch --config.linux.target=deb --publish never
+            npx electron-builder --linux --$arch --config.linux.target=rpm --publish never
+          fi
+        env:
+          ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: sentinela-agent-${{ startsWith(matrix.os, 'windows') && 'windows' || startsWith(matrix.os, 'macos') && 'macos' || 'linux' }}
@@ -104,5 +125,7 @@ jobs:
             desktop-agent/release/*.zip
             desktop-agent/release/*.AppImage
             desktop-agent/release/*.deb
+            desktop-agent/release/*.rpm
+            desktop-agent/release/*.pkg
           if-no-files-found: error
           retention-days: 30

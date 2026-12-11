@@ -64,7 +64,10 @@
       "url": "https://releases.sentinela.app/agent"
     },
     "mac": {
-      "target": ["dmg"],
+      "target": [
+        "dmg",
+        "pkg"
+      ],
       "icon": "resources/icon.icns",
       "category": "public.app-category.business",
       "extendInfo": {
@@ -110,6 +113,12 @@
         },
         {
           "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "rpm",
           "arch": [
             "x64"
           ]
