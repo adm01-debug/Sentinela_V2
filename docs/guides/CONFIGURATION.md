@@ -36,9 +36,14 @@ de ambiente só muda com um novo deploy.
 
 ```env
 SUPABASE_URL=https://xxx.supabase.co
-SUPABASE_ANON_KEY=<chave publica>
-SUPABASE_SERVICE_KEY=<service_role — SEGREDO, nunca no front>
+SUPABASE_ANON_KEY=<publishable key sb_publishable_... — pode ir no bundle>
+SUPABASE_SERVICE_ROLE_KEY=<secret key sb_secret_... — SEGREDO, nunca no front>
 ```
+
+As JWT legacy `anon` e `service_role` foram **desativadas** no projeto em
+12/12/2026 (`PUT /v1/projects/<ref>/api-keys/legacy?enabled=false`), depois que o
+histórico publico do Git expunha a `service_role` antiga. Chave no formato `eyJ...`
+responde `401` — use `sb_publishable_...` / `sb_secret_...`.
 
 Credenciais de fonte externa (sincronização): `SINGU_*`, `DP_*` e
 `PROMO_GIFTS_*`. Ver `docs/guides/SINCRONIZACAO_FONTES_EXTERNAS.md`.

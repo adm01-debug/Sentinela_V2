@@ -1065,6 +1065,44 @@ Branches geradas por workflow (nao sao trabalho de agente):
 - Os tres `.env*.example` estao coerentes entre si (server-side em
   `.env.example`, `VITE_*` nos outros dois).
 
-Pendencias que continuam dependendo de decisao do dono: rolagem das 3
-credenciais historicas do `git log`, secrets Vercel e de canal, drop de
-`session_recordings` e religar `screenRecorder` (desenho de consentimento).
+Pendencias que continuam dependendo de decisao do dono: rotacao da secret key
+`sb_secret_` e do PAT `sbp_` (nenhum dos dois esta no historico publico; rotacao
+preventiva), secrets Vercel e de canal, e religar `screenRecorder` (desenho de
+consentimento).
+
+## Atualizacao 12/12/2026 - JWT legacy revogada e crons migrados
+
+O `git log` do repositorio publico expunha a JWT `service_role` em
+`503ac966e:seed/ai_analysis_reports.cjs` e a `anon` em `503ac966e:debug_fail.cjs`.
+Ate 12/12/2026 **as duas continuavam validas**: `curl` contra
+`/rest/v1/companies` com a chave do commit devolvia `200`, sem RLS — leitura e
+escrita total no banco por qualquer pessoa com o link do repo.
+
+Remediacao aplicada, nesta ordem (para nao derrubar automacao):
+
+1. Os 10 jobs de `cron.job` usavam a JWT `anon` legacy no header `apikey`. Foram
+   migrados para a secret key (`sb_secret_...`) via `cron.alter_job` — `postgres`
+   nao tem UPDATE em `cron.job` (owner `supabase_admin`), mas tem EXECUTE nas
+   funcoes do schema `cron`.
+2. As 7 edges agendadas foram invocadas manualmente com a secret key: todas
+   `200` (a `sync-fonte-externa` responde `400` de validacao de `fonte`, que e
+   comportamento esperado).
+3. `PUT /v1/projects/<ref>/api-keys/legacy?enabled=false` desativou as JWT
+   `anon`/`service_role`. Propagacao levou ~30 s.
+4. Verificado depois: JWT antiga do `git log` responde `401`; secret key responde
+   `200` nas edges e no PostgREST; `siem-forwarder` (22:12) e
+   `escalate-dispute-sla` (22:15) rodaram por `pg_net` depois da desativacao com
+   `200`.
+
+O `jwt_secret` **nao** foi rotacionado: as sessoes de usuario continuam validas e
+o projeto ja opera com o novo sistema de chaves (`sb_publishable_` no front,
+`sb_secret_` no servidor). Nenhuma migration tem JWT hardcoded — as migrations de
+cron reaproveitam a `apikey` de um job existente em `cron.job`
+(`20261202060000_retencao_fk_e_cron.sql:132-154`), entao ambiente novo nasce com
+a chave nova.
+
+`session_recordings` **nao** deve ser apagada: alimenta o Live View em tempo real
+(`src/components/LiveViewCard.tsx:38,59,87`), tem tela
+(`src/pages/admin/SessionRecordingsPage.tsx`) e entra na purga LGPD por titular
+(`supabase/functions/_shared/lgpdPurge.ts:22`). "Limpar" significa `DELETE` das 6
+linhas de metadados sem midia, nunca `DROP TABLE`.
