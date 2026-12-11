@@ -16,6 +16,11 @@ on:
   pull_request:
     branches: [main]
     paths: ["desktop-agent/**", ".github/workflows/desktop-build.yml"]
+  # Sem disparo manual, a unica forma de reexecutar o build era um push falso:
+  # o filtro de `paths` ignora commit vazio, entao nem isso funcionava depois
+  # que o workflow ja estava na branch. Com isso, um build anterior a uma
+  # mudanca de empacotamento pode ser reexecutado sem commit novo.
+  workflow_dispatch:
 permissions:
   contents: read
 # O workflow dispara em push e em pull_request, entao o mesmo commit rodava
