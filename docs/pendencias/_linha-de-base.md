@@ -1145,3 +1145,104 @@ Medido no HEAD `3aac4c69b`:
 
 **Nao reimplementar.** Qualquer plano que ainda peca "OCR/fingerprint DLP no agente
 desktop" esta lendo a versao anterior deste arquivo.
+
+## Atualizacao 12/12/2026 - widgets de dashboard orfaos ligados e empacotamento rpm/pkg
+
+Duas frentes de trabalho parcial de outros agentes foram terminadas nesta rodada. Nenhuma
+funcionalidade foi removida; os arquivos que ficaram sem consumidor continuam no repo.
+
+### 1. Quatro widgets de dashboard que existiam sem consumidor (PR #592)
+
+`QuickTasksWidget`, `NotificationsWidget`, `UpcomingEventsWidget` e `SystemStatusWidget` estavam em
+`src/components/dashboard` desde jan/2026 e nenhuma tela os importava: renderizavam `useState` local
+inventado. Agora cada um tem fonte real:
+
+| Widget            | Fonte                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| Quick Tasks       | tabela `tasks` (`useDashboardTasks`, com criar/concluir/remover e `project_id` resolvido) |
+| Notificacoes      | `notificationService.getHeaderNotifications`, a mesma fonte do sino do cabecalho          |
+| Prazos            | fila DSAR (`useAdminDsarRequests` + `diasRestantes`), vermelho quando vencido             |
+| Status do sistema | edge `health-check` com `include_db`/`include_storage` (so para admin)                    |
+
+Os quatro ids entraram em `DEFAULT_WIDGETS` (`useDashboardLayout`), para poderem ser ligados/desligados
+pelo customizador. `src/test/dashboard-operational-widgets.test.ts` trava o wiring: apagar o import do
+dashboard passa a quebrar teste.
+
+Limite herdado, nao introduzido: as RLS de `tasks`/`projects` permitem escrita apenas para admin — o
+widget cria e risca tarefas para admin e, para os demais perfis, apenas le.
+
+`RecentActivityWidget` e `RecentViolations` continuam arquivados de proposito: duplicam
+`DashboardAlertsCard`/`DashboardActivityCard` (mesma fonte, mesma funcao). Nao renderizados para nao
+duplicar a mesma informacao na tela.
+
+### 2. Instalador `.rpm` e `.pkg` no build multios (PR #591)
+
+A PR #508 (fechada sem merge) ja tinha sido quase toda absorvida pela `main` — `mac.icon/category/
+hardenedRuntime/entitlements`, `dmg.title` com `${arch}`, `linux.desktop/deb.depends/postinst`,
+`extraResources` e `appImage.artifactName` estao la. Faltavam apenas dois alvos: `mac.target` sem `pkg`
+e `linux.target` sem `rpm`. Corrigido em `desktop-agent/package.json` + passo de CI
+(`apt-get install -y rpm`, passo dedicado de pkg/deb/rpm, upload de `*.rpm`/`*.pkg`).
+
+### 3. Baseline de orfaos encolhido (PR #593)
+
+`node scripts/ci/orphan-guard.mjs --update-baseline` removeu tres arquivos que ja ganharam consumidor
+(`DeviceAssignDialog`, `EmployeeFormDialog`, `SecurityBadge`). Baseline: 572 congelados. A guarda nao
+muda de logica; a lista so encolhe.
+
+### 4. Varredura desta rodada (o que foi conferido e nao tinha perda)
+
+- **PRs fechadas sem merge (20)**: nenhuma perdeu trabalho funcional, exceto a #508 (tratada acima).
+- **Branches remotas orfas**: `automation/inventario-estado` so atualiza `inventario/estado/edges.json`
+  (dado gerado) e `contexto` so regenera o retrato do codigo ([skip ci]). Nenhum codigo de feature.
+- **Paginas orfas**: zero. Todas as 135 paginas sao alcancaveis a partir das rotas.
+- **Servicos orfaos**: `src/services/authService.ts` e `src/services/webhookService.ts` sao redundantes com
+  `AuthContext` e `useWebhooks` (a pagina usa o hook). Mantidos, nao integrados.
+- **Componentes orfaos com feature aparente**: `AddEmployeeDialog` duplica `EmployeeFormDialog` (usado por
+  `EmployeesPage`) e tem departamentos hardcoded em ingles; `SecurityAuditLog` duplica a tabela virtualizada
+  de `AuditLogPage`. Mantidos como arquivo, nao renderizados.
+- **`docs/PLANO_IMPLEMENTACAO_COMPLETO.md`**: o proprio cabecalho se declara historico (v13.0.0) e aponta
+  este arquivo como fonte real. Nao e lista de trabalho.
+
+### Pendente de decisao do dono (regra 8, PR aberta)
+
+- #589 guard do `contexto.yml`, #590 login SSO (SAML-only no provider), #591 alvos rpm/pkg do desktop.
+
+## Atualizacao 12/12/2026 (2) - PRs fechadas, rotas orfas e RLS: nada perdido
+
+Varredura das 27 PRs **fechadas sem merge** (todas tiveram a branch apagada, mas
+os commits seguem em `refs/pull/<n>/head`). Metodo: `git diff` por merge-base,
+arquivo por arquivo, e leitura do diff onde ele nao era identico.
+
+| Grupo                           | PRs                                                     | Veredito                                                                                                                              |
+| ------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Dependabot                      | #549 #467 #465 #457 #422 #419 #418 #417 #416 #415, #540 | Superadas: a main ja esta em versao igual ou maior; #540 trocava `package-lock` inteiro e o repo usa `npm ci` na main                 |
+| Deploy cancelado no painel      | #535 #532 #527                                          | **Incorporadas** — `deploy.yml:173-230` ja tem a deteccao de sucessor, o motivo do cancelamento e o `merge-base --is-ancestor`        |
+| Violacoes (pull-to-refresh etc) | #514 #515 #516 #517                                     | **Incorporadas para navegador** — `PullToRefresh.tsx` identico; #517 tinha teste extra, mas o hook e a pagina ja tem o estado de erro |
+| Desktop macOS/Linux             | #508 #480                                               | **Incorporadas** — `displayServer`, `permissions`, `postinst.sh`, service do systemd e entitlements identicos                         |
+| OCR / credencial explicita      | #454                                                    | **Incorporadas** — `_shared/env.ts`, `env_test.ts`, migration do placeholder e o teste de credencial identicos                        |
+| Deno Uint8Array                 | #479                                                    | **Incorporada** — `upload-recording-chunk` ja converte o buffer; o `deno.lock` da PR e anterior ao atual                              |
+| Forensics / FinOps / DR         | #475                                                    | **Incorporadas** — hooks, paginas, migrations e testes identicos; rota `/admin/forensics` viva em `AppRoutes.tsx:464`                 |
+| Docs e ajustes do time Copilot  | #569 #570 #571 #572 #568 #567 #565                      | Superadas: toda correcao de codigo delas ja esta na main; `fix-atalhos-duplicados` desfazia o drawer mobile da #576                   |
+
+Conclusao: **nenhuma linha de trabalho de agente ficou so nas PRs fechadas.**
+
+### O que a varredura ACHOU faltando (corrigido nesta rodada)
+
+- `edge-functions-covered` quebrado no `main` desde a #590: `sso-provision` publicado
+  fora de `src/config/edge-functions.ts` (58 funcoes publicadas, 57 no catalogo).
+- Item de menu que a PR #475 adicionava ("Regras de Alerta" -> `/alerts/rules`):
+  nao precisa. A main consolidou a tela em `/admin/violation-rules`, que ja tem
+  entrada em `AppSidebar.tsx:231` ("Regras de Violacao") e dialogo proprio de
+  "Nova regra" (`ViolationRulesPage.tsx:110`); `/alerts/rules` e `/alerts/rules/new`
+  sao redirects de compatibilidade (`AppRoutes.tsx:246-250`).
+- Rotas de detalhe sem link na lista: nenhuma. `/admin/ueba/settings` sai do botao
+  em `UEBADashboardPage.tsx:67`, `/reports/custom` dos botoes em
+  `ReportsPage.tsx:64,97`, e as rotas `/:id` saem das listas correspondentes.
+
+### RLS conferida no banco (204 tabelas em `public`)
+
+Todas com `rowsecurity`; exatamente 4 sem policy, todas de proposito e com
+`REVOKE ALL ... FROM anon, authenticated`: `cron_secrets` (segredo do header
+`x-cron-secret`, lido so por `service_role` em `_shared/auth.ts:118-150`),
+`rate_limit_buckets` (contador do `rate_limitTiered.ts`) e os dois `_arquivo_*`
+(quarentena da migration `20261127140000`). Nenhuma tabela de negocio esta aberta.
