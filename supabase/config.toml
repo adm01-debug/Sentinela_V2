@@ -49,6 +49,8 @@ verify_jwt = false
 verify_jwt = false
 [functions.ingest-file-transfer]
 verify_jwt = false
+[functions.live-view-agent]
+verify_jwt = false
 [functions.live-view-authorize]
 verify_jwt = false
 [functions.mcp-query]

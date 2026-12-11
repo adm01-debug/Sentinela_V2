@@ -18,14 +18,15 @@ do funcionário.
 
 ## O que está pendente
 
-- **Live View não existe no lado-agente.** O contrato está inteiro em `docs/agent/live-view.md` (canal
-  Realtime `live-view:{agent_id}`, mensagens `offer`/`answer`/`ice`/`consent`/`declined`/`metrics`/`bye`,
-  overlay de consentimento não-fechável, teto de 30 min) e o front está pronto — `src/pages/LiveViewPage.tsx`
-  (`src/routes/AppRoutes.tsx:684`), `src/hooks/useLiveViewSession.ts`,
-  `supabase/functions/live-view-authorize` e o botão em `src/pages/ApiKeysPage` via
-  `src/utils/agenteAoVivo.ts`. Mas `desktop-agent/src/` **não tem** nenhum `RTCPeerConnection`,
-  `getDisplayMedia`, canal Realtime nem overlay: a edge autoriza a sessão e o vídeo nunca sobe.
-  Quem mexer em Live View começa implementando o lado-agente, não o front.
+- **Live View existe no lado-agente, mas nunca foi testado com instalador real.** O contrato em
+  `docs/agent/live-view.md` (canal Realtime `live-view:{agent_id}`, mensagens
+  `offer`/`answer`/`ice`/`consent`/`declined`/`metrics`/`bye`, overlay de consentimento não-fechável,
+  teto de 30 min) é atendido por `supabase/functions/live-view-agent`,
+  `desktop-agent/src/services/liveView.ts` (+ `liveViewProtocol.ts`) e os overlays
+  `renderer/live-view-consent.html` / `renderer/live-view-signal.html`. O que falta é a **prova em máquina
+  real**: parear um agente, abrir a sessão pelo `src/pages/LiveViewPage.tsx` (`src/routes/AppRoutes.tsx:684`,
+  `src/hooks/useLiveViewSession.ts`) e confirmar que o vídeo sobe com `turn:`/STUN de produção. Typecheck e
+  testes unitários do protocolo não cobrem `desktopCapturer`, permissão de mídia nem ICE real.
 - **`.rpm` falha por incompatibilidade upstream.** `fpm` 1.9.3 (binário fixo que o electron-builder
   baixa) × `rpm` 6 do `ubuntu-latest` devolve "File not found" para cada entrada do `%files`. O passo
   é soft-fail (`|| echo "::warning::"`), então `deb` e `AppImage` saem normalmente e o Desktop Build
