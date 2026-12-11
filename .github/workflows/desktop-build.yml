@@ -144,9 +144,7 @@ jobs:
       - name: Mostra o stderr real do rpmbuild se o alvo rpm falhou
         if: matrix.os == 'ubuntu-latest' && failure()
         run: |
-          echo "rpmbuild (versao do runner):"
-          rpmbuild --version || true
-          echo "--- saida completa do ultimo rpmbuild ---"
+          echo "--- saida completa do ultimo rpmbuild (capturada pelo wrapper) ---"
           cat /tmp/rpmbuild-diagnostico.log 2>/dev/null || echo "(wrapper nao foi acionado)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
