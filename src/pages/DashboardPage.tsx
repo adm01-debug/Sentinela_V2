@@ -29,6 +29,12 @@ import { AIInsights } from '@/components/dashboard/AIInsights';
 import { TopApplicationsCard } from '@/components/dashboard/TopApplicationsCard';
 import { OnboardingChecklist } from '@/components/onboarding/OnboardingChecklist';
 import { SecurityPostureCard } from '@/components/dashboard/SecurityPostureCard';
+import {
+  DashboardDeadlines,
+  DashboardNotifications,
+  DashboardQuickTasks,
+  DashboardSystemStatus,
+} from '@/components/dashboard/DashboardOperationalWidgets';
 import { useAuth } from '@/hooks/useAuth';
 
 /** Rotulo curto para o eixo X das series diarias: 2026-12-02 -> 02/12. */
@@ -297,6 +303,16 @@ export const DashboardPage = () => {
       </div>
 
       {isAdmin && isVisible('security') && <SecurityPostureCard />}
+
+      {/* Estes quatro widgets existiam no repo desde jan/2026 sem nenhum
+          consumidor. Aqui eles recebem dados reais: `tasks`, `security_violations`,
+          os prazos legais dos pedidos LGPD e a edge `health-check`. */}
+      <div className="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
+        {isVisible('quick-tasks') && <DashboardQuickTasks />}
+        {isVisible('notifications') && <DashboardNotifications />}
+        {isVisible('deadlines') && <DashboardDeadlines />}
+        {isAdmin && isVisible('system-status') && <DashboardSystemStatus />}
+      </div>
     </div>
   );
 };
