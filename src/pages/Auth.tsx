@@ -21,6 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { PasswordStrengthChecker } from "@/components/auth/PasswordStrengthChecker";
+import { SsoLoginButton } from "@/components/auth/SsoLoginButton";
 import { lovable } from "@/integrations/lovable/index";
 
 const features = [
@@ -499,6 +500,8 @@ const AuthContent = React.memo(function AuthContent() {
                   </svg>
                   Entrar com Google
                 </Button>
+
+                {mode === "login" && <SsoLoginButton />}
               </>
             )}
           </form>
