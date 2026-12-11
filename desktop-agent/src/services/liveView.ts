@@ -146,7 +146,7 @@ export class LiveViewService {
       this.signalWindow = null;
       if (this.running) this.scheduleReconnect();
     });
-    void win.loadFile(path.join(__dirname, "../../renderer/" + SIGNAL_WINDOW_FILE), {
+    void win.loadFile(path.join(__dirname, "../renderer/" + SIGNAL_WINDOW_FILE), {
       search: new URLSearchParams({ channel: handshake.channel }).toString(),
     });
     win.webContents.once("did-finish-load", () => {
@@ -416,7 +416,7 @@ export class LiveViewService {
       if (this.consentWindow === win) this.consentWindow = null;
     });
     this.consentWindow = win;
-    void win.loadFile(path.join(__dirname, "../../renderer/" + CONSENT_WINDOW_FILE), {
+    void win.loadFile(path.join(__dirname, "../renderer/" + CONSENT_WINDOW_FILE), {
       search: new URLSearchParams({
         session: request.session_id,
         timeout: String(Math.round(request.timeout_ms / 1000)),
