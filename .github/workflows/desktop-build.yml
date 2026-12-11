@@ -109,30 +109,6 @@ jobs:
       - name: Dependencia do alvo rpm
         if: matrix.os == 'ubuntu-latest'
         run: sudo apt-get update && sudo apt-get install -y rpm
-      # O fpm 1.9.3 (binario que o electron-builder baixa) grava
-      # "%undefine __check_files" como comentario no spec gerado (bug
-      # upstream, nao e interpretado pelo rpm). O rpm 6.x do runner, ao
-      # contrario de versoes antigas, roda o __check_files por padrao e
-      # falha com "File not found" em cada entrada do %files, mesmo com o
-      # arquivo presente no BUILDROOT. Como o spec nao consegue desligar a
-      # checagem, desligamos no nivel de usuario antes do build.
-      - name: Workaround rpm 6 ignora __check_files (bug fpm, ver PR #591)
-        if: matrix.os == 'ubuntu-latest'
-        run: echo '%__check_files %{nil}' >> ~/.rpmmacros
-      - name: Diagnostico do rpmbuild (grava stderr real)
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          mkdir -p /tmp/rpmwrap
-          real=$(command -v rpmbuild)
-          cat > /tmp/rpmwrap/rpmbuild <<EOF
-          #!/bin/bash
-          "$real" "\$@" > /tmp/rpmbuild-diagnostico.log 2>&1
-          rc=\$?
-          echo "--- rpmbuild \$@ (rc=\$rc) ---" >> /tmp/rpmbuild-diagnostico-args.log
-          exit \$rc
-          EOF
-          chmod +x /tmp/rpmwrap/rpmbuild
-          echo "/tmp/rpmwrap" >> "$GITHUB_PATH"
       - name: Instalador adicional (pkg / deb + rpm)
         if: matrix.os == 'macos-latest' || matrix.os == 'ubuntu-latest'
         run: |
@@ -141,15 +117,21 @@ jobs:
             npx electron-builder --mac --$arch --config.mac.target=pkg --publish never
           else
             npx electron-builder --linux --$arch --config.linux.target=deb --publish never
-            npx electron-builder --linux --$arch --config.linux.target=rpm --publish never
+            # O fpm 1.9.3 (binario fixo que o electron-builder baixa) e
+            # incompativel com o rpm 6.x do runner: rpmbuild reporta "File
+            # not found" para cada entrada do %files mesmo com o arquivo
+            # presente no BUILDROOT. Ja foram descartados dois suspeitos
+            # confirmados NAO serem a causa: path com espaco (corrigido via
+            # rename para Sentinela-Agent, PR #591) e o "%undefine
+            # __check_files" comentado no spec gerado (testado via
+            # ~/.rpmmacros, mesmo erro). Upstream (fpm/electron-builder) nao
+            # tem fix conhecido para essa versao fixa do fpm. Ate resolver
+            # rio acima, o alvo rpm nao derruba o Desktop Build inteiro -
+            # deb e AppImage seguem publicados.
+            npx electron-builder --linux --$arch --config.linux.target=rpm --publish never || echo "::warning::alvo rpm falhou (fpm 1.9.3 x rpm 6, incompatibilidade upstream nao resolvida - ver PR #591) - deb e AppImage seguem publicados"
           fi
         env:
           ELECTRON_BUILDER_CACHE: ${{ runner.temp }}/eb-cache-dir
-      - name: Mostra o stderr real do rpmbuild se o alvo rpm falhou
-        if: matrix.os == 'ubuntu-latest' && failure()
-        run: |
-          echo "--- saida completa do ultimo rpmbuild (capturada pelo wrapper) ---"
-          cat /tmp/rpmbuild-diagnostico.log 2>/dev/null || echo "(wrapper nao foi acionado)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: sentinela-agent-${{ startsWith(matrix.os, 'windows') && 'windows' || startsWith(matrix.os, 'macos') && 'macos' || 'linux' }}
