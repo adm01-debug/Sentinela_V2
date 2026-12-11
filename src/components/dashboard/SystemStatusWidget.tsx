@@ -1,13 +1,12 @@
 import * as React from 'react';
+import { Server, CheckCircle, XCircle, AlertTriangle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Server, Database, Globe, Wifi, WifiOff, CheckCircle, XCircle, AlertTriangle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface Service { id: string; name: string; status: 'operational' | 'degraded' | 'down'; latency?: number; uptime?: number; }
 
 export function SystemStatusWidget({ services, className }: { services: Service[]; className?: string }) {
-  const icons = { server: Server, database: Database, api: Globe, network: Wifi };
   const statusColors = { operational: 'text-green-500', degraded: 'text-yellow-500', down: 'text-red-500' };
   const statusIcons = { operational: CheckCircle, degraded: AlertTriangle, down: XCircle };
   const overallStatus = services.some(s => s.status === 'down') ? 'down' : services.some(s => s.status === 'degraded') ? 'degraded' : 'operational';
@@ -16,8 +15,8 @@ export function SystemStatusWidget({ services, className }: { services: Service[
     <Card className={className}>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2"><Server className="h-5 w-5" />System Status</CardTitle>
-          <Badge className={cn('capitalize', overallStatus === 'operational' ? 'bg-green-100 text-green-800' : overallStatus === 'degraded' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800')}>{overallStatus}</Badge>
+          <CardTitle className="flex items-center gap-2"><Server className="h-5 w-5" />Status do sistema</CardTitle>
+          <Badge className={cn('capitalize', overallStatus === 'operational' ? 'bg-green-100 text-green-800' : overallStatus === 'degraded' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800')}>{overallStatus === 'operational' ? 'Operacional' : overallStatus === 'degraded' ? 'Degradado' : 'Fora do ar'}</Badge>
         </div>
       </CardHeader>
       <CardContent className="space-y-3">
