@@ -259,7 +259,11 @@ e pede o codigo quando `nextLevel === 'aal2'` e `currentLevel !== 'aal2'`.
 
 Divida conhecida de seguranca (baixa prioridade, `anon` sem EXECUTE):
 `log_activity`, `auto_log_activity` e `record_violation_action` sao
-`SECURITY DEFINER` sem `SET search_path`.
+`SECURITY DEFINER` sem `SET search_path`. **CORRIGIDO em 12/12/2026**:
+`record_violation_action` nao existe mais em producao, `audit_trigger_func`
+tambem estava sem `search_path` e as tres restantes receberam `search_path`
+fixo em `public` na migration `20261212230000_search_path_security_definer.sql`
+(68 das 71 funcoes `SECURITY DEFINER` de `public` ja estavam corretas).
 
 ## Proximos passos registrados
 
