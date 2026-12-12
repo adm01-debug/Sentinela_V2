@@ -152,8 +152,17 @@ zero divergencia nas duas direcoes.
   `LOVABLE_API_KEY`, `MAPBOX_PUBLIC_TOKEN`, `FCM_SERVER_KEY`, `TURN_CREDENTIALS`.
   Sem eles os canais correspondentes falham (e-mail de alerta, Slack, OCR de
   screenshot, mapa, push mobile, TURN).
-- Anon key legada (JWT) embutida inline nos comandos de `cron.job`: se a chave for
-  rotacionada, todos os crons passam a levar 401.
+- ~~Anon key legada (JWT) embutida inline nos comandos de `cron.job`~~ **CORRIGIDO
+  em 12/12/2026** pela migration `20261212233000_cron_secrets_fora_do_job.sql`.
+  Medido no banco antes do fix: os 8 jobs (32..39) tinham de 373 a 410 caracteres
+  de comando e carregavam **dois** segredos literais — o `x-cron-secret` e a secret
+  key do projeto em `apikey`/`Authorization`. Agora o comando le
+  `public.cron_secrets` em tempo de execucao (o job roda como `postgres`, owner da
+  tabela) e o `Authorization` duplicado saiu. A chave que sobra no `apikey` e a
+  publicavel, guardada no cofre como `public-apikey`; ela nao e segredo (vai no
+  bundle do front) e so serve para passar o gateway — provado em producao que ela
+  responde 200 mesmo nas funcoes com `verify_jwt = true`, porque o gate real e o
+  `x-cron-secret`.
 - Hooks que esta lista chamava de "codigo morto" (remedido em 09/12/2026): **5 dos 6
   tem consumidor em tela registrada** - `useSubscription` em `BillingSettingsPage`
   (`/settings/billing`), `useAppConfig` em `admin/AppConfigPage`, `useScheduledReports`
