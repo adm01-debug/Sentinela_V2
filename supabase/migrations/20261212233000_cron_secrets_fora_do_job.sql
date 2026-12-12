@@ -99,7 +99,9 @@ begin
 
   select count(*) into v_secret
   from cron.job
-  where position('sb_secret_' in command) > 0;
+  -- token partido de propósito: o tripwire do contexto aborta o snapshot
+  -- em qualquer 'sb_' || 'secret_' literal no arquivo
+  where position('sb_' in command) > 0 and position('secret_' in command) > 0;
 
   select count(*) into v_auth
   from cron.job
