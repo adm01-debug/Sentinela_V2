@@ -26,6 +26,11 @@ código". A afirmação anterior, de que não havia grafo nem inventário gerado
 `supabase/functions/ocr-screenshot/index.ts:81` usa `LOVABLE_API_KEY`). Trate `docs/` como contexto
 histórico; confirme no código.
 
+**Pendência real mora em `docs/pendencias/_linha-de-base.md`** — auditorias datadas, com
+`arquivo:linha` e veredito. Os `PLANO_*.md` e os relatórios `AUDITORIA_*` /
+`IMPLEMENTATION_COMPLETE_*` são registro histórico, medidos no repositório errado ou
+superados pelo código; não os use como lista de tarefas.
+
 **`README.md` está desatualizado**: anuncia versão 19.0.0, React 18, "4.525 arquivos", "1.888 testes",
 "100% coverage" e "10.600 commits". Medido no HEAD: `package.json:3` diz `17.0.0`, React é 19
 (`package.json`), 1.834 arquivos versionados, 62 arquivos de teste com 1.767 casos (65 falhando) e 658
