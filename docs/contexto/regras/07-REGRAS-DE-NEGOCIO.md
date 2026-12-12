@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `babb627bce` · branch `main` · 2026-12-12 12:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8ff254f3c7` · branch `main` · 2026-12-12 14:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2285,6 +2285,7 @@ _nenhum item encontrado_
 | `METRICS_INTERVAL_MS` | `5` | `desktop-agent/src/services/liveViewProtocol.ts` |
 | `RECONNECT_DELAY_MS` | `8` | `desktop-agent/src/services/liveViewProtocol.ts` |
 | `POOL_SIZE` | `2` | `desktop-agent/src/services/ocrTesseract.ts` |
+| `RECORDING_WINDOW_FILE` | `"recording-capture.html"` | `desktop-agent/src/services/screenRecorder.ts` |
 | `POLL_INTERVAL_MS` | `20` | `desktop-agent/src/services/violationNotifier.ts` |
 | `OVERLAY_TIMEOUT_MS` | `5` | `desktop-agent/src/services/violationNotifier.ts` |
 | `POLL_INTERVAL_MS` | `500` | `desktop-agent/src/services/dlp/clipboardDLP.ts` |
@@ -3251,6 +3252,7 @@ _nenhum item encontrado_
 
 | Chamada | Arquivo |
 |---|---|
+| `notifyRecording` | `desktop-agent/src/main.ts` |
 | `invoke(` | `desktop-agent/src/preload.ts` |
 | `enqueue(` | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | `notifyState` | `desktop-agent/src/services/liveView.ts` |
@@ -3400,6 +3402,7 @@ _nenhum item encontrado_
 | Comentário | Arquivo |
 |---|---|
 | no-undef é ruído em TypeScript: o compilador já cobre isso, e a regra | `eslint.config.js` |
+| no maximo um trecho; a retencao do servidor e de 7 dias | `desktop-agent/src/config.ts` |
 | Data sender (must be first - other services depend on it) | `desktop-agent/src/main.ts` |
 | - O veredito final é SEMPRE do servidor. O agente apenas reporta o fato; | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | - Hash SHA-256 é calculado somente até MAX_HASH_BYTES para não travar o | `desktop-agent/src/services/fileTransferWatcher.ts` |
@@ -3420,7 +3423,8 @@ _nenhum item encontrado_
 | * Texto unico para o log quando ainda falta permissao. */ | `desktop-agent/src/services/onboarding.ts` |
 | * Windows e Linux nao pedem permissao para capturar tela: o agente so precisa | `desktop-agent/src/services/permissions.ts` |
 | `interactive: true` como padrao; `false` exige permissao previa do usuario. | `desktop-agent/src/services/portalScreenshot.ts` |
-| 4xx de validação não se resolve com retry; só reagenda erros transitórios | `desktop-agent/src/services/screenRecorder.ts` |
+| inicio: a sessao nao pode nascer expirada. | `desktop-agent/src/services/screenRecorder.ts` |
+| 4xx de validacao nao se resolve com retry; so reagenda erros transitorios | `desktop-agent/src/services/screenRecorder.ts` |
 | overlay window; user must acknowledge to close. | `desktop-agent/src/services/violationNotifier.ts` |
 | fatias cujo inicio e uma palavra e cujo fim e o limite de uma palavra. Cobre | `desktop-agent/src/services/dlp/fingerprintMatcher.ts` |
 | * Regra de honestidade: quando nao da para identificar nada, devolve lista | `desktop-agent/src/services/privacy/screenRedaction.ts` |

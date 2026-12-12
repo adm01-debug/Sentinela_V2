@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "babb627bce1f49f2ef5f5b2efe4047834ea58b9e",
+  "sha": "8ff254f3c7262f388f1043b81e5c8228eee19046",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-12 12:24 UTC",
-  "files_total": 2184,
-  "code_files": 1839,
-  "code_lines": 236244
+  "generated_at": "2026-12-12 14:09 UTC",
+  "files_total": 2186,
+  "code_files": 1840,
+  "code_lines": 236432
  },
  "version": "1.3.2",
- "facts_hash": "04d586eb609dfe32",
+ "facts_hash": "8e9c5d7f4f5d9b8b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 984,
    ".tsx": 620,
-   ".sql": 182,
+   ".sql": 183,
    ".mjs": 38,
    ".js": 6,
    ".py": 6,
@@ -8924,7 +8924,7 @@
      "UNIQUE (company_id, data_type)"
     ],
     "src": "supabase/migrations/20260726184830_8a459918-1927-47b7-866b-cdbd49f527f4.sql",
-    "comment": "Retencao por tipo de dado. Aplicada por: upload-recording-chunk (recordings), expire-recordings (file_transfers) e data-retention-enforcer (screenshots, keystrokes, activity_logs, violations). Sem politica ativa nada e descartado.",
+    "comment": "Retencao por tipo de dado. recordings = 7 dias: gravacao continua de tela do agente de desktop.",
     "origin": "migration"
    },
    "file_transfers": {
@@ -25990,6 +25990,7 @@
    "supabase/migrations/20261207040000_vincular_espelhos_em_lote.sql",
    "supabase/migrations/20261208100000_normaliza_departamento_funcionarios.sql",
    "supabase/migrations/20261210030000_dropar_funcoes_pg_orfas.sql",
+   "supabase/migrations/20261212210000_gravacao_continua_retencao_7_dias.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -28601,7 +28602,7 @@
    "table:entity_versions": "Armazena versões históricas de entidades para auditoria e rollback",
    "table:plan_change_requests": "Solicitacoes de mudanca de plano criadas em /settings/billing e triadas pelo admin.",
    "column:audit_logs.record_hash": "SHA-256 de chain_seq + prev_hash + conteudo canonico (public.audit_log_content). Confira com public.verify_audit_chain().",
-   "table:data_retention_policies": "Retencao por tipo de dado. Aplicada por: upload-recording-chunk (recordings), expire-recordings (file_transfers) e data-retention-enforcer (screenshots, keystrokes, activity_logs, violations). Sem politica ativa nada e descartado.",
+   "table:data_retention_policies": "Retencao por tipo de dado. recordings = 7 dias: gravacao continua de tela do agente de desktop.",
    "table:dsar_requests": "Pedidos do titular dos dados (LGPD art. 18). due_at nasce com o prazo legal de 15 dias; a triagem e do admin em /admin/dsar.",
    "table:cron_secrets": "Segredos de cron: RLS ligada sem policy. Acesso somente por service_role.",
    "table:compliance_frameworks": "Catalogo global de normas (SOC 2, ISO 27001, LGPD, ...). Sem tenant por desenho.",
@@ -35589,7 +35590,7 @@
   {
    "module": "desktop-agent",
    "files": 44,
-   "lines": 6061,
+   "lines": 6219,
    "tables": [],
    "exports": [
     "electron.vite.config.ts: defineConfig",
@@ -37801,8 +37802,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 169,
-   "lines": 14811,
+   "files": 170,
+   "lines": 14841,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40951,6 +40952,12 @@
     "desktop-agent/src/config.ts"
    ],
    "SENTINELA_OCR_MAX_IMAGE_MP": [
+    "desktop-agent/src/config.ts"
+   ],
+   "SENTINELA_RECORDING_ENABLED": [
+    "desktop-agent/src/config.ts"
+   ],
+   "SENTINELA_RECORDING_SEGMENT_SECONDS": [
     "desktop-agent/src/config.ts"
    ],
    "SINGU_SERVICE_KEY": [
@@ -46969,6 +46976,10 @@
     "text": "no-undef é ruído em TypeScript: o compilador já cobre isso, e a regra"
    },
    {
+    "file": "desktop-agent/src/config.ts",
+    "text": "no maximo um trecho; a retencao do servidor e de 7 dias"
+   },
+   {
     "file": "desktop-agent/src/main.ts",
     "text": "Data sender (must be first - other services depend on it)"
    },
@@ -47050,7 +47061,11 @@
    },
    {
     "file": "desktop-agent/src/services/screenRecorder.ts",
-    "text": "4xx de validação não se resolve com retry; só reagenda erros transitórios"
+    "text": "inicio: a sessao nao pode nascer expirada."
+   },
+   {
+    "file": "desktop-agent/src/services/screenRecorder.ts",
+    "text": "4xx de validacao nao se resolve com retry; so reagenda erros transitorios"
    },
    {
     "file": "desktop-agent/src/services/violationNotifier.ts",
@@ -55612,6 +55627,11 @@
     "file": "desktop-agent/src/services/ocrTesseract.ts",
     "name": "POOL_SIZE",
     "value": "2"
+   },
+   {
+    "file": "desktop-agent/src/services/screenRecorder.ts",
+    "name": "RECORDING_WINDOW_FILE",
+    "value": "\"recording-capture.html\""
    },
    {
     "file": "desktop-agent/src/services/violationNotifier.ts",
@@ -72632,6 +72652,10 @@
   ],
   "side_effects": [
    {
+    "file": "desktop-agent/src/main.ts",
+    "call": "notifyRecording"
+   },
+   {
     "file": "desktop-agent/src/preload.ts",
     "call": "invoke("
    },
@@ -88777,7 +88801,7 @@
   },
   "desktop-agent/src/config.ts": {
    "path": "desktop-agent/src/config.ts",
-   "lines": 55,
+   "lines": 61,
    "exports": [
     "const CONFIG"
    ],
@@ -88788,7 +88812,12 @@
     "SENTINELA_OCR_CLOUD_MIN_MP",
     "SENTINELA_OCR_CLOUD_TIMEOUT_MS",
     "SENTINELA_OCR_ENABLED",
-    "SENTINELA_OCR_MAX_IMAGE_MP"
+    "SENTINELA_OCR_MAX_IMAGE_MP",
+    "SENTINELA_RECORDING_ENABLED",
+    "SENTINELA_RECORDING_SEGMENT_SECONDS"
+   ],
+   "rule_comments": [
+    "no maximo um trecho; a retencao do servidor e de 7 dias"
    ],
    "temporal": [
     "AUTO_UPDATE_CHECK_INTERVAL_MS: 4 * 60 * 60 * 1000, // 4 hours",
@@ -88798,7 +88827,7 @@
   },
   "desktop-agent/src/main.ts": {
    "path": "desktop-agent/src/main.ts",
-   "lines": 658,
+   "lines": 702,
    "env": [
     "DBUS_SESSION_BUS_ADDRESS",
     "XDG_DESKTOP_PORTAL_DIR"
@@ -88860,11 +88889,14 @@
    ],
    "temporal": [
     "setTimeout(() => abrirOnboardingPermissoes(), 1500);"
+   ],
+   "side_effects": [
+    "notifyRecording"
    ]
   },
   "desktop-agent/src/preload.ts": {
    "path": "desktop-agent/src/preload.ts",
-   "lines": 56,
+   "lines": 70,
    "side_effects": [
     "invoke("
    ]
@@ -89418,12 +89450,19 @@
   },
   "desktop-agent/src/services/screenRecorder.ts": {
    "path": "desktop-agent/src/services/screenRecorder.ts",
-   "lines": 247,
+   "lines": 341,
    "exports": [
     "class ScreenRecorder"
    ],
+   "params": [
+    {
+     "name": "RECORDING_WINDOW_FILE",
+     "value": "\"recording-capture.html\""
+    }
+   ],
    "rule_comments": [
-    "4xx de validação não se resolve com retry; só reagenda erros transitórios"
+    "inicio: a sessao nao pode nascer expirada.",
+    "4xx de validacao nao se resolve com retry; so reagenda erros transitorios"
    ]
   },
   "desktop-agent/src/services/screenshot.ts": {
@@ -129596,13 +129635,32 @@
   "supabase/migrations/20261210030000_dropar_funcoes_pg_orfas.sql": {
    "path": "supabase/migrations/20261210030000_dropar_funcoes_pg_orfas.sql",
    "lines": 16
+  },
+  "supabase/migrations/20261212210000_gravacao_continua_retencao_7_dias.sql": {
+   "path": "supabase/migrations/20261212210000_gravacao_continua_retencao_7_dias.sql",
+   "lines": 30
   }
  },
  "git": {
-  "sha": "babb627bce1f49f2ef5f5b2efe4047834ea58b9e",
+  "sha": "8ff254f3c7262f388f1043b81e5c8228eee19046",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "8ff254f3c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(agente): gravacao continua de tela com retencao de 7 dias (#602)",
+    "files": [
+     "desktop-agent/renderer/recording-capture.html",
+     "desktop-agent/src/config.ts",
+     "desktop-agent/src/main.ts",
+     "desktop-agent/src/preload.ts",
+     "desktop-agent/src/services/screenRecorder.ts",
+     "docs/agentes/desktop-agent.md",
+     "supabase/migrations/20261212210000_gravacao_continua_retencao_7_dias.sql"
+    ]
+   },
    {
     "sha": "babb627bc",
     "date": "2026-12-12",
@@ -129958,27 +130016,6 @@
      "src/test/keyboard-shortcuts-dialog.test.tsx",
      "supabase/functions/sync-fonte-externa/index.ts"
     ]
-   },
-   {
-    "sha": "2824e3987",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs: corrigir repositorio errado no onboarding e marcar planos obsoletos (#566)",
-    "files": [
-     "VERSION.md",
-     "docs/DEVELOPMENT.md",
-     "docs/GETTING_STARTED.md",
-     "docs/PLANO_IMPLEMENTACAO_COMPLETO.md",
-     "docs/PLANO_IMPLEMENTACAO_EXAUSTIVO.md",
-     "docs/PLANO_IMPLEMENTACAO_v18.md",
-     "docs/PLANO_MELHORIAS_v14.md",
-     "docs/PROMPT_CONTINUACAO_v14.md",
-     "docs/QA-CLEANUP-REPORT.md",
-     "docs/QA-REPORT.md",
-     "docs/QUICK_START.md",
-     "docs/SELF_HOSTING.md",
-     "docs/installation.md"
-    ]
    }
   ],
   "hot_files": [
@@ -129988,7 +130025,15 @@
    ],
    [
     "desktop-agent/src/main.ts",
+    4
+   ],
+   [
+    "docs/agentes/desktop-agent.md",
     3
+   ],
+   [
+    "desktop-agent/src/preload.ts",
+    2
    ],
    [
     ".github/workflows/contexto.yml",
@@ -130007,10 +130052,6 @@
     2
    ],
    [
-    "docs/agentes/desktop-agent.md",
-    2
-   ],
-   [
     "src/config/edge-functions.ts",
     2
    ],
@@ -130020,10 +130061,6 @@
    ],
    [
     "node_modules",
-    2
-   ],
-   [
-    "docs/DEVELOPMENT.md",
     2
    ],
    [
@@ -130039,27 +130076,27 @@
     2
    ],
    [
+    "desktop-agent/renderer/recording-capture.html",
+    1
+   ],
+   [
+    "desktop-agent/src/config.ts",
+    1
+   ],
+   [
+    "desktop-agent/src/services/screenRecorder.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261212210000_gravacao_continua_retencao_7_dias.sql",
+    1
+   ],
+   [
     "docs/IMPLEMENTATION_COMPLETE_v20.md",
     1
    ],
    [
     "scripts/ci/eslint-baseline.json",
-    1
-   ],
-   [
-    "desktop-agent/electron.vite.config.ts",
-    1
-   ],
-   [
-    "desktop-agent/renderer/live-view-consent.html",
-    1
-   ],
-   [
-    "desktop-agent/renderer/live-view-signal.html",
-    1
-   ],
-   [
-    "desktop-agent/src/preload.ts",
     1
    ]
   ]

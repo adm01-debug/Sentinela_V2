@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `babb627bce` · branch `main` · 2026-12-12 12:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8ff254f3c7` · branch `main` · 2026-12-12 14:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -50,7 +50,7 @@
 | `cron_secrets` | Segredos de cron: RLS ligada sem policy. Acesso somente por service_role. | 3 colunas | migration |
 | `dashboard_layouts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `data_regions` | Regioes de residencia de dados oferecidas. `storage_endpoint` NULL significa o bucket do projeto atual. | 6 colunas | migration |
-| `data_retention_policies` | Retencao por tipo de dado. Aplicada por: upload-recording-chunk (recordings), expire-recordings (file_transfers) e data-retention-enforcer (screenshots, keystrokes, activity_logs, violations). Sem politica ativa nada e descartado. | 8 colunas | migration |
+| `data_retention_policies` | Retencao por tipo de dado. recordings = 7 dias: gravacao continua de tela do agente de desktop. | 8 colunas | migration |
 | `departments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `dlp_classifiers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
