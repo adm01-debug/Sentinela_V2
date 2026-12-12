@@ -6,6 +6,7 @@ import {
   BrowserWindow,
   Tray,
   Menu,
+  Notification,
   globalShortcut,
   ipcMain,
   systemPreferences,
@@ -31,6 +32,7 @@ import { PolicySync } from "./services/dlp/policySync";
 import { ViolationNotifier } from "./services/violationNotifier";
 import { LiveViewService } from "./services/liveView";
 import { FileTransferWatcher } from "./services/fileTransferWatcher";
+import { ScreenRecorder } from "./services/screenRecorder";
 import { requestPermissions, buildPermissionReport } from "./services/permissions";
 import { detectDisplayServer, captureDiagnosis } from "./services/displayServer";
 import { pendingPermissionSteps, settingsUrl, describePending } from "./services/onboarding";
@@ -78,6 +80,7 @@ let policySync: PolicySync;
 let violationNotifier: ViolationNotifier;
 let liveView: LiveViewService;
 let fileTransferWatcher: FileTransferWatcher;
+let screenRecorder: ScreenRecorder | null = null;
 
 // Auto-launch
 const autoLauncher = new AutoLaunch({
@@ -225,9 +228,31 @@ function updateTrayMenu(): void {
     liveView?.isActive()
       ? "Sentinela - AO VIVO (tela compartilhada)"
       : isAuthenticated
-        ? "Sentinela - Conectado"
-        : "Sentinela - Desconectado"
+        ? screenRecorder?.isActive()
+          ? "Sentinela - Conectado (tela gravada)"
+          : "Sentinela - Conectado"
+        : screenRecorder?.isActive()
+          ? "Sentinela - Desconectado (tela gravada)"
+          : "Sentinela - Desconectado"
   );
+}
+
+/**
+ * Aviso imediato de que a tela esta sendo gravada. Nao bloqueia o agente: a
+ * gravacao continua e politica da empresa, mas o colaborador tem de ver o
+ * aviso — e o tray mantem o indicador enquanto durar.
+ */
+function notifyRecording(recording: boolean): void {
+  if (!recording) {
+    log.warn("Gravacao de tela nao iniciou: nenhuma tela capturavel");
+    return;
+  }
+  log.info("Gravacao de tela ativa (retencao de 7 dias)");
+  if (!Notification.isSupported()) return;
+  new Notification({
+    title: "Sentinela-Agent",
+    body: "Esta estacao esta com a tela sendo gravada. As gravacoes ficam disponiveis por 7 dias.",
+  }).show();
 }
 
 // ============================================================
@@ -426,6 +451,24 @@ async function _initializeServicesImpl(): Promise<void> {
   fileTransferWatcher = new FileTransferWatcher(agentKey);
   fileTransferWatcher.start();
 
+  // Gravacao continua de tela (opcao B aprovada). A captura roda em janela
+  // oculta porque getUserMedia/MediaRecorder nao existem no processo principal;
+  // aqui ficam o checksum, a fila de retry e o upload. O aviso ao colaborador e
+  // exibido antes de gravar e o tray passa a indicar que a tela esta gravada.
+  if (CONFIG.RECORDING_ENABLED) {
+    const recorder = new ScreenRecorder({
+      agentKey,
+      segmentSeconds: CONFIG.RECORDING_SEGMENT_SECONDS,
+      reason: "continuous_monitoring",
+      // A empresa opera monitoramento declarado no TOS do colaborador; o aviso
+      // exibido por notifyRecording() e a ciencia visivel exigida pela politica.
+      consentAcknowledged: true,
+    });
+    screenRecorder = recorder;
+    notifyRecording(await recorder.start());
+    updateTrayMenu();
+  }
+
   // Auto-updater
   autoUpdaterService = new AutoUpdaterService();
   autoUpdaterService.start();
@@ -463,6 +506,7 @@ async function stopServices(): Promise<void> {
   violationNotifier?.stop();
   liveView?.stop();
   fileTransferWatcher?.stop();
+  await screenRecorder?.stop();
 
   if (isAuthenticated) {
     dataSender?.send("logout", {

@@ -8,6 +8,12 @@ export const CONFIG = {
   SCREENSHOT_INTERVAL_MS: 5 * 60 * 1000, // 5 minutes
   SCREENSHOT_QUALITY: 80,
 
+  // Gravacao continua de tela. Trecho curto para que uma queda do agente perca
+  // no maximo um trecho; a retencao do servidor e de 7 dias
+  // (data_retention_policies). SENTINELA_RECORDING_ENABLED=false desliga.
+  RECORDING_ENABLED: process.env.SENTINELA_RECORDING_ENABLED !== "false",
+  RECORDING_SEGMENT_SECONDS: Number(process.env.SENTINELA_RECORDING_SEGMENT_SECONDS || 60),
+
   // OCR local (epico DLP F2). Acima do teto a imagem e recusada em vez de
   // travar a maquina do usuario; a captura sobe marcada como nao verificada.
   OCR_ENABLED: process.env.SENTINELA_OCR_ENABLED !== "false",
