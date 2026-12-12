@@ -83,8 +83,8 @@
           "connected_cluster": 0,
           "db_connected": false,
           "healthy": true,
-          "node": "realtime@2600:1f1c:c90:ad00:3393:f6a4:9350:1d63",
-          "region": "us-west-1",
+          "node": "realtime@2600:1f18:67fc:ac00:6636:3d06:e20a:d4d9",
+          "region": "us-east-1",
           "replication_connected": false
         },
         "name": "realtime",
@@ -162,30 +162,48 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-12 14:00:00.09341+00",
+        "end_time": "2026-12-12 15:15:00.156249+00",
         "jobid": 32,
         "return_message": "1 row",
-        "runid": 17007,
+        "runid": 17031,
         "seconds": "0.01",
-        "start_time": "2026-12-12 14:00:00.085463+00",
+        "start_time": "2026-12-12 15:15:00.14708+00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-12 13:45:00.043142+00",
+        "end_time": "2026-12-12 15:00:00.094804+00",
         "jobid": 32,
         "return_message": "1 row",
-        "runid": 17003,
+        "runid": 17026,
         "seconds": "0.01",
-        "start_time": "2026-12-12 13:45:00.036992+00",
+        "start_time": "2026-12-12 15:00:00.088701+00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-12 13:30:00.113334+00",
+        "end_time": "2026-12-12 14:45:00.158743+00",
         "jobid": 32,
         "return_message": "1 row",
-        "runid": 16998,
+        "runid": 17022,
+        "seconds": "0.02",
+        "start_time": "2026-12-12 14:45:00.143345+00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-12 15:05:00.164946+00",
+        "jobid": 33,
+        "return_message": "1 row",
+        "runid": 17028,
+        "seconds": "0.02",
+        "start_time": "2026-12-12 15:05:00.147366+00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-12 14:35:00.077079+00",
+        "jobid": 33,
+        "return_message": "1 row",
+        "runid": 17019,
         "seconds": "0.01",
-        "start_time": "2026-12-12 13:30:00.10334+00",
+        "start_time": "2026-12-12 14:35:00.064897+00",
         "status": "succeeded"
       },
       {
@@ -198,21 +216,21 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-12 13:35:00.166507+00",
-        "jobid": 33,
+        "end_time": "2026-12-12 15:20:00.072977+00",
+        "jobid": 34,
         "return_message": "1 row",
-        "runid": 17000,
+        "runid": 17033,
         "seconds": "0.02",
-        "start_time": "2026-12-12 13:35:00.147186+00",
+        "start_time": "2026-12-12 15:20:00.057937+00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-12 13:05:00.15096+00",
-        "jobid": 33,
+        "end_time": "2026-12-12 14:20:00.082567+00",
+        "jobid": 34,
         "return_message": "1 row",
-        "runid": 16990,
+        "runid": 17014,
         "seconds": "0.02",
-        "start_time": "2026-12-12 13:05:00.135673+00",
+        "start_time": "2026-12-12 14:20:00.066371+00",
         "status": "succeeded"
       },
       {
@@ -222,24 +240,6 @@
         "runid": 16995,
         "seconds": "0.01",
         "start_time": "2026-12-12 13:20:00.097374+00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-12 12:20:00.142721+00",
-        "jobid": 34,
-        "return_message": "1 row",
-        "runid": 16976,
-        "seconds": "0.03",
-        "start_time": "2026-12-12 12:20:00.115961+00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-12 11:20:00.05211+00",
-        "jobid": 34,
-        "return_message": "1 row",
-        "runid": 16956,
-        "seconds": "0.01",
-        "start_time": "2026-12-12 11:20:00.042481+00",
         "status": "succeeded"
       },
       {
@@ -279,30 +279,30 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-12 14:07:00.122742+00",
+        "end_time": "2026-12-12 15:22:00.061928+00",
         "jobid": 37,
         "return_message": "1 row",
-        "runid": 17010,
+        "runid": 17034,
         "seconds": "0.01",
-        "start_time": "2026-12-12 14:07:00.109739+00",
+        "start_time": "2026-12-12 15:22:00.054296+00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-12 14:02:00.086655+00",
+        "end_time": "2026-12-12 15:17:00.071128+00",
         "jobid": 37,
         "return_message": "1 row",
-        "runid": 17008,
-        "seconds": "0.00",
-        "start_time": "2026-12-12 14:02:00.08238+00",
+        "runid": 17032,
+        "seconds": "0.01",
+        "start_time": "2026-12-12 15:17:00.059512+00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-12 13:57:00.098185+00",
+        "end_time": "2026-12-12 15:12:00.070351+00",
         "jobid": 37,
         "return_message": "1 row",
-        "runid": 17006,
+        "runid": 17030,
         "seconds": "0.01",
-        "start_time": "2026-12-12 13:57:00.083745+00",
+        "start_time": "2026-12-12 15:12:00.056082+00",
         "status": "succeeded"
       },
       {
@@ -379,23 +379,18 @@
       },
       "connections": [
         {
-          "n": 2,
+          "n": 3,
           "state": "idle",
           "usename": "authenticator"
         },
         {
-          "n": 2,
+          "n": 1,
           "state": "idle",
           "usename": "pgbouncer"
         },
         {
           "n": 1,
           "state": "active",
-          "usename": "postgres"
-        },
-        {
-          "n": 1,
-          "state": "idle",
           "usename": "postgres"
         },
         {
@@ -407,25 +402,36 @@
           "n": 1,
           "state": null,
           "usename": "supabase_admin"
+        },
+        {
+          "n": 1,
+          "state": "idle",
+          "usename": "supabase_storage_admin"
         }
       ],
-      "database_bytes": 58207379,
+      "database_bytes": 58428563,
       "queues": [],
       "schema_bytes": [
         {
-          "bytes": "17145856",
+          "bytes": "17301504",
           "schema": "public"
         }
       ],
-      "storage": [],
+      "storage": [
+        {
+          "bucket_id": "session-recordings",
+          "bytes": "192",
+          "objects": 2
+        }
+      ],
       "top_queries": [
         {
-          "calls": 12,
-          "mean_ms": "87077.04",
+          "calls": 13,
+          "mean_ms": "87535.00",
           "query": "SELECT table_schema AS schema, table_name AS \"table\", column_name AS \"column\", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ",
           "role": "postgres",
           "rows": 0,
-          "total_ms": "1044924"
+          "total_ms": "1137955"
         },
         {
           "calls": 8,
@@ -436,20 +442,20 @@
           "total_ms": "13598"
         },
         {
-          "calls": 10,
-          "mean_ms": "891.45",
+          "calls": 11,
+          "mean_ms": "911.31",
           "query": "SELECT jobid, runid, status, start_time, end_time, EXTRACT($1 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $2) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE",
           "role": "postgres",
-          "rows": 280,
-          "total_ms": "8914"
+          "rows": 308,
+          "total_ms": "10024"
         },
         {
-          "calls": 646,
-          "mean_ms": "9.71",
+          "calls": 668,
+          "mean_ms": "9.69",
           "query": "select net.http_post(url:=$1, headers:=jsonb_build_object($2,$3,$4,$5,$6,$7,$8,$9), timeout_milliseconds:=$10, body:=$11::jsonb)",
           "role": "postgres",
-          "rows": 646,
-          "total_ms": "6272"
+          "rows": 668,
+          "total_ms": "6473"
         },
         {
           "calls": 8,
@@ -460,28 +466,36 @@
           "total_ms": "5980"
         },
         {
-          "calls": 12,
-          "mean_ms": "287.88",
+          "calls": 13,
+          "mean_ms": "288.97",
           "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
           "role": "postgres",
-          "rows": 84,
-          "total_ms": "3455"
+          "rows": 91,
+          "total_ms": "3757"
         },
         {
-          "calls": 12,
-          "mean_ms": "184.79",
+          "calls": 13,
+          "mean_ms": "182.66",
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS \"default\", NULLIF(",
           "role": "postgres",
-          "rows": 27540,
-          "total_ms": "2217"
+          "rows": 29835,
+          "total_ms": "2375"
         },
         {
-          "calls": 528,
-          "mean_ms": "3.75",
+          "calls": 545,
+          "mean_ms": "3.79",
           "query": "WITH pgrst_source AS (INSERT INTO \"public\".\"edge_function_logs\"(\"duration_ms\", \"function_name\", \"method\", \"payload_summary\", \"request_id\", \"status\") SELECT \"pgrst_body\".\"duration_ms\", \"pgrst_body\".\"function_name\", \"pgrst",
           "role": "service_role",
-          "rows": 528,
-          "total_ms": "1978"
+          "rows": 545,
+          "total_ms": "2068"
+        },
+        {
+          "calls": 13,
+          "mean_ms": "100.07",
+          "query": "SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)",
+          "role": "postgres",
+          "rows": 2704,
+          "total_ms": "1301"
         },
         {
           "calls": 8,
@@ -500,44 +514,36 @@
           "total_ms": "1232"
         },
         {
-          "calls": 12,
-          "mean_ms": "101.14",
-          "query": "SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)",
-          "role": "postgres",
-          "rows": 2496,
-          "total_ms": "1214"
-        },
-        {
-          "calls": 12,
-          "mean_ms": "74.10",
+          "calls": 13,
+          "mean_ms": "74.11",
           "query": "SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.",
           "role": "postgres",
-          "rows": 2496,
-          "total_ms": "889"
+          "rows": 2704,
+          "total_ms": "963"
         },
         {
-          "calls": 26,
-          "mean_ms": "33.23",
-          "query": "SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.",
+          "calls": 188,
+          "mean_ms": "4.77",
+          "query": "SELECT * FROM pgbouncer.get_auth($1)",
           "role": "pgbouncer",
-          "rows": 6110,
-          "total_ms": "864"
+          "rows": 188,
+          "total_ms": "898"
         },
         {
-          "calls": 75,
+          "calls": 77,
           "mean_ms": "11.45",
           "query": "SELECT net.http_post(url:=$1,headers:=jsonb_build_object($2,$3,$4,$5,$6,$7,$8,$9),timeout_milliseconds:=$10, body:=jsonb_build_object($11,now()))",
           "role": "postgres",
-          "rows": 75,
-          "total_ms": "859"
+          "rows": 77,
+          "total_ms": "882"
         },
         {
-          "calls": 182,
-          "mean_ms": "4.63",
-          "query": "SELECT * FROM pgbouncer.get_auth($1)",
-          "role": "pgbouncer",
-          "rows": 182,
-          "total_ms": "843"
+          "calls": 13,
+          "mean_ms": "67.76",
+          "query": "SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH",
+          "role": "postgres",
+          "rows": 1027,
+          "total_ms": "881"
         }
       ]
     },
@@ -628,7 +634,7 @@
         "is_primary": false,
         "is_unique": true,
         "name": "agent_keys_agent_key_key",
-        "scans": 0,
+        "scans": 2,
         "schema": "public",
         "table": "agent_keys"
       },
@@ -637,7 +643,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "agent_keys_pkey",
-        "scans": 0,
+        "scans": 2,
         "schema": "public",
         "table": "agent_keys"
       },
@@ -1393,7 +1399,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "companies_pkey",
-        "scans": 0,
+        "scans": 7,
         "schema": "public",
         "table": "companies"
       },
@@ -1411,7 +1417,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "company_rate_limit_overrides_pkey",
-        "scans": 0,
+        "scans": 2,
         "schema": "public",
         "table": "company_rate_limit_overrides"
       },
@@ -1591,7 +1597,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "cron_secrets_pkey",
-        "scans": 721,
+        "scans": 745,
         "schema": "public",
         "table": "cron_secrets"
       },
@@ -1627,7 +1633,7 @@
         "is_primary": false,
         "is_unique": true,
         "name": "data_retention_policies_company_id_data_type_key",
-        "scans": 80,
+        "scans": 84,
         "schema": "public",
         "table": "data_retention_policies"
       },
@@ -3625,7 +3631,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "plan_rate_limits_pkey",
-        "scans": 0,
+        "scans": 2,
         "schema": "public",
         "table": "plan_rate_limits"
       },
@@ -4314,16 +4320,16 @@
         "table": "rate_limit_alerts"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": true,
         "is_unique": true,
         "name": "rate_limit_buckets_pkey",
-        "scans": 0,
+        "scans": 4,
         "schema": "public",
         "table": "rate_limit_buckets"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": false,
         "name": "rate_limit_buckets_start_idx",
@@ -4395,7 +4401,7 @@
         "table": "rate_limit_violations"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": false,
         "name": "idx_recording_chunks_session_seq",
@@ -4404,7 +4410,7 @@
         "table": "recording_chunks"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": false,
         "name": "idx_recording_chunks_started",
@@ -4413,7 +4419,7 @@
         "table": "recording_chunks"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": true,
         "is_unique": true,
         "name": "recording_chunks_pkey",
@@ -4422,7 +4428,7 @@
         "table": "recording_chunks"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": true,
         "name": "recording_chunks_session_id_sequence_key",
@@ -4431,16 +4437,16 @@
         "table": "recording_chunks"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": true,
         "name": "recording_chunks_session_sequence_key",
-        "scans": 0,
+        "scans": 2,
         "schema": "public",
         "table": "recording_chunks"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": false,
         "name": "idx_recording_sessions_company_started",
@@ -4449,7 +4455,7 @@
         "table": "recording_sessions"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": false,
         "name": "idx_recording_sessions_employee",
@@ -4458,7 +4464,7 @@
         "table": "recording_sessions"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": false,
         "name": "idx_recording_sessions_employee_name",
@@ -4467,25 +4473,25 @@
         "table": "recording_sessions"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": false,
         "name": "idx_recording_sessions_expires",
-        "scans": 75,
+        "scans": 77,
         "schema": "public",
         "table": "recording_sessions"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": false,
         "name": "idx_recording_sessions_status",
-        "scans": 75,
+        "scans": 77,
         "schema": "public",
         "table": "recording_sessions"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": false,
         "name": "recording_sessions_company_started_idx",
@@ -4494,16 +4500,16 @@
         "table": "recording_sessions"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": true,
         "is_unique": true,
         "name": "recording_sessions_pkey",
-        "scans": 0,
+        "scans": 4,
         "schema": "public",
         "table": "recording_sessions"
       },
       {
-        "bytes": 8192,
+        "bytes": 16384,
         "is_primary": false,
         "is_unique": false,
         "name": "recording_sessions_status_expires_idx",
@@ -5056,7 +5062,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "slack_integrations_pkey",
-        "scans": 74,
+        "scans": 78,
         "schema": "public",
         "table": "slack_integrations"
       },
@@ -5065,7 +5071,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_slack_dlq_integration",
-        "scans": 37,
+        "scans": 39,
         "schema": "public",
         "table": "slack_notification_dlq"
       },
@@ -5834,7 +5840,7 @@
       {
         "dead_rows": 0,
         "est_rows": 3919,
-        "heap_bytes": 1286144,
+        "heap_bytes": 1294336,
         "idx_scan": 4,
         "index_bytes": 835584,
         "last_autoanalyze": "2026-12-12 03:35:18.784102+00",
@@ -5842,7 +5848,7 @@
         "name": "edge_function_logs",
         "schema": "public",
         "seq_scan": 0,
-        "total_bytes": 2162688
+        "total_bytes": 2170880
       },
       {
         "dead_rows": 0,
@@ -5884,6 +5890,19 @@
         "total_bytes": 163840
       },
       {
+        "dead_rows": 2,
+        "est_rows": 0,
+        "heap_bytes": 8192,
+        "idx_scan": 158,
+        "index_bytes": 131072,
+        "last_autoanalyze": null,
+        "last_autovacuum": null,
+        "name": "recording_sessions",
+        "schema": "public",
+        "seq_scan": 1,
+        "total_bytes": 147456
+      },
+      {
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 8192,
@@ -5906,7 +5925,7 @@
         "last_autovacuum": null,
         "name": "file_transfers",
         "schema": "public",
-        "seq_scan": 75,
+        "seq_scan": 77,
         "total_bytes": 131072
       },
       {
@@ -5926,7 +5945,7 @@
         "dead_rows": 0,
         "est_rows": 3,
         "heap_bytes": 16384,
-        "idx_scan": 74,
+        "idx_scan": 78,
         "index_bytes": 65536,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -5971,7 +5990,7 @@
         "last_autovacuum": null,
         "name": "employees",
         "schema": "public",
-        "seq_scan": 3,
+        "seq_scan": 5,
         "total_bytes": 98304
       },
       {
@@ -5996,6 +6015,19 @@
         "last_autoanalyze": null,
         "last_autovacuum": null,
         "name": "error_reports",
+        "schema": "public",
+        "seq_scan": 0,
+        "total_bytes": 98304
+      },
+      {
+        "dead_rows": 0,
+        "est_rows": 0,
+        "heap_bytes": 8192,
+        "idx_scan": 2,
+        "index_bytes": 81920,
+        "last_autoanalyze": null,
+        "last_autovacuum": null,
+        "name": "recording_chunks",
         "schema": "public",
         "seq_scan": 0,
         "total_bytes": 98304
@@ -6088,33 +6120,20 @@
         "last_autovacuum": null,
         "name": "violation_disputes",
         "schema": "public",
-        "seq_scan": 150,
+        "seq_scan": 155,
         "total_bytes": 81920
       },
       {
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 0,
-        "idx_scan": 150,
-        "index_bytes": 65536,
-        "last_autoanalyze": null,
-        "last_autovacuum": null,
-        "name": "recording_sessions",
-        "schema": "public",
-        "seq_scan": 1,
-        "total_bytes": 73728
-      },
-      {
-        "dead_rows": 0,
-        "est_rows": 0,
-        "heap_bytes": 0,
-        "idx_scan": 37,
+        "idx_scan": 39,
         "index_bytes": 49152,
         "last_autoanalyze": null,
         "last_autovacuum": null,
         "name": "slack_notification_dlq",
         "schema": "public",
-        "seq_scan": 39,
+        "seq_scan": 41,
         "total_bytes": 73728
       },
       {
@@ -6134,13 +6153,13 @@
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 8192,
-        "idx_scan": 0,
+        "idx_scan": 3,
         "index_bytes": 49152,
         "last_autoanalyze": null,
         "last_autovacuum": null,
         "name": "agent_keys",
         "schema": "public",
-        "seq_scan": 0,
+        "seq_scan": 1,
         "total_bytes": 65536
       },
       {
@@ -6186,7 +6205,7 @@
         "dead_rows": 1,
         "est_rows": 0,
         "heap_bytes": 8192,
-        "idx_scan": 80,
+        "idx_scan": 84,
         "index_bytes": 49152,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -6420,13 +6439,13 @@
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 8192,
-        "idx_scan": 0,
+        "idx_scan": 7,
         "index_bytes": 32768,
         "last_autoanalyze": null,
         "last_autovacuum": null,
         "name": "companies",
         "schema": "public",
-        "seq_scan": 0,
+        "seq_scan": 1,
         "total_bytes": 49152
       },
       {
@@ -6612,14 +6631,14 @@
         "total_bytes": 49152
       },
       {
-        "dead_rows": 0,
+        "dead_rows": 1,
         "est_rows": 0,
-        "heap_bytes": 0,
-        "idx_scan": 0,
-        "index_bytes": 40960,
+        "heap_bytes": 8192,
+        "idx_scan": 4,
+        "index_bytes": 32768,
         "last_autoanalyze": null,
         "last_autovacuum": null,
-        "name": "recording_chunks",
+        "name": "rate_limit_buckets",
         "schema": "public",
         "seq_scan": 0,
         "total_bytes": 49152
@@ -7200,7 +7219,7 @@
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 8192,
-        "idx_scan": 721,
+        "idx_scan": 745,
         "index_bytes": 16384,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -7681,7 +7700,7 @@
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 8192,
-        "idx_scan": 0,
+        "idx_scan": 2,
         "index_bytes": 16384,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -7934,7 +7953,7 @@
         "last_autovacuum": null,
         "name": "siem_connectors",
         "schema": "public",
-        "seq_scan": 449,
+        "seq_scan": 464,
         "total_bytes": 32768
       },
       {
@@ -8179,19 +8198,6 @@
         "index_bytes": 16384,
         "last_autoanalyze": null,
         "last_autovacuum": null,
-        "name": "rate_limit_buckets",
-        "schema": "public",
-        "seq_scan": 0,
-        "total_bytes": 24576
-      },
-      {
-        "dead_rows": 0,
-        "est_rows": 0,
-        "heap_bytes": 0,
-        "idx_scan": 0,
-        "index_bytes": 16384,
-        "last_autoanalyze": null,
-        "last_autovacuum": null,
         "name": "rate_limit_settings",
         "schema": "public",
         "seq_scan": 0,
@@ -8305,7 +8311,7 @@
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 0,
-        "idx_scan": 0,
+        "idx_scan": 2,
         "index_bytes": 8192,
         "last_autoanalyze": null,
         "last_autovacuum": null,

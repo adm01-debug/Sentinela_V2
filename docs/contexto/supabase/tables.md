@@ -49,7 +49,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.cron_secrets](tables/public/cron_secrets.md) | table | sim | 0 | 3 | não | Segredos de cron: RLS ligada sem policy. Acesso somente por service_role. |
 | [public.dashboard_layouts](tables/public/dashboard_layouts.md) | table | sim | 1 | 5 | não |  |
 | [public.data_regions](tables/public/data_regions.md) | table | sim | 1 | 6 | não | Regioes de residencia de dados oferecidas. `storage_endpoint` NULL significa o bucket do projeto atual. |
-| [public.data_retention_policies](tables/public/data_retention_policies.md) | table | sim | 5 | 8 | não | Retencao por tipo de dado. Aplicada por: upload-recording-chunk (recordings), expire-recordings (file_transfers) e data-retention-enforcer (screenshots, keystrokes, activity_logs, violations). Sem politica ativa nada e descartado. |
+| [public.data_retention_policies](tables/public/data_retention_policies.md) | table | sim | 5 | 8 | não | Retencao por tipo de dado. recordings = 7 dias: gravacao continua de tela do agente de desktop. |
 | [public.departments](tables/public/departments.md) | table | sim | 4 | 7 | não |  |
 | [public.devices](tables/public/devices.md) | table | sim | 5 | 15 | não |  |
 | [public.dlp_classifiers](tables/public/dlp_classifiers.md) | table | sim | 2 | 13 | não |  |

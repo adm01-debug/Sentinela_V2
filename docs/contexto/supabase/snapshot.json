@@ -293,711 +293,711 @@
     "edge_functions": [
       {
         "created_at": 1795132865124,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f9925d13-9d16-446d-bfbb-8295f2385458_340/source/supabase/functions/acknowledge-violation/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f9925d13-9d16-446d-bfbb-8295f2385458_342/source/supabase/functions/acknowledge-violation/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "acknowledge-violation",
         "slug": "acknowledge-violation",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 340
+        "version": 342
       },
       {
         "created_at": 1795722271715,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a1e9116e-dd3f-403b-8e14-9bb87e1dffa0_183/source/supabase/functions/admin-invite-user/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a1e9116e-dd3f-403b-8e14-9bb87e1dffa0_185/source/supabase/functions/admin-invite-user/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "admin-invite-user",
         "slug": "admin-invite-user",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 183
+        "version": 185
       },
       {
         "created_at": 1795729068617,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_015aa254-e151-430e-9fbf-89999a936f93_181/source/supabase/functions/admin-remove-user/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_015aa254-e151-430e-9fbf-89999a936f93_183/source/supabase/functions/admin-remove-user/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "admin-remove-user",
         "slug": "admin-remove-user",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 181
+        "version": 183
       },
       {
         "created_at": 1786280334937,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_43c68ef1-e013-4aaa-80c3-8e2e291f911a_340/source/supabase/functions/agent-collector/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_43c68ef1-e013-4aaa-80c3-8e2e291f911a_342/source/supabase/functions/agent-collector/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "agent-collector",
         "slug": "agent-collector",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 340
+        "version": 342
       },
       {
         "created_at": 1786279873445,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_fb38a1b3-656a-4db8-9547-e1d1e006969b_342/source/supabase/functions/analyze-activity/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_fb38a1b3-656a-4db8-9547-e1d1e006969b_344/source/supabase/functions/analyze-activity/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "analyze-activity",
         "slug": "analyze-activity",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 342
+        "version": 344
       },
       {
         "created_at": 1794661381315,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1b3504e2-4595-4e41-b803-55523132337d_341/source/supabase/functions/award-gamification-points/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1b3504e2-4595-4e41-b803-55523132337d_343/source/supabase/functions/award-gamification-points/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "award-gamification-points",
         "slug": "award-gamification-points",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 341
+        "version": 343
       },
       {
         "created_at": 1794660566485,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_aaeb9f71-7d11-45a6-a57d-19193559fb54_342/source/supabase/functions/behavior-pattern/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_aaeb9f71-7d11-45a6-a57d-19193559fb54_344/source/supabase/functions/behavior-pattern/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "behavior-pattern",
         "slug": "behavior-pattern",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 342
+        "version": 344
       },
       {
         "created_at": 1796177255022,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_4786f579-b2d3-4e8f-aaa6-bc9e8124b409_144/source/supabase/functions/behavioral-baseline-builder/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_4786f579-b2d3-4e8f-aaa6-bc9e8124b409_145/source/supabase/functions/behavioral-baseline-builder/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "behavioral-baseline-builder",
         "slug": "behavioral-baseline-builder",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 144
+        "version": 145
       },
       {
         "created_at": 1786279836944,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_399a4a5c-7b60-4aae-ad91-02c5ff7733b2_343/source/supabase/functions/check-geofence/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_399a4a5c-7b60-4aae-ad91-02c5ff7733b2_345/source/supabase/functions/check-geofence/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "check-geofence",
         "slug": "check-geofence",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 343
+        "version": 345
       },
       {
         "created_at": 1796183192831,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_829edfdb-d261-4ff3-89b9-e2184f5ab606_135/source/supabase/functions/data-retention-enforcer/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_829edfdb-d261-4ff3-89b9-e2184f5ab606_137/source/supabase/functions/data-retention-enforcer/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "data-retention-enforcer",
         "slug": "data-retention-enforcer",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 135
+        "version": 137
       },
       {
         "created_at": 1795739249274,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_776d62af-8e90-4241-a733-3c343b3d0205_177/source/supabase/functions/delete-user-data/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_776d62af-8e90-4241-a733-3c343b3d0205_179/source/supabase/functions/delete-user-data/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "delete-user-data",
         "slug": "delete-user-data",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 177
+        "version": 179
       },
       {
         "created_at": 1795132853777,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_10b2de2d-f951-4358-87e0-ea2ba08ce1cf_351/source/supabase/functions/dlp-incident-report/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_10b2de2d-f951-4358-87e0-ea2ba08ce1cf_353/source/supabase/functions/dlp-incident-report/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dlp-incident-report",
         "slug": "dlp-incident-report",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 351
+        "version": 353
       },
       {
         "created_at": 1795132850964,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_4c9466b0-306a-4b3e-a683-398e2cb967e0_346/source/supabase/functions/dlp-policy-sync/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_4c9466b0-306a-4b3e-a683-398e2cb967e0_348/source/supabase/functions/dlp-policy-sync/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dlp-policy-sync",
         "slug": "dlp-policy-sync",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 346
+        "version": 348
       },
       {
         "created_at": 1794660568992,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a20648e8-3145-4db5-a206-6d221eabd023_354/source/supabase/functions/escalate-dispute-sla/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a20648e8-3145-4db5-a206-6d221eabd023_356/source/supabase/functions/escalate-dispute-sla/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "escalate-dispute-sla",
         "slug": "escalate-dispute-sla",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 354
+        "version": 356
       },
       {
         "created_at": 1794676377859,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_afc5f4c1-e464-4711-af7c-b9528cfd3b61_348/source/supabase/functions/expire-recordings/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_afc5f4c1-e464-4711-af7c-b9528cfd3b61_350/source/supabase/functions/expire-recordings/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "expire-recordings",
         "slug": "expire-recordings",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 348
+        "version": 350
       },
       {
         "created_at": 1794660571152,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_10247fc6-b0fa-4151-b1ca-9c55bfbcdd41_350/source/supabase/functions/export-data/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_10247fc6-b0fa-4151-b1ca-9c55bfbcdd41_352/source/supabase/functions/export-data/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "export-data",
         "slug": "export-data",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 350
+        "version": 352
       },
       {
         "created_at": 1786279905152,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_37e9eeef-e15e-4876-97bf-6be2839ff360_352/source/supabase/functions/generate-insights/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_37e9eeef-e15e-4876-97bf-6be2839ff360_354/source/supabase/functions/generate-insights/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "generate-insights",
         "slug": "generate-insights",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 352
+        "version": 354
       },
       {
         "created_at": 1794660573253,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_b4c07214-5b85-47eb-82fe-d96b789f151a_349/source/supabase/functions/generate-report/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_b4c07214-5b85-47eb-82fe-d96b789f151a_351/source/supabase/functions/generate-report/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "generate-report",
         "slug": "generate-report",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 349
+        "version": 351
       },
       {
         "created_at": 1794660575701,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_7e8a8e3d-1d33-49d3-bea6-dca178de78c7_352/source/supabase/functions/get-mapbox-token/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_7e8a8e3d-1d33-49d3-bea6-dca178de78c7_354/source/supabase/functions/get-mapbox-token/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "get-mapbox-token",
         "slug": "get-mapbox-token",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 352
+        "version": 354
       },
       {
         "created_at": 1794660544847,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_85a0e981-effa-4486-9bbe-eaa70fe2fd8e_356/source/supabase/functions/health-check/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_85a0e981-effa-4486-9bbe-eaa70fe2fd8e_358/source/supabase/functions/health-check/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "health-check",
         "slug": "health-check",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 356
+        "version": 358
       },
       {
         "created_at": 1795132856855,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_46de3b52-4db6-49c6-85f0-357269578f5c_355/source/supabase/functions/ingest-file-transfer/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_46de3b52-4db6-49c6-85f0-357269578f5c_357/source/supabase/functions/ingest-file-transfer/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "ingest-file-transfer",
         "slug": "ingest-file-transfer",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 355
+        "version": 357
       },
       {
         "created_at": 1797037219329,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_169a1318-ba49-477e-ada5-9eda9d33b2c7_5/source/supabase/functions/live-view-agent/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_169a1318-ba49-477e-ada5-9eda9d33b2c7_7/source/supabase/functions/live-view-agent/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "live-view-agent",
         "slug": "live-view-agent",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 5
+        "version": 7
       },
       {
         "created_at": 1795288761484,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_69fdd60e-ac06-48de-8b35-3da9aae340d2_374/source/supabase/functions/live-view-authorize/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_69fdd60e-ac06-48de-8b35-3da9aae340d2_376/source/supabase/functions/live-view-authorize/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "live-view-authorize",
         "slug": "live-view-authorize",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 374
+        "version": 376
       },
       {
         "created_at": 1789143707916,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_d0fe2fee-24e9-40ad-b541-f6162a2a2ce1_324/source/supabase/functions/mcp-query/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_d0fe2fee-24e9-40ad-b541-f6162a2a2ce1_326/source/supabase/functions/mcp-query/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "mcp-query",
         "slug": "mcp-query",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 324
+        "version": 326
       },
       {
         "created_at": 1794660578236,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1563ab55-804d-4c19-800d-c73c95d63d3a_363/source/supabase/functions/mobile-collector/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1563ab55-804d-4c19-800d-c73c95d63d3a_365/source/supabase/functions/mobile-collector/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "mobile-collector",
         "slug": "mobile-collector",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 363
+        "version": 365
       },
       {
         "created_at": 1794673767199,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_ff449d3e-21b7-4f23-8ca3-7e6ee53efbd3_363/source/supabase/functions/natural-language-query/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_ff449d3e-21b7-4f23-8ca3-7e6ee53efbd3_365/source/supabase/functions/natural-language-query/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "natural-language-query",
         "slug": "natural-language-query",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 363
+        "version": 365
       },
       {
         "created_at": 1794660580881,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_474afdab-0ba1-43b1-a6a8-90660a86af72_374/source/supabase/functions/notify-dispute-decision/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_474afdab-0ba1-43b1-a6a8-90660a86af72_376/source/supabase/functions/notify-dispute-decision/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "notify-dispute-decision",
         "slug": "notify-dispute-decision",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 374
+        "version": 376
       },
       {
         "created_at": 1794660582984,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_65e1c856-cd44-4282-8727-29f1f9be9760_367/source/supabase/functions/notify-new-device/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_65e1c856-cd44-4282-8727-29f1f9be9760_369/source/supabase/functions/notify-new-device/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "notify-new-device",
         "slug": "notify-new-device",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 367
+        "version": 369
       },
       {
         "created_at": 1794660587273,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3554c303-6294-48f3-8db6-4d4d247799a1_360/source/supabase/functions/ocr-screenshot/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3554c303-6294-48f3-8db6-4d4d247799a1_362/source/supabase/functions/ocr-screenshot/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "ocr-screenshot",
         "slug": "ocr-screenshot",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 360
+        "version": 362
       },
       {
         "created_at": 1795132862367,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_66a64300-b1c5-484f-86de-590839df684a_364/source/supabase/functions/pending-employee-violations/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_66a64300-b1c5-484f-86de-590839df684a_366/source/supabase/functions/pending-employee-violations/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "pending-employee-violations",
         "slug": "pending-employee-violations",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 364
+        "version": 366
       },
       {
         "created_at": 1794660589446,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_c34a043a-9885-45f2-b2c0-99bcc830b008_367/source/supabase/functions/predict-anomaly/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_c34a043a-9885-45f2-b2c0-99bcc830b008_369/source/supabase/functions/predict-anomaly/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "predict-anomaly",
         "slug": "predict-anomaly",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 367
+        "version": 369
       },
       {
         "created_at": 1786280924544,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_79d26424-9328-4e24-9b89-0ee3c00ce805_370/source/supabase/functions/process-violation-alert/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_79d26424-9328-4e24-9b89-0ee3c00ce805_372/source/supabase/functions/process-violation-alert/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "process-violation-alert",
         "slug": "process-violation-alert",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 370
+        "version": 372
       },
       {
         "created_at": 1795475058791,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_b77526a2-854d-4f6e-a002-f31531342848_284/source/supabase/functions/rate-limit-logs/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_b77526a2-854d-4f6e-a002-f31531342848_286/source/supabase/functions/rate-limit-logs/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "rate-limit-logs",
         "slug": "rate-limit-logs",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 284
+        "version": 286
       },
       {
         "created_at": 1794660591643,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1757f31f-f95f-4a1c-805f-31497f8a9024_369/source/supabase/functions/risk-score-calculator/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1757f31f-f95f-4a1c-805f-31497f8a9024_371/source/supabase/functions/risk-score-calculator/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "risk-score-calculator",
         "slug": "risk-score-calculator",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 369
+        "version": 371
       },
       {
         "created_at": 1796394924374,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1f1b2507-fea6-41aa-894e-98e235834af3_102/source/supabase/functions/scim-v2/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1f1b2507-fea6-41aa-894e-98e235834af3_104/source/supabase/functions/scim-v2/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 102
+        "version": 104
       },
       {
         "created_at": 1786281051622,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_b67e58b3-aa48-40fb-9532-e0d8e23883c0_375/source/supabase/functions/send-email-notification/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_b67e58b3-aa48-40fb-9532-e0d8e23883c0_377/source/supabase/functions/send-email-notification/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "send-email-notification",
         "slug": "send-email-notification",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 375
+        "version": 377
       },
       {
         "created_at": 1794660593832,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_20276370-682a-462e-9fd2-d7e28a7d44a2_376/source/supabase/functions/send-password-reset/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_20276370-682a-462e-9fd2-d7e28a7d44a2_378/source/supabase/functions/send-password-reset/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "send-password-reset",
         "slug": "send-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 376
+        "version": 378
       },
       {
         "created_at": 1794660597123,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_34f1c3c2-4360-4fea-87e4-0869659383d8_376/source/supabase/functions/send-push-notification/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_34f1c3c2-4360-4fea-87e4-0869659383d8_378/source/supabase/functions/send-push-notification/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 376
+        "version": 378
       },
       {
         "created_at": 1794660599642,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3fe09dbb-32ff-48f1-9b0e-257c84bb8567_376/source/supabase/functions/send-scheduled-report/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3fe09dbb-32ff-48f1-9b0e-257c84bb8567_378/source/supabase/functions/send-scheduled-report/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "send-scheduled-report",
         "slug": "send-scheduled-report",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 376
+        "version": 378
       },
       {
         "created_at": 1794660601655,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_2b48a36b-83b3-43ce-8e11-89db460fe8eb_378/source/supabase/functions/send-slack-notification/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_2b48a36b-83b3-43ce-8e11-89db460fe8eb_380/source/supabase/functions/send-slack-notification/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "send-slack-notification",
         "slug": "send-slack-notification",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 378
+        "version": 380
       },
       {
         "created_at": 1786281213503,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f37f7b93-deb0-4441-80e4-28b580e60097_375/source/supabase/functions/send-webhook/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f37f7b93-deb0-4441-80e4-28b580e60097_377/source/supabase/functions/send-webhook/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "send-webhook",
         "slug": "send-webhook",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 375
+        "version": 377
       },
       {
         "created_at": 1794660604312,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_37a50399-2c36-45aa-8034-df718917b457_375/source/supabase/functions/send-whatsapp/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_37a50399-2c36-45aa-8034-df718917b457_377/source/supabase/functions/send-whatsapp/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "send-whatsapp",
         "slug": "send-whatsapp",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 375
+        "version": 377
       },
       {
         "created_at": 1796180556416,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_5b992494-a4cd-40e1-bd27-05d9b18accf6_140/source/supabase/functions/siem-forwarder/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_5b992494-a4cd-40e1-bd27-05d9b18accf6_142/source/supabase/functions/siem-forwarder/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "siem-forwarder",
         "slug": "siem-forwarder",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 140
+        "version": 142
       },
       {
         "created_at": 1794660606954,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_e0937ba5-a628-4e47-9034-4e67036b611d_388/source/supabase/functions/slack-dlq-bulk-replay/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_e0937ba5-a628-4e47-9034-4e67036b611d_390/source/supabase/functions/slack-dlq-bulk-replay/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "slack-dlq-bulk-replay",
         "slug": "slack-dlq-bulk-replay",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 388
+        "version": 390
       },
       {
         "created_at": 1794660609522,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_dd7dd8c6-33b9-47eb-89cf-463deaaed336_392/source/supabase/functions/slack-dlq-replay/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_dd7dd8c6-33b9-47eb-89cf-463deaaed336_394/source/supabase/functions/slack-dlq-replay/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "slack-dlq-replay",
         "slug": "slack-dlq-replay",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 392
+        "version": 394
       },
       {
         "created_at": 1794660612223,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_fddb7886-3783-47a3-bdae-6141539a0627_392/source/supabase/functions/slack-fallback-test/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_fddb7886-3783-47a3-bdae-6141539a0627_394/source/supabase/functions/slack-fallback-test/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "slack-fallback-test",
         "slug": "slack-fallback-test",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 392
+        "version": 394
       },
       {
         "created_at": 1794660615089,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_02f080b0-ed54-4562-a8f5-a5a61ba8e379_393/source/supabase/functions/slack-mttr-monitor/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_02f080b0-ed54-4562-a8f5-a5a61ba8e379_395/source/supabase/functions/slack-mttr-monitor/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "slack-mttr-monitor",
         "slug": "slack-mttr-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 393
+        "version": 395
       },
       {
         "created_at": 1794660617935,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1bdd7825-2292-4ec8-80ed-dbaec1cf380d_392/source/supabase/functions/slack-notify/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1bdd7825-2292-4ec8-80ed-dbaec1cf380d_394/source/supabase/functions/slack-notify/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "slack-notify",
         "slug": "slack-notify",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 392
+        "version": 394
       },
       {
         "created_at": 1794660620739,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f7f27aae-ae2c-434b-bc1d-1124272d1616_392/source/supabase/functions/slack-weekly-digest/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f7f27aae-ae2c-434b-bc1d-1124272d1616_394/source/supabase/functions/slack-weekly-digest/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "slack-weekly-digest",
         "slug": "slack-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 392
+        "version": 394
       },
       {
         "created_at": 1794660622829,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_58b12671-2252-45b9-9036-4f0b8d9fbd60_380/source/supabase/functions/smart-recommendations/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_58b12671-2252-45b9-9036-4f0b8d9fbd60_382/source/supabase/functions/smart-recommendations/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "smart-recommendations",
         "slug": "smart-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 380
+        "version": 382
       },
       {
         "created_at": 1796997451867,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_8b9dbf34-fc7b-4b05-bad3-be5c83fc81ca_10/source/supabase/functions/sso-provision/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_8b9dbf34-fc7b-4b05-bad3-be5c83fc81ca_12/source/supabase/functions/sso-provision/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sso-provision",
         "slug": "sso-provision",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 10
+        "version": 12
       },
       {
         "created_at": 1794660625035,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a34086ec-27be-4ec2-b222-e5566caa5f47_377/source/supabase/functions/summarize-activity/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a34086ec-27be-4ec2-b222-e5566caa5f47_379/source/supabase/functions/summarize-activity/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "summarize-activity",
         "slug": "summarize-activity",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 377
+        "version": 379
       },
       {
         "created_at": 1796586832097,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_9ee7467d-37aa-4518-a822-2a831f7cd294_41/source/supabase/functions/sync-fonte-externa/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_9ee7467d-37aa-4518-a822-2a831f7cd294_43/source/supabase/functions/sync-fonte-externa/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sync-fonte-externa",
         "slug": "sync-fonte-externa",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 41
+        "version": 43
       },
       {
         "created_at": 1795266708949,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_bef0d77e-6694-4225-ab61-953472271452_378/source/supabase/functions/sync-whatsapp-templates/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_bef0d77e-6694-4225-ab61-953472271452_380/source/supabase/functions/sync-whatsapp-templates/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sync-whatsapp-templates",
         "slug": "sync-whatsapp-templates",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 378
+        "version": 380
       },
       {
         "created_at": 1794660627208,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_39740263-c5d3-424a-b943-f86f573231c9_379/source/supabase/functions/trend-forecasting/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_39740263-c5d3-424a-b943-f86f573231c9_381/source/supabase/functions/trend-forecasting/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "trend-forecasting",
         "slug": "trend-forecasting",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 379
+        "version": 381
       },
       {
         "created_at": 1795132859750,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f3ae039d-5e4e-4ba8-b865-6a2cff343f5b_380/source/supabase/functions/upload-recording-chunk/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f3ae039d-5e4e-4ba8-b865-6a2cff343f5b_382/source/supabase/functions/upload-recording-chunk/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "upload-recording-chunk",
         "slug": "upload-recording-chunk",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 380
+        "version": 382
       },
       {
         "created_at": 1786280423500,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3e8bfd61-6ebd-4434-afb8-ae08440c4aa2_381/source/supabase/functions/validate-agent-key/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3e8bfd61-6ebd-4434-afb8-ae08440c4aa2_383/source/supabase/functions/validate-agent-key/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "validate-agent-key",
         "slug": "validate-agent-key",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": true,
-        "version": 381
+        "version": 383
       },
       {
         "created_at": 1796218638794,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_87dbd3be-1668-4db3-b942-7b7e6e6b8874_124/source/supabase/functions/verify-report/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_87dbd3be-1668-4db3-b942-7b7e6e6b8874_126/source/supabase/functions/verify-report/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "verify-report",
         "slug": "verify-report",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 124
+        "version": 126
       },
       {
         "created_at": 1795132890861,
-        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1d22a665-c85d-4e9d-bc3f-7b62831c0167_395/source/supabase/functions/webrtc-ice-config/index.ts",
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1d22a665-c85d-4e9d-bc3f-7b62831c0167_397/source/supabase/functions/webrtc-ice-config/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webrtc-ice-config",
         "slug": "webrtc-ice-config",
         "status": "ACTIVE",
-        "updated_at": 1797078283662,
+        "updated_at": 1797084963317,
         "verify_jwt": false,
-        "version": 395
+        "version": 397
       }
     ],
     "enabled": true,
@@ -64361,7 +64361,7 @@
         "schema": "public"
       },
       {
-        "comment": "Retencao por tipo de dado. Aplicada por: upload-recording-chunk (recordings), expire-recordings (file_transfers) e data-retention-enforcer (screenshots, keystrokes, activity_logs, violations). Sem politica ativa nada e descartado.",
+        "comment": "Retencao por tipo de dado. recordings = 7 dias: gravacao continua de tela do agente de desktop.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",

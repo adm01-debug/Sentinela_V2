@@ -1,6 +1,6 @@
 # public.data_retention_policies
 
-> Retencao por tipo de dado. Aplicada por: upload-recording-chunk (recordings), expire-recordings (file_transfers) e data-retention-enforcer (screenshots, keystrokes, activity_logs, violations). Sem politica ativa nada e descartado.
+> Retencao por tipo de dado. recordings = 7 dias: gravacao continua de tela do agente de desktop.
 
 | propriedade | valor |
 |---|---|

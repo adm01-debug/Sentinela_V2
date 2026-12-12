@@ -4,9 +4,9 @@
 |---|---|
 | nome | webrtc-ice-config |
 | status | ACTIVE |
-| versão | 395 |
+| versão | 397 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1d22a665-c85d-4e9d-bc3f-7b62831c0167_395/source/supabase/functions/webrtc-ice-config/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1d22a665-c85d-4e9d-bc3f-7b62831c0167_397/source/supabase/functions/webrtc-ice-config/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/webrtc-ice-config |
 | fonte no repo | `supabase/functions/webrtc-ice-config/` |

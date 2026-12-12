@@ -4,9 +4,9 @@
 |---|---|
 | nome | slack-mttr-monitor |
 | status | ACTIVE |
-| versão | 393 |
+| versão | 395 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_02f080b0-ed54-4562-a8f5-a5a61ba8e379_393/source/supabase/functions/slack-mttr-monitor/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_02f080b0-ed54-4562-a8f5-a5a61ba8e379_395/source/supabase/functions/slack-mttr-monitor/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/slack-mttr-monitor |
 | fonte no repo | `supabase/functions/slack-mttr-monitor/` |
