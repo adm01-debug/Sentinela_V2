@@ -54,8 +54,6 @@
     "docs/adr/006-i18next.md",
     "docs/adr/007-edge-functions-pattern.md",
     "docs/adr/008-siem-architecture.md",
-    "docs/agent/live-view.md",
-    "docs/agentes/desktop-agent.md",
     "docs/agentes/github-ci.md",
     "docs/ANALYTICS.md",
     "docs/API_KEYS.md",

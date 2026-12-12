@@ -1265,3 +1265,12 @@ de midia nem ICE real.
 
 Nada de `screenRecorder` foi tocado: a decisao de 10/12/2026 (nao religar gravacao
 de tela sem desenho de autorizacao/retencao) continua valendo.
+
+## Atualizacao 12/12/2026 (4) - baselines baixados ao codigo
+
+Os três registros de dívida (scripts/ci/eslint-baseline.json,
+prettier-baseline.json, orphan-baseline.json) estavam congelados acima do
+código e continuavam contando dívida já paga. Baixados com --update-baseline:
+ESLint 1137 -> 957 ocorrências (180 removidas), Prettier 1279 -> 1277 arquivos
+(2 removidos), orfãos 568 (4 arquivos ganharam consumidor). Nenhuma regra foi
+afrouxada: os ratchets seguem acusando apenas dívida nova.
