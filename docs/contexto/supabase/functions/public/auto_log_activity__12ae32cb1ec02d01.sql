@@ -2,6 +2,7 @@ CREATE OR REPLACE FUNCTION public.auto_log_activity()
  RETURNS trigger
  LANGUAGE plpgsql
  SECURITY DEFINER
+ SET search_path TO 'public'
 AS $function$
 BEGIN
   IF TG_OP = 'INSERT' THEN

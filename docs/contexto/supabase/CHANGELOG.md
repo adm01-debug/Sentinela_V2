@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 19:15 UTC
+
+- **cron jobs** alterado (8): `32:escalate-dispute-sla-every-15min`, `33:expire-recordings-hourly`, `34:slack-mttr-monitor-hourly`, `35:slack-weekly-digest-monday`, `36:behavioral-baseline-builder-daily`, `37:siem-forwarder-every-5min`, `38:data-retention-enforcer-daily`, `39:sync-fonte-externa-every-6h`
+- **edge functions** alterado (59): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report`, `send-slack-notification` … (+19)
+- **functions** alterado (3): `public.audit_trigger_func()`, `public.auto_log_activity()`, `public.log_activity(p_entity_type text, p_entity_id uuid, p_activity_type text, p_description text, p_changes jsonb, p_metadata jsonb)`
+- **lints** removido (3): `secdef_mutable_search_path:public.audit_trigger_func()`, `secdef_mutable_search_path:public.auto_log_activity()`, `secdef_mutable_search_path:public.log_activity(p_entity_type text, p_entity_id uuid, p_activity_type text, p_description text, p_changes jsonb, p_metadata jsonb)`
+- **migrations** adicionado (2): `20261212230000_search_path_security_definer`, `20261212233000_cron_secrets_fora_do_job`
+
 ## 2026-12-12 15:23 UTC
 
 - **edge functions** alterado (59): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report`, `send-slack-notification` … (+19)

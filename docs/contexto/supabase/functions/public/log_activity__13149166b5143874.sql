@@ -2,6 +2,7 @@ CREATE OR REPLACE FUNCTION public.log_activity(p_entity_type text, p_entity_id u
  RETURNS uuid
  LANGUAGE plpgsql
  SECURITY DEFINER
+ SET search_path TO 'public'
 AS $function$
 DECLARE
   v_log_id UUID;

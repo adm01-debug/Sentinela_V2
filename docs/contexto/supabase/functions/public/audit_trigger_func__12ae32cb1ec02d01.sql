@@ -2,6 +2,7 @@ CREATE OR REPLACE FUNCTION public.audit_trigger_func()
  RETURNS trigger
  LANGUAGE plpgsql
  SECURITY DEFINER
+ SET search_path TO 'public'
 AS $function$
 DECLARE
   v_action TEXT;

@@ -4,9 +4,6 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 
 | severidade | código | objeto | detalhe |
 |---|---|---|---|
-| ALTA | secdef_mutable_search_path | public.audit_trigger_func() | SECURITY DEFINER sem `SET search_path`: vulnerável a sequestro de search_path. |
-| ALTA | secdef_mutable_search_path | public.auto_log_activity() | SECURITY DEFINER sem `SET search_path`: vulnerável a sequestro de search_path. |
-| ALTA | secdef_mutable_search_path | public.log_activity(p_entity_type text, p_entity_id uuid, p_activity_type text, p_description text, p_changes jsonb, p_metadata jsonb) | SECURITY DEFINER sem `SET search_path`: vulnerável a sequestro de search_path. |
 | MÉDIA | no_primary_key | public._arquivo_gamification_leaderboard | Sem chave primária: Realtime/replicação e updates por linha ficam frágeis. |
 | MÉDIA | no_primary_key | public._arquivo_productivity_metrics | Sem chave primária: Realtime/replicação e updates por linha ficam frágeis. |
 | MÉDIA | rls_no_policies | public._arquivo_gamification_leaderboard | RLS ligado sem policies: inacessível via API (só service_role). |
