@@ -1,0 +1,1 @@
+-- aplicada via psql em producao em 2026-12-03
