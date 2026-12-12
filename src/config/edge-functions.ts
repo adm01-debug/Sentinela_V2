@@ -40,6 +40,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "get-mapbox-token", group: "Mapa", label: "Token do Mapbox" },
   { name: "health-check", group: "Infraestrutura", label: "Verificacao de saude" },
   { name: "ingest-file-transfer", group: "Coleta do agente", label: "Transferencia de arquivo" },
+  { name: "live-view-agent", group: "Monitoramento", label: "Sessao ao vivo (agente)" },
   { name: "live-view-authorize", group: "Monitoramento", label: "Sessao ao vivo" },
   { name: "mcp-query", group: "Infraestrutura", label: "Consulta MCP" },
   { name: "mobile-collector", group: "Coleta do agente", label: "Coleta mobile" },

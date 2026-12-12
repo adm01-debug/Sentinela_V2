@@ -18,6 +18,27 @@ contextBridge.exposeInMainWorld("sentinelaAPI", {
     close: () => ipcRenderer.invoke("onboarding:close"),
   },
 
+  // Live View: o processo principal autoriza e persiste, a janela oculta sinaliza
+  sentinelaLiveView: {
+    onSignalConfig: (callback: (config: unknown) => void) => {
+      ipcRenderer.on("live-view:signal-config", (_event, config) => callback(config));
+    },
+    offer: (payload: unknown) => ipcRenderer.invoke("live-view:offer", payload),
+    screenSource: () => ipcRenderer.invoke("live-view:screen-source"),
+    active: (sessionId: string) => ipcRenderer.invoke("live-view:active", sessionId),
+    metrics: (metrics: unknown) => ipcRenderer.invoke("live-view:metrics", metrics),
+    ended: (payload: unknown) => ipcRenderer.invoke("live-view:ended", payload),
+    decide: (decision: string, reason?: string) =>
+      ipcRenderer.invoke("live-view:decide", { decision, reason }),
+    stopByUser: () => ipcRenderer.invoke("live-view:stop-by-user"),
+    onOverlayState: (callback: (state: unknown) => void) => {
+      ipcRenderer.on("live-view:overlay-state", (_event, state) => callback(state));
+    },
+    onEnd: (callback: (payload: unknown) => void) => {
+      ipcRenderer.on("live-view:end", (_event, payload) => callback(payload));
+    },
+  },
+
   // Event listeners
   onAuthSuccess: (callback: (data: unknown) => void) => {
     ipcRenderer.on("auth-success", (_event, data) => callback(data));

@@ -1246,3 +1246,22 @@ Todas com `rowsecurity`; exatamente 4 sem policy, todas de proposito e com
 `x-cron-secret`, lido so por `service_role` em `_shared/auth.ts:118-150`),
 `rate_limit_buckets` (contador do `rate_limitTiered.ts`) e os dois `_arquivo_*`
 (quarentena da migration `20261127140000`). Nenhuma tabela de negocio esta aberta.
+
+## Atualizacao 12/12/2026 (3) - Live View fechado no lado-agente
+
+O unico elo que faltava do produto Live View era o agente: o painel abria a
+sessao em `live-view-authorize`, entrava no canal `live-view:{agent_id}` e
+esperava um `offer` que nenhum codigo no PC do colaborador produzia. Fechado na
+PR #598 com `supabase/functions/live-view-agent` (autenticada por `x-agent-key`,
+teto de 30 min decidido no backend), `desktop-agent/src/services/liveView.ts` +
+`liveViewProtocol.ts`, os overlays `renderer/live-view-consent.html` (consentimento
+com 45 s que vira o selo AO VIVO) e `renderer/live-view-signal.html` (Realtime +
+WebRTC), IPCs no preload e o item de tray "AO VIVO - Encerrar transmissao".
+
+Lacuna que continua aberta, de proposito: **teste ponta a ponta em maquina real**
+(agente pareado e transito TURN de producao). Typecheck, 10 testes Deno do
+`_shared` e os testes Vitest do protocolo nao cobrem `desktopCapturer`, permissao
+de midia nem ICE real.
+
+Nada de `screenRecorder` foi tocado: a decisao de 10/12/2026 (nao religar gravacao
+de tela sem desenho de autorizacao/retencao) continua valendo.

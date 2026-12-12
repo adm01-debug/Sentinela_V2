@@ -10,6 +10,7 @@ import {
   ipcMain,
   systemPreferences,
   shell,
+  type MenuItemConstructorOptions,
 } from "electron";
 import log from "electron-log";
 import Store from "electron-store";
@@ -28,6 +29,7 @@ import { IdleDetector } from "./services/idleDetector";
 import { ClipboardDLP } from "./services/dlp/clipboardDLP";
 import { PolicySync } from "./services/dlp/policySync";
 import { ViolationNotifier } from "./services/violationNotifier";
+import { LiveViewService } from "./services/liveView";
 import { FileTransferWatcher } from "./services/fileTransferWatcher";
 import { requestPermissions, buildPermissionReport } from "./services/permissions";
 import { detectDisplayServer, captureDiagnosis } from "./services/displayServer";
@@ -74,6 +76,7 @@ let idleDetector: IdleDetector;
 let clipboardDLP: ClipboardDLP;
 let policySync: PolicySync;
 let violationNotifier: ViolationNotifier;
+let liveView: LiveViewService;
 let fileTransferWatcher: FileTransferWatcher;
 
 // Auto-launch
@@ -169,38 +172,62 @@ function createTray(): void {
 function updateTrayMenu(): void {
   if (!tray) return;
 
-  const contextMenu = stealthMode
-    ? Menu.buildFromTemplate([]) // Empty menu in stealth
-    : Menu.buildFromTemplate([
-        {
-          label: `Sentinela-Agent v${app.getVersion()}`,
-          enabled: false,
-        },
-        { type: "separator" },
-        {
-          label: isAuthenticated ? "🟢 Conectado" : "🔴 Desconectado",
-          enabled: false,
-        },
-        { type: "separator" },
-        {
-          label: "Abrir Painel",
-          click: () => mainWindow?.show(),
-        },
-        {
-          label: "Verificar Atualizações",
-          click: () => autoUpdaterService?.checkForUpdates(),
-        },
-        { type: "separator" },
-        {
-          label: "Sair",
-          click: () => {
-            app.quit();
-          },
-        },
-      ]);
+  if (stealthMode) {
+    tray.setContextMenu(Menu.buildFromTemplate([])); // Empty menu in stealth
+    tray.setToolTip(isAuthenticated ? "Sentinela - Conectado" : "Sentinela - Desconectado");
+    return;
+  }
 
-  tray.setContextMenu(contextMenu);
-  tray.setToolTip(isAuthenticated ? "Sentinela - Conectado" : "Sentinela - Desconectado");
+  const template: MenuItemConstructorOptions[] = [
+    {
+      label: `Sentinela-Agent v${app.getVersion()}`,
+      enabled: false,
+    },
+    { type: "separator" },
+    {
+      label: isAuthenticated ? "🟢 Conectado" : "🔴 Desconectado",
+      enabled: false,
+    },
+    { type: "separator" },
+    {
+      label: "Abrir Painel",
+      click: () => mainWindow?.show(),
+    },
+    {
+      label: "Verificar Atualizações",
+      click: () => autoUpdaterService?.checkForUpdates(),
+    },
+    { type: "separator" },
+    {
+      label: "Sair",
+      click: () => {
+        app.quit();
+      },
+    },
+  ];
+
+  // Transparencia da sessao ao vivo: o colaborador precisa de um jeito de parar
+  // a transmissao sem depender do painel.
+  if (liveView?.isActive()) {
+    template.splice(
+      4,
+      0,
+      {
+        label: "🔴 AO VIVO — Encerrar transmissão",
+        click: () => liveView.stopByUser(),
+      },
+      { type: "separator" }
+    );
+  }
+
+  tray.setContextMenu(Menu.buildFromTemplate(template));
+  tray.setToolTip(
+    liveView?.isActive()
+      ? "Sentinela - AO VIVO (tela compartilhada)"
+      : isAuthenticated
+        ? "Sentinela - Conectado"
+        : "Sentinela - Desconectado"
+  );
 }
 
 // ============================================================
@@ -382,6 +409,14 @@ async function _initializeServicesImpl(): Promise<void> {
   violationNotifier = new ViolationNotifier(agentKey, os.hostname());
   violationNotifier.start();
 
+  // Live View: o painel so conseguia pedir a sessao (live-view-authorize), o
+  // agente nunca respondia — a funcionalidade vendida nao existia do lado da
+  // maquina do colaborador. Aqui ele passa a receber o convite, pedir
+  // consentimento e transmitir a tela.
+  liveView = new LiveViewService(agentKey);
+  liveView.onStateChange(() => updateTrayMenu());
+  liveView.start();
+
   // Vigia de transferencia de arquivo (DLP) — existia pronto, com edge
   // (ingest-file-transfer) e tabela (file_transfers) do lado do servidor,
   // nunca importado aqui. Mesmo gate de consentimento que as demais coletas
@@ -426,6 +461,7 @@ async function stopServices(): Promise<void> {
   clipboardDLP?.stop();
   policySync?.stop();
   violationNotifier?.stop();
+  liveView?.stop();
   fileTransferWatcher?.stop();
 
   if (isAuthenticated) {
