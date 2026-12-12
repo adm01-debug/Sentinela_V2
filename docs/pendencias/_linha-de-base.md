@@ -1274,3 +1274,51 @@ código e continuavam contando dívida já paga. Baixados com --update-baseline:
 ESLint 1137 -> 957 ocorrências (180 removidas), Prettier 1279 -> 1277 arquivos
 (2 removidos), orfãos 568 (4 arquivos ganharam consumidor). Nenhuma regra foi
 afrouxada: os ratchets seguem acusando apenas dívida nova.
+
+## Atualizacao 12/12/2026 (5) - PRs antigas (#2..#248) conferidas: nenhuma perda
+
+A varredura da secao (2) cobriu as PRs fechadas recentes. Faltavam as antigas: das
+**84 PRs fechadas sem merge** do repositorio, 80 sao do Dependabot (`#2`..`#149`,
+`#248`, `#415`..`#549`) e quatro tem codigo proprio (`#12`, `#88`, `#106`, `#194`).
+
+- **#12** (`fix: critical auth/route bugs + full test suite green`, 1193 arquivos,
+  +56379/-32946): a base `56d9d77c7` esta na `main`, entao o que a PR entregava chegou
+  por outro caminho. Dos 1193 arquivos, **54 nao existem hoje**; todos foram lidos um
+  por um e nenhum e perda funcional (detalhe abaixo).
+- **#88** (`AGENTS.md` com o texto-mestre, secoes 1-7): superada — o `AGENTS.md` atual
+  tem 8 secoes e passa `check-claude-md-integrity`.
+- **#106** (teste temporario de provisionamento de runner): obsoleto por definicao.
+- **#194** (Deploy audita a integracao Vercel em vez de publicar sem `.vercel`):
+  incorporada — `deploy.yml:3-20` documenta o motivo e `deploy.yml:118-231` faz a
+  auditoria do deployment de producao por commit.
+- **Dependabot (80 PRs)**: superadas — a `main` esta na mesma versao ou acima, e o
+  repo instala com `npm ci`, entao troca de `package-lock` isolada nao entra.
+
+O que eram os 54 arquivos exclusivos da #12:
+
+- **Mocks ou teste sem fonte real**: `src/hooks/useTenant.ts` (tenant inventado por
+  `crypto.randomUUID()` a partir do hostname) e `src/test/external-db-bridge.test.ts`.
+- **Redundantes com implementacao melhor na `main`**: `useViolations` +
+  `violationService` (a `main` tem `useSecurityViolations.ts`, 8 consultas sobre
+  `security_violations`), `useActivityHistory` (`audit_log` + `AuditLogPage`),
+  `KeyboardShortcutsHelp` (`KeyboardShortcutsProvider.tsx`),
+  `NotificationCenter`/`NotificationsPanel`/`NotificationsDropdown` (sino do `Header` +
+  pagina de notificacoes), `SearchDrawer` (paleta em `Header.tsx:45`),
+  `EmployeeRow`/`EmployeeAlertItem` (a `EmployeesPage` tem os seus),
+  `TimelineViewer` (`ViolationTimelineDialog`, `ScreenshotViewerDialog`), os 7 widgets
+  de dashboard (a `main` usa o registro `DEFAULT_WIDGETS` de `useDashboardLayout`),
+  `HeatmapCalendar`/`ActivityHeatmap` (a `main` tem `components/dashboard/heatmaps.tsx`).
+- **Removidos de proposito por seguranca**: `external-db-bridge` (proxy generico com
+  `action` `query|insert|update|delete|rpc` e `table` arbitraria, apagado na #305 por
+  devolver a service role — `docs/agentes/banco.md:164`), `auto-categorize` (regras por
+  palavra-chave; a `main` categoriza de verdade em `AppCategoryManager` sobre
+  `productivity_categories`) e `get-policies`.
+- **Dependentes de feature desligada**: `SessionPlayback` (player de
+  `session_recordings`, 19 KB) so tem o que tocar quando a gravacao de tela for
+  religada — a decisao de 10/12/2026 continua valendo e o codigo segue em
+  `refs/pull/12/head`, nada foi apagado.
+- **Workflows**: `cd.yml` e `mobile-build.yml`, substituidos por `deploy.yml` e
+  `desktop-build.yml`.
+
+Conclusao: nenhuma linha funcional da #12 ficou so na PR. O unico item de valor que
+resta ali (`SessionPlayback`) espera decisao de negocio, nao implementacao.
