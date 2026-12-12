@@ -7,7 +7,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | métrica | valor |
 |---|---|
 | tamanho | 55.5 MB |
-| schema public | 16.3 MB |
+| schema public | 16.4 MB |
 
 
 ## Tabelas (ordenadas por tamanho)
@@ -15,12 +15,12 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
 | public.produtos_espelho | ~8.5k | 2.8 MB | 1.6 MB | 1.2 MB | 0 | 0 | 1 |  |
-| public.edge_function_logs | ~3.9k | 2.0 MB | 1.2 MB | 800.0 KB | 0 | 0 | 4 |  |
+| public.edge_function_logs | ~3.9k | 2.1 MB | 1.2 MB | 816.0 KB | 0 | 0 | 4 |  |
 | public.produto_tecnicas_espelho | ~3.8k | 2.0 MB | 1.1 MB | 896.0 KB | 0 | 0 | 1 |  |
 | public.slack_delivery_events | ~500 | 1.2 MB | 560.0 KB | 600.0 KB | 0 | 0 | 0 |  |
 | public.whatsapp_message_logs | ~480 | 160.0 KB | 80.0 KB | 40.0 KB | 0 | 0 | 0 |  |
 | public.security_violations | 0 | 136.0 KB | 8.0 KB | 120.0 KB | 0 | ~20 | 0 |  |
-| public.file_transfers | 0 | 128.0 KB | 8.0 KB | 112.0 KB | 0 | ~70 | 0 |  |
+| public.file_transfers | 0 | 128.0 KB | 8.0 KB | 112.0 KB | 0 | ~80 | 0 |  |
 | public.audit_logs | 0 | 120.0 KB | 8.0 KB | 104.0 KB | 0 | 1 | 0 |  |
 | public.slack_integrations | 3 | 112.0 KB | 16.0 KB | 64.0 KB | 0 | 0 | ~70 |  |
 | public.compliance_controls | ~30 | 104.0 KB | 24.0 KB | 48.0 KB | 0 | 0 | 0 |  |
@@ -34,15 +34,15 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.compliance_evidence | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | 1 | 0 |  |
 | public.tasks | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | 1 | 1 |  |
 | public.user_companies | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | 0 | 0 |  |
-| public.violation_disputes | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~140 | 0 |  |
-| public.recording_sessions | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | 1 | ~140 |  |
+| public.violation_disputes | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~150 | 0 |  |
+| public.recording_sessions | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | 1 | ~150 |  |
 | public.slack_notification_dlq | 0 | 72.0 KB | 0 B | 48.0 KB | 0 | ~40 | ~40 |  |
 | public.activity_logs | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | 1 | 0 |  |
 | public.agent_keys | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 0 | 0 |  |
 | public.ai_analysis_reports | 0 | 64.0 KB | 16.0 KB | 16.0 KB | 0 | 0 | 0 |  |
 | public.alert_notification_settings | 1 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 0 | 0 |  |
 | public.colaboradores_espelho | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 1 | 0 |  |
-| public.data_retention_policies | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 3 | ~70 |  |
+| public.data_retention_policies | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | 4 | ~80 |  |
 | public.employee_status | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 0 | 0 |  |
 | public.geo_blocks | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 0 | 0 |  |
 | public.geofence_violations | ~10 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 0 | 0 |  |
@@ -120,7 +120,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.click_logs_partitioned_2026_11 | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 0 | 0 |  |
 | public.click_logs_partitioned_2026_12 | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 0 | 0 |  |
 | public.company_regions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 0 | 0 |  |
-| public.cron_secrets | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 0 | ~690 |  |
+| public.cron_secrets | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 0 | ~720 |  |
 | public.data_regions | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 0 | 0 |  |
 | public.dlp_incidents | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 0 |  |
 | public.employee_badges | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 0 | 0 |  |
@@ -176,7 +176,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.scim_tokens | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 1 | 0 |  |
 | public.security_policies | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 0 | 0 |  |
 | public.settings_audit_log | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 1 | 0 |  |
-| public.siem_connectors | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~430 | 0 |  |
+| public.siem_connectors | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~450 | 0 |  |
 | public.siem_delivery_log | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 0 | 0 |  |
 | public.violation_comments | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 0 | 0 |  |
 | public.webhook_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 0 | 0 |  |
@@ -257,29 +257,30 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~10 | ~957.8k | 87073.07 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
-| authenticator | 6 | ~11.9k | 1988.23 | `SELECT name FROM pg_timezone_names` |
-| postgres | 9 | ~7.8k | 872.17 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($1 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $2) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| postgres | ~620 | ~6k | 9.70 | `select net.http_post(url:=$1, headers:=jsonb_build_object($2,$3,$4,$5,$6,$7,$8,$9), timeout_milliseconds:=$10, body:=$11::jsonb)` |
-| authenticator | 6 | ~5.7k | 957.94 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $2), oid) AS base_type FROM pg_type UNIO` |
-| postgres | ~10 | ~3.2k | 286.66 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| postgres | ~10 | ~1.9k | 175.84 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| service_role | ~500 | ~1.9k | 3.71 | `WITH pgrst_source AS (INSERT INTO "public"."edge_function_logs"("duration_ms", "function_name", "method", "payload_summary", "request_id", "status") SELECT "pgrst_body"."duration_ms", "pgrst_body"."function_name", "pgrst` |
+| postgres | ~10 | ~1M | 87077.04 | `SELECT table_schema AS schema, table_name AS "table", column_name AS "column", grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM information_schema.column_privileges cp WHERE grantee NOT ` |
+| authenticator | 8 | ~13.6k | 1699.73 | `SELECT name FROM pg_timezone_names` |
+| postgres | ~10 | ~8.9k | 891.45 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($1 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $2) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~650 | ~6.3k | 9.71 | `select net.http_post(url:=$1, headers:=jsonb_build_object($2,$3,$4,$5,$6,$7,$8,$9), timeout_milliseconds:=$10, body:=$11::jsonb)` |
+| authenticator | 8 | ~6k | 747.46 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $2), oid) AS base_type FROM pg_type UNIO` |
+| postgres | ~10 | ~3.5k | 287.88 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~10 | ~2.2k | 184.79 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| service_role | ~530 | ~2k | 3.75 | `WITH pgrst_source AS (INSERT INTO "public"."edge_function_logs"("duration_ms", "function_name", "method", "payload_summary", "request_id", "status") SELECT "pgrst_body"."duration_ms", "pgrst_body"."function_name", "pgrst` |
+| authenticator | 8 | ~1.3k | 157.36 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $3), oid) AS base_type FROM pg_type UNIO` |
 | postgres | 1 | ~1.2k | 1231.87 | `select j.jobname, d.status, count(*) as n, max(d.start_time) as ultima from cron.job_run_details d join cron.job j on j.jobid=d.jobid where d.start_time > now() - interval $1 group by 1,2 order by 1,2 -- source: POST /v1` |
-| authenticator | 6 | ~1.2k | 197.02 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $3), oid) AS base_type FROM pg_type UNIO` |
-| postgres | ~10 | ~1.1k | 99.67 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)` |
-| pgbouncer | ~20 | ~850 | 34.17 | `SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.` |
-| pgbouncer | ~180 | ~810 | 4.58 | `SELECT * FROM pgbouncer.get_auth($1)` |
-| postgres | ~10 | ~800 | 73.05 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
-| postgres | ~70 | ~800 | 11.30 | `SELECT net.http_post(url:=$1,headers:=jsonb_build_object($2,$3,$4,$5,$6,$7,$8,$9),timeout_milliseconds:=$10, body:=jsonb_build_object($11,now()))` |
+| postgres | ~10 | ~1.2k | 101.14 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)` |
+| postgres | ~10 | ~890 | 74.10 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
+| pgbouncer | ~30 | ~860 | 33.23 | `SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.` |
+| postgres | ~80 | ~860 | 11.45 | `SELECT net.http_post(url:=$1,headers:=jsonb_build_object($2,$3,$4,$5,$6,$7,$8,$9),timeout_milliseconds:=$10, body:=jsonb_build_object($11,now()))` |
+| pgbouncer | ~180 | ~840 | 4.63 | `SELECT * FROM pgbouncer.get_auth($1)` |
 
 
 ## Conexões
 | usuário | estado | n |
 |---|---|---|
-| authenticator | idle | 5 |
-| pgbouncer | idle | 1 |
+| authenticator | idle | 2 |
+| pgbouncer | idle | 2 |
 | postgres | active | 1 |
+| postgres | idle | 1 |
 | supabase_admin | idle | 3 |
 | supabase_admin |  | 1 |
 
@@ -313,8 +314,8 @@ _nenhum_
       "connected_cluster": 0,
       "db_connected": false,
       "healthy": true,
-      "node": "realtime@2600:1f18:67fc:ac02:7e71:60bf:6974:bb68",
-      "region": "us-east-1",
+      "node": "realtime@2600:1f1c:c90:ad00:3393:f6a4:9350:1d63",
+      "region": "us-west-1",
       "replication_connected": false
     },
     "name": "realtime",

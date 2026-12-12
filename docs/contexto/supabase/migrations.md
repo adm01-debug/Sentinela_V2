@@ -173,3 +173,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207040000 | [vincular_espelhos_em_lote](migrations/20261207040000_vincular_espelhos_em_lote.sql) | 10 |
 | 20261208100000 | [normaliza_departamento_funcionarios](migrations/20261208100000_normaliza_departamento_funcionarios.sql) | 6 |
 | 20261210030000 | [dropar_funcoes_pg_orfas](migrations/20261210030000_dropar_funcoes_pg_orfas.sql) | 2 |
+| 20261212210000 | [gravacao_continua_retencao_7_dias](migrations/20261212210000_gravacao_continua_retencao_7_dias.sql) | 3 |

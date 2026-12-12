@@ -4,9 +4,9 @@
 |---|---|
 | nome | admin-remove-user |
 | status | ACTIVE |
-| versão | 180 |
+| versão | 181 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_015aa254-e151-430e-9fbf-89999a936f93_180/source/supabase/functions/admin-remove-user/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_015aa254-e151-430e-9fbf-89999a936f93_181/source/supabase/functions/admin-remove-user/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/admin-remove-user |
 | fonte no repo | `supabase/functions/admin-remove-user/` |
