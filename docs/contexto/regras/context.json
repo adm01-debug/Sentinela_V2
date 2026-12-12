@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "84cb224325d6388c85315ca30fc3d43963e3a3c5",
+  "sha": "dfafc6616529efbd2647c9a764b2d21f3b8d9e57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-12 19:23 UTC",
+  "generated_at": "2026-12-12 20:09 UTC",
   "files_total": 2188,
   "code_files": 1842,
-  "code_lines": 236573
+  "code_lines": 236575
  },
  "version": "1.3.2",
- "facts_hash": "3ea6645bbeaefe3d",
+ "facts_hash": "1ee454c7b41f95ae",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37805,7 +37805,7 @@
   {
    "module": "supabase/migrations",
    "files": 172,
-   "lines": 14982,
+   "lines": 14984,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -129649,15 +129649,24 @@
   },
   "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql": {
    "path": "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql",
-   "lines": 119,
+   "lines": 121,
    "uses_service_role": true
   }
  },
  "git": {
-  "sha": "84cb224325d6388c85315ca30fc3d43963e3a3c5",
+  "sha": "dfafc6616529efbd2647c9a764b2d21f3b8d9e57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "dfafc6616",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): tira do snapshot o token literal que abortava o contexto (#605)",
+    "files": [
+     "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql"
+    ]
+   },
    {
     "sha": "84cb22432",
     "date": "2026-12-12",
@@ -129994,21 +130003,6 @@
      "src/test/sessao-ao-vivo-alcancavel.test.tsx",
      "src/utils/agenteAoVivo.ts"
     ]
-   },
-   {
-    "sha": "fbb49a927",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): instancia unica de useSecurity e SecurityBadge no header (#575)",
-    "files": [
-     "src/components/Header.tsx",
-     "src/components/security/SecurityBadge.tsx",
-     "src/components/security/SessionTimeoutWarning.tsx",
-     "src/providers/AuthDependentProviders.tsx",
-     "src/providers/SecurityProvider.tsx",
-     "src/providers/SessionTimeoutGuard.tsx",
-     "src/test/security-provider-singleton.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -130023,6 +130017,10 @@
    [
     "docs/agentes/desktop-agent.md",
     3
+   ],
+   [
+    "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql",
+    2
    ],
    [
     "desktop-agent/src/preload.ts",
@@ -130055,10 +130053,6 @@
    [
     "node_modules",
     2
-   ],
-   [
-    "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql",
-    1
    ],
    [
     "supabase/migrations/20261212230000_search_path_security_definer.sql",
