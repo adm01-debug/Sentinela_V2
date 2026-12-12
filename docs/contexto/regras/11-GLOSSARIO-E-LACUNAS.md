@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26d71df686` · branch `main` · 2026-12-10 21:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `babb627bce` · branch `main` · 2026-12-12 12:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -224,6 +224,7 @@
 | `user_role_type` (enum) | viewer, supervisor, manager, admin, super_admin |  | banco |
 | `violation_rule_type` (enum) | blocked_site, blocked_keyword, blocked_app, blocked_file_extension, work_hours |  | banco |
 | `DisplayServer` (TS) | x11 \| wayland \| not-linux |  | `desktop-agent/src/services/displayServer.ts` |
+| `END_REASONS` (TS) | "user_stopped", "viewer_stopped", "os_stopped", "max_duration", "agent_shutdown", "error", |  | `desktop-agent/src/services/liveViewProtocol.ts` |
 | `CloudFallbackReason` (TS) | sem_motor_local \| imagem_grande \| confianca_baixa |  | `desktop-agent/src/services/ocrCloud.ts` |
 | `PermissionKind` (TS) | screen \| accessibility |  | `desktop-agent/src/services/permissions.ts` |
 | `PermissionStatus` (TS) | granted \| denied \| not-applicable \| unknown |  | `desktop-agent/src/services/permissions.ts` |
@@ -306,8 +307,7 @@
 | `WEEKDAYS` (TS) | { value: 1, label: "Segunda", short: "Seg" }, { value: 2, label: "Terça", short: "Ter" }, { value: 3, label: "Quarta", short: "Qua" }, { value: 4, label: "Quinta", short: "Qui" }, { value: 5, label: "Sexta", short: "Sex" }, { value: 6, label: "Sábado", short: "Sáb" }, { value: 0, label: "Domingo", s … |  | `src/hooks/useWorkSchedulesPage.ts` |
 | `SupportedLanguage` (TS) | pt-BR \| en-US \| es \| fr \| de \| it |  | `src/i18n/index.ts` |
 | `RiskLevel` (TS) | low \| medium \| high \| critical |  | `src/lib/uebaLevels.ts` |
-| `FactorType` (TS) | totp \| phone |  | `src/lib/mfa/mfaSimulator.ts` |
-| … +134 linhas — lista completa em `context.json` | | | |
+| … +136 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -319,9 +319,14 @@ _nenhum item encontrado_
 
 | Tipo | Problema | Onde |
 |---|---|---|
+| status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
+| status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
+| status | valor `succeeded` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useLiveViewSession.ts` |
+| status | valor `installed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useServiceWorker.ts` |
+| status | valor `half-open` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/circuitBreaker.ts` |
 | status | valor `redacted` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ScreenCapturesCard.tsx` |
 | status | valor `no-text` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ScreenCapturesCard.tsx` |
-| status | valor `operational` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/dashboard/SystemStatusWidget.tsx` |
+| status | valor `operational` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/dashboard/SystemStatusWidget.tsx`<br>`escreve:src/hooks/useDashboardWidgets.ts` |
 | status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/SystemStatusWidget.tsx`<br>`compara:supabase/functions/health-check/index.ts` |
 | status | valor `expiring` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SessionIndicator.tsx` |
 | status | valor `good` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/SecurityScoreDashboard.tsx` |
@@ -354,11 +359,6 @@ _nenhum item encontrado_
 | status | valor `verify` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MFAPhoneEnroll.tsx`<br>`compara:src/components/ui/TwoFactorWizard.tsx` |
 | status | valor `setup` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/TwoFactorWizard.tsx` |
 | status | valor `complete` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/TwoFactorWizard.tsx` |
-| status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
-| status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
-| status | valor `succeeded` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useLiveViewSession.ts` |
-| status | valor `installed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useServiceWorker.ts` |
-| status | valor `half-open` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/circuitBreaker.ts` |
 | coluna | coluna `role` usada no código não existe no schema de `reports` |  |
 | coluna | coluna `ocr_cloud_ms` usada no código não existe no schema de `screen_captures` |  |
 | coluna | coluna `ocr_cloud_reason` usada no código não existe no schema de `screen_captures` |  |
@@ -432,6 +432,7 @@ _nenhum item encontrado_
 | segurança | função `award_badge` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251219210000_gamification.sql` |
 | segurança | função `log_activity` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260102000000_activity_logs.sql` |
 | segurança | função `auto_log_activity` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260102000000_activity_logs.sql` |
+| webhook | edge function `sso-provision` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado) | `supabase/functions/sso-provision/index.ts` |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "26d71df686cfd3ef14e2406a25e1ffc486399c86",
+  "sha": "babb627bce1f49f2ef5f5b2efe4047834ea58b9e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-10 21:09 UTC",
-  "files_total": 2169,
-  "code_files": 1826,
-  "code_lines": 233970
+  "generated_at": "2026-12-12 12:24 UTC",
+  "files_total": 2184,
+  "code_files": 1839,
+  "code_lines": 236244
  },
  "version": "1.3.2",
- "facts_hash": "b05bd34d38323aa5",
+ "facts_hash": "04d586eb609dfe32",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,7 +185,8 @@
     "name": "Desktop Build",
     "triggers": [
      "pull_request",
-     "push"
+     "push",
+     "workflow_dispatch"
     ]
    },
    {
@@ -268,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 973,
-   ".tsx": 618,
+   ".ts": 984,
+   ".tsx": 620,
    ".sql": 182,
    ".mjs": 38,
    ".js": 6,
@@ -293,6 +294,7 @@
     "health-check",
     "verify-report",
     "ingest-file-transfer",
+    "live-view-agent",
     "live-view-authorize",
     "pending-employee-violations",
     "process-violation-alert",
@@ -28709,8 +28711,10 @@
      "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 23
+    "rpc_transitive": [
+     "resolve_sso_provider"
+    ],
+    "deps_count": 24
    },
    {
     "path": "",
@@ -29403,15 +29407,18 @@
     "tables_transitive": [
      "dashboard_layouts",
      "dlp_incidents",
+     "dsar_requests",
      "employees",
      "productivity_logs",
+     "projects",
      "security_violations",
+     "tasks",
      "user_risk_scores",
      "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 59
+    "deps_count": 71
    },
    {
     "path": "ROUTES.EMPLOYEES",
@@ -30207,6 +30214,33 @@
     "idempotency": true
    },
    {
+    "name": "live-view-agent",
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "agent_keys",
+     "live_view_audit",
+     "live_view_sessions",
+     "rate_limit_logs"
+    ],
+    "env": [
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL",
+     "TURN_CREDENTIALS"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "live-view-authorize",
     "file": "supabase/functions/live-view-authorize/index.ts",
     "methods": [
@@ -30998,6 +31032,34 @@
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "sso-provision",
+    "file": "supabase/functions/sso-provision/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "cron_secrets",
+     "sso_identity_providers"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [
+     "GoTrue delete ${res.status}: ${(await res.text()).slice(0, 200)}",
+     "GoTrue list ${res.status}: ${(await res.text()).slice(0, 200)}"
+    ],
+    "side_effects": [],
+    "webhook_events": [
+     "delete"
+    ],
     "idempotency": false
    },
    {
@@ -32379,7 +32441,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 389,
+  "components_count": 391,
   "hooks": [
    {
     "name": "useContacts",
@@ -32896,6 +32958,18 @@
    {
     "name": "useSaveDashboardLayout",
     "file": "src/hooks/useDashboardLayout.ts"
+   },
+   {
+    "name": "useDashboardTasks",
+    "file": "src/hooks/useDashboardWidgets.ts"
+   },
+   {
+    "name": "useDashboardNotifications",
+    "file": "src/hooks/useDashboardWidgets.ts"
+   },
+   {
+    "name": "useSystemStatus",
+    "file": "src/hooks/useDashboardWidgets.ts"
    },
    {
     "name": "useDataGrid",
@@ -35514,8 +35588,8 @@
   },
   {
    "module": "desktop-agent",
-   "files": 40,
-   "lines": 5183,
+   "files": 44,
+   "lines": 6061,
    "tables": [],
    "exports": [
     "electron.vite.config.ts: defineConfig",
@@ -35529,6 +35603,8 @@
     "fileTransferWatcher.ts: FileTransferWatcher",
     "idleDetector.ts: IdleDetector",
     "keystroke.ts: KeystrokeService",
+    "liveView.ts: LiveViewService",
+    "liveViewProtocol.ts: CONSENT_TIMEOUT_MS, MAX_SESSION_MS, METRICS_INTERVAL_MS, RECONNECT_DELAY_MS, END_REASONS, LiveViewEndReason",
     "ocrCloud.ts: CloudOcrWord, CloudOcrResult, CloudOcrOptions, CloudFallbackReason, CloudFallbackDecision, decidirFallbackNuvem",
     "ocrService.ts: OcrWord, OcrResult, OcrEngine, OcrOptions, extractText, sensitiveRegions",
     "ocrTesseract.ts: toOcrWords, createTesseractEngine",
@@ -35591,6 +35667,9 @@
     "desktop-agent/src/services/fileTransferWatcher.ts",
     "desktop-agent/src/services/idleDetector.ts",
     "desktop-agent/src/services/keystroke.ts",
+    "desktop-agent/src/services/liveView.ts",
+    "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "desktop-agent/src/services/liveViewProtocol.ts",
     "desktop-agent/src/services/ocrCloud.test.ts",
     "desktop-agent/src/services/ocrCloud.ts",
     "desktop-agent/src/services/ocrService.test.ts",
@@ -35604,6 +35683,7 @@
     "desktop-agent/src/services/portalScreenshot.test.ts",
     "desktop-agent/src/services/portalScreenshot.ts",
     "desktop-agent/src/services/printScreenBlocker.ts",
+    "desktop-agent/src/services/rendererAssets.test.ts",
     "desktop-agent/src/services/screenRecorder.ts",
     "desktop-agent/src/services/screenshot.ts",
     "desktop-agent/src/services/usbBlocker.ts",
@@ -35887,8 +35967,8 @@
   },
   {
    "module": "src/components",
-   "files": 389,
-   "lines": 45208,
+   "files": 391,
+   "lines": 45476,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -36081,7 +36161,7 @@
   {
    "module": "src/config",
    "files": 1,
-   "lines": 90,
+   "lines": 92,
    "tables": [],
    "exports": [
     "edge-functions.ts: EdgeFunctionEntry, EDGE_FUNCTIONS, EDGE_FUNCTION_NAMES, edgeFunctionsByGroup"
@@ -36201,8 +36281,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 512,
-   "lines": 41115,
+   "files": 513,
+   "lines": 41460,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36281,6 +36361,7 @@
     "produto_tecnicas_espelho",
     "produtos_espelho",
     "profiles",
+    "projects",
     "push_subscriptions",
     "rate_limit_alerts",
     "rate_limit_logs",
@@ -36307,6 +36388,7 @@
     "sso_identity_providers",
     "station_block_logs",
     "subscriptions",
+    "tasks",
     "teams",
     "time_entries",
     "user_companies",
@@ -36676,7 +36758,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 36086,
+   "lines": 36112,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37086,8 +37168,8 @@
   },
   {
    "module": "src/test",
-   "files": 135,
-   "lines": 23005,
+   "files": 137,
+   "lines": 23119,
    "tables": [
     "application_rules",
     "badges",
@@ -37100,6 +37182,8 @@
     "internet_access_settings",
     "keystroke_logs",
     "security_violations",
+    "sso_identity_providers",
+    "tasks",
     "teams",
     "work_schedules"
    ],
@@ -37170,6 +37254,7 @@
     "src/test/daily-journey-clicks.test.tsx",
     "src/test/dashboard-dados-reais.test.tsx",
     "src/test/dashboard-fuso-horario.test.tsx",
+    "src/test/dashboard-operational-widgets.test.ts",
     "src/test/dashboard-skeleton.test.tsx",
     "src/test/data-contract.test.ts",
     "src/test/data-operations.test.ts",
@@ -37221,8 +37306,7 @@
     "src/test/observability.test.ts",
     "src/test/osm-map.test.tsx",
     "src/test/performance-budget.test.ts",
-    "src/test/permission-guard.test.tsx",
-    "src/test/plan-change-requests.test.tsx"
+    "src/test/permission-guard.test.tsx"
    ]
   },
   {
@@ -37511,8 +37595,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 117,
-   "lines": 20381,
+   "files": 121,
+   "lines": 21022,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37591,6 +37675,7 @@
     "halfSpaceTrees.ts: HSTConfig, HalfSpaceTrees, normalize, zScore",
     "iceServers.ts: IceServer, toIceServer, IceServerEntry, buildIceServerEntries, buildIceServers",
     "lgpdPurge.ts: TELEMETRIA_POR_NOME, TELEMETRIA_POR_ID, RETIDAS_POR_LEI, AlvoDeExpurgo, alvosDeExpurgo, tabelaInexistente",
+    "liveViewSessions.ts: CONSENT_WINDOW_MS, MAX_SESSION_MS, END_REASONS, EndReason, AgentIdentity, SessionLike",
     "logger.ts: LogEntry, Logger",
     "rateLimitTiered.ts: RpcCapable, Plan, TieredLimitResult, normalizePlan, bucketKey, allowAll",
     "rateLimiting.ts: checkRateLimitInMemory, checkRateLimit, checkRateLimitDB, rateLimitResponse, addRateLimitHeaders, RATE_LIMITS",
@@ -37619,10 +37704,10 @@
    "docs": [
     "halfSpaceTrees.ts: Half-Space Trees (HST) — streaming variant of Isolation Forest. Anomaly score in [0,1]: higher = more anomalous. No external dependencies; works in Deno edge runtime. Reference: Tan, Ting, Liu (2011) \"Fast Anomaly Detection for Streaming Data\"",
     "iceServers.ts: Lista de ICE servers entregue ao browser pelo live view. O `RTCPeerConnection` ignora em silencio um servidor sem `urls`, entao entrada malformada em TURN_CREDENTIALS vira \"live view nao conecta\" sem nenhum erro visivel. Aqui a entrada e normalizada e o descarte e reportado.",
+    "liveViewSessions.ts: Regras de sessao do Live View compartilhadas entre o lado-agente (`live-view-agent`) e os testes. O contrato (`docs/agent/live-view.md`) exige que o agente ignore `offer` de sessao expirada, de outro agente/empresa ou ja encerrada, e que a sessao nunca passe de 30 min. Sem isso um `offer` forjado nu …",
     "rateLimiting.ts: ============================================================ RATE LIMITING MODULE Shared rate limiting utilities for Edge Functions ============================================================",
     "reportAccess.ts: Quem pode agir sobre uma linha de `reports`. A edge generate-report roda com service_role, que ignora RLS, e o corpo da requisicao carrega um reportId arbitrario — sem esta checagem qualquer usuario autenticado lia o tipo do relatorio de outra empresa e reescrevia o status dele. A regra abaixo espel …",
-    "scim.ts: Núcleo do SCIM 2.0 (RFC 7643/7644). Fica fora do `index.ts` de propósito: é a parte que decide o que o IdP escreve no banco, e por isso precisa ser testável sem rede. O `index.ts` só faz HTTP, autenticação e I/O.",
-    "violationEmail.ts: Templates de e-mail do `process-violation-alert` em pt-BR/en-US/es. O corpo era montado inline com texto fixo em portugues e interpolava `employee_name`/`policy_name`/`description` direto no HTML: um nome com `<` quebrava o layout e permitia injetar marcacao no e-mail do gestor. Aqui todo valor de d …"
+    "scim.ts: Núcleo do SCIM 2.0 (RFC 7643/7644). Fica fora do `index.ts` de propósito: é a parte que decide o que o IdP escreve no banco, e por isso precisa ser testável sem rede. O `index.ts` só faz HTTP, autenticação e I/O."
    ],
    "deps": [
     "https:",
@@ -37648,6 +37733,8 @@
     "supabase/functions/_shared/iceServers_test.ts",
     "supabase/functions/_shared/lgpdPurge.ts",
     "supabase/functions/_shared/lgpdPurge_test.ts",
+    "supabase/functions/_shared/liveViewSessions.ts",
+    "supabase/functions/_shared/liveViewSessions_test.ts",
     "supabase/functions/_shared/logger.ts",
     "supabase/functions/_shared/rateLimitTiered.ts",
     "supabase/functions/_shared/rateLimitTiered_test.ts",
@@ -37708,10 +37795,8 @@
     "supabase/functions/get-mapbox-token/index.ts",
     "supabase/functions/health-check/index.ts",
     "supabase/functions/ingest-file-transfer/index.ts",
-    "supabase/functions/live-view-authorize/index.ts",
-    "supabase/functions/mcp-query/index.ts",
-    "supabase/functions/mobile-collector/contract_test.ts",
-    "supabase/functions/mobile-collector/index.ts"
+    "supabase/functions/live-view-agent/index.ts",
+    "supabase/functions/live-view-authorize/index.ts"
    ]
   },
   {
@@ -37827,6 +37912,7 @@
      "supabase/functions/dlp-incident-report/index.ts",
      "supabase/functions/dlp-policy-sync/index.ts",
      "supabase/functions/ingest-file-transfer/index.ts",
+     "supabase/functions/live-view-agent/index.ts",
      "supabase/functions/live-view-authorize/index.ts",
      "supabase/functions/mobile-collector/index.ts",
      "supabase/functions/pending-employee-violations/index.ts",
@@ -38641,6 +38727,7 @@
     ],
     "insert": [
      "src/hooks/useLiveViewSession.ts",
+     "supabase/functions/live-view-agent/index.ts",
      "supabase/functions/live-view-authorize/index.ts"
     ]
    },
@@ -38648,10 +38735,12 @@
     "select": [
      "src/hooks/useLiveViewReport.ts",
      "src/hooks/useLiveViewSession.ts",
+     "supabase/functions/live-view-agent/index.ts",
      "supabase/functions/live-view-authorize/index.ts"
     ],
     "update": [
-     "src/hooks/useLiveViewSession.ts"
+     "src/hooks/useLiveViewSession.ts",
+     "supabase/functions/live-view-agent/index.ts"
     ],
     "insert": [
      "supabase/functions/live-view-authorize/index.ts"
@@ -38893,6 +38982,7 @@
    },
    "projects": {
     "select": [
+     "src/hooks/useDashboardWidgets.ts",
      "src/pages/ProjectsPage.tsx"
     ],
     "insert": [
@@ -39352,7 +39442,8 @@
    "sso_identity_providers": {
     "select": [
      "src/hooks/useSsoProviders.ts",
-     "supabase/functions/scim-v2/index.ts"
+     "supabase/functions/scim-v2/index.ts",
+     "supabase/functions/sso-provision/index.ts"
     ],
     "update": [
      "src/hooks/useSsoProviders.ts"
@@ -39361,7 +39452,8 @@
      "src/hooks/useSsoProviders.ts"
     ],
     "delete": [
-     "src/hooks/useSsoProviders.ts"
+     "src/hooks/useSsoProviders.ts",
+     "src/test/sso-login-wiring.test.ts"
     ]
    },
    "station_block_logs": {
@@ -39392,16 +39484,23 @@
    },
    "tasks": {
     "select": [
+     "src/hooks/useDashboardWidgets.ts",
      "src/pages/ProjectsPage.tsx"
     ],
     "insert": [
+     "src/hooks/useDashboardWidgets.ts",
      "src/pages/ProjectsPage.tsx"
     ],
     "update": [
+     "src/hooks/useDashboardWidgets.ts",
      "src/pages/ProjectsPage.tsx"
     ],
     "delete": [
+     "src/hooks/useDashboardWidgets.ts",
      "src/pages/ProjectsPage.tsx"
+    ],
+    "ref": [
+     "src/test/dashboard-operational-widgets.test.ts"
     ]
    },
    "teams": {
@@ -40135,6 +40234,7 @@
     "agent_id",
     "company_id",
     "consent_decided_at",
+    "consent_granted",
     "consent_reason",
     "consent_state",
     "created_at",
@@ -40510,10 +40610,16 @@
     "provider_id"
    ],
    "sso_identity_providers": [
+    "attribute_mapping",
     "company_id",
     "default_role",
+    "domains",
     "id",
-    "is_active"
+    "idp_metadata_url",
+    "idp_metadata_xml",
+    "is_active",
+    "name",
+    "protocol"
    ],
    "station_block_logs": [
     "block_type",
@@ -40525,7 +40631,12 @@
     "user_id"
    ],
    "tasks": [
-    "id"
+    "due_date",
+    "id",
+    "name",
+    "priority",
+    "project_id",
+    "status"
    ],
    "teams": [
     "company_id",
@@ -40877,6 +40988,7 @@
     "supabase/functions/export-data/index.ts",
     "supabase/functions/generate-insights/index.ts",
     "supabase/functions/get-mapbox-token/index.ts",
+    "supabase/functions/live-view-agent/index.ts",
     "supabase/functions/live-view-authorize/index.ts",
     "supabase/functions/natural-language-query/index.ts",
     "supabase/functions/send-password-reset/index.ts",
@@ -40917,6 +41029,7 @@
     "supabase/functions/generate-report/index.ts",
     "supabase/functions/health-check/index.ts",
     "supabase/functions/ingest-file-transfer/index.ts",
+    "supabase/functions/live-view-agent/index.ts",
     "supabase/functions/live-view-authorize/index.ts",
     "supabase/functions/mcp-query/index.ts",
     "supabase/functions/mobile-collector/index.ts",
@@ -40943,6 +41056,7 @@
     "supabase/functions/slack-notify/index.ts",
     "supabase/functions/slack-weekly-digest/index.ts",
     "supabase/functions/smart-recommendations/index.ts",
+    "supabase/functions/sso-provision/index.ts",
     "supabase/functions/summarize-activity/index.ts",
     "supabase/functions/sync-fonte-externa/index.ts",
     "supabase/functions/sync-whatsapp-templates/index.ts",
@@ -40980,6 +41094,7 @@
     "supabase/functions/get-mapbox-token/index.ts",
     "supabase/functions/health-check/index.ts",
     "supabase/functions/ingest-file-transfer/index.ts",
+    "supabase/functions/live-view-agent/index.ts",
     "supabase/functions/live-view-authorize/index.ts",
     "supabase/functions/mcp-query/index.ts",
     "supabase/functions/mobile-collector/index.ts",
@@ -41006,6 +41121,7 @@
     "supabase/functions/slack-notify/index.ts",
     "supabase/functions/slack-weekly-digest/index.ts",
     "supabase/functions/smart-recommendations/index.ts",
+    "supabase/functions/sso-provision/index.ts",
     "supabase/functions/summarize-activity/index.ts",
     "supabase/functions/sync-fonte-externa/index.ts",
     "supabase/functions/sync-whatsapp-templates/index.ts",
@@ -41016,6 +41132,7 @@
     "supabase/functions/webrtc-ice-config/index.ts"
    ],
    "TURN_CREDENTIALS": [
+    "supabase/functions/live-view-agent/index.ts",
     "supabase/functions/live-view-authorize/index.ts",
     "supabase/functions/webrtc-ice-config/index.ts"
    ],
@@ -41053,6 +41170,7 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY": [
     "src/hooks/useCompliance.ts",
     "src/hooks/useComplianceFrameworks.ts",
+    "src/hooks/useDashboardWidgets.ts",
     "src/integrations/supabase/client.ts",
     "src/pages/DataExportPage.tsx",
     "src/pages/admin/IntegrationsHealthPage.tsx"
@@ -41061,6 +41179,7 @@
     "scripts/ai-context/gerar.unit.mjs",
     "src/hooks/useCompliance.ts",
     "src/hooks/useComplianceFrameworks.ts",
+    "src/hooks/useDashboardWidgets.ts",
     "src/integrations/supabase/client.ts",
     "src/pages/DataExportPage.tsx",
     "src/pages/admin/IntegrationsHealthPage.tsx",
@@ -41175,6 +41294,7 @@
     "supabase/functions/slack-dlq-bulk-replay/index.ts",
     "supabase/functions/slack-dlq-replay/index.ts",
     "supabase/functions/slack-fallback-test/index.ts",
+    "supabase/functions/sso-provision/index.ts",
     "supabase/functions/webrtc-ice-config/index.ts"
    ],
    "is_admin": [
@@ -41212,6 +41332,9 @@
    ],
    "record_backup_probe": [
     "src/hooks/useDisasterRecovery.ts"
+   ],
+   "resolve_sso_provider": [
+    "src/components/auth/SsoLoginButton.tsx"
    ],
    "retry_talkx_recipient": [
     "scripts/ci/check-edge-error-exposure.unit.mjs"
@@ -41394,6 +41517,10 @@
    ],
    "smart-recommendations": [
     "src/hooks/useSmartSuggestions.ts"
+   ],
+   "sso-provision": [
+    "src/hooks/useSsoProviders.ts",
+    "src/test/sso-login-wiring.test.ts"
    ],
    "summarize-activity": [
     "src/hooks/useActivitySummary.ts"
@@ -42859,6 +42986,11 @@
     "rules": "type=email"
    },
    {
+    "file": "src/components/auth/SsoLoginButton.tsx",
+    "field": "sso-email",
+    "rules": "type=email"
+   },
+   {
     "file": "src/components/compliance/MyDsarRequestsCard.tsx",
     "field": "dsar-detalhes",
     "rules": "max"
@@ -43154,6 +43286,11 @@
     "file": "desktop-agent/src/services/displayServer.ts",
     "name": "DisplayServer",
     "values": "x11 | wayland | not-linux"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.ts",
+    "name": "END_REASONS",
+    "values": "\"user_stopped\", \"viewer_stopped\", \"os_stopped\", \"max_duration\", \"agent_shutdown\", \"error\","
    },
    {
     "file": "desktop-agent/src/services/ocrCloud.ts",
@@ -44206,6 +44343,11 @@
     "values": "low | medium | high | critical"
    },
    {
+    "file": "supabase/functions/_shared/liveViewSessions.ts",
+    "name": "END_REASONS",
+    "values": "\"user_stopped\", \"viewer_stopped\", \"os_stopped\", \"max_duration\", \"agent_shutdown\", \"error\","
+   },
+   {
     "file": "supabase/functions/_shared/rateLimitTiered.ts",
     "name": "Plan",
     "values": "free | starter | professional | enterprise"
@@ -44695,6 +44837,10 @@
     "msg": "Falha na verificação: ${err.message}"
    },
    {
+    "file": "src/components/auth/SsoLoginButton.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/compliance/DeleteSubjectDataDialog.tsx",
     "msg": "Nao foi possivel excluir os dados"
    },
@@ -45013,6 +45159,10 @@
    {
     "file": "src/hooks/useDashboardLayout.ts",
     "msg": "User not authenticated"
+   },
+   {
+    "file": "src/hooks/useDashboardWidgets.ts",
+    "msg": "Nenhum projeto disponivel para receber a tarefa"
    },
    {
     "file": "src/hooks/useDevicesPage.ts",
@@ -46271,6 +46421,14 @@
     "msg": "WhatsApp API not configured (WHATSAPP_ACCESS_TOKEN / WHATSAPP_PHONE_NUMBER_ID)"
    },
    {
+    "file": "supabase/functions/sso-provision/index.ts",
+    "msg": "GoTrue delete ${res.status}: ${(await res.text()).slice(0, 200)}"
+   },
+   {
+    "file": "supabase/functions/sso-provision/index.ts",
+    "msg": "GoTrue list ${res.status}: ${(await res.text()).slice(0, 200)}"
+   },
+   {
     "file": "supabase/functions/sync-fonte-externa/index.ts",
     "msg": "${tabela}: ${error.message}"
    },
@@ -46613,6 +46771,10 @@
   ],
   "role_checks": [
    {
+    "file": "desktop-agent/src/services/liveView.ts",
+    "value": "media"
+   },
+   {
     "file": "src/components/security/NotificationSettings.tsx",
     "value": "denied"
    },
@@ -46835,6 +46997,18 @@
     "text": "4xx de validação é permanente: descartar evita fila envenenada."
    },
    {
+    "file": "desktop-agent/src/services/liveView.ts",
+    "text": "O agente nao pode desistir: sem handshake nao existe convite, entao tenta de novo."
+   },
+   {
+    "file": "desktop-agent/src/services/liveView.ts",
+    "text": "* Captura de tela depende de permissao de midia na janela de sinal — e so nela. */"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.ts",
+    "text": "* Metricas sao apenas escalares: o backend recusa objeto aninhado e o canal nao deve crescer. */"
+   },
+   {
     "file": "desktop-agent/src/services/ocrCloud.ts",
     "text": "* Regra de honestidade igual ao resto do pipeline: falha aqui NAO derruba a"
    },
@@ -46909,6 +47083,10 @@
    {
     "file": "src/components/dashboard/AIInsights.tsx",
     "text": "Deterministic, rule-based insights generated from current KPIs."
+   },
+   {
+    "file": "src/components/dashboard/DashboardOperationalWidgets.tsx",
+    "text": "titular (LGPD art. 18) com prazo legal correndo. Antes o widget so existia"
    },
    {
     "file": "src/components/dashboard/SecurityPostureCard.tsx",
@@ -47355,6 +47533,10 @@
     "text": "A distincao importa: erro de FK ou de permissao TEM de continuar sendo falha,"
    },
    {
+    "file": "supabase/functions/_shared/liveViewSessions.ts",
+    "text": "faria a maquina do colaborador abrir a tela para quem nao tem permissao."
+   },
+   {
     "file": "supabase/functions/_shared/rateLimitTiered.ts",
     "text": "do isolate — o limite efetivo era `N x (numero de isolates vivos)`, nao `N`."
    },
@@ -47493,6 +47675,10 @@
    {
     "file": "supabase/functions/ingest-file-transfer/index.ts",
     "text": "3. Validação de entrada"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "text": "`started_at`/`ended_at` — `live_view_sessions` tem RLS que aceita apenas"
    },
    {
     "file": "supabase/functions/live-view-authorize/index.ts",
@@ -55393,6 +55579,36 @@
     "value": "500"
    },
    {
+    "file": "desktop-agent/src/services/liveView.ts",
+    "name": "SIGNAL_WINDOW_FILE",
+    "value": "\"live-view-signal.html\""
+   },
+   {
+    "file": "desktop-agent/src/services/liveView.ts",
+    "name": "CONSENT_WINDOW_FILE",
+    "value": "\"live-view-consent.html\""
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.ts",
+    "name": "CONSENT_TIMEOUT_MS",
+    "value": "45"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.ts",
+    "name": "MAX_SESSION_MS",
+    "value": "30"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.ts",
+    "name": "METRICS_INTERVAL_MS",
+    "value": "5"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.ts",
+    "name": "RECONNECT_DELAY_MS",
+    "value": "8"
+   },
+   {
     "file": "desktop-agent/src/services/ocrTesseract.ts",
     "name": "POOL_SIZE",
     "value": "2"
@@ -55671,6 +55887,11 @@
     "file": "src/hooks/useDashboard.ts",
     "name": "SEM_DEPARTAMENTO",
     "value": "'Sem departamento'"
+   },
+   {
+    "file": "src/hooks/useDashboardWidgets.ts",
+    "name": "TASK_DONE",
+    "value": "\"completed\""
    },
    {
     "file": "src/hooks/useDisputeMetrics.ts",
@@ -55963,6 +56184,16 @@
     "value": "\"stun:stun.l.google.com:19302\""
    },
    {
+    "file": "supabase/functions/_shared/liveViewSessions.ts",
+    "name": "CONSENT_WINDOW_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions.ts",
+    "name": "MAX_SESSION_MS",
+    "value": "30"
+   },
+   {
     "file": "supabase/functions/_shared/reportVerification_test.ts",
     "name": "SIG_A",
     "value": "\"a\""
@@ -56243,6 +56474,30 @@
     "kind": "escreve"
    },
    {
+    "file": "desktop-agent/src/main.ts",
+    "field": "type",
+    "value": "separator",
+    "kind": "escreve"
+   },
+   {
+    "file": "desktop-agent/src/services/liveView.ts",
+    "field": "state",
+    "value": "denied",
+    "kind": "escreve"
+   },
+   {
+    "file": "desktop-agent/src/services/liveView.ts",
+    "field": "state",
+    "value": "granted",
+    "kind": "escreve"
+   },
+   {
+    "file": "desktop-agent/src/services/liveView.ts",
+    "field": "state",
+    "value": "live",
+    "kind": "escreve"
+   },
+   {
     "file": "desktop-agent/src/services/permissions.ts",
     "field": "status",
     "value": "granted",
@@ -56462,6 +56717,18 @@
     "file": "src/components/auth/PasswordResetApprovalPanel.tsx",
     "field": "status",
     "value": "rejected",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/dashboard/DashboardOperationalWidgets.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/dashboard/DashboardOperationalWidgets.tsx",
+    "field": "status",
+    "value": "completed",
     "kind": "compara"
    },
    {
@@ -57932,6 +58199,42 @@
     "file": "src/hooks/useDashboardLayout.ts",
     "field": "type",
     "value": "security",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useDashboardLayout.ts",
+    "field": "type",
+    "value": "custom",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useDashboardLayout.ts",
+    "field": "type",
+    "value": "alerts",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useDashboardLayout.ts",
+    "field": "type",
+    "value": "chart",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useDashboardLayout.ts",
+    "field": "type",
+    "value": "security",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useDashboardWidgets.ts",
+    "field": "type",
+    "value": "info",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useDashboardWidgets.ts",
+    "field": "status",
+    "value": "operational",
     "kind": "escreve"
    },
    {
@@ -60455,6 +60758,84 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/liveViewSessions.ts",
+    "field": "status",
+    "value": "denied",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions.ts",
+    "field": "status",
+    "value": "ended",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions_test.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions_test.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions_test.ts",
+    "field": "status",
+    "value": "ended",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions_test.ts",
+    "field": "status",
+    "value": "denied",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions_test.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions_test.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions_test.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/liveViewSessions_test.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/scim.ts",
     "field": "type",
     "value": "work",
@@ -60783,6 +61164,66 @@
     "field": "status",
     "value": "degraded",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "field": "status",
+    "value": "denied",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "field": "status",
+    "value": "ended",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "field": "status",
+    "value": "ended",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "field": "state",
+    "value": "granted",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "field": "state",
+    "value": "denied",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "field": "state",
+    "value": "granted",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "field": "state",
+    "value": "denied",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "field": "consent_state",
+    "value": "granted",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/live-view-authorize/index.ts",
@@ -61223,6 +61664,12 @@
     "kind": "filtra"
    },
    {
+    "file": "supabase/functions/sso-provision/index.ts",
+    "field": "type",
+    "value": "saml",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/sync-fonte-externa/index.ts",
     "field": "status",
     "value": "em_andamento",
@@ -61277,6 +61724,18 @@
     "name": "canCaptureDirectly",
     "params": "display: DisplayServer",
     "body": "return display === \"x11\" || display === \"not-linux\";"
+   },
+   {
+    "file": "desktop-agent/src/services/liveView.ts",
+    "name": "validate",
+    "params": "sessionId: string",
+    "body": "const body = await callAgentEdge( this.apiUrl, this.agentKey, \"validate\", { session_id: sessionId }, this.fetchImpl ); if (!body) return { usable: false, reason: \"validate_failed\" }; return { usable: body.usable === true, reason: typeof body.reason === \"string\" ? body.reason : undefined, session: body.session as LiveViewValidateResponse[\"session\"], max_duration: body.max_duration === true, };"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.ts",
+    "name": "shouldAcceptOffer",
+    "params": "signal: unknown",
+    "body": "if (!isRecord(signal)) return false; if (signal.event !== \"offer\") return false; return nonEmptyString(signal.session_id) && nonEmptyString(signal.sdp);"
    },
    {
     "file": "desktop-agent/src/services/screenshot.ts",
@@ -62493,6 +62952,58 @@
     "name": "wayland com portal avisa da autorizacao por dialogo"
    },
    {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "liveViewProtocol.parseHandshake"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "aceita o contrato completo devolvido pela edge"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "recusa contrato sem canal, sem realtime ou sem agente"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "usa os limites padrao quando a edge nao informa"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "descarta servidor ICE invalido, aceita lista de urls e preserva credenciais TURN"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "liveViewProtocol.shouldAcceptOffer"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "exige evento offer com session_id e sdp"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "liveViewProtocol.mapEndReason"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "so aceita motivos da lista, o resto vira error"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "liveViewProtocol.buildMetricsPayload"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "mantem apenas escalares finitos"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "liveViewProtocol.realtimeSocketUrl"
+   },
+   {
+    "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
+    "name": "troca http por ws e leva apikey/vsn"
+   },
+   {
     "file": "desktop-agent/src/services/ocrCloud.test.ts",
     "name": "decidirFallbackNuvem"
    },
@@ -62815,6 +63326,18 @@
    {
     "file": "desktop-agent/src/services/portalScreenshot.test.ts",
     "name": "gdbus ausente vira motivo explicito, nao excecao"
+   },
+   {
+    "file": "desktop-agent/src/services/rendererAssets.test.ts",
+    "name": "html carregado pelo main no app empacotado"
+   },
+   {
+    "file": "desktop-agent/src/services/rendererAssets.test.ts",
+    "name": "nenhum codigo do main sobe dois niveis para achar o renderer"
+   },
+   {
+    "file": "desktop-agent/src/services/rendererAssets.test.ts",
+    "name": "todo html citado no main existe em renderer/ ou src/renderer/"
    },
    {
     "file": "desktop-agent/src/services/dlp/fingerprintMatcher.scan.test.ts",
@@ -65075,6 +65598,26 @@
    {
     "file": "src/test/dashboard-fuso-horario.test.tsx",
     "name": "janela de 30 dias também fecha em hoje local"
+   },
+   {
+    "file": "src/test/dashboard-operational-widgets.test.ts",
+    "name": "widgets operacionais do dashboard (wiring)"
+   },
+   {
+    "file": "src/test/dashboard-operational-widgets.test.ts",
+    "name": "o dashboard renderiza os quatro widgets"
+   },
+   {
+    "file": "src/test/dashboard-operational-widgets.test.ts",
+    "name": "cada widget orfao ganhou um consumidor no wrapper"
+   },
+   {
+    "file": "src/test/dashboard-operational-widgets.test.ts",
+    "name": "os widgets apontam para a fonte real, nao para estado local"
+   },
+   {
+    "file": "src/test/dashboard-operational-widgets.test.ts",
+    "name": "os quatro ids existem no layout padrao para poderem ser desligados"
    },
    {
     "file": "src/test/dashboard-skeleton.test.tsx",
@@ -70781,6 +71324,30 @@
     "name": "a migration cria as tabelas com RLS e o vínculo de empresa"
    },
    {
+    "file": "src/test/sso-login-wiring.test.ts",
+    "name": "login federado ponta a ponta"
+   },
+   {
+    "file": "src/test/sso-login-wiring.test.ts",
+    "name": "a tela de login oferece o botao de SSO"
+   },
+   {
+    "file": "src/test/sso-login-wiring.test.ts",
+    "name": "o botao descobre o provedor pelo dominio e entrega o login ao IdP"
+   },
+   {
+    "file": "src/test/sso-login-wiring.test.ts",
+    "name": "a edge espelha o provedor no Auth e respeita a empresa"
+   },
+   {
+    "file": "src/test/sso-login-wiring.test.ts",
+    "name": "salvar o provedor publica no Auth e remover so apaga depois"
+   },
+   {
+    "file": "src/test/sso-login-wiring.test.ts",
+    "name": "o painel avisa que OIDC nao loga neste ambiente"
+   },
+   {
     "file": "src/test/stats-card.test.tsx",
     "name": "StatsCard Component"
    },
@@ -72057,6 +72624,10 @@
    {
     "file": "src/hooks/useGeofencingPage.ts",
     "event": "polygon"
+   },
+   {
+    "file": "supabase/functions/sso-provision/index.ts",
+    "event": "delete"
    }
   ],
   "side_effects": [
@@ -72067,6 +72638,10 @@
    {
     "file": "desktop-agent/src/services/fileTransferWatcher.ts",
     "call": "enqueue("
+   },
+   {
+    "file": "desktop-agent/src/services/liveView.ts",
+    "call": "notifyState"
    },
    {
     "file": "src/components/AlertSettingsPanel.tsx",
@@ -72278,6 +72853,10 @@
    },
    {
     "file": "src/hooks/useSmartSuggestions.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useSsoProviders.ts",
     "call": "invoke("
    },
    {
@@ -78999,6 +79578,10 @@
     "limit": "200"
    },
    {
+    "file": "src/hooks/useDashboardWidgets.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/hooks/useEmployeeDetailPage.ts",
     "limit": "20"
    },
@@ -79225,6 +79808,10 @@
    {
     "file": "supabase/functions/ingest-file-transfer/index.ts",
     "limit": "200"
+   },
+   {
+    "file": "supabase/functions/live-view-agent/index.ts",
+    "limit": "1"
    },
    {
     "file": "supabase/functions/pending-employee-violations/index.ts",
@@ -79707,6 +80294,7 @@
      ],
      "info": [
       "escreve:src/components/dashboard/NotificationsWidget.tsx",
+      "escreve:src/hooks/useDashboardWidgets.ts",
       "escreve:src/hooks/useNotifications.ts",
       "escreve:src/lib/stores.ts",
       "escreve:src/stores/notificationStore.ts"
@@ -80007,7 +80595,8 @@
       "escreve:src/types/attachment.ts"
      ],
      "saml": [
-      "escreve:src/types/auth.types.ts"
+      "escreve:src/types/auth.types.ts",
+      "escreve:supabase/functions/sso-provision/index.ts"
      ],
      "card": [
       "escreve:src/types/billing.ts"
@@ -80139,6 +80728,94 @@
       "escreve:supabase/functions/smart-recommendations/index.ts"
      ]
     },
+    "state": {
+     "denied": [
+      "compara:src/hooks/useLiveViewSession.ts",
+      "compara:supabase/functions/live-view-agent/index.ts",
+      "escreve:desktop-agent/src/services/liveView.ts",
+      "escreve:src/hooks/useLiveViewSession.ts"
+     ],
+     "granted": [
+      "compara:src/hooks/useLiveViewSession.ts",
+      "compara:supabase/functions/live-view-agent/index.ts",
+      "escreve:desktop-agent/src/services/liveView.ts"
+     ],
+     "live": [
+      "escreve:desktop-agent/src/services/liveView.ts"
+     ],
+     "expanded": [
+      "escreve:src/components/ui/sidebar.tsx"
+     ],
+     "collapsed": [
+      "compara:src/components/ui/sidebar.tsx"
+     ],
+     "success": [
+      "compara:src/components/ui/micro/AnimatedButton.tsx"
+     ],
+     "error": [
+      "compara:src/components/ui/micro/AnimatedButton.tsx"
+     ],
+     "loading": [
+      "compara:src/components/ui/micro/AnimatedButton.tsx"
+     ],
+     "idle": [
+      "compara:src/components/ui/micro/AnimatedButton.tsx"
+     ],
+     "met": [
+      "escreve:src/hooks/useComplianceFrameworks.ts"
+     ],
+     "not_met": [
+      "escreve:src/hooks/useComplianceFrameworks.ts"
+     ],
+     "not_applicable": [
+      "escreve:src/hooks/useComplianceFrameworks.ts"
+     ],
+     "unknown": [
+      "escreve:src/hooks/useComplianceFrameworks.ts"
+     ],
+     "pending": [
+      "compara:src/hooks/useLiveViewSession.ts",
+      "compara:src/pages/LiveViewPage.tsx",
+      "escreve:src/hooks/useComplianceFrameworks.ts",
+      "escreve:src/hooks/useLiveViewSession.ts"
+     ],
+     "timeout": [
+      "escreve:src/hooks/useLiveViewSession.ts"
+     ],
+     "not_required": [
+      "compara:src/hooks/useLiveViewSession.ts"
+     ],
+     "succeeded": [
+      "compara:src/hooks/useLiveViewSession.ts"
+     ],
+     "inactive": [
+      "compara:src/hooks/useMediaRecorder.ts"
+     ],
+     "recording": [
+      "compara:src/hooks/useMediaRecorder.ts"
+     ],
+     "paused": [
+      "compara:src/hooks/useMediaRecorder.ts"
+     ],
+     "all": [
+      "compara:src/hooks/usePolicyExemptionsPage.ts"
+     ],
+     "installed": [
+      "compara:src/hooks/useServiceWorker.ts"
+     ],
+     "open": [
+      "compara:src/lib/circuitBreaker.ts"
+     ],
+     "half-open": [
+      "compara:src/lib/circuitBreaker.ts"
+     ],
+     "active": [
+      "compara:src/pages/admin/PolicyExemptionsPage.tsx"
+     ],
+     "suspended": [
+      "compara:src/utils/notificationSound.ts"
+     ]
+    },
     "status": {
      "granted": [
       "compara:desktop-agent/src/services/permissions.ts"
@@ -80150,6 +80827,7 @@
      ],
      "completed": [
       "compara:src/components/ScreenCapturesCard.tsx",
+      "compara:src/components/dashboard/DashboardOperationalWidgets.tsx",
       "compara:src/components/ui/progress/StepProgress.tsx",
       "compara:src/hooks/useReportsPage.ts",
       "compara:src/pages/ReportDetailPage.tsx",
@@ -80176,6 +80854,7 @@
       "compara:src/hooks/useSubscription.ts",
       "compara:src/pages/BillingSettingsPage.tsx",
       "compara:src/stores/projectStore.ts",
+      "compara:supabase/functions/_shared/liveViewSessions.ts",
       "escreve:src/components/ui/data-display.tsx",
       "escreve:src/hooks/useAPIKeys.ts",
       "escreve:src/hooks/useBulkActions.ts",
@@ -80186,6 +80865,8 @@
       "escreve:src/pages/TimeClockPage.tsx",
       "escreve:src/stores/employeeStore.ts",
       "escreve:src/types/employee.ts",
+      "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
+      "escreve:supabase/functions/live-view-agent/index.ts",
       "filtra:src/hooks/useAIAnalysisPage.ts",
       "filtra:src/hooks/useActiveEmployees.ts",
       "filtra:src/hooks/useDashboard.ts",
@@ -80259,6 +80940,7 @@
       "compara:src/pages/admin/DsarRequestsPage.tsx",
       "compara:src/pages/admin/PlanRequestsPage.tsx",
       "compara:src/stores/billingStore.ts",
+      "compara:supabase/functions/_shared/liveViewSessions.ts",
       "compara:supabase/functions/notify-dispute-decision/index.ts",
       "escreve:src/hooks/useAsync.ts",
       "escreve:src/hooks/useOvertimeNotifications.ts",
@@ -80271,12 +80953,14 @@
       "escreve:src/types/report.ts",
       "escreve:src/types/report.types.ts",
       "escreve:src/types/subscription.ts",
+      "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
       "escreve:supabase/functions/live-view-authorize/index.ts",
       "filtra:src/hooks/useComplianceFrameworks.ts",
       "filtra:src/hooks/useDisputeSlaAlerts.ts",
       "filtra:src/hooks/useOvertimeNotifications.ts",
       "filtra:src/hooks/usePlanChangeRequests.ts",
       "filtra:supabase/functions/escalate-dispute-sla/index.ts",
+      "filtra:supabase/functions/live-view-agent/index.ts",
       "filtra:supabase/functions/live-view-authorize/index.ts",
       "filtra:supabase/functions/siem-forwarder/index.ts",
       "filtra:supabase/functions/slack-weekly-digest/index.ts"
@@ -80302,7 +80986,8 @@
       "escreve:src/hooks/useWorkSchedulesPage.ts"
      ],
      "operational": [
-      "escreve:src/components/dashboard/SystemStatusWidget.tsx"
+      "escreve:src/components/dashboard/SystemStatusWidget.tsx",
+      "escreve:src/hooks/useDashboardWidgets.ts"
      ],
      "down": [
       "compara:src/components/dashboard/SystemStatusWidget.tsx"
@@ -80358,8 +81043,10 @@
       "compara:src/hooks/useImage.ts",
       "compara:src/pages/VerifyReportPage.tsx",
       "compara:src/pages/admin/IntegrationsHealthPage.tsx",
+      "compara:supabase/functions/_shared/liveViewSessions.ts",
       "escreve:src/hooks/useAsync.ts",
       "escreve:src/stores/websocketStore.ts",
+      "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
       "escreve:supabase/functions/send-webhook/index.ts"
      ],
      "warning": [
@@ -80471,7 +81158,10 @@
      ],
      "ended": [
       "compara:src/pages/LiveViewPage.tsx",
-      "escreve:src/hooks/useLiveViewSession.ts"
+      "compara:supabase/functions/_shared/liveViewSessions.ts",
+      "escreve:src/hooks/useLiveViewSession.ts",
+      "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
+      "escreve:supabase/functions/live-view-agent/index.ts"
      ],
      "unverified": [
       "compara:src/lib/mfa/mfaSimulator.ts",
@@ -80633,6 +81323,11 @@
      "Regular": [
       "compara:src/utils/pdfExport.ts"
      ],
+     "denied": [
+      "compara:supabase/functions/_shared/liveViewSessions.ts",
+      "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
+      "escreve:supabase/functions/live-view-agent/index.ts"
+     ],
      "rate_limited": [
       "escreve:supabase/functions/health-check/index.ts"
      ],
@@ -80727,94 +81422,14 @@
       "compara:src/components/ui/TwoFactorWizard.tsx"
      ]
     },
-    "state": {
-     "expanded": [
-      "escreve:src/components/ui/sidebar.tsx"
-     ],
-     "collapsed": [
-      "compara:src/components/ui/sidebar.tsx"
-     ],
-     "success": [
-      "compara:src/components/ui/micro/AnimatedButton.tsx"
-     ],
-     "error": [
-      "compara:src/components/ui/micro/AnimatedButton.tsx"
-     ],
-     "loading": [
-      "compara:src/components/ui/micro/AnimatedButton.tsx"
-     ],
-     "idle": [
-      "compara:src/components/ui/micro/AnimatedButton.tsx"
-     ],
-     "met": [
-      "escreve:src/hooks/useComplianceFrameworks.ts"
-     ],
-     "not_met": [
-      "escreve:src/hooks/useComplianceFrameworks.ts"
-     ],
-     "not_applicable": [
-      "escreve:src/hooks/useComplianceFrameworks.ts"
-     ],
-     "unknown": [
-      "escreve:src/hooks/useComplianceFrameworks.ts"
-     ],
-     "pending": [
-      "compara:src/hooks/useLiveViewSession.ts",
-      "compara:src/pages/LiveViewPage.tsx",
-      "escreve:src/hooks/useComplianceFrameworks.ts",
-      "escreve:src/hooks/useLiveViewSession.ts"
-     ],
-     "denied": [
-      "compara:src/hooks/useLiveViewSession.ts",
-      "escreve:src/hooks/useLiveViewSession.ts"
-     ],
-     "timeout": [
-      "escreve:src/hooks/useLiveViewSession.ts"
-     ],
-     "granted": [
-      "compara:src/hooks/useLiveViewSession.ts"
-     ],
-     "not_required": [
-      "compara:src/hooks/useLiveViewSession.ts"
-     ],
-     "succeeded": [
-      "compara:src/hooks/useLiveViewSession.ts"
-     ],
-     "inactive": [
-      "compara:src/hooks/useMediaRecorder.ts"
-     ],
-     "recording": [
-      "compara:src/hooks/useMediaRecorder.ts"
-     ],
-     "paused": [
-      "compara:src/hooks/useMediaRecorder.ts"
-     ],
-     "all": [
-      "compara:src/hooks/usePolicyExemptionsPage.ts"
-     ],
-     "installed": [
-      "compara:src/hooks/useServiceWorker.ts"
-     ],
-     "open": [
-      "compara:src/lib/circuitBreaker.ts"
-     ],
-     "half-open": [
-      "compara:src/lib/circuitBreaker.ts"
-     ],
-     "active": [
-      "compara:src/pages/admin/PolicyExemptionsPage.tsx"
-     ],
-     "suspended": [
-      "compara:src/utils/notificationSound.ts"
-     ]
-    },
     "consent_state": {
      "timeout": [
       "escreve:src/hooks/useLiveViewSession.ts"
      ],
      "granted": [
       "compara:src/pages/admin/LiveViewReportPage.tsx",
-      "compara:src/utils/liveViewReportPdf.ts"
+      "compara:src/utils/liveViewReportPdf.ts",
+      "compara:supabase/functions/live-view-agent/index.ts"
      ],
      "not_required": [
       "compara:src/pages/admin/LiveViewReportPage.tsx",
@@ -80840,6 +81455,7 @@
    "denied",
    "granted",
    "manager",
+   "media",
    "object",
    "owner",
    "p",
@@ -83539,6 +84155,7 @@
    "supabase/functions/generate-report/index.ts",
    "supabase/functions/health-check/index.ts",
    "supabase/functions/ingest-file-transfer/index.ts",
+   "supabase/functions/live-view-agent/index.ts",
    "supabase/functions/live-view-authorize/index.ts",
    "supabase/functions/mcp-query/index.ts",
    "supabase/functions/mobile-collector/index.ts",
@@ -83565,6 +84182,7 @@
    "supabase/functions/slack-notify/index.ts",
    "supabase/functions/slack-weekly-digest/index.ts",
    "supabase/functions/smart-recommendations/index.ts",
+   "supabase/functions/sso-provision/index.ts",
    "supabase/functions/summarize-activity/index.ts",
    "supabase/functions/sync-fonte-externa/index.ts",
    "supabase/functions/sync-whatsapp-templates/index.ts",
@@ -83703,6 +84321,7 @@
    "health-check",
    "verify-report",
    "ingest-file-transfer",
+   "live-view-agent",
    "live-view-authorize",
    "pending-employee-violations",
    "process-violation-alert",
@@ -87242,6 +87861,41 @@
   "issues": [
    {
     "kind": "status",
+    "msg": "valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/components/ui/sidebar.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/ui/sidebar.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `succeeded` para `state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useLiveViewSession.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `installed` para `state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useServiceWorker.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `half-open` para `state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/lib/circuitBreaker.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `redacted` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/ScreenCapturesCard.tsx"
@@ -87258,7 +87912,8 @@
     "kind": "status",
     "msg": "valor `operational` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "escreve:src/components/dashboard/SystemStatusWidget.tsx"
+     "escreve:src/components/dashboard/SystemStatusWidget.tsx",
+     "escreve:src/hooks/useDashboardWidgets.ts"
     ]
    },
    {
@@ -87492,41 +88147,6 @@
     "msg": "valor `complete` para `step` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/ui/TwoFactorWizard.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:src/components/ui/sidebar.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/ui/sidebar.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `succeeded` para `state` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useLiveViewSession.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `installed` para `state` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useServiceWorker.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `half-open` para `state` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/lib/circuitBreaker.ts"
     ]
    },
    {
@@ -88023,6 +88643,13 @@
     "where": [
      "supabase/migrations/20260102000000_activity_logs.sql"
     ]
+   },
+   {
+    "kind": "webhook",
+    "msg": "edge function `sso-provision` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado)",
+    "where": [
+     "supabase/functions/sso-provision/index.ts"
+    ]
    }
   ],
   "gaps": [
@@ -88136,7 +88763,7 @@
   },
   "desktop-agent/electron.vite.config.ts": {
    "path": "desktop-agent/electron.vite.config.ts",
-   "lines": 49,
+   "lines": 55,
    "exports": [
     "default defineConfig"
    ]
@@ -88171,7 +88798,7 @@
   },
   "desktop-agent/src/main.ts": {
    "path": "desktop-agent/src/main.ts",
-   "lines": 622,
+   "lines": 658,
    "env": [
     "DBUS_SESSION_BUS_ADDRESS",
     "XDG_DESKTOP_PORTAL_DIR"
@@ -88221,6 +88848,11 @@
      "field": "type",
      "value": "separator",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "separator",
+     "kind": "escreve"
     }
    ],
    "rule_comments": [
@@ -88232,7 +88864,7 @@
   },
   "desktop-agent/src/preload.ts": {
    "path": "desktop-agent/src/preload.ts",
-   "lines": 35,
+   "lines": 56,
    "side_effects": [
     "invoke("
    ]
@@ -88374,6 +89006,135 @@
    "lines": 96,
    "exports": [
     "class KeystrokeService"
+   ]
+  },
+  "desktop-agent/src/services/liveView.ts": {
+   "path": "desktop-agent/src/services/liveView.ts",
+   "lines": 485,
+   "exports": [
+    "class LiveViewService"
+   ],
+   "params": [
+    {
+     "name": "SIGNAL_WINDOW_FILE",
+     "value": "\"live-view-signal.html\""
+    },
+    {
+     "name": "CONSENT_WINDOW_FILE",
+     "value": "\"live-view-consent.html\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "state",
+     "value": "denied",
+     "kind": "escreve"
+    },
+    {
+     "field": "state",
+     "value": "granted",
+     "kind": "escreve"
+    },
+    {
+     "field": "state",
+     "value": "live",
+     "kind": "escreve"
+    }
+   ],
+   "role_checks": [
+    "media"
+   ],
+   "rule_comments": [
+    "O agente nao pode desistir: sem handshake nao existe convite, entao tenta de novo.",
+    "* Captura de tela depende de permissao de midia na janela de sinal — e so nela. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "validate",
+     "params": "sessionId: string",
+     "body": "const body = await callAgentEdge( this.apiUrl, this.agentKey, \"validate\", { session_id: sessionId }, this.fetchImpl ); if (!body) return { usable: false, reason: \"validate_failed\" }; return { usable: body.usable === true, reason: typeof body.reason === \"string\" ? body.reason : undefined, session: body.session as LiveViewValidateResponse[\"session\"], max_duration: body.max_duration === true, };"
+    }
+   ],
+   "side_effects": [
+    "notifyState"
+   ]
+  },
+  "desktop-agent/src/services/liveViewProtocol.test.ts": {
+   "path": "desktop-agent/src/services/liveViewProtocol.test.ts",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "liveViewProtocol.parseHandshake",
+    "aceita o contrato completo devolvido pela edge",
+    "recusa contrato sem canal, sem realtime ou sem agente",
+    "usa os limites padrao quando a edge nao informa",
+    "descarta servidor ICE invalido, aceita lista de urls e preserva credenciais TURN",
+    "liveViewProtocol.shouldAcceptOffer",
+    "exige evento offer com session_id e sdp",
+    "liveViewProtocol.mapEndReason",
+    "so aceita motivos da lista, o resto vira error",
+    "liveViewProtocol.buildMetricsPayload",
+    "mantem apenas escalares finitos",
+    "liveViewProtocol.realtimeSocketUrl",
+    "troca http por ws e leva apikey/vsn"
+   ]
+  },
+  "desktop-agent/src/services/liveViewProtocol.ts": {
+   "path": "desktop-agent/src/services/liveViewProtocol.ts",
+   "lines": 182,
+   "exports": [
+    "const CONSENT_TIMEOUT_MS",
+    "const MAX_SESSION_MS",
+    "const METRICS_INTERVAL_MS",
+    "const RECONNECT_DELAY_MS",
+    "const END_REASONS",
+    "type LiveViewEndReason",
+    "interface LiveViewIceServer",
+    "interface LiveViewHandshake",
+    "interface LiveViewSessionSnapshot",
+    "interface LiveViewValidateResponse",
+    "interface LiveViewSignal",
+    "function parseHandshake",
+    "function shouldAcceptOffer",
+    "function mapEndReason",
+    "function buildMetricsPayload",
+    "function realtimeSocketUrl",
+    "interface LiveViewFetchLike",
+    "function callAgentEdge"
+   ],
+   "enums": [
+    {
+     "name": "END_REASONS",
+     "values": "\"user_stopped\", \"viewer_stopped\", \"os_stopped\", \"max_duration\", \"agent_shutdown\", \"error\","
+    }
+   ],
+   "params": [
+    {
+     "name": "CONSENT_TIMEOUT_MS",
+     "value": "45"
+    },
+    {
+     "name": "MAX_SESSION_MS",
+     "value": "30"
+    },
+    {
+     "name": "METRICS_INTERVAL_MS",
+     "value": "5"
+    },
+    {
+     "name": "RECONNECT_DELAY_MS",
+     "value": "8"
+    }
+   ],
+   "rule_comments": [
+    "* Metricas sao apenas escalares: o backend recusa objeto aninhado e o canal nao deve crescer. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "shouldAcceptOffer",
+     "params": "signal: unknown",
+     "body": "if (!isRecord(signal)) return false; if (signal.event !== \"offer\") return false; return nonEmptyString(signal.session_id) && nonEmptyString(signal.sdp);"
+    }
    ]
   },
   "desktop-agent/src/services/ocrCloud.test.ts": {
@@ -88643,6 +89404,16 @@
    "lines": 88,
    "exports": [
     "class PrintScreenBlocker"
+   ]
+  },
+  "desktop-agent/src/services/rendererAssets.test.ts": {
+   "path": "desktop-agent/src/services/rendererAssets.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "html carregado pelo main no app empacotado",
+    "nenhum codigo do main sobe dois niveis para achar o renderer",
+    "todo html citado no main existe em renderer/ ou src/renderer/"
    ]
   },
   "desktop-agent/src/services/screenRecorder.ts": {
@@ -92283,6 +93054,25 @@
     "function PermissionGate"
    ]
   },
+  "src/components/auth/SsoLoginButton.tsx": {
+   "path": "src/components/auth/SsoLoginButton.tsx",
+   "lines": 128,
+   "exports": [
+    "function SsoLoginButton"
+   ],
+   "rpc": [
+    "resolve_sso_provider"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "sso-email",
+     "rules": "type=email"
+    }
+   ]
+  },
   "src/components/auth/index.ts": {
    "path": "src/components/auth/index.ts",
    "lines": 4
@@ -92475,6 +93265,31 @@
     "Deterministic, rule-based insights generated from current KPIs."
    ]
   },
+  "src/components/dashboard/DashboardOperationalWidgets.tsx": {
+   "path": "src/components/dashboard/DashboardOperationalWidgets.tsx",
+   "lines": 128,
+   "exports": [
+    "function DashboardQuickTasks",
+    "function DashboardNotifications",
+    "function DashboardDeadlines",
+    "function DashboardSystemStatus"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "titular (LGPD art. 18) com prazo legal correndo. Antes o widget so existia"
+   ]
+  },
   "src/components/dashboard/DashboardSkeleton.tsx": {
    "path": "src/components/dashboard/DashboardSkeleton.tsx",
    "lines": 149,
@@ -92495,7 +93310,7 @@
   },
   "src/components/dashboard/NotificationsWidget.tsx": {
    "path": "src/components/dashboard/NotificationsWidget.tsx",
-   "lines": 49,
+   "lines": 54,
    "exports": [
     "function NotificationsWidget"
    ],
@@ -92562,7 +93377,7 @@
   },
   "src/components/dashboard/SystemStatusWidget.tsx": {
    "path": "src/components/dashboard/SystemStatusWidget.tsx",
-   "lines": 40,
+   "lines": 39,
    "exports": [
     "function SystemStatusWidget"
    ],
@@ -92593,7 +93408,7 @@
   },
   "src/components/dashboard/UpcomingEventsWidget.tsx": {
    "path": "src/components/dashboard/UpcomingEventsWidget.tsx",
-   "lines": 36,
+   "lines": 44,
    "exports": [
     "function UpcomingEventsWidget"
    ]
@@ -95485,7 +96300,7 @@
   },
   "src/config/edge-functions.ts": {
    "path": "src/config/edge-functions.ts",
-   "lines": 90,
+   "lines": 92,
    "exports": [
     "interface EdgeFunctionEntry",
     "const EDGE_FUNCTIONS",
@@ -98811,7 +99626,7 @@
   },
   "src/hooks/useDashboardLayout.ts": {
    "path": "src/hooks/useDashboardLayout.ts",
-   "lines": 253,
+   "lines": 285,
    "exports": [
     "interface DashboardWidget",
     "interface DashboardLayout",
@@ -98903,11 +99718,111 @@
      "field": "type",
      "value": "security",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "custom",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "alerts",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "chart",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "security",
+     "kind": "escreve"
     }
    ],
    "hooks": [
     "useDashboardLayout",
     "useSaveDashboardLayout"
+   ]
+  },
+  "src/hooks/useDashboardWidgets.ts": {
+   "path": "src/hooks/useDashboardWidgets.ts",
+   "lines": 269,
+   "exports": [
+    "interface DashboardTask",
+    "function useDashboardTasks",
+    "interface DashboardNotification",
+    "function useDashboardNotifications",
+    "interface SystemService",
+    "function useSystemStatus"
+   ],
+   "tables": [
+    {
+     "table": "tasks",
+     "op": "select"
+    },
+    {
+     "table": "projects",
+     "op": "select"
+    },
+    {
+     "table": "tasks",
+     "op": "insert"
+    },
+    {
+     "table": "tasks",
+     "op": "update"
+    },
+    {
+     "table": "tasks",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "tasks": [
+     "due_date",
+     "id",
+     "name",
+     "priority",
+     "project_id",
+     "status"
+    ],
+    "projects": [
+     "id"
+    ]
+   },
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "errors": [
+    "Nenhum projeto disponivel para receber a tarefa"
+   ],
+   "params": [
+    {
+     "name": "TASK_DONE",
+     "value": "\"completed\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "info",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "operational",
+     "kind": "escreve"
+    }
+   ],
+   "hooks": [
+    "useDashboardTasks",
+    "useDashboardNotifications",
+    "useSystemStatus"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/hooks/useDataGrid.ts": {
@@ -107431,7 +108346,7 @@
   },
   "src/hooks/useSsoProviders.ts": {
    "path": "src/hooks/useSsoProviders.ts",
-   "lines": 311,
+   "lines": 355,
    "exports": [
     "type SsoProtocol",
     "interface SsoProvider",
@@ -107441,6 +108356,7 @@
     "function scimEndpoints",
     "function ssoCallbackUrl",
     "function splitDomains",
+    "function syncGotrueProvider",
     "function useSsoProviders"
    ],
    "tables": [
@@ -107462,7 +108378,7 @@
     },
     {
      "table": "sso_identity_providers",
-     "op": "insert"
+     "op": "insert,select"
     },
     {
      "table": "sso_identity_providers",
@@ -107505,6 +108421,9 @@
     "create_scim_token",
     "revoke_scim_token"
    ],
+   "invokes": [
+    "sso-provision"
+   ],
    "errors": [
     "Não foi possível criar o token SCIM",
     "Não foi possível remover",
@@ -107525,6 +108444,9 @@
    ],
    "hooks": [
     "useSsoProviders"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/hooks/useStack.ts": {
@@ -110635,7 +111557,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 561,
+   "lines": 564,
    "exports": [
     "function Auth"
    ],
@@ -110804,7 +111726,7 @@
   },
   "src/pages/DashboardPage.tsx": {
    "path": "src/pages/DashboardPage.tsx",
-   "lines": 305,
+   "lines": 321,
    "exports": [
     "const DashboardPage"
    ],
@@ -113211,7 +114133,7 @@
   },
   "src/pages/admin/SsoSettingsPage.tsx": {
    "path": "src/pages/admin/SsoSettingsPage.tsx",
-   "lines": 714,
+   "lines": 721,
    "exports": [
     "function SsoSettingsPage"
    ],
@@ -115829,6 +116751,27 @@
     "janela de 30 dias também fecha em hoje local"
    ]
   },
+  "src/test/dashboard-operational-widgets.test.ts": {
+   "path": "src/test/dashboard-operational-widgets.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "tasks",
+     "op": "ref"
+    }
+   ],
+   "rule_comments": [
+    "prazos: fila de DSAR, com prazo legal correndo."
+   ],
+   "tests": [
+    "widgets operacionais do dashboard (wiring)",
+    "o dashboard renderiza os quatro widgets",
+    "cada widget orfao ganhou um consumidor no wrapper",
+    "os widgets apontam para a fonte real, nao para estado local",
+    "os quatro ids existem no layout padrao para poderem ser desligados"
+   ]
+  },
   "src/test/dashboard-skeleton.test.tsx": {
    "path": "src/test/dashboard-skeleton.test.tsx",
    "lines": 137,
@@ -118311,6 +119254,31 @@
     "o endpoint SCIM autentica pelo token e nunca aceita token revogado",
     "o hook usa os RPCs de token, não grava hash pelo cliente",
     "a migration cria as tabelas com RLS e o vínculo de empresa"
+   ]
+  },
+  "src/test/sso-login-wiring.test.ts": {
+   "path": "src/test/sso-login-wiring.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "sso_identity_providers",
+     "op": "delete"
+    }
+   ],
+   "invokes": [
+    "sso-provision"
+   ],
+   "tests": [
+    "login federado ponta a ponta",
+    "a tela de login oferece o botao de SSO",
+    "o botao descobre o provedor pelo dominio e entrega o login ao IdP",
+    "a edge espelha o provedor no Auth e respeita a empresa",
+    "salvar o provedor publica no Auth e remover so apaga depois",
+    "o painel avisa que OIDC nao loga neste ambiente"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/test/stats-card.test.tsx": {
@@ -122481,6 +123449,116 @@
     "A distincao importa: erro de FK ou de permissao TEM de continuar sendo falha,"
    ]
   },
+  "supabase/functions/_shared/liveViewSessions.ts": {
+   "path": "supabase/functions/_shared/liveViewSessions.ts",
+   "lines": 99,
+   "exports": [
+    "const CONSENT_WINDOW_MS",
+    "const MAX_SESSION_MS",
+    "const END_REASONS",
+    "type EndReason",
+    "interface AgentIdentity",
+    "interface SessionLike",
+    "interface Usability",
+    "function isSessionUsable",
+    "function isSessionOverMaxDuration",
+    "function isEndReason",
+    "function isMetrics"
+   ],
+   "enums": [
+    {
+     "name": "END_REASONS",
+     "values": "\"user_stopped\", \"viewer_stopped\", \"os_stopped\", \"max_duration\", \"agent_shutdown\", \"error\","
+    }
+   ],
+   "params": [
+    {
+     "name": "CONSENT_WINDOW_MS",
+     "value": "5"
+    },
+    {
+     "name": "MAX_SESSION_MS",
+     "value": "30"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "denied",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ended",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "faria a maquina do colaborador abrir a tela para quem nao tem permissao."
+   ],
+   "doc": "Regras de sessao do Live View compartilhadas entre o lado-agente (`live-view-agent`) e os testes. O contrato (`docs/agent/live-view.md`) exige que o agente ignore `offer` de sessao expirada, de outro agente/empresa ou ja encerrada, e que a sessao nunca passe de 30 min. Sem isso um `offer` forjado nu …"
+  },
+  "supabase/functions/_shared/liveViewSessions_test.ts": {
+   "path": "supabase/functions/_shared/liveViewSessions_test.ts",
+   "lines": 91,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ended",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "denied",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "escreve"
+    }
+   ]
+  },
   "supabase/functions/_shared/logger.ts": {
    "path": "supabase/functions/_shared/logger.ts",
    "lines": 61,
@@ -125069,6 +126147,128 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/live-view-agent/index.ts": {
+   "path": "supabase/functions/live-view-agent/index.ts",
+   "lines": 257,
+   "tables": [
+    {
+     "table": "agent_keys",
+     "op": "select"
+    },
+    {
+     "table": "live_view_sessions",
+     "op": "select"
+    },
+    {
+     "table": "live_view_sessions",
+     "op": "select"
+    },
+    {
+     "table": "live_view_sessions",
+     "op": "update"
+    },
+    {
+     "table": "live_view_sessions",
+     "op": "update"
+    },
+    {
+     "table": "live_view_sessions",
+     "op": "update"
+    },
+    {
+     "table": "live_view_sessions",
+     "op": "update"
+    },
+    {
+     "table": "live_view_audit",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "agent_keys": [
+     "agent_key",
+     "company_id",
+     "employee_name",
+     "id",
+     "is_active"
+    ],
+    "live_view_sessions": [
+     "agent_id",
+     "company_id",
+     "consent_granted",
+     "consent_state",
+     "created_at",
+     "id",
+     "started_at",
+     "status"
+    ]
+   },
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "TURN_CREDENTIALS"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "denied",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ended",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ended",
+     "kind": "escreve"
+    },
+    {
+     "field": "state",
+     "value": "granted",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "denied",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "granted",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "denied",
+     "kind": "compara"
+    },
+    {
+     "field": "consent_state",
+     "value": "granted",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "`started_at`/`ended_at` — `live_view_sessions` tem RLS que aceita apenas"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/live-view-authorize/index.ts": {
    "path": "supabase/functions/live-view-authorize/index.ts",
    "lines": 126,
@@ -127139,6 +128339,51 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/sso-provision/index.ts": {
+   "path": "supabase/functions/sso-provision/index.ts",
+   "lines": 194,
+   "tables": [
+    {
+     "table": "sso_identity_providers",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sso_identity_providers": [
+     "attribute_mapping",
+     "company_id",
+     "domains",
+     "id",
+     "idp_metadata_url",
+     "idp_metadata_xml",
+     "is_active",
+     "name",
+     "protocol"
+    ]
+   },
+   "rpc": [
+    "has_role"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "GoTrue delete ${res.status}: ${(await res.text()).slice(0, 200)}",
+    "GoTrue list ${res.status}: ${(await res.text()).slice(0, 200)}"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "saml",
+     "kind": "escreve"
+    }
+   ],
+   "webhook_events": [
+    "delete"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/summarize-activity/index.ts": {
    "path": "supabase/functions/summarize-activity/index.ts",
    "lines": 231,
@@ -128354,10 +129599,205 @@
   }
  },
  "git": {
-  "sha": "26d71df686cfd3ef14e2406a25e1ffc486399c86",
+  "sha": "babb627bce1f49f2ef5f5b2efe4047834ea58b9e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "babb627bc",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): devolve contents:write ao produtor supabase do contexto (#596)",
+    "files": [
+     ".github/workflows/contexto.yml"
+    ]
+   },
+   {
+    "sha": "6c3eddae1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): audita as 84 PRs fechadas sem merge e fecha a lacuna das antigas (#601)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
+   {
+    "sha": "c22c4ff76",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs: aponta a fonte real de pendencias e marca o v20 como historico (#600)",
+    "files": [
+     "docs/IMPLEMENTATION_COMPLETE_v20.md",
+     "docs/agentes/mapa-repo.md"
+    ]
+   },
+   {
+    "sha": "31330d5e4",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(ci): baixa os baselines de lint, formatacao e orfaos ao codigo atual (#599)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/orphan-baseline.json",
+     "scripts/ci/prettier-baseline.json"
+    ]
+   },
+   {
+    "sha": "bd6c2a8c7",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(desktop): implementa o lado-agente do Live View com consentimento e selo AO VIVO (#598)",
+    "files": [
+     "desktop-agent/electron.vite.config.ts",
+     "desktop-agent/renderer/live-view-consent.html",
+     "desktop-agent/renderer/live-view-signal.html",
+     "desktop-agent/src/main.ts",
+     "desktop-agent/src/preload.ts",
+     "desktop-agent/src/services/liveView.ts",
+     "desktop-agent/src/services/liveViewProtocol.test.ts",
+     "desktop-agent/src/services/liveViewProtocol.ts",
+     "desktop-agent/src/services/rendererAssets.test.ts",
+     "desktop-agent/src/services/violationNotifier.ts",
+     "docs/agent/live-view.md",
+     "docs/agentes/desktop-agent.md",
+     "docs/pendencias/_linha-de-base.md",
+     "src/config/edge-functions.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/liveViewSessions.ts",
+     "supabase/functions/_shared/liveViewSessions_test.ts",
+     "supabase/functions/live-view-agent/index.ts"
+    ]
+   },
+   {
+    "sha": "11f092c61",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): alinha a referência do agente desktop com o código de hoje (#597)",
+    "files": [
+     "docs/agentes/desktop-agent.md",
+     "docs/agentes/github-ci.md",
+     "docs/agentes/mapa-repo.md"
+    ]
+   },
+   {
+    "sha": "ae8c6dfda",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(ci): baixa baseline do format-ratchet apos divida paga (#595)",
+    "files": [
+     "scripts/ci/prettier-baseline.json"
+    ]
+   },
+   {
+    "sha": "f19467f82",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(desktop): gera instalador rpm e pkg no build multios (#591)",
+    "files": [
+     ".github/workflows/desktop-build.yml",
+     "desktop-agent/package.json",
+     "desktop-agent/scripts/install-systemd.sh",
+     "desktop-agent/scripts/postinst.sh",
+     "desktop-agent/scripts/sentinela-agent.service",
+     "desktop-agent/src/main.ts",
+     "desktop-agent/src/renderer/index.html"
+    ]
+   },
+   {
+    "sha": "8e49ebf96",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(ci): guard de segredo do contexto nao derruba publicacao com [REDACTED] (#589)",
+    "files": [
+     ".github/workflows/contexto.yml"
+    ]
+   },
+   {
+    "sha": "73a23de70",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(auth): implementa login com SSO empresarial de ponta a ponta (#590)",
+    "files": [
+     "src/components/auth/SsoLoginButton.tsx",
+     "src/config/edge-functions.ts",
+     "src/hooks/useSsoProviders.ts",
+     "src/pages/Auth.tsx",
+     "src/pages/admin/SsoSettingsPage.tsx",
+     "src/test/sso-login-wiring.test.ts",
+     "supabase/config.toml",
+     "supabase/functions/sso-provision/index.ts"
+    ]
+   },
+   {
+    "sha": "9ffaa7437",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra widgets de dashboard, rpm/pkg e varredura de orfaos (#594)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md",
+     "node_modules"
+    ]
+   },
+   {
+    "sha": "073f13510",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(dashboard): liga os quatro widgets operacionais orfaos a dados reais (#592)",
+    "files": [
+     "node_modules",
+     "src/components/dashboard/DashboardOperationalWidgets.tsx",
+     "src/components/dashboard/NotificationsWidget.tsx",
+     "src/components/dashboard/QuickTasksWidget.tsx",
+     "src/components/dashboard/SystemStatusWidget.tsx",
+     "src/components/dashboard/UpcomingEventsWidget.tsx",
+     "src/hooks/useDashboardLayout.ts",
+     "src/hooks/useDashboardWidgets.ts",
+     "src/pages/DashboardPage.tsx",
+     "src/test/dashboard-operational-widgets.test.ts"
+    ]
+   },
+   {
+    "sha": "323b09269",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(ci): encolhe o baseline de orfaos com os tres arquivos que ganharam consumidor (#593)",
+    "files": [
+     "scripts/ci/orphan-baseline.json"
+    ]
+   },
+   {
+    "sha": "5334a931f",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): OCR e fingerprint DLP ja existem e estao ligados no agente desktop (#588)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
+   {
+    "sha": "3aac4c69b",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "chore(seguranca): desativa JWT legacy e alinha nomes das chaves (#587)",
+    "files": [
+     ".env.example",
+     "docs/DEVELOPMENT.md",
+     "docs/agentes/banco.md",
+     "docs/agentes/deploy-infra.md",
+     "docs/guides/CONFIGURATION.md",
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
+   {
+    "sha": "3cd228d19",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "chore: registra auditoria byte a byte das 22 branches e a limpeza feita (#586)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "26d71df68",
     "date": "2026-12-10",
@@ -128539,330 +129979,88 @@
      "docs/SELF_HOSTING.md",
      "docs/installation.md"
     ]
-   },
-   {
-    "sha": "92c571812",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs: time Vercel atual e promo-brindes-2027 (#564)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/deploy-infra.md"
-    ]
-   },
-   {
-    "sha": "580dc3032",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "infra(ci): permitir disparo manual do CI na main (#562)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/ci/README.md"
-    ]
-   },
-   {
-    "sha": "c1c5499a7",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore: inventario de edge functions atualizado (57 edges) (#561)",
-    "files": [
-     "inventario/estado/edges.json"
-    ]
-   },
-   {
-    "sha": "4130c9acf",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs: instruções dos agentes apontam para a equipe Vercel nova (#560)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/deploy-infra.md"
-    ]
-   },
-   {
-    "sha": "321727301",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(ci): instalar pytest no produtor de regras (#559)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
-   },
-   {
-    "sha": "3b8f88c96",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(ci): instalar pytest antes de testar o coletor de supabase (#558)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
-   },
-   {
-    "sha": "13a5d3dbe",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(ci): corrigir o SHA do setup-python no producer de contexto (#557)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
-   },
-   {
-    "sha": "66e4772f2",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(ci)+feat(sync): cron da sincronizacao das 3 fontes e guarda de deploy por API",
-    "files": [
-     ".env.example",
-     ".env.local.example",
-     ".env.production.example",
-     ".github/workflows/ci.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/deploy.yml",
-     ".github/workflows/desktop-build.yml",
-     ".github/workflows/estado-cron.yml",
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/lint.yml",
-     ".github/workflows/performance.yml",
-     ".github/workflows/preview.yml",
-     ".github/workflows/prune-edge-functions.yml",
-     ".github/workflows/release.yml",
-     ".github/workflows/security-scan.yml",
-     ".github/workflows/security.yml",
-     ".github/workflows/update-deps.yml",
-     ".gitignore",
-     ".lintstagedrc",
-     "docs/AUDITORIA_ENTERPRISE_SENTINELA.md",
-     "docs/agentes/scripts-autonomos.md",
-     "docs/ci/README.md",
-     "docs/guides/CONFIGURATION.md",
-     "docs/guides/SINCRONIZACAO_FONTES_EXTERNAS.md",
-     "docs/pendencias/_linha-de-base.md",
-     "inventario/estado/README.md",
-     "inventario/estado/banco.json",
-     "inventario/estado/rotas.json",
-     "scripts/ci/check-bundle-secrets.mjs",
-     "scripts/ci/check-bundle-secrets.unit.mjs",
-     "scripts/ci/check-edge-error-exposure.mjs",
-     "scripts/ci/check-edge-error-exposure.unit.mjs",
-     "scripts/ci/orphan-baseline.json",
-     "scripts/ci/render-workflow-docs.mjs",
-     "scripts/inventario/banco.sql",
-     "scripts/inventario/gerar-banco.mjs",
-     "scripts/inventario/gerar-banco.unit.mjs",
-     "scripts/inventario/gerar-rotas.mjs",
-     "scripts/regras_negocio/README.md",
-     "scripts/regras_negocio/generate.py",
-     "scripts/regras_negocio/indice.py",
-     "scripts/regras_negocio/publish.sh",
-     "scripts/regras_negocio/test_generate.py",
-     "scripts/supabase_snapshot/README.md",
-     "scripts/supabase_snapshot/requirements.txt",
-     "scripts/supabase_snapshot/snapshot.py",
-     "scripts/supabase_snapshot/test_snapshot.py",
-     "src/components/security/UnifiedSecurityPanel.tsx",
-     "src/components/security/__tests__/painel-seguranca.test.tsx",
-     "src/constants/routes.ts",
-     "src/hooks/useDashboard.ts",
-     "src/pages/DepartmentDetailPage.tsx",
-     "src/routes/AppRoutes.tsx",
-     "src/services/__tests__/analyticsService.test.ts",
-     "src/services/analyticsService.ts",
-     "src/test/department-detail-dados-reais.test.tsx",
-     "src/test/process-mining-wiring.test.ts",
-     "supabase/functions/agent-collector/index.ts",
-     "supabase/functions/award-gamification-points/index.ts",
-     "supabase/functions/dlp-incident-report/index.ts",
-     "supabase/functions/dlp-policy-sync/index.ts",
-     "supabase/functions/notify-new-device/index.ts",
-     "supabase/functions/send-email-notification/index.ts",
-     "supabase/functions/send-password-reset/index.ts",
-     "supabase/functions/slack-fallback-test/index.ts",
-     "supabase/functions/sync-fonte-externa/index.ts",
-     "supabase/functions/validate-agent-key/index.ts",
-     "supabase/migrations/20261207030000_cron_sync_fontes_externas.sql",
-     "supabase/migrations/20261207040000_vincular_espelhos_em_lote.sql"
-    ]
-   },
-   {
-    "sha": "ec6dd1276",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(desktop): DMG do macOS separa o volume por arquitetura",
-    "files": [
-     "desktop-agent/package.json"
-    ]
-   },
-   {
-    "sha": "40bd81e98",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guard de bundle mede caminho critico",
-    "files": [
-     "scripts/check-bundle-size.sh"
-    ]
-   },
-   {
-    "sha": "dbb4acea5",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(ci): desktop-build so dispara push na main",
-    "files": [
-     ".github/workflows/desktop-build.yml"
-    ]
-   },
-   {
-    "sha": "2205b0d22",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(db): normaliza departamento dos funcionarios",
-    "files": [
-     "scripts/sql-tests/departamento-normalizado.sql",
-     "supabase/migrations/20261208100000_normaliza_departamento_funcionarios.sql"
-    ]
-   },
-   {
-    "sha": "2405314cb",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore(ci): fixa todas as actions em SHA completo (destrava o CI do repo) (#552)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/deploy.yml",
-     ".github/workflows/desktop-build.yml",
-     ".github/workflows/estado-cron.yml",
-     ".github/workflows/lint.yml",
-     ".github/workflows/performance.yml",
-     ".github/workflows/preview.yml",
-     ".github/workflows/prune-edge-functions.yml",
-     ".github/workflows/release.yml",
-     ".github/workflows/security-scan.yml",
-     ".github/workflows/security.yml",
-     ".github/workflows/update-deps.yml",
-     "docs/agentes/github-ci.md"
-    ]
-   },
-   {
-    "sha": "dc0f25a79",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(sync): destravar o deploy e corrigir o espelho das 3 fontes (#547)",
-    "files": [
-     "supabase/functions/sync-fonte-externa/index.ts",
-     "supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql"
-    ]
-   },
-   {
-    "sha": "b1e900ce4",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(sync): espelhar Singu, Departamento Pessoal e Promo Gifts (#546)",
-    "files": [
-     "deno.lock",
-     "docs/guides/SINCRONIZACAO_FONTES_EXTERNAS.md",
-     "src/components/AppSidebar.tsx",
-     "src/config/edge-functions.ts",
-     "src/constants/routes.ts",
-     "src/hooks/useFontesEspelho.ts",
-     "src/pages/FontesSincronizacaoPage.tsx",
-     "src/routes/AppRoutes.tsx",
-     "supabase/config.toml",
-     "supabase/functions/sync-fonte-externa/index.ts",
-     "supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql"
-    ]
-   },
-   {
-    "sha": "0b37bc873",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)",
-    "files": [
-     "src/hooks/__tests__/useDebounce.test.ts",
-     "src/hooks/__tests__/useForm.test.ts",
-     "src/hooks/__tests__/useLocalStorage.test.ts",
-     "src/hooks/__tests__/usePagination.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    7
+    13
    ],
    [
-    "supabase/functions/sync-fonte-externa/index.ts",
-    4
+    "desktop-agent/src/main.ts",
+    3
    ],
    [
     ".github/workflows/contexto.yml",
-    4
+    2
    ],
    [
-    "AGENTS.md",
-    3
+    "docs/agentes/mapa-repo.md",
+    2
+   ],
+   [
+    "scripts/ci/orphan-baseline.json",
+    2
+   ],
+   [
+    "scripts/ci/prettier-baseline.json",
+    2
+   ],
+   [
+    "docs/agentes/desktop-agent.md",
+    2
+   ],
+   [
+    "src/config/edge-functions.ts",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
+   ],
+   [
+    "node_modules",
+    2
+   ],
+   [
+    "docs/DEVELOPMENT.md",
+    2
+   ],
+   [
+    "docs/agentes/banco.md",
+    2
    ],
    [
     "src/components/AppSidebar.tsx",
-    3
-   ],
-   [
-    "src/constants/routes.ts",
-    3
-   ],
-   [
-    "src/routes/AppRoutes.tsx",
-    3
-   ],
-   [
-    ".github/workflows/ci.yml",
-    3
-   ],
-   [
-    ".github/workflows/desktop-build.yml",
-    3
+    2
    ],
    [
     "src/layouts/MainLayout.tsx",
     2
    ],
    [
-    "docs/agentes/deploy-infra.md",
-    2
+    "docs/IMPLEMENTATION_COMPLETE_v20.md",
+    1
    ],
    [
-    "docs/ci/README.md",
-    2
+    "scripts/ci/eslint-baseline.json",
+    1
    ],
    [
-    ".github/workflows/deploy.yml",
-    2
+    "desktop-agent/electron.vite.config.ts",
+    1
    ],
    [
-    ".github/workflows/estado-cron.yml",
-    2
+    "desktop-agent/renderer/live-view-consent.html",
+    1
    ],
    [
-    ".github/workflows/lint.yml",
-    2
+    "desktop-agent/renderer/live-view-signal.html",
+    1
    ],
    [
-    ".github/workflows/performance.yml",
-    2
-   ],
-   [
-    ".github/workflows/preview.yml",
-    2
-   ],
-   [
-    ".github/workflows/prune-edge-functions.yml",
-    2
-   ],
-   [
-    ".github/workflows/release.yml",
-    2
-   ],
-   [
-    ".github/workflows/security-scan.yml",
-    2
+    "desktop-agent/src/preload.ts",
+    1
    ]
   ]
  }

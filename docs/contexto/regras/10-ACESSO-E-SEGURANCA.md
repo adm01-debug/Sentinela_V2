@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26d71df686` · branch `main` · 2026-12-10 21:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `babb627bce` · branch `main` · 2026-12-12 12:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `default`, `denied`, `granted`, `manager`, `object`, `owner`, `p`, `permission`, `super_admin`, `supervisor`, `user`, `viewer`
+`admin`, `default`, `denied`, `granted`, `manager`, `media`, `object`, `owner`, `p`, `permission`, `super_admin`, `supervisor`, `user`, `viewer`
 
 - Tabelas de perfil/permissão: `user_roles`, `team_members`, `role_permissions`, `permissions`, `roles`, `sso_group_role_mappings`
 - Colunas de perfil: `user_roles.role` (TEXT NOT NULL DEFAULT 'user'), `team_members.role` (TEXT DEFAULT 'member'), `user_companies.role` (TEXT DEFAULT 'member'), `contatos_empresa_espelho.papel` (TEXT)
@@ -229,7 +229,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 124 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 126 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -271,6 +271,7 @@
 - `supabase/functions/generate-report/index.ts`
 - `supabase/functions/health-check/index.ts`
 - `supabase/functions/ingest-file-transfer/index.ts`
+- `supabase/functions/live-view-agent/index.ts`
 - `supabase/functions/live-view-authorize/index.ts`
 - `supabase/functions/mcp-query/index.ts`
 - `supabase/functions/mobile-collector/index.ts`
@@ -297,6 +298,7 @@
 - `supabase/functions/slack-notify/index.ts`
 - `supabase/functions/slack-weekly-digest/index.ts`
 - `supabase/functions/smart-recommendations/index.ts`
+- `supabase/functions/sso-provision/index.ts`
 - `supabase/functions/summarize-activity/index.ts`
 - `supabase/functions/sync-fonte-externa/index.ts`
 - `supabase/functions/sync-whatsapp-templates/index.ts`
@@ -437,6 +439,7 @@
 - `health-check`
 - `verify-report`
 - `ingest-file-transfer`
+- `live-view-agent`
 - `live-view-authorize`
 - `pending-employee-violations`
 - `process-violation-alert`

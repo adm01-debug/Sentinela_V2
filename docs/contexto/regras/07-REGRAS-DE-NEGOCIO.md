@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26d71df686` · branch `main` · 2026-12-10 21:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `babb627bce` · branch `main` · 2026-12-12 12:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -826,7 +826,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `image` | escreve | `src/types/attachment.ts` |
 | `type` | `image_url` | escreve | `supabase/functions/ocr-screenshot/index.ts` |
 | `type` | `inbound-rtp` | compara | `src/hooks/useLiveViewSession.ts` |
-| `type` | `info` | escreve | `src/components/dashboard/NotificationsWidget.tsx`<br>`src/hooks/useNotifications.ts`<br>`src/lib/stores.ts`<br>`src/stores/notificationStore.ts` |
+| `type` | `info` | escreve | `src/components/dashboard/NotificationsWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts`<br>`src/hooks/useNotifications.ts`<br>`src/lib/stores.ts`<br>`src/stores/notificationStore.ts` |
 | `type` | `item` | escreve | `src/hooks/useSmartRecommendations.ts` |
 | `type` | `keystroke` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `largest-contentful-paint` | escreve | `src/lib/performanceBudget.ts` |
@@ -869,7 +869,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `removed` | compara, escreve | `src/components/versions/EntityVersionsPanel.tsx`<br>`src/hooks/useVersions.ts` |
 | `type` | `resource` | escreve | `supabase/functions/smart-recommendations/index.ts` |
 | `type` | `routine` | compara, escreve | `src/hooks/useBehaviorPatterns.ts`<br>`supabase/functions/behavior-pattern/index.ts` |
-| `type` | `saml` | escreve | `src/types/auth.types.ts` |
+| `type` | `saml` | escreve | `src/types/auth.types.ts`<br>`supabase/functions/sso-provision/index.ts` |
 | `type` | `sawtooth` | escreve | `src/utils/notificationSound.ts` |
 | `type` | `screenshot` | escreve | `src/types/violation.types.ts` |
 | `type` | `section` | escreve | `src/hooks/useSlackNotification.ts`<br>`supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
@@ -900,6 +900,32 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `whatsapp` | escreve | `src/hooks/useIntegrations.ts`<br>`src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
 | `type` | `window` | escreve | `public/push-sw.js` |
 | `type` | `work` | escreve | `supabase/functions/_shared/scim.ts` |
+| `state` | `active` | compara | `src/pages/admin/PolicyExemptionsPage.tsx` |
+| `state` | `all` | compara | `src/hooks/usePolicyExemptionsPage.ts` |
+| `state` | `collapsed` | compara | `src/components/ui/sidebar.tsx` |
+| `state` | `denied` | compara, escreve | `desktop-agent/src/services/liveView.ts`<br>`src/hooks/useLiveViewSession.ts`<br>`supabase/functions/live-view-agent/index.ts` |
+| `state` | `error` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
+| `state` | `expanded` | escreve | `src/components/ui/sidebar.tsx` |
+| `state` | `granted` | compara, escreve | `desktop-agent/src/services/liveView.ts`<br>`src/hooks/useLiveViewSession.ts`<br>`supabase/functions/live-view-agent/index.ts` |
+| `state` | `half-open` | compara | `src/lib/circuitBreaker.ts` |
+| `state` | `idle` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
+| `state` | `inactive` | compara | `src/hooks/useMediaRecorder.ts` |
+| `state` | `installed` | compara | `src/hooks/useServiceWorker.ts` |
+| `state` | `live` | escreve | `desktop-agent/src/services/liveView.ts` |
+| `state` | `loading` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
+| `state` | `met` | escreve | `src/hooks/useComplianceFrameworks.ts` |
+| `state` | `not_applicable` | escreve | `src/hooks/useComplianceFrameworks.ts` |
+| `state` | `not_met` | escreve | `src/hooks/useComplianceFrameworks.ts` |
+| `state` | `not_required` | compara | `src/hooks/useLiveViewSession.ts` |
+| `state` | `open` | compara | `src/lib/circuitBreaker.ts` |
+| `state` | `paused` | compara | `src/hooks/useMediaRecorder.ts` |
+| `state` | `pending` | compara, escreve | `src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useLiveViewSession.ts`<br>`src/pages/LiveViewPage.tsx` |
+| `state` | `recording` | compara | `src/hooks/useMediaRecorder.ts` |
+| `state` | `succeeded` | compara | `src/hooks/useLiveViewSession.ts` |
+| `state` | `success` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
+| `state` | `suspended` | compara | `src/utils/notificationSound.ts` |
+| `state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
+| `state` | `unknown` | escreve | `src/hooks/useComplianceFrameworks.ts` |
 | `status` | `CHANNEL_ERROR` | compara | `src/hooks/useViolationsRealtime.ts` |
 | `status` | `Excelente` | compara | `src/utils/pdfExport.ts` |
 | `status` | `Regular` | compara | `src/utils/pdfExport.ts` |
@@ -907,7 +933,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `TIMED_OUT` | compara | `src/hooks/useViolationsRealtime.ts` |
 | `status` | `absent` | compara | `src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx` |
 | `status` | `acknowledged` | escreve | `src/pages/ViolationDetailPage.tsx` |
-| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/components/security/SessionIndicator.tsx`<br>`src/components/ui/data-display.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useAPIKeys.ts`<br>… +23 |
+| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/components/security/SessionIndicator.tsx`<br>`src/components/ui/data-display.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useAPIKeys.ts`<br>… +26 |
 | `status` | `adulterado` | compara | `src/pages/admin/ForensicsPage.tsx` |
 | `status` | `all` | compara, escreve | `src/components/ViolationsDrilldownDialog.tsx`<br>`src/hooks/useDevicesPage.ts`<br>`src/hooks/usePlanChangeRequests.ts`<br>`src/hooks/useRecordingSessions.ts`<br>`src/utils/violationsPdf.ts` |
 | `status` | `allowed` | compara, escreve | `src/components/ApplicationRuleRow.tsx`<br>`src/data/settingsData.ts`<br>`src/hooks/useSettings.ts`<br>`src/pages/Settings.tsx` |
@@ -918,7 +944,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `blocked` | compara | `src/pages/Settings.tsx` |
 | `status` | `busy` | compara | `src/hooks/useMonitoringPage.ts` |
 | `status` | `cancelled` | escreve | `src/hooks/useDsarRequests.ts`<br>`src/hooks/usePlanChangeRequests.ts` |
-| `status` | `completed` | compara, escreve, filtra | `seed/generate_time_entries.cjs`<br>`src/components/ScreenCapturesCard.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/hooks/useReportsPage.ts`<br>`src/pages/AttendancePage.tsx`<br>… +5 |
+| `status` | `completed` | compara, escreve, filtra | `seed/generate_time_entries.cjs`<br>`src/components/ScreenCapturesCard.tsx`<br>`src/components/dashboard/DashboardOperationalWidgets.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/hooks/useReportsPage.ts`<br>… +6 |
 | `status` | `compliant` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/CompliancePage.tsx` |
 | `status` | `configured` | compara | `src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
 | `status` | `connected` | compara, escreve | `src/hooks/useServerSentEvents.ts`<br>`src/hooks/useWebSocket.ts`<br>`src/stores/integrationStore.ts`<br>`src/stores/websocketStore.ts` |
@@ -928,14 +954,15 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `dead_letter` | compara | `src/hooks/useSIEMPage.ts` |
 | `status` | `degraded` | compara | `src/components/dashboard/SystemStatusWidget.tsx`<br>`supabase/functions/health-check/index.ts` |
 | `status` | `delivered` | compara | `src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx` |
+| `status` | `denied` | compara, escreve | `supabase/functions/_shared/liveViewSessions.ts`<br>`supabase/functions/_shared/liveViewSessions_test.ts`<br>`supabase/functions/live-view-agent/index.ts` |
 | `status` | `desligado` | compara | `supabase/functions/sync-fonte-externa/index.ts` |
 | `status` | `disconnected` | escreve | `src/stores/websocketStore.ts` |
 | `status` | `dismissed` | compara | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts` |
 | `status` | `done` | compara | `src/pages/ProjectsPage.tsx` |
 | `status` | `down` | compara | `src/components/dashboard/SystemStatusWidget.tsx` |
 | `status` | `em_andamento` | compara, escreve | `src/hooks/useFontesEspelho.ts`<br>`src/pages/FontesSincronizacaoPage.tsx`<br>`supabase/functions/sync-fonte-externa/index.ts` |
-| `status` | `ended` | compara, escreve | `src/hooks/useLiveViewSession.ts`<br>`src/pages/LiveViewPage.tsx` |
-| `status` | `error` | compara, escreve | `src/components/ui/input.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useImage.ts`<br>`src/pages/VerifyReportPage.tsx`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>… +2 |
+| `status` | `ended` | compara, escreve | `src/hooks/useLiveViewSession.ts`<br>`src/pages/LiveViewPage.tsx`<br>`supabase/functions/_shared/liveViewSessions.ts`<br>`supabase/functions/_shared/liveViewSessions_test.ts`<br>`supabase/functions/live-view-agent/index.ts` |
+| `status` | `error` | compara, escreve | `src/components/ui/input.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useImage.ts`<br>`src/pages/VerifyReportPage.tsx`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>… +4 |
 | `status` | `expired` | compara, escreve, filtra | `src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingStorageCost.ts`<br>`supabase/functions/expire-recordings/index.ts` |
 | `status` | `expiring` | compara | `src/components/security/SessionIndicator.tsx` |
 | `status` | `failed` | compara, escreve | `src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingSessions.ts`<br>`src/hooks/useReportsPage.ts`<br>`src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>… +5 |
@@ -969,12 +996,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `ok` | compara, escreve | `src/hooks/useDisasterRecovery.ts`<br>`src/pages/admin/DisasterRecoveryPage.tsx`<br>`src/pages/admin/IceDiagnosticsPage.tsx`<br>`src/utils/escalationAuditPdf.ts` |
 | `status` | `online` | compara, escreve, filtra | `src/data/mockData.ts`<br>`src/hooks/useActiveEmployees.ts`<br>`src/hooks/useMonitoringPage.ts`<br>`src/pages/TimeClockPage.tsx` |
 | `status` | `open` | compara, escreve | `src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useSecurityMetrics.ts`<br>`src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx`<br>… +2 |
-| `status` | `operational` | escreve | `src/components/dashboard/SystemStatusWidget.tsx` |
+| `status` | `operational` | escreve | `src/components/dashboard/SystemStatusWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts` |
 | `status` | `overdue` | compara | `src/stores/billingStore.ts` |
 | `status` | `partial` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/admin/IceDiagnosticsPage.tsx` |
 | `status` | `pass` | escreve | `src/types/api.types.ts` |
 | `status` | `pendente` | escreve | `src/hooks/useEvidenceExports.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>… +24 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>… +27 |
 | `status` | `present` | compara, escreve | `src/hooks/useEmployees.ts`<br>`src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx`<br>`supabase/functions/_shared/agentEvents.ts`<br>`supabase/functions/_shared/agentEvents_test.ts` |
 | `status` | `processing` | compara | `src/components/ScreenCapturesCard.tsx` |
 | `status` | `rate_limited` | escreve | `supabase/functions/health-check/index.ts` |
@@ -1016,33 +1043,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `step` | `qrcode` | compara | `src/components/MFAEnroll.tsx` |
 | `step` | `setup` | compara | `src/components/ui/TwoFactorWizard.tsx` |
 | `step` | `verify` | compara | `src/components/security/MFAPhoneEnroll.tsx`<br>`src/components/ui/TwoFactorWizard.tsx` |
-| `state` | `active` | compara | `src/pages/admin/PolicyExemptionsPage.tsx` |
-| `state` | `all` | compara | `src/hooks/usePolicyExemptionsPage.ts` |
-| `state` | `collapsed` | compara | `src/components/ui/sidebar.tsx` |
-| `state` | `denied` | compara, escreve | `src/hooks/useLiveViewSession.ts` |
-| `state` | `error` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
-| `state` | `expanded` | escreve | `src/components/ui/sidebar.tsx` |
-| `state` | `granted` | compara | `src/hooks/useLiveViewSession.ts` |
-| `state` | `half-open` | compara | `src/lib/circuitBreaker.ts` |
-| `state` | `idle` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
-| `state` | `inactive` | compara | `src/hooks/useMediaRecorder.ts` |
-| `state` | `installed` | compara | `src/hooks/useServiceWorker.ts` |
-| `state` | `loading` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
-| `state` | `met` | escreve | `src/hooks/useComplianceFrameworks.ts` |
-| `state` | `not_applicable` | escreve | `src/hooks/useComplianceFrameworks.ts` |
-| `state` | `not_met` | escreve | `src/hooks/useComplianceFrameworks.ts` |
-| `state` | `not_required` | compara | `src/hooks/useLiveViewSession.ts` |
-| `state` | `open` | compara | `src/lib/circuitBreaker.ts` |
-| `state` | `paused` | compara | `src/hooks/useMediaRecorder.ts` |
-| `state` | `pending` | compara, escreve | `src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useLiveViewSession.ts`<br>`src/pages/LiveViewPage.tsx` |
-| `state` | `recording` | compara | `src/hooks/useMediaRecorder.ts` |
-| `state` | `succeeded` | compara | `src/hooks/useLiveViewSession.ts` |
-| `state` | `success` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
-| `state` | `suspended` | compara | `src/utils/notificationSound.ts` |
-| `state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
-| `state` | `unknown` | escreve | `src/hooks/useComplianceFrameworks.ts` |
 | `consent_state` | `denied` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
-| `consent_state` | `granted` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
+| `consent_state` | `granted` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts`<br>`supabase/functions/live-view-agent/index.ts` |
 | `consent_state` | `not_required` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
 | `consent_state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
 | `siem_outbox_status` | `pending` | escreve | `src/integrations/supabase/types.ts` |
@@ -1058,6 +1060,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | user_role_type | `viewer`, `supervisor`, `manager`, `admin`, `super_admin` | banco |
 | violation_rule_type | `blocked_site`, `blocked_keyword`, `blocked_app`, `blocked_file_extension`, `work_hours` | banco |
 | DisplayServer | x11 \| wayland \| not-linux | `desktop-agent/src/services/displayServer.ts` |
+| END_REASONS | "user_stopped", "viewer_stopped", "os_stopped", "max_duration", "agent_shutdown", "error", | `desktop-agent/src/services/liveViewProtocol.ts` |
 | CloudFallbackReason | sem_motor_local \| imagem_grande \| confianca_baixa | `desktop-agent/src/services/ocrCloud.ts` |
 | PermissionKind | screen \| accessibility | `desktop-agent/src/services/permissions.ts` |
 | PermissionStatus | granted \| denied \| not-applicable \| unknown | `desktop-agent/src/services/permissions.ts` |
@@ -1268,6 +1271,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Severity | low \| medium \| high \| critical | `supabase/functions/_shared/agentEvents.ts` |
 | BEHAVIORAL_FEATURES | "daily_keystrokes", "daily_clicks", "daily_apps_used", "weekend_activity_ratio", "night_activity_ratio", "clipboard_dlp_matches_per_day", "screenshot_violations_per_day", "work_hours_start", "work_hours_end", | `supabase/functions/_shared/behavioralFeatures.ts` |
 | DlpSeverity | low \| medium \| high \| critical | `supabase/functions/_shared/dlpAlert.ts` |
+| END_REASONS | "user_stopped", "viewer_stopped", "os_stopped", "max_duration", "agent_shutdown", "error", | `supabase/functions/_shared/liveViewSessions.ts` |
 | Plan | free \| starter \| professional \| enterprise | `supabase/functions/_shared/rateLimitTiered.ts` |
 | RetentionDataType | recordings \| screenshots \| keystrokes \| activity_logs \| violations \| file_transfers | `supabase/functions/_shared/retention.ts` |
 | AppRole | admin \| user \| Admin \| Analyst \| Manager \| User | `supabase/functions/_shared/scim.ts` |
@@ -1756,6 +1760,7 @@ _nenhum item encontrado_
 | `verify-code` | pattern=[0-9]*, max | `src/components/MFAEnroll.tsx` |
 | `mfa-code` | pattern=[0-9]*, max | `src/components/MFAVerify.tsx` |
 | `email` | type=email | `src/components/auth/PasswordResetRequestForm.tsx` |
+| `sso-email` | type=email | `src/components/auth/SsoLoginButton.tsx` |
 | `dsar-detalhes` | max | `src/components/compliance/MyDsarRequestsCard.tsx` |
 | `email` | type=email | `src/components/employees/EmployeeFormDialog.tsx` |
 | `hire_date` | type=date | `src/components/employees/EmployeeFormDialog.tsx` |
@@ -1843,6 +1848,14 @@ _nenhum item encontrado_
 - **canCaptureDirectly(display: DisplayServer)** — `desktop-agent/src/services/displayServer.ts`
   ```
   return display === "x11" || display === "not-linux";
+  ```
+- **validate(sessionId: string)** — `desktop-agent/src/services/liveView.ts`
+  ```
+  const body = await callAgentEdge( this.apiUrl, this.agentKey, "validate", { session_id: sessionId }, this.fetchImpl ); if (!body) return { usable: false, reason: "validate_failed" }; return { usable: body.usable === true, reason: typeof body.reason === "string" ? body.reason : undefined, session: body.session as LiveViewValidateResponse["session"], max_duration: body.max_duration === true, };
+  ```
+- **shouldAcceptOffer(signal: unknown)** — `desktop-agent/src/services/liveViewProtocol.ts`
+  ```
+  if (!isRecord(signal)) return false; if (signal.event !== "offer") return false; return nonEmptyString(signal.session_id) && nonEmptyString(signal.sdp);
   ```
 - **aplicarIntervalo(intervalMinutes: number | null | undefined)** — `desktop-agent/src/services/screenshot.ts`
   ```
@@ -2265,6 +2278,12 @@ _nenhum item encontrado_
 | `BATCH_SIZE` | `50` | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | `FLUSH_MS` | `20` | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | `MAX_QUEUE` | `500` | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| `SIGNAL_WINDOW_FILE` | `"live-view-signal.html"` | `desktop-agent/src/services/liveView.ts` |
+| `CONSENT_WINDOW_FILE` | `"live-view-consent.html"` | `desktop-agent/src/services/liveView.ts` |
+| `CONSENT_TIMEOUT_MS` | `45` | `desktop-agent/src/services/liveViewProtocol.ts` |
+| `MAX_SESSION_MS` | `30` | `desktop-agent/src/services/liveViewProtocol.ts` |
+| `METRICS_INTERVAL_MS` | `5` | `desktop-agent/src/services/liveViewProtocol.ts` |
+| `RECONNECT_DELAY_MS` | `8` | `desktop-agent/src/services/liveViewProtocol.ts` |
 | `POOL_SIZE` | `2` | `desktop-agent/src/services/ocrTesseract.ts` |
 | `POLL_INTERVAL_MS` | `20` | `desktop-agent/src/services/violationNotifier.ts` |
 | `OVERLAY_TIMEOUT_MS` | `5` | `desktop-agent/src/services/violationNotifier.ts` |
@@ -2321,6 +2340,7 @@ _nenhum item encontrado_
 | `REDACTION_ALL` | `"__all__"` | `src/hooks/useDLPRedactionLogPage.ts` |
 | `ALL_DEPARTMENTS` | `'all'` | `src/hooks/useDashboard.ts` |
 | `SEM_DEPARTAMENTO` | `'Sem departamento'` | `src/hooks/useDashboard.ts` |
+| `TASK_DONE` | `"completed"` | `src/hooks/useDashboardWidgets.ts` |
 | `DISPUTE_SLA_HOURS` | `72` | `src/hooks/useDisputeMetrics.ts` |
 | `WARNING_THRESHOLD_HOURS` | `12` | `src/hooks/useDisputeSlaAlerts.ts` |
 | `CRITICAL_THRESHOLD_HOURS` | `4` | `src/hooks/useDisputeSlaAlerts.ts` |
@@ -2379,6 +2399,8 @@ _nenhum item encontrado_
 | `NIGHT_END_HOUR` | `6` | `supabase/functions/_shared/behavioralFeatures.ts` |
 | `DLP_ALERT_MIN_SEVERITY` | `"high"` | `supabase/functions/_shared/dlpAlert.ts` |
 | `STUN` | `"stun:stun.l.google.com:19302"` | `supabase/functions/_shared/iceServers_test.ts` |
+| `CONSENT_WINDOW_MS` | `5` | `supabase/functions/_shared/liveViewSessions.ts` |
+| `MAX_SESSION_MS` | `30` | `supabase/functions/_shared/liveViewSessions.ts` |
 | `SIG_A` | `"a"` | `supabase/functions/_shared/reportVerification_test.ts` |
 | `SIG_B` | `"b"` | `supabase/functions/_shared/reportVerification_test.ts` |
 | `SCIM_USER_SCHEMA` | `"urn:ietf:params:scim:schemas:core:2.0:User"` | `supabase/functions/_shared/scim.ts` |
@@ -2581,6 +2603,7 @@ _nenhum item encontrado_
 | 100 | `src/hooks/useAuditLogs.ts` |
 | 500 | `src/hooks/useDLPRedactionLogPage.ts` |
 | 200 | `src/hooks/useDailyJourney.ts` |
+| 1 | `src/hooks/useDashboardWidgets.ts` |
 | 20 | `src/hooks/useEmployeeDetailPage.ts` |
 | 50 | `src/hooks/useEmployeeDetailPage.ts` |
 | 100 | `src/hooks/useEmployeeGamification.ts` |
@@ -2638,6 +2661,7 @@ _nenhum item encontrado_
 | 500 | `supabase/functions/generate-insights/index.ts` |
 | 1 | `supabase/functions/health-check/index.ts` |
 | 200 | `supabase/functions/ingest-file-transfer/index.ts` |
+| 1 | `supabase/functions/live-view-agent/index.ts` |
 | 20 | `supabase/functions/pending-employee-violations/index.ts` |
 | 1000 | `supabase/functions/predict-anomaly/index.ts` |
 | 1 | `supabase/functions/process-violation-alert/index.ts` |
@@ -2772,6 +2796,7 @@ _nenhum item encontrado_
 | Webhook inválido. Deve começar com https://hooks.slack.com/services/ | `src/components/admin/SlackIntegrationsCard.tsx` |
 | Falha ao enviar digest: ${err.message} | `src/components/admin/SlackWebhookMttrCard.tsx` |
 | Falha na verificação: ${err.message} | `src/components/admin/SlackWebhookMttrCard.tsx` |
+|  className= | `src/components/auth/SsoLoginButton.tsx` |
 | Nao foi possivel excluir os dados | `src/components/compliance/DeleteSubjectDataDialog.tsx` |
 |              className= | `src/components/compliance/MyDsarRequestsCard.tsx` |
 |        className= | `src/components/dashboard/SecurityPostureCard.tsx` |
@@ -2852,6 +2877,7 @@ _nenhum item encontrado_
 | Nao foi possivel remover | `src/hooks/useComplianceFrameworks.ts` |
 | Selecione a empresa antes de registrar evidencia. | `src/hooks/useComplianceFrameworks.ts` |
 | User not authenticated | `src/hooks/useDashboardLayout.ts` |
+| Nenhum projeto disponivel para receber a tarefa | `src/hooks/useDashboardWidgets.ts` |
 | Erro ao desativar dispositivo | `src/hooks/useDevicesPage.ts` |
 | Erro ao reativar dispositivo | `src/hooks/useDevicesPage.ts` |
 | Erro ao remover dispositivo | `src/hooks/useDevicesPage.ts` |
@@ -2957,14 +2983,13 @@ _nenhum item encontrado_
 | Erro ao enviar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao rejeitar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
-| Request not found | `src/hooks/usePasswordResetRequests.ts` |
-| Entre na sua conta para solicitar mudanca de plano. | `src/hooks/usePlanChangeRequests.ts` |
-| … +292 linhas — lista completa em `context.json` | |
+| … +296 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
 | Valor comparado | Arquivo |
 |---|---|
+| `media` | `desktop-agent/src/services/liveView.ts` |
 | `denied` | `src/components/security/NotificationSettings.tsx` |
 | `granted` | `src/components/security/NotificationSettings.tsx` |
 | `denied` | `src/components/settings/BrowserPushCard.tsx` |
@@ -3013,7 +3038,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2399 testes em 189 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2426 testes em 193 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3070,6 +3095,7 @@ _nenhum item encontrado_
 | `src/test/productivity-comparison.test.tsx` | 14 | useProductivityData · calcula score pela fracao produtiva e desconta 5 pontos por violacao · tendencia e real: compara o periodo atual com o anterior de mesmo tamanho · sem periodo anterior medido a tendencia e  … |
 | `src/test/sessao-ao-vivo-alcancavel.test.tsx` | 14 | a sessão ao vivo deixou de ser inalcançável · o agente online ganha link para /agents/<id>/live · agente offline e chave revogada aparecem desabilitados, com o motivo · quem não é admin não vê o botão: a rota é protegida por AdminGuard … |
 | `desktop-agent/src/services/displayServer.test.ts` | 13 | detectDisplayServer · fora do linux nao se aplica · WAYLAND_DISPLAY indica wayland · XDG_SESSION_TYPE=wayland tambem indica wayland … |
+| `desktop-agent/src/services/liveViewProtocol.test.ts` | 13 | liveViewProtocol.parseHandshake · aceita o contrato completo devolvido pela edge · recusa contrato sem canal, sem realtime ou sem agente · usa os limites padrao quando a edge nao informa … |
 | `src/test/breadcrumbs.test.tsx` | 13 | Breadcrumbs Component · hides on dashboard route · hides on root route · shows home link on single-segment routes like /employees … |
 | `src/test/credenciais-falham-explicito.test.ts` | 13 | credencial ausente nao vira sucesso · nenhuma funcao grava o texto de erro do OCR como se fosse texto extraido · as funcoes que dependem da credencial consultam o helper · escalate-dispute-sla reporta a falta da chave em vez de recusar o ciclo … |
 | `src/test/routes.test.ts` | 13 | Route Configuration · should have ${ALL_ROUTES.length} routes defined · route ${route} should start with / · route ${route} should not have trailing slash … |
@@ -3124,6 +3150,7 @@ _nenhum item encontrado_
 | `src/test/screenshot-viewer-dialog.test.tsx` | 6 | ScreenshotViewerDialog · usa a URL já assinada (data.url), não o caminho bruto do bucket · chama o hook com o id recebido, e nenhuma consulta direta · passa null para o hook quando não há captura selecionada, e o diálogo fecha … |
 | `src/test/slack-observability-cards.test.tsx` | 6 | observabilidade Slack - cards ligados a tabela real · integracoes le slack_integrations e mostra o nome da integracao · DLQ le slack_notification_dlq · uptime le slack_delivery_events e slack_integrations … |
 | `src/test/sso-empresarial-wiring.test.ts` | 6 | SSO empresarial · a tela de SSO está registrada na rota protegida de admin e no menu · a edge function scim-v2 está publicada, no catálogo do painel e aceita o token sem JWT · o endpoint SCIM autentica pelo token e nunca aceita token revogado … |
+| `src/test/sso-login-wiring.test.ts` | 6 | login federado ponta a ponta · a tela de login oferece o botao de SSO · o botao descobre o provedor pelo dominio e entrega o login ao IdP · a edge espelha o provedor no Auth e respeita a empresa … |
 | `src/test/supervisor-guard.test.tsx` | 6 | SupervisorGuard · bloqueia usuario que so se declarou supervisor no metadata · libera supervisor vindo de user_roles · libera admin … |
 | `desktop-agent/src/services/dlp/fingerprintMatcher.test.ts` | 5 | paridade cliente -> desktop · constantes iguais as do cliente · normalizeText colapsa espacos e apara pontas · hashes identicos: ${name} … |
 | `src/components/__tests__/AIInsightsPanel.test.tsx` | 5 | AIInsightsPanel · gera insights ao abrir pedindo apenas os tipos suportados · lista o insight com tipo, severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
@@ -3135,6 +3162,7 @@ _nenhum item encontrado_
 | `src/services/__tests__/analyticsService.test.ts` | 5 | analyticsService · calcula produtividade a partir dos tempos produtivo e improdutivo · retorna zeros quando não há registros · agrupa top performers por colaborador … |
 | `src/test/app-sidebar-drawer.test.tsx` | 5 | AppSidebar no drawer mobile · sem embedded continua fixed na viewport · embedded nao usa fixed e ocupa a largura do drawer · embedded ignora o colapso do desktop e mostra os rotulos … |
 | `src/test/color-blind-mode.test.tsx` | 5 | useColorBlindMode · comeca em none e expoe os cinco modos · aplica o filtro SVG no root e persiste no localStorage · ColorBlindModePanel … |
+| `src/test/dashboard-operational-widgets.test.ts` | 5 | widgets operacionais do dashboard (wiring) · o dashboard renderiza os quatro widgets · cada widget orfao ganhou um consumidor no wrapper · os widgets apontam para a fonte real, nao para estado local … |
 | `src/test/data-contract.test.ts` | 5 | Contrato de dados front x banco · os nomes extraidos do tipo gerado e das migrations sao plausiveis · toda tabela consultada pelo front existe no banco · toda funcao RPC chamada pelo front existe no banco … |
 | `src/test/dataexport-wiring.test.ts` | 5 | exportacao de dados (wiring) · baixa o arquivo devolvido pela edge em vez de descartar o corpo · envia o token da sessao e a apikey na chamada direta · so oferece formatos que a edge realmente produz … |
 | `src/test/employee-gamification.test.tsx` | 5 | Gamificacao por funcionario · carrega funcionarios ativos para o seletor · soma o historico do periodo e lista as conquistas do funcionario · concede conquista inserindo em employee_badges … |
@@ -3179,6 +3207,7 @@ _nenhum item encontrado_
 | `src/test/session-timeout-guard.test.tsx` | 4 | useSecurity - inatividade · avisa faltando 5 min e nao desloga cedo demais · desloga uma unica vez ao expirar (antes chamava signOut duas vezes) · atividade do usuario desfaz o aviso |
 | `src/test/users-management.test.tsx` | 4 | Gestao de usuarios - papeis reais e convite · useUsers mostra o papel de user_roles em vez do  · useInviteUser chama a edge admin-invite-user com o payload do formulario · useInviteUser propaga a mensagem real da edge (nao a generica do SDK) |
 | `src/test/violation-acknowledge.test.tsx` | 4 | ViolationAcknowledgeDialog · registra a ciência chamando a edge acknowledge-violation · avisa o usuário quando a edge recusa o registro · não oferece confirmar quando a ciência já foi registrada |
+| `desktop-agent/src/services/rendererAssets.test.ts` | 3 | html carregado pelo main no app empacotado · nenhum codigo do main sobe dois niveis para achar o renderer · todo html citado no main existe em renderer/ ou src/renderer/ |
 | `e2e/forgot-password.spec.ts` | 3 | exibe o formulario de recuperacao de senha · barra o envio com email vazio · rejeita email com formato invalido |
 | `src/components/charts/__tests__/AreaChart.test.tsx` | 3 | BaseAreaChart · renders correctly with data · renders empty state when data is empty |
 | `src/components/charts/__tests__/Heatmap.test.tsx` | 3 | BaseHeatmap · renders correctly with data · renders empty state when data is empty |
@@ -3216,6 +3245,7 @@ _nenhum item encontrado_
 | `FeatureCollection` | `src/components/geofence/PolygonUpload.tsx` |
 | `Polygon` | `src/components/geofence/PolygonUpload.tsx` |
 | `polygon` | `src/hooks/useGeofencingPage.ts` |
+| `delete` | `supabase/functions/sso-provision/index.ts` |
 
 ## M. Efeitos colaterais (e-mail, SMS, cobrança, fila — não são idempotentes por padrão)
 
@@ -3223,6 +3253,7 @@ _nenhum item encontrado_
 |---|---|
 | `invoke(` | `desktop-agent/src/preload.ts` |
 | `enqueue(` | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| `notifyState` | `desktop-agent/src/services/liveView.ts` |
 | `notify` | `src/components/AlertSettingsPanel.tsx` |
 | `notify_critical` | `src/components/AlertSettingsPanel.tsx` |
 | `notify_high` | `src/components/AlertSettingsPanel.tsx` |
@@ -3276,6 +3307,7 @@ _nenhum item encontrado_
 | `notify_medium` | `src/hooks/useSettings.ts` |
 | `invoke(` | `src/hooks/useSlackNotification.ts` |
 | `invoke(` | `src/hooks/useSmartSuggestions.ts` |
+| `invoke(` | `src/hooks/useSsoProviders.ts` |
 | `invoke(` | `src/hooks/useTrendAnalysis.ts` |
 | `invoke(` | `src/hooks/useUsers.ts` |
 | `invoke(` | `src/hooks/useViolationDisputes.ts` |
@@ -3375,6 +3407,9 @@ _nenhum item encontrado_
 | * Tamanho máximo do lote enviado por requisição. */ | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | * Limite defensivo da fila local para não consumir memória sem limite. */ | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | 4xx de validação é permanente: descartar evita fila envenenada. | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| O agente nao pode desistir: sem handshake nao existe convite, entao tenta de novo. | `desktop-agent/src/services/liveView.ts` |
+| * Captura de tela depende de permissao de midia na janela de sinal — e so nela. */ | `desktop-agent/src/services/liveView.ts` |
+| * Metricas sao apenas escalares: o backend recusa objeto aninhado e o canal nao deve crescer. */ | `desktop-agent/src/services/liveViewProtocol.ts` |
 | * Regra de honestidade igual ao resto do pipeline: falha aqui NAO derruba a | `desktop-agent/src/services/ocrCloud.ts` |
 | nao pode segurar o pipeline de screenshot para sempre. | `desktop-agent/src/services/ocrCloud.ts` |
 | * Regra de honestidade, igual a `screenRedaction`: quando nao da para ler | `desktop-agent/src/services/ocrService.ts` |
@@ -3394,6 +3429,7 @@ _nenhum item encontrado_
 | chamada impura (regra react-hooks/purity). | `src/components/ScreenCapturesCard.tsx` |
 | prazo. Aqui o proprio titular abre o pedido e acompanha. | `src/components/compliance/MyDsarRequestsCard.tsx` |
 | Deterministic, rule-based insights generated from current KPIs. | `src/components/dashboard/AIInsights.tsx` |
+| titular (LGPD art. 18) com prazo legal correndo. Antes o widget so existia | `src/components/dashboard/DashboardOperationalWidgets.tsx` |
 | * Por que existe: os dois subsistemas gravavam e exibiam apenas em | `src/components/dashboard/SecurityPostureCard.tsx` |
 | Basic coordinate validation | `src/components/geofence/PolygonUpload.tsx` |
 | Closure validation | `src/components/geofence/PolygonUpload.tsx` |
@@ -3505,6 +3541,7 @@ _nenhum item encontrado_
 | "Sem dado" nao pode ser 0: com 0, work_hours_start/end significam "jornada | `supabase/functions/_shared/behavioralFeatures_test.ts` |
 | notificacao nao pode derrubar a ingestao do incidente, que ja esta gravado. | `supabase/functions/_shared/dlpAlert.ts` |
 | A distincao importa: erro de FK ou de permissao TEM de continuar sendo falha, | `supabase/functions/_shared/lgpdPurge_test.ts` |
+| faria a maquina do colaborador abrir a tela para quem nao tem permissao. | `supabase/functions/_shared/liveViewSessions.ts` |
 | do isolate — o limite efetivo era `N x (numero de isolates vivos)`, nao `N`. | `supabase/functions/_shared/rateLimitTiered.ts` |
 | * Regra de falha: se o banco de limite nao responder, **libera** (fail-open) e | `supabase/functions/_shared/rateLimitTiered.ts` |
 | * `true` quando o banco de limite falhou e o request passou sem controle. */ | `supabase/functions/_shared/rateLimitTiered.ts` |
@@ -3540,6 +3577,7 @@ _nenhum item encontrado_
 | Validation Schema for optional query params | `supabase/functions/health-check/index.ts` |
 | 2. Rate limit — 60 lotes/min cobre replay de fila offline sem abrir DoS | `supabase/functions/ingest-file-transfer/index.ts` |
 | 3. Validação de entrada | `supabase/functions/ingest-file-transfer/index.ts` |
+| `started_at`/`ended_at` — `live_view_sessions` tem RLS que aceita apenas | `supabase/functions/live-view-agent/index.ts` |
 | Rate limit: max 3 active sessions per admin, 1 per agent | `supabase/functions/live-view-authorize/index.ts` |
 | sem LIMIT recebem `LIMIT <limit>` (default 100). | `supabase/functions/mcp-query/index.ts` |
 | Validation Schema | `supabase/functions/mobile-collector/index.ts` |
