@@ -19,6 +19,8 @@ interface Resultado {
   gravados: number;
   ignorados: number;
   detalhes: Record<string, number>;
+  /** Primeira mensagem de erro de escrita, quando algum lote falhou. */
+  erro?: string | null;
 }
 
 /** Mascara o CPF preservando os 3 primeiros e os 2 ultimos digitos. */
@@ -116,13 +118,14 @@ serve(async (req) => {
     await destino
       .from("fonte_sync_runs")
       .update({
-        status: resultado.ignorados > 0 ? "parcial" : "sucesso",
+        status: resultado.erro ? "parcial" : resultado.ignorados > 0 ? "parcial" : "sucesso",
         finalizado_em: new Date().toISOString(),
         registros_lidos: resultado.lidos,
         registros_gravados: resultado.gravados,
         registros_ignorados: resultado.ignorados,
         watermark: new Date().toISOString(),
         detalhes: resultado.detalhes,
+        erro: resultado.erro ?? null,
       })
       .eq("id", run.id);
 
@@ -194,21 +197,36 @@ async function lerPaginado<T>(
   return acumulado;
 }
 
-/** Grava um array em lotes de LOTE_ESCRITA. Devolve quantas linhas passaram. */
+/**
+ * Grava um array em lotes de LOTE_ESCRITA. Devolve quantas linhas passaram.
+ *
+ * O erro do `upsert` NAO pode ser engolido: um lote inteiro de 500 linhas cai
+ * por causa de uma unica linha invalida (foi assim que 10.238 contatos do Singu
+ * sumiram sem nenhum log). A primeira mensagem de erro vai para `erro`, que a
+ * execucao grava em `fonte_sync_runs`, e cada falha vai para o console.
+ */
 async function gravarEmLotes(
   destino: Cliente,
   tabela: string,
   linhas: Array<Record<string, unknown>>
-): Promise<{ gravados: number; ignorados: number }> {
+): Promise<{ gravados: number; ignorados: number; erro: string | null; lotesFalhos: number }> {
   let gravados = 0;
   let ignorados = 0;
+  let erro: string | null = null;
+  let lotesFalhos = 0;
   for (let i = 0; i < linhas.length; i += LOTE_ESCRITA) {
     const lote = linhas.slice(i, i + LOTE_ESCRITA);
     const { error } = await destino.from(tabela).upsert(lote, { onConflict: "fonte,origem_id" });
-    if (error) ignorados += lote.length;
-    else gravados += lote.length;
+    if (error) {
+      ignorados += lote.length;
+      lotesFalhos += 1;
+      erro ??= `${tabela}: ${error.message}`;
+      console.error(
+        `upsert em ${tabela} falhou (lote ${i / LOTE_ESCRITA}, ${lote.length} linhas): ${error.message}`
+      );
+    } else gravados += lote.length;
   }
-  return { gravados, ignorados };
+  return { gravados, ignorados, erro, lotesFalhos };
 }
 
 /**
@@ -289,7 +307,7 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
       fonte: "singu",
       origem_id: id,
       empresa_origem_id: c.company_id,
-      nome: nome || null,
+      nome: nome.trim(),
       sobrenome: c.last_name ?? null,
       cargo: c.role_title ?? null,
       papel: c.role ?? null,
@@ -322,7 +340,9 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
       empresas: gravEmpresas.gravados,
       contatos: gravContatos.gravados,
       contatos_sem_empresa: contatosIgnorados,
+      lotes_falhos: gravEmpresas.lotesFalhos + gravContatos.lotesFalhos,
     },
+    erro: gravEmpresas.erro ?? gravContatos.erro,
   };
 }
 
@@ -366,7 +386,8 @@ async function sincronizarDepartamentoPessoal(
     lidos: colaboradores?.length ?? 0,
     gravados: escrita.gravados,
     ignorados: ignorados + escrita.ignorados,
-    detalhes: { colaboradores: escrita.gravados },
+    detalhes: { colaboradores: escrita.gravados, lotes_falhos: escrita.lotesFalhos },
+    erro: escrita.erro,
   };
 }
 
@@ -443,6 +464,11 @@ async function sincronizarPromoGifts(origem: Cliente, destino: Cliente): Promise
     gravados: gravProdutos.gravados + gravTecnicas.gravados,
     ignorados:
       produtosIgnorados + posicoesIgnoradas + gravProdutos.ignorados + gravTecnicas.ignorados,
-    detalhes: { produtos: gravProdutos.gravados, posicoes: gravTecnicas.gravados },
+    detalhes: {
+      produtos: gravProdutos.gravados,
+      posicoes: gravTecnicas.gravados,
+      lotes_falhos: gravProdutos.lotesFalhos + gravTecnicas.lotesFalhos,
+    },
+    erro: gravProdutos.erro ?? gravTecnicas.erro,
   };
 }
