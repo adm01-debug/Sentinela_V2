@@ -16,7 +16,27 @@ do funcionário.
 | Coleta                  | `desktop-agent/src/services/`: `screenshot`, `ocrService`/`ocrTesseract`/`ocrCloud`, `screenRecorder`, `keystroke`, `appTracker`, `idleDetector`, `usbBlocker`, `printScreenBlocker`, `fileTransferWatcher`, `displayServer`/`portalScreenshot` (Wayland), `dlp/` (`dlpEngine`, `clipboardDLP`), `privacy/`, `violationNotifier`, `dataSender`, `auth`, `onboarding`, `permissions`, `autoUpdater` |
 | Intervalo de screenshot | `SCREENSHOT_INTERVAL_MS: 5 * 60 * 1000` (5 min), qualidade 80 (`src/config.ts`)                                                                                                                                                                                                                                                                                                                    |
 
-## O que está pendente
+## Gravacao continua de tela
+
+Decisao de negocio aprovada: a tela do colaborador e **gravada continuamente** durante a sessao de
+monitoramento, com **retencao de 7 dias** (`data_retention_policies`, `data_type = recordings`).
+
+- `src/services/screenRecorder.ts` - dono do ciclo: abre a janela oculta, calcula SHA-256, mantem fila
+  com retry e faz upload em `upload-recording-chunk` (chave de agente em `x-agent-key`). Limite local de
+  60 trechos e `MAX_RETRIES` tentativas por trecho.
+- `renderer/recording-capture.html` - captura de fato (`getUserMedia` + `MediaRecorder`, WebM VP8, 800
+  kbps, 8 fps, 1280x720). Precisa ser renderer porque essas APIs nao existem no processo principal.
+- Trecho padrao de 60 s (`RECORDING_SEGMENT_SECONDS`): uma queda do agente perde no maximo um trecho.
+- Sessao morta no servidor (404/409 - o cron `expire-recordings` fecha `recording` parada ha 15 min) faz
+  o agente descartar o id e abrir sessao nova, em vez de ficar preso.
+- O colaborador e avisado por notificacao do sistema na primeira gravacao e o tooltip do tray passa a
+  mostrar "(tela gravada)" enquanto durar.
+- `SENTINELA_RECORDING_ENABLED=false` desliga. **Desligar e decisao de negocio** (a UI
+  `/admin/session-recordings` fica vazia).
+- Prova em maquina real: **NAO VERIFICADO**. Typecheck, testes e build empacotado cobrem a fiacao, mas
+  `getUserMedia` de tela e o upload real so se confirmam com o instalador rodando.
+
+## O que esta pendente
 
 - **Live View existe no lado-agente, mas nunca foi testado com instalador real.** O contrato em
   `docs/agent/live-view.md` (canal Realtime `live-view:{agent_id}`, mensagens

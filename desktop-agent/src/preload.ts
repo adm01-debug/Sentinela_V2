@@ -39,6 +39,20 @@ contextBridge.exposeInMainWorld("sentinelaAPI", {
     },
   },
 
+  // Gravacao de tela: a janela oculta (recording-capture.html) captura e o
+  // processo principal faz checksum, fila de retry e upload.
+  sentinelaRecorder: {
+    onConfig: (callback: (config: unknown) => void) => {
+      ipcRenderer.on("recorder:config", (_event, config) => callback(config));
+    },
+    onStop: (callback: () => void) => {
+      ipcRenderer.on("recorder:stop", () => callback());
+    },
+    chunk: (payload: unknown) => ipcRenderer.send("recorder:chunk", payload),
+    stopped: () => ipcRenderer.send("recorder:stopped"),
+    failed: (reason: string) => ipcRenderer.send("recorder:failed", reason),
+  },
+
   // Event listeners
   onAuthSuccess: (callback: (data: unknown) => void) => {
     ipcRenderer.on("auth-success", (_event, data) => callback(data));

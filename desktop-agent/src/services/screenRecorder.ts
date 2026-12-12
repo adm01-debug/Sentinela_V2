@@ -1,6 +1,10 @@
-import { desktopCapturer, app } from 'electron';
-import log from 'electron-log';
-import { CONFIG } from '../config';
+import { createHash } from "crypto";
+import path from "path";
+import { app, BrowserWindow, desktopCapturer, ipcMain } from "electron";
+import log from "electron-log";
+import { CONFIG } from "../config";
+
+const RECORDING_WINDOW_FILE = "recording-capture.html";
 
 interface PendingChunk {
   sequence: number;
@@ -13,9 +17,17 @@ interface PendingChunk {
   retries: number;
 }
 
+/** Trecho cru entregue pela janela de captura (sem checksum, calculado aqui). */
+interface RawSegment {
+  sequence?: number;
+  started_at?: string;
+  duration_seconds?: number;
+  base64?: string;
+}
+
 interface RecorderOptions {
   agentKey: string;
-  /** Duração de cada trecho em segundos. */
+  /** Duracao de cada trecho em segundos. */
   segmentSeconds?: number;
   reason?: string;
   consentAcknowledged?: boolean;
@@ -24,10 +36,19 @@ interface RecorderOptions {
 /**
  * Grava a tela em trechos curtos e os envia para `upload-recording-chunk`.
  *
- * Decisões de projeto:
- * - Segmentação: trechos independentes evitam perder a gravação inteira se o agente cair.
- * - Fila com retry: falhas de rede não descartam evidência; o backend deduplica por (sessão, sequência).
- * - Checksum local: o backend rejeita trechos corrompidos em trânsito.
+ * Decisoes de projeto:
+ * - Captura em janela oculta: `getUserMedia`/`MediaRecorder` so existem no
+ *   renderer do Electron. O processo principal escolhe a tela, cria a janela
+ *   oculta (`recording-capture.html`) e recebe os trechos por IPC — a chave do
+ *   agente e o upload continuam no main.
+ * - Segmentacao: trechos independentes evitam perder a gravacao inteira se o
+ *   agente cair.
+ * - Fila com retry: falhas de rede nao descartam evidencia; o backend deduplica
+ *   por (sessao, sequencia).
+ * - Sessao expirada: `expire-recordings` fecha em `failed` a sessao sem trecho
+ *   novo por 15 min (maquina dormiu, rede caiu). O 404/409 do backend descarta
+ *   o id local e o trecho seguinte abre uma sessao nova, em vez de ficar preso
+ *   numa sessao morta.
  */
 export class ScreenRecorder {
   private readonly agentKey: string;
@@ -35,15 +56,17 @@ export class ScreenRecorder {
   private readonly reason?: string;
   private readonly consentAcknowledged: boolean;
 
-  private recorder: MediaRecorder | null = null;
-  private stream: MediaStream | null = null;
+  private captureWindow: BrowserWindow | null = null;
   private sessionId: string | null = null;
   private sequence = 0;
-  private segmentStartedAt = '';
   private queue: PendingChunk[] = [];
   private flushing = false;
   private flushTimer: NodeJS.Timeout | null = null;
   private running = false;
+  private ipcRegistered = false;
+  private stopResolver: (() => void) | null = null;
+  private firstStartedAt: string | null = null;
+  private captureDone = false;
 
   constructor(options: RecorderOptions) {
     this.agentKey = options.agentKey;
@@ -52,126 +75,176 @@ export class ScreenRecorder {
     this.consentAcknowledged = options.consentAcknowledged ?? false;
   }
 
-  async start(): Promise<void> {
-    if (this.running) return;
+  /** `false` quando nao ha tela capturavel (o chamador avisa o colaborador). */
+  async start(): Promise<boolean> {
+    if (this.running) return true;
+    this.sequence = 0;
+    this.registerIpc();
 
-    try {
-      const sources = await desktopCapturer.getSources({ types: ['screen'] });
-      const source = sources[0];
-      if (!source) {
-        log.warn('ScreenRecorder: nenhuma tela disponível para captura');
-        return;
-      }
-
-      // `mandatory` é a API do Chromium para capturar a tela pelo id da fonte.
-      this.stream = await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: {
-          mandatory: {
-            chromeMediaSource: 'desktop',
-            chromeMediaSourceId: source.id,
-            maxFrameRate: 8,
-            maxWidth: 1280,
-            maxHeight: 720,
-          },
-        },
-      } as unknown as MediaStreamConstraints);
-
-      this.recorder = new MediaRecorder(this.stream, {
-        mimeType: 'video/webm;codecs=vp8',
-        videoBitsPerSecond: 800_000,
-      });
-
-      this.segmentStartedAt = new Date().toISOString();
-      this.recorder.ondataavailable = (event: BlobEvent) => {
-        void this.handleSegment(event.data);
-      };
-      this.recorder.onerror = (event: Event) => {
-        log.error('ScreenRecorder: erro no MediaRecorder', event);
-      };
-
-      // timeslice faz o Chromium emitir um Blob completo a cada intervalo
-      this.recorder.start(this.segmentSeconds * 1000);
-      this.running = true;
-      this.startFlushTimer();
-      log.info('ScreenRecorder iniciado');
-    } catch (error) {
-      log.error('ScreenRecorder: falha ao iniciar', error);
-      this.cleanupStream();
+    const sourceId = await this.pickScreenSource();
+    if (!sourceId) {
+      log.warn("ScreenRecorder: nenhuma tela disponivel para captura");
+      return false;
     }
+
+    // O primeiro trecho abre a sessao no servidor, que calcula o `expires_at` a
+    // partir da politica de retencao. Por isso `started_at` e o instante real do
+    // inicio: a sessao nao pode nascer expirada.
+    this.firstStartedAt = new Date().toISOString();
+
+    const win = new BrowserWindow({
+      show: false,
+      width: 320,
+      height: 240,
+      skipTaskbar: true,
+      webPreferences: {
+        contextIsolation: true,
+        nodeIntegration: false,
+        backgroundThrottling: false,
+        preload: path.join(__dirname, "../preload.js"),
+      },
+    });
+    this.captureWindow = win;
+
+    win.webContents.on("did-fail-load", (_e, code, desc) => {
+      log.warn(`ScreenRecorder: janela de captura falhou ao carregar (${code} ${desc})`);
+    });
+    win.on("closed", () => {
+      this.captureWindow = null;
+    });
+    win.webContents.once("did-finish-load", () => {
+      win.webContents.send("recorder:config", {
+        source_id: sourceId,
+        segment_seconds: this.segmentSeconds,
+        mime_type: "video/webm;codecs=vp8",
+        bitrate: 800_000,
+      });
+    });
+
+    void win.loadFile(path.join(__dirname, "../renderer/" + RECORDING_WINDOW_FILE));
+
+    this.running = true;
+    this.startFlushTimer();
+    log.info("ScreenRecorder iniciado");
+    return true;
+  }
+
+  isActive(): boolean {
+    return this.running;
   }
 
   async stop(): Promise<void> {
     if (!this.running) return;
     this.running = false;
 
-    try {
-      this.recorder?.stop();
-    } catch (error) {
-      log.error('ScreenRecorder: falha ao parar gravação', error);
-    }
-
-    this.cleanupStream();
-
     if (this.flushTimer) {
       clearInterval(this.flushTimer);
       this.flushTimer = null;
     }
 
-    // Drena a fila marcando o último trecho como final para fechar a sessão
+    const win = this.captureWindow;
+    this.captureWindow = null;
+    if (win && !win.isDestroyed()) {
+      // Espera o trecho pendente sair do MediaRecorder antes de fechar a janela,
+      // senao o ultimo trecho da sessao se perde e a sessao fica sem `final`.
+      const finalSegment = this.waitForStop(3_000);
+      win.webContents.send("recorder:stop");
+      await finalSegment;
+      if (!win.isDestroyed()) win.destroy();
+      // Janela destruida antes do ultimo IPC chegar (3 s estourados) significaria
+      // subir sem `final` e deixar a sessao como `recording` ate o cron.
+      if (!this.captureDone) log.warn("ScreenRecorder: janela de captura nao confirmou a parada");
+    }
+
     await this.flush(true);
-    log.info('ScreenRecorder parado');
+    log.info("ScreenRecorder parado");
   }
 
-  private cleanupStream(): void {
-    this.stream?.getTracks().forEach((track) => track.stop());
-    this.stream = null;
-    this.recorder = null;
+  private async pickScreenSource(): Promise<string | null> {
+    try {
+      const sources = await desktopCapturer.getSources({ types: ["screen"] });
+      const preferred = sources.find((s) => s.id.includes("screen:0:0")) ?? sources[0];
+      return preferred?.id ?? null;
+    } catch (error) {
+      log.warn("ScreenRecorder: nao foi possivel listar as telas", error);
+      return null;
+    }
   }
 
-  private async handleSegment(blob: Blob): Promise<void> {
-    if (!blob || blob.size === 0) return;
+  private registerIpc(): void {
+    if (this.ipcRegistered) return;
+    this.ipcRegistered = true;
+
+    ipcMain.on("recorder:chunk", (_event, raw: unknown) => {
+      void this.handleSegment(raw);
+    });
+    ipcMain.on("recorder:stopped", () => {
+      this.captureDone = true;
+      this.resolveStop();
+    });
+    ipcMain.on("recorder:failed", (_event, reason: unknown) => {
+      log.error(`ScreenRecorder: falha na janela de captura - ${String(reason)}`);
+      this.captureDone = true;
+      this.resolveStop();
+    });
+  }
+
+  private waitForStop(timeoutMs: number): Promise<void> {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => this.resolveStop(), timeoutMs);
+      this.stopResolver = () => {
+        clearTimeout(timer);
+        this.stopResolver = null;
+        resolve();
+      };
+    });
+  }
+
+  private resolveStop(): void {
+    this.stopResolver?.();
+  }
+
+  private async handleSegment(raw: unknown): Promise<void> {
+    const segment = (typeof raw === "object" && raw !== null ? raw : {}) as RawSegment;
+    if (typeof segment.base64 !== "string" || segment.base64.length === 0) return;
 
     try {
-      const buffer = new Uint8Array(await blob.arrayBuffer());
-      const digest = await crypto.subtle.digest('SHA-256', buffer);
-      const sha256 = Array.from(new Uint8Array(digest))
-        .map((b) => b.toString(16).padStart(2, '0'))
-        .join('');
+      const bytes = Buffer.from(segment.base64, "base64");
+      if (bytes.byteLength === 0) return;
+
+      const sha256 = createHash("sha256").update(bytes).digest("hex");
 
       let appName: string | undefined;
       let windowTitle: string | undefined;
       try {
-        const activeWin = await import('active-win');
+        const activeWin = await import("active-win");
         const win = await activeWin.default();
         appName = win?.owner?.name;
         windowTitle = win?.title;
       } catch {
-        // active-win pode falhar em alguns sistemas; metadados são opcionais
+        // active-win pode falhar em alguns sistemas; metadados sao opcionais
       }
 
       this.queue.push({
-        sequence: this.sequence++,
-        startedAt: this.segmentStartedAt,
-        durationSeconds: this.segmentSeconds,
-        base64: Buffer.from(buffer).toString('base64'),
+        sequence: typeof segment.sequence === "number" ? segment.sequence : this.sequence++,
+        startedAt: segment.started_at ?? new Date().toISOString(),
+        durationSeconds: segment.duration_seconds ?? this.segmentSeconds,
+        base64: segment.base64,
         sha256,
         appName,
         windowTitle,
         retries: 0,
       });
 
-      this.segmentStartedAt = new Date().toISOString();
-
-      // Limita o cache local para não crescer sem controle em quedas longas de rede
+      // Limita o cache local para nao crescer sem controle em quedas longas de rede
       if (this.queue.length > 60) {
         this.queue = this.queue.slice(-60);
-        log.warn('ScreenRecorder: fila de trechos truncada por limite local');
+        log.warn("ScreenRecorder: fila de trechos truncada por limite local");
       }
 
       void this.flush(false);
     } catch (error) {
-      log.error('ScreenRecorder: falha ao processar trecho', error);
+      log.error("ScreenRecorder: falha ao processar trecho", error);
     }
   }
 
@@ -194,17 +267,18 @@ export class ScreenRecorder {
 
       try {
         const response = await fetch(`${CONFIG.API_URL}/upload-recording-chunk`, {
-          method: 'POST',
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
-            'x-agent-key': this.agentKey,
+            "Content-Type": "application/json",
+            "x-agent-key": this.agentKey,
           },
           body: JSON.stringify({
+            // Ao abrir sessao nova manda o inicio real; nos trechos seguintes o do proprio trecho.
             session_id: this.sessionId ?? undefined,
+            started_at: this.sessionId ? chunk.startedAt : (this.firstStartedAt ?? chunk.startedAt),
             sequence: chunk.sequence,
-            started_at: chunk.startedAt,
             duration_seconds: chunk.durationSeconds,
-            mime_type: 'video/webm',
+            mime_type: "video/webm",
             app_name: chunk.appName,
             window_title: chunk.windowTitle,
             sha256: chunk.sha256,
@@ -223,16 +297,36 @@ export class ScreenRecorder {
         }
 
         const errorText = await response.text();
+
+        // Sessao morta (expirou por inatividade ou ja foi concluida): descarta o
+        // id local e reenvia este trecho, que abre uma sessao nova no backend.
+        if (response.status === 404 || response.status === 409) {
+          log.warn(
+            `ScreenRecorder: sessao encerrada no servidor (${response.status}), abrindo nova`
+          );
+          this.sessionId = null;
+          // A nova sessao nasce agora, nao no inicio da anterior.
+          this.firstStartedAt = new Date().toISOString();
+          // Reenviado uma vez: o backend deduplica por (sessao, sequencia), mas a
+          // sessao nova nao tem os trechos antigos, entao reinserir aqui e seguro.
+          if (chunk.retries < CONFIG.MAX_RETRIES) {
+            chunk.retries++;
+            if (chunk.sequence >= this.sequence) this.sequence = chunk.sequence + 1;
+            failed.push(chunk);
+          }
+          continue;
+        }
+
         log.warn(`ScreenRecorder: upload falhou (${response.status}) - ${errorText}`);
 
-        // 4xx de validação não se resolve com retry; só reagenda erros transitórios
+        // 4xx de validacao nao se resolve com retry; so reagenda erros transitorios
         const retriable = response.status === 429 || response.status >= 500;
         if (retriable && chunk.retries < CONFIG.MAX_RETRIES) {
           chunk.retries++;
           failed.push(chunk);
         }
       } catch (error) {
-        log.error('ScreenRecorder: erro de rede no upload', error);
+        log.error("ScreenRecorder: erro de rede no upload", error);
         if (chunk.retries < CONFIG.MAX_RETRIES) {
           chunk.retries++;
           failed.push(chunk);
