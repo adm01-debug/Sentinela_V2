@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfafc66165` · branch `main` · 2026-12-12 20:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `62e6304a88` · branch `main` · 2026-12-12 22:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3605,6 +3605,7 @@ _nenhum item encontrado_
 | as métricas, roteando apenas para integrações globais. | `supabase/functions/slack-weekly-digest/index.ts` |
 | DLQ (global — não há company_id na DLQ; incluímos apenas no digest global) | `supabase/functions/slack-weekly-digest/index.ts` |
 | Sort by priority and limit | `supabase/functions/smart-recommendations/index.ts` |
+| * O erro do `upsert` NAO pode ser engolido: um lote inteiro de 500 linhas cai | `supabase/functions/sync-fonte-externa/index.ts` |
 | (JSONB array), obrigando o Sentinela a reimplementar a regra de negocio | `supabase/functions/sync-fonte-externa/index.ts` |
 | graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=100`, | `supabase/functions/sync-whatsapp-templates/index.ts` |
 | 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de | `supabase/functions/upload-recording-chunk/index.ts` |

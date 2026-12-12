@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dfafc6616529efbd2647c9a764b2d21f3b8d9e57",
+  "sha": "62e6304a88543917b103dc0a65a003bb7b843689",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-12 20:09 UTC",
+  "generated_at": "2026-12-12 22:11 UTC",
   "files_total": 2188,
   "code_files": 1842,
-  "code_lines": 236575
+  "code_lines": 236601
  },
  "version": "1.3.2",
- "facts_hash": "1ee454c7b41f95ae",
+ "facts_hash": "0e301e6a4017e004",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37599,7 +37599,7 @@
   {
    "module": "supabase/functions",
    "files": 121,
-   "lines": 21022,
+   "lines": 21048,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -47788,6 +47788,10 @@
    {
     "file": "supabase/functions/smart-recommendations/index.ts",
     "text": "Sort by priority and limit"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/index.ts",
+    "text": "* O erro do `upsert` NAO pode ser engolido: um lote inteiro de 500 linhas cai"
    },
    {
     "file": "supabase/functions/sync-fonte-externa/index.ts",
@@ -128458,7 +128462,7 @@
   },
   "supabase/functions/sync-fonte-externa/index.ts": {
    "path": "supabase/functions/sync-fonte-externa/index.ts",
-   "lines": 449,
+   "lines": 475,
    "tables": [
     {
      "table": "fonte_sync_runs",
@@ -128538,6 +128542,7 @@
     }
    ],
    "rule_comments": [
+    "* O erro do `upsert` NAO pode ser engolido: um lote inteiro de 500 linhas cai",
     "(JSONB array), obrigando o Sentinela a reimplementar a regra de negocio"
    ],
    "uses_service_role": true
@@ -129654,10 +129659,28 @@
   }
  },
  "git": {
-  "sha": "dfafc6616529efbd2647c9a764b2d21f3b8d9e57",
+  "sha": "62e6304a88543917b103dc0a65a003bb7b843689",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "62e6304a8",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(edge): para de engolir o erro de escrita no sync das fontes (#608)",
+    "files": [
+     "supabase/functions/sync-fonte-externa/index.ts"
+    ]
+   },
+   {
+    "sha": "2fd820d9f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha duas pendencias que o doc ainda dava como abertas (#606)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "dfafc6616",
     "date": "2026-12-12",
@@ -129981,38 +130004,16 @@
      "src/test/resolve-display-urls.test.ts",
      "src/test/screenshot-viewer-dialog.test.tsx"
     ]
-   },
-   {
-    "sha": "421e0c9e6",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(desktop): conectar o vigia de transferência de arquivo, nunca importado (#577)",
-    "files": [
-     "ESTADO_ATUAL.md",
-     "desktop-agent/src/main.ts"
-    ]
-   },
-   {
-    "sha": "db6820c91",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(nav): abrir 7 telas prontas sem nenhuma entrada no menu (#576)",
-    "files": [
-     "src/components/AppSidebar.tsx",
-     "src/pages/ApiKeysPage.tsx",
-     "src/test/sessao-ao-vivo-alcancavel.test.tsx",
-     "src/utils/agenteAoVivo.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    13
+    14
    ],
    [
     "desktop-agent/src/main.ts",
-    4
+    3
    ],
    [
     "docs/agentes/desktop-agent.md",
@@ -130055,6 +130056,10 @@
     2
    ],
    [
+    "supabase/functions/sync-fonte-externa/index.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261212230000_search_path_security_definer.sql",
     1
    ],
@@ -130080,10 +130085,6 @@
    ],
    [
     "scripts/ci/eslint-baseline.json",
-    1
-   ],
-   [
-    "desktop-agent/electron.vite.config.ts",
     1
    ]
   ]
