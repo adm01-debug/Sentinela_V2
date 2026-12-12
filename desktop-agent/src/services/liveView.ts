@@ -1,6 +1,6 @@
+import * as path from "path";
 import { BrowserWindow, desktopCapturer, ipcMain, screen, session } from "electron";
 import log from "electron-log";
-import * as path from "path";
 import { CONFIG } from "../config";
 import {
   buildMetricsPayload,

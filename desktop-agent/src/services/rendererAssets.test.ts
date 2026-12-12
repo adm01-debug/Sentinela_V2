@@ -1,6 +1,6 @@
-import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "fs";
 import { join, resolve } from "path";
+import { describe, it, expect } from "vitest";
 
 const raiz = resolve(__dirname, "../..");
 
