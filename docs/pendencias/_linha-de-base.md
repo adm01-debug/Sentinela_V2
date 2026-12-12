@@ -1216,9 +1216,10 @@ muda de logica; a lista so encolhe.
 - **`docs/PLANO_IMPLEMENTACAO_COMPLETO.md`**: o proprio cabecalho se declara historico (v13.0.0) e aponta
   este arquivo como fonte real. Nao e lista de trabalho.
 
-### Pendente de decisao do dono (regra 8, PR aberta)
+### Pendente de decisao do dono (regra 8) - **fechado em 11/12/2026**
 
-- #589 guard do `contexto.yml`, #590 login SSO (SAML-only no provider), #591 alvos rpm/pkg do desktop.
+- #589 guard do `contexto.yml`, #590 login SSO (SAML-only no provider), #591 alvos rpm/pkg do desktop:
+  todas **mergeadas** em 11/12/2026 (13:56Z, 13:07Z, 17:14Z). Nenhuma aguarda decisao.
 
 ## Atualizacao 12/12/2026 (2) - PRs fechadas, rotas orfas e RLS: nada perdido
 
@@ -1333,5 +1334,20 @@ O que eram os 54 arquivos exclusivos da #12:
 - **Workflows**: `cd.yml` e `mobile-build.yml`, substituidos por `deploy.yml` e
   `desktop-build.yml`.
 
-Conclusao: nenhuma linha funcional da #12 ficou so na PR. O unico item de valor que
-resta ali (`SessionPlayback`) espera decisao de negocio, nao implementacao.
+Conclusao: nenhuma linha funcional da #12 ficou so na PR. O `SessionPlayback` tambem
+nao e lacuna: a `SessionRecordingsPage` ja tem player proprio (`RecordingPlayer.tsx`,
+`<video>` sobre `createSignedUrls` de 600 s por trecho, com salto de trecho e
+`RecordingEventTimeline`) e a gravacao continua esta ligada desde a #602.
+
+## Atualizacao 12/12/2026 (6) - backlog herdado dos chats auditados: 5/5 verificados
+
+`~/projetos/_docs/passagem/Sentinela_V2-BACKLOG-HERDADO.md` listava cinco tarefas de
+02/12 como NAO VERIFICADAS. Conferidas no codigo atual:
+
+| item                              | veredito    | evidencia                                                                                                                                 |
+| --------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `API_URL` do desktop-agent        | feito       | `desktop-agent/src/config.ts:4` usa `jgnmwvzephsozsqmcpzb`; `docs/agentes/banco.md:16` registra a saida de `rmiznlzpbwqpbzaiyydw` na #154 |
+| testes com `grep`/shell Unix      | feito       | `src/test/improvements-verification.test.ts:7` replica a busca em Node, sem `execSync`                                                    |
+| token Vercel scope juca1          | obsoleto    | `deploy.yml:3-20` - producao sai da integracao Vercel <-> GitHub; o job so verifica o deployment do commit                                |
+| workflow Deploy (Sicoob)          | obsoleto    | arquivo nao existe no repo; runs orfas de branch deletada                                                                                 |
+| `MAPBOX_PUBLIC_TOKEN` em producao | sem impacto | nenhuma tela renderiza mapa: `useMapbox`/`useMapboxToken` sem chamador, `mapbox-gl` fora do `package.json`                                |
