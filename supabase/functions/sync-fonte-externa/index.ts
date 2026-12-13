@@ -118,7 +118,10 @@ serve(async (req) => {
     await destino
       .from("fonte_sync_runs")
       .update({
-        status: resultado.erro ? "parcial" : resultado.ignorados > 0 ? "parcial" : "sucesso",
+        // Descartar por design (empresa sem razao social, contato sem empresa) nao e
+        // falha: so vira "parcial" quando algum lote foi rejeitado ou houve erro.
+        status:
+          resultado.erro || (resultado.detalhes.lotes_falhos ?? 0) > 0 ? "parcial" : "sucesso",
         finalizado_em: new Date().toISOString(),
         registros_lidos: resultado.lidos,
         registros_gravados: resultado.gravados,
