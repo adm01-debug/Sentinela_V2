@@ -25,27 +25,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 14:15:00 | succeeded | 0.02 | 1 row |
-| 2026-12-13 14:00:00 | succeeded | 0.01 | 1 row |
-| 2026-12-13 13:45:00 | succeeded | 0.04 | 1 row |
+| 2026-12-13 15:15:00 | succeeded | 0.01 | 1 row |
+| 2026-12-13 15:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-13 14:45:00 | succeeded | 0.01 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-13 15:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-13 14:35:00 | succeeded | 0.02 | 1 row |
 | 2026-12-13 14:05:00 | succeeded | 0.01 | 1 row |
-| 2026-12-13 13:35:00 | succeeded | 0.02 | 1 row |
-| 2026-12-13 13:05:00 | succeeded | 0.02 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-13 15:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-13 14:20:00 | succeeded | 0.01 | 1 row |
 | 2026-12-13 13:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-13 12:20:00 | succeeded | 0.00 | 1 row |
-| 2026-12-13 11:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 14:12:00 | succeeded | 0.01 | 1 row |
-| 2026-12-13 14:07:00 | succeeded | 0.01 | 1 row |
-| 2026-12-13 14:02:00 | succeeded | 0.04 | 1 row |
+| 2026-12-13 15:22:00 | succeeded | 0.01 | 1 row |
+| 2026-12-13 15:17:00 | succeeded | 0.01 | 1 row |
+| 2026-12-13 15:12:00 | succeeded | 0.02 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
