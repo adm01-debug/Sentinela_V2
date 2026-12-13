@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 1 |
+| branches | 2 |
 
 ```json
 {
@@ -19,6 +19,14 @@
     "walg_enabled": true
   },
   "branches": [
+    {
+      "git_branch": "claude/fix-revoke-anon-rpc-261213-2035",
+      "id": "fb79ef6b-e958-4176-8cd5-97df25146d2e",
+      "is_default": false,
+      "name": "claude/fix-revoke-anon-rpc-261213-2035",
+      "persistent": false,
+      "status": "CREATING_PROJECT"
+    },
     {
       "git_branch": "main",
       "id": "cddd0f0b-cddc-4540-97b5-c4d513bc3d20",
