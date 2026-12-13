@@ -176,7 +176,8 @@ jobs:
           [ -f "$TMP/${CONTEXTO_DIR}/supabase/snapshot.json" ] && SNAP_ARG=(--schema-snapshot "$TMP/${CONTEXTO_DIR}/supabase")
           python3 scripts/regras_negocio/generate.py --repo . --out "$TMP/${CONTEXTO_DIR}/regras" \
             --profile regras --no-pointer "${SNAP_ARG[@]}" || echo "::warning::geração de regras incompleta"
-          python3 scripts/regras_negocio/indice.py --repo . --out "$TMP/${CONTEXTO_DIR}/00-INDEX.md" \
+          python3 scripts/regras_negocio/indice.py --repo "$TMP" --head "$(git rev-parse HEAD)" \
+            --out "${CONTEXTO_DIR}/00-INDEX.md" \
             --fonte "banco real=${CONTEXTO_DIR}/supabase" \
             --fonte "código=${CONTEXTO_DIR}/codigo" \
             --fonte "regras de negócio=${CONTEXTO_DIR}/regras" || echo "::warning::índice incompleto"
@@ -263,6 +264,8 @@ jobs:
           HEAD_MAIN="$(git rev-parse HEAD)"
           TMP="$(mktemp -d)"
           cp -r "${CONTEXTO_DIR}/codigo" "$TMP/codigo"
+          # o checkout -f abaixo restaura o 00-INDEX.md da branch: guarda o recém-gerado
+          if [ -f "${CONTEXTO_DIR}/00-INDEX.md" ]; then cp "${CONTEXTO_DIR}/00-INDEX.md" "$TMP/00-INDEX.md"; fi
 
           REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git config user.name 'github-actions[bot]'
@@ -280,6 +283,7 @@ jobs:
           mkdir -p "$CONTEXTO_DIR"
           rm -rf "${CONTEXTO_DIR}/codigo"
           cp -r "$TMP/codigo" "${CONTEXTO_DIR}/codigo"
+          if [ -f "$TMP/00-INDEX.md" ]; then cp "$TMP/00-INDEX.md" "${CONTEXTO_DIR}/00-INDEX.md"; fi
           git add -A "${CONTEXTO_DIR}/codigo" "${CONTEXTO_DIR}/00-INDEX.md"
 
           # manifest.json carrega a data da geração: mudança só nele não é mudança real
