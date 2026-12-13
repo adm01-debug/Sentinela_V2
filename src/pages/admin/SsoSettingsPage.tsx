@@ -592,6 +592,13 @@ export default function SsoSettingsPage() {
                   <SelectItem value="oidc">OIDC</SelectItem>
                 </SelectContent>
               </Select>
+              {form.protocol === "oidc" && (
+                <p className="text-muted-foreground mt-2 text-xs">
+                  O login federado deste ambiente publica apenas SAML: o Supabase Auth recusa
+                  provedor OIDC, então o cadastro fica salvo aqui mas não aceita login até o IdP
+                  expor SAML.
+                </p>
+              )}
             </div>
             <div className="sm:col-span-2">
               <Label>Domínios de e-mail</Label>

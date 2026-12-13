@@ -1,5 +1,16 @@
 # 🎯 PLANO DE IMPLEMENTAÇÃO DE MELHORIAS - SENTINELA v14.0.0
 
+> **AVISO (revisado em 09/12/2026) - documento historico, NAO e fonte de trabalho.**
+>
+> Gerado em 10/01/2026, quando o projeto estava na v13.0.0. As metricas e os itens de checklist
+> abaixo estao defasados: hoje o Sentinela_V2 tem 58 edge functions, 168 migrations, 500 hooks de dados, 377 componentes, 135 paginas e 5 specs E2E — nenhum desses numeros bate com o que este arquivo afirma.
+>
+> Este arquivo tambem cita o repositorio `adm01-debug/sentinela` (privado e
+> arquivado em abr/2026), que **nao** e este projeto.
+>
+> **A fonte atual de pendencias reais e `docs/pendencias/_linha-de-base.md`.**
+> Nao implemente nada deste arquivo sem conferir no codigo antes.
+
 ## 📊 RESUMO EXECUTIVO
 
 **Data da Análise:** 10 de Janeiro de 2026

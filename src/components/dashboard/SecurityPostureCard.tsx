@@ -220,7 +220,7 @@ export function SecurityPostureCard() {
                   <div>
                     <div className="flex items-baseline justify-between">
                       <span className="text-muted-foreground text-[10px] uppercase">
-                        Tend?ncia (7 dias)
+                        Tendência (7 dias)
                       </span>
                       <span className="text-muted-foreground text-[10px]">
                         pico {Math.max(...dlp.daily.map((d) => d.count))}/dia
@@ -229,7 +229,7 @@ export function SecurityPostureCard() {
                     <div className="text-destructive mt-1">
                       <Sparkline
                         pontos={dlp.daily.map((d) => d.count)}
-                        rotulo={`Incidentes DLP por dia nos ?ltimos 7 dias: ${dlp.daily
+                        rotulo={`Incidentes DLP por dia nos últimos 7 dias: ${dlp.daily
                           .map((d) => `${d.day}: ${d.count}`)
                           .join(", ")}`}
                       />

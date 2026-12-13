@@ -1,10 +1,11 @@
-import { Shield, ShieldCheck, ShieldAlert, ShieldX, type LucideIcon } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { useSecurity, isSecureContext } from '@/hooks/useSecurity';
-import { useAuth } from '@/hooks/useAuth';
+import { Shield, ShieldCheck, ShieldAlert, ShieldX, type LucideIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { isSecureContext } from "@/hooks/useSecurity";
+import { useOptionalSecurityContext } from "@/providers/SecurityProvider";
+import { useAuth } from "@/hooks/useAuth";
 
-type SecurityLevel = 'high' | 'medium' | 'low' | 'critical';
+type SecurityLevel = "high" | "medium" | "low" | "critical";
 
 interface SecurityBadgeProps {
   showDetails?: boolean;
@@ -20,41 +21,46 @@ interface LevelConfig {
 const CONFIG: Record<SecurityLevel, LevelConfig> = {
   high: {
     icon: ShieldCheck,
-    label: 'Seguro',
-    color: 'bg-success/15 text-success border-success/20',
-    description: 'Conexão segura e autenticada',
+    label: "Seguro",
+    color: "bg-success/15 text-success border-success/20",
+    description: "Conexão segura e autenticada",
   },
   medium: {
     icon: Shield,
-    label: 'Atenção',
-    color: 'bg-warning/15 text-warning border-warning/20',
-    description: 'Verifique sua sessão',
+    label: "Atenção",
+    color: "bg-warning/15 text-warning border-warning/20",
+    description: "Verifique sua sessão",
   },
   low: {
     icon: ShieldAlert,
-    label: 'Inseguro',
-    color: 'bg-warning/15 text-warning border-warning/20',
-    description: 'Conexão não segura (HTTP)',
+    label: "Inseguro",
+    color: "bg-warning/15 text-warning border-warning/20",
+    description: "Conexão não segura (HTTP)",
   },
   critical: {
     icon: ShieldX,
-    label: 'Desconectado',
-    color: 'bg-destructive/15 text-destructive border-destructive/20',
-    description: 'Faça login para continuar',
+    label: "Desconectado",
+    color: "bg-destructive/15 text-destructive border-destructive/20",
+    description: "Faça login para continuar",
   },
 };
 
 export function SecurityBadge({ showDetails = false }: SecurityBadgeProps) {
-  const { isSecure, securityState } = useSecurity();
+  const security = useOptionalSecurityContext();
   const { isAuthenticated } = useAuth();
 
+  const isSecure = security?.isSecure ?? true;
+  const securityState = security?.securityState;
+
+  if (!security) return null;
+
   const level: SecurityLevel = !isAuthenticated
-    ? 'critical'
+    ? "critical"
     : !isSecureContext()
-      ? 'low'
-      : securityState.isIdle || !isSecure
-        ? 'medium'
-        : 'high';
+      ? "low"
+      : securityState?.isIdle || !isSecure
+        ? "medium"
+        : "high";
 
   const { icon: Icon, label, color, description } = CONFIG[level];
 
@@ -64,7 +70,7 @@ export function SecurityBadge({ showDetails = false }: SecurityBadgeProps) {
         <Tooltip>
           <TooltipTrigger asChild>
             <div
-              className={`p-1.5 rounded-full ${color}`}
+              className={`rounded-full p-1.5 ${color}`}
               role="status"
               aria-label={`Status de segurança: ${label}. ${description}`}
             >
@@ -73,7 +79,7 @@ export function SecurityBadge({ showDetails = false }: SecurityBadgeProps) {
           </TooltipTrigger>
           <TooltipContent>
             <p className="font-medium">{label}</p>
-            <p className="text-xs text-muted-foreground">{description}</p>
+            <p className="text-muted-foreground text-xs">{description}</p>
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>

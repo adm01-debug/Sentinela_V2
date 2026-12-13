@@ -87,6 +87,38 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
     visible: true,
     size: "full",
   },
+  {
+    id: "quick-tasks",
+    type: "custom",
+    title: "Tarefas rapidas",
+    position: { x: 0, y: 6, w: 1, h: 1 },
+    visible: true,
+    size: "medium",
+  },
+  {
+    id: "notifications",
+    type: "alerts",
+    title: "Notificacoes",
+    position: { x: 1, y: 6, w: 1, h: 1 },
+    visible: true,
+    size: "medium",
+  },
+  {
+    id: "deadlines",
+    type: "chart",
+    title: "Proximos prazos",
+    position: { x: 0, y: 7, w: 1, h: 1 },
+    visible: true,
+    size: "medium",
+  },
+  {
+    id: "system-status",
+    type: "security",
+    title: "Status do sistema",
+    position: { x: 1, y: 7, w: 1, h: 1 },
+    visible: true,
+    size: "medium",
+  },
 ];
 
 /**

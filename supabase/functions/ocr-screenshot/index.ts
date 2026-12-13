@@ -5,6 +5,7 @@ import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { checkRateLimit } from '../_shared/rateLimiting.ts';
 import { callerCompanyScope, requireUserOrServiceRole, withCompanyScope } from '../_shared/auth.ts';
 import { credencialAusente } from '../_shared/env.ts';
+import { resolveStoragePath } from './capturePath.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -128,9 +129,8 @@ serve(async (req) => {
 
       if (screenshot?.capture_url) {
         // Download from storage
-        const urlParts = screenshot.capture_url.split('/');
-        const filePath = urlParts.slice(-2).join('/');
-        
+        const filePath = resolveStoragePath(screenshot.capture_url);
+
         const { data } = await supabase.storage
           .from('violation-screenshots')
           .download(filePath);

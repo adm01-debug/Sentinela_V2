@@ -32,6 +32,19 @@ vi.mock("@/hooks/useMFA", () => ({
 }));
 vi.mock("@/hooks/useDeviceDetection", () => ({ useDeviceDetection: () => ({}) }));
 vi.mock("@/hooks/useBlockedIPs", () => ({ useBlockedIPs: () => ({ data: [], blockedIPs: [] }) }));
+vi.mock("@/hooks/useReauthentication", () => ({
+  useReauthentication: () => ({
+    requiresReauth: () => false,
+    requestReauth: vi.fn(),
+    verifyPassword: vi.fn(),
+    verifyMFA: vi.fn(),
+    cancelReauth: vi.fn(),
+    isRequired: false,
+    action: null,
+    isVerifying: false,
+    error: null,
+  }),
+}));
 
 import { SecurityAlertsTab } from "@/components/security/SecurityAlertsTab";
 
@@ -90,7 +103,7 @@ describe("painel unificado le monitoring_settings como chave-valor", () => {
     const { UnifiedSecurityPanel } = await import("@/components/security/UnifiedSecurityPanel");
     render(createElement(UnifiedSecurityPanel), { wrapper });
     await waitFor(() => expect(screen.getByText("8h")).toBeInTheDocument());
-    expect(screen.getByText("Sim")).toBeInTheDocument();
-    expect(screen.getByText("Inativo")).toBeInTheDocument();
+    expect(screen.getByLabelText("Exigir MFA para todos os usuários")).toBeInTheDocument();
+    expect(screen.getByLabelText("Restringir acesso aos IPs permitidos")).toBeInTheDocument();
   });
 });

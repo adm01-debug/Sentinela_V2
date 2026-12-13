@@ -1,5 +1,13 @@
 # 🎯 PLANO DE IMPLEMENTAÇÃO EXAUSTIVO - SENTINELA v18
 
+> **AVISO (revisado em 09/12/2026) - documento historico, NAO e fonte de trabalho.**
+>
+> Gerado em 12/01/2026, quando o projeto estava na v17.x. As metricas e os itens de checklist
+> abaixo estao defasados: hoje o Sentinela_V2 tem 58 edge functions, 168 migrations, 500 hooks de dados, 377 componentes, 135 paginas e 5 specs E2E — nenhum desses numeros bate com o que este arquivo afirma.
+>
+> **A fonte atual de pendencias reais e `docs/pendencias/_linha-de-base.md`.**
+> Nao implemente nada deste arquivo sem conferir no codigo antes.
+
 **Data:** 12/01/2026
 **Versão Atual:** v17.x
 **Objetivo:** Alcançar 100% de cobertura e excelência

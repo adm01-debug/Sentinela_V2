@@ -74,7 +74,19 @@ describe("mineracao de processos e ROI", () => {
     expect(rotas).toContain("ROUTES.ADMIN_PROCESS_MINING");
     expect(appRoutes).toContain("path={ROUTES.ADMIN_PROCESS_MINING}");
     expect(appRoutes).toContain("<ProcessMiningPage />");
-    expect(appRoutes).toMatch(/ADMIN_PROCESS_MINING[\s\S]{0,200}AdminGuard/);
     expect(sidebar).toContain('path: "/admin/process-mining"');
+  });
+
+  it("a rota da mineracao e um <Route> de verdade, nao JSX solto dentro de outro element", () => {
+    // A #478 colou `path={ROUTES.ADMIN_PROCESS_MINING} <ProcessMiningPage />` dentro do element
+    // do benchmarking: o toContain acima passava e a tela nunca era alcancavel.
+    const i = appRoutes.indexOf("<Route\n            path={ROUTES.ADMIN_PROCESS_MINING}");
+    expect(i, "nenhum <Route> declara ROUTES.ADMIN_PROCESS_MINING").toBeGreaterThanOrEqual(0);
+    const proximoPath = appRoutes.indexOf("path=", i + 40);
+    const bloco = appRoutes.slice(i, proximoPath > 0 ? proximoPath : appRoutes.length);
+    expect(bloco).toContain("<AdminGuard>");
+    expect(bloco).toContain("<ProcessMiningPage />");
+    expect(bloco).not.toContain("BenchmarkingPage");
+    expect(bloco.indexOf("<AdminGuard>")).toBeLessThan(bloco.indexOf("<ProcessMiningPage />"));
   });
 });

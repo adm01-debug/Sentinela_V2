@@ -1,5 +1,12 @@
 # 🎉 SENTINELA v20 - IMPLEMENTAÇÃO COMPLETA
 
+> **AVISO (revisado em 12/12/2026) - documento historico, NAO e fonte de trabalho.**
+>
+> Companheiro do `PLANO_MELHORIAS_PENDENTES_v20.md` (janeiro/2026, gerado sobre
+> `adm01-debug/sentinela` - outro repositorio, arquivado). Ele nao mediu este projeto e nao
+> cita caminho verificavel nenhum: as "270 melhorias 100% completas" nao sao auditaveis
+> aqui. A fonte atual de pendencias reais e `docs/pendencias/_linha-de-base.md`.
+
 > **Data de Conclusão:** 13 de Janeiro de 2026  
 > **Total de Melhorias:** 270/270 (100%)  
 > **Status:** ✅ COMPLETO

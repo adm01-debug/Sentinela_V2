@@ -152,12 +152,29 @@ zero divergencia nas duas direcoes.
   `LOVABLE_API_KEY`, `MAPBOX_PUBLIC_TOKEN`, `FCM_SERVER_KEY`, `TURN_CREDENTIALS`.
   Sem eles os canais correspondentes falham (e-mail de alerta, Slack, OCR de
   screenshot, mapa, push mobile, TURN).
-- Anon key legada (JWT) embutida inline nos comandos de `cron.job`: se a chave for
-  rotacionada, todos os crons passam a levar 401.
-- Codigo morto (hooks sem consumidor): useWhatsAppSettings, useRateLimitSettings,
-  useSubscription, useAppConfig, useScheduledReports, useSessionManager,
-  usePWAPushNotifications; tabelas `subscriptions`, `feature_flags`, `app_config`,
-  `rate_limit_settings`, `whatsapp_settings` nao existem e nao sao usadas em runtime.
+- ~~Anon key legada (JWT) embutida inline nos comandos de `cron.job`~~ **CORRIGIDO
+  em 12/12/2026** pela migration `20261212233000_cron_secrets_fora_do_job.sql`.
+  Medido no banco antes do fix: os 8 jobs (32..39) tinham de 373 a 410 caracteres
+  de comando e carregavam **dois** segredos literais — o `x-cron-secret` e a secret
+  key do projeto em `apikey`/`Authorization`. Agora o comando le
+  `public.cron_secrets` em tempo de execucao (o job roda como `postgres`, owner da
+  tabela) e o `Authorization` duplicado saiu. A chave que sobra no `apikey` e a
+  publicavel, guardada no cofre como `public-apikey`; ela nao e segredo (vai no
+  bundle do front) e so serve para passar o gateway — provado em producao que ela
+  responde 200 mesmo nas funcoes com `verify_jwt = true`, porque o gate real e o
+  `x-cron-secret`.
+- Hooks que esta lista chamava de "codigo morto" (remedido em 09/12/2026): **5 dos 6
+  tem consumidor em tela registrada** - `useSubscription` em `BillingSettingsPage`
+  (`/settings/billing`), `useAppConfig` em `admin/AppConfigPage`, `useScheduledReports`
+  em `ScheduledReportsPage`, `useSessionManager` em `SessionDevicesPanel`
+  (`SecuritySettingsPage`) e `usePWAPushNotifications` em `BrowserPushCard`
+  (`NotificationSettingsPage`). As tabelas **existem em producao**, medidas em
+  `pg_class`: `app_config` (15 colunas), `subscriptions` (11), `scheduled_reports`
+  (13), `user_sessions` (8), `push_subscriptions` (7), `rate_limit_settings` (9),
+  `feature_flags` (8); `whatsapp_settings` existe em `types.ts`. **Nao apagar essas
+  telas** - a afirmacao anterior de que as tabelas nao existiam estava errada.
+  A unica duplicata real e `useRateLimitSettings`, sem consumidor: a tela
+  `RateLimitDashboardPage` usa `useRateLimitDashboardPage`, que le a mesma tabela.
 - Workflow Deploy: verde no run 45317165963 (commit fee6687be) - migrate,
   deploy-functions e verify-production-deploy todos success; rotacao do
   VERCEL_TOKEN nao e mais bloqueio observado.
@@ -251,7 +268,11 @@ e pede o codigo quando `nextLevel === 'aal2'` e `currentLevel !== 'aal2'`.
 
 Divida conhecida de seguranca (baixa prioridade, `anon` sem EXECUTE):
 `log_activity`, `auto_log_activity` e `record_violation_action` sao
-`SECURITY DEFINER` sem `SET search_path`.
+`SECURITY DEFINER` sem `SET search_path`. **CORRIGIDO em 12/12/2026**:
+`record_violation_action` nao existe mais em producao, `audit_trigger_func`
+tambem estava sem `search_path` e as tres restantes receberam `search_path`
+fixo em `public` na migration `20261212230000_search_path_security_definer.sql`
+(68 das 71 funcoes `SECURITY DEFINER` de `public` ja estavam corretas).
 
 ## Proximos passos registrados
 
@@ -381,6 +402,32 @@ sem consumidor de pagina — o codigo morto esconde a tabela faltante.
 `20261122021000_fix_departments_write_rls.sql`, que faz `ALTER TABLE` numa tabela
 que nenhuma migration deste repo cria — ou seja, ela existe em producao mas o
 DDL de origem esta fora do repo.
+
+**Remedido em 09/12/2026 — o drift voltou e nao esta resolvido.** Comparando
+`src/integrations/supabase/types.ts` com `information_schema.columns` de
+producao: 192 tabelas no arquivo contra 215 vivas. Faltam no arquivo de tipos 27
+tabelas, **12 delas usadas em `src/`**: `plan_change_requests` (5 chamadas),
+`dsar_requests` (6), `compliance_evidence` (5), `compliance_frameworks` e
+`compliance_controls` (`useComplianceFrameworks`), `empresas_espelho`,
+`contatos_empresa_espelho`, `colaboradores_espelho`, `produtos_espelho`,
+`produto_tecnicas_espelho` (`useFontesEspelho`), `fonte_sync_runs` e
+`product_feedback`. O contorno esta documentado no proprio codigo:
+`useComplianceFrameworks.ts:101-105` faz `const db = supabase as any` e explica
+que `types.ts` nao conhece as tabelas criadas em `20261203200000`.
+
+No sentido inverso, 4 tabelas constam em `types.ts` e **nao existem** no banco:
+`gamification_leaderboard` e `productivity_metrics` foram renomeadas para
+`_arquivo_gamification_leaderboard` / `_arquivo_productivity_metrics`;
+`scheduled_report_settings` e `whatsapp_settings` nao existem com esse nome.
+Nenhuma das 4 tem consumidor em `src/`.
+
+Medido nesta data: `npx tsc --noEmit` compila `supabase.from("tabela_que_nao_existe_xyz")`
+**sem erro** — o `SupabaseClient<Database>` nao estreita o nome da relacao. Ou
+seja, type-safety sobre nome de tabela/coluna e **nula**, nao parcial: nem
+`types.ts` nem o typecheck protegem uma query contra tabela inexistente, e o
+`schema-drift-guard` compara `types.ts` com migrations (nao com o banco), entao
+tambem nao pega. Regenerar o arquivo de tipos so compensa junto com um guard que
+valide os nomes usados no front contra o schema; hoje nenhum valida.
 
 ### Edge functions abertas ao publico (auditado 2026-11-23)
 
@@ -687,12 +734,620 @@ Endpoint `udp://`/`tcp://` e aceito no cadastro mas o runtime nao abre socket cr
   `src/pages/admin/ProcessMiningPage.tsx`) e pedidos do titular LGPD / DSAR ponta a ponta (#438,
   `src/pages/admin/DsarRequestsPage.tsx`). **Nao reimplementar**: qualquer plano que ainda peca
   esses itens esta lendo uma versao velha deste arquivo.
-- Item ainda **ausente**, conferido por grep em `src/` e `supabase/`: OCR/fingerprint DLP dentro do
-  agente desktop.
+- ~~Item ainda **ausente**~~ **OBSOLETO (remedido em 12/12/2026)**: OCR e fingerprint DLP **existem e
+  estao ligados** no agente desktop. O grep original olhou `src/` e `supabase/` (front e edges), e o
+  codigo mora em `desktop-agent/src/`:
+  - OCR local: `desktop-agent/src/services/ocrService.ts` (`extractText`, `sensitiveRegions`), motor
+    Tesseract em `ocrTesseract.ts` e fallback em nuvem `ocrCloud.ts` (`decidirFallbackNuvem`);
+  - consumo real em `desktop-agent/src/services/screenshot.ts:15,17` e `:303,308,315,332`, que roda
+    `dlpEngine.scan()` sobre o texto do OCR e marca as regioes sensiveis;
+  - fingerprint: `desktop-agent/src/services/dlp/fingerprintMatcher.ts` (`setFingerprints`,
+    `scanForFingerprints`, chunking por SHA-256), carregado por `policySync.ts:92` e consumido por
+    `dlpEngine.ts:2`; o clipboard passa pelo mesmo motor (`clipboardDLP.ts:58`).
+    **Nao reimplementar**: qualquer plano que ainda peca "OCR/fingerprint no agente desktop" esta lendo
+    uma versao velha deste arquivo.
 - **Já entregues** (antes listados aqui como ausentes): SAML 2.0 / OIDC / SCIM 2.0
   (`sso_identity_providers`, `scim_tokens`, `sso_group_role_mappings`, edge `scim-v2` e a tela
   `/admin/sso`); `compliance_frameworks/controls/evidence`; privacy-first (blur), watermarking e
   trilha de redação; WORM + hash chain em `audit_logs` (`audit_logs_seal` / `audit_logs_worm`);
   agente desktop compilando em Windows, macOS e Linux (`desktop-build.yml` com matriz).
-- 9 hooks `use*Page` e ~330 hooks utilitarios sem consumidor: codigo morto, nao trabalho inacabado.
-  Apagar e churn de risco; registrado aqui para nao virar "achado" de novo.
+- 5 hooks `use*Page` sem consumidor direto (medido): `useInstallPage`, `usePageLeave`, `usePageVisibility`
+  e `useSecurityPage` / `useMessageTemplatesPage`, estes dois reimplementando o que a tela ativa ja faz com
+  outro hook (`UnifiedSecurityPanel`, `useMessageTemplates`). Nao e trabalho inacabado: e duplicata. A unica
+  funcao que faltava de verdade — alternar MFA e whitelist de IP — foi ligada no painel de seguranca.
+
+## Atualizacao 08/12/2026 - re-auditoria dos descartes (nada perdido, uma tela corrigida)
+
+Objetivo: varrer tudo que sessoes anteriores classificaram como "orfao/descartavel" e
+provar, com evidencia, se algum item era trabalho PARCIAL de outro agente que deveria
+ter sido concluido. Metodo: cruzar o `scripts/ci/orphan-baseline.json` (575 entradas)
+com `information_schema`/`pg_class` de producao e com o historico git de cada arquivo.
+
+### O que foi medido
+
+| Frente                                           | Resultado medido                                                                                                                                                                                                                                       |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Orfaos que consultam tabela real                 | **21 de 575**; todas as 21 tabelas e as 2 RPCs (`check_rate_limit`, `is_ip_blocked`) **existem em producao** — nenhum stub sobre tabela inexistente                                                                                                    |
+| Hooks `use*Page` + `useWebhooks`/`useGeofences`  | **duplicatas confirmadas**: `WebhooksPage` (504 linhas) cobre webhooks + webhook_logs + teste + toggle inline; `GeofencingPage`, `ScheduledReportsPage`, `RateLimitDashboardPage` e `MessageTemplatesPage` usam `use*Page` proprio. Sem funcao perdida |
+| 6 widgets de dashboard sem consumidor            | **scaffold em lote**, nao feature abandonada: `QuickTasksWidget` e `NotificationsWidget` nasceram no mesmo commit `Add *Widget` (06/01) e nunca foram tocados por feature                                                                              |
+| `ui/Cards.tsx`, `ui/InfoCard.tsx`, `MetricTrend` | biblioteca de UI com 1 commit cada (`Changes`, 30/12); nenhum dado de negocio                                                                                                                                                                          |
+| `src/data/*.ts`                                  | **so tipos**; nenhuma exportacao de valor. `mockData`/`employeeDetailData`/`reportData` sem consumidor                                                                                                                                                 |
+| Handlers vazios / `console.log` em componentes   | **zero**                                                                                                                                                                                                                                               |
+| `docs` afirmava OCR/fingerprint DLP **ausente**  | **FALSO — ja entregue**: `desktop-agent/src/services/ocrService.ts` (137 linhas) + `ocrTesseract.ts` + 2 testes, importado por `screenshot.ts`; `OcrTelemetriaCard` renderizado em `MonitoringPage.tsx:137`                                            |
+
+### Pendencia de cron fechada com query real
+
+A sessao de 02/12 nao tinha credencial de banco e pediu confirmacao por fora. Medido agora
+em producao (`cron.job` + `cron.job_run_details`): **9 jobs ativos, 0 falhas**, incluindo os
+dois que faltavam confirmar — `behavioral-baseline-builder-daily` (jobid 36, `12 4 * * *`) e
+`siem-forwarder-every-5min` (jobid 37, `2-59/5 * * * *`). Ultima execucao de cada um em
+08/12. `data-retention-enforcer-daily` (jobid 38) tambem ativo.
+
+### Unica tela realmente inacabada encontrada
+
+`DepartmentDetailPage` (`/departments/:id`) renderizava **dois cards com `N/A` fixo**
+(produtividade e horas ativas hoje) e o card de funcionarios lia `dept.employee_count`,
+campo que **nao existe** em `departments` (o count saia sempre `0`). Corrigido passando a
+consumir `useDashboardStats('day', dept.name)`, que ja resolve os colaboradores do
+departamento por nome. As horas ativas vem de `productiveSecondsInPeriod`, somado dos
+segundos ja carregados pela propria consulta — **nenhuma request extra**. Dado real
+conferido: `Comercial` tem 3 funcionarios (2 ativos), `Financeiro` 1, `Marketing` 1.
+Evidencia: `tsc --noEmit` limpo, `eslint` limpo, `department-detail-dados-reais.test.tsx`
+3/3 e `dashboard-dados-reais.test.tsx` 12/12.
+
+### Higiene de dado: `employees.department` (remedido em 09/12/2026)
+
+`employees.department` e texto livre, sem FK para `departments.name`. Ja foi uma
+inconsistencia real — registros como `Administrativo`, `RH` e `TI` sem departamento
+correspondente — e **nao e mais**: remedido no banco de producao em 09/12/2026, os 8
+funcionarios apontam para nomes que existem em `departments`, com **zero orfaos**.
+
+| `employees.department` | Existe em `departments` | Ativos | Total |
+| ---------------------- | ----------------------- | ------ | ----- |
+| Administrativo         | sim                     | 1      | 1     |
+| Comercial              | sim                     | 2      | 3     |
+| Financeiro             | sim                     | 1      | 1     |
+| Marketing              | sim                     | 1      | 1     |
+| Recursos Humanos       | sim                     | 1      | 1     |
+| Tecnologia             | sim                     | 1      | 1     |
+
+Nenhum funcionario sem departamento (`null` ou vazio): 0. Dos 8 departamentos, 2 estao
+sem ninguem — `Design` e `Operacoes` — e a tela de detalhe mostra 0 para eles, que e o
+comportamento correto para o vinculo atual.
+
+O risco que sobra e estrutural, nao de dado: como `department` e texto, renomear um
+departamento em `departments` **quebra o vinculo em silencio**. Se entrar renomeacao de
+departamento no produto, precisa de FK (ou migracao dos dois lados).
+
+## Atualizacao 09/12/2026 - drawer mobile e orfaos de seguranca
+
+### Drawer mobile finalizado (era trabalho pela metade)
+
+`Header.tsx:137-147` mostra um botao de menu so no mobile (`md:hidden`), que em
+`/dashboard` chama `onMenuClick`. `MainLayout` recebia esse clique e escrevia
+`setIsMobileMenuOpen`, mas o estado **nao era lido em lugar nenhum**: a linha
+antiga era `const [, setIsMobileMenuOpen] = useState(false)` e o lugar do menu
+era um `<div className="hidden">` com um comentario de placeholder. Resultado:
+no celular, dentro do dashboard, o botao de menu nao fazia nada e a barra
+lateral (`hidden md:block`) era inalcancavel.
+
+Fechado: `AppSidebar` ganhou a prop `embedded` (fora do drawer continua `fixed`
+na viewport; dentro ele usa `relative w-full` e ignora o colapso do desktop,
+para nao abrir colapsado em 60px), e `MainLayout` monta um `Sheet` com o
+`AppSidebar embedded` controlado pelo estado que estava morto; navegar fecha o
+drawer. Coberto por `src/test/app-sidebar-drawer.test.tsx`.
+
+### `SecurityBadge` continua orfao — e nao deve ser montado como esta
+
+`src/components/security/SecurityBadge.tsx` importa `useSecurity` e nao tem
+nenhum consumidor (so aparece em `components/security/index.ts`). Montar no
+header parece a conclusao obvia, **mas hoje introduz regressao**: `useSecurity`
+nao e singleton e faz o auto-logout por inatividade (`useSecurity.ts:104-124`
+chama `signOut()` e emite toast). Uma segunda instancia dispara segundo
+`signOut()` (erro de sessao inexistente) e toast duplicado.
+
+Para exibir o selo e preciso antes tornar `useSecurity` compartilhado (contexto
+unico consumido por `SessionTimeoutGuard` e pelo selo). Enquanto isso, o
+componente fica orfao de proposito, nao por esquecimento.
+
+`SessionTimeoutWarning`, ao contrario, **esta montado**: `SessionTimeoutGuard.tsx:2`
+importa e `:18` renderiza, e o guard e montado em `AuthDependentProviders.tsx:32`.
+
+## Atualizacao 10/12/2026 - sessao autopilot (varredura de defeito replicado + fechamentos)
+
+### `SecurityBadge` deixou de ser orfao (fechamento da pendencia acima)
+
+A pendencia registrada na secao anterior foi resolvida na mesma sessao, pela
+PR #575: `useSecurity` passou a ser consumido via contexto unico
+(`src/providers/SecurityProvider.tsx`, novo), `SessionTimeoutGuard` e o selo
+compartilham a mesma instancia, e `Header.tsx:222` monta `<SecurityBadge />`.
+Evidencia na propria PR: `src/test/security-provider-singleton.test.tsx` prova
+`signOut` 1x e `toast` 1x apos 16 min de inatividade com os dois consumidores
+montados. Confirmado em `db6820c91` (apos o merge de #575 e #576): import e
+render presentes em `Header.tsx`. Nao e mais pendencia.
+
+### Defeito replicado em 3 telas: `capture_url` bruto como `<img src>` (PRs #578/#579/#580)
+
+Mesma causa raiz do que a PR #451 (02/12) ja corrigira em `useScreenshots.ts`:
+`screen_captures.capture_url` guarda URL completa (linha antiga) OU caminho
+relativo ao bucket privado `violation-screenshots` (linha do
+`agent-collector`, a maioria em produção). Usar o valor bruto num `<img src>`
+so funciona no primeiro caso. A correcao de 02/12 ficou isolada na galeria
+`/screenshots` — tres outros consumidores da mesma coluna reimplementavam a
+leitura sem a resolucao:
+
+| Onde                                                         | Efeito medido                                                                                                                                   | PR   |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| `ScreenshotViewerDialog.tsx` (modal no `EmployeeDetailPage`) | imagem quebrada para toda captura do agente                                                                                                     | #578 |
+| `ScreenCapturesCard.tsx` (painel de capturas recentes)       | `onError` caia num placeholder silencioso — ninguem notava                                                                                      | #578 |
+| `ViolationTimelineDialog.tsx` (linha do tempo de violacao)   | imagem quebrada + `cap.capture_url ?` usava o bruto como "tem captura?"                                                                         | #578 |
+| `ocr-screenshot/index.ts` (servidor, nao front)              | `capture_url.split('/').slice(-2)` descartava o 1o segmento do caminho de 3 partes do agente; `.download()` falhava para toda captura do agente | #579 |
+| `LiveViewCard.tsx` (cartao "Live View" em `/monitoring`)     | lia `session_recordings`, tabela sem nenhum `INSERT` em todo o repositorio — nunca mostrou nada, para ninguem, desde sempre                     | #580 |
+
+`useScreenshots.ts` ganhou `resolveDisplayUrls` (exportada, resolucao em
+lote) para os consumidores do front; `ocr-screenshot` ganhou
+`capturePath.ts` (`resolveStoragePath`), equivalente do lado do servidor.
+`LiveViewCard` resolve localmente (`isAbsoluteUrl` + `createSignedUrl`, sem
+depender de #578 ainda nao mergeada) — reaproveitar `resolveDisplayUrls` ali
+fica marcado como pendencia pequena para quando #578 mergear.
+
+**As tres PRs (#578, #579, #580) estavam abertas, com CI em andamento, no
+momento em que esta nota foi escrita** — nenhuma delas mergeada ainda. Quem
+ler isto depois confira o estado real em `gh api .../pulls/578` (etc.) antes
+de assumir "resolvido"; o codigo so reflete a correcao apos o merge.
+
+Varredura feita para garantir que nao sobrou um 6o lugar com o mesmo defeito:
+`git grep` por `split\('/'\)\.slice\(-` e por toda coluna nomeada
+`*screenshot_url*`/`*storage_path*` em `src/` e `supabase/functions/`.
+`security_violations.screenshot_url` e `recording_chunks.storage_path` **nao
+tem o defeito**: o primeiro e validado por Zod (`z.string().url()`) na
+escrita, o segundo e sempre resolvido por `createSignedUrls` antes de usar.
+`notify-dispute-decision` e `notify-new-device` nao tocam caminho de storage.
+
+Pendencia pequena que sobra, fora de escopo das PRs acima: religar o
+`screenRecorder.ts` do agente desktop (gravacao em trechos,
+`upload-recording-chunk`) nao tem _nenhum_ ponto de disparo — nem botao no
+admin, nem edge de pedido, nem listener no agente. Diferente do caso do
+`LiveViewCard`, aqui nao basta trocar a fonte de dados: falta desenhar o
+fluxo de autorizacao (quem pede, quem consente, como o agente fica sabendo).
+Documentado para nao ser reimplementado as pressas sem esse desenho.
+
+**Decisao (10/12/2026, sob autorizacao do dono): nao religar agora.** Nao e
+pendencia aberta esperando execucao — e decisao tomada. Gravacao de tela e
+dado sensivel (LGPD); abrir o gatilho sem desenhar antes quem autoriza, como
+o funcionario e avisado e por quanto tempo o trecho fica guardado cria uma
+feature de vigilancia sem controle de acesso, pior que nao ter a feature.
+`live-view.md` ja cobre a necessidade real (ver tela em tempo real, via
+WebRTC) — `screenRecorder.ts` grava em disco para reproducao posterior, um
+produto diferente, nao um bug a terminar. Reabrir isto exige decisao de
+produto do dono (quem pode solicitar, retencao, consentimento do
+funcionario) antes de qualquer linha de codigo; sem isso, a instrucao
+permanente de "nao perder trabalho parcial" nao se aplica — nao ha trabalho
+parcial aqui, ha uma funcionalidade cujo desenho de autorizacao nunca existiu.
+
+## Atualizacao 10/12/2026 - varredura exaustiva de tabelas e funcoes orfas
+
+A pedido explicito do dono ("Nenhuma funcao ou tabela orfa!!!"), varredura
+completa por `git grep` de todas as 151 tabelas (`CREATE TABLE` nas
+migrations), 57 Edge Functions e 81 funcoes Postgres do repositorio, cruzando
+com uso real em `src/`, `supabase/functions/`, `desktop-agent/` e nas
+proprias migrations (trigger/RPC).
+
+**Fechado nesta varredura:** 2 funcoes Postgres mortas (`check_permission`,
+`fn_espelhar_empresa` - zero chamador confirmado) foram dropadas na PR #583.
+As outras 155 tabelas/funcoes/edges auditadas tem consumidor real.
+
+**Duas pendencias que exigem decisao do dono, nao dropadas:**
+
+1. `sso_provider_domains` (criada em
+   `20261203220000_sso_empresarial_saml_oidc_scim.sql:91`): **a nota anterior
+   deste arquivo ("zero leitor e zero escritor em todo o repo") estava
+   errada**, corrigida na auditoria de 12/12/2026. Escritor existe: trigger
+   `trg_sso_sync_provider_domains` (`:107`, `:133`) espelha
+   `sso_identity_providers.domains` a cada INSERT/UPDATE. Leitor existe: RPC
+   `resolve_sso_provider(_email)` (`:346`) responde provedor/empresa/issuer
+   por dominio do e-mail, com `GRANT SELECT` para `authenticated` (`:258`) e
+   tipo gerado em `types.ts:8989`. O gap real e de produto, nao de tabela:
+   **nenhuma tela nem edge chama `resolve_sso_provider`** — o front so
+   cadastra o provedor (`useSsoProviders.ts`), entao o usuario nunca e
+   redirecionado para o IdP. As 3 tabelas-irmas da mesma feature SSO/SCIM
+   (`sso_identity_providers`, `scim_tokens`, `sso_group_role_mappings`) estao
+   todas ligadas (`useSsoProviders.ts`, `AppRoutes.tsx`, `scim-v2/index.ts`) -
+   esta nao e codigo morto para dropar. Falta desenhar o "entrar com SSO"
+   (quem redireciona, callback, mapeamento de papel) antes de escrever codigo.
+2. `session_recordings`: nunca recebe INSERT (confirmado de novo), mas **nao
+   e mais totalmente orfa** como uma nota anterior deste arquivo supunha -
+   `supabase/functions/_shared/lgpdPurge.ts:22` inclui essa tabela na lista
+   `TELEMETRIA_POR_NOME` usada pelo DELETE condicional de exclusao LGPD.
+   Dropar exige 2 passos (remover a linha em `lgpdPurge.ts` + migration de
+   DROP), nao 1 so - e dado de producao, decisao do dono.
+
+## Atualizacao 10/12/2026 - auditoria de que nada do sandbox ficou fora do GitHub
+
+A pedido explicito do dono ("nenhuma correcao feita aqui no sandbox pode
+ficar fora do Github, para nao perder trabalho do agente"), varredura de
+todos os 18 worktrees usados nesta sessao e nas 2 sessoes anteriores
+(`w1`-`w17`, mais este `w18`), comparando cada branch local contra o estado
+real no GitHub via `gh api` e `git merge-base --is-ancestor`.
+
+**Resultado: zero commit local sem PR mergeada.** Para as 16 branches com PR
+nesta sessao (#449-#456, #576-#583), `git rev-parse HEAD` no worktree bate
+byte a byte com `head.sha` da PR no GitHub, e o merge-commit de cada PR e
+ancestral confirmado de `origin/main` (checagem exigiu `git fetch
+--deepen=200`: o clone era shallow em 113 commits e escondia os merges mais
+antigos).
+
+**Dois casos exigiram verificacao de conteudo em vez de SHA, por desenho do
+fluxo deste repo:**
+
+1. **PR #454** (`claude/fix-credencial-falha-explicita-261202-1446`, commit
+   `b30272378`) foi fechada **sem merge** - nao e ancestral de `main` e nunca
+   vai ser, porque a PR **#460** recriou o mesmo diff sobre um `main` mais
+   novo pra resolver um conflito em `scripts/sql-tests/README.md` (texto da
+   propria PR #454: "Fechada em favor da #460, que traz exatamente o commit
+   b30272378 desta branch... Nada do trabalho foi descartado"). Comparei os
+   14 arquivos de `b30272378` contra `origin/main` hoje: 8 byte-identicos; os
+   outros 6 (`ocr-screenshot/index.ts`, `notify-new-device/index.ts`,
+   `ScreenCapturesCard.tsx` e 4 docs) diferem so por formatacao Prettier ou
+   por features de PRs posteriores - a correcao original (503 por credencial
+   ausente, fix do `Bearer undefined`, leitura do campo `data.text` em vez de
+   `data.extracted_text`) esta intacta e confirmada presente em todas as
+   ocorrencias.
+2. **Worktree `w9`** (`claude/feat-telas-orfas-no-menu-261202-1630`) tinha um
+   rascunho nunca commitado (edicoes em `AppSidebar.tsx`/`ApiKeysPage.tsx` +
+   2 arquivos novos) de uma tentativa anterior da mesma feature que a PR
+   **#576** (mergeada) entregou de forma completa e testada (14 casos). Antes
+   de descartar o rascunho, confirmei: `agenteAoVivo.ts` byte-identico ao que
+   ja esta em `main`; toda rota/simbolo que o rascunho adicionava
+   (`ANALYTICS_PRODUCTIVITY/APPLICATIONS/TRENDS`,
+   `SETTINGS_SECURITY/INTEGRATIONS/BILLING`, `BotaoAoVivo`,
+   `motivoIndisponivel`, `caminhoAoVivo`) presente em `main`; o teste do
+   rascunho so diferia de `main` numa chave de rota (`"/*"` vs a rota real
+   `path="*"` em `AppRoutes.tsx:616`) que era bug do proprio rascunho, nunca
+   teria passado. Descartado (`git checkout --`/`rm`) por conter estritamente
+   menos (e pior) que o que ja estava em producao - nao ha capacidade unica
+   perdida.
+
+Nenhum outro worktree tinha estado uncommitted alem de ruido (`node_modules`,
+`deno.lock` de rodada local de teste).
+
+## Atualizacao 12/12/2026 - elos incompletos do Sentinela (auditoria de trabalho parcial)
+
+Dois registros deste arquivo estavam incompletos; ambos fechados:
+
+1. `interval_minutes` de `/admin/screen-capture-privacy`: o painel salvava,
+   a edge `dlp-policy-sync` devolvia e o agente **descartava** o campo (a
+   tela chegava a dizer isso em comentario). Agora `PolicySync` leva o valor
+   em `ScreenCapturePolicy.intervalMinutes` e `ScreenshotService`
+   reagenda o timer na hora (piso 1 min, teto 24 h). Verificado por
+   `src/test/screen-privacy-wiring.test.ts`.
+2. `sso_provider_domains`: a nota de 10/12/2026 afirmava zero leitor e zero
+   escritor; errado (trigger + RPC existem). Ver a correcao no item 1 da
+   secao anterior.
+
+`screenRecorder.ts` continua **nao religado por decisao**, nao por
+esquecimento: ver a decisao de 10/12/2026 acima (gravacao de tela exige
+desenho de autorizacao/consentimento/retencao antes do gatilho).
+
+## Atualizacao 12/12/2026 - auditoria byte a byte de todas as branches (22)
+
+Regra aplicada: nenhuma branch sai do disco sem estar preservada no GitHub e
+sem comparacao por **conteudo** (nao por SHA — squash-merge esconde o commit
+original e faz branch incorporada parecer pendente). Metodo: para cada branch,
+`git diff --quiet origin/main <branch> -- <arquivo>`, arquivo por arquivo, e
+leitura do diff onde ele existia.
+
+Antes de qualquer remocao as 20 branches locais foram arquivadas como tags
+`arquivo/20261210/<branch>` enviadas ao remoto (`git ls-remote --tags` confirma
+presenca). Nada existe apenas no disco.
+
+### Classificacao final
+
+| Classe                                            | Qtd | Branches                                                                                                                                                                                                                                                                                                                                                      | Evidencia                                        |
+| ------------------------------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Ja na main                                        | 11  | `claude/chore-testes-hooks`, `copilot/chore-auditoria-docs`, `copilot/chore-auditoria-restante`, `copilot/chore-inventario-edges`, `copilot/docs-segredos-hist`, `copilot/feat-employees-dialogs`, `copilot/fix-acentos-politica`, `copilot/fix-docs-repo-errado`, `copilot/fix-help-rota`, `copilot/fix-intervalo-captura`, `copilot/fix-security-singleton` | todo arquivo alterado e identico a `origin/main` |
+| Superada (versao anterior do que a main corrigiu) | 9   | `claude/docs-vercel-equipe-nova`, `claude/docs-vercel-equipe-pro`, `copilot/chore-docs-vercel-team`, `copilot/fix-atalhos-duplicados`, `copilot/fix-linha-base-dept`, `copilot/feat-consolidada`, `copilot/feat-drawer-mobile`, `claude/feat-sincronizacao-fontes`, `claude/fix-sync-mapeamento-promo-gifts`                                                  | diff so remove                                   |
+| Gerada por workflow                               | 2   | `contexto`, `automation/inventario-estado`                                                                                                                                                                                                                                                                                                                    | ver abaixo                                       |
+
+Detalhe das superadas:
+
+- **3 branches do time Vercel** (`docs-vercel-equipe-nova`, `docs-vercel-equipe-pro`,
+  `chore-docs-vercel-team`): trocam `promo-brindes-2027` -> `tipromos-projects`.
+  A main hoje tem `promo-brindes-2027` (valor correto, confirmado no deploy real)
+  e `delete_branch_on_merge=true`; as tres revertem para o valor errado.
+- **`fix-atalhos-duplicados`**: em `MainLayout.tsx` desfaz o drawer mobile
+  entregue na #576 (volta o placeholder `hidden` e descarta o estado do menu).
+- **`fix-linha-base-dept`**: remove 4 correcoes documentais deste arquivo.
+- **`feat-consolidada` / `feat-drawer-mobile`**: diff so com remocoes — conteudo
+  ja incorporado e superado.
+- **`feat-sincronizacao-fontes` / `fix-sync-mapeamento-promo-gifts`**: versao
+  anterior da reescrita de `sync-fonte-externa` (371 linhas) que chama a RPC
+  `fn_espelhar_empresa`, **dropada** em
+  `20261210030000_dropar_funcoes_pg_orfas.sql` (#583). A main ja tem a versao
+  correta (448 linhas, `lerPaginado` com `ORDER BY` obrigatorio e filtro por
+  `is_customer/is_supplier/is_carrier`), ou seja, o defeito do `PGRST002` esta
+  corrigido ha mais tempo.
+
+Branches geradas por workflow (nao sao trabalho de agente):
+
+- `contexto` — gerada por `.github/workflows/contexto.yml` a cada 30 min. O
+  proprio workflow manda **nunca** abrir PR nem mergear.
+- `automation/inventario-estado` — gerada por
+  `.github/workflows/inventario-estado-semanal.yml`. Comparado por JSON: as
+  unicas diferencas sao contagens de linhas desatualizadas (snapshot de
+  `dc0f25a79`); a main tem snapshot mais novo. PR #550 foi fechada justamente
+  por isso.
+
+### O que esta auditoria NAO achou
+
+- Nenhuma tela sem rota (122 paginas / 122 rotas).
+- Nenhuma edge function sem chamador (57 arquivos).
+- Nenhum branch com feature, hook ou componente exclusivo vivo.
+- SSO empresarial esta **completo**: tabelas + RLS, `scim-v2`, hook, tela e rota
+  (registro anterior de 10/12 dizendo "zero leitor" estava errado).
+- Os tres `.env*.example` estao coerentes entre si (server-side em
+  `.env.example`, `VITE_*` nos outros dois).
+
+Pendencias que continuam dependendo de decisao do dono: rotacao da secret key
+`sb_secret_` e do PAT `sbp_` (nenhum dos dois esta no historico publico; rotacao
+preventiva), secrets Vercel e de canal, e religar `screenRecorder` (desenho de
+consentimento).
+
+## Atualizacao 12/12/2026 - JWT legacy revogada e crons migrados
+
+O `git log` do repositorio publico expunha a JWT `service_role` em
+`503ac966e:seed/ai_analysis_reports.cjs` e a `anon` em `503ac966e:debug_fail.cjs`.
+Ate 12/12/2026 **as duas continuavam validas**: `curl` contra
+`/rest/v1/companies` com a chave do commit devolvia `200`, sem RLS — leitura e
+escrita total no banco por qualquer pessoa com o link do repo.
+
+Remediacao aplicada, nesta ordem (para nao derrubar automacao):
+
+1. Os 10 jobs de `cron.job` usavam a JWT `anon` legacy no header `apikey`. Foram
+   migrados para a secret key (`sb_secret_...`) via `cron.alter_job` — `postgres`
+   nao tem UPDATE em `cron.job` (owner `supabase_admin`), mas tem EXECUTE nas
+   funcoes do schema `cron`.
+2. As 7 edges agendadas foram invocadas manualmente com a secret key: todas
+   `200` (a `sync-fonte-externa` responde `400` de validacao de `fonte`, que e
+   comportamento esperado).
+3. `PUT /v1/projects/<ref>/api-keys/legacy?enabled=false` desativou as JWT
+   `anon`/`service_role`. Propagacao levou ~30 s.
+4. Verificado depois: JWT antiga do `git log` responde `401`; secret key responde
+   `200` nas edges e no PostgREST; `siem-forwarder` (22:12) e
+   `escalate-dispute-sla` (22:15) rodaram por `pg_net` depois da desativacao com
+   `200`.
+
+O `jwt_secret` **nao** foi rotacionado: as sessoes de usuario continuam validas e
+o projeto ja opera com o novo sistema de chaves (`sb_publishable_` no front,
+`sb_secret_` no servidor). Nenhuma migration tem JWT hardcoded — as migrations de
+cron reaproveitam a `apikey` de um job existente em `cron.job`
+(`20261202060000_retencao_fk_e_cron.sql:132-154`), entao ambiente novo nasce com
+a chave nova.
+
+`session_recordings` **nao** deve ser apagada: alimenta o Live View em tempo real
+(`src/components/LiveViewCard.tsx:38,59,87`), tem tela
+(`src/pages/admin/SessionRecordingsPage.tsx`) e entra na purga LGPD por titular
+(`supabase/functions/_shared/lgpdPurge.ts:22`). "Limpar" significa `DELETE` das 6
+linhas de metadados sem midia, nunca `DROP TABLE`.
+
+---
+
+## Atualizacao 12/12/2026 - OCR e fingerprint DLP no agente desktop: existem e estao ligados
+
+O item da secao "Pendencias que esta sessao NAO resolveu" afirmava que OCR/fingerprint
+DLP dentro do agente desktop estava **ausente**, "conferido por grep em `src/` e
+`supabase/`". O grep olhou as pastas erradas: o agente desktop mora em
+`desktop-agent/src/`, nao em `src/`.
+
+Medido no HEAD `3aac4c69b`:
+
+- **OCR local** — `desktop-agent/src/services/ocrService.ts` exporta `extractText`
+  e `sensitiveRegions`; o motor Tesseract entra por `ocrTesseract.ts` e o fallback
+  em nuvem por `ocrCloud.ts` (`decidirFallbackNuvem`, `extractTextCloud`).
+- **Ligado no fluxo de captura** — `desktop-agent/src/services/screenshot.ts:15,17`
+  importa os tres; `:259` chama `extractText`, `:286` o fallback de nuvem,
+  `:303,308,315,332` roda `dlpEngine.scan()` sobre o texto e sobre cada palavra do
+  OCR para marcar regioes sensiveis. O payload leva `ocr_ms`, `ocr_cloud_ms` e
+  `ocr_cloud_reason` (`:176-177`), e o motivo de falha vai para o log
+  (`docs/troubleshooting.md`, secao "OCR indisponivel nesta captura").
+- **Fingerprint DLP** — `desktop-agent/src/services/dlp/fingerprintMatcher.ts`
+  (`setFingerprints`, `scanForFingerprints`, `hasFingerprints`, chunking por
+  SHA-256 em blocos de 256 chars) e carregado por `policySync.ts:92` a partir de
+  `dlp-policy-sync` e consumido por `dlpEngine.ts:2`. O clipboard usa o mesmo motor
+  (`clipboardDLP.ts:58`).
+
+**Nao reimplementar.** Qualquer plano que ainda peca "OCR/fingerprint DLP no agente
+desktop" esta lendo a versao anterior deste arquivo.
+
+## Atualizacao 12/12/2026 - widgets de dashboard orfaos ligados e empacotamento rpm/pkg
+
+Duas frentes de trabalho parcial de outros agentes foram terminadas nesta rodada. Nenhuma
+funcionalidade foi removida; os arquivos que ficaram sem consumidor continuam no repo.
+
+### 1. Quatro widgets de dashboard que existiam sem consumidor (PR #592)
+
+`QuickTasksWidget`, `NotificationsWidget`, `UpcomingEventsWidget` e `SystemStatusWidget` estavam em
+`src/components/dashboard` desde jan/2026 e nenhuma tela os importava: renderizavam `useState` local
+inventado. Agora cada um tem fonte real:
+
+| Widget            | Fonte                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| Quick Tasks       | tabela `tasks` (`useDashboardTasks`, com criar/concluir/remover e `project_id` resolvido) |
+| Notificacoes      | `notificationService.getHeaderNotifications`, a mesma fonte do sino do cabecalho          |
+| Prazos            | fila DSAR (`useAdminDsarRequests` + `diasRestantes`), vermelho quando vencido             |
+| Status do sistema | edge `health-check` com `include_db`/`include_storage` (so para admin)                    |
+
+Os quatro ids entraram em `DEFAULT_WIDGETS` (`useDashboardLayout`), para poderem ser ligados/desligados
+pelo customizador. `src/test/dashboard-operational-widgets.test.ts` trava o wiring: apagar o import do
+dashboard passa a quebrar teste.
+
+Limite herdado, nao introduzido: as RLS de `tasks`/`projects` permitem escrita apenas para admin — o
+widget cria e risca tarefas para admin e, para os demais perfis, apenas le.
+
+`RecentActivityWidget` e `RecentViolations` continuam arquivados de proposito: duplicam
+`DashboardAlertsCard`/`DashboardActivityCard` (mesma fonte, mesma funcao). Nao renderizados para nao
+duplicar a mesma informacao na tela.
+
+### 2. Instalador `.rpm` e `.pkg` no build multios (PR #591)
+
+A PR #508 (fechada sem merge) ja tinha sido quase toda absorvida pela `main` — `mac.icon/category/
+hardenedRuntime/entitlements`, `dmg.title` com `${arch}`, `linux.desktop/deb.depends/postinst`,
+`extraResources` e `appImage.artifactName` estao la. Faltavam apenas dois alvos: `mac.target` sem `pkg`
+e `linux.target` sem `rpm`. Corrigido em `desktop-agent/package.json` + passo de CI
+(`apt-get install -y rpm`, passo dedicado de pkg/deb/rpm, upload de `*.rpm`/`*.pkg`).
+
+### 3. Baseline de orfaos encolhido (PR #593)
+
+`node scripts/ci/orphan-guard.mjs --update-baseline` removeu tres arquivos que ja ganharam consumidor
+(`DeviceAssignDialog`, `EmployeeFormDialog`, `SecurityBadge`). Baseline: 572 congelados. A guarda nao
+muda de logica; a lista so encolhe.
+
+### 4. Varredura desta rodada (o que foi conferido e nao tinha perda)
+
+- **PRs fechadas sem merge (20)**: nenhuma perdeu trabalho funcional, exceto a #508 (tratada acima).
+- **Branches remotas orfas**: `automation/inventario-estado` so atualiza `inventario/estado/edges.json`
+  (dado gerado) e `contexto` so regenera o retrato do codigo ([skip ci]). Nenhum codigo de feature.
+- **Paginas orfas**: zero. Todas as 135 paginas sao alcancaveis a partir das rotas.
+- **Servicos orfaos**: `src/services/authService.ts` e `src/services/webhookService.ts` sao redundantes com
+  `AuthContext` e `useWebhooks` (a pagina usa o hook). Mantidos, nao integrados.
+- **Componentes orfaos com feature aparente**: `AddEmployeeDialog` duplica `EmployeeFormDialog` (usado por
+  `EmployeesPage`) e tem departamentos hardcoded em ingles; `SecurityAuditLog` duplica a tabela virtualizada
+  de `AuditLogPage`. Mantidos como arquivo, nao renderizados.
+- **`docs/PLANO_IMPLEMENTACAO_COMPLETO.md`**: o proprio cabecalho se declara historico (v13.0.0) e aponta
+  este arquivo como fonte real. Nao e lista de trabalho.
+
+### Pendente de decisao do dono (regra 8) - **fechado em 11/12/2026**
+
+- #589 guard do `contexto.yml`, #590 login SSO (SAML-only no provider), #591 alvos rpm/pkg do desktop:
+  todas **mergeadas** em 11/12/2026 (13:56Z, 13:07Z, 17:14Z). Nenhuma aguarda decisao.
+
+## Atualizacao 12/12/2026 (2) - PRs fechadas, rotas orfas e RLS: nada perdido
+
+Varredura das 27 PRs **fechadas sem merge** (todas tiveram a branch apagada, mas
+os commits seguem em `refs/pull/<n>/head`). Metodo: `git diff` por merge-base,
+arquivo por arquivo, e leitura do diff onde ele nao era identico.
+
+| Grupo                           | PRs                                                     | Veredito                                                                                                                              |
+| ------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Dependabot                      | #549 #467 #465 #457 #422 #419 #418 #417 #416 #415, #540 | Superadas: a main ja esta em versao igual ou maior; #540 trocava `package-lock` inteiro e o repo usa `npm ci` na main                 |
+| Deploy cancelado no painel      | #535 #532 #527                                          | **Incorporadas** — `deploy.yml:173-230` ja tem a deteccao de sucessor, o motivo do cancelamento e o `merge-base --is-ancestor`        |
+| Violacoes (pull-to-refresh etc) | #514 #515 #516 #517                                     | **Incorporadas para navegador** — `PullToRefresh.tsx` identico; #517 tinha teste extra, mas o hook e a pagina ja tem o estado de erro |
+| Desktop macOS/Linux             | #508 #480                                               | **Incorporadas** — `displayServer`, `permissions`, `postinst.sh`, service do systemd e entitlements identicos                         |
+| OCR / credencial explicita      | #454                                                    | **Incorporadas** — `_shared/env.ts`, `env_test.ts`, migration do placeholder e o teste de credencial identicos                        |
+| Deno Uint8Array                 | #479                                                    | **Incorporada** — `upload-recording-chunk` ja converte o buffer; o `deno.lock` da PR e anterior ao atual                              |
+| Forensics / FinOps / DR         | #475                                                    | **Incorporadas** — hooks, paginas, migrations e testes identicos; rota `/admin/forensics` viva em `AppRoutes.tsx:464`                 |
+| Docs e ajustes do time Copilot  | #569 #570 #571 #572 #568 #567 #565                      | Superadas: toda correcao de codigo delas ja esta na main; `fix-atalhos-duplicados` desfazia o drawer mobile da #576                   |
+
+Conclusao: **nenhuma linha de trabalho de agente ficou so nas PRs fechadas.**
+
+### O que a varredura ACHOU faltando (corrigido nesta rodada)
+
+- `edge-functions-covered` quebrado no `main` desde a #590: `sso-provision` publicado
+  fora de `src/config/edge-functions.ts` (58 funcoes publicadas, 57 no catalogo).
+- Item de menu que a PR #475 adicionava ("Regras de Alerta" -> `/alerts/rules`):
+  nao precisa. A main consolidou a tela em `/admin/violation-rules`, que ja tem
+  entrada em `AppSidebar.tsx:231` ("Regras de Violacao") e dialogo proprio de
+  "Nova regra" (`ViolationRulesPage.tsx:110`); `/alerts/rules` e `/alerts/rules/new`
+  sao redirects de compatibilidade (`AppRoutes.tsx:246-250`).
+- Rotas de detalhe sem link na lista: nenhuma. `/admin/ueba/settings` sai do botao
+  em `UEBADashboardPage.tsx:67`, `/reports/custom` dos botoes em
+  `ReportsPage.tsx:64,97`, e as rotas `/:id` saem das listas correspondentes.
+
+### RLS conferida no banco (204 tabelas em `public`)
+
+Todas com `rowsecurity`; exatamente 4 sem policy, todas de proposito e com
+`REVOKE ALL ... FROM anon, authenticated`: `cron_secrets` (segredo do header
+`x-cron-secret`, lido so por `service_role` em `_shared/auth.ts:118-150`),
+`rate_limit_buckets` (contador do `rate_limitTiered.ts`) e os dois `_arquivo_*`
+(quarentena da migration `20261127140000`). Nenhuma tabela de negocio esta aberta.
+
+## Atualizacao 12/12/2026 (3) - Live View fechado no lado-agente
+
+O unico elo que faltava do produto Live View era o agente: o painel abria a
+sessao em `live-view-authorize`, entrava no canal `live-view:{agent_id}` e
+esperava um `offer` que nenhum codigo no PC do colaborador produzia. Fechado na
+PR #598 com `supabase/functions/live-view-agent` (autenticada por `x-agent-key`,
+teto de 30 min decidido no backend), `desktop-agent/src/services/liveView.ts` +
+`liveViewProtocol.ts`, os overlays `renderer/live-view-consent.html` (consentimento
+com 45 s que vira o selo AO VIVO) e `renderer/live-view-signal.html` (Realtime +
+WebRTC), IPCs no preload e o item de tray "AO VIVO - Encerrar transmissao".
+
+Lacuna que continua aberta, de proposito: **teste ponta a ponta em maquina real**
+(agente pareado e transito TURN de producao). Typecheck, 10 testes Deno do
+`_shared` e os testes Vitest do protocolo nao cobrem `desktopCapturer`, permissao
+de midia nem ICE real.
+
+Nada de `screenRecorder` foi tocado: a decisao de 10/12/2026 (nao religar gravacao
+de tela sem desenho de autorizacao/retencao) continua valendo.
+
+## Atualizacao 12/12/2026 (4) - baselines baixados ao codigo
+
+Os três registros de dívida (scripts/ci/eslint-baseline.json,
+prettier-baseline.json, orphan-baseline.json) estavam congelados acima do
+código e continuavam contando dívida já paga. Baixados com --update-baseline:
+ESLint 1137 -> 957 ocorrências (180 removidas), Prettier 1279 -> 1277 arquivos
+(2 removidos), orfãos 568 (4 arquivos ganharam consumidor). Nenhuma regra foi
+afrouxada: os ratchets seguem acusando apenas dívida nova.
+
+## Atualizacao 12/12/2026 (5) - PRs antigas (#2..#248) conferidas: nenhuma perda
+
+A varredura da secao (2) cobriu as PRs fechadas recentes. Faltavam as antigas: das
+**84 PRs fechadas sem merge** do repositorio, 80 sao do Dependabot (`#2`..`#149`,
+`#248`, `#415`..`#549`) e quatro tem codigo proprio (`#12`, `#88`, `#106`, `#194`).
+
+- **#12** (`fix: critical auth/route bugs + full test suite green`, 1193 arquivos,
+  +56379/-32946): a base `56d9d77c7` esta na `main`, entao o que a PR entregava chegou
+  por outro caminho. Dos 1193 arquivos, **54 nao existem hoje**; todos foram lidos um
+  por um e nenhum e perda funcional (detalhe abaixo).
+- **#88** (`AGENTS.md` com o texto-mestre, secoes 1-7): superada — o `AGENTS.md` atual
+  tem 8 secoes e passa `check-claude-md-integrity`.
+- **#106** (teste temporario de provisionamento de runner): obsoleto por definicao.
+- **#194** (Deploy audita a integracao Vercel em vez de publicar sem `.vercel`):
+  incorporada — `deploy.yml:3-20` documenta o motivo e `deploy.yml:118-231` faz a
+  auditoria do deployment de producao por commit.
+- **Dependabot (80 PRs)**: superadas — a `main` esta na mesma versao ou acima, e o
+  repo instala com `npm ci`, entao troca de `package-lock` isolada nao entra.
+
+O que eram os 54 arquivos exclusivos da #12:
+
+- **Mocks ou teste sem fonte real**: `src/hooks/useTenant.ts` (tenant inventado por
+  `crypto.randomUUID()` a partir do hostname) e `src/test/external-db-bridge.test.ts`.
+- **Redundantes com implementacao melhor na `main`**: `useViolations` +
+  `violationService` (a `main` tem `useSecurityViolations.ts`, 8 consultas sobre
+  `security_violations`), `useActivityHistory` (`audit_log` + `AuditLogPage`),
+  `KeyboardShortcutsHelp` (`KeyboardShortcutsProvider.tsx`),
+  `NotificationCenter`/`NotificationsPanel`/`NotificationsDropdown` (sino do `Header` +
+  pagina de notificacoes), `SearchDrawer` (paleta em `Header.tsx:45`),
+  `EmployeeRow`/`EmployeeAlertItem` (a `EmployeesPage` tem os seus),
+  `TimelineViewer` (`ViolationTimelineDialog`, `ScreenshotViewerDialog`), os 7 widgets
+  de dashboard (a `main` usa o registro `DEFAULT_WIDGETS` de `useDashboardLayout`),
+  `HeatmapCalendar`/`ActivityHeatmap` (a `main` tem `components/dashboard/heatmaps.tsx`).
+- **Removidos de proposito por seguranca**: `external-db-bridge` (proxy generico com
+  `action` `query|insert|update|delete|rpc` e `table` arbitraria, apagado na #305 por
+  devolver a service role — `docs/agentes/banco.md:164`), `auto-categorize` (regras por
+  palavra-chave; a `main` categoriza de verdade em `AppCategoryManager` sobre
+  `productivity_categories`) e `get-policies`.
+- **Dependentes de feature desligada**: `SessionPlayback` (player de
+  `session_recordings`, 19 KB) so tem o que tocar quando a gravacao de tela for
+  religada — a decisao de 10/12/2026 continua valendo e o codigo segue em
+  `refs/pull/12/head`, nada foi apagado.
+- **Workflows**: `cd.yml` e `mobile-build.yml`, substituidos por `deploy.yml` e
+  `desktop-build.yml`.
+
+Conclusao: nenhuma linha funcional da #12 ficou so na PR. O `SessionPlayback` tambem
+nao e lacuna: a `SessionRecordingsPage` ja tem player proprio (`RecordingPlayer.tsx`,
+`<video>` sobre `createSignedUrls` de 600 s por trecho, com salto de trecho e
+`RecordingEventTimeline`) e a gravacao continua esta ligada desde a #602.
+
+## Atualizacao 12/12/2026 (6) - backlog herdado dos chats auditados: 5/5 verificados
+
+`~/projetos/_docs/passagem/Sentinela_V2-BACKLOG-HERDADO.md` listava cinco tarefas de
+02/12 como NAO VERIFICADAS. Conferidas no codigo atual:
+
+| item                              | veredito    | evidencia                                                                                                                                 |
+| --------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `API_URL` do desktop-agent        | feito       | `desktop-agent/src/config.ts:4` usa `jgnmwvzephsozsqmcpzb`; `docs/agentes/banco.md:16` registra a saida de `rmiznlzpbwqpbzaiyydw` na #154 |
+| testes com `grep`/shell Unix      | feito       | `src/test/improvements-verification.test.ts:7` replica a busca em Node, sem `execSync`                                                    |
+| token Vercel scope juca1          | obsoleto    | `deploy.yml:3-20` - producao sai da integracao Vercel <-> GitHub; o job so verifica o deployment do commit                                |
+| workflow Deploy (Sicoob)          | obsoleto    | arquivo nao existe no repo; runs orfas de branch deletada                                                                                 |
+| `MAPBOX_PUBLIC_TOKEN` em producao | sem impacto | nenhuma tela renderiza mapa: `useMapbox`/`useMapboxToken` sem chamador, `mapbox-gl` fora do `package.json`                                |

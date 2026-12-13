@@ -155,12 +155,9 @@ serve(async (req) => {
     );
   } catch (error) {
     console.error("award-gamification-points error:", error);
-    return new Response(
-      JSON.stringify({ error: "Internal server error", message: (error as Error).message }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      }
-    );
+    return new Response(JSON.stringify({ error: "Internal server error" }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 });

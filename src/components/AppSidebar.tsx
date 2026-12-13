@@ -23,6 +23,7 @@ import {
   MapPin,
   Clock,
   Route,
+  RefreshCw,
   Download,
   Key,
   Webhook,
@@ -129,6 +130,11 @@ const navSections: NavSection[] = [
     titleKey: "sections.analytics",
     items: [
       { icon: BarChart3, labelKey: "nav.analytics", path: ROUTES.ANALYTICS },
+      // As tres telas abaixo existem desde sempre e nao tinham entrada em menu
+      // nenhum: so a rota em AppRoutes.tsx. Eram inalcancaveis pela interface.
+      { icon: Timer, labelKey: "Produtividade", path: ROUTES.ANALYTICS_PRODUCTIVITY },
+      { icon: Monitor, labelKey: "Aplicativos", path: ROUTES.ANALYTICS_APPLICATIONS },
+      { icon: BarChart, labelKey: "Tendencias de Uso", path: ROUTES.ANALYTICS_TRENDS },
       { icon: FileText, labelKey: "nav.reports", path: ROUTES.REPORTS },
       { icon: FileText, labelKey: "Relatórios Agendados", path: "/reports/scheduled" },
       { icon: BarChart3, labelKey: "Métricas Personalizadas", path: "/reports/metrics" },
@@ -174,6 +180,11 @@ const navSections: NavSection[] = [
       { icon: FileSearch, labelKey: "Custódia da Prova", path: ROUTES.ADMIN_FORENSICS },
       { icon: Clock, labelKey: "Tempo de Foco", path: ROUTES.ADMIN_FOCUS_TIME },
       { icon: Fingerprint, labelKey: "SSO e Provisionamento", path: ROUTES.ADMIN_SSO },
+      {
+        icon: RefreshCw,
+        labelKey: "Sincronização de Fontes",
+        path: ROUTES.ADMIN_FONTES_SINCRONIZACAO,
+      },
       {
         icon: ClipboardCheck,
         labelKey: "Relatório de Ciência LGPD",
@@ -237,6 +248,11 @@ const navSections: NavSection[] = [
     titleKey: "sections.settings",
     items: [
       { icon: Settings, labelKey: "nav.settings", path: ROUTES.SETTINGS },
+      // Idem: telas completas (trocar senha, MFA, sessoes, IPs bloqueados;
+      // status das integracoes; plano e cobranca) sem entrada em menu nenhum.
+      { icon: Lock, labelKey: "Seguranca da Conta", path: ROUTES.SETTINGS_SECURITY },
+      { icon: Link2, labelKey: "Integracoes (Configuracoes)", path: ROUTES.SETTINGS_INTEGRATIONS },
+      { icon: CreditCard, labelKey: "Plano e Faturamento", path: ROUTES.SETTINGS_BILLING },
       { icon: Key, labelKey: "nav.apiKeys", path: ROUTES.SETTINGS_API },
       { icon: Book, labelKey: "Documentação API", path: "/docs/api" },
       { icon: DownloadCloud, labelKey: "Onboarding do Agente", path: "/agents/onboarding" },
@@ -244,8 +260,18 @@ const navSections: NavSection[] = [
   },
 ];
 
-export const AppSidebar = memo(function AppSidebar() {
+export const AppSidebar = memo(function AppSidebar({
+  embedded = false,
+  onNavigate,
+}: {
+  /** Renderiza dentro de um drawer (nao usa `fixed`, sempre expandido). */
+  embedded?: boolean;
+  /** Chamado ao clicar num item — usado pelo drawer para se fechar. */
+  onNavigate?: () => void;
+}) {
   const { sidebarCollapsed, toggleSidebarCollapse } = useUIStore();
+  // Dentro do drawer mobile o menu precisa estar sempre expandido.
+  const collapsed = !embedded && sidebarCollapsed;
   const { user } = useAuth();
   const location = useLocation();
   const { t } = useTranslation();
@@ -293,14 +319,16 @@ export const AppSidebar = memo(function AppSidebar() {
     <TooltipProvider delayDuration={0}>
       <aside
         className={cn(
-          "fixed top-0 left-0 z-40 flex h-full flex-col transition-all duration-300",
+          embedded
+            ? "relative flex h-full w-full flex-col"
+            : "fixed top-0 left-0 z-40 flex h-full flex-col transition-all duration-300",
           "border-r border-[hsl(var(--sidebar-border))] bg-[hsl(var(--sidebar-background))]",
-          sidebarCollapsed ? "w-[60px]" : "w-[252px]"
+          !embedded && (collapsed ? "w-[60px]" : "w-[252px]")
         )}
       >
         {/* ── Brand Header ── */}
         <div className="flex h-14 shrink-0 items-center justify-between px-3">
-          {!sidebarCollapsed ? (
+          {!collapsed ? (
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[hsl(var(--sidebar-primary))] to-[hsl(var(--accent))]">
                 <Shield className="h-4 w-4 text-white" />
@@ -314,7 +342,7 @@ export const AppSidebar = memo(function AppSidebar() {
               <Shield className="h-4 w-4 text-white" />
             </div>
           )}
-          {!sidebarCollapsed && (
+          {!collapsed && (
             <button
               onClick={toggleSidebarCollapse}
               className="rounded-md p-1 text-[hsl(var(--sidebar-muted))] transition-colors hover:bg-[hsl(var(--sidebar-accent))] hover:text-[hsl(var(--sidebar-foreground))]"
@@ -341,7 +369,7 @@ export const AppSidebar = memo(function AppSidebar() {
               return (
                 <div key={section.id} className={sectionIndex > 0 ? "mt-1" : ""}>
                   {/* ── Section Header ── */}
-                  {!sidebarCollapsed ? (
+                  {!collapsed ? (
                     <button
                       onClick={() => toggleSection(section.id)}
                       className={cn(
@@ -367,9 +395,9 @@ export const AppSidebar = memo(function AppSidebar() {
 
                   {/* ── Section Items ── */}
                   <AnimatePresence initial={false}>
-                    {(isOpen || sidebarCollapsed) && (
+                    {(isOpen || collapsed) && (
                       <motion.div
-                        initial={sidebarCollapsed ? false : { height: 0, opacity: 0 }}
+                        initial={collapsed ? false : { height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.15 }}
@@ -385,6 +413,7 @@ export const AppSidebar = memo(function AppSidebar() {
                             <NavLink
                               key={item.path}
                               to={item.path}
+                              onClick={onNavigate}
                               className={cn(
                                 "group relative flex items-center gap-2.5 rounded-md px-2 py-[7px] text-[13px] transition-all duration-150",
                                 isActive
@@ -408,14 +437,14 @@ export const AppSidebar = memo(function AppSidebar() {
                                     : "text-[hsl(var(--sidebar-muted))] group-hover:text-[hsl(var(--sidebar-foreground))]"
                                 )}
                               />
-                              {!sidebarCollapsed && <span className="truncate">{label}</span>}
+                              {!collapsed && <span className="truncate">{label}</span>}
                               {item.path === DISPUTE_METRICS_PATH && (
-                                <SlaAlertsBadge collapsed={sidebarCollapsed} />
+                                <SlaAlertsBadge collapsed={collapsed} />
                               )}
                             </NavLink>
                           );
 
-                          if (sidebarCollapsed) {
+                          if (collapsed) {
                             return (
                               <Tooltip key={item.path}>
                                 <TooltipTrigger asChild>{linkContent}</TooltipTrigger>
@@ -439,7 +468,7 @@ export const AppSidebar = memo(function AppSidebar() {
 
         {/* ── Footer ── */}
         <div className="shrink-0 border-t border-[hsl(var(--sidebar-border))] px-3 py-2">
-          {!sidebarCollapsed ? (
+          {!collapsed ? (
             <div className="flex items-center gap-2 px-1 py-1">
               <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[hsl(var(--sidebar-primary))] to-[hsl(var(--accent))] text-[10px] font-bold text-white">
                 {initials}

@@ -14,7 +14,7 @@
     },
     {
       "path": "desktop-agent/src/services/violationNotifier.ts",
-      "sha256": "d384cbd7af29279d1f49b2e8da80aa7f635c652cd6cedac934fc7f083a6edd81"
+      "sha256": "92c2d6f1f27f934ae29fef4a68b46936aa602b120c3232095c6062011743258f"
     },
     {
       "path": "public/sw-enhanced.js",
@@ -53,20 +53,8 @@
       "sha256": "28d86310dc7dd6c4dd919b2aa6cca808b843d48f480808afeb19d80990766e9d"
     },
     {
-      "path": "src/components/ActivityFeed.tsx",
-      "sha256": "e567c9dc6c3e5af6ed088fa856ab500a4b6ea97f1057b4381af7d503a83f4616"
-    },
-    {
-      "path": "src/components/ActivityHeatmap.tsx",
-      "sha256": "9fdf5256c4f6f5411d9f1c4e2908aa82648560221b10d25cbde1fb67b8e0cd81"
-    },
-    {
       "path": "src/components/ActivityTable.tsx",
       "sha256": "d7ca8f3ce23419e125d30fb290eab108e90fa2db4ebfc448c96b5bce598112a9"
-    },
-    {
-      "path": "src/components/ActivityTimeline.tsx",
-      "sha256": "81c1cd971e2317327a54b5c97e9b97715aeb288f4f17b3b344ad10b0bcf37f92"
     },
     {
       "path": "src/components/AddApplicationDialog.tsx",
@@ -165,16 +153,8 @@
       "sha256": "c49b9d01aacf40939a359627c5c0460cb5eb401ded52cab91500b38b078ff655"
     },
     {
-      "path": "src/components/CustomTooltip.tsx",
-      "sha256": "adcd8f5104abbb34bf24b69c92b8b21ba257f01f8e38e070d5da240df842607d"
-    },
-    {
       "path": "src/components/dashboard/AIInsights.tsx",
       "sha256": "c49b7eb2704398922c657d8ce6ec15c79210a6a2d64e552f092c390891f5472d"
-    },
-    {
-      "path": "src/components/dashboard/AlertSummaryWidget.tsx",
-      "sha256": "d6e4f9bb756d083307e66ddf3765a9c33dc07f5e2e527f0e628b0957f3c0d3d2"
     },
     {
       "path": "src/components/dashboard/chart/ChartAnnotations.tsx",
@@ -197,36 +177,8 @@
       "sha256": "931724c6c543aa414347a8f1435ef6219d140bc4a0efc5825d0416de7b06fdd7"
     },
     {
-      "path": "src/components/dashboard/DistributionWidget.tsx",
-      "sha256": "1f8fd333b176afc556838392834abacb799467ddcfdfd8cb460220e8ea937192"
-    },
-    {
-      "path": "src/components/dashboard/GoalProgressWidget.tsx",
-      "sha256": "ac52e0d66d1abbad5100838b8932e532b9854786d25a0409a86d6d7670092c78"
-    },
-    {
       "path": "src/components/dashboard/heatmaps.tsx",
       "sha256": "e7fa9f26a59163741b26ec77df55b5f9e41da677ed8c19bfa229e31c30c0a559"
-    },
-    {
-      "path": "src/components/dashboard/HeroMetrics.tsx",
-      "sha256": "84c2cbe51797ca01ecbc34b918e4ce0f7529f024f31472ab41bd560df85bd220"
-    },
-    {
-      "path": "src/components/dashboard/LeaderboardWidget.tsx",
-      "sha256": "b12fa5b9f4c449f5bc665bec752b88ba602ba01a4af6893ad2fd86d56ba5424a"
-    },
-    {
-      "path": "src/components/dashboard/LiveStatWidget.tsx",
-      "sha256": "b2c63559e3c44183a9560c4a0bf0c08e6105270cc4be3069ecaa528e7c525908"
-    },
-    {
-      "path": "src/components/dashboard/NotificationsWidget.tsx",
-      "sha256": "3fadabe59a0d5d57aea85cc6deb35b758cc056bc858ffefca6f194c6fab5e708"
-    },
-    {
-      "path": "src/components/dashboard/QuickTasksWidget.tsx",
-      "sha256": "119f5f978ccd54e023e753375067472620f0f98429a43661b1af84fb2042ded2"
     },
     {
       "path": "src/components/dashboard/RecentActivity.tsx",
@@ -239,14 +191,6 @@
     {
       "path": "src/components/dashboard/RecentViolations.tsx",
       "sha256": "3df6e31769e369a8148001fbadb97414d0e8fa820269292708ae287ce58f0c13"
-    },
-    {
-      "path": "src/components/dashboard/SystemStatusWidget.tsx",
-      "sha256": "8ac15a74f0ea6e8383a5f334f832b60c005a72fec66ccd06384901cf22858c57"
-    },
-    {
-      "path": "src/components/dashboard/UpcomingEventsWidget.tsx",
-      "sha256": "b65f869d402245705a3c91c7debe2aefb8d6c1fe0b78414e68575cb04b36e191"
     },
     {
       "path": "src/components/dashboard/widgets/ComparisonCard.tsx",
@@ -313,10 +257,6 @@
       "sha256": "a550d49db0441c4885862baadbdabf7053774db8434c3c5900aebfab2383ad4a"
     },
     {
-      "path": "src/components/employees/EmployeeTable.tsx",
-      "sha256": "3fd5fe62c5cf894ac3e8eef4b9cbe2cfdb3a0a19825918095dc232d97f799f84"
-    },
-    {
       "path": "src/components/exports/XlsxExportButton.tsx",
       "sha256": "8f7f450abb07af91a32d4d62772fecea3b0cba289f53a994fad9d60b820b8d15"
     },
@@ -341,36 +281,12 @@
       "sha256": "42043636b7c9b4f5928eb3a318746f5348b1e1a10c5e181d8279fddcb6386ee0"
     },
     {
-      "path": "src/components/Header.tsx",
-      "sha256": "510b4850b6c36c7c85496ef2f6c2b5b378556ea614ebbd5416f5e6830d0ded55"
-    },
-    {
       "path": "src/components/HealthMonitor.tsx",
       "sha256": "7dd3af68d704d0d06b0f98d1ab45f438a7f2ef5ede12faf4285cc3272e9b66cb"
     },
     {
-      "path": "src/components/HeatmapCalendar.tsx",
-      "sha256": "7f4f2cdd94d85920772ae98a2ed15ab410ad65281e35611f8e9ee7fad72652d3"
-    },
-    {
-      "path": "src/components/KeyboardShortcutsDialog.tsx",
-      "sha256": "3114278a83f59f46194b20a0db8eb9115ab90553d7effb0f394d188a8ef9df22"
-    },
-    {
-      "path": "src/components/KeyboardShortcutsHelp.tsx",
-      "sha256": "d7cea4c66ee1f5eddbd15447109a0fd323d17d4791701854f814d3941e673370"
-    },
-    {
-      "path": "src/components/KeyboardShortcutsProvider.tsx",
-      "sha256": "23b0337bf61dfdfea740237955b7ffc00d675ffc23d2734a277fb1c615599fed"
-    },
-    {
       "path": "src/components/KeystrokeActivityCard.tsx",
       "sha256": "2de1bd8fce07779b1884c27e84f3c26dafe1cbdc80800c89ab4a17b378523992"
-    },
-    {
-      "path": "src/components/KPIWidget.tsx",
-      "sha256": "82f5821f77a4f6043c57160894b23e2ca99852a0f826dce5707d0bbf11fa8385"
     },
     {
       "path": "src/components/layout/BottomNav.tsx",
@@ -382,7 +298,7 @@
     },
     {
       "path": "src/components/LiveViewCard.tsx",
-      "sha256": "539f99f524548302bd53c9b9072ea464ebfb7ec8c5570630c5b666a3441f5331"
+      "sha256": "dce67b918a0b53703e446f5b610151ed5702e8887d60f082f8e5ff648646d607"
     },
     {
       "path": "src/components/MFAEnroll.tsx",
@@ -395,18 +311,6 @@
     {
       "path": "src/components/MonitoringNotice.tsx",
       "sha256": "99e5924aecc2aa36fc6f793d3ea1a9f1b88c9d1284e31641e30c719698b4f727"
-    },
-    {
-      "path": "src/components/NotificationCenter.tsx",
-      "sha256": "ef16dfcb5612d244d80323c6ab6c4e7b8df852c0c09630a87b0cd6261189c1ef"
-    },
-    {
-      "path": "src/components/NotificationsDropdown.tsx",
-      "sha256": "530704441004b4e44d0bab72e31d7758f31f79976a25d4e5f3d9d03d11754056"
-    },
-    {
-      "path": "src/components/onboarding/OnboardingChecklist.tsx",
-      "sha256": "d00831e1e7e59134e67a6dd17f64ab7a2b20a2de0c3d88e0e56c5c50470ddfec"
     },
     {
       "path": "src/components/PolicyGate.tsx",
@@ -449,18 +353,6 @@
       "sha256": "73c349a928fb3719e67e0d8e8255d672a3018ef75465bdaa20bfdfc8b69597f5"
     },
     {
-      "path": "src/components/RealtimeActivityFilters.tsx",
-      "sha256": "9cf22acd0fafdbdeea4021f5b3f3a670a307d4003814e2e14dd437703e17352a"
-    },
-    {
-      "path": "src/components/RealtimeClicksCard.tsx",
-      "sha256": "950f26e0022e7b972d5a7d535a4952be92bd0436c91d01c45fe38815078bf7f8"
-    },
-    {
-      "path": "src/components/RealtimeKeystrokesCard.tsx",
-      "sha256": "c19da1275b44a9ded2db3ad86edae49a9e8184bda848acfe5d96700deccdaa02"
-    },
-    {
       "path": "src/components/RecentAlerts.tsx",
       "sha256": "fa1d5bb60af07adafea59eefd1782850ce25222680a74b2f90928527e37aadec"
     },
@@ -485,16 +377,8 @@
       "sha256": "fb3b3a93684c663d4702d12228e5a0ca2ba24673f5ca4e48e0633f4320ccbd5e"
     },
     {
-      "path": "src/components/ScreenCapturesCard.tsx",
-      "sha256": "0b5981c2722ee43e01f24434284059300dfaa288b2e564f30369540e2702f829"
-    },
-    {
       "path": "src/components/ScreenshotGallery.tsx",
       "sha256": "38b59de91a100a01182c1e02db728d957a8550debd433afaba536ef7e077f7bc"
-    },
-    {
-      "path": "src/components/SearchDrawer.tsx",
-      "sha256": "d70ba0d8edb276ebf2e6626ec3aede1ffc360c16033757d1fbc3b8ea88684708"
     },
     {
       "path": "src/components/security/GeoBlockingManager.tsx",
@@ -561,10 +445,6 @@
       "sha256": "5deda16956db5b9a4587f9599ab515bd88885f47c364f86323e5f73bdff42c44"
     },
     {
-      "path": "src/components/security/SecurityAlertsTab.tsx",
-      "sha256": "c92b849e33c051b4aff293e1a5dd7ec9178ccc6250d9a1f5ae9b7255c9f7c784"
-    },
-    {
       "path": "src/components/security/SecurityAuditLog.tsx",
       "sha256": "ee757658ebb6eb8a4bb896505095cc06914445cc0aa776d02c10bc2241b862e3"
     },
@@ -590,23 +470,15 @@
     },
     {
       "path": "src/components/security/SessionTimeoutWarning.tsx",
-      "sha256": "ccbbbe770094ad837bf161b34dfbdfb290b7117082f50ae0c35c67e32d80461b"
+      "sha256": "7b0e4b1ecb564bfb902e23937a6630b7442539fcc89542e10edc85f20e96b32a"
     },
     {
       "path": "src/components/security/UnifiedMFAPanel.tsx",
       "sha256": "5d36120a8bb1dbf48270d1bfa6e6b6a8b1e8ed58b684f08195d8a303ff5b0a81"
     },
     {
-      "path": "src/components/security/UnifiedSecurityPanel.tsx",
-      "sha256": "7ff772c80808e828912bb569646658c26515d40c1f0fcc46c2e51c8e74d080e9"
-    },
-    {
       "path": "src/components/security/WebAuthnSettings.tsx",
       "sha256": "565489c4b7e501bab217e3d808a389a81221f6c96e62848ba35f3ddbf02e1652"
-    },
-    {
-      "path": "src/components/SessionPlayback.tsx",
-      "sha256": "75a4223e331d5584547641e1304000213f9a1fcfef2e7d6fb5192aaaa735968c"
     },
     {
       "path": "src/components/SettingsAuditLog.tsx",
@@ -661,16 +533,8 @@
       "sha256": "79fa437be8a387f7042165a49909a846d5477fbd318c8eba5c7f8a6d9db3b2ff"
     },
     {
-      "path": "src/components/timeline/ScreenshotViewerDialog.tsx",
-      "sha256": "058b7594eff17756bd5c8d30b96522224991897549a8a18e8322aa7a1719a561"
-    },
-    {
       "path": "src/components/timeline/TeamComparisonCard.tsx",
       "sha256": "62514bd1567d196defd6c8695acc3f0579a73f95a74793191bb129ae207585d0"
-    },
-    {
-      "path": "src/components/TimelineViewer.tsx",
-      "sha256": "971e16bbf1b32bacb8af2836e44175412835063793b566f10b31f5f9c278ec7a"
     },
     {
       "path": "src/components/TopEmployeesList.tsx",
@@ -765,20 +629,12 @@
       "sha256": "8163c454a5fbd562c7d80e8b1f06698f941005c9ad6d5f49d4b2e6e8a25a25c0"
     },
     {
-      "path": "src/components/ui/ImageGallery.tsx",
-      "sha256": "1ee530f0641a54696ae92854f8327542fc4210d6e21b36e56f719522bd69e44b"
-    },
-    {
       "path": "src/components/ui/InfiniteScrollList.tsx",
       "sha256": "ef9ab4eb26e21f4a75b60e097aee0d943123175b1007a108cd75ec3090990364"
     },
     {
       "path": "src/components/ui/InfoCard.tsx",
       "sha256": "8f342faf8e6800454d04a959658c990630af0c6e05c4902864b24452cfced44a"
-    },
-    {
-      "path": "src/components/ui/input.tsx",
-      "sha256": "b40498fdede4d78aa3d907844a27401a7c34ebd970261847c568ab2ea3a1a1a8"
     },
     {
       "path": "src/components/ui/KanbanBoard.tsx",
@@ -790,7 +646,7 @@
     },
     {
       "path": "src/components/ui/loading.tsx",
-      "sha256": "4af14701cb767e8b5ec2c4d4b7c54c8492adb043eafeadb55397733ff02a7830"
+      "sha256": "3973896a8d9c5097b38d14c13cd6183e8cf87ec41d6bb4ac514c60fcc908564c"
     },
     {
       "path": "src/components/ui/LoadingStates.tsx",
@@ -830,23 +686,15 @@
     },
     {
       "path": "src/components/ui/PullToRefresh.tsx",
-      "sha256": "9333da2da80bee95a6f7216c968bf4436ac895becbf4d3defe5ed368b2f9f5b7"
+      "sha256": "bb85cef8c5b5cbba721498aac2ab6d1d737cd29372d1211f77b5f112612ce1e9"
     },
     {
       "path": "src/components/ui/resizable.tsx",
       "sha256": "d0b54f001ca5bcdc73f6237596f2a29679fe79ec5e9aa5f85646f792b0d12a2e"
     },
     {
-      "path": "src/components/ui/RichTextEditor.tsx",
-      "sha256": "f8917eaed23f5e5c7696b6274fdd9f4ff49b8c143df10b606379ce5090ffe2eb"
-    },
-    {
       "path": "src/components/ui/SearchAutocomplete.tsx",
       "sha256": "e683c9f0dc253140e3141ba07c243b7b1c465cae68502a4d77a764a7c5e4e93d"
-    },
-    {
-      "path": "src/components/ui/SearchInput.tsx",
-      "sha256": "0fc4a196e83e2e09bfb4619a72d459255cce1d1ad85bdb0f867711f220d8672e"
     },
     {
       "path": "src/components/ui/SecurityScoreDashboard.tsx",
@@ -859,10 +707,6 @@
     {
       "path": "src/components/ui/Spinner.tsx",
       "sha256": "0e5727ed85050d3541bb2a8faf4da771fb555d3212ca10d4a697f76126dfb43f"
-    },
-    {
-      "path": "src/components/ui/StatCard.tsx",
-      "sha256": "ad6b0d2c2ff69ae503d03bf61b6a6ab220c6005897f1634fe67970ec3cb6a55a"
     },
     {
       "path": "src/components/ui/StatusBadge.tsx",
@@ -910,7 +754,7 @@
     },
     {
       "path": "src/components/user/UserMenu.tsx",
-      "sha256": "4d8cc81a32793f0b26fb2cdab087af2bb4d1d214ad953155ceef0cb0a1f8f106"
+      "sha256": "7eb98e6e3f6894e7f45534f5e99414d8361b230c3fd05e9e64581509c6ed8d46"
     },
     {
       "path": "src/components/ViolationCommentsPanel.tsx",
@@ -923,10 +767,6 @@
     {
       "path": "src/components/violations/ViolationDisputeDialog.tsx",
       "sha256": "0ac2278c2d5817812ce795109889b8bd5eebe292f3c294c2d9cb547815714517"
-    },
-    {
-      "path": "src/components/violations/ViolationTimelineDialog.tsx",
-      "sha256": "73a7d1a55a0c57d0d791138d894d82f15ef852692d4d83daee825c35b5fc7224"
     },
     {
       "path": "src/components/ViolationsBySeverityChart.tsx",
@@ -967,14 +807,6 @@
     {
       "path": "src/hooks/use-toast.ts",
       "sha256": "0602ac84d95719f2a27075ce60333db73128e09c0b07365dce7f9c77441c9d7c"
-    },
-    {
-      "path": "src/hooks/useActivityHistory.ts",
-      "sha256": "d184fb022b8331cff5eda902196d3c29b9676c66266bd99540225f24c0d062b5"
-    },
-    {
-      "path": "src/hooks/useActivityTimeline.ts",
-      "sha256": "8f68cf857850fab40723f43fba4e388210ccf033ba941a95f81011860d78ae6c"
     },
     {
       "path": "src/hooks/useAlert.ts",
@@ -1105,14 +937,6 @@
       "sha256": "7b4923c05dbecb678918fd6e556891a0fa2079e99e7c2e0cfd74a2faf7178ccf"
     },
     {
-      "path": "src/hooks/useDashboardPage.ts",
-      "sha256": "590ceb261fedc44fe36ce39afe97709bd4fb51961fcd186cecb515d44637abb9"
-    },
-    {
-      "path": "src/hooks/useDataExportPage.ts",
-      "sha256": "a91c0270e08e054013d49da894d9e34da87e7969f336f2ec501436f654462a9e"
-    },
-    {
       "path": "src/hooks/useDataRetention.ts",
       "sha256": "4541faacde3e443ae85ea7fd3e12fbd2606511be5a647f3d1acd977be27c5542"
     },
@@ -1158,7 +982,7 @@
     },
     {
       "path": "src/hooks/useEmployeesPage.ts",
-      "sha256": "02cc3824c342e39c5e897464837cc0a7f4f6eb4fb40af7d1e2ec54a603b147d5"
+      "sha256": "b31220930749768ce87495dd29744433e9d3675ed19f683bb234800a9ae23234"
     },
     {
       "path": "src/hooks/useEvent.ts",
@@ -1222,11 +1046,7 @@
     },
     {
       "path": "src/hooks/useGlobalShortcuts.ts",
-      "sha256": "17b5f9e59d37ff5d0e19582f554a034f44cac93657bc777da812b3cc3a88381a"
-    },
-    {
-      "path": "src/hooks/useGranularPermissions.ts",
-      "sha256": "61e2e5688f606b2b4bce268431a5350b410640129bc98874d8c0ab0bd4c1b98c"
+      "sha256": "49cacd420684f77d892c385630aa42f6d46879f01a57f619e2db17d357cfab9a"
     },
     {
       "path": "src/hooks/useHeatmap.ts",
@@ -1321,10 +1141,6 @@
       "sha256": "f92c1db65d2e57c182032740fc0937e5a2af74ae2ef0020d1ed4bbcf3fbce3d3"
     },
     {
-      "path": "src/hooks/useNotifications.ts",
-      "sha256": "bf5eb5b29646543ba2571edcc447ad63008f1bdc65e01d0ab67597e8b5f23040"
-    },
-    {
       "path": "src/hooks/useOffline.ts",
       "sha256": "7853235178ad49fb380e59b51dbcf3df83bffcb43216c36a03a63f860c7f5eee"
     },
@@ -1410,7 +1226,7 @@
     },
     {
       "path": "src/hooks/useSavedFilters.ts",
-      "sha256": "ef35d5937caa65bd0b6b12a53b61c552477d9cfebf22fe4d4981bcc72c54756e"
+      "sha256": "1b0825079cad242992c1348863351751814b79fbf2bc3c984b991c741606a65a"
     },
     {
       "path": "src/hooks/useSchema.ts",
@@ -1489,10 +1305,6 @@
       "sha256": "30961eaa4c15a5abd59ecbc4626c0f3a2de8e1986db03df9ae1cd5cc344dc777"
     },
     {
-      "path": "src/hooks/useTenant.ts",
-      "sha256": "ef0b9b2afa21aaf18055fca43c8c2c8568aacf925e3cd08873a21204b858999e"
-    },
-    {
       "path": "src/hooks/useThreatLevel.ts",
       "sha256": "a8440a64a94f8221fec51320f69c831f8cbfbc9a7b52326110e47089d5c099bb"
     },
@@ -1529,10 +1341,6 @@
       "sha256": "b2feb5d2ce66dd800cdc6161b7c1c39a22d46bf5b24d4f7a4b70b8a08fbeccba"
     },
     {
-      "path": "src/hooks/useViolations.ts",
-      "sha256": "b63e54a7cd13dc0bf931a91b6372707c6915d071e9c99f25326dd2f741200eb5"
-    },
-    {
       "path": "src/hooks/useViolationsRealtime.ts",
       "sha256": "4efdfb772f30d1387ff54408d4d24fd1c746a9fdb3c15e4821ab48a04f219315"
     },
@@ -1545,20 +1353,12 @@
       "sha256": "359bc7c1968bbc7fc50efc98493948f27d564d3d929878cf8cd3039bbfd06f79"
     },
     {
-      "path": "src/hooks/useWebhooksPage.ts",
-      "sha256": "e56de85e8b0479c14c56054551a4b08714c10c3809675a848f0c71a2a7e32e9e"
-    },
-    {
       "path": "src/hooks/useWebSocket.ts",
       "sha256": "b2aa9579c7e2925b84dc3929ada85575c663021acf38c263722ea18f3954d0fa"
     },
     {
       "path": "src/hooks/useWorkHours.ts",
       "sha256": "c8c1f983bd479fa093a5e82a167566fb8b6f08c42b84c8348af61263c0b323c9"
-    },
-    {
-      "path": "src/layouts/MainLayout.tsx",
-      "sha256": "ff8f16975149f9e571d8aa152b3d02a845dabc9eee8e0d59e34b70d41d34a078"
     },
     {
       "path": "src/lib/errorTracker.ts",
@@ -1594,7 +1394,7 @@
     },
     {
       "path": "src/pages/__tests__/Employees.test.tsx",
-      "sha256": "8345dda57fffb4cc672a87737fd58e0ec9bde04eed3d1d8e73004f10de4e096d"
+      "sha256": "c4c904c55768531877bce3949ffbd128da33d44cd79a576479afbb8ec89c22d1"
     },
     {
       "path": "src/pages/__tests__/ForgotPassword.test.tsx",
@@ -1622,7 +1422,7 @@
     },
     {
       "path": "src/pages/__tests__/Violations.test.tsx",
-      "sha256": "2734cf7fbf62b2a49c88edef080726a9bfc84daf468a716e36e27bf17f754fd7"
+      "sha256": "aed59ca5e5996d5563eaff6751213454e89f8acf7af94b303e0b826be74a539a"
     },
     {
       "path": "src/pages/admin/DisputeEscalationAuditPage.tsx",
@@ -1714,19 +1514,15 @@
     },
     {
       "path": "src/pages/AttendancePage.tsx",
-      "sha256": "2d266f5839f9c5bcf54c90e58267f92c201bf1143f629cba794730d6a4224792"
+      "sha256": "e45e111e76d6ff4117a04152b78591f341e57fcb3ef6ff3208600a4bea7dcaec"
     },
     {
       "path": "src/pages/AuditLogPage.tsx",
-      "sha256": "068e1947abd12c2aa532fdf7c48cefa403d86fb7ba2676bceda77f9259092e63"
+      "sha256": "9ad6823dcdb707d16224c2a696bb2924eb463a256fe078ce2b01cc9c9c6a524d"
     },
     {
       "path": "src/pages/dashboard/DashboardCards.tsx",
       "sha256": "c88c6897706b78061eadfa994df4c049bd71c55be00610c851e6ec04b7006076"
-    },
-    {
-      "path": "src/pages/DepartmentsPage.tsx",
-      "sha256": "08576fac95f271b2ec7e3a2253f18d84e1c51dde488399327244f01e45bc0dfa"
     },
     {
       "path": "src/pages/dev/LiveViewSimulatorPage.tsx",
@@ -1737,28 +1533,16 @@
       "sha256": "b085aa08697c7591370e45bc317bf7c2fae25f68b2541c14cda89be3d4bc11b4"
     },
     {
-      "path": "src/pages/DevicesPage.tsx",
-      "sha256": "8815572e859e66efd5bd51725aef00c2db9a96aadbfcd4b22702a06ef1555414"
-    },
-    {
       "path": "src/pages/EmployeesPage.tsx",
-      "sha256": "e61b16c0175fdd5d76872cba83959f367a8eb6b2004c8b64f46f9e3b714d0f0f"
+      "sha256": "b4005f4f5f76c7cb26748243d5c65f7d35cb936b29fe99a6259ff4d5f03a57a0"
     },
     {
       "path": "src/pages/GeofenceViolationsPage.tsx",
       "sha256": "bcb34fadb6fea84e886eca731bfd75cd82237c3a0941d5f23668d9cca93467d3"
     },
     {
-      "path": "src/pages/LiveViewPage.tsx",
-      "sha256": "2eae330dd4b7dfe15a340958faa309911ec06cccf109a815f752d529d84cb9a4"
-    },
-    {
       "path": "src/pages/MonitoringPage.tsx",
-      "sha256": "25cb7310365fd7ac6fa60a21b04ec025c36fb244c4723f266d8f890bdd47f793"
-    },
-    {
-      "path": "src/pages/NotFoundPage.tsx",
-      "sha256": "d97e3700f93776a6984bdbc0e297b58eb2389aedb6f16b6694471c176b15fafe"
+      "sha256": "dd354e88a81dfd687be409dbaef91590481d3d54d5af0007d72cce5eb45faa36"
     },
     {
       "path": "src/pages/OrgChartPage.tsx",
@@ -1778,19 +1562,7 @@
     },
     {
       "path": "src/pages/ViolationsPage.tsx",
-      "sha256": "d694f4026d442f9dad9f2ac6b37c59bc39a3a42d8d268ee564492dacd7152cd8"
-    },
-    {
-      "path": "src/providers/AuthDependentProviders.tsx",
-      "sha256": "ba29df18481675e95744369e2d3073c68f03c9ca4692c14be674ff97f98e86ca"
-    },
-    {
-      "path": "src/providers/AuthProvider.tsx",
-      "sha256": "28a6cce8818bb273f8c7cdfdcb9372814dbc1e57cd12e8f40bfdfadb4ff50f2f"
-    },
-    {
-      "path": "src/services/analyticsService.ts",
-      "sha256": "bf0674c6cb04dc1aebdfddc98a3c31f39a247b6042e9f18e845fb81a348a651f"
+      "sha256": "93c60d4ae08790b41397cde2e9f379687f0f194a835a3389991d52d404420c9c"
     },
     {
       "path": "src/services/authService.ts",
@@ -1851,10 +1623,6 @@
     {
       "path": "src/test/hooks-core.test.ts",
       "sha256": "030dabb4ecc0b102328ee173f56ded3a3fb5719d48d34baeb6725d4eeccb3b54"
-    },
-    {
-      "path": "src/test/i18n.test.ts",
-      "sha256": "aa0d4b806034b3e0b8fa0ddc3428a1c2ae987760f4a321e9e3cb4d22a1f49715"
     },
     {
       "path": "src/test/security-extended.test.ts",
@@ -1946,7 +1714,7 @@
     },
     {
       "path": "supabase/functions/agent-collector/index.ts",
-      "sha256": "4047b930a1248a4ba6c198d573934ddaafe222497f9dd0018a30d066c8a27d9a"
+      "sha256": "ce17e74e9b89d0f199a5218c47b19026ebaa53cbe8e45ae305dc27a805f18f05"
     },
     {
       "path": "supabase/functions/analyze-activity/index.ts",
@@ -1954,15 +1722,15 @@
     },
     {
       "path": "supabase/functions/dlp-incident-report/index.ts",
-      "sha256": "f2d645f0b117c010f416ceb7a4e5ffeac4b9603ebcc66e764f6f2c9f281abfbc"
+      "sha256": "3542ab25f50bd0ff8c0b81e682f1e8d3e7f7d90fd19dcf71c3fb774a893ae6f2"
     },
     {
       "path": "supabase/functions/dlp-policy-sync/index.ts",
-      "sha256": "20e14dd6eb943b7f6dd7de6b781a9dd0ac3f5ac056f46094a4e6059d3eafc78f"
+      "sha256": "8aaba239d98ffacf2e2c786dc98deebe44a1f3c692c0a081ca93fea107605f2a"
     },
     {
       "path": "supabase/functions/escalate-dispute-sla/index.ts",
-      "sha256": "77c726cff4aa1b0d9a276542449285047f399496bb429ce58c49a3fbdbdfc3ec"
+      "sha256": "7ce6805477b1be41d3d87fa7ab541253076d38323fe65836f5734790d52619c0"
     },
     {
       "path": "supabase/functions/generate-insights/index.ts",
@@ -1978,19 +1746,15 @@
     },
     {
       "path": "supabase/functions/notify-dispute-decision/index.ts",
-      "sha256": "a8796851307f66c495ae2e0165e2aef9cf653b8849eaeea038a9ba0f8f0b3a58"
-    },
-    {
-      "path": "supabase/functions/notify-new-device/index.ts",
-      "sha256": "2c324a36928a1cb54c35c0635a3413c851ad0f7ba8b3ce2efdc555f8389cc8f6"
+      "sha256": "d3954619944e530a1036c81f3b04e13a1df9c51c50da607a3708e60e6a3ce78d"
     },
     {
       "path": "supabase/functions/ocr-screenshot/index.ts",
-      "sha256": "ec32c4200e091ec797163d198ba0f396041fcb07244f96588a07d587038dc19a"
+      "sha256": "6145c583f3191fd77390f58ea58fe67e821e4c4947289cf79a29bc533074425a"
     },
     {
       "path": "supabase/functions/send-password-reset/index.ts",
-      "sha256": "df46a9b64f5d71f433fcb8c1345df45c8fa8dddf7edfbf50f39eadb00e59b001"
+      "sha256": "694339b83ceb6a86aae21b047310e9b71845fa9f856060de27263ac8b4730b70"
     },
     {
       "path": "supabase/functions/send-webhook/index.ts",
@@ -2010,7 +1774,7 @@
     },
     {
       "path": "supabase/functions/validate-agent-key/index.ts",
-      "sha256": "66cda4152ce76979d6a27d565c562f534ed4e2ee4b5ee09820b8021f4d550350"
+      "sha256": "e1dfdddeb78dbaea5aecec519b6e11093c57711b63b1dd39f5fe250d709567f7"
     }
   ],
   "issues": [
@@ -2715,62 +2479,6 @@
       "contextHash": "a316af27f01cae078c46724787f6e553493e2678905be9fc8039020308c3cede"
     },
     {
-      "file": "src/components/ActivityFeed.tsx",
-      "line": 123,
-      "column": 5,
-      "endLine": 131,
-      "endColumn": 6,
-      "severity": 2,
-      "ruleId": "jsx-a11y/click-events-have-key-events",
-      "messageId": null,
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "spanHash": "56ad241569cf4d84813517333af030a0d8ff9f35fa10646c1096eddfbb312c56",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "cc41f7b806701271fa4eea0780eda3877bfbfd284ca6808a59c55d55f283d650"
-    },
-    {
-      "file": "src/components/ActivityFeed.tsx",
-      "line": 123,
-      "column": 5,
-      "endLine": 131,
-      "endColumn": 6,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-static-element-interactions",
-      "messageId": null,
-      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "spanHash": "56ad241569cf4d84813517333af030a0d8ff9f35fa10646c1096eddfbb312c56",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "cc41f7b806701271fa4eea0780eda3877bfbfd284ca6808a59c55d55f283d650"
-    },
-    {
-      "file": "src/components/ActivityFeed.tsx",
-      "line": 207,
-      "column": 10,
-      "endLine": 207,
-      "endColumn": 25,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'DateGroupHeader' is defined but never used.",
-      "spanHash": "51ffd07247d50b0940675141b40873ae9a6ead558e7a884defbc3e34aacfc674",
-      "lineHash": "b832b35ea0a3e5056cb05b4b918ecf62d6c1c850448123be91a7a9600a41e528",
-      "contextHash": "81f2bb83cf215de4efa0ca49f91846ee321e836c7871779ddea3cc03d417c663"
-    },
-    {
-      "file": "src/components/ActivityHeatmap.tsx",
-      "line": 2,
-      "column": 1,
-      "endLine": 2,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "2d80a95e5996533d699aecbaa630c54b36cef73c24559b2ca69a7d24c74169be",
-      "lineHash": "2d80a95e5996533d699aecbaa630c54b36cef73c24559b2ca69a7d24c74169be",
-      "contextHash": "c8c26750cc483b44d5aaa6f779d8a37feae46b580ef592a5118f1550ad7daee1"
-    },
-    {
       "file": "src/components/ActivityTable.tsx",
       "line": 6,
       "column": 1,
@@ -2783,20 +2491,6 @@
       "spanHash": "ca8dff7d39a4f8ee8d064923d158f4cc45115eef50e75fe4d46cdaeb80e92602",
       "lineHash": "ca8dff7d39a4f8ee8d064923d158f4cc45115eef50e75fe4d46cdaeb80e92602",
       "contextHash": "55fb2728bd2a47c6fabfc36320d8898f61aa08a43d0d0771d0b67d69e6eb878c"
-    },
-    {
-      "file": "src/components/ActivityTimeline.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 39,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./Skeleton` import should occur before import of `@/hooks`",
-      "spanHash": "96ebae883c4ad6a670532c30b59ba79b258b84e770463683a6573c84f8e96401",
-      "lineHash": "96ebae883c4ad6a670532c30b59ba79b258b84e770463683a6573c84f8e96401",
-      "contextHash": "36a11dfb27f64b5e8aa7db98d841d2b7d8e048afd75af02a311f9d4953b87239"
     },
     {
       "file": "src/components/AddApplicationDialog.tsx",
@@ -3625,20 +3319,6 @@
       "contextHash": "dc03dd871c516f23048d783a42a2dd40004ddd03e95121a17ac981d99e6e475d"
     },
     {
-      "file": "src/components/CustomTooltip.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 75,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/tooltip`",
-      "spanHash": "67d291a64ead9287d3faee14ff4457d4888a6fbda13c48d1c69368591c4a0a08",
-      "lineHash": "67d291a64ead9287d3faee14ff4457d4888a6fbda13c48d1c69368591c4a0a08",
-      "contextHash": "1cffc65ad4d16c6fb1d2cb1cfb03b077de5d8971b626d6e8d5dbc615f2cc4aa3"
-    },
-    {
       "file": "src/components/dashboard/AIInsights.tsx",
       "line": 117,
       "column": 9,
@@ -3651,90 +3331,6 @@
       "spanHash": "8c3ceb1ef5e749fc256957280711fcf67df4dcccaad3076d33ca4eb797ab78e4",
       "lineHash": "8c3ceb1ef5e749fc256957280711fcf67df4dcccaad3076d33ca4eb797ab78e4",
       "contextHash": "691b16ccaf4ccfb4b7f864349101372363e1e838427f895079047624633362d6"
-    },
-    {
-      "file": "src/components/dashboard/AlertSummaryWidget.tsx",
-      "line": 4,
-      "column": 10,
-      "endLine": 4,
-      "endColumn": 15,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Badge' is defined but never used.",
-      "spanHash": "002474e368210827e5f71950ba7cb0b2cafa82d71b047c356f46d37dd276a5f3",
-      "lineHash": "1a5eaf82b9fe538f5c52ae1c57372d2b90f81d68b2c8d7045da2ecf63b8128e7",
-      "contextHash": "c87c044a7e42cb8d5667048801c0968dc8922503fb16d6dc092ae9b04c91e114"
-    },
-    {
-      "file": "src/components/dashboard/AlertSummaryWidget.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 88,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "d01754172fb144ed33f5a737ed5efe0db9b518c72d34df62ea4efeb65d94b88a",
-      "lineHash": "d01754172fb144ed33f5a737ed5efe0db9b518c72d34df62ea4efeb65d94b88a",
-      "contextHash": "84dd3a2e91a8c7b4e04679da75eb8b8457f5955a53c8891945f45001ed0b1a43"
-    },
-    {
-      "file": "src/components/dashboard/AlertSummaryWidget.tsx",
-      "line": 5,
-      "column": 25,
-      "endLine": 5,
-      "endColumn": 31,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Shield' is defined but never used.",
-      "spanHash": "480d4be7d61fe52bc31768ffaaffea7ad5db66ba8b699d30623c4726704cc646",
-      "lineHash": "d01754172fb144ed33f5a737ed5efe0db9b518c72d34df62ea4efeb65d94b88a",
-      "contextHash": "84dd3a2e91a8c7b4e04679da75eb8b8457f5955a53c8891945f45001ed0b1a43"
-    },
-    {
-      "file": "src/components/dashboard/AlertSummaryWidget.tsx",
-      "line": 5,
-      "column": 33,
-      "endLine": 5,
-      "endColumn": 44,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'CheckCircle' is defined but never used.",
-      "spanHash": "1903015d9c470d1ed470a826edc1cf8dfba445fe9d81ac9da9572dc8f3fb2d2b",
-      "lineHash": "d01754172fb144ed33f5a737ed5efe0db9b518c72d34df62ea4efeb65d94b88a",
-      "contextHash": "84dd3a2e91a8c7b4e04679da75eb8b8457f5955a53c8891945f45001ed0b1a43"
-    },
-    {
-      "file": "src/components/dashboard/AlertSummaryWidget.tsx",
-      "line": 5,
-      "column": 46,
-      "endLine": 5,
-      "endColumn": 53,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'XCircle' is defined but never used.",
-      "spanHash": "58f1ccd2e3763fea95abe9ca252dd6f389047a74c1aa85dd336b4447bb4e7fb7",
-      "lineHash": "d01754172fb144ed33f5a737ed5efe0db9b518c72d34df62ea4efeb65d94b88a",
-      "contextHash": "84dd3a2e91a8c7b4e04679da75eb8b8457f5955a53c8891945f45001ed0b1a43"
-    },
-    {
-      "file": "src/components/dashboard/AlertSummaryWidget.tsx",
-      "line": 5,
-      "column": 55,
-      "endLine": 5,
-      "endColumn": 65,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'TrendingUp' is defined but never used.",
-      "spanHash": "381091f7d5fbae96963a0a810649832f24149fc9d26a85e4ec4cb9c0c661ab65",
-      "lineHash": "d01754172fb144ed33f5a737ed5efe0db9b518c72d34df62ea4efeb65d94b88a",
-      "contextHash": "84dd3a2e91a8c7b4e04679da75eb8b8457f5955a53c8891945f45001ed0b1a43"
     },
     {
       "file": "src/components/dashboard/chart/ChartAnnotations.tsx",
@@ -3821,76 +3417,6 @@
       "contextHash": "95095ed406bab93e18e25fc4556cba684819620837d633a63f6fc9304c476ac2"
     },
     {
-      "file": "src/components/dashboard/DistributionWidget.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 73,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "54fd5c11c00b0682be96af68021b9977c654d8b9834595e9c58ee6e484babdfc",
-      "lineHash": "54fd5c11c00b0682be96af68021b9977c654d8b9834595e9c58ee6e484babdfc",
-      "contextHash": "818560a09401c517402493b359b0ac8d0149564dcdc19ae402141dc06dadbd57"
-    },
-    {
-      "file": "src/components/dashboard/DistributionWidget.tsx",
-      "line": 3,
-      "column": 31,
-      "endLine": 3,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'TrendingUp' is defined but never used.",
-      "spanHash": "381091f7d5fbae96963a0a810649832f24149fc9d26a85e4ec4cb9c0c661ab65",
-      "lineHash": "54fd5c11c00b0682be96af68021b9977c654d8b9834595e9c58ee6e484babdfc",
-      "contextHash": "818560a09401c517402493b359b0ac8d0149564dcdc19ae402141dc06dadbd57"
-    },
-    {
-      "file": "src/components/dashboard/DistributionWidget.tsx",
-      "line": 3,
-      "column": 43,
-      "endLine": 3,
-      "endColumn": 50,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Percent' is defined but never used.",
-      "spanHash": "716d633b125adb76832f17bee5bce63be33094820cd46ef1222cec4a7ae8eb58",
-      "lineHash": "54fd5c11c00b0682be96af68021b9977c654d8b9834595e9c58ee6e484babdfc",
-      "contextHash": "818560a09401c517402493b359b0ac8d0149564dcdc19ae402141dc06dadbd57"
-    },
-    {
-      "file": "src/components/dashboard/DistributionWidget.tsx",
-      "line": 4,
-      "column": 10,
-      "endLine": 4,
-      "endColumn": 12,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'cn' is defined but never used.",
-      "spanHash": "ff2082aa78aea80a27cb4fb91f0350153702c16dce790a77f0bb0bfbf6899977",
-      "lineHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
-      "contextHash": "420f178669717a6ebc0557eb5dda63a180e128205b7cebdda2d611ebfed20d70"
-    },
-    {
-      "file": "src/components/dashboard/GoalProgressWidget.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 74,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "a693df2e9d0dd4cb56cd74324fb1430509574ec926809245bfc887fae57b800a",
-      "lineHash": "a693df2e9d0dd4cb56cd74324fb1430509574ec926809245bfc887fae57b800a",
-      "contextHash": "4457257727418174c314d88294ecc16b15510c04f626d797dff9e1ed628bfb30"
-    },
-    {
       "file": "src/components/dashboard/heatmaps.tsx",
       "line": 1,
       "column": 16,
@@ -3931,244 +3457,6 @@
       "spanHash": "04baf0accb9cdac0b9006ce27a10329f2a822151c4a3efffeec862fb654fce9a",
       "lineHash": "04baf0accb9cdac0b9006ce27a10329f2a822151c4a3efffeec862fb654fce9a",
       "contextHash": "f0cc2e1252e6c8a2194dd1a6fad276ff82d59295916ea03d311af9c2f21a3457"
-    },
-    {
-      "file": "src/components/dashboard/HeroMetrics.tsx",
-      "line": 12,
-      "column": 3,
-      "endLine": 12,
-      "endColumn": 8,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Clock' is defined but never used.",
-      "spanHash": "93ff9273de4b131b4cc3187f9d59229bf3e2c50626cbc733f6e44e3cd7b47d25",
-      "lineHash": "93ff9273de4b131b4cc3187f9d59229bf3e2c50626cbc733f6e44e3cd7b47d25",
-      "contextHash": "7682cf2185175e2d51858409f33a2cf1571eca9691fe135e1f2bb675ffd63a0c"
-    },
-    {
-      "file": "src/components/dashboard/HeroMetrics.tsx",
-      "line": 7,
-      "column": 3,
-      "endLine": 7,
-      "endColumn": 13,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'TrendingUp' is defined but never used.",
-      "spanHash": "381091f7d5fbae96963a0a810649832f24149fc9d26a85e4ec4cb9c0c661ab65",
-      "lineHash": "cda33652241a12cc6cf7c08bde3a6f3252622a71aeee21c4d7b8a56120e31e61",
-      "contextHash": "08e46d9d09cb6c6a03c9b6c286bfd5f29ffd57943202e8020efa14430e751aef"
-    },
-    {
-      "file": "src/components/dashboard/HeroMetrics.tsx",
-      "line": 8,
-      "column": 3,
-      "endLine": 8,
-      "endColumn": 15,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'TrendingDown' is defined but never used.",
-      "spanHash": "4e35f48651c38f1662eee46fa93b706a84819b97d0a96fe5b44b47f6a0ceaa13",
-      "lineHash": "60aaaab985089e7786b8c3b2565cd0ec669abb00b48ab627fa64e8bedbb8da3a",
-      "contextHash": "82d03c8819de8fa09d6f797c7367d6ebc65925aec2bc645ecd2b7514add32a05"
-    },
-    {
-      "file": "src/components/dashboard/LeaderboardWidget.tsx",
-      "line": 11,
-      "column": 115,
-      "endLine": 11,
-      "endColumn": 159,
-      "severity": 2,
-      "ruleId": "react/jsx-key",
-      "messageId": "missingArrayKey",
-      "message": "Missing \"key\" prop for element in array",
-      "spanHash": "514b45aa41748b5d84189cd8d014b31dc268852c990aa21fdeccb37c0d2bf6de",
-      "lineHash": "668cf962ef1adcb988f24ea483fe7754a5ecfcb6c8c44d8505788528d0453433",
-      "contextHash": "a68ab54f7835cc5d63fb8cb6712299a784e4a08702823d64b4ae56e1b85926ba"
-    },
-    {
-      "file": "src/components/dashboard/LeaderboardWidget.tsx",
-      "line": 11,
-      "column": 22,
-      "endLine": 11,
-      "endColumn": 68,
-      "severity": 2,
-      "ruleId": "react/jsx-key",
-      "messageId": "missingArrayKey",
-      "message": "Missing \"key\" prop for element in array",
-      "spanHash": "4f98e8ed9e6bca3256dd158004e98d7deeae114a5cef5b251bcfdc4cc486d3a7",
-      "lineHash": "668cf962ef1adcb988f24ea483fe7754a5ecfcb6c8c44d8505788528d0453433",
-      "contextHash": "a68ab54f7835cc5d63fb8cb6712299a784e4a08702823d64b4ae56e1b85926ba"
-    },
-    {
-      "file": "src/components/dashboard/LeaderboardWidget.tsx",
-      "line": 11,
-      "column": 70,
-      "endLine": 11,
-      "endColumn": 113,
-      "severity": 2,
-      "ruleId": "react/jsx-key",
-      "messageId": "missingArrayKey",
-      "message": "Missing \"key\" prop for element in array",
-      "spanHash": "9471ef1a07b774f76fb825d492f74ee5437236a21f9484b552bd992e3e1cf9d2",
-      "lineHash": "668cf962ef1adcb988f24ea483fe7754a5ecfcb6c8c44d8505788528d0453433",
-      "contextHash": "a68ab54f7835cc5d63fb8cb6712299a784e4a08702823d64b4ae56e1b85926ba"
-    },
-    {
-      "file": "src/components/dashboard/LeaderboardWidget.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 59,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "836adb5ef3c0e94431e5944e6bbb60cc910392642c600059147520d67bce936a",
-      "lineHash": "836adb5ef3c0e94431e5944e6bbb60cc910392642c600059147520d67bce936a",
-      "contextHash": "edcb554a4cc113b3dd136c701a76c00c15ccd4163978ba4a031772ee347236e8"
-    },
-    {
-      "file": "src/components/dashboard/LiveStatWidget.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 90,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "fab51d1548aa5812656660caea0062998af827aa97483185c12210d5241bf43d",
-      "lineHash": "fab51d1548aa5812656660caea0062998af827aa97483185c12210d5241bf43d",
-      "contextHash": "7a01fb56cbbcf1688496f72ffc43425805ad10f0b0abbc1bc3a3b555e79aa8b8"
-    },
-    {
-      "file": "src/components/dashboard/LiveStatWidget.tsx",
-      "line": 4,
-      "column": 20,
-      "endLine": 4,
-      "endColumn": 25,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Users' is defined but never used.",
-      "spanHash": "6b0cc904d081a8c11cfdaec667f05132cbfa8a57f5040d27d5fc0f2fc50d0dc6",
-      "lineHash": "fab51d1548aa5812656660caea0062998af827aa97483185c12210d5241bf43d",
-      "contextHash": "7a01fb56cbbcf1688496f72ffc43425805ad10f0b0abbc1bc3a3b555e79aa8b8"
-    },
-    {
-      "file": "src/components/dashboard/LiveStatWidget.tsx",
-      "line": 4,
-      "column": 27,
-      "endLine": 4,
-      "endColumn": 33,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Shield' is defined but never used.",
-      "spanHash": "480d4be7d61fe52bc31768ffaaffea7ad5db66ba8b699d30623c4726704cc646",
-      "lineHash": "fab51d1548aa5812656660caea0062998af827aa97483185c12210d5241bf43d",
-      "contextHash": "7a01fb56cbbcf1688496f72ffc43425805ad10f0b0abbc1bc3a3b555e79aa8b8"
-    },
-    {
-      "file": "src/components/dashboard/LiveStatWidget.tsx",
-      "line": 4,
-      "column": 35,
-      "endLine": 4,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'AlertTriangle' is defined but never used.",
-      "spanHash": "fdc541c793e31d9d9dabaf6f8b20c685d9ec1305012871680ead0521c2a765fc",
-      "lineHash": "fab51d1548aa5812656660caea0062998af827aa97483185c12210d5241bf43d",
-      "contextHash": "7a01fb56cbbcf1688496f72ffc43425805ad10f0b0abbc1bc3a3b555e79aa8b8"
-    },
-    {
-      "file": "src/components/dashboard/LiveStatWidget.tsx",
-      "line": 4,
-      "column": 62,
-      "endLine": 4,
-      "endColumn": 67,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Clock' is defined but never used.",
-      "spanHash": "93ff9273de4b131b4cc3187f9d59229bf3e2c50626cbc733f6e44e3cd7b47d25",
-      "lineHash": "fab51d1548aa5812656660caea0062998af827aa97483185c12210d5241bf43d",
-      "contextHash": "7a01fb56cbbcf1688496f72ffc43425805ad10f0b0abbc1bc3a3b555e79aa8b8"
-    },
-    {
-      "file": "src/components/dashboard/NotificationsWidget.tsx",
-      "line": 14,
-      "column": 50,
-      "endLine": 14,
-      "endColumn": 60,
-      "severity": 2,
-      "ruleId": "react-hooks/purity",
-      "messageId": null,
-      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/dashboard/NotificationsWidget.tsx:14:50 12 | const unreadCount = notifications.filter(n => !n.read).length; 13 | const typeColors = { info: 'bg-blue-100 text-blue-800 border-blue-200', warning: 'bg-yellow-100 text-yellow-800 border-yellow-200', success: 'bg-green-100 text-green-800 border-green-200', error: 'bg-red-100 text-red-800 border-red-200' }; > 14 | const formatTime = (d: Date) => { const diff = Date.now() - d.getTime(); if (diff < 60000) return 'Now'; if (diff < 3600000) return `${Math.floor(diff/60000)}m`; if (diff < 86400000) return `${Math.floor(diff/3600000)}h`; return d.toLocaleDateString(); }; | ^^^^^^^^^^ Cannot call impure function 15 | 16 | return ( 17 | <Card className={className}>",
-      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
-      "lineHash": "0f43f22992219e96dbffb164b22ccb8d5e97c4f46e240e42b639187a7d5bdebd",
-      "contextHash": "72155d54a1546a088aa2401f07aeac7960786ec7315066768d1c0dc866412884"
-    },
-    {
-      "file": "src/components/dashboard/NotificationsWidget.tsx",
-      "line": 2,
-      "column": 10,
-      "endLine": 2,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useState' is defined but never used.",
-      "spanHash": "2d15bcb160433286d6e0a1f858bc932a0b63e5715c0b9fe595e6b33cabe088ae",
-      "lineHash": "0f8ac8f1900ea6c3ea52e580a7473bde357b0898f66bafc4ef785085dbe7b2f2",
-      "contextHash": "24e5d0be9076043a29bf416f1f26d41049b939fc895b8163de7aab8e315227df"
-    },
-    {
-      "file": "src/components/dashboard/NotificationsWidget.tsx",
-      "line": 2,
-      "column": 20,
-      "endLine": 2,
-      "endColumn": 29,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useEffect' is defined but never used.",
-      "spanHash": "b6e70b1b405eb57370e5e306072a25c1eb49b94b04e1246eb388a66216efcc81",
-      "lineHash": "0f8ac8f1900ea6c3ea52e580a7473bde357b0898f66bafc4ef785085dbe7b2f2",
-      "contextHash": "24e5d0be9076043a29bf416f1f26d41049b939fc895b8163de7aab8e315227df"
-    },
-    {
-      "file": "src/components/dashboard/NotificationsWidget.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 61,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "be4ff8b52af846f84644d46a4721e6b1c26218275b715c81de4fb371289c18a1",
-      "lineHash": "be4ff8b52af846f84644d46a4721e6b1c26218275b715c81de4fb371289c18a1",
-      "contextHash": "ac2f732c765193388ccfcc0d828e04b804052c5c73d31696f472b201476cb9df"
-    },
-    {
-      "file": "src/components/dashboard/QuickTasksWidget.tsx",
-      "line": 7,
-      "column": 1,
-      "endLine": 7,
-      "endColumn": 55,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ce478a77d4840d6b725efab17860d0633b5bc99e8376ac537786fbd94e94418f",
-      "lineHash": "ce478a77d4840d6b725efab17860d0633b5bc99e8376ac537786fbd94e94418f",
-      "contextHash": "aaa7f402fa1cb1de301ff8e90a011f9edc20593f103f9769c039e1259264ab54"
     },
     {
       "file": "src/components/dashboard/RecentActivity.tsx",
@@ -4267,62 +3555,6 @@
       "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
       "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
       "contextHash": "6f19db6cd8d3e9fb5f869f424da11259803e420d5073c1cf0a850ca2b1ae55fa"
-    },
-    {
-      "file": "src/components/dashboard/SystemStatusWidget.tsx",
-      "line": 10,
-      "column": 9,
-      "endLine": 10,
-      "endColumn": 14,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'icons' is assigned a value but never used.",
-      "spanHash": "04ce686a8565da3cfb36389923ed457c2229d6674f41d7d7c2bbd4c26855a0f3",
-      "lineHash": "0b6170d47b81533b779e40776cd7c8d88c9b0e074eeb61dfe0b935c656b779f4",
-      "contextHash": "72634c46f32027e1a33aac04521c0393929ffa9ee420ad2c53c203efe563cb84"
-    },
-    {
-      "file": "src/components/dashboard/SystemStatusWidget.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 108,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "7698ed873f0e07fa751716048122c5b4a87869f995da562ccf464561b5ed0e91",
-      "lineHash": "7698ed873f0e07fa751716048122c5b4a87869f995da562ccf464561b5ed0e91",
-      "contextHash": "ba84e5cbb32b765a6f06679d42ff9be2d70b59692a45bdc34da1ea09d036fcec"
-    },
-    {
-      "file": "src/components/dashboard/SystemStatusWidget.tsx",
-      "line": 4,
-      "column": 41,
-      "endLine": 4,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'WifiOff' is defined but never used.",
-      "spanHash": "c2f5fc9ce39d7767b0c089b2f01800bb80a4a6b56f52370cc55fb07e1d24ef92",
-      "lineHash": "7698ed873f0e07fa751716048122c5b4a87869f995da562ccf464561b5ed0e91",
-      "contextHash": "ba84e5cbb32b765a6f06679d42ff9be2d70b59692a45bdc34da1ea09d036fcec"
-    },
-    {
-      "file": "src/components/dashboard/UpcomingEventsWidget.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 63,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "75d0be6bc81027ee21bd938ecbd01ae69cbe2cf3e2d498b6f997ae30fddefb7d",
-      "lineHash": "75d0be6bc81027ee21bd938ecbd01ae69cbe2cf3e2d498b6f997ae30fddefb7d",
-      "contextHash": "134bbd860817e483071a5d813bda1661b0321d3e9f859370b9c781f2f6dd4b5c"
     },
     {
       "file": "src/components/dashboard/widgets/ComparisonCard.tsx",
@@ -4759,34 +3991,6 @@
       "contextHash": "2e7edfc6d4657911630e8049794ef4c0e1c13ed11f2051f1af881d3a4ee8b4c2"
     },
     {
-      "file": "src/components/employees/EmployeeTable.tsx",
-      "line": 2,
-      "column": 1,
-      "endLine": 2,
-      "endColumn": 66,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/components/EmptyStates` import should occur after import of `lucide-react`",
-      "spanHash": "71068d7fda1b20602c64a7f4c0367e870cf91fb27a729dbd24bb59f7074c588c",
-      "lineHash": "71068d7fda1b20602c64a7f4c0367e870cf91fb27a729dbd24bb59f7074c588c",
-      "contextHash": "acc74f7cd307c8203155532306f6459de1d29965b8faf9779f3ad6f577e411a6"
-    },
-    {
-      "file": "src/components/employees/EmployeeTable.tsx",
-      "line": 257,
-      "column": 6,
-      "endLine": 257,
-      "endColumn": 87,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useMemo has an unnecessary dependency: 'getInitials'. Either exclude it or remove the dependency array. Outer scope values like 'getInitials' aren't valid dependencies because mutating them doesn't re-render the component.",
-      "spanHash": "67c9b9ca803f04ff9716952fc5064de95cbb9c60e4bfa9b7db7fe269c225f882",
-      "lineHash": "6f556d3182120969e25d60e53ba8b3419b70c630c800f693f15c2b9058f876e2",
-      "contextHash": "3622eebbb02dc181a457b306602e673d26c94d0792e53a017d27a23114141e64"
-    },
-    {
       "file": "src/components/exports/XlsxExportButton.tsx",
       "line": 2,
       "column": 1,
@@ -4955,20 +4159,6 @@
       "contextHash": "ab10d441adc050df1beb8042662fa3a1804f584964f132df46f7cc76f51c6750"
     },
     {
-      "file": "src/components/Header.tsx",
-      "line": 27,
-      "column": 1,
-      "endLine": 27,
-      "endColumn": 61,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react-router-dom` import should occur before import of `@/components/ui/button`",
-      "spanHash": "091e13e14508f1d959188ab2d889ed2f1ae0ed0fccd2fcb8a29a9db6d9314948",
-      "lineHash": "091e13e14508f1d959188ab2d889ed2f1ae0ed0fccd2fcb8a29a9db6d9314948",
-      "contextHash": "4d32d87a98301a872c0d4159e030936523f52124bded78774efa7c2c88e791d0"
-    },
-    {
       "file": "src/components/HealthMonitor.tsx",
       "line": 3,
       "column": 10,
@@ -4997,104 +4187,6 @@
       "contextHash": "e7f69e1e0c2d902a7d18e96cc6b348e11a8c33ad831c92d7a3fa69a6f47d1218"
     },
     {
-      "file": "src/components/HeatmapCalendar.tsx",
-      "line": 3,
-      "column": 29,
-      "endLine": 3,
-      "endColumn": 39,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'CardHeader' is defined but never used.",
-      "spanHash": "be50e900a73e29c6befba6b65752799e9ddfd4159414b22fdb9e4832685690cf",
-      "lineHash": "a84d4824193549cc64e11dcfa87388967d2fa26e66fb82bbe0dde5a007d2679d",
-      "contextHash": "7fbfdc3e9a64c5b3489126ea9b207591cdff429cb7727051d8520c021b9cf72b"
-    },
-    {
-      "file": "src/components/HeatmapCalendar.tsx",
-      "line": 3,
-      "column": 41,
-      "endLine": 3,
-      "endColumn": 50,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'CardTitle' is defined but never used.",
-      "spanHash": "a683178436f997e766dbc7c84c3b653859b31b9c6271c28ebe876910a50d5800",
-      "lineHash": "a84d4824193549cc64e11dcfa87388967d2fa26e66fb82bbe0dde5a007d2679d",
-      "contextHash": "7fbfdc3e9a64c5b3489126ea9b207591cdff429cb7727051d8520c021b9cf72b"
-    },
-    {
-      "file": "src/components/HeatmapCalendar.tsx",
-      "line": 62,
-      "column": 10,
-      "endLine": 62,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'getWeekNumber' is defined but never used.",
-      "spanHash": "501c877c212a26983d4b667b7d92c22aaf1777851ddbadcaeb5607e3f478dc07",
-      "lineHash": "52b7d7bc95bafd25b2eb3c4c5c748120e884072e371372fd20f13fd626c50620",
-      "contextHash": "eb3bb8d4328a7cadd237b9943fa956fe12aec75e52e9ccbd4e3d86c5b0c46adf"
-    },
-    {
-      "file": "src/components/KeyboardShortcutsDialog.tsx",
-      "line": 2,
-      "column": 10,
-      "endLine": 2,
-      "endColumn": 24,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useTranslation' is defined but never used.",
-      "spanHash": "93ed5dbb3dd76c23ec2922e9a4129a984a3d56863b0650dae15fd524dc957aa8",
-      "lineHash": "c8e08111877e0a7aeb109194bc59419680ebe24e82d5f38b7be60207ea04c08c",
-      "contextHash": "3e3ea0756b9cddca6ad1bbd4ef3005ebd7e6e4e82256a83f4881a6a00ac3a276"
-    },
-    {
-      "file": "src/components/KeyboardShortcutsHelp.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 10,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/dialog`",
-      "spanHash": "d7500b292af6160714955a5eca0b42fbccb952aac1bfd11ec9855ec6f2855793",
-      "lineHash": "d7500b292af6160714955a5eca0b42fbccb952aac1bfd11ec9855ec6f2855793",
-      "contextHash": "0f95caf26d47215ce021f7ac9fc1e19e3e231a6000a2b31abccc2593934d2d4c"
-    },
-    {
-      "file": "src/components/KeyboardShortcutsHelp.tsx",
-      "line": 9,
-      "column": 10,
-      "endLine": 9,
-      "endColumn": 15,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Badge' is defined but never used.",
-      "spanHash": "002474e368210827e5f71950ba7cb0b2cafa82d71b047c356f46d37dd276a5f3",
-      "lineHash": "1a5eaf82b9fe538f5c52ae1c57372d2b90f81d68b2c8d7045da2ecf63b8128e7",
-      "contextHash": "b0ca256208716065b9bb0a2e99dc7cc26c909080142cffabe0c4a04ec492bf54"
-    },
-    {
-      "file": "src/components/KeyboardShortcutsProvider.tsx",
-      "line": 8,
-      "column": 1,
-      "endLine": 8,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/dialog`",
-      "spanHash": "d7500b292af6160714955a5eca0b42fbccb952aac1bfd11ec9855ec6f2855793",
-      "lineHash": "d7500b292af6160714955a5eca0b42fbccb952aac1bfd11ec9855ec6f2855793",
-      "contextHash": "3042efc4221ea6a576eca05977078766cf5d46ede37f2bedc7bb2b7cd534a801"
-    },
-    {
       "file": "src/components/KeystrokeActivityCard.tsx",
       "line": 24,
       "column": 5,
@@ -5121,62 +4213,6 @@
       "spanHash": "ee95ca383449a7cd30dc21189efefce863d7b2c2b10bd1ff6f8a8d12cb0fc855",
       "lineHash": "ee95ca383449a7cd30dc21189efefce863d7b2c2b10bd1ff6f8a8d12cb0fc855",
       "contextHash": "e053f1f29a99f327e10cf3092c470df8622b6fc873fae12884a51f7e26708a46"
-    },
-    {
-      "file": "src/components/KPIWidget.tsx",
-      "line": 247,
-      "column": 9,
-      "endLine": 247,
-      "endColumn": 46,
-      "severity": 2,
-      "ruleId": "no-case-declarations",
-      "messageId": "unexpected",
-      "message": "Unexpected lexical declaration in case block.",
-      "spanHash": "ac835e5fccb7d988212f9e13bc41f8ec0e4f39cfcec14fa1d6506faa6d34f724",
-      "lineHash": "ac835e5fccb7d988212f9e13bc41f8ec0e4f39cfcec14fa1d6506faa6d34f724",
-      "contextHash": "6e67185b3327454895784275ea327197556cf3460d0d0bd77e3b3a3100f1d7cd"
-    },
-    {
-      "file": "src/components/KPIWidget.tsx",
-      "line": 248,
-      "column": 9,
-      "endLine": 248,
-      "endColumn": 33,
-      "severity": 2,
-      "ruleId": "no-case-declarations",
-      "messageId": "unexpected",
-      "message": "Unexpected lexical declaration in case block.",
-      "spanHash": "2e2884c5bc8a483d976b4c847c0b32d8573fbdbb04b72878c22c99498708f11a",
-      "lineHash": "2e2884c5bc8a483d976b4c847c0b32d8573fbdbb04b72878c22c99498708f11a",
-      "contextHash": "da43c891c99fb3251d8b107848af62bd94c256a5a265582f0623a1e357123fa8"
-    },
-    {
-      "file": "src/components/KPIWidget.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 76,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "22b08f80a84d1bc3a7bb4176c7d8fdc0a4166738d9b3227eb7b6098bb7d7f5ac",
-      "lineHash": "22b08f80a84d1bc3a7bb4176c7d8fdc0a4166738d9b3227eb7b6098bb7d7f5ac",
-      "contextHash": "f166917f7bb08d1262b76aba9119832594cdbf0c8c2f89bb00401d4340b0342d"
-    },
-    {
-      "file": "src/components/KPIWidget.tsx",
-      "line": 57,
-      "column": 27,
-      "endLine": 57,
-      "endColumn": 33,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'points' is assigned a value but never used.",
-      "spanHash": "c54a061dfcc125cb160421b2680feaf6d65d938d756d887fe4d8d1d046eb626e",
-      "lineHash": "4913e240a0531a04191257cce7a651b0fe9f6a134bada3d3eec14a3d68c59706",
-      "contextHash": "33ea6dab21ca699ba065040bcc84e40013dd94f3eed75772cc427fd9eed3d8b0"
     },
     {
       "file": "src/components/layout/BottomNav.tsx",
@@ -5208,43 +4244,29 @@
     },
     {
       "file": "src/components/LiveViewCard.tsx",
-      "line": 148,
-      "column": 17,
-      "endLine": 153,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "jsx-a11y/click-events-have-key-events",
+      "line": 105,
+      "column": 6,
+      "endLine": 105,
+      "endColumn": 24,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "spanHash": "6689739a62e1748179c9b68369eb21f07825384cccc964d4b9ba5603b1efc22e",
-      "lineHash": "5afaa5c6f0525319578f7c0c9b4e7bbffa5a8d7b01216c35468d2eea463c00f8",
-      "contextHash": "7d543907c844ec91cb3faabb324dfc53f467533e12ecf4b5fe2df59e1b6c2984"
+      "message": "React Hook useEffect has a missing dependency: 'fetchLatestScreenshot'. Either include it or remove the dependency array.",
+      "spanHash": "07d7e674962db7bace31cd7427181286413d9a2ae65226a99658ab5e7c7f5aef",
+      "lineHash": "c78de9a7b134f6ae14916a1eea14e3196287a8cce9310a021f6e2b15bdb80825",
+      "contextHash": "f14c4c769fb2bcf7c08517fbe1d570f4d9f0a4117f20876de3a8f904a2606dcf"
     },
     {
       "file": "src/components/LiveViewCard.tsx",
-      "line": 148,
-      "column": 17,
-      "endLine": 153,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-noninteractive-element-interactions",
-      "messageId": null,
-      "message": "Non-interactive elements should not be assigned mouse or keyboard event listeners.",
-      "spanHash": "6689739a62e1748179c9b68369eb21f07825384cccc964d4b9ba5603b1efc22e",
-      "lineHash": "5afaa5c6f0525319578f7c0c9b4e7bbffa5a8d7b01216c35468d2eea463c00f8",
-      "contextHash": "7d543907c844ec91cb3faabb324dfc53f467533e12ecf4b5fe2df59e1b6c2984"
-    },
-    {
-      "file": "src/components/LiveViewCard.tsx",
-      "line": 27,
+      "line": 54,
       "column": 29,
-      "endLine": 213,
+      "endLine": 258,
       "endColumn": 3,
       "severity": 2,
       "ruleId": "react/display-name",
       "messageId": "noDisplayName",
       "message": "Component definition is missing display name",
-      "spanHash": "35a263c194536f56f9069f21adb2f87680ee7a6a939073d87e52dd3fd321de97",
+      "spanHash": "c3a299d7a7bf3aa81be51e565a9805328489f8ca1e13a7bd1db8831704b4d040",
       "lineHash": "fada9f66a6210cdde7fbaf286e3615ea19c83b9fa92adbe26846786666f2c6b8",
       "contextHash": "25f6ac69266f4aa762d4f915b98c1d9d9ba85b49421a0399a58abf43240f99a2"
     },
@@ -5261,20 +4283,6 @@
       "spanHash": "0c139435df6891b73f1c9b1c2de8c0eb06c72d281a901f7e3d420318217f61a7",
       "lineHash": "0c139435df6891b73f1c9b1c2de8c0eb06c72d281a901f7e3d420318217f61a7",
       "contextHash": "9b15758704ac0c86028e599b6bbaeb74cb709d044baa3c1a9bfebea2c41078de"
-    },
-    {
-      "file": "src/components/LiveViewCard.tsx",
-      "line": 74,
-      "column": 6,
-      "endLine": 74,
-      "endColumn": 24,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'fetchLatestScreenshot'. Either include it or remove the dependency array.",
-      "spanHash": "07d7e674962db7bace31cd7427181286413d9a2ae65226a99658ab5e7c7f5aef",
-      "lineHash": "c78de9a7b134f6ae14916a1eea14e3196287a8cce9310a021f6e2b15bdb80825",
-      "contextHash": "f14c4c769fb2bcf7c08517fbe1d570f4d9f0a4117f20876de3a8f904a2606dcf"
     },
     {
       "file": "src/components/LiveViewCard.tsx",
@@ -5415,132 +4423,6 @@
       "spanHash": "3a9a42e94844c0f889ece4c7c3f4e70dc57cf058e397187a51abc5984cb60b85",
       "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
       "contextHash": "e0d7bac4da6269f11f2932ded8f909095f6697e24ab843a6da99884654388273"
-    },
-    {
-      "file": "src/components/NotificationCenter.tsx",
-      "line": 1,
-      "column": 36,
-      "endLine": 1,
-      "endColumn": 47,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useCallback' is defined but never used.",
-      "spanHash": "8974ebfc8056c2fbd72f15825d8b68fbfe7be930388e4aa8dcedd6cfc937b089",
-      "lineHash": "d70c5cf98fed8400038ff0cacbcf34bcc8a37ed99f40a50273bbb91ae0904ee3",
-      "contextHash": "44dc952963a1ca00d786aa1b82859986abf7f0205635fe93f1453cfd643aa17a"
-    },
-    {
-      "file": "src/components/NotificationCenter.tsx",
-      "line": 11,
-      "column": 3,
-      "endLine": 11,
-      "endColumn": 9,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Filter' is defined but never used.",
-      "spanHash": "638e249f4a15ebb84957da130701d138a6e06d88dceeaa2e6dcd91db70cc1381",
-      "lineHash": "ee39571e075a643df6d77dadee74d928a420adc9c5e120332c47f88de01d1b0c",
-      "contextHash": "bd7f71ce3dd589d4a0f339ce1b0b1ff035005eb1a6362c73013e110c9eac9a40"
-    },
-    {
-      "file": "src/components/NotificationCenter.tsx",
-      "line": 16,
-      "column": 3,
-      "endLine": 16,
-      "endColumn": 4,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'X' is defined but never used.",
-      "spanHash": "4b68ab3847feda7d6c62c1fbcbeebfa35eab7351ed5e78f4ddadea5df64b8015",
-      "lineHash": "fdcabaf6616dc7607d3b0b9f3346223821a1e39405a580088731fcd0cd7fa5d8",
-      "contextHash": "1fc6e8e82a086cf1f168af265ad59eb18eaa9f9ff190640ae191550f5f0b0a5e"
-    },
-    {
-      "file": "src/components/NotificationCenter.tsx",
-      "line": 25,
-      "column": 10,
-      "endLine": 25,
-      "endColumn": 16,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Switch' is defined but never used.",
-      "spanHash": "39921a740bf2b67802a2042e1f87e9dec566131c2458aba5683e2827ced0d2c3",
-      "lineHash": "d8d4365bc65ecbcbc7a553f9eda337b1650bccf25c8671ae4aaf509bc089c178",
-      "contextHash": "b158bcad414bcc2e1bca8223a177f9a719f6868cb2bbfc98a07213f1e2b7f252"
-    },
-    {
-      "file": "src/components/NotificationCenter.tsx",
-      "line": 413,
-      "column": 17,
-      "endLine": 420,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "jsx-a11y/click-events-have-key-events",
-      "messageId": null,
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "spanHash": "1f58576999e3b36a5f9cd6135dceb0f0fd8cf19a0b32288c8b864b2f36be2d95",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "b63496dfc615d864025fbcf8d4234bf4e54ea4b3586c8e9d86841360ae53fc11"
-    },
-    {
-      "file": "src/components/NotificationCenter.tsx",
-      "line": 413,
-      "column": 17,
-      "endLine": 420,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-static-element-interactions",
-      "messageId": null,
-      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "spanHash": "1f58576999e3b36a5f9cd6135dceb0f0fd8cf19a0b32288c8b864b2f36be2d95",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "b63496dfc615d864025fbcf8d4234bf4e54ea4b3586c8e9d86841360ae53fc11"
-    },
-    {
-      "file": "src/components/NotificationsDropdown.tsx",
-      "line": 2,
-      "column": 23,
-      "endLine": 2,
-      "endColumn": 29,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Trash2' is defined but never used.",
-      "spanHash": "ce6a4c9e6371b0dcb27f6c2ec274d2d79e8035dc6b9d2a08dbbddbaf258878bf",
-      "lineHash": "529d54867cd1be724a1158873d630173b1420a084c6ea9d9e84b7f061eab6638",
-      "contextHash": "cf021aaefa46b223455407d68b3ac57d57e3885e4b530ffa13d3b66bae26fee1"
-    },
-    {
-      "file": "src/components/NotificationsDropdown.tsx",
-      "line": 70,
-      "column": 9,
-      "endLine": 70,
-      "endColumn": 80,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'notifications' conditional could make the dependencies of useMemo Hook (at line 83) change on every render. Move it inside the useMemo callback. Alternatively, wrap the initialization of 'notifications' in its own useMemo() Hook.",
-      "spanHash": "4b0be219462e85b82852bae3d80ada06cb5359a7baeee0857c96f70cb7fcf15b",
-      "lineHash": "99f153a503fb7af5b2048e45216c02b0a582f428e6a1dd61bfd93ddf2809e44a",
-      "contextHash": "a410bd65d1d24af53f6bfb299d4ce5768147104a5439deb3bd28626544fbeb10"
-    },
-    {
-      "file": "src/components/onboarding/OnboardingChecklist.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 55,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ebc39785eb6bedddda67e34cbc73fbab3f991cb6949acd8b5b5b321fe5716976",
-      "lineHash": "ebc39785eb6bedddda67e34cbc73fbab3f991cb6949acd8b5b5b321fe5716976",
-      "contextHash": "210bcada0a65f95f2ce20f9988e1706be06ab19f7dfec470d1658f84aea5db97"
     },
     {
       "file": "src/components/PolicyGate.tsx",
@@ -5779,132 +4661,6 @@
       "spanHash": "24188cc53315dd9e11238f12d9e2999da4caf49e276dba4f9c63161e7f5bcbd6",
       "lineHash": "d092a001fc5d0c9efb6ccbeaf395a4d0f8e213cbb9532119907b3e138704b32b",
       "contextHash": "813ab9b2b8db6ee4778ae8dd3218cb17dc4975ae471bd121fb4d1c9849e89a24"
-    },
-    {
-      "file": "src/components/RealtimeActivityFilters.tsx",
-      "line": 1,
-      "column": 10,
-      "endLine": 1,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useState' is defined but never used.",
-      "spanHash": "2d15bcb160433286d6e0a1f858bc932a0b63e5715c0b9fe595e6b33cabe088ae",
-      "lineHash": "2f3a9ceb8bed6b51b4ec412a3a361b4be7eeb753f65b49eb0081ce5d4c7cfc4c",
-      "contextHash": "852a00cedb187481af03a178f2384001fa3c2e5c3b41b4e5b6b1a1065e223da8"
-    },
-    {
-      "file": "src/components/RealtimeActivityFilters.tsx",
-      "line": 20,
-      "column": 1,
-      "endLine": 20,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/button`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "abae16d47f5aa1325c768dc84f9a9d1db50046b655582c1c9b110bfcf4df4336"
-    },
-    {
-      "file": "src/components/RealtimeActivityFilters.tsx",
-      "line": 21,
-      "column": 1,
-      "endLine": 21,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/button`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "d02433ef980e2a4d61c999bf55bc31464ee53e0f488682532047295f2c785af2"
-    },
-    {
-      "file": "src/components/RealtimeActivityFilters.tsx",
-      "line": 4,
-      "column": 10,
-      "endLine": 4,
-      "endColumn": 15,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Input' is defined but never used.",
-      "spanHash": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",
-      "lineHash": "073637ebc1d9503a8227377a5fd2215787a7a2295c3fc647481a8dc2ab93c366",
-      "contextHash": "2a1b5440a5e6b6842295277d3e6b686fde3096f31a3c1bfae7e19136c7cb6eae"
-    },
-    {
-      "file": "src/components/RealtimeActivityFilters.tsx",
-      "line": 5,
-      "column": 10,
-      "endLine": 5,
-      "endColumn": 15,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Label' is defined but never used.",
-      "spanHash": "0e66373f45dcf3dd656151e519f7ee5e3d558d9c22cb87df339bbdd2b6c6a3c1",
-      "lineHash": "2d078f03554024e56b7c0834a4328b523a2fb269a8e98f706bae1442e66db35a",
-      "contextHash": "692ece62d27375f1575927969fa3def8b03bba91eccb90ea1ddb53685b4e5e79"
-    },
-    {
-      "file": "src/components/RealtimeClicksCard.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "5e7d452f13b991dd8cd7f0ab5946e2b7cb63514e698fed1ee74cf7951dc901d1"
-    },
-    {
-      "file": "src/components/RealtimeClicksCard.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/card`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "76de1b7df7281cdf56122be052447e2e75f40fc5c8b7043b71bc3b0294d1922f"
-    },
-    {
-      "file": "src/components/RealtimeKeystrokesCard.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "5e7d452f13b991dd8cd7f0ab5946e2b7cb63514e698fed1ee74cf7951dc901d1"
-    },
-    {
-      "file": "src/components/RealtimeKeystrokesCard.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/card`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "127c5691d04c60beff26a51e3f5a29b309998780d53ede4c32dfe3c98bea9a17"
     },
     {
       "file": "src/components/RecentAlerts.tsx",
@@ -6159,188 +4915,6 @@
       "contextHash": "ab4268694eae14e4facea263820c37c0e86def80d9a8d058c74d92789a1d678f"
     },
     {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 11,
-      "column": 1,
-      "endLine": 11,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/components/ui/card`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "ee5a283ed1181c175a373fce37b88c9e11498fa0342829ba56c387a63200dad0"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 261,
-      "column": 59,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "a889d4f044d907d96141a07e09f7025c0fc9ccea004f873bea44f89855826a65",
-      "contextHash": "568a242ef8fb10be2fb09aeb953ecd1d53186de51020af4491f49a7ac7094c81"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 261,
-      "column": 73,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "a889d4f044d907d96141a07e09f7025c0fc9ccea004f873bea44f89855826a65",
-      "contextHash": "568a242ef8fb10be2fb09aeb953ecd1d53186de51020af4491f49a7ac7094c81"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 272,
-      "column": 48,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "747cfc2c2eb034cd1d19809d3a0a0ba10de0de05e5f76622ceb329ed343a173b",
-      "contextHash": "0ae388d0bcefc92e7f8cb939067ef847319a5744598051123ba4be95bcf74193"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 272,
-      "column": 62,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "747cfc2c2eb034cd1d19809d3a0a0ba10de0de05e5f76622ceb329ed343a173b",
-      "contextHash": "0ae388d0bcefc92e7f8cb939067ef847319a5744598051123ba4be95bcf74193"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 277,
-      "column": 17,
-      "endLine": 281,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "jsx-a11y/click-events-have-key-events",
-      "messageId": null,
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "spanHash": "bd3538fce5168c81b6e8ab60246da431a6fad8f0fd1adc193ab3ad3b24eaf0b8",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "cedf8b68dcdf21a5b3f211e5e3d363f33f6e3b481e7871431631cd224caef2d6"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 277,
-      "column": 17,
-      "endLine": 281,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-static-element-interactions",
-      "messageId": null,
-      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "spanHash": "bd3538fce5168c81b6e8ab60246da431a6fad8f0fd1adc193ab3ad3b24eaf0b8",
-      "lineHash": "d70b8e28e0ce87164f95f8144e86fc9f3bb2ceb1b8c8f765683ab95f70ffd867",
-      "contextHash": "cedf8b68dcdf21a5b3f211e5e3d363f33f6e3b481e7871431631cd224caef2d6"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 345,
-      "column": 42,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "301056fcfe98b7ab335f7d08870498490f2cac0484c03b8b93b3b43a29eb75a8",
-      "contextHash": "01eb5817afc053875e6d293dcc1fee5b71838aa7d7d9637636bc8c8c26b62c5a"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 345,
-      "column": 56,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "301056fcfe98b7ab335f7d08870498490f2cac0484c03b8b93b3b43a29eb75a8",
-      "contextHash": "01eb5817afc053875e6d293dcc1fee5b71838aa7d7d9637636bc8c8c26b62c5a"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 42,
-      "column": 5,
-      "endLine": 42,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `fetchCaptures` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/components/ScreenCapturesCard.tsx:42:5 40 | 41 | useEffect(() => { > 42 | fetchCaptures(); | ^^^^^^^^^^^^^ `fetchCaptures` accessed before it is declared 43 | fetchSensitiveKeywords(); 44 | }, []); 45 | <ROOT>/src/components/ScreenCapturesCard.tsx:46:3 44 | }, []); 45 | > 46 | const fetchCaptures = async () => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 47 | try { | ^^^^^^^^^ > 48 | const { data, error } = await supabase … | ^^^^^^^^^ > 60 | } | ^^^^^^^^^ > 61 | }; | ^^^^^ `fetchCaptures` is declared here 62 | 63 | const fetchSensitiveKeywords = async () => { 64 | try {",
-      "spanHash": "63caf27f84e59ee7709b0624edac0162a6edd0e3921baec68cd191ab44f62544",
-      "lineHash": "e3a48bfc6b1a81a1e0fad9df8ce8b7e9781f92802e1a6d7c150a3bbac37b4b8b",
-      "contextHash": "7fd7b3bad40c870d5d474d9b3363aeb34c3828e06912778e8898d60d7ef4d618"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 43,
-      "column": 5,
-      "endLine": 43,
-      "endColumn": 27,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `fetchSensitiveKeywords` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/components/ScreenCapturesCard.tsx:43:5 41 | useEffect(() => { 42 | fetchCaptures(); > 43 | fetchSensitiveKeywords(); | ^^^^^^^^^^^^^^^^^^^^^^ `fetchSensitiveKeywords` accessed before it is declared 44 | }, []); 45 | 46 | const fetchCaptures = async () => { <ROOT>/src/components/ScreenCapturesCard.tsx:63:3 61 | }; 62 | > 63 | const fetchSensitiveKeywords = async () => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 64 | try { | ^^^^^^^^^ > 65 | const { data, error } = await supabase … | ^^^^^^^^^ > 75 | } | ^^^^^^^^^ > 76 | }; | ^^^^^ `fetchSensitiveKeywords` is declared here 77 | 78 | const filteredCaptures = useMemo(() => { 79 | if (!searchQuery.trim()) return captures.slice(0, 12);",
-      "spanHash": "e90327832bd52d2245155e57b44cd775f7de4abae322b499f9a93db671a60f31",
-      "lineHash": "f95749561bde4a05b247044079be4ccf4a2152343a10aab22d2c316cd8105d28",
-      "contextHash": "cab22b62ebae62e052d4eb8516494a27476e20418fdc539964f45aa9ddb1a0e0"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 116,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "f6376a8934e10f9362277c43de602a72b388376c2edd8fef88b325ec542e0464",
-      "lineHash": "f6376a8934e10f9362277c43de602a72b388376c2edd8fef88b325ec542e0464",
-      "contextHash": "8632596a6a3cd06cc4d4ccb179a63da017daba9a80589d804561a4593d7f662f"
-    },
-    {
-      "file": "src/components/ScreenCapturesCard.tsx",
-      "line": 94,
-      "column": 17,
-      "endLine": 94,
-      "endColumn": 27,
-      "severity": 2,
-      "ruleId": "react-hooks/purity",
-      "messageId": null,
-      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/ScreenCapturesCard.tsx:94:17 92 | if (capture.ocr_processed_at) return 'no-text'; 93 | const capturedAt = new Date(capture.captured_at).getTime(); > 94 | const now = Date.now(); | ^^^^^^^^^^ Cannot call impure function 95 | const twoMinutes = 2 * 60 * 1000; 96 | if (now - capturedAt < twoMinutes) return 'processing'; 97 | return 'pending';",
-      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
-      "lineHash": "2f261468e42d1413df3a7281f55ff42273e5f736ed3aeae03fa7a82c2cecd418",
-      "contextHash": "77ebfd85543bb8edba280a5172fe2caaabe9a3c1188490aeebb905db24060390"
-    },
-    {
       "file": "src/components/ScreenshotGallery.tsx",
       "line": 2,
       "column": 33,
@@ -6395,160 +4969,6 @@
       "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
       "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
       "contextHash": "62103eb3e221112b28a758faed79f0a74cc7b01c472dd728d47afc147a7748c4"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 243,
-      "column": 5,
-      "endLine": 243,
-      "endColumn": 21,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/SearchDrawer.tsx:243:5 241 | // Reset selection when results change 242 | useEffect(() => { > 243 | setSelectedIndex(0); | ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 244 | }, [allResults]); 245 | 246 | // Reset query when dialog closes",
-      "spanHash": "1bb7083a8b5045917a700d76e9789ea201cbfbd53caf3a556af5a1384b13a71d",
-      "lineHash": "9b638cb88a406bb4275572074e70fde750f68c049a049a0138c2a095f714c3b1",
-      "contextHash": "143aaae742dbbc8a8319b314a78744767a5618cabdde0f345fc8274fb0fc5f6f"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 249,
-      "column": 7,
-      "endLine": 249,
-      "endColumn": 15,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/SearchDrawer.tsx:249:7 247 | useEffect(() => { 248 | if (!open) { > 249 | setQuery(''); | ^^^^^^^^ Avoid calling setState() directly within an effect 250 | setSelectedIndex(0); 251 | } 252 | }, [open]);",
-      "spanHash": "dbd4b3f8e5d36ed48e6a8d700c9250e4ba7d0305f10ad1e44820266b0c12dc92",
-      "lineHash": "5e0a015c377442873afad3436357b0565c5c7a6d89de8c0e5096584a5f542612",
-      "contextHash": "78244dc09b2b75bd7a359b6c89ae27421c8159de1f8d6d52e1ad8a1e54ce0924"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 271,
-      "column": 13,
-      "endLine": 271,
-      "endColumn": 25,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `handleSelect` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/components/SearchDrawer.tsx:271:13 269 | e.preventDefault(); 270 | if (allResults[selectedIndex]) { > 271 | handleSelect(allResults[selectedIndex]); | ^^^^^^^^^^^^ `handleSelect` accessed before it is declared 272 | } 273 | break; 274 | } <ROOT>/src/components/SearchDrawer.tsx:281:3 279 | }, [open, allResults, selectedIndex]); 280 | > 281 | const handleSelect = useCallback((result: SearchResult) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 282 | if (result.action) { | ^^^^^^^^^^^^^^^^^^^^^^^^ > 283 | result.action(); | ^^^^^^^^^^^^^^^^^^^^^^^^ > 284 | } else if (result.href) { | ^^^^^^^^^^^^^^^^^^^^^^^^ > 285 | navigate(result.href); | ^^^^^^^^^^^^^^^^^^^^^^^^ > 286 | } | ^^^^^^^^^^^^^^^^^^^^^^^^ > 287 | onOpenChange(false); | ^^^^^^^^^^^^^^^^^^^^^^^^ > 288 | }, [navigate, onOpenChange]); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `handleSelect` is declared here 289 | 290 | const handleQueryChange = useCallback((value: string) => { 291 | setQuery(value);",
-      "spanHash": "48ce4ddd7c650b37f7d0eb44b16130ce63928f509934c3d4df689a3335d4f99f",
-      "lineHash": "e0f2e5c74f11bf99dffab64a307174e831aab4af9f6295e90c156a3bb6a424f8",
-      "contextHash": "37ea6a9fe84b46d2d80fc7b50f5a84f1a80cd421915e93090b914e07ebd6e3e4"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 279,
-      "column": 6,
-      "endLine": 279,
-      "endColumn": 39,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'handleSelect'. Either include it or remove the dependency array.",
-      "spanHash": "e61c95d1d578e97d2110576f5ce6180f7fc6351393194eba18e0025a3abbd683",
-      "lineHash": "cb3a2272ee6f9c13b8985c420ab231ad73f19337f02119521ae822686ee82574",
-      "contextHash": "679b434382937f415704ebb32084a11126a55c950a40b5def90d2f310e90be92"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 281,
-      "column": 36,
-      "endLine": 288,
-      "endColumn": 4,
-      "severity": 2,
-      "ruleId": "react-hooks/preserve-manual-memoization",
-      "messageId": null,
-      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/components/SearchDrawer.tsx:281:36 279 | }, [open, allResults, selectedIndex]); 280 | > 281 | const handleSelect = useCallback((result: SearchResult) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 282 | if (result.action) { | ^^^^^^^^^^^^^^^^^^^^^^^^ > 283 | result.action(); | ^^^^^^^^^^^^^^^^^^^^^^^^ > 284 | } else if (result.href) { | ^^^^^^^^^^^^^^^^^^^^^^^^ > 285 | navigate(result.href); | ^^^^^^^^^^^^^^^^^^^^^^^^ > 286 | } | ^^^^^^^^^^^^^^^^^^^^^^^^ > 287 | onOpenChange(false); | ^^^^^^^^^^^^^^^^^^^^^^^^ > 288 | }, [navigate, onOpenChange]); | ^^^^ Could not preserve existing memoization 289 | 290 | const handleQueryChange = useCallback((value: string) => { 291 | setQuery(value);",
-      "spanHash": "2859e0d59f9deef32ac33e4376161d1e267284cdc633e71af9cd3e2046850d1c",
-      "lineHash": "2f97d2db135d1bb4f0fd47bfec5e31dbab999ec4d3014614ca0a6fd9d8536f57",
-      "contextHash": "d37fa52e9324ce067a43566b1fa37a29385add76de8187ffea083be1cc986a6a"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 325,
-      "column": 13,
-      "endLine": 325,
-      "endColumn": 22,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-autofocus",
-      "messageId": null,
-      "message": "The autoFocus prop should not be used, as it can reduce usability and accessibility for users.",
-      "spanHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "lineHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
-      "contextHash": "a6f27429957ba38ae4c61a513650a95b3eb8599cad0da9247a6667d8f870d97b"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 379,
-      "column": 41,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "45fae25cbd7d79d09e94addf69dcf6d5f538afc1572ae4780cbb0253cc84b8ec",
-      "contextHash": "9aadcd0a8c77db722768c2553c19299d226c68d87af6d66fd8fee8fe20efaf6b"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 379,
-      "column": 49,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "45fae25cbd7d79d09e94addf69dcf6d5f538afc1572ae4780cbb0253cc84b8ec",
-      "contextHash": "9aadcd0a8c77db722768c2553c19299d226c68d87af6d66fd8fee8fe20efaf6b"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 18,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "7d5dbd98b857c193b7e71b0e0829ee74f75a47e9d24b15c5ca193c378caef864",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "5deee95945712857bb51367719bcd96aad357de2a61834558dd17ed54f53e2af"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 6,
-      "column": 3,
-      "endLine": 6,
-      "endColumn": 10,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Command' is defined but never used.",
-      "spanHash": "713166971d730f81fcf8b757f2ea239d1a0360d9f74e8f5afe60fba97105879c",
-      "lineHash": "75f05015f59b937c5c80c4da3a0500a6a545c3c5bb1b61aeb915d2146e354bcf",
-      "contextHash": "298f686b850436d1a201382cd8552a172b29516f4f3f2cac5e03f2c22576173b"
-    },
-    {
-      "file": "src/components/SearchDrawer.tsx",
-      "line": 75,
-      "column": 7,
-      "endLine": 75,
-      "endColumn": 17,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'categories' is assigned a value but never used.",
-      "spanHash": "a6216ea03e578f212dd604ec5d675c5274a86891bac4e87f80bea10ef511f533",
-      "lineHash": "4bfea95df8305f06d942074cd34d78ba1879297baf5d4f6894605d1c6c3c2f6c",
-      "contextHash": "534aacac010b701ea01b4e9ce7f86d5256f04bc4318d63ba2875974ff8ee691c"
     },
     {
       "file": "src/components/security/GeoBlockingManager.tsx",
@@ -6999,48 +5419,6 @@
       "contextHash": "0ed08b6c89305951bc73e0caff5d96a72352476a89951f0d3aef2190a144a2e9"
     },
     {
-      "file": "src/components/security/SecurityAlertsTab.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 10,
-      "endColumn": 56,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ba8c084dd736063d8bf2b767afbd3dd083e01a02f8c69d22062b63d1ec1bdb92",
-      "lineHash": "ba8c084dd736063d8bf2b767afbd3dd083e01a02f8c69d22062b63d1ec1bdb92",
-      "contextHash": "7a0bd50e053f9f598f0f8f401b431692a4dd81b12621f52bf34cd247f62a9158"
-    },
-    {
-      "file": "src/components/security/SecurityAlertsTab.tsx",
-      "line": 11,
-      "column": 1,
-      "endLine": 11,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/card`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "87dc0d994ca437466347a373e18aee7f3874fc62f5c217b8eb12f118b9ca3865"
-    },
-    {
-      "file": "src/components/security/SecurityAlertsTab.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 89,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "a8c4c09cdeb2583c7726ae394984ef7487cf3011f380f01c9a223907fe6099c8",
-      "lineHash": "a8c4c09cdeb2583c7726ae394984ef7487cf3011f380f01c9a223907fe6099c8",
-      "contextHash": "b5ede341210e505aebe510a14ddfd86aa49265229847e43c70d1a0fa89fedd2f"
-    },
-    {
       "file": "src/components/security/SecurityAuditLog.tsx",
       "line": 3,
       "column": 1,
@@ -7196,20 +5574,6 @@
     },
     {
       "file": "src/components/security/SessionTimeoutWarning.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 38,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/alert-dialog`",
-      "spanHash": "7ac8a589e8091fde7c58cf06c189bcb0b1714e1ffe6c4cce2c819bc3bbe5af4d",
-      "lineHash": "7ac8a589e8091fde7c58cf06c189bcb0b1714e1ffe6c4cce2c819bc3bbe5af4d",
-      "contextHash": "a50bfe3b475f4f5fbfa58ad88ab315ef77f6842e0d9fa7c01d0a067d0b42f852"
-    },
-    {
-      "file": "src/components/security/SessionTimeoutWarning.tsx",
       "line": 36,
       "column": 7,
       "endLine": 36,
@@ -7263,146 +5627,6 @@
       "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "contextHash": "20e8d2d545e98c1bbc795bd100b765c441ef0cdf669fca5c351a148701ce5fcb"
-    },
-    {
-      "file": "src/components/security/UnifiedSecurityPanel.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 10,
-      "endColumn": 55,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/hooks/useBlockedIPs` import should occur after import of `./GeoBlockingManager`",
-      "spanHash": "6af2e277f2a6bfc1efc6a63d4db60c521b7575878d293e314a6e2598bdbf5ee5",
-      "lineHash": "6af2e277f2a6bfc1efc6a63d4db60c521b7575878d293e314a6e2598bdbf5ee5",
-      "contextHash": "5b27a17d52d5180401887d6708f7ef6be063252e86cf6bc5e71cb8cd5c95b1d6"
-    },
-    {
-      "file": "src/components/security/UnifiedSecurityPanel.tsx",
-      "line": 11,
-      "column": 1,
-      "endLine": 11,
-      "endColumn": 81,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/components/ui/card` import should occur after import of `./GeoBlockingManager`",
-      "spanHash": "a84d4824193549cc64e11dcfa87388967d2fa26e66fb82bbe0dde5a007d2679d",
-      "lineHash": "a84d4824193549cc64e11dcfa87388967d2fa26e66fb82bbe0dde5a007d2679d",
-      "contextHash": "0f0b7c0dce9b5152b5a18f84f02945c59d6d661962dd61243e0764c06f7f7486"
-    },
-    {
-      "file": "src/components/security/UnifiedSecurityPanel.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 47,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/components/ui/badge` import should occur after import of `./GeoBlockingManager`",
-      "spanHash": "1a5eaf82b9fe538f5c52ae1c57372d2b90f81d68b2c8d7045da2ecf63b8128e7",
-      "lineHash": "1a5eaf82b9fe538f5c52ae1c57372d2b90f81d68b2c8d7045da2ecf63b8128e7",
-      "contextHash": "c05aed5217a3f346db866c98ce11b33b570dfd8fd838ab439765c8f952b92eab"
-    },
-    {
-      "file": "src/components/security/UnifiedSecurityPanel.tsx",
-      "line": 13,
-      "column": 1,
-      "endLine": 13,
-      "endColumn": 81,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/components/ui/tabs` import should occur after import of `./GeoBlockingManager`",
-      "spanHash": "41256866d7df8435fbadf6a16183884e2cc1d27da43de31a7e6c20e5f8667330",
-      "lineHash": "41256866d7df8435fbadf6a16183884e2cc1d27da43de31a7e6c20e5f8667330",
-      "contextHash": "50e3a6af711b1e024d2b949f955cac1f2478c213302df78d1b680d5fa77f02a5"
-    },
-    {
-      "file": "src/components/security/UnifiedSecurityPanel.tsx",
-      "line": 14,
-      "column": 1,
-      "endLine": 14,
-      "endColumn": 58,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/components/ui/scroll-area` import should occur after import of `./GeoBlockingManager`",
-      "spanHash": "2b43f72be028115bd3d5c4ddef6e718cdf6571162e2f3587f58a5c34e0407593",
-      "lineHash": "2b43f72be028115bd3d5c4ddef6e718cdf6571162e2f3587f58a5c34e0407593",
-      "contextHash": "43a94a7f8b8ce82002e509dfa30281fb55a34f02f468191367d8dc4aaa8b258b"
-    },
-    {
-      "file": "src/components/security/UnifiedSecurityPanel.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 15,
-      "endColumn": 55,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/components/ui/separator` import should occur after import of `./GeoBlockingManager`",
-      "spanHash": "8dcd651702882a27982e02b2c87e110ba55668dc9e4e1a8af3e16f99d6710dad",
-      "lineHash": "8dcd651702882a27982e02b2c87e110ba55668dc9e4e1a8af3e16f99d6710dad",
-      "contextHash": "c1f3e353580374e23968245c8c46e364181cd038ce57273771d0ed358f4328cc"
-    },
-    {
-      "file": "src/components/security/UnifiedSecurityPanel.tsx",
-      "line": 23,
-      "column": 1,
-      "endLine": 23,
-      "endColumn": 61,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/lib/queryClient` import should occur after import of `./GeoBlockingManager`",
-      "spanHash": "d9c3accb9628e5b88ac9d8bc6633e11fbc705d60a1b4b841140f72aed3f499ac",
-      "lineHash": "d9c3accb9628e5b88ac9d8bc6633e11fbc705d60a1b4b841140f72aed3f499ac",
-      "contextHash": "e10e2810388d75d2ef92ac89b7076e3c09fb28be8650efffbc6df622d71f51c9"
-    },
-    {
-      "file": "src/components/security/UnifiedSecurityPanel.tsx",
-      "line": 7,
-      "column": 1,
-      "endLine": 7,
-      "endColumn": 59,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/integrations/supabase/client` import should occur after import of `./GeoBlockingManager`",
-      "spanHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "cc8221023b19b2a81169a621d982d59f079de9b131260c031c43e698f0a6eacd"
-    },
-    {
-      "file": "src/components/security/UnifiedSecurityPanel.tsx",
-      "line": 8,
-      "column": 1,
-      "endLine": 8,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/hooks/useMFA` import should occur after import of `./GeoBlockingManager`",
-      "spanHash": "71b3ba7fbbeda458fa932c0e0aef7fc6f9e282a40bdafef00d190621a486c95e",
-      "lineHash": "71b3ba7fbbeda458fa932c0e0aef7fc6f9e282a40bdafef00d190621a486c95e",
-      "contextHash": "d5e782d8e357f254ee994fc1bd2bdb5108da95491af874985da5a47b28a3f82a"
-    },
-    {
-      "file": "src/components/security/UnifiedSecurityPanel.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 65,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/hooks/useDeviceDetection` import should occur after import of `./GeoBlockingManager`",
-      "spanHash": "e6c068de66fbe116ff0c1af43bd2e43ef37d84407e3445c52976029a8dea3a82",
-      "lineHash": "e6c068de66fbe116ff0c1af43bd2e43ef37d84407e3445c52976029a8dea3a82",
-      "contextHash": "18c6cd9c3856c1317c74896a760920e7b34973df4ad7452d2846fe429794d381"
     },
     {
       "file": "src/components/security/WebAuthnSettings.tsx",
@@ -7473,132 +5697,6 @@
       "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
       "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
       "contextHash": "c03db2dd1aecce21c713feb0d92c1c4d66e26e0ce473f466f2782381ada3e87e"
-    },
-    {
-      "file": "src/components/SessionPlayback.tsx",
-      "line": 101,
-      "column": 6,
-      "endLine": 101,
-      "endColumn": 8,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'selectedEmployee'. Either include it or remove the dependency array.",
-      "spanHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "lineHash": "27c7e19d1e112eeabf093062e0e24babd319cebac309a618f8cf7a9aa324b972",
-      "contextHash": "ed33147982238a6c5744d6f8c4d0d6c7762d16cde04422ede46f0498671d9c85"
-    },
-    {
-      "file": "src/components/SessionPlayback.tsx",
-      "line": 143,
-      "column": 6,
-      "endLine": 143,
-      "endColumn": 38,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'fetchRecordings'. Either include it or remove the dependency array.",
-      "spanHash": "d4a182220d3df79ff249068212d4c75671f85e6ea6ca2f552e889cd6ecf70ffb",
-      "lineHash": "5af9ed56ce212918e45e727dcef2aed0d3abedf1bbb47644f59afa26596bb506",
-      "contextHash": "f495625e6b0812519a0575c84796387bd32a2f7869eeff0658c4356cf05513f7"
-    },
-    {
-      "file": "src/components/SessionPlayback.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 15,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "be96db7c4ee593e3e399897afd915f03d14cc5d1a6391cdae1cb5f75f72233d6"
-    },
-    {
-      "file": "src/components/SessionPlayback.tsx",
-      "line": 16,
-      "column": 1,
-      "endLine": 16,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/card`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "781ba9ed256dc067c47858a88c74f94808db727af1eceeddd2d2e89b19a37093"
-    },
-    {
-      "file": "src/components/SessionPlayback.tsx",
-      "line": 245,
-      "column": 17,
-      "endLine": 250,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "jsx-a11y/click-events-have-key-events",
-      "messageId": null,
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "spanHash": "3953a3332997a04b7be509df737464a719e61863bbfd4a3e1f25ca1b0820d7a4",
-      "lineHash": "5afaa5c6f0525319578f7c0c9b4e7bbffa5a8d7b01216c35468d2eea463c00f8",
-      "contextHash": "ac64e59342d043776b3d48134e9a22d35e235e434d723ee1930dd3f430b477f5"
-    },
-    {
-      "file": "src/components/SessionPlayback.tsx",
-      "line": 245,
-      "column": 17,
-      "endLine": 250,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-noninteractive-element-interactions",
-      "messageId": null,
-      "message": "Non-interactive elements should not be assigned mouse or keyboard event listeners.",
-      "spanHash": "3953a3332997a04b7be509df737464a719e61863bbfd4a3e1f25ca1b0820d7a4",
-      "lineHash": "5afaa5c6f0525319578f7c0c9b4e7bbffa5a8d7b01216c35468d2eea463c00f8",
-      "contextHash": "ac64e59342d043776b3d48134e9a22d35e235e434d723ee1930dd3f430b477f5"
-    },
-    {
-      "file": "src/components/SessionPlayback.tsx",
-      "line": 46,
-      "column": 32,
-      "endLine": 453,
-      "endColumn": 3,
-      "severity": 2,
-      "ruleId": "react/display-name",
-      "messageId": "noDisplayName",
-      "message": "Component definition is missing display name",
-      "spanHash": "d4ba64d17eb33a20e0f994d51739c1f64aa4eaf58ec9b475cbdefd7e7becd7a1",
-      "lineHash": "aa177f78dc3606a2676f0ea1b1e00a86e1013166dbe0e71713ed9990658a27a8",
-      "contextHash": "a681a0b610b8eb7d58c08801f842eb853ac94af6a633ca83f75dde5a51a8b048"
-    },
-    {
-      "file": "src/components/SessionPlayback.tsx",
-      "line": 69,
-      "column": 9,
-      "endLine": 69,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'availableHours' is assigned a value but never used.",
-      "spanHash": "49f0d75968aa75625facf1223d04366100a631bb12c0b91f0b99c23ce84046c3",
-      "lineHash": "7339b75cb8718480109925ab3a7bd784d32595b16cfcc5af9d68a0141500a02e",
-      "contextHash": "5d690aaff9d4776a210de189fbf7ff0fe862fc9fd0207bb81a22567d2f593344"
-    },
-    {
-      "file": "src/components/SessionPlayback.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "c64795618f6aece43882d1af4516ade5aa886136c7bc8e8f20a7a05c01c6153b",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "48983486a386f987aa2698cc0af54f02d556dfe4c449882b63ac10afec23dbaa"
     },
     {
       "file": "src/components/SettingsAuditLog.tsx",
@@ -7853,34 +5951,6 @@
       "contextHash": "b3a6e386ba9e30241cfe13b7dffb170660c348bac0442bd0e13109b86142a31a"
     },
     {
-      "file": "src/components/timeline/ScreenshotViewerDialog.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "abae16d47f5aa1325c768dc84f9a9d1db50046b655582c1c9b110bfcf4df4336"
-    },
-    {
-      "file": "src/components/timeline/ScreenshotViewerDialog.tsx",
-      "line": 7,
-      "column": 1,
-      "endLine": 7,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "5a4c3b780ffc51a9f11a2d24dec09ecc0de6b6f8722642738de48104530c3a2f"
-    },
-    {
       "file": "src/components/timeline/TeamComparisonCard.tsx",
       "line": 3,
       "column": 1,
@@ -7893,48 +5963,6 @@
       "spanHash": "5a4764c261308025a4cdf35b1c2b38864921c008d802d0a7321629c1047f5233",
       "lineHash": "5a4764c261308025a4cdf35b1c2b38864921c008d802d0a7321629c1047f5233",
       "contextHash": "91aa6b6de3ff2ae3be73ce656219c6319b9de29f93037a8d32a760bade358786"
-    },
-    {
-      "file": "src/components/TimelineViewer.tsx",
-      "line": 2,
-      "column": 1,
-      "endLine": 2,
-      "endColumn": 34,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/lib/utils` import should occur after import of `lucide-react`",
-      "spanHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
-      "lineHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
-      "contextHash": "fd65db4083f9149a3692df36e45f0e506063adf02342cf35745c344c1b6d8d0a"
-    },
-    {
-      "file": "src/components/TimelineViewer.tsx",
-      "line": 6,
-      "column": 29,
-      "endLine": 6,
-      "endColumn": 39,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'CardHeader' is defined but never used.",
-      "spanHash": "be50e900a73e29c6befba6b65752799e9ddfd4159414b22fdb9e4832685690cf",
-      "lineHash": "a84d4824193549cc64e11dcfa87388967d2fa26e66fb82bbe0dde5a007d2679d",
-      "contextHash": "1b9de7327293dde25cbe80ab3dfec6e9ac3649cf7eac45840c107ba19cd8fa3a"
-    },
-    {
-      "file": "src/components/TimelineViewer.tsx",
-      "line": 6,
-      "column": 41,
-      "endLine": 6,
-      "endColumn": 50,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'CardTitle' is defined but never used.",
-      "spanHash": "a683178436f997e766dbc7c84c3b653859b31b9c6271c28ebe876910a50d5800",
-      "lineHash": "a84d4824193549cc64e11dcfa87388967d2fa26e66fb82bbe0dde5a007d2679d",
-      "contextHash": "1b9de7327293dde25cbe80ab3dfec6e9ac3649cf7eac45840c107ba19cd8fa3a"
     },
     {
       "file": "src/components/TopEmployeesList.tsx",
@@ -8497,20 +6525,6 @@
       "contextHash": "ee25ba5aec6a1bac5c2023bacb396d4d98a28733973753a47e61c78cfc295f1c"
     },
     {
-      "file": "src/components/ui/ImageGallery.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 39,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./Lightbox` import should occur before import of `@/utils/cn`",
-      "spanHash": "8984d166b8fec4fa69cf3534747e8225c91aa66e9a10235413e37b3122d4112b",
-      "lineHash": "8984d166b8fec4fa69cf3534747e8225c91aa66e9a10235413e37b3122d4112b",
-      "contextHash": "c6ca324215704a96342edecee767866ec60b6b25291d2f3f8490746a6391d84e"
-    },
-    {
       "file": "src/components/ui/InfiniteScrollList.tsx",
       "line": 4,
       "column": 1,
@@ -8565,20 +6579,6 @@
       "spanHash": "7a8cf11802a9dbaeb8a1bbbb4c947efbf2c049f5bf79948856914d6493667eab",
       "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
       "contextHash": "8fc3e1f700d08958a5878fb69484200554878c7439a546e986c3890376f6447f"
-    },
-    {
-      "file": "src/components/ui/input.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 81,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "eda74004d3853fb19f1cc092277b4738cdcde74b1f06d88b337915a111175393",
-      "lineHash": "eda74004d3853fb19f1cc092277b4738cdcde74b1f06d88b337915a111175393",
-      "contextHash": "b129e085db5a6f2059cd93289da1d4ac6a80fe12206de2f54cbbf87e453eeeab"
     },
     {
       "file": "src/components/ui/KanbanBoard.tsx",
@@ -8666,9 +6666,9 @@
     },
     {
       "file": "src/components/ui/loading.tsx",
-      "line": 3,
+      "line": 10,
       "column": 1,
-      "endLine": 3,
+      "endLine": 10,
       "endColumn": 40,
       "severity": 2,
       "ruleId": "import/order",
@@ -8917,34 +6917,6 @@
       "contextHash": "cd64c90ac80921fab7cae6bd49a660e60502e92dc1d5fa72a27f6701214b7de5"
     },
     {
-      "file": "src/components/ui/RichTextEditor.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 164,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "e4045638c4dcce0ff9f06adb35e12948421ca097601f301427329246ca25e05f",
-      "lineHash": "e4045638c4dcce0ff9f06adb35e12948421ca097601f301427329246ca25e05f",
-      "contextHash": "61228d739befb23827657fb91f7ad9336ed3fe2ab89803bc9e6c448873ff7b3f"
-    },
-    {
-      "file": "src/components/ui/RichTextEditor.tsx",
-      "line": 88,
-      "column": 7,
-      "endLine": 88,
-      "endColumn": 381,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-static-element-interactions",
-      "messageId": null,
-      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "spanHash": "91e5c61ef1f734e7b91263414229f77b98bbe4350f15de07dd29df4a47e08613",
-      "lineHash": "91e5c61ef1f734e7b91263414229f77b98bbe4350f15de07dd29df4a47e08613",
-      "contextHash": "bf1456bdb2946eed2c1ff1a2149b7c9a4f9bf5038ecb9b6a8503b465e41b7f68"
-    },
-    {
       "file": "src/components/ui/SearchAutocomplete.tsx",
       "line": 6,
       "column": 1,
@@ -8985,20 +6957,6 @@
       "spanHash": "c35c2079053d8b805ae8670832d3cec90693a0de169336bd565108f61dcc587d",
       "lineHash": "179b8455a6d7a428b15ccbcd8c04a8dead04ec454d98e85348660ed4733ebc4d",
       "contextHash": "93f2a7d6064ae3a31d2b15f61ca50ecb39502569e9e034287c550eea1da7ff3f"
-    },
-    {
-      "file": "src/components/ui/SearchInput.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 42,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/input`",
-      "spanHash": "edf2b241812ca1e5684bb5d620971d290e42768a1359c3c8c2732b1c08efe0f2",
-      "lineHash": "edf2b241812ca1e5684bb5d620971d290e42768a1359c3c8c2732b1c08efe0f2",
-      "contextHash": "7d899b47b687912bdddb2da2684b1f970b64598add0d69ca531fc4296650883d"
     },
     {
       "file": "src/components/ui/SecurityScoreDashboard.tsx",
@@ -9083,20 +7041,6 @@
       "spanHash": "63685f072d0066059e308fd1e0ae566173a23a7e9a7d5cda4c007465bcf0e9a0",
       "lineHash": "63685f072d0066059e308fd1e0ae566173a23a7e9a7d5cda4c007465bcf0e9a0",
       "contextHash": "fc01c5b40a46d9bd21f9c4406311f55bf8661eac59a0a5cf984946f672f8b907"
-    },
-    {
-      "file": "src/components/ui/StatCard.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 43,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ed35aca34a63106513ec0a6c9ee7494e42ae74fcad948a6504d145bd3bf5e98f",
-      "lineHash": "ed35aca34a63106513ec0a6c9ee7494e42ae74fcad948a6504d145bd3bf5e98f",
-      "contextHash": "70d866363aa248f6b7b8f3e681c8295153a75e056b46b0dd0f0032500530f616"
     },
     {
       "file": "src/components/ui/StatusBadge.tsx",
@@ -9474,7 +7418,7 @@
       "message": "`react-router-dom` import should occur before import of `@/hooks/useAuth`",
       "spanHash": "6e72adea3b3556694ecdc94c68c2ef74b991474defd46d97d1140d70fa3c6bdb",
       "lineHash": "6e72adea3b3556694ecdc94c68c2ef74b991474defd46d97d1140d70fa3c6bdb",
-      "contextHash": "3e4d31cca95fd90509b1afeeedde6ef1ea0032551e759aa78eff9a5f54a46290"
+      "contextHash": "18e3c786d221e5b9cd6557192c2269f0ac9b0c21e4e8a7353d136d36bc807ab8"
     },
     {
       "file": "src/components/ViolationCommentsPanel.tsx",
@@ -9601,20 +7545,6 @@
       "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "contextHash": "4d2f5a297f70661642a5e93063e6c5550aa579b5a4f8ed2efb2bdbca5ca7440f"
-    },
-    {
-      "file": "src/components/violations/ViolationTimelineDialog.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 25,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/dialog`",
-      "spanHash": "0ff13c9edad4efe59be32cea675d3312b5fa4fcce783affe38a1e11105ea237b",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "aca74027c90699c039a07317b54415919d757e0b45d8cf42c34fe30e696711f9"
     },
     {
       "file": "src/components/ViolationsBySeverityChart.tsx",
@@ -9881,34 +7811,6 @@
       "spanHash": "5d0a01283d299ba0f9e8d4f60ff3824eb019191e7598752e9e678cfa95c1afb5",
       "lineHash": "beb3ad46ec05ccdb6fe12994823317ce6486216fd4285781f35eb1de36479cc6",
       "contextHash": "1dfb1ef826847b4b1b902b8b157c987b1dd09b8ef810195b5596c88aacce99cc"
-    },
-    {
-      "file": "src/hooks/useActivityHistory.ts",
-      "line": 59,
-      "column": 7,
-      "endLine": 59,
-      "endColumn": 21,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'mockActivities' is assigned a value but never used.",
-      "spanHash": "e52a6010ba51214294d256c9a4ef1f608f65e78018a15779a1a6372b5b773b3a",
-      "lineHash": "f778a468f77be62a20df00af6a23907758c41a7d64a8b0189ce4fbb2ad10dace",
-      "contextHash": "fe20c2ccab5b286705268b462b515f032650753a4fb3f5a496fe150e6b7d5f73"
-    },
-    {
-      "file": "src/hooks/useActivityTimeline.ts",
-      "line": 2,
-      "column": 10,
-      "endLine": 2,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'supabase' is defined but never used.",
-      "spanHash": "4d7594e57f7d03f35ede2d316cda4cdb7df66b28963738e836a2f16d9fc9eb4d",
-      "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "ce4a4c3786f01bdb7dacc947510b764cf9ac7540f27333308a14f5b4631865b1"
     },
     {
       "file": "src/hooks/useAlert.ts",
@@ -10639,90 +8541,6 @@
       "contextHash": "3844fd431795abfa0b3fe660482a522aa3b62a6a62c02cbddd005e22206d2a52"
     },
     {
-      "file": "src/hooks/useDashboardPage.ts",
-      "line": 6,
-      "column": 11,
-      "endLine": 6,
-      "endColumn": 25,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'DashboardStats' is defined but never used.",
-      "spanHash": "7f19d093213c158f4c48e6ee3631b6a56cad2e59ad5def0f6fd198df63c8dc2e",
-      "lineHash": "5046bb92813b2b9110f47c4af0dcb09654bdc0e4243c990d6d9461b4bda2f8d3",
-      "contextHash": "d36f08e2e27352834d471218e0d1ec2e57b48eb5ed93f74e07ab6a4e6a7ffd71"
-    },
-    {
-      "file": "src/hooks/useDashboardPage.ts",
-      "line": 70,
-      "column": 27,
-      "endLine": 70,
-      "endColumn": 28,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'i' is defined but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "de7d1b721a1e0632b7cf04edf5032c8ecffa9f9a08492152b926f1a5a7e765d7",
-      "lineHash": "ad433590ed38981f2ad6be0413e6e2575ee6485a34018442ddfd52e98f7e85d7",
-      "contextHash": "8d98cad392efae3e98dfb235d4427b5b1abad8940f64938122344f07795632e1"
-    },
-    {
-      "file": "src/hooks/useDashboardPage.ts",
-      "line": 72,
-      "column": 30,
-      "endLine": 72,
-      "endColumn": 43,
-      "severity": 2,
-      "ruleId": "react-hooks/purity",
-      "messageId": null,
-      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useDashboardPage.ts:72:30 70 | return days.map((day, i) => ({ 71 | day, > 72 | violations: Math.floor(Math.random() * 10) + 1, | ^^^^^^^^^^^^^ Cannot call impure function 73 | productivity: Math.floor(Math.random() * 20) + 80, 74 | })); 75 | }, []);",
-      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
-      "lineHash": "c5c2b2f165bb32e64fad710ea6b3403ebf0a3a1e7d053271a7fb3f1a07df925b",
-      "contextHash": "4649ae58ff95e68b69218e0cd7cb8c76aeecfd143ff6c1b587c709c69c80ce3a"
-    },
-    {
-      "file": "src/hooks/useDashboardPage.ts",
-      "line": 73,
-      "column": 32,
-      "endLine": 73,
-      "endColumn": 45,
-      "severity": 2,
-      "ruleId": "react-hooks/purity",
-      "messageId": null,
-      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useDashboardPage.ts:73:32 71 | day, 72 | violations: Math.floor(Math.random() * 10) + 1, > 73 | productivity: Math.floor(Math.random() * 20) + 80, | ^^^^^^^^^^^^^ Cannot call impure function 74 | })); 75 | }, []); 76 |",
-      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
-      "lineHash": "dda08fff16374148d1db3a0af0826fe43457e325c113a651917aed9f72c333c2",
-      "contextHash": "a7704db877e0a7a04fa62903e5bf85b958c8e2fadf9495982c6a6565578d48e7"
-    },
-    {
-      "file": "src/hooks/useDataExportPage.ts",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 56,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@tanstack/react-query` import should occur before import of `@/hooks/use-toast`",
-      "spanHash": "8c7b85641f650e85d0848ea1c054a3787c88005b61fb7853f7f194494c9ffec2",
-      "lineHash": "8c7b85641f650e85d0848ea1c054a3787c88005b61fb7853f7f194494c9ffec2",
-      "contextHash": "c817a31a383b12f511f96f5e54407cf6cc5c3dafefba31a353ff0c69eb17d5d6"
-    },
-    {
-      "file": "src/hooks/useDataExportPage.ts",
-      "line": 31,
-      "column": 9,
-      "endLine": 31,
-      "endColumn": 20,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'queryClient' is assigned a value but never used.",
-      "spanHash": "9b1c9947eef94b252c490f8ce4068e16fedd8cfa6177835bd46705b3c5068422",
-      "lineHash": "2987229726586e561fc2ffe3b2376dd349ee54d88c52d9ef0f76b06e133d8695",
-      "contextHash": "cb0f42551a65464f118bb5b875e5dab6e1d75e0e8c8cf077d7237d5347080bc5"
-    },
-    {
       "file": "src/hooks/useDataRetention.ts",
       "line": 17,
       "column": 15,
@@ -11396,9 +9214,9 @@
     },
     {
       "file": "src/hooks/useGlobalShortcuts.ts",
-      "line": 58,
+      "line": 60,
       "column": 6,
-      "endLine": 58,
+      "endLine": 60,
       "endColumn": 16,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -11407,20 +9225,6 @@
       "spanHash": "c0dddfddbefe6cf8d6f9e6b248d70f30058e4c900a1edbe6ca54ef465be8bcc8",
       "lineHash": "6d6549021e6f4a3eea4abf743cbc52e8a4bf336143b8621e337205e0963ae89a",
       "contextHash": "b21ba99e18d814f9bec1385ad87e4c9a23006011c118ad2283065118de259006"
-    },
-    {
-      "file": "src/hooks/useGranularPermissions.ts",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "b36413e41deb570cc78a7f077b7d2cda05a4210109f6e29a54d9fd266d2a6e9b"
     },
     {
       "file": "src/hooks/useHeatmap.ts",
@@ -12011,34 +9815,6 @@
       "contextHash": "b0a29b7d3ff90aa89a85df780c3013d276ec4e3d379e8eec59936335858febb2"
     },
     {
-      "file": "src/hooks/useNotifications.ts",
-      "line": 3,
-      "column": 10,
-      "endLine": 3,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'supabase' is defined but never used.",
-      "spanHash": "4d7594e57f7d03f35ede2d316cda4cdb7df66b28963738e836a2f16d9fc9eb4d",
-      "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "423a1ac9661957f651640399cdd63f2cb007a73488607e1962a836099c95bb3a"
-    },
-    {
-      "file": "src/hooks/useNotifications.ts",
-      "line": 87,
-      "column": 7,
-      "endLine": 87,
-      "endColumn": 20,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useNotifications.ts:87:7 85 | useEffect(() => { 86 | if (typeof globalThis.Notification !== 'undefined') { > 87 | setPermission(globalThis.Notification.permission); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 88 | } 89 | }, []); 90 |",
-      "spanHash": "db312b275095f6feae97d7e716315266f4dad2d9de71a4799ac33982ad938438",
-      "lineHash": "7eee5b669415c7e93bb903695b70680dec291cd41c3d6f5f71f079f0c4092709",
-      "contextHash": "8bc5ce8ab432f7324d5f58580e60be08afa611ba2bbef22d4fd9376c2ca7ef29"
-    },
-    {
       "file": "src/hooks/useOffline.ts",
       "line": 1,
       "column": 31,
@@ -12457,20 +10233,6 @@
       "spanHash": "c2840b6e27d4d6166b548e02cfc32f12d53a6f554303e08da607d9653783299f",
       "lineHash": "75c077fbc6d19af5351b9e82d401bfd525a1abe337e88ba905f31cb73e1e1261",
       "contextHash": "d029c284b5bd1f5b638b12774bb1215d74a7d1aa1427f3ebbe835c8d25a0cda4"
-    },
-    {
-      "file": "src/hooks/useSavedFilters.ts",
-      "line": 33,
-      "column": 7,
-      "endLine": 33,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'mockFilters' is assigned a value but never used.",
-      "spanHash": "cac97380937b2e24ee33c4311ce16c724a7ddb268412c43107b321ba9c0403e0",
-      "lineHash": "7dc9a244765317118008dcdfbd83494f4f4613e031d7b2e5160b0a5b6452da41",
-      "contextHash": "e8df1654bcbe34e40e06e318442dad1b573579b9349da90e7317e853666ae43f"
     },
     {
       "file": "src/hooks/useSavedFilters.ts",
@@ -12949,20 +10711,6 @@
       "contextHash": "88ea71760344cb46eea40e448371320e63e7ad6a9b5d4c6701534e4ebb4f0653"
     },
     {
-      "file": "src/hooks/useTenant.ts",
-      "line": 11,
-      "column": 5,
-      "endLine": 11,
-      "endColumn": 14,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useTenant.ts:11:5 9 | useEffect(() => { 10 | const slug = window.location.hostname.split(\".\")[0]; > 11 | setTenant({ id: crypto.randomUUID(), name: slug, slug, settings: {} }); | ^^^^^^^^^ Avoid calling setState() directly within an effect 12 | setLoading(false); 13 | }, []); 14 |",
-      "spanHash": "3950e4182a36acb344874fd9d4665e9be2a2c699afd9beb4b565d81218b04efa",
-      "lineHash": "d42ab32c3817b0a58bc66618a2eeecc77144431818921eb9585f25d04d6f82bc",
-      "contextHash": "95782180c14ec7daf9f9b05b5abf246cd04d35746a2e1ed64d2460fa1d11b1d2"
-    },
-    {
       "file": "src/hooks/useThreatLevel.ts",
       "line": 1,
       "column": 10,
@@ -13131,34 +10879,6 @@
       "contextHash": "2a38135e761d47272614bcf40cc8a47df152900cd9b9284f2b6d409f27a6af78"
     },
     {
-      "file": "src/hooks/useViolations.ts",
-      "line": 47,
-      "column": 9,
-      "endLine": 47,
-      "endColumn": 38,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'violations' logical expression could make the dependencies of useMemo Hook (at line 48) change on every render. To fix this, wrap the initialization of 'violations' in its own useMemo() Hook.",
-      "spanHash": "51cf4236f0b637b7818dfa3819e8251bac5ba1627c25103fe83d19a860a40f44",
-      "lineHash": "80914c1fa7e4ac999e10c880e58a956e5b7b58a9da850fe117e54386505371f7",
-      "contextHash": "0da778bb4ca20dfd908b026b3ae31f3d5742f9a3ead534f475a758cb8038e17b"
-    },
-    {
-      "file": "src/hooks/useViolations.ts",
-      "line": 47,
-      "column": 9,
-      "endLine": 47,
-      "endColumn": 38,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'violations' logical expression could make the dependencies of useMemo Hook (at line 51) change on every render. To fix this, wrap the initialization of 'violations' in its own useMemo() Hook.",
-      "spanHash": "51cf4236f0b637b7818dfa3819e8251bac5ba1627c25103fe83d19a860a40f44",
-      "lineHash": "80914c1fa7e4ac999e10c880e58a956e5b7b58a9da850fe117e54386505371f7",
-      "contextHash": "0da778bb4ca20dfd908b026b3ae31f3d5742f9a3ead534f475a758cb8038e17b"
-    },
-    {
       "file": "src/hooks/useViolationsRealtime.ts",
       "line": 32,
       "column": 3,
@@ -13229,20 +10949,6 @@
       "contextHash": "f71cf6f3c8ecb38c4eb41d119fd4878f04a3932e3d7578e720fa183264493bc3"
     },
     {
-      "file": "src/hooks/useWebhooksPage.ts",
-      "line": 162,
-      "column": 14,
-      "endLine": 162,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'error' is defined but never used.",
-      "spanHash": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178",
-      "lineHash": "7a9b78c9d21162522e694917a89f05d73292fb75bff89f0cb933a7f3e63a983a",
-      "contextHash": "58c0d74d1cf6d4e7e9c14ce0bfe043c2791ca0184811ff804e69dc575cd8695a"
-    },
-    {
       "file": "src/hooks/useWebSocket.ts",
       "line": 30,
       "column": 20,
@@ -13269,62 +10975,6 @@
       "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
       "lineHash": "f66b4fb362b11e065a09cf1dddf8882be7350209b07a6540dd19c75ffbc76aaf",
       "contextHash": "76d077669652c4ea2a5b1f44f494ac28bab82c283c5c2f960c97ffe2ebc5b1bf"
-    },
-    {
-      "file": "src/layouts/MainLayout.tsx",
-      "line": 12,
-      "column": 10,
-      "endLine": 12,
-      "endColumn": 15,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Sheet' is defined but never used.",
-      "spanHash": "54bf0ebbfb3e0e37f0176d95b0419f19c437e15cd2730ae68ab20e47dd553369",
-      "lineHash": "63f7f3d083d6b5e0bb8f214862eebdc7c3cbacea020c316c52adaffa62d298ba",
-      "contextHash": "e5cb10a2dac9ff6bd08ffbd14bae584c50d47ccb6c818a3ae3e91d0c41898a48"
-    },
-    {
-      "file": "src/layouts/MainLayout.tsx",
-      "line": 12,
-      "column": 17,
-      "endLine": 12,
-      "endColumn": 29,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'SheetContent' is defined but never used.",
-      "spanHash": "4e7d6a60f9fc3f5217c84b48552921870010c51672d74029b4d79ff334221c2e",
-      "lineHash": "63f7f3d083d6b5e0bb8f214862eebdc7c3cbacea020c316c52adaffa62d298ba",
-      "contextHash": "e5cb10a2dac9ff6bd08ffbd14bae584c50d47ccb6c818a3ae3e91d0c41898a48"
-    },
-    {
-      "file": "src/layouts/MainLayout.tsx",
-      "line": 17,
-      "column": 1,
-      "endLine": 17,
-      "endColumn": 75,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`framer-motion` import should occur before import of `@/components/AppSidebar`",
-      "spanHash": "6500c7fd72ea136adc01e328eae4b2a749e0c1f0bf2f61668af57fd70de2df97",
-      "lineHash": "6500c7fd72ea136adc01e328eae4b2a749e0c1f0bf2f61668af57fd70de2df97",
-      "contextHash": "a0625f59f9e1040c4acb16d5abdd256d3de39bf89b9a881bbe7e413c8d46e8cc"
-    },
-    {
-      "file": "src/layouts/MainLayout.tsx",
-      "line": 47,
-      "column": 9,
-      "endLine": 47,
-      "endColumn": 30,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'handleMobileMenuClose' is assigned a value but never used.",
-      "spanHash": "8220a6dbf1758ea35b0d18fc700f91ddaa77c322ad52c9a89d68ea239d0add51",
-      "lineHash": "0d65338e110808588c4acc2cffeb89132ef47df5b3491a1277d15336eed9fe0d",
-      "contextHash": "ba8e0f8bf575fe5d0379a1604a2b1e9f1d08bd5dfd11c216726a8d618a81ac79"
     },
     {
       "file": "src/lib/errorTracker.ts",
@@ -13622,9 +11272,23 @@
     },
     {
       "file": "src/pages/__tests__/Employees.test.tsx",
-      "line": 60,
+      "line": 100,
+      "column": 34,
+      "endLine": 100,
+      "endColumn": 37,
+      "severity": 1,
+      "ruleId": "@typescript-eslint/no-explicit-any",
+      "messageId": "unexpectedAny",
+      "message": "Unexpected any. Specify a different type.",
+      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
+      "lineHash": "016a59ea2ee2161014141587fb5653bdada8d8ee716cc0f43de59e52973718d3",
+      "contextHash": "7afb3a414f55d4cce9d946887e781393d55f439bd7549642a578668ccaf8dea4"
+    },
+    {
+      "file": "src/pages/__tests__/Employees.test.tsx",
+      "line": 87,
       "column": 39,
-      "endLine": 60,
+      "endLine": 87,
       "endColumn": 42,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13636,9 +11300,9 @@
     },
     {
       "file": "src/pages/__tests__/Employees.test.tsx",
-      "line": 61,
+      "line": 88,
       "column": 28,
-      "endLine": 61,
+      "endLine": 88,
       "endColumn": 31,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13650,9 +11314,9 @@
     },
     {
       "file": "src/pages/__tests__/Employees.test.tsx",
-      "line": 67,
+      "line": 94,
       "column": 28,
-      "endLine": 67,
+      "endLine": 94,
       "endColumn": 31,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13661,20 +11325,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "efb5edf330c54e8c4e19346d4aa295a3684335b873b15b3a18218d14724d163c",
       "contextHash": "c26894d42c566347aa5e780d1ce30943c0d4c99e89d1db7721cb7f59f5272dc2"
-    },
-    {
-      "file": "src/pages/__tests__/Employees.test.tsx",
-      "line": 73,
-      "column": 34,
-      "endLine": 73,
-      "endColumn": 37,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "016a59ea2ee2161014141587fb5653bdada8d8ee716cc0f43de59e52973718d3",
-      "contextHash": "7afb3a414f55d4cce9d946887e781393d55f439bd7549642a578668ccaf8dea4"
     },
     {
       "file": "src/pages/__tests__/ForgotPassword.test.tsx",
@@ -13944,9 +11594,9 @@
     },
     {
       "file": "src/pages/__tests__/Violations.test.tsx",
-      "line": 77,
+      "line": 79,
       "column": 39,
-      "endLine": 77,
+      "endLine": 79,
       "endColumn": 42,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13958,9 +11608,9 @@
     },
     {
       "file": "src/pages/__tests__/Violations.test.tsx",
-      "line": 78,
+      "line": 80,
       "column": 29,
-      "endLine": 78,
+      "endLine": 80,
       "endColumn": 32,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13972,9 +11622,9 @@
     },
     {
       "file": "src/pages/__tests__/Violations.test.tsx",
-      "line": 84,
+      "line": 86,
       "column": 28,
-      "endLine": 84,
+      "endLine": 86,
       "endColumn": 31,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -13986,9 +11636,9 @@
     },
     {
       "file": "src/pages/__tests__/Violations.test.tsx",
-      "line": 86,
+      "line": 88,
       "column": 28,
-      "endLine": 86,
+      "endLine": 88,
       "endColumn": 31,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -14727,20 +12377,6 @@
       "contextHash": "4b0241cad1bef5baecf91b20a51ef996688538cc9c6fcafaf0848a331f5f54ab"
     },
     {
-      "file": "src/pages/DepartmentsPage.tsx",
-      "line": 1,
-      "column": 1,
-      "endLine": 1,
-      "endColumn": 62,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/components/PageTransition` import should occur after import of `lucide-react`",
-      "spanHash": "f4802a1e67ff151350c46cff31a58708d46b5fe5c1772c4206469526f00ddf9d",
-      "lineHash": "f4802a1e67ff151350c46cff31a58708d46b5fe5c1772c4206469526f00ddf9d",
-      "contextHash": "5b4dbeae0286e2eb7a680d74eece54060d66dc6883360381c94f53e2e55e8565"
-    },
-    {
       "file": "src/pages/dev/LiveViewSimulatorPage.tsx",
       "line": 152,
       "column": 29,
@@ -14769,174 +12405,6 @@
       "contextHash": "29ed0a8d456837a7f69e6c4d120c0e33fcd387a85656713be19deaf740e81ded"
     },
     {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 15,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/EmptyState`",
-      "spanHash": "d47a9981aece1dccb0bcbceb49bf3589c93c2ff9d5d9cbb0d838f69eaf00c399",
-      "lineHash": "d47a9981aece1dccb0bcbceb49bf3589c93c2ff9d5d9cbb0d838f69eaf00c399",
-      "contextHash": "6aaaf813285e9541fa00534c5bf68cff3bafa3cc0f14558edbb1785f2c60b550"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 16,
-      "column": 1,
-      "endLine": 16,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/EmptyState`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "d6ec4da14136de799f3cbfbd094d5d5090f777a6af7b2889841364b69702435d"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 17,
-      "column": 1,
-      "endLine": 20,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/components/EmptyState`",
-      "spanHash": "9250877d099b33f7b1117345635d44492e2463b2e6adc97e8bfb9f4992ea2be4",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "e8151a243ca14f28f2043a9295f428250e33d2e96509ae0edb4409362778647c"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 250,
-      "column": 22,
-      "endLine": 250,
-      "endColumn": 71,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "c9d03cf8640a01eea9d886fad9e59f6dbb680921127c84a87792c54d77c8de22",
-      "lineHash": "e6cfa9927011cddf47927481dc2a5e18a90132c0be58cbcbdcfb3968bc4011f1",
-      "contextHash": "5198d1cf4d5bc297273f32f49deba9f6ed39413717e970a742370cb794a5dd88"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 251,
-      "column": 22,
-      "endLine": 251,
-      "endColumn": 71,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "c9d03cf8640a01eea9d886fad9e59f6dbb680921127c84a87792c54d77c8de22",
-      "lineHash": "b426fcdd85281ffa654d02ec16ae5683389adeab6a4129bd007438406ff922d8",
-      "contextHash": "1e10c64fd14bd1e9ef0eccc04b9e53573600cf665f3b19dff47d8207103899fc"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 252,
-      "column": 22,
-      "endLine": 252,
-      "endColumn": 71,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "c9d03cf8640a01eea9d886fad9e59f6dbb680921127c84a87792c54d77c8de22",
-      "lineHash": "14e1bbf7ed5ebd7f50133480b928b496545cc8da3c3cd4ac42935308480f4ca8",
-      "contextHash": "1b33e4d013688c87893c3b3dc832abca3e58ff0343370ee72136a8a8ec95c457"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 253,
-      "column": 22,
-      "endLine": 253,
-      "endColumn": 71,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "c9d03cf8640a01eea9d886fad9e59f6dbb680921127c84a87792c54d77c8de22",
-      "lineHash": "632c65bb67814c98004c7cf26a1a71ff5420cf7af673cf3b74cd0504d08d2a3c",
-      "contextHash": "264842dbbdd5c06ff94a89f3146260a5f95a501d6c35587d4faf41a6a8ac2f28"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 254,
-      "column": 22,
-      "endLine": 254,
-      "endColumn": 71,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "c9d03cf8640a01eea9d886fad9e59f6dbb680921127c84a87792c54d77c8de22",
-      "lineHash": "5f3d2c97761eae8215aeafb9dcf45f892a7c285da8a5e4ce53a2033efb087b6d",
-      "contextHash": "fa2c95abee63bb419d854872ffb715871736094bae1da62b18931736d9e7513c"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 255,
-      "column": 22,
-      "endLine": 255,
-      "endColumn": 71,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "c9d03cf8640a01eea9d886fad9e59f6dbb680921127c84a87792c54d77c8de22",
-      "lineHash": "94bdf515f433d193e7467146c1bc0a6a69213289ed293fef16e6b05db6af444c",
-      "contextHash": "e1f51289c12eafdb3cc8dd117b7b77d908cfc654482a9bd9b2489f90b34dcef8"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 256,
-      "column": 22,
-      "endLine": 256,
-      "endColumn": 71,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "c9d03cf8640a01eea9d886fad9e59f6dbb680921127c84a87792c54d77c8de22",
-      "lineHash": "a2a6455d36748e86e58ea17f86da108e71a5a4eb1ebe2431497a7d4c0071be39",
-      "contextHash": "efca7a8b4d738539a0c09e88ecda325875f65cb81e3452ce717b3fea91fcafa4"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 257,
-      "column": 22,
-      "endLine": 257,
-      "endColumn": 71,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "c9d03cf8640a01eea9d886fad9e59f6dbb680921127c84a87792c54d77c8de22",
-      "lineHash": "fb36d22d2d71e8e96df1227069d302ea78b19fe55f2bddb87728a31a08bb87d6",
-      "contextHash": "07fc3293be87a79a5f097a7f49e2c1c760aef25648dc044aa13a4b6a23c79310"
-    },
-    {
-      "file": "src/pages/DevicesPage.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 134,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/EmptyState`",
-      "spanHash": "e36cb0d308739f27e66baa02ccf546f3e65056ee12080fbd279d46d458ffab96",
-      "lineHash": "e36cb0d308739f27e66baa02ccf546f3e65056ee12080fbd279d46d458ffab96",
-      "contextHash": "58bccad74127b9d83bd5092ca420c41130f18f8d1cea4acb20634e9f595dca28"
-    },
-    {
       "file": "src/pages/EmployeesPage.tsx",
       "line": 10,
       "column": 1,
@@ -14952,6 +12420,20 @@
     },
     {
       "file": "src/pages/EmployeesPage.tsx",
+      "line": 103,
+      "column": 6,
+      "endLine": 103,
+      "endColumn": 17,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useMemo has a missing dependency: 'STATUS_LABELS'. Either include it or remove the dependency array.",
+      "spanHash": "73e55234f5a780d8012b280393c9b752271ceea9179f6900d30a25082901fe0f",
+      "lineHash": "8cc12076dd266eee2655d7127c20cba7e988745698f4918fe68b42d42234d146",
+      "contextHash": "b5c1b7f5ca66e9f33759248cf6d338d0ba6fac17dad737d2f40eebf6ed9b630f"
+    },
+    {
+      "file": "src/pages/EmployeesPage.tsx",
       "line": 11,
       "column": 1,
       "endLine": 11,
@@ -14963,20 +12445,6 @@
       "spanHash": "7d51bbacee6187e218310fe8dd35b8426e216419fab7a94027f809aaa2f26911",
       "lineHash": "7d51bbacee6187e218310fe8dd35b8426e216419fab7a94027f809aaa2f26911",
       "contextHash": "1e92c4160ac5b7320cec74977a3f919a2cb71eeba55d7d1040c56a84cd0086ea"
-    },
-    {
-      "file": "src/pages/EmployeesPage.tsx",
-      "line": 74,
-      "column": 6,
-      "endLine": 74,
-      "endColumn": 17,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useMemo has a missing dependency: 'STATUS_LABELS'. Either include it or remove the dependency array.",
-      "spanHash": "73e55234f5a780d8012b280393c9b752271ceea9179f6900d30a25082901fe0f",
-      "lineHash": "8cc12076dd266eee2655d7127c20cba7e988745698f4918fe68b42d42234d146",
-      "contextHash": "b5c1b7f5ca66e9f33759248cf6d338d0ba6fac17dad737d2f40eebf6ed9b630f"
     },
     {
       "file": "src/pages/GeofenceViolationsPage.tsx",
@@ -15063,24 +12531,10 @@
       "contextHash": "48e1d0e23ffb9035c7eda47e04de3ed7ed9d34c4d8b0aae35f5f5d34554495f9"
     },
     {
-      "file": "src/pages/LiveViewPage.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 10,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/components/layout/PageLayout`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "6c60ca1103d3b71923358e4a4ce641b8c6ab004638a48ca45ac76d4b3709f59a"
-    },
-    {
       "file": "src/pages/MonitoringPage.tsx",
-      "line": 243,
+      "line": 246,
       "column": 15,
-      "endLine": 243,
+      "endLine": 246,
       "endColumn": 159,
       "severity": 2,
       "ruleId": "jsx-a11y/click-events-have-key-events",
@@ -15092,9 +12546,9 @@
     },
     {
       "file": "src/pages/MonitoringPage.tsx",
-      "line": 243,
+      "line": 246,
       "column": 15,
-      "endLine": 243,
+      "endLine": 246,
       "endColumn": 159,
       "severity": 2,
       "ruleId": "jsx-a11y/no-static-element-interactions",
@@ -15103,34 +12557,6 @@
       "spanHash": "f503d7dfdebcbf4dab81a07873f5035f0c7acbfcc9d35e0efc3de1da0e5179a3",
       "lineHash": "f503d7dfdebcbf4dab81a07873f5035f0c7acbfcc9d35e0efc3de1da0e5179a3",
       "contextHash": "553dd1d77fe6b4e803c67703a3ba3c418b93d40d4010c878ed59b7f6288bbfe5"
-    },
-    {
-      "file": "src/pages/NotFoundPage.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 56,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/constants`",
-      "spanHash": "972821d8b23a8fa372e715f563d687896f83dd3f47eaab0d1efb2daa22fdf2cc",
-      "lineHash": "972821d8b23a8fa372e715f563d687896f83dd3f47eaab0d1efb2daa22fdf2cc",
-      "contextHash": "dd100c4255c5127da488b671212f980afbedadf6f9d009d65f601837ecf933c4"
-    },
-    {
-      "file": "src/pages/NotFoundPage.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`framer-motion` import should occur before import of `@/constants`",
-      "spanHash": "04baf0accb9cdac0b9006ce27a10329f2a822151c4a3efffeec862fb654fce9a",
-      "lineHash": "04baf0accb9cdac0b9006ce27a10329f2a822151c4a3efffeec862fb654fce9a",
-      "contextHash": "ab5812cc8d1efd0c78387240f3440be46a401a54313884acfb4dc211e604848c"
     },
     {
       "file": "src/pages/OrgChartPage.tsx",
@@ -15316,10 +12742,10 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 603,
-      "column": 19,
-      "endLine": 603,
-      "endColumn": 68,
+      "line": 669,
+      "column": 21,
+      "endLine": 669,
+      "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
       "messageId": null,
@@ -15330,10 +12756,10 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 607,
-      "column": 19,
-      "endLine": 607,
-      "endColumn": 68,
+      "line": 673,
+      "column": 21,
+      "endLine": 673,
+      "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
       "messageId": null,
@@ -15344,10 +12770,10 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 613,
-      "column": 19,
-      "endLine": 613,
-      "endColumn": 68,
+      "line": 679,
+      "column": 21,
+      "endLine": 679,
+      "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
       "messageId": null,
@@ -15358,10 +12784,10 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 622,
-      "column": 19,
-      "endLine": 622,
-      "endColumn": 68,
+      "line": 688,
+      "column": 21,
+      "endLine": 688,
+      "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
       "messageId": null,
@@ -15372,10 +12798,10 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 629,
-      "column": 19,
-      "endLine": 629,
-      "endColumn": 68,
+      "line": 695,
+      "column": 21,
+      "endLine": 695,
+      "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
       "messageId": null,
@@ -15386,10 +12812,10 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 637,
-      "column": 19,
-      "endLine": 637,
-      "endColumn": 68,
+      "line": 703,
+      "column": 21,
+      "endLine": 703,
+      "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
       "messageId": null,
@@ -15400,10 +12826,10 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 642,
-      "column": 21,
-      "endLine": 642,
-      "endColumn": 70,
+      "line": 708,
+      "column": 23,
+      "endLine": 708,
+      "endColumn": 72,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
       "messageId": null,
@@ -15411,76 +12837,6 @@
       "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
       "lineHash": "38eea3355f6f0b92ac3072b0eb021958ab95d845f43a8972ac9ef282abf8598f",
       "contextHash": "67cb0d05e9ca9a3d1550d4bb99034b89652855f42e765bcf5f80bc5221adb6fb"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 688,
-      "column": 15,
-      "endLine": 688,
-      "endColumn": 54,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "7874f87d2830485f8650a7bdaec17e96c20a1187a4e0ca65cba1a658016c164a",
-      "lineHash": "4314821e3890a4e40bc9d40dee75fa43cf7de67a7b42e563bdf0ad52ab0d871e",
-      "contextHash": "5d733ae03f48e00a966e5662cfdb6beaa10e4e289c7048e7d8d76c1afb2cc7d2"
-    },
-    {
-      "file": "src/providers/AuthDependentProviders.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 61,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./TenantThemeProvider` import should occur before import of `@/hooks/useAuth`",
-      "spanHash": "f23239d9b1f315478c01e8ad7e74f23ea1861a54afbb5374732ef41c836cb1f6",
-      "lineHash": "f23239d9b1f315478c01e8ad7e74f23ea1861a54afbb5374732ef41c836cb1f6",
-      "contextHash": "b10714b92c0f082f78fe14e310b214963ae42b556c3ae390711b3edd4c43bcfb"
-    },
-    {
-      "file": "src/providers/AuthProvider.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 87,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@supabase/supabase-js` type import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "b7159769c82f859afa2625fe4f94415705219821a707d50fa28f24747eecaf3d",
-      "lineHash": "b7159769c82f859afa2625fe4f94415705219821a707d50fa28f24747eecaf3d",
-      "contextHash": "d5d2e3ee4c694d4186345fd5594c190fb73c60fe474ba231565a9359de73e0d2"
-    },
-    {
-      "file": "src/services/analyticsService.ts",
-      "line": 1,
-      "column": 10,
-      "endLine": 1,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'supabase' is defined but never used.",
-      "spanHash": "4d7594e57f7d03f35ede2d316cda4cdb7df66b28963738e836a2f16d9fc9eb4d",
-      "lineHash": "88aba2a3242ff46e1adcfff272394b9d139f514f7979d49b8b4ead0ea66278cb",
-      "contextHash": "21e36ae956135a221389c8fcfeead0f8225f197703f6b0eae01f374a5ce38050"
-    },
-    {
-      "file": "src/services/analyticsService.ts",
-      "line": 4,
-      "column": 29,
-      "endLine": 4,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'params' is defined but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "a20b52fae57cc7a99c9651f1b573950fd211823e3ace3bb9c273c06430f24cd3",
-      "lineHash": "f06a78e427be0b13ad622f9ec300af9593c0525e9f6b029e3265bba90adb4ded",
-      "contextHash": "b9f163261673ec25150106cf6fbedb1b4cea7b49dcada984d24d9af8c6efb522"
     },
     {
       "file": "src/services/authService.ts",
@@ -16223,20 +13579,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "d7610102aa76ee92fbb109580756bc6ba931abf0ef1c20db29dddbf52bdd5edc",
       "contextHash": "37da9af84e455e6b961e1ed0a65bc7a8df0e7af462527c29cae0161e1dff82a4"
-    },
-    {
-      "file": "src/test/i18n.test.ts",
-      "line": 28,
-      "column": 27,
-      "endLine": 28,
-      "endColumn": 30,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "b6b914d4c16c88d9908ef73fed5401904a839f3c42946311c1deb14e60c41d2b",
-      "contextHash": "532c2e7c83929a1b8fe691628eb28f6bb9d4f087bf3ed99104c1df368fbb3059"
     },
     {
       "file": "src/test/security-extended.test.ts",
@@ -17360,23 +14702,9 @@
     },
     {
       "file": "supabase/functions/agent-collector/index.ts",
-      "line": 2,
-      "column": 24,
-      "endLine": 2,
-      "endColumn": 38,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'SupabaseClient' is defined but never used.",
-      "spanHash": "64bef792927c0b12b39c41953ef86aec580314ba7ed81be67e5c03b824586cdc",
-      "lineHash": "83151c2089fa91f6e946a752573d4115cdca9e234af7a1622a8bb354bdae2545",
-      "contextHash": "838448f41235ada14dfa7c8353bc494345d6b8192e640f3f1e157d51eee18fbb"
-    },
-    {
-      "file": "supabase/functions/agent-collector/index.ts",
-      "line": 200,
+      "line": 247,
       "column": 26,
-      "endLine": 200,
+      "endLine": 247,
       "endColumn": 29,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -17385,20 +14713,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "53fd389340aad1626cf4762b66f42d9e04607370d8ab2fff23b7b8be57317ac7",
       "contextHash": "24c50b92bd531d959cb6f1c5605ce2f863c2104d3deb95af36d1da76f26c963c"
-    },
-    {
-      "file": "supabase/functions/agent-collector/index.ts",
-      "line": 404,
-      "column": 19,
-      "endLine": 404,
-      "endColumn": 22,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "b9ef169b83f8df5c1478e0728e53923ed30ad9a5cc689d612eb82400ae6ad76d",
-      "contextHash": "a196337d2c77cb60759863a9df9143440776d29ead3a42d9462d252389936e9b"
     },
     {
       "file": "supabase/functions/analyze-activity/index.ts",
@@ -17444,9 +14758,9 @@
     },
     {
       "file": "supabase/functions/dlp-policy-sync/index.ts",
-      "line": 56,
+      "line": 60,
       "column": 19,
-      "endLine": 56,
+      "endLine": 60,
       "endColumn": 22,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -17458,9 +14772,9 @@
     },
     {
       "file": "supabase/functions/escalate-dispute-sla/index.ts",
-      "line": 108,
+      "line": 120,
       "column": 32,
-      "endLine": 108,
+      "endLine": 120,
       "endColumn": 35,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -17469,20 +14783,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "5d7259378b980e199635cc1c2bfebed888802ddb19d61e57470d1e3647ad7d71",
       "contextHash": "e18eeb3d8630ea2f45d6293f2b116027e0fac21d2756eac29efad61a108c13fd"
-    },
-    {
-      "file": "supabase/functions/escalate-dispute-sla/index.ts",
-      "line": 93,
-      "column": 30,
-      "endLine": 93,
-      "endColumn": 33,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "a8a31f38f7b873ff6f2f73a725cec4f2718cc7c0b1fac21bdfc66d46d05162b1",
-      "contextHash": "518cf0771429a9689fb4a20131883aa58410f388b0b8168102dc914a595e7c3f"
     },
     {
       "file": "supabase/functions/generate-insights/index.ts",
@@ -17612,9 +14912,9 @@
     },
     {
       "file": "supabase/functions/notify-dispute-decision/index.ts",
-      "line": 103,
+      "line": 125,
       "column": 38,
-      "endLine": 103,
+      "endLine": 125,
       "endColumn": 41,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -17626,9 +14926,9 @@
     },
     {
       "file": "supabase/functions/notify-dispute-decision/index.ts",
-      "line": 150,
+      "line": 175,
       "column": 10,
-      "endLine": 150,
+      "endLine": 175,
       "endColumn": 13,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -17639,52 +14939,10 @@
       "contextHash": "dfb62eb263c602ddced7a4e3f197458e90ca8b4da0c515396deac3e736c879cc"
     },
     {
-      "file": "supabase/functions/notify-dispute-decision/index.ts",
-      "line": 93,
-      "column": 18,
-      "endLine": 93,
-      "endColumn": 21,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "80111ab2d83608759ff08f9f6e41dab638151902ea48d79a75c6458144cdb042",
-      "contextHash": "74d79fcca20bf7c039c9081c151158121fb9f8f02ed3070d8864cc566f3dc265"
-    },
-    {
-      "file": "supabase/functions/notify-new-device/index.ts",
-      "line": 186,
-      "column": 5,
-      "endLine": 186,
-      "endColumn": 16,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "dadb080a1c3e2dc4d8e6cc169d5e6d4f82d308200d9725739a21395e7eeda6fe",
-      "contextHash": "ebb864d12c257b054256b59bd590cbc54e9cd924ef8bc52fef715d0dfe6af35b"
-    },
-    {
-      "file": "supabase/functions/notify-new-device/index.ts",
-      "line": 195,
-      "column": 19,
-      "endLine": 195,
-      "endColumn": 22,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "b9ef169b83f8df5c1478e0728e53923ed30ad9a5cc689d612eb82400ae6ad76d",
-      "contextHash": "db5639ef7f4e8a974e4c86e58f39379f87f625fb29d56e93ec646dfdc0e8cb27"
-    },
-    {
       "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 142,
+      "line": 157,
       "column": 7,
-      "endLine": 142,
+      "endLine": 157,
       "endColumn": 18,
       "severity": 1,
       "ruleId": "no-console",
@@ -17696,9 +14954,9 @@
     },
     {
       "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 193,
+      "line": 208,
       "column": 9,
-      "endLine": 193,
+      "endLine": 208,
       "endColumn": 20,
       "severity": 1,
       "ruleId": "no-console",
@@ -17710,9 +14968,9 @@
     },
     {
       "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 208,
+      "line": 231,
       "column": 7,
-      "endLine": 208,
+      "endLine": 231,
       "endColumn": 18,
       "severity": 1,
       "ruleId": "no-console",
@@ -17724,9 +14982,9 @@
     },
     {
       "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 243,
+      "line": 266,
       "column": 7,
-      "endLine": 243,
+      "endLine": 266,
       "endColumn": 18,
       "severity": 1,
       "ruleId": "no-console",
@@ -17738,9 +14996,9 @@
     },
     {
       "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 247,
+      "line": 270,
       "column": 9,
-      "endLine": 247,
+      "endLine": 270,
       "endColumn": 20,
       "severity": 1,
       "ruleId": "no-console",
@@ -17752,9 +15010,9 @@
     },
     {
       "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 266,
+      "line": 293,
       "column": 7,
-      "endLine": 266,
+      "endLine": 293,
       "endColumn": 18,
       "severity": 1,
       "ruleId": "no-console",
@@ -17906,23 +15164,9 @@
     },
     {
       "file": "supabase/functions/validate-agent-key/index.ts",
-      "line": 50,
-      "column": 23,
-      "endLine": 50,
-      "endColumn": 33,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'deviceInfo' is assigned a value but never used.",
-      "spanHash": "93e04f86ace609f52cca6f770a688ca6be10f54a9e012c5da703068c094055d6",
-      "lineHash": "b9d003b5c601f06cf9277f16c95c09f29b44fd5cbc8db7062fefc22824dcf3b6",
-      "contextHash": "1075aa441d0e63b47d92c7de6494d9e5bad6e4031f4e333634f4bfc6161ead47"
-    },
-    {
-      "file": "supabase/functions/validate-agent-key/index.ts",
-      "line": 95,
+      "line": 107,
       "column": 19,
-      "endLine": 95,
+      "endLine": 107,
       "endColumn": 22,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",

@@ -14,12 +14,12 @@ export const ROUTES = {
 
   // Main routes
   DASHBOARD: "/dashboard",
+  HELP: "/help",
 
   // Employee routes
   EMPLOYEES: "/employees",
   EMPLOYEE_DETAIL: "/employees/:id",
   EMPLOYEE_CREATE: "/employees/new",
-  EMPLOYEE_EDIT: "/employees/:id/edit",
 
   // Activity routes
   ACTIVITIES: "/activities",
@@ -43,7 +43,6 @@ export const ROUTES = {
   // Reports routes
   REPORTS: "/reports",
   REPORT_DETAIL: "/reports/:id",
-  REPORT_CREATE: "/reports/new",
 
   // Settings routes
   SETTINGS: "/settings",
@@ -74,6 +73,7 @@ export const ROUTES = {
   ADMIN_SSO: "/admin/sso",
   ADMIN_BENCHMARKING: "/admin/benchmarking",
   ADMIN_PROCESS_MINING: "/admin/process-mining",
+  ADMIN_FONTES_SINCRONIZACAO: "/admin/fontes-sincronizacao",
 
   // Organization routes
   TEAMS: "/admin/teams",

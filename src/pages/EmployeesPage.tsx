@@ -12,6 +12,18 @@ import { useNavigate } from 'react-router-dom';
 import { useChartColors } from '@/hooks/useChartColors';
 import { BaseBarChart, BaseDonutChart } from '@/components/charts';
 import { XlsxExportButton } from '@/components/exports/XlsxExportButton';
+import { EmployeeFormDialog } from '@/components/employees/EmployeeFormDialog';
+import { DeviceAssignDialog } from '@/components/employees/DeviceAssignDialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 
 export const EmployeesPage = () => {
@@ -33,6 +45,23 @@ export const EmployeesPage = () => {
     openDeleteDialog,
     openDeviceDialog,
     handleUnassignDevice,
+    selectedEmployee,
+    formData,
+    setFormData,
+    deviceData,
+    setDeviceData,
+    isEditOpen,
+    isDeleteOpen,
+    isDeviceOpen,
+    isUpdating,
+    isDeleting,
+    isAssigningDevice,
+    handleUpdate,
+    handleDelete,
+    handleAssignDevice,
+    closeEditDialog,
+    closeDeleteDialog,
+    closeDeviceDialog,
   } = useEmployeesPage();
 
   const safeTeams = Array.isArray(teams) ? (teams as Array<{ id?: string; name?: string }>).map((t) => ({
@@ -173,6 +202,46 @@ export const EmployeesPage = () => {
         onAssignDevice={openDeviceDialog}
         onUnassignDevice={handleUnassignDevice}
       />
+
+      <EmployeeFormDialog
+        open={isEditOpen}
+        onOpenChange={(open) => { if (!open) closeEditDialog(); }}
+        formData={formData}
+        setFormData={setFormData}
+        onSubmit={handleUpdate}
+        teams={safeTeams}
+        isEditing
+        isSubmitting={isUpdating}
+      />
+
+      <DeviceAssignDialog
+        open={isDeviceOpen}
+        onOpenChange={(open) => { if (!open) closeDeviceDialog(); }}
+        employee={selectedEmployee}
+        deviceData={deviceData}
+        setDeviceData={setDeviceData}
+        onSubmit={handleAssignDevice}
+        isSubmitting={isAssigningDevice}
+      />
+
+      <AlertDialog open={isDeleteOpen} onOpenChange={(open) => { if (!open) closeDeleteDialog(); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir funcionário</AlertDialogTitle>
+            <AlertDialogDescription>
+              {selectedEmployee
+                ? `Remover ${selectedEmployee.name}? Esta ação não pode ser desfeita.`
+                : 'Remover este funcionário? Esta ação não pode ser desfeita.'}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };

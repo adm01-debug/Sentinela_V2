@@ -24,6 +24,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { logger } from "@/lib/logger";
+import { resolveDisplayUrls } from "@/hooks/useScreenshots";
 
 interface ScreenCapture {
   id: string;
@@ -69,7 +70,20 @@ function ScreenCapturesCardBase() {
           .limit(50);
 
         if (error) throw error;
-        if (ativo) setCaptures(data || []);
+        const linhas = data || [];
+        // `capture_url` guarda URL completa (linha antiga) OU caminho no bucket
+        // privado (linha do agent-collector, a maioria hoje): usar o valor
+        // bruto num `<img src>` so funciona no primeiro caso. Resolvido em lote
+        // antes de entrar no estado, para a grade e o modal ja nascerem certos.
+        const resolvidas = await resolveDisplayUrls(linhas.map((c) => c.capture_url));
+        if (ativo) {
+          setCaptures(
+            linhas.map((c) => ({
+              ...c,
+              capture_url: resolvidas.get((c.capture_url ?? "").trim()) ?? "",
+            }))
+          );
+        }
       } catch (error) {
         logger.error("Error fetching screen captures:", error);
       } finally {

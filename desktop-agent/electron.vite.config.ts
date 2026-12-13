@@ -39,7 +39,13 @@ export default defineConfig({
     },
   },
   renderer: {
-    root: resolve(__dirname, "src"),
+    // `root` no diretorio do HTML faz o build sair em `dist/renderer/index.html`
+    // (com `root: src` o vite emitia `dist/renderer/renderer/index.html`, que o
+    // `loadFile` do main nao encontra no app empacotado).
+    root: resolve(__dirname, "src/renderer"),
+    // Os overlays (violacao, permissoes, live view) ficam em `renderer/` e sao
+    // copiados para `dist/renderer`, de onde o main os carrega por `../renderer`.
+    publicDir: resolve(__dirname, "renderer"),
     build: {
       outDir: resolve(__dirname, "dist/renderer"),
       rollupOptions: { input: resolve(__dirname, "src/renderer/index.html") },

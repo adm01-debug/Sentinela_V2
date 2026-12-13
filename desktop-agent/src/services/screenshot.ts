@@ -13,12 +13,15 @@ import {
 } from "./privacy/imagePrivacy";
 import { findSensitiveScreenMatches, fullScreenRegion } from "./privacy/screenRedaction";
 import { extractText, sensitiveRegions, type OcrEngine } from "./ocrService";
+import { detectDisplayServer } from "./displayServer";
 import { decidirFallbackNuvem, extractTextCloud } from "./ocrCloud";
+import { capturarPeloPortal } from "./portalScreenshot";
 
 export class ScreenshotService {
   private dataSender: DataSender;
   private timer: NodeJS.Timeout | null = null;
   private blurSensitive = false;
+  private captureIntervalMs = CONFIG.SCREENSHOT_INTERVAL_MS;
   private companyName: string | null = null;
   private employeeName: string | null = null;
   private ocrEngine: OcrEngine | null = null;
@@ -51,6 +54,7 @@ export class ScreenshotService {
    */
   setPrivacyPolicy(policy: {
     blurSensitive: boolean;
+    intervalMinutes?: number | null;
     companyName?: string | null;
     employeeName?: string | null;
   }): void {
@@ -60,12 +64,32 @@ export class ScreenshotService {
     this.blurSensitive = policy.blurSensitive;
     this.companyName = policy.companyName ?? this.companyName;
     this.employeeName = policy.employeeName ?? this.employeeName;
+    this.aplicarIntervalo(policy.intervalMinutes);
+  }
+
+  /**
+   * `interval_minutes` cadastrado em `/admin/screen-capture-privacy`. Sem isso
+   * o admin salvava o intervalo e o agente continuava no valor do build.
+   */
+  private aplicarIntervalo(intervalMinutes: number | null | undefined): void {
+    if (typeof intervalMinutes !== "number" || !Number.isFinite(intervalMinutes)) return;
+    // Piso de 1 min (captura em rajada derruba o `agent-collector`) e teto de
+    // 24 h (valor absurdo nunca desliga a coleta de evidência por engano).
+    const minutos = Math.min(1440, Math.max(1, Math.round(intervalMinutes)));
+    const alvo = minutos * 60 * 1000;
+    if (alvo === this.captureIntervalMs) return;
+    this.captureIntervalMs = alvo;
+    log.info(`Screenshot interval: ${minutos} min`);
+    if (this.timer) {
+      clearInterval(this.timer);
+      this.timer = setInterval(() => this.capture(), this.captureIntervalMs);
+    }
   }
 
   start(): void {
     log.info("Screenshot service started");
     this.capture(); // Initial capture
-    this.timer = setInterval(() => this.capture(), CONFIG.SCREENSHOT_INTERVAL_MS);
+    this.timer = setInterval(() => this.capture(), this.captureIntervalMs);
   }
 
   stop(): void {
@@ -76,9 +100,43 @@ export class ScreenshotService {
     log.info("Screenshot service stopped");
   }
 
+  /**
+   * Captura o frame. Em Wayland o framebuffer nao e acessivel ao processo:
+   * `screenshot-desktop` so entende X11 e devolveria tela preta sem erro
+   * (US-LIN-02), por isso a captura passa pelo xdg-desktop-portal.
+   */
+  private async capturarTela(): Promise<Buffer> {
+    const display = detectDisplayServer(process.platform, process.env);
+    if (display === "wayland") {
+      const { execFile } = await import("child_process");
+      const resultado = await capturarPeloPortal(
+        display,
+        (args) =>
+          new Promise((resolve, reject) => {
+            execFile(args[0], args.slice(1), { timeout: 60_000 }, (err, stdout, stderr) => {
+              if (err) reject(err);
+              else resolve({ stdout: String(stdout), stderr: String(stderr) });
+            });
+          })
+      );
+      if (!resultado.ok) {
+        throw new Error(`captura Wayland falhou: ${resultado.motivo}`);
+      }
+      const { readFile, unlink } = await import("fs/promises");
+      try {
+        return await readFile(resultado.uri);
+      } finally {
+        // O portal grava num arquivo temporario; sem apagar, a pasta /tmp do
+        // usuario cresce a cada captura.
+        void unlink(resultado.uri).catch(() => undefined);
+      }
+    }
+    return (await screenshot({ format: "jpg" })) as Buffer;
+  }
+
   private async capture(): Promise<void> {
     try {
-      const imgBuffer = (await screenshot({ format: "jpg" })) as Buffer;
+      const imgBuffer = await this.capturarTela();
       const capturedAt = new Date();
 
       // Get active window info
@@ -119,6 +177,7 @@ export class ScreenshotService {
         ocr_cloud_reason: privacy.ocrCloudReason,
         watermark_id: watermarkId,
         content_hash: privacy.contentHash,
+        original_hash: privacy.originalHash,
       });
 
       log.debug("Screenshot captured successfully");
@@ -144,6 +203,8 @@ export class ScreenshotService {
     classifiers: string[];
     regions: number;
     contentHash: string;
+    /** SHA-256 da imagem antes de redacao e marca d'agua (US-F2-03). */
+    originalHash: string;
     /** `true` quando o OCR nao rodou ou falhou: a imagem nao foi verificada. */
     dlpUnverified: boolean;
     /** Latencia do OCR em nuvem, ou `null` quando nem foi chamado. */
@@ -155,6 +216,9 @@ export class ScreenshotService {
   }> {
     const privacyMode = this.blurSensitive ? "blur" : "off";
     const marcaId = ctx.watermarkId;
+    // Hash calculado antes de qualquer pixel mudar: depois da redacao e da
+    // marca d'agua a imagem ja e outra, e nao prova qual tela foi capturada.
+    const originalHash = hashBuffer(imgBuffer);
 
     // Sem `jpeg-js` instalado nao ha como tocar na imagem. Nesse caso a
     // politica continua valendo: a captura nao sobe.
@@ -171,6 +235,7 @@ export class ScreenshotService {
         classifiers: [],
         regions: 0,
         contentHash: hashBuffer(imgBuffer),
+        originalHash,
         dlpUnverified: true,
         ocrMs: null,
         ocrCloudMs: null,
@@ -247,9 +312,7 @@ export class ScreenshotService {
       // incidente, nao para pintar retangulo. Complementa o bbox local.
       const textoNuvem = ocrNuvem?.ok && ocrNuvem.text ? ocrNuvem.text : "";
       const classificadoresNuvem = textoNuvem
-        ? dlpEngine
-            .scan(textoNuvem, "screenshot")
-            .matches.map((m) => m.classifier_code)
+        ? dlpEngine.scan(textoNuvem, "screenshot").matches.map((m) => m.classifier_code)
         : [];
 
       if (regioesOcr.length > 0) {
@@ -305,6 +368,7 @@ export class ScreenshotService {
       classifiers,
       regions,
       contentHash: hashBuffer(final),
+      originalHash,
       // A nuvem tambem verifica: so fica "nao verificado" quando nenhuma das
       // duas vias conseguiu ler.
       dlpUnverified: ocr?.ok !== true && ocrNuvem?.ok !== true,

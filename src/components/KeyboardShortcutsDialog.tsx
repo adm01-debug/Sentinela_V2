@@ -1,86 +1,78 @@
-import { memo, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { memo } from 'react';
+import { Keyboard } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import {
+  formatShortcutKey,
+  groupShortcuts,
+  type KeyboardShortcut,
+} from '@/hooks/useGlobalShortcuts';
 
-
-interface Shortcut {
-  keys: string[];
-  description: string;
+interface KeyboardShortcutsDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  shortcuts: KeyboardShortcut[];
 }
 
-const shortcutGroups: { title: string; shortcuts: Shortcut[] }[] = [
-  {
-    title: 'Navegação',
-    shortcuts: [
-      { keys: ['⌘', 'K'], description: 'Abrir paleta de comandos' },
-      { keys: ['Shift', '?'], description: 'Mostrar atalhos do teclado' },
-    ],
-  },
-  {
-    title: 'Ações',
-    shortcuts: [
-      { keys: ['⌘', 'B'], description: 'Expandir/recolher sidebar' },
-      { keys: ['Esc'], description: 'Fechar diálogo/modal' },
-    ],
-  },
-];
-
-export const KeyboardShortcutsDialog = memo(function KeyboardShortcutsDialog() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === '?' && e.shiftKey && !e.ctrlKey && !e.metaKey) {
-        const target = e.target as HTMLElement;
-        if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) return;
-        e.preventDefault();
-        setOpen(prev => !prev);
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+/**
+ * Lista os atalhos registrados por `useGlobalShortcuts`.
+ *
+ * Antes tinha uma lista propria, com atalhos que nao existiam (`Cmd+K` para uma
+ * paleta de comandos sem atalho e `Cmd+B` para recolher a sidebar, que nao tem
+ * handler) e sem os atalhos reais de navegacao (`Alt+D/E/A/R/S`). Tambem
+ * registrava seu proprio listener de `Shift+?`, entao o modal do
+ * `KeyboardShortcutsProvider` e este abriam juntos.
+ */
+export const KeyboardShortcutsDialog = memo(function KeyboardShortcutsDialog({
+  open,
+  onOpenChange,
+  shortcuts,
+}: KeyboardShortcutsDialogProps) {
+  const grouped = groupShortcuts(shortcuts);
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-lg">Atalhos do Teclado</DialogTitle>
+          <DialogTitle className="flex items-center gap-2 text-lg">
+            <Keyboard className="text-primary h-5 w-5" />
+            Atalhos do Teclado
+          </DialogTitle>
         </DialogHeader>
         <div className="space-y-5 py-2">
-          {shortcutGroups.map((group) => (
-            <div key={group.title}>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">
-                {group.title}
+          {Object.entries(grouped).map(([category, items]) => (
+            <div key={category}>
+              <h4 className="text-muted-foreground mb-2.5 text-xs font-semibold uppercase tracking-wider">
+                {category}
               </h4>
               <div className="space-y-2">
-                {group.shortcuts.map((shortcut, i) => (
-                  <div key={i} className="flex items-center justify-between py-1.5">
-                    <span className="text-sm text-foreground">{shortcut.description}</span>
-                    <div className="flex items-center gap-1">
-                      {shortcut.keys.map((key, ki) => (
-                        <kbd
-                          key={ki}
-                          className="inline-flex h-6 min-w-[24px] items-center justify-center rounded border bg-muted px-1.5 text-[11px] font-medium text-muted-foreground"
-                        >
-                          {key}
-                        </kbd>
-                      ))}
-                    </div>
+                {items.map((shortcut) => (
+                  <div
+                    key={formatShortcutKey(shortcut)}
+                    className="flex items-center justify-between py-1.5"
+                  >
+                    <span className="text-foreground text-sm">{shortcut.description}</span>
+                    <kbd className="bg-muted text-muted-foreground inline-flex h-6 min-w-[24px] items-center justify-center rounded border px-1.5 text-[11px] font-medium">
+                      {formatShortcutKey(shortcut)}
+                    </kbd>
                   </div>
                 ))}
               </div>
             </div>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground text-center pt-2 border-t">
-          Pressione <kbd className="inline-flex h-5 items-center rounded border bg-muted px-1 text-[10px] font-medium text-muted-foreground mx-0.5">Shift</kbd>
-          <kbd className="inline-flex h-5 items-center rounded border bg-muted px-1 text-[10px] font-medium text-muted-foreground mx-0.5">?</kbd>
+        <p className="text-muted-foreground border-t pt-2 text-center text-xs">
+          Pressione{' '}
+          <kbd className="bg-muted text-muted-foreground mx-0.5 inline-flex h-5 items-center rounded border px-1 text-[10px] font-medium">
+            Shift
+          </kbd>
+          <kbd className="bg-muted text-muted-foreground mx-0.5 inline-flex h-5 items-center rounded border px-1 text-[10px] font-medium">
+            ?
+          </kbd>{' '}
           para abrir/fechar
         </p>
       </DialogContent>

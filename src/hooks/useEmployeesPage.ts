@@ -355,6 +355,11 @@ export function useEmployeesPage() {
     handleAssignDevice,
     handleUnassignDevice,
 
+    // Estado das mutations -- desabilita o botao enquanto o envio esta em curso
+    isUpdating: updateMutation.isPending,
+    isDeleting: deleteMutation.isPending,
+    isAssigningDevice: assignDeviceMutation.isPending,
+
     // Dialog handlers
     openCreateDialog,
     openEditDialog,

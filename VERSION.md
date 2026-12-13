@@ -30,4 +30,4 @@
 
 ## Repository
 
-🔗 https://github.com/adm01-debug/sentinela
+🔗 https://github.com/adm01-debug/Sentinela_V2

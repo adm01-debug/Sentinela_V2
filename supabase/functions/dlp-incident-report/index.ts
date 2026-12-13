@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
     );
   } catch (err) {
     console.error("dlp-incident-report error", err);
-    return new Response(JSON.stringify({ error: err instanceof Error ? err.message : "Unknown" }), {
+    return new Response(JSON.stringify({ error: "Internal server error" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

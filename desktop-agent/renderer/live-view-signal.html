@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sentinela — Sinal da sessao ao vivo</title>
+  </head>
+  <body>
+    <pre id="log" style="font: 11px monospace; margin: 6px; color: #94a3b8"></pre>
+    <script>
+      // Janela oculta: mantem o canal Realtime e a transmissao WebRTC. A chave do
+      // agente e as gravacoes no banco ficam no processo principal.
+      const logEl = document.getElementById("log");
+      function log(message) {
+        const line = new Date().toISOString().slice(11, 19) + " " + message;
+        logEl.textContent = (logEl.textContent + "\n" + line).slice(-4000);
+      }
+
+      const api = window.sentinelaAPI.sentinelaLiveView;
+      let config = null;
+      let ws = null;
+      let ref = 0;
+      let heartbeat = null;
+      let reconnectTimer = null;
+      let session = null;
+      let metricsTimer = null;
+      let joined = false;
+      let lastBytes = 0;
+      let lastStatsAt = 0;
+
+      function nextRef() {
+        ref += 1;
+        return String(ref);
+      }
+
+      function socketUrl(realtime) {
+        const base = String(realtime.url).replace(/^http/, "ws").replace(/\/+$/, "");
+        return (
+          base +
+          "/websocket?apikey=" +
+          encodeURIComponent(realtime.publishable_key) +
+          "&vsn=" +
+          encodeURIComponent(realtime.vsn || "1.0.0")
+        );
+      }
+
+      function send(frame) {
+        if (!ws || ws.readyState !== WebSocket.OPEN) return;
+        ws.send(JSON.stringify(Object.assign({ ref: nextRef() }, frame)));
+      }
+
+      function broadcast(event, payload) {
+        if (!config) return;
+        send({
+          topic: "realtime:" + config.channel,
+          event: "broadcast",
+          payload: { type: "broadcast", event: event, payload: payload },
+        });
+      }
+
+      function connect() {
+        if (!config || ws) return;
+        const url = socketUrl(config.realtime);
+        log("conectando " + config.channel);
+        ws = new WebSocket(url);
+        ws.onopen = () => {
+          joined = false;
+          send({
+            topic: "realtime:" + config.channel,
+            event: "phx_join",
+            payload: {
+              config: {
+                broadcast: { ack: false, self: false },
+                presence: { key: "" },
+                postgres_changes: [],
+                private: false,
+              },
+              access_token: config.realtime.publishable_key,
+            },
+          });
+          if (heartbeat) clearInterval(heartbeat);
+          heartbeat = setInterval(() => {
+            send({ topic: "phoenix", event: "heartbeat", payload: {} });
+          }, 25000);
+        };
+        ws.onmessage = (event) => {
+          let frame;
+          try {
+            frame = JSON.parse(event.data);
+          } catch {
+            return;
+          }
+          handleFrame(frame);
+        };
+        ws.onerror = () => log("erro no websocket");
+        ws.onclose = () => {
+          log("canal fechado");
+          ws = null;
+          joined = false;
+          if (heartbeat) clearInterval(heartbeat);
+          heartbeat = null;
+          if (session) endSession("error");
+          scheduleReconnect();
+        };
+      }
+
+      function scheduleReconnect() {
+        if (reconnectTimer) return;
+        reconnectTimer = setTimeout(() => {
+          reconnectTimer = null;
+          connect();
+        }, 8000);
+      }
+
+      function handleFrame(frame) {
+        if (frame.event === "phx_reply") {
+          if (frame.payload && frame.payload.status === "ok") {
+            joined = true;
+            log("inscrito no canal");
+          } else {
+            log("join recusado: " + JSON.stringify(frame.payload));
+          }
+          return;
+        }
+        if (frame.event === "phx_error" || frame.event === "phx_close") {
+          return;
+        }
+        if (frame.event !== "broadcast" || !frame.payload) return;
+        const inner = frame.payload.payload || {};
+        dispatch(inner);
+      }
+
+      function dispatch(signal) {
+        if (!signal || typeof signal !== "object") return;
+        switch (signal.event) {
+          case "offer":
+            void onOffer(signal);
+            break;
+          case "ice":
+            if (session && signal.candidate) {
+              session.pc.addIceCandidate(signal.candidate).catch(() => {});
+            }
+            break;
+          case "bye":
+            if (session) endSession("viewer_stopped");
+            break;
+          case "declined":
+            break;
+          default:
+            break;
+        }
+      }
+
+      async function onOffer(signal) {
+        if (!signal.session_id || !signal.sdp) return;
+        if (session) {
+          log("offer ignorado: sessao ja em andamento");
+          return;
+        }
+        const decision = await api.offer({
+          event: "offer",
+          session_id: signal.session_id,
+          sdp: signal.sdp,
+        });
+        if (!decision || decision.decision !== "granted") {
+          const reason = (decision && decision.reason) || "user_denied";
+          log("sessao recusada: " + reason);
+          broadcast("consent", { session_id: signal.session_id, state: "denied", reason: reason });
+          broadcast("declined", { session_id: signal.session_id, reason: reason });
+          return;
+        }
+        try {
+          await startSession(signal.session_id, signal.sdp, decision);
+        } catch (e) {
+          log("falha ao iniciar transmissao: " + (e && e.message ? e.message : String(e)));
+          endSession("error");
+          broadcast("declined", { session_id: signal.session_id, reason: "capture_failed" });
+        }
+      }
+
+      async function startSession(sessionId, offerSdp, decision) {
+        const source = await api.screenSource();
+        if (!source || !source.id) throw new Error("nenhuma tela disponivel para captura");
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: {
+            mandatory: {
+              chromeMediaSource: "desktop",
+              chromeMediaSourceId: source.id,
+              maxFrameRate: 5,
+              maxWidth: 1920,
+              maxHeight: 1080,
+            },
+          },
+        });
+
+        const pc = new RTCPeerConnection({ iceServers: decision.ice_servers || [] });
+        session = {
+          id: sessionId,
+          pc: pc,
+          stream: stream,
+          maxSessionMs: decision.max_session_ms || 1800000,
+        };
+
+        pc.onicecandidate = (event) => {
+          if (event.candidate) {
+            broadcast("ice", { session_id: sessionId, from: "agent", candidate: event.candidate });
+          }
+        };
+        pc.onconnectionstatechange = () => {
+          log("estado da conexao: " + pc.connectionState);
+          if (pc.connectionState === "failed" && session) endSession("error");
+        };
+
+        stream.getTracks().forEach((track) => {
+          pc.addTrack(track, stream);
+          track.onended = () => {
+            if (session) endSession("os_stopped");
+          };
+        });
+
+        await pc.setRemoteDescription({ type: "offer", sdp: offerSdp });
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+
+        broadcast("answer", { session_id: sessionId, sdp: answer.sdp });
+        broadcast("consent", { session_id: sessionId, state: "granted" });
+
+        const active = await api.active(sessionId);
+        if (!active || active.ok !== true) {
+          endSession("error");
+          return;
+        }
+        log("transmitindo sessao " + sessionId);
+        startMetrics();
+      }
+
+      function startMetrics() {
+        if (metricsTimer) clearInterval(metricsTimer);
+        metricsTimer = setInterval(async () => {
+          if (!session) return;
+          const payload = await collectMetrics();
+          if (!payload) return;
+          const result = await api.metrics(payload);
+          if (result && result.stop) {
+            endSession(result.reason || "max_duration");
+          }
+        }, 5000);
+      }
+
+      async function collectMetrics() {
+        if (!session) return null;
+        try {
+          const stats = await session.pc.getStats();
+          let fps = 0;
+          let bytes = 0;
+          stats.forEach((report) => {
+            if (report.type === "inbound-rtp" || report.type === "outbound-rtp") {
+              if (typeof report.framesPerSecond === "number")
+                fps = Math.max(fps, report.framesPerSecond);
+              if (typeof report.bytesSent === "number") bytes = Math.max(bytes, report.bytesSent);
+            }
+          });
+          const now = Date.now();
+          const elapsed = lastStatsAt ? (now - lastStatsAt) / 1000 : 0;
+          const bitrateKbps =
+            elapsed > 0 && bytes >= lastBytes
+              ? Math.round(((bytes - lastBytes) * 8) / elapsed / 1000)
+              : 0;
+          lastBytes = bytes;
+          lastStatsAt = now;
+          return { fps: Math.round(fps), bitrateKbps: bitrateKbps, width: 1920, height: 1080 };
+        } catch {
+          return null;
+        }
+      }
+
+      async function endSession(reason) {
+        const current = session;
+        if (!current) return;
+        session = null;
+        if (metricsTimer) clearInterval(metricsTimer);
+        metricsTimer = null;
+        broadcast("bye", { session_id: current.id, reason: reason });
+        current.stream.getTracks().forEach((track) => {
+          try {
+            track.stop();
+          } catch {
+            /* track ja parada */
+          }
+        });
+        try {
+          current.pc.close();
+        } catch {
+          /* peer connection ja fechada */
+        }
+        log("sessao encerrada (" + reason + ")");
+        await api.ended({ session_id: current.id, reason: reason });
+      }
+
+      api.onEnd((payload) => {
+        const reason = (payload && payload.reason) || "agent_shutdown";
+        void endSession(reason);
+      });
+
+      api.onSignalConfig((value) => {
+        config = value;
+        log("configuracao recebida, canal " + config.channel);
+        connect();
+      });
+    </script>
+  </body>
+</html>

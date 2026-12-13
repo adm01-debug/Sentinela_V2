@@ -26,6 +26,11 @@ código". A afirmação anterior, de que não havia grafo nem inventário gerado
 `supabase/functions/ocr-screenshot/index.ts:81` usa `LOVABLE_API_KEY`). Trate `docs/` como contexto
 histórico; confirme no código.
 
+**Pendência real mora em `docs/pendencias/_linha-de-base.md`** — auditorias datadas, com
+`arquivo:linha` e veredito. Os `PLANO_*.md` e os relatórios `AUDITORIA_*` /
+`IMPLEMENTATION_COMPLETE_*` são registro histórico, medidos no repositório errado ou
+superados pelo código; não os use como lista de tarefas.
+
 **`README.md` está desatualizado**: anuncia versão 19.0.0, React 18, "4.525 arquivos", "1.888 testes",
 "100% coverage" e "10.600 commits". Medido no HEAD: `package.json:3` diz `17.0.0`, React é 19
 (`package.json`), 1.834 arquivos versionados, 62 arquivos de teste com 1.767 casos (65 falhando) e 658
@@ -44,7 +49,7 @@ commits. Não há configuração de cobertura no repo.
 | `supabase/functions/`                                                        | 85 edge functions + `_shared/` (`cors`, `auth`, `logger`, `rateLimiting`, `schemas`, `validation`, `halfSpaceTrees`)                                                                                                                                                            |
 | `supabase/migrations/`                                                       | 102 `.sql`, tudo plano — ver `docs/agentes/banco.md` antes de tocar                                                                                                                                                                                                             |
 | `e2e/`                                                                       | **1 spec** (`e2e/auth.spec.ts`, 2 testes). Nenhum workflow roda Playwright                                                                                                                                                                                                      |
-| `desktop-agent/`                                                             | app Electron separado, Windows-only, **não é workspace do root**                                                                                                                                                                                                                |
+| `desktop-agent/`                                                             | app Electron separado, multios (nsis/dmg/pkg/deb/rpm), **não é workspace do root**                                                                                                                                                                                              |
 | `scripts/`                                                                   | 23 scripts soltos, **sem README**, 11 deles apontando para alvos inexistentes — ver abaixo                                                                                                                                                                                      |
 | `seed/` · `sql/`                                                             | fixtures JSON + scripts `.cjs` que escrevem **direto em produção**, e SQL de sondagem                                                                                                                                                                                           |
 | `k8s/` `helm/` `terraform/` `monitoring/` `prometheus/` `grafana/`           | infraestrutura declarada e **não acionada por nenhum workflow** — ver `docs/agentes/deploy-infra.md`                                                                                                                                                                            |

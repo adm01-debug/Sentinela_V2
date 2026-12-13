@@ -234,6 +234,13 @@ export const useDashboardStats = (
         alertsInPeriod: alertsNow,
         alertsTrend: pctChange(alertsNow, alertsPrev),
         hasProductivityData: (prodRes.data || []).length > 0,
+        // Soma dos segundos produtivos ja carregados em `prodRes`: com period
+        // "day" a janela e exatamente hoje, entao serve ao card "Horas ativas
+        // hoje" sem nenhuma consulta extra.
+        productiveSecondsInPeriod: (prodRes.data || []).reduce(
+          (acc, r) => acc + (r.productive_time_seconds ?? 0),
+          0,
+        ),
       };
     },
     ...queryPresets.dashboard,

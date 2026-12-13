@@ -132,7 +132,7 @@ export class ViolationNotifier {
     win.setAlwaysOnTop(true, 'screen-saver');
     win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
 
-    const overlayPath = path.join(__dirname, '../../renderer/violation-overlay.html');
+    const overlayPath = path.join(__dirname, '../renderer/violation-overlay.html');
     const q = new URLSearchParams({
       id: v.id,
       type: v.violation_type,

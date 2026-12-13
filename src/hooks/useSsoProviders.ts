@@ -90,6 +90,33 @@ export function splitDomains(value: string): string[] {
     .filter(Boolean);
 }
 
+/**
+ * Espelha o provedor no Supabase Auth. Devolve `null` quando o login federado
+ * ficou realmente disponivel e uma frase de aviso quando o painel salvou mas o
+ * Auth nao aceitou -- o registro do produto nunca e perdido nesse caso.
+ */
+export async function syncGotrueProvider(
+  providerId: string,
+  action: "sync" | "delete"
+): Promise<string | null> {
+  const { data, error } = await supabase.functions.invoke("sso-provision", {
+    body: { provider_id: providerId, action },
+  });
+
+  if (error) {
+    return action === "delete"
+      ? `O provedor continua ativo no Auth: ${error.message}`
+      : `Salvo no painel, mas o login federado ainda não foi publicado: ${error.message}`;
+  }
+
+  const payload = data as { error?: string; detail?: string } | null;
+  if (payload?.error) {
+    return payload.detail || `O Auth recusou o provedor (${payload.error}).`;
+  }
+
+  return null;
+}
+
 export function useSsoProviders(companyId: string | null) {
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -166,18 +193,26 @@ export function useSsoProviders(companyId: string | null) {
           .update(payload)
           .eq("id", args.id);
         if (error) throw error;
-        return;
+        return args.id;
       }
 
       const { data: userData } = await supabase.auth.getUser();
-      const { error } = await supabase
+      const { data: created, error } = await supabase
         .from("sso_identity_providers")
-        .insert({ ...payload, created_by: userData.user?.id ?? null });
+        .insert({ ...payload, created_by: userData.user?.id ?? null })
+        .select("id")
+        .single();
       if (error) throw error;
+      return created.id as string;
     },
-    onSuccess: async () => {
+    onSuccess: async (providerId) => {
       await queryClient.invalidateQueries({ queryKey });
-      toast({ title: "Provedor de identidade salvo" });
+      const aviso = await syncGotrueProvider(providerId, "sync");
+      toast({
+        title: "Provedor de identidade salvo",
+        description: aviso,
+        variant: aviso ? "destructive" : undefined,
+      });
     },
     onError: (error: Error) =>
       toast({
@@ -189,12 +224,21 @@ export function useSsoProviders(companyId: string | null) {
 
   const removeProvider = useMutation({
     mutationFn: async (id: string) => {
+      // Primeiro tira do Auth (senao o IdP continua aceitando login), depois
+      // apaga o registro do painel -- que e o que carrega os dominios.
+      const aviso = await syncGotrueProvider(id, "delete");
+      if (aviso) throw new Error(aviso);
       const { error } = await supabase.from("sso_identity_providers").delete().eq("id", id);
       if (error) throw error;
+      return null;
     },
-    onSuccess: async () => {
+    onSuccess: async (aviso) => {
       await queryClient.invalidateQueries({ queryKey });
-      toast({ title: "Provedor removido" });
+      toast({
+        title: "Provedor removido",
+        description: aviso ?? undefined,
+        variant: aviso ? "destructive" : undefined,
+      });
     },
     onError: (error: Error) =>
       toast({

@@ -13,6 +13,7 @@ const Auth = lazy(() => import("@/pages/Auth"));
 const ForgotPasswordPage = lazy(() => import("@/pages/ForgotPasswordPage"));
 const ResetPasswordPage = lazy(() => import("@/pages/ResetPasswordPage"));
 const DashboardPage = lazy(() => import("@/pages/DashboardPage"));
+const HelpPage = lazy(() => import("@/pages/HelpPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 const EmployeesPage = lazy(() => import("@/pages/EmployeesPage"));
 const EmployeeDetailPage = lazy(() => import("@/pages/EmployeeDetailPage"));
@@ -74,6 +75,7 @@ const TimesheetsPage = lazy(() => import("@/pages/TimesheetsPage"));
 const AttendancePage = lazy(() => import("@/pages/AttendancePage"));
 const HoursTrackingPage = lazy(() => import("@/pages/HoursTrackingPage"));
 const AdminTelemetriaPage = lazy(() => import("@/pages/AdminTelemetriaPage"));
+const FontesSincronizacaoPage = lazy(() => import("@/pages/FontesSincronizacaoPage"));
 const DLPPoliciesPage = lazy(() => import("@/pages/admin/DLPPoliciesPage"));
 const DLPIncidentsPage = lazy(() => import("@/pages/admin/DLPIncidentsPage"));
 const DLPRedactionLogPage = lazy(() => import("@/pages/admin/DLPRedactionLogPage"));
@@ -209,6 +211,9 @@ export const AppRoutes = () => (
         >
           <Route path={ROUTES.HOME} element={<Navigate to={ROUTES.DASHBOARD} replace />} />
           <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
+          {/* O item "Ajuda" do menu do usuario apontava para /help e a rota nao
+              existia: o clique caia no 404. */}
+          <Route path={ROUTES.HELP} element={<HelpPage />} />
           <Route path={ROUTES.EMPLOYEES} element={<EmployeesPage />} />
           <Route path={ROUTES.EMPLOYEE_DETAIL} element={<EmployeeDetailPage />} />
           <Route path={ROUTES.EMPLOYEE_CREATE} element={<EmployeeCreatePage />} />
@@ -361,6 +366,14 @@ export const AppRoutes = () => (
             }
           />
           <Route
+            path={ROUTES.ADMIN_FONTES_SINCRONIZACAO}
+            element={
+              <AdminGuard>
+                <FontesSincronizacaoPage />
+              </AdminGuard>
+            }
+          />
+          <Route
             path="/admin/dlp/policies"
             element={
               <AdminGuard>
@@ -475,9 +488,15 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <BenchmarkingPage />
-                {/* process_mining_settings: leitura por user_in_company, escrita admin
+              </AdminGuard>
+            }
+          />
+          {/* process_mining_settings: leitura por user_in_company, escrita admin
               da empresa; as RPCs process_* filtram por p_company_id. */}
-                path={ROUTES.ADMIN_PROCESS_MINING}
+          <Route
+            path={ROUTES.ADMIN_PROCESS_MINING}
+            element={
+              <AdminGuard>
                 <ProcessMiningPage />
               </AdminGuard>
             }

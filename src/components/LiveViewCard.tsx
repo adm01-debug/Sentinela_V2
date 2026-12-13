@@ -13,21 +13,48 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { CAPTURES_BUCKET, isAbsoluteUrl } from '@/hooks/useScreenshots';
 
-interface SessionRecording {
+/**
+ * Lia a tabela `session_recordings` — e nenhuma edge function, nenhum código
+ * do agente desktop escreve nessa tabela em lugar nenhum do repositório
+ * (`git grep session_recordings` não acha um único INSERT). O cartão sempre
+ * mostrou "Nenhuma captura disponível", para toda empresa, desde sempre.
+ *
+ * A fonte real é `screen_captures` (mesma tabela de `ScreenCapturesCard.tsx`
+ * e da tela `/screenshots`): é ali que `agent-collector` grava a cada ciclo
+ * de screenshot. `capture_url` tem o mesmo defeito corrigido na PR #578 —
+ * guarda caminho de bucket, não URL — resolvido aqui do mesmo jeito.
+ */
+
+interface Captura {
   id: string;
   employee_name: string;
   device: string | null;
-  screenshot_url: string;
+  capture_url: string;
   app_name: string | null;
   window_title: string | null;
-  recorded_at: string;
+  captured_at: string;
+}
+
+interface CapturaExibida extends Captura {
+  url: string;
+}
+
+const SIGNED_URL_SECONDS = 60 * 60;
+
+async function resolverUrl(bruto: string): Promise<string> {
+  const valor = (bruto ?? '').trim();
+  if (!valor) return '';
+  if (isAbsoluteUrl(valor)) return valor;
+  const { data } = await supabase.storage.from(CAPTURES_BUCKET).createSignedUrl(valor, SIGNED_URL_SECONDS);
+  return data?.signedUrl ?? '';
 }
 
 export const LiveViewCard = memo(() => {
   const [employees, setEmployees] = useState<string[]>([]);
   const [selectedEmployee, setSelectedEmployee] = useState<string>('');
-  const [latestScreenshot, setLatestScreenshot] = useState<SessionRecording | null>(null);
+  const [latestScreenshot, setLatestScreenshot] = useState<CapturaExibida | null>(null);
   const [loading, setLoading] = useState(false);
   const [fullscreenOpen, setFullscreenOpen] = useState(false);
 
@@ -35,10 +62,10 @@ export const LiveViewCard = memo(() => {
   useEffect(() => {
     const fetchEmployees = async () => {
       const { data } = await supabase
-        .from('session_recordings')
+        .from('screen_captures')
         .select('employee_name')
-        .order('recorded_at', { ascending: false });
-      
+        .order('captured_at', { ascending: false });
+
       if (data) {
         const unique = [...new Set(data.map((d: { employee_name: string }) => d.employee_name))] as string[];
         setEmployees(unique);
@@ -53,18 +80,22 @@ export const LiveViewCard = memo(() => {
   // Fetch latest screenshot for selected employee
   const fetchLatestScreenshot = async () => {
     if (!selectedEmployee) return;
-    
+
     setLoading(true);
     const { data } = await supabase
-      .from('session_recordings')
-      .select('*')
+      .from('screen_captures')
+      .select('id, employee_name, device, capture_url, app_name, window_title, captured_at')
       .eq('employee_name', selectedEmployee)
-      .order('recorded_at', { ascending: false })
+      .order('captured_at', { ascending: false })
       .limit(1)
       .maybeSingle();
-    
+
     if (data) {
-      setLatestScreenshot(data as SessionRecording);
+      const linha = data as Captura;
+      const url = await resolverUrl(linha.capture_url);
+      setLatestScreenshot(url ? { ...linha, url } : null);
+    } else {
+      setLatestScreenshot(null);
     }
     setLoading(false);
   };
@@ -84,12 +115,15 @@ export const LiveViewCard = memo(() => {
         {
           event: 'INSERT',
           schema: 'public',
-          table: 'session_recordings',
+          table: 'screen_captures',
           filter: `employee_name=eq.${selectedEmployee}`,
         },
         (payload: { new: unknown }) => {
           if (payload.new && typeof payload.new === 'object') {
-            setLatestScreenshot(payload.new as unknown as SessionRecording);
+            const linha = payload.new as Captura;
+            resolverUrl(linha.capture_url).then((url) => {
+              if (url) setLatestScreenshot({ ...linha, url });
+            });
           }
         }
       )
@@ -100,8 +134,8 @@ export const LiveViewCard = memo(() => {
     };
   }, [selectedEmployee]);
 
-  const timeSinceUpdate = latestScreenshot 
-    ? Math.round((Date.now() - new Date(latestScreenshot.recorded_at).getTime()) / 1000)
+  const timeSinceUpdate = latestScreenshot
+    ? Math.round((Date.now() - new Date(latestScreenshot.captured_at).getTime()) / 1000)
     : null;
 
   return (
@@ -145,12 +179,23 @@ export const LiveViewCard = memo(() => {
           ) : (
             <div className="space-y-3">
               <div className="relative group">
-                <img
-                  src={latestScreenshot.screenshot_url}
-                  alt="Live screenshot"
-                  className="w-full h-auto rounded-lg border cursor-pointer"
+                <div
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setFullscreenOpen(true)}
-                />
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setFullscreenOpen(true);
+                    }
+                  }}
+                >
+                  <img
+                    src={latestScreenshot.url}
+                    alt="Live screenshot"
+                    className="w-full h-auto rounded-lg border cursor-pointer"
+                  />
+                </div>
                 <Button
                   variant="secondary"
                   size="icon"
@@ -159,14 +204,14 @@ export const LiveViewCard = memo(() => {
                 >
                   <Maximize2 className="h-4 w-4" />
                 </Button>
-                <Badge 
+                <Badge
                   variant={timeSinceUpdate && timeSinceUpdate < 30 ? "default" : "secondary"}
                   className="absolute top-2 left-2"
                 >
                   <Clock className="h-3 w-3 mr-1" />
                   {timeSinceUpdate !== null ? (
-                    timeSinceUpdate < 60 
-                      ? `${timeSinceUpdate}s atrás` 
+                    timeSinceUpdate < 60
+                      ? `${timeSinceUpdate}s atrás`
                       : `${Math.round(timeSinceUpdate / 60)}min atrás`
                   ) : 'N/A'}
                 </Badge>
@@ -177,7 +222,7 @@ export const LiveViewCard = memo(() => {
                   <span><strong>Janela:</strong> {latestScreenshot.window_title?.substring(0, 50) || 'N/A'}</span>
                 </div>
                 <span className="text-muted-foreground">
-                  {format(new Date(latestScreenshot.recorded_at), "HH:mm:ss", { locale: ptBR })}
+                  {format(new Date(latestScreenshot.captured_at), "HH:mm:ss", { locale: ptBR })}
                 </span>
               </div>
             </div>
@@ -196,13 +241,13 @@ export const LiveViewCard = memo(() => {
           {latestScreenshot && (
             <div className="space-y-2">
               <img
-                src={latestScreenshot.screenshot_url}
+                src={latestScreenshot.url}
                 alt="Full screen screenshot"
                 className="w-full h-auto rounded-lg"
               />
               <div className="flex items-center justify-between text-sm text-muted-foreground">
                 <span>{latestScreenshot.app_name} - {latestScreenshot.window_title}</span>
-                <span>{format(new Date(latestScreenshot.recorded_at), "dd/MM/yyyy HH:mm:ss", { locale: ptBR })}</span>
+                <span>{format(new Date(latestScreenshot.captured_at), "dd/MM/yyyy HH:mm:ss", { locale: ptBR })}</span>
               </div>
             </div>
           )}

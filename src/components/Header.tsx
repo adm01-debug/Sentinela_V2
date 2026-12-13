@@ -26,6 +26,7 @@ import { useSendFeedback } from "@/hooks/useFeedback";
 import { FeedbackForm } from "@/components/ui/Feedback";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { SecurityBadge } from "@/components/security/SecurityBadge";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -217,6 +218,9 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
       </Dialog>
 
       <div className="flex items-center gap-0.5">
+        {/* Estado da sessão: conexão segura, inatividade e autenticação */}
+        <SecurityBadge />
+
         {/* Status */}
         <div
           className="mr-0.5 hidden items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-medium sm:flex"

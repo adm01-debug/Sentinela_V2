@@ -1,16 +1,16 @@
 /**
- * Pol?tica p?blica de transpar?ncia sobre monitoramento.
+ * Política pública de transparência sobre monitoramento.
  *
  * Existe porque o `PolicyGate` (que envolve TODA rota autenticada) linkava para
- * `/monitoring-policies`, e essa rota nunca foi criada: o funcion?rio clicava em
- * "Ver Pol?ticas de Monitoramento" durante o aceite obrigat?rio e ca?a no catch-all
- * do 404. A tela de administra??o (`/admin/monitoring-policies`) n?o serve de
- * destino: fica sob `AdminGuard` e o `monitoring_settings` tem RLS s? para admin,
- * ent?o quem precisa ler a pol?tica (o colaborador monitorado) n?o consegue abrir.
+ * `/monitoring-policies`, e essa rota nunca foi criada: o funcionário clicava em
+ * "Ver Políticas de Monitoramento" durante o aceite obrigatório e caça no catch-all
+ * do 404. A tela de administração (`/admin/monitoring-policies`) não serve de
+ * destino: fica sob `AdminGuard` e o `monitoring_settings` tem RLS só para admin,
+ * então quem precisa ler a política (o colaborador monitorado) não consegue abrir.
  *
- * Por isso o conte?do aqui ? fixo e p?blico: ? a declara??o de transpar?ncia, n?o
- * a configura??o operacional. A configura??o real (intervalo de captura, apps,
- * hor?rio) continua em monitoring_settings, vis?vel apenas para administradores.
+ * Por isso o conteúdo aqui é fixo e público: é a declaração de transparência, não
+ * a configuração operacional. A configuração real (intervalo de captura, apps,
+ * horário) continua em monitoring_settings, visível apenas para administradores.
  */
 import { Link } from "react-router-dom";
 import {
@@ -36,46 +36,46 @@ interface Section {
 const sections: Section[] = [
   {
     icon: Monitor,
-    title: "O que ? coletado",
+    title: "O que é coletado",
     paragraphs: [
-      "Durante a jornada de trabalho e em equipamento corporativo, o Sentinela registra indicadores de atividade do dispositivo: tempo de uso, aplicativos abertos e t?tulos de janela, endere?os de site acessados e per?odos de inatividade.",
-      "A coleta tem a finalidade exclusiva de seguran?a da informa??o, preven??o a vazamento de dados (DLP) e apura??o de produtividade contratada.",
+      "Durante a jornada de trabalho e em equipamento corporativo, o Sentinela registra indicadores de atividade do dispositivo: tempo de uso, aplicativos abertos e títulos de janela, endereços de site acessados e períodos de inatividade.",
+      "A coleta tem a finalidade exclusiva de segurança da informação, prevenção a vazamento de dados (DLP) e apuração de produtividade contratada.",
     ],
   },
   {
     icon: Camera,
     title: "Capturas de tela",
     paragraphs: [
-      "Capturas de tela peri?dicas podem ser registradas para auditoria de seguran?a. As imagens ficam armazenadas em reposit?rio privado, com acesso restrito a administradores autorizados, e possuem prazo de reten??o definido pela pol?tica de reten??o da empresa.",
+      "Capturas de tela periódicas podem ser registradas para auditoria de segurança. As imagens ficam armazenadas em repositório privado, com acesso restrito a administradores autorizados, e possuem prazo de retenção definido pela política de retenção da empresa.",
     ],
   },
   {
     icon: MapPin,
-    title: "Localiza??o",
+    title: "Localização",
     paragraphs: [
-      "O registro de localiza??o s? ocorre quando a empresa habilita essa op??o e o colaborador autoriza expressamente no momento do aceite. ? usado para validar acessos remotos e pontos de trabalho, nunca para rastreamento fora do expediente.",
+      "O registro de localização só ocorre quando a empresa habilita essa opção e o colaborador autoriza expressamente no momento do aceite. É usado para validar acessos remotos e pontos de trabalho, nunca para rastreamento fora do expediente.",
     ],
   },
   {
     icon: Keyboard,
-    title: "Teclado e conte?do digitado",
+    title: "Teclado e conteúdo digitado",
     paragraphs: [
-      "Quando habilitado, o sistema registra apenas o volume de atividade (contagem de eventos) para medir produtividade. O conte?do digitado em formul?rios, senhas e dados pessoais n?o ? armazenado.",
+      "Quando habilitado, o sistema registra apenas o volume de atividade (contagem de eventos) para medir produtividade. O conteúdo digitado em formulários, senhas e dados pessoais não é armazenado.",
     ],
   },
   {
     icon: Clock,
-    title: "Hor?rio e limites",
+    title: "Horário e limites",
     paragraphs: [
-      "A coleta respeita a jornada de trabalho configurada. Fora do hor?rio de expediente, o agente permanece inativo e n?o envia informa??es.",
+      "A coleta respeita a jornada de trabalho configurada. Fora do horário de expediente, o agente permanece inativo e não envia informações.",
     ],
   },
   {
     icon: Database,
-    title: "Reten??o e direitos",
+    title: "Retenção e direitos",
     paragraphs: [
-      "Os dados s?o mantidos pelo prazo da pol?tica de reten??o corporativa e depois eliminados. Nos termos da LGPD (Lei 13.709/2018), o titular pode solicitar confirma??o de tratamento, acesso, corre??o, portabilidade e elimina??o dos seus dados.",
-      "Para exercer esses direitos, procure o Departamento de TI ou o Encarregado de Prote??o de Dados (DPO) da empresa.",
+      "Os dados são mantidos pelo prazo da política de retenção corporativa e depois eliminados. Nos termos da LGPD (Lei 13.709/2018), o titular pode solicitar confirmação de tratamento, acesso, correção, portabilidade e eliminação dos seus dados.",
+      "Para exercer esses direitos, procure o Departamento de TI ou o Encarregado de Proteção de Dados (DPO) da empresa.",
     ],
   },
 ];
@@ -89,9 +89,9 @@ export default function MonitoringPoliciesPage() {
             <ShieldCheck className="text-primary h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Pol?tica de Monitoramento</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Política de Monitoramento</h1>
             <p className="text-muted-foreground mt-1 text-sm">
-              Transpar?ncia sobre os dados coletados no ambiente corporativo.
+              Transparência sobre os dados coletados no ambiente corporativo.
             </p>
           </div>
         </header>
@@ -117,7 +117,7 @@ export default function MonitoringPoliciesPage() {
         <div className="bg-muted/50 mt-6 flex items-start gap-3 rounded-lg border p-4">
           <Lock className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
           <p className="text-muted-foreground text-sm">
-            As informa??es coletadas s?o tratadas como confidenciais, com controle de acesso por
+            As informações coletadas são tratadas como confidenciais, com controle de acesso por
             perfil e registro de auditoria de quem consulta.
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function MonitoringPoliciesPage() {
         </div>
 
         <p className="text-muted-foreground mt-6 text-xs">
-          Em caso de d?vidas sobre este tratamento, entre em contato com o Departamento de TI.
+          Em caso de dúvidas sobre este tratamento, entre em contato com o Departamento de TI.
         </p>
       </div>
     </div>

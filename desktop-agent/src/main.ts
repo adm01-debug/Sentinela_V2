@@ -1,7 +1,18 @@
 import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import * as path from "path";
 import * as os from "os";
-import { app, BrowserWindow, Tray, Menu, globalShortcut, ipcMain } from "electron";
+import {
+  app,
+  BrowserWindow,
+  Tray,
+  Menu,
+  Notification,
+  globalShortcut,
+  ipcMain,
+  systemPreferences,
+  shell,
+  type MenuItemConstructorOptions,
+} from "electron";
 import log from "electron-log";
 import Store from "electron-store";
 import AutoLaunch from "auto-launch";
@@ -19,11 +30,18 @@ import { IdleDetector } from "./services/idleDetector";
 import { ClipboardDLP } from "./services/dlp/clipboardDLP";
 import { PolicySync } from "./services/dlp/policySync";
 import { ViolationNotifier } from "./services/violationNotifier";
+import { LiveViewService } from "./services/liveView";
+import { FileTransferWatcher } from "./services/fileTransferWatcher";
+import { ScreenRecorder } from "./services/screenRecorder";
+import { requestPermissions, buildPermissionReport } from "./services/permissions";
+import { detectDisplayServer, captureDiagnosis } from "./services/displayServer";
+import { pendingPermissionSteps, settingsUrl, describePending } from "./services/onboarding";
 
 // ============================================================
 // GLOBALS
 // ============================================================
 let mainWindow: BrowserWindow | null = null;
+let onboardingWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let isAuthenticated = false;
 let stealthMode = false;
@@ -60,16 +78,51 @@ let idleDetector: IdleDetector;
 let clipboardDLP: ClipboardDLP;
 let policySync: PolicySync;
 let violationNotifier: ViolationNotifier;
+let liveView: LiveViewService;
+let fileTransferWatcher: FileTransferWatcher;
+let screenRecorder: ScreenRecorder | null = null;
 
 // Auto-launch
 const autoLauncher = new AutoLaunch({
-  name: "Sentinela Agent",
+  name: "Sentinela-Agent",
   isHidden: true,
 });
 
 // ============================================================
 // WINDOW CREATION
 // ============================================================
+function abrirOnboardingPermissoes(): void {
+  if (onboardingWindow && !onboardingWindow.isDestroyed()) {
+    onboardingWindow.show();
+    onboardingWindow.focus();
+    return;
+  }
+  onboardingWindow = new BrowserWindow({
+    width: 680,
+    height: 640,
+    resizable: false,
+    minimizable: false,
+    maximizable: false,
+    title: "Sentinela — permissoes",
+    show: false,
+    webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
+      nodeIntegration: false,
+      contextIsolation: true,
+    },
+  });
+  onboardingWindow.loadFile(path.join(__dirname, "../renderer/permission-onboarding.html"));
+  onboardingWindow.once("ready-to-show", () => onboardingWindow?.show());
+  onboardingWindow.on("closed", () => {
+    onboardingWindow = null;
+  });
+}
+
+function fecharOnboardingPermissoes(): void {
+  if (onboardingWindow && !onboardingWindow.isDestroyed()) onboardingWindow.close();
+  onboardingWindow = null;
+}
+
 function createWindow(): void {
   mainWindow = new BrowserWindow({
     width: 480,
@@ -122,38 +175,84 @@ function createTray(): void {
 function updateTrayMenu(): void {
   if (!tray) return;
 
-  const contextMenu = stealthMode
-    ? Menu.buildFromTemplate([]) // Empty menu in stealth
-    : Menu.buildFromTemplate([
-        {
-          label: `Sentinela Agent v${app.getVersion()}`,
-          enabled: false,
-        },
-        { type: "separator" },
-        {
-          label: isAuthenticated ? "🟢 Conectado" : "🔴 Desconectado",
-          enabled: false,
-        },
-        { type: "separator" },
-        {
-          label: "Abrir Painel",
-          click: () => mainWindow?.show(),
-        },
-        {
-          label: "Verificar Atualizações",
-          click: () => autoUpdaterService?.checkForUpdates(),
-        },
-        { type: "separator" },
-        {
-          label: "Sair",
-          click: () => {
-            app.quit();
-          },
-        },
-      ]);
+  if (stealthMode) {
+    tray.setContextMenu(Menu.buildFromTemplate([])); // Empty menu in stealth
+    tray.setToolTip(isAuthenticated ? "Sentinela - Conectado" : "Sentinela - Desconectado");
+    return;
+  }
 
-  tray.setContextMenu(contextMenu);
-  tray.setToolTip(isAuthenticated ? "Sentinela - Conectado" : "Sentinela - Desconectado");
+  const template: MenuItemConstructorOptions[] = [
+    {
+      label: `Sentinela-Agent v${app.getVersion()}`,
+      enabled: false,
+    },
+    { type: "separator" },
+    {
+      label: isAuthenticated ? "🟢 Conectado" : "🔴 Desconectado",
+      enabled: false,
+    },
+    { type: "separator" },
+    {
+      label: "Abrir Painel",
+      click: () => mainWindow?.show(),
+    },
+    {
+      label: "Verificar Atualizações",
+      click: () => autoUpdaterService?.checkForUpdates(),
+    },
+    { type: "separator" },
+    {
+      label: "Sair",
+      click: () => {
+        app.quit();
+      },
+    },
+  ];
+
+  // Transparencia da sessao ao vivo: o colaborador precisa de um jeito de parar
+  // a transmissao sem depender do painel.
+  if (liveView?.isActive()) {
+    template.splice(
+      4,
+      0,
+      {
+        label: "🔴 AO VIVO — Encerrar transmissão",
+        click: () => liveView.stopByUser(),
+      },
+      { type: "separator" }
+    );
+  }
+
+  tray.setContextMenu(Menu.buildFromTemplate(template));
+  tray.setToolTip(
+    liveView?.isActive()
+      ? "Sentinela - AO VIVO (tela compartilhada)"
+      : isAuthenticated
+        ? screenRecorder?.isActive()
+          ? "Sentinela - Conectado (tela gravada)"
+          : "Sentinela - Conectado"
+        : screenRecorder?.isActive()
+          ? "Sentinela - Desconectado (tela gravada)"
+          : "Sentinela - Desconectado"
+  );
+}
+
+/**
+ * Aviso imediato de que a tela esta sendo gravada. Nao bloqueia o agente: a
+ * gravacao continua e politica da empresa, mas o colaborador tem de ver o
+ * aviso — e o tray mantem o indicador enquanto durar.
+ */
+function notifyRecording(recording: boolean): void {
+  if (!recording) {
+    log.warn("Gravacao de tela nao iniciou: nenhuma tela capturavel");
+    return;
+  }
+  log.info("Gravacao de tela ativa (retencao de 7 dias)");
+  if (!Notification.isSupported()) return;
+  new Notification({
+    title: "Sentinela-Agent",
+    body: "Esta estacao esta com a tela sendo gravada. As gravacoes ficam disponiveis por 7 dias.",
+  }).show();
 }
 
 // ============================================================
@@ -335,6 +434,41 @@ async function _initializeServicesImpl(): Promise<void> {
   violationNotifier = new ViolationNotifier(agentKey, os.hostname());
   violationNotifier.start();
 
+  // Live View: o painel so conseguia pedir a sessao (live-view-authorize), o
+  // agente nunca respondia — a funcionalidade vendida nao existia do lado da
+  // maquina do colaborador. Aqui ele passa a receber o convite, pedir
+  // consentimento e transmitir a tela.
+  liveView = new LiveViewService(agentKey);
+  liveView.onStateChange(() => updateTrayMenu());
+  liveView.start();
+
+  // Vigia de transferencia de arquivo (DLP) — existia pronto, com edge
+  // (ingest-file-transfer) e tabela (file_transfers) do lado do servidor,
+  // nunca importado aqui. Mesmo gate de consentimento que as demais coletas
+  // (keystroke, app tracker etc.): nao tem overlay propria porque o aviso
+  // geral de monitoramento (TOS do funcionario) ja cobre a transferencia de
+  // arquivo, igual cobre digitacao e apps usados.
+  fileTransferWatcher = new FileTransferWatcher(agentKey);
+  fileTransferWatcher.start();
+
+  // Gravacao continua de tela (opcao B aprovada). A captura roda em janela
+  // oculta porque getUserMedia/MediaRecorder nao existem no processo principal;
+  // aqui ficam o checksum, a fila de retry e o upload. O aviso ao colaborador e
+  // exibido antes de gravar e o tray passa a indicar que a tela esta gravada.
+  if (CONFIG.RECORDING_ENABLED) {
+    const recorder = new ScreenRecorder({
+      agentKey,
+      segmentSeconds: CONFIG.RECORDING_SEGMENT_SECONDS,
+      reason: "continuous_monitoring",
+      // A empresa opera monitoramento declarado no TOS do colaborador; o aviso
+      // exibido por notifyRecording() e a ciencia visivel exigida pela politica.
+      consentAcknowledged: true,
+    });
+    screenRecorder = recorder;
+    notifyRecording(await recorder.start());
+    updateTrayMenu();
+  }
+
   // Auto-updater
   autoUpdaterService = new AutoUpdaterService();
   autoUpdaterService.start();
@@ -370,6 +504,9 @@ async function stopServices(): Promise<void> {
   clipboardDLP?.stop();
   policySync?.stop();
   violationNotifier?.stop();
+  liveView?.stop();
+  fileTransferWatcher?.stop();
+  await screenRecorder?.stop();
 
   if (isAuthenticated) {
     dataSender?.send("logout", {
@@ -388,6 +525,42 @@ const MAX_PASSWORD_ATTEMPTS = 5;
 const LOCKOUT_DURATION_MS = 60_000;
 
 function setupIPC(): void {
+  // US-MAC-02: onboarding guiado das permissoes do macOS
+  ipcMain.handle("onboarding:pending", () =>
+    pendingPermissionSteps(buildPermissionReport(process.platform, systemPreferences))
+  );
+
+  ipcMain.handle("onboarding:open-settings", async (_event, kind: string) => {
+    if (kind !== "screen" && kind !== "accessibility") return false;
+    try {
+      await shell.openExternal(settingsUrl(kind));
+      return true;
+    } catch (err) {
+      log.warn(`nao foi possivel abrir os Ajustes do Sistema: ${String(err)}`);
+      return false;
+    }
+  });
+
+  ipcMain.handle("onboarding:request", (_event, kind: string) => {
+    if (kind !== "screen" && kind !== "accessibility") return false;
+    // Acessibilidade tem pedido programatico; captura de tela o macOS so
+    // pergunta na primeira tentativa de captura, entao levamos ao painel.
+    if (kind === "accessibility") {
+      systemPreferences.isTrustedAccessibilityClient(true);
+    } else {
+      void shell.openExternal(settingsUrl("screen"));
+    }
+    const report = buildPermissionReport(process.platform, systemPreferences);
+    log.info(describePending(report));
+    if (report.ready) fecharOnboardingPermissoes();
+    return report;
+  });
+
+  ipcMain.handle("onboarding:close", () => {
+    fecharOnboardingPermissoes();
+    return true;
+  });
+
   ipcMain.handle("get-status", () => ({
     authenticated: isAuthenticated,
     stealthMode,
@@ -453,7 +626,35 @@ if (!gotTheLock) {
   });
 
   app.whenReady().then(async () => {
-    log.info(`Sentinela Agent v${app.getVersion()} starting...`);
+    log.info(`Sentinela-Agent v${app.getVersion()} starting...`);
+
+    // macOS: sem estas permissoes o agente captura tela preta e teclado vazio
+    // sem erro. Pedir aqui e a unica chance de o usuario ver o dialogo.
+    const perms = requestPermissions(process.platform, systemPreferences);
+    if (!perms.ready) {
+      log.warn(
+        `permissoes pendentes no macOS (screen=${perms.screen}, accessibility=${perms.accessibility}) — ` +
+          `captura de tela e teclado nao vao funcionar ate o usuario autorizar em Ajustes do Sistema`
+      );
+    } else if (perms.platform === "darwin") {
+      log.info("permissoes de tela e acessibilidade concedidas");
+    }
+    // O dialogo do TCC aparece uma vez so. Depois disso o usuario precisa de
+    // instrucao do que abrir e onde — senao o agente fica mudo.
+    if (pendingPermissionSteps(perms).length > 0) {
+      log.info(describePending(perms));
+      setTimeout(() => abrirOnboardingPermissoes(), 1500);
+    }
+
+    // Linux: em Wayland a captura depende do xdg-desktop-portal. Avisar no log
+    // evita suporte investigando "agente sem screenshot" que nunca ia funcionar.
+    const display = detectDisplayServer(process.platform, process.env);
+    const portalHint = Boolean(
+      process.env.XDG_DESKTOP_PORTAL_DIR || process.env.DBUS_SESSION_BUS_ADDRESS
+    );
+    const diagnosis = captureDiagnosis(display, portalHint);
+    if (diagnosis) log.warn(diagnosis);
+    else if (display !== "not-linux") log.info(`display server: ${display}`);
 
     // Setup auto-launch
     try {

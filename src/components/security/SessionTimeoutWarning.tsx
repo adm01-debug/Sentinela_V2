@@ -1,4 +1,5 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback } from "react";
+import { Clock } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -7,9 +8,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { useSecurity } from '@/hooks/useSecurity';
-import { Clock } from 'lucide-react';
+} from "@/components/ui/alert-dialog";
+import { useSecurityContext } from "@/providers/SecurityProvider";
 
 interface SessionTimeoutWarningProps {
   /** Duração da contagem regressiva em segundos (padrão: 300s = 5min). */
@@ -21,14 +21,14 @@ function formatTime(seconds: number): string {
   const safe = Math.max(0, Math.floor(seconds));
   const mins = Math.floor(safe / 60);
   const secs = safe % 60;
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
 export function SessionTimeoutWarning({
   countdownSeconds = 300,
   onExtend,
 }: SessionTimeoutWarningProps) {
-  const { showIdleWarning, updateActivity } = useSecurity();
+  const { showIdleWarning, updateActivity } = useSecurityContext();
   const [countdown, setCountdown] = useState(countdownSeconds);
 
   useEffect(() => {
@@ -62,16 +62,16 @@ export function SessionTimeoutWarning({
       <AlertDialogContent>
         <AlertDialogHeader>
           <div className="flex items-center gap-2">
-            <Clock className="h-5 w-5 text-destructive shrink-0" aria-hidden="true" />
+            <Clock className="text-destructive h-5 w-5 shrink-0" aria-hidden="true" />
             <AlertDialogTitle>Sessão expirando</AlertDialogTitle>
           </div>
           <AlertDialogDescription asChild>
             <div className="space-y-2">
               <p>
-                Sua sessão irá expirar por inatividade em{' '}
+                Sua sessão irá expirar por inatividade em{" "}
                 <span
-                  className={`font-bold tabular-nums text-destructive ${
-                    isCritical ? 'motion-safe:animate-pulse' : ''
+                  className={`text-destructive font-bold tabular-nums ${
+                    isCritical ? "motion-safe:animate-pulse" : ""
                   }`}
                   role="timer"
                   aria-live="polite"
@@ -80,7 +80,7 @@ export function SessionTimeoutWarning({
                   {formatTime(countdown)}
                 </span>
               </p>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm">
                 Clique no botão abaixo para continuar usando o sistema.
               </p>
             </div>

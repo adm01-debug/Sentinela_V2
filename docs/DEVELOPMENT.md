@@ -12,7 +12,7 @@ Before starting development, ensure you have the following installed:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/adm01-debug/sentinela.git
+   git clone https://github.com/adm01-debug/Sentinela_V2.git
    cd sentinela
    ```
 
@@ -31,7 +31,7 @@ Before starting development, ensure you have the following installed:
    Edit `.env.local` with your configuration:
    ```env
    VITE_SUPABASE_URL=your_supabase_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
    VITE_API_URL=http://localhost:3000
    ```
 

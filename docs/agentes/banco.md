@@ -33,10 +33,10 @@ O front não tem desvio para banco local: `src/integrations/supabase/client.ts:5
 (`:20-21`). Tela branca não acontece; o que acontece é todo request falhando contra um host fake.
 Antes de testar tela, confira que as duas variáveis estão no `.env.local`.
 
-**Descasamento de nome de variável:** `.env.local.example:3` define `VITE_SUPABASE_ANON_KEY`, mas o
-código lê `VITE_SUPABASE_PUBLISHABLE_KEY`. Seguir o exemplo ao pé da letra produz client com chave
-placeholder. `.env.example` descreve um backend diferente (Postgres próprio + Redis,
-`DATABASE_URL`/`REDIS_URL`, e `SUPABASE_*` **sem** prefixo `VITE_`, que o Vite nunca expõe).
+**Nome de variável (corrigido em 12/12/2026):** `.env.local.example` define `VITE_SUPABASE_PUBLISHABLE_KEY`,
+igual ao código. O nome antigo `VITE_SUPABASE_ANON_KEY` produz client com chave placeholder.
+`.env.example` descreve o backend (Postgres próprio + Redis, `DATABASE_URL`/`REDIS_URL`, e `SUPABASE_*`
+**sem** prefixo `VITE_`, que o Vite nunca expõe).
 
 ## Estrutura
 
@@ -186,14 +186,16 @@ Funções invocadas pelo front que **não existem** em `supabase/functions/`:
 
 ## Segredos comitados — tratar como vazados
 
-Rastreados pelo git hoje (valores não reproduzidos aqui):
+A **HEAD não carrega credencial real** (verificado com `git grep`: `eyJ…`, `sbp_…` e `sb_publishable_`/`sb_secret_` só aparecem como regex de detector e exemplo em documentação). Mas o **histórico carrega**, e isso basta: segredo removido da HEAD continua no `git log` e continua válido até ser rotacionado.
 
-| Tipo                                 | Onde                                                                                                                                           |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| PAT de Management API (`sbp_…`)      | `schema2.cjs:2`, `seed/probe_emp_status.cjs:3`                                                                                                 |
-| JWT do projeto (anon e service_role) | 22 arquivos: `smoke-test.cjs`, `smoke_*.cjs` (6), `test_auth.cjs`, `test_severity.cjs`, `debug_fail.cjs`, `temp_schema.ps1`, `seed/*.cjs` (9+) |
-| Chave estática de acesso             | `supabase/functions/migrate-helper/index.ts:5`                                                                                                 |
-| Ref + `organization_id` do projeto   | `supabase/.temp/linked-project.json:1`                                                                                                         |
+| Tipo                                 | Onde já esteve comitado                                                                                                           |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| PAT de Management API (`sbp_…`)      | `schema2.cjs:2`, `seed/probe_emp_status.cjs:3`                                                                                    |
+| JWT do projeto (anon e service_role) | `smoke-test.cjs`, `smoke_*.cjs` (6), `test_auth.cjs`, `test_severity.cjs`, `debug_fail.cjs`, `temp_schema.ps1`, `seed/*.cjs` (9+) |
+| Chave estática de acesso             | `supabase/functions/migrate-helper/index.ts:5`                                                                                    |
+| Ref + `organization_id` do projeto   | `supabase/.temp/linked-project.json:1`                                                                                            |
+
+Nenhum desses arquivos existe na HEAD hoje — a coluna acima é histórico, não estado atual. A pendência real é confirmar a rotação dessas três credenciais com o dono: o repositório é **público** (`private=false`), então esse histórico é legível por qualquer pessoa.
 
 Regra: segredo novo **nunca** em código, commit ou resposta — só em env/secret do serviço
 (`supabase secrets set` ou painel). Achou segredo em commit → reporte `arquivo:linha` + tipo, nunca o

@@ -2,7 +2,7 @@
 // UNIFIED SECURITY PANEL - Refactored with sub-components
 // ============================================================
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Lock,
@@ -35,6 +35,7 @@ import { SecurityScoreCard, calculateSecurityScore } from "./SecurityScoreCard";
 import { SessionHistoryTab, type LoginEvent } from "./SessionHistoryTab";
 import { SecurityAlertsTab } from "./SecurityAlertsTab";
 import { MFAStatusTab } from "./MFAStatusTab";
+import { UnifiedMFAPanel } from "./UnifiedMFAPanel";
 import { KnownDevicesPanel } from "./KnownDevicesPanel";
 import { NotificationSettings } from "./NotificationSettings";
 import { WebAuthnSettings } from "./WebAuthnSettings";
@@ -46,6 +47,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { ReauthDialog } from "@/components/security/ReauthDialog";
+import { useReauthentication } from "@/hooks/useReauthentication";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useBlockedIPs } from "@/hooks/useBlockedIPs";
 import { useDeviceDetection } from "@/hooks/useDeviceDetection";
@@ -103,6 +107,9 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
   const { isEnrolled, factors, loading: mfaLoading, checkMFAStatus } = useMFA();
   const { getKnownDevices, getLoginEvents } = useDeviceDetection();
   const { data: blockedIPs } = useBlockedIPs();
+
+  const reauth = useReauthentication();
+  const pendingPatch = useRef<Partial<SecuritySettings> | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -173,6 +180,39 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
       };
     },
   });
+
+  const updateSettings = useMutation({
+    mutationFn: async (patch: Partial<SecuritySettings>) => {
+      const rows = Object.entries(patch).map(([key, value]) => ({
+        setting_key: key === "session_timeout" ? "session_timeout_hours" : key,
+        setting_value: value,
+      }));
+      for (const row of rows) {
+        const { error } = await supabase
+          .from("monitoring_settings")
+          .upsert(row, { onConflict: "setting_key" });
+        if (error) throw error;
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.security.settings });
+      toast({ title: "Configurações de segurança atualizadas" });
+    },
+    onError: () => {
+      toast({ title: "Não foi possível salvar as configurações", variant: "destructive" });
+    },
+  });
+
+  // Alterar MFA/whitelist muda quem entra no sistema: exige reautenticacao se
+  // a ultima verificacao passou dos 5 minutos.
+  const handleToggleSetting = (patch: Partial<SecuritySettings>) => {
+    if (reauth.requiresReauth("update_security_settings")) {
+      pendingPatch.current = patch;
+      reauth.requestReauth("update_security_settings");
+      return;
+    }
+    updateSettings.mutate(patch);
+  };
 
   const markAlertAsRead = useMutation({
     mutationFn: async (alertId: string) => {
@@ -252,7 +292,12 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
 
         <TabsContent value="overview" className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
-            <OverviewSettingsCard settings={settings} blockedIPsCount={blockedIPs?.length ?? 0} />
+            <OverviewSettingsCard
+              settings={settings}
+              blockedIPsCount={blockedIPs?.length ?? 0}
+              onToggle={handleToggleSetting}
+              isSaving={updateSettings.isPending}
+            />
             <OverviewActivityCard loginEvents={eventsArr} />
           </div>
           {score.total < 100 && (
@@ -265,8 +310,9 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
           )}
         </TabsContent>
 
-        <TabsContent value="mfa">
+        <TabsContent value="mfa" className="space-y-4">
           <MFAStatusTab isEnrolled={isEnrolled} factors={Array.isArray(factors) ? factors : []} />
+          <UnifiedMFAPanel />
         </TabsContent>
         <TabsContent value="passkeys">
           <WebAuthnSettings />
@@ -292,6 +338,35 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
           <NotificationSettings />
         </TabsContent>
       </Tabs>
+
+      <ReauthDialog
+        open={reauth.isRequired}
+        onOpenChange={(open) => {
+          if (!open) {
+            pendingPatch.current = null;
+            reauth.cancelReauth();
+          }
+        }}
+        action={reauth.action}
+        onVerifyPassword={async (password) => {
+          const ok = await reauth.verifyPassword(password);
+          if (ok && pendingPatch.current) {
+            updateSettings.mutate(pendingPatch.current);
+            pendingPatch.current = null;
+          }
+          return ok;
+        }}
+        onVerifyMFA={async (code) => {
+          const ok = await reauth.verifyMFA(code);
+          if (ok && pendingPatch.current) {
+            updateSettings.mutate(pendingPatch.current);
+            pendingPatch.current = null;
+          }
+          return ok;
+        }}
+        isVerifying={reauth.isVerifying}
+        error={reauth.error}
+      />
     </div>
   );
 });
@@ -303,25 +378,35 @@ export const UnifiedSecurityPanel = React.memo(function UnifiedSecurityPanel() {
 function OverviewSettingsCard({
   settings,
   blockedIPsCount,
+  onToggle,
+  isSaving,
 }: {
   settings?: SecuritySettings;
   blockedIPsCount: number;
+  onToggle: (patch: Partial<SecuritySettings>) => void;
+  isSaving: boolean;
 }) {
   const rows: Array<{ label: string; value: React.ReactNode }> = [
     {
       label: "MFA Obrigatório",
       value: (
-        <Badge variant={settings?.mfa_required ? "default" : "secondary"}>
-          {settings?.mfa_required ? "Sim" : "Não"}
-        </Badge>
+        <Switch
+          checked={settings?.mfa_required ?? false}
+          disabled={!settings || isSaving}
+          onCheckedChange={(checked) => onToggle({ mfa_required: checked })}
+          aria-label="Exigir MFA para todos os usuários"
+        />
       ),
     },
     {
       label: "Whitelist de IP",
       value: (
-        <Badge variant={settings?.ip_whitelist_enabled ? "default" : "secondary"}>
-          {settings?.ip_whitelist_enabled ? "Ativo" : "Inativo"}
-        </Badge>
+        <Switch
+          checked={settings?.ip_whitelist_enabled ?? false}
+          disabled={!settings || isSaving}
+          onCheckedChange={(checked) => onToggle({ ip_whitelist_enabled: checked })}
+          aria-label="Restringir acesso aos IPs permitidos"
+        />
       ),
     },
     {
