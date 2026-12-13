@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 2 |
+| branches | 3 |
 
 ```json
 {
@@ -24,6 +24,14 @@
       "id": "fb79ef6b-e958-4176-8cd5-97df25146d2e",
       "is_default": false,
       "name": "claude/fix-revoke-anon-rpc-261213-2035",
+      "persistent": false,
+      "status": "MIGRATIONS_FAILED"
+    },
+    {
+      "git_branch": "claude/fix-tabelas-sem-create-261213-2130",
+      "id": "6e69a74f-9285-4322-ac7e-80c767aa5eeb",
+      "is_default": false,
+      "name": "claude/fix-tabelas-sem-create-261213-2130",
       "persistent": false,
       "status": "MIGRATIONS_FAILED"
     },
