@@ -1016,7 +1016,9 @@ def api_section(name: str, path: str, transform=lambda x: x, optional: bool = Fa
         log(f"api {name}: ok")
         return data
     except urllib.error.HTTPError as e:
-        if optional and e.code in (403, 404):
+        # a Management API devolve 400 em seções opcionais que o projeto não expõe
+        # (ex.: custom-hostname sem hostname configurado) — não é falha da coleta
+        if optional and e.code in (400, 403, 404):
             log(f"api {name}: indisponível ({e.code}), ignorado")
             return None
         record_error(f"api.{name}", f"HTTP {e.code} em {path}")
