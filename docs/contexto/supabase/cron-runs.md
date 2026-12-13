@@ -25,27 +25,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:15:00 | succeeded | 0.01 | 1 row |
-| 2026-12-13 04:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-13 03:45:00 | succeeded | 0.02 | 1 row |
+| 2026-12-13 14:15:00 | succeeded | 0.02 | 1 row |
+| 2026-12-13 14:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-13 13:45:00 | succeeded | 0.04 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:05:00 | succeeded | 0.01 | 1 row |
-| 2026-12-13 03:35:00 | succeeded | 0.02 | 1 row |
-| 2026-12-13 03:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-13 14:05:00 | succeeded | 0.01 | 1 row |
+| 2026-12-13 13:35:00 | succeeded | 0.02 | 1 row |
+| 2026-12-13 13:05:00 | succeeded | 0.02 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-13 03:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-13 02:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-13 13:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-13 12:20:00 | succeeded | 0.00 | 1 row |
+| 2026-12-13 11:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-13 04:27:00 | succeeded | 0.02 | 1 row |
-| 2026-12-13 04:22:00 | succeeded | 0.01 | 1 row |
-| 2026-12-13 04:17:00 | succeeded | 0.01 | 1 row |
+| 2026-12-13 14:12:00 | succeeded | 0.01 | 1 row |
+| 2026-12-13 14:07:00 | succeeded | 0.01 | 1 row |
+| 2026-12-13 14:02:00 | succeeded | 0.04 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
@@ -82,10 +82,16 @@
 | 2026-12-11 03:40:00 | succeeded | 0.01 | 1 row |
 
 
-## 39 · sync-fonte-externa-every-6h
+## 43 · sync-singu-every-6h
 
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-12-13 00:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-12 18:17:00 | succeeded | 0.01 | 1 row |
-| 2026-12-12 12:17:00 | succeeded | 0.01 | 1 row |
+_nenhum_
+
+
+## 44 · sync-dp-every-6h
+
+_nenhum_
+
+
+## 45 · sync-promo-gifts-every-6h
+
+_nenhum_

@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 14:15 UTC
+
+- **cron jobs** adicionado (3): `43:sync-singu-every-6h`, `44:sync-dp-every-6h`, `45:sync-promo-gifts-every-6h`
+- **cron jobs** removido (1): `39:sync-fonte-externa-every-6h`
+- **migrations** adicionado (1): `20261212220000_cron_sync_fonte_por_fonte`
+
 ## 2026-12-13 04:27 UTC
 
 - **edge functions** alterado (59): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report`, `send-slack-notification` … (+19)

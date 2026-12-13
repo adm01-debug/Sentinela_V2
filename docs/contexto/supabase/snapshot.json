@@ -39225,11 +39225,29 @@
         },
         {
           "active": true,
-          "command": "select net.http_post(url:='https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/sync-fonte-externa', headers:=jsonb_build_object('Content-Type','application/json','apikey',(select secret from public.cron_secrets where name='public-apikey'),'x-cron-secret',(select secret from public.cron_secrets where name='sync-fonte-externa')), timeout_milliseconds:=120000, body:='{\"trigger\":\"cron\"}'::jsonb);",
+          "command": "select net.http_post(url:='https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/sync-fonte-externa', headers:=jsonb_build_object('Content-Type','application/json','apikey',(select secret from public.cron_secrets where name='public-apikey'),'x-cron-secret',(select secret from public.cron_secrets where name='sync-fonte-externa')), timeout_milliseconds:=180000, body:='{\"fonte\":\"singu\"}'::jsonb);",
           "database": "postgres",
-          "jobid": 39,
-          "jobname": "sync-fonte-externa-every-6h",
+          "jobid": 43,
+          "jobname": "sync-singu-every-6h",
           "schedule": "17 */6 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "select net.http_post(url:='https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/sync-fonte-externa', headers:=jsonb_build_object('Content-Type','application/json','apikey',(select secret from public.cron_secrets where name='public-apikey'),'x-cron-secret',(select secret from public.cron_secrets where name='sync-fonte-externa')), timeout_milliseconds:=180000, body:='{\"fonte\":\"departamento_pessoal\"}'::jsonb);",
+          "database": "postgres",
+          "jobid": 44,
+          "jobname": "sync-dp-every-6h",
+          "schedule": "22 */6 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "select net.http_post(url:='https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/sync-fonte-externa', headers:=jsonb_build_object('Content-Type','application/json','apikey',(select secret from public.cron_secrets where name='public-apikey'),'x-cron-secret',(select secret from public.cron_secrets where name='sync-fonte-externa')), timeout_milliseconds:=180000, body:='{\"fonte\":\"promo_gifts\"}'::jsonb);",
+          "database": "postgres",
+          "jobid": 45,
+          "jobname": "sync-promo-gifts-every-6h",
+          "schedule": "27 */6 * * *",
           "username": "postgres"
         }
       ]
@@ -58157,6 +58175,12 @@
         "statements": 3,
         "statements_sha": "2718a1901291bdb4",
         "version": "20261212210000"
+      },
+      {
+        "name": "cron_sync_fonte_por_fonte",
+        "statements": 2,
+        "statements_sha": "a164ee73db612d0e",
+        "version": "20261212220000"
       },
       {
         "name": "search_path_security_definer",
