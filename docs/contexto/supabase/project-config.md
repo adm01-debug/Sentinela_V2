@@ -25,7 +25,7 @@
       "is_default": false,
       "name": "claude/fix-revoke-anon-rpc-261213-2035",
       "persistent": false,
-      "status": "CREATING_PROJECT"
+      "status": "MIGRATIONS_FAILED"
     },
     {
       "git_branch": "main",
