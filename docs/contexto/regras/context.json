@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e158c43da08b97bc36f96363377ccc9a49e09a42",
+  "sha": "cc50028a730d6a762fc4ada6e2049d8ace94f845",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-13 14:52 UTC",
+  "generated_at": "2026-12-13 15:37 UTC",
   "files_total": 2189,
   "code_files": 1843,
-  "code_lines": 236704
+  "code_lines": 236707
  },
  "version": "1.3.2",
- "facts_hash": "b108883ec388faff",
+ "facts_hash": "d67b06dd6c2bd857",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37600,7 +37600,7 @@
   {
    "module": "supabase/functions",
    "files": 121,
-   "lines": 21048,
+   "lines": 21051,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -128463,7 +128463,7 @@
   },
   "supabase/functions/sync-fonte-externa/index.ts": {
    "path": "supabase/functions/sync-fonte-externa/index.ts",
-   "lines": 475,
+   "lines": 478,
    "tables": [
     {
      "table": "fonte_sync_runs",
@@ -129664,10 +129664,19 @@
   }
  },
  "git": {
-  "sha": "e158c43da08b97bc36f96363377ccc9a49e09a42",
+  "sha": "cc50028a730d6a762fc4ada6e2049d8ace94f845",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "cc50028a7",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(edge): so marca a sincronizacao como parcial quando houve falha (#610)",
+    "files": [
+     "supabase/functions/sync-fonte-externa/index.ts"
+    ]
+   },
    {
     "sha": "e158c43da",
     "date": "2026-12-13",
@@ -129993,17 +130002,6 @@
      "src/components/LiveViewCard.tsx",
      "src/test/live-view-card.test.tsx"
     ]
-   },
-   {
-    "sha": "976f56117",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ocr): OCR falhava para toda captura coletada pelo agente (#579)",
-    "files": [
-     "supabase/functions/ocr-screenshot/capturePath.ts",
-     "supabase/functions/ocr-screenshot/capturePath_test.ts",
-     "supabase/functions/ocr-screenshot/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -130018,6 +130016,10 @@
    [
     "docs/agentes/desktop-agent.md",
     3
+   ],
+   [
+    "supabase/functions/sync-fonte-externa/index.ts",
+    2
    ],
    [
     "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql",
@@ -130057,10 +130059,6 @@
    ],
    [
     "supabase/migrations/20261212220000_cron_sync_fonte_por_fonte.sql",
-    1
-   ],
-   [
-    "supabase/functions/sync-fonte-externa/index.ts",
     1
    ],
    [
