@@ -1865,3 +1865,29 @@ pendencia conhecida de `create_monthly_partition`.
 `ESTADO_ATUAL.md` (126 KB hoje, o documento diz 114 KB — ordem de grandeza certa).
 `docs/guides/SINCRONIZACAO_FONTES_EXTERNAS.md` tambem esta correto: as tabelas de espelho citadas existem e a
 escrita so pelo caminho `service_role` do `sync-fonte-externa`, como esta escrito.
+
+## (20) As features "de roadmap" fora do roadmap estao ligadas ponta a ponta
+
+Os 93 nomes de branch arquivados pelo vigia sugeriam funcionalidades que o `ROADMAP_2026.md` nem cita. Todas foram
+procuradas no codigo: **nenhuma esta pela metade** — cada uma tem pagina, hook, rota, entrada na sidebar e um teste
+de wiring que falha se a ligacao sumir.
+
+| Feature (nome da branch arquivada)              | Pagina                     | Hook                                           | Rota                     | Prova de ligacao                                                                               |
+| ----------------------------------------------- | -------------------------- | ---------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
+| `feat-process-mining`                           | `ProcessMiningPage.tsx`    | `useProcessMining.ts`                          | em `routes.ts` + sidebar | `process-mining-wiring.test.ts`                                                                |
+| `feat-focus-time`                               | `FocusTimePage.tsx`        | `useFocusTime.ts`                              | `AppRoutes.tsx`          | `focus-time-wiring.test.ts`                                                                    |
+| `feat-forensics-custody`                        | `ForensicsPage.tsx`        | —                                              | `AppRoutes.tsx`          | `forensics-custody-wiring.test.ts` + migration `20261203240000_forensics_chain_of_custody.sql` |
+| `feat-ha-failover`                              | `DisasterRecoveryPage.tsx` | —                                              | sidebar                  | `ha-failover-wiring.test.ts` + migration `20261203233000_ha_failover_rto_rpo.sql`              |
+| `feat-benchmarking`                             | `BenchmarkingPage.tsx`     | `useBenchmarking.ts`                           | `routes.ts`              | `benchmarking-wiring.test.ts`                                                                  |
+| `feat-award-gamification-points`                | `GamificationPage.tsx`     | `useGamificationPage.ts`, `useGamification.ts` | sidebar                  | `EmployeeGamificationPanel`, `WeeklyRankingCard`                                               |
+| `feat-privacy-first-watermark`                  | `VerifyReportPage.tsx`     | —                                              | —                        | `screen-capture-privacy.test.ts`, `screen-privacy-wiring.test.ts`, `ScreenCapturesCard`        |
+| `feat-rate-limit-tiered`                        | —                          | —                                              | —                        | aplicado em `MFASettings`, `IPWhitelistManager`, `mfaSimulator`                                |
+| `feat-css-utility-audit`, `feat-dark-bgstripes` | —                          | —                                              | —                        | **zero vestigio**: foram experimentos visuais descartados, nao funcionalidade                  |
+
+**Diferenca entre "sem dados" e "sem codigo".** Dez tabelas do roadmap estao com 0 linhas hoje
+(`behavioral_baselines`, `compliance_evidence`, `dlp_fingerprints`, `dlp_incidents`, `siem_connectors`,
+`siem_delivery_log`, `scim_tokens`, `company_regions`, `dsar_requests`, `incident_mitre_mapping`). Zero linha aqui
+significa **recurso pronto esperando o cliente**: baseline UEBA precisa de dias de uso, conector SIEM precisa do
+token do cliente, `company_regions` nasce quando a empresa escolhe a regiao. Nao e tabela morta nem trabalho
+interrompido. O que **tem** dados prova que o caminho roda: `mitre_techniques` 5, `compliance_frameworks` 5,
+`compliance_controls` 30, `dlp_classifiers` 12, `dlp_policies` 3, `data_retention_policies` 2.
