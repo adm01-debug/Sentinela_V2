@@ -365,6 +365,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Remover repositorios apt que quebram o update do runner
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources /etc/apt/trusted.gpg.d/microsoft-prod.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
       - name: Instalar chromium do Playwright
         run: npx playwright install --with-deps chromium
       - name: Rodar e2e
