@@ -1943,3 +1943,26 @@ As 59 edge functions foram cruzadas com o front (`functions.invoke`), as migrati
 de `cron.job`: **0 sem chamador**. Isso fecha a ultima classe de "codigo pronto e inalcancavel" no backend — se uma
 edge existe, alguem a chama. As rotas web ja tinham sido fechadas em (21); o front nao tem botao morto (varredura
 por `onClick={() => {}}`, `disabled={true}`, `em breve` e `window.alert`).
+
+## (24) Indice da pasta `docs` apontava para 9 arquivos inexistentes
+
+Varredura de **todos** os links relativos em 147 documentos (`docs/**/*.md` + `README.md` + `CONTRIBUTING.md`)
+contra o disco: 9 links em 5 arquivos nao abriam.
+
+| Documento                                   | Link                                                                  | Causa                                                                                           | Correcao                                           |
+| ------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `docs/README.md`                            | `ARCHITECTURE.md`, `DEPLOYMENT.md`, `TROUBLESHOOTING.md`              | o arquivo existe em minusculas (`architecture.md`, `deployment.md`, `troubleshooting.md`)       | link ajustado                                      |
+| `docs/README.md`                            | `SECURITY.md`                                                         | nunca existiu; o conteudo vive em `SECURITY_PRACTICES.md`                                       | link ajustado                                      |
+| `docs/README.md`                            | `components/README.md`, `hooks/README.md`, `edge-functions/README.md` | pastas que nao existem; os catalogos reais sao `COMPONENTS.md`, `HOOKS.md`, `EDGE_FUNCTIONS.md` | link ajustado                                      |
+| `docs/README.md`                            | `TESTING.md`                                                          | nunca existiu                                                                                   | **criado**                                         |
+| `docs/ONBOARDING.md`, `docs/QUICK_START.md` | `./ARCHITECTURE.md`                                                   | caixa do nome                                                                                   | link ajustado                                      |
+| `docs/SCALING.md`                           | `./LOAD_TESTING.md`                                                   | nunca existiu                                                                                   | virou texto: nenhum ensaio de carga foi executado  |
+| `docs/SECURITY_AUDIT.md`                    | `./PENETRATION_TESTING.md`                                            | nunca existiu                                                                                   | virou texto: nenhum pentest externo foi contratado |
+
+`docs/TESTING.md` foi escrito com o que existe de verdade no repo: 177 arquivos de teste no front (136 em
+`src/test/`, 2489 casos), 26 testes Deno nas edges (6 contract + 2 behavior + 18 `_test.ts`), 8 testes de SQL em
+Postgres descartavel e 5 specs Playwright; os comandos reais do `package.json`; e a tabela dos 16 guards de
+`scripts/ci/` com o que cada um impede. Resultado: **0 link quebrado em 147 documentos**.
+
+Os dois planos historicos (`PLANO_IMPLEMENTACAO_COMPLETO.md` com 214 caixas, `PLANO_IMPLEMENTACAO_EXAUSTIVO.md`
+com 18) ja traziam aviso de "documento historico, nao e fonte de trabalho" — conferido, correto, nada a fazer.
