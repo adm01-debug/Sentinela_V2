@@ -25,27 +25,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-14 05:30:00 | succeeded | 0.01 | 1 row |
-| 2026-12-14 05:15:00 | succeeded | 0.03 | 1 row |
-| 2026-12-14 05:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-14 06:45:00 | succeeded | 0.02 | 1 row |
+| 2026-12-14 06:30:00 | succeeded | 0.02 | 1 row |
+| 2026-12-14 06:15:00 | succeeded | 0.01 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-14 05:05:00 | succeeded | 0.01 | 1 row |
-| 2026-12-14 04:35:00 | succeeded | 0.02 | 1 row |
-| 2026-12-14 04:05:00 | succeeded | 0.08 | 1 row |
+| 2026-12-14 06:35:00 | succeeded | 0.03 | 1 row |
+| 2026-12-14 06:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-14 05:35:00 | succeeded | 0.02 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-14 06:20:00 | succeeded | 0.04 | 1 row |
 | 2026-12-14 05:20:00 | succeeded | 0.02 | 1 row |
 | 2026-12-14 04:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-14 03:20:00 | succeeded | 0.03 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-14 05:32:00 | succeeded | 0.02 | 1 row |
-| 2026-12-14 05:27:00 | succeeded | 0.03 | 1 row |
-| 2026-12-14 05:22:00 | succeeded | 0.01 | 1 row |
+| 2026-12-14 06:52:00 | succeeded | 0.02 | 1 row |
+| 2026-12-14 06:47:00 | succeeded | 0.01 | 1 row |
+| 2026-12-14 06:42:00 | succeeded | 0.01 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
@@ -86,6 +86,7 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-14 06:17:00 | succeeded | 0.02 | 1 row |
 | 2026-12-14 00:17:00 | succeeded | 0.00 | 1 row |
 | 2026-12-13 18:17:00 | succeeded | 0.01 | 1 row |
 
@@ -94,6 +95,7 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-14 06:22:00 | succeeded | 0.03 | 1 row |
 | 2026-12-14 00:22:00 | succeeded | 0.04 | 1 row |
 | 2026-12-13 18:22:00 | succeeded | 0.06 | 1 row |
 
@@ -102,5 +104,6 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-14 06:27:00 | succeeded | 0.08 | 1 row |
 | 2026-12-14 00:27:00 | succeeded | 0.01 | 1 row |
 | 2026-12-13 18:27:00 | succeeded | 0.02 | 1 row |
