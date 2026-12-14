@@ -1352,6 +1352,46 @@ nao e lacuna: a `SessionRecordingsPage` ja tem player proprio (`RecordingPlayer.
 | workflow Deploy (Sicoob)          | obsoleto    | arquivo nao existe no repo; runs orfas de branch deletada                                                                                 |
 | `MAPBOX_PUBLIC_TOKEN` em producao | sem impacto | nenhuma tela renderiza mapa: `useMapbox`/`useMapboxToken` sem chamador, `mapbox-gl` fora do `package.json`                                |
 
+## Atualizacao 13/12/2026 (7) - replay das migrations zerado (#614/#615)
+
+Replay honesto (banco descartavel + stub de `auth`/`cron`/`net`/`supabase_migrations`,
+todas as migrations na ordem) saiu de **60 erros em 21 arquivos** para **0 erro**.
+Verificado em 13/12/2026 com `replay10.py` sobre `zz_prev2`.
+
+Drift estrutural reconciliado (colunas/tabelas que existiam so em producao):
+
+| item                                                                             | correcao                                                                           |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `role_permissions` em forma de juncao (`role_id`/`permission_id`)                | `DROP TABLE IF EXISTS ... CASCADE` antes do CREATE em `20251231125719`             |
+| `ALTER COLUMN role TYPE TEXT` que producao nunca aplicou                         | removido de `20251219180000`; policy compara `role::text`                          |
+| ~35 policies das 8 tabelas multitenant                                           | `20261213200000_policies_dos_objetos_de_producao.sql`                              |
+| `achievements_select_auth` e policies de admin de ack                            | `20251218200000_policies_basicas_de_producao.sql` (nascem antes de quem as cita)   |
+| colunas de `badges`/`employee_points`/`saved_filters`/`security_violations`      | `ADD COLUMN IF NOT EXISTS` + backfill de `saved_filters.entity_type`               |
+| `points_history.action_type` (forma de producao, usada por `useGamification.ts`) | DDL passa a criar `action_type` em vez de `reason`                                 |
+| 52 particoes mensais dos 4 pais de log                                           | `20251220141000_particoes_mensais_logs.sql`                                        |
+| `public-apikey` lido antes de existir no cofre                                   | `20261123221000_cron_secrets_chave_publicavel.sql` semeia logo apos `cron_secrets` |
+
+Residuo conhecido e aceito: `_arquivo_gamification_leaderboard` (8 colunas) so
+existe em producao porque `20261127140000_remover_objetos_sem_produtor.sql` arquiva
+uma tabela que em ambiente novo nunca existiu. Nada consome o arquivo.
+
+### Supabase Preview: por que fica vermelho nesta PR
+
+O preview **nao roda do zero**: ele mantem um branch DB e reaplica arquivos alterados.
+Duas limitacoes ambientais apareceram e foram tratadas/contornadas:
+
+1. O branch DB nao tem `pg_cron`. Toda referencia a `cron.job` abortava. Os 9 arquivos
+   que tocam `cron.` passaram a sair cedo quando `pg_extension` nao tem `pg_cron`
+   (padrao ja usado em `20261121190000`/`20260723160924`).
+2. Ao reaplicar uma migration **ja registrada**, o runner tenta inserir de novo em
+   `supabase_migrations.schema_migrations` e colide com
+   `duplicate key ... (version)=(20261203190000)`. Isso e do runner do preview com
+   historico persistente, nao do SQL: o arquivo nao foi alterado nesta PR.
+
+Conclusao: qualquer PR que edite migrations antigas fica com `Supabase Preview`
+vermelho por (2), independente do conteudo. A prova de que o SQL esta correto e o
+replay completo local (0 erro) + `schema-drift-guard`/`sql-behavior-tests`.
+
 ## Atualizacao 14/12/2026 (8) - auditoria das 125 refs `origin-arquivo/vigia/*`: nada de trabalho real perdido
 
 O vigia arquiva em `origin-arquivo/vigia/...` cada branch e cada arvore de worktree que encontra
