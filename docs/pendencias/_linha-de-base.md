@@ -1891,3 +1891,55 @@ significa **recurso pronto esperando o cliente**: baseline UEBA precisa de dias 
 token do cliente, `company_regions` nasce quando a empresa escolhe a regiao. Nao e tabela morta nem trabalho
 interrompido. O que **tem** dados prova que o caminho roda: `mitre_techniques` 5, `compliance_frameworks` 5,
 `compliance_controls` 30, `dlp_classifiers` 12, `dlp_policies` 3, `data_retention_policies` 2.
+
+## (21) Rotas registradas sem link: uma era buraco real, cinco eram falso alarme
+
+Metodo: parse de `src/constants/routes.ts` (63 constantes) contra os `ROUTES.X` usados em
+`src/routes/AppRoutes.tsx` (42 rotas) e contra todas as referencias em `src/` fora desses dois arquivos. Seis
+rotas declaradas nao tinham referencia externa. Cinco sao legítimas:
+
+| Rota                     | Por que nao e orfa                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `/employees/:id`         | `EmployeeTable.tsx:89` (`to={`/employees/${id}`}`), `OrgChartPage.tsx:137`, `useCommandSearch.ts:23`         |
+| `/admin/teams/:id`       | `OrgChartPage.tsx:126`                                                                                       |
+| `/admin/departments/:id` | `DepartmentsPage.tsx:82`                                                                                     |
+| `/admin/users/:id`       | `useCommandSearch.ts` + `UserDetailPage` (o `routes.ts:106` expoe `adminUser(id)`)                           |
+| `/register`              | `AppRoutes.tsx:183` e `<Navigate to="/auth" replace />`: alias legado do `/auth?mode=register`, que funciona |
+| `/reset-password`        | alcancada pelo link do e-mail de recuperacao (`ForgotPasswordPage.tsx:44` define `redirectTo` com esse path) |
+
+A sexta era o `/help`: `HelpPage` registrada em `AppRoutes.tsx:216` e **nenhum elemento da UI montada** linkava
+para ela. O link existia em `src/components/user/UserMenu.tsx:37`, mas o `UserMenu` nao e importado por ninguem;
+o menu do usuario real e o dropdown do `Header.tsx`. Fechado no commit `4109998bb`: `Header.tsx` ganhou o item
+"Central de ajuda" (`navigate(ROUTES.HELP)`), com `header.helpCenter` nos 6 idiomas, e o teste
+`src/test/header-help-center.test.tsx` tranca o fio. O item "Ajuda e feedback" continua abrindo o modal.
+
+**Duas implementacoes de recuperacao de senha coexistem e ambas funcionam** (nao e bug): `/forgot-password` envia
+para `/reset-password` (`ResetPasswordPage`) e `/auth?mode=forgot` envia para `/auth?mode=reset` (`useAuthPage`
+faz `updateUser({password})`). E divida de duplicacao, nao funcionalidade quebrada.
+
+## (22) `GAP_ANALYSIS_ENTERPRISE.md` e os 4 runbooks de operacao descreviam outro sistema
+
+**Gaps enterprise.** O documento comparava o produto com Teramind/Purview/Forcepoint e listava 8 categorias como
+gap. Medido item a item no codigo, nas migrations, nas edges e no banco: **30 dos ~44 itens ja estao entregues**
+(DLP completo em `desktop-agent/src/services/dlp/`; UEBA; SIEM; chain of custody; macOS/Linux; compliance; process
+mining; data residency; SCIM/SAML; WORM). O arquivo foi reescrito com veredito por item (`✅ Entregue` com prova,
+`🟡 Parcial`, `⬜ Nao implementado`) e a priorizacao agora lista so o que falta de verdade: integration mining
+(Slack/Teams/Jira/O365), timeline forense unificada + case management, insider threat preditivo, playbooks SOAR
+e 11 itens de mercado especifico. Commit `3779bff02`.
+
+**Runbooks.** `DISASTER_RECOVERY.md`, `BACKUP_RESTORE.md`, `INCIDENT_RESPONSE.md` e `RUNBOOK.md` prometiam AWS RDS
+Multi-AZ, ElastiCache, Route 53, regiao de DR em `us-west-2`, S3 + Glacier, archive de WAL proprio, cluster
+Kubernetes (`kubectl get pods -n sentinela`) e `https://api.sentinela.app/health`. Nada disso existe: a
+infraestrutura e Supabase `jgnmwvzephsozsqmcpzb` + Vercel + `pg_cron`, e `api.sentinela.app` resolve para
+`pixie.porkbun.com` (dominio estacionado). Numeros medidos no banco: `dr_objectives` 5 servicos (auth 15/0,
+database 60/15, desktop-agent 120/60, edge-functions 30/5, storage 60/15), `dr_drills` **0 linhas**,
+`dr_drill_status()` devolve `sem_drill` para os 5, `backup_health()` **0 linhas** — nenhuma restauracao
+verificada. Nota de estado no topo de cada um dos 4 documentos, commit `977934092`. A secao de verificacao que
+outro agente ja tinha escrito no fim do `DISASTER_RECOVERY.md` foi preservada e agora e referenciada no topo.
+
+## (23) Nenhuma edge function esta orfa
+
+As 59 edge functions foram cruzadas com o front (`functions.invoke`), as migrations (`net.http_post`) e os 12 jobs
+de `cron.job`: **0 sem chamador**. Isso fecha a ultima classe de "codigo pronto e inalcancavel" no backend — se uma
+edge existe, alguem a chama. As rotas web ja tinham sido fechadas em (21); o front nao tem botao morto (varredura
+por `onClick={() => {}}`, `disabled={true}`, `em breve` e `window.alert`).
