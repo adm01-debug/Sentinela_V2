@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a67a4bd7b4` · branch `main` · 2026-12-14 13:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `67f6fce6d2` · branch `main` · 2026-12-14 14:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3039,7 +3039,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2428 testes em 194 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2432 testes em 195 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3192,6 +3192,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Settings.test.tsx` | 4 | Settings Page · renders tabs correctly · renders policies by default · filters applications by search |
 | `src/pages/__tests__/Users.test.tsx` | 4 | UsersPage · renders users list correctly · filters users by search · links de convidar e de detalhe apontam para rotas que existem |
 | `src/test/analysis-report-pdf.test.ts` | 4 | analysisReportPdf · gera o PDF com os dados do relatorio sem lancar · lida com relatorio sem summary, insights nem recommendations · nao quebra quando as datas sao invalidas |
+| `src/test/api-docs-page.test.tsx` | 4 | ApiDocsPage · avisa que a API publica v1 nao esta publicada · mostra o caminho de integracao disponivel hoje · marca os endpoints como previstos, nao como disponiveis |
 | `src/test/command-palette-search.test.tsx` | 4 | CommandPalette - busca em dados · nao chama a busca para termo curto · mostra o resultado da busca e fecha a paleta ao selecionar · ignora resultado de tipo desconhecido |
 | `src/test/compliance-frameworks.test.ts` | 4 | frameworks de conformidade · todo check_key do seed tem checador no hook · todo checador do hook esta referenciado no catalogo · a migration e reexecutavel e protege a evidencia |
 | `src/test/compliance-policy-gate.test.tsx` | 4 | CompliancePage · oferece o aceite de politicas com o nome do usuario logado · explica que o aceite muda a regra LGPD de parcial para conforme · leva o gestor ao caminho de exclusao de dados do titular |
