@@ -1395,3 +1395,78 @@ Ou seja: **nenhum arquivo de codigo, SQL, UI ou documento existe apenas numa ref
 `7d057d0ea` (#495, 25 componentes visuais sem consumidor), `8d3fae480` (#494, 11 hooks e 1 servico
 sem consumidor), `b515d235b` (#493, 5 orfaos duplicados do sino) e `e95e169ec` (#489, duas telas de
 regra de violacao em uma). O conteudo continua recuperavel nessas refs se algum dia for preciso.
+
+---
+
+## Atualizacao 14/12/2026 (9) - 33 PRs fechadas sem merge e os planos de `docs/`: nada perdido
+
+Fecha a ultima frente da varredura de trabalho parcial: as PRs **fechadas sem merge** (as arquivadas ja
+tinham sido medidas na atualizacao (8)) e os `PLANO_*.md` de `docs/`, que continuam cheios de caixas
+`- [ ]` sem veredito.
+
+### 1. As 33 PRs fechadas sem merge
+
+16 eram Dependabot (`deps/*`) e 17 eram trabalho de agente. **Todas as 17 tiveram a branch apagada do
+remoto**, entao `git cherry`/worktree nao serve: o diff foi baixado com `gh pr diff <n>` e cada linha
+**adicionada** pela PR foi procurada no conteudo atual do arquivo em `origin/main` (comparacao de
+conteudo, nao de historico).
+
+| cobertura do diff | PRs                                      | o que falta e por que nao e funcionalidade                                                                                                                   |
+| ----------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 100%              | #572, #570, #569, #568, #567, #565       | nada falta                                                                                                                                                   |
+| 96-99%            | #571, #517, #454                         | linha morta (`const [, setIsMobileMenuOpen]`; hoje o setter e usado em `MainLayout.tsx:23,28,46,53`), reordenacao de import, doc superada                    |
+| 66-92%            | #563, #535, #532, #527, #516, #515, #514 | texto de doc com o time Vercel antigo (`juca1` -> `tipromos-projects` -> `promo-brindes-2027`), comentario que ja existe na `main`, hash de baseline de lint |
+| 0% confiavel      | #556                                     | doc da **equipe Vercel anterior** (`tipromos-projects`), substituida pela #563 (`promo-brindes-2027`)                                                        |
+
+Funcionalidade das PRs fechadas conferida **presente** na `main`:
+
+| PR         | evidencia na `main`                                                                                                                                                                      |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #454       | `src/components/ScreenCapturesCard.tsx:271-272` (NO TEXT DETECTED + toast) e `:352-356` (`role=button` + `onKeyDown`)                                                                    |
+| #514-#517  | `src/pages/ViolationsPage.tsx:61,128,229,320,852` (`StaleDataIndicator`, `invalidateQueries`, `PullToRefresh`); `src/hooks/useViolationsPage.ts:50,206-207` (`isStale`, `dataUpdatedAt`) |
+| #527, #535 | `.github/workflows/deploy.yml:174-231` (`verify-deploy` com `merge-base`, deteccao de sucessor e mensagem de deploy cancelado)                                                           |
+
+**Conclusao:** nenhuma das 33 PRs fechadas carregava codigo, SQL, UI ou documento que nao esteja hoje na
+`main`. Sao diffs de doc/infra de uma conta Vercel que mudou de nome tres vezes.
+
+### 2. Os `PLANO_*.md` de `docs/`: 178 caixas sem veredito, todas historicas
+
+`docs/PLANO_IMPLEMENTACAO_COMPLETO.md` tem **178 itens `- [ ]` e nenhum `- [x]`**, o que faz o arquivo
+parecer uma fila de trabalho pendente. Nao e: os **seis** planos (`COMPLETO`, `EXAUSTIVO`,
+`MELHORIAS_v14`, `MELHORIAS_PENDENTES_v20`, `DEFINITIVO_v18`, `IMPLEMENTACAO_v18`) abrem com aviso de
+obsolescencia nas linhas 8-15 ("nao implemente nada deste arquivo sem conferir no codigo antes"), e
+`docs/agentes/mapa-repo.md` repete o aviso.
+
+Item a item das categorias 8-16 do plano, medido no HEAD de 14/12/2026:
+
+| categoria              | itens                                                | veredito medido                                                                                                                                                                                                                                 |
+| ---------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 8 Seguranca (10)       | CSP, sanitizacao, 2FA, audit log, token refresh      | **existem**: `src/lib/securityHeaders.ts` + `src/hooks/useSecurityHeaders.ts` + `src/lib/__tests__/securityHeaders.test.ts` (CSP), 47 arquivos com MFA/2FA, `src/lib/errorTracker.ts`; CSRF e irrelevante (JWT em header, sem cookie de sessao) |
+| 9 Performance (10)     | code splitting, virtualizacao, Web Vitals            | code splitting em **116** chamadas `lazy(` em `src/routes/AppRoutes.tsx:1`; virtualizacao em `src/pages/AuditLogPage.tsx`; **Web Vitals nao existe** (nao ha `web-vitals`)                                                                      |
+| 10 Acessibilidade (10) | axe, skip link, ARIA, reduced motion                 | `prefers-reduced-motion` em 7 arquivos, `docs/A11Y_AUDIT.md`/`docs/ACCESSIBILITY.md`/`docs/VPAT.md`; **skip link nao existe**                                                                                                                   |
+| 11 PWA (10)            | manifest, SW, push, offline                          | `public/sw.js` + registro em 4 arquivos; push/background sync **nao existem**                                                                                                                                                                   |
+| 12 I18N (13)           | 8 idiomas novos                                      | `src/locales/` **vazio**: a traducao vive em i18next com recursos inline (`LanguageSwitcher.tsx`, `AppSidebar.tsx`, `EmployeeTable.tsx`). 8 idiomas e decisao de negocio, nao pendencia tecnica                                                 |
+| 13 IA (10)             | clustering, NLP, previsao                            | existem `halfSpaceTrees`, deteccao de anomalia e process mining (`process_*` RPCs); o resto e produto novo                                                                                                                                      |
+| 14 Analytics (10)      | GA4, Mixpanel, A/B                                   | ha rastreio de erro (`errorTracker.ts`) e telemetria interna; GA4/Mixpanel/A-B **nao existem**                                                                                                                                                  |
+| 15 Integracoes (10)    | Teams, Jira, Notion, Zapier                          | nao existem; sao integracoes novas, nao trabalho interrompido                                                                                                                                                                                   |
+| 16 CI/CD (10)          | Actions, preview, Lighthouse, cobertura, Docker, k8s | **todos existem**: 14 workflows, `.github/workflows/performance.yml` (Lighthouse), `Dockerfile`, `docker-compose.yml`, `k8s/`, `helm/`, `terraform/`                                                                                            |
+
+**Conclusao:** o que o plano lista como "gap critico" ou ja esta em producao (seguranca, charts com
+`recharts` em 56 arquivos, forms com `react-hook-form`, CI/CD, Docker/k8s) ou e **feature nova de
+produto** (8 idiomas, push notification, GA4/Mixpanel, Jira/Notion/Zapier, Storybook), que nao pode ser
+"terminada" porque nunca foi comecada. Os arquivos ficam como registro historico; a fila real continua
+sendo este `_linha-de-base.md`.
+
+### 3. Pendencia de `regras-dominio.md` que ja nao existe: permissoes granulares
+
+`docs/agentes/regras-dominio.md:19` afirma que `get_user_permissions` e um stub que retorna
+`ARRAY[]::text[]` (baseado no orfao `sql/create_missing_rpcs.sql:45-53`), o que zeraria
+`src/hooks/useGranularPermissions.ts:335`. **Medido em producao em 14/12/2026:** a definicao vigente e a
+de `supabase/migrations/20261122020000_fix_tenant_rpcs_and_permission_seed.sql:50` (join
+`user_roles` -> `roles` -> `role_permissions` -> `permissions`), o seed esta aplicado
+(**65** mapeamentos: Admin 32, Manager 17, Analyst 12, User 4 permissoes; **32** permissoes e **4**
+papeis cadastrados). A RPC devolve lista real; a pendencia esta **fechada**.
+
+O orfao `sql/create_missing_rpcs.sql` continua sem consumidor (segue congelado no baseline de
+`orphan-guard`) e concede `EXECUTE` de `has_role` a `anon` em `:55` - o que ja foi revogado pela
+`20260712221249_6575793a`. **Nao execute esse arquivo**: ele reverte a revogacao.

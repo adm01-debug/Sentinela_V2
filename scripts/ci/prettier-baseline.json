@@ -35,7 +35,6 @@
     "desktop-agent/src/services/idleDetector.ts",
     "desktop-agent/src/services/keystroke.ts",
     "desktop-agent/src/services/printScreenBlocker.ts",
-    "desktop-agent/src/services/screenRecorder.ts",
     "desktop-agent/src/services/usbBlocker.ts",
     "desktop-agent/src/services/violationNotifier.ts",
     "docker-compose.dev.yml",
