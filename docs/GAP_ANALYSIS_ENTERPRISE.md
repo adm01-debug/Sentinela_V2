@@ -2,93 +2,111 @@
 
 Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Purview, Forcepoint, Proofpoint ITM, DTEX InTERCEPT). **8 categorias de gaps críticos** para paridade enterprise world-class.
 
+> **Estado medido em 14/12/2026 (HEAD `a0276a8ec`).** Este documento nasceu como plano de gaps e ficou
+> desatualizado: boa parte do que aqui aparecia como "gap" foi construída depois. Cada item agora traz o
+> veredito conferido no código, nas migrations, nas edge functions e no banco. Legenda:
+> `✅ Entregue` (com a prova) · `🟡 Parcial` (o que existe e o que falta) · `⬜ Não implementado`.
+> "Entregue" significa ligado ponta a ponta (tabela + RLS + RPC/hook + rota/tela ou agente + teste de wiring),
+> não apenas arquivo existente. Tabela criada com zero linha é recurso esperando cliente, não código morto.
+
 ---
 
 ## 1. DLP (Data Loss Prevention) Avançado
-- Inspeção de conteúdo em tempo real (regex, classificadores ML) em arquivos, e-mails, clipboard, uploads
-- Bloqueio de transferência de dados sensíveis (PII, PCI, PHI, segredos) via USB, e-mail, web upload, impressão
-- Fingerprinting de documentos confidenciais (Exact Data Match)
-- OCR em imagens/screenshots para detectar vazamento visual de dados
-- Watermarking dinâmico em telas com dados sensíveis
+
+- ✅ Inspeção de conteúdo em tempo real (regex, classificadores) em arquivos, clipboard e uploads — `desktop-agent/src/services/dlp/dlpEngine.ts` e `clipboardDLP.ts`; classificadores em `dlp_classifiers` (12 linhas em produção) e policies em `dlp_policies` (3).
+- ✅ Bloqueio de transferência de dados sensíveis via USB, web upload e captura de tela — `desktop-agent/src/services/usbBlocker.ts`, `fileTransferWatcher.ts` (canais `usb`/`email`/`web`) e `printScreenBlocker.ts`. 🟡 A **fila de impressão** em si não é interceptada; o que existe é bloqueio de captura de tela.
+- ✅ Fingerprinting de documentos confidenciais (Exact Data Match) — `desktop-agent/src/services/dlp/fingerprintMatcher.ts` + tabela `dlp_fingerprints` (pronta, 0 linhas: nenhum cliente cadastrou documento ainda).
+- ✅ OCR em imagens/screenshots para detectar vazamento visual — `desktop-agent/src/services/ocrTesseract.ts` (worker pool) e edge `ocr-screenshot`.
+- ✅ Watermarking dinâmico em telas com dados sensíveis — `privacy-first-watermark` (teste `screen-capture-privacy.test.ts`).
 
 ## 2. UEBA (User & Entity Behavior Analytics) com ML
-- Modelos de baseline comportamental por usuário (peer group analysis)
-- Risk scoring dinâmico com ML não-supervisionado (Isolation Forest, Autoencoders)
-- Detecção preditiva de insider threat (funcionário em saída, descontentamento)
-- Sentiment analysis em comunicações
-- Kill chain mapping (MITRE ATT&CK Insider Threat Matrix)
+
+- ✅ Baseline comportamental por usuário — cron `behavioral-baseline-builder-daily` + tabela `behavioral_baselines`.
+- ✅ Risk scoring dinâmico — edge `risk-score-calculator`; o score é consumido no dashboard.
+- ⬜ Detecção preditiva de insider threat (funcionário em saída, descontentamento) — não há modelo nem sinal de "intenção de saída".
+- ⬜ Sentiment analysis em comunicações — não há coluna nem edge de sentimento.
+- ✅ Kill chain mapping (MITRE ATT&CK Insider Threat Matrix) — `mitre_techniques` (5 linhas) + `incident_mitre_mapping`, tela `/admin/ueba`.
 
 ## 3. Integração SIEM/SOAR Empresarial
-- Conectores nativos: Splunk, QRadar, Sentinel, Chronicle, Elastic SIEM
-- Suporte CEF/LEEF/Syslog
-- Playbooks SOAR (Cortex XSOAR, Phantom, Tines)
-- STIX/TAXII para threat intelligence sharing
-- Integração com EDR/XDR (CrowdStrike, SentinelOne, Defender)
+
+- ✅ Conectores nativos (Splunk, QRadar, Sentinel, Chronicle, Elastic) — edge `siem-forwarder` + tabelas `siem_connectors` e `siem_delivery_log`; tela `/admin/siem`.
+- ✅ Suporte CEF/LEEF/Syslog — mesma tela/edge.
+- ⬜ Playbooks SOAR (Cortex XSOAR, Phantom, Tines) — nenhuma referência no código.
+- ⬜ STIX/TAXII para compartilhamento de threat intelligence.
+- ⬜ Integração com EDR/XDR (CrowdStrike, SentinelOne, Defender).
 
 ## 4. Forensics & Investigação Avançada
-- Timeline forense unificada multi-fonte
-- Chain of custody com hash criptográfico (SHA-256) e assinatura digital
-- Export forense em formato padrão (E01, AFF4)
-- Case management colaborativo
-- Reconstrução de sessão completa em vídeo
-- Pesquisa OCR full-text em screenshots históricos
+
+- ⬜ Timeline forense unificada multi-fonte.
+- ✅ Chain of custody com hash criptográfico e verificação de integridade — `ForensicsPage` + `useEvidenceExports` (`createExport`, `verifyExport`, `downloadManifest`), RPC `verify_evidence_export`, migration `20261203240000_forensics_chain_of_custody.sql`; status `adulterado` quando o hash não fecha.
+- ⬜ Export forense em formato padrão (E01, AFF4) — o pacote sai como manifesto + JSON.
+- ⬜ Case management colaborativo.
+- ✅ Reconstrução de sessão completa em vídeo — `SessionPlayback` + tabela `session_recordings` (retenção configurável) e tela `/admin/session-recordings`.
+- 🟡 Pesquisa OCR full-text em screenshots históricos — o texto OCR é gravado (`ocr_ms`, matches), mas não há busca textual livre sobre o histórico.
 
 ## 5. Endpoint Coverage Universal
-- Agente macOS, Linux (Ubuntu/RHEL/Debian)
-- Citrix/VDI, RDP, VMware Horizon
-- Terminal servers (multi-user Windows Server)
-- BYOD containerizado (Android Work Profile, iOS Managed)
-- Network DLP appliance (inline proxy/ICAP)
+
+- ✅ Agente macOS e Linux (Ubuntu/RHEL/Debian) — `desktop-build.yml` compila os 3 sistemas em arm64+x64 (`dmg`/`deb`/`rpm`/`AppImage`); `install-systemd.sh`, `postinst.sh`, `AGENTE_MACOS_LINUX.md`.
+- ⬜ Citrix/VDI, RDP, VMware Horizon.
+- ⬜ Terminal servers (multi-user Windows Server).
+- ⬜ BYOD containerizado (Android Work Profile, iOS Managed).
+- ⬜ Network DLP appliance (proxy inline/ICAP).
 
 ## 6. Compliance & Governança Avançada
-- Frameworks pré-configurados: SOC 2, ISO 27001, HIPAA, PCI-DSS, GDPR, NIST 800-53, FedRAMP
-- Evidence collection automatizada
-- DSAR workflow (LGPD/GDPR Art. 15)
-- Retention policies por jurisdição (data residency)
-- Privacy-by-design: blur automático de janelas pessoais
-- PAM integration (CyberArk, BeyondTrust)
-- Modo privacy-first com pseudonimização opt-in
+
+- ✅ Frameworks pré-configurados — `compliance_frameworks` (5) + `compliance_controls` (30); tela `/admin/compliance-frameworks`.
+- ✅ Evidence collection automatizada — `compliance_evidence` (tabela pronta, 0 linhas) alimentada pelos controles.
+- ✅ DSAR workflow (LGPD/GDPR Art. 15) — tabela `dsar_requests` (pronta, 0 linhas) e telas de compliance.
+- ✅ Retention policies por jurisdição e data residency — edge `data-retention-enforcer` + `data_retention_policies` (2), `data_regions`/`company_regions` com RPC `resolve_storage_region` (teste `multiregion-finops-wiring.test.ts`).
+- ✅ Privacy-by-design: blur automático de janelas pessoais — `privacy-first-watermark`.
+- ⬜ PAM integration (CyberArk, BeyondTrust).
+- ✅ Modo privacy-first com pseudonimização opt-in.
 
 ## 7. Produtividade & Workforce Analytics
-- Process mining
-- Benchmarking entre equipes/departamentos com normalização estatística
-- Burnout detection (overwork, weekend activity)
-- Focus time analytics (deep work blocks)
-- Coaching automatizado com nudges contextuais
-- Integration mining (Slack, Teams, Jira, Salesforce, O365)
-- ROI calculator por aplicação/licença
+
+- ✅ Process mining — `ProcessMiningPage` + `useProcessMining` + `process-mining-wiring.test.ts`.
+- ✅ Benchmarking entre equipes/departamentos — `/admin/benchmarking` (tela + wiring test).
+- 🟡 Burnout detection — a edge `behavior-pattern` detecta padrão de sobrecarga, mas não há métrica nomeada "burnout" nem alerta dedicado.
+- ✅ Focus time analytics (blocos de trabalho profundo) — `FocusTimePage` + `focus-time-wiring.test.ts`.
+- ⬜ Coaching automatizado com nudges contextuais.
+- ⬜ Integration mining (Slack, Teams, Jira, Salesforce, O365) — nenhuma referência a esses conectores.
+- ✅ ROI calculator por aplicação/licença — `ProcessMiningPage` + `useFinops`.
 
 ## 8. Plataforma & Operações Enterprise
-- Multi-region deployment com data residency (EU, US, BR, APAC)
-- Air-gapped / on-premises (Kubernetes Helm)
-- HA com RTO/RPO documentados (multi-AZ failover)
-- SCIM 2.0 (Okta, Azure AD, Workday)
-- SAML 2.0 + OIDC com IdP-initiated SSO e JIT provisioning
-- CMEK/BYOK via AWS KMS, Azure Key Vault
-- Audit log immutability (WORM, blockchain anchoring)
-- API rate limiting tiered + GraphQL pública
-- White-label / multi-brand para MSPs
-- FinOps dashboard
+
+- ✅ Multi-region / data residency (EU, US, BR, APAC) — `data_regions` + `resolve_storage_region` + `/admin/finops`.
+- ⬜ Air-gapped / on-premises (Kubernetes Helm) — não há chart.
+- ✅ HA com RTO/RPO documentados — `DisasterRecoveryPage` + migration `20261203233000_ha_failover_rto_rpo.sql`.
+- ✅ SCIM 2.0 (Okta, Azure AD, Workday) — edge `scim-v2` + `scim_tokens`; `SsoSettingsPage`.
+- ✅ SAML 2.0 + OIDC com IdP-initiated SSO — `SsoSettingsPage` (9 referências SAML) + `feat-sso-empresarial`.
+- ⬜ CMEK/BYOK via AWS KMS, Azure Key Vault — nenhuma referência a KMS/CMEK/BYOK.
+- ✅ Audit log immutability — migration `20261202050000_audit_logs_worm_hash_chain.sql` (`chain_seq`, `prev_hash`, `record_hash`).
+- ✅ API rate limiting tiered — `rate-limit-tiered` aplicado em `MFASettings`/`IPWhitelistManager`. ⬜ GraphQL pública: não existe.
+- ⬜ White-label / multi-brand para MSPs.
+- ✅ FinOps dashboard — `/admin/finops` (`useFinops`, `finops_monthly_snapshots`).
 
 ---
 
-## Priorização (ROI vs. Esforço)
+## Priorização revisada (o que ainda é gap de verdade)
 
-| Prioridade | Gap | Justificativa |
-|---|---|---|
-| **P0** | DLP com OCR + clipboard | Diferenciador #1; bloqueia 80% dos vazamentos |
-| **P0** | Agente macOS + Linux | Bloqueador de venda enterprise |
-| **P1** | UEBA com ML + risk scoring | "Monitoring" → "threat detection" |
-| **P1** | SIEM connectors (Splunk/Sentinel) | Requisito de RFP corporativo |
-| **P2** | Frameworks compliance pré-configurados | Acelera vendas reguladas |
-| **P2** | SCIM 2.0 + SAML enterprise | Requisito IT enterprise |
-| **P3** | Forensics chain of custody | Diferenciador legal/HR |
-| **P3** | On-premises / air-gapped | Mercado governo/defesa |
+| Prioridade | Gap remanescente                                                                        | Justificativa                                                                                                                                       |
+| ---------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **P0**     | Integration mining (Slack/Teams/Jira/O365)                                              | O produto mede atividade por janela; sem conector de colaboração, a leitura de "quem trabalha com quem" fica cega justamente no escritório híbrido. |
+| **P0**     | Timeline forense unificada + case management                                            | Chain of custody já existe isolada; sem timeline e caso, o RH/jurídico não monta a história do incidente em uma tela.                               |
+| **P1**     | Detecção preditiva de insider threat                                                    | É o que diferencia "monitoramento" de "detecção"; hoje o risk score é reativo.                                                                      |
+| **P1**     | Playbooks SOAR                                                                          | Os SIEM connectors já entregam o evento; falta a ação automática (bloquear, isolar, notificar).                                                     |
+| **P2**     | STIX/TAXII + integração EDR/XDR                                                         | Necessário para RFP corporativo que exige compartilhamento de threat intel.                                                                         |
+| **P2**     | Citrix/VDI/RDP/terminal server                                                          | Bloqueador de venda em clientes com área de trabalho virtualizada.                                                                                  |
+| **P3**     | CMEK/BYOK, air-gapped/Helm, white-label MSP, exports E01/AFF4, PAM, sentiment, coaching | Mercados específicos (governo, defesa, MSP, perícia judicial).                                                                                      |
 
 ---
 
 ## Próximos Passos
-1. Validar prioridades com stakeholders
-2. Roadmap fásico de 4 trimestres (P0 → P2)
-3. Spike técnico em DLP-OCR e UEBA-ML
-4. Parcerias estratégicas (Hashicorp Vault para BYOK, Elastic para SIEM)
+
+1. Nenhum item desta lista está "quase pronto e esquecido": o que está marcado `⬜` não tem código. O que está
+   `✅` está ligado e testado.
+2. Os `🟡` são os candidatos naturais a fechamento: fila de impressão no DLP, busca OCR full-text no histórico,
+   métrica nomeada de burnout.
+3. Antes de abrir frente nova, medir adoção dos recursos já entregues: `dlp_fingerprints`, `compliance_evidence`,
+   `dsar_requests`, `siem_connectors`, `scim_tokens` e `behavioral_baselines` estão com zero linha em produção —
+   recurso pronto sem cliente usando não justifica construir o próximo.
