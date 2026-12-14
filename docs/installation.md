@@ -41,9 +41,17 @@ npm run preview
 
 ## Docker Deployment
 
+O front de producao roda na Vercel sobre Supabase gerenciado. Docker e a opcao de self-host:
+
 ```bash
-docker-compose up -d
+docker build \
+  --build-arg VITE_SUPABASE_URL=https://SEU-PROJETO.supabase.co \
+  --build-arg VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_... \
+  -t sentinela:latest .
+docker run -p 3000:80 sentinela:latest
 ```
+
+Guia completo: [DOCKER.md](./DOCKER.md).
 
 ## Kubernetes Deployment
 
