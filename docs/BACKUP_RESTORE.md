@@ -1,29 +1,41 @@
 # Backup & Restore Guide
 
 ## Overview
+
 Comprehensive backup strategy and disaster recovery procedures.
+
+> **Estado medido em 14/12/2026 — este guia descreve backups que não operamos.** Não existe bucket S3, Glacier
+> nem archive de WAL próprio: o Postgres, o Auth e o Storage são gerenciados pelo Supabase (projeto
+> `jgnmwvzephsozsqmcpzb`), e a retenção de backup é a do plano contratado, não configurável por este repositório.
+> `public.backup_health()` devolve **0 linhas**: nenhuma restauração foi executada e conferida nesta base, então
+> o RPO de 15 minutos continua sendo meta, não medição. O caminho real de recuperação é o painel do Supabase
+> (restauração point-in-time do plano) ou um `pg_dump` pontual; o que existe de automatizado aqui é
+> `dr_record_backup_probe`/`backup_health()` para **provar** que um backup foi restaurado, e ele está vazio.
 
 ## Backup Types
 
 ### Database Backups
-| Type | Frequency | Retention | Location |
-|------|-----------|-----------|----------|
-| Full Backup | Daily (2 AM UTC) | 30 days | S3 + Cross-region |
-| Incremental | Hourly | 7 days | S3 |
-| WAL Archives | Continuous | 7 days | S3 |
-| Point-in-Time | On-demand | 90 days | S3 Glacier |
+
+| Type          | Frequency        | Retention | Location          |
+| ------------- | ---------------- | --------- | ----------------- |
+| Full Backup   | Daily (2 AM UTC) | 30 days   | S3 + Cross-region |
+| Incremental   | Hourly           | 7 days    | S3                |
+| WAL Archives  | Continuous       | 7 days    | S3                |
+| Point-in-Time | On-demand        | 90 days   | S3 Glacier        |
 
 ### Application Data Backups
-| Data Type | Frequency | Retention |
-|-----------|-----------|-----------|
-| User uploads | Real-time sync | 1 year |
-| Screenshots | Daily | 90 days |
-| Logs | Daily | 30 days |
-| Configuration | On change | Indefinite |
+
+| Data Type     | Frequency      | Retention  |
+| ------------- | -------------- | ---------- |
+| User uploads  | Real-time sync | 1 year     |
+| Screenshots   | Daily          | 90 days    |
+| Logs          | Daily          | 30 days    |
+| Configuration | On change      | Indefinite |
 
 ## Backup Procedures
 
 ### Automated Database Backup
+
 ```bash
 #!/bin/bash
 # scripts/backup.sh
@@ -50,6 +62,7 @@ echo "Backup completed: sentinela_${DATE}.dump.gpg"
 ```
 
 ### Manual Backup
+
 ```bash
 # Full database backup
 ./scripts/backup.sh --full
@@ -64,6 +77,7 @@ pg_dump --schema-only sentinela > schema_backup.sql
 ## Restore Procedures
 
 ### Database Restore
+
 ```bash
 #!/bin/bash
 # scripts/restore.sh
@@ -97,6 +111,7 @@ npm run db:verify
 ```
 
 ### Point-in-Time Recovery
+
 ```bash
 # Restore to specific timestamp
 pg_restore \
@@ -108,6 +123,7 @@ pg_restore \
 ## Verification
 
 ### Backup Verification Script
+
 ```bash
 # Daily verification
 ./scripts/verify-backup.sh
@@ -117,19 +133,20 @@ pg_restore \
 ```
 
 ### Monitoring
+
 - Daily backup success alerts
 - Weekly restore test reports
 - Storage utilization monitoring
 
 ## Recovery Time Objectives
 
-| Scenario | RTO | RPO |
-|----------|-----|-----|
-| Database corruption | 1 hour | 1 hour |
-| Regional outage | 4 hours | 15 minutes |
-| Complete data loss | 24 hours | 1 hour |
+| Scenario            | RTO      | RPO        |
+| ------------------- | -------- | ---------- |
+| Database corruption | 1 hour   | 1 hour     |
+| Regional outage     | 4 hours  | 15 minutes |
+| Complete data loss  | 24 hours | 1 hour     |
 
 ## Related Documentation
+
 - [DISASTER_RECOVERY.md](./DISASTER_RECOVERY.md)
 - [INCIDENT_RESPONSE.md](./INCIDENT_RESPONSE.md)
-
