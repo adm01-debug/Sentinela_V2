@@ -65,9 +65,31 @@ describe("PWA instalavel", () => {
     expect(ler("src/layouts/MainLayout.tsx")).toContain("<PWAInstallPrompt />");
   });
 
-  it("nao registra service worker com cache-first (serviria HTML antigo)", () => {
+  it("registra um unico service worker, sem servir HTML antigo", () => {
     const fonte = ler("src/main.tsx") + ler("src/App.tsx") + ler("src/layouts/MainLayout.tsx");
-    expect(fonte).not.toContain("sw-enhanced.js");
+    const servico = ler("src/lib/serviceWorker.ts");
+
+    // `sw.js` era cache-first de documento: servia HTML antigo e quebrava o app.
     expect(fonte).not.toContain("register('/sw.js')");
+    expect(servico).toContain('APP_SERVICE_WORKER = "/sw-enhanced.js"');
+    expect(fonte).toContain("registerAppServiceWorker");
+    expect(ler("src/hooks/usePWAPushNotifications.ts")).toContain("APP_SERVICE_WORKER");
+
+    const sw = ler("public/sw-enhanced.js");
+    // Navegacao/documento: rede primeiro, cache so como fallback offline.
+    expect(sw).toContain("fetch(request).catch(");
+    // Nada de cache para requisicao autenticada (Cache Storage e por navegador,
+    // nao por usuario).
+    expect(sw).toMatch(/\/rest\//);
+    expect(sw).toMatch(/\/functions\//);
+    expect(sw).not.toContain("API_CACHE");
+    // Atualizacao de versao passa pelo aviso, nao por troca silenciosa.
+    expect(sw).toContain("SKIP_WAITING");
+    expect(ler("src/layouts/MainLayout.tsx")).toContain("<ServiceWorkerUpdateNotice />");
+  });
+
+  it("nao sobrou um segundo service worker no mesmo escopo", () => {
+    expect(existsSync(resolve(raiz, "public/push-sw.js"))).toBe(false);
+    expect(existsSync(resolve(raiz, "public/sw-enhanced.js"))).toBe(true);
   });
 });
