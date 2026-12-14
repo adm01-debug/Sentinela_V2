@@ -1470,3 +1470,79 @@ papeis cadastrados). A RPC devolve lista real; a pendencia esta **fechada**.
 O orfao `sql/create_missing_rpcs.sql` continua sem consumidor (segue congelado no baseline de
 `orphan-guard`) e concede `EXECUTE` de `has_role` a `anon` em `:55` - o que ja foi revogado pela
 `20260712221249_6575793a`. **Nao execute esse arquivo**: ele reverte a revogacao.
+
+---
+
+## Atualizacao 14/12/2026 (10) - os 942 commits inalcancaveis e os 254 stashes: nada perdido
+
+Ate aqui a varredura tinha medido PRs fechadas, refs `refs/arquivo/vigia/*` e os planos de `docs/`.
+Faltava o subsolo do repositorio: objetos que **nenhuma branch, tag ou PR alcanca**. Se algum agente
+commitou ou guardou trabalho num `git stash` de uma worktree que depois foi removida, o unico vestigio
+e um commit inalcancavel - e ele morre no proximo `git gc`.
+
+### 1. O universo medido
+
+`git fsck --unreachable --no-reflogs` no clone de referencia em 14/12/2026: **942 commits inalcancaveis**
+(0 stashes nomeados em `git stash list`, 0 branches remotas orfas - as 6 refs remotas fora da `main`
+sao as 6 PRs abertas, e `origin/contexto` e servico).
+
+Dos 916 que tem pai, **66 tem o diff byte-identico a um commit da `main`** (`git patch-id --stable`
+comparado com os 14.750 patch-ids da historia da `main`). Os outros 850 foram classificados pelo subject:
+
+| grupo                                                   | quantidade | veredito                                                                            |
+| ------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------- |
+| `chore(contexto): ...` (retrato/regras/banco por bot)   | 398        | snapshot automatico do workflow `contexto`; o estado atual esta na `main`, superado |
+| `foto completa/sujo de ...` (varredura do vigia)        | 11         | retrato de arvore de trabalho em `/tmp`, conteudo auditado na atualizacao (8)       |
+| `WIP on <branch>` / `index on <branch>` / `On <branch>` | 254        | stash de worktree removida - o risco real de trabalho parcial (medido no item 3)    |
+| commit normal de agente                                 | 187        | medido arquivo por arquivo (item 2)                                                 |
+
+### 2. Os 187 commits de agente
+
+Metodo: para cada commit, o diff contra o proprio pai, e cada arquivo tocado conferido **existir ou nao
+no HEAD da `main`** (`git cat-file -e main:<path>`), mais busca das linhas adicionadas no conteudo atual.
+
+| situacao                                                  | quantidade | veredito                                                           |
+| --------------------------------------------------------- | ---------- | ------------------------------------------------------------------ |
+| incorporado (todos os arquivos no HEAD, linhas presentes) | 135        | nada a fazer                                                       |
+| arquivo existe na `main`, conteudo evoluiu                | 38         | o commit era um passo intermediario; a versao final esta na `main` |
+| arquivo tocado ausente do HEAD                            | 14         | **todos falsos positivos**, um a um na tabela abaixo               |
+
+Os 14 que apareceram como "perdidos" e o que cada um realmente era:
+
+| commit                                                  | por que nao e trabalho perdido                                                                                                                                                                                                                            |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `9d67a5640e` feat(a11y): axe-core                       | `e2e/a11y.spec.ts`, os 6 `src/i18n/locales/*.json`, `Auth.tsx` e `NotFoundPage.tsx` estao na `main`; os "ausentes" sao `desktop-agent/release/*` (AppImage/rpm/deb = artefato de build, ignorado)                                                         |
+| `9e61835a1b` feat(violations): lista desatualizada      | `StaleDataIndicator` esta em `ViolationsPage.tsx:61,128`; o resto da lista era `desktop-agent/release/*`                                                                                                                                                  |
+| `09ea5a890d` / `54f8c35ef1` rate limiting por plano     | `_shared/rateLimitTiered.ts`, `_shared/rateLimitTiered_test.ts` e a migration `20261203230000_rate_limiting_tiered.sql` estao na `main`                                                                                                                   |
+| `1dd54f095e` feat(admin): auditar remocao               | `supabase/functions/admin-remove-user/{index,behavior_test}.ts` e os 7 `test_stubs/*` estao na `main`                                                                                                                                                     |
+| `ea0986e58c` / `5dc6a6f70b` fix(edge): Uint8Array       | a `main` **mantem** `Uint8Array<ArrayBuffer>` (`upload-recording-chunk/index.ts:46,53,142`) e `node scripts/ci/deno-check-ratchet.mjs` devolve `baseline=0, atual=0` no deno 2.9.9 - o workaround era para deno < 2.2, onde `Uint8Array` nao era generico |
+| `9f7d5106ac` / `def55275be` bump @sentry 11.16 -> 11.19 | `package.json:52-54` ja esta em `^11.21.0`                                                                                                                                                                                                                |
+| `b4cb2df1de` / `5068f7d132` fix(db): 8 tabelas sem DDL  | a migration `20251218000000_criar_tabelas_multitenant_ausentes.sql` nao existe na `main`, mas o assunto esta na **PR #614 aberta** (branch `claude/fix-tabelas-sem-create-261213-2130`)                                                                   |
+| `86987eacf5` fix(ci): alvo rpm nao derruba o build      | `desktop-build.yml:131` tem exatamente o soft-fail (`--config.linux.target=rpm ...                                                                                                                                                                        |     | echo "::warning::..."`); o wrapper de diagnostico que veio antes foi abandonado porque a causa foi identificada |
+| `2fdfbd4e3b` fix(ci): log do wrapper de rpm             | idem acima: o wrapper nao existe na `main` porque a solucao adotada foi o soft-fail, nao o diagnostico                                                                                                                                                    |
+| `c07dc9f735` docs(readme)                               | e o commit da **#619**, mergeada hoje como `83e0edce0` (squash muda o patch-id, por isso nao casou)                                                                                                                                                       |
+| `556e123f04` chore(hooks): remove 9 hooks               | commit de **remocao**: os 9 arquivos citados como "ausentes" foram removidos de proposito (`8d3fae480`, #494)                                                                                                                                             |
+
+### 3. Os 254 stashes
+
+Para cada stash, o diff contra o commit base da branch: **todos os arquivos tocados existem no HEAD**,
+exceto os 8 `src/hooks/use*.ts` de um stash de `claude/chore-hooks-mortos-261204-2130` e os 3
+`src/components/Notifications*.tsx` de `claude/chore-orfaos-notificacao-261205-0900` - nos dois casos o
+proprio stash **apagava** os arquivos (chore de remocao de orfaos), entao "ausente na `main`" e o
+resultado esperado, nao a perda.
+
+Os 27 stashes cujas linhas adicionadas nao apareceram no HEAD foram lidos um a um:
+
+| stash / branch                                                    | o que era                                                                                                                                                                                                       |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `6860888695`, `2fc1d7c6ee` (`feat-a11y-axe`)                      | 90 arquivos de `desktop-agent/release/` (AppImage, rpm, deb) + `e2e/a11y.spec.ts` e locales **presentes** na `main`                                                                                             |
+| `e905c8f1b3` e mais 7 (`feat-desktop-rpm-pkg`)                    | wrapper de diagnostico do `rpmbuild` no `desktop-build.yml`; abandonado - a `main` usa soft-fail em `:131`                                                                                                      |
+| `e0ce000dbf`, `671891ffbd`, `002e85329d` (`focus-time`, `tmp478`) | troca `Uint8Array<ArrayBuffer>` -> `Uint8Array` no `upload-recording-chunk`; desnecessaria no deno atual                                                                                                        |
+| `eabbde1aad` (`feat-violations-error-state`)                      | traduzir o `RichTextEditor` para PT-BR, `role=textbox`/`aria-label` e trocar o `Textarea` por ele no `ViolationsPage`; **tudo na `main`** (`ViolationsPage.tsx:60,761`, `RichTextEditor.tsx` com "Digite aqui") |
+| `f0e95c9928`, `c3e2f1b96a` (`fix-sync-mapeamento-promo-gifts`)    | preencher `empresa_espelho_id`/`produto_espelho_id` na propria edge; a `main` faz melhor: `sync-fonte-externa/index.ts:333,463` chama `fn_vincular_contatos_espelho`/`fn_vincular_tecnicas_espelho` em lote     |
+| `7b3220cd52`, `02cf755c7a` (`chore-orfaos-notificacao`)           | stash que apagava `NotificationCenter`/`NotificationsDropdown`/`NotificationsPanel` e `useActivityHistory`                                                                                                      |
+| `710474bd7f`, `d9b66491a7` (`feat-multiregion-finops`)            | `rateLimitTiered.ts`, `rateLimitTiered_test.ts` e a migration `20261203230000_...` **presentes** na `main`                                                                                                      |
+
+**Conclusao.** Nenhum dos 942 commits inalcancaveis carrega codigo, SQL, UI ou documento que nao esteja
+na `main` ou em PR aberta identificada. Os unicos residuos sao snapshots do bot `contexto` e stashes de
+worktrees ja mergeadas. Nada precisa ser resgatado; nada foi apagado.
