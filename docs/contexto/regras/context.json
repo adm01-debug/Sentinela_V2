@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1e6aca070ad052ad213619c9c5726e4ec8f14a9d",
+  "sha": "b17c8e4ef810beb1f3eabbdeb2ce15d7b186bb8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 08:29 UTC",
+  "generated_at": "2026-12-14 08:51 UTC",
   "files_total": 2189,
   "code_files": 1843,
   "code_lines": 236731
@@ -129665,10 +129665,19 @@
   }
  },
  "git": {
-  "sha": "1e6aca070ad052ad213619c9c5726e4ec8f14a9d",
+  "sha": "b17c8e4ef810beb1f3eabbdeb2ce15d7b186bb8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "b17c8e4ef",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): publica o indice do contexto com as fontes reais (#611)",
+    "files": [
+     ".github/workflows/contexto.yml"
+    ]
+   },
    {
     "sha": "1e6aca070",
     "date": "2026-12-14",
@@ -129977,30 +129986,16 @@
      "docs/pendencias/_linha-de-base.md",
      "node_modules"
     ]
-   },
-   {
-    "sha": "073f13510",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): liga os quatro widgets operacionais orfaos a dados reais (#592)",
-    "files": [
-     "node_modules",
-     "src/components/dashboard/DashboardOperationalWidgets.tsx",
-     "src/components/dashboard/NotificationsWidget.tsx",
-     "src/components/dashboard/QuickTasksWidget.tsx",
-     "src/components/dashboard/SystemStatusWidget.tsx",
-     "src/components/dashboard/UpcomingEventsWidget.tsx",
-     "src/hooks/useDashboardLayout.ts",
-     "src/hooks/useDashboardWidgets.ts",
-     "src/pages/DashboardPage.tsx",
-     "src/test/dashboard-operational-widgets.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
     11
+   ],
+   [
+    ".github/workflows/contexto.yml",
+    3
    ],
    [
     "scripts/ci/prettier-baseline.json",
@@ -130027,10 +130022,6 @@
     2
    ],
    [
-    ".github/workflows/contexto.yml",
-    2
-   ],
-   [
     "docs/agentes/mapa-repo.md",
     2
    ],
@@ -130040,10 +130031,6 @@
    ],
    [
     "supabase/config.toml",
-    2
-   ],
-   [
-    "node_modules",
     2
    ],
    [
@@ -130076,6 +130063,10 @@
    ],
    [
     "scripts/supabase_snapshot/test_snapshot.py",
+    1
+   ],
+   [
+    "supabase/migrations/20261212220000_cron_sync_fonte_por_fonte.sql",
     1
    ]
   ]
