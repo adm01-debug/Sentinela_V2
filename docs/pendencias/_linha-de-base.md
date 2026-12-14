@@ -1711,3 +1711,36 @@ declarando WCAG sem nunca ter rodado) e da #633 (v20 declarando 270/270).
 
 **Nada foi descartado.** O texto original de cada anexo foi mantido; so recebeu nota de data e estado. Os
 anexos que ainda valem (2 = tabelas, 4 = gates do CI, 7 = Deploy Vercel) ficaram intactos.
+
+## (16) Relatorios de QA/auditoria declarando estado atual sem marca de data
+
+**O que era.** Seis documentos assinados por agentes anteriores afirmavam, sem data de validade, um
+estado que nao e mais o de hoje:
+
+| Arquivo                                  | Alegacao no topo                                       | Realidade em 14/12/2026                                                        |
+| ---------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `docs/AUDITORIA_FUNCIONALIDADES.md`      | "15/03/2026 - AUDITORIA COMPLETA, TODAS IMPLEMENTADAS" | documento de marco; nada foi remedido desde entao                              |
+| `docs/FUNCIONALIDADES_COMPLETAS.md`      | "Ultima atualizacao: 15/03/2026"                       | idem                                                                           |
+| `docs/AUDITORIA_ENTERPRISE_SENTINELA.md` | "Status Geral: Operacional (10/10), versao 17.0.0"     | producao responde **503 `DEPLOYMENT_PAUSED`** na Vercel                        |
+| `docs/QA-REPORT.md`                      | "v20 - QA ANALYSIS REPORT", jan/2026                   | repo v20 ja foi arquivado                                                      |
+| `docs/QA-CLEANUP-REPORT.md`              | "Status: OPTIMIZED & CLEAN", 2438 arquivos             | hoje `src` tem outra contagem; 2038 arquivos foram removidos por aquele agente |
+| `docs/QA_AUDIT_REPORT_v20.md`            | "CONCLUIDA COM SUCESSO", 745 hooks / 2226 testes       | 501 hooks / 2489 testes medidos hoje                                           |
+
+**Por que importa.** Um agente que abre qualquer um deles le "Operacional 10/10" e "auditoria completa"
+e nao investiga. Mesmo genero da #632 (VPAT sem execucao), #633 (v20 270/270) e #635 (prod-readiness
+parado em novembro).
+
+**O que foi feito.** Aviso de 7 linhas no topo dos 6 documentos, com os numeros remedidos na `main`
+`a0276a8ec` e o ponteiro para este arquivo como fonte de verdade. O `docs/PLANO_IMPLEMENTACAO_COMPLETO.md`,
+que ja tinha aviso de 09/12/2026, foi atualizado com os numeros de hoje (58->59 edges, 168->173 migrations,
+500 -> 501 hooks) e a mesma referencia.
+
+**Nada foi descartado.** Nenhum documento perdeu conteudo; cada um ganhou apenas o cabecalho.
+
+**Verificacao de que os hooks do QA_AUDIT existem de fato:** `src/hooks/useFeatureFlags.ts` (86 linhas,
+orfao congelado no baseline), `src/hooks/useSubscription.ts` (106 linhas, vivo — usado em
+`src/pages/BillingSettingsPage.tsx:13`) e `src/hooks/useAppConfig.ts` (144 linhas, vivo — usado em
+`src/pages/admin/AppConfigPage.tsx:20` via `useAppConfigPage`). Ou seja: o trabalho daquele relatorio
+foi incorporado; o que faltava era so o registro honesto.
+
+**format-ratchet:** 1274 -> **1267** (os 7 documentos passaram a estar formatados).
