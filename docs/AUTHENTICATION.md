@@ -1,152 +1,50 @@
 # Authentication Guide
 
-## Overview
-Authentication mechanisms and security practices.
+> **A autenticacao nao e implementada neste repositorio.** Quem autentica e o Supabase Auth (GoTrue):
+> senha, hash, sessao, refresh token, recuperacao e MFA sao do servico. O front apenas chama a SDK.
+> Nao existe `bcrypt`, `RedisStore`, `jwt.sign` nem `refreshTokens` no codigo: varredura em 15/12/2026
+> devolveu zero ocorrencia dessas APIs em `src/` e `supabase/functions/`.
 
-## Authentication Methods
+## Fluxos reais
 
-### 1. Email/Password
-```typescript
-// Login flow
-async function login(email: string, password: string) {
-  // Validate credentials
-  const user = await findUserByEmail(email);
-  if (!user) throw new AuthError("Invalid credentials");
-  
-  // Verify password
-  const valid = await bcrypt.compare(password, user.passwordHash);
-  if (!valid) throw new AuthError("Invalid credentials");
-  
-  // Check 2FA
-  if (user.twoFactorEnabled) {
-    return { requiresTwoFactor: true, tempToken: generateTempToken(user.id) };
-  }
-  
-  // Generate tokens
-  return generateAuthTokens(user);
-}
-```
+| Fluxo | Arquivo |
+|---|---|
+| Login e-mail/senha | `src/services/authService.ts:13` (`supabase.auth.signInWithPassword`) |
+| Login Google | `src/pages/Auth.tsx:473` via `src/integrations/lovable/index.ts:14` |
+| Troca de senha com reautenticacao | `src/components/security/ChangePasswordForm.tsx:96` |
+| Pedido de redefinicao | `src/pages/ForgotPasswordPage.tsx:43` (`resetPasswordForEmail`) |
+| Consumo do link de redefinicao | `src/pages/ResetPasswordPage.tsx:5` (`type=recovery`) |
+| Reautenticar antes de acao sensivel | `src/hooks/useReauthentication.ts:112` |
 
-### 2. OAuth 2.0 / SSO
-```typescript
-// Supported providers
-const oauthProviders = {
-  google: { clientId: process.env.GOOGLE_CLIENT_ID },
-  microsoft: { clientId: process.env.AZURE_CLIENT_ID },
-  okta: { domain: process.env.OKTA_DOMAIN },
-};
+## Sessao e token
 
-// OAuth callback
-async function handleOAuthCallback(provider: string, code: string) {
-  const tokens = await exchangeCode(provider, code);
-  const profile = await getProfile(provider, tokens.access_token);
-  
-  let user = await findUserByOAuthId(provider, profile.id);
-  if (!user) {
-    user = await createUser({ email: profile.email, provider, providerId: profile.id });
-  }
-  
-  return generateAuthTokens(user);
-}
-```
+A sessao e um JWT do GoTrue, mantido e renovado pelo `supabase-js` no navegador. O repositorio nao
+guarda token em `localStorage` proprio nem assina JWT: o client oficial cuida do refresh. O estado de
+sessao no front vem de `src/hooks/useAuth.ts`, e as rotas protegidas passam pelos guardas de
+`src/guards` (`AuthGuard`, `GuestGuard`, `AdminGuard`, `SupervisorGuard`, `PermissionGuard`,
+`MFAGuard`), montados em `src/routes/AppRoutes.tsx:133`. Nao existe componente `ProtectedRoute`.
 
-### 3. Two-Factor Authentication
-```typescript
-// TOTP-based 2FA
-import { authenticator } from "otplib";
+## MFA
 
-// Enable 2FA
-async function enableTwoFactor(userId: string) {
-  const secret = authenticator.generateSecret();
-  await updateUser(userId, { twoFactorSecret: encrypt(secret) });
-  
-  const otpauth = authenticator.keyuri(user.email, "Sentinela", secret);
-  return { secret, qrCode: await QRCode.toDataURL(otpauth) };
-}
+- **TOTP**: `src/components/MFAEnroll.tsx` (enroll + QR) e `src/components/MFAVerify.tsx:45-94`
+  (`listFactors` / `challenge` / `verify`).
+- **Telefone (SMS)**: `src/hooks/useMFAPhone.ts:71-172`, incluindo `unenroll` de fator orfao.
+- **Painel**: `src/components/security/UnifiedMFAPanel.tsx` unifica os dois.
 
-// Verify 2FA token
-async function verifyTwoFactor(userId: string, token: string) {
-  const user = await findUser(userId);
-  const secret = decrypt(user.twoFactorSecret);
-  return authenticator.verify({ token, secret });
-}
-```
+## Politica de senha
 
-## Token Management
+Tamanho minimo, complexidade e lista de senhas vazadas sao configuracao do projeto Supabase, **nao
+do repositorio** — nenhum arquivo aqui define ou audita essas regras. Bloqueio por tentativas tambem
+e do GoTrue; o front nao faz lockout proprio.
 
-### JWT Structure
-```typescript
-// Access token (15 min expiry)
-{
-  sub: userId,
-  org: organizationId,
-  role: "admin",
-  permissions: ["read:users", "write:users"],
-  iat: timestamp,
-  exp: timestamp + 900,
-}
+## Pendencias conhecidas
 
-// Refresh token (7 days expiry)
-{
-  sub: userId,
-  jti: tokenId,
-  iat: timestamp,
-  exp: timestamp + 604800,
-}
-```
-
-### Token Refresh
-```typescript
-async function refreshTokens(refreshToken: string) {
-  const payload = verifyRefreshToken(refreshToken);
-  
-  // Check if token is revoked
-  if (await isTokenRevoked(payload.jti)) {
-    throw new AuthError("Token revoked");
-  }
-  
-  // Generate new tokens
-  const user = await findUser(payload.sub);
-  return generateAuthTokens(user);
-}
-```
-
-## Session Management
-
-### Session Storage
-```typescript
-// Redis session store
-const sessionStore = new RedisStore({
-  client: redisClient,
-  prefix: "session:",
-  ttl: 86400, // 24 hours
-});
-```
-
-### Session Security
-- HTTP-only cookies
-- Secure flag in production
-- SameSite=Strict
-- CSRF protection
-- Session fixation prevention
-
-## Security Best Practices
-
-1. **Password Requirements**
-   - Minimum 12 characters
-   - Mix of uppercase, lowercase, numbers, symbols
-   - Check against breached password lists
-
-2. **Rate Limiting**
-   - 5 failed attempts: 15 min lockout
-   - 10 failed attempts: Account lock
-
-3. **Audit Logging**
-   - All authentication events logged
-   - IP address, user agent, location
+- Dos 60 diretorios em `supabase/functions/`, apenas 5 chamam `supabase.auth.getUser()`; os demais
+  dependem do `verify_jwt` do gateway e/ou de `_shared/` — revisao por funcao pendente.
+- Nao ha tela de "sessoes ativas"/revogacao de sessao por dispositivo.
 
 ## Related Documentation
-- [AUTHORIZATION.md](./AUTHORIZATION.md)
-- [ENCRYPTION.md](./ENCRYPTION.md)
-- [SECURITY_PRACTICES.md](./SECURITY_PRACTICES.md)
 
+- [AUTHORIZATION.md](./AUTHORIZATION.md)
+- [SECURITY_PRACTICES.md](./SECURITY_PRACTICES.md)
+- [PERMISSIONS.md](./PERMISSIONS.md)
