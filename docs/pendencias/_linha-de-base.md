@@ -1616,3 +1616,29 @@ Os dois docs foram reescritos com essa evidencia e com a secao "Nao verificado" 
 de tela, zoom/reflow, janela Electron, teste com usuarios). **A lacuna que sobra e de produto**: para o axe
 cobrir as telas autenticadas falta um usuario de teste somente-leitura no Supabase de producao - o
 `e2e/a11y.spec.ts:9-14` registra isso desde que foi escrito. Fica aqui como proximo passo, nao como bug.
+
+## Atualizacao 14/12/2026 (13) - as 270 "melhorias completas" do v20: 100% por dentro do v20, zero nomes iguais aqui
+
+`docs/IMPLEMENTATION_COMPLETE_v20.md` fecha com "270/270 (100%) - EXCELENCIA E PERFEICAO ALCANCADAS". O
+topo do arquivo ja avisa que e historico e que saiu do repo arquivado `adm01-debug/sentinela`, mas a
+tabela abaixo continua sendo lida como promessa. Medi item por item no HEAD:
+
+| Categoria do doc | Existe com esse nome                                                                          | Existe com outro nome (mesma funcao)                                                                                                                        | Nao existe                                                                                                |
+| ---------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Charts (12)      | 5 (`PieChart`, `AreaChart`, `RadarChart`, `ScatterChart`, `Heatmap`, `Sparkline`)             | `BaseLineChart`, `BaseBarChart`, `BaseDonutChart`; `ChartTypeSwitcher`                                                                                      | `ComposedChart`, `Treemap`, `FunnelChart`, `GaugeChart`                                                   |
+| Forms (19)       | 0                                                                                             | `ui/form.tsx`, `FormItem`, `FormMessage`, `Combobox`, `DatePicker`, `TimePicker`, `RichTextEditor`, `ColorPicker`, `SearchAutocomplete` (primitivos shadcn) | os 19 `Form*` do doc                                                                                      |
+| Data-Display (9) | 9                                                                                             | -                                                                                                                                                           | -                                                                                                         |
+| Guards (10)      | 3 (`AuthGuard`, `GuestGuard`, `AdminGuard`, `PermissionGuard` saem de `src/guards/index.tsx`) | `PermissionGate`, `SupervisorGuard`, `provider.tsx`                                                                                                         | `RoleGuard`, `FeatureFlagGuard`, `SubscriptionGuard`, `OwnerGuard`, `OnboardingGuard`, `MaintenanceGuard` |
+
+Leitura correta: o v20 foi "completo" **dentro do outro repositorio**. Neste projeto a funcionalidade
+equivalente existe por caminho diferente (4 graficos base + 3 wrappers, primitivos do shadcn, 5 guards +
+`PermissionGate`) e os nomes do doc nunca foram portados. Nada aqui e trabalho de agente interrompido: os
+`Form*`/`Charts` nomeados do doc nunca tiveram commit neste repo.
+
+Vale como lacuna de produto, nao como perda:
+
+- `Treemap`, `FunnelChart` e `GaugeChart` nao tem equivalente. Se algum painel pedir funil ou medidor, o
+  componente precisa ser escrito.
+- `FeatureFlagGuard`, `SubscriptionGuard`, `OnboardingGuard` e `MaintenanceGuard` nao tem equivalente por
+  nome - a checagem equivalente e feita dentro das paginas com `PermissionGate`. Só viram trabalho real se
+  houver plano de cobranca, onboarding em etapas ou manutencao programada.
