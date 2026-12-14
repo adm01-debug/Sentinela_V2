@@ -1761,3 +1761,25 @@ Tres evidencias do documento apontam para nomes que nao existem mais no codigo, 
 | `SessionPlayback.tsx`  | componente nao existe; a tela existe como `/admin/session-recordings` (`AppRoutes.tsx:737`)                                                                                                  |
 | `AlertRulesPage.tsx`   | consolidada em `/admin/violation-rules` (PR #404); `/alerts/rules` e `/alerts/rules/new` viram redirect (`AppRoutes.tsx:246-250`)                                                            |
 | `useSupabaseSession()` | nao existe; os guards usam `useAuth` (`src/guards/index.tsx`)                                                                                                                                |
+
+### Numeros de arquitetura atualizados
+
+`docs/architecture.md` (o doc que um agente novo le primeiro) tinha 6 contagens de novembro:
+
+| Item           | Antes | Agora | Como                                  |
+| -------------- | ----- | ----- | ------------------------------------- |
+| Edge functions | 56    | 59    | `ls -d supabase/functions/*/index.ts` |
+| Migrations     | 162   | 173   | `ls supabase/migrations \| wc -l`     |
+| Tabelas public | 197   | 208   | `pg_tables` no projeto real           |
+| Arquivos teste | 144   | 176   | `vitest run`                          |
+| Testes         | ~2357 | 2489  | `vitest run`                          |
+
+Os avisos de "documento historico" em `PLANO_IMPLEMENTACAO_EXAUSTIVO.md`, `PLANO_IMPLEMENTACAO_v18.md`,
+`PLANO_MELHORIAS_v14.md` e `PROMPT_CONTINUACAO_v14.md` tambem citavam numeros velhos (58 edges / 168
+migrations / 500 hooks); passaram a citar os de hoje.
+
+**Varredura final** por `56 edge`, `57 edge`, `58 edge`, `162 migration`, `168 migration`, `197 tabela`,
+`158 tabela`, `1334`, `121 rotas`, `1767`, `144 arquivos` em todo `docs/` e no `README.md`: **zero** fora
+dos registros historicos nominais (`_linha-de-base.md`, `prod-readiness.md` e o log de 20/11/2026).
+
+**format-ratchet:** 1267 -> **1264**.
