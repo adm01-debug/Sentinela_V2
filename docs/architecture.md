@@ -81,8 +81,9 @@ mandar a tela crua e exatamente o que a politica existe para impedir.
 
 ## Infraestrutura opcional
 
-`docker/`, `k8s/`, `helm/`, `terraform/`, `grafana/`, `prometheus/` e
-`monitoring/` existem no repositorio como material de referencia. **Nenhum
+`Dockerfile` e `docker-compose{,.dev,.prod}.yml` na raiz, `k8s/`, `helm/`, `terraform/`,
+`grafana/`, `prometheus/` e `monitoring/` existem no repositorio como material de
+referencia. **Nenhum
 workflow do CI os aplica**, e o Sentinela_V2 em producao **nao depende deles**.
 Nao confunda presenca no repo com ambiente real.
 

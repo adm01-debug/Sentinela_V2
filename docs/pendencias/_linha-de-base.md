@@ -1966,3 +1966,38 @@ Postgres descartavel e 5 specs Playwright; os comandos reais do `package.json`; 
 
 Os dois planos historicos (`PLANO_IMPLEMENTACAO_COMPLETO.md` com 214 caixas, `PLANO_IMPLEMENTACAO_EXAUSTIVO.md`
 com 18) ja traziam aviso de "documento historico, nao e fonte de trabalho" — conferido, correto, nada a fazer.
+
+## (25) A camada de API e a infra aspiracional: 9 documentos descreviam o que nunca existiu
+
+Sexta rodada de varredura (14-15/12/2026, `main` `a67a4bd7b`). O padrao encontrado nas rodadas (18)-(22)
+se repetia numa camada inteira: documentacao de produto escrita como se o produto existisse.
+
+| Documento                        | O que afirmava                                                                                          | Estado real                                                                                                                                                         | Correcao                                                                                                                       |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `src/pages/ApiDocsPage.tsx`      | pagina `/docs/api` vendendo "API publica v1" com endpoint, chave e rate limit                           | a v1 nunca foi publicada; a pagina nao dizia isso                                                                                                                   | banner "especificacao planejada", card "Integracao disponivel hoje" (PostgREST+RLS, edges, webhooks), titulos "previstos (v1)" |
+| `public/openapi.yaml`            | `info.description` descrevia a API como disponivel                                                      | idem                                                                                                                                                                | `description` declara que a v1 nao esta publicada                                                                              |
+| `docs/KUBERNETES.md`             | deploy em cluster como caminho de producao                                                              | `helm/templates/` tem so `_helpers.tpl`; `k8s/` usa imagem `sentinela/web:latest` que nao existe; `terraform/` referencia `./modules/` inexistente com HCL invalido | tabela "Estado real dos artefatos" + caminho docker que funciona                                                               |
+| `docs/SCALING.md`                | HPA 3 -> 50, Route53/CloudFront/ALB/ECS/RDS Multi-AZ, load test com k6                                  | `k8s/hpa.yaml` escala 2 -> 10; `scripts/load-test.js`, `stress-test.js`, `docs/LOAD_TESTING.md` e `k6` nao existem; producao e Vercel + Supabase                    | "Target Architecture (nao implantada)", numeros reais, "Load testing (nao executado)"                                          |
+| `docs/examples/API_USAGE.md`     | chamadas REST em host inexistente                                                                       | -                                                                                                                                                                   | reescrito com PostgREST + RLS, `functions.invoke` e webhooks assinados                                                         |
+| `docs/API.md`                    | `/auth/login`, `/employees`, `/violations`, `/reports/:id/download`, `/analytics/*` como edge functions | login e Supabase Auth no cliente; nenhuma dessas rotas existe; as 60 edges vivem em `/functions/v1/<nome>`                                                          | virou indice + tabela "rota planejada -> caminho real" das 20 rotas                                                            |
+| `docs/api-reference.md`          | `/api/auth/login`, `/api/employees`, `/api/activities/batch`, `/api/alerts/:id/acknowledge`             | nenhuma existe                                                                                                                                                      | documento unico: operacoes reais + contrato da v1 planejada com coluna "equivalente hoje"                                      |
+| `docs/API_REFERENCE.md`          | `/api/employees`, `/api/violations`, `/api/reports`                                                     | nenhuma existe; **o nome colide com `api-reference.md`** em filesystem case-insensitive                                                                             | removido; conteudo absorvido na tabela de correlacao                                                                           |
+| `docs/API_KEYS.md`               | `apiKeyService.create('My App', ['read:employees'])` com 5 escopos                                      | `src/services/apiKeyService.ts` nao existe; escopos nao aparecem em codigo nenhum                                                                                   | descreve `agent_keys`, publishable key + JWT e segredos de servidor                                                            |
+| `docs/API_VERSIONING.md`         | v1 deprecated (sunset 2025-06-01), v2 current, v3 beta                                                  | nenhuma versao publicada                                                                                                                                            | nota de estado real; conteudo mantido como estrategia                                                                          |
+| `docs/guides/API_INTEGRATION.md` | `api.sentinela.com/v1`, rate limit 100/1000 req/min, SDKs npm e pip                                     | host nao resolve, limites nao implementados, pacotes nao publicados                                                                                                 | reescrito com exemplos reais                                                                                                   |
+
+A colisao `API_REFERENCE.md` x `api-reference.md` ja estava registrada em `docs/agentes/mapa-repo.md:23` e
+ninguem tinha consertado - no Windows e no macOS o checkout deixa so um dos dois.
+
+`docs/architecture.md` tambem citava a pasta `docker/`, que nao existe (os arquivos sao `Dockerfile`,
+`docker-compose.yml`, `.dev` e `.prod` na raiz); o texto foi ajustado. `monitoring/`, `grafana/`,
+`prometheus/`, `k8s/`, `helm/` e `terraform/` existem e o aviso "nenhum workflow do CI os aplica" ja estava
+correto.
+
+Conferido e sem pendencia nesta rodada: os 7 `docs/agentes/*.md` (todos os `scripts/...` citados existem no
+disco, inclusive `desktop-agent/scripts/postinst.sh` referenciado por `desktop-agent/package.json:156`),
+`docs/A11Y_AUDIT.md` (declara as 5 lacunas, inclusive telas autenticadas fora do axe),
+`docs/DISASTER_RECOVERY.md` (declara RTO/RPO como meta contratual, com `backup_health()` devolvendo 0 linhas),
+`docs/PLANO_MELHORIAS_PENDENTES_v20.md`, `PLANO_IMPLEMENTACAO_COMPLETO.md`, `PLANO_IMPLEMENTACAO_EXAUSTIVO.md`,
+`PROMPT_CONTINUACAO_v14.md`, `AUDITORIA_FUNCIONALIDADES.md` e `QA_AUDIT_REPORT_v20.md` (todos com aviso de
+documento historico).
