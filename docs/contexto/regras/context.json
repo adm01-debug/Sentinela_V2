@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a9e8397243674f05bda707230d7a5d22a7c74951",
+  "sha": "1e6aca070ad052ad213619c9c5726e4ec8f14a9d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 07:54 UTC",
+  "generated_at": "2026-12-14 08:11 UTC",
   "files_total": 2189,
   "code_files": 1843,
   "code_lines": 236731
@@ -129665,10 +129665,19 @@
   }
  },
  "git": {
-  "sha": "a9e8397243674f05bda707230d7a5d22a7c74951",
+  "sha": "1e6aca070ad052ad213619c9c5726e4ec8f14a9d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "1e6aca070",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra a varredura dos 95 docs por arquivo citado (#624)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "a9e839724",
     "date": "2026-12-14",
@@ -129986,21 +129995,12 @@
      "src/pages/DashboardPage.tsx",
      "src/test/dashboard-operational-widgets.test.ts"
     ]
-   },
-   {
-    "sha": "323b09269",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(ci): encolhe o baseline de orfaos com os tres arquivos que ganharam consumidor (#593)",
-    "files": [
-     "scripts/ci/orphan-baseline.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    10
+    11
    ],
    [
     "scripts/ci/prettier-baseline.json",
@@ -130032,10 +130032,6 @@
    ],
    [
     "docs/agentes/mapa-repo.md",
-    2
-   ],
-   [
-    "scripts/ci/orphan-baseline.json",
     2
    ],
    [
@@ -130076,6 +130072,10 @@
    ],
    [
     "scripts/supabase_snapshot/snapshot.py",
+    1
+   ],
+   [
+    "scripts/supabase_snapshot/test_snapshot.py",
     1
    ]
   ]
