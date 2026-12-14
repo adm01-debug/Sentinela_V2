@@ -58,9 +58,14 @@ npm run dev
 
 ## Docker Setup
 
+O caminho de producao e Vercel + Supabase; Docker serve para self-host e para rodar tudo local.
+
 ```bash
-docker-compose up -d
+cp .env.example .env     # preencha VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY
+./scripts/docker-dev.sh  # app em http://localhost:8081
 ```
+
+Detalhes, build de producao com as `VITE_*` e verificacao executada: [DOCKER.md](./DOCKER.md).
 
 ## Next Steps
 

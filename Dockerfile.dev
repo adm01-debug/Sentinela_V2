@@ -1,0 +1,10 @@
+# Ambiente de desenvolvimento com hot reload, usado por docker-compose.dev.yml
+# e por scripts/docker-dev.sh. O vite roda em 8081 (vite.config.ts:55).
+FROM node:20-alpine
+WORKDIR /app
+RUN apk add --no-cache libc6-compat
+COPY package*.json ./
+RUN npm ci
+COPY . .
+EXPOSE 8081
+CMD ["npm", "run", "dev"]
