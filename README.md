@@ -1,10 +1,9 @@
 # Sentinela
 
-![Version](https://img.shields.io/badge/version-19.0.0-blue)
-![Tests](https://img.shields.io/badge/tests-1888-green)
-![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
+![Version](https://img.shields.io/badge/version-17.0.0-blue)
+![Tests](https://img.shields.io/badge/tests-1923-green)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)
-![React](https://img.shields.io/badge/React-18.x-blue)
+![React](https://img.shields.io/badge/React-19.x-blue)
 
 ## Enterprise Employee Monitoring System
 
@@ -12,10 +11,10 @@ Sistema de monitoramento de funcionários de nível empresarial.
 
 ### 📊 Statistics
 
-- **Files**: 4,525+
-- **Tests**: 1,888+
-- **Coverage**: 100%+ (all 16 modules)
-- **Commits**: 10,600+
+- **Files**: 2,222 (versionados no Git)
+- **Tests**: 1,923 casos em 192 arquivos (`it(`/`test(` em `src/`)
+- **Coverage**: não há configuração de cobertura no repositório — número não medido
+- **Commits**: 15,390
 
 ### 🚀 Quick Start
 
@@ -32,5 +31,5 @@ See `/docs` folder for complete documentation.
 
 - [Audit Report (Enterprise)](./audit_report.md)
 - [API Reference](./docs/API.md)
-- [Architecture](./docs/ARCHITECTURE.md)
+- [Architecture](./docs/architecture.md)
 - [Contributing](./CONTRIBUTING.md)
