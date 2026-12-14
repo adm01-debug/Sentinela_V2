@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b17c8e4ef810beb1f3eabbdeb2ce15d7b186bb8a",
+  "sha": "ed76e49b22e31e125ef1a4e9a87522f6c41644a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 09:16 UTC",
+  "generated_at": "2026-12-14 09:36 UTC",
   "files_total": 2189,
   "code_files": 1843,
   "code_lines": 236731
@@ -129665,10 +129665,22 @@
   }
  },
  "git": {
-  "sha": "b17c8e4ef810beb1f3eabbdeb2ce15d7b186bb8a",
+  "sha": "ed76e49b22e31e125ef1a4e9a87522f6c41644a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "ed76e49b2",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs: reescreve VPAT e A11Y_AUDIT com a evidencia real de acessibilidade (#632)",
+    "files": [
+     "docs/A11Y_AUDIT.md",
+     "docs/VPAT.md",
+     "docs/pendencias/_linha-de-base.md",
+     "scripts/ci/prettier-baseline.json"
+    ]
+   },
    {
     "sha": "b17c8e4ef",
     "date": "2026-12-14",
@@ -129976,16 +129988,6 @@
      "supabase/config.toml",
      "supabase/functions/sso-provision/index.ts"
     ]
-   },
-   {
-    "sha": "9ffaa7437",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra widgets de dashboard, rpm/pkg e varredura de orfaos (#594)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md",
-     "node_modules"
-    ]
    }
   ],
   "hot_files": [
@@ -129994,11 +129996,11 @@
     11
    ],
    [
-    ".github/workflows/contexto.yml",
-    3
+    "scripts/ci/prettier-baseline.json",
+    4
    ],
    [
-    "scripts/ci/prettier-baseline.json",
+    ".github/workflows/contexto.yml",
     3
    ],
    [
@@ -130034,6 +130036,14 @@
     2
    ],
    [
+    "docs/A11Y_AUDIT.md",
+    1
+   ],
+   [
+    "docs/VPAT.md",
+    1
+   ],
+   [
     "AGENTS.md",
     1
    ],
@@ -130059,14 +130069,6 @@
    ],
    [
     "scripts/supabase_snapshot/snapshot.py",
-    1
-   ],
-   [
-    "scripts/supabase_snapshot/test_snapshot.py",
-    1
-   ],
-   [
-    "supabase/migrations/20261212220000_cron_sync_fonte_por_fonte.sql",
     1
    ]
   ]
