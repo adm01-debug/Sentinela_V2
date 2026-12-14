@@ -1783,3 +1783,44 @@ migrations / 500 hooks); passaram a citar os de hoje.
 dos registros historicos nominais (`_linha-de-base.md`, `prod-readiness.md` e o log de 20/11/2026).
 
 **format-ratchet:** 1267 -> **1264**.
+
+## (17) 261 refs arquivo/vigia/*: prova de que nao existe trabalho de agente perdido
+
+O vigia arquiva todo worktree encontrado fora do lugar em refs `arquivo/vigia/<caminho>/...`. Sao **261 refs**
+com **93 nomes de branch unicos**. Como o objetivo e nao perder trabalho de outro agente, cada uma foi comparada
+com a `main`, arquivo por arquivo.
+
+**Duas linhagens, nao uma.** A `main` do Sentinela_V2 tem **8 commits** (root `05c372d2`, 2222 arquivos), porque o
+repositorio nasceu de um snapshot. As refs de `sent_w`, `sent_sec_wt` e `sent_deploy_wt` carregam a linhagem
+historica do Sentinela v17/v20: **15272 commits** (root `bebc3a20`, `package.json` = `sentinela` 17.0.0). Isso
+explica o numero de 14995 "commits exclusivos" que aparece em `rev-list` — nao e trabalho novo, e historia
+paralela completa que nao pertence a este repositorio.
+
+**Refs da mesma linhagem da `main` — 12, todas conferidas:**
+
+| Ref                                                                                                                                                                                                                                                                        | Diff vs `main`                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `chore-estado-atual-revalidado`, `docs-cron-e-segredos-verificados`, `docs-indice-e-auditoria-reais`, `docs-prod-readiness-atual`, `docs-v20-nomes-auditados`, `docs-vpat-a11y-reais`, `fix-agents-md-afirmacoes-falsas`, `fix-contexto-indice`, `infra-e2e-apt-microsoft` | **sem alteracao** (100% incorporadas)                                        |
+| `fix-guarda-empresa-rpc`                                                                                                                                                                                                                                                   | 1 migration, 812 linhas -> PR **#617** aberta                                |
+| `fix-replay-drift`                                                                                                                                                                                                                                                         | 2 migrations, 174 linhas -> PR **#615** aberta                               |
+| `fix-revoke-anon-rpc`                                                                                                                                                                                                                                                      | 1 migration, 52 linhas -> PR **#613** aberta                                 |
+| `fix-tabelas-sem-create`                                                                                                                                                                                                                                                   | `git diff <ref> e532c0dcd` = **vazio** -> e exatamente o head da PR **#614** |
+
+**Conclusao: nenhuma branch de agente foi perdida.** Tudo que tem commit exclusivo esta em PR aberta
+(#613, #614, #615, #617, #631, #635 e as 6 dependabot); o resto e identico a `main`.
+
+**Os 29 componentes que so existem na linhagem antiga.** Uma ref de 03/12/2026 (`feat-sso-empresarial`) tem 29
+arquivos em `src/components/` que nao existem na `main` nem com outro path: `ActivityFeed`, `ActivityHeatmap`,
+`ActivityStatsCards`, `AlertItem`, `AlertsChart`, `ApplicationCard`, `CustomTooltip`, `EmployeeAlertItem`,
+`EmployeeRow`, `HeatmapCalendar`, `KPIWidget`, `KeyboardShortcutsHelp`, `NotificationCenter`,
+`NotificationsDropdown`, `NotificationsPanel`, `RealtimeActivityFilters`, `RealtimeClicksCard`,
+`RealtimeKeystrokesCard`, `SearchDrawer`, `SecurityMetrics`, `SessionPlayback`, `TimelineViewer`,
+`ViolationsRealtimeTable`, `AlertSummaryWidget`, `DistributionWidget`, `GoalProgressWidget`, `HeroMetrics`,
+`LeaderboardWidget`, `LiveStatWidget`. Nao e trabalho perdido:
+
+1. `git log --diff-filter=D origin/main` para esses arquivos = **vazio**: eles nunca estiveram na `main` do V2.
+2. Na propria linhagem antiga, **23 dos 29 nao sao importados por nenhum arquivo**; os outros 6 tem 1-2
+   referencias (barrels `index.ts`). Sao orfaos, do mesmo lote que o `orphan-guard` congela em 568.
+3. `SessionPlayback` tem rota viva e diferente aqui: `/admin/session-recordings` (`AppRoutes.tsx:737`).
+
+Registro permanente: o conteudo dessas refs esta preservado no repositorio. Nada foi excluido nesta auditoria.
