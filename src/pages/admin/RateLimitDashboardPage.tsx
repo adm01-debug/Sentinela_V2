@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import {
   Activity,
   AlertCircle,
+  Building2,
   Gauge,
   Loader2,
   Pencil,
@@ -50,7 +51,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
-import { RateLimitSettings, useRateLimitDashboardPage } from "@/hooks/useRateLimitDashboardPage";
+import {
+  RateLimitOverride,
+  RateLimitOverrideInput,
+  RateLimitSettings,
+  useRateLimitDashboardPage,
+} from "@/hooks/useRateLimitDashboardPage";
 import { useRateLimitAlerts } from "@/hooks/useRateLimitLogs";
 
 interface SettingsFormData {
@@ -71,6 +77,22 @@ const EMPTY_FORM: SettingsFormData = {
   company_id: "",
 };
 
+interface OverrideFormData {
+  company_id: string;
+  endpoint: string;
+  max_requests: string;
+  window_seconds: string;
+  note: string;
+}
+
+const EMPTY_OVERRIDE_FORM: OverrideFormData = {
+  company_id: "",
+  endpoint: "",
+  max_requests: "120",
+  window_seconds: "",
+  note: "",
+};
+
 // Valor do Select para o limite global: o Radix nao aceita string vazia.
 const GLOBAL_SCOPE = "__global__";
 
@@ -84,6 +106,7 @@ export default function RateLimitDashboardPage() {
     logs,
     settings,
     companies,
+    overrides,
     stats,
     filters,
     isLoading,
@@ -94,10 +117,14 @@ export default function RateLimitDashboardPage() {
     handleUpdateSettings,
     handleCreateSettings,
     handleDeleteSettings,
+    handleSaveOverride,
+    handleDeleteOverride,
     handleRefresh,
     isUpdating,
     isCreating,
     isDeleting,
+    isSavingOverride,
+    isDeletingOverride,
   } = useRateLimitDashboardPage();
   const alertsQuery = useRateLimitAlerts();
   const alertsQueryAlerts = alertsQuery.data ?? [];
@@ -106,6 +133,11 @@ export default function RateLimitDashboardPage() {
   const [editing, setEditing] = useState<RateLimitSettings | null>(null);
   const [deleting, setDeleting] = useState<RateLimitSettings | null>(null);
   const [form, setForm] = useState<SettingsFormData>(EMPTY_FORM);
+
+  const [isOverrideDialogOpen, setIsOverrideDialogOpen] = useState(false);
+  const [editingOverride, setEditingOverride] = useState<RateLimitOverride | null>(null);
+  const [deletingOverride, setDeletingOverride] = useState<RateLimitOverride | null>(null);
+  const [overrideForm, setOverrideForm] = useState<OverrideFormData>(EMPTY_OVERRIDE_FORM);
 
   const endpointOptions = useMemo(() => {
     const values = new Set<string>();
@@ -180,6 +212,68 @@ export default function RateLimitDashboardPage() {
       handleCreateSettings({ ...payload, company_id: form.company_id || null });
     }
     closeDialog();
+  };
+
+  const openCreateOverride = () => {
+    setEditingOverride(null);
+    setOverrideForm(EMPTY_OVERRIDE_FORM);
+    setIsOverrideDialogOpen(true);
+  };
+
+  const openEditOverride = (item: RateLimitOverride) => {
+    setEditingOverride(item);
+    setOverrideForm({
+      company_id: item.company_id,
+      endpoint: item.endpoint,
+      max_requests: String(item.max_requests),
+      window_seconds: item.window_seconds === null ? "" : String(item.window_seconds),
+      note: item.note ?? "",
+    });
+    setIsOverrideDialogOpen(true);
+  };
+
+  const closeOverrideDialog = () => {
+    setIsOverrideDialogOpen(false);
+    setEditingOverride(null);
+    setOverrideForm(EMPTY_OVERRIDE_FORM);
+  };
+
+  // A chave e (empresa, endpoint): um override por par.
+  const duplicateOverride = overrides.some(
+    (item) =>
+      item.company_id === overrideForm.company_id &&
+      item.endpoint === overrideForm.endpoint.trim() &&
+      !(
+        editingOverride &&
+        editingOverride.company_id === item.company_id &&
+        editingOverride.endpoint === item.endpoint
+      )
+  );
+
+  const windowSecondsValue = overrideForm.window_seconds.trim();
+  const canSubmitOverride =
+    overrideForm.company_id.length > 0 &&
+    overrideForm.endpoint.trim().length > 0 &&
+    Number(overrideForm.max_requests) > 0 &&
+    (windowSecondsValue === "" || Number(windowSecondsValue) > 0) &&
+    !duplicateOverride;
+
+  const handleSubmitOverride = () => {
+    if (!canSubmitOverride) return;
+    const payload: RateLimitOverrideInput = {
+      company_id: overrideForm.company_id,
+      endpoint: overrideForm.endpoint.trim(),
+      max_requests: Math.trunc(Number(overrideForm.max_requests)),
+      window_seconds: windowSecondsValue === "" ? null : Math.trunc(Number(windowSecondsValue)),
+      note: overrideForm.note.trim() || null,
+    };
+    handleSaveOverride(
+      payload,
+      editingOverride
+        ? { company_id: editingOverride.company_id, endpoint: editingOverride.endpoint }
+        : undefined
+    );
+    closeOverrideDialog();
   };
 
   return (
@@ -329,6 +423,79 @@ export default function RateLimitDashboardPage() {
                         <Pencil className="h-4 w-4" />
                       </Button>
                       <Button variant="ghost" size="icon" onClick={() => setDeleting(item)}>
+                        <Trash2 className="text-destructive h-4 w-4" />
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="flex flex-row items-start justify-between gap-4">
+          <div className="space-y-1">
+            <CardTitle className="flex items-center gap-2">
+              <Building2 className="h-5 w-5" />
+              Override por empresa
+            </CardTitle>
+            <CardDescription>
+              Nivel mais alto da resolucao: um override vale acima do limite da empresa e do limite
+              global para o endpoint indicado. Janela vazia herda a do nivel de baixo.
+            </CardDescription>
+          </div>
+          <Button variant="outline" onClick={openCreateOverride}>
+            <Plus className="mr-2 h-4 w-4" />
+            Novo override
+          </Button>
+        </CardHeader>
+        <CardContent>
+          {overrides.length === 0 ? (
+            <EmptyState
+              icon={Building2}
+              title="Nenhum override por empresa"
+              description="Crie um override quando uma empresa precisa de um teto diferente do plano e do global."
+              primaryAction={{
+                label: "Criar override",
+                onClick: openCreateOverride,
+                icon: Plus,
+              }}
+            />
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Empresa</TableHead>
+                  <TableHead>Endpoint</TableHead>
+                  <TableHead>Requisicoes</TableHead>
+                  <TableHead className="hidden md:table-cell">Janela</TableHead>
+                  <TableHead className="hidden lg:table-cell">Observacao</TableHead>
+                  <TableHead className="text-right">Acoes</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {overrides.map((item) => (
+                  <TableRow key={`${item.company_id}:${item.endpoint}`}>
+                    <TableCell>
+                      <Badge variant="outline">
+                        {companyName(item.company_id) ?? item.company_id}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="font-mono text-xs">{item.endpoint}</TableCell>
+                    <TableCell>{item.max_requests}</TableCell>
+                    <TableCell className="hidden md:table-cell">
+                      {item.window_seconds === null ? "herdada" : `${item.window_seconds}s`}
+                    </TableCell>
+                    <TableCell className="hidden max-w-[240px] truncate text-xs lg:table-cell">
+                      {item.note ?? "-"}
+                    </TableCell>
+                    <TableCell className="text-right whitespace-nowrap">
+                      <Button variant="ghost" size="icon" onClick={() => openEditOverride(item)}>
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button variant="ghost" size="icon" onClick={() => setDeletingOverride(item)}>
                         <Trash2 className="text-destructive h-4 w-4" />
                       </Button>
                     </TableCell>
@@ -623,6 +790,139 @@ export default function RateLimitDashboardPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <Dialog
+        open={isOverrideDialogOpen}
+        onOpenChange={(open) => (open ? setIsOverrideDialogOpen(true) : closeOverrideDialog())}
+      >
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{editingOverride ? "Editar override" : "Novo override"}</DialogTitle>
+            <DialogDescription>
+              O override substitui o limite do endpoint para esta empresa, qualquer que seja o
+              plano.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="override-company">Empresa</Label>
+              <Select
+                value={overrideForm.company_id}
+                onValueChange={(value) => setOverrideForm({ ...overrideForm, company_id: value })}
+                disabled={!!editingOverride}
+              >
+                <SelectTrigger id="override-company">
+                  <SelectValue placeholder="Selecione a empresa" />
+                </SelectTrigger>
+                <SelectContent>
+                  {companies.map((company) => (
+                    <SelectItem key={company.id} value={company.id}>
+                      {company.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="override-endpoint">Endpoint</Label>
+              <Input
+                id="override-endpoint"
+                value={overrideForm.endpoint}
+                onChange={(event) =>
+                  setOverrideForm({ ...overrideForm, endpoint: event.target.value })
+                }
+                placeholder="Ex.: ocr-screenshot"
+                disabled={!!editingOverride}
+              />
+              {duplicateOverride && (
+                <p className="text-destructive text-xs">
+                  Ja existe um override para esta empresa neste endpoint.
+                </p>
+              )}
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="override-max">Requisicoes</Label>
+                <Input
+                  id="override-max"
+                  type="number"
+                  min={1}
+                  value={overrideForm.max_requests}
+                  onChange={(event) =>
+                    setOverrideForm({ ...overrideForm, max_requests: event.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="override-window">Janela (s)</Label>
+                <Input
+                  id="override-window"
+                  type="number"
+                  min={1}
+                  value={overrideForm.window_seconds}
+                  onChange={(event) =>
+                    setOverrideForm({ ...overrideForm, window_seconds: event.target.value })
+                  }
+                  placeholder="Herdar"
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="override-note">Observacao</Label>
+              <Input
+                id="override-note"
+                value={overrideForm.note}
+                onChange={(event) => setOverrideForm({ ...overrideForm, note: event.target.value })}
+                placeholder="Ex.: contrato enterprise, pico de campanha"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={closeOverrideDialog}>
+              Cancelar
+            </Button>
+            <Button
+              onClick={handleSubmitOverride}
+              disabled={!canSubmitOverride || isSavingOverride}
+            >
+              {isSavingOverride && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {editingOverride ? "Salvar" : "Criar"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog
+        open={!!deletingOverride}
+        onOpenChange={(open) => !open && setDeletingOverride(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir override</AlertDialogTitle>
+            <AlertDialogDescription>
+              A empresa &quot;{companyName(deletingOverride?.company_id ?? null) ?? "-"}&quot; volta
+              a usar o limite da empresa e o global para &quot;{deletingOverride?.endpoint}&quot;.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (deletingOverride) {
+                  handleDeleteOverride({
+                    company_id: deletingOverride.company_id,
+                    endpoint: deletingOverride.endpoint,
+                  });
+                }
+                setDeletingOverride(null);
+              }}
+              disabled={isDeletingOverride}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog open={!!deleting} onOpenChange={(open) => !open && setDeleting(null)}>
         <AlertDialogContent>
