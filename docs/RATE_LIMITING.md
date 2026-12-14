@@ -73,7 +73,16 @@ so da para criar por SQL.
 
 `src/lib/rateLimiter.ts` e um token bucket **em memoria do navegador** (30 tokens, recarga de 2/s):
 protege a propria aba contra rajada acidental. Nao e controle de acesso e nao substitui o servidor.
-`src/hooks/useRateLimitByIP.ts` existe mas esta sem import em `src/` (varredura em 15/12/2026).
+
+`src/hooks/useRateLimit.ts` e a ponte do front com o servidor: chama `consume_rate_limit` com a chave
+`user:<id>` e a empresa do usuario (via `get_user_company_id`), entao o teto devolvido e o mesmo que o
+servidor aplica — plano, empresa ou setting global, na ordem de precedencia acima. Fail-open: se o banco
+de limite nao responder, libera e loga, para nao travar a tela por instabilidade do controle.
+O primeiro consumidor e o OCR de captura (`ScreenCapturesCard.runOcr`, endpoint `ocr-screenshot`), que
+antes chamava a edge sem consultar nada.
+`useRateLimitByIP.ts` foi removido: chamava `check_rate_limit`/`is_ip_blocked`, revogadas de `anon` e
+`authenticated` (sempre 42501, caia no `catch` liberando tudo), e descobria o identificador em
+`api.ipify.org`, mandando o IP do usuario para um terceiro.
 
 ## Pendencias conhecidas
 

@@ -51,7 +51,6 @@ proprio front, nao protege o servidor.
 | ------------------------------------------------------------------------ | ---------------------------------------------------------------- |
 | `npm audit --audit-level=high` roda com `\|\| true` e nao bloqueia merge | `.github/workflows/ci.yml:53`, `security.yml:26`                 |
 | Rate limit tiered ligado em 1 de 60 edge functions                       | so `upload-recording-chunk` importa `_shared/rateLimitTiered.ts` |
-| `src/hooks/useRateLimitByIP.ts` sem consumidor                           | zero import fora do proprio hook                                 |
 | `sql/create_missing_rpcs.sql` e orfao e concede `has_role` a `anon`      | `docs/agentes/banco.md:146` — nao executar                       |
 
 ## Related Documentation
