@@ -1,127 +1,125 @@
-const CACHE_NAME = 'sentinela-v2';
+/*
+ * Service worker "full" — HTML network-first, assets cache-first, fallback
+ * offline.html, push e clique na notificacao.
+ *
+ * NAO esta registrado hoje. O unico service worker ativo e o `push-sw.js`, que
+ * nao intercepta `fetch` justamente para nao servir HTML antigo. Se um dia este
+ * arquivo virar o unico SW, ele precisa absorver o push do `push-sw.js` e o
+ * `src/hooks/usePWAPushNotifications.ts` deve parar de registrar o outro — dois
+ * SW no mesmo escopo nao coexistem.
+ *
+ * Regra que este arquivo segue: **nada de cache para requisicao autenticada.**
+ * `/rest/v1/` e `/functions/v1/` passam direto. Cache Storage e compartilhado
+ * entre todos os logins do mesmo navegador; guardar resposta autenticada ali
+ * entrega dado de uma conta para a proxima que entrar na maquina.
+ */
 const STATIC_CACHE = 'sentinela-static-v2';
 const DYNAMIC_CACHE = 'sentinela-dynamic-v2';
-const API_CACHE = 'sentinela-api-v2';
 
-const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/offline.html',
-];
+const STATIC_ASSETS = ['/', '/index.html', '/manifest.json', '/offline.html'];
 
-const API_PATTERNS = [
-  /\/rest\/v1\//,
-  /\/functions\/v1\//,
-];
-
-// Install event
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE)
-      .then(cache => cache.addAll(STATIC_ASSETS))
+    caches
+      .open(STATIC_CACHE)
+      .then((cache) => cache.addAll(STATIC_ASSETS))
       .then(() => self.skipWaiting())
   );
 });
 
-// Activate event
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(key => ![STATIC_CACHE, DYNAMIC_CACHE, API_CACHE].includes(key))
-        .map(key => caches.delete(key))
-    )).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => ![STATIC_CACHE, DYNAMIC_CACHE].includes(key))
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
   );
 });
 
-// Fetch event with strategies
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // API requests: Network first, then cache (GET only)
-  if (API_PATTERNS.some(p => p.test(url.pathname))) {
-    if (request.method !== 'GET') {
-      event.respondWith(fetch(request));
-      return;
-    }
+  if (request.method !== 'GET') return;
+  if (url.origin !== self.location.origin) return;
+
+  // Dado autenticado nunca entra em cache.
+  if (url.pathname.startsWith('/rest/') || url.pathname.startsWith('/functions/')) {
+    return;
+  }
+
+  if (
+    request.destination === 'image' ||
+    request.destination === 'font' ||
+    request.destination === 'style' ||
+    request.destination === 'script'
+  ) {
     event.respondWith(
-      fetch(request)
-        .then(response => {
-          const clone = response.clone();
-          event.waitUntil(
-            caches.open(API_CACHE).then(cache => cache.put(request, clone))
-          );
-          return response;
-        })
-        .catch(() => caches.match(request))
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request).then((response) => {
+            caches.open(DYNAMIC_CACHE).then((cache) => cache.put(request, response.clone()));
+            return response;
+          })
+      )
     );
     return;
   }
 
-  // Static assets: Cache first
-  if (request.destination === 'image' || request.destination === 'font' || request.destination === 'style' || request.destination === 'script') {
-    event.respondWith(
-      caches.match(request).then(cached => cached || fetch(request).then(response => {
-        caches.open(DYNAMIC_CACHE).then(cache => cache.put(request, response.clone()));
-        return response;
-      }))
-    );
-    return;
-  }
-
-  // HTML: Network first
   event.respondWith(
-    fetch(request)
-      .catch(() => caches.match(request).then(cached => cached || caches.match('/offline.html')))
+    fetch(request).catch(() =>
+      caches.match(request).then((cached) => cached || caches.match('/offline.html'))
+    )
   );
 });
 
-// Push notifications
 self.addEventListener('push', (event) => {
-  const data = event.data?.json() || { title: 'Sentinela', body: 'New notification' };
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch {
+    payload = { body: event.data ? event.data.text() : '' };
+  }
+
+  const data = payload.data && typeof payload.data === 'object' ? payload.data : {};
+
   event.waitUntil(
-    self.registration.showNotification(data.title, {
-      body: data.body,
-      icon: data.icon || '/icons/icon-192x192.png',
-      badge: '/icons/badge-72x72.png',
-      vibrate: [100, 50, 100],
-      data: data.data,
-      actions: data.actions || []
+    self.registration.showNotification(payload.title || 'Sentinela', {
+      body: payload.body || '',
+      icon: payload.icon || '/pwa-192x192.png',
+      badge: '/pwa-192x192.png',
+      tag: payload.tag,
+      data: Object.assign({ url: payload.url || '/' }, data),
     })
   );
 });
 
-// Notification click
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const url = event.notification.data?.url || '/';
-  event.waitUntil(clients.openWindow(url));
-});
+  const rawUrl = (event.notification.data && event.notification.data.url) || '/';
+  const targetUrl = new URL(rawUrl, self.location.origin).href;
 
-// Background sync
-self.addEventListener('sync', (event) => {
-  if (event.tag === 'sync-pending') {
-    event.waitUntil(syncPendingData());
-  }
-});
-
-async function syncPendingData() {
-  const cache = await caches.open('pending-sync');
-  const requests = await cache.keys();
-  await Promise.all(requests.map(async (request) => {
-    const response = await cache.match(request);
-    if (response) {
-      const data = await response.json();
-      const syncResponse = await fetch(request, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' } });
-      if (syncResponse.ok) {
-        await cache.delete(request);
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if (client.url === targetUrl && 'focus' in client) {
+          client.navigate(targetUrl);
+          return client.focus();
+        }
       }
-    }
-  }));
-}
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
+      return undefined;
+    })
+  );
+});
 
-// Message handling
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
