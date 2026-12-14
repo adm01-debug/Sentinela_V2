@@ -31,29 +31,53 @@ export function useGamificationPage() {
   const leaderboardQuery = useQuery({
     queryKey: queryKeys.gamification.leaderboard(period),
     queryFn: async () => {
-      // employee_points only has total_points; current_week/month columns don't exist.
-      // Period-specific aggregation requires querying points_history — future work.
+      // `employee_points` só guarda `total_points` (acumulado). O recorte por
+      // período vem de `points_history`; sem isso os botões Semana/Mês não
+      // mudavam nada na tela.
       const { data, error } = await supabase
         .from("employee_points")
-        .select(
-          "employee_id, total_points, level, employee:employees(name, avatar_url)"
-        )
+        .select("employee_id, total_points, level, employee:employees(name, avatar_url)")
         .order("total_points", { ascending: false })
         .limit(20);
       if (error) throw error;
-      return (data || []).map((e, i) => {
+
+      let inicioJanela: Date | null = null;
+      if (period === "week" || period === "month") {
+        inicioJanela = new Date();
+        if (period === "week") inicioJanela.setDate(inicioJanela.getDate() - 7);
+        else inicioJanela.setMonth(inicioJanela.getMonth() - 1);
+      }
+
+      const pontosNoPeriodo = new Map<string, number>();
+      if (inicioJanela) {
+        const { data: historico, error: erroHistorico } = await supabase
+          .from("points_history")
+          .select("employee_id, points")
+          .gte("created_at", inicioJanela.toISOString());
+        if (erroHistorico) throw erroHistorico;
+        for (const item of historico ?? []) {
+          const atual = pontosNoPeriodo.get(item.employee_id) ?? 0;
+          pontosNoPeriodo.set(item.employee_id, atual + (item.points ?? 0));
+        }
+      }
+
+      const linhas = (data || []).map((e) => {
         const emp = e.employee as { name?: string; avatar_url?: string } | null;
         return {
           id: e.employee_id,
           employee_id: e.employee_id,
           employee_name: emp?.name || "Unknown",
           avatar_url: emp?.avatar_url ?? null,
-          points: e.total_points ?? 0,
+          points: inicioJanela ? (pontosNoPeriodo.get(e.employee_id) ?? 0) : (e.total_points ?? 0),
           level: e.level ?? 1,
           badges: [],
-          rank: i + 1,
+          rank: 0,
         } satisfies LeaderboardEntry;
       });
+
+      if (inicioJanela) linhas.sort((a, b) => b.points - a.points);
+
+      return linhas.map((linha, idx) => ({ ...linha, rank: idx + 1 }));
     },
   });
 
