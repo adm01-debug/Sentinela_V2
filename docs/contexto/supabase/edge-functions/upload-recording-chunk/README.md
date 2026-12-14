@@ -4,7 +4,7 @@
 |---|---|
 | nome | upload-recording-chunk |
 | status | ACTIVE |
-| versão | 405 |
+| versão | 407 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/upload-recording-chunk/index.ts |
 | import_map |  |

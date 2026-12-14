@@ -4,7 +4,7 @@
 |---|---|
 | nome | summarize-activity |
 | status | ACTIVE |
-| versão | 402 |
+| versão | 404 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/summarize-activity/index.ts |
 | import_map |  |
