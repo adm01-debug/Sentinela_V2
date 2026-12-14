@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9cce912f6` · branch `main` · 2026-12-14 17:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `02d0037921` · branch `main` · 2026-12-14 21:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `push_subscriptions` | Users can insert own push subscriptions | INSERT | authenticated | permissive |  | `user_id = auth.uid() OR user_id IS NULL` |
 | `push_subscriptions` | Users can update own push subscriptions | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `push_subscriptions` | Users can delete own push subscriptions | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
-| … +123 linhas — lista completa em `context.json` | | | | | | |
+| … +124 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -712,14 +712,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `dr_fill_metrics` | recovered_at (%) anterior a started_at (%) | `supabase/migrations/20261203233000_ha_failover_rto_rpo.sql` |
 | `dr_fill_metrics` | last_write_restored anterior a last_write_before_failure | `supabase/migrations/20261203233000_ha_failover_rto_rpo.sql` |
 | `dr_fill_metrics` | servico % nao tem objetivo de RTO/RPO em dr_objectives | `supabase/migrations/20261203233000_ha_failover_rto_rpo.sql` |
-| `create_evidence_export` | insufficient_privilege: so admin cria pacote de custodia | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
-| `create_evidence_export` | titulo e motivo do pedido sao obrigatorios | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
-| `create_evidence_export` | intervalo invalido: % a % | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
-| `create_evidence_export` | nenhum registro de auditoria no intervalo/filtro informado | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
 | `verify_evidence_export` | insufficient_privilege: so admin verifica pacote de custodia | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
 | `verify_evidence_export` | pacote % nao existe | `supabase/migrations/20261203240000_forensics_chain_of_custody.sql` |
 | `focus_blocks_for_day` | insufficient_privilege: sem acesso a empresa do colaborador | `supabase/migrations/20261203241000_focus_time.sql` |
 | `focus_daily_summary` | insufficient_privilege: sem acesso a empresa | `supabase/migrations/20261203241000_focus_time.sql` |
+| `assert_company_access` | company_id obrigatorio | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
+| `assert_company_access` | insufficient_privilege: empresa fora do escopo do usuario | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
+| `create_evidence_export` | insufficient_privilege: so admin cria pacote de custodia | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
+| `create_evidence_export` | titulo e motivo do pedido sao obrigatorios | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
+| `create_evidence_export` | intervalo invalido: % a % | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
+| `create_evidence_export` | nenhum registro de auditoria no intervalo/filtro informado | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1053,7 +1055,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 
 | Nome | Valores | Onde |
 |---|---|---|
-| app_role | `admin`, `user` | banco |
+| app_role | `admin`, `user`, `Admin`, `Analyst`, `Manager`, `User` | banco |
 | siem_connector_type | `splunk_hec`, `microsoft_sentinel`, `syslog_cef`, `generic_webhook` | banco |
 | siem_event_type | `security_violation`, `dlp_incident`, `ueba_anomaly`, `auth_event`, `policy_change` | banco |
 | siem_outbox_status | `pending`, `sent`, `failed`, `dead_letter` | banco |
@@ -1815,6 +1817,8 @@ _nenhum item encontrado_
 | `rate-limit-max` | max, type=number, min=1, max | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | `rate-limit-window` | type=number, min=1 | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | `rate-limit-block` | type=number, min=0 | `src/pages/admin/RateLimitDashboardPage.tsx` |
+| `override-max` | max, type=number, min=1, max | `src/pages/admin/RateLimitDashboardPage.tsx` |
+| `override-window` | type=number, min=1 | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | `retention-days` | type=number, min=1, max=3650 | `src/pages/admin/RetentionPoliciesPage.tsx` |
 | `siem-timeout` | type=number, min=1000, max=60000, step=500 | `src/pages/admin/SIEMPage.tsx` |
 | `interval` | type=number, min=1, max=60 | `src/pages/admin/ScreenCapturePrivacyPage.tsx` |
@@ -1837,6 +1841,8 @@ _nenhum item encontrado_
 | `recent_activities` | `SELECT al.*, u.email as user_email, u.raw_user_meta_data->>'full_name' as user_name FROM activity_logs al LEFT JOIN auth.users u ON al.user_id = u.id ORDER BY al.created_at DESC LIMIT 100` |
 | `default_filters` | `SELECT DISTINCT ON (user_id, entity_type) id, user_id, entity_type, name, filters FROM saved_filters WHERE is_default = true ORDER BY user_id, entity_type, created_at DESC` |
 | `latest_versions` | `SELECT DISTINCT ON (entity_type, entity_id) id, entity_type, entity_id, version_number, data, changed_by, changed_at, change_summary FROM public.entity_versions ORDER BY entity_type, entity_id, version_number DESC` |
+| `activities` | `SELECT id, user_id AS employee_id, activity_type, description, entity_type, entity_id, created_at, NULL::numeric AS productivity_score FROM public.activity_logs` |
+| `violations` | `SELECT id, employee_name, policy_name, violation_type, severity, description, device, ip_address, read, created_at, screenshot_url, location, notified_employee, notified_admin, status, assigned_to, resolved_at, resolved_by, company_id, resolution_notes, employee_notified_at, employee_acknowledged_at …` |
 | `slack_webhook_mttr` | `WITH recoveries AS ( SELECT d.integration_id, i.name AS integration_name, d.created_at AS pause_time, ( SELECT MIN(r.replayed_at) FROM public.slack_notification_dlq r WHERE r.integration_id = d.integration_id AND r.replay_success = true AND r.replayed_at > d.created_at ) AS recovered_at FROM public. …` |
 
 ### G.3 Funções de cálculo/decisão no código
@@ -2000,6 +2006,10 @@ _nenhum item encontrado_
 - **scoreOf(bucket: Bucket | undefined, violations: number)** — `src/hooks/useProductivityComparison.ts`
   ```
   if (!bucket || bucket.rows === 0) return null; const total = bucket.productive + bucket.unproductive + bucket.neutral; if (total <= 0) return 0; const ratio = bucket.productive / total; const penalty = Math.min(violations * 5, 30); return Math.max(0, Math.min(100, ratio * 100 - penalty));
+  ```
+- **invalidateOverrides()** — `src/hooks/useRateLimitDashboardPage.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey: queryKeys.rateLimiting.settings() });
   ```
 - **validateConnectorForm(form: ConnectorFormData)** — `src/hooks/useSIEMPage.ts`
   ```
@@ -2384,6 +2394,7 @@ _nenhum item encontrado_
 | `CACHE_TTL_MS` | `60000` | `src/lib/featureFlags.ts` |
 | `APP_SERVICE_WORKER` | `"/sw-enhanced.js"` | `src/lib/serviceWorker.ts` |
 | `ALL` | `"__all__"` | `src/pages/admin/KeystrokeDetailsPage.tsx` |
+| `GLOBAL_SCOPE` | `"__global__"` | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | `WARNING_SECONDS` | `5` | `src/providers/SessionTimeoutGuard.tsx` |
 | `DAY_MS` | `86` | `src/services/analyticsService.ts` |
 | `MAX_RECENT` | `5` | `src/stores/commandStore.ts` |
@@ -2786,6 +2797,7 @@ _nenhum item encontrado_
 | Sessao sem usuario para registrar o aceite | `src/components/PolicyAcknowledgmentDialog.tsx` |
 | Este relatório ainda não possui arquivo gerado | `src/components/ReportList.tsx` |
 | Erro ao extrair texto da imagem | `src/components/ScreenCapturesCard.tsx` |
+| Limite do plano ${limite.plan} atingido (${limite.maxRequests} por janela).  | `src/components/ScreenCapturesCard.tsx` |
 | Falha no lote: ${e.message} | `src/components/admin/SlackDlqCard.tsx` |
 | Falha no reenvio: ${e.message} | `src/components/admin/SlackDlqCard.tsx` |
 | E-mail inválido | `src/components/admin/SlackFallbackSettingsCard.tsx` |
@@ -2984,8 +2996,7 @@ _nenhum item encontrado_
 | Erro ao aprovar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao enviar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao rejeitar solicitação | `src/hooks/usePasswordResetRequests.ts` |
-| Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
-| … +296 linhas — lista completa em `context.json` | |
+| … +299 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3040,7 +3051,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2434 testes em 195 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2454 testes em 198 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3125,9 +3136,11 @@ _nenhum item encontrado_
 | `src/test/focus-time-wiring.test.ts` | 9 | focus time - derivado da atividade ja coletada · deriva de keystroke_logs, nao cria coleta nova · isola por empresa e recusa quem nao pertence · usa os limiares configurados por empresa com default … |
 | `src/test/forensics-custody-wiring.test.ts` | 9 | forensics - pacote de custodia da prova · cria as tabelas do pacote com RLS e GRANT · exige admin nas RPCs que criam e verificam o pacote · o hash cobre a ordem e o recorte, nao so as linhas … |
 | `src/test/plan-change-requests.test.tsx` | 9 | usePlanChangeRequests · expõe o pedido pendente do usuário · grava o pedido com empresa, plano atual e status padrão do banco · não duplica pedido pendente: 23505 vira aviso, não erro … |
+| `src/test/rate-limit-front-consume.test.tsx` | 9 | toRateLimitState · le a linha devolvida por consume_rate_limit (TABLE vem como array) · linha vazia nao bloqueia: sem controle, libera degradado · liberado() nunca bloqueia … |
 | `src/test/api-monitor.test.ts` | 8 | apiMonitor · records a query metric · flags slow queries · tracks async operations … |
 | `src/test/dashboard-fuso-horario.test.tsx` | 8 | data civil local · localDateISO devolve o dia LOCAL, não o dia UTC · windowDates termina em hoje (local) e tem exatamente  · eixo X dos gráficos às 22:30 de Brasília … |
 | `src/test/geofence-events.test.tsx` | 8 | GeofenceEventsPanel · mostra os funcionários que estão dentro de uma área agora · lista entradas e saídas com área, dispositivo e horário · explica o vazio quando não há funcionário dentro de área … |
+| `src/test/rate-limit-escopo-empresa.test.tsx` | 8 | rate limit - escopo por empresa · carrega as empresas para o seletor de escopo · mantem o limite global e o da empresa como linhas distintas · cria limite de empresa com o company_id escolhido … |
 | `src/test/verify-report-publico.test.tsx` | 8 | VerifyReportPage · verifica pela edge pública, não pela tabela · sem assinatura informada não afirma que a assinatura confere · assinatura divergente avisa que o documento pode ter sido alterado … |
 | `src/components/security/__tests__/painel-seguranca.test.tsx` | 7 | aba de alertas de seguranca · oferece marcar como lido quando a acao esta disponivel · nao mostra a acao em alerta ja lido · dispara onMarkAsRead com o id do alerta … |
 | `src/hooks/__tests__/usePagination.test.ts` | 7 | usePagination · fatia a primeira pagina e calcula totais · nextPage e prevPage respeitam os limites · ultima pagina pode ter menos itens … |
@@ -3227,6 +3240,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Geofencing.test.tsx` | 3 | GeofencingPage · renders correctly · opens create dialog |
 | `src/pages/__tests__/Reports.test.tsx` | 3 | ReportsPage · renders correctly · shows empty state when no reports |
 | `src/test/edge-function-dashboard-metricas.test.tsx` | 3 | EdgeFunctionDashboard · deriva a taxa de sucesso dos logs em vez do literal 99.9% · mostra tracos em vez de NaN quando nao ha nenhum log |
+| `src/test/gamification-period.test.tsx` | 3 | useGamificationPage -- recorte por periodo · semana e mes somam points_history e reordenam o ranking · periodo Geral usa total_points acumulado e nao consulta points_history |
 | `src/test/geofence-occupancy-map.test.tsx` | 3 | GeofenceOccupancyMap · plota quem esta dentro usando a ultima coordenada do evento · explica quando quem esta dentro nao tem coordenada registrada |
 | `src/test/internet-access-rules-contract.test.tsx` | 3 | internet_access_rules - contrato com o banco · grava somente colunas que existem na tabela · le a tabela de regras e nao a tabela por colaborador |
 | `src/test/lightbox-screenshot.test.tsx` | 3 | ScreenshotDetailPage · abre a captura num lightbox com zoom · descreve a imagem para quem nao ve a foto |
@@ -3468,12 +3482,13 @@ _nenhum item encontrado_
 | linha da empresa e a global (20261202090000), e a lista deve mostrar | `src/hooks/useIntegrations.ts` |
 | @param modifiers - Array of modifier keys required | `src/hooks/useKeyboardShortcut.ts` |
 | Isencao e opcional: tabela ausente nao pode derrubar o relatorio inteiro. | `src/hooks/usePolicyAckPendings.ts` |
-| Client-side rate limit tracking | `src/hooks/useRateLimitByIP.ts` |
-| Check client-side rate limit first (fast path) | `src/hooks/useRateLimitByIP.ts` |
-| Initialize new rate limit window | `src/hooks/useRateLimitByIP.ts` |
-| Also check server-side rate limit for stricter control | `src/hooks/useRateLimitByIP.ts` |
+| * `true` quando o banco de limite falhou e a chamada passou sem controle. */ | `src/hooks/useRateLimit.ts` |
+| * Consome uma unidade do balde. Fail-open: se o banco de limite não responder, | `src/hooks/useRateLimit.ts` |
+| limite da empresa e do limite global, sem importar o plano. | `src/hooks/useRateLimitDashboardPage.ts` |
 | rate_limit_logs e somente service_role por RLS, entao a leitura passa pela | `src/hooks/useRateLimitDashboardPage.ts` |
 | edge rate-limit-logs, que exige usuario admin (ou a propria service_role). | `src/hooks/useRateLimitDashboardPage.ts` |
+| O teto efetivo tem tres niveis configuraveis: override da empresa, limite da | `src/hooks/useRateLimitDashboardPage.ts` |
+| empresa e limite global. Sem a lista de empresas o formulario so conseguia | `src/hooks/useRateLimitDashboardPage.ts` |
 | company_id nulo = limite global, igual ao default da tabela. | `src/hooks/useRateLimitDashboardPage.ts` |
 | Reauth required every 5 minutes for sensitive actions | `src/hooks/useReauthentication.ts` |
 | - RLS por company_id no banco; aqui apenas consultamos. | `src/hooks/useRecordingSessions.ts` |
@@ -3510,6 +3525,8 @@ _nenhum item encontrado_
 | * Vermelho no prazo vencido: e o unico estado com consequencia legal. */ | `src/pages/admin/DsarRequestsPage.tsx` |
 | * Ordenada por prazo, nao por data de criacao: o que importa aqui e o que vence | `src/pages/admin/DsarRequestsPage.tsx` |
 | ").limit(1).maybeSingle(), | `src/pages/admin/IntegrationsHealthPage.tsx` |
+| Valor do Select para o limite global: o Radix nao aceita string vazia. | `src/pages/admin/RateLimitDashboardPage.tsx` |
+| A unicidade e por (endpoint, empresa): o limite global e o da empresa A convivem. | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | Recomputar em nova serialização deve gerar mesmo hash (JSON estável no mesmo objeto). | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
 | Simular validação como o portal /verify-report faria: | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
 | `order('role').limit(1)` mantem 1 linha quando o usuario acumula mais de | `src/providers/AuthProvider.tsx` |
@@ -3616,5 +3633,7 @@ _nenhum item encontrado_
 | 3. Validação de entrada | `supabase/functions/upload-recording-chunk/index.ts` |
 | Rate-limit by IP to prevent brute-force enumeration of agent keys | `supabase/functions/validate-agent-key/index.ts` |
 | armazenada NAO e devolvida: quem tem apenas o identificador recebe | `supabase/functions/verify-report/index.ts` |
+| INTO v_settings FROM geo_blocking_settings LIMIT 1; | `supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql` |
+| INTO v_settings FROM geo_blocking_settings LIMIT 1; | `supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql` |
 | 9 policies de SELECT usavam USING (true), expondo dados de negocio de | `supabase/migrations/20261122030000_harden_violations_and_open_selects.sql` |
 | checagem no corpo: `has_role` nao pode ser contornada pelo chamador. | `supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql` |

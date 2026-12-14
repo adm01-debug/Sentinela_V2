@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9cce912f6` · branch `main` · 2026-12-14 17:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `02d0037921` · branch `main` · 2026-12-14 21:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -217,7 +217,7 @@
 | `whatsapp_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `whitelisted_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `work_schedules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `app_role` (enum) | admin, user |  | banco |
+| `app_role` (enum) | admin, user, Admin, Analyst, Manager, User |  | banco |
 | `siem_connector_type` (enum) | splunk_hec, microsoft_sentinel, syslog_cef, generic_webhook |  | banco |
 | `siem_event_type` (enum) | security_violation, dlp_incident, ueba_anomaly, auth_event, policy_change |  | banco |
 | `siem_outbox_status` (enum) | pending, sent, failed, dead_letter |  | banco |

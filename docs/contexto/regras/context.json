@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f9cce912f6f43778b154c899493fcc6e02991115",
+  "sha": "02d0037921086ccad543052a6a21d1218c88cedf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 17:37 UTC",
-  "files_total": 2192,
-  "code_files": 1846,
-  "code_lines": 237076
+  "generated_at": "2026-12-14 21:36 UTC",
+  "files_total": 2205,
+  "code_files": 1858,
+  "code_lines": 239436
  },
  "version": "1.3.2",
- "facts_hash": "82ac15b2f4dd8d57",
+ "facts_hash": "279fd8ba25ad6ef1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,8 +270,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 985,
-   ".tsx": 623,
-   ".sql": 186,
+   ".tsx": 626,
+   ".sql": 195,
    ".mjs": 38,
    ".py": 6,
    ".js": 5,
@@ -21640,16 +21640,6 @@
     "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql"
    },
    {
-    "name": "company_rate_limit_overrides_admin",
-    "table": "company_rate_limit_overrides",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id)",
-    "check": "has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id)",
-    "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql"
-   },
-   {
     "name": "rate_limit_violations_admin_read",
     "table": "rate_limit_violations",
     "cmd": "SELECT",
@@ -21898,6 +21888,26 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql"
+   },
+   {
+    "name": "company_rate_limit_overrides_admin",
+    "table": "company_rate_limit_overrides",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
+   },
+   {
+    "name": "company_rate_limit_overrides_membro_leitura",
+    "table": "company_rate_limit_overrides",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
    }
   ],
   "triggers": [
@@ -22890,6 +22900,49 @@
      "next_version"
     ]
    },
+   "is_country_blocked": {
+    "args": "p_country_code text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_settings RECORD; v_is_in_list BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN false; END IF; SELECT EXISTS ( SELECT 1 FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ) INTO v_is_in_list; IF v_settings.mode = 'blocklist' THEN RETURN v_is_in_list; ELSE RETURN NOT v_is_in_list; END IF; END;",
+    "raises": [],
+    "tables": [
+     "geo_blocking_settings",
+     "geo_blocks",
+     "v_is_in_list",
+     "v_settings"
+    ]
+   },
+   "get_geo_blocking_info": {
+    "args": "p_country_code text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_settings RECORD; v_block RECORD; v_is_blocked BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN jsonb_build_object('enabled', false, 'blocked', false); END IF; SELECT * INTO v_block FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND is_active = true AND (expires_at IS NULL OR expires_at > now()) LIMIT 1; v_is_blocked := is_country_blocked(p_country_code); RETURN jsonb_build_object( 'enabled', true, 'blocked', v_is_blocked, 'mode', v_settings.mode, 'reason', v_block.reason, 'block_vpn', v_settings.block_vpn, 'block_tor', v_settings.block_tor, 'block_proxy', v_settings.block_proxy ); END …",
+    "raises": [],
+    "tables": [
+     "geo_blocking_settings",
+     "geo_blocks",
+     "v_block",
+     "v_settings"
+    ]
+   },
+   "exec_sql": {
+    "args": "query text",
+    "returns": "SETOF json",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN RETURN QUERY EXECUTE format('SELECT row_to_json(t) FROM (%s) t', query); END;",
+    "raises": [],
+    "tables": []
+   },
    "enqueue_siem_event": {
     "args": "",
     "returns": "TRIGGER",
@@ -23232,10 +23285,10 @@
     "args": "_company_id uuid, _bucket_id text DEFAULT NULL",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203223000_multiregion_finops.sql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_region text; BEGIN SELECT coalesce( (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id = _bucket_id LIMIT 1), (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id IS NULL AND r.is_default LIMIT 1), (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id IS NULL LIMIT 1), (SELECT code FROM public.data_regions WHERE is_active ORDER BY code = 'us' DESC, code LIMIT 1) ) INTO v_region; RETURN ( SELECT jsonb_build_object( 'region_code', d.code, 'name', d.name, 'storage_endpoint', d.storage_endpoint ) FROM public.data_regions d WHERE d.code = v_reg …",
+    "body": "DECLARE v_region text; BEGIN PERFORM public.assert_company_access(_company_id); SELECT coalesce( (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id = _bucket_id LIMIT 1), (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id IS NULL AND r.is_default LIMIT 1), (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id IS NULL LIMIT 1), (SELECT code FROM public.data_regions WHERE is_active ORDER BY code = 'us' DESC, code LIMIT 1) ) INTO v_region; RETURN ( SELECT jsonb_build_object( 'region_code', d.code, 'name', d.name, 'storage_endpoint', d.storage_endpoin …",
     "raises": [],
     "tables": [
      "company_regions",
@@ -23300,11 +23353,11 @@
    "company_plan": {
     "args": "p_company_id uuid",
     "returns": "text",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT COALESCE( (SELECT CASE WHEN c.plan IN ('free', 'starter', 'professional', 'enterprise') THEN c.plan ELSE 'free' END FROM public.companies c WHERE c.id = p_company_id), 'free' );",
+    "body": "BEGIN IF p_company_id IS NOT NULL THEN PERFORM public.assert_company_access(p_company_id); END IF; RETURN COALESCE( (SELECT CASE WHEN c.plan IN ('free', 'starter', 'professional', 'enterprise') THEN c.plan ELSE 'free' END FROM public.companies c WHERE c.id = p_company_id), 'free' ); END;",
     "raises": [],
     "tables": [
      "companies"
@@ -23314,24 +23367,25 @@
     "args": "p_company_id uuid, p_endpoint text",
     "returns": "TABLE (max_requests integer, window_seconds integer, plan text, source text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql",
+    "src": "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_plan text := public.company_plan(p_company_id); v_endpoint text := COALESCE(NULLIF(trim(p_endpoint), ''), 'default'); BEGIN IF p_company_id IS NOT NULL THEN RETURN QUERY SELECT o.max_requests, COALESCE(o.window_seconds, 60), v_plan, 'company_override'::text FROM public.company_rate_limit_overrides o WHERE o.company_id = p_company_id AND o.endpoint = v_endpoint; IF FOUND THEN RETURN; END IF; END IF; RETURN QUERY SELECT r.max_requests, r.window_seconds, v_plan, 'plan'::text FROM public.plan_rate_limits r WHERE r.plan = v_plan AND r.endpoint = v_endpoint; IF FOUND THEN RETURN; END IF; RETURN QUERY SELECT r.max_requests, r.window_seconds, v_plan, 'plan_default'::text FROM public.plan_r …",
+    "body": "DECLARE v_plan text := public.company_plan(p_company_id); v_endpoint text := COALESCE(NULLIF(trim(p_endpoint), ''), 'default'); BEGIN IF p_company_id IS NOT NULL THEN RETURN QUERY SELECT o.max_requests, COALESCE(o.window_seconds, 60), v_plan, 'company_override'::text FROM public.company_rate_limit_overrides o WHERE o.company_id = p_company_id AND o.endpoint = v_endpoint; IF FOUND THEN RETURN; END IF; RETURN QUERY SELECT s.max_requests, s.window_seconds, v_plan, 'company_setting'::text FROM public.rate_limit_settings s WHERE s.company_id = p_company_id AND s.endpoint = v_endpoint AND s.is_active; IF FOUND THEN RETURN; END IF; END IF; RETURN QUERY SELECT s.max_requests, s.window_seconds, v_pla …",
     "raises": [],
     "tables": [
      "company_rate_limit_overrides",
-     "plan_rate_limits"
+     "plan_rate_limits",
+     "rate_limit_settings"
     ]
    },
    "consume_rate_limit": {
     "args": "p_bucket_key text, p_endpoint text, p_company_id uuid DEFAULT NULL, p_max_override integer DEFAULT NULL, p_window_override integer DEFAULT NULL",
-    "returns": "TABLE (allowed boolean, hits integer, max_requests integer, remaining integer, reset_at timestamptz, retry_after integer, plan text, source text)",
+    "returns": "TABLE (\n  allowed boolean,\n  hits integer,\n  max_requests integer,\n  remaining integer,\n  reset_at timestamp with time zone,\n  retry_after integer,\n  plan text,\n  source text\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_lim record; v_window integer; v_max integer; v_start timestamptz; v_hits integer; v_key text := COALESCE(NULLIF(trim(p_bucket_key), ''), 'anon'); v_endpoint text := COALESCE(NULLIF(trim(p_endpoint), ''), 'default'); BEGIN SELECT * INTO v_lim FROM public.resolve_rate_limit(p_company_id, v_endpoint); v_max := COALESCE(p_max_override, v_lim.max_requests); v_window := GREATEST(1, COALESCE(p_window_override, v_lim.window_seconds)); v_start := to_timestamp(floor(extract(epoch FROM now()) / v_window) * v_window); DELETE FROM public.rate_limit_buckets b WHERE b.bucket_key = v_key AND b.endpoint = v_endpoint AND b.bucket_start < v_start; INSERT INTO public.rate_limit_buckets (bucket_key, en …",
+    "body": "DECLARE v_lim record; v_window integer; v_max integer; v_start timestamptz; v_hits integer; v_key text := COALESCE(NULLIF(trim(p_bucket_key), ''), 'anon'); v_endpoint text := COALESCE(NULLIF(trim(p_endpoint), ''), 'default'); BEGIN IF p_company_id IS NOT NULL THEN PERFORM public.assert_company_access(p_company_id); END IF; SELECT * INTO v_lim FROM public.resolve_rate_limit(p_company_id, v_endpoint); v_max := COALESCE(p_max_override, v_lim.max_requests); v_window := GREATEST(1, COALESCE(p_window_override, v_lim.window_seconds)); v_start := to_timestamp(floor(extract(epoch FROM now()) / v_window) * v_window); DELETE FROM public.rate_limit_buckets b WHERE b.bucket_key = v_key AND b.endpoint = v …",
     "raises": [],
     "tables": [
      "SET",
@@ -23346,10 +23400,10 @@
     "args": "p_bucket_key text, p_endpoint text, p_company_id uuid DEFAULT NULL, p_hits integer DEFAULT NULL, p_limit_max integer DEFAULT NULL, p_window_seconds integer DEFAULT NULL, p_plan text DEFAULT NULL",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN INSERT INTO public.rate_limit_violations ( company_id, bucket_key, endpoint, plan, limit_max, hits, window_seconds ) VALUES ( p_company_id, COALESCE(p_bucket_key, 'anon'), COALESCE(p_endpoint, 'default'), p_plan, COALESCE(p_limit_max, 0), COALESCE(p_hits, 0), COALESCE(p_window_seconds, 60) ); END;",
+    "body": "BEGIN IF p_company_id IS NOT NULL THEN PERFORM public.assert_company_access(p_company_id); END IF; INSERT INTO public.rate_limit_violations ( company_id, bucket_key, endpoint, plan, limit_max, hits, window_seconds ) VALUES ( p_company_id, COALESCE(p_bucket_key, 'anon'), COALESCE(p_endpoint, 'default'), p_plan, COALESCE(p_limit_max, 0), COALESCE(p_hits, 0), COALESCE(p_window_seconds, 60) ); END;",
     "raises": [],
     "tables": [
      "rate_limit_violations"
@@ -23436,10 +23490,10 @@
     "args": "p_title text, p_reason text, p_from_seq bigint, p_to_seq bigint, p_company_id uuid DEFAULT NULL, p_filter_module text DEFAULT NULL, p_filter_action text DEFAULT NULL, p_filter_entity_id text DEFAULT N …",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_id uuid; v_count integer; v_first text; v_last text; v_hash text; v_manifest text; BEGIN IF NOT has_role(auth.uid(), 'admin'::app_role) THEN RAISE EXCEPTION 'insufficient_privilege: so admin cria pacote de custodia' USING ERRCODE = '42501'; END IF; IF COALESCE(trim(p_title), '') = '' OR COALESCE(trim(p_reason), '') = '' THEN RAISE EXCEPTION 'titulo e motivo do pedido sao obrigatorios' USING ERRCODE = '22023'; END IF; IF p_to_seq < p_from_seq THEN RAISE EXCEPTION 'intervalo invalido: % a %', p_from_seq, p_to_seq USING ERRCODE = '22023'; END IF; INSERT INTO public.evidence_exports ( company_id, title, reason, scope_from_seq, scope_to_seq, filter_module, filter_action, filter_entity_i …",
+    "body": "DECLARE v_id uuid; v_count integer; v_first text; v_last text; v_hash text; v_manifest text; BEGIN PERFORM public.assert_company_access(p_company_id); IF NOT has_role(auth.uid(), 'admin'::app_role) THEN RAISE EXCEPTION 'insufficient_privilege: so admin cria pacote de custodia' USING ERRCODE = '42501'; END IF; IF COALESCE(trim(p_title), '') = '' OR COALESCE(trim(p_reason), '') = '' THEN RAISE EXCEPTION 'titulo e motivo do pedido sao obrigatorios' USING ERRCODE = '22023'; END IF; IF p_to_seq < p_from_seq THEN RAISE EXCEPTION 'intervalo invalido: % a %', p_from_seq, p_to_seq USING ERRCODE = '22023'; END IF; INSERT INTO public.evidence_exports ( company_id, title, reason, scope_from_seq, scope_t …",
     "raises": [
      "insufficient_privilege: so admin cria pacote de custodia",
      "titulo e motivo do pedido sao obrigatorios",
@@ -23535,11 +23589,11 @@
    "benchmark_settings_for": {
     "args": "_company_id uuid",
     "returns": "TABLE (janela_dias integer, minimo_registros integer)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203242000_benchmarking_normalizado.sql",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT COALESCE(s.janela_dias, 30), COALESCE(s.minimo_registros, 3) FROM (SELECT 1) AS x LEFT JOIN public.benchmark_settings s ON s.company_id = _company_id",
+    "body": "BEGIN PERFORM public.assert_company_access(_company_id); RETURN QUERY SELECT COALESCE(s.janela_dias, 30), COALESCE(s.minimo_registros, 3) FROM (SELECT 1) AS x LEFT JOIN public.benchmark_settings s ON s.company_id = _company_id; END;",
     "raises": [],
     "tables": [
      "benchmark_settings"
@@ -23547,12 +23601,12 @@
    },
    "benchmark_sectors": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 29",
-    "returns": "TABLE (\n  setor                      text,\n  headcount                  integer,\n  dias_com_registro          integer,\n  produtivo_seg              bigint,\n  improdutivo_seg            bigint,\n  neutro_seg                 bigint,\n  produtivo_pct              numeric,\n  jornada_ativa_diaria_seg   numeric,\n  indice                     numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203242000_benchmarking_normalizado.sql",
+    "returns": "TABLE (\n  setor text,\n  headcount integer,\n  dias_com_registro integer,\n  produtivo_seg bigint,\n  improdutivo_seg bigint,\n  neutro_seg bigint,\n  produtivo_pct numeric,\n  jornada_ativa_diaria_seg numeric,\n  indice numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH filtrado AS ( SELECT pl.employee_name, pl.recorded_date::date AS dia, pl.productive_time_seconds::bigint AS produtivo, pl.unproductive_time_seconds::bigint AS improdutivo, pl.neutral_time_seconds::bigint AS neutro FROM public.productivity_logs pl WHERE pl.company_id = p_company_id AND pl.recorded_date BETWEEN p_de AND p_ate ), setor_de AS ( SELECT DISTINCT ON (tm.employee_name) tm.employee_name, t.name AS setor FROM public.team_members tm JOIN public.teams t ON t.id = tm.team_id WHERE t.company_id = p_company_id ORDER BY tm.employee_name, t.id ), por_pessoa_dia AS ( SELECT COALESCE(s.setor, 'Sem setor') AS setor, f.employee_name, f.dia, SUM(f.produtivo) AS produtivo, SUM(f.improdutivo) …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH filtrado AS ( SELECT pl.employee_name, pl.recorded_date::date AS dia, pl.productive_time_seconds::bigint AS produtivo, pl.unproductive_time_seconds::bigint AS improdutivo, pl.neutral_time_seconds::bigint AS neutro FROM public.productivity_logs pl WHERE pl.company_id = p_company_id AND pl.recorded_date BETWEEN p_de AND p_ate ), setor_de AS ( SELECT DISTINCT ON (tm.employee_name) tm.employee_name, t.name AS setor FROM public.team_members tm JOIN public.teams t ON t.id = tm.team_id WHERE t.company_id = p_company_id ORDER BY tm.employee_name, t.id ), por_pessoa_dia AS ( SELECT COALESCE(s.setor, 'Sem setor') AS setor, f.e …",
     "raises": [],
     "tables": [
      "agregado",
@@ -23568,12 +23622,12 @@
    },
    "benchmark_sector_series": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 29",
-    "returns": "TABLE (dia date, setor text, produtivo_pct numeric, colaboradores integer)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203242000_benchmarking_normalizado.sql",
+    "returns": "TABLE (\n  dia date,\n  setor text,\n  produtivo_pct numeric,\n  colaboradores integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH filtrado AS ( SELECT pl.employee_name, pl.recorded_date::date AS dia, pl.productive_time_seconds::bigint AS produtivo, (pl.productive_time_seconds + pl.unproductive_time_seconds + pl.neutral_time_seconds)::bigint AS total FROM public.productivity_logs pl WHERE pl.company_id = p_company_id AND pl.recorded_date BETWEEN p_de AND p_ate ), setor_de AS ( SELECT DISTINCT ON (tm.employee_name) tm.employee_name, t.name AS setor FROM public.team_members tm JOIN public.teams t ON t.id = tm.team_id WHERE t.company_id = p_company_id ORDER BY tm.employee_name, t.id ) SELECT f.dia, COALESCE(s.setor, 'Sem setor') AS setor, CASE WHEN SUM(f.total) = 0 THEN 0::numeric ELSE round(SUM(f.produtivo)::numeric …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH filtrado AS ( SELECT pl.employee_name, pl.recorded_date::date AS dia, pl.productive_time_seconds::bigint AS produtivo, (pl.productive_time_seconds + pl.unproductive_time_seconds + pl.neutral_time_seconds)::bigint AS total FROM public.productivity_logs pl WHERE pl.company_id = p_company_id AND pl.recorded_date BETWEEN p_de AND p_ate ), setor_de AS ( SELECT DISTINCT ON (tm.employee_name) tm.employee_name, t.name AS setor FROM public.team_members tm JOIN public.teams t ON t.id = tm.team_id WHERE t.company_id = p_company_id ORDER BY tm.employee_name, t.id ) SELECT f.dia, COALESCE(s.setor, 'Sem setor') AS setor, CASE WHEN …",
     "raises": [],
     "tables": [
      "filtrado",
@@ -23586,11 +23640,11 @@
    "process_mining_settings_for": {
     "args": "_company_id uuid",
     "returns": "TABLE (custo_hora numeric, sla_horas integer)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203243000_process_mining_roi.sql",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT COALESCE(s.custo_hora, 80.00), COALESCE(s.sla_horas, 48) FROM (SELECT 1) AS x LEFT JOIN public.process_mining_settings s ON s.company_id = _company_id",
+    "body": "BEGIN PERFORM public.assert_company_access(_company_id); RETURN QUERY SELECT COALESCE(s.custo_hora, 80.00), COALESCE(s.sla_horas, 48) FROM (SELECT 1) AS x LEFT JOIN public.process_mining_settings s ON s.company_id = _company_id; END;",
     "raises": [],
     "tables": [
      "process_mining_settings"
@@ -23598,12 +23652,12 @@
    },
    "process_incident_paths": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89",
-    "returns": "TABLE (\n  violation_id       uuid,\n  caminho            text,\n  etapas             integer,\n  completa           boolean,\n  com_quebra_ordem   boolean,\n  horas_ate_notificar    numeric,\n  horas_ate_reconhecer   numeric,\n  horas_ate_resolver     numeric,\n  horas_total            numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203243000_process_mining_roi.sql",
+    "returns": "TABLE (\n  violation_id uuid,\n  caminho text,\n  etapas integer,\n  completa boolean,\n  com_quebra_ordem boolean,\n  horas_ate_notificar numeric,\n  horas_ate_reconhecer numeric,\n  horas_ate_resolver numeric,\n  horas_total numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH base AS ( SELECT sv.id, sv.created_at, sv.employee_notified_at, sv.employee_acknowledged_at, sv.resolved_at FROM public.security_violations sv WHERE sv.company_id = p_company_id AND sv.created_at::date BETWEEN p_de AND p_ate ), marcado AS ( SELECT b.id, b.created_at, b.employee_notified_at, b.employee_acknowledged_at, b.resolved_at, ( (b.employee_notified_at IS NOT NULL AND b.employee_notified_at < b.created_at) OR (b.employee_acknowledged_at IS NOT NULL AND b.employee_acknowledged_at < COALESCE(b.employee_notified_at, b.created_at)) OR (b.resolved_at IS NOT NULL AND b.resolved_at < COALESCE(b.employee_acknowledged_at, b.employee_notified_at, b.created_at)) ) AS quebra, concat_ws(' > ', …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH base AS ( SELECT sv.id, sv.created_at, sv.employee_notified_at, sv.employee_acknowledged_at, sv.resolved_at FROM public.security_violations sv WHERE sv.company_id = p_company_id AND sv.created_at::date BETWEEN p_de AND p_ate ), marcado AS ( SELECT b.id, b.created_at, b.employee_notified_at, b.employee_acknowledged_at, b.resolved_at, ( (b.employee_notified_at IS NOT NULL AND b.employee_notified_at < b.created_at) OR (b.employee_acknowledged_at IS NOT NULL AND b.employee_acknowledged_at < COALESCE(b.employee_notified_at, b.created_at)) OR (b.resolved_at IS NOT NULL AND b.resolved_at < COALESCE(b.employee_acknowledged_a …",
     "raises": [],
     "tables": [
      "base",
@@ -23613,12 +23667,12 @@
    },
    "process_funnel": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89",
-    "returns": "TABLE (\n  etapa              text,\n  ordem              integer,\n  incidentes         integer,\n  pct_do_anterior    numeric,\n  media_horas_etapa  numeric,\n  p95_horas_etapa    numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203243000_process_mining_roi.sql",
+    "returns": "TABLE (\n  etapa text,\n  ordem integer,\n  incidentes integer,\n  pct_do_anterior numeric,\n  media_horas_etapa numeric,\n  p95_horas_etapa numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ), duracoes AS ( SELECT 1 AS ordem, 'detectado'::text AS etapa, COUNT(*)::integer AS incidentes, NULL::numeric AS media_horas, NULL::numeric AS p95_horas FROM p UNION ALL SELECT 2, 'notificado', COUNT(*)::integer, round(AVG(horas_ate_notificar), 2), round(percentile_cont(0.95) WITHIN GROUP (ORDER BY horas_ate_notificar)::numeric, 2) FROM p WHERE horas_ate_notificar IS NOT NULL UNION ALL SELECT 3, 'reconhecido', COUNT(*)::integer, round(AVG(horas_ate_reconhecer), 2), round(percentile_cont(0.95) WITHIN GROUP (ORDER BY horas_ate_reconhecer)::numeric, 2) FROM p WHERE horas_ate_reconhecer IS NOT NULL UNION ALL SELE …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ), duracoes AS ( SELECT 1 AS ordem, 'detectado'::text AS etapa, COUNT(*)::integer AS incidentes, NULL::numeric AS media_horas, NULL::numeric AS p95_horas FROM p UNION ALL SELECT 2, 'notificado', COUNT(*)::integer, round(AVG(horas_ate_notificar), 2), round(percentile_cont(0.95) WITHIN GROUP (ORDER BY horas_ate_notificar)::numeric, 2) FROM p WHERE horas_ate_notificar IS NOT NULL UNION ALL SELECT 3, 'reconhecido', COUNT(*)::integer, round(AVG(horas_ate_reconhecer), 2), round(percentile_cont(0.95) WITHIN GROUP (ORDER BY horas_ate_reconhecer)::n …",
     "raises": [],
     "tables": [
      "duracoes",
@@ -23628,12 +23682,12 @@
    },
    "process_roi": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89",
-    "returns": "TABLE (\n  incidentes         integer,\n  incidentes_resolvidos integer,\n  horas_economizadas numeric,\n  valor_economizado  numeric,\n  custo_hora         numeric,\n  sla_horas          integer,\n  dentro_do_sla      integer,\n  pct_dentro_do_sla  numeric,\n  horas_por_incidente numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203243000_process_mining_roi.sql",
+    "returns": "TABLE (\n  incidentes integer,\n  incidentes_resolvidos integer,\n  horas_economizadas numeric,\n  valor_economizado numeric,\n  custo_hora numeric,\n  sla_horas integer,\n  dentro_do_sla integer,\n  pct_dentro_do_sla numeric,\n  horas_por_incidente numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH cfg AS ( SELECT * FROM public.process_mining_settings_for(p_company_id) ), p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ), res AS ( SELECT * FROM p WHERE horas_total IS NOT NULL ) SELECT (SELECT COUNT(*)::integer FROM p), (SELECT COUNT(*)::integer FROM res), COALESCE((SELECT round(SUM(horas_total), 2) FROM res), 0::numeric), COALESCE((SELECT round(SUM(r.horas_total), 2) FROM res r) * c.custo_hora, 0::numeric), c.custo_hora, c.sla_horas, COALESCE((SELECT COUNT(*)::integer FROM res WHERE horas_total <= c.sla_horas), 0), CASE WHEN (SELECT COUNT(*) FROM res) = 0 THEN NULL ELSE COALESCE(round( (SELECT COUNT(*) FROM res WHERE horas_total <= c.sla_horas)::numer …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH cfg AS ( SELECT * FROM public.process_mining_settings_for(p_company_id) ), p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ), res AS ( SELECT * FROM p WHERE horas_total IS NOT NULL ) SELECT (SELECT COUNT(*)::integer FROM p), (SELECT COUNT(*)::integer FROM res), COALESCE((SELECT round(SUM(horas_total), 2) FROM res), 0::numeric), COALESCE((SELECT round(SUM(r.horas_total), 2) FROM res r) * c.custo_hora, 0::numeric), c.custo_hora, c.sla_horas, COALESCE((SELECT COUNT(*)::integer FROM res WHERE horas_total <= c.sla_horas), 0), CASE WHEN (SELECT COUNT(*) FROM res) = 0 THEN NULL ELSE COALESCE(ro …",
     "raises": [],
     "tables": [
      "cfg",
@@ -23645,12 +23699,12 @@
    },
    "process_risk_alerts": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89",
-    "returns": "TABLE (codigo text, descricao text, afetados integer, ordem integer)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203243000_process_mining_roi.sql",
+    "returns": "TABLE (\n  codigo text,\n  descricao text,\n  afetados integer,\n  ordem integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH cfg AS ( SELECT * FROM public.process_mining_settings_for(p_company_id) ), p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ) SELECT 'sem_notificacao'::text, 'Incidente criado sem o empregado ter sido notificado'::text, COUNT(*)::integer, 1 FROM p WHERE horas_ate_notificar IS NULL UNION ALL SELECT 'quebra_ordem', 'Etapa registrada antes da anterior (timestamps fora de ordem)', COUNT(*)::integer, 2 FROM p WHERE com_quebra_ordem UNION ALL SELECT 'aberto_alem_sla', 'Incidente sem resolucao alem do SLA configurado', COUNT(*)::integer, 3 FROM p, cfg c WHERE horas_total IS NULL AND (EXTRACT(EPOCH FROM (now() - (SELECT MIN(created_at) FROM security_violations sv WH …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH cfg AS ( SELECT * FROM public.process_mining_settings_for(p_company_id) ), p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ) SELECT 'sem_notificacao'::text, 'Incidente criado sem o empregado ter sido notificado'::text, COUNT(*)::integer, 1 FROM p WHERE horas_ate_notificar IS NULL UNION ALL SELECT 'quebra_ordem', 'Etapa registrada antes da anterior (timestamps fora de ordem)', COUNT(*)::integer, 2 FROM p WHERE com_quebra_ordem UNION ALL SELECT 'aberto_alem_sla', 'Incidente sem resolucao alem do SLA configurado', COUNT(*)::integer, 3 FROM p, cfg c WHERE horas_total IS NULL AND (EXTRACT(EPO …",
     "raises": [],
     "tables": [
      "p",
@@ -23689,6 +23743,20 @@
      "produtos_espelho"
     ]
    },
+   "assert_company_access": {
+    "args": "p_company_id uuid",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_role text := COALESCE( NULLIF(current_setting('request.jwt.claim.role', true), ''), NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '' ); BEGIN IF p_company_id IS NULL THEN RAISE EXCEPTION 'company_id obrigatorio' USING ERRCODE = '22023'; END IF; IF v_role = 'service_role' THEN RETURN p_company_id; END IF; IF v_uid IS NULL THEN RETURN p_company_id; END IF; IF NOT public.user_in_company(v_uid, p_company_id) THEN RAISE EXCEPTION 'insufficient_privilege: empresa fora do escopo do usuario' USING ERRCODE = '42501'; END IF; RETURN p_company_id; END;",
+    "raises": [
+     "company_id obrigatorio",
+     "insufficient_privilege: empresa fora do escopo do usuario"
+    ],
+    "tables": []
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -23701,39 +23769,6 @@
     "tables": []
    },
    "Returns": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "exec_sql": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "get_geo_blocking_info": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "is_country_blocked": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -23759,7 +23794,11 @@
   "enums": {
    "app_role": [
     "admin",
-    "user"
+    "user",
+    "Admin",
+    "Analyst",
+    "Manager",
+    "User"
    ],
    "siem_connector_type": [
     "splunk_hec",
@@ -25811,6 +25850,14 @@
     "body": "SELECT DISTINCT ON (entity_type, entity_id) id, entity_type, entity_id, version_number, data, changed_by, changed_at, change_summary FROM public.entity_versions ORDER BY entity_type, entity_id, version_number DESC",
     "src": "supabase/migrations/20261120133000_complete_entity_versions.sql"
    },
+   "activities": {
+    "body": "SELECT id, user_id AS employee_id, activity_type, description, entity_type, entity_id, created_at, NULL::numeric AS productivity_score FROM public.activity_logs",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   "violations": {
+    "body": "SELECT id, employee_name, policy_name, violation_type, severity, description, device, ip_address, read, created_at, screenshot_url, location, notified_employee, notified_admin, status, assigned_to, resolved_at, resolved_by, company_id, resolution_notes, employee_notified_at, employee_acknowledged_at, employee_ack_reason, employee_ack_signature, employee_ack_ip, employee_ack_device, dispute_status FROM public.security_violations",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
    "slack_webhook_mttr": {
     "body": "WITH recoveries AS ( SELECT d.integration_id, i.name AS integration_name, d.created_at AS pause_time, ( SELECT MIN(r.replayed_at) FROM public.slack_notification_dlq r WHERE r.integration_id = d.integration_id AND r.replay_success = true AND r.replayed_at > d.created_at ) AS recovered_at FROM public.slack_notification_dlq d JOIN public.slack_integrations i ON i.id = d.integration_id WHERE d.permanent = true ), durations AS ( SELECT integration_id, integration_name, EXTRACT(EPOCH FROM (recovered_at - pause_time)) AS seconds_to_recover FROM recoveries WHERE recovered_at IS NOT NULL ) SELECT integ …",
     "src": "supabase/migrations/20260723160924_fcd89e01-e870-403c-92ff-9f0d7cebf3a9.sql"
@@ -25846,6 +25893,7 @@
    "supabase/migrations/20251218164131_5f4d0d38-c69f-481c-ac9d-9ab0126ee26b.sql",
    "supabase/migrations/20251218173004_db83275a-b74f-46f5-bf6a-422a9a78b5ed.sql",
    "supabase/migrations/20251218181011_cb0774eb-dc82-4592-b023-eed1681f9360.sql",
+   "supabase/migrations/20251218210000_app_role_valores_de_producao.sql",
    "supabase/migrations/20251218212804_5e721e21-b56a-4303-9da1-94af26339c40.sql",
    "supabase/migrations/20251218212820_592b3cec-6504-44c6-8e8b-9d72f7da4856.sql",
    "supabase/migrations/20251219112116_5e8aef75-cd42-465e-b26e-3cb835de1741.sql",
@@ -25875,6 +25923,7 @@
    "supabase/migrations/20251231131348_ee4f9e13-caea-404e-814c-f6a7c417ad55.sql",
    "supabase/migrations/20260102000000_activity_logs.sql",
    "supabase/migrations/20260102000001_crud_improvements.sql",
+   "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
    "supabase/migrations/20260306010457_7bc944d2-73e2-40d4-b5f7-4404cf71a55b.sql",
    "supabase/migrations/20260306010515_c48c5231-9e24-4471-ab22-42db23523e36.sql",
    "supabase/migrations/20260315143717_12d8c120-6b08-4d2e-8e95-741982da3860.sql",
@@ -25994,6 +26043,13 @@
    "supabase/migrations/20261212220000_cron_sync_fonte_por_fonte.sql",
    "supabase/migrations/20261212230000_search_path_security_definer.sql",
    "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql",
+   "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql",
+   "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
+   "supabase/migrations/20261214143000_session_recordings_sem_mock_nem_anon.sql",
+   "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql",
+   "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql",
+   "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql",
+   "supabase/migrations/20261215140000_restaura_ranking_gamificacao_arquivado.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -26255,6 +26311,78 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20260102000001_crud_improvements.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "activities",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "activities",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "violations",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "exec_sql",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "exec_sql",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_country_blocked",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_geo_blocking_info",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_country_blocked",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_geo_blocking_info",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
    },
    {
     "kind": "revoke",
@@ -28471,6 +28599,286 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261207040000_vincular_espelhos_em_lote.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "audit_logs_seal",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "backup_health",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "benchmark_sector_series",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "benchmark_sectors",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "benchmark_settings_for",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "company_plan",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "consume_rate_limit",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "create_evidence_export",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "dr_drill_status",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "dr_fill_metrics",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "evidence_manifest_for",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "focus_blocks_for_day",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "focus_daily_summary",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "focus_thresholds",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "log_company_region_change",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "log_rate_limit_violation",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "preenche_company_id_do_criador",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "preenche_company_id_do_funcionario",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_funnel",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_incident_paths",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_mining_settings_for",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_risk_alerts",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_roi",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "record_backup_probe",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "resolve_rate_limit",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sso_sync_provider_domains",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "verify_evidence_export",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_company_access",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_company_access",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "session_recordings",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261214143000_session_recordings_sem_mock_nem_anon.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolve_rate_limit",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "company_rate_limit_overrides",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "company_rate_limit_overrides",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "password_reset_requests",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "policy_acknowledgments",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql"
    }
   ],
   "raises": [
@@ -28555,26 +28963,6 @@
     "src": "supabase/migrations/20261203233000_ha_failover_rto_rpo.sql"
    },
    {
-    "function": "create_evidence_export",
-    "msg": "insufficient_privilege: so admin cria pacote de custodia",
-    "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql"
-   },
-   {
-    "function": "create_evidence_export",
-    "msg": "titulo e motivo do pedido sao obrigatorios",
-    "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql"
-   },
-   {
-    "function": "create_evidence_export",
-    "msg": "intervalo invalido: % a %",
-    "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql"
-   },
-   {
-    "function": "create_evidence_export",
-    "msg": "nenhum registro de auditoria no intervalo/filtro informado",
-    "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql"
-   },
-   {
     "function": "verify_evidence_export",
     "msg": "insufficient_privilege: so admin verifica pacote de custodia",
     "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql"
@@ -28593,6 +28981,36 @@
     "function": "focus_daily_summary",
     "msg": "insufficient_privilege: sem acesso a empresa",
     "src": "supabase/migrations/20261203241000_focus_time.sql"
+   },
+   {
+    "function": "assert_company_access",
+    "msg": "company_id obrigatorio",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "assert_company_access",
+    "msg": "insufficient_privilege: empresa fora do escopo do usuario",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "create_evidence_export",
+    "msg": "insufficient_privilege: so admin cria pacote de custodia",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "create_evidence_export",
+    "msg": "titulo e motivo do pedido sao obrigatorios",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "create_evidence_export",
+    "msg": "intervalo invalido: % a %",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "create_evidence_export",
+    "msg": "nenhum registro de auditoria no intervalo/filtro informado",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
    }
   ],
   "seed": [],
@@ -29142,8 +29560,11 @@
     "invokes_transitive": [
      "ocr-screenshot"
     ],
-    "rpc_transitive": [],
-    "deps_count": 39
+    "rpc_transitive": [
+     "consume_rate_limit",
+     "get_user_company_id"
+    ],
+    "deps_count": 40
    },
    {
     "path": "/organization/chart",
@@ -34388,8 +34809,8 @@
     "file": "src/hooks/useRafState.ts"
    },
    {
-    "name": "useRateLimitByIP",
-    "file": "src/hooks/useRateLimitByIP.ts"
+    "name": "useRateLimit",
+    "file": "src/hooks/useRateLimit.ts"
    },
    {
     "name": "useRateLimitDashboardPage",
@@ -35972,7 +36393,7 @@
   {
    "module": "src/components",
    "files": 392,
-   "lines": 45528,
+   "lines": 45541,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -36286,7 +36707,7 @@
   {
    "module": "src/hooks",
    "files": 513,
-   "lines": 41506,
+   "lines": 41649,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36302,6 +36723,7 @@
     "click_logs",
     "colaboradores_espelho",
     "companies",
+    "company_rate_limit_overrides",
     "company_region_history",
     "company_regions",
     "compliance_controls",
@@ -36591,7 +37013,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 9353,
+   "lines": 9410,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -36764,7 +37186,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 36216,
+   "lines": 36567,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37174,8 +37596,8 @@
   },
   {
    "module": "src/test",
-   "files": 139,
-   "lines": 23274,
+   "files": 142,
+   "lines": 23766,
    "tables": [
     "application_rules",
     "badges",
@@ -37287,6 +37709,7 @@
     "src/test/forensics-custody-wiring.test.ts",
     "src/test/forms.test.tsx",
     "src/test/gamification-award-badge.test.tsx",
+    "src/test/gamification-period.test.tsx",
     "src/test/gap-audit.test.ts",
     "src/test/geofence-events.test.tsx",
     "src/test/geofence-occupancy-map.test.tsx",
@@ -37311,8 +37734,7 @@
     "src/test/monitoring-policies-page.test.tsx",
     "src/test/multiregion-finops-wiring.test.ts",
     "src/test/notificacoes-leitura.test.ts",
-    "src/test/observability.test.ts",
-    "src/test/osm-map.test.tsx"
+    "src/test/observability.test.ts"
    ]
   },
   {
@@ -37807,8 +38229,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 173,
-   "lines": 15087,
+   "files": 182,
+   "lines": 16391,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37840,6 +38262,7 @@
     "supabase/migrations/20251218164131_5f4d0d38-c69f-481c-ac9d-9ab0126ee26b.sql",
     "supabase/migrations/20251218173004_db83275a-b74f-46f5-bf6a-422a9a78b5ed.sql",
     "supabase/migrations/20251218181011_cb0774eb-dc82-4592-b023-eed1681f9360.sql",
+    "supabase/migrations/20251218210000_app_role_valores_de_producao.sql",
     "supabase/migrations/20251218212804_5e721e21-b56a-4303-9da1-94af26339c40.sql",
     "supabase/migrations/20251218212820_592b3cec-6504-44c6-8e8b-9d72f7da4856.sql",
     "supabase/migrations/20251219112116_5e8aef75-cd42-465e-b26e-3cb835de1741.sql",
@@ -37869,6 +38292,7 @@
     "supabase/migrations/20251231131348_ee4f9e13-caea-404e-814c-f6a7c417ad55.sql",
     "supabase/migrations/20260102000000_activity_logs.sql",
     "supabase/migrations/20260102000001_crud_improvements.sql",
+    "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
     "supabase/migrations/20260306010457_7bc944d2-73e2-40d4-b5f7-4404cf71a55b.sql",
     "supabase/migrations/20260306010515_c48c5231-9e24-4471-ab22-42db23523e36.sql",
     "supabase/migrations/20260315143717_12d8c120-6b08-4d2e-8e95-741982da3860.sql",
@@ -37892,9 +38316,7 @@
     "supabase/migrations/20260715180708_a1179abe-d769-4d5b-90d7-42b8d446e3ea.sql",
     "supabase/migrations/20260715184443_aa4cd186-6f8a-45ce-ada4-7707b878b413.sql",
     "supabase/migrations/20260715185405_3c71c03b-8f5d-4fec-83ca-014b21f7a645.sql",
-    "supabase/migrations/20260715190144_598eeb93-7d39-4b75-b12c-07d8e886c801.sql",
-    "supabase/migrations/20260715200657_9708dbaa-d97f-4645-bcf5-bee93f275f34.sql",
-    "supabase/migrations/20260723105701_de2f4c70-4a27-495d-9ffb-e3b6df81ebe7.sql"
+    "supabase/migrations/20260715190144_598eeb93-7d39-4b75-b12c-07d8e886c801.sql"
    ]
   }
  ],
@@ -38107,6 +38529,7 @@
      "src/hooks/useBilling.ts",
      "src/hooks/useDLPRedactionLogPage.ts",
      "src/hooks/useFocusTime.ts",
+     "src/hooks/useRateLimitDashboardPage.ts",
      "src/hooks/useRecordingStorageCost.ts",
      "src/hooks/useRetentionPoliciesPage.ts",
      "src/pages/OrgChartPage.tsx",
@@ -38118,6 +38541,17 @@
      "src/providers/TenantThemeProvider.tsx",
      "src/test/data-operations.test.ts",
      "supabase/functions/dlp-policy-sync/index.ts"
+    ]
+   },
+   "company_rate_limit_overrides": {
+    "select": [
+     "src/hooks/useRateLimitDashboardPage.ts"
+    ],
+    "upsert": [
+     "src/hooks/useRateLimitDashboardPage.ts"
+    ],
+    "delete": [
+     "src/hooks/useRateLimitDashboardPage.ts"
     ]
    },
    "company_region_history": {
@@ -38892,7 +39326,8 @@
    "points_history": {
     "select": [
      "src/hooks/useEmployeeGamification.ts",
-     "src/hooks/useGamification.ts"
+     "src/hooks/useGamification.ts",
+     "src/hooks/useGamificationPage.ts"
     ],
     "insert": [
      "src/hooks/useGamification.ts",
@@ -39942,6 +40377,10 @@
     "plan",
     "settings",
     "slug"
+   ],
+   "company_rate_limit_overrides": [
+    "company_id",
+    "endpoint"
    ],
    "company_region_history": [
     "bucket_id",
@@ -41234,10 +41673,10 @@
     "src/hooks/useBenchmarking.ts"
    ],
    "check_rate_limit": [
-    "src/hooks/useRateLimitByIP.ts",
     "supabase/functions/slack-fallback-test/index.ts"
    ],
    "consume_rate_limit": [
+    "src/hooks/useRateLimit.ts",
     "supabase/functions/_shared/rateLimitTiered.ts"
    ],
    "create_evidence_export": [
@@ -41285,6 +41724,7 @@
    "get_user_company_id": [
     "src/hooks/useAppConfigPage.ts",
     "src/hooks/useFeatureFlagsPage.ts",
+    "src/hooks/useRateLimit.ts",
     "src/providers/TenantThemeProvider.tsx",
     "supabase/functions/_shared/auth.ts"
    ],
@@ -41312,9 +41752,6 @@
    ],
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
-   ],
-   "is_ip_blocked": [
-    "src/hooks/useRateLimitByIP.ts"
    ],
    "log_rate_limit_violation": [
     "supabase/functions/_shared/rateLimitTiered.ts"
@@ -41604,8 +42041,7 @@
     "scripts/ci/checar-cron.mjs"
    ],
    "https://api.ipify.org": [
-    "src/hooks/useDeviceDetection.ts",
-    "src/hooks/useRateLimitByIP.ts"
+    "src/hooks/useDeviceDetection.ts"
    ],
    "https://api.pwnedpasswords.com": [
     "src/components/auth/PasswordStrengthChecker.tsx"
@@ -41923,7 +42359,6 @@
    "click_logs_partitioned_2026_10",
    "click_logs_partitioned_2026_11",
    "click_logs_partitioned_2026_12",
-   "company_rate_limit_overrides",
    "cost_rates",
    "dr_objectives",
    "employee_locations",
@@ -43272,6 +43707,16 @@
     "file": "src/pages/admin/RateLimitDashboardPage.tsx",
     "field": "rate-limit-block",
     "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/pages/admin/RateLimitDashboardPage.tsx",
+    "field": "override-max",
+    "rules": "max, type=number, min=1, max"
+   },
+   {
+    "file": "src/pages/admin/RateLimitDashboardPage.tsx",
+    "field": "override-window",
+    "rules": "type=number, min=1"
    },
    {
     "file": "src/pages/admin/RetentionPoliciesPage.tsx",
@@ -44802,6 +45247,10 @@
     "msg": "Erro ao extrair texto da imagem"
    },
    {
+    "file": "src/components/ScreenCapturesCard.tsx",
+    "msg": "Limite do plano ${limite.plan} atingido (${limite.maxRequests} por janela). "
+   },
+   {
     "file": "src/components/admin/SlackDlqCard.tsx",
     "msg": "Falha no lote: ${e.message}"
    },
@@ -45664,6 +46113,14 @@
    {
     "file": "src/hooks/useRateLimitDashboardPage.ts",
     "msg": "Erro ao remover limite"
+   },
+   {
+    "file": "src/hooks/useRateLimitDashboardPage.ts",
+    "msg": "Erro ao remover override"
+   },
+   {
+    "file": "src/hooks/useRateLimitDashboardPage.ts",
+    "msg": "Erro ao salvar override"
    },
    {
     "file": "src/hooks/useRateLimitDashboardPage.ts",
@@ -47234,20 +47691,16 @@
     "text": "Isencao e opcional: tabela ausente nao pode derrubar o relatorio inteiro."
    },
    {
-    "file": "src/hooks/useRateLimitByIP.ts",
-    "text": "Client-side rate limit tracking"
+    "file": "src/hooks/useRateLimit.ts",
+    "text": "* `true` quando o banco de limite falhou e a chamada passou sem controle. */"
    },
    {
-    "file": "src/hooks/useRateLimitByIP.ts",
-    "text": "Check client-side rate limit first (fast path)"
+    "file": "src/hooks/useRateLimit.ts",
+    "text": "* Consome uma unidade do balde. Fail-open: se o banco de limite não responder,"
    },
    {
-    "file": "src/hooks/useRateLimitByIP.ts",
-    "text": "Initialize new rate limit window"
-   },
-   {
-    "file": "src/hooks/useRateLimitByIP.ts",
-    "text": "Also check server-side rate limit for stricter control"
+    "file": "src/hooks/useRateLimitDashboardPage.ts",
+    "text": "limite da empresa e do limite global, sem importar o plano."
    },
    {
     "file": "src/hooks/useRateLimitDashboardPage.ts",
@@ -47256,6 +47709,14 @@
    {
     "file": "src/hooks/useRateLimitDashboardPage.ts",
     "text": "edge rate-limit-logs, que exige usuario admin (ou a propria service_role)."
+   },
+   {
+    "file": "src/hooks/useRateLimitDashboardPage.ts",
+    "text": "O teto efetivo tem tres niveis configuraveis: override da empresa, limite da"
+   },
+   {
+    "file": "src/hooks/useRateLimitDashboardPage.ts",
+    "text": "empresa e limite global. Sem a lista de empresas o formulario so conseguia"
    },
    {
     "file": "src/hooks/useRateLimitDashboardPage.ts",
@@ -47400,6 +47861,14 @@
    {
     "file": "src/pages/admin/IntegrationsHealthPage.tsx",
     "text": "\").limit(1).maybeSingle(),"
+   },
+   {
+    "file": "src/pages/admin/RateLimitDashboardPage.tsx",
+    "text": "Valor do Select para o limite global: o Radix nao aceita string vazia."
+   },
+   {
+    "file": "src/pages/admin/RateLimitDashboardPage.tsx",
+    "text": "A unicidade e por (endpoint, empresa): o limite global e o da empresa A convivem."
    },
    {
     "file": "src/pages/dev/VerifyReportSimulatorPage.tsx",
@@ -47824,6 +48293,14 @@
    {
     "file": "supabase/functions/verify-report/index.ts",
     "text": "armazenada NAO e devolvida: quem tem apenas o identificador recebe"
+   },
+   {
+    "file": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "text": "INTO v_settings FROM geo_blocking_settings LIMIT 1;"
+   },
+   {
+    "file": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "text": "INTO v_settings FROM geo_blocking_settings LIMIT 1;"
    },
    {
     "file": "supabase/migrations/20261122030000_harden_violations_and_open_selects.sql",
@@ -56138,6 +56615,11 @@
     "value": "\"__all__\""
    },
    {
+    "file": "src/pages/admin/RateLimitDashboardPage.tsx",
+    "name": "GLOBAL_SCOPE",
+    "value": "\"__global__\""
+   },
+   {
     "file": "src/providers/SessionTimeoutGuard.tsx",
     "name": "WARNING_SECONDS",
     "value": "5"
@@ -61994,6 +62476,12 @@
     "body": "if (!bucket || bucket.rows === 0) return null; const total = bucket.productive + bucket.unproductive + bucket.neutral; if (total <= 0) return 0; const ratio = bucket.productive / total; const penalty = Math.min(violations * 5, 30); return Math.max(0, Math.min(100, ratio * 100 - penalty));"
    },
    {
+    "file": "src/hooks/useRateLimitDashboardPage.ts",
+    "name": "invalidateOverrides",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: queryKeys.rateLimiting.settings() });"
+   },
+   {
     "file": "src/hooks/useSIEMPage.ts",
     "name": "validateConnectorForm",
     "params": "form: ConnectorFormData",
@@ -67600,6 +68088,18 @@
     "name": "mostra quantos colaboradores já desbloquearam cada medalha"
    },
    {
+    "file": "src/test/gamification-period.test.tsx",
+    "name": "useGamificationPage -- recorte por periodo"
+   },
+   {
+    "file": "src/test/gamification-period.test.tsx",
+    "name": "semana e mes somam points_history e reordenam o ranking"
+   },
+   {
+    "file": "src/test/gamification-period.test.tsx",
+    "name": "periodo Geral usa total_points acumulado e nao consulta points_history"
+   },
+   {
     "file": "src/test/gap-audit.test.ts",
     "name": "Gap Audit: ForgotPassword Integration"
    },
@@ -69998,6 +70498,74 @@
    {
     "file": "src/test/rate-limit-alerts-contract.test.tsx",
     "name": "propaga erro do banco em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/test/rate-limit-escopo-empresa.test.tsx",
+    "name": "rate limit - escopo por empresa"
+   },
+   {
+    "file": "src/test/rate-limit-escopo-empresa.test.tsx",
+    "name": "carrega as empresas para o seletor de escopo"
+   },
+   {
+    "file": "src/test/rate-limit-escopo-empresa.test.tsx",
+    "name": "mantem o limite global e o da empresa como linhas distintas"
+   },
+   {
+    "file": "src/test/rate-limit-escopo-empresa.test.tsx",
+    "name": "cria limite de empresa com o company_id escolhido"
+   },
+   {
+    "file": "src/test/rate-limit-escopo-empresa.test.tsx",
+    "name": "lista os overrides por empresa"
+   },
+   {
+    "file": "src/test/rate-limit-escopo-empresa.test.tsx",
+    "name": "salva override na chave (empresa, endpoint)"
+   },
+   {
+    "file": "src/test/rate-limit-escopo-empresa.test.tsx",
+    "name": "remove a chave antiga quando o endpoint do override muda"
+   },
+   {
+    "file": "src/test/rate-limit-escopo-empresa.test.tsx",
+    "name": "exclui o override pela chave composta"
+   },
+   {
+    "file": "src/test/rate-limit-front-consume.test.tsx",
+    "name": "toRateLimitState"
+   },
+   {
+    "file": "src/test/rate-limit-front-consume.test.tsx",
+    "name": "le a linha devolvida por consume_rate_limit (TABLE vem como array)"
+   },
+   {
+    "file": "src/test/rate-limit-front-consume.test.tsx",
+    "name": "linha vazia nao bloqueia: sem controle, libera degradado"
+   },
+   {
+    "file": "src/test/rate-limit-front-consume.test.tsx",
+    "name": "liberado() nunca bloqueia"
+   },
+   {
+    "file": "src/test/rate-limit-front-consume.test.tsx",
+    "name": "useRateLimit.consume"
+   },
+   {
+    "file": "src/test/rate-limit-front-consume.test.tsx",
+    "name": "consome com a chave do usuario e a empresa dele"
+   },
+   {
+    "file": "src/test/rate-limit-front-consume.test.tsx",
+    "name": "devolve bloqueio com retryAfter quando o servidor nega"
+   },
+   {
+    "file": "src/test/rate-limit-front-consume.test.tsx",
+    "name": "fail-open quando o banco de limite falha"
+   },
+   {
+    "file": "src/test/rate-limit-front-consume.test.tsx",
+    "name": "cacheia a empresa entre consumos do mesmo hook"
    },
    {
     "file": "src/test/report-runs-panel.test.tsx",
@@ -77256,16 +77824,6 @@
     "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql"
    },
    {
-    "name": "company_rate_limit_overrides_admin",
-    "table": "company_rate_limit_overrides",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id)",
-    "check": "has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id)",
-    "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql"
-   },
-   {
     "name": "rate_limit_violations_admin_read",
     "table": "rate_limit_violations",
     "cmd": "SELECT",
@@ -77514,6 +78072,26 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql"
+   },
+   {
+    "name": "company_rate_limit_overrides_admin",
+    "table": "company_rate_limit_overrides",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
+   },
+   {
+    "name": "company_rate_limit_overrides_membro_leitura",
+    "table": "company_rate_limit_overrides",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
    }
   ],
   "db_triggers": [
@@ -78506,6 +79084,49 @@
      "next_version"
     ]
    },
+   "is_country_blocked": {
+    "args": "p_country_code text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_settings RECORD; v_is_in_list BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN false; END IF; SELECT EXISTS ( SELECT 1 FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ) INTO v_is_in_list; IF v_settings.mode = 'blocklist' THEN RETURN v_is_in_list; ELSE RETURN NOT v_is_in_list; END IF; END;",
+    "raises": [],
+    "tables": [
+     "geo_blocking_settings",
+     "geo_blocks",
+     "v_is_in_list",
+     "v_settings"
+    ]
+   },
+   "get_geo_blocking_info": {
+    "args": "p_country_code text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_settings RECORD; v_block RECORD; v_is_blocked BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN jsonb_build_object('enabled', false, 'blocked', false); END IF; SELECT * INTO v_block FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND is_active = true AND (expires_at IS NULL OR expires_at > now()) LIMIT 1; v_is_blocked := is_country_blocked(p_country_code); RETURN jsonb_build_object( 'enabled', true, 'blocked', v_is_blocked, 'mode', v_settings.mode, 'reason', v_block.reason, 'block_vpn', v_settings.block_vpn, 'block_tor', v_settings.block_tor, 'block_proxy', v_settings.block_proxy ); END …",
+    "raises": [],
+    "tables": [
+     "geo_blocking_settings",
+     "geo_blocks",
+     "v_block",
+     "v_settings"
+    ]
+   },
+   "exec_sql": {
+    "args": "query text",
+    "returns": "SETOF json",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN RETURN QUERY EXECUTE format('SELECT row_to_json(t) FROM (%s) t', query); END;",
+    "raises": [],
+    "tables": []
+   },
    "enqueue_siem_event": {
     "args": "",
     "returns": "TRIGGER",
@@ -78848,10 +79469,10 @@
     "args": "_company_id uuid, _bucket_id text DEFAULT NULL",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203223000_multiregion_finops.sql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_region text; BEGIN SELECT coalesce( (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id = _bucket_id LIMIT 1), (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id IS NULL AND r.is_default LIMIT 1), (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id IS NULL LIMIT 1), (SELECT code FROM public.data_regions WHERE is_active ORDER BY code = 'us' DESC, code LIMIT 1) ) INTO v_region; RETURN ( SELECT jsonb_build_object( 'region_code', d.code, 'name', d.name, 'storage_endpoint', d.storage_endpoint ) FROM public.data_regions d WHERE d.code = v_reg …",
+    "body": "DECLARE v_region text; BEGIN PERFORM public.assert_company_access(_company_id); SELECT coalesce( (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id = _bucket_id LIMIT 1), (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id IS NULL AND r.is_default LIMIT 1), (SELECT r.region_code FROM public.company_regions r WHERE r.company_id = _company_id AND r.bucket_id IS NULL LIMIT 1), (SELECT code FROM public.data_regions WHERE is_active ORDER BY code = 'us' DESC, code LIMIT 1) ) INTO v_region; RETURN ( SELECT jsonb_build_object( 'region_code', d.code, 'name', d.name, 'storage_endpoint', d.storage_endpoin …",
     "raises": [],
     "tables": [
      "company_regions",
@@ -78916,11 +79537,11 @@
    "company_plan": {
     "args": "p_company_id uuid",
     "returns": "text",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT COALESCE( (SELECT CASE WHEN c.plan IN ('free', 'starter', 'professional', 'enterprise') THEN c.plan ELSE 'free' END FROM public.companies c WHERE c.id = p_company_id), 'free' );",
+    "body": "BEGIN IF p_company_id IS NOT NULL THEN PERFORM public.assert_company_access(p_company_id); END IF; RETURN COALESCE( (SELECT CASE WHEN c.plan IN ('free', 'starter', 'professional', 'enterprise') THEN c.plan ELSE 'free' END FROM public.companies c WHERE c.id = p_company_id), 'free' ); END;",
     "raises": [],
     "tables": [
      "companies"
@@ -78930,24 +79551,25 @@
     "args": "p_company_id uuid, p_endpoint text",
     "returns": "TABLE (max_requests integer, window_seconds integer, plan text, source text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql",
+    "src": "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_plan text := public.company_plan(p_company_id); v_endpoint text := COALESCE(NULLIF(trim(p_endpoint), ''), 'default'); BEGIN IF p_company_id IS NOT NULL THEN RETURN QUERY SELECT o.max_requests, COALESCE(o.window_seconds, 60), v_plan, 'company_override'::text FROM public.company_rate_limit_overrides o WHERE o.company_id = p_company_id AND o.endpoint = v_endpoint; IF FOUND THEN RETURN; END IF; END IF; RETURN QUERY SELECT r.max_requests, r.window_seconds, v_plan, 'plan'::text FROM public.plan_rate_limits r WHERE r.plan = v_plan AND r.endpoint = v_endpoint; IF FOUND THEN RETURN; END IF; RETURN QUERY SELECT r.max_requests, r.window_seconds, v_plan, 'plan_default'::text FROM public.plan_r …",
+    "body": "DECLARE v_plan text := public.company_plan(p_company_id); v_endpoint text := COALESCE(NULLIF(trim(p_endpoint), ''), 'default'); BEGIN IF p_company_id IS NOT NULL THEN RETURN QUERY SELECT o.max_requests, COALESCE(o.window_seconds, 60), v_plan, 'company_override'::text FROM public.company_rate_limit_overrides o WHERE o.company_id = p_company_id AND o.endpoint = v_endpoint; IF FOUND THEN RETURN; END IF; RETURN QUERY SELECT s.max_requests, s.window_seconds, v_plan, 'company_setting'::text FROM public.rate_limit_settings s WHERE s.company_id = p_company_id AND s.endpoint = v_endpoint AND s.is_active; IF FOUND THEN RETURN; END IF; END IF; RETURN QUERY SELECT s.max_requests, s.window_seconds, v_pla …",
     "raises": [],
     "tables": [
      "company_rate_limit_overrides",
-     "plan_rate_limits"
+     "plan_rate_limits",
+     "rate_limit_settings"
     ]
    },
    "consume_rate_limit": {
     "args": "p_bucket_key text, p_endpoint text, p_company_id uuid DEFAULT NULL, p_max_override integer DEFAULT NULL, p_window_override integer DEFAULT NULL",
-    "returns": "TABLE (allowed boolean, hits integer, max_requests integer, remaining integer, reset_at timestamptz, retry_after integer, plan text, source text)",
+    "returns": "TABLE (\n  allowed boolean,\n  hits integer,\n  max_requests integer,\n  remaining integer,\n  reset_at timestamp with time zone,\n  retry_after integer,\n  plan text,\n  source text\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_lim record; v_window integer; v_max integer; v_start timestamptz; v_hits integer; v_key text := COALESCE(NULLIF(trim(p_bucket_key), ''), 'anon'); v_endpoint text := COALESCE(NULLIF(trim(p_endpoint), ''), 'default'); BEGIN SELECT * INTO v_lim FROM public.resolve_rate_limit(p_company_id, v_endpoint); v_max := COALESCE(p_max_override, v_lim.max_requests); v_window := GREATEST(1, COALESCE(p_window_override, v_lim.window_seconds)); v_start := to_timestamp(floor(extract(epoch FROM now()) / v_window) * v_window); DELETE FROM public.rate_limit_buckets b WHERE b.bucket_key = v_key AND b.endpoint = v_endpoint AND b.bucket_start < v_start; INSERT INTO public.rate_limit_buckets (bucket_key, en …",
+    "body": "DECLARE v_lim record; v_window integer; v_max integer; v_start timestamptz; v_hits integer; v_key text := COALESCE(NULLIF(trim(p_bucket_key), ''), 'anon'); v_endpoint text := COALESCE(NULLIF(trim(p_endpoint), ''), 'default'); BEGIN IF p_company_id IS NOT NULL THEN PERFORM public.assert_company_access(p_company_id); END IF; SELECT * INTO v_lim FROM public.resolve_rate_limit(p_company_id, v_endpoint); v_max := COALESCE(p_max_override, v_lim.max_requests); v_window := GREATEST(1, COALESCE(p_window_override, v_lim.window_seconds)); v_start := to_timestamp(floor(extract(epoch FROM now()) / v_window) * v_window); DELETE FROM public.rate_limit_buckets b WHERE b.bucket_key = v_key AND b.endpoint = v …",
     "raises": [],
     "tables": [
      "SET",
@@ -78962,10 +79584,10 @@
     "args": "p_bucket_key text, p_endpoint text, p_company_id uuid DEFAULT NULL, p_hits integer DEFAULT NULL, p_limit_max integer DEFAULT NULL, p_window_seconds integer DEFAULT NULL, p_plan text DEFAULT NULL",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203230000_rate_limiting_tiered.sql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN INSERT INTO public.rate_limit_violations ( company_id, bucket_key, endpoint, plan, limit_max, hits, window_seconds ) VALUES ( p_company_id, COALESCE(p_bucket_key, 'anon'), COALESCE(p_endpoint, 'default'), p_plan, COALESCE(p_limit_max, 0), COALESCE(p_hits, 0), COALESCE(p_window_seconds, 60) ); END;",
+    "body": "BEGIN IF p_company_id IS NOT NULL THEN PERFORM public.assert_company_access(p_company_id); END IF; INSERT INTO public.rate_limit_violations ( company_id, bucket_key, endpoint, plan, limit_max, hits, window_seconds ) VALUES ( p_company_id, COALESCE(p_bucket_key, 'anon'), COALESCE(p_endpoint, 'default'), p_plan, COALESCE(p_limit_max, 0), COALESCE(p_hits, 0), COALESCE(p_window_seconds, 60) ); END;",
     "raises": [],
     "tables": [
      "rate_limit_violations"
@@ -79052,10 +79674,10 @@
     "args": "p_title text, p_reason text, p_from_seq bigint, p_to_seq bigint, p_company_id uuid DEFAULT NULL, p_filter_module text DEFAULT NULL, p_filter_action text DEFAULT NULL, p_filter_entity_id text DEFAULT N …",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_id uuid; v_count integer; v_first text; v_last text; v_hash text; v_manifest text; BEGIN IF NOT has_role(auth.uid(), 'admin'::app_role) THEN RAISE EXCEPTION 'insufficient_privilege: so admin cria pacote de custodia' USING ERRCODE = '42501'; END IF; IF COALESCE(trim(p_title), '') = '' OR COALESCE(trim(p_reason), '') = '' THEN RAISE EXCEPTION 'titulo e motivo do pedido sao obrigatorios' USING ERRCODE = '22023'; END IF; IF p_to_seq < p_from_seq THEN RAISE EXCEPTION 'intervalo invalido: % a %', p_from_seq, p_to_seq USING ERRCODE = '22023'; END IF; INSERT INTO public.evidence_exports ( company_id, title, reason, scope_from_seq, scope_to_seq, filter_module, filter_action, filter_entity_i …",
+    "body": "DECLARE v_id uuid; v_count integer; v_first text; v_last text; v_hash text; v_manifest text; BEGIN PERFORM public.assert_company_access(p_company_id); IF NOT has_role(auth.uid(), 'admin'::app_role) THEN RAISE EXCEPTION 'insufficient_privilege: so admin cria pacote de custodia' USING ERRCODE = '42501'; END IF; IF COALESCE(trim(p_title), '') = '' OR COALESCE(trim(p_reason), '') = '' THEN RAISE EXCEPTION 'titulo e motivo do pedido sao obrigatorios' USING ERRCODE = '22023'; END IF; IF p_to_seq < p_from_seq THEN RAISE EXCEPTION 'intervalo invalido: % a %', p_from_seq, p_to_seq USING ERRCODE = '22023'; END IF; INSERT INTO public.evidence_exports ( company_id, title, reason, scope_from_seq, scope_t …",
     "raises": [
      "insufficient_privilege: so admin cria pacote de custodia",
      "titulo e motivo do pedido sao obrigatorios",
@@ -79151,11 +79773,11 @@
    "benchmark_settings_for": {
     "args": "_company_id uuid",
     "returns": "TABLE (janela_dias integer, minimo_registros integer)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203242000_benchmarking_normalizado.sql",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT COALESCE(s.janela_dias, 30), COALESCE(s.minimo_registros, 3) FROM (SELECT 1) AS x LEFT JOIN public.benchmark_settings s ON s.company_id = _company_id",
+    "body": "BEGIN PERFORM public.assert_company_access(_company_id); RETURN QUERY SELECT COALESCE(s.janela_dias, 30), COALESCE(s.minimo_registros, 3) FROM (SELECT 1) AS x LEFT JOIN public.benchmark_settings s ON s.company_id = _company_id; END;",
     "raises": [],
     "tables": [
      "benchmark_settings"
@@ -79163,12 +79785,12 @@
    },
    "benchmark_sectors": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 29",
-    "returns": "TABLE (\n  setor                      text,\n  headcount                  integer,\n  dias_com_registro          integer,\n  produtivo_seg              bigint,\n  improdutivo_seg            bigint,\n  neutro_seg                 bigint,\n  produtivo_pct              numeric,\n  jornada_ativa_diaria_seg   numeric,\n  indice                     numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203242000_benchmarking_normalizado.sql",
+    "returns": "TABLE (\n  setor text,\n  headcount integer,\n  dias_com_registro integer,\n  produtivo_seg bigint,\n  improdutivo_seg bigint,\n  neutro_seg bigint,\n  produtivo_pct numeric,\n  jornada_ativa_diaria_seg numeric,\n  indice numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH filtrado AS ( SELECT pl.employee_name, pl.recorded_date::date AS dia, pl.productive_time_seconds::bigint AS produtivo, pl.unproductive_time_seconds::bigint AS improdutivo, pl.neutral_time_seconds::bigint AS neutro FROM public.productivity_logs pl WHERE pl.company_id = p_company_id AND pl.recorded_date BETWEEN p_de AND p_ate ), setor_de AS ( SELECT DISTINCT ON (tm.employee_name) tm.employee_name, t.name AS setor FROM public.team_members tm JOIN public.teams t ON t.id = tm.team_id WHERE t.company_id = p_company_id ORDER BY tm.employee_name, t.id ), por_pessoa_dia AS ( SELECT COALESCE(s.setor, 'Sem setor') AS setor, f.employee_name, f.dia, SUM(f.produtivo) AS produtivo, SUM(f.improdutivo) …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH filtrado AS ( SELECT pl.employee_name, pl.recorded_date::date AS dia, pl.productive_time_seconds::bigint AS produtivo, pl.unproductive_time_seconds::bigint AS improdutivo, pl.neutral_time_seconds::bigint AS neutro FROM public.productivity_logs pl WHERE pl.company_id = p_company_id AND pl.recorded_date BETWEEN p_de AND p_ate ), setor_de AS ( SELECT DISTINCT ON (tm.employee_name) tm.employee_name, t.name AS setor FROM public.team_members tm JOIN public.teams t ON t.id = tm.team_id WHERE t.company_id = p_company_id ORDER BY tm.employee_name, t.id ), por_pessoa_dia AS ( SELECT COALESCE(s.setor, 'Sem setor') AS setor, f.e …",
     "raises": [],
     "tables": [
      "agregado",
@@ -79184,12 +79806,12 @@
    },
    "benchmark_sector_series": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 29",
-    "returns": "TABLE (dia date, setor text, produtivo_pct numeric, colaboradores integer)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203242000_benchmarking_normalizado.sql",
+    "returns": "TABLE (\n  dia date,\n  setor text,\n  produtivo_pct numeric,\n  colaboradores integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH filtrado AS ( SELECT pl.employee_name, pl.recorded_date::date AS dia, pl.productive_time_seconds::bigint AS produtivo, (pl.productive_time_seconds + pl.unproductive_time_seconds + pl.neutral_time_seconds)::bigint AS total FROM public.productivity_logs pl WHERE pl.company_id = p_company_id AND pl.recorded_date BETWEEN p_de AND p_ate ), setor_de AS ( SELECT DISTINCT ON (tm.employee_name) tm.employee_name, t.name AS setor FROM public.team_members tm JOIN public.teams t ON t.id = tm.team_id WHERE t.company_id = p_company_id ORDER BY tm.employee_name, t.id ) SELECT f.dia, COALESCE(s.setor, 'Sem setor') AS setor, CASE WHEN SUM(f.total) = 0 THEN 0::numeric ELSE round(SUM(f.produtivo)::numeric …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH filtrado AS ( SELECT pl.employee_name, pl.recorded_date::date AS dia, pl.productive_time_seconds::bigint AS produtivo, (pl.productive_time_seconds + pl.unproductive_time_seconds + pl.neutral_time_seconds)::bigint AS total FROM public.productivity_logs pl WHERE pl.company_id = p_company_id AND pl.recorded_date BETWEEN p_de AND p_ate ), setor_de AS ( SELECT DISTINCT ON (tm.employee_name) tm.employee_name, t.name AS setor FROM public.team_members tm JOIN public.teams t ON t.id = tm.team_id WHERE t.company_id = p_company_id ORDER BY tm.employee_name, t.id ) SELECT f.dia, COALESCE(s.setor, 'Sem setor') AS setor, CASE WHEN …",
     "raises": [],
     "tables": [
      "filtrado",
@@ -79202,11 +79824,11 @@
    "process_mining_settings_for": {
     "args": "_company_id uuid",
     "returns": "TABLE (custo_hora numeric, sla_horas integer)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203243000_process_mining_roi.sql",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT COALESCE(s.custo_hora, 80.00), COALESCE(s.sla_horas, 48) FROM (SELECT 1) AS x LEFT JOIN public.process_mining_settings s ON s.company_id = _company_id",
+    "body": "BEGIN PERFORM public.assert_company_access(_company_id); RETURN QUERY SELECT COALESCE(s.custo_hora, 80.00), COALESCE(s.sla_horas, 48) FROM (SELECT 1) AS x LEFT JOIN public.process_mining_settings s ON s.company_id = _company_id; END;",
     "raises": [],
     "tables": [
      "process_mining_settings"
@@ -79214,12 +79836,12 @@
    },
    "process_incident_paths": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89",
-    "returns": "TABLE (\n  violation_id       uuid,\n  caminho            text,\n  etapas             integer,\n  completa           boolean,\n  com_quebra_ordem   boolean,\n  horas_ate_notificar    numeric,\n  horas_ate_reconhecer   numeric,\n  horas_ate_resolver     numeric,\n  horas_total            numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203243000_process_mining_roi.sql",
+    "returns": "TABLE (\n  violation_id uuid,\n  caminho text,\n  etapas integer,\n  completa boolean,\n  com_quebra_ordem boolean,\n  horas_ate_notificar numeric,\n  horas_ate_reconhecer numeric,\n  horas_ate_resolver numeric,\n  horas_total numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH base AS ( SELECT sv.id, sv.created_at, sv.employee_notified_at, sv.employee_acknowledged_at, sv.resolved_at FROM public.security_violations sv WHERE sv.company_id = p_company_id AND sv.created_at::date BETWEEN p_de AND p_ate ), marcado AS ( SELECT b.id, b.created_at, b.employee_notified_at, b.employee_acknowledged_at, b.resolved_at, ( (b.employee_notified_at IS NOT NULL AND b.employee_notified_at < b.created_at) OR (b.employee_acknowledged_at IS NOT NULL AND b.employee_acknowledged_at < COALESCE(b.employee_notified_at, b.created_at)) OR (b.resolved_at IS NOT NULL AND b.resolved_at < COALESCE(b.employee_acknowledged_at, b.employee_notified_at, b.created_at)) ) AS quebra, concat_ws(' > ', …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH base AS ( SELECT sv.id, sv.created_at, sv.employee_notified_at, sv.employee_acknowledged_at, sv.resolved_at FROM public.security_violations sv WHERE sv.company_id = p_company_id AND sv.created_at::date BETWEEN p_de AND p_ate ), marcado AS ( SELECT b.id, b.created_at, b.employee_notified_at, b.employee_acknowledged_at, b.resolved_at, ( (b.employee_notified_at IS NOT NULL AND b.employee_notified_at < b.created_at) OR (b.employee_acknowledged_at IS NOT NULL AND b.employee_acknowledged_at < COALESCE(b.employee_notified_at, b.created_at)) OR (b.resolved_at IS NOT NULL AND b.resolved_at < COALESCE(b.employee_acknowledged_a …",
     "raises": [],
     "tables": [
      "base",
@@ -79229,12 +79851,12 @@
    },
    "process_funnel": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89",
-    "returns": "TABLE (\n  etapa              text,\n  ordem              integer,\n  incidentes         integer,\n  pct_do_anterior    numeric,\n  media_horas_etapa  numeric,\n  p95_horas_etapa    numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203243000_process_mining_roi.sql",
+    "returns": "TABLE (\n  etapa text,\n  ordem integer,\n  incidentes integer,\n  pct_do_anterior numeric,\n  media_horas_etapa numeric,\n  p95_horas_etapa numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ), duracoes AS ( SELECT 1 AS ordem, 'detectado'::text AS etapa, COUNT(*)::integer AS incidentes, NULL::numeric AS media_horas, NULL::numeric AS p95_horas FROM p UNION ALL SELECT 2, 'notificado', COUNT(*)::integer, round(AVG(horas_ate_notificar), 2), round(percentile_cont(0.95) WITHIN GROUP (ORDER BY horas_ate_notificar)::numeric, 2) FROM p WHERE horas_ate_notificar IS NOT NULL UNION ALL SELECT 3, 'reconhecido', COUNT(*)::integer, round(AVG(horas_ate_reconhecer), 2), round(percentile_cont(0.95) WITHIN GROUP (ORDER BY horas_ate_reconhecer)::numeric, 2) FROM p WHERE horas_ate_reconhecer IS NOT NULL UNION ALL SELE …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ), duracoes AS ( SELECT 1 AS ordem, 'detectado'::text AS etapa, COUNT(*)::integer AS incidentes, NULL::numeric AS media_horas, NULL::numeric AS p95_horas FROM p UNION ALL SELECT 2, 'notificado', COUNT(*)::integer, round(AVG(horas_ate_notificar), 2), round(percentile_cont(0.95) WITHIN GROUP (ORDER BY horas_ate_notificar)::numeric, 2) FROM p WHERE horas_ate_notificar IS NOT NULL UNION ALL SELECT 3, 'reconhecido', COUNT(*)::integer, round(AVG(horas_ate_reconhecer), 2), round(percentile_cont(0.95) WITHIN GROUP (ORDER BY horas_ate_reconhecer)::n …",
     "raises": [],
     "tables": [
      "duracoes",
@@ -79244,12 +79866,12 @@
    },
    "process_roi": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89",
-    "returns": "TABLE (\n  incidentes         integer,\n  incidentes_resolvidos integer,\n  horas_economizadas numeric,\n  valor_economizado  numeric,\n  custo_hora         numeric,\n  sla_horas          integer,\n  dentro_do_sla      integer,\n  pct_dentro_do_sla  numeric,\n  horas_por_incidente numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203243000_process_mining_roi.sql",
+    "returns": "TABLE (\n  incidentes integer,\n  incidentes_resolvidos integer,\n  horas_economizadas numeric,\n  valor_economizado numeric,\n  custo_hora numeric,\n  sla_horas integer,\n  dentro_do_sla integer,\n  pct_dentro_do_sla numeric,\n  horas_por_incidente numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH cfg AS ( SELECT * FROM public.process_mining_settings_for(p_company_id) ), p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ), res AS ( SELECT * FROM p WHERE horas_total IS NOT NULL ) SELECT (SELECT COUNT(*)::integer FROM p), (SELECT COUNT(*)::integer FROM res), COALESCE((SELECT round(SUM(horas_total), 2) FROM res), 0::numeric), COALESCE((SELECT round(SUM(r.horas_total), 2) FROM res r) * c.custo_hora, 0::numeric), c.custo_hora, c.sla_horas, COALESCE((SELECT COUNT(*)::integer FROM res WHERE horas_total <= c.sla_horas), 0), CASE WHEN (SELECT COUNT(*) FROM res) = 0 THEN NULL ELSE COALESCE(round( (SELECT COUNT(*) FROM res WHERE horas_total <= c.sla_horas)::numer …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH cfg AS ( SELECT * FROM public.process_mining_settings_for(p_company_id) ), p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ), res AS ( SELECT * FROM p WHERE horas_total IS NOT NULL ) SELECT (SELECT COUNT(*)::integer FROM p), (SELECT COUNT(*)::integer FROM res), COALESCE((SELECT round(SUM(horas_total), 2) FROM res), 0::numeric), COALESCE((SELECT round(SUM(r.horas_total), 2) FROM res r) * c.custo_hora, 0::numeric), c.custo_hora, c.sla_horas, COALESCE((SELECT COUNT(*)::integer FROM res WHERE horas_total <= c.sla_horas), 0), CASE WHEN (SELECT COUNT(*) FROM res) = 0 THEN NULL ELSE COALESCE(ro …",
     "raises": [],
     "tables": [
      "cfg",
@@ -79261,12 +79883,12 @@
    },
    "process_risk_alerts": {
     "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89",
-    "returns": "TABLE (codigo text, descricao text, afetados integer, ordem integer)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261203243000_process_mining_roi.sql",
+    "returns": "TABLE (\n  codigo text,\n  descricao text,\n  afetados integer,\n  ordem integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH cfg AS ( SELECT * FROM public.process_mining_settings_for(p_company_id) ), p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ) SELECT 'sem_notificacao'::text, 'Incidente criado sem o empregado ter sido notificado'::text, COUNT(*)::integer, 1 FROM p WHERE horas_ate_notificar IS NULL UNION ALL SELECT 'quebra_ordem', 'Etapa registrada antes da anterior (timestamps fora de ordem)', COUNT(*)::integer, 2 FROM p WHERE com_quebra_ordem UNION ALL SELECT 'aberto_alem_sla', 'Incidente sem resolucao alem do SLA configurado', COUNT(*)::integer, 3 FROM p, cfg c WHERE horas_total IS NULL AND (EXTRACT(EPOCH FROM (now() - (SELECT MIN(created_at) FROM security_violations sv WH …",
+    "body": "BEGIN PERFORM public.assert_company_access(p_company_id); RETURN QUERY WITH cfg AS ( SELECT * FROM public.process_mining_settings_for(p_company_id) ), p AS ( SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate) ) SELECT 'sem_notificacao'::text, 'Incidente criado sem o empregado ter sido notificado'::text, COUNT(*)::integer, 1 FROM p WHERE horas_ate_notificar IS NULL UNION ALL SELECT 'quebra_ordem', 'Etapa registrada antes da anterior (timestamps fora de ordem)', COUNT(*)::integer, 2 FROM p WHERE com_quebra_ordem UNION ALL SELECT 'aberto_alem_sla', 'Incidente sem resolucao alem do SLA configurado', COUNT(*)::integer, 3 FROM p, cfg c WHERE horas_total IS NULL AND (EXTRACT(EPO …",
     "raises": [],
     "tables": [
      "p",
@@ -79305,6 +79927,20 @@
      "produtos_espelho"
     ]
    },
+   "assert_company_access": {
+    "args": "p_company_id uuid",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_role text := COALESCE( NULLIF(current_setting('request.jwt.claim.role', true), ''), NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '' ); BEGIN IF p_company_id IS NULL THEN RAISE EXCEPTION 'company_id obrigatorio' USING ERRCODE = '22023'; END IF; IF v_role = 'service_role' THEN RETURN p_company_id; END IF; IF v_uid IS NULL THEN RETURN p_company_id; END IF; IF NOT public.user_in_company(v_uid, p_company_id) THEN RAISE EXCEPTION 'insufficient_privilege: empresa fora do escopo do usuario' USING ERRCODE = '42501'; END IF; RETURN p_company_id; END;",
+    "raises": [
+     "company_id obrigatorio",
+     "insufficient_privilege: empresa fora do escopo do usuario"
+    ],
+    "tables": []
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -79317,39 +79953,6 @@
     "tables": []
    },
    "Returns": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "exec_sql": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "get_geo_blocking_info": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "is_country_blocked": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -79375,7 +79978,11 @@
   "db_enums": {
    "app_role": [
     "admin",
-    "user"
+    "user",
+    "Admin",
+    "Analyst",
+    "Manager",
+    "User"
    ],
    "siem_connector_type": [
     "splunk_hec",
@@ -79493,26 +80100,6 @@
     "src": "supabase/migrations/20261203233000_ha_failover_rto_rpo.sql"
    },
    {
-    "function": "create_evidence_export",
-    "msg": "insufficient_privilege: so admin cria pacote de custodia",
-    "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql"
-   },
-   {
-    "function": "create_evidence_export",
-    "msg": "titulo e motivo do pedido sao obrigatorios",
-    "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql"
-   },
-   {
-    "function": "create_evidence_export",
-    "msg": "intervalo invalido: % a %",
-    "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql"
-   },
-   {
-    "function": "create_evidence_export",
-    "msg": "nenhum registro de auditoria no intervalo/filtro informado",
-    "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql"
-   },
-   {
     "function": "verify_evidence_export",
     "msg": "insufficient_privilege: so admin verifica pacote de custodia",
     "src": "supabase/migrations/20261203240000_forensics_chain_of_custody.sql"
@@ -79531,6 +80118,36 @@
     "function": "focus_daily_summary",
     "msg": "insufficient_privilege: sem acesso a empresa",
     "src": "supabase/migrations/20261203241000_focus_time.sql"
+   },
+   {
+    "function": "assert_company_access",
+    "msg": "company_id obrigatorio",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "assert_company_access",
+    "msg": "insufficient_privilege: empresa fora do escopo do usuario",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "create_evidence_export",
+    "msg": "insufficient_privilege: so admin cria pacote de custodia",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "create_evidence_export",
+    "msg": "titulo e motivo do pedido sao obrigatorios",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "create_evidence_export",
+    "msg": "intervalo invalido: % a %",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "create_evidence_export",
+    "msg": "nenhum registro de auditoria no intervalo/filtro informado",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
    }
   ],
   "db_generated": [],
@@ -79562,6 +80179,14 @@
    "latest_versions": {
     "body": "SELECT DISTINCT ON (entity_type, entity_id) id, entity_type, entity_id, version_number, data, changed_by, changed_at, change_summary FROM public.entity_versions ORDER BY entity_type, entity_id, version_number DESC",
     "src": "supabase/migrations/20261120133000_complete_entity_versions.sql"
+   },
+   "activities": {
+    "body": "SELECT id, user_id AS employee_id, activity_type, description, entity_type, entity_id, created_at, NULL::numeric AS productivity_score FROM public.activity_logs",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   "violations": {
+    "body": "SELECT id, employee_name, policy_name, violation_type, severity, description, device, ip_address, read, created_at, screenshot_url, location, notified_employee, notified_admin, status, assigned_to, resolved_at, resolved_by, company_id, resolution_notes, employee_notified_at, employee_acknowledged_at, employee_ack_reason, employee_ack_signature, employee_ack_ip, employee_ack_device, dispute_status FROM public.security_violations",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
    },
    "slack_webhook_mttr": {
     "body": "WITH recoveries AS ( SELECT d.integration_id, i.name AS integration_name, d.created_at AS pause_time, ( SELECT MIN(r.replayed_at) FROM public.slack_notification_dlq r WHERE r.integration_id = d.integration_id AND r.replay_success = true AND r.replayed_at > d.created_at ) AS recovered_at FROM public.slack_notification_dlq d JOIN public.slack_integrations i ON i.id = d.integration_id WHERE d.permanent = true ), durations AS ( SELECT integration_id, integration_name, EXTRACT(EPOCH FROM (recovered_at - pause_time)) AS seconds_to_recover FROM recoveries WHERE recovered_at IS NOT NULL ) SELECT integ …",
@@ -81531,6 +82156,10 @@
  },
  "access": {
   "roles": [
+   "Admin",
+   "Analyst",
+   "Manager",
+   "User",
    "admin",
    "default",
    "denied",
@@ -81954,16 +82583,17 @@
    "company_rate_limit_overrides": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
+     "authenticated: public.user_in_company(auth.uid(), company_id)"
     ],
     "INSERT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "UPDATE": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ],
     "DELETE": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
     ]
    },
    "company_region_history": {
@@ -84273,6 +84903,7 @@
    "supabase/functions/verify-report/index.ts",
    "supabase/functions/webrtc-ice-config/index.ts",
    "supabase/migrations/20251220135659_8e8993a0-f57f-4df1-a68e-17b56ca74359.sql",
+   "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
    "supabase/migrations/20260712221249_6575793a-aedb-4453-976c-5442908c2c88.sql",
    "supabase/migrations/20260712221350_e223ef83-4e39-49fb-9cd6-a2851658729d.sql",
    "supabase/migrations/20260715180708_a1179abe-d769-4d5b-90d7-42b8d446e3ea.sql",
@@ -84322,10 +84953,14 @@
    "supabase/migrations/20261206250000_product_feedback.sql",
    "supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql",
    "supabase/migrations/20261207040000_vincular_espelhos_em_lote.sql",
-   "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql"
+   "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql",
+   "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql",
+   "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
+   "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql"
   ],
   "security_definer_fns": [
    "add_employee_points",
+   "assert_company_access",
    "audit_chain_status",
    "audit_logs_seal",
    "audit_trigger_func",
@@ -84352,12 +84987,14 @@
    "dr_fill_metrics",
    "enqueue_siem_event",
    "evidence_manifest_for",
+   "exec_sql",
    "fn_vincular_contatos_espelho",
    "fn_vincular_tecnicas_espelho",
    "focus_blocks_for_day",
    "focus_daily_summary",
    "focus_thresholds",
    "get_company_finops",
+   "get_geo_blocking_info",
    "get_ip_whitelist_info",
    "get_user_company_id",
    "get_user_permissions",
@@ -84366,6 +85003,7 @@
    "has_role",
    "ip_bypasses_rate_limit",
    "is_company_admin",
+   "is_country_blocked",
    "is_ip_blocked",
    "is_ip_whitelisted",
    "log_activity",
@@ -84502,6 +85140,78 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20260102000001_crud_improvements.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "activities",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "activities",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "violations",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "exec_sql",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "exec_sql",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "is_country_blocked",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_geo_blocking_info",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_country_blocked",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_geo_blocking_info",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
    },
    {
     "kind": "revoke",
@@ -86718,6 +87428,286 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261207040000_vincular_espelhos_em_lote.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "audit_logs_seal",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "backup_health",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "benchmark_sector_series",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "benchmark_sectors",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "benchmark_settings_for",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "company_plan",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "consume_rate_limit",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "create_evidence_export",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "dr_drill_status",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "dr_fill_metrics",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "evidence_manifest_for",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "focus_blocks_for_day",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "focus_daily_summary",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "focus_thresholds",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "log_company_region_change",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "log_rate_limit_violation",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "preenche_company_id_do_criador",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "preenche_company_id_do_funcionario",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_funnel",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_incident_paths",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_mining_settings_for",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_risk_alerts",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_roi",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "record_backup_probe",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "resolve_rate_limit",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sso_sync_provider_domains",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "verify_evidence_export",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_company_access",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_company_access",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "session_recordings",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261214143000_session_recordings_sem_mock_nem_anon.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolve_rate_limit",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "company_rate_limit_overrides",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "company_rate_limit_overrides",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "password_reset_requests",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "policy_acknowledgments",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql"
    }
   ],
   "guards": [
@@ -92491,7 +93481,7 @@
   },
   "src/components/ScreenCapturesCard.tsx": {
    "path": "src/components/ScreenCapturesCard.tsx",
-   "lines": 635,
+   "lines": 648,
    "exports": [
     "const ScreenCapturesCard"
    ],
@@ -92517,7 +93507,8 @@
     "ocr-screenshot"
    ],
    "errors": [
-    "Erro ao extrair texto da imagem"
+    "Erro ao extrair texto da imagem",
+    "Limite do plano ${limite.plan} atingido (${limite.maxRequests} por janela). "
    ],
    "status_values": [
     {
@@ -102009,13 +103000,17 @@
   },
   "src/hooks/useGamificationPage.ts": {
    "path": "src/hooks/useGamificationPage.ts",
-   "lines": 124,
+   "lines": 148,
    "exports": [
     "function useGamificationPage"
    ],
    "tables": [
     {
      "table": "employee_points",
+     "op": "select"
+    },
+    {
+     "table": "points_history",
      "op": "select"
     },
     {
@@ -102032,6 +103027,11 @@
      "employee_id",
      "level",
      "total_points"
+    ],
+    "points_history": [
+     "created_at",
+     "employee_id",
+     "points"
     ],
     "badges": [
      "description",
@@ -106002,41 +107002,52 @@
     "useRafState"
    ]
   },
-  "src/hooks/useRateLimitByIP.ts": {
-   "path": "src/hooks/useRateLimitByIP.ts",
-   "lines": 178,
+  "src/hooks/useRateLimit.ts": {
+   "path": "src/hooks/useRateLimit.ts",
+   "lines": 157,
    "exports": [
-    "function useRateLimitByIP"
+    "interface RateLimitState",
+    "interface ConsumeRateLimitOptions",
+    "function liberado",
+    "function toRateLimitState",
+    "function useRateLimit"
    ],
    "rpc": [
-    "check_rate_limit",
-    "is_ip_blocked"
-   ],
-   "external_urls": [
-    "https://api.ipify.org"
+    "consume_rate_limit",
+    "get_user_company_id"
    ],
    "rule_comments": [
-    "Client-side rate limit tracking",
-    "Check client-side rate limit first (fast path)",
-    "Initialize new rate limit window",
-    "Also check server-side rate limit for stricter control"
+    "* `true` quando o banco de limite falhou e a chamada passou sem controle. */",
+    "* Consome uma unidade do balde. Fail-open: se o banco de limite não responder,"
    ],
    "hooks": [
-    "useRateLimitByIP"
+    "useRateLimit"
    ]
   },
   "src/hooks/useRateLimitDashboardPage.ts": {
    "path": "src/hooks/useRateLimitDashboardPage.ts",
-   "lines": 218,
+   "lines": 358,
    "exports": [
     "interface RateLimitLog",
     "interface RateLimitSettings",
     "interface RateLimitStats",
+    "interface RateLimitCompany",
+    "interface RateLimitOverride",
+    "interface RateLimitOverrideInput",
+    "interface RateLimitOverrideKey",
     "function useRateLimitDashboardPage"
    ],
    "tables": [
     {
      "table": "rate_limit_settings",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "company_rate_limit_overrides",
      "op": "select"
     },
     {
@@ -106050,26 +107061,58 @@
     {
      "table": "rate_limit_settings",
      "op": "delete"
+    },
+    {
+     "table": "company_rate_limit_overrides",
+     "op": "upsert"
+    },
+    {
+     "table": "company_rate_limit_overrides",
+     "op": "delete"
+    },
+    {
+     "table": "company_rate_limit_overrides",
+     "op": "delete"
     }
    ],
    "table_cols": {
+    "companies": [
+     "id",
+     "name"
+    ],
     "rate_limit_settings": [
      "id"
+    ],
+    "company_rate_limit_overrides": [
+     "company_id",
+     "endpoint"
     ]
    },
    "errors": [
     "Erro ao atualizar limite",
     "Erro ao criar limite",
     "Erro ao remover limite",
+    "Erro ao remover override",
+    "Erro ao salvar override",
     "Resposta vazia do rate-limit-logs"
    ],
    "rule_comments": [
+    "limite da empresa e do limite global, sem importar o plano.",
     "rate_limit_logs e somente service_role por RLS, entao a leitura passa pela",
     "edge rate-limit-logs, que exige usuario admin (ou a propria service_role).",
+    "O teto efetivo tem tres niveis configuraveis: override da empresa, limite da",
+    "empresa e limite global. Sem a lista de empresas o formulario so conseguia",
     "company_id nulo = limite global, igual ao default da tabela."
    ],
    "hooks": [
     "useRateLimitDashboardPage"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidateOverrides",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: queryKeys.rateLimiting.settings() });"
+    }
    ],
    "uses_service_role": true
   },
@@ -110466,7 +111509,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9282,
+   "lines": 9339,
    "exports": [
     "type Json",
     "type Database",
@@ -114171,7 +115214,7 @@
   },
   "src/pages/admin/RateLimitDashboardPage.tsx": {
    "path": "src/pages/admin/RateLimitDashboardPage.tsx",
-   "lines": 601,
+   "lines": 952,
    "exports": [
     "function RateLimitDashboardPage"
    ],
@@ -114187,7 +115230,25 @@
     {
      "field": "rate-limit-block",
      "rules": "type=number, min=0"
+    },
+    {
+     "field": "override-max",
+     "rules": "max, type=number, min=1, max"
+    },
+    {
+     "field": "override-window",
+     "rules": "type=number, min=1"
     }
+   ],
+   "params": [
+    {
+     "name": "GLOBAL_SCOPE",
+     "value": "\"__global__\""
+    }
+   ],
+   "rule_comments": [
+    "Valor do Select para o limite global: o Radix nao aceita string vazia.",
+    "A unicidade e por (endpoint, empresa): o limite global e o da empresa A convivem."
    ]
   },
   "src/pages/admin/RetentionPoliciesPage.tsx": {
@@ -117853,6 +118914,16 @@
     "mostra quantos colaboradores já desbloquearam cada medalha"
    ]
   },
+  "src/test/gamification-period.test.tsx": {
+   "path": "src/test/gamification-period.test.tsx",
+   "lines": 114,
+   "is_test": true,
+   "tests": [
+    "useGamificationPage -- recorte por periodo",
+    "semana e mes somam points_history e reordenam o ranking",
+    "periodo Geral usa total_points acumulado e nao consulta points_history"
+   ]
+  },
   "src/test/gap-audit.test.ts": {
    "path": "src/test/gap-audit.test.ts",
    "lines": 233,
@@ -118793,6 +119864,37 @@
     "rate_limit_alerts - contrato com o banco",
     "le a tabela rate_limit_alerts com as colunas que existem",
     "propaga erro do banco em vez de devolver lista vazia"
+   ]
+  },
+  "src/test/rate-limit-escopo-empresa.test.tsx": {
+   "path": "src/test/rate-limit-escopo-empresa.test.tsx",
+   "lines": 215,
+   "is_test": true,
+   "tests": [
+    "rate limit - escopo por empresa",
+    "carrega as empresas para o seletor de escopo",
+    "mantem o limite global e o da empresa como linhas distintas",
+    "cria limite de empresa com o company_id escolhido",
+    "lista os overrides por empresa",
+    "salva override na chave (empresa, endpoint)",
+    "remove a chave antiga quando o endpoint do override muda",
+    "exclui o override pela chave composta"
+   ]
+  },
+  "src/test/rate-limit-front-consume.test.tsx": {
+   "path": "src/test/rate-limit-front-consume.test.tsx",
+   "lines": 163,
+   "is_test": true,
+   "tests": [
+    "toRateLimitState",
+    "le a linha devolvida por consume_rate_limit (TABLE vem como array)",
+    "linha vazia nao bloqueia: sem controle, libera degradado",
+    "liberado() nunca bloqueia",
+    "useRateLimit.consume",
+    "consome com a chave do usuario e a empresa dele",
+    "devolve bloqueio com retryAfter quando o servidor nega",
+    "fail-open quando o banco de limite falha",
+    "cacheia a empresa entre consumos do mesmo hook"
    ]
   },
   "src/test/report-runs-panel.test.tsx": {
@@ -129063,6 +130165,10 @@
     "notify_medium"
    ]
   },
+  "supabase/migrations/20251218210000_app_role_valores_de_producao.sql": {
+   "path": "supabase/migrations/20251218210000_app_role_valores_de_producao.sql",
+   "lines": 9
+  },
   "supabase/migrations/20251218212804_5e721e21-b56a-4303-9da1-94af26339c40.sql": {
    "path": "supabase/migrations/20251218212804_5e721e21-b56a-4303-9da1-94af26339c40.sql",
    "lines": 11
@@ -129194,6 +130300,15 @@
   "supabase/migrations/20260102000001_crud_improvements.sql": {
    "path": "supabase/migrations/20260102000001_crud_improvements.sql",
    "lines": 186
+  },
+  "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql": {
+   "path": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+   "lines": 164,
+   "rule_comments": [
+    "INTO v_settings FROM geo_blocking_settings LIMIT 1;",
+    "INTO v_settings FROM geo_blocking_settings LIMIT 1;"
+   ],
+   "uses_service_role": true
   },
   "supabase/migrations/20260306010457_7bc944d2-73e2-40d4-b5f7-4404cf71a55b.sql": {
    "path": "supabase/migrations/20260306010457_7bc944d2-73e2-40d4-b5f7-4404cf71a55b.sql",
@@ -129763,13 +130878,266 @@
    "path": "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql",
    "lines": 121,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql": {
+   "path": "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql",
+   "lines": 53,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql": {
+   "path": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
+   "lines": 834,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261214143000_session_recordings_sem_mock_nem_anon.sql": {
+   "path": "supabase/migrations/20261214143000_session_recordings_sem_mock_nem_anon.sql",
+   "lines": 24
+  },
+  "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql": {
+   "path": "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql",
+   "lines": 82,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql": {
+   "path": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql",
+   "lines": 36
+  },
+  "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql": {
+   "path": "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql",
+   "lines": 50
+  },
+  "supabase/migrations/20261215140000_restaura_ranking_gamificacao_arquivado.sql": {
+   "path": "supabase/migrations/20261215140000_restaura_ranking_gamificacao_arquivado.sql",
+   "lines": 52
   }
  },
  "git": {
-  "sha": "f9cce912f6f43778b154c899493fcc6e02991115",
+  "sha": "02d0037921086ccad543052a6a21d1218c88cedf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "02d003792",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump framer-motion 14.14.0 -> 15.0.2",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "ccaafe6c4",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(deps): bump codeql-action/analyze para 4.39.6",
+    "files": [
+     ".github/workflows/security-scan.yml",
+     ".github/workflows/security.yml"
+    ]
+   },
+   {
+    "sha": "4db1c9b33",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump treosh/lighthouse-ci-action from 12.6.2 to 13.8.0 (#630)",
+    "files": [
+     ".github/workflows/performance.yml"
+    ]
+   },
+   {
+    "sha": "94290666e",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump actions/setup-python from 5.6.0 to 7.1.0 (#629)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/contexto.yml"
+    ]
+   },
+   {
+    "sha": "3d6b4889d",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#628)",
+    "files": [
+     ".github/workflows/contexto.yml",
+     ".github/workflows/inventario-estado-semanal.yml"
+    ]
+   },
+   {
+    "sha": "6235d4e2f",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump github/codeql-action/init from 4.39.5 to 4.39.6 (#626)",
+    "files": [
+     ".github/workflows/security-scan.yml",
+     ".github/workflows/security.yml"
+    ]
+   },
+   {
+    "sha": "7634697ef",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "infra(ci): tira repo apt da Microsoft antes do playwright install",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
+   {
+    "sha": "8657a7a08",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(rate-limit): tela do override por empresa",
+    "files": [
+     "src/hooks/useRateLimitDashboardPage.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/admin/RateLimitDashboardPage.tsx",
+     "src/test/rate-limit-escopo-empresa.test.tsx",
+     "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
+    ]
+   },
+   {
+    "sha": "b82b8cd36",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(security): anon sem escrita em tabelas e grants publicos que faltavam",
+    "files": [
+     "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql"
+    ]
+   },
+   {
+    "sha": "bda7fe68a",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(gamificacao): restaura ranking arquivado e recorte por periodo",
+    "files": [
+     "src/hooks/useGamificationPage.ts",
+     "src/test/gamification-period.test.tsx",
+     "supabase/migrations/20261215140000_restaura_ranking_gamificacao_arquivado.sql"
+    ]
+   },
+   {
+    "sha": "bdf1a935e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(db): remove tabela inexistente da agenda de particoes",
+    "files": [
+     "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+    ]
+   },
+   {
+    "sha": "29324a17e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "infra(docker): Dockerfile deixa de ser Next e passa a servir a SPA Vite (#636)",
+    "files": [
+     "Dockerfile",
+     "Dockerfile.dev",
+     "docker-compose.dev.yml",
+     "docker-compose.prod.yml",
+     "docker-compose.yml",
+     "docs/DOCKER.md",
+     "docs/QUICK_START.md",
+     "docs/guides/INSTALLATION.md",
+     "docs/installation.md",
+     "nginx.conf",
+     "scripts/docker-dev.sh"
+    ]
+   },
+   {
+    "sha": "ccfe3df3f",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(db): guarda de empresa nas RPC sem regredir a configuracao de rate limit (#649)",
+    "files": [
+     "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+    ]
+   },
+   {
+    "sha": "6789b36af",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(db): views, funcoes e particoes que so existiam no banco + valores reais do app_role (#615)",
+    "files": [
+     "scripts/ci/schema-drift-baseline.json",
+     "supabase/migrations/20251218210000_app_role_valores_de_producao.sql",
+     "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
+    ]
+   },
+   {
+    "sha": "a100b9354",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(db): cria as 8 tabelas que existiam so no banco, sem DDL no repo (#614)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
+   {
+    "sha": "75a1ffa07",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(db): revoga EXECUTE de anon nas RPCs SECURITY DEFINER sensiveis (#613)",
+    "files": [
+     "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
+    ]
+   },
+   {
+    "sha": "298f9eb2e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(rate-limit): OCR respeita o teto do plano e hook de IP sai de cena (#648)",
+    "files": [
+     "docs/RATE_LIMITING.md",
+     "docs/SECURITY_PRACTICES.md",
+     "scripts/ci/orphan-baseline.json",
+     "src/components/ScreenCapturesCard.tsx",
+     "src/hooks/useRateLimit.ts",
+     "src/hooks/useRateLimitByIP.ts",
+     "src/integrations/supabase/types.ts",
+     "src/test/rate-limit-front-consume.test.tsx"
+    ]
+   },
+   {
+    "sha": "2f510fb11",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(rate-limit): tela cria limite por empresa, nao so global (#647)",
+    "files": [
+     "docs/RATE_LIMITING.md",
+     "src/hooks/useRateLimitDashboardPage.ts",
+     "src/pages/admin/RateLimitDashboardPage.tsx",
+     "src/test/rate-limit-escopo-empresa.test.tsx"
+    ]
+   },
+   {
+    "sha": "8143cd4ad",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(rate-limit): descreve o teto efetivo e a prova em producao (#646)",
+    "files": [
+     "docs/RATE_LIMITING.md"
+    ]
+   },
+   {
+    "sha": "f7544f5ba",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(db): remove os registros de demonstracao de session_recordings e o acesso anonimo (#640)",
+    "files": [
+     "supabase/migrations/20261214143000_session_recordings_sem_mock_nem_anon.sql"
+    ]
+   },
+   {
+    "sha": "c097ec199",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(rate-limit): teto efetivo passa a ler rate_limit_settings (#644)",
+    "files": [
+     "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql"
+    ]
+   },
    {
     "sha": "f9cce912f",
     "date": "2026-12-14",
@@ -129927,219 +131295,68 @@
     "files": [
      "docs/pendencias/_linha-de-base.md"
     ]
-   },
-   {
-    "sha": "7a6f2c35e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): audita os 61 nomes do IMPLEMENTATION_COMPLETE_v20 contra o HEAD (#633)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "ed76e49b2",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs: reescreve VPAT e A11Y_AUDIT com a evidencia real de acessibilidade (#632)",
-    "files": [
-     "docs/A11Y_AUDIT.md",
-     "docs/VPAT.md",
-     "docs/pendencias/_linha-de-base.md",
-     "scripts/ci/prettier-baseline.json"
-    ]
-   },
-   {
-    "sha": "b17c8e4ef",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ci): publica o indice do contexto com as fontes reais (#611)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
-   },
-   {
-    "sha": "1e6aca070",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra a varredura dos 95 docs por arquivo citado (#624)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "a9e839724",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): corrige as 8 afirmacoes do AGENTS.md que o repo desmente (#623)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/deploy-infra.md"
-    ]
-   },
-   {
-    "sha": "4c4ee2ed4",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(estado): marca o que a auditoria de agosto ja nao vale hoje (#622)",
-    "files": [
-     "ESTADO_ATUAL.md"
-    ]
-   },
-   {
-    "sha": "05c372d23",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): corrige as 6 afirmacoes que o codigo ja desmentiu (#621)",
-    "files": [
-     "docs/agentes/regras-dominio.md"
-    ]
-   },
-   {
-    "sha": "450917aed",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): mede os 942 commits inalcancaveis e os 254 stashes (#620)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "83e0edce0",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(readme): troca as estatisticas inventadas pelas medidas no HEAD (#619)",
-    "files": [
-     "README.md"
-    ]
-   },
-   {
-    "sha": "5ba83cbc4",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): audita as 33 PRs fechadas sem merge e os planos de docs (#618)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md",
-     "scripts/ci/prettier-baseline.json"
-    ]
-   },
-   {
-    "sha": "3c7bf2a78",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): audita as 125 refs arquivadas do vigia e prova que nenhum trabalho se perdeu (#616)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "b2ad22d3c",
-    "date": "2026-12-13",
-    "author": "github-actions[bot]",
-    "subject": "[create-pull-request] automated change (#609)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "9baec33b3",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(contexto): secao opcional indisponivel nao marca o snapshot como parcial (#612)",
-    "files": [
-     "scripts/supabase_snapshot/snapshot.py",
-     "scripts/supabase_snapshot/test_snapshot.py"
-    ]
-   },
-   {
-    "sha": "cc50028a7",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(edge): so marca a sincronizacao como parcial quando houve falha (#610)",
-    "files": [
-     "supabase/functions/sync-fonte-externa/index.ts"
-    ]
-   },
-   {
-    "sha": "e158c43da",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(db): agenda o sync externo com a fonte no corpo (#607)",
-    "files": [
-     "supabase/migrations/20261212220000_cron_sync_fonte_por_fonte.sql"
-    ]
-   },
-   {
-    "sha": "62e6304a8",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(edge): para de engolir o erro de escrita no sync das fontes (#608)",
-    "files": [
-     "supabase/functions/sync-fonte-externa/index.ts"
-    ]
-   },
-   {
-    "sha": "2fd820d9f",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha duas pendencias que o doc ainda dava como abertas (#606)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "dfafc6616",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ci): tira do snapshot o token literal que abortava o contexto (#605)",
-    "files": [
-     "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql"
-    ]
-   },
-   {
-    "sha": "84cb22432",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(db): tira os segredos do comando do cron.job (#604)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md",
-     "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql"
-    ]
-   },
-   {
-    "sha": "75e6668f9",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(db): fixa search_path nas funcoes SECURITY DEFINER restantes (#603)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md",
-     "supabase/migrations/20261212230000_search_path_security_definer.sql"
-    ]
-   },
-   {
-    "sha": "8ff254f3c",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(agente): gravacao continua de tela com retencao de 7 dias (#602)",
-    "files": [
-     "desktop-agent/renderer/recording-capture.html",
-     "desktop-agent/src/config.ts",
-     "desktop-agent/src/main.ts",
-     "desktop-agent/src/preload.ts",
-     "desktop-agent/src/services/screenRecorder.ts",
-     "docs/agentes/desktop-agent.md",
-     "supabase/migrations/20261212210000_gravacao_continua_retencao_7_dias.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    12
+    4
+   ],
+   [
+    "docs/RATE_LIMITING.md",
+    4
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    6
+    4
+   ],
+   [
+    "docs/QUICK_START.md",
+    3
+   ],
+   [
+    ".github/workflows/security-scan.yml",
+    2
+   ],
+   [
+    ".github/workflows/security.yml",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    ".github/workflows/contexto.yml",
+    2
+   ],
+   [
+    "src/hooks/useRateLimitDashboardPage.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/pages/admin/RateLimitDashboardPage.tsx",
+    2
+   ],
+   [
+    "src/test/rate-limit-escopo-empresa.test.tsx",
+    2
+   ],
+   [
+    "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    2
+   ],
+   [
+    "docs/DOCKER.md",
+    2
+   ],
+   [
+    "docs/SECURITY_PRACTICES.md",
+    2
    ],
    [
     "src/test/pwa-instalavel.test.ts",
@@ -130160,58 +131377,6 @@
    [
     "docs/SLA.md",
     2
-   ],
-   [
-    "README.md",
-    2
-   ],
-   [
-    "docs/QUICK_START.md",
-    2
-   ],
-   [
-    "docs/architecture.md",
-    2
-   ],
-   [
-    "docs/SCALING.md",
-    2
-   ],
-   [
-    "supabase/functions/sync-fonte-externa/index.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql",
-    2
-   ],
-   [
-    "public/sw.js",
-    1
-   ],
-   [
-    "public/push-sw.js",
-    1
-   ],
-   [
-    "public/sw-enhanced.js",
-    1
-   ],
-   [
-    "src/components/ServiceWorkerUpdateNotice.tsx",
-    1
-   ],
-   [
-    "src/hooks/usePWAPushNotifications.ts",
-    1
-   ],
-   [
-    "src/hooks/useServiceWorker.ts",
-    1
-   ],
-   [
-    "src/layouts/MainLayout.tsx",
-    1
    ]
   ]
  }
