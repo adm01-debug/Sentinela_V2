@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4c4ee2ed431d993afc58c3b32f8d4a3864fc6a96",
+  "sha": "a9e8397243674f05bda707230d7a5d22a7c74951",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 07:14 UTC",
+  "generated_at": "2026-12-14 07:54 UTC",
   "files_total": 2189,
   "code_files": 1843,
   "code_lines": 236731
@@ -129665,10 +129665,20 @@
   }
  },
  "git": {
-  "sha": "4c4ee2ed431d993afc58c3b32f8d4a3864fc6a96",
+  "sha": "a9e8397243674f05bda707230d7a5d22a7c74951",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "a9e839724",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): corrige as 8 afirmacoes do AGENTS.md que o repo desmente (#623)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/deploy-infra.md"
+    ]
+   },
    {
     "sha": "4c4ee2ed4",
     "date": "2026-12-14",
@@ -129985,21 +129995,12 @@
     "files": [
      "scripts/ci/orphan-baseline.json"
     ]
-   },
-   {
-    "sha": "5334a931f",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): OCR e fingerprint DLP ja existem e estao ligados no agente desktop (#588)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    11
+    10
    ],
    [
     "scripts/ci/prettier-baseline.json",
@@ -130050,6 +130051,14 @@
     2
    ],
    [
+    "AGENTS.md",
+    1
+   ],
+   [
+    "docs/agentes/deploy-infra.md",
+    1
+   ],
+   [
     "ESTADO_ATUAL.md",
     1
    ],
@@ -130067,14 +130076,6 @@
    ],
    [
     "scripts/supabase_snapshot/snapshot.py",
-    1
-   ],
-   [
-    "scripts/supabase_snapshot/test_snapshot.py",
-    1
-   ],
-   [
-    "supabase/migrations/20261212220000_cron_sync_fonte_por_fonte.sql",
     1
    ]
   ]
