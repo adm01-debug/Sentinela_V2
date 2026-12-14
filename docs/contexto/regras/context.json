@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6f15f989fc081b52d723af1944cc1430b1e378bc",
+  "sha": "f9cce912f6f43778b154c899493fcc6e02991115",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 15:31 UTC",
-  "files_total": 2191,
-  "code_files": 1845,
-  "code_lines": 236965
+  "generated_at": "2026-12-14 17:37 UTC",
+  "files_total": 2192,
+  "code_files": 1846,
+  "code_lines": 237076
  },
  "version": "1.3.2",
- "facts_hash": "bbc39672481d622e",
+ "facts_hash": "82ac15b2f4dd8d57",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,12 +269,12 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 984,
-   ".tsx": 622,
+   ".ts": 985,
+   ".tsx": 623,
    ".sql": 186,
    ".mjs": 38,
-   ".js": 6,
    ".py": 6,
+   ".js": 5,
    ".cjs": 3
   },
   "monorepo_packages": [
@@ -28863,7 +28863,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "",
@@ -29554,7 +29554,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "ROUTES.SETTINGS_API",
@@ -29604,7 +29604,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "ROUTES.SETTINGS_PROFILE",
@@ -32445,7 +32445,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 391,
+  "components_count": 392,
   "hooks": [
    {
     "name": "useContacts",
@@ -35738,17 +35738,17 @@
   },
   {
    "module": "public",
-   "files": 3,
-   "lines": 188,
+   "files": 2,
+   "lines": 151,
    "tables": [],
    "exports": [],
    "docs": [
-    "push-sw.js: global self, URL"
+    "sw-enhanced.js: global self, caches, fetch, URL",
+    "sw.js: global self, caches"
    ],
    "deps": [],
    "imports_modules": [],
    "file_list": [
-    "public/push-sw.js",
     "public/sw-enhanced.js",
     "public/sw.js"
    ]
@@ -35941,7 +35941,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 49,
+   "lines": 54,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -35971,8 +35971,8 @@
   },
   {
    "module": "src/components",
-   "files": 391,
-   "lines": 45485,
+   "files": 392,
+   "lines": 45528,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -36143,6 +36143,7 @@
     "src/components/ScreenshotGallery.tsx",
     "src/components/ScrollToTop.tsx",
     "src/components/ScrollToTopButton.tsx",
+    "src/components/ServiceWorkerUpdateNotice.tsx",
     "src/components/SettingsAuditLog.tsx",
     "src/components/Skeleton.tsx",
     "src/components/StatCard.tsx",
@@ -36158,8 +36159,7 @@
     "src/components/VirtualList.tsx",
     "src/components/VirtualizedTable.tsx",
     "src/components/WelcomeBanner.tsx",
-    "src/components/index.ts",
-    "src/components/Cards/StatsCard.tsx"
+    "src/components/index.ts"
    ]
   },
   {
@@ -36286,7 +36286,7 @@
   {
    "module": "src/hooks",
    "files": 513,
-   "lines": 41460,
+   "lines": 41506,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36618,7 +36618,7 @@
   {
    "module": "src/layouts",
    "files": 2,
-   "lines": 104,
+   "lines": 106,
    "tables": [],
    "exports": [
     "MainLayout.tsx: MainLayout"
@@ -36642,8 +36642,8 @@
   },
   {
    "module": "src/lib",
-   "files": 44,
-   "lines": 3237,
+   "files": 45,
+   "lines": 3255,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -36662,6 +36662,7 @@
     "requestDedup.ts: dedup, withDedup, clearDedup, requestDedup",
     "schemas.ts: emailSchema, passwordSchema, nameSchema, idSchema, dateSchema, phoneSchema",
     "securityHeaders.ts: applySecurityHeaders",
+    "serviceWorker.ts: APP_SERVICE_WORKER, registerAppServiceWorker",
     "stores.ts: useSidebarStore, useGlobalFiltersStore, useNotificationsStore, useUserPreferencesStore, useAuthStateStore, useDashboardLayoutStore",
     "structuredData.ts: injectStructuredData",
     "uebaLevels.ts: RiskLevel, RiskLevelMeta, levelFromScore, getLevelMeta, RISK_LEVEL_ORDER",
@@ -36725,6 +36726,7 @@
     "src/lib/requestDedup.ts",
     "src/lib/schemas.ts",
     "src/lib/securityHeaders.ts",
+    "src/lib/serviceWorker.ts",
     "src/lib/stores.ts",
     "src/lib/structuredData.ts",
     "src/lib/supabase.ts",
@@ -37173,7 +37175,7 @@
   {
    "module": "src/test",
    "files": 139,
-   "lines": 23240,
+   "lines": 23274,
    "tables": [
     "application_rules",
     "badges",
@@ -40904,7 +40906,8 @@
    ],
    "PROD": [
     "src/lib/performanceBudget.ts",
-    "src/lib/webVitals.ts"
+    "src/lib/webVitals.ts",
+    "src/main.tsx"
    ],
    "PROMO_GIFTS_SERVICE_KEY": [
     "supabase/functions/sync-fonte-externa/index.ts"
@@ -47081,6 +47084,10 @@
    {
     "file": "desktop-agent/src/services/privacy/screenRedaction.ts",
     "text": "* Regra de honestidade: quando nao da para identificar nada, devolve lista"
+   },
+   {
+    "file": "public/sw-enhanced.js",
+    "text": "* Regra que este arquivo segue: **nada de cache para requisicao autenticada.**"
    },
    {
     "file": "src/components/MFASettings.tsx",
@@ -55688,17 +55695,12 @@
    {
     "file": "public/sw-enhanced.js",
     "name": "STATIC_CACHE",
-    "value": "'sentinela-static-v2'"
+    "value": "\"sentinela-static-v2\""
    },
    {
     "file": "public/sw-enhanced.js",
     "name": "DYNAMIC_CACHE",
-    "value": "'sentinela-dynamic-v2'"
-   },
-   {
-    "file": "public/sw-enhanced.js",
-    "name": "API_CACHE",
-    "value": "'sentinela-api-v2'"
+    "value": "\"sentinela-dynamic-v2\""
    },
    {
     "file": "src/components/MFASettings.tsx",
@@ -56126,6 +56128,11 @@
     "value": "60000"
    },
    {
+    "file": "src/lib/serviceWorker.ts",
+    "name": "APP_SERVICE_WORKER",
+    "value": "\"/sw-enhanced.js\""
+   },
+   {
     "file": "src/pages/admin/KeystrokeDetailsPage.tsx",
     "name": "ALL",
     "value": "\"__all__\""
@@ -56537,7 +56544,7 @@
     "kind": "compara"
    },
    {
-    "file": "public/push-sw.js",
+    "file": "public/sw-enhanced.js",
     "field": "type",
     "value": "window",
     "kind": "escreve"
@@ -56547,6 +56554,12 @@
     "field": "type",
     "value": "SKIP_WAITING",
     "kind": "compara"
+   },
+   {
+    "file": "public/sw.js",
+    "field": "type",
+    "value": "window",
+    "kind": "escreve"
    },
    {
     "file": "seed/generate_time_entries.cjs",
@@ -62413,6 +62426,10 @@
    {
     "file": "src/components/ScreenCapturesCard.tsx",
     "line": "setTimeout(() => setCopied(false), 2000);"
+   },
+   {
+    "file": "src/components/ServiceWorkerUpdateNotice.tsx",
+    "line": "window.setTimeout(() => window.location.reload(), 1500);"
    },
    {
     "file": "src/components/admin/ChaosCoverageCard.tsx",
@@ -69960,7 +69977,15 @@
    },
    {
     "file": "src/test/pwa-instalavel.test.ts",
-    "name": "nao registra service worker com cache-first (serviria HTML antigo)"
+    "name": "registra um unico service worker, sem servir HTML antigo"
+   },
+   {
+    "file": "src/test/pwa-instalavel.test.ts",
+    "name": "nao sobrou um segundo service worker no mesmo escopo"
+   },
+   {
+    "file": "src/test/pwa-instalavel.test.ts",
+    "name": "o sw.js antigo virou trampolim de saida, nao cache de pagina"
    },
    {
     "file": "src/test/rate-limit-alerts-contract.test.tsx",
@@ -80322,7 +80347,8 @@
       "escreve:desktop-agent/src/main.ts"
      ],
      "window": [
-      "escreve:public/push-sw.js"
+      "escreve:public/sw-enhanced.js",
+      "escreve:public/sw.js"
      ],
      "SKIP_WAITING": [
       "compara:public/sw-enhanced.js",
@@ -89838,9 +89864,39 @@
     "a assinatura SHA-256 e opcional"
    ]
   },
-  "public/push-sw.js": {
-   "path": "public/push-sw.js",
-   "lines": 49,
+  "public/sw-enhanced.js": {
+   "path": "public/sw-enhanced.js",
+   "lines": 123,
+   "params": [
+    {
+     "name": "STATIC_CACHE",
+     "value": "\"sentinela-static-v2\""
+    },
+    {
+     "name": "DYNAMIC_CACHE",
+     "value": "\"sentinela-dynamic-v2\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "window",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "SKIP_WAITING",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Regra que este arquivo segue: **nada de cache para requisicao autenticada.**"
+   ],
+   "doc": "global self, caches, fetch, URL"
+  },
+  "public/sw.js": {
+   "path": "public/sw.js",
+   "lines": 28,
    "status_values": [
     {
      "field": "type",
@@ -89848,36 +89904,7 @@
      "kind": "escreve"
     }
    ],
-   "doc": "global self, URL"
-  },
-  "public/sw-enhanced.js": {
-   "path": "public/sw-enhanced.js",
-   "lines": 128,
-   "params": [
-    {
-     "name": "STATIC_CACHE",
-     "value": "'sentinela-static-v2'"
-    },
-    {
-     "name": "DYNAMIC_CACHE",
-     "value": "'sentinela-dynamic-v2'"
-    },
-    {
-     "name": "API_CACHE",
-     "value": "'sentinela-api-v2'"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "SKIP_WAITING",
-     "kind": "compara"
-    }
-   ]
-  },
-  "public/sw.js": {
-   "path": "public/sw.js",
-   "lines": 11
+   "doc": "global self, caches"
   },
   "scripts/generate-audit-pdf.js": {
    "path": "scripts/generate-audit-pdf.js",
@@ -91661,7 +91688,10 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 28,
+   "lines": 33,
+   "env": [
+    "PROD"
+   ],
    "errors": [
     "Root element not found"
    ]
@@ -92544,6 +92574,16 @@
    "lines": 46,
    "exports": [
     "const ScrollToTopButton"
+   ]
+  },
+  "src/components/ServiceWorkerUpdateNotice.tsx": {
+   "path": "src/components/ServiceWorkerUpdateNotice.tsx",
+   "lines": 43,
+   "exports": [
+    "function ServiceWorkerUpdateNotice"
+   ],
+   "temporal": [
+    "window.setTimeout(() => window.location.reload(), 1500);"
    ]
   },
   "src/components/SettingsAuditLog.tsx": {
@@ -107952,7 +107992,7 @@
   },
   "src/hooks/useServiceWorker.ts": {
    "path": "src/hooks/useServiceWorker.ts",
-   "lines": 55,
+   "lines": 101,
    "exports": [
     "interface UseServiceWorkerReturn",
     "function useServiceWorker"
@@ -110455,7 +110495,7 @@
   },
   "src/layouts/MainLayout.tsx": {
    "path": "src/layouts/MainLayout.tsx",
-   "lines": 102,
+   "lines": 104,
    "exports": [
     "const MainLayout"
    ]
@@ -110852,6 +110892,21 @@
      "body": "const head = document.head; const metas: Record<string, string> = { // Prevent MIME-type sniffing \"X-Content-Type-Options\": \"nosniff\", // Referrer policy - only send origin on cross-origin \"Referrer-Policy\": \"strict-origin-when-cross-origin\", // Permissions policy - restrict powerful features \"Permissions-Policy\": \"camera=(), microphone=(), geolocation=(self), payment=(), usb=()\", }; for (const [name, content] of Object.entries(metas)) { if (!head.querySelector(`meta[http-equiv=\"${name}\"]`)) { c …"
     }
    ]
+  },
+  "src/lib/serviceWorker.ts": {
+   "path": "src/lib/serviceWorker.ts",
+   "lines": 18,
+   "exports": [
+    "const APP_SERVICE_WORKER",
+    "function registerAppServiceWorker"
+   ],
+   "params": [
+    {
+     "name": "APP_SERVICE_WORKER",
+     "value": "\"/sw-enhanced.js\""
+    }
+   ],
+   "doc": "Um unico service worker cobre o app inteiro: cache de assets, HTML network-first com fallback para offline.html, Web Push e clique na notificacao. Dois SW no mesmo escopo nao coexistem, por isso o caminho e exportado aqui em vez de repetido em cada chamador."
   },
   "src/lib/stores.ts": {
    "path": "src/lib/stores.ts",
@@ -118714,7 +118769,7 @@
   },
   "src/test/pwa-instalavel.test.ts": {
    "path": "src/test/pwa-instalavel.test.ts",
-   "lines": 74,
+   "lines": 108,
    "is_test": true,
    "tests": [
     "PWA instalavel",
@@ -118725,7 +118780,9 @@
     "os PNG do manifest sao PNG de verdade, nao JPEG renomeado",
     "os icones tem a dimensao declarada no cabecalho PNG",
     "o convite de instalacao esta montado no layout",
-    "nao registra service worker com cache-first (serviria HTML antigo)"
+    "registra um unico service worker, sem servir HTML antigo",
+    "nao sobrou um segundo service worker no mesmo escopo",
+    "o sw.js antigo virou trampolim de saida, nao cache de pagina"
    ]
   },
   "src/test/rate-limit-alerts-contract.test.tsx": {
@@ -129709,10 +129766,71 @@
   }
  },
  "git": {
-  "sha": "6f15f989fc081b52d723af1944cc1430b1e378bc",
+  "sha": "f9cce912f6f43778b154c899493fcc6e02991115",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "f9cce912f",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(pwa): tirar o usuario preso no sw.js antigo (#645)",
+    "files": [
+     "public/sw.js",
+     "src/test/pwa-instalavel.test.ts"
+    ]
+   },
+   {
+    "sha": "30fa8c044",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(pwa): ligar o service worker unico com aviso de atualizacao (#642)",
+    "files": [
+     "public/push-sw.js",
+     "public/sw-enhanced.js",
+     "src/components/ServiceWorkerUpdateNotice.tsx",
+     "src/hooks/usePWAPushNotifications.ts",
+     "src/hooks/useServiceWorker.ts",
+     "src/layouts/MainLayout.tsx",
+     "src/lib/serviceWorker.ts",
+     "src/main.tsx",
+     "src/test/pwa-instalavel.test.ts"
+    ]
+   },
+   {
+    "sha": "bf7734112",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(infra): cinco guias param de descrever um sistema que nao e este (#641)",
+    "files": [
+     "docs/CACHING.md",
+     "docs/COMPLIANCE_GUIDE.md",
+     "docs/DATA_PRIVACY.md",
+     "docs/ENCRYPTION.md",
+     "docs/PERFORMANCE.md"
+    ]
+   },
+   {
+    "sha": "0b965e018",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(seguranca): sete guias param de descrever autenticacao, monitoramento e auditoria que nao existem (#643)",
+    "files": [
+     "docs/AUDIT_TRAIL.md",
+     "docs/AUTHENTICATION.md",
+     "docs/BACKUP_RESTORE.md",
+     "docs/DISASTER_RECOVERY.md",
+     "docs/DOCKER.md",
+     "docs/INCIDENT_RESPONSE.md",
+     "docs/MOBILE_APP.md",
+     "docs/MONITORING.md",
+     "docs/MONITORING_GUIDE.md",
+     "docs/RATE_LIMITING.md",
+     "docs/SECURITY_PRACTICES.md",
+     "docs/SELF_HOSTING.md",
+     "docs/SLA.md"
+    ]
+   },
    {
     "sha": "6f15f989f",
     "date": "2026-12-14",
@@ -130012,56 +130130,36 @@
      "docs/agentes/desktop-agent.md",
      "supabase/migrations/20261212210000_gravacao_continua_retencao_7_dias.sql"
     ]
-   },
-   {
-    "sha": "babb627bc",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ci): devolve contents:write ao produtor supabase do contexto (#596)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
-   },
-   {
-    "sha": "6c3eddae1",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): audita as 84 PRs fechadas sem merge e fecha a lacuna das antigas (#601)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "c22c4ff76",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs: aponta a fonte real de pendencias e marca o v20 como historico (#600)",
-    "files": [
-     "docs/IMPLEMENTATION_COMPLETE_v20.md",
-     "docs/agentes/mapa-repo.md"
-    ]
-   },
-   {
-    "sha": "31330d5e4",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(ci): baixa os baselines de lint, formatacao e orfaos ao codigo atual (#599)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/orphan-baseline.json",
-     "scripts/ci/prettier-baseline.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    14
+    12
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    7
+    6
+   ],
+   [
+    "src/test/pwa-instalavel.test.ts",
+    2
+   ],
+   [
+    "docs/BACKUP_RESTORE.md",
+    2
+   ],
+   [
+    "docs/DISASTER_RECOVERY.md",
+    2
+   ],
+   [
+    "docs/INCIDENT_RESPONSE.md",
+    2
+   ],
+   [
+    "docs/SLA.md",
+    2
    ],
    [
     "README.md",
@@ -130080,10 +130178,6 @@
     2
    ],
    [
-    ".github/workflows/contexto.yml",
-    2
-   ],
-   [
     "supabase/functions/sync-fonte-externa/index.ts",
     2
    ],
@@ -130092,47 +130186,31 @@
     2
    ],
    [
-    "docs/API.md",
+    "public/sw.js",
     1
    ],
    [
-    "docs/API_KEYS.md",
+    "public/push-sw.js",
     1
    ],
    [
-    "docs/API_REFERENCE.md",
+    "public/sw-enhanced.js",
     1
    ],
    [
-    "docs/API_VERSIONING.md",
+    "src/components/ServiceWorkerUpdateNotice.tsx",
     1
    ],
    [
-    "docs/api-reference.md",
+    "src/hooks/usePWAPushNotifications.ts",
     1
    ],
    [
-    "docs/guides/API_INTEGRATION.md",
+    "src/hooks/useServiceWorker.ts",
     1
    ],
    [
-    "public/openapi.yaml",
-    1
-   ],
-   [
-    "src/pages/ApiDocsPage.tsx",
-    1
-   ],
-   [
-    "src/test/api-docs-page.test.tsx",
-    1
-   ],
-   [
-    "docs/KUBERNETES.md",
-    1
-   ],
-   [
-    "docs/examples/API_USAGE.md",
+    "src/layouts/MainLayout.tsx",
     1
    ]
   ]

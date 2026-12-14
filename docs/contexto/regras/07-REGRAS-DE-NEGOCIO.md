@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f15f989fc` · branch `main` · 2026-12-14 15:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9cce912f6` · branch `main` · 2026-12-14 17:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -898,7 +898,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `violations` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `webhook` | escreve | `src/hooks/useIntegrations.ts`<br>`src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
 | `type` | `whatsapp` | escreve | `src/hooks/useIntegrations.ts`<br>`src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
-| `type` | `window` | escreve | `public/push-sw.js` |
+| `type` | `window` | escreve | `public/sw-enhanced.js`<br>`public/sw.js` |
 | `type` | `work` | escreve | `supabase/functions/_shared/scim.ts` |
 | `state` | `active` | compara | `src/pages/admin/PolicyExemptionsPage.tsx` |
 | `state` | `all` | compara | `src/hooks/usePolicyExemptionsPage.ts` |
@@ -2295,9 +2295,8 @@ _nenhum item encontrado_
 | `MAX_CHUNKS` | `2000` | `desktop-agent/src/services/dlp/fingerprintMatcher.ts` |
 | `MAX_BOUNDARY_SCAN_CHARS` | `20000` | `desktop-agent/src/services/dlp/fingerprintMatcher.ts` |
 | `REFRESH_INTERVAL_MS` | `15` | `desktop-agent/src/services/dlp/policySync.ts` |
-| `STATIC_CACHE` | `'sentinela-static-v2'` | `public/sw-enhanced.js` |
-| `DYNAMIC_CACHE` | `'sentinela-dynamic-v2'` | `public/sw-enhanced.js` |
-| `API_CACHE` | `'sentinela-api-v2'` | `public/sw-enhanced.js` |
+| `STATIC_CACHE` | `"sentinela-static-v2"` | `public/sw-enhanced.js` |
+| `DYNAMIC_CACHE` | `"sentinela-dynamic-v2"` | `public/sw-enhanced.js` |
 | `DEFAULT_FACTOR_LABEL` | `'Aplicativo autenticador'` | `src/components/MFASettings.tsx` |
 | `CODE_LENGTH` | `6` | `src/components/MFAVerify.tsx` |
 | `STALE_AFTER_MS` | `30` | `src/components/admin/ChaosCoverageCard.tsx` |
@@ -2383,6 +2382,7 @@ _nenhum item encontrado_
 | `VERY_SLOW_THRESHOLD_MS` | `8000` | `src/lib/apiMonitor.ts` |
 | `MAX_HISTORY` | `200` | `src/lib/apiMonitor.ts` |
 | `CACHE_TTL_MS` | `60000` | `src/lib/featureFlags.ts` |
+| `APP_SERVICE_WORKER` | `"/sw-enhanced.js"` | `src/lib/serviceWorker.ts` |
 | `ALL` | `"__all__"` | `src/pages/admin/KeystrokeDetailsPage.tsx` |
 | `WARNING_SECONDS` | `5` | `src/providers/SessionTimeoutGuard.tsx` |
 | `DAY_MS` | `86` | `src/services/analyticsService.ts` |
@@ -2475,6 +2475,7 @@ _nenhum item encontrado_
 | `timeout: 10000,` | `src/components/PolicyAcknowledgmentDialog.tsx` |
 | `const twoMinutes = 2 * 60 * 1000;` | `src/components/ScreenCapturesCard.tsx` |
 | `setTimeout(() => setCopied(false), 2000);` | `src/components/ScreenCapturesCard.tsx` |
+| `window.setTimeout(() => window.location.reload(), 1500);` | `src/components/ServiceWorkerUpdateNotice.tsx` |
 | `const STALE_AFTER_MS = 30 * 24 * 60 * 60 * 1000;` | `src/components/admin/ChaosCoverageCard.tsx` |
 | `if (timeFilter === "1h") return 5 * 60 * 1000;` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
 | `if (timeFilter === "24h") return 60 * 60 * 1000;` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
@@ -3039,7 +3040,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2432 testes em 195 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2434 testes em 195 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3109,6 +3110,7 @@ _nenhum item encontrado_
 | `src/test/validators.test.ts` | 12 | employeeCreateSchema · validates correct employee data · rejects empty name · rejects invalid email … |
 | `src/hooks/__tests__/useOcrTelemetria.test.ts` | 11 | percentil · lista vazia devolve 0 · uma amostra devolve ela mesma · P95 fica entre o penultimo e o ultimo em 20 amostras … |
 | `src/test/alertas-por-empresa.test.tsx` | 11 | leitura da configuracao de alerta · filtra o tipo e faz a linha da empresa vencer a global · sem linha nenhuma devolve o padrao, sem quebrar a tela · falha de consulta propaga como erro, nao como ausencia de configuracao … |
+| `src/test/pwa-instalavel.test.ts` | 11 | PWA instalavel · index.html linka o manifest · manifest tem os campos que o navegador exige para instalar · todo icone declarado no manifest existe de verdade … |
 | `src/test/roles.test.ts` | 11 | Roles & Permissions · Role Membership Check · should check role membership · should handle empty roles … |
 | `src/test/shortcuts-seo.test.ts` | 11 | formatShortcutKey · formats simple key · formats alt combo · formats ctrl+shift combo … |
 | `src/test/violation-actions.test.tsx` | 11 | historico de acoes da violacao · mapeia cada status do app para a acao registrada · mantem acao e status coerentes nos dois sentidos · toda acao conhecida tem rotulo legivel … |
@@ -3123,7 +3125,6 @@ _nenhum item encontrado_
 | `src/test/focus-time-wiring.test.ts` | 9 | focus time - derivado da atividade ja coletada · deriva de keystroke_logs, nao cria coleta nova · isola por empresa e recusa quem nao pertence · usa os limiares configurados por empresa com default … |
 | `src/test/forensics-custody-wiring.test.ts` | 9 | forensics - pacote de custodia da prova · cria as tabelas do pacote com RLS e GRANT · exige admin nas RPCs que criam e verificam o pacote · o hash cobre a ordem e o recorte, nao so as linhas … |
 | `src/test/plan-change-requests.test.tsx` | 9 | usePlanChangeRequests · expõe o pedido pendente do usuário · grava o pedido com empresa, plano atual e status padrão do banco · não duplica pedido pendente: 23505 vira aviso, não erro … |
-| `src/test/pwa-instalavel.test.ts` | 9 | PWA instalavel · index.html linka o manifest · manifest tem os campos que o navegador exige para instalar · todo icone declarado no manifest existe de verdade … |
 | `src/test/api-monitor.test.ts` | 8 | apiMonitor · records a query metric · flags slow queries · tracks async operations … |
 | `src/test/dashboard-fuso-horario.test.tsx` | 8 | data civil local · localDateISO devolve o dia LOCAL, não o dia UTC · windowDates termina em hoje (local) e tem exatamente  · eixo X dos gráficos às 22:30 de Brasília … |
 | `src/test/geofence-events.test.tsx` | 8 | GeofenceEventsPanel · mostra os funcionários que estão dentro de uma área agora · lista entradas e saídas com área, dispositivo e horário · explica o vazio quando não há funcionário dentro de área … |
@@ -3430,6 +3431,7 @@ _nenhum item encontrado_
 | overlay window; user must acknowledge to close. | `desktop-agent/src/services/violationNotifier.ts` |
 | fatias cujo inicio e uma palavra e cujo fim e o limite de uma palavra. Cobre | `desktop-agent/src/services/dlp/fingerprintMatcher.ts` |
 | * Regra de honestidade: quando nao da para identificar nada, devolve lista | `desktop-agent/src/services/privacy/screenRedaction.ts` |
+| * Regra que este arquivo segue: **nada de cache para requisicao autenticada.** | `public/sw-enhanced.js` |
 | Serial para não estourar rate limit da API de auth | `src/components/MFASettings.tsx` |
 | A RPC responde apenas pelo proprio usuario (security definer). Ler a tabela | `src/components/PolicyGate.tsx` |
 | chamada impura (regra react-hooks/purity). | `src/components/ScreenCapturesCard.tsx` |
