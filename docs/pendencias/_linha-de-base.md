@@ -1824,3 +1824,44 @@ arquivos em `src/components/` que nao existem na `main` nem com outro path: `Act
 3. `SessionPlayback` tem rota viva e diferente aqui: `/admin/session-recordings` (`AppRoutes.tsx:737`).
 
 Registro permanente: o conteudo dessas refs esta preservado no repositorio. Nada foi excluido nesta auditoria.
+
+## (18) O ROADMAP_2026 listava como "planejado" o que ja esta rodando
+
+`docs/ROADMAP_2026.md` dizia **"DLP F2 - Proximo; F3/F4, macOS e Linux - Planejado"** e apresentava Q2, Q3 e Q4
+como futuro. Medido no repositorio e no banco: **o roadmap inteiro esta implementado**, com cron em producao.
+
+| Epico             | Prova                                                                                                                                                                                                                                               | Linhas hoje                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| DLP F1-F4         | 68 arquivos citam `dlp`; edges `dlp-policy-sync` e `dlp-incident-report`; 4 paginas (`DLPPoliciesPage`, `DLPIncidentsPage`, `DLPRedactionLogPage`, `DlpFingerprintsPage`); rotas `/admin/dlp/{policies,incidents,redactions,keywords,fingerprints}` | `dlp_classifiers` 12, `dlp_policies` 3                                                |
+| OCR local + nuvem | `ocrService.ts`, `ocrTesseract.test.ts`, `ocrCloud.ts`; edge `ocr-screenshot`                                                                                                                                                                       | —                                                                                     |
+| macOS + Linux     | `desktop-agent/package.json` (`build:mac`, `build:linux`, `dmg`/`deb`/`rpm`/`AppImage`, entitlements); `desktop-build.yml` matrix ubuntu+windows+macos, arm64+x64                                                                                   | —                                                                                     |
+| UEBA              | edge `risk-score-calculator`; cron `behavioral-baseline-builder-daily` (12 4 * * *); 3 paginas em `src/pages/admin/ueba/` e 3 rotas                                                                                                                 | `behavioral_baselines` 0 (gera com uso)                                               |
+| MITRE ATT&CK      | `mitre_techniques` + `incident_mitre_mapping`                                                                                                                                                                                                       | **5 tecnicas** (meta era >=5)                                                         |
+| SIEM              | edge `siem-forwarder`; cron `siem-forwarder-every-5min`; `SIEMPage`, rota `/admin/siem`                                                                                                                                                             | `siem_connectors` 0 (nasce ao configurar)                                             |
+| Compliance        | `ComplianceFrameworksPage`, `/admin/compliance-frameworks`                                                                                                                                                                                          | `compliance_frameworks` **5**, `compliance_controls` **30** (meta era >=4 frameworks) |
+| Retention + DSAR  | `RetentionPoliciesPage`, `/admin/retention`; edge `data-retention-enforcer` + cron diario                                                                                                                                                           | `data_retention_policies` 2                                                           |
+| SCIM/SAML/OIDC    | edge `scim-v2`; 11 arquivos citam `scim`, 8 citam `saml`                                                                                                                                                                                            | `scim_tokens` 0                                                                       |
+| Multi-region      | `company_regions`, `company_region_history`                                                                                                                                                                                                         | 0 (nasce ao escolher regiao)                                                          |
+| FinOps            | `FinopsPage`, rota `/admin/finops`                                                                                                                                                                                                                  | —                                                                                     |
+| i18n              | `src/i18n/locales`: **6 idiomas** (pt, en, es, de, fr, it) — a meta era 3                                                                                                                                                                           | 6                                                                                     |
+
+**Acao:** tabela Q1 corrigida para `✅ Entregue` nos 5 itens, e uma secao "Estado medido - evidencia por epico"
+foi anexada ao documento. O que **falta de verdade** nao e codigo: e configuracao por cliente (conector SIEM,
+IdP do cliente, regiao) e as metricas que dependem de estacao/piloto (latencia P95 de OCR, SSO em piloto).
+
+## (19) `docs/SLA.md` prometia 99,99% sem nenhum coletor de uptime
+
+O documento apresenta tabela de disponibilidade por plano (99,99% / 99,9% / 99,5%) sem dizer que e **proposta**.
+Nao existe coletor de uptime no repositorio (`monitoring/`, `prometheus/`, `grafana/` sao referencia, sem deploy) e
+a producao respondia **503 `DEPLOYMENT_PAUSED`** em 14/12/2026. Foi adicionado aviso no topo: proposta contratual,
+nao medicao; numero apurado so em `docs/prod-readiness.md`.
+
+`docs/ADR.md` recebeu nota de atualidade sem tocar no texto original: ADR-002 ainda diz "Lovable Cloud" (hoje
+Supabase `jgnmwvzephsozsqmcpzb`, 59 edges, 173 migrations); ADR-001 cita React 18 e o `package.json` esta em
+**React `^19.3.1`**; ADR-007 (RLS 100%) esta **confirmado** (208 tabelas, zero sem RLS); ADR-008 segue valido com a
+pendencia conhecida de `create_monthly_partition`.
+
+`docs/agentes/mapa-repo.md` foi conferido e esta **correto**: os 7 arquivos que ele manda ler existem, incluindo
+`ESTADO_ATUAL.md` (126 KB hoje, o documento diz 114 KB — ordem de grandeza certa).
+`docs/guides/SINCRONIZACAO_FONTES_EXTERNAS.md` tambem esta correto: as tabelas de espelho citadas existem e a
+escrita so pelo caminho `service_role` do `sync-fonte-externa`, como esta escrito.
