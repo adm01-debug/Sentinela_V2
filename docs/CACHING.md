@@ -1,125 +1,84 @@
-# Caching Strategy
+# Cache
 
-## Overview
-Comprehensive caching strategy for optimal performance across all layers.
+O que existe de cache no projeto, e onde. Substitui a versao anterior deste
+arquivo, que descrevia Redis, policies de PgBouncer, cache-aside em TypeScript e
+CDN CloudFlare/CloudFront - **nada disso existe no projeto**.
 
-## Cache Layers
+## Camadas que existem
 
-### 1. Browser Cache
-```nginx
-# Static assets - 1 year
-location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ {
-  expires 1y;
-  add_header Cache-Control "public, immutable";
-}
+### 1. TanStack Query (cache de dados no navegador)
 
-# HTML - no cache
-location ~* \.html$ {
-  expires -1;
-  add_header Cache-Control "no-cache, no-store, must-revalidate";
-}
-```
+`@tanstack/react-query` 5.106. O cache vive na memoria da aba: nao sobrevive a
+reload e nao e compartilhado entre abas.
 
-### 2. CDN Cache (CloudFlare/AWS CloudFront)
-- Static assets: 30 days
-- API responses: Varies by endpoint
-- Images: 7 days with stale-while-revalidate
+`src/lib/queryClient.ts:9-15` define os tempos:
 
-### 3. Application Cache (Redis)
-```typescript
-// Cache configuration
-const cacheConfig = {
-  session: { ttl: 24 * 60 * 60 },     // 24 hours
-  user: { ttl: 5 * 60 },               // 5 minutes
-  dashboard: { ttl: 60 },              // 1 minute
-  reports: { ttl: 15 * 60 },           // 15 minutes
-  static: { ttl: 24 * 60 * 60 },       // 24 hours
-};
-```
+| Constante   | Valor  | Uso                             |
+| ----------- | ------ | ------------------------------- |
+| `REALTIME`  | 10 s   | dado que muda ao vivo           |
+| `FREQUENT`  | 60 s   | listas                          |
+| `STABLE`    | 5 min  | detalhe, e o default global     |
+| `STATIC`    | 15 min | configuracao e `gcTime` default |
+| `IMMUTABLE` | 1 h    | dado que nao muda na sessao     |
 
-### 4. Database Query Cache
-```sql
--- PostgreSQL query cache
-SET pg_stat_statements.track = all;
+Default global (`src/lib/queryClient.ts:233-247`): `staleTime` 5 min, `gcTime`
+15 min, `retry` 3 vezes exceto 401/403/404, `refetchOnWindowFocus` **desligado**.
+Presets por tipo de consulta em `:261-279`; invalidacao por
+`invalidateQueries` (`:281+`), sem barramento de eventos.
 
--- Connection pooling via PgBouncer
-[pgbouncer]
-pool_mode = transaction
-max_client_conn = 1000
-default_pool_size = 20
-```
+### 2. Assets estaticos
 
-## Cache Patterns
+Os assets do build tem hash no nome, entao sao imutaveis por definicao; a Vercel
+serve o bundle assim por padrao.
 
-### Cache-Aside Pattern
-```typescript
-async function getUser(userId: string) {
-  // Check cache first
-  const cached = await redis.get(`user:${userId}`);
-  if (cached) return JSON.parse(cached);
-  
-  // Fetch from database
-  const user = await db.users.findUnique({ where: { id: userId } });
-  
-  // Store in cache
-  await redis.setex(`user:${userId}`, 300, JSON.stringify(user));
-  
-  return user;
-}
-```
+`nginx.conf:15` faz o mesmo para quem servir `dist/` por nginx (`expires 1y` +
+`Cache-Control: public, immutable`). **Na `main` esse arquivo nao e montado por
+nenhum `docker-compose`** - a PR #636 e que liga o nginx no compose de producao.
+Nao conte com esse cache hoje.
 
-### Write-Through Cache
-```typescript
-async function updateUser(userId: string, data: UserUpdate) {
-  // Update database
-  const user = await db.users.update({ where: { id: userId }, data });
-  
-  // Update cache immediately
-  await redis.setex(`user:${userId}`, 300, JSON.stringify(user));
-  
-  return user;
-}
-```
+### 3. Service workers
 
-### Cache Invalidation
-```typescript
-// Event-based invalidation
-eventBus.on("user:updated", async (userId) => {
-  await redis.del(`user:${userId}`);
-  await redis.del(`dashboard:${userId}`);
-});
+| Arquivo                 | Estrategia                                                          | Registrado?                                              |
+| ----------------------- | ------------------------------------------------------------------- | -------------------------------------------------------- |
+| `public/push-sw.js`     | **sem** handler de `fetch`, de proposito (`:5-6`); so push e clique | **sim** - `src/hooks/usePWAPushNotifications.ts:50`      |
+| `public/sw.js`          | cache-first de `/` e `/index.html`                                  | **nao** - `src/test/pwa-instalavel.test.ts:69-73` proibe |
+| `public/sw-enhanced.js` | HTML network-first, assets cache-first, fallback `offline.html`     | **nao**                                                  |
 
-// Pattern-based invalidation
-async function invalidateUserCaches(userId: string) {
-  const keys = await redis.keys(`*:${userId}:*`);
-  if (keys.length) await redis.del(...keys);
-}
-```
+O cache-first de `/index.html` e o defeito que o teste trava: o app nunca
+recebia deploy novo. O `sw-enhanced.js` nao e registrado porque cacheia resposta
+de `/rest/v1/` e `/functions/v1/` - dado autenticado; em navegador compartilhado
+isso serve dado de uma conta para outra.
 
-## Cache Headers
+### 4. `Cache-Control` nas edge functions
 
-| Resource Type | Cache-Control Header |
-|---------------|---------------------|
-| HTML | no-cache |
-| JS/CSS bundles | public, max-age=31536000, immutable |
-| API (public) | public, max-age=60, stale-while-revalidate=300 |
-| API (private) | private, max-age=0, must-revalidate |
-| Images | public, max-age=604800 |
+So duas funcoes declaram cache, ambas explicitas:
 
-## Monitoring
+| Funcao                                            | Header                                | Motivo                                     |
+| ------------------------------------------------- | ------------------------------------- | ------------------------------------------ |
+| `supabase/functions/dlp-policy-sync/index.ts:127` | `private, max-age=300`                | politica muda pouco e nao pode ir para CDN |
+| `supabase/functions/health-check/index.ts:137`    | `no-cache, no-store, must-revalidate` | health nunca pode ser cacheado             |
 
-### Cache Hit Rates
-- Target: > 90% for static assets
-- Target: > 80% for API responses
-- Alert threshold: < 70%
+O resto responde sem `Cache-Control`, que o `fetch` do navegador trata como
+`no-store` na pratica.
 
-### Redis Metrics
-```bash
-# Monitor cache stats
-redis-cli INFO stats | grep -E "keyspace_hits|keyspace_misses"
-```
+## O que NAO existe
 
-## Related Documentation
+| Coisa                               | Situacao                                                  |
+| ----------------------------------- | --------------------------------------------------------- |
+| Redis / ioredis                     | nao e dependencia, nao ha cliente no codigo               |
+| Cache-aside / write-through         | nenhum wrapper de cache em `src/`                         |
+| `eventBus` e invalidacao por evento | nao existe; invalidacao e `invalidateQueries`             |
+| CDN CloudFlare / CloudFront         | o front esta na Vercel                                    |
+| `pgbouncer` com `pool_mode`         | acesso e PostgREST/Supabase; nao ha configuracao no repo  |
+| `pg_stat_statements` como cache     | a extensao esta instalada, mas serve estatistica de query |
+
+## Pendencia conhecida
+
+`public/sw-enhanced.js` segue orfao e cacheia resposta autenticada. Ou vira o
+unico service worker - com o push de `push-sw.js` dentro e sem cache de API - ou
+sai do repo.
+
+## Relacionados
+
 - [PERFORMANCE.md](./PERFORMANCE.md)
-- [SCALING.md](./SCALING.md)
-
+- [deployment.md](./deployment.md)

@@ -1,120 +1,69 @@
 # Performance Guide
 
-## Overview
-This guide covers performance optimization strategies for the Sentinela application.
+Metas e o que ja esta medido. As secoes de tecnica (code splitting, memoizacao,
+virtualizacao) continuam validas; as afirmacoes de infraestrutura da versao
+anterior nao - nao ha Redis, os service workers nao estao registrados e o
+`analyze-bundle.ts` citado nunca existiu.
 
-## Performance Metrics
+## Metas de Web Vitals
 
-### Core Web Vitals
-- **LCP (Largest Contentful Paint)**: < 2.5s
-- **FID (First Input Delay)**: < 100ms
-- **CLS (Cumulative Layout Shift)**: < 0.1
+Lab, medidas pelo Lighthouse CI (`.github/workflows/performance.yml`):
 
-### Application Metrics
-- **Time to First Byte (TTFB)**: < 200ms
-- **Time to Interactive (TTI)**: < 3.5s
-- **Bundle Size**: < 500KB (gzipped)
+| Metrica | Meta     |
+| ------- | -------- |
+| LCP     | < 2,5 s  |
+| CLS     | < 0,1    |
+| TBT     | < 200 ms |
 
-## Optimization Strategies
+Nao ha coleta de campo (real user monitoring): a biblioteca `web-vitals` nao e
+dependencia do projeto.
 
-### Code Splitting
-```typescript
-// Lazy load routes
-const Dashboard = lazy(() => import("./pages/DashboardPage"));
-const Reports = lazy(() => import("./pages/ReportsPage"));
+## Limite de bundle
 
-// Route-based splitting
-<Suspense fallback={<LoadingSpinner />}>
-  <Routes>
-    <Route path="/dashboard" element={<Dashboard />} />
-    <Route path="/reports" element={<Reports />} />
-  </Routes>
-</Suspense>
-```
+`npm run bundle-check` roda `scripts/check-bundle-size.sh`:
 
-### Memoization
-```typescript
-// Memoize expensive computations
-const memoizedData = useMemo(() => 
-  processLargeDataset(rawData), 
-  [rawData]
-);
+| Medida                         | Valor           | Limite    |
+| ------------------------------ | --------------- | --------- |
+| Caminho critico (`index.html`) | 2.131.560 bytes | 2.400.000 |
+| Total de todos os chunks       | 5.013.474 bytes | 5.500.000 |
 
-// Memoize callbacks
-const handleClick = useCallback(() => {
-  performAction(id);
-}, [id]);
+O limite existe para impedir que um import estatico arraste biblioteca pesada
+(`xlsx`, `vendor-charts`, `vendor-pdf`, `html2canvas`) para o primeiro acesso.
 
-// Memo components
-const ExpensiveComponent = memo(({ data }) => {
-  return <ComplexVisualization data={data} />;
-});
-```
+## Code splitting
 
-### Virtual Scrolling
-```typescript
-import { useVirtualizer } from "@tanstack/react-virtual";
+O `vite.config.ts:67-69` usa funcao `manualChunks` com 7 grupos (Vite 8/rolldown
+nao aceita objeto). Rota ja e dividida por `lazy`; ver `src/App.tsx`.
 
-const VirtualList = ({ items }) => {
-  const parentRef = useRef();
-  
-  const virtualizer = useVirtualizer({
-    count: items.length,
-    getScrollElement: () => parentRef.current,
-    estimateSize: () => 50,
-  });
-  
-  return (
-    <div ref={parentRef} style={{ height: "400px", overflow: "auto" }}>
-      <div style={{ height: virtualizer.getTotalSize() }}>
-        {virtualizer.getVirtualItems().map((virtualItem) => (
-          <div key={virtualItem.key} style={{
-            position: "absolute",
-            top: 0,
-            transform: `translateY(${virtualItem.start}px)`,
-          }}>
-            {items[virtualItem.index]}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-```
+## Memoizacao e virtualizacao
 
-## Database Performance
+`useMemo`/`useCallback`/`memo` onde a computacao e cara; lista longa usa
+`@tanstack/react-virtual` quando precisa. Nao ha regra automatica - medir antes.
 
-### Query Optimization
-- Use indexes on frequently queried columns
-- Implement pagination for large datasets
-- Use `EXPLAIN ANALYZE` to optimize slow queries
+## Cache
 
-### Caching Strategy
-- Redis for session data and real-time counters
-- CDN for static assets
-- Browser caching with service workers
+Cache de dado no navegador e TanStack Query, com os tempos em
+`src/lib/queryClient.ts`. Detalhe completo em [CACHING.md](./CACHING.md).
 
-## Monitoring
+## Banco
 
-### Performance Monitoring Tools
-- Lighthouse CI for automated audits
-- Web Vitals library for real-user monitoring
-- Application Performance Monitoring (APM)
+- Indice em coluna filtrada e ordenada e o que sustenta as telas de lista; os
+  indices atuais foram criados junto com as tabelas.
+- Paginacao obrigatoria em tabela grande.
+- `EXPLAIN ANALYZE` antes de criar indice novo.
 
-### Key Dashboards
-- `/monitoring/performance` - Real-time metrics
-- `/admin/analytics` - Historical trends
+## Monitoramento
 
-## Best Practices
+| Ferramenta                               | Existe?                                                                                  |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Lighthouse CI                            | **sim** - `performance.yml`                                                              |
+| `bundle-check`                           | **sim** - `npm run bundle-check`                                                         |
+| `pg_stat_statements`                     | **sim** - instalado no banco                                                             |
+| APM dedicado                             | **nao**                                                                                  |
+| Dashboard de performance em rota propria | **nao** - as telas sao `MonitoringPage` e `AnalyticsPage`, sem rota de metricas de infra |
 
-1. **Image Optimization**: Use WebP format, lazy loading
-2. **Bundle Analysis**: Regular audits with `analyze-bundle.ts`
-3. **Database Indexes**: Review query plans quarterly
-4. **CDN Configuration**: Proper cache headers
-5. **Compression**: Gzip/Brotli for all text assets
+## Relacionados
 
-## Related Documentation
 - [CACHING.md](./CACHING.md)
 - [SCALING.md](./SCALING.md)
 - [MONITORING.md](./MONITORING.md)
-
