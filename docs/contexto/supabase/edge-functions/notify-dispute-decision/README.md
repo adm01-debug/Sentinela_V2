@@ -4,7 +4,7 @@
 |---|---|
 | nome | notify-dispute-decision |
 | status | ACTIVE |
-| versão | 386 |
+| versão | 388 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/notify-dispute-decision/index.ts |
 | import_map |  |

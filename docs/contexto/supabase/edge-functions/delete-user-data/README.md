@@ -4,7 +4,7 @@
 |---|---|
 | nome | delete-user-data |
 | status | ACTIVE |
-| versão | 189 |
+| versão | 191 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/delete-user-data/index.ts |
 | import_map |  |

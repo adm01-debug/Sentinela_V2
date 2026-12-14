@@ -16,36 +16,36 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-14 03:10:00 | succeeded | 0.01 | 1 row |
 | 2026-12-13 03:10:00 | succeeded | 0.02 | 1 row |
 | 2026-12-12 03:10:00 | succeeded | 0.01 | 1 row |
-| 2026-12-11 03:10:00 | succeeded | 0.01 | 1 row |
 
 
 ## 32 · escalate-dispute-sla-every-15min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-14 03:00:00 | succeeded | 0.01 | 1 row |
-| 2026-12-14 02:45:00 | succeeded | 0.06 | 1 row |
-| 2026-12-14 02:30:00 | succeeded | 0.01 | 1 row |
+| 2026-12-14 03:45:00 | succeeded | 0.01 | 1 row |
+| 2026-12-14 03:30:00 | succeeded | 0.01 | 1 row |
+| 2026-12-14 03:15:00 | succeeded | 0.01 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-14 03:35:00 | succeeded | 0.06 | 1 row |
+| 2026-12-14 03:05:00 | succeeded | 0.02 | 1 row |
 | 2026-12-14 02:35:00 | succeeded | 0.02 | 1 row |
-| 2026-12-14 02:05:00 | succeeded | 0.01 | 1 row |
-| 2026-12-14 01:35:00 | succeeded | 0.02 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-14 03:20:00 | succeeded | 0.03 | 1 row |
 | 2026-12-14 02:20:00 | succeeded | 0.02 | 1 row |
 | 2026-12-14 01:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-14 00:20:00 | succeeded | 0.06 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -68,18 +68,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-14 03:02:00 | succeeded | 0.02 | 1 row |
-| 2026-12-14 02:57:00 | succeeded | 0.02 | 1 row |
-| 2026-12-14 02:52:00 | succeeded | 0.02 | 1 row |
+| 2026-12-14 03:52:00 | succeeded | 0.02 | 1 row |
+| 2026-12-14 03:47:00 | succeeded | 0.01 | 1 row |
+| 2026-12-14 03:42:00 | succeeded | 0.03 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-14 03:40:00 | succeeded | 0.01 | 1 row |
 | 2026-12-13 03:40:00 | succeeded | 0.01 | 1 row |
 | 2026-12-12 03:40:00 | succeeded | 0.01 | 1 row |
-| 2026-12-11 03:40:00 | succeeded | 0.01 | 1 row |
 
 
 ## 43 · sync-singu-every-6h

@@ -4,7 +4,7 @@
 |---|---|
 | nome | award-gamification-points |
 | status | ACTIVE |
-| versão | 353 |
+| versão | 355 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/award-gamification-points/index.ts |
 | import_map |  |

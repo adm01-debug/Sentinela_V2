@@ -4,7 +4,7 @@
 |---|---|
 | nome | slack-dlq-replay |
 | status | ACTIVE |
-| versão | 404 |
+| versão | 406 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/slack-dlq-replay/index.ts |
 | import_map |  |

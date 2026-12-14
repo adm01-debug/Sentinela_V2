@@ -4,7 +4,7 @@
 |---|---|
 | nome | send-email-notification |
 | status | ACTIVE |
-| versão | 387 |
+| versão | 389 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/send-email-notification/index.ts |
 | import_map |  |
