@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9baec33b352941ec3e2217b76c312a9db24e53a0",
+  "sha": "b2ad22d3ced792c46338fe70c5826b002d352ce3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 03:19 UTC",
+  "generated_at": "2026-12-14 04:10 UTC",
   "files_total": 2189,
   "code_files": 1843,
   "code_lines": 236731
@@ -129665,10 +129665,19 @@
   }
  },
  "git": {
-  "sha": "9baec33b352941ec3e2217b76c312a9db24e53a0",
+  "sha": "b2ad22d3ced792c46338fe70c5826b002d352ce3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "b2ad22d3c",
+    "date": "2026-12-13",
+    "author": "github-actions[bot]",
+    "subject": "[create-pull-request] automated change (#609)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "9baec33b3",
     "date": "2026-12-13",
@@ -129994,15 +130003,6 @@
     "files": [
      "docs/pendencias/_linha-de-base.md"
     ]
-   },
-   {
-    "sha": "4a95c1619",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): corrigir delete_branch_on_merge para true no AGENTS.md (#582)",
-    "files": [
-     "AGENTS.md"
-    ]
    }
   ],
   "hot_files": [
@@ -130059,6 +130059,10 @@
     2
    ],
    [
+    "package-lock.json",
+    1
+   ],
+   [
     "scripts/supabase_snapshot/snapshot.py",
     1
    ],
@@ -130080,10 +130084,6 @@
    ],
    [
     "desktop-agent/src/config.ts",
-    1
-   ],
-   [
-    "desktop-agent/src/services/screenRecorder.ts",
     1
    ]
   ]
