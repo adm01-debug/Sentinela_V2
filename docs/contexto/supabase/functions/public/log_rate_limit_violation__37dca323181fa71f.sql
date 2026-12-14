@@ -5,6 +5,10 @@ CREATE OR REPLACE FUNCTION public.log_rate_limit_violation(p_bucket_key text, p_
  SET search_path TO 'public'
 AS $function$
 BEGIN
+  IF p_company_id IS NOT NULL THEN
+    PERFORM public.assert_company_access(p_company_id);
+  END IF;
+
   INSERT INTO public.rate_limit_violations (
     company_id, bucket_key, endpoint, plan, limit_max, hits, window_seconds
   ) VALUES (

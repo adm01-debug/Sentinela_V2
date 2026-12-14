@@ -1,9 +1,13 @@
 CREATE OR REPLACE FUNCTION public.process_roi(p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89), p_ate date DEFAULT CURRENT_DATE)
  RETURNS TABLE(incidentes integer, incidentes_resolvidos integer, horas_economizadas numeric, valor_economizado numeric, custo_hora numeric, sla_horas integer, dentro_do_sla integer, pct_dentro_do_sla numeric, horas_por_incidente numeric)
- LANGUAGE sql
- STABLE SECURITY DEFINER
+ LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
+BEGIN
+  PERFORM public.assert_company_access(p_company_id);
+
+  RETURN QUERY
   WITH cfg AS (
     SELECT * FROM public.process_mining_settings_for(p_company_id)
   ),
@@ -28,5 +32,6 @@ AS $function$
         / (SELECT COUNT(*) FROM res)::numeric, 1), 0::numeric)
     END,
     COALESCE((SELECT round(AVG(horas_total), 2) FROM res), 0::numeric)
-  FROM cfg c
+  FROM cfg c;
+END;
 $function$

@@ -1,9 +1,13 @@
 CREATE OR REPLACE FUNCTION public.process_incident_paths(p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89), p_ate date DEFAULT CURRENT_DATE)
  RETURNS TABLE(violation_id uuid, caminho text, etapas integer, completa boolean, com_quebra_ordem boolean, horas_ate_notificar numeric, horas_ate_reconhecer numeric, horas_ate_resolver numeric, horas_total numeric)
- LANGUAGE sql
- STABLE SECURITY DEFINER
+ LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
+BEGIN
+  PERFORM public.assert_company_access(p_company_id);
+
+  RETURN QUERY
   WITH base AS (
     SELECT
       sv.id,
@@ -61,5 +65,6 @@ AS $function$
       ))::numeric / 3600, 2),
     round(EXTRACT(EPOCH FROM (m.resolved_at - m.created_at))::numeric / 3600, 2)
   FROM marcado m
-  ORDER BY m.created_at
+  ORDER BY m.created_at;
+END;
 $function$

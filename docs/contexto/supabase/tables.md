@@ -36,9 +36,15 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.click_logs_partitioned_2026_10](tables/public/click_logs_partitioned_2026_10.md) | table (partição) | sim | 2 | 12 | não |  |
 | [public.click_logs_partitioned_2026_11](tables/public/click_logs_partitioned_2026_11.md) | table (partição) | sim | 2 | 12 | não |  |
 | [public.click_logs_partitioned_2026_12](tables/public/click_logs_partitioned_2026_12.md) | table (partição) | sim | 2 | 12 | não |  |
+| [public.click_logs_partitioned_2027_01](tables/public/click_logs_partitioned_2027_01.md) | table (partição) | sim | 0 | 12 | não |  |
+| [public.click_logs_partitioned_2027_02](tables/public/click_logs_partitioned_2027_02.md) | table (partição) | sim | 0 | 12 | não |  |
+| [public.click_logs_partitioned_2027_03](tables/public/click_logs_partitioned_2027_03.md) | table (partição) | sim | 0 | 12 | não |  |
+| [public.click_logs_partitioned_2027_04](tables/public/click_logs_partitioned_2027_04.md) | table (partição) | sim | 0 | 12 | não |  |
+| [public.click_logs_partitioned_2027_05](tables/public/click_logs_partitioned_2027_05.md) | table (partição) | sim | 0 | 12 | não |  |
+| [public.click_logs_partitioned_2027_06](tables/public/click_logs_partitioned_2027_06.md) | table (partição) | sim | 0 | 12 | não |  |
 | [public.colaboradores_espelho](tables/public/colaboradores_espelho.md) | table | sim | 1 | 17 | não | Espelho somente-leitura de colaboradores (Departamento_Pessoal_V3). CPF sempre mascarado. |
 | [public.companies](tables/public/companies.md) | table | sim | 4 | 10 | não |  |
-| [public.company_rate_limit_overrides](tables/public/company_rate_limit_overrides.md) | table | sim | 1 | 7 | não |  |
+| [public.company_rate_limit_overrides](tables/public/company_rate_limit_overrides.md) | table | sim | 2 | 7 | não |  |
 | [public.company_region_history](tables/public/company_region_history.md) | table | sim | 1 | 7 | não | Trilha de auditoria de troca de regiao — exigencia de "data residency auditavel". |
 | [public.company_regions](tables/public/company_regions.md) | table | sim | 2 | 9 | não | Onde os binarios da empresa ficam. Sem linhas, a empresa usa a regiao padrao (`is_default`). |
 | [public.compliance_controls](tables/public/compliance_controls.md) | table | sim | 1 | 10 | não | Catalogo global de controles por norma. `check_key` liga o controle a medicao automatica do app. |
@@ -103,6 +109,13 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.keystroke_logs_partitioned_2026_09](tables/public/keystroke_logs_partitioned_2026_09.md) | table (partição) | sim | 2 | 9 | não |  |
 | [public.keystroke_logs_partitioned_2026_10](tables/public/keystroke_logs_partitioned_2026_10.md) | table (partição) | sim | 2 | 9 | não |  |
 | [public.keystroke_logs_partitioned_2026_11](tables/public/keystroke_logs_partitioned_2026_11.md) | table (partição) | sim | 2 | 9 | não |  |
+| [public.keystroke_logs_partitioned_2026_12](tables/public/keystroke_logs_partitioned_2026_12.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.keystroke_logs_partitioned_2027_01](tables/public/keystroke_logs_partitioned_2027_01.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.keystroke_logs_partitioned_2027_02](tables/public/keystroke_logs_partitioned_2027_02.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.keystroke_logs_partitioned_2027_03](tables/public/keystroke_logs_partitioned_2027_03.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.keystroke_logs_partitioned_2027_04](tables/public/keystroke_logs_partitioned_2027_04.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.keystroke_logs_partitioned_2027_05](tables/public/keystroke_logs_partitioned_2027_05.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.keystroke_logs_partitioned_2027_06](tables/public/keystroke_logs_partitioned_2027_06.md) | table (partição) | sim | 0 | 9 | não |  |
 | [public.live_view_audit](tables/public/live_view_audit.md) | table | sim | 2 | 6 | não |  |
 | [public.live_view_sessions](tables/public/live_view_sessions.md) | table | sim | 3 | 17 | sim |  |
 | [public.login_security_events](tables/public/login_security_events.md) | table | sim | 2 | 9 | não |  |
@@ -122,6 +135,13 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.mobile_activity_logs_partitioned_2026_09](tables/public/mobile_activity_logs_partitioned_2026_09.md) | table (partição) | sim | 2 | 11 | não |  |
 | [public.mobile_activity_logs_partitioned_2026_10](tables/public/mobile_activity_logs_partitioned_2026_10.md) | table (partição) | sim | 2 | 11 | não |  |
 | [public.mobile_activity_logs_partitioned_2026_11](tables/public/mobile_activity_logs_partitioned_2026_11.md) | table (partição) | sim | 2 | 11 | não |  |
+| [public.mobile_activity_logs_partitioned_2026_12](tables/public/mobile_activity_logs_partitioned_2026_12.md) | table (partição) | sim | 0 | 11 | não |  |
+| [public.mobile_activity_logs_partitioned_2027_01](tables/public/mobile_activity_logs_partitioned_2027_01.md) | table (partição) | sim | 0 | 11 | não |  |
+| [public.mobile_activity_logs_partitioned_2027_02](tables/public/mobile_activity_logs_partitioned_2027_02.md) | table (partição) | sim | 0 | 11 | não |  |
+| [public.mobile_activity_logs_partitioned_2027_03](tables/public/mobile_activity_logs_partitioned_2027_03.md) | table (partição) | sim | 0 | 11 | não |  |
+| [public.mobile_activity_logs_partitioned_2027_04](tables/public/mobile_activity_logs_partitioned_2027_04.md) | table (partição) | sim | 0 | 11 | não |  |
+| [public.mobile_activity_logs_partitioned_2027_05](tables/public/mobile_activity_logs_partitioned_2027_05.md) | table (partição) | sim | 0 | 11 | não |  |
+| [public.mobile_activity_logs_partitioned_2027_06](tables/public/mobile_activity_logs_partitioned_2027_06.md) | table (partição) | sim | 0 | 11 | não |  |
 | [public.mobile_devices](tables/public/mobile_devices.md) | table | sim | 3 | 15 | sim |  |
 | [public.monitoring_settings](tables/public/monitoring_settings.md) | table | sim | 3 | 7 | não |  |
 | [public.overtime_requests](tables/public/overtime_requests.md) | table | sim | 4 | 10 | sim |  |
@@ -148,6 +168,13 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.productivity_logs_partitioned_2026_09](tables/public/productivity_logs_partitioned_2026_09.md) | table (partição) | sim | 2 | 9 | não |  |
 | [public.productivity_logs_partitioned_2026_10](tables/public/productivity_logs_partitioned_2026_10.md) | table (partição) | sim | 2 | 9 | não |  |
 | [public.productivity_logs_partitioned_2026_11](tables/public/productivity_logs_partitioned_2026_11.md) | table (partição) | sim | 2 | 9 | não |  |
+| [public.productivity_logs_partitioned_2026_12](tables/public/productivity_logs_partitioned_2026_12.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.productivity_logs_partitioned_2027_01](tables/public/productivity_logs_partitioned_2027_01.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.productivity_logs_partitioned_2027_02](tables/public/productivity_logs_partitioned_2027_02.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.productivity_logs_partitioned_2027_03](tables/public/productivity_logs_partitioned_2027_03.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.productivity_logs_partitioned_2027_04](tables/public/productivity_logs_partitioned_2027_04.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.productivity_logs_partitioned_2027_05](tables/public/productivity_logs_partitioned_2027_05.md) | table (partição) | sim | 0 | 9 | não |  |
+| [public.productivity_logs_partitioned_2027_06](tables/public/productivity_logs_partitioned_2027_06.md) | table (partição) | sim | 0 | 9 | não |  |
 | [public.produto_tecnicas_espelho](tables/public/produto_tecnicas_espelho.md) | table | sim | 1 | 12 | não |  |
 | [public.produtos_espelho](tables/public/produtos_espelho.md) | table | sim | 1 | 12 | não | Espelho somente-leitura do catalogo de produtos (Promo_Gifts_V4), com tecnicas de personalizacao. |
 | [public.profiles](tables/public/profiles.md) | table | sim | 3 | 11 | não |  |

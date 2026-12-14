@@ -1,9 +1,13 @@
 CREATE OR REPLACE FUNCTION public.process_funnel(p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89), p_ate date DEFAULT CURRENT_DATE)
  RETURNS TABLE(etapa text, ordem integer, incidentes integer, pct_do_anterior numeric, media_horas_etapa numeric, p95_horas_etapa numeric)
- LANGUAGE sql
- STABLE SECURITY DEFINER
+ LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
+BEGIN
+  PERFORM public.assert_company_access(p_company_id);
+
+  RETURN QUERY
   WITH p AS (
     SELECT * FROM public.process_incident_paths(p_company_id, p_de, p_ate)
   ),
@@ -40,5 +44,6 @@ AS $function$
     d.media_horas,
     d.p95_horas
   FROM duracoes d
-  ORDER BY d.ordem
+  ORDER BY d.ordem;
+END;
 $function$

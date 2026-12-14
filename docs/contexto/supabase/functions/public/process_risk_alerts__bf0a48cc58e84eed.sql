@@ -1,9 +1,13 @@
 CREATE OR REPLACE FUNCTION public.process_risk_alerts(p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 89), p_ate date DEFAULT CURRENT_DATE)
  RETURNS TABLE(codigo text, descricao text, afetados integer, ordem integer)
- LANGUAGE sql
- STABLE SECURITY DEFINER
+ LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
+BEGIN
+  PERFORM public.assert_company_access(p_company_id);
+
+  RETURN QUERY
   WITH cfg AS (
     SELECT * FROM public.process_mining_settings_for(p_company_id)
   ),
@@ -31,5 +35,6 @@ AS $function$
          'Resolvido sem o empregado ter reconhecido o incidente',
          COUNT(*)::integer, 4
   FROM p WHERE horas_ate_reconhecer IS NULL AND horas_total IS NOT NULL
-  ORDER BY 4
+  ORDER BY 4;
+END;
 $function$

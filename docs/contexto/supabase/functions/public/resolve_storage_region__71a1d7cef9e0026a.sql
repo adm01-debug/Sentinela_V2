@@ -1,12 +1,14 @@
 CREATE OR REPLACE FUNCTION public.resolve_storage_region(_company_id uuid, _bucket_id text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE plpgsql
- STABLE SECURITY DEFINER
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
 DECLARE
   v_region text;
 BEGIN
+  PERFORM public.assert_company_access(_company_id);
+
   SELECT coalesce(
            (SELECT r.region_code FROM public.company_regions r
              WHERE r.company_id = _company_id AND r.bucket_id = _bucket_id LIMIT 1),

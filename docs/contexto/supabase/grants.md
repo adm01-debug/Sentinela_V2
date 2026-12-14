@@ -12,7 +12,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.achievements | anon | SELECT |
 | public.achievements | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.achievements | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.activities | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.activities | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.activities | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.activity_logs | anon | SELECT |
@@ -27,16 +26,16 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.alert_notification_settings | anon | SELECT |
 | public.alert_notification_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.alert_notification_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_click_logs | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.all_click_logs | anon | REFERENCES, SELECT, TRIGGER |
 | public.all_click_logs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.all_click_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_keystroke_logs | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.all_keystroke_logs | anon | REFERENCES, SELECT, TRIGGER |
 | public.all_keystroke_logs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.all_keystroke_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_mobile_activity_logs | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.all_mobile_activity_logs | anon | REFERENCES, SELECT, TRIGGER |
 | public.all_mobile_activity_logs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.all_mobile_activity_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_productivity_logs | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.all_productivity_logs | anon | REFERENCES, SELECT, TRIGGER |
 | public.all_productivity_logs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.all_productivity_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.app_categories | anon | SELECT |
@@ -53,7 +52,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.audit_logs | anon | SELECT |
 | public.audit_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.audit_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.backup_probes | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.backup_probes | anon | SELECT |
 | public.backup_probes | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.backup_probes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.badges | anon | SELECT |
@@ -62,7 +61,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.behavioral_baselines | anon | SELECT |
 | public.behavioral_baselines | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.behavioral_baselines | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.benchmark_settings | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.benchmark_settings | anon | SELECT |
 | public.benchmark_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.benchmark_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.blocked_ips | anon | SELECT |
@@ -71,7 +70,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.click_logs | anon | SELECT |
 | public.click_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.click_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.click_logs_partitioned | anon | SELECT |
 | public.click_logs_partitioned | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.click_logs_partitioned | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.click_logs_partitioned_2025_12 | anon | SELECT |
@@ -113,18 +112,35 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.click_logs_partitioned_2026_12 | anon | SELECT |
 | public.click_logs_partitioned_2026_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.click_logs_partitioned_2026_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.click_logs_partitioned_2027_01 | anon | SELECT |
+| public.click_logs_partitioned_2027_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.click_logs_partitioned_2027_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.click_logs_partitioned_2027_02 | anon | SELECT |
+| public.click_logs_partitioned_2027_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.click_logs_partitioned_2027_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.click_logs_partitioned_2027_03 | anon | SELECT |
+| public.click_logs_partitioned_2027_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.click_logs_partitioned_2027_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.click_logs_partitioned_2027_04 | anon | SELECT |
+| public.click_logs_partitioned_2027_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.click_logs_partitioned_2027_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.click_logs_partitioned_2027_05 | anon | SELECT |
+| public.click_logs_partitioned_2027_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.click_logs_partitioned_2027_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.click_logs_partitioned_2027_06 | anon | SELECT |
+| public.click_logs_partitioned_2027_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.click_logs_partitioned_2027_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaboradores_espelho | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.colaboradores_espelho | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.companies | anon | SELECT |
 | public.companies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.companies | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.company_rate_limit_overrides | anon | DELETE, INSERT, SELECT, UPDATE |
 | public.company_rate_limit_overrides | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.company_rate_limit_overrides | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.company_region_history | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.company_region_history | anon | SELECT |
 | public.company_region_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.company_region_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.company_regions | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.company_regions | anon | SELECT |
 | public.company_regions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.company_regions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.compliance_controls | authenticated | SELECT |
@@ -135,14 +151,14 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.compliance_frameworks | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contatos_empresa_espelho | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.contatos_empresa_espelho | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.cost_rates | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.cost_rates | anon | SELECT |
 | public.cost_rates | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.cost_rates | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.cron_secrets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.dashboard_layouts | anon | SELECT |
 | public.dashboard_layouts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.dashboard_layouts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.data_regions | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.data_regions | anon | SELECT |
 | public.data_regions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.data_regions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.data_retention_policies | anon | SELECT |
@@ -168,10 +184,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.dlp_redaction_log | anon | SELECT |
 | public.dlp_redaction_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.dlp_redaction_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.dr_drills | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.dr_drills | anon | SELECT |
 | public.dr_drills | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.dr_drills | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.dr_objectives | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.dr_objectives | anon | SELECT |
 | public.dr_objectives | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.dr_objectives | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.dsar_requests | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -210,10 +226,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.error_reports | anon | SELECT |
 | public.error_reports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.error_reports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.evidence_export_items | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.evidence_export_items | anon | SELECT |
 | public.evidence_export_items | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.evidence_export_items | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.evidence_exports | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.evidence_exports | anon | SELECT |
 | public.evidence_exports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.evidence_exports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.feature_flags | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -221,10 +237,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.file_transfers | anon | SELECT |
 | public.file_transfers | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.file_transfers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.finops_monthly_snapshots | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.finops_monthly_snapshots | anon | SELECT |
 | public.finops_monthly_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.finops_monthly_snapshots | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.focus_settings | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.focus_settings | anon | SELECT |
 | public.focus_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.focus_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.fonte_sync_runs | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -261,7 +277,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.keystroke_logs | anon | SELECT |
 | public.keystroke_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.keystroke_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.keystroke_logs_partitioned | anon | SELECT |
 | public.keystroke_logs_partitioned | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.keystroke_logs_partitioned | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.keystroke_logs_partitioned_2025_12 | anon | SELECT |
@@ -300,6 +316,27 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.keystroke_logs_partitioned_2026_11 | anon | SELECT |
 | public.keystroke_logs_partitioned_2026_11 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.keystroke_logs_partitioned_2026_11 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.keystroke_logs_partitioned_2026_12 | anon | SELECT |
+| public.keystroke_logs_partitioned_2026_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.keystroke_logs_partitioned_2026_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.keystroke_logs_partitioned_2027_01 | anon | SELECT |
+| public.keystroke_logs_partitioned_2027_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.keystroke_logs_partitioned_2027_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.keystroke_logs_partitioned_2027_02 | anon | SELECT |
+| public.keystroke_logs_partitioned_2027_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.keystroke_logs_partitioned_2027_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.keystroke_logs_partitioned_2027_03 | anon | SELECT |
+| public.keystroke_logs_partitioned_2027_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.keystroke_logs_partitioned_2027_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.keystroke_logs_partitioned_2027_04 | anon | SELECT |
+| public.keystroke_logs_partitioned_2027_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.keystroke_logs_partitioned_2027_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.keystroke_logs_partitioned_2027_05 | anon | SELECT |
+| public.keystroke_logs_partitioned_2027_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.keystroke_logs_partitioned_2027_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.keystroke_logs_partitioned_2027_06 | anon | SELECT |
+| public.keystroke_logs_partitioned_2027_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.keystroke_logs_partitioned_2027_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.live_view_audit | anon | SELECT |
 | public.live_view_audit | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.live_view_audit | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -318,7 +355,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.mobile_activity_logs | anon | SELECT |
 | public.mobile_activity_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.mobile_activity_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.mobile_activity_logs_partitioned | anon | SELECT |
 | public.mobile_activity_logs_partitioned | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.mobile_activity_logs_partitioned | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.mobile_activity_logs_partitioned_2025_12 | anon | SELECT |
@@ -357,6 +394,27 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.mobile_activity_logs_partitioned_2026_11 | anon | SELECT |
 | public.mobile_activity_logs_partitioned_2026_11 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.mobile_activity_logs_partitioned_2026_11 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.mobile_activity_logs_partitioned_2026_12 | anon | SELECT |
+| public.mobile_activity_logs_partitioned_2026_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.mobile_activity_logs_partitioned_2026_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_01 | anon | SELECT |
+| public.mobile_activity_logs_partitioned_2027_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_02 | anon | SELECT |
+| public.mobile_activity_logs_partitioned_2027_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_03 | anon | SELECT |
+| public.mobile_activity_logs_partitioned_2027_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_04 | anon | SELECT |
+| public.mobile_activity_logs_partitioned_2027_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_05 | anon | SELECT |
+| public.mobile_activity_logs_partitioned_2027_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_06 | anon | SELECT |
+| public.mobile_activity_logs_partitioned_2027_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.mobile_activity_logs_partitioned_2027_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.mobile_devices | anon | SELECT |
 | public.mobile_devices | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.mobile_devices | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -366,7 +424,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.overtime_requests | anon | SELECT |
 | public.overtime_requests | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.overtime_requests | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.password_reset_requests | anon | SELECT |
+| public.password_reset_requests | anon | INSERT, SELECT |
 | public.password_reset_requests | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.password_reset_requests | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.permissions | anon | SELECT |
@@ -374,28 +432,28 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.permissions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.plan_change_requests | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.plan_change_requests | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.plan_rate_limits | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.plan_rate_limits | anon | SELECT |
 | public.plan_rate_limits | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.plan_rate_limits | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.points_history | anon | SELECT |
 | public.points_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.points_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.policy_acknowledgments | anon | SELECT |
+| public.policy_acknowledgments | anon | INSERT, SELECT |
 | public.policy_acknowledgments | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.policy_acknowledgments | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.policy_exemptions | anon | SELECT |
 | public.policy_exemptions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.policy_exemptions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.process_mining_settings | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.process_mining_settings | anon | SELECT |
 | public.process_mining_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.process_mining_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.product_feedback | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.product_feedback | anon | SELECT |
 | public.product_feedback | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.product_feedback | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.productivity_logs | anon | SELECT |
 | public.productivity_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.productivity_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.productivity_logs_partitioned | anon | SELECT |
 | public.productivity_logs_partitioned | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.productivity_logs_partitioned | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.productivity_logs_partitioned_2025_12 | anon | SELECT |
@@ -434,6 +492,27 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.productivity_logs_partitioned_2026_11 | anon | SELECT |
 | public.productivity_logs_partitioned_2026_11 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.productivity_logs_partitioned_2026_11 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.productivity_logs_partitioned_2026_12 | anon | SELECT |
+| public.productivity_logs_partitioned_2026_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.productivity_logs_partitioned_2026_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.productivity_logs_partitioned_2027_01 | anon | SELECT |
+| public.productivity_logs_partitioned_2027_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.productivity_logs_partitioned_2027_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.productivity_logs_partitioned_2027_02 | anon | SELECT |
+| public.productivity_logs_partitioned_2027_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.productivity_logs_partitioned_2027_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.productivity_logs_partitioned_2027_03 | anon | SELECT |
+| public.productivity_logs_partitioned_2027_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.productivity_logs_partitioned_2027_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.productivity_logs_partitioned_2027_04 | anon | SELECT |
+| public.productivity_logs_partitioned_2027_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.productivity_logs_partitioned_2027_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.productivity_logs_partitioned_2027_05 | anon | SELECT |
+| public.productivity_logs_partitioned_2027_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.productivity_logs_partitioned_2027_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.productivity_logs_partitioned_2027_06 | anon | SELECT |
+| public.productivity_logs_partitioned_2027_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.productivity_logs_partitioned_2027_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.produto_tecnicas_espelho | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.produto_tecnicas_espelho | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.produtos_espelho | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -451,7 +530,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.query_telemetry | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rate_limit_alerts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.rate_limit_alerts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.rate_limit_buckets | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.rate_limit_buckets | anon | SELECT |
 | public.rate_limit_buckets | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.rate_limit_buckets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rate_limit_logs | anon | SELECT |
@@ -459,7 +538,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.rate_limit_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rate_limit_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.rate_limit_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.rate_limit_violations | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.rate_limit_violations | anon | SELECT |
 | public.rate_limit_violations | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.rate_limit_violations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.recording_chunks | anon | SELECT |
@@ -489,7 +568,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.saved_filters | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.scheduled_reports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.scheduled_reports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.scim_tokens | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.scim_tokens | anon | SELECT |
 | public.scim_tokens | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.scim_tokens | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.screen_captures | anon | SELECT |
@@ -526,16 +605,16 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.slack_notification_dlq | anon | SELECT |
 | public.slack_notification_dlq | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.slack_notification_dlq | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.slack_webhook_mttr | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.slack_webhook_mttr | anon | REFERENCES, SELECT, TRIGGER |
 | public.slack_webhook_mttr | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.slack_webhook_mttr | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.sso_group_role_mappings | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.sso_group_role_mappings | anon | SELECT |
 | public.sso_group_role_mappings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.sso_group_role_mappings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.sso_identity_providers | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.sso_identity_providers | anon | SELECT |
 | public.sso_identity_providers | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.sso_identity_providers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.sso_provider_domains | anon | DELETE, INSERT, SELECT, UPDATE |
+| public.sso_provider_domains | anon | SELECT |
 | public.sso_provider_domains | authenticated | SELECT |
 | public.sso_provider_domains | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.station_block_logs | anon | SELECT |
@@ -674,7 +753,7 @@ _nenhum_
 | graphql_public | supabase_admin | tables | postgres=arwdDxtm/supabase_admin, anon=arwdDxtm/supabase_admin, authenticated=arwdDxtm/supabase_admin, service_role=arwdDxtm/supabase_admin |
 | public | postgres | functions | postgres=X/postgres, anon=X/postgres, authenticated=X/postgres, service_role=X/postgres |
 | public | postgres | sequences | postgres=rwU/postgres, anon=rwU/postgres, authenticated=rwU/postgres, service_role=rwU/postgres |
-| public | postgres | tables | postgres=arwdDxtm/postgres, anon=arwdm/postgres, authenticated=arwdm/postgres, service_role=arwdDxtm/postgres |
+| public | postgres | tables | postgres=arwdDxtm/postgres, anon=rm/postgres, authenticated=arwdm/postgres, service_role=arwdDxtm/postgres |
 | public | supabase_admin | functions | postgres=X/supabase_admin, anon=X/supabase_admin, authenticated=X/supabase_admin, service_role=X/supabase_admin |
 | public | supabase_admin | sequences | postgres=rwU/supabase_admin, anon=rwU/supabase_admin, authenticated=rwU/supabase_admin, service_role=rwU/supabase_admin |
 | public | supabase_admin | tables | postgres=arwdDxtm/supabase_admin, anon=arwdDxtm/supabase_admin, authenticated=arwdDxtm/supabase_admin, service_role=arwdDxtm/supabase_admin |

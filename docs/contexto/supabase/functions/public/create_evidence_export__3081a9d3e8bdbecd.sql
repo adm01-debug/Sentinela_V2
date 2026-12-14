@@ -12,6 +12,8 @@ DECLARE
   v_hash text;
   v_manifest text;
 BEGIN
+  PERFORM public.assert_company_access(p_company_id);
+
   IF NOT has_role(auth.uid(), 'admin'::app_role) THEN
     RAISE EXCEPTION 'insufficient_privilege: so admin cria pacote de custodia'
       USING ERRCODE = '42501';

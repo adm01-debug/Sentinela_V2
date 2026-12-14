@@ -29,6 +29,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20251218164131 | [5f4d0d38-c69f-481c-ac9d-9ab0126ee26b](migrations/20251218164131_5f4d0d38-c69f-481c-ac9d-9ab0126ee26b.sql) | 15 |
 | 20251218173004 | [db83275a-b74f-46f5-bf6a-422a9a78b5ed](migrations/20251218173004_db83275a-b74f-46f5-bf6a-422a9a78b5ed.sql) | 2 |
 | 20251218181011 | [cb0774eb-dc82-4592-b023-eed1681f9360](migrations/20251218181011_cb0774eb-dc82-4592-b023-eed1681f9360.sql) | 7 |
+| 20251218210000 | [app_role_valores_de_producao](migrations/20251218210000_app_role_valores_de_producao.sql) | 4 |
 | 20251218212804 | [5e721e21-b56a-4303-9da1-94af26339c40](migrations/20251218212804_5e721e21-b56a-4303-9da1-94af26339c40.sql) | 2 |
 | 20251218212820 | [592b3cec-6504-44c6-8e8b-9d72f7da4856](migrations/20251218212820_592b3cec-6504-44c6-8e8b-9d72f7da4856.sql) | 2 |
 | 20251219112116 | [5e8aef75-cd42-465e-b26e-3cb835de1741](migrations/20251219112116_5e8aef75-cd42-465e-b26e-3cb835de1741.sql) | 7 |
@@ -58,6 +59,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20251231131348 | [ee4f9e13-caea-404e-814c-f6a7c417ad55](migrations/20251231131348_ee4f9e13-caea-404e-814c-f6a7c417ad55.sql) | 8 |
 | 20260102000000 | [activity_logs](migrations/20260102000000_activity_logs.sql) | 20 |
 | 20260102000001 | [crud_improvements](migrations/20260102000001_crud_improvements.sql) | 25 |
+| 20260102120000 | [views_funcoes_e_particoes_ausentes](migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql) | 15 |
 | 20260306010457 | [7bc944d2-73e2-40d4-b5f7-4404cf71a55b](migrations/20260306010457_7bc944d2-73e2-40d4-b5f7-4404cf71a55b.sql) | 16 |
 | 20260306010515 | [c48c5231-9e24-4471-ab22-42db23523e36](migrations/20260306010515_c48c5231-9e24-4471-ab22-42db23523e36.sql) | 14 |
 | 20260315143717 | [12d8c120-6b08-4d2e-8e95-741982da3860](migrations/20260315143717_12d8c120-6b08-4d2e-8e95-741982da3860.sql) | 8 |
@@ -177,5 +179,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261212220000 | [cron_sync_fonte_por_fonte](migrations/20261212220000_cron_sync_fonte_por_fonte.sql) | 2 |
 | 20261212230000 | [search_path_security_definer](migrations/20261212230000_search_path_security_definer.sql) | 6 |
 | 20261212233000 | [cron_secrets_fora_do_job](migrations/20261212233000_cron_secrets_fora_do_job.sql) | 3 |
+| 20261213160000 | [revoke_anon_rpc_sensiveis](migrations/20261213160000_revoke_anon_rpc_sensiveis.sql) | 27 |
+| 20261214120000 | [guarda_de_escopo_de_empresa_nas_rpc](migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql) | 17 |
 | 20261214143000 | [session_recordings_sem_mock_nem_anon](migrations/20261214143000_session_recordings_sem_mock_nem_anon.sql) | 2 |
 | 20261214180000 | [rate_limit_settings_no_teto_efetivo](migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql) | 2 |
+| 20261215120000 | [override_rate_limit_na_tela](migrations/20261215120000_override_rate_limit_na_tela.sql) | 0 |
+| 20261215130000 | [anon_sem_escrita_em_tabelas](migrations/20261215130000_anon_sem_escrita_em_tabelas.sql) | 4 |
+| 20261215140000 | [restaura_ranking_gamificacao_arquivado](migrations/20261215140000_restaura_ranking_gamificacao_arquivado.sql) | 1 |

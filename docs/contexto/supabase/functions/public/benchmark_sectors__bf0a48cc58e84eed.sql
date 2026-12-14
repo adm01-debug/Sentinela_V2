@@ -1,9 +1,13 @@
 CREATE OR REPLACE FUNCTION public.benchmark_sectors(p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 29), p_ate date DEFAULT CURRENT_DATE)
  RETURNS TABLE(setor text, headcount integer, dias_com_registro integer, produtivo_seg bigint, improdutivo_seg bigint, neutro_seg bigint, produtivo_pct numeric, jornada_ativa_diaria_seg numeric, indice numeric)
- LANGUAGE sql
- STABLE SECURITY DEFINER
+ LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
+BEGIN
+  PERFORM public.assert_company_access(p_company_id);
+
+  RETURN QUERY
   WITH filtrado AS (
     SELECT
       pl.employee_name,
@@ -88,5 +92,6 @@ AS $function$
     END
   FROM com_pct c
   CROSS JOIN media m
-  ORDER BY c.pct DESC, c.setor
+  ORDER BY c.pct DESC, c.setor;
+END;
 $function$

@@ -10,22 +10,19 @@ DECLARE
   v_is_blocked BOOLEAN;
 BEGIN
   SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1;
-  
+
   IF v_settings IS NULL OR NOT v_settings.enabled THEN
-    RETURN jsonb_build_object(
-      'enabled', false,
-      'blocked', false
-    );
+    RETURN jsonb_build_object('enabled', false, 'blocked', false);
   END IF;
-  
+
   SELECT * INTO v_block FROM geo_blocks
   WHERE country_code = UPPER(p_country_code)
     AND is_active = true
     AND (expires_at IS NULL OR expires_at > now())
   LIMIT 1;
-  
+
   v_is_blocked := is_country_blocked(p_country_code);
-  
+
   RETURN jsonb_build_object(
     'enabled', true,
     'blocked', v_is_blocked,

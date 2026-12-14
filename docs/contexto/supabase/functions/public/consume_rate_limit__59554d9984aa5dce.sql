@@ -13,6 +13,10 @@ DECLARE
   v_key text := COALESCE(NULLIF(trim(p_bucket_key), ''), 'anon');
   v_endpoint text := COALESCE(NULLIF(trim(p_endpoint), ''), 'default');
 BEGIN
+  IF p_company_id IS NOT NULL THEN
+    PERFORM public.assert_company_access(p_company_id);
+  END IF;
+
   SELECT * INTO v_lim FROM public.resolve_rate_limit(p_company_id, v_endpoint);
 
   v_max := COALESCE(p_max_override, v_lim.max_requests);

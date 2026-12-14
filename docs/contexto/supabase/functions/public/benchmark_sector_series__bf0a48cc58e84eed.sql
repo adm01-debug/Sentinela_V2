@@ -1,9 +1,13 @@
 CREATE OR REPLACE FUNCTION public.benchmark_sector_series(p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 29), p_ate date DEFAULT CURRENT_DATE)
  RETURNS TABLE(dia date, setor text, produtivo_pct numeric, colaboradores integer)
- LANGUAGE sql
- STABLE SECURITY DEFINER
+ LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
+BEGIN
+  PERFORM public.assert_company_access(p_company_id);
+
+  RETURN QUERY
   WITH filtrado AS (
     SELECT
       pl.employee_name,
@@ -36,5 +40,6 @@ AS $function$
   FROM filtrado f
   LEFT JOIN setor_de s ON s.employee_name = f.employee_name
   GROUP BY 1, 2
-  ORDER BY 1, 2
+  ORDER BY 1, 2;
+END;
 $function$

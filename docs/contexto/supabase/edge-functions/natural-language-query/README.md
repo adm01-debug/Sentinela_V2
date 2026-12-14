@@ -4,7 +4,7 @@
 |---|---|
 | nome | natural-language-query |
 | status | ACTIVE |
-| versão | 411 |
+| versão | 420 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/natural-language-query/index.ts |
 | import_map |  |
