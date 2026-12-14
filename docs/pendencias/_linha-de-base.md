@@ -1744,3 +1744,20 @@ orfao congelado no baseline), `src/hooks/useSubscription.ts` (106 linhas, vivo â
 foi incorporado; o que faltava era so o registro honesto.
 
 **format-ratchet:** 1274 -> **1267** (os 7 documentos passaram a estar formatados).
+
+### Auditoria das 19 tabelas citadas na AUDITORIA_FUNCIONALIDADES
+
+`psql` no projeto real, 14/12/2026: **19/19 existem em `public`** - `login_security_events`,
+`blocked_ips`, `geo_blocks`, `geo_blocking_settings`, `keystroke_details`, `agent_keys`, `mobile_devices`,
+`alert_notification_settings`, `ai_analysis_reports`, `geofences`, `employee_geofences`,
+`geofence_violations`, `badges`, `employee_badges`, `employee_points`, `work_schedules`,
+`employee_schedules`, `internet_access_settings`, `session_recordings`. **Nenhuma funcionalidade perdida.**
+
+Tres evidencias do documento apontam para nomes que nao existem mais no codigo, mas a funcao existe:
+
+| Evidencia citada       | Estado em 14/12/2026                                                                                                                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verify-email` (edge)  | pasta nao existe; confirmacao e feita pelo Supabase Auth nativo (`useAuthPage.ts:186` `signUp` com `emailRedirectTo`) e o envio por `send-email-notification` (`useEmailNotification.ts:14`) |
+| `SessionPlayback.tsx`  | componente nao existe; a tela existe como `/admin/session-recordings` (`AppRoutes.tsx:737`)                                                                                                  |
+| `AlertRulesPage.tsx`   | consolidada em `/admin/violation-rules` (PR #404); `/alerts/rules` e `/alerts/rules/new` viram redirect (`AppRoutes.tsx:246-250`)                                                            |
+| `useSupabaseSession()` | nao existe; os guards usam `useAuth` (`src/guards/index.tsx`)                                                                                                                                |
