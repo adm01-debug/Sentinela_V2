@@ -35,6 +35,16 @@ delas está comprovadamente funcionando por pipeline. O único caminho com actio
   naquela época: `npm ci` quebrando com ERESOLVE e `npm run build` exigindo `bun` — as duas coisas foram
   resolvidas (`docs/agentes/github-ci.md`). A partir daí o `Deploy` passou a fechar verde, mas **o que
   está no ar só se confirma pelo próprio `verify-production-deploy`** e pelo `vercel[bot]` na PR.
+- **Produção fora do ar por `DEPLOYMENT_PAUSED` (incidente aberto em 14/12/2026).**
+  `curl -sI https://sentinela-v2.vercel.app` responde **503** com `X-Vercel-Error: DEPLOYMENT_PAUSED`;
+  um alias de preview (`sentinela-v2-itjsj11um-juca1.vercel.app`) responde **200** no mesmo momento, então
+  **não é a conta inteira nem o código** — é o deployment de produção que está pausado na Vercel. Toda PR
+  do repo mostra o check `Vercel` com "Deployment was blocked" e o workflow `Deploy` fica vermelho na
+  `main` porque `verify-production-deploy` não encontra deployment de produção saudável para o commit.
+  `Deploy` e `Performance` (Lighthouse recebe o mesmo 503) **não são veredito de código** enquanto isso.
+  Diagnóstico rápido: `curl -sI https://sentinela-v2.vercel.app | findstr Vercel-Error`. Quem despausa é
+  o dono, no dashboard (Deployments → … → Resume) ou via `PATCH /v9/deployments/{id}/unpause` — o repo
+  não tem credencial da Vercel, então agente nenhum resolve isso sozinho.
 - **Nunca** coloque segredo de servidor na Vercel (`SUPABASE_SERVICE_KEY`, `JWT_SECRET`, `SMTP_*`,
   `AWS_*`): não há serverless neste projeto. Toda var `VITE_*` entra no bundle e **é pública**.
 
