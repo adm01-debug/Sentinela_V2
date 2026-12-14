@@ -11,11 +11,13 @@ import {
   LogOut,
   Settings,
   HelpCircle,
+  BookOpen,
   CheckCircle2,
   Inbox,
   ArrowLeft,
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { ROUTES } from "@/constants/routes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useUIStore } from "@/stores/uiStore";
@@ -398,6 +400,13 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             >
               <Settings className="h-3.5 w-3.5" />
               {t("nav.settings")}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => navigate(ROUTES.HELP)}
+              className="cursor-pointer gap-2 text-xs"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              {t("header.helpCenter")}
             </DropdownMenuItem>
             <DropdownMenuItem
               className="cursor-pointer gap-2 text-xs"
