@@ -19,10 +19,8 @@ const STATIC_ASSETS = ["/", "/index.html", "/manifest.json", "/offline.html"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(STATIC_CACHE)
-      .then((cache) => cache.addAll(STATIC_ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(STATIC_CACHE).then((cache) => cache.addAll(STATIC_ASSETS))
+    // Sem skipWaiting: a versao nova espera e o aviso da UI aplica.
   );
 });
 

@@ -83,6 +83,9 @@ describe("PWA instalavel", () => {
     expect(sw).toMatch(/\/rest\//);
     expect(sw).toMatch(/\/functions\//);
     expect(sw).not.toContain("API_CACHE");
+    // Atualizacao de versao passa pelo aviso, nao por troca silenciosa.
+    expect(sw).toContain("SKIP_WAITING");
+    expect(ler("src/layouts/MainLayout.tsx")).toContain("<ServiceWorkerUpdateNotice />");
   });
 
   it("nao sobrou um segundo service worker no mesmo escopo", () => {
