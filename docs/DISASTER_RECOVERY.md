@@ -79,40 +79,30 @@ Business continuity and disaster recovery procedures for Sentinela.
 
 ## Infrastructure
 
-### Primary Region (us-east-1)
+Nao ha infraestrutura propria de DR. O que existe, e o que nao existe:
 
-- 3 availability zones
-- Auto-scaling groups
-- Multi-AZ RDS
-- ElastiCache cluster
+| Item que o plano antigo citava   | Realidade                                                           |
+| -------------------------------- | ------------------------------------------------------------------- |
+| RDS Multi-AZ + ElastiCache       | Postgres e Redis gerenciados pelo Supabase (o codigo nao usa Redis) |
+| Replicas de leitura em us-west-2 | nao existem                                                         |
+| Route 53 health check / failover | nao existe — DNS da Vercel, sem secundario                          |
+| S3 cross-region replication      | nao existe — Storage do Supabase                                    |
+| Standby cold em outra regiao     | nao existe                                                          |
 
-### DR Region (us-west-2)
+O banco, o Auth, o Storage e as 59 edge functions rodam na regiao `us-east-1` do Supabase; o
+front na Vercel. Perder a regiao derruba o servico por tempo indeterminado, e a recuperacao
+depende do que a plataforma oferecer — nao de um runbook nosso.
 
-- Read replicas (async)
-- S3 cross-region replication
-- Standby infrastructure (cold)
-- Route 53 health checks
+### O que de fato pode ser feito numa queda
 
-## Failover Procedures
+1. Conferir o status do Supabase e da Vercel antes de qualquer acao local.
+2. Se o front caiu e o banco esta de pe, o problema e deploy (Vercel), nao dado.
+3. Se o banco esta em restauracao point-in-time, o front fica sem API; avisar o cliente em vez
+   de tentar contornar.
+4. Registrar o episodio: um drill em `/admin/disaster-recovery` (`dr_drills`) e o unico jeito de
+   o RTO/RPO deixar de ser meta e virar medicao.
 
-### Automated Failover
-
-```yaml
-# Route 53 health check
-health_check:
-  type: HTTPS
-  port: 443
-  path: /health
-  interval: 30
-  failure_threshold: 3
-
-routing_policy:
-  type: failover
-  primary: us-east-1
-  secondary: us-west-2
-```
-
-### Manual Failover Checklist
+## Manual Failover Checklist
 
 - [ ] Confirm primary region unavailable
 - [ ] Notify stakeholders
@@ -125,6 +115,10 @@ routing_policy:
 ## Communication
 
 ### Escalation Matrix
+
+> Papeis-alvo: hoje nao ha on-call, Team Lead nem CTO na operacao. Ver
+> [INCIDENT_RESPONSE.md](./INCIDENT_RESPONSE.md).
+
 
 | Severity | Contact             | Time      |
 | -------- | ------------------- | --------- |

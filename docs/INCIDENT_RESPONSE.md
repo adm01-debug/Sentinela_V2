@@ -126,6 +126,9 @@ Follow-up: Post-mortem scheduled for [date]
 
 ## Escalation Matrix
 
+> Esta matriz descreve papeis que **nao existem hoje**: nao ha on-call, Team Lead nem CTO na
+> operacao. Ela serve como alvo de organizacao quando houver mais de uma pessoa no plantao.
+
 | Severity | Primary          | Secondary | Executive |
 | -------- | ---------------- | --------- | --------- |
 | SEV1     | On-call Engineer | Team Lead | CTO       |
