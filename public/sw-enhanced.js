@@ -1,3 +1,4 @@
+/* global self, caches, fetch, URL */
 /*
  * Service worker "full" — HTML network-first, assets cache-first, fallback
  * offline.html, push e clique na notificacao.
