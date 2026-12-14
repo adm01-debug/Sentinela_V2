@@ -72,10 +72,13 @@ Service level objectives and agreements for Sentinela.
 
 ### Data Security
 
-- Encryption at rest: AES-256
-- Encryption in transit: TLS 1.3
-- Annual security audits
-- SOC 2 Type II compliant
+- Encryption at rest: responsabilidade do Supabase (disco gerenciado) — nao ha KMS nem cifra
+  aplicada pelo repositorio, ver [ENCRYPTION.md](./ENCRYPTION.md)
+- Encryption in transit: TLS nas pontas Vercel e Supabase
+- Autorizacao por linha: 204 de 204 tabelas com RLS e policy (medido em 15/12/2026)
+- Trilha de alteracao com encadeamento por hash em `audit_logs`, ver [AUDIT_TRAIL.md](./AUDIT_TRAIL.md)
+- **Nao existe** auditoria de seguranca anual, certificacao SOC 2 nem pentest contratado por este
+  projeto — nada disso pode ser prometido ao cliente como certificado
 
 ## Credits
 

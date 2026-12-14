@@ -12,139 +12,49 @@ Comprehensive backup strategy and disaster recovery procedures.
 > (restauração point-in-time do plano) ou um `pg_dump` pontual; o que existe de automatizado aqui é
 > `dr_record_backup_probe`/`backup_health()` para **provar** que um backup foi restaurado, e ele está vazio.
 
-## Backup Types
+## O que existe de verdade no repositorio
 
-### Database Backups
-
-| Type          | Frequency        | Retention | Location          |
-| ------------- | ---------------- | --------- | ----------------- |
-| Full Backup   | Daily (2 AM UTC) | 30 days   | S3 + Cross-region |
-| Incremental   | Hourly           | 7 days    | S3                |
-| WAL Archives  | Continuous       | 7 days    | S3                |
-| Point-in-Time | On-demand        | 90 days   | S3 Glacier        |
-
-### Application Data Backups
-
-| Data Type     | Frequency      | Retention  |
-| ------------- | -------------- | ---------- |
-| User uploads  | Real-time sync | 1 year     |
-| Screenshots   | Daily          | 90 days    |
-| Logs          | Daily          | 30 days    |
-| Configuration | On change      | Indefinite |
-
-## Backup Procedures
-
-### Automated Database Backup
+`scripts/backup.sh` e `scripts/restore.sh` existem, mas sao de duas linhas uteis cada:
 
 ```bash
-#!/bin/bash
 # scripts/backup.sh
+pg_dump $DATABASE_URL > backup_$DATE.sql
 
-DATE=$(date +%Y%m%d_%H%M%S)
-BACKUP_DIR="/backups/postgres"
-S3_BUCKET="sentinela-backups"
-
-# Create backup
-pg_dump -Fc sentinela > "${BACKUP_DIR}/sentinela_${DATE}.dump"
-
-# Compress and encrypt
-gpg --encrypt --recipient backup@sentinela.app "${BACKUP_DIR}/sentinela_${DATE}.dump"
-
-# Upload to S3
-aws s3 cp "${BACKUP_DIR}/sentinela_${DATE}.dump.gpg" \
-  "s3://${S3_BUCKET}/postgres/${DATE}/" \
-  --storage-class STANDARD_IA
-
-# Cleanup old backups
-find ${BACKUP_DIR} -name "*.dump*" -mtime +7 -delete
-
-echo "Backup completed: sentinela_${DATE}.dump.gpg"
+# scripts/restore.sh <arquivo>
+psql $DATABASE_URL < $1
 ```
 
-### Manual Backup
+Nao ha compressao, encriptacao, upload para storage, retencao nem agendamento. Os comandos que o
+guia anterior mostrava (`./scripts/backup.sh --full`, `./scripts/verify-backup.sh`,
+`./scripts/test-restore.sh`, `npm run db:migrate`, `npm run db:verify`, `systemctl stop
+sentinela-api`) **nao existem**.
 
-```bash
-# Full database backup
-./scripts/backup.sh --full
+## Quem realmente guarda os backups
 
-# Specific tables
-pg_dump -t users -t organizations sentinela > users_backup.sql
+O projeto usa Supabase gerenciado (`jgnmwvzephsozsqmcpzb`): a copia de seguranca e o
+point-in-time restore do plano contratado, feita pela plataforma. Nao existe bucket S3,
+Glacier, archive de WAL proprio nem retencao configurada por este repositorio.
 
-# Schema only
-pg_dump --schema-only sentinela > schema_backup.sql
-```
+Para um dump pontual antes de uma mudanca arriscada, `scripts/backup.sh` serve — desde que
+`DATABASE_URL` esteja exportado. `scripts/supabase_snapshot/snapshot.py` gera o `schema.sql`
+(somente estrutura) quando o que se quer e comparar schema, nao recuperar dado.
 
-## Restore Procedures
+## Provar que o backup volta
 
-### Database Restore
+O repositorio tem duas funcoes para registrar e conferir restauracao de verdade:
 
-```bash
-#!/bin/bash
-# scripts/restore.sh
+- `dr_record_backup_probe` grava o resultado de uma restauracao testada.
+- `backup_health()` compara a idade do ultimo backup restaurado e conferido com o RPO de
+  `database` e devolve `rpo_estourado` ou `restore_falhou` quando o teste falhou.
 
-BACKUP_FILE=$1
-DB_NAME=${2:-sentinela}
+Hoje `backup_health()` devolve **0 linhas** — nenhuma restauracao foi executada e conferida
+nesta base. Enquanto isso, todo RPO/RTO desta documentacao e meta, nao medicao.
 
-# Download from S3 if needed
-if [[ $BACKUP_FILE == s3://* ]]; then
-  aws s3 cp "$BACKUP_FILE" /tmp/restore.dump.gpg
-  BACKUP_FILE="/tmp/restore.dump.gpg"
-fi
+## Objetivos
 
-# Decrypt
-gpg --decrypt "$BACKUP_FILE" > /tmp/restore.dump
-
-# Stop application
-systemctl stop sentinela-api
-
-# Restore
-pg_restore -d "$DB_NAME" --clean --if-exists /tmp/restore.dump
-
-# Run migrations
-npm run db:migrate
-
-# Restart application
-systemctl start sentinela-api
-
-# Verify
-npm run db:verify
-```
-
-### Point-in-Time Recovery
-
-```bash
-# Restore to specific timestamp
-pg_restore \
-  --target-time="2024-01-15 10:30:00" \
-  --target-action=promote \
-  sentinela
-```
-
-## Verification
-
-### Backup Verification Script
-
-```bash
-# Daily verification
-./scripts/verify-backup.sh
-
-# Test restore to staging
-./scripts/test-restore.sh --env=staging --latest
-```
-
-### Monitoring
-
-- Daily backup success alerts
-- Weekly restore test reports
-- Storage utilization monitoring
-
-## Recovery Time Objectives
-
-| Scenario            | RTO      | RPO        |
-| ------------------- | -------- | ---------- |
-| Database corruption | 1 hour   | 1 hour     |
-| Regional outage     | 4 hours  | 15 minutes |
-| Complete data loss  | 24 hours | 1 hour     |
+Os objetivos ficam em `dr_objectives` e sao conferidos em `/admin/disaster-recovery`; a tabela
+de RTO/RPO esta em [DISASTER_RECOVERY.md](./DISASTER_RECOVERY.md). Nao repita numeros aqui para
+nao criar duas fontes que divergem.
 
 ## Related Documentation
 
