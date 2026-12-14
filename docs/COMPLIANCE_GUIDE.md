@@ -1,59 +1,47 @@
-# Compliance Guide
+# Compliance
 
-## Overview
-Compliance requirements and certifications for Sentinela.
+Situacao real de conformidade. Substitui a versao anterior deste arquivo, que
+afirmava **SOC 2 Type II certificado**, **GDPR compliant** e **HIPAA ready** e
+listava relatorio de SOC 2, de pentest e SIG Lite que nao existem. Nenhuma
+dessas certificacoes foi emitida - e documento que afirma certificacao
+inexistente vira promessa contratual no momento em que chega ao cliente.
 
-## Certifications
+## Certificacoes
 
-### SOC 2 Type II
-- **Status**: Certified
-- **Scope**: Security, Availability, Confidentiality
-- **Renewal**: Annual
+| Certificacao  | Situacao                                           |
+| ------------- | -------------------------------------------------- |
+| SOC 2 Type II | **nao emitida**                                    |
+| ISO 27001     | **nao emitida**                                    |
+| HIPAA / BAA   | **nao emitido**                                    |
+| GDPR / LGPD   | **nao auditado**; os controles existem, ver abaixo |
 
-### GDPR
-- **Status**: Compliant
-- **Scope**: EU data processing
-- **DPO**: dpo@sentinela.app
+Contato para questionario de seguranca: `compliance@sentinela.app` (o endereco
+existe no dominio, nao ha processo formal por tras).
 
-### HIPAA
-- **Status**: Ready
-- **Scope**: Healthcare customers
-- **BAA**: Available upon request
+## Controles que existem de fato
 
-## Compliance Controls
+| Controle                 | Onde                                                                                                                        |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| RLS em todas as tabelas  | 204 tabelas, 204 com RLS e policy (producao)                                                                                |
+| RBAC                     | `has_role`, `get_user_permissions`, `user_in_company`                                                                       |
+| MFA                      | TOTP e telefone: `src/components/MFAEnroll.tsx`, `MFAVerify.tsx`, `src/components/security/MFAPhoneEnroll.tsx`              |
+| Auditoria de acesso      | `audit_logs`, com envio a SIEM pelo job `siem-forwarder` (288 execucoes/dia)                                                |
+| Retencao e expiracao     | `data_retention_policies` + job `expire-recordings`                                                                         |
+| Direito de eliminacao    | `src/hooks/useDeleteSubjectData.ts` e `DeleteSubjectDataDialog.tsx`, com registro em `dsar_requests`                        |
+| TLS em transito          | Vercel e Supabase (ver [ENCRYPTION.md](./ENCRYPTION.md))                                                                    |
+| Varredura de dependencia | Dependabot (`.github/dependabot.yml`) e `npm audit --audit-level=high` em `ci.yml:53` e `security.yml:26` - roda, mas com ` |     | true`, entao **nao bloqueia merge** |
+| Segredo do cron          | tabela `cron_secrets`, lida no header do job                                                                                |
 
-### Data Protection
-- Encryption at rest (AES-256)
-- Encryption in transit (TLS 1.3)
-- Data retention policies
-- Right to erasure support
+## Controles que NAO existem
 
-### Access Control
-- Role-based access (RBAC)
-- Multi-factor authentication
-- Session management
-- Audit logging
+- Pentest contratado e relatorio de pentest
+- Plano formal de resposta a incidente, escrito e testado
+- Plano de continuidade de negocio
+- Criptografia por coluna
+- DPO formal e processo de atendimento a titular fora do app
 
-### Security
-- Vulnerability scanning
-- Penetration testing
-- Incident response plan
-- Business continuity plan
+## Relacionados
 
-## Compliance Reports
-- SOC 2 Report (available under NDA)
-- GDPR Data Processing Agreement
-- Security Questionnaire (SIG Lite)
-- Penetration Test Summary
-
-## Audit Support
-Contact compliance@sentinela.app for:
-- Compliance documentation
-- Security questionnaires
-- Audit support
-
-## Related Documentation
 - [DATA_PRIVACY.md](./DATA_PRIVACY.md)
+- [ENCRYPTION.md](./ENCRYPTION.md)
 - [SECURITY_PRACTICES.md](./SECURITY_PRACTICES.md)
-- [AUDIT_TRAIL.md](./AUDIT_TRAIL.md)
-
