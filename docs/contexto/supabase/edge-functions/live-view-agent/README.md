@@ -4,9 +4,9 @@
 |---|---|
 | nome | live-view-agent |
 | status | ACTIVE |
-| versão | 62 |
+| versão | 63 |
 | verify_jwt | não |
-| entrypoint | file:///app/supabase/functions/live-view-agent/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_169a1318-ba49-477e-ada5-9eda9d33b2c7_63/source/supabase/functions/live-view-agent/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/live-view-agent |
 | fonte no repo | `supabase/functions/live-view-agent/` |
