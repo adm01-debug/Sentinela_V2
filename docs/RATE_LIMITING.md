@@ -33,8 +33,22 @@ As outras 59 edge functions nao passam por `consume_rate_limit`.
 
 ## Onde ver
 
-Tela `RateLimitDashboardPage` (`src/routes/AppRoutes.tsx:610`): buckets, violacoes e limites por plano,
-lidos das tabelas `rate_limit_buckets`, `rate_limit_violations` e `plan_rate_limits`.
+Tela `RateLimitDashboardPage` (`src/routes/AppRoutes.tsx:610`) — buckets, violacoes, alertas e limites
+por plano, com criar/editar/excluir limite em `src/hooks/useRateLimitDashboardPage.ts:84-141`:
+
+| Aba da tela | Tabela lida | Linhas em 15/12/2026 |
+|---|---|---|
+| Buckets | `rate_limit_buckets` | 1 |
+| Violacoes | `rate_limit_violations` | 0 |
+| Limites | `rate_limit_settings` | 0 |
+| Plano (referencia) | `plan_rate_limits` | 40 |
+
+### O buraco que ainda existe
+
+A tela grava em `rate_limit_settings`, mas o servidor le `plan_rate_limits`
+(`_shared/rateLimitTiered.ts:134` → `consume_rate_limit`). Criar um limite na tela **nao muda** o
+limite aplicado por `upload-recording-chunk`. `company_rate_limit_overrides` tem 0 linhas e tambem
+nao e lida pelo servidor.
 
 ## Limitador de front
 
@@ -44,8 +58,9 @@ protege a propria aba contra rajada acidental. Nao e controle de acesso e nao su
 
 ## Pendencias conhecidas
 
-- `public.rate_limit_settings`, `company_rate_limit_overrides`, `rate_limit_alerts` e
-  `rate_limit_logs` existem e estao vazias: nenhum codigo le ou escreve nelas.
+- `rate_limit_settings` (editada na tela) e `plan_rate_limits` (lida pelo servidor) sao tabelas
+  diferentes: o que o admin configura na tela nao chega na execucao.
+- `company_rate_limit_overrides` e `rate_limit_logs` estao vazias e sem leitor no codigo.
 - 59 de 60 edge functions sem limite de chamada.
 
 ## Related Documentation
