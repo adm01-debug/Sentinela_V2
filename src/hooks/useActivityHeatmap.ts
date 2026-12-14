@@ -49,22 +49,20 @@ function toLocalParts(iso: string): { day: number; hour: number; date: string } 
     day: "2-digit",
     hour: "2-digit",
     hourCycle: "h23",
-    weekday: "short",
   }).formatToParts(parsed);
 
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
-  const weekdayMap: Record<string, number> = {
-    dom: 0,
-    seg: 1,
-    ter: 2,
-    qua: 3,
-    qui: 4,
-    sex: 5,
-    sáb: 6,
-  };
+
+  // Dia da semana derivado da DATA local, nao do nome localizado: o pt-BR do
+  // runner pode devolver "dom."/"sáb." ou o nome por extenso, e o mapa de
+  // strings falhava e caia no `getDay()` do fuso do runner (UTC no CI).
+  const year = Number(get("year"));
+  const month = Number(get("month"));
+  const dayOfMonth = Number(get("day"));
+  const day = new Date(Date.UTC(year, month - 1, dayOfMonth)).getUTCDay();
 
   return {
-    day: weekdayMap[get("weekday").toLowerCase()] ?? parsed.getDay(),
+    day,
     hour: Number(get("hour") ?? 0),
     date: `${get("year")}-${get("month")}-${get("day")}`,
   };
