@@ -1,3 +1,8 @@
+-- Reaplicavel: `supabase db push --include-all` roda esta migration num banco
+-- onde ela ja pode ter sido aplicada a mao durante o diagnostico (o registro em
+-- supabase_migrations.schema_migrations nao existe nos dois casos). DROP ... IF
+-- EXISTS antes de CREATE e o padrao exigido pelo deploy (.github/workflows/deploy.yml).
+
 -- =============================================
 -- OVERRIDE DE RATE LIMIT POR EMPRESA NA TELA
 -- =============================================
