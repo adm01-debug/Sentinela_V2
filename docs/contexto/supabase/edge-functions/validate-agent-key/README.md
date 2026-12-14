@@ -4,7 +4,7 @@
 |---|---|
 | nome | validate-agent-key |
 | status | ACTIVE |
-| versão | 395 |
+| versão | 398 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/validate-agent-key/index.ts |
 | import_map |  |

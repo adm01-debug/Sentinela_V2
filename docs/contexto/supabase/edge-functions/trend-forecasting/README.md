@@ -4,7 +4,7 @@
 |---|---|
 | nome | trend-forecasting |
 | status | ACTIVE |
-| versão | 393 |
+| versão | 396 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/trend-forecasting/index.ts |
 | import_map |  |

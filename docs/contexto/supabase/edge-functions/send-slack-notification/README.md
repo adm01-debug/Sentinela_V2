@@ -4,7 +4,7 @@
 |---|---|
 | nome | send-slack-notification |
 | status | ACTIVE |
-| versão | 392 |
+| versão | 395 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/send-slack-notification/index.ts |
 | import_map |  |

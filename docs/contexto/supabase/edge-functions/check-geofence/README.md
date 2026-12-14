@@ -4,7 +4,7 @@
 |---|---|
 | nome | check-geofence |
 | status | ACTIVE |
-| versão | 357 |
+| versão | 360 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/check-geofence/index.ts |
 | import_map |  |

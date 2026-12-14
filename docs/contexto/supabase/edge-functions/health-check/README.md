@@ -4,7 +4,7 @@
 |---|---|
 | nome | health-check |
 | status | ACTIVE |
-| versão | 370 |
+| versão | 373 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/health-check/index.ts |
 | import_map |  |
