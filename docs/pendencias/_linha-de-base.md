@@ -1546,3 +1546,47 @@ Os 27 stashes cujas linhas adicionadas nao apareceram no HEAD foram lidos um a u
 **Conclusao.** Nenhum dos 942 commits inalcancaveis carrega codigo, SQL, UI ou documento que nao esteja
 na `main` ou em PR aberta identificada. Os unicos residuos sao snapshots do bot `contexto` e stashes de
 worktrees ja mergeadas. Nada precisa ser resgatado; nada foi apagado.
+
+## Atualizacao 14/12/2026 (11) - varredura dos 95 docs por arquivo citado: nada de trabalho parcial escondido
+
+Medi os **95 arquivos `.md` de `docs/`** procurando evidencia de trabalho de
+agente que ficou pela metade: todo token em backtick com extensao de codigo
+(`.ts`, `.tsx`, `.sql`, `.yml`, `.json`, `.mjs`, `.js`, `.css`, `.html`, `.sh`)
+foi testado contra o repositorio, por caminho literal e por basename.
+
+**Resultado: 9 docs citam um caminho que nao existe em lugar nenhum** — e os
+nove descrevem a ausencia de proposito, nao trabalho perdido:
+
+| Doc                                     | Citacao                                                                                            | Por que e legitima                                                                                                    |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `PLANO_MELHORIAS_PENDENTES_v20.md`      | 111 paths (`desktop-agent/src/main/crashReporter.ts`, `services/browserHistory.ts`, `__tests__/*`) | plano de features de outro produto, com o AVISO de historico no topo                                                  |
+| `PLANO_IMPLEMENTACAO_COMPLETO.md`       | 54 (`e2e/*.spec.ts`, `.storybook/*`, `charts/AreaChart.tsx`)                                       | idem                                                                                                                  |
+| `PLANO_IMPLEMENTACAO_EXAUSTIVO.md`      | 30 (`.storybook/*`, `e2e/*`)                                                                       | idem                                                                                                                  |
+| `PLANO_IMPLEMENTACAO_DEFINITIVO_v18.md` | 23 (`k8s/*`, `helm/templates/*`, testes)                                                           | idem — descreve Kubernetes/Helm, que nao existem no projeto                                                           |
+| `PLANO_MELHORIAS_v14.md`                | 11 (`src/i18n.ts`, `stores/authStore.ts`, `services/violationService.ts`)                          | idem                                                                                                                  |
+| `pendencias/_linha-de-base.md`          | 3                                                                                                  | o proprio texto diz que sao **mocks removidos** (`useTenant.ts`) e **removidos por seguranca** (`external-db-bridge`) |
+| `agentes/scripts-autonomos.md`          | 3 (`.github/toolchain.json`, `supabase/schema-manifest.json`)                                      | o texto diz "**nao portado**" e "**nao existe aqui**"                                                                 |
+| `QA_AUDIT_REPORT_v20.md`                | 1 (`src/hooks/useAuth.tsx`)                                                                        | relatorio do rename para `useAuthContext.tsx`                                                                         |
+| `COMPONENTS.md`                         | 1 (`__tests__/ComponentName.test.tsx`)                                                             | template generico de exemplo                                                                                          |
+
+### O que estava realmente quebrado
+
+`docs/README.md` nao apontava para `PLANO_*`: era o indice do template, e **8
+dos 11 links apontavam para arquivos inexistentes** (`ARCHITECTURE.md`,
+`DEPLOYMENT.md`, `TESTING.md`, `SECURITY.md`, `TROUBLESHOOTING.md`,
+`components/README.md`, `hooks/README.md`, `edge-functions/README.md`). No
+Linux a caixa do nome importa, entao `DEPLOYMENT.md` nao resolve para o
+`deployment.md` que existe. Corrigido na PR #624: o indice agora tem 52 links,
+todos conferidos em disco.
+
+`docs/AUDITORIA_ENTERPRISE_SENTINELA.md` afirmava `10/10` e citava
+`src/services/violationService.ts` (inexistente) para "Deteccao de Violacoes".
+As violacoes existem em `src/pages/ViolationsPage.tsx`,
+`src/pages/ViolationDetailPage.tsx` e 8 hooks `useViolation*`. Corrigido na
+mesma PR.
+
+### Consequencia para o proximo agente
+
+Nao perca tempo relendo os `PLANO_*`: as 178 caixas abertas ja foram medidas na
+Atualizacao (9), as 144 docs estao varridas aqui, e a fonte de verdade segue
+`_linha-de-base.md` + `ESTADO_ATUAL.md:§14`.
