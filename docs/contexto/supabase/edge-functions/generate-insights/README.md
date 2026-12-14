@@ -4,7 +4,7 @@
 |---|---|
 | nome | generate-insights |
 | status | ACTIVE |
-| versão | 389 |
+| versão | 391 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/generate-insights/index.ts |
 | import_map |  |

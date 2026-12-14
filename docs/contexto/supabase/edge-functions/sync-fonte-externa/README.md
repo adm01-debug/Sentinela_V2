@@ -4,7 +4,7 @@
 |---|---|
 | nome | sync-fonte-externa |
 | status | ACTIVE |
-| versão | 78 |
+| versão | 80 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/sync-fonte-externa/index.ts |
 | import_map |  |

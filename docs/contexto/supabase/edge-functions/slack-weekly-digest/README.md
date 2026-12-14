@@ -4,7 +4,7 @@
 |---|---|
 | nome | slack-weekly-digest |
 | status | ACTIVE |
-| versão | 429 |
+| versão | 431 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/slack-weekly-digest/index.ts |
 | import_map |  |

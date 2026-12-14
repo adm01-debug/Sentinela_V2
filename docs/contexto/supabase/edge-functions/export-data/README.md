@@ -4,7 +4,7 @@
 |---|---|
 | nome | export-data |
 | status | ACTIVE |
-| versão | 387 |
+| versão | 389 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/export-data/index.ts |
 | import_map |  |

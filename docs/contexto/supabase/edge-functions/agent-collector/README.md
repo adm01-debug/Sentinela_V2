@@ -4,7 +4,7 @@
 |---|---|
 | nome | agent-collector |
 | status | ACTIVE |
-| versão | 377 |
+| versão | 379 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/agent-collector/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | behavioral-baseline-builder |
 | status | ACTIVE |
-| versão | 180 |
+| versão | 182 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/behavioral-baseline-builder/index.ts |
 | import_map |  |

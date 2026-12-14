@@ -4,7 +4,7 @@
 |---|---|
 | nome | generate-report |
 | status | ACTIVE |
-| versão | 386 |
+| versão | 388 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/generate-report/index.ts |
 | import_map |  |
