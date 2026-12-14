@@ -92,4 +92,16 @@ describe("PWA instalavel", () => {
     expect(existsSync(resolve(raiz, "public/push-sw.js"))).toBe(false);
     expect(existsSync(resolve(raiz, "public/sw-enhanced.js"))).toBe(true);
   });
+
+  it("o sw.js antigo virou trampolim de saida, nao cache de pagina", () => {
+    // Quem tem o `sw.js` antigo registrado recebe HTML cacheado, e esse HTML
+    // nao registra o worker novo: sem esta saida, a versao velha fica eterna
+    // no navegador e o `/rest/` continua servido do cache entre contas.
+    const antigo = ler("public/sw.js");
+    expect(antigo).not.toContain('addEventListener("fetch"');
+    expect(antigo).not.toContain("respondWith");
+    expect(antigo).not.toContain("sentinela-v1");
+    expect(antigo).toContain("registration.unregister()");
+    expect(antigo).toContain("caches.delete");
+  });
 });
