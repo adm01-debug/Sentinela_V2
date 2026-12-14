@@ -119,7 +119,6 @@ depende do que a plataforma oferecer — nao de um runbook nosso.
 > Papeis-alvo: hoje nao ha on-call, Team Lead nem CTO na operacao. Ver
 > [INCIDENT_RESPONSE.md](./INCIDENT_RESPONSE.md).
 
-
 | Severity | Contact             | Time      |
 | -------- | ------------------- | --------- |
 | SEV1     | On-call + CTO       | Immediate |
