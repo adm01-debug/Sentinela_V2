@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b2ad22d3ced792c46338fe70c5826b002d352ce3",
+  "sha": "5ba83cbc4c5de322cb6151bca09ae04f3395d485",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 04:10 UTC",
+  "generated_at": "2026-12-14 04:43 UTC",
   "files_total": 2189,
   "code_files": 1843,
   "code_lines": 236731
@@ -129665,10 +129665,29 @@
   }
  },
  "git": {
-  "sha": "b2ad22d3ced792c46338fe70c5826b002d352ce3",
+  "sha": "5ba83cbc4c5de322cb6151bca09ae04f3395d485",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "5ba83cbc4",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): audita as 33 PRs fechadas sem merge e os planos de docs (#618)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md",
+     "scripts/ci/prettier-baseline.json"
+    ]
+   },
+   {
+    "sha": "3c7bf2a78",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): audita as 125 refs arquivadas do vigia e prova que nenhum trabalho se perdeu (#616)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "b2ad22d3c",
     "date": "2026-12-13",
@@ -129984,31 +130003,16 @@
     "files": [
      "docs/pendencias/_linha-de-base.md"
     ]
-   },
-   {
-    "sha": "e493be0b3",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(banco): dropar 2 funções Postgres órfãs sem nenhum chamador (#583)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md",
-     "supabase/migrations/20261210030000_dropar_funcoes_pg_orfas.sql"
-    ]
-   },
-   {
-    "sha": "aa1f06368",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fechar SecurityBadge e registrar o defeito replicado de capture_url (#581)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
     14
+   ],
+   [
+    "scripts/ci/prettier-baseline.json",
+    3
    ],
    [
     "desktop-agent/src/main.ts",
@@ -130040,10 +130044,6 @@
    ],
    [
     "scripts/ci/orphan-baseline.json",
-    2
-   ],
-   [
-    "scripts/ci/prettier-baseline.json",
     2
    ],
    [
