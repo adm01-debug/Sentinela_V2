@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7a6f2c35e04a0153893e5931deeeea7eacbe5f56",
+  "sha": "a0276a8ec591ad1209e7315f0a9bb2e4becf4cc0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 09:59 UTC",
+  "generated_at": "2026-12-14 10:32 UTC",
   "files_total": 2189,
   "code_files": 1843,
   "code_lines": 236731
@@ -129665,10 +129665,19 @@
   }
  },
  "git": {
-  "sha": "7a6f2c35e04a0153893e5931deeeea7eacbe5f56",
+  "sha": "a0276a8ec591ad1209e7315f0a9bb2e4becf4cc0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "a0276a8ec",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): prova no banco os 12 jobs do cron e a higiene de segredos (#634)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "7a6f2c35e",
     "date": "2026-12-14",
@@ -129972,29 +129981,16 @@
      "desktop-agent/src/main.ts",
      "desktop-agent/src/renderer/index.html"
     ]
-   },
-   {
-    "sha": "8e49ebf96",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guard de segredo do contexto nao derruba publicacao com [REDACTED] (#589)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    12
+    13
    ],
    [
     "scripts/ci/prettier-baseline.json",
     4
-   ],
-   [
-    ".github/workflows/contexto.yml",
-    3
    ],
    [
     "desktop-agent/src/main.ts",
@@ -130003,6 +129999,10 @@
    [
     "docs/agentes/desktop-agent.md",
     3
+   ],
+   [
+    ".github/workflows/contexto.yml",
+    2
    ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
