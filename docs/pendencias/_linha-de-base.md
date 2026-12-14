@@ -1642,3 +1642,30 @@ Vale como lacuna de produto, nao como perda:
 - `FeatureFlagGuard`, `SubscriptionGuard`, `OnboardingGuard` e `MaintenanceGuard` nao tem equivalente por
   nome - a checagem equivalente e feita dentro das paginas com `PermissionGate`. Só viram trabalho real se
   houver plano de cobranca, onboarding em etapas ou manutencao programada.
+
+## Atualizacao 14/12/2026 (14) - os 12 jobs do cron e os segredos: medido no banco, nao no doc
+
+Duas pendencias ficaram abertas como "NAO VERIFICADO" porque a prova estava no banco de producao, nao no
+repositorio. Medido agora (`pg` em `aws-0-us-east-1`, ref `jgnmwvzephsozsqmcpzb`):
+
+| Pendencia                                              | Resultado medido                                                                                                  |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| "rotacionar a `sb_secret_...` que ficou no `cron.job`" | **resolvida**: `command like '%sb_secret%'` = 0, `%eyJ%` = 0, `%Authorization%` = 0 em **12** jobs                |
+| "os jobs leem o segredo do cofre?"                     | sim: `headers:=jsonb_build_object(..., 'x-cron-secret', (select secret from public.cron_secrets where name=...))` |
+| `cron_secrets` e protegida?                            | `relrowsecurity = true`, **0 policies**, grants so para `service_role` - `anon` e `authenticated` nao tem SELECT  |
+| "o corpo do sync passou a levar `fonte`?"              | os 3 jobs `sync-*-every-6h` rodaram hoje as 06:17, 06:22 e 06:27 com status `succeeded`                           |
+
+Os 10 ultimos registros de `cron.job_run_details` estao todos `succeeded` (`siem-forwarder` a cada 5min,
+`escalate-dispute-sla` a cada 15min, `slack-mttr` e `expire-recordings` de hora em hora).
+
+### Varredura de segredo no codigo
+
+`git grep` no HEAD `7a6f2c35e` por `sb_secret_`, JWT `eyJhbGciOiJIUzI1NiI` e token `sbp_`:
+
+| Arquivo                               | O que e                                                                                                                                                           |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/ai-context/cenarios.mjs:119` | **fixture do proprio detector** - JWT de exemplo da RFC 7519 (`eyJzdWIiOiIxMjM0NTY3ODkwIn0`) e `sk_live_abcdefghijklmnop`, usado para provar que o alerta dispara |
+| `.github/workflows/contexto.yml:98`   | **o regex do detector** (`eyJ...                                                                                                                                  | sb_secret_ | sbp_... | postgres://...`) |
+
+Nenhum segredo real commitado. `sb_secret_` aparece tambem em `.env.example`, `docs/agentes/banco.md`,
+`docs/guides/CONFIGURATION.md` e neste arquivo - todos como nome de variavel, nao como valor.
