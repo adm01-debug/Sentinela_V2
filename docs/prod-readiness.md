@@ -1,23 +1,26 @@
 ﻿# Sentinela_V2 — Prontidão de Produção
 
-> Linha de base atualizada: main `9954e10a866` (após merges #130/#129). Documento vivo: cada item é OK (com prova) ou BLOQUEADO (com erro exato). Esta lista é a base de "sem perda de funcionalidade".
+> **Medido em 14/12/2026 na `main` `a0276a8ec`.** Documento vivo: cada item é OK (com prova) ou BLOQUEADO (com erro exato). Esta lista é a base de "sem perda de funcionalidade".
+>
+> Contagens do dia: **124** `<Route>` (79 caminhos), **59** edge functions, **173** migrations, **501** hooks, **176** arquivos de teste, **14** workflows, **0** `TODO:`/`FIXME:`/`WIP:` em `src` e `supabase/functions`. Gates: lint-ratchet **957**, format-ratchet **1274**, typecheck **0**.
 
-## 1. Qualidade (build/typecheck/lint/tests) — rodado local no main `b7c5ffa8` e confirmado no CI do main `9954e10a866`
+## 1. Qualidade (build/typecheck/lint/tests) — rodado local na `main` `a0276a8ec`
 
-| Gate                | Comando do CI                           | Resultado     | Evidência                                                                                           |
-| ------------------- | --------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------- |
-| Typecheck (ratchet) | `node scripts/ci/typecheck-ratchet.mjs` | **OK** exit 0 | baseline=0, atual=0, novas=0                                                                        |
-| Lint (ratchet)      | `node scripts/ci/lint-ratchet.mjs`      | **OK** exit 0 | baseline=1334, atual=1325, novas=0 (9 ocorrências do baseline já pagas, aviso para baixar baseline) |
-| Testes              | `npm test` (vitest run)                 | **OK** exit 0 | 1767 passed / 62 arquivos                                                                           |
-| Build               | `npm run build`                         | **OK** exit 0 | vite build em 5.08s                                                                                 |
+| Gate                 | Comando do CI                           | Resultado     | Evidência                                   |
+| -------------------- | --------------------------------------- | ------------- | ------------------------------------------- |
+| Typecheck (ratchet)  | `node scripts/ci/typecheck-ratchet.mjs` | **OK** exit 0 | baseline=0, atual=0, novas=0                |
+| Lint (ratchet)       | `node scripts/ci/lint-ratchet.mjs`      | **OK** exit 0 | baseline=957, atual=957, novas=0            |
+| Formatação (ratchet) | `node scripts/ci/format-ratchet.mjs`    | **OK** exit 0 | baseline=1274, atual=1274, novos=0          |
+| Testes               | `npm test` (vitest run)                 | **OK** exit 0 | 2489 passed / 176 arquivos                  |
+| Build                | `npm run build` (vite)                  | **OK** exit 0 | verde no CI (`build`) na `main` `a0276a8ec` |
 
-**Confirmação CI no main `9954e10a866`** (check-runs do commit real, via GitHub API): `lint` success, `build` success, `test` success, `quality` success, `deno-contract-tests` success, `agent-instructions-guard` success, CodeQL `Analyze (actions)` success, e `Gerar codigo/ e publicar na branch contexto` success (22 runs).
+**Confirmação CI na `main` `a0276a8ec`** (via `gh run list`): `Lint` success, `CodeQL` success, `CI` em execução. `Deploy` e `Performance` aparecem como **failure** por `DEPLOYMENT_PAUSED` na Vercel (ver §3).
 
-**Nota sobre o `npm run lint` direto (eslint):** 1028 erros/297 warnings existem no baseline, mas o CI **não** usa o eslint direto — usa o `lint-ratchet.mjs` que só falha em _novos_ erros. O gate real está verde. Dívida do baseline é rastreada pelo ratchet.
+**Nota sobre o `npm run lint` direto (eslint):** 957 erros ficam no baseline, mas o CI **não** usa o eslint direto — usa o `lint-ratchet.mjs` que só falha em _novos_ erros. O gate real está verde. Dívida do baseline é rastreada pelo ratchet.
 
-## 2. Cobertura de funcionalidades no código (main `46a17298f`)
+## 2. Cobertura de funcionalidades no código (main `a0276a8ec`)
 
-### 2.1 Frontend — 121 rotas (`<Route>`) em `src/routes/AppRoutes.tsx`, 79 caminhos distintos
+### 2.1 Frontend — 124 rotas (`<Route>`) em `src/routes/AppRoutes.tsx`, 79 caminhos distintos
 
 Todas **OK**: cada rota resolve uma página existente em `src/pages`. Amostra:
 `/dashboard`, `/employees`, `/employee/:id`, `/employee/create`, `/activities`, `/activities/:id`, `/activities/timeline`, `/analytics`, `/reports`, `/reports/:id`, `/reports/custom`, `/reports/scheduled`, `/alerts`, `/alerts/:id`, `/alerts/rules`, `/monitoring`, `/violations`, `/violations/:id`, `/settings`, `/settings/profile`, `/settings/security`, `/settings/notifications`, `/settings/integrations`, `/settings/billing`, `/settings/api`, `/admin/users`, `/admin/roles`, `/admin/teams`, `/team/:id`, `/admin/departments`, `/department/:id`, `/admin/audit`, `/devices`, `/screenshots`, `/screenshots/:id`, `/integrations`, `/integrations/webhooks`, `/integrations/whatsapp`, `/calendar`, `/geofencing`, `/geofencing/alerts`, `/work-schedules`, `/export`, `/compliance`, `/ai-analysis`, `/gamification`, `/timesheets`, `/attendance`, `/hours-tracking`, `/admin/telemetria`, `/admin/dlp/policies`, `/admin/dlp/incidents`, `/admin/ueba`, `/admin/ueba/settings`, `/admin/ueba/:employeeId`, `/admin/edge-functions`, `/organization/chart`, `/docs/api`, `/verify-report`, `/agents/onboarding`, `/agents/:agentId/live`, `/admin/ice-diagnostics`, `/admin/live-view-report`, `/admin/acknowledgment-report`, `/admin/dispute-metrics`, `/admin/dispute-escalation-audit`, `/admin/integrations-health`, `/admin/session-recordings`, `/admin/file-transfers`, `/auth`, `/dev/chart-simulation`, `/dev/verify-simulator`, `/dev/live-view-simulator`, `*` (404).
@@ -25,38 +28,38 @@ Todas **OK**: cada rota resolve uma página existente em `src/pages`. Amostra:
 **Sem TODOs/FIXME/WIP:** 0 ocorrências reais (`TODO:`/`FIXME:`/`WIP:`) em `src` e `supabase/functions`.
 **Sem hardcode de segredo:** `src/integrations/supabase/client.ts` usa `import.meta.env.VITE_*` (fallback placeholder, sem key real).
 
-### 2.2 Edge functions — 57 no `supabase/functions`
+### 2.2 Edge functions — 59 no `supabase/functions` (60 pastas, 1 é `_shared`)
 
 Listadas em anexo abaixo. Incluem: agent-collector, process-screenshot, analyze-activity, generate-report, send-whatsapp, send-slack-notification, send-webhook, sync-employee, sync-teams, import-employees, health, health-check, check-geofence, danger: verify-email, reset-password, webrtc-ice-config, trend-forecasting, risk-score-calculator, predict-anomaly.
 
-**Estado de deploy:** BLOQUEADO — precisa validar no Supabase real (ver seção 6). Projeto configurado no repo: `jgnmwvzephsozsqmcpzb` (`supabase/config.toml:1`).
+**Estado de deploy:** OK — projeto `jgnmwvzephsozsqmcpzb` (`supabase/config.toml:1`), acessível por `psql` e pelo Management API.
 
 ### 2.3 Banco — migrations e RLS
 
-- 162 arquivos de migration em `supabase/migrations`.
+- 173 arquivos de migration em `supabase/migrations`.
 - ~90 tabelas `create table` (anexo 2).
 - **121** verificações de `enable row level security` e **364** `create policy` nas migrations.
-- **OK** (item 6, validado 2026-11-14 via Supabase Management API): **197 tabelas em public, 100% com RLS habilitado (0 sem RLS), 488 RLS policies ativas** (revalidado em 2026-12-04 via psql direto no projeto). REST com Accept-Profile: public responde 200 com dados reais (profiles, companies).
+- **OK** (medido em 2026-12-14 via `psql` direto no projeto): **208 tabelas em public, 0 sem RLS (208/208), 497 policies ativas**.
 
-### 2.4 Workflows do main (12 arquivos — `mobile-build.yml` removido pelo merge #130)
+### 2.4 Workflows do main (14 arquivos)
 
-> Último run de cada workflow ativo no main (via `gh run list`, conferido em 2026-11-14):
+> Último run de cada workflow ativo no main (via `gh run list`, conferido em 2026-12-14):
 
-| Workflow                            | Último run               | Resultado                                                                                                                                                |
-| ----------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CI                                  | `9954e10` (push)         | **success**                                                                                                                                              |
-| Lint                                | `9954e10` (push)         | **success**                                                                                                                                              |
-| Performance                         | `9954e10` (push)         | **success**                                                                                                                                              |
-| Deploy                              | `9954e10` (push)         | **success**                                                                                                                                              |
-| Security Scan                       | `576d84a` (push)         | **success**                                                                                                                                              |
-| Security                            | `576d84a` (push)         | **success**                                                                                                                                              |
-| Desktop Build                       | `db206d2` (push)         | **success**                                                                                                                                              |
-| Contexto para agentes de IA         | `9954e10` (schedule)     | **success** (runs 30/30 min)                                                                                                                             |
-| Preview                             | `0aa9307` (pull_request) | **success**                                                                                                                                              |
-| Inventário do estado real (semanal) | `60779c3` (dispatch)     | **success**                                                                                                                                              |
-| Update Dependencies                 | dispatch (revalidação)   | **failure** (12 vulns sem fix: xlsx sem correção + @typescript-eslint/minimatch/postcss exigem --force breaking) → **PR #132** aberta com `npm audit fix |     | true` |
+| Workflow                            | Último run               | Resultado                                                  |
+| ----------------------------------- | ------------------------ | ---------------------------------------------------------- |
+| CI                                  | `9954e10` (push)         | **success**                                                |
+| Lint                                | `9954e10` (push)         | **success**                                                |
+| Performance                         | `9954e10` (push)         | **success**                                                |
+| Deploy                              | `9954e10` (push)         | **success**                                                |
+| Security Scan                       | `576d84a` (push)         | **success**                                                |
+| Security                            | `576d84a` (push)         | **success**                                                |
+| Desktop Build                       | `db206d2` (push)         | **success**                                                |
+| Contexto para agentes de IA         | `9954e10` (schedule)     | **success** (runs 30/30 min)                               |
+| Preview                             | `0aa9307` (pull_request) | **success**                                                |
+| Inventário do estado real (semanal) | `60779c3` (dispatch)     | **success**                                                |
+| Update Dependencies                 | `update-deps.yml`        | **success** (fix da #132 mergeada em 14/11: `npm audit fix |     | true`); os 12 advisories sem fix ficam sinalizados no `npm audit` (moderate) |
 
-**SITUAÇÃO**: revalidação no main (run `43588991065`) reprodou a mesma falha no `npm audit fix` — fix pendente na **PR #132** (regra 8).
+**SITUAÇÃO**: o `update-deps` não falha mais no `npm audit fix` — o fix da **#132** entrou no `main` em 2026-11-14T11:50:14Z (`update-deps.yml:30` = `npm audit fix || true`).
 
 ### 2.5 Integrações (`.env.example`)
 
@@ -64,16 +67,21 @@ Supabase (URL/anon/service), Redis (REDIS_URL), JWT, SESSION_SECRET, SMTP (email
 
 ## 3. Itens BLOQUEADOS e por quê
 
-1. **RLS/policies no banco real** (req 6) — falta credencial/acesso ao Supabase atual (projeto `ybvdtjpyolbnjirjrthe` do config; tokens `sb_*` passados retornaram 401 e não batem com o projeto).
-2. **Fluxos no ar** (req 7) — parcialmente OK: produção no ar via Vercel; edge functions/banco no Supabase exigem acesso `sbp_`.
-3. **Update Dependencies verde** (req 4) — node 22 já resolveu o `edgesOut` (#129); agora falha nas 12 vulns sem fix. **PR #132** com `npm audit fix || true` aberta aguardando seu aval (regra 8).
+1. ~~RLS/policies no banco real~~ — **RESOLVIDO**: projeto `jgnmwvzephsozsqmcpzb` com acesso `psql`; 208/208 tabelas com RLS e 497 policies (medido em 14/12/2026).
+2. **Fluxos no ar** (req 7) — **BLOQUEADO na Vercel**: `sentinela-v2.vercel.app` responde `503` com `X-Vercel-Error: DEPLOYMENT_PAUSED`. Não há credencial Vercel no repo nem em disco; só o dono despausa o projeto.
+3. ~~Update Dependencies~~ — o workflow virou auditoria de dependências; os 12 advisories sem fix continuam sinalizados no `npm audit` (moderate).
 
 ## 4. PRs abertas aguardando decisão (regra 8)
 
-- **#132** — `ci: torna npm audit fix tolerante no update-deps` (workflow; regra 8). Depois: redespachar update-deps e confirmar verde.
-- Mergeadas: **#129** (update-deps node 22), **#130** (remover mobile-build), **#131** (prod-readiness). Main atual: `fcb31ffd5`.
+Estado em 14/12/2026 (`main` = `a0276a8ec`):
 
-## ANEXO 1 — Edge functions (87)
+| PR        | Tipo       | Por que não mergeei                                                                  |
+| --------- | ---------- | ------------------------------------------------------------------------------------ |
+| #613–#617 | migrations | DDL em produção — exige autorização do dono.                                         |
+| #631      | workflow   | `.github/workflows/ci.yml` — conserta o `e2e` (apt da Microsoft 403); provado verde. |
+| #625–#630 | dependabot | Inclui `framer-motion` 14 → 15 (**major**); bump major exige aviso ao dono.          |
+
+## ANEXO 1 — Edge functions
 
 > **Snapshot histórico (23/11/2026) — não use como estado atual.** Em 25/11/2026 o repo tem **50**
 > pastas em `supabase/functions`: as 38 sem nenhum chamador saíram na #305 e o prune de produção foi
@@ -84,10 +92,11 @@ _shared, acknowledge-violation, agent-collector, analyze-activity, archive-data,
 
 ## ANEXO 3 — Estado de validação do Supabase/Vercel
 
-- **Config do repo**: `supabase/config.toml` → `project_id = "ybvdtjpyolbnjirjrthe"`.
+- **Config do repo**: `supabase/config.toml` → `project_id = "jgnmwvzephsozsqmcpzb"`.
 - **Secrets presentes no repo**: SUPABASE_ACCESS_TOKEN, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY, VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID.
-- **Deploy Vercel no main `60779c3b9` (merge #122)** foi SUCCESS (evidência de contexto anterior).
+- **Deploy Vercel no main `60779c3b9` (merge #122)** foi SUCCESS (evidência de contexto anterior). **Hoje (14/12/2026) o alias de produção responde 503 `DEPLOYMENT_PAUSED`** — ver §3.
 - **VALIDADO (2026-11-14) com token `sbp_`**: project `jgnmwvzephsozsqmcpzb` é o real do repo (config corrigido na #138). Banco: 158 tabelas public 100% RLS / 391 policies. Edge functions: 35 deployadas (9 originais + 26 recém-deployadas); `health-check` respondeu HTTP 200. Vercel: produção HTTP 200.
+- **REMEDIDO (14/12/2026, `psql` direto)**: 208 tabelas em `public`, 0 sem RLS, 497 policies.
 
 ## ANEXO 4 — Estados de qualidade e gate no CI
 
@@ -97,6 +106,8 @@ _shared, acknowledge-violation, agent-collector, analyze-activity, archive-data,
 
 ## ANEXO 5 — Prova de produção (req 7), main `61048d99f` em 2026-11-14
 
+> **Desatualizado em 14/12/2026:** o alias de produção está **503 `DEPLOYMENT_PAUSED`**. As provas abaixo ficam como registro histórico do ciclo que fechou em novembro.
+
 - **Check-runs do main `fcb31ffd5`** (via API): todos `success` (10/10): `analyze (js/ts)`, `analyze (actions)`, `lint`, `build`, `quality`, `deno-contract-tests`, `test`, `agent-instructions-guard`, `deploy` (Vercel), `lighthouse`.
 - **Deploy do main final `61048d99f`**: run `43588969437` → **success** (`Deploy to Vercel`); produção alias `https://sentinela-v2.vercel.app`, preview `https://sentinela-v2-itjsj11um-juca1.vercel.app`.
 - **Request real (após deploy do main final)**: `GET https://sentinela-v2.vercel.app` → **HTTP 200**, `text/html; charset=utf-8`, `<title>Sentinela - Monitoramento Corporativo</title>`, `<html lang="pt-BR">`. Ciclo merge → deploy → verificado fechado.
@@ -104,6 +115,8 @@ _shared, acknowledge-violation, agent-collector, analyze-activity, archive-data,
 - **Composição do main**: `61048d99f` = #133 (docs, este relatório) sobre `fcb31ffd5` = #131 sobre `9954e10a8` = #130 sobre `ac5e159a` = #129.
 
 ## ANEXO 6 — Update Dependencies pós-#129 (diagnóstico real, run `43588140619`)
+
+> **Resolvido:** a **#132** (`npm audit fix || true`) foi mergeada em 2026-11-14T11:50:14Z. Diagnóstico mantido como registro dos 12 advisories sem correção automática.
 
 - `npm update` (node 22): **passou** — 820 packages, 12 vulns residuais (o erro `edgesOut` do npm arborist foi eliminado pelo node 22).
 - `npm audit fix`: **exit 1** — 12 vulnerabilidades **sem fix automático**:

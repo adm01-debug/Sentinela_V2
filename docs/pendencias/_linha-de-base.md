@@ -1669,3 +1669,45 @@ Os 10 ultimos registros de `cron.job_run_details` estao todos `succeeded` (`siem
 
 Nenhum segredo real commitado. `sb_secret_` aparece tambem em `.env.example`, `docs/agentes/banco.md`,
 `docs/guides/CONFIGURATION.md` e neste arquivo - todos como nome de variavel, nao como valor.
+
+---
+
+## (15) `docs/prod-readiness.md` — numeros velhos e bloqueios ja resolvidos
+
+**O que era.** Um relatorio de prontidao parado na `main` `9954e10a866` (14/11/2026), com 121 rotas, 57
+edge functions, 162 migrations, 1767 testes, lint baseline 1334 e "12 workflows". Declarava `project_id =
+"ybvdtjpyolbnjirjrthe"` no `config.toml` (o real e `jgnmwvzephsozsqmcpzb`) e listava como **BLOQUEADO**
+duas coisas que ja estavam resolvidas: acesso ao banco e o `npm audit fix` do `update-deps`.
+
+**Por que importa.** Relatorio de prontidao desatualizado e pior que nenhum: o proximo agente le "producao
+no ar via Vercel" e "sem credencial do Supabase" e toma a decisao errada. Mesmo genero da #632 (VPAT
+declarando WCAG sem nunca ter rodado) e da #633 (v20 declarando 270/270).
+
+**O que foi medido em 14/12/2026 na `main` `a0276a8ec`** e agora esta no documento:
+
+| Item              | Antes (14/11) | Medido hoje                       | Como                                        |
+| ----------------- | ------------- | --------------------------------- | ------------------------------------------- |
+| `<Route>`         | 121           | **124** (79 caminhos)             | `grep -c '<Route' src/routes/AppRoutes.tsx` |
+| Edge functions    | 57            | **59** (60 pastas, 1 e `_shared`) | `ls -d supabase/functions/*/index.ts`       |
+| Migrations        | 162           | **173**                           | `ls supabase/migrations \| wc -l`           |
+| Tabelas em public | 197           | **208**, 0 sem RLS                | `pg_tables` + `pg_class.relrowsecurity`     |
+| Policies          | 488           | **497**                           | `pg_policies`                               |
+| Arquivos de teste | 62            | **176**                           | `vitest run`                                |
+| Testes            | 1767          | **2489 passed**                   | `vitest run`                                |
+| lint-ratchet      | 1334 baseline | **957/957, novas=0**              | `lint-ratchet.mjs`                          |
+| format-ratchet    | —             | **1274/1274, novos=0**            | `format-ratchet.mjs`                        |
+| typecheck         | —             | **baseline 0**                    | `typecheck-ratchet.mjs`                     |
+| Workflows         | 12            | **14**                            | `ls .github/workflows`                      |
+
+**Bloqueios corrigidos no documento.**
+
+- "RLS/policies — falta credencial do Supabase" → **resolvido**: `psql` direto no projeto
+  `jgnmwvzephsozsqmcpzb`; 208/208 com RLS.
+- "Update Dependencies falha no `npm audit fix`; fix na PR #132" → a **#132 foi mergeada em
+  2026-11-14T11:50:14Z** e `update-deps.yml:30` e `npm audit fix || true`. Os 12 advisories sem correcao
+  automatica continuam sinalizados no `npm audit` (moderate), por design.
+- **Bloqueio que nasceu depois:** o alias de producao `sentinela-v2.vercel.app` responde **503
+  `DEPLOYMENT_PAUSED`**. ANEXO 5 ficou marcado como registro historico.
+
+**Nada foi descartado.** O texto original de cada anexo foi mantido; so recebeu nota de data e estado. Os
+anexos que ainda valem (2 = tabelas, 4 = gates do CI, 7 = Deploy Vercel) ficaram intactos.
