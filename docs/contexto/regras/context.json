@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "83e0edce0c0ef979fdba5dfdc46bbfba1967ed4d",
+  "sha": "450917aede3ab9d6149fd375955167e9c3433f1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 05:13 UTC",
+  "generated_at": "2026-12-14 05:39 UTC",
   "files_total": 2189,
   "code_files": 1843,
   "code_lines": 236731
@@ -129665,10 +129665,19 @@
   }
  },
  "git": {
-  "sha": "83e0edce0c0ef979fdba5dfdc46bbfba1967ed4d",
+  "sha": "450917aede3ab9d6149fd375955167e9c3433f1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "450917aed",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): mede os 942 commits inalcancaveis e os 254 stashes (#620)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "83e0edce0",
     "date": "2026-12-14",
@@ -129989,19 +129998,6 @@
     "subject": "chore: registra auditoria byte a byte das 22 branches e a limpeza feita (#586)",
     "files": [
      "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "26d71df68",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix: intervalo de captura salvo no painel passa a valer no agente (#585)",
-    "files": [
-     "desktop-agent/src/services/dlp/policySync.ts",
-     "desktop-agent/src/services/screenshot.ts",
-     "docs/pendencias/_linha-de-base.md",
-     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
-     "src/test/screen-privacy-wiring.test.ts"
     ]
    }
   ],

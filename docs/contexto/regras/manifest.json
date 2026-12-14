@@ -2,8 +2,8 @@
  "produtor": "ai-context-sync",
  "versao": "1.3.2",
  "perfil": "regras",
- "gerado_em": "2026-12-14 05:13 UTC",
- "commit": "83e0edce0c0ef979fdba5dfdc46bbfba1967ed4d",
+ "gerado_em": "2026-12-14 05:39 UTC",
+ "commit": "450917aede3ab9d6149fd375955167e9c3433f1b",
  "fonte": "código + migrations/types + manual/ (regras de negócio)",
  "entrada": "07-REGRAS-DE-NEGOCIO.md",
  "arquivos": [
@@ -12,7 +12,7 @@
   "11-GLOSSARIO-E-LACUNAS.md",
   "context.json"
  ],
- "schema_real_em": "/tmp/tmp.Ui4C1nxu0p/docs/contexto/supabase",
+ "schema_real_em": "/tmp/tmp.G8QFwqIJQI/docs/contexto/supabase",
  "inconsistencias": 114,
  "lacunas": 39
 }
