@@ -145,7 +145,6 @@ GRANT EXECUTE ON FUNCTION public.get_geo_blocking_info(text) TO authenticated, s
 DO $$
 DECLARE
   v_tables text[] := ARRAY[
-    'activity_logs_partitioned',
     'keystroke_logs_partitioned',
     'click_logs_partitioned',
     'productivity_logs_partitioned',
