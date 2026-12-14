@@ -177,3 +177,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261212220000 | [cron_sync_fonte_por_fonte](migrations/20261212220000_cron_sync_fonte_por_fonte.sql) | 2 |
 | 20261212230000 | [search_path_security_definer](migrations/20261212230000_search_path_security_definer.sql) | 6 |
 | 20261212233000 | [cron_secrets_fora_do_job](migrations/20261212233000_cron_secrets_fora_do_job.sql) | 3 |
+| 20261214143000 | [session_recordings_sem_mock_nem_anon](migrations/20261214143000_session_recordings_sem_mock_nem_anon.sql) | 2 |
+| 20261214180000 | [rate_limit_settings_no_teto_efetivo](migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql) | 2 |

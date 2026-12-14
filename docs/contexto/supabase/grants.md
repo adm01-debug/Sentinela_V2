@@ -503,7 +503,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.security_violations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.sensitive_keywords | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.sensitive_keywords | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.session_recordings | anon | SELECT |
 | public.session_recordings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.session_recordings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.settings_audit_log | anon | SELECT |

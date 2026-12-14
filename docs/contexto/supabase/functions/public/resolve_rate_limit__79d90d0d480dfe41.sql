@@ -14,7 +14,24 @@ BEGIN
         FROM public.company_rate_limit_overrides o
        WHERE o.company_id = p_company_id AND o.endpoint = v_endpoint;
     IF FOUND THEN RETURN; END IF;
+
+    RETURN QUERY
+      SELECT s.max_requests, s.window_seconds, v_plan, 'company_setting'::text
+        FROM public.rate_limit_settings s
+       WHERE s.company_id = p_company_id AND s.endpoint = v_endpoint AND s.is_active;
+    IF FOUND THEN RETURN; END IF;
   END IF;
+
+  -- Configuracao global do painel: company_id nulo. A tela impede duplicar o
+  -- mesmo endpoint, mas o indice unico trata NULLs como distintos; ordenar
+  -- por updated_at mantem a regra deterministica se houver mais de uma.
+  RETURN QUERY
+    SELECT s.max_requests, s.window_seconds, v_plan, 'global_setting'::text
+      FROM public.rate_limit_settings s
+     WHERE s.company_id IS NULL AND s.endpoint = v_endpoint AND s.is_active
+     ORDER BY s.updated_at DESC
+     LIMIT 1;
+  IF FOUND THEN RETURN; END IF;
 
   RETURN QUERY
     SELECT r.max_requests, r.window_seconds, v_plan, 'plan'::text
