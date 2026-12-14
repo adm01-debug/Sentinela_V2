@@ -43,12 +43,26 @@ por plano, com criar/editar/excluir limite em `src/hooks/useRateLimitDashboardPa
 | Limites            | `rate_limit_settings`   | 0                    |
 | Plano (referencia) | `plan_rate_limits`      | 40                   |
 
-### O buraco que ainda existe
+### O teto efetivo
 
-A tela grava em `rate_limit_settings`, mas o servidor le `plan_rate_limits`
-(`_shared/rateLimitTiered.ts:134` → `consume_rate_limit`). Criar um limite na tela **nao muda** o
-limite aplicado por `upload-recording-chunk`. `company_rate_limit_overrides` tem 0 linhas e tambem
-nao e lida pelo servidor.
+Ate 14/12/2026 a tela e o servidor usavam tabelas diferentes: a tela gravava em
+`rate_limit_settings` e `resolve_rate_limit` so consultava `company_rate_limit_overrides` e
+`plan_rate_limits` (position 0 do texto da funcao). Criar um limite na tela **nao mudava** nada.
+
+A `20261214180000_rate_limit_settings_no_teto_efetivo.sql` incluiu a tabela na funcao. Precedencia
+vigente, do mais forte para o mais fraco:
+
+1. `company_rate_limit_overrides` (empresa + endpoint)
+2. `rate_limit_settings` da empresa (`is_active`)
+3. `rate_limit_settings` global (`company_id IS NULL`, `is_active`)
+4. `plan_rate_limits` do plano no endpoint
+5. `plan_rate_limits` do plano em `default`
+6. 60 requisicoes / 60 s
+
+Cadeia confirmada em producao em 14/12/2026: `consume_rate_limit` chama `resolve_rate_limit`
+(position 749, sem ler `plan_rate_limits` direto). Com um setting global de 1 req/60 s, a primeira
+`consume_rate_limit` devolveu `allowed=t, remaining=1` e a segunda `allowed=f, retry_after=60` -
+ou seja, o valor da tela chegou na execucao (transacao revertida, nada ficou gravado).
 
 ## Limitador de front
 
@@ -58,8 +72,6 @@ protege a propria aba contra rajada acidental. Nao e controle de acesso e nao su
 
 ## Pendencias conhecidas
 
-- `rate_limit_settings` (editada na tela) e `plan_rate_limits` (lida pelo servidor) sao tabelas
-  diferentes: o que o admin configura na tela nao chega na execucao.
 - `company_rate_limit_overrides` e `rate_limit_logs` estao vazias e sem leitor no codigo.
 - 59 de 60 edge functions sem limite de chamada.
 
