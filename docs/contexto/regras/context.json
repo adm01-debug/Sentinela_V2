@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ed76e49b22e31e125ef1a4e9a87522f6c41644a2",
+  "sha": "7a6f2c35e04a0153893e5931deeeea7eacbe5f56",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 09:36 UTC",
+  "generated_at": "2026-12-14 09:59 UTC",
   "files_total": 2189,
   "code_files": 1843,
   "code_lines": 236731
@@ -129665,10 +129665,19 @@
   }
  },
  "git": {
-  "sha": "ed76e49b22e31e125ef1a4e9a87522f6c41644a2",
+  "sha": "7a6f2c35e04a0153893e5931deeeea7eacbe5f56",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "7a6f2c35e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): audita os 61 nomes do IMPLEMENTATION_COMPLETE_v20 contra o HEAD (#633)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "ed76e49b2",
     "date": "2026-12-14",
@@ -129972,28 +129981,12 @@
     "files": [
      ".github/workflows/contexto.yml"
     ]
-   },
-   {
-    "sha": "73a23de70",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(auth): implementa login com SSO empresarial de ponta a ponta (#590)",
-    "files": [
-     "src/components/auth/SsoLoginButton.tsx",
-     "src/config/edge-functions.ts",
-     "src/hooks/useSsoProviders.ts",
-     "src/pages/Auth.tsx",
-     "src/pages/admin/SsoSettingsPage.tsx",
-     "src/test/sso-login-wiring.test.ts",
-     "supabase/config.toml",
-     "supabase/functions/sso-provision/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    11
+    12
    ],
    [
     "scripts/ci/prettier-baseline.json",
@@ -130025,14 +130018,6 @@
    ],
    [
     "docs/agentes/mapa-repo.md",
-    2
-   ],
-   [
-    "src/config/edge-functions.ts",
-    2
-   ],
-   [
-    "supabase/config.toml",
     2
    ],
    [
@@ -130069,6 +130054,14 @@
    ],
    [
     "scripts/supabase_snapshot/snapshot.py",
+    1
+   ],
+   [
+    "scripts/supabase_snapshot/test_snapshot.py",
+    1
+   ],
+   [
+    "supabase/migrations/20261212220000_cron_sync_fonte_por_fonte.sql",
     1
    ]
   ]
