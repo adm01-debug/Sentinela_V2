@@ -1590,3 +1590,29 @@ mesma PR.
 Nao perca tempo relendo os `PLANO_*`: as 178 caixas abertas ja foram medidas na
 Atualizacao (9), as 144 docs estao varridas aqui, e a fonte de verdade segue
 `_linha-de-base.md` + `ESTADO_ATUAL.md:§14`.
+
+## Atualizacao 14/12/2026 (12) - os 2 docs de acessibilidade diziam PASS sem nunca ter sido medido
+
+`docs/VPAT.md` (16 linhas) e `docs/A11Y_AUDIT.md` (23 linhas) eram os ultimos dois documentos de entrada
+que ainda carregavam afirmacao sem prova. Os dois declaravam versao **14.0.0, janeiro/2026** e nota cheia:
+
+| doc                  | afirmava                                                            | realidade no HEAD (17.0.0)                                                       |
+| -------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `docs/VPAT.md`       | "Level A: Supports", "Level AA: Partially Supports"                 | existe axe-core no CI so nas 6 telas publicas; autenticadas e leitor de tela nao |
+| `docs/A11Y_AUDIT.md` | Keyboard/Screen Reader/Contrast/Focus **pass**, "meets WCAG 2.1 AA" | "Screen Reader: Pass" nunca rodou; cobertura real e o `e2e/a11y.spec.ts`         |
+
+O que **existe de verdade** e ja roda em CI a cada push:
+
+- `@axe-core/playwright` (`package.json:93`) e `e2e/a11y.spec.ts` com `wcag2a`/`wcag2aa`/`wcag21a`/`wcag21aa`
+  em `/auth`, `/forgot-password`, `/reset-password`, `/verify-report`, `/monitoring-policies` e 404;
+  violacao quebra o build (`expect(...).toHaveLength(0)`).
+- `SkipLinks` montado em `src/layouts/MainLayout.tsx:37` apontando para o `<main>` em `:73`.
+- `:focus-visible` em `src/index.css:118-130`; `useFocusTrap.ts` e `useA11y.ts`; `aria-live` em 17 arquivos;
+  `aria-*`/`role=` em 148 `.tsx`; `lang="pt-BR"` em `index.html:2`.
+- `prefers-reduced-motion` em `StatCard.tsx:17` e `PresentationMode.tsx:17`, e o proprio spec emula o modo.
+- Testes unitarios: `src/components/ui/__tests__/SkipLinks.test.tsx` e `toast-a11y.test.tsx`.
+
+Os dois docs foram reescritos com essa evidencia e com a secao "Nao verificado" (telas autenticadas, leitor
+de tela, zoom/reflow, janela Electron, teste com usuarios). **A lacuna que sobra e de produto**: para o axe
+cobrir as telas autenticadas falta um usuario de teste somente-leitura no Supabase de producao - o
+`e2e/a11y.spec.ts:9-14` registra isso desde que foi escrito. Fica aqui como proximo passo, nao como bug.
