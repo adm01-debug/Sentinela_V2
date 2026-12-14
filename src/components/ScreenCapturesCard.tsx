@@ -25,6 +25,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { logger } from "@/lib/logger";
 import { resolveDisplayUrls } from "@/hooks/useScreenshots";
+import { useRateLimit } from "@/hooks/useRateLimit";
 
 interface ScreenCapture {
   id: string;
@@ -52,6 +53,7 @@ function ScreenCapturesCardBase() {
   const [loading, setLoading] = useState(true);
   const [selectedCapture, setSelectedCapture] = useState<ScreenCapture | null>(null);
   const [ocrLoading, setOcrLoading] = useState<string | null>(null);
+  const { consume } = useRateLimit();
   const [copied, setCopied] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [sensitiveKeywords, setSensitiveKeywords] = useState<SensitiveKeyword[]>([]);
@@ -228,6 +230,17 @@ function ScreenCapturesCardBase() {
   const runOcr = async (capture: ScreenCapture) => {
     setOcrLoading(capture.id);
     try {
+      // Teto por plano (`plan_rate_limits.ocr-screenshot`): sem esta checagem o
+      // plano do cliente era só texto no painel, porque nada no front consultava.
+      const limite = await consume({ endpoint: "ocr-screenshot" });
+      if (!limite.allowed) {
+        toast.error(
+          `Limite do plano ${limite.plan} atingido (${limite.maxRequests} por janela). ` +
+            `Tente de novo em ${limite.retryAfter ?? 60}s.`
+        );
+        return;
+      }
+
       const { data, error } = await supabase.functions.invoke("ocr-screenshot", {
         body: {
           screenshot_id: capture.id,

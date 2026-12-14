@@ -8858,6 +8858,25 @@ export type Database = {
       };
     };
     Functions: {
+      consume_rate_limit: {
+        Args: {
+          p_bucket_key: string;
+          p_endpoint: string;
+          p_company_id?: string | null;
+          p_max_override?: number | null;
+          p_window_override?: number | null;
+        };
+        Returns: {
+          allowed: boolean;
+          hits: number;
+          max_requests: number;
+          remaining: number;
+          reset_at: string;
+          retry_after: number | null;
+          plan: string;
+          source: string;
+        }[];
+      };
       create_evidence_export: {
         Args: {
           p_title: string;
