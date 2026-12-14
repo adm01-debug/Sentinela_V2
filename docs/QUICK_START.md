@@ -65,5 +65,5 @@ docker-compose up -d
 ## Next Steps
 
 - [Configuration Guide](./CONFIGURATION.md)
-- [API Reference](./API_REFERENCE.md)
+- [API Reference](./api-reference.md)
 - [Architecture](./architecture.md)

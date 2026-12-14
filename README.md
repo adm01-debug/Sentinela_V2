@@ -30,6 +30,6 @@ See `/docs` folder for complete documentation.
 ### 🔗 Links
 
 - [Audit Report (Enterprise)](./audit_report.md)
-- [API Reference](./docs/API.md)
+- [API Reference](./docs/api-reference.md)
 - [Architecture](./docs/architecture.md)
 - [Contributing](./CONTRIBUTING.md)
