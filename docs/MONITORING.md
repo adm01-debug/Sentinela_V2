@@ -18,10 +18,10 @@
 
 ## Telas de acompanhamento
 
-| Tela | Arquivo | Mostra |
-|---|---|---|
-| Monitoramento em tempo real | `src/pages/MonitoringPage.tsx:96` | atividade dos funcionarios |
-| Rate limit | `src/pages/admin/RateLimitDashboardPage.tsx` (`src/routes/AppRoutes.tsx:610`) | buckets, violacoes, limites por plano |
+| Tela                        | Arquivo                                                                       | Mostra                                |
+| --------------------------- | ----------------------------------------------------------------------------- | ------------------------------------- |
+| Monitoramento em tempo real | `src/pages/MonitoringPage.tsx:96`                                             | atividade dos funcionarios            |
+| Rate limit                  | `src/pages/admin/RateLimitDashboardPage.tsx` (`src/routes/AppRoutes.tsx:610`) | buckets, violacoes, limites por plano |
 
 ## Agendamentos
 

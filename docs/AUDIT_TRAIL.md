@@ -20,18 +20,18 @@ tinham `record_hash` preenchido.
 
 11 triggers ativos, todos por `audit_trigger_func` (`20261127150000_ligar_triggers_de_auditoria.sql`):
 
-| Tabela | Trigger |
-|---|---|
-| `employees` | `audit_employees` |
-| `teams` | `audit_teams` |
-| `violation_rules` | `audit_violation_rules` |
-| `work_schedules` | `audit_work_schedules` |
-| `employee_schedules` | `audit_employee_schedules` |
-| `geofences` | `audit_geofences` |
-| `profiles` | `audit_profiles` |
-| `departments` | `audit_departments` |
-| `webhooks` | `audit_webhooks` (INSERT/DELETE) e `audit_webhooks_update` (UPDATE, ignorando `last_status`, `last_response_code`, `last_triggered_at`) |
-| `user_roles` | `audit_user_roles` |
+| Tabela               | Trigger                                                                                                                                 |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `employees`          | `audit_employees`                                                                                                                       |
+| `teams`              | `audit_teams`                                                                                                                           |
+| `violation_rules`    | `audit_violation_rules`                                                                                                                 |
+| `work_schedules`     | `audit_work_schedules`                                                                                                                  |
+| `employee_schedules` | `audit_employee_schedules`                                                                                                              |
+| `geofences`          | `audit_geofences`                                                                                                                       |
+| `profiles`           | `audit_profiles`                                                                                                                        |
+| `departments`        | `audit_departments`                                                                                                                     |
+| `webhooks`           | `audit_webhooks` (INSERT/DELETE) e `audit_webhooks_update` (UPDATE, ignorando `last_status`, `last_response_code`, `last_triggered_at`) |
+| `user_roles`         | `audit_user_roles`                                                                                                                      |
 
 Escrita administrativa direta: `supabase/functions/admin-remove-user`, `supabase/functions/delete-user-data`
 e `supabase/functions/_shared/lgpdPurge.ts` (apagamento LGPD).
@@ -46,12 +46,12 @@ e `supabase/functions/_shared/lgpdPurge.ts` (apagamento LGPD).
 
 ## O que nao entra na trilha
 
-| Evento ausente | Motivo |
-|---|---|
-| login, logout, falha de login | acontece no GoTrue, sem trigger em `audit_logs` |
-| ativacao/desativacao de MFA | idem |
-| exportacao de dado / DSAR | registrado em `dsar_requests`, nao em `audit_logs` |
-| leitura de dado (view de tela) | nenhuma instrumentacao de leitura |
+| Evento ausente                 | Motivo                                             |
+| ------------------------------ | -------------------------------------------------- |
+| login, logout, falha de login  | acontece no GoTrue, sem trigger em `audit_logs`    |
+| ativacao/desativacao de MFA    | idem                                               |
+| exportacao de dado / DSAR      | registrado em `dsar_requests`, nao em `audit_logs` |
+| leitura de dado (view de tela) | nenhuma instrumentacao de leitura                  |
 
 ## Retencao
 

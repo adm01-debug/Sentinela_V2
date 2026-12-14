@@ -17,12 +17,12 @@
 
 Para os endpoints `default` e `agent-collector`, medidos em `plan_rate_limits`:
 
-| Plano | Requisicoes | Janela |
-|---|---|---|
-| free | 60 | 60 s |
-| starter | 120 | 60 s |
-| professional | 240 | 60 s |
-| enterprise | 600 | 60 s |
+| Plano        | Requisicoes | Janela |
+| ------------ | ----------- | ------ |
+| free         | 60          | 60 s   |
+| starter      | 120         | 60 s   |
+| professional | 240         | 60 s   |
+| enterprise   | 600         | 60 s   |
 
 (`mobile-collector` tem o dobro do `default` nos planos free/starter.)
 
@@ -36,12 +36,12 @@ As outras 59 edge functions nao passam por `consume_rate_limit`.
 Tela `RateLimitDashboardPage` (`src/routes/AppRoutes.tsx:610`) — buckets, violacoes, alertas e limites
 por plano, com criar/editar/excluir limite em `src/hooks/useRateLimitDashboardPage.ts:84-141`:
 
-| Aba da tela | Tabela lida | Linhas em 15/12/2026 |
-|---|---|---|
-| Buckets | `rate_limit_buckets` | 1 |
-| Violacoes | `rate_limit_violations` | 0 |
-| Limites | `rate_limit_settings` | 0 |
-| Plano (referencia) | `plan_rate_limits` | 40 |
+| Aba da tela        | Tabela lida             | Linhas em 15/12/2026 |
+| ------------------ | ----------------------- | -------------------- |
+| Buckets            | `rate_limit_buckets`    | 1                    |
+| Violacoes          | `rate_limit_violations` | 0                    |
+| Limites            | `rate_limit_settings`   | 0                    |
+| Plano (referencia) | `plan_rate_limits`      | 40                   |
 
 ### O buraco que ainda existe
 

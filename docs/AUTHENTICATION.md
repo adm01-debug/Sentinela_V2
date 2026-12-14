@@ -7,14 +7,14 @@
 
 ## Fluxos reais
 
-| Fluxo | Arquivo |
-|---|---|
-| Login e-mail/senha | `src/services/authService.ts:13` (`supabase.auth.signInWithPassword`) |
-| Login Google | `src/pages/Auth.tsx:473` via `src/integrations/lovable/index.ts:14` |
-| Troca de senha com reautenticacao | `src/components/security/ChangePasswordForm.tsx:96` |
-| Pedido de redefinicao | `src/pages/ForgotPasswordPage.tsx:43` (`resetPasswordForEmail`) |
-| Consumo do link de redefinicao | `src/pages/ResetPasswordPage.tsx:5` (`type=recovery`) |
-| Reautenticar antes de acao sensivel | `src/hooks/useReauthentication.ts:112` |
+| Fluxo                               | Arquivo                                                               |
+| ----------------------------------- | --------------------------------------------------------------------- |
+| Login e-mail/senha                  | `src/services/authService.ts:13` (`supabase.auth.signInWithPassword`) |
+| Login Google                        | `src/pages/Auth.tsx:473` via `src/integrations/lovable/index.ts:14`   |
+| Troca de senha com reautenticacao   | `src/components/security/ChangePasswordForm.tsx:96`                   |
+| Pedido de redefinicao               | `src/pages/ForgotPasswordPage.tsx:43` (`resetPasswordForEmail`)       |
+| Consumo do link de redefinicao      | `src/pages/ResetPasswordPage.tsx:5` (`type=recovery`)                 |
+| Reautenticar antes de acao sensivel | `src/hooks/useReauthentication.ts:112`                                |
 
 ## Sessao e token
 
