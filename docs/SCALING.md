@@ -6,7 +6,13 @@ Horizontal and vertical scaling strategies for Sentinela.
 
 ## Architecture
 
-### Current Architecture
+### Target Architecture (nao implantada)
+
+> **Estado real:** a arquitetura abaixo e o **alvo** caso o produto saia de Vercel + Supabase para
+> AWS/Kubernetes. Nada dela esta no ar hoje. A producao e o front na Vercel e o banco no Supabase
+> (`aws-0-us-east-1.pooler.supabase.com`), entao nao ha Route 53, CloudFront, ALB, ECS, RDS Proxy
+> nem replica de leitura operados por este repositorio. Os numeros de capacidade adiante sao
+> estimativa de planejamento, nao medicao.
 
 ```
                     ┌─────────────┐
@@ -47,7 +53,9 @@ Horizontal and vertical scaling strategies for Sentinela.
 ### Application Tier
 
 ```yaml
-# kubernetes/hpa.yaml
+# k8s/hpa.yaml
+# O manifest que existe no repo (k8s/hpa.yaml) escala sentinela-web de 2 a 10 replicas.
+# O bloco abaixo e a configuracao-alvo para quando houver trafego para justificar 50.
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
@@ -86,7 +94,8 @@ spec:
 ### Database Tier
 
 ```hcl
-# terraform/rds.tf
+# terraform/rds.tf - arquivo planejado, ainda nao existe.
+# O banco em uso e Supabase Postgres gerenciado; este Aurora e cenario de saida da Supabase.
 resource "aws_rds_cluster" "main" {
   cluster_identifier      = "sentinela-cluster"
   engine                  = "aurora-postgresql"
@@ -122,7 +131,11 @@ resource "aws_rds_cluster" "main" {
 | 100K  | 20       | 32       | 32 GB  | 2 TB    |
 | 1M    | 50       | 128      | 128 GB | 10 TB   |
 
-### Load Testing
+### Load testing (nao executado)
+
+> Nao existe `scripts/load-test.js` nem `scripts/stress-test.js` no repositorio. Os comandos abaixo
+> sao o procedimento a adotar quando houver ensaio de carga de verdade; nenhum resultado de carga
+> foi medido ate hoje.
 
 ```bash
 # Run load test
