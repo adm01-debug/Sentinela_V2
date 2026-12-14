@@ -5882,6 +5882,44 @@ export type Database = {
         };
         Relationships: [];
       };
+      company_rate_limit_overrides: {
+        Row: {
+          company_id: string;
+          created_at: string;
+          endpoint: string;
+          max_requests: number;
+          note: string | null;
+          updated_at: string;
+          window_seconds: number | null;
+        };
+        Insert: {
+          company_id: string;
+          created_at?: string;
+          endpoint: string;
+          max_requests: number;
+          note?: string | null;
+          updated_at?: string;
+          window_seconds?: number | null;
+        };
+        Update: {
+          company_id?: string;
+          created_at?: string;
+          endpoint?: string;
+          max_requests?: number;
+          note?: string | null;
+          updated_at?: string;
+          window_seconds?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "company_rate_limit_overrides_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       rate_limit_settings: {
         Row: {
           block_duration_seconds: number;

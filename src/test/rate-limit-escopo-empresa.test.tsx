@@ -29,11 +29,43 @@ const settings = [
 
 const empresas = [{ id: empresaA, name: "Empresa A" }];
 
+const overrides = [
+  {
+    company_id: empresaA,
+    endpoint: "send-email",
+    max_requests: 7,
+    window_seconds: null,
+    note: null,
+  },
+];
+
 const orderMock = vi.fn();
 const selectMock = vi.fn();
 const insertMock = vi.fn();
 const invokeMock = vi.fn();
-const fromMock = vi.fn((_: string) => ({ select: selectMock, insert: insertMock }));
+const upsertMock = vi.fn();
+// Encadear dois .eq so termina a consulta no segundo: o mock devolve a si mesmo
+// na primeira chamada e a promessa resolvida na segunda.
+const overrideEqMock = vi.fn((_: string, __: unknown) => {
+  if (overrideEqMock.mock.calls.length % 2 === 1) return { eq: overrideEqMock };
+  return Promise.resolve({ error: null });
+});
+const overrideDeleteMock = vi.fn(() => ({ eq: overrideEqMock }));
+// A consulta de overrides encadeia dois .order e depois e aguardada como promessa.
+const overrideSelectMock = vi.fn(() => {
+  const payload = Promise.resolve({ data: overrides, error: null });
+  const chain: Record<string, unknown> = {};
+  chain.order = () => chain;
+  chain.then = payload.then.bind(payload);
+  chain.catch = payload.catch.bind(payload);
+  return chain;
+});
+const fromMock = vi.fn((table: string) => {
+  if (table === "company_rate_limit_overrides") {
+    return { select: overrideSelectMock, upsert: upsertMock, delete: overrideDeleteMock };
+  }
+  return { select: selectMock, insert: insertMock };
+});
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -54,6 +86,11 @@ describe("rate limit - escopo por empresa", () => {
     insertMock.mockClear();
     invokeMock.mockResolvedValue({ data: { logs: [], stats: null }, error: null });
     insertMock.mockResolvedValue({ error: null });
+    upsertMock.mockResolvedValue({ error: null });
+    overrideSelectMock.mockClear();
+    upsertMock.mockClear();
+    overrideDeleteMock.mockClear();
+    overrideEqMock.mockClear();
     orderMock.mockImplementation((column: string) => {
       if (column === "name") return Promise.resolve({ data: empresas, error: null });
       return Promise.resolve({ data: settings, error: null });
@@ -99,5 +136,79 @@ describe("rate limit - escopo por empresa", () => {
       max_requests: 10,
       company_id: empresaA,
     });
+  });
+
+  it("lista os overrides por empresa", async () => {
+    const { result } = renderHook(() => useRateLimitDashboardPage(), { wrapper });
+
+    await waitFor(() => expect(result.current.overrides).toHaveLength(1));
+    expect(result.current.overrides[0]).toMatchObject({
+      company_id: empresaA,
+      endpoint: "send-email",
+      max_requests: 7,
+    });
+  });
+
+  it("salva override na chave (empresa, endpoint)", async () => {
+    const { result } = renderHook(() => useRateLimitDashboardPage(), { wrapper });
+    await waitFor(() => expect(result.current.companies).toHaveLength(1));
+
+    act(() => {
+      result.current.handleSaveOverride({
+        company_id: empresaA,
+        endpoint: "send-whatsapp",
+        max_requests: 2,
+        window_seconds: 30,
+        note: "acordo comercial",
+      });
+    });
+
+    await waitFor(() => expect(upsertMock).toHaveBeenCalled());
+    expect(upsertMock.mock.calls[0][0]).toMatchObject({
+      company_id: empresaA,
+      endpoint: "send-whatsapp",
+      max_requests: 2,
+    });
+    expect(upsertMock.mock.calls[0][1]).toEqual({ onConflict: "company_id,endpoint" });
+    expect(overrideDeleteMock).not.toHaveBeenCalled();
+  });
+
+  it("remove a chave antiga quando o endpoint do override muda", async () => {
+    const { result } = renderHook(() => useRateLimitDashboardPage(), { wrapper });
+    await waitFor(() => expect(result.current.overrides).toHaveLength(1));
+
+    act(() => {
+      result.current.handleSaveOverride(
+        {
+          company_id: empresaA,
+          endpoint: "send-email-novo",
+          max_requests: 9,
+          window_seconds: null,
+          note: null,
+        },
+        { company_id: empresaA, endpoint: "send-email" }
+      );
+    });
+
+    await waitFor(() => expect(overrideDeleteMock).toHaveBeenCalled());
+    expect(overrideEqMock.mock.calls).toEqual([
+      ["company_id", empresaA],
+      ["endpoint", "send-email"],
+    ]);
+  });
+
+  it("exclui o override pela chave composta", async () => {
+    const { result } = renderHook(() => useRateLimitDashboardPage(), { wrapper });
+    await waitFor(() => expect(result.current.overrides).toHaveLength(1));
+
+    act(() => {
+      result.current.handleDeleteOverride({ company_id: empresaA, endpoint: "send-email" });
+    });
+
+    await waitFor(() => expect(overrideEqMock).toHaveBeenCalled());
+    expect(overrideEqMock.mock.calls).toEqual([
+      ["company_id", empresaA],
+      ["endpoint", "send-email"],
+    ]);
   });
 });
