@@ -64,6 +64,6 @@ supabase/
 ## Referências
 
 - [Runbook](./RUNBOOK.md) — operações e incidentes
-- [Arquitetura](./ARCHITECTURE.md) — decisões técnicas
+- [Arquitetura](./architecture.md) — decisões técnicas
 - [Autenticação](./AUTHENTICATION.md) — fluxos de auth
 - [Código de Conduta](./CODE_REVIEW_GUIDELINES.md) — padrões de review

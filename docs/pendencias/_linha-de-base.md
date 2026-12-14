@@ -1669,3 +1669,300 @@ Os 10 ultimos registros de `cron.job_run_details` estao todos `succeeded` (`siem
 
 Nenhum segredo real commitado. `sb_secret_` aparece tambem em `.env.example`, `docs/agentes/banco.md`,
 `docs/guides/CONFIGURATION.md` e neste arquivo - todos como nome de variavel, nao como valor.
+
+---
+
+## (15) `docs/prod-readiness.md` — numeros velhos e bloqueios ja resolvidos
+
+**O que era.** Um relatorio de prontidao parado na `main` `9954e10a866` (14/11/2026), com 121 rotas, 57
+edge functions, 162 migrations, 1767 testes, lint baseline 1334 e "12 workflows". Declarava `project_id =
+"ybvdtjpyolbnjirjrthe"` no `config.toml` (o real e `jgnmwvzephsozsqmcpzb`) e listava como **BLOQUEADO**
+duas coisas que ja estavam resolvidas: acesso ao banco e o `npm audit fix` do `update-deps`.
+
+**Por que importa.** Relatorio de prontidao desatualizado e pior que nenhum: o proximo agente le "producao
+no ar via Vercel" e "sem credencial do Supabase" e toma a decisao errada. Mesmo genero da #632 (VPAT
+declarando WCAG sem nunca ter rodado) e da #633 (v20 declarando 270/270).
+
+**O que foi medido em 14/12/2026 na `main` `a0276a8ec`** e agora esta no documento:
+
+| Item              | Antes (14/11) | Medido hoje                       | Como                                        |
+| ----------------- | ------------- | --------------------------------- | ------------------------------------------- |
+| `<Route>`         | 121           | **124** (79 caminhos)             | `grep -c '<Route' src/routes/AppRoutes.tsx` |
+| Edge functions    | 57            | **59** (60 pastas, 1 e `_shared`) | `ls -d supabase/functions/*/index.ts`       |
+| Migrations        | 162           | **173**                           | `ls supabase/migrations \| wc -l`           |
+| Tabelas em public | 197           | **208**, 0 sem RLS                | `pg_tables` + `pg_class.relrowsecurity`     |
+| Policies          | 488           | **497**                           | `pg_policies`                               |
+| Arquivos de teste | 62            | **176**                           | `vitest run`                                |
+| Testes            | 1767          | **2489 passed**                   | `vitest run`                                |
+| lint-ratchet      | 1334 baseline | **957/957, novas=0**              | `lint-ratchet.mjs`                          |
+| format-ratchet    | —             | **1274/1274, novos=0**            | `format-ratchet.mjs`                        |
+| typecheck         | —             | **baseline 0**                    | `typecheck-ratchet.mjs`                     |
+| Workflows         | 12            | **14**                            | `ls .github/workflows`                      |
+
+**Bloqueios corrigidos no documento.**
+
+- "RLS/policies — falta credencial do Supabase" → **resolvido**: `psql` direto no projeto
+  `jgnmwvzephsozsqmcpzb`; 208/208 com RLS.
+- "Update Dependencies falha no `npm audit fix`; fix na PR #132" → a **#132 foi mergeada em
+  2026-11-14T11:50:14Z** e `update-deps.yml:30` e `npm audit fix || true`. Os 12 advisories sem correcao
+  automatica continuam sinalizados no `npm audit` (moderate), por design.
+- **Bloqueio que nasceu depois:** o alias de producao `sentinela-v2.vercel.app` responde **503
+  `DEPLOYMENT_PAUSED`**. ANEXO 5 ficou marcado como registro historico.
+
+**Nada foi descartado.** O texto original de cada anexo foi mantido; so recebeu nota de data e estado. Os
+anexos que ainda valem (2 = tabelas, 4 = gates do CI, 7 = Deploy Vercel) ficaram intactos.
+
+## (16) Relatorios de QA/auditoria declarando estado atual sem marca de data
+
+**O que era.** Seis documentos assinados por agentes anteriores afirmavam, sem data de validade, um
+estado que nao e mais o de hoje:
+
+| Arquivo                                  | Alegacao no topo                                       | Realidade em 14/12/2026                                                        |
+| ---------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `docs/AUDITORIA_FUNCIONALIDADES.md`      | "15/03/2026 - AUDITORIA COMPLETA, TODAS IMPLEMENTADAS" | documento de marco; nada foi remedido desde entao                              |
+| `docs/FUNCIONALIDADES_COMPLETAS.md`      | "Ultima atualizacao: 15/03/2026"                       | idem                                                                           |
+| `docs/AUDITORIA_ENTERPRISE_SENTINELA.md` | "Status Geral: Operacional (10/10), versao 17.0.0"     | producao responde **503 `DEPLOYMENT_PAUSED`** na Vercel                        |
+| `docs/QA-REPORT.md`                      | "v20 - QA ANALYSIS REPORT", jan/2026                   | repo v20 ja foi arquivado                                                      |
+| `docs/QA-CLEANUP-REPORT.md`              | "Status: OPTIMIZED & CLEAN", 2438 arquivos             | hoje `src` tem outra contagem; 2038 arquivos foram removidos por aquele agente |
+| `docs/QA_AUDIT_REPORT_v20.md`            | "CONCLUIDA COM SUCESSO", 745 hooks / 2226 testes       | 501 hooks / 2489 testes medidos hoje                                           |
+
+**Por que importa.** Um agente que abre qualquer um deles le "Operacional 10/10" e "auditoria completa"
+e nao investiga. Mesmo genero da #632 (VPAT sem execucao), #633 (v20 270/270) e #635 (prod-readiness
+parado em novembro).
+
+**O que foi feito.** Aviso de 7 linhas no topo dos 6 documentos, com os numeros remedidos na `main`
+`a0276a8ec` e o ponteiro para este arquivo como fonte de verdade. O `docs/PLANO_IMPLEMENTACAO_COMPLETO.md`,
+que ja tinha aviso de 09/12/2026, foi atualizado com os numeros de hoje (58->59 edges, 168->173 migrations,
+500 -> 501 hooks) e a mesma referencia.
+
+**Nada foi descartado.** Nenhum documento perdeu conteudo; cada um ganhou apenas o cabecalho.
+
+**Verificacao de que os hooks do QA_AUDIT existem de fato:** `src/hooks/useFeatureFlags.ts` (86 linhas,
+orfao congelado no baseline), `src/hooks/useSubscription.ts` (106 linhas, vivo — usado em
+`src/pages/BillingSettingsPage.tsx:13`) e `src/hooks/useAppConfig.ts` (144 linhas, vivo — usado em
+`src/pages/admin/AppConfigPage.tsx:20` via `useAppConfigPage`). Ou seja: o trabalho daquele relatorio
+foi incorporado; o que faltava era so o registro honesto.
+
+**format-ratchet:** 1274 -> **1267** (os 7 documentos passaram a estar formatados).
+
+### Auditoria das 19 tabelas citadas na AUDITORIA_FUNCIONALIDADES
+
+`psql` no projeto real, 14/12/2026: **19/19 existem em `public`** - `login_security_events`,
+`blocked_ips`, `geo_blocks`, `geo_blocking_settings`, `keystroke_details`, `agent_keys`, `mobile_devices`,
+`alert_notification_settings`, `ai_analysis_reports`, `geofences`, `employee_geofences`,
+`geofence_violations`, `badges`, `employee_badges`, `employee_points`, `work_schedules`,
+`employee_schedules`, `internet_access_settings`, `session_recordings`. **Nenhuma funcionalidade perdida.**
+
+Tres evidencias do documento apontam para nomes que nao existem mais no codigo, mas a funcao existe:
+
+| Evidencia citada       | Estado em 14/12/2026                                                                                                                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verify-email` (edge)  | pasta nao existe; confirmacao e feita pelo Supabase Auth nativo (`useAuthPage.ts:186` `signUp` com `emailRedirectTo`) e o envio por `send-email-notification` (`useEmailNotification.ts:14`) |
+| `SessionPlayback.tsx`  | componente nao existe; a tela existe como `/admin/session-recordings` (`AppRoutes.tsx:737`)                                                                                                  |
+| `AlertRulesPage.tsx`   | consolidada em `/admin/violation-rules` (PR #404); `/alerts/rules` e `/alerts/rules/new` viram redirect (`AppRoutes.tsx:246-250`)                                                            |
+| `useSupabaseSession()` | nao existe; os guards usam `useAuth` (`src/guards/index.tsx`)                                                                                                                                |
+
+### Numeros de arquitetura atualizados
+
+`docs/architecture.md` (o doc que um agente novo le primeiro) tinha 6 contagens de novembro:
+
+| Item           | Antes | Agora | Como                                  |
+| -------------- | ----- | ----- | ------------------------------------- |
+| Edge functions | 56    | 59    | `ls -d supabase/functions/*/index.ts` |
+| Migrations     | 162   | 173   | `ls supabase/migrations \| wc -l`     |
+| Tabelas public | 197   | 208   | `pg_tables` no projeto real           |
+| Arquivos teste | 144   | 176   | `vitest run`                          |
+| Testes         | ~2357 | 2489  | `vitest run`                          |
+
+Os avisos de "documento historico" em `PLANO_IMPLEMENTACAO_EXAUSTIVO.md`, `PLANO_IMPLEMENTACAO_v18.md`,
+`PLANO_MELHORIAS_v14.md` e `PROMPT_CONTINUACAO_v14.md` tambem citavam numeros velhos (58 edges / 168
+migrations / 500 hooks); passaram a citar os de hoje.
+
+**Varredura final** por `56 edge`, `57 edge`, `58 edge`, `162 migration`, `168 migration`, `197 tabela`,
+`158 tabela`, `1334`, `121 rotas`, `1767`, `144 arquivos` em todo `docs/` e no `README.md`: **zero** fora
+dos registros historicos nominais (`_linha-de-base.md`, `prod-readiness.md` e o log de 20/11/2026).
+
+**format-ratchet:** 1267 -> **1264**.
+
+## (17) 261 refs arquivo/vigia/*: prova de que nao existe trabalho de agente perdido
+
+O vigia arquiva todo worktree encontrado fora do lugar em refs `arquivo/vigia/<caminho>/...`. Sao **261 refs**
+com **93 nomes de branch unicos**. Como o objetivo e nao perder trabalho de outro agente, cada uma foi comparada
+com a `main`, arquivo por arquivo.
+
+**Duas linhagens, nao uma.** A `main` do Sentinela_V2 tem **8 commits** (root `05c372d2`, 2222 arquivos), porque o
+repositorio nasceu de um snapshot. As refs de `sent_w`, `sent_sec_wt` e `sent_deploy_wt` carregam a linhagem
+historica do Sentinela v17/v20: **15272 commits** (root `bebc3a20`, `package.json` = `sentinela` 17.0.0). Isso
+explica o numero de 14995 "commits exclusivos" que aparece em `rev-list` — nao e trabalho novo, e historia
+paralela completa que nao pertence a este repositorio.
+
+**Refs da mesma linhagem da `main` — 12, todas conferidas:**
+
+| Ref                                                                                                                                                                                                                                                                        | Diff vs `main`                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `chore-estado-atual-revalidado`, `docs-cron-e-segredos-verificados`, `docs-indice-e-auditoria-reais`, `docs-prod-readiness-atual`, `docs-v20-nomes-auditados`, `docs-vpat-a11y-reais`, `fix-agents-md-afirmacoes-falsas`, `fix-contexto-indice`, `infra-e2e-apt-microsoft` | **sem alteracao** (100% incorporadas)                                        |
+| `fix-guarda-empresa-rpc`                                                                                                                                                                                                                                                   | 1 migration, 812 linhas -> PR **#617** aberta                                |
+| `fix-replay-drift`                                                                                                                                                                                                                                                         | 2 migrations, 174 linhas -> PR **#615** aberta                               |
+| `fix-revoke-anon-rpc`                                                                                                                                                                                                                                                      | 1 migration, 52 linhas -> PR **#613** aberta                                 |
+| `fix-tabelas-sem-create`                                                                                                                                                                                                                                                   | `git diff <ref> e532c0dcd` = **vazio** -> e exatamente o head da PR **#614** |
+
+**Conclusao: nenhuma branch de agente foi perdida.** Tudo que tem commit exclusivo esta em PR aberta
+(#613, #614, #615, #617, #631, #635 e as 6 dependabot); o resto e identico a `main`.
+
+**Os 29 componentes que so existem na linhagem antiga.** Uma ref de 03/12/2026 (`feat-sso-empresarial`) tem 29
+arquivos em `src/components/` que nao existem na `main` nem com outro path: `ActivityFeed`, `ActivityHeatmap`,
+`ActivityStatsCards`, `AlertItem`, `AlertsChart`, `ApplicationCard`, `CustomTooltip`, `EmployeeAlertItem`,
+`EmployeeRow`, `HeatmapCalendar`, `KPIWidget`, `KeyboardShortcutsHelp`, `NotificationCenter`,
+`NotificationsDropdown`, `NotificationsPanel`, `RealtimeActivityFilters`, `RealtimeClicksCard`,
+`RealtimeKeystrokesCard`, `SearchDrawer`, `SecurityMetrics`, `SessionPlayback`, `TimelineViewer`,
+`ViolationsRealtimeTable`, `AlertSummaryWidget`, `DistributionWidget`, `GoalProgressWidget`, `HeroMetrics`,
+`LeaderboardWidget`, `LiveStatWidget`. Nao e trabalho perdido:
+
+1. `git log --diff-filter=D origin/main` para esses arquivos = **vazio**: eles nunca estiveram na `main` do V2.
+2. Na propria linhagem antiga, **23 dos 29 nao sao importados por nenhum arquivo**; os outros 6 tem 1-2
+   referencias (barrels `index.ts`). Sao orfaos, do mesmo lote que o `orphan-guard` congela em 568.
+3. `SessionPlayback` tem rota viva e diferente aqui: `/admin/session-recordings` (`AppRoutes.tsx:737`).
+
+Registro permanente: o conteudo dessas refs esta preservado no repositorio. Nada foi excluido nesta auditoria.
+
+## (18) O ROADMAP_2026 listava como "planejado" o que ja esta rodando
+
+`docs/ROADMAP_2026.md` dizia **"DLP F2 - Proximo; F3/F4, macOS e Linux - Planejado"** e apresentava Q2, Q3 e Q4
+como futuro. Medido no repositorio e no banco: **o roadmap inteiro esta implementado**, com cron em producao.
+
+| Epico             | Prova                                                                                                                                                                                                                                               | Linhas hoje                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| DLP F1-F4         | 68 arquivos citam `dlp`; edges `dlp-policy-sync` e `dlp-incident-report`; 4 paginas (`DLPPoliciesPage`, `DLPIncidentsPage`, `DLPRedactionLogPage`, `DlpFingerprintsPage`); rotas `/admin/dlp/{policies,incidents,redactions,keywords,fingerprints}` | `dlp_classifiers` 12, `dlp_policies` 3                                                |
+| OCR local + nuvem | `ocrService.ts`, `ocrTesseract.test.ts`, `ocrCloud.ts`; edge `ocr-screenshot`                                                                                                                                                                       | —                                                                                     |
+| macOS + Linux     | `desktop-agent/package.json` (`build:mac`, `build:linux`, `dmg`/`deb`/`rpm`/`AppImage`, entitlements); `desktop-build.yml` matrix ubuntu+windows+macos, arm64+x64                                                                                   | —                                                                                     |
+| UEBA              | edge `risk-score-calculator`; cron `behavioral-baseline-builder-daily` (12 4 * * *); 3 paginas em `src/pages/admin/ueba/` e 3 rotas                                                                                                                 | `behavioral_baselines` 0 (gera com uso)                                               |
+| MITRE ATT&CK      | `mitre_techniques` + `incident_mitre_mapping`                                                                                                                                                                                                       | **5 tecnicas** (meta era >=5)                                                         |
+| SIEM              | edge `siem-forwarder`; cron `siem-forwarder-every-5min`; `SIEMPage`, rota `/admin/siem`                                                                                                                                                             | `siem_connectors` 0 (nasce ao configurar)                                             |
+| Compliance        | `ComplianceFrameworksPage`, `/admin/compliance-frameworks`                                                                                                                                                                                          | `compliance_frameworks` **5**, `compliance_controls` **30** (meta era >=4 frameworks) |
+| Retention + DSAR  | `RetentionPoliciesPage`, `/admin/retention`; edge `data-retention-enforcer` + cron diario                                                                                                                                                           | `data_retention_policies` 2                                                           |
+| SCIM/SAML/OIDC    | edge `scim-v2`; 11 arquivos citam `scim`, 8 citam `saml`                                                                                                                                                                                            | `scim_tokens` 0                                                                       |
+| Multi-region      | `company_regions`, `company_region_history`                                                                                                                                                                                                         | 0 (nasce ao escolher regiao)                                                          |
+| FinOps            | `FinopsPage`, rota `/admin/finops`                                                                                                                                                                                                                  | —                                                                                     |
+| i18n              | `src/i18n/locales`: **6 idiomas** (pt, en, es, de, fr, it) — a meta era 3                                                                                                                                                                           | 6                                                                                     |
+
+**Acao:** tabela Q1 corrigida para `✅ Entregue` nos 5 itens, e uma secao "Estado medido - evidencia por epico"
+foi anexada ao documento. O que **falta de verdade** nao e codigo: e configuracao por cliente (conector SIEM,
+IdP do cliente, regiao) e as metricas que dependem de estacao/piloto (latencia P95 de OCR, SSO em piloto).
+
+## (19) `docs/SLA.md` prometia 99,99% sem nenhum coletor de uptime
+
+O documento apresenta tabela de disponibilidade por plano (99,99% / 99,9% / 99,5%) sem dizer que e **proposta**.
+Nao existe coletor de uptime no repositorio (`monitoring/`, `prometheus/`, `grafana/` sao referencia, sem deploy) e
+a producao respondia **503 `DEPLOYMENT_PAUSED`** em 14/12/2026. Foi adicionado aviso no topo: proposta contratual,
+nao medicao; numero apurado so em `docs/prod-readiness.md`.
+
+`docs/ADR.md` recebeu nota de atualidade sem tocar no texto original: ADR-002 ainda diz "Lovable Cloud" (hoje
+Supabase `jgnmwvzephsozsqmcpzb`, 59 edges, 173 migrations); ADR-001 cita React 18 e o `package.json` esta em
+**React `^19.3.1`**; ADR-007 (RLS 100%) esta **confirmado** (208 tabelas, zero sem RLS); ADR-008 segue valido com a
+pendencia conhecida de `create_monthly_partition`.
+
+`docs/agentes/mapa-repo.md` foi conferido e esta **correto**: os 7 arquivos que ele manda ler existem, incluindo
+`ESTADO_ATUAL.md` (126 KB hoje, o documento diz 114 KB — ordem de grandeza certa).
+`docs/guides/SINCRONIZACAO_FONTES_EXTERNAS.md` tambem esta correto: as tabelas de espelho citadas existem e a
+escrita so pelo caminho `service_role` do `sync-fonte-externa`, como esta escrito.
+
+## (20) As features "de roadmap" fora do roadmap estao ligadas ponta a ponta
+
+Os 93 nomes de branch arquivados pelo vigia sugeriam funcionalidades que o `ROADMAP_2026.md` nem cita. Todas foram
+procuradas no codigo: **nenhuma esta pela metade** — cada uma tem pagina, hook, rota, entrada na sidebar e um teste
+de wiring que falha se a ligacao sumir.
+
+| Feature (nome da branch arquivada)              | Pagina                     | Hook                                           | Rota                     | Prova de ligacao                                                                               |
+| ----------------------------------------------- | -------------------------- | ---------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
+| `feat-process-mining`                           | `ProcessMiningPage.tsx`    | `useProcessMining.ts`                          | em `routes.ts` + sidebar | `process-mining-wiring.test.ts`                                                                |
+| `feat-focus-time`                               | `FocusTimePage.tsx`        | `useFocusTime.ts`                              | `AppRoutes.tsx`          | `focus-time-wiring.test.ts`                                                                    |
+| `feat-forensics-custody`                        | `ForensicsPage.tsx`        | —                                              | `AppRoutes.tsx`          | `forensics-custody-wiring.test.ts` + migration `20261203240000_forensics_chain_of_custody.sql` |
+| `feat-ha-failover`                              | `DisasterRecoveryPage.tsx` | —                                              | sidebar                  | `ha-failover-wiring.test.ts` + migration `20261203233000_ha_failover_rto_rpo.sql`              |
+| `feat-benchmarking`                             | `BenchmarkingPage.tsx`     | `useBenchmarking.ts`                           | `routes.ts`              | `benchmarking-wiring.test.ts`                                                                  |
+| `feat-award-gamification-points`                | `GamificationPage.tsx`     | `useGamificationPage.ts`, `useGamification.ts` | sidebar                  | `EmployeeGamificationPanel`, `WeeklyRankingCard`                                               |
+| `feat-privacy-first-watermark`                  | `VerifyReportPage.tsx`     | —                                              | —                        | `screen-capture-privacy.test.ts`, `screen-privacy-wiring.test.ts`, `ScreenCapturesCard`        |
+| `feat-rate-limit-tiered`                        | —                          | —                                              | —                        | aplicado em `MFASettings`, `IPWhitelistManager`, `mfaSimulator`                                |
+| `feat-css-utility-audit`, `feat-dark-bgstripes` | —                          | —                                              | —                        | **zero vestigio**: foram experimentos visuais descartados, nao funcionalidade                  |
+
+**Diferenca entre "sem dados" e "sem codigo".** Dez tabelas do roadmap estao com 0 linhas hoje
+(`behavioral_baselines`, `compliance_evidence`, `dlp_fingerprints`, `dlp_incidents`, `siem_connectors`,
+`siem_delivery_log`, `scim_tokens`, `company_regions`, `dsar_requests`, `incident_mitre_mapping`). Zero linha aqui
+significa **recurso pronto esperando o cliente**: baseline UEBA precisa de dias de uso, conector SIEM precisa do
+token do cliente, `company_regions` nasce quando a empresa escolhe a regiao. Nao e tabela morta nem trabalho
+interrompido. O que **tem** dados prova que o caminho roda: `mitre_techniques` 5, `compliance_frameworks` 5,
+`compliance_controls` 30, `dlp_classifiers` 12, `dlp_policies` 3, `data_retention_policies` 2.
+
+## (21) Rotas registradas sem link: uma era buraco real, cinco eram falso alarme
+
+Metodo: parse de `src/constants/routes.ts` (63 constantes) contra os `ROUTES.X` usados em
+`src/routes/AppRoutes.tsx` (42 rotas) e contra todas as referencias em `src/` fora desses dois arquivos. Seis
+rotas declaradas nao tinham referencia externa. Cinco sao legítimas:
+
+| Rota                     | Por que nao e orfa                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `/employees/:id`         | `EmployeeTable.tsx:89` (`to={`/employees/${id}`}`), `OrgChartPage.tsx:137`, `useCommandSearch.ts:23`         |
+| `/admin/teams/:id`       | `OrgChartPage.tsx:126`                                                                                       |
+| `/admin/departments/:id` | `DepartmentsPage.tsx:82`                                                                                     |
+| `/admin/users/:id`       | `useCommandSearch.ts` + `UserDetailPage` (o `routes.ts:106` expoe `adminUser(id)`)                           |
+| `/register`              | `AppRoutes.tsx:183` e `<Navigate to="/auth" replace />`: alias legado do `/auth?mode=register`, que funciona |
+| `/reset-password`        | alcancada pelo link do e-mail de recuperacao (`ForgotPasswordPage.tsx:44` define `redirectTo` com esse path) |
+
+A sexta era o `/help`: `HelpPage` registrada em `AppRoutes.tsx:216` e **nenhum elemento da UI montada** linkava
+para ela. O link existia em `src/components/user/UserMenu.tsx:37`, mas o `UserMenu` nao e importado por ninguem;
+o menu do usuario real e o dropdown do `Header.tsx`. Fechado no commit `4109998bb`: `Header.tsx` ganhou o item
+"Central de ajuda" (`navigate(ROUTES.HELP)`), com `header.helpCenter` nos 6 idiomas, e o teste
+`src/test/header-help-center.test.tsx` tranca o fio. O item "Ajuda e feedback" continua abrindo o modal.
+
+**Duas implementacoes de recuperacao de senha coexistem e ambas funcionam** (nao e bug): `/forgot-password` envia
+para `/reset-password` (`ResetPasswordPage`) e `/auth?mode=forgot` envia para `/auth?mode=reset` (`useAuthPage`
+faz `updateUser({password})`). E divida de duplicacao, nao funcionalidade quebrada.
+
+## (22) `GAP_ANALYSIS_ENTERPRISE.md` e os 4 runbooks de operacao descreviam outro sistema
+
+**Gaps enterprise.** O documento comparava o produto com Teramind/Purview/Forcepoint e listava 8 categorias como
+gap. Medido item a item no codigo, nas migrations, nas edges e no banco: **30 dos ~44 itens ja estao entregues**
+(DLP completo em `desktop-agent/src/services/dlp/`; UEBA; SIEM; chain of custody; macOS/Linux; compliance; process
+mining; data residency; SCIM/SAML; WORM). O arquivo foi reescrito com veredito por item (`✅ Entregue` com prova,
+`🟡 Parcial`, `⬜ Nao implementado`) e a priorizacao agora lista so o que falta de verdade: integration mining
+(Slack/Teams/Jira/O365), timeline forense unificada + case management, insider threat preditivo, playbooks SOAR
+e 11 itens de mercado especifico. Commit `3779bff02`.
+
+**Runbooks.** `DISASTER_RECOVERY.md`, `BACKUP_RESTORE.md`, `INCIDENT_RESPONSE.md` e `RUNBOOK.md` prometiam AWS RDS
+Multi-AZ, ElastiCache, Route 53, regiao de DR em `us-west-2`, S3 + Glacier, archive de WAL proprio, cluster
+Kubernetes (`kubectl get pods -n sentinela`) e `https://api.sentinela.app/health`. Nada disso existe: a
+infraestrutura e Supabase `jgnmwvzephsozsqmcpzb` + Vercel + `pg_cron`, e `api.sentinela.app` resolve para
+`pixie.porkbun.com` (dominio estacionado). Numeros medidos no banco: `dr_objectives` 5 servicos (auth 15/0,
+database 60/15, desktop-agent 120/60, edge-functions 30/5, storage 60/15), `dr_drills` **0 linhas**,
+`dr_drill_status()` devolve `sem_drill` para os 5, `backup_health()` **0 linhas** — nenhuma restauracao
+verificada. Nota de estado no topo de cada um dos 4 documentos, commit `977934092`. A secao de verificacao que
+outro agente ja tinha escrito no fim do `DISASTER_RECOVERY.md` foi preservada e agora e referenciada no topo.
+
+## (23) Nenhuma edge function esta orfa
+
+As 59 edge functions foram cruzadas com o front (`functions.invoke`), as migrations (`net.http_post`) e os 12 jobs
+de `cron.job`: **0 sem chamador**. Isso fecha a ultima classe de "codigo pronto e inalcancavel" no backend — se uma
+edge existe, alguem a chama. As rotas web ja tinham sido fechadas em (21); o front nao tem botao morto (varredura
+por `onClick={() => {}}`, `disabled={true}`, `em breve` e `window.alert`).
+
+## (24) Indice da pasta `docs` apontava para 9 arquivos inexistentes
+
+Varredura de **todos** os links relativos em 147 documentos (`docs/**/*.md` + `README.md` + `CONTRIBUTING.md`)
+contra o disco: 9 links em 5 arquivos nao abriam.
+
+| Documento                                   | Link                                                                  | Causa                                                                                           | Correcao                                           |
+| ------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `docs/README.md`                            | `ARCHITECTURE.md`, `DEPLOYMENT.md`, `TROUBLESHOOTING.md`              | o arquivo existe em minusculas (`architecture.md`, `deployment.md`, `troubleshooting.md`)       | link ajustado                                      |
+| `docs/README.md`                            | `SECURITY.md`                                                         | nunca existiu; o conteudo vive em `SECURITY_PRACTICES.md`                                       | link ajustado                                      |
+| `docs/README.md`                            | `components/README.md`, `hooks/README.md`, `edge-functions/README.md` | pastas que nao existem; os catalogos reais sao `COMPONENTS.md`, `HOOKS.md`, `EDGE_FUNCTIONS.md` | link ajustado                                      |
+| `docs/README.md`                            | `TESTING.md`                                                          | nunca existiu                                                                                   | **criado**                                         |
+| `docs/ONBOARDING.md`, `docs/QUICK_START.md` | `./ARCHITECTURE.md`                                                   | caixa do nome                                                                                   | link ajustado                                      |
+| `docs/SCALING.md`                           | `./LOAD_TESTING.md`                                                   | nunca existiu                                                                                   | virou texto: nenhum ensaio de carga foi executado  |
+| `docs/SECURITY_AUDIT.md`                    | `./PENETRATION_TESTING.md`                                            | nunca existiu                                                                                   | virou texto: nenhum pentest externo foi contratado |
+
+`docs/TESTING.md` foi escrito com o que existe de verdade no repo: 177 arquivos de teste no front (136 em
+`src/test/`, 2489 casos), 26 testes Deno nas edges (6 contract + 2 behavior + 18 `_test.ts`), 8 testes de SQL em
+Postgres descartavel e 5 specs Playwright; os comandos reais do `package.json`; e a tabela dos 16 guards de
+`scripts/ci/` com o que cada um impede. Resultado: **0 link quebrado em 147 documentos**.
+
+Os dois planos historicos (`PLANO_IMPLEMENTACAO_COMPLETO.md` com 214 caixas, `PLANO_IMPLEMENTACAO_EXAUSTIVO.md`
+com 18) ja traziam aviso de "documento historico, nao e fonte de trabalho" — conferido, correto, nada a fazer.

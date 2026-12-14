@@ -12,9 +12,9 @@ desatualizado.
 | Componente         | O que e                                                 | Onde                   |
 | ------------------ | ------------------------------------------------------- | ---------------------- |
 | **Frontend**       | SPA React 19 + Vite 8 + TypeScript, servida pela Vercel | `src/`                 |
-| **Backend**        | Postgres + Auth + Storage + 56 edge functions (Deno)    | `supabase/`            |
+| **Backend**        | Postgres + Auth + Storage + 59 edge functions (Deno)    | `supabase/`            |
 | **Agente desktop** | Electron com captura, DLP e auto-update                 | `desktop-agent/`       |
-| **Banco**          | 162 migrations, 197 tabelas em `public`, RLS em 100%    | `supabase/migrations/` |
+| **Banco**          | 173 migrations, 208 tabelas em `public`, RLS em 100%    | `supabase/migrations/` |
 
 ### Frontend (`src/`)
 
@@ -33,11 +33,11 @@ desatualizado.
 Nao ha servidor proprio. O cliente fala **direto** com o Supabase, e a logica
 sensivel fica nas edge functions.
 
-- **RLS em todas as 197 tabelas `public`** — quem segura o acesso e a policy,
+- **RLS em todas as 208 tabelas `public`** — quem segura o acesso e a policy,
   nao a UI. Um `select` do cliente ja vem filtrado pelo `auth.uid()`.
-- **56 edge functions** em `supabase/functions/`. Cada uma valida o JWT do
+- **59 edge functions** em `supabase/functions/`. Cada uma valida o JWT do
   usuario (ou um segredo de cron) antes de tocar em dado.
-- **162 migrations** em `supabase/migrations/`. Aplicadas em producao pelo job
+- **173 migrations** em `supabase/migrations/`. Aplicadas em producao pelo job
   `migrate` (ver `deployment.md`).
 
 ### Agente desktop (`desktop-agent/`)
@@ -88,11 +88,11 @@ Nao confunda presenca no repo com ambiente real.
 
 ## Testes
 
-| Tipo                | Onde                                               | Roda no CI    |
-| ------------------- | -------------------------------------------------- | ------------- |
-| Unitario/integracao | `src/**/*.test.ts(x)` (144 arquivos, ~2357 testes) | sim           |
-| E2E                 | `e2e/*.spec.ts` (Playwright)                       | sim, chromium |
-| Ratchets            | `scripts/ci/` (lint, format, typecheck)            | sim           |
+| Tipo                | Onde                                              | Roda no CI    |
+| ------------------- | ------------------------------------------------- | ------------- |
+| Unitario/integracao | `src/**/*.test.ts(x)` (176 arquivos, 2489 testes) | sim           |
+| E2E                 | `e2e/*.spec.ts` (Playwright)                      | sim, chromium |
+| Ratchets            | `scripts/ci/` (lint, format, typecheck)           | sim           |
 
 ## Leitura relacionada
 

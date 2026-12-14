@@ -4,6 +4,21 @@
 
 Business continuity and disaster recovery procedures for Sentinela.
 
+> **Leia isto antes de usar o runbook.** Medido em 14/12/2026 no projeto Supabase `jgnmwvzephsozsqmcpzb`.
+>
+> - **Infraestrutura real:** Postgres, Auth, Storage e as 59 edge functions rodam no **Supabase** (região
+>   `us-east-1`), o front na **Vercel**, e as rotinas periódicas em `pg_cron`. **Não existe** RDS Multi-AZ
+>   próprio, ElastiCache, Route 53 nem região de DR em `us-west-2` — o bloco "Infrastructure" e o YAML de
+>   health check abaixo descrevem uma arquitetura que nunca foi provisionada. O failover de banco, quando
+>   ocorre, é o da plataforma Supabase, fora do nosso controle e não medido por nós.
+> - **Metas registradas:** `dr_objectives` tem 5 serviços (auth 15/0, database 60/15, desktop-agent 120/60,
+>   edge-functions 30/5, storage 60/15 minutos de RTO/RPO).
+> - **Medição:** `dr_drills` está com **0 linhas** e `dr_drill_status()` devolve `sem_drill` para os 5 serviços.
+>   `backup_health()` devolve **0 linhas**: nenhum backup foi restaurado e conferido nesta base. Logo, todo
+>   RTO/RPO desta página é **meta contratual, não resultado medido**.
+> - A verdade operacional fica na seção "Registro e verificação no sistema", no fim do documento, e no painel
+>   `/admin/disaster-recovery`.
+
 ## Recovery Objectives
 
 | Metric                         | Target | Maximum |

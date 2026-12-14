@@ -3,7 +3,7 @@
 > **AVISO (revisado em 09/12/2026) - documento historico, NAO e fonte de trabalho.**
 >
 > Gerado em janeiro/2026, quando o projeto estava na v14.0.0. As metricas e os itens de checklist
-> abaixo estao defasados: hoje o Sentinela_V2 tem 58 edge functions, 168 migrations, 500 hooks de dados, 377 componentes, 135 paginas e 5 specs E2E — nenhum desses numeros bate com o que este arquivo afirma.
+> abaixo estao defasados: medido em 14/12/2026 na main a0276a8ec: 59 edge functions, 173 migrations, 501 hooks, 124 rotas e 176 arquivos de teste (2489 testes) — nenhum desses numeros bate com o que este arquivo afirma.
 >
 > Este arquivo tambem cita o repositorio `adm01-debug/sentinela` (privado e
 > arquivado em abr/2026), que **nao** e este projeto.
