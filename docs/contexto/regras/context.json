@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "450917aede3ab9d6149fd375955167e9c3433f1b",
+  "sha": "4c4ee2ed431d993afc58c3b32f8d4a3864fc6a96",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 05:52 UTC",
+  "generated_at": "2026-12-14 07:14 UTC",
   "files_total": 2189,
   "code_files": 1843,
   "code_lines": 236731
@@ -129665,10 +129665,28 @@
   }
  },
  "git": {
-  "sha": "450917aede3ab9d6149fd375955167e9c3433f1b",
+  "sha": "4c4ee2ed431d993afc58c3b32f8d4a3864fc6a96",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "4c4ee2ed4",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(estado): marca o que a auditoria de agosto ja nao vale hoje (#622)",
+    "files": [
+     "ESTADO_ATUAL.md"
+    ]
+   },
+   {
+    "sha": "05c372d23",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): corrige as 6 afirmacoes que o codigo ja desmentiu (#621)",
+    "files": [
+     "docs/agentes/regras-dominio.md"
+    ]
+   },
    {
     "sha": "450917aed",
     "date": "2026-12-14",
@@ -129976,35 +129994,12 @@
     "files": [
      "docs/pendencias/_linha-de-base.md"
     ]
-   },
-   {
-    "sha": "3aac4c69b",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "chore(seguranca): desativa JWT legacy e alinha nomes das chaves (#587)",
-    "files": [
-     ".env.example",
-     "docs/DEVELOPMENT.md",
-     "docs/agentes/banco.md",
-     "docs/agentes/deploy-infra.md",
-     "docs/guides/CONFIGURATION.md",
-     "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "3cd228d19",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "chore: registra auditoria byte a byte das 22 branches e a limpeza feita (#586)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    13
+    11
    ],
    [
     "scripts/ci/prettier-baseline.json",
@@ -130055,6 +130050,14 @@
     2
    ],
    [
+    "ESTADO_ATUAL.md",
+    1
+   ],
+   [
+    "docs/agentes/regras-dominio.md",
+    1
+   ],
+   [
     "README.md",
     1
    ],
@@ -130072,14 +130075,6 @@
    ],
    [
     "supabase/migrations/20261212220000_cron_sync_fonte_por_fonte.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261212230000_search_path_security_definer.sql",
-    1
-   ],
-   [
-    "desktop-agent/renderer/recording-capture.html",
     1
    ]
   ]
