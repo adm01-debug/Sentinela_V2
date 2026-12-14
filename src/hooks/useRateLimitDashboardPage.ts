@@ -50,6 +50,11 @@ const EMPTY_STATS: RateLimitStats = {
   topIdentifiers: [],
 };
 
+export interface RateLimitCompany {
+  id: string;
+  name: string;
+}
+
 export function useRateLimitDashboardPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -93,6 +98,18 @@ export function useRateLimitDashboardPage() {
     },
   });
 
+  // O teto efetivo tem tres niveis configuraveis: override da empresa, limite da
+  // empresa e limite global. Sem a lista de empresas o formulario so conseguia
+  // criar o global, e os outros dois niveis ficavam inalcancaveis pela tela.
+  const companiesQuery = useQuery({
+    queryKey: [...queryKeys.rateLimiting.settings(), "companies"],
+    queryFn: async (): Promise<RateLimitCompany[]> => {
+      const { data, error } = await supabase.from("companies").select("id, name").order("name");
+      if (error) throw error;
+      return (data ?? []) as RateLimitCompany[];
+    },
+  });
+
   const stats = useMemo(() => logsQuery.data?.stats ?? EMPTY_STATS, [logsQuery.data]);
 
   const updateSettingsMutation = useMutation({
@@ -120,11 +137,10 @@ export function useRateLimitDashboardPage() {
       window_seconds: number;
       block_duration_seconds: number;
       is_active: boolean;
+      company_id: string | null;
     }) => {
       // company_id nulo = limite global, igual ao default da tabela.
-      const { error } = await supabase
-        .from("rate_limit_settings")
-        .insert({ ...settings, company_id: null });
+      const { error } = await supabase.from("rate_limit_settings").insert(settings);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -175,6 +191,7 @@ export function useRateLimitDashboardPage() {
       window_seconds: number;
       block_duration_seconds: number;
       is_active: boolean;
+      company_id: string | null;
     }) => {
       createSettingsMutation.mutate(settings);
     },
@@ -196,10 +213,11 @@ export function useRateLimitDashboardPage() {
   return {
     logs: logsQuery.data?.logs ?? [],
     settings: settingsQuery.data ?? [],
+    companies: companiesQuery.data ?? [],
     stats,
     filters,
 
-    isLoading: logsQuery.isLoading || settingsQuery.isLoading,
+    isLoading: logsQuery.isLoading || settingsQuery.isLoading || companiesQuery.isLoading,
     isError: logsQuery.isError || settingsQuery.isError,
     error: (logsQuery.error as Error | null) ?? (settingsQuery.error as Error | null),
     isRefreshing: logsQuery.isFetching,
