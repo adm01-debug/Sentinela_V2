@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a0276a8ec591ad1209e7315f0a9bb2e4becf4cc0",
+  "sha": "a67a4bd7b4927836f31845bd8f13ca29829d73b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-14 10:55 UTC",
-  "files_total": 2189,
-  "code_files": 1843,
-  "code_lines": 236731
+  "generated_at": "2026-12-14 11:55 UTC",
+  "files_total": 2191,
+  "code_files": 1844,
+  "code_lines": 236830
  },
  "version": "1.3.2",
- "facts_hash": "7ee6072101df66a5",
+ "facts_hash": "7eb593fa83e4a4ac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 984,
-   ".tsx": 620,
+   ".tsx": 621,
    ".sql": 186,
    ".mjs": 38,
    ".js": 6,
@@ -35972,7 +35972,7 @@
   {
    "module": "src/components",
    "files": 391,
-   "lines": 45476,
+   "lines": 45485,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -37172,8 +37172,8 @@
   },
   {
    "module": "src/test",
-   "files": 137,
-   "lines": 23119,
+   "files": 138,
+   "lines": 23209,
    "tables": [
     "application_rules",
     "badges",
@@ -37291,6 +37291,7 @@
     "src/test/ha-failover-wiring.test.ts",
     "src/test/header-enhanced.test.tsx",
     "src/test/header-feedback.test.tsx",
+    "src/test/header-help-center.test.tsx",
     "src/test/hooks-core.test.ts",
     "src/test/i18n.test.ts",
     "src/test/improvements-verification.test.ts",
@@ -37309,8 +37310,7 @@
     "src/test/notificacoes-leitura.test.ts",
     "src/test/observability.test.ts",
     "src/test/osm-map.test.tsx",
-    "src/test/performance-budget.test.ts",
-    "src/test/permission-guard.test.tsx"
+    "src/test/performance-budget.test.ts"
    ]
   },
   {
@@ -67863,6 +67863,14 @@
     "name": "mostra o erro quando o envio falha"
    },
    {
+    "file": "src/test/header-help-center.test.tsx",
+    "name": "Header - central de ajuda alcancavel"
+   },
+   {
+    "file": "src/test/header-help-center.test.tsx",
+    "name": "o menu do usuario abre a central de ajuda em /help"
+   },
+   {
     "file": "src/test/hooks-core.test.ts",
     "name": "useToggle"
    },
@@ -92000,7 +92008,7 @@
   },
   "src/components/Header.tsx": {
    "path": "src/components/Header.tsx",
-   "lines": 429,
+   "lines": 438,
    "exports": [
     "const Header"
    ],
@@ -117914,6 +117922,15 @@
     "mostra o erro quando o envio falha"
    ]
   },
+  "src/test/header-help-center.test.tsx": {
+   "path": "src/test/header-help-center.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "Header - central de ajuda alcancavel",
+    "o menu do usuario abre a central de ajuda em /help"
+   ]
+  },
   "src/test/hooks-core.test.ts": {
    "path": "src/test/hooks-core.test.ts",
    "lines": 644,
@@ -129665,10 +129682,55 @@
   }
  },
  "git": {
-  "sha": "a0276a8ec591ad1209e7315f0a9bb2e4becf4cc0",
+  "sha": "a67a4bd7b4927836f31845bd8f13ca29829d73b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "a67a4bd7b",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs: marca os relatorios de prontidao e QA como historicos com os numeros da main a0276a8ec (#635)",
+    "files": [
+     "docs/ADR.md",
+     "docs/AUDITORIA_ENTERPRISE_SENTINELA.md",
+     "docs/AUDITORIA_FUNCIONALIDADES.md",
+     "docs/BACKUP_RESTORE.md",
+     "docs/DISASTER_RECOVERY.md",
+     "docs/FUNCIONALIDADES_COMPLETAS.md",
+     "docs/GAP_ANALYSIS_ENTERPRISE.md",
+     "docs/INCIDENT_RESPONSE.md",
+     "docs/ONBOARDING.md",
+     "docs/PLANO_IMPLEMENTACAO_COMPLETO.md",
+     "docs/PLANO_IMPLEMENTACAO_EXAUSTIVO.md",
+     "docs/PLANO_IMPLEMENTACAO_v18.md",
+     "docs/PLANO_MELHORIAS_v14.md",
+     "docs/PROMPT_CONTINUACAO_v14.md",
+     "docs/QA-CLEANUP-REPORT.md",
+     "docs/QA-REPORT.md",
+     "docs/QA_AUDIT_REPORT_v20.md",
+     "docs/QUICK_START.md",
+     "docs/README.md",
+     "docs/ROADMAP_2026.md",
+     "docs/RUNBOOK.md",
+     "docs/SCALING.md",
+     "docs/SECURITY_AUDIT.md",
+     "docs/SLA.md",
+     "docs/TESTING.md",
+     "docs/architecture.md",
+     "docs/pendencias/_linha-de-base.md",
+     "docs/prod-readiness.md",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/Header.tsx",
+     "src/i18n/locales/de.json",
+     "src/i18n/locales/en.json",
+     "src/i18n/locales/es.json",
+     "src/i18n/locales/fr.json",
+     "src/i18n/locales/it.json",
+     "src/i18n/locales/pt.json",
+     "src/test/header-help-center.test.tsx"
+    ]
+   },
    {
     "sha": "a0276a8ec",
     "date": "2026-12-14",
@@ -129966,35 +130028,16 @@
     "files": [
      "scripts/ci/prettier-baseline.json"
     ]
-   },
-   {
-    "sha": "f19467f82",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(desktop): gera instalador rpm e pkg no build multios (#591)",
-    "files": [
-     ".github/workflows/desktop-build.yml",
-     "desktop-agent/package.json",
-     "desktop-agent/scripts/install-systemd.sh",
-     "desktop-agent/scripts/postinst.sh",
-     "desktop-agent/scripts/sentinela-agent.service",
-     "desktop-agent/src/main.ts",
-     "desktop-agent/src/renderer/index.html"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_linha-de-base.md",
-    13
+    14
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    4
-   ],
-   [
-    "desktop-agent/src/main.ts",
-    3
+    5
    ],
    [
     "docs/agentes/desktop-agent.md",
@@ -130013,6 +130056,10 @@
     2
    ],
    [
+    "desktop-agent/src/main.ts",
+    2
+   ],
+   [
     "desktop-agent/src/preload.ts",
     2
    ],
@@ -130021,47 +130068,47 @@
     2
    ],
    [
-    "docs/A11Y_AUDIT.md",
+    "docs/ADR.md",
     1
    ],
    [
-    "docs/VPAT.md",
+    "docs/AUDITORIA_ENTERPRISE_SENTINELA.md",
     1
    ],
    [
-    "AGENTS.md",
+    "docs/AUDITORIA_FUNCIONALIDADES.md",
     1
    ],
    [
-    "docs/agentes/deploy-infra.md",
+    "docs/BACKUP_RESTORE.md",
     1
    ],
    [
-    "ESTADO_ATUAL.md",
+    "docs/DISASTER_RECOVERY.md",
     1
    ],
    [
-    "docs/agentes/regras-dominio.md",
+    "docs/FUNCIONALIDADES_COMPLETAS.md",
     1
    ],
    [
-    "README.md",
+    "docs/GAP_ANALYSIS_ENTERPRISE.md",
     1
    ],
    [
-    "package-lock.json",
+    "docs/INCIDENT_RESPONSE.md",
     1
    ],
    [
-    "scripts/supabase_snapshot/snapshot.py",
+    "docs/ONBOARDING.md",
     1
    ],
    [
-    "scripts/supabase_snapshot/test_snapshot.py",
+    "docs/PLANO_IMPLEMENTACAO_COMPLETO.md",
     1
    ],
    [
-    "supabase/migrations/20261212220000_cron_sync_fonte_por_fonte.sql",
+    "docs/PLANO_IMPLEMENTACAO_EXAUSTIVO.md",
     1
    ]
   ]
