@@ -45057,7 +45057,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 94,
+          "code_total_files": 95,
           "cron": [],
           "db": [
             "public.audit_chain_status",
@@ -46614,9 +46614,13 @@
             {
               "file": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 29,
+          "code_total_files": 30,
           "cron": [],
           "db": [
             "public.assert_company_access",
