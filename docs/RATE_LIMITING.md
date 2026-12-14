@@ -64,6 +64,11 @@ Cadeia confirmada em producao em 14/12/2026: `consume_rate_limit` chama `resolve
 `consume_rate_limit` devolveu `allowed=t, remaining=1` e a segunda `allowed=f, retry_after=60` -
 ou seja, o valor da tela chegou na execucao (transacao revertida, nada ficou gravado).
 
+A tela `Rate Limiting` (`src/pages/admin/RateLimitDashboardPage.tsx`) grava nos dois primeiros
+niveis configuraveis: o limite global (`company_id` nulo) e o limite de uma empresa. O override por
+empresa (`company_rate_limit_overrides`) ainda nao tem tela - a tabela existe e o servidor a le, mas
+so da para criar por SQL.
+
 ## Limitador de front
 
 `src/lib/rateLimiter.ts` e um token bucket **em memoria do navegador** (30 tokens, recarga de 2/s):

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   Activity,
   AlertCircle,
@@ -59,6 +59,7 @@ interface SettingsFormData {
   window_seconds: string;
   block_duration_seconds: string;
   is_active: boolean;
+  company_id: string;
 }
 
 const EMPTY_FORM: SettingsFormData = {
@@ -67,7 +68,11 @@ const EMPTY_FORM: SettingsFormData = {
   window_seconds: "60",
   block_duration_seconds: "300",
   is_active: true,
+  company_id: "",
 };
+
+// Valor do Select para o limite global: o Radix nao aceita string vazia.
+const GLOBAL_SCOPE = "__global__";
 
 const formatDateTime = (value: string) => {
   const date = new Date(value);
@@ -78,6 +83,7 @@ export default function RateLimitDashboardPage() {
   const {
     logs,
     settings,
+    companies,
     stats,
     filters,
     isLoading,
@@ -113,6 +119,12 @@ export default function RateLimitDashboardPage() {
     [logs]
   );
 
+  const companyName = useCallback(
+    (id: string | null) =>
+      (id ? companies.find((item) => item.id === id)?.name : undefined) ?? null,
+    [companies]
+  );
+
   const openCreate = () => {
     setEditing(null);
     setForm(EMPTY_FORM);
@@ -127,6 +139,7 @@ export default function RateLimitDashboardPage() {
       window_seconds: String(item.window_seconds),
       block_duration_seconds: String(item.block_duration_seconds),
       is_active: item.is_active,
+      company_id: item.company_id ?? "",
     });
     setIsDialogOpen(true);
   };
@@ -137,8 +150,13 @@ export default function RateLimitDashboardPage() {
     setForm(EMPTY_FORM);
   };
 
-  const duplicateEndpoint =
-    !editing && settings.some((item) => item.endpoint === form.endpoint.trim());
+  // A unicidade e por (endpoint, empresa): o limite global e o da empresa A convivem.
+  const duplicateEndpoint = settings.some(
+    (item) =>
+      item.endpoint === form.endpoint.trim() &&
+      (item.company_id ?? "") === form.company_id &&
+      item.id !== editing?.id
+  );
 
   const canSubmit =
     form.endpoint.trim().length > 0 &&
@@ -159,7 +177,7 @@ export default function RateLimitDashboardPage() {
     if (editing) {
       handleUpdateSettings({ id: editing.id, ...payload });
     } else {
-      handleCreateSettings(payload);
+      handleCreateSettings({ ...payload, company_id: form.company_id || null });
     }
     closeDialog();
   };
@@ -247,8 +265,8 @@ export default function RateLimitDashboardPage() {
             Limites por endpoint
           </CardTitle>
           <CardDescription>
-            Limite global usado pelo rate limiter das edge functions. Sem linha para o endpoint,
-            vale o default do codigo.
+            O servidor resolve o teto nesta ordem: limite da empresa, limite global e, se nao houver
+            nenhum, o default do codigo. Sem empresa selecionada, o limite vale para todas.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -268,6 +286,7 @@ export default function RateLimitDashboardPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Endpoint</TableHead>
+                  <TableHead>Escopo</TableHead>
                   <TableHead>Requisicoes</TableHead>
                   <TableHead className="hidden md:table-cell">Janela</TableHead>
                   <TableHead className="hidden md:table-cell">Bloqueio</TableHead>
@@ -279,6 +298,13 @@ export default function RateLimitDashboardPage() {
                 {settings.map((item) => (
                   <TableRow key={item.id}>
                     <TableCell className="font-mono text-xs">{item.endpoint}</TableCell>
+                    <TableCell>
+                      {item.company_id ? (
+                        <Badge variant="outline">{companyName(item.company_id) ?? "Empresa"}</Badge>
+                      ) : (
+                        <Badge variant="secondary">Global</Badge>
+                      )}
+                    </TableCell>
                     <TableCell>{item.max_requests}</TableCell>
                     <TableCell className="hidden md:table-cell">{item.window_seconds}s</TableCell>
                     <TableCell className="hidden md:table-cell">
@@ -501,6 +527,31 @@ export default function RateLimitDashboardPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="rate-limit-scope">Escopo</Label>
+              <Select
+                value={form.company_id || GLOBAL_SCOPE}
+                onValueChange={(value) =>
+                  setForm({ ...form, company_id: value === GLOBAL_SCOPE ? "" : value })
+                }
+                disabled={!!editing}
+              >
+                <SelectTrigger id="rate-limit-scope">
+                  <SelectValue placeholder="Global" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={GLOBAL_SCOPE}>Global (todas as empresas)</SelectItem>
+                  {companies.map((company) => (
+                    <SelectItem key={company.id} value={company.id}>
+                      {company.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-muted-foreground text-xs">
+                O limite da empresa tem precedencia sobre o global.
+              </p>
+            </div>
             <div className="space-y-2">
               <Label htmlFor="rate-limit-endpoint">Endpoint</Label>
               <Input
