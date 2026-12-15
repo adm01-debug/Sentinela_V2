@@ -16,6 +16,8 @@ vi.mock('@/hooks/useActivities', () => ({
   useActivities: () => ({ data: [], isLoading: false }),
 }));
 
+let heatmapState: { data: unknown } = { data: null };
+
 let summaryState: { summary: unknown; isLoading: boolean; error: Error | null } = {
   summary: null,
   isLoading: false,
@@ -24,6 +26,10 @@ let summaryState: { summary: unknown; isLoading: boolean; error: Error | null } 
 
 vi.mock('@/hooks/useActivitySummary', () => ({
   useActivitySummary: () => summaryState,
+}));
+
+vi.mock('@/hooks/useActivityHeatmap', () => ({
+  useActivityHeatmap: () => heatmapState,
 }));
 
 vi.mock('@/components/ActivityFilters', () => ({
@@ -46,6 +52,15 @@ vi.mock('@/components/ApplicationBreakdown', () => ({
   ),
 }));
 
+vi.mock('@/components/dashboard/heatmaps', () => ({
+  ActivityHeatmap: ({ data }: { data: unknown[] }) => (
+    <div data-testid="activity-heatmap" data-count={data.length} />
+  ),
+  CalendarHeatmap: ({ data }: { data: unknown[] }) => (
+    <div data-testid="calendar-heatmap" data-count={data.length} />
+  ),
+}));
+
 vi.mock('@/components/AnomalyDetectionPanel', () => ({
   AnomalyDetectionPanel: () => <div data-testid="anomaly-panel" />,
 }));
@@ -62,6 +77,7 @@ describe('ActivitiesPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     summaryState = { summary: null, isLoading: false, error: null };
+    heatmapState = { data: null };
   });
 
   const renderActivities = () => {
@@ -81,6 +97,25 @@ describe('ActivitiesPage', () => {
     expect(screen.getByTestId('activity-chart')).toBeInTheDocument();
     expect(screen.getByTestId('app-breakdown')).toBeInTheDocument();
     expect(screen.getByTestId('activity-table')).toBeInTheDocument();
+  });
+
+
+  it('liga os heatmaps na pagina com a serie agregada', () => {
+    heatmapState = {
+      data: {
+        hourly: [{ day: 1, hour: 9, value: 2 }],
+        daily: [
+          { date: '2026-12-13', value: 1 },
+          { date: '2026-12-14', value: 2 },
+        ],
+        totalEvents: 3,
+      },
+    };
+
+    renderActivities();
+
+    expect(screen.getByTestId('activity-heatmap')).toHaveAttribute('data-count', '1');
+    expect(screen.getByTestId('calendar-heatmap')).toHaveAttribute('data-count', '2');
   });
 
   it('leva a distribuicao horaria e os aplicativos do resumo para os graficos', () => {
