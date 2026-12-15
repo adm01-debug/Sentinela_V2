@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `02d0037921` · branch `main` · 2026-12-15 03:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11b3952c64` · branch `main` · 2026-12-15 03:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2333,6 +2333,7 @@ _nenhum item encontrado_
 | `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
 | `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
 | `ONLINE_WINDOW_MS` | `5` | `src/hooks/useActiveEmployees.ts` |
+| `APP_TIME_ZONE` | `"America/Sao_Paulo"` | `src/hooks/useActivityHeatmap.ts` |
 | `MIN_UPLOAD_MB` | `1` | `src/hooks/useAppConfigPage.ts` |
 | `MAX_UPLOAD_MB` | `1024` | `src/hooks/useAppConfigPage.ts` |
 | `MIN_SESSION_MINUTES` | `5` | `src/hooks/useAppConfigPage.ts` |
@@ -2502,6 +2503,7 @@ _nenhum item encontrado_
 | `REFRESH_THRESHOLD: 5 * 60 * 1000, // 5 minutes before expiry` | `src/constants/index.ts` |
 | `TIMEOUT: 30 * 60 * 1000, // 30 minutes` | `src/constants/index.ts` |
 | `const ONLINE_WINDOW_MS = 5 * 60 * 1000;` | `src/hooks/useActiveEmployees.ts` |
+| `const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useActivityHeatmap.ts` |
 | `const MAX_LOCKOUT_MS = 30 * 60 * 1000; // 30 minutes max` | `src/hooks/useAuthPage.ts` |
 | `? new Date(Date.now() + input.duration_hours * 60 * 60 * 1000).toISOString()` | `src/hooks/useBlockedIPs.ts` |
 | `gcTime: 5 * 60 * 1000, // 5 minutos (era cacheTime)` | `src/hooks/useBuscaFulltext.ts` |
@@ -2608,6 +2610,7 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useAIAnalysisPage.ts` |
 | 5000 | `src/hooks/useAcknowledgmentReport.ts` |
 | 100 | `src/hooks/useActivities.ts` |
+| 5000 | `src/hooks/useActivityHeatmap.ts` |
 | 100 | `src/hooks/useActivityTimeline.ts` |
 | 1 | `src/hooks/useAlertSettings.ts` |
 | 100 | `src/hooks/useAlerts.ts` |
@@ -3051,7 +3054,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2454 testes em 198 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2463 testes em 199 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3137,6 +3140,7 @@ _nenhum item encontrado_
 | `src/test/forensics-custody-wiring.test.ts` | 9 | forensics - pacote de custodia da prova · cria as tabelas do pacote com RLS e GRANT · exige admin nas RPCs que criam e verificam o pacote · o hash cobre a ordem e o recorte, nao so as linhas … |
 | `src/test/plan-change-requests.test.tsx` | 9 | usePlanChangeRequests · expõe o pedido pendente do usuário · grava o pedido com empresa, plano atual e status padrão do banco · não duplica pedido pendente: 23505 vira aviso, não erro … |
 | `src/test/rate-limit-front-consume.test.tsx` | 9 | toRateLimitState · le a linha devolvida por consume_rate_limit (TABLE vem como array) · linha vazia nao bloqueia: sem controle, libera degradado · liberado() nunca bloqueia … |
+| `src/hooks/__tests__/useActivityHeatmap.test.tsx` | 8 | summarizeAuditRows · agrega por dia da semana e hora no fuso de Sao Paulo · joga o evento para o dia anterior quando passa da meia-noite em UTC · descarta data invalida em vez de gravar celula no dia 0 … |
 | `src/test/api-monitor.test.ts` | 8 | apiMonitor · records a query metric · flags slow queries · tracks async operations … |
 | `src/test/dashboard-fuso-horario.test.tsx` | 8 | data civil local · localDateISO devolve o dia LOCAL, não o dia UTC · windowDates termina em hoje (local) e tem exatamente  · eixo X dos gráficos às 22:30 de Brasília … |
 | `src/test/geofence-events.test.tsx` | 8 | GeofenceEventsPanel · mostra os funcionários que estão dentro de uma área agora · lista entradas e saídas com área, dispositivo e horário · explica o vazio quando não há funcionário dentro de área … |
@@ -3198,6 +3202,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDebounce.test.ts` | 4 | useDebounce · devolve o valor inicial imediatamente · so propaga o valor depois do atraso · cancelar o timer anterior evita propagar valor intermediario |
 | `src/hooks/__tests__/useForm.test.ts` | 4 | useForm · comeca com os valores iniciais · handleChange atualiza apenas o campo informado · handleSubmit previne o padrao e envia os valores atuais |
 | `src/lib/__tests__/error-boundary.test.tsx` | 4 | ErrorBoundary global · mostra mensagem em portugues e nao vaza detalhe tecnico ao usuario · reporta o erro mesmo com DEV=false (producao) · reexport de ui/error-boundary aponta para o mesmo componente |
+| `src/pages/__tests__/Activities.test.tsx` | 4 | ActivitiesPage · renders correctly · liga os heatmaps na pagina com a serie agregada · leva a distribuicao horaria e os aplicativos do resumo para os graficos |
 | `src/pages/__tests__/Analytics.test.tsx` | 4 | AnalyticsPage · renders correctly · renders chart · changes period when select is used |
 | `src/pages/__tests__/Auth.test.tsx` | 4 | Auth Page · renders login mode by default · switches to register mode · redirects if authenticated |
 | `src/pages/__tests__/Devices.test.tsx` | 4 | DevicesPage · renders correctly · renders stats and charts · calls handleRefresh on button click |
@@ -3235,7 +3240,6 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/toast-a11y.test.tsx` | 3 | toast acessivel · anuncia erro de forma assertiva para leitores de tela · anuncia sucesso de forma educada |
 | `src/hooks/__tests__/useExport.test.ts` | 3 | useExport · exporta CSV com BOM e nome de arquivo · nao carrega script de CDN externo (dado do cliente nao sai do app) |
 | `src/lib/__tests__/securityHeaders.test.ts` | 3 | applySecurityHeaders · aplica a CSP e nao autoriza scripts de terceiros · nao duplica a meta ao ser chamado duas vezes |
-| `src/pages/__tests__/Activities.test.tsx` | 3 | ActivitiesPage · renders correctly · leva a distribuicao horaria e os aplicativos do resumo para os graficos |
 | `src/pages/__tests__/AuditLog.test.tsx` | 3 | AuditLogPage · renders correctly after loading · shows empty state when no events |
 | `src/pages/__tests__/Geofencing.test.tsx` | 3 | GeofencingPage · renders correctly · opens create dialog |
 | `src/pages/__tests__/Reports.test.tsx` | 3 | ReportsPage · renders correctly · shows empty state when no reports |
@@ -3459,6 +3463,7 @@ _nenhum item encontrado_
 | Permission Request Button */} | `src/components/security/NotificationSettings.tsx` |
 | * Exige uma permissao da matriz granular (role_permissions -> permissions). | `src/guards/index.tsx` |
 | /admin/roles, que e o que o negocio realmente controla. | `src/guards/index.tsx` |
+| * O RLS de `settings_audit_log` libera SELECT apenas para admin (policy | `src/hooks/useActivityHeatmap.ts` |
 | ').order('created_at', { ascending: false }).limit(100); | `src/hooks/useAlerts.ts` |
 | Persist rate limit state in localStorage to survive page refreshes | `src/hooks/useAuthPage.ts` |
 | * Regra desta tela: **cada item diz de onde veio**. Antes, 4 dos 10 itens eram | `src/hooks/useCompliance.ts` |
