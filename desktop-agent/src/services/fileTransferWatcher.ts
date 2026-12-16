@@ -2,8 +2,12 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
+import { exec } from 'child_process';
+import { promisify } from 'util';
 import log from 'electron-log';
 import { CONFIG } from '../config';
+
+const execAsync = promisify(exec);
 
 /**
  * fileTransferWatcher
@@ -31,7 +35,17 @@ type Channel =
   | 'network_share'
   | 'print';
 
-interface TransferEvent {
+export interface PrintJobRow {
+  Id: number | string | null;
+  DocumentName: string | null;
+  UserName: string | null;
+  PrinterName: string | null;
+  SubmittedTime: string | null;
+  TotalPages: number | string | null;
+  Size: number | string | null;
+}
+
+export interface TransferEvent {
   file_name: string;
   file_extension?: string;
   file_size_bytes: number;
@@ -58,6 +72,58 @@ const BATCH_SIZE = 50;
 const FLUSH_MS = 20_000;
 /** Limite defensivo da fila local para não consumir memória sem limite. */
 const MAX_QUEUE = 500;
+/** Intervalo de varredura da fila de impressao. */
+const PRINT_SCAN_MS = 20_000;
+
+/**
+ * `SubmittedTime` chega como WMI/DateTime (`/Date(1734372000000)/`) em algumas
+ * versoes e como texto ISO em outras. Sempre devolve ISO; se nao der para
+ * interpretar, usa `now` (injetavel para teste).
+ */
+export function printTimestamp(raw: string | null | undefined, now = new Date()): string {
+  if (raw) {
+    const wmi = /\/Date\((-?\d+)\)\//.exec(raw);
+    if (wmi) return new Date(Number(wmi[1])).toISOString();
+
+    const parsed = new Date(raw);
+    if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
+  }
+  return now.toISOString();
+}
+
+/**
+ * Trabalho de impressao do spooler -> evento do canal `print`. Funcao pura
+ * para o contrato com `ingest-file-transfer` ser testavel sem ler o SO.
+ */
+export function buildPrintEvent(job: PrintJobRow, documentName: string): TransferEvent {
+  // O spooler do Windows entrega o caminho com "\"; rodando em macOS/Linux o
+  // `path.basename` nativo nao separa isso e o nome sairia com o caminho todo.
+  const baseName = documentName.split(/[\\/]/).pop() ?? documentName;
+  const extension = path.extname(baseName).replace('.', '').toLowerCase() || null;
+
+  const event: TransferEvent = {
+    file_name: baseName,
+    file_size_bytes: Number(job.Size ?? 0),
+    // O documento nao existe em disco: a impressora e o unico destino.
+    channel: 'print',
+    direction: 'out',
+    destination_path: job.PrinterName || 'impressora desconhecida',
+    occurred_at: printTimestamp(job.SubmittedTime),
+    metadata: {
+      hostname: os.hostname(),
+      platform: process.platform,
+      job_id: String(job.Id ?? ''),
+      printer: job.PrinterName ?? '',
+      total_pages: Number(job.TotalPages ?? 0),
+      submitted_time: job.SubmittedTime ?? '',
+      document_name: documentName,
+    },
+  };
+  if (extension) event.file_extension = extension;
+  if (job.UserName) event.metadata.owner = job.UserName;
+
+  return event;
+}
 
 export class FileTransferWatcher {
   private agentKey: string;
@@ -69,6 +135,9 @@ export class FileTransferWatcher {
   private flushTimer: NodeJS.Timeout | null = null;
   private flushing = false;
   private running = false;
+  private printTimer: NodeJS.Timeout | null = null;
+  /** Ids de trabalho de impressao ja reportados (JobId e reciclado pelo spooler). */
+  private reportedPrintJobs = new Set<string>();
 
   constructor(agentKey: string) {
     this.agentKey = agentKey;
@@ -84,6 +153,8 @@ export class FileTransferWatcher {
 
     this.scanRemovableMedia();
     this.mediaTimer = setInterval(() => this.scanRemovableMedia(), MEDIA_SCAN_MS);
+    this.scanPrintQueue();
+    this.printTimer = setInterval(() => this.scanPrintQueue(), PRINT_SCAN_MS);
     this.flushTimer = setInterval(() => void this.flush(), FLUSH_MS);
 
     log.info('File transfer watcher started');
@@ -104,9 +175,12 @@ export class FileTransferWatcher {
     this.pending.clear();
 
     if (this.mediaTimer) clearInterval(this.mediaTimer);
+    if (this.printTimer) clearInterval(this.printTimer);
     if (this.flushTimer) clearInterval(this.flushTimer);
     this.mediaTimer = null;
+    this.printTimer = null;
     this.flushTimer = null;
+    this.reportedPrintJobs.clear();
 
     void this.flush();
     log.info('File transfer watcher stopped');
@@ -214,6 +288,57 @@ export class FileTransferWatcher {
     }
 
     return mounts;
+  }
+
+  // ------------------------------------------------------------------ impressao
+
+  /**
+   * A fila de impressao do SO e o unico ponto onde um trabalho de impressao e
+   * observavel sem driver ou spool proprio. Cada trabalho vira um evento do
+   * canal `print`; o veredito de DLP continua no servidor. So Windows tem
+   * `Get-PrintJob` — nos outros sistemas a varredura nao faz nada.
+   */
+  private scanPrintQueue(): void {
+    if (process.platform !== 'win32' || !this.running) return;
+    void this.collectPrintJobs().catch((error) => {
+      log.warn('Failed to read print queue:', error);
+    });
+  }
+
+  private async printJobs(): Promise<PrintJobRow[]> {
+    const command =
+      'powershell -NoProfile -NonInteractive -Command ' +
+      '"Get-Printer | Get-PrintJob | Select-Object Id,DocumentName,UserName,PrinterName,SubmittedTime,TotalPages,Size | ConvertTo-Json -Compress"';
+
+    const { stdout } = await execAsync(command, {
+      timeout: 15_000,
+      windowsHide: true,
+      maxBuffer: 4 * 1024 * 1024,
+    });
+    const text = stdout.trim();
+    if (!text) return [];
+
+    const parsed = JSON.parse(text) as PrintJobRow | PrintJobRow[];
+    return Array.isArray(parsed) ? parsed : [parsed];
+  }
+
+  private async collectPrintJobs(): Promise<void> {
+    const jobs = await this.printJobs();
+
+    for (const job of jobs) {
+      // Id sozinho se repete entre impressoras e a cada limpeza do spooler:
+      // a chave inclui a impressora e o horario de submissao.
+      const key = `${job.PrinterName}|${job.Id}|${job.SubmittedTime}`;
+      if (this.reportedPrintJobs.has(key)) continue;
+      this.reportedPrintJobs.add(key);
+
+      const documentName = job.DocumentName?.trim();
+      if (!documentName) continue;
+
+      this.enqueue(buildPrintEvent(job, documentName));
+    }
+
+    if (this.reportedPrintJobs.size > 5000) this.reportedPrintJobs.clear();
   }
 
   // ------------------------------------------------------------------- eventos
