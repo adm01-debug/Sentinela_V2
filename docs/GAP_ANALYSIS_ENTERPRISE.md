@@ -41,8 +41,8 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 - ✅ Chain of custody com hash criptográfico e verificação de integridade — `ForensicsPage` + `useEvidenceExports` (`createExport`, `verifyExport`, `downloadManifest`), RPC `verify_evidence_export`, migration `20261203240000_forensics_chain_of_custody.sql`; status `adulterado` quando o hash não fecha.
 - ⬜ Export forense em formato padrão (E01, AFF4) — o pacote sai como manifesto + JSON.
 - ⬜ Case management colaborativo.
-- ✅ Reconstrução de sessão completa em vídeo — `SessionPlayback` + tabela `session_recordings` (retenção configurável) e tela `/admin/session-recordings`.
-- 🟡 Pesquisa OCR full-text em screenshots históricos — o texto OCR é gravado (`ocr_ms`, matches), mas não há busca textual livre sobre o histórico. ✅ A busca do `ScreenCapturesCard` agora vai ao banco (`ilike` sobre `extracted_text`, `employee_name`, `window_title`, `app_name`), com índices GIN `pg_trgm` na migration `20261216150000_busca_ocr_historico_capturas.sql`. Falta só aplicar a migration em produção.
+- ✅ Reconstrução de sessão completa em vídeo — `components/recordings/RecordingPlayer.tsx` + tabela `session_recordings` (retenção configurável) e tela `/admin/session-recordings` (`src/pages/admin/SessionRecordingsPage.tsx`).
+- 🟡 Pesquisa OCR full-text em screenshots históricos — o texto OCR é gravado (`ocr_ms`, matches), mas não há busca textual livre sobre o histórico. ✅ A busca do `ScreenCapturesCard` agora vai ao banco (`ilike` sobre `extracted_text`, `employee_name`, `window_title`, `app_name`), com índices GIN `pg_trgm` na migration `20261216150000_busca_ocr_historico_capturas.sql`. Medido em 16/12/2026: `screen_captures` existe e responde a `extracted_text=ilike.*termo*` com HTTP 200; **não verificado** se os índices GIN foram aplicados, porque o catálogo (`pg_indexes`, `supabase_migrations.schema_migrations`) não é exposto pela API REST e o token de Management disponível na máquina só tem escopo de organização (403 em `/database/query`).
 
 ## 5. Endpoint Coverage Universal
 
