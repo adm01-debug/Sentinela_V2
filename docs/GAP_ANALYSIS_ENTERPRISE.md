@@ -14,7 +14,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 ## 1. DLP (Data Loss Prevention) Avançado
 
 - ✅ Inspeção de conteúdo em tempo real (regex, classificadores) em arquivos, clipboard e uploads — `desktop-agent/src/services/dlp/dlpEngine.ts` e `clipboardDLP.ts`; classificadores em `dlp_classifiers` (12 linhas em produção) e policies em `dlp_policies` (3).
-- ✅ Bloqueio de transferência de dados sensíveis via USB, web upload e captura de tela — `desktop-agent/src/services/usbBlocker.ts`, `fileTransferWatcher.ts` (canais `usb`/`email`/`web`) e `printScreenBlocker.ts`. 🟡 A **fila de impressão** em si não é interceptada; o que existe é bloqueio de captura de tela.
+- ✅ Bloqueio de transferência de dados sensíveis via USB, web upload e captura de tela — `desktop-agent/src/services/usbBlocker.ts`, `fileTransferWatcher.ts` (canais `usb`/`email`/`web`/`print`) e `printScreenBlocker.ts`. A **fila de impressão** é varrida por `scanPrintQueue()` (`Get-Printer | Get-PrintJob` no Windows, a cada 20 s) e reportada com canal `print` para a edge `ingest-file-transfer`, que já aceitava esse canal.
 - ✅ Fingerprinting de documentos confidenciais (Exact Data Match) — `desktop-agent/src/services/dlp/fingerprintMatcher.ts` + tabela `dlp_fingerprints` (pronta, 0 linhas: nenhum cliente cadastrou documento ainda).
 - ✅ OCR em imagens/screenshots para detectar vazamento visual — `desktop-agent/src/services/ocrTesseract.ts` (worker pool) e edge `ocr-screenshot`.
 - ✅ Watermarking dinâmico em telas com dados sensíveis — `privacy-first-watermark` (teste `screen-capture-privacy.test.ts`).
@@ -42,7 +42,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 - ⬜ Export forense em formato padrão (E01, AFF4) — o pacote sai como manifesto + JSON.
 - ⬜ Case management colaborativo.
 - ✅ Reconstrução de sessão completa em vídeo — `SessionPlayback` + tabela `session_recordings` (retenção configurável) e tela `/admin/session-recordings`.
-- 🟡 Pesquisa OCR full-text em screenshots históricos — o texto OCR é gravado (`ocr_ms`, matches), mas não há busca textual livre sobre o histórico.
+- 🟡 Pesquisa OCR full-text em screenshots históricos — o texto OCR é gravado (`ocr_ms`, matches), mas não há busca textual livre sobre o histórico. ✅ A busca do `ScreenCapturesCard` agora vai ao banco (`ilike` sobre `extracted_text`, `employee_name`, `window_title`, `app_name`), com índices GIN `pg_trgm` na migration `20261216150000_busca_ocr_historico_capturas.sql`. Falta só aplicar a migration em produção.
 
 ## 5. Endpoint Coverage Universal
 
@@ -66,7 +66,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 - ✅ Process mining — `ProcessMiningPage` + `useProcessMining` + `process-mining-wiring.test.ts`.
 - ✅ Benchmarking entre equipes/departamentos — `/admin/benchmarking` (tela + wiring test).
-- 🟡 Burnout detection — a edge `behavior-pattern` detecta padrão de sobrecarga, mas não há métrica nomeada "burnout" nem alerta dedicado.
+- ✅ Burnout detection — `supabase/functions/_shared/burnout.ts` (`assessBurnout`) soma três sinais: jornada ≥10h em ≥50% dos dias (40), trabalho em fim de semana (25) e queda de produtividade ≥10% entre as metades do período (35). Nível `high ≥60` / `moderate ≥30`, devolvido pela edge `behavior-pattern` e exibido no `BurnoutCard` dentro do `BehaviorPatternsPanel`. Testes: `burnout_test.ts` (7 casos) e `BehaviorPatternsPanel.test.tsx`.
 - ✅ Focus time analytics (blocos de trabalho profundo) — `FocusTimePage` + `focus-time-wiring.test.ts`.
 - ⬜ Coaching automatizado com nudges contextuais.
 - ⬜ Integration mining (Slack, Teams, Jira, Salesforce, O365) — nenhuma referência a esses conectores.
@@ -105,8 +105,9 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 1. Nenhum item desta lista está "quase pronto e esquecido": o que está marcado `⬜` não tem código. O que está
    `✅` está ligado e testado.
-2. Os `🟡` são os candidatos naturais a fechamento: fila de impressão no DLP, busca OCR full-text no histórico,
-   métrica nomeada de burnout.
+2. Os três `🟡` originais foram fechados em 16/12/2026: fila de impressão no DLP (#658), busca OCR full-text no
+   histórico (#660) e métrica nomeada de burnout (#659). O único resíduo é aplicar
+   `20261216150000_busca_ocr_historico_capturas.sql` em produção.
 3. Antes de abrir frente nova, medir adoção dos recursos já entregues: `dlp_fingerprints`, `compliance_evidence`,
    `dsar_requests`, `siem_connectors`, `scim_tokens` e `behavioral_baselines` estão com zero linha em produção —
    recurso pronto sem cliente usando não justifica construir o próximo.
