@@ -54,7 +54,7 @@ O sistema **Sentinela SecurityWatch V2** é uma plataforma robusta de monitorame
 
 | Funcionalidade        | Status | Motivo de Existir                       | Evidência (Arquivo/Trecho)            |
 | :-------------------- | :----: | :-------------------------------------- | :------------------------------------ |
-| Detecção de Violações |   ✅   | Identificação proativa de ameaças       | `src/services/violationService.ts`    |
+| Detecção de Violações |   ✅   | Identificação proativa de ameaças       | `src/hooks/useSecurityViolations.ts` e `src/hooks/useViolationsPage.ts` |
 | Geofencing            |   ✅   | Controle de acesso por localização      | `src/services/geofenceService.ts`     |
 | Auditoria de Logs     |   ✅   | Conformidade regulatória (LGPD/GDPR)    | `src/pages/AuditLogPage.tsx`          |
 | Políticas de DLP      |   ✅   | Proteção contra vazamento de dados      | `src/pages/admin/DLPPoliciesPage.tsx` |
