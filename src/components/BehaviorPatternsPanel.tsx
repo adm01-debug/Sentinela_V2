@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useBehaviorPatterns, type BehaviorPattern } from "@/hooks/useBehaviorPatterns";
+import { BurnoutCard } from "@/components/BurnoutCard";
 
 const TYPE_LABEL: Record<BehaviorPattern["type"], string> = {
   routine: "Rotina",
@@ -34,7 +35,7 @@ export interface BehaviorPatternsPanelProps {
 }
 
 export const BehaviorPatternsPanel = ({ employeeName }: BehaviorPatternsPanelProps) => {
-  const { patterns, deviations, anomalies, isLoading, error, analyzePatterns } =
+  const { patterns, burnout, deviations, anomalies, isLoading, error, analyzePatterns } =
     useBehaviorPatterns({
       employeeName,
     });
@@ -89,12 +90,14 @@ export const BehaviorPatternsPanel = ({ employeeName }: BehaviorPatternsPanelPro
           </div>
         )}
 
-        {!error && !isLoading && patterns.length === 0 && (
+        {!error && patterns.length === 0 && !burnout && (
           <p className="text-muted-foreground p-3 text-sm">
             Nenhum padrão de comportamento identificado nos últimos 30 dias
             {employeeName ? ` para ${employeeName}` : ""}.
           </p>
         )}
+
+        {!error && burnout && <BurnoutCard assessment={burnout} />}
 
         {patterns.length > 0 && (
           <ul className="space-y-3" data-testid="behavior-pattern-list">
