@@ -75,6 +75,17 @@ const TEMPLATE_TYPES = [
   { value: "reminder", label: "Lembrete" },
 ];
 
+const TEMPLATE_VARIABLES = [
+  { key: "{{employee_name}}", description: "Nome do funcionario" },
+  { key: "{{employee_email}}", description: "Email do funcionario" },
+  { key: "{{date}}", description: "Data atual" },
+  { key: "{{time}}", description: "Hora atual" },
+  { key: "{{company_name}}", description: "Nome da empresa" },
+  { key: "{{manager_name}}", description: "Nome do gerente" },
+  { key: "{{violation_type}}", description: "Tipo de violacao" },
+  { key: "{{violation_date}}", description: "Data da violacao" },
+];
+
 interface TemplateFormData {
   name: string;
   description: string;
@@ -408,7 +419,38 @@ export default function MessageTemplatesPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="template-variables">Variaveis</Label>
+              <Label htmlFor="template-variables">Variaveis disponiveis</Label>
+              <p className="text-muted-foreground text-xs">
+                Clique para inserir no texto. Tambem e possivel digitar manualmente.
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {TEMPLATE_VARIABLES.map((variable) => (
+                  <Button
+                    key={variable.key}
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    title={variable.description}
+                    className="h-7 font-mono text-xs"
+                    onClick={() => {
+                      setForm((current) => {
+                        const nextBody = `${current.body}${current.body ? " " : ""}${variable.key}`;
+                        const currentList = current.variablesText
+                          .split(",")
+                          .map((item) => item.trim())
+                          .filter(Boolean);
+                        const variableName = variable.key.replace(/[{}]/g, "");
+                        const nextList = currentList.includes(variableName)
+                          ? currentList
+                          : [...currentList, variableName];
+                        return { ...current, body: nextBody, variablesText: nextList.join(", ") };
+                      });
+                    }}
+                  >
+                    {variable.key}
+                  </Button>
+                ))}
+              </div>
               <Input
                 id="template-variables"
                 value={form.variablesText}
