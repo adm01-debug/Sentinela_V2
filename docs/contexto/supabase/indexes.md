@@ -549,8 +549,11 @@ Uso e tamanho em `stats.md`.
 | public.scim_tokens | idx_scim_tokens_company | btree | {company_id} | não | sim | `(revoked_at IS NULL)` |
 | public.scim_tokens | scim_tokens_pkey | btree | {id} | sim | sim |  |
 | public.scim_tokens | scim_tokens_token_hash_key | btree | {token_hash} | sim | sim |  |
+| public.screen_captures | idx_screen_captures_captured_at | btree | {captured_at} | não | sim |  |
 | public.screen_captures | idx_screen_captures_company | btree | {company_id} | não | sim |  |
+| public.screen_captures | idx_screen_captures_employee_name_trgm | gin | {employee_name} | não | sim |  |
 | public.screen_captures | idx_screen_captures_empresa_data | btree | {company_id,captured_at} | não | sim |  |
+| public.screen_captures | idx_screen_captures_extracted_text_trgm | gin | {extracted_text} | não | sim |  |
 | public.screen_captures | idx_screen_captures_ocr_latencia | btree | {company_id,captured_at} | não | sim | `(ocr_ms IS NOT NULL)` |
 | public.screen_captures | idx_screen_captures_redacted | btree | {company_id,captured_at} | não | sim | `redacted` |
 | public.screen_captures | screen_captures_captured_at_idx | btree | {captured_at} | não | sim |  |

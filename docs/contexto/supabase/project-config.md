@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 2 |
+| branches | 1 |
 
 ```json
 {
@@ -19,14 +19,6 @@
     "walg_enabled": true
   },
   "branches": [
-    {
-      "git_branch": "copilot/feat-burnout-alerta-261216-1727",
-      "id": "892709d9-c926-48f4-981b-cc21e9a75d28",
-      "is_default": false,
-      "name": "copilot/feat-burnout-alerta-261216-1727",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
     {
       "git_branch": "main",
       "id": "cddd0f0b-cddc-4540-97b5-c4d513bc3d20",

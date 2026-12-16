@@ -186,3 +186,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261215120000 | [override_rate_limit_na_tela](migrations/20261215120000_override_rate_limit_na_tela.sql) | 0 |
 | 20261215130000 | [anon_sem_escrita_em_tabelas](migrations/20261215130000_anon_sem_escrita_em_tabelas.sql) | 4 |
 | 20261215140000 | [restaura_ranking_gamificacao_arquivado](migrations/20261215140000_restaura_ranking_gamificacao_arquivado.sql) | 1 |
+| 20261216150000 | [busca_ocr_historico_capturas](migrations/20261216150000_busca_ocr_historico_capturas.sql) | 4 |

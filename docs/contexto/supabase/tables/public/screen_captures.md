@@ -53,8 +53,11 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_screen_captures_captured_at | btree | {captured_at} | não | sim |  | `CREATE INDEX idx_screen_captures_captured_at ON public.screen_captures USING btree (captured_at DESC)` |
 | idx_screen_captures_company | btree | {company_id} | não | sim |  | `CREATE INDEX idx_screen_captures_company ON public.screen_captures USING btree (company_id)` |
+| idx_screen_captures_employee_name_trgm | gin | {employee_name} | não | sim |  | `CREATE INDEX idx_screen_captures_employee_name_trgm ON public.screen_captures USING gin (employee_name gin_trgm_ops)` |
 | idx_screen_captures_empresa_data | btree | {company_id,captured_at} | não | sim |  | `CREATE INDEX idx_screen_captures_empresa_data ON public.screen_captures USING btree (company_id, captured_at DESC)` |
+| idx_screen_captures_extracted_text_trgm | gin | {extracted_text} | não | sim |  | `CREATE INDEX idx_screen_captures_extracted_text_trgm ON public.screen_captures USING gin (extracted_text gin_trgm_ops)` |
 | idx_screen_captures_ocr_latencia | btree | {company_id,captured_at} | não | sim | `(ocr_ms IS NOT NULL)` | `CREATE INDEX idx_screen_captures_ocr_latencia ON public.screen_captures USING btree (company_id, captured_at DESC) WHERE (ocr_ms IS NOT NULL)` |
 | idx_screen_captures_redacted | btree | {company_id,captured_at} | não | sim | `redacted` | `CREATE INDEX idx_screen_captures_redacted ON public.screen_captures USING btree (company_id, captured_at DESC) WHERE redacted` |
 | screen_captures_captured_at_idx | btree | {captured_at} | não | sim |  | `CREATE INDEX screen_captures_captured_at_idx ON public.screen_captures USING btree (captured_at)` |
