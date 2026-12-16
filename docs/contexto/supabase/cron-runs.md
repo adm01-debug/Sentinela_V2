@@ -7,45 +7,45 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-16 03:00:00 | succeeded | 0.01 | 1 row |
 | 2026-12-15 03:00:00 | succeeded | 0.02 | 1 row |
 | 2026-12-14 03:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-13 03:00:00 | succeeded | 0.01 | 1 row |
 
 
 ## 31 · cleanup-slack-dlq-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-16 03:10:00 | succeeded | 0.01 | 1 row |
 | 2026-12-15 03:10:00 | succeeded | 0.01 | 1 row |
 | 2026-12-14 03:10:00 | succeeded | 0.01 | 1 row |
-| 2026-12-13 03:10:00 | succeeded | 0.02 | 1 row |
 
 
 ## 32 · escalate-dispute-sla-every-15min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-16 00:45:00 | succeeded | 0.01 | 1 row |
-| 2026-12-16 00:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-16 00:15:00 | succeeded | 0.08 | 1 row |
+| 2026-12-16 14:15:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 14:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 13:45:00 | succeeded | 0.02 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-16 00:35:00 | succeeded | 0.03 | 1 row |
-| 2026-12-16 00:05:00 | succeeded | 0.07 | 1 row |
-| 2026-12-15 23:35:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 14:05:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 13:35:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 13:05:00 | succeeded | 0.01 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-16 00:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-15 23:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-15 22:20:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 13:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-16 12:20:00 | succeeded | 0.03 | 1 row |
+| 2026-12-16 11:20:00 | succeeded | 0.02 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -59,51 +59,51 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-16 04:12:00 | succeeded | 0.01 | 1 row |
 | 2026-12-15 04:12:00 | succeeded | 0.02 | 1 row |
 | 2026-12-14 04:12:00 | succeeded | 0.02 | 1 row |
-| 2026-12-13 04:12:00 | succeeded | 0.01 | 1 row |
 
 
 ## 37 · siem-forwarder-every-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-16 00:52:00 | succeeded | 0.02 | 1 row |
-| 2026-12-16 00:47:00 | succeeded | 0.01 | 1 row |
-| 2026-12-16 00:42:00 | succeeded | 0.02 | 1 row |
+| 2026-12-16 14:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-16 14:12:00 | succeeded | 0.05 | 1 row |
+| 2026-12-16 14:07:00 | succeeded | 0.02 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-16 03:40:00 | succeeded | 0.01 | 1 row |
 | 2026-12-15 03:40:00 | succeeded | 0.02 | 1 row |
 | 2026-12-14 03:40:00 | succeeded | 0.01 | 1 row |
-| 2026-12-13 03:40:00 | succeeded | 0.01 | 1 row |
 
 
 ## 43 · sync-singu-every-6h
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-16 12:17:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 06:17:00 | succeeded | 0.01 | 1 row |
 | 2026-12-16 00:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-15 18:17:00 | succeeded | 0.01 | 1 row |
-| 2026-12-15 12:17:00 | succeeded | 0.01 | 1 row |
 
 
 ## 44 · sync-dp-every-6h
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-16 12:22:00 | succeeded | 0.02 | 1 row |
+| 2026-12-16 06:22:00 | succeeded | 0.08 | 1 row |
 | 2026-12-16 00:22:00 | succeeded | 0.03 | 1 row |
-| 2026-12-15 18:22:00 | succeeded | 0.04 | 1 row |
-| 2026-12-15 12:22:00 | succeeded | 0.03 | 1 row |
 
 
 ## 45 · sync-promo-gifts-every-6h
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-16 12:27:00 | succeeded | 0.07 | 1 row |
+| 2026-12-16 06:27:00 | succeeded | 0.03 | 1 row |
 | 2026-12-16 00:27:00 | succeeded | 0.01 | 1 row |
-| 2026-12-15 18:27:00 | succeeded | 0.02 | 1 row |
-| 2026-12-15 12:27:00 | succeeded | 0.01 | 1 row |
