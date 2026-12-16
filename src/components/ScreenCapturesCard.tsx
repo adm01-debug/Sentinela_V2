@@ -62,71 +62,28 @@ function ScreenCapturesCardBase() {
   const [loadedAt, setLoadedAt] = useState(0);
   const [searchTotal, setSearchTotal] = useState(0);
 
-  useEffect(() => {
-    let ativo = true;
-    const carregar = async () => {
-      try {
-        const { data, error } = await supabase
-          .from("screen_captures")
-          .select("*")
-          .order("captured_at", { ascending: false })
-          .limit(50);
-
-        if (error) throw error;
-        const linhas = data || [];
-        // `capture_url` guarda URL completa (linha antiga) OU caminho no bucket
-        // privado (linha do agent-collector, a maioria hoje): usar o valor
-        // bruto num `<img src>` so funciona no primeiro caso. Resolvido em lote
-        // antes de entrar no estado, para a grade e o modal ja nascerem certos.
-        const resolvidas = await resolveDisplayUrls(linhas.map((c) => c.capture_url));
-        if (ativo) {
-          setCaptures(
-            linhas.map((c) => ({
-              ...c,
-              capture_url: resolvidas.get((c.capture_url ?? "").trim()) ?? "",
-            }))
-          );
-        }
-      } catch (error) {
-        logger.error("Error fetching screen captures:", error);
-      } finally {
-        if (ativo) {
-          setLoadedAt(Date.now());
-          setLoading(false);
-        }
-      }
-    };
-    carregar();
-    return () => {
-      ativo = false;
-    };
-  }, []);
-
-  // Busca no servidor: o `useEffect` acima traz so as 50 ultimas capturas, mas o
+  // Busca no servidor: a consulta inicial traz as 50 ultimas capturas, mas o
   // placeholder promete "texto OCR" sobre o historico inteiro. Aqui a consulta
   // vai ao banco com `ilike` sobre `extracted_text`, `employee_name`,
   // `window_title` e `app_name`, e o resultado substitui a lista.
   useEffect(() => {
     const termo = searchQuery.trim();
-    if (!termo) {
-      setSearchTotal(0);
-      return;
-    }
     let ativo = true;
     const timer = setTimeout(async () => {
       try {
-        const padrao = `%${termo.replace(/[%_]/g, "")}%`;
-        const { data, error } = await supabase
-          .from("screen_captures")
-          .select("*")
-          .or(
+        let consulta = supabase.from("screen_captures").select("*");
+        if (termo) {
+          const padrao = `%${termo.replace(/[%_]/g, "")}%`;
+          consulta = consulta.or(
             [
               `extracted_text.ilike.${padrao}`,
               `employee_name.ilike.${padrao}`,
               `window_title.ilike.${padrao}`,
               `app_name.ilike.${padrao}`,
             ].join(",")
-          )
+          );
+        }
+        const { data, error } = await consulta
           .order("captured_at", { ascending: false })
           .limit(50);
 
@@ -141,11 +98,11 @@ function ScreenCapturesCardBase() {
             capture_url: resolvidas.get((c.capture_url ?? "").trim()) ?? "",
           }))
         );
-        setSearchTotal(linhas.length);
+        setSearchTotal(termo ? linhas.length : 0);
       } catch (error) {
         logger.error("Error searching screen captures:", error);
       }
-    }, 300);
+    }, termo ? 300 : 0);
     return () => {
       ativo = false;
       clearTimeout(timer);
