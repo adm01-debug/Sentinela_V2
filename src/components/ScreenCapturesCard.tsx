@@ -60,6 +60,7 @@ function ScreenCapturesCardBase() {
   // Instante do carregamento das capturas: ler o relogio durante o render e
   // chamada impura (regra react-hooks/purity).
   const [loadedAt, setLoadedAt] = useState(0);
+  const [searchTotal, setSearchTotal] = useState(0);
 
   useEffect(() => {
     let ativo = true;
@@ -101,6 +102,56 @@ function ScreenCapturesCardBase() {
     };
   }, []);
 
+  // Busca no servidor: o `useEffect` acima traz so as 50 ultimas capturas, mas o
+  // placeholder promete "texto OCR" sobre o historico inteiro. Aqui a consulta
+  // vai ao banco com `ilike` sobre `extracted_text`, `employee_name`,
+  // `window_title` e `app_name`, e o resultado substitui a lista.
+  useEffect(() => {
+    const termo = searchQuery.trim();
+    if (!termo) {
+      setSearchTotal(0);
+      return;
+    }
+    let ativo = true;
+    const timer = setTimeout(async () => {
+      try {
+        const padrao = `%${termo.replace(/[%_]/g, "")}%`;
+        const { data, error } = await supabase
+          .from("screen_captures")
+          .select("*")
+          .or(
+            [
+              `extracted_text.ilike.${padrao}`,
+              `employee_name.ilike.${padrao}`,
+              `window_title.ilike.${padrao}`,
+              `app_name.ilike.${padrao}`,
+            ].join(",")
+          )
+          .order("captured_at", { ascending: false })
+          .limit(50);
+
+        if (error) throw error;
+        if (!ativo) return;
+        const linhas = data || [];
+        const resolvidas = await resolveDisplayUrls(linhas.map((c) => c.capture_url));
+        if (!ativo) return;
+        setCaptures(
+          linhas.map((c) => ({
+            ...c,
+            capture_url: resolvidas.get((c.capture_url ?? "").trim()) ?? "",
+          }))
+        );
+        setSearchTotal(linhas.length);
+      } catch (error) {
+        logger.error("Error searching screen captures:", error);
+      }
+    }, 300);
+    return () => {
+      ativo = false;
+      clearTimeout(timer);
+    };
+  }, [searchQuery]);
+
   useEffect(() => {
     let ativo = true;
     const carregar = async () => {
@@ -125,7 +176,6 @@ function ScreenCapturesCardBase() {
 
   const filteredCaptures = useMemo(() => {
     if (!searchQuery.trim()) return captures.slice(0, 12);
-
     const query = searchQuery.toLowerCase();
     return captures.filter(
       (capture) =>
@@ -346,7 +396,9 @@ function ScreenCapturesCardBase() {
           </div>
           {searchQuery && (
             <p className="text-muted-foreground mt-2 text-xs">
-              {filteredCaptures.length} resultado(s) para &quot;{searchQuery}&quot;
+              {searchTotal} resultado(s) no histórico para &quot;{searchQuery}&quot;
+              {!searchTotal && filteredCaptures.length > 0 &&
+                " — resultados apenas das últimas capturas carregadas"}
             </p>
           )}
         </CardHeader>
