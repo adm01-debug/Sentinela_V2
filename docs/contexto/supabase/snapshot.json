@@ -274,11 +274,7 @@
       "webauthn_rp_id": null,
       "webauthn_rp_origins": null
     },
-    "backups_config": {
-      "pitr_enabled": false,
-      "region": "us-east-1",
-      "walg_enabled": true
-    },
+    "backups_config": null,
     "branches": [
       {
         "git_branch": "main",
@@ -73808,6 +73804,11 @@
     ],
     "webhooks": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "error": "HTTP 409 em /projects/jgnmwvzephsozsqmcpzb/database/backups",
+      "section": "api.backups"
+    }
+  ],
   "format_version": 2
 }

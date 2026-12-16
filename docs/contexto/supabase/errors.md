@@ -1,3 +1,5 @@
 # Erros da última coleta
 
-_nenhum_
+| seção | erro |
+|---|---|
+| api.backups | HTTP 409 em /projects/jgnmwvzephsozsqmcpzb/database/backups |
