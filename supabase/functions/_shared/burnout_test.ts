@@ -36,7 +36,10 @@ Deno.test("jornada longa esporadica nao acende sinal", () => {
     day("2026-01-08", 3),
   ]);
   assertEquals(r.longDays, 1);
-  assertEquals(r.signals.some((x) => x.id === "long_hours"), false);
+  assertEquals(
+    r.signals.some((x) => x.id === "long_hours"),
+    false
+  );
 });
 
 Deno.test("sabado e domingo contam como fim de semana", () => {
@@ -64,7 +67,10 @@ Deno.test("queda pequena nao acende sinal", () => {
     const d = String(5 + i).padStart(2, "0");
     dias.push(day(`2026-01-${d}`, 4, i < 4 ? 90 : 87));
   }
-  assertEquals(assessBurnout(dias).signals.some((x) => x.id === "productivity_drop"), false);
+  assertEquals(
+    assessBurnout(dias).signals.some((x) => x.id === "productivity_drop"),
+    false
+  );
 });
 
 Deno.test("tres sinais juntos chegam a risco alto", () => {
