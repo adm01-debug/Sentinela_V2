@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
 import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
+import { assessBurnout } from "../_shared/burnout.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -25,6 +26,7 @@ interface BehaviorPattern {
   affectedMetrics: string[];
   recommendations?: string[];
 }
+
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -69,7 +71,11 @@ serve(async (req) => {
 
     if (!activities || activities.length === 0) {
       return new Response(
-        JSON.stringify({ patterns: [], message: "No activities found for analysis" }),
+        JSON.stringify({
+          patterns: [],
+          burnout: assessBurnout([]),
+          message: "No activities found for analysis",
+        }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
@@ -126,13 +132,16 @@ serve(async (req) => {
 
     // Detect productivity trends
     const dailyProductivity: Record<string, number[]> = {};
+    /** Horas ativas por dia, alimentadas pelo mesmo laco (burnout). */
+    const dailyActiveSeconds: Record<string, number> = {};
     activities.forEach((a) => {
       const ts = a.recorded_at ?? a.created_at;
       if (!ts) return;
       const active = Number(a.active_time_seconds ?? 0);
       const idle = Number(a.idle_time_seconds ?? 0);
+      const day = ts.split("T")[0];
+      dailyActiveSeconds[day] = (dailyActiveSeconds[day] ?? 0) + active;
       if (active + idle > 0) {
-        const day = ts.split("T")[0];
         if (!dailyProductivity[day]) dailyProductivity[day] = [];
         dailyProductivity[day].push((active / (active + idle)) * 100);
       }
@@ -142,6 +151,7 @@ serve(async (req) => {
       .map(([day, scores]) => ({
         day,
         avg: scores.reduce((a, b) => a + b, 0) / scores.length,
+        activeHours: Number(((dailyActiveSeconds[day] ?? 0) / 3600).toFixed(2)),
       }))
       .sort((a, b) => a.day.localeCompare(b.day));
 
@@ -201,6 +211,13 @@ serve(async (req) => {
     return new Response(
       JSON.stringify({
         patterns,
+        burnout: assessBurnout(
+          dailyAverages.map((d) => ({
+            day: d.day,
+            activeHours: d.activeHours,
+            productivity: d.avg,
+          }))
+        ),
         metadata: {
           employeeName,
           analysisPeriod,
