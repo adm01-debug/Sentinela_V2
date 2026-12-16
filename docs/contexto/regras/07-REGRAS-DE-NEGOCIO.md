@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `646d1d3101` · branch `main` · 2026-12-16 20:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35508ce085` · branch `main` · 2026-12-16 21:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1090,6 +1090,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AppRuleCategory | productivity \| communication \| entertainment \| development \| other | `src/hooks/useApplicationRules.ts` |
 | AUDIT_QUERY_KEY | "audit-trail" | `src/hooks/useAuditTrail.ts` |
 | AUDIT_ACTIONS | "create", "update", "delete", "view", "export" | `src/hooks/useAuditTrail.ts` |
+| BurnoutLevel | low \| moderate \| high | `src/hooks/useBehaviorPatterns.ts` |
 | BulkActionType | delete \| archive \| restore \| update \| export \| duplicate \| assign \| tag \| status | `src/hooks/useBulkActions.ts` |
 | ExportFormat | png \| svg \| pdf \| csv | `src/hooks/useChartExport.ts` |
 | ColorBlindMode | none \| protanopia \| deuteranopia \| tritanopia \| achromatopsia | `src/hooks/useColorBlindMode.tsx` |
@@ -1272,6 +1273,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SoundType | chime \| alert \| alarm \| bell \| none | `src/utils/notificationSound.ts` |
 | Severity | low \| medium \| high \| critical | `supabase/functions/_shared/agentEvents.ts` |
 | BEHAVIORAL_FEATURES | "daily_keystrokes", "daily_clicks", "daily_apps_used", "weekend_activity_ratio", "night_activity_ratio", "clipboard_dlp_matches_per_day", "screenshot_violations_per_day", "work_hours_start", "work_hours_end", | `supabase/functions/_shared/behavioralFeatures.ts` |
+| BurnoutLevel | low \| moderate \| high | `supabase/functions/_shared/burnout.ts` |
 | DlpSeverity | low \| medium \| high \| critical | `supabase/functions/_shared/dlpAlert.ts` |
 | END_REASONS | "user_stopped", "viewer_stopped", "os_stopped", "max_duration", "agent_shutdown", "error", | `supabase/functions/_shared/liveViewSessions.ts` |
 | Plan | free \| starter \| professional \| enterprise | `supabase/functions/_shared/rateLimitTiered.ts` |
@@ -2411,6 +2413,9 @@ _nenhum item encontrado_
 | `TIME_FORMAT` | `'HH:mm'` | `src/utils/constants.ts` |
 | `NIGHT_START_HOUR` | `22` | `supabase/functions/_shared/behavioralFeatures.ts` |
 | `NIGHT_END_HOUR` | `6` | `supabase/functions/_shared/behavioralFeatures.ts` |
+| `BURNOUT_LONG_DAY_HOURS` | `10` | `supabase/functions/_shared/burnout.ts` |
+| `BURNOUT_LONG_DAY_SHARE` | `0.5` | `supabase/functions/_shared/burnout.ts` |
+| `BURNOUT_PRODUCTIVITY_DROP` | `10` | `supabase/functions/_shared/burnout.ts` |
 | `DLP_ALERT_MIN_SEVERITY` | `"high"` | `supabase/functions/_shared/dlpAlert.ts` |
 | `STUN` | `"stun:stun.l.google.com:19302"` | `supabase/functions/_shared/iceServers_test.ts` |
 | `CONSENT_WINDOW_MS` | `5` | `supabase/functions/_shared/liveViewSessions.ts` |
@@ -3056,7 +3061,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2468 testes em 200 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2471 testes em 200 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3142,6 +3147,7 @@ _nenhum item encontrado_
 | `src/test/forensics-custody-wiring.test.ts` | 9 | forensics - pacote de custodia da prova · cria as tabelas do pacote com RLS e GRANT · exige admin nas RPCs que criam e verificam o pacote · o hash cobre a ordem e o recorte, nao so as linhas … |
 | `src/test/plan-change-requests.test.tsx` | 9 | usePlanChangeRequests · expõe o pedido pendente do usuário · grava o pedido com empresa, plano atual e status padrão do banco · não duplica pedido pendente: 23505 vira aviso, não erro … |
 | `src/test/rate-limit-front-consume.test.tsx` | 9 | toRateLimitState · le a linha devolvida por consume_rate_limit (TABLE vem como array) · linha vazia nao bloqueia: sem controle, libera degradado · liberado() nunca bloqueia … |
+| `src/components/__tests__/BehaviorPatternsPanel.test.tsx` | 8 | BehaviorPatternsPanel · analisa ao abrir e mostra o estado vazio · repassa o nome do funcionário para o filtro do backend · lista o padrão com tipo, confiança, frequência e recomendações … |
 | `src/hooks/__tests__/useActivityHeatmap.test.tsx` | 8 | summarizeAuditRows · agrega por dia da semana e hora no fuso de Sao Paulo · joga o evento para o dia anterior quando passa da meia-noite em UTC · descarta data invalida em vez de gravar celula no dia 0 … |
 | `src/test/api-monitor.test.ts` | 8 | apiMonitor · records a query metric · flags slow queries · tracks async operations … |
 | `src/test/dashboard-fuso-horario.test.tsx` | 8 | data civil local · localDateISO devolve o dia LOCAL, não o dia UTC · windowDates termina em hoje (local) e tem exatamente  · eixo X dos gráficos às 22:30 de Brasília … |
@@ -3177,7 +3183,6 @@ _nenhum item encontrado_
 | `desktop-agent/src/services/dlp/fingerprintMatcher.test.ts` | 5 | paridade cliente -> desktop · constantes iguais as do cliente · normalizeText colapsa espacos e apara pontas · hashes identicos: ${name} … |
 | `src/components/__tests__/AIInsightsPanel.test.tsx` | 5 | AIInsightsPanel · gera insights ao abrir pedindo apenas os tipos suportados · lista o insight com tipo, severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/AnomalyDetectionPanel.test.tsx` | 5 | AnomalyDetectionPanel · analisa ao abrir e mostra o estado vazio · lista a anomalia com severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
-| `src/components/__tests__/BehaviorPatternsPanel.test.tsx` | 5 | BehaviorPatternsPanel · analisa ao abrir e mostra o estado vazio · repassa o nome do funcionário para o filtro do backend · lista o padrão com tipo, confiança, frequência e recomendações … |
 | `src/hooks/__tests__/useActivityTimeline.test.tsx` | 5 | useActivityTimeline · le do settings_audit_log, nao do activity_logs obsoleto · filtra pelo colaborador e por entity_type employees · com data, recorta o dia inteiro no fuso de Sao Paulo … |
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
 | `src/pages/__tests__/Monitoring.test.tsx` | 5 | MonitoringPage · renders correctly · renders stats · renders employee grid … |

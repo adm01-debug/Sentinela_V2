@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "646d1d3101e29c79c583c171aa8dcc45b88cf900",
+  "sha": "35508ce0857437c449b2fd66320c9fed79a5cdb7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-16 20:44 UTC",
-  "files_total": 2208,
-  "code_files": 1861,
-  "code_lines": 239880
+  "generated_at": "2026-12-16 21:20 UTC",
+  "files_total": 2211,
+  "code_files": 1864,
+  "code_lines": 240235
  },
  "version": "1.3.2",
- "facts_hash": "2ae8258d527137f2",
+ "facts_hash": "a1f6eedc603c68ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 987,
-   ".tsx": 627,
+   ".ts": 989,
+   ".tsx": 628,
    ".sql": 195,
    ".mjs": 38,
    ".py": 6,
@@ -29376,7 +29376,7 @@
      "generate-insights"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "/alerts/:id",
@@ -32867,7 +32867,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 392,
+  "components_count": 393,
   "hooks": [
    {
     "name": "useContacts",
@@ -36398,8 +36398,8 @@
   },
   {
    "module": "src/components",
-   "files": 392,
-   "lines": 45541,
+   "files": 393,
+   "lines": 45653,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -36434,6 +36434,7 @@
     "BehaviorPatternsPanel.tsx: BehaviorPatternsPanelProps, BehaviorPatternsPanel",
     "BlockedIPsPanel.tsx: BlockedIPsPanel",
     "Breadcrumbs.tsx: Breadcrumbs",
+    "BurnoutCard.tsx: BurnoutCardProps, BurnoutCard",
     "Cards.tsx: InfoCard",
     "CommandPalette.tsx: CommandPalette",
     "ConfirmDialog.tsx: ConfirmDialog",
@@ -36455,8 +36456,7 @@
     "LanguageSwitcher.tsx: LanguageSwitcher",
     "LiveViewCard.tsx: LiveViewCard",
     "LoadingState.tsx: Spinner, LoadingState",
-    "LocationMap.tsx: LocationMap",
-    "MFAEnroll.tsx: MFAEnroll"
+    "LocationMap.tsx: LocationMap"
    ],
    "docs": [
     "Cards.tsx: Cards re-export",
@@ -36524,6 +36524,7 @@
     "src/components/BehaviorPatternsPanel.tsx",
     "src/components/BlockedIPsPanel.tsx",
     "src/components/Breadcrumbs.tsx",
+    "src/components/BurnoutCard.tsx",
     "src/components/Cards.tsx",
     "src/components/CommandPalette.tsx",
     "src/components/ConfirmDialog.tsx",
@@ -36585,8 +36586,7 @@
     "src/components/ViolationsTrendChart.tsx",
     "src/components/VirtualList.tsx",
     "src/components/VirtualizedTable.tsx",
-    "src/components/WelcomeBanner.tsx",
-    "src/components/index.ts"
+    "src/components/WelcomeBanner.tsx"
    ]
   },
   {
@@ -36713,7 +36713,7 @@
   {
    "module": "src/hooks",
    "files": 515,
-   "lines": 41859,
+   "lines": 41881,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38029,8 +38029,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 121,
-   "lines": 21051,
+   "files": 123,
+   "lines": 21272,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38103,6 +38103,7 @@
     "agentEvents.ts: USB_PREFIX, PRINTSCREEN_PREFIX, Severity, AgentViolation, violationFromActiveWindow, KeystrokeEvent",
     "auth.ts: verifyAuth, requireUserOrServiceRole, requireServiceRole, requireCronOrServiceRole, companyScope, callerCompanyId",
     "behavioralFeatures.ts: BEHAVIORAL_FEATURES, BehavioralFeature, NIGHT_START_HOUR, NIGHT_END_HOUR, KeystrokeRow, ClickRow",
+    "burnout.ts: BurnoutDay, BurnoutSignal, BurnoutLevel, BurnoutAssessment, assessBurnout",
     "cors.ts: corsHeaders, handleCors",
     "dlpAlert.ts: DLP_ALERT_MIN_SEVERITY, DlpSeverity, DlpIncidentLike, ViolationAlertPayload, normalizeSeverity, shouldAlert",
     "env.ts: CredencialAusente, SEGREDOS, lerCredencial, temCredencial, credencialAusente, acaoDeEntrega",
@@ -38136,12 +38137,12 @@
     "capturePath.ts: resolveStoragePath"
    ],
    "docs": [
+    "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
     "halfSpaceTrees.ts: Half-Space Trees (HST) — streaming variant of Isolation Forest. Anomaly score in [0,1]: higher = more anomalous. No external dependencies; works in Deno edge runtime. Reference: Tan, Ting, Liu (2011) \"Fast Anomaly Detection for Streaming Data\"",
     "iceServers.ts: Lista de ICE servers entregue ao browser pelo live view. O `RTCPeerConnection` ignora em silencio um servidor sem `urls`, entao entrada malformada em TURN_CREDENTIALS vira \"live view nao conecta\" sem nenhum erro visivel. Aqui a entrada e normalizada e o descarte e reportado.",
     "liveViewSessions.ts: Regras de sessao do Live View compartilhadas entre o lado-agente (`live-view-agent`) e os testes. O contrato (`docs/agent/live-view.md`) exige que o agente ignore `offer` de sessao expirada, de outro agente/empresa ou ja encerrada, e que a sessao nunca passe de 30 min. Sem isso um `offer` forjado nu …",
     "rateLimiting.ts: ============================================================ RATE LIMITING MODULE Shared rate limiting utilities for Edge Functions ============================================================",
-    "reportAccess.ts: Quem pode agir sobre uma linha de `reports`. A edge generate-report roda com service_role, que ignora RLS, e o corpo da requisicao carrega um reportId arbitrario — sem esta checagem qualquer usuario autenticado lia o tipo do relatorio de outra empresa e reescrevia o status dele. A regra abaixo espel …",
-    "scim.ts: Núcleo do SCIM 2.0 (RFC 7643/7644). Fica fora do `index.ts` de propósito: é a parte que decide o que o IdP escreve no banco, e por isso precisa ser testável sem rede. O `index.ts` só faz HTTP, autenticação e I/O."
+    "reportAccess.ts: Quem pode agir sobre uma linha de `reports`. A edge generate-report roda com service_role, que ignora RLS, e o corpo da requisicao carrega um reportId arbitrario — sem esta checagem qualquer usuario autenticado lia o tipo do relatorio de outra empresa e reescrevia o status dele. A regra abaixo espel …"
    ],
    "deps": [
     "https:",
@@ -38157,6 +38158,8 @@
     "supabase/functions/_shared/auth_test.ts",
     "supabase/functions/_shared/behavioralFeatures.ts",
     "supabase/functions/_shared/behavioralFeatures_test.ts",
+    "supabase/functions/_shared/burnout.ts",
+    "supabase/functions/_shared/burnout_test.ts",
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/dlpAlert.ts",
     "supabase/functions/_shared/dlpAlert_test.ts",
@@ -38228,9 +38231,7 @@
     "supabase/functions/generate-report/index.ts",
     "supabase/functions/get-mapbox-token/index.ts",
     "supabase/functions/health-check/index.ts",
-    "supabase/functions/ingest-file-transfer/index.ts",
-    "supabase/functions/live-view-agent/index.ts",
-    "supabase/functions/live-view-authorize/index.ts"
+    "supabase/functions/ingest-file-transfer/index.ts"
    ]
   },
   {
@@ -43893,6 +43894,11 @@
     "values": "\"create\", \"update\", \"delete\", \"view\", \"export\""
    },
    {
+    "file": "src/hooks/useBehaviorPatterns.ts",
+    "name": "BurnoutLevel",
+    "values": "low | moderate | high"
+   },
+   {
     "file": "src/hooks/useBulkActions.ts",
     "name": "BulkActionType",
     "values": "delete | archive | restore | update | export | duplicate | assign | tag | status"
@@ -44801,6 +44807,11 @@
     "file": "supabase/functions/_shared/behavioralFeatures.ts",
     "name": "BEHAVIORAL_FEATURES",
     "values": "\"daily_keystrokes\", \"daily_clicks\", \"daily_apps_used\", \"weekend_activity_ratio\", \"night_activity_ratio\", \"clipboard_dlp_matches_per_day\", \"screenshot_violations_per_day\", \"work_hours_start\", \"work_hours_end\","
+   },
+   {
+    "file": "supabase/functions/_shared/burnout.ts",
+    "name": "BurnoutLevel",
+    "values": "low | moderate | high"
    },
    {
     "file": "supabase/functions/_shared/dlpAlert.ts",
@@ -56711,6 +56722,21 @@
     "value": "6"
    },
    {
+    "file": "supabase/functions/_shared/burnout.ts",
+    "name": "BURNOUT_LONG_DAY_HOURS",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/_shared/burnout.ts",
+    "name": "BURNOUT_LONG_DAY_SHARE",
+    "value": "0.5"
+   },
+   {
+    "file": "supabase/functions/_shared/burnout.ts",
+    "name": "BURNOUT_PRODUCTIVITY_DROP",
+    "value": "10"
+   },
+   {
     "file": "supabase/functions/_shared/dlpAlert.ts",
     "name": "DLP_ALERT_MIN_SEVERITY",
     "value": "\"high\""
@@ -64135,6 +64161,18 @@
    {
     "file": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
     "name": "mostra o erro e permite tentar de novo"
+   },
+   {
+    "file": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+    "name": "BehaviorPatternsPanel - burnout"
+   },
+   {
+    "file": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+    "name": "mostra o card de burnout com os sinais quando o risco nao e baixo"
+   },
+   {
+    "file": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+    "name": "nao mostra o card quando o risco e baixo"
    },
    {
     "file": "src/components/charts/__tests__/AreaChart.test.tsx",
@@ -92966,7 +93004,7 @@
   },
   "src/components/BehaviorPatternsPanel.tsx": {
    "path": "src/components/BehaviorPatternsPanel.tsx",
-   "lines": 128,
+   "lines": 131,
    "exports": [
     "interface BehaviorPatternsPanelProps",
     "const BehaviorPatternsPanel"
@@ -92993,6 +93031,14 @@
    "lines": 44,
    "exports": [
     "function Breadcrumbs"
+   ]
+  },
+  "src/components/BurnoutCard.tsx": {
+   "path": "src/components/BurnoutCard.tsx",
+   "lines": 52,
+   "exports": [
+    "interface BurnoutCardProps",
+    "const BurnoutCard"
    ]
   },
   "src/components/Cards.tsx": {
@@ -93842,14 +93888,17 @@
   },
   "src/components/__tests__/BehaviorPatternsPanel.test.tsx": {
    "path": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
-   "lines": 82,
+   "lines": 139,
    "is_test": true,
    "tests": [
     "BehaviorPatternsPanel",
     "analisa ao abrir e mostra o estado vazio",
     "repassa o nome do funcionário para o filtro do backend",
     "lista o padrão com tipo, confiança, frequência e recomendações",
-    "mostra o erro e permite tentar de novo"
+    "mostra o erro e permite tentar de novo",
+    "BehaviorPatternsPanel - burnout",
+    "mostra o card de burnout com os sinais quando o risco nao e baixo",
+    "nao mostra o card quando o risco e baixo"
    ]
   },
   "src/components/admin/ChaosCoverageCard.tsx": {
@@ -99086,14 +99135,23 @@
   },
   "src/hooks/useBehaviorPatterns.ts": {
    "path": "src/hooks/useBehaviorPatterns.ts",
-   "lines": 52,
+   "lines": 74,
    "exports": [
     "interface BehaviorPattern",
+    "type BurnoutLevel",
+    "interface BurnoutSignal",
+    "interface BurnoutAssessment",
     "interface UseBehaviorPatternsOptions",
     "function useBehaviorPatterns"
    ],
    "invokes": [
     "behavior-pattern"
+   ],
+   "enums": [
+    {
+     "name": "BurnoutLevel",
+     "values": "low | moderate | high"
+    }
    ],
    "status_values": [
     {
@@ -124722,6 +124780,42 @@
     "\"Sem dado\" nao pode ser 0: com 0, work_hours_start/end significam \"jornada"
    ]
   },
+  "supabase/functions/_shared/burnout.ts": {
+   "path": "supabase/functions/_shared/burnout.ts",
+   "lines": 118,
+   "exports": [
+    "interface BurnoutDay",
+    "interface BurnoutSignal",
+    "type BurnoutLevel",
+    "interface BurnoutAssessment",
+    "function assessBurnout"
+   ],
+   "enums": [
+    {
+     "name": "BurnoutLevel",
+     "values": "low | moderate | high"
+    }
+   ],
+   "params": [
+    {
+     "name": "BURNOUT_LONG_DAY_HOURS",
+     "value": "10"
+    },
+    {
+     "name": "BURNOUT_LONG_DAY_SHARE",
+     "value": "0.5"
+    },
+    {
+     "name": "BURNOUT_PRODUCTIVITY_DROP",
+     "value": "10"
+    }
+   ],
+   "doc": "------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …"
+  },
+  "supabase/functions/_shared/burnout_test.ts": {
+   "path": "supabase/functions/_shared/burnout_test.ts",
+   "lines": 87
+  },
   "supabase/functions/_shared/cors.ts": {
    "path": "supabase/functions/_shared/cors.ts",
    "lines": 13,
@@ -126392,7 +126486,7 @@
   },
   "supabase/functions/behavior-pattern/index.ts": {
    "path": "supabase/functions/behavior-pattern/index.ts",
-   "lines": 221,
+   "lines": 237,
    "tables": [
     {
      "table": "keystroke_logs",
@@ -131080,10 +131174,25 @@
   }
  },
  "git": {
-  "sha": "646d1d3101e29c79c583c171aa8dcc45b88cf900",
+  "sha": "35508ce0857437c449b2fd66320c9fed79a5cdb7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "35508ce08",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(behavior-pattern): metrica de burnout com sinais e alerta na tela (#659)",
+    "files": [
+     "src/components/BehaviorPatternsPanel.tsx",
+     "src/components/BurnoutCard.tsx",
+     "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+     "src/hooks/useBehaviorPatterns.ts",
+     "supabase/functions/_shared/burnout.ts",
+     "supabase/functions/_shared/burnout_test.ts",
+     "supabase/functions/behavior-pattern/index.ts"
+    ]
+   },
    {
     "sha": "646d1d310",
     "date": "2026-12-16",
@@ -131417,18 +131526,6 @@
      "docs/pendencias/_linha-de-base.md",
      "scripts/ci/prettier-baseline.json"
     ]
-   },
-   {
-    "sha": "67f6fce6d",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(api-docs): pagina /docs/api para de prometer uma API que nao existe (#637)",
-    "files": [
-     "public/openapi.yaml",
-     "scripts/ci/prettier-baseline.json",
-     "src/pages/ApiDocsPage.tsx",
-     "src/test/api-docs-page.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -131501,15 +131598,15 @@
     2
    ],
    [
-    "scripts/ci/prettier-baseline.json",
-    2
-   ],
-   [
-    "desktop-agent/src/services/fileTransferWatcher.print.test.ts",
+    "src/components/BehaviorPatternsPanel.tsx",
     1
    ],
    [
-    "desktop-agent/src/services/fileTransferWatcher.ts",
+    "src/components/BurnoutCard.tsx",
+    1
+   ],
+   [
+    "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `646d1d3101` · branch `main` · 2026-12-16 20:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35508ce085` · branch `main` · 2026-12-16 21:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -252,6 +252,7 @@
 | `AppRuleCategory` (TS) | productivity \| communication \| entertainment \| development \| other |  | `src/hooks/useApplicationRules.ts` |
 | `AUDIT_QUERY_KEY` (TS) | "audit-trail" |  | `src/hooks/useAuditTrail.ts` |
 | `AUDIT_ACTIONS` (TS) | "create", "update", "delete", "view", "export" |  | `src/hooks/useAuditTrail.ts` |
+| `BurnoutLevel` (TS) | low \| moderate \| high |  | `src/hooks/useBehaviorPatterns.ts` |
 | `BulkActionType` (TS) | delete \| archive \| restore \| update \| export \| duplicate \| assign \| tag \| status |  | `src/hooks/useBulkActions.ts` |
 | `ExportFormat` (TS) | png \| svg \| pdf \| csv |  | `src/hooks/useChartExport.ts` |
 | `ColorBlindMode` (TS) | none \| protanopia \| deuteranopia \| tritanopia \| achromatopsia |  | `src/hooks/useColorBlindMode.tsx` |
@@ -306,8 +307,7 @@
 | `InsightSeverity` (TS) | positive \| warning \| critical \| info |  | `src/hooks/useWeeklyProductivityInsights.ts` |
 | `WEEKDAYS` (TS) | { value: 1, label: "Segunda", short: "Seg" }, { value: 2, label: "Terça", short: "Ter" }, { value: 3, label: "Quarta", short: "Qua" }, { value: 4, label: "Quinta", short: "Qui" }, { value: 5, label: "Sexta", short: "Sex" }, { value: 6, label: "Sábado", short: "Sáb" }, { value: 0, label: "Domingo", s … |  | `src/hooks/useWorkSchedulesPage.ts` |
 | `SupportedLanguage` (TS) | pt-BR \| en-US \| es \| fr \| de \| it |  | `src/i18n/index.ts` |
-| `RiskLevel` (TS) | low \| medium \| high \| critical |  | `src/lib/uebaLevels.ts` |
-| … +136 linhas — lista completa em `context.json` | | | |
+| … +138 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
