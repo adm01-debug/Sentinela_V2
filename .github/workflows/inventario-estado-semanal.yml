@@ -34,12 +34,17 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "20"
 
       - name: Instalar ripgrep (gerar-repo.mjs chama `rg`, ausente no runner)
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ripgrep
+
+      # format-ratchet.mjs (job `lint` do ci.yml) reprova arquivo novo fora do padrao, e o
+      # gerador escreve JSON compacto: sem este passo toda PR semanal fica com `lint` vermelho.
+      - name: Instalar dependencias (prettier)
+        run: npm ci --no-audit --no-fund
 
       - name: Inventário das edge functions (lado repositório)
         run: node scripts/inventario/gerar-repo.mjs < /dev/null
@@ -70,6 +75,8 @@ jobs:
         id: mudou
         run: |
           set -euo pipefail
+          npx prettier --write inventario/estado/edges.json inventario/estado/rotas.json
+          if [ -f inventario/estado/banco.json ]; then npx prettier --write inventario/estado/banco.json; fi
           A="$(node scripts/inventario/mudou-conteudo.mjs inventario/estado/edges.json)"
           B="$(node scripts/inventario/mudou-conteudo.mjs inventario/estado/rotas.json)"
           C=false

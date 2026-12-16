@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 import { logger } from "@/lib/logger";
+import { APP_SERVICE_WORKER } from "@/lib/serviceWorker";
 
 export interface PushNotificationPayload {
   title: string;
@@ -12,7 +13,6 @@ export interface PushNotificationPayload {
   actions?: { action: string; title: string; icon?: string }[];
 }
 
-const SERVICE_WORKER_PATH = "/push-sw.js";
 const NOTIFICATION_ICON = "/pwa-192x192.png";
 
 function getVapidPublicKey(): string {
@@ -48,7 +48,7 @@ let registrationPromise: Promise<ServiceWorkerRegistration> | null = null;
  */
 export async function ensurePushRegistration(): Promise<ServiceWorkerRegistration> {
   registrationPromise = navigator.serviceWorker
-    .register(SERVICE_WORKER_PATH, { scope: "/" })
+    .register(APP_SERVICE_WORKER, { scope: "/" })
     .then(async (registration) => {
       await navigator.serviceWorker.ready;
       return registration.active ? registration : await navigator.serviceWorker.ready;

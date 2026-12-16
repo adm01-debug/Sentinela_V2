@@ -1,160 +1,65 @@
 # Audit Trail Guide
 
-## Overview
-Comprehensive audit logging for compliance and security.
+> **Uma tabela, escrito por trigger.** `public.audit_logs` guarda alteracao de cadastro feita pelo
+> usuario. Nao existe SIEM, S3 nem Glacier, e eventos de autenticacao (`login_success`,
+> `login_failure`, `2fa_enabled`) **nao sao registrados aqui**: quem cuida disso e o Supabase Auth,
+> que nao emite trigger para esta tabela.
 
-## Audit Events
+## Estrutura
 
-### Authentication Events
-| Event | Description | Data Captured |
-|-------|-------------|---------------|
-| login_success | Successful login | user_id, ip, user_agent |
-| login_failure | Failed login attempt | email, ip, reason |
-| logout | User logout | user_id, session_id |
-| password_change | Password updated | user_id, changed_by |
-| 2fa_enabled | 2FA activated | user_id |
-| 2fa_disabled | 2FA deactivated | user_id, reason |
+Colunas reais (medidas em 15/12/2026): `id`, `user_id`, `user_email`, `user_role`, `action`,
+`entity_type`, `entity_id`, `entity_name`, `old_values`, `new_values`, `changes`, `ip_address`,
+`user_agent`, `request_id`, `module`, `description`, `severity`, `created_at`, `chain_seq`,
+`prev_hash`, `record_hash`, `redacted_at`, `redaction_reason`.
 
-### Data Access Events
-| Event | Description | Data Captured |
-|-------|-------------|---------------|
-| data_export | Data exported | user_id, data_type, count |
-| report_generated | Report created | user_id, report_type |
-| screenshot_viewed | Screenshot accessed | user_id, screenshot_id |
-| employee_data_accessed | Employee info viewed | viewer_id, employee_id |
+`chain_seq`/`prev_hash`/`record_hash` formam **encadeamento por hash**: cada linha referencia o hash
+da anterior, entao alterar uma linha antiga quebra a cadeia. Em 15/12/2026 as 3 linhas existentes
+tinham `record_hash` preenchido.
 
-### Administrative Events
-| Event | Description | Data Captured |
-|-------|-------------|---------------|
-| user_created | New user added | user_id, created_by |
-| user_deleted | User removed | user_id, deleted_by |
-| role_changed | Permission update | user_id, old_role, new_role |
-| settings_modified | Config changed | setting_key, old_value, new_value |
+## Quem escreve
 
-## Implementation
+11 triggers ativos, todos por `audit_trigger_func` (`20261127150000_ligar_triggers_de_auditoria.sql`):
 
-### Audit Logger
-```typescript
-interface AuditEvent {
-  event: string;
-  userId?: string;
-  targetId?: string;
-  targetType?: string;
-  ip?: string;
-  userAgent?: string;
-  details?: Record<string, any>;
-  timestamp: Date;
-}
+| Tabela               | Trigger                                                                                                                                 |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `employees`          | `audit_employees`                                                                                                                       |
+| `teams`              | `audit_teams`                                                                                                                           |
+| `violation_rules`    | `audit_violation_rules`                                                                                                                 |
+| `work_schedules`     | `audit_work_schedules`                                                                                                                  |
+| `employee_schedules` | `audit_employee_schedules`                                                                                                              |
+| `geofences`          | `audit_geofences`                                                                                                                       |
+| `profiles`           | `audit_profiles`                                                                                                                        |
+| `departments`        | `audit_departments`                                                                                                                     |
+| `webhooks`           | `audit_webhooks` (INSERT/DELETE) e `audit_webhooks_update` (UPDATE, ignorando `last_status`, `last_response_code`, `last_triggered_at`) |
+| `user_roles`         | `audit_user_roles`                                                                                                                      |
 
-class AuditLogger {
-  async log(event: AuditEvent): Promise<void> {
-    // Store in database
-    await db.auditLogs.create({ data: event });
-    
-    // Also log to structured logging
-    logger.info({ type: "audit", ...event });
-    
-    // Send to SIEM if configured
-    if (siemEnabled) {
-      await siem.send(event);
-    }
-  }
-}
+Escrita administrativa direta: `supabase/functions/admin-remove-user`, `supabase/functions/delete-user-data`
+e `supabase/functions/_shared/lgpdPurge.ts` (apagamento LGPD).
 
-export const auditLogger = new AuditLogger();
-```
+## Quem le
 
-### Middleware Integration
-```typescript
-// Automatic audit logging for API requests
-function auditMiddleware(eventType: string) {
-  return async (req: Request, res: Response, next: NextFunction) => {
-    const startTime = Date.now();
-    
-    res.on("finish", async () => {
-      await auditLogger.log({
-        event: eventType,
-        userId: req.user?.id,
-        ip: req.ip,
-        userAgent: req.headers["user-agent"],
-        details: {
-          method: req.method,
-          path: req.path,
-          statusCode: res.statusCode,
-          duration: Date.now() - startTime,
-        },
-        timestamp: new Date(),
-      });
-    });
-    
-    next();
-  };
-}
-```
+- `src/hooks/useAuditTrail.ts:189-194` — 200 ultimas linhas (`created_at` desc).
+- `src/components/audit/AuditTrailPanel.tsx` — a tela.
+- SELECT e **admin-only**: policy `Admins can view audit logs` com
+  `has_role(auth.uid(), 'admin'::app_role)`; `service_role` tem acesso total. Confere no banco,
+  nenhuma policy libera `authenticated` sem ser admin.
 
-## Querying Audit Logs
+## O que nao entra na trilha
 
-### Search API
-```typescript
-// GET /api/audit-logs
-interface AuditSearchParams {
-  userId?: string;
-  event?: string;
-  startDate?: string;
-  endDate?: string;
-  ip?: string;
-  page?: number;
-  limit?: number;
-}
+| Evento ausente                 | Motivo                                             |
+| ------------------------------ | -------------------------------------------------- |
+| login, logout, falha de login  | acontece no GoTrue, sem trigger em `audit_logs`    |
+| ativacao/desativacao de MFA    | idem                                               |
+| exportacao de dado / DSAR      | registrado em `dsar_requests`, nao em `audit_logs` |
+| leitura de dado (view de tela) | nenhuma instrumentacao de leitura                  |
 
-// Example queries
-GET /api/audit-logs?event=login_failure&startDate=2024-01-01
-GET /api/audit-logs?userId=usr_123&event=data_export
-```
+## Retencao
 
-### SQL Queries
-```sql
--- Failed logins in last 24 hours
-SELECT * FROM audit_logs 
-WHERE event = 'login_failure' 
-AND timestamp > NOW() - INTERVAL '24 hours'
-ORDER BY timestamp DESC;
-
--- User activity summary
-SELECT event, COUNT(*) as count 
-FROM audit_logs 
-WHERE user_id = 'usr_123' 
-GROUP BY event;
-```
-
-## Retention
-
-| Log Type | Retention | Storage |
-|----------|-----------|---------|
-| Authentication | 2 years | Database + S3 |
-| Data Access | 1 year | Database + S3 |
-| Administrative | 5 years | Database + S3 + Glacier |
-
-## Compliance Reports
-
-### Standard Reports
-- User access report (monthly)
-- Failed login report (weekly)
-- Data export report (monthly)
-- Administrative changes (weekly)
-
-### Export Format
-```json
-{
-  "reportType": "user_access",
-  "generatedAt": "2024-01-15T10:00:00Z",
-  "period": { "start": "2024-01-01", "end": "2024-01-31" },
-  "events": [...]
-}
-```
+Nao ha politica de retencao para `audit_logs`: as unicas linhas em `data_retention_policies` sao
+`recordings` (7 dias) e `file_transfers` (90 dias). A trilha cresce sem expurgo.
 
 ## Related Documentation
-- [COMPLIANCE_GUIDE.md](./COMPLIANCE_GUIDE.md)
-- [DATA_PRIVACY.md](./DATA_PRIVACY.md)
-- [LOGGING.md](./LOGGING.md)
 
+- [SECURITY_PRACTICES.md](./SECURITY_PRACTICES.md)
+- [AUTHENTICATION.md](./AUTHENTICATION.md)
+- [DATA_PRIVACY.md](./DATA_PRIVACY.md)

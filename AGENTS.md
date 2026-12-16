@@ -32,11 +32,13 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
 - Diagnóstico antes de patch: logs e estado real, ponto exato (arquivo:linha), causa; várias causas → liste
   todas, corrija a pedida.
 - Antes da PR: lint e teste **do que você tocou** (`npx eslint <arquivos>`, `npx vitest run <caminho>`).
-  Só erro seu conta. **A `main` está verde** (medido em `1b21b30`: workflow CI run 46220707579 e
-  workflow Deploy run 46220707500, ambos `success`; `npm test` = 115 arquivos / 2.104 testes passando;
-  `npx tsc --noEmit` sem erro; `node scripts/ci/lint-ratchet.mjs` = baseline 1.163, atual 1.163, 0 novas).
-  Lint e type-check entram no CI como **ratchet**: a dívida herdada está congelada em
-  `scripts/ci/*-baseline.json` e só **erro novo seu** quebra o job. Detalhe em `docs/agentes/github-ci.md`.
+  Só erro seu conta. **Os gates de código da `main` estão verdes** (medido em `05c372d`, 14/12/2026:
+  workflow `Lint` `success`). Lint e type-check entram no CI como **ratchet**: a dívida herdada está
+  congelada em `scripts/ci/*-baseline.json` e só **erro novo seu** quebra o job. Detalhe em
+  `docs/agentes/github-ci.md`. **`Deploy` e `Performance` não são veredito de código:** desde 13/12/2026
+  20:00 o deployment de produção está `DEPLOYMENT_PAUSED` (`https://sentinela-v2.vercel.app` responde 503
+  com o header `X-Vercel-Error: DEPLOYMENT_PAUSED`, medido em 14/12 05:58) — enquanto durar, os dois ficam
+  vermelhos na `main` sem nada quebrado no repositório; não "conserte" isso com empty commit.
 - "Pronto" = PR mergeada + deploy confirmado + comportamento verificado (log, query ou request real); faltou
   um → diga onde parou. O workflow `Deploy` **funciona** e é o caminho real: a cada push na `main` ele roda
   `migrate` (`supabase db push`), `deploy-functions` e `verify-production-deploy` — confirme pelo run do
@@ -72,7 +74,12 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
   branch e trabalho perdido.
 - Nunca commite em `main`. Só escreva em branch que **você** criou nesta sessão; branch alheia ou já
   existente é somente leitura. Antes do push, confira que o último commit é seu.
-  **`main` não tem branch protection** (API responde 404): a proibição é regra, não trava técnica.
+  **`main` TEM branch protection** (medido em 14/12/2026: `gh api repos/adm01-debug/Sentinela_V2/branches/main/protection`
+  responde 200 — este arquivo dizia "404"). São 17 checks obrigatórios (`build`, `lint`, `test`, `quality`,
+  `e2e`, `preview` e as guardas) e **`strict: true`**: a branch precisa estar atualizada com a `main` para
+  mergear, e é isso que produz `mergeState=BEHIND` — **rebase antes de pedir merge**. Também
+  `required_linear_history` (squash/rebase, nunca merge commit), `allow_force_pushes: false`,
+  `allow_deletions: false` e `enforce_admins: false` (admin consegue passar por cima — não faça).
 - PR aberta nos mesmos arquivos → pare e avise o dono (liste via `github_graphql`).
 - Branch de `main` atualizado: `claude/<fix|feat|chore|infra>-<slug>-<AAMMDD-HHMM>`.
 - Commit PT-BR, 1 atômico, `<tipo>(<escopo>): <assunto>`; tipos só os do `commitlint.config.cjs`
@@ -80,10 +87,10 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
   branch `infra` → `ci:`/`chore:`).
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência.
 - Mergeie sem aprovação (squash) PR sua pronta: sem conflito, escopo comum (front, edge, config).
-  **Auto-merge está desligado** neste repo, mas `delete_branch_on_merge=true` (medido em 10/12/2026 com
-  `gh api repos/adm01-debug/Sentinela_V2 --jq .delete_branch_on_merge`; este arquivo dizia `false`) — o
-  GitHub já apaga a branch sozinho ao mergear; tentar apagar de novo retorna 422 "Reference does not
-  exist", não é erro. **CI verde é o critério** — a `main` está verde, então job vermelho na sua PR é
+  **Auto-merge está LIGADO** (`allow_auto_merge=true`, medido em 14/12/2026 — este arquivo dizia
+  "desligado") e `delete_branch_on_merge=true`: `gh pr merge <n> --squash --auto --delete-branch` agenda o
+  merge para o momento em que os 17 checks obrigatórios ficarem verdes, e o GitHub apaga a branch sozinho
+  — tentar apagar de novo retorna 422 "Reference does not exist", não é erro. **CI verde é o critério** — a `main` está verde, então job vermelho na sua PR é
   dívida sua até prova em contrário; não mergeie no vermelho.
   **Deixe aberta e chame o dono**: DDL/migration em produção; CI/workflows, segredos, Dockerfile, k8s/Helm/
   Terraform; deleção de dado, arquitetura ou custo; conflito com PR de outro agente.
@@ -102,9 +109,12 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
   (`desktop-agent/src/config.ts:3`). MCPs "GESTÃO DE CLIENTES"/"GESTÃO DE PRODUTOS" são de outros produtos.
 - Diagnóstico = produção só leitura; teste = Postgres descartável. O dev server **aponta para produção**
   (não há desvio para banco local no client). DDL: arquivo → PR → merge → apply; nunca de branch aberta.
-- **O ledger `supabase_migrations.schema_migrations` não existe** e as 143 migrations não são rastreadas
-  (`ESTADO_ATUAL.md:263-264`): o banco ao vivo é a verdade, o repo é aproximação. Confirme estrutura por
-  `pg_get_functiondef`/`pg_indexes`/`information_schema`, nunca por leitura de migration.
+- **O ledger `supabase_migrations.schema_migrations` EXISTE e está em dia** (medido em 14/12/2026: 173
+  linhas × 173 arquivos em `supabase/migrations/`, 0 faltando e 0 extra). A frase anterior deste arquivo
+  ("não existe", ecoada de `ESTADO_ATUAL.md`) estava errada e custava conferência manual a cada deploy.
+  Consulta: `select version from supabase_migrations.schema_migrations order by 1`. O banco ao vivo segue
+  sendo a verdade da **estrutura** — confirme coluna, índice e policy por `pg_get_functiondef`,
+  `pg_indexes` e `information_schema`, nunca lendo a migration.
 - Destrutivo, segredos e rotação: só com o dono.
 
 ## Serviços
@@ -118,21 +128,25 @@ do dono. Mudou aqui → replique nos outros. O que é específico deste repo vem
 - **Agente desktop (Electron)** — ler `docs/agentes/desktop-agent.md` ao mexer em `desktop-agent/` ou na
   coleta. Windows-only, roda como administrador, aponta para outro projeto Supabase.
 - **Regras de domínio** — ler `docs/agentes/regras-dominio.md` ao mexer em permissões, papéis, dashboard
-  ou dados de seed. Resumo: guards liberam por sufixo de e-mail, `get_user_permissions` é stub vazio e os
-  gráficos do dashboard são constantes.
+  ou dados de seed. Resumo corrigido em 14/12/2026 — **as três frases anteriores eram falsas** e vinham
+  de `ESTADO_ATUAL.md`: **não há bypass por e-mail**, o `AdminGuard` aceita `role === "admin" || isAdmin`
+  (`src/guards/index.tsx:49`); **`get_user_permissions` é real**, faz join de `roles`/`role_permissions` e
+  devolve as 32 permissões; **os gráficos do dashboard são medidos**, montados em
+  `src/pages/DashboardPage.tsx:110-124` a partir de `productivity_logs`.
 - **Infra declarada e inerte** (Docker, k8s, Helm, Terraform, Prometheus, Grafana, Sentry, Codecov,
   semantic-release): nenhum workflow a aciona e boa parte está quebrada. Não "conserte" o que não foi
   pedido — registre em "Próximos passos".
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
 
-- Vite + React 19 + TS (`src/`), Supabase (`supabase/functions/` com 55 edges, `supabase/migrations/` com
-  143 SQL), Playwright (`e2e/`, 1 spec), Electron (`desktop-agent/`), **npm** (Node 20).
+- Vite + React 19 + TS (`src/`), Supabase (`supabase/functions/` com **59** edges — 60 pastas, uma é
+  `_shared` — e `supabase/migrations/` com **173** SQL), Playwright (`e2e/`, **5** specs), Electron
+  (`desktop-agent/`), **npm** (Node 20). Contagens medidas em 14/12/2026.
 - **`npm ci`** (é o que o CI usa e funciona; `npm install --legacy-peer-deps` **omite a peer dep
   `@testing-library/dom`** e faz `tsc --noEmit` acusar ~111 erros falsos em `*.test.tsx`);
   `npx tsc --noEmit`; `npx eslint src/ --max-warnings 0` (**não** `npm run lint`: usa `--ext`, inválido no
   flat config); `npx vitest run <caminho>` (config do vitest mora em `vite.config.ts:41-48`);
-  `npx playwright test` (ciente de que o config aponta 5173 e o Vite serve 8081);
+  `npx playwright test` (`playwright.config.ts:11` e `vite.config.ts:55` apontam a mesma porta, 8081);
   `npm run build` exige o binário **bun** e regrava `audit_report.pdf`.
 - Antes de qualquer tarefa: `ESTADO_ATUAL.md` (estado real medido, marcado VERIFICADO/NAO_VERIFICADO) e
   `docs/agentes/mapa-repo.md`. `README.md` e `docs/` estão desatualizados e se contradizem.
@@ -167,4 +181,4 @@ O outro inventário gerado é `inventario/estado/` (na `main`, publicado pela br
 
 Os dois são retratos do **código**; para o banco vivo use o MCP. `docs/agentes/mapa-repo.md` continua
 valendo como mapa escrito à mão, e `ESTADO_ATUAL.md` antes de concluir qualquer coisa sobre o banco.
-`src/hooks/` tem 503 arquivos planos (`find src/hooks -maxdepth 1 -type f | wc -l`) — procure antes de criar.
+`src/hooks/` tem 504 arquivos planos (`find src/hooks -maxdepth 1 -type f | wc -l`) — procure antes de criar.

@@ -5882,6 +5882,44 @@ export type Database = {
         };
         Relationships: [];
       };
+      company_rate_limit_overrides: {
+        Row: {
+          company_id: string;
+          created_at: string;
+          endpoint: string;
+          max_requests: number;
+          note: string | null;
+          updated_at: string;
+          window_seconds: number | null;
+        };
+        Insert: {
+          company_id: string;
+          created_at?: string;
+          endpoint: string;
+          max_requests: number;
+          note?: string | null;
+          updated_at?: string;
+          window_seconds?: number | null;
+        };
+        Update: {
+          company_id?: string;
+          created_at?: string;
+          endpoint?: string;
+          max_requests?: number;
+          note?: string | null;
+          updated_at?: string;
+          window_seconds?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "company_rate_limit_overrides_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       rate_limit_settings: {
         Row: {
           block_duration_seconds: number;
@@ -8858,6 +8896,25 @@ export type Database = {
       };
     };
     Functions: {
+      consume_rate_limit: {
+        Args: {
+          p_bucket_key: string;
+          p_endpoint: string;
+          p_company_id?: string | null;
+          p_max_override?: number | null;
+          p_window_override?: number | null;
+        };
+        Returns: {
+          allowed: boolean;
+          hits: number;
+          max_requests: number;
+          remaining: number;
+          reset_at: string;
+          retry_after: number | null;
+          plan: string;
+          source: string;
+        }[];
+      };
       create_evidence_export: {
         Args: {
           p_title: string;

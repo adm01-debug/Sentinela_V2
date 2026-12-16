@@ -13,6 +13,7 @@ import { cn } from "@/utils/cn";
 import { CommandPalette } from "@/components/CommandPalette";
 import { KeyboardShortcutsProvider } from "@/components/KeyboardShortcutsProvider";
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
+import { ServiceWorkerUpdateNotice } from "@/components/ServiceWorkerUpdateNotice";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
@@ -57,6 +58,7 @@ export const MainLayout = () => {
         {/* Command Palette */}
         <CommandPalette open={isCommandPaletteOpen} onOpenChange={setIsCommandPaletteOpen} />
         <PWAInstallPrompt />
+        <ServiceWorkerUpdateNotice />
 
         {/* Main Content Area */}
         <div

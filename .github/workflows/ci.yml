@@ -188,7 +188,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Instalar pytest
@@ -365,6 +365,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Remover repositorios apt que quebram o update do runner
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources /etc/apt/trusted.gpg.d/microsoft-prod.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
       - name: Instalar chromium do Playwright
         run: npx playwright install --with-deps chromium
       - name: Rodar e2e

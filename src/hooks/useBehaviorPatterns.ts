@@ -10,6 +10,26 @@ export interface BehaviorPattern {
   recommendations?: string[];
 }
 
+export type BurnoutLevel = 'low' | 'moderate' | 'high';
+
+export interface BurnoutSignal {
+  id: 'long_hours' | 'weekend_work' | 'productivity_drop';
+  label: string;
+  detail: string;
+  weight: number;
+}
+
+/** Espelha `supabase/functions/_shared/burnout.ts` (BurnoutAssessment). */
+export interface BurnoutAssessment {
+  level: BurnoutLevel;
+  score: number;
+  signals: BurnoutSignal[];
+  longDays: number;
+  weekendDays: number;
+  productivityDeltaPct: number | null;
+  summary: string;
+}
+
 export interface UseBehaviorPatternsOptions {
   /** Nome do funcionário: a edge filtra `keystroke_logs.employee_name`. */
   employeeName?: string;
@@ -19,6 +39,7 @@ export interface UseBehaviorPatternsOptions {
 export function useBehaviorPatterns(options: UseBehaviorPatternsOptions = {}) {
   const { employeeName, analysisPeriod = 30 } = options;
   const [patterns, setPatterns] = useState<BehaviorPattern[]>([]);
+  const [burnout, setBurnout] = useState<BurnoutAssessment | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
@@ -31,6 +52,7 @@ export function useBehaviorPatterns(options: UseBehaviorPatternsOptions = {}) {
       });
       if (fnError) throw fnError;
       setPatterns(data?.patterns || []);
+      setBurnout(data?.burnout ?? null);
     } catch (e) {
       setError(e instanceof Error ? e : new Error('Analysis failed'));
     } finally {
@@ -45,7 +67,7 @@ export function useBehaviorPatterns(options: UseBehaviorPatternsOptions = {}) {
   const deviations = patterns.filter(p => p.type === 'deviation');
   const anomalies = patterns.filter(p => p.type === 'anomaly');
 
-  return { patterns, routines, deviations, anomalies, isLoading, error, analyzePatterns, getPatternsByType };
+  return { patterns, burnout, routines, deviations, anomalies, isLoading, error, analyzePatterns, getPatternsByType };
 }
 
 export default useBehaviorPatterns;

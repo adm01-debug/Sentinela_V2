@@ -17,6 +17,7 @@ import sys
 import tempfile
 import types
 import unittest
+import urllib.error
 from unittest import mock
 
 
@@ -841,6 +842,27 @@ class SnapshotDBStatsTests(SnapshotFixture):
         stats, _, errors = self.stats(failure="database")
         self.assertIsNone(stats)
         self.assertEqual(errors, {"db_stats"})
+
+
+class SnapshotOptionalAPITests(SnapshotFixture):
+    def api_raising(self, code):
+        def api(_path):
+            raise urllib.error.HTTPError("http://api", code, "erro", None, None)
+        return mock.patch.object(self.snapshot, "api", api)
+
+    def test_optional_section_hidden_by_the_plan_is_not_a_collection_failure(self):
+        snapshot = self.snapshot
+        snapshot.ERRORS.clear()
+        with self.api_raising(400), contextlib.redirect_stdout(io.StringIO()):
+            self.assertIsNone(snapshot.api_section("custom_hostname", "/projects/x/custom-hostname", optional=True))
+        self.assertEqual(snapshot.ERRORS, [])
+
+    def test_required_section_http_error_is_still_recorded(self):
+        snapshot = self.snapshot
+        snapshot.ERRORS.clear()
+        with self.api_raising(400), contextlib.redirect_stdout(io.StringIO()):
+            self.assertIsNone(snapshot.api_section("project", "/projects/x"))
+        self.assertEqual([e["section"] for e in snapshot.ERRORS], ["api.project"])
 
 
 class SnapshotConfigurationTests(unittest.TestCase):

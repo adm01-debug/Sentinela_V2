@@ -25,6 +25,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { logger } from "@/lib/logger";
 import { resolveDisplayUrls } from "@/hooks/useScreenshots";
+import { useRateLimit } from "@/hooks/useRateLimit";
 
 interface ScreenCapture {
   id: string;
@@ -52,52 +53,69 @@ function ScreenCapturesCardBase() {
   const [loading, setLoading] = useState(true);
   const [selectedCapture, setSelectedCapture] = useState<ScreenCapture | null>(null);
   const [ocrLoading, setOcrLoading] = useState<string | null>(null);
+  const { consume } = useRateLimit();
   const [copied, setCopied] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [sensitiveKeywords, setSensitiveKeywords] = useState<SensitiveKeyword[]>([]);
   // Instante do carregamento das capturas: ler o relogio durante o render e
   // chamada impura (regra react-hooks/purity).
   const [loadedAt, setLoadedAt] = useState(0);
+  const [searchTotal, setSearchTotal] = useState(0);
 
+  // Busca no servidor: a consulta inicial traz as 50 ultimas capturas, mas o
+  // placeholder promete "texto OCR" sobre o historico inteiro. Aqui a consulta
+  // vai ao banco com `ilike` sobre `extracted_text`, `employee_name`,
+  // `window_title` e `app_name`, e o resultado substitui a lista.
   useEffect(() => {
+    const termo = searchQuery.trim();
     let ativo = true;
-    const carregar = async () => {
-      try {
-        const { data, error } = await supabase
-          .from("screen_captures")
-          .select("*")
-          .order("captured_at", { ascending: false })
-          .limit(50);
+    const timer = setTimeout(
+      async () => {
+        try {
+          let consulta = supabase.from("screen_captures").select("*");
+          if (termo) {
+            const padrao = `%${termo.replace(/[%_]/g, "")}%`;
+            consulta = consulta.or(
+              [
+                `extracted_text.ilike.${padrao}`,
+                `employee_name.ilike.${padrao}`,
+                `window_title.ilike.${padrao}`,
+                `app_name.ilike.${padrao}`,
+              ].join(",")
+            );
+          }
+          const { data, error } = await consulta
+            .order("captured_at", { ascending: false })
+            .limit(50);
 
-        if (error) throw error;
-        const linhas = data || [];
-        // `capture_url` guarda URL completa (linha antiga) OU caminho no bucket
-        // privado (linha do agent-collector, a maioria hoje): usar o valor
-        // bruto num `<img src>` so funciona no primeiro caso. Resolvido em lote
-        // antes de entrar no estado, para a grade e o modal ja nascerem certos.
-        const resolvidas = await resolveDisplayUrls(linhas.map((c) => c.capture_url));
-        if (ativo) {
+          if (error) throw error;
+          if (!ativo) return;
+          const linhas = data || [];
+          const resolvidas = await resolveDisplayUrls(linhas.map((c) => c.capture_url));
+          if (!ativo) return;
           setCaptures(
             linhas.map((c) => ({
               ...c,
               capture_url: resolvidas.get((c.capture_url ?? "").trim()) ?? "",
             }))
           );
+          setSearchTotal(termo ? linhas.length : 0);
+        } catch (error) {
+          logger.error("Error searching screen captures:", error);
+        } finally {
+          if (ativo) {
+            setLoadedAt(Date.now());
+            setLoading(false);
+          }
         }
-      } catch (error) {
-        logger.error("Error fetching screen captures:", error);
-      } finally {
-        if (ativo) {
-          setLoadedAt(Date.now());
-          setLoading(false);
-        }
-      }
-    };
-    carregar();
+      },
+      termo ? 300 : 0
+    );
     return () => {
       ativo = false;
+      clearTimeout(timer);
     };
-  }, []);
+  }, [searchQuery]);
 
   useEffect(() => {
     let ativo = true;
@@ -123,7 +141,6 @@ function ScreenCapturesCardBase() {
 
   const filteredCaptures = useMemo(() => {
     if (!searchQuery.trim()) return captures.slice(0, 12);
-
     const query = searchQuery.toLowerCase();
     return captures.filter(
       (capture) =>
@@ -228,6 +245,17 @@ function ScreenCapturesCardBase() {
   const runOcr = async (capture: ScreenCapture) => {
     setOcrLoading(capture.id);
     try {
+      // Teto por plano (`plan_rate_limits.ocr-screenshot`): sem esta checagem o
+      // plano do cliente era só texto no painel, porque nada no front consultava.
+      const limite = await consume({ endpoint: "ocr-screenshot" });
+      if (!limite.allowed) {
+        toast.error(
+          `Limite do plano ${limite.plan} atingido (${limite.maxRequests} por janela). ` +
+            `Tente de novo em ${limite.retryAfter ?? 60}s.`
+        );
+        return;
+      }
+
       const { data, error } = await supabase.functions.invoke("ocr-screenshot", {
         body: {
           screenshot_id: capture.id,
@@ -333,7 +361,10 @@ function ScreenCapturesCardBase() {
           </div>
           {searchQuery && (
             <p className="text-muted-foreground mt-2 text-xs">
-              {filteredCaptures.length} resultado(s) para &quot;{searchQuery}&quot;
+              {searchTotal} resultado(s) no histórico para &quot;{searchQuery}&quot;
+              {!searchTotal &&
+                filteredCaptures.length > 0 &&
+                " — resultados apenas das últimas capturas carregadas"}
             </p>
           )}
         </CardHeader>
