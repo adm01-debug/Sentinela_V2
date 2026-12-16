@@ -100,7 +100,10 @@ export function assessBurnout(days: BurnoutDay[]): BurnoutAssessment {
     }
   }
 
-  const score = Math.min(100, signals.reduce((sum, s) => sum + s.weight, 0));
+  const score = Math.min(
+    100,
+    signals.reduce((sum, s) => sum + s.weight, 0)
+  );
   const level: BurnoutLevel = score >= 60 ? "high" : score >= 30 ? "moderate" : "low";
 
   const summary =
