@@ -15,6 +15,7 @@ import {
   useRecentAlerts,
 } from '@/hooks/useDashboard';
 import { useChartColors } from '@/hooks/useChartColors';
+import { useOnlineEmployeesCount } from '@/hooks/useActiveEmployees';
 import { StatCard } from '@/components/StatCard';
 import { DashboardCustomizer } from '@/components/DashboardCustomizer';
 import { Button } from '@/components/ui/button';
@@ -53,6 +54,9 @@ export const DashboardPage = () => {
   // periodo so trocava o texto da tendencia e o filtro de departamento so
   // recortava uma lista literal, sem tocar em KPI, grafico, alerta ou atividade.
   const { data: stats, isLoading: statsLoading } = useDashboardStats(period, departmentFilter);
+  // "Ativos Agora" precisa ser quem esta online de fato (employee_status), nao
+  // o cadastro: employees.status='active' inclui quem nunca abriu o agente.
+  const { data: onlineNow } = useOnlineEmployeesCount();
   const { data: realAlerts } = useRecentAlerts(4, departmentFilter);
   const { data: realActivity } = useRecentActivity(5, departmentFilter);
   const {
@@ -130,10 +134,10 @@ export const DashboardPage = () => {
   // card sai sem tendencia em vez de exibir um numero inventado.
   const statsCards = useMemo(() => [
     { title: t('dashboard.totalEmployees'), value: stats?.totalEmployees ?? 0, icon: Users, iconColor: 'bg-primary/10 text-primary', trend: stats ? { value: stats.employeesTrend, label: `admissoes ${trendLabel}` } : undefined, accentColor: 'primary' as const },
-    { title: t('dashboard.activeNow'), value: stats?.activeEmployees ?? 0, icon: Activity, iconColor: 'bg-success/10 text-success', accentColor: 'success' as const, pulse: true },
+    { title: t('dashboard.activeNow'), value: onlineNow ?? 0, icon: Activity, iconColor: 'bg-success/10 text-success', accentColor: 'success' as const, pulse: true },
     { title: t('dashboard.productivity'), value: (stats?.averageProductivity ?? 0) + '%', icon: TrendingUp, iconColor: 'bg-warning/10 text-warning', trend: stats?.hasProductivityData ? { value: stats.productivityTrend, label: trendLabel } : undefined, accentColor: 'warning' as const },
     { title: t('dashboard.alerts'), value: stats?.alertsInPeriod ?? 0, icon: AlertTriangle, iconColor: 'bg-destructive/10 text-destructive', trend: stats ? { value: stats.alertsTrend, label: trendLabel, isPositive: stats.alertsTrend <= 0 } : undefined, accentColor: 'destructive' as const },
-  ], [stats, t, trendLabel]);
+  ], [stats, t, trendLabel, onlineNow]);
 
   const alerts = useMemo(() => realAlerts ?? [], [realAlerts]);
   const activities = useMemo(() => realActivity ?? [], [realActivity]);
