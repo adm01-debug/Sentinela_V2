@@ -4,7 +4,7 @@
 |---|---|
 | nome | slack-mttr-monitor |
 | status | ACTIVE |
-| versão | 462 |
+| versão | 465 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/slack-mttr-monitor/index.ts |
 | import_map |  |

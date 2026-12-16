@@ -4,7 +4,7 @@
 |---|---|
 | nome | live-view-agent |
 | status | ACTIVE |
-| versão | 71 |
+| versão | 75 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/live-view-agent/index.ts |
 | import_map |  |

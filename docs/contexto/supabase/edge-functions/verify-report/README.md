@@ -4,7 +4,7 @@
 |---|---|
 | nome | verify-report |
 | status | ACTIVE |
-| versão | 189 |
+| versão | 192 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/verify-report/index.ts |
 | import_map |  |
