@@ -60,7 +60,7 @@
 | 3.3.1 | Screenshots        | ✅     | `ScreenshotsPage.tsx`                                             |
 | 3.3.2 | Detalhe screenshot | ✅     | `ScreenshotDetailPage.tsx`                                        |
 | 3.4.1 | Live View          | ✅     | `LiveViewCard.tsx` com Realtime                                   |
-| 3.4.2 | Session Playback   | ✅     | `SessionPlayback.tsx`                                             |
+| 3.4.2 | Session Playback   | ✅     | `components/recordings/RecordingPlayer.tsx` em `SessionRecordingsPage.tsx` |
 
 ---
 
@@ -104,7 +104,7 @@
 | --- | -------------------- | ------ | ------------------------------------------------------------ |
 | 7.1 | Alertas              | ✅     | `AlertsPage.tsx`                                             |
 | 7.2 | Detalhe alerta       | ✅     | `AlertDetailPage.tsx`                                        |
-| 7.3 | Regras de alerta     | ✅     | `AlertRulesPage.tsx`                                         |
+| 7.3 | Regras de alerta     | ✅     | `/admin/violation-rules` (`/alerts/rules` redireciona) |
 | 7.4 | Violações            | ✅     | `ViolationsPage.tsx` — filtros, stats, resolve, detalhes     |
 | 7.5 | Detalhe violação     | ✅     | `ViolationDetailPage.tsx`                                    |
 | 7.6 | Monitoramento geral  | ✅     | `MonitoringPage.tsx` — grid/list, stats, detalhe funcionário |
