@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 import AnalyticsPage from '../AnalyticsPage';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 // Mocks
 vi.mock('react-i18next', () => ({
@@ -13,7 +14,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/hooks/useAnalytics', () => ({
-  useAnalytics: () => ({
+  useAnalytics: vi.fn(() => ({
     data: {
       productivity: 85,
       activeHours: 42,
@@ -22,10 +23,9 @@ vi.mock('@/hooks/useAnalytics', () => ({
       chartData: [{ date: '2026-01-01', productivity: 80 }],
     },
     isLoading: false,
-  }),
+  })),
 }));
 
-// Mock Recharts
 vi.mock('recharts', () => ({
   ResponsiveContainer: ({ children }: any) => <div>{children}</div>,
   AreaChart: () => <div data-testid="area-chart" />,
@@ -86,5 +86,31 @@ describe('AnalyticsPage', () => {
     
     // Select behavior in Shadcn/Radix is complex to test without Radix specific helpers,
     // but we can check if it's there.
+  });
+
+  it('mostra carregamento em vez de zero enquanto busca os dados', () => {
+    vi.mocked(useAnalytics).mockReturnValueOnce({
+      data: undefined,
+      isLoading: true,
+    } as never);
+    renderAnalytics();
+
+    expect(screen.queryByTestId('area-chart')).not.toBeInTheDocument();
+    expect(screen.getByText('Produtividade ao longo do tempo')).toBeInTheDocument();
+  });
+
+  it('mostra o erro e o botao de tentar novamente quando a consulta falha', () => {
+    const refetch = vi.fn();
+    vi.mocked(useAnalytics).mockReturnValueOnce({
+      data: undefined,
+      isLoading: false,
+      isError: true,
+      error: new Error('falha na consulta'),
+      refetch,
+    } as never);
+    renderAnalytics();
+
+    expect(screen.queryByTestId('area-chart')).not.toBeInTheDocument();
+    expect(screen.getByText('Tentar novamente')).toBeInTheDocument();
   });
 });
