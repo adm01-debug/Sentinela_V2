@@ -364,6 +364,28 @@ entao **ligar em UI produz 400/PGRST204 do Postgres**.
 | `useRateLimitDashboardPage` | `rate_limit_logs` tem policy `"Service role only" USING (false)` — admin nao le, dashboard mostraria zero para sempre. `rate_limit_settings` existe na migration mas nao em `types.ts` |
 
 Decisao: **nao ligar** nenhum deles sem antes portar o hook para o schema real.
+
+> **Revisado em 17/12/2026 — esta tabela nao vale mais.** Os hooks foram portados
+> para o schema real e ligados nas telas:
+>
+> | Hook | Estado medido em 17/12 |
+> | --- | --- |
+> | `useViolationRulesPage` | **ligado** — consumido por `ViolationRulesPage` |
+> | `useMonitoringPoliciesPage` | **ligado** — consumido por `MonitoringPoliciesPage` |
+> | `useRateLimitDashboardPage` | **ligado** — consumido por `admin/RateLimitDashboardPage.tsx:58` e por 7 testes em `src/test/rate-limit-escopo-empresa.test.tsx`. O bloqueio citado abaixo ("admin nao le") foi resolvido: a tela le e escreve, com create/update/delete/toggle |
+> | `useMessageTemplatesPage` | **removido** (#666) — a API de CRUD era inferior a `useMessageTemplates` (8 funcoes). A unica parte util, o catalogo de variaveis, foi levada para `admin/MessageTemplatesPage.tsx` |
+>
+> A afirmacao "`rate_limit_settings` existe na migration mas nao em `types.ts`"
+> tambem caiu: a tabela esta em `src/integrations/supabase/types.ts:5923`.
+>
+> Sobraram **296 hooks sem consumidor** em `src/hooks/` (de 504 arquivos). Nao sao
+> features incompletas: vieram na importacao inicial do repositorio (o repo tem 47
+> commits; o primeiro trouxe o projeto inteiro) e nunca foram ligados. Sao
+> utilitarios genericos (`useBoolean`, `useConst`, `useMount`, `useInterval`,
+> `usePrevious`, `useQueue`...) e variacoes de hooks que ja existem com outro nome.
+> Levantamento completo com as tabelas que cada um consulta:
+> `grep` do nome exportado em todo `src/` — os que consultam banco foram
+> analisados um a um e removidos nas #667, #668 e #670 quando havia equivalente vivo.
 Varios exigem DDL (regra 8).
 
 ### Falsos orfaos confirmados
