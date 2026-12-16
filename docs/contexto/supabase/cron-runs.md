@@ -25,27 +25,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-16 14:15:00 | succeeded | 0.01 | 1 row |
-| 2026-12-16 14:00:00 | succeeded | 0.01 | 1 row |
-| 2026-12-16 13:45:00 | succeeded | 0.02 | 1 row |
+| 2026-12-16 18:15:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 18:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 17:45:00 | succeeded | 0.01 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-16 14:05:00 | succeeded | 0.01 | 1 row |
-| 2026-12-16 13:35:00 | succeeded | 0.01 | 1 row |
-| 2026-12-16 13:05:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 18:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-16 17:35:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 17:05:00 | succeeded | 0.01 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-16 13:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-16 12:20:00 | succeeded | 0.03 | 1 row |
-| 2026-12-16 11:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-16 17:20:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 16:20:00 | succeeded | 0.01 | 1 row |
+| 2026-12-16 15:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-16 14:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-16 14:12:00 | succeeded | 0.05 | 1 row |
-| 2026-12-16 14:07:00 | succeeded | 0.02 | 1 row |
+| 2026-12-16 18:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-16 18:12:00 | succeeded | 0.02 | 1 row |
+| 2026-12-16 18:07:00 | succeeded | 0.01 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
@@ -86,9 +86,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-16 18:17:00 | succeeded | 0.02 | 1 row |
 | 2026-12-16 12:17:00 | succeeded | 0.01 | 1 row |
 | 2026-12-16 06:17:00 | succeeded | 0.01 | 1 row |
-| 2026-12-16 00:17:00 | succeeded | 0.02 | 1 row |
 
 
 ## 44 · sync-dp-every-6h
