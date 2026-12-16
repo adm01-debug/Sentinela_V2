@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e564f20eb6` · branch `main` · 2026-12-16 20:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `646d1d3101` · branch `main` · 2026-12-16 20:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2288,6 +2288,7 @@ _nenhum item encontrado_
 | `BATCH_SIZE` | `50` | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | `FLUSH_MS` | `20` | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | `MAX_QUEUE` | `500` | `desktop-agent/src/services/fileTransferWatcher.ts` |
+| `PRINT_SCAN_MS` | `20` | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | `SIGNAL_WINDOW_FILE` | `"live-view-signal.html"` | `desktop-agent/src/services/liveView.ts` |
 | `CONSENT_WINDOW_FILE` | `"live-view-consent.html"` | `desktop-agent/src/services/liveView.ts` |
 | `CONSENT_TIMEOUT_MS` | `45` | `desktop-agent/src/services/liveViewProtocol.ts` |
@@ -2471,6 +2472,7 @@ _nenhum item encontrado_
 | `LOCAL_CACHE_MAX_AGE_MS: 24 * 60 * 60 * 1000, // 24 hours` | `desktop-agent/src/config.ts` |
 | `SCREENSHOT_INTERVAL_MS: 5 * 60 * 1000, // 5 minutes` | `desktop-agent/src/config.ts` |
 | `setTimeout(() => abrirOnboardingPermissoes(), 1500);` | `desktop-agent/src/main.ts` |
+| `timeout: 15_000,` | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | `execFile(args[0], args.slice(1), { timeout: 60_000 }, (err, stdout, stderr) => {` | `desktop-agent/src/services/screenshot.ts` |
 | `const OVERLAY_TIMEOUT_MS = 5 * 60 * 1000;` | `desktop-agent/src/services/violationNotifier.ts` |
 | `const REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 min` | `desktop-agent/src/services/dlp/policySync.ts` |
@@ -3054,7 +3056,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2463 testes em 199 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2468 testes em 200 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3171,6 +3173,7 @@ _nenhum item encontrado_
 | `src/test/sso-empresarial-wiring.test.ts` | 6 | SSO empresarial · a tela de SSO está registrada na rota protegida de admin e no menu · a edge function scim-v2 está publicada, no catálogo do painel e aceita o token sem JWT · o endpoint SCIM autentica pelo token e nunca aceita token revogado … |
 | `src/test/sso-login-wiring.test.ts` | 6 | login federado ponta a ponta · a tela de login oferece o botao de SSO · o botao descobre o provedor pelo dominio e entrega o login ao IdP · a edge espelha o provedor no Auth e respeita a empresa … |
 | `src/test/supervisor-guard.test.tsx` | 6 | SupervisorGuard · bloqueia usuario que so se declarou supervisor no metadata · libera supervisor vindo de user_roles · libera admin … |
+| `desktop-agent/src/services/fileTransferWatcher.print.test.ts` | 5 | canal print no fileTransferWatcher · monta o evento com canal, destino e nome do documento · leva impressora, paginas e dono do trabalho para o metadado · sem nome de impressora cai no rotulo generico … |
 | `desktop-agent/src/services/dlp/fingerprintMatcher.test.ts` | 5 | paridade cliente -> desktop · constantes iguais as do cliente · normalizeText colapsa espacos e apara pontas · hashes identicos: ${name} … |
 | `src/components/__tests__/AIInsightsPanel.test.tsx` | 5 | AIInsightsPanel · gera insights ao abrir pedindo apenas os tipos suportados · lista o insight com tipo, severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/AnomalyDetectionPanel.test.tsx` | 5 | AnomalyDetectionPanel · analisa ao abrir e mostra o estado vazio · lista a anomalia com severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |

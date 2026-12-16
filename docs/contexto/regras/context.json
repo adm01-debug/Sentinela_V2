@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e564f20eb6b3c7fa2d08f740f6fad8e665827b2d",
+  "sha": "646d1d3101e29c79c583c171aa8dcc45b88cf900",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-16 20:19 UTC",
-  "files_total": 2207,
-  "code_files": 1860,
-  "code_lines": 239697
+  "generated_at": "2026-12-16 20:44 UTC",
+  "files_total": 2208,
+  "code_files": 1861,
+  "code_lines": 239880
  },
  "version": "1.3.2",
- "facts_hash": "44d093e1fb7694ad",
+ "facts_hash": "2ae8258d527137f2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 986,
+   ".ts": 987,
    ".tsx": 627,
    ".sql": 195,
    ".mjs": 38,
@@ -36018,8 +36018,8 @@
   },
   {
    "module": "desktop-agent",
-   "files": 44,
-   "lines": 6219,
+   "files": 45,
+   "lines": 6402,
    "tables": [],
    "exports": [
     "electron.vite.config.ts: defineConfig",
@@ -36030,7 +36030,7 @@
     "autoUpdater.ts: AutoUpdaterService",
     "dataSender.ts: DataSender",
     "displayServer.ts: DisplayServer, EnvLike, detectDisplayServer, canCaptureDirectly, captureDiagnosis",
-    "fileTransferWatcher.ts: FileTransferWatcher",
+    "fileTransferWatcher.ts: PrintJobRow, TransferEvent, printTimestamp, buildPrintEvent, FileTransferWatcher",
     "idleDetector.ts: IdleDetector",
     "keystroke.ts: KeystrokeService",
     "liveView.ts: LiveViewService",
@@ -36094,6 +36094,7 @@
     "desktop-agent/src/services/dataSender.ts",
     "desktop-agent/src/services/displayServer.test.ts",
     "desktop-agent/src/services/displayServer.ts",
+    "desktop-agent/src/services/fileTransferWatcher.print.test.ts",
     "desktop-agent/src/services/fileTransferWatcher.ts",
     "desktop-agent/src/services/idleDetector.ts",
     "desktop-agent/src/services/keystroke.ts",
@@ -56095,6 +56096,11 @@
     "value": "500"
    },
    {
+    "file": "desktop-agent/src/services/fileTransferWatcher.ts",
+    "name": "PRINT_SCAN_MS",
+    "value": "20"
+   },
+   {
     "file": "desktop-agent/src/services/liveView.ts",
     "name": "SIGNAL_WINDOW_FILE",
     "value": "\"live-view-signal.html\""
@@ -62867,6 +62873,10 @@
     "line": "setTimeout(() => abrirOnboardingPermissoes(), 1500);"
    },
    {
+    "file": "desktop-agent/src/services/fileTransferWatcher.ts",
+    "line": "timeout: 15_000,"
+   },
+   {
     "file": "desktop-agent/src/services/screenshot.ts",
     "line": "execFile(args[0], args.slice(1), { timeout: 60_000 }, (err, stdout, stderr) => {"
    },
@@ -63501,6 +63511,26 @@
    {
     "file": "desktop-agent/src/services/displayServer.test.ts",
     "name": "wayland com portal avisa da autorizacao por dialogo"
+   },
+   {
+    "file": "desktop-agent/src/services/fileTransferWatcher.print.test.ts",
+    "name": "canal print no fileTransferWatcher"
+   },
+   {
+    "file": "desktop-agent/src/services/fileTransferWatcher.print.test.ts",
+    "name": "monta o evento com canal, destino e nome do documento"
+   },
+   {
+    "file": "desktop-agent/src/services/fileTransferWatcher.print.test.ts",
+    "name": "leva impressora, paginas e dono do trabalho para o metadado"
+   },
+   {
+    "file": "desktop-agent/src/services/fileTransferWatcher.print.test.ts",
+    "name": "sem nome de impressora cai no rotulo generico"
+   },
+   {
+    "file": "desktop-agent/src/services/fileTransferWatcher.print.test.ts",
+    "name": "interpreta SubmittedTime nos dois formatos e tem fallback"
    },
    {
     "file": "desktop-agent/src/services/liveViewProtocol.test.ts",
@@ -90089,10 +90119,26 @@
     }
    ]
   },
+  "desktop-agent/src/services/fileTransferWatcher.print.test.ts": {
+   "path": "desktop-agent/src/services/fileTransferWatcher.print.test.ts",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "canal print no fileTransferWatcher",
+    "monta o evento com canal, destino e nome do documento",
+    "leva impressora, paginas e dono do trabalho para o metadado",
+    "sem nome de impressora cai no rotulo generico",
+    "interpreta SubmittedTime nos dois formatos e tem fallback"
+   ]
+  },
   "desktop-agent/src/services/fileTransferWatcher.ts": {
    "path": "desktop-agent/src/services/fileTransferWatcher.ts",
-   "lines": 355,
+   "lines": 480,
    "exports": [
+    "interface PrintJobRow",
+    "interface TransferEvent",
+    "function printTimestamp",
+    "function buildPrintEvent",
     "class FileTransferWatcher"
    ],
    "params": [
@@ -90119,6 +90165,10 @@
     {
      "name": "MAX_QUEUE",
      "value": "500"
+    },
+    {
+     "name": "PRINT_SCAN_MS",
+     "value": "20"
     }
    ],
    "rule_comments": [
@@ -90128,6 +90178,9 @@
     "* Tamanho máximo do lote enviado por requisição. */",
     "* Limite defensivo da fila local para não consumir memória sem limite. */",
     "4xx de validação é permanente: descartar evita fila envenenada."
+   ],
+   "temporal": [
+    "timeout: 15_000,"
    ],
    "side_effects": [
     "enqueue("
@@ -131027,10 +131080,20 @@
   }
  },
  "git": {
-  "sha": "e564f20eb6b3c7fa2d08f740f6fad8e665827b2d",
+  "sha": "646d1d3101e29c79c583c171aa8dcc45b88cf900",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "646d1d310",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(dlp): agente passa a reportar a fila de impressao (canal print) (#658)",
+    "files": [
+     "desktop-agent/src/services/fileTransferWatcher.print.test.ts",
+     "desktop-agent/src/services/fileTransferWatcher.ts"
+    ]
+   },
    {
     "sha": "e564f20eb",
     "date": "2026-12-16",
@@ -131366,28 +131429,12 @@
      "src/pages/ApiDocsPage.tsx",
      "src/test/api-docs-page.test.tsx"
     ]
-   },
-   {
-    "sha": "476b26feb",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs: KUBERNETES, SCALING e API_USAGE param de descrever uma infra que nao existe (#638)",
-    "files": [
-     "docs/KUBERNETES.md",
-     "docs/SCALING.md",
-     "docs/examples/API_USAGE.md",
-     "scripts/ci/prettier-baseline.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/RATE_LIMITING.md",
     4
-   ],
-   [
-    "scripts/ci/prettier-baseline.json",
-    3
    ],
    [
     ".github/workflows/inventario-estado-semanal.yml",
@@ -131454,11 +131501,15 @@
     2
    ],
    [
-    "src/hooks/__tests__/useActivityHeatmap.test.tsx",
+    "scripts/ci/prettier-baseline.json",
+    2
+   ],
+   [
+    "desktop-agent/src/services/fileTransferWatcher.print.test.ts",
     1
    ],
    [
-    "src/hooks/useActivityHeatmap.ts",
+    "desktop-agent/src/services/fileTransferWatcher.ts",
     1
    ]
   ]
