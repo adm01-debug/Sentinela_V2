@@ -61,7 +61,15 @@ export function useAnalytics(params?: { period?: string }) {
     return { ...query, track, pageView };
   }
 
-  return { track, pageView, data: undefined };
+  return {
+    ...query,
+    data: undefined,
+    isLoading: false,
+    isError: false,
+    error: null,
+    track,
+    pageView,
+  };
 }
 
 export function useApplicationAnalytics() {

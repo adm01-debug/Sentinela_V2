@@ -2,14 +2,16 @@ import { PageTransition } from '@/components/PageTransition';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { useState } from 'react';
 import { BarChart3, TrendingUp, Users, Clock } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { BaseAreaChart } from '@/components/charts';
+import { ChartWrapper } from '@/components/dashboard/chart/ChartWrapper';
 import { useAnalytics } from '@/hooks/useAnalytics';
+import { getErrorMessage } from '@/utils/error';
 
 export default function AnalyticsPage() {
   const [period, setPeriod] = useState('7d');
-  const { data } = useAnalytics({ period });
+  const { data, isLoading, isError, error, refetch } = useAnalytics({ period });
 
   return (<PageTransition>
     <div className="space-y-6">
@@ -34,7 +36,15 @@ export default function AnalyticsPage() {
         <Card><CardContent className="pt-6"><div className="flex items-center gap-2"><Users className="h-4 w-4 text-accent-foreground" /><span className="text-sm text-muted-foreground">Usuários Ativos</span></div><p className="text-2xl font-bold mt-2">{data?.activeUsers || 0}</p></CardContent></Card>
         <Card><CardContent className="pt-6"><div className="flex items-center gap-2"><BarChart3 className="h-4 w-4 text-warning" /><span className="text-sm text-muted-foreground">Apps Usados</span></div><p className="text-2xl font-bold mt-2">{data?.appsUsed || 0}</p></CardContent></Card>
       </div>
-      <Card><CardHeader><CardTitle>Produtividade ao longo do tempo</CardTitle></CardHeader><CardContent><div className="h-80"><BaseAreaChart data={data?.chartData || []} series={[{ dataKey: 'productivity', label: 'Produtividade' }]} xAxisKey="date" height={320} /></div></CardContent></Card>
+      <ChartWrapper
+        title="Produtividade ao longo do tempo"
+        subtitle={period === '7d' ? 'Últimos 7 dias' : period === '30d' ? 'Últimos 30 dias' : 'Últimos 90 dias'}
+        loading={isLoading}
+        error={isError ? getErrorMessage(error) : undefined}
+        onRetry={() => refetch()}
+      >
+        <div className="h-80"><BaseAreaChart data={data?.chartData || []} series={[{ dataKey: 'productivity', label: 'Produtividade' }]} xAxisKey="date" height={320} /></div>
+      </ChartWrapper>
     </div>
   </PageTransition>);
 }
