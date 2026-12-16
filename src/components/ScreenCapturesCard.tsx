@@ -69,40 +69,48 @@ function ScreenCapturesCardBase() {
   useEffect(() => {
     const termo = searchQuery.trim();
     let ativo = true;
-    const timer = setTimeout(async () => {
-      try {
-        let consulta = supabase.from("screen_captures").select("*");
-        if (termo) {
-          const padrao = `%${termo.replace(/[%_]/g, "")}%`;
-          consulta = consulta.or(
-            [
-              `extracted_text.ilike.${padrao}`,
-              `employee_name.ilike.${padrao}`,
-              `window_title.ilike.${padrao}`,
-              `app_name.ilike.${padrao}`,
-            ].join(",")
-          );
-        }
-        const { data, error } = await consulta
-          .order("captured_at", { ascending: false })
-          .limit(50);
+    const timer = setTimeout(
+      async () => {
+        try {
+          let consulta = supabase.from("screen_captures").select("*");
+          if (termo) {
+            const padrao = `%${termo.replace(/[%_]/g, "")}%`;
+            consulta = consulta.or(
+              [
+                `extracted_text.ilike.${padrao}`,
+                `employee_name.ilike.${padrao}`,
+                `window_title.ilike.${padrao}`,
+                `app_name.ilike.${padrao}`,
+              ].join(",")
+            );
+          }
+          const { data, error } = await consulta
+            .order("captured_at", { ascending: false })
+            .limit(50);
 
-        if (error) throw error;
-        if (!ativo) return;
-        const linhas = data || [];
-        const resolvidas = await resolveDisplayUrls(linhas.map((c) => c.capture_url));
-        if (!ativo) return;
-        setCaptures(
-          linhas.map((c) => ({
-            ...c,
-            capture_url: resolvidas.get((c.capture_url ?? "").trim()) ?? "",
-          }))
-        );
-        setSearchTotal(termo ? linhas.length : 0);
-      } catch (error) {
-        logger.error("Error searching screen captures:", error);
-      }
-    }, termo ? 300 : 0);
+          if (error) throw error;
+          if (!ativo) return;
+          const linhas = data || [];
+          const resolvidas = await resolveDisplayUrls(linhas.map((c) => c.capture_url));
+          if (!ativo) return;
+          setCaptures(
+            linhas.map((c) => ({
+              ...c,
+              capture_url: resolvidas.get((c.capture_url ?? "").trim()) ?? "",
+            }))
+          );
+          setSearchTotal(termo ? linhas.length : 0);
+        } catch (error) {
+          logger.error("Error searching screen captures:", error);
+        } finally {
+          if (ativo) {
+            setLoadedAt(Date.now());
+            setLoading(false);
+          }
+        }
+      },
+      termo ? 300 : 0
+    );
     return () => {
       ativo = false;
       clearTimeout(timer);
@@ -354,7 +362,8 @@ function ScreenCapturesCardBase() {
           {searchQuery && (
             <p className="text-muted-foreground mt-2 text-xs">
               {searchTotal} resultado(s) no histórico para &quot;{searchQuery}&quot;
-              {!searchTotal && filteredCaptures.length > 0 &&
+              {!searchTotal &&
+                filteredCaptures.length > 0 &&
                 " — resultados apenas das últimas capturas carregadas"}
             </p>
           )}
