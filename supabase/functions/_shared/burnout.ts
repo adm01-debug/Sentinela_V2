@@ -1,7 +1,7 @@
 // ------------------------------------------------------------------ burnout
 //
 // Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o
-// produto ja mede Ã¢â‚¬â€ excesso de horas, trabalho em fim de semana e queda de
+// produto ja mede - excesso de horas, trabalho em fim de semana e queda de
 // produtividade. A edge `behavior-pattern` e o unico lugar com a serie
 // diaria do periodo inteiro, entao o calculo vive aqui e o resultado viaja
 // junto dos padroes para a tela (`BehaviorPatternsPanel`).
