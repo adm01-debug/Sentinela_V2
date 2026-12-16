@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "11b3952c64b60141aed6bd65e10dc71d1d354b83",
+  "sha": "e564f20eb6b3c7fa2d08f740f6fad8e665827b2d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-16 13:44 UTC",
+  "generated_at": "2026-12-16 14:18 UTC",
   "files_total": 2207,
   "code_files": 1860,
   "code_lines": 239697
@@ -131027,10 +131027,19 @@
   }
  },
  "git": {
-  "sha": "11b3952c64b60141aed6bd65e10dc71d1d354b83",
+  "sha": "e564f20eb6b3c7fa2d08f740f6fad8e665827b2d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "e564f20eb",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(ci): inventario semanal formata os JSON antes de abrir a PR (#657)",
+    "files": [
+     ".github/workflows/inventario-estado-semanal.yml"
+    ]
+   },
    {
     "sha": "11b3952c6",
     "date": "2026-12-14",
@@ -131369,51 +131378,6 @@
      "docs/examples/API_USAGE.md",
      "scripts/ci/prettier-baseline.json"
     ]
-   },
-   {
-    "sha": "a67a4bd7b",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs: marca os relatorios de prontidao e QA como historicos com os numeros da main a0276a8ec (#635)",
-    "files": [
-     "docs/ADR.md",
-     "docs/AUDITORIA_ENTERPRISE_SENTINELA.md",
-     "docs/AUDITORIA_FUNCIONALIDADES.md",
-     "docs/BACKUP_RESTORE.md",
-     "docs/DISASTER_RECOVERY.md",
-     "docs/FUNCIONALIDADES_COMPLETAS.md",
-     "docs/GAP_ANALYSIS_ENTERPRISE.md",
-     "docs/INCIDENT_RESPONSE.md",
-     "docs/ONBOARDING.md",
-     "docs/PLANO_IMPLEMENTACAO_COMPLETO.md",
-     "docs/PLANO_IMPLEMENTACAO_EXAUSTIVO.md",
-     "docs/PLANO_IMPLEMENTACAO_v18.md",
-     "docs/PLANO_MELHORIAS_v14.md",
-     "docs/PROMPT_CONTINUACAO_v14.md",
-     "docs/QA-CLEANUP-REPORT.md",
-     "docs/QA-REPORT.md",
-     "docs/QA_AUDIT_REPORT_v20.md",
-     "docs/QUICK_START.md",
-     "docs/README.md",
-     "docs/ROADMAP_2026.md",
-     "docs/RUNBOOK.md",
-     "docs/SCALING.md",
-     "docs/SECURITY_AUDIT.md",
-     "docs/SLA.md",
-     "docs/TESTING.md",
-     "docs/architecture.md",
-     "docs/pendencias/_linha-de-base.md",
-     "docs/prod-readiness.md",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/Header.tsx",
-     "src/i18n/locales/de.json",
-     "src/i18n/locales/en.json",
-     "src/i18n/locales/es.json",
-     "src/i18n/locales/fr.json",
-     "src/i18n/locales/it.json",
-     "src/i18n/locales/pt.json",
-     "src/test/header-help-center.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -131423,15 +131387,11 @@
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    4
-   ],
-   [
-    "docs/QUICK_START.md",
     3
    ],
    [
-    "docs/pendencias/_linha-de-base.md",
-    3
+    ".github/workflows/inventario-estado-semanal.yml",
+    2
    ],
    [
     "scripts/ci/orphan-baseline.json",
@@ -131478,6 +131438,14 @@
     2
    ],
    [
+    "docs/QUICK_START.md",
+    2
+   ],
+   [
+    "docs/pendencias/_linha-de-base.md",
+    2
+   ],
+   [
     "docs/SECURITY_PRACTICES.md",
     2
    ],
@@ -131486,16 +131454,12 @@
     2
    ],
    [
-    "docs/BACKUP_RESTORE.md",
-    2
+    "src/hooks/__tests__/useActivityHeatmap.test.tsx",
+    1
    ],
    [
-    "docs/DISASTER_RECOVERY.md",
-    2
-   ],
-   [
-    "docs/INCIDENT_RESPONSE.md",
-    2
+    "src/hooks/useActivityHeatmap.ts",
+    1
    ]
   ]
  }
