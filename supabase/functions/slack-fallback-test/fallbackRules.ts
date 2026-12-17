@@ -94,7 +94,9 @@ export function mascararEmail(email: string): string {
 
 /** Corpo de erro do Resend guardado na auditoria: sem chave, sem payload inteiro. */
 export function resumoErroProvedor(corpo: string, max = 200): string {
-  const texto = String(corpo ?? "").replace(/\s+/g, " ").trim();
+  const texto = String(corpo ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
   if (!texto) return "provedor sem resposta";
   return texto.slice(0, max);
 }

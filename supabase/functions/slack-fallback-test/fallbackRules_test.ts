@@ -29,7 +29,10 @@ Deno.test("normalizarModo cai em real para lixo", () => {
 });
 
 Deno.test("destinatariosValidos descarta item vazio", () => {
-  assertEquals(destinatariosValidos(["a@b.com", "", null, "  ", "c@d.com"]), ["a@b.com", "c@d.com"]);
+  assertEquals(destinatariosValidos(["a@b.com", "", null, "  ", "c@d.com"]), [
+    "a@b.com",
+    "c@d.com",
+  ]);
 });
 
 Deno.test("destinatariosValidos remove duplicado sem diferenciar caixa", () => {

@@ -2,6 +2,14 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
 import { credencialAusente } from "../_shared/env.ts";
+import {
+  ASSUNTO_DISPOSITIVO,
+  corpoDoAlerta,
+  fingerprint,
+  formatarDataLogin,
+  ipValido,
+  temDadosSuficientes,
+} from "./deviceRules.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 
@@ -66,112 +74,42 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
+    // Sem IP e sem navegador nao ha o que o usuario reconhecer: o e-mail vira
+    // ruido e ensina o usuario a ignorar alerta de seguranca.
+    if (!temDadosSuficientes(deviceInfo)) {
+      return new Response(JSON.stringify({ success: true, skipped: "dados_insuficientes" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+
     console.warn(`Processing new device notification for user: ${userId}`);
 
     // Log the security event
-    await supabase.from("login_security_events").insert({
+    // `ip_address` e inet: texto arbitrario derrubava o insert e o evento de
+    // seguranca se perdia justamente no login suspeito.
+    const { error: eventoErr } = await supabase.from("login_security_events").insert({
       user_id: userId,
       event_type: "new_device_login",
-      ip_address: deviceInfo.ipAddress,
-      user_agent: deviceInfo.userAgent,
-      device_fingerprint: `${deviceInfo.browserName}-${deviceInfo.osName}-${deviceInfo.ipAddress}`,
-      location: deviceInfo.location,
+      ip_address: ipValido(deviceInfo.ipAddress),
+      user_agent: String(deviceInfo.userAgent ?? "").slice(0, 500) || null,
+      device_fingerprint: fingerprint(deviceInfo),
+      location: String(deviceInfo.location ?? "").slice(0, 200) || null,
       metadata: {
-        browser: deviceInfo.browserName,
-        os: deviceInfo.osName,
-        device_type: deviceInfo.deviceType,
+        browser: deviceInfo.browserName ?? null,
+        os: deviceInfo.osName ?? null,
+        device_type: deviceInfo.deviceType ?? null,
         login_time: loginTime,
       },
     });
+    if (eventoErr) {
+      console.error("notify-new-device: falha ao gravar login_security_events", eventoErr.code);
+    }
 
     // Send email notification via Resend API
-    const formattedTime = new Date(loginTime).toLocaleString("pt-BR", {
-      timeZone: "America/Sao_Paulo",
-      dateStyle: "full",
-      timeStyle: "medium",
-    });
+    const formattedTime = formatarDataLogin(loginTime);
 
-    const emailHtml = `
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <meta charset="utf-8">
-        <style>
-          body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; }
-          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-          .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px 10px 0 0; text-align: center; }
-          .content { background: #f9fafb; padding: 30px; border: 1px solid #e5e7eb; }
-          .device-info { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #667eea; }
-          .device-info h3 { margin: 0 0 15px 0; color: #667eea; }
-          .info-row { display: flex; padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
-          .info-label { font-weight: 600; width: 120px; color: #6b7280; }
-          .info-value { color: #111827; }
-          .warning { background: #fef3c7; border: 1px solid #f59e0b; padding: 15px; border-radius: 8px; margin: 20px 0; }
-          .footer { text-align: center; padding: 20px; color: #6b7280; font-size: 12px; }
-        </style>
-      </head>
-      <body>
-        <div class="container">
-          <div class="header">
-            <h1>🔐 Alerta de Segurança</h1>
-            <p>Novo dispositivo detectado</p>
-          </div>
-          <div class="content">
-            <p>Olá,</p>
-            <p>Detectamos um login em sua conta a partir de um <strong>novo dispositivo ou localização</strong>. Se foi você, pode ignorar este email.</p>
-            
-            <div class="device-info">
-              <h3>📱 Informações do Dispositivo</h3>
-              <div class="info-row">
-                <span class="info-label">📅 Data/Hora:</span>
-                <span class="info-value">${formattedTime}</span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">🌐 IP:</span>
-                <span class="info-value">${deviceInfo.ipAddress}</span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">🖥️ Navegador:</span>
-                <span class="info-value">${deviceInfo.browserName}</span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">💻 Sistema:</span>
-                <span class="info-value">${deviceInfo.osName}</span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">📍 Tipo:</span>
-                <span class="info-value">${deviceInfo.deviceType}</span>
-              </div>
-              ${
-                deviceInfo.location
-                  ? `
-              <div class="info-row">
-                <span class="info-label">📍 Local:</span>
-                <span class="info-value">${deviceInfo.location}</span>
-              </div>
-              `
-                  : ""
-              }
-            </div>
-            
-            <div class="warning">
-              <strong>⚠️ Não reconhece este acesso?</strong>
-              <p>Se você não realizou este login, sua conta pode estar comprometida. Recomendamos:</p>
-              <ul>
-                <li>Alterar sua senha imediatamente</li>
-                <li>Ativar autenticação de dois fatores (2FA)</li>
-                <li>Revisar os dispositivos conectados</li>
-              </ul>
-            </div>
-          </div>
-          <div class="footer">
-            <p>Este é um email automático de segurança do Sentinela.</p>
-            <p>© ${new Date().getFullYear()} Sentinela - Sistema de Monitoramento</p>
-          </div>
-        </div>
-      </body>
-      </html>
-    `;
+    const emailHtml = corpoDoAlerta(deviceInfo, formattedTime);
 
     // A chave era lida em `:5` e NUNCA conferida: sem ela o cabecalho ia como
     // `Bearer undefined`, a Resend respondia 401, e o `response.ok` nao era
@@ -195,7 +133,7 @@ const handler = async (req: Request): Promise<Response> => {
       body: JSON.stringify({
         from: "Sentinela Security <security@resend.dev>",
         to: [email],
-        subject: "🔐 Novo dispositivo detectado em sua conta",
+        subject: ASSUNTO_DISPOSITIVO,
         html: emailHtml,
       }),
     });

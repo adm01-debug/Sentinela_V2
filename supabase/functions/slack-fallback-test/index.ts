@@ -137,7 +137,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const recipients = (settings.recipient_emails ?? []) as string[];
+    const recipients = destinatariosValidos(settings.recipient_emails);
     if (recipients.length === 0) {
       return new Response(JSON.stringify({ error: "Nenhum destinatário configurado" }), {
         status: 400,
@@ -200,7 +200,15 @@ Deno.serve(async (req) => {
       }
     }
 
-    const success = testeBemSucedido(mode, mode === "real" ? recipients.length : (perRecipient ?? []).filter((r) => r.delivered).length, recipients.length) || (mode === "real" && emailOk);
+    const success =
+      testeBemSucedido(
+        mode,
+        mode === "real"
+          ? recipients.length
+          : (perRecipient ?? []).filter((r) => r.delivered).length,
+        recipients.length
+      ) ||
+      (mode === "real" && emailOk);
 
     // Auditoria — persiste em edge_function_logs para o card de histórico
     await supabase.from("edge_function_logs").insert({
