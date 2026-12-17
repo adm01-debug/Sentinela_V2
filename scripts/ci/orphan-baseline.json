@@ -42,7 +42,6 @@
     "src/lib/feature-flags/exports.ts",
     "src/lib/index.ts",
     "src/lib/permissions/exports.ts",
-    "src/providers/AnalyticsProvider.tsx",
     "src/providers/FeatureFlagsProvider.tsx",
     "src/providers/QueryProvider.tsx",
     "src/providers/index.tsx",
