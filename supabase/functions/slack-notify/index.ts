@@ -15,18 +15,23 @@ import {
   mayActOnCompany,
   requireUserOrServiceRole,
 } from "../_shared/auth.ts";
+import {
+  COR_SEVERIDADE,
+  EMOJI_SEVERIDADE,
+  STATUS_PERMANENTE,
+  STATUS_TRANSITORIO,
+  avaliarFalha,
+  deveUsarFallback,
+  emailsValidos,
+  escaparHtml,
+  escaparSlack,
+  esperaDeNovaTentativa,
+  integracaoCasa,
+  severidadeValida,
+} from "./slackRules.ts";
 
-const SEVERITY_RANK: Record<string, number> = { warning: 1, critical: 2, breached: 3 };
-const SEVERITY_COLOR: Record<string, string> = {
-  warning: "#F5A524",
-  critical: "#F31260",
-  breached: "#7828C8",
-};
-const SEVERITY_EMOJI: Record<string, string> = {
-  warning: ":warning:",
-  critical: ":rotating_light:",
-  breached: ":fire:",
-};
+const SEVERITY_COLOR = COR_SEVERIDADE;
+const SEVERITY_EMOJI = EMOJI_SEVERIDADE;
 
 interface WebhookPayload {
   event_type?: string;
@@ -93,7 +98,7 @@ Deno.serve(async (req) => {
       400
     );
   }
-  if (!SEVERITY_RANK[severity]) {
+  if (!severidadeValida(severity)) {
     return json({ error: "invalid_severity" }, 400);
   }
 
@@ -131,34 +136,35 @@ Deno.serve(async (req) => {
 
   if (error) return json({ error: safeError(error) }, 500);
 
-  const targets = ((integrations ?? []) as SlackIntegration[]).filter((i) => {
-    const rank = SEVERITY_RANK[severity] ?? 0;
-    const minRank = SEVERITY_RANK[i.min_severity] ?? 99;
-    return (i.event_types ?? []).includes(event_type) && rank >= minRank;
-  });
+  const targets = ((integrations ?? []) as SlackIntegration[]).filter((i) =>
+    integracaoCasa(i, event_type, severity)
+  );
 
   if (targets.length === 0) {
     return json({ ok: true, delivered: 0, matched: 0 });
   }
 
   // HTTP statuses que indicam webhook permanentemente inválido (auto-pausa imediata)
-  const PERMANENT_FAILURE_STATUSES = new Set([400, 403, 404, 410]);
+  const PERMANENT_FAILURE_STATUSES = STATUS_PERMANENTE;
 
   const emoji = SEVERITY_EMOJI[severity];
   const color = SEVERITY_COLOR[severity];
   const fieldBlocks =
     fields && typeof fields === "object"
-      ? Object.entries(fields).map(([k, v]) => ({ type: "mrkdwn", text: `*${k}:*\n${v}` }))
+      ? Object.entries(fields).map(([k, v]) => ({
+          type: "mrkdwn",
+          text: `*${escaparSlack(k)}:*\n${escaparSlack(v)}`,
+        }))
       : [];
 
   const slackPayload = {
-    text: `${emoji} ${title}`,
+    text: `${emoji} ${escaparSlack(title)}`,
     attachments: [
       {
         color,
         blocks: [
           { type: "header", text: { type: "plain_text", text: `${emoji} ${title}` } },
-          { type: "section", text: { type: "mrkdwn", text: message } },
+          { type: "section", text: { type: "mrkdwn", text: escaparSlack(message) } },
           ...(fieldBlocks.length > 0
             ? [{ type: "section", fields: fieldBlocks.slice(0, 10) }]
             : []),
@@ -202,7 +208,7 @@ Deno.serve(async (req) => {
   const MAX_ATTEMPTS = 3;
   const BASE_DELAY_MS = 500;
   const MAX_DELAY_MS = 4000;
-  const TRANSIENT_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
+  const TRANSIENT_STATUSES = STATUS_TRANSITORIO;
 
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -249,17 +255,23 @@ Deno.serve(async (req) => {
         }
         // Respeita Retry-After (segundos) do Slack quando presente
         const retryAfter = Number(res.headers.get("retry-after") ?? "0");
-        const backoff =
-          retryAfter > 0
-            ? Math.min(retryAfter * 1000, MAX_DELAY_MS)
-            : Math.min(BASE_DELAY_MS * 2 ** (attempt - 1), MAX_DELAY_MS);
+        const backoff = esperaDeNovaTentativa({
+          tentativa: attempt,
+          retryAfterSegundos: retryAfter,
+          baseMs: BASE_DELAY_MS,
+          tetoMs: MAX_DELAY_MS,
+        });
         const jitter = Math.floor(Math.random() * 250);
         if (attempt < MAX_ATTEMPTS) await sleep(backoff + jitter);
       } catch (e: unknown) {
         lastMessage = safeError(e);
         // network/timeout são transitórios
         if (attempt < MAX_ATTEMPTS) {
-          const backoff = Math.min(BASE_DELAY_MS * 2 ** (attempt - 1), MAX_DELAY_MS);
+          const backoff = esperaDeNovaTentativa({
+            tentativa: attempt,
+            baseMs: BASE_DELAY_MS,
+            tetoMs: MAX_DELAY_MS,
+          });
           const jitter = Math.floor(Math.random() * 250);
           await sleep(backoff + jitter);
         }
@@ -295,18 +307,20 @@ Deno.serve(async (req) => {
       const msg = result.message;
       errors.push({ id: target.id, message: msg });
       retryStats.push({ id: target.id, attempts: result.attempts, recovered: false });
-      const nextFailureCount = (target.failure_count ?? 0) + 1;
-      const threshold = target.auto_pause_threshold ?? 5;
-      const shouldPause = result.permanent || nextFailureCount >= threshold;
+      const avaliacao = avaliarFalha({
+        falhaPermanente: result.permanent,
+        falhasAnteriores: target.failure_count,
+        limite: target.auto_pause_threshold,
+      });
+      const nextFailureCount = avaliacao.totalFalhas;
+      const shouldPause = avaliacao.devePausar;
       const update: Record<string, unknown> = {
         last_error: msg,
         last_error_at: new Date().toISOString(),
         failure_count: nextFailureCount,
       };
       if (shouldPause) {
-        const reason = result.permanent
-          ? `Webhook inválido (HTTP ${result.status}) — pausado após ${result.attempts} tentativa(s)`
-          : `${nextFailureCount} falhas consecutivas atingiram o limite de ${threshold} (após ${result.attempts} tentativas por envio)`;
+        const reason = `${avaliacao.motivo} (HTTP ${result.status ?? "sem resposta"}, ${result.attempts} tentativa(s))`;
         update.is_active = false;
         update.auto_paused_at = new Date().toISOString();
         update.auto_pause_reason = reason;
@@ -380,9 +394,11 @@ Deno.serve(async (req) => {
     reason?: string;
   } = { attempted: false, delivered: 0, recipients: 0 };
 
-  const shouldFallback =
-    (targets.length > 0 && delivered === 0) ||
-    (targets.length === 0 && (SEVERITY_RANK[severity] ?? 0) >= SEVERITY_RANK.critical);
+  const shouldFallback = deveUsarFallback({
+    alvosAtivos: targets.length,
+    entregues: delivered,
+    severidade: severity,
+  });
 
   if (shouldFallback) {
     const resendKey = Deno.env.get("RESEND_API_KEY");
@@ -420,9 +436,7 @@ Deno.serve(async (req) => {
         return fbSettings.notify_low;
       })();
 
-      const recipients = (fbSettings?.recipient_emails ?? []).filter(
-        (e: string) => typeof e === "string" && e.includes("@")
-      );
+      const recipients = emailsValidos(fbSettings?.recipient_emails);
 
       if (fbSettingsError || !fbSettings?.enabled || !passesSeverity || recipients.length === 0) {
         fallbackResult = {
@@ -447,18 +461,18 @@ Deno.serve(async (req) => {
             ? Object.entries(fields)
                 .map(
                   ([k, v]) =>
-                    `<tr><td style="padding:4px 12px 4px 0;color:#666"><b>${k}</b></td><td style="padding:4px 0">${String(v)}</td></tr>`
+                    `<tr><td style="padding:4px 12px 4px 0;color:#666"><b>${escaparHtml(k)}</b></td><td style="padding:4px 0">${escaparHtml(v)}</td></tr>`
                 )
                 .join("")
             : "";
         const html = `
 <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto">
   <div style="border-left:4px solid ${color};padding:16px 20px;background:#fafafa">
-    <h2 style="margin:0 0 8px;color:#111">${emoji} ${title}</h2>
-    <p style="margin:0;color:#333;white-space:pre-wrap">${message}</p>
+    <h2 style="margin:0 0 8px;color:#111">${emoji} ${escaparHtml(title)}</h2>
+    <p style="margin:0;color:#333;white-space:pre-wrap">${escaparHtml(message)}</p>
   </div>
   ${fieldsHtml ? `<table style="margin:16px 0;border-collapse:collapse">${fieldsHtml}</table>` : ""}
-  ${url ? `<p><a href="${url}" style="display:inline-block;background:${color};color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">Abrir no painel</a></p>` : ""}
+  ${url ? `<p><a href="${escaparHtml(url)}" style="display:inline-block;background:${color};color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">Abrir no painel</a></p>` : ""}
   <hr style="border:none;border-top:1px solid #eee;margin:24px 0"/>
   <p style="font-size:12px;color:#888">
     Este e-mail foi enviado como <b>fallback</b> porque a entrega via Slack falhou
