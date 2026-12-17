@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e777a7993f9f14a3c0b339f50bb4a488a2a157f6",
+  "sha": "3cfc80e1a454290ca53723b7140334b4b33470ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 09:21 UTC",
-  "files_total": 1742,
-  "code_files": 1391,
-  "code_lines": 222179
+  "generated_at": "2026-12-17 09:54 UTC",
+  "files_total": 1746,
+  "code_files": 1395,
+  "code_lines": 223110
  },
  "version": "1.3.2",
- "facts_hash": "d1a34f33774063c2",
+ "facts_hash": "bcde22d61d84b795",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 632,
+   ".ts": 636,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -36259,8 +36259,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 183,
-   "lines": 29445,
+   "files": 187,
+   "lines": 30376,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38867,6 +38867,7 @@
     "active_time_seconds",
     "app_name",
     "created_at",
+    "device",
     "employee_name",
     "id",
     "idle_time_seconds",
@@ -42887,6 +42888,11 @@
     "values": "\"id\", \"agent_id\", \"device_id\", \"severity\", \"status\""
    },
    {
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "name": "InsightType",
+    "values": "trend | anomaly | recommendation | prediction"
+   },
+   {
     "file": "supabase/functions/generate-report/reportRules.ts",
     "name": "TIPOS_CALCULAVEIS",
     "values": "\"productivity\", \"violations\", \"activity\", \"keystroke\", \"attendance\", \"summary\","
@@ -42910,6 +42916,11 @@
     "file": "supabase/functions/live-view-authorize/liveViewAuth.ts",
     "name": "STATUS_OCUPAM_VAGA",
     "values": "\"pending\", \"active\""
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "name": "TABELAS_BUSCAVEIS",
+    "values": "\"employees\", \"violations\", \"activities\""
    },
    {
     "file": "supabase/functions/risk-score-calculator/riskRules.ts",
@@ -46209,6 +46220,14 @@
     "text": "exportaveis tem company_id; quem nao tem empresa ve apenas as linhas"
    },
    {
+    "file": "supabase/functions/generate-insights/index.ts",
+    "text": "Corpo invalido nao pode derrubar a chamada: sem tipos vai a regra padrao."
+   },
+   {
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "text": "- `insightTypes` do corpo nao tinha validacao: `\"trend\"` no lugar de"
+   },
+   {
     "file": "supabase/functions/generate-report/index.ts",
     "text": "edge roda com service_role, entao a mesma regra e aplicada aqui."
    },
@@ -46323,6 +46342,34 @@
    {
     "file": "supabase/functions/mobile-collector/index.ts",
     "text": "AGENT KEY AUTHENTICATION (REQUIRED)"
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "text": "* Tamanho minimo da palavra para virar termo de busca. */"
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "text": "utilizavel — o chamador deve devolver lista vazia em vez de buscar tudo."
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "text": "* `tables` vinha do corpo sem validacao. `tables: [\"employees\", \"qualquer\"]`"
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "text": "* `maxResults` vinha do corpo sem validacao: `\"abc\"` virava `NaN` e"
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "text": "`.limit(NaN)` derrubava a consulta; `0` devolvia nada sem explicar; `1e9`"
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "text": "com 1 termo nao pode empatar com quem casa os 5 termos."
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "text": "* Ordena por score e corta no limite, mantendo ordem estavel no empate. */"
    },
    {
     "file": "supabase/functions/notify-dispute-decision/index.ts",
@@ -55104,6 +55151,46 @@
     "value": "86"
    },
    {
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "name": "TETO_AMOSTRAS",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "name": "TETO_VIOLACOES",
+    "value": "100"
+   },
+   {
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "name": "VARIACAO_MINIMA",
+    "value": "20"
+   },
+   {
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "name": "VARIACAO_ALTA",
+    "value": "50"
+   },
+   {
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "name": "CRITICAS_LIMITE",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "name": "INATIVOS_FRACAO",
+    "value": "0.1"
+   },
+   {
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "name": "PRODUTIVIDADE_MINIMA",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/generate-insights/insightRules_test.ts",
+    "name": "HORA",
+    "value": "60"
+   },
+   {
     "file": "supabase/functions/live-view-authorize/liveViewAuth.ts",
     "name": "MAX_SESSOES_POR_ADMIN",
     "value": "3"
@@ -55132,6 +55219,26 @@
     "file": "supabase/functions/mcp-query/mcpRules.ts",
     "name": "LIMITE_MAXIMO",
     "value": "10"
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "name": "TAMANHO_MINIMO_PALAVRA",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "name": "MAX_PALAVRAS",
+    "value": "6"
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "name": "TETO_RESULTADOS",
+    "value": "50"
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "name": "TETO_RESULTADOS_PADRAO",
+    "value": "20"
    },
    {
     "file": "supabase/functions/notify-new-device/deviceRules.ts",
@@ -59492,12 +59599,6 @@
    {
     "file": "supabase/functions/generate-insights/index.ts",
     "field": "type",
-    "value": "trend",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/generate-insights/index.ts",
-    "field": "type",
     "value": "anomaly",
     "kind": "escreve"
    },
@@ -61086,16 +61187,12 @@
     "line": "const since = new Date(Date.now() - BASELINE_DAYS * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
-    "file": "supabase/functions/generate-insights/index.ts",
-    "line": "(a) => new Date(a.recorded_at ?? a.created_at) > new Date(Date.now() - 24 * 60 * 60 * 1000)"
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "line": "const dia = 24 * 60 * 60 * 1000;"
    },
    {
-    "file": "supabase/functions/generate-insights/index.ts",
-    "line": "d < new Date(Date.now() - 24 * 60 * 60 * 1000)"
-   },
-   {
-    "file": "supabase/functions/generate-insights/index.ts",
-    "line": "d > new Date(Date.now() - 48 * 60 * 60 * 1000) &&"
+    "file": "supabase/functions/generate-insights/insightRules_test.ts",
+    "line": "const HORA = 60 * 60 * 1000;"
    },
    {
     "file": "supabase/functions/generate-report/reportRules.ts",
@@ -61252,8 +61349,16 @@
     "line": "// campos a mais, o coletor recusava a linha e o painel seguia mostrando 100%"
    },
    {
-    "file": "supabase/functions/generate-insights/index.ts",
-    "line": "if (inactiveEmployees.length > employees.length * 0.1) {"
+    "file": "supabase/functions/generate-insights/insightRules.ts",
+    "line": "* negativo produzia produtividade acima de 100% ou `NaN`."
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "line": "else if (valor.includes(palavra)) melhorDoTermo = Math.max(melhorDoTermo, campo.peso * 0.8);"
+   },
+   {
+    "file": "supabase/functions/natural-language-query/queryRules.ts",
+    "line": "melhorDoTermo = Math.max(melhorDoTermo, campo.peso * 0.4);"
    },
    {
     "file": "supabase/functions/predict-anomaly/index.ts",
@@ -78435,14 +78540,6 @@
    {
     "file": "src/services/webhookService.ts",
     "limit": "100"
-   },
-   {
-    "file": "supabase/functions/generate-insights/index.ts",
-    "limit": "100"
-   },
-   {
-    "file": "supabase/functions/generate-insights/index.ts",
-    "limit": "500"
    },
    {
     "file": "supabase/functions/health-check/index.ts",
@@ -118468,7 +118565,7 @@
   },
   "supabase/functions/generate-insights/index.ts": {
    "path": "supabase/functions/generate-insights/index.ts",
-   "lines": 221,
+   "lines": 233,
    "tables": [
     {
      "table": "keystroke_logs",
@@ -118484,7 +118581,14 @@
     }
    ],
    "table_cols": {
+    "security_violations": [
+     "created_at",
+     "severity",
+     "status"
+    ],
     "employees": [
+     "id",
+     "name",
      "status"
     ]
    },
@@ -118493,11 +118597,6 @@
     "SUPABASE_URL"
    ],
    "status_values": [
-    {
-     "field": "type",
-     "value": "trend",
-     "kind": "escreve"
-    },
     {
      "field": "type",
      "value": "trend",
@@ -118524,17 +118623,96 @@
      "kind": "filtra"
     }
    ],
+   "rule_comments": [
+    "Corpo invalido nao pode derrubar a chamada: sem tipos vai a regra padrao."
+   ]
+  },
+  "supabase/functions/generate-insights/insightRules.ts": {
+   "path": "supabase/functions/generate-insights/insightRules.ts",
+   "lines": 231,
+   "exports": [
+    "type InsightType",
+    "const TIPOS_VALIDOS",
+    "const TIPOS_PADRAO",
+    "const TETO_AMOSTRAS",
+    "const TETO_VIOLACOES",
+    "const VARIACAO_MINIMA",
+    "const VARIACAO_ALTA",
+    "const CRITICAS_LIMITE",
+    "const INATIVOS_FRACAO",
+    "const PRODUTIVIDADE_MINIMA",
+    "interface Amostra",
+    "function instanteDaAmostra",
+    "function nomeNormalizado",
+    "function segundos",
+    "function normalizarTipos",
+    "interface JanelaTendencia",
+    "function janelaDeTendencia",
+    "interface TextoTendencia",
+    "function textoDeTendencia",
+    "function contarSeveridade",
+    "interface Colaborador",
+    "function inativos",
+    "function produtividadeMedia",
+    "function metadados"
+   ],
+   "enums": [
+    {
+     "name": "InsightType",
+     "values": "trend | anomaly | recommendation | prediction"
+    }
+   ],
+   "params": [
+    {
+     "name": "TETO_AMOSTRAS",
+     "value": "500"
+    },
+    {
+     "name": "TETO_VIOLACOES",
+     "value": "100"
+    },
+    {
+     "name": "VARIACAO_MINIMA",
+     "value": "20"
+    },
+    {
+     "name": "VARIACAO_ALTA",
+     "value": "50"
+    },
+    {
+     "name": "CRITICAS_LIMITE",
+     "value": "5"
+    },
+    {
+     "name": "INATIVOS_FRACAO",
+     "value": "0.1"
+    },
+    {
+     "name": "PRODUTIVIDADE_MINIMA",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "- `insightTypes` do corpo nao tinha validacao: `\"trend\"` no lugar de"
+   ],
    "temporal": [
-    "(a) => new Date(a.recorded_at ?? a.created_at) > new Date(Date.now() - 24 * 60 * 60 * 1000)",
-    "d < new Date(Date.now() - 24 * 60 * 60 * 1000)",
-    "d > new Date(Date.now() - 48 * 60 * 60 * 1000) &&"
+    "const dia = 24 * 60 * 60 * 1000;"
    ],
    "percents": [
-    "if (inactiveEmployees.length > employees.length * 0.1) {"
+    "* negativo produzia produtividade acima de 100% ou `NaN`."
+   ]
+  },
+  "supabase/functions/generate-insights/insightRules_test.ts": {
+   "path": "supabase/functions/generate-insights/insightRules_test.ts",
+   "lines": 219,
+   "params": [
+    {
+     "name": "HORA",
+     "value": "60"
+    }
    ],
-   "pagination": [
-    "100",
-    "500"
+   "temporal": [
+    "const HORA = 60 * 60 * 1000;"
    ]
   },
   "supabase/functions/generate-report/index.ts": {
@@ -119392,7 +119570,7 @@
   },
   "supabase/functions/natural-language-query/index.ts": {
    "path": "supabase/functions/natural-language-query/index.ts",
-   "lines": 225,
+   "lines": 215,
    "tables": [
     {
      "table": "employees",
@@ -119427,6 +119605,7 @@
     ],
     "keystroke_logs": [
      "app_name",
+     "device",
      "employee_name",
      "id",
      "recorded_at"
@@ -119455,6 +119634,70 @@
     }
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/natural-language-query/queryRules.ts": {
+   "path": "supabase/functions/natural-language-query/queryRules.ts",
+   "lines": 248,
+   "exports": [
+    "const TAMANHO_MINIMO_PALAVRA",
+    "const MAX_PALAVRAS",
+    "const TETO_RESULTADOS",
+    "const TETO_RESULTADOS_PADRAO",
+    "function normalizar",
+    "function extrairPalavras",
+    "function termoSeguro",
+    "function termosSeguros",
+    "function filtroIlike",
+    "const TABELAS_BUSCAVEIS",
+    "type TabelaBuscavel",
+    "function normalizarTabelas",
+    "function normalizarLimite",
+    "function pontuar",
+    "function ranquear",
+    "function mensagemErroPublica"
+   ],
+   "enums": [
+    {
+     "name": "TABELAS_BUSCAVEIS",
+     "values": "\"employees\", \"violations\", \"activities\""
+    }
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_MINIMO_PALAVRA",
+     "value": "3"
+    },
+    {
+     "name": "MAX_PALAVRAS",
+     "value": "6"
+    },
+    {
+     "name": "TETO_RESULTADOS",
+     "value": "50"
+    },
+    {
+     "name": "TETO_RESULTADOS_PADRAO",
+     "value": "20"
+    }
+   ],
+   "rule_comments": [
+    "* Tamanho minimo da palavra para virar termo de busca. */",
+    "utilizavel — o chamador deve devolver lista vazia em vez de buscar tudo.",
+    "* `tables` vinha do corpo sem validacao. `tables: [\"employees\", \"qualquer\"]`",
+    "* `maxResults` vinha do corpo sem validacao: `\"abc\"` virava `NaN` e",
+    "`.limit(NaN)` derrubava a consulta; `0` devolvia nada sem explicar; `1e9`",
+    "com 1 termo nao pode empatar com quem casa os 5 termos.",
+    "* Ordena por score e corta no limite, mantendo ordem estavel no empate. */"
+   ],
+   "doc": "Regras da busca em linguagem natural. Por que existe: as palavras da pergunta do usuario eram coladas cruas dentro de `.or(\"name.ilike.%palavra%,...\")` do PostgREST. Uma virgula na pergunta injetava uma condicao nova, um parentese quebrava o parser do filtro e o percentual virava curinga. Alem disso …",
+   "percents": [
+    "else if (valor.includes(palavra)) melhorDoTermo = Math.max(melhorDoTermo, campo.peso * 0.8);",
+    "melhorDoTermo = Math.max(melhorDoTermo, campo.peso * 0.4);"
+   ]
+  },
+  "supabase/functions/natural-language-query/queryRules_test.ts": {
+   "path": "supabase/functions/natural-language-query/queryRules_test.ts",
+   "lines": 231
   },
   "supabase/functions/notify-dispute-decision/index.ts": {
    "path": "supabase/functions/notify-dispute-decision/index.ts",
@@ -123298,10 +123541,34 @@
   }
  },
  "git": {
-  "sha": "e777a7993f9f14a3c0b339f50bb4a488a2a157f6",
+  "sha": "3cfc80e1a454290ca53723b7140334b4b33470ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "3cfc80e1a",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): insights param de sumir amostra sem data e de apontar colaborador ativo como parado (#743)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "supabase/functions/generate-insights/index.ts",
+     "supabase/functions/generate-insights/insightRules.ts",
+     "supabase/functions/generate-insights/insightRules_test.ts"
+    ]
+   },
+   {
+    "sha": "54917e0a4",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): busca em linguagem natural para de aceitar injecao de filtro e de perder acento (#742)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "supabase/functions/natural-language-query/index.ts",
+     "supabase/functions/natural-language-query/queryRules.ts",
+     "supabase/functions/natural-language-query/queryRules_test.ts"
+    ]
+   },
    {
     "sha": "e777a7993",
     "date": "2026-12-17",
@@ -123614,28 +123881,6 @@
      "scripts/ci/check-claude-md-integrity.mjs",
      "scripts/ci/check-claude-md-integrity.unit.mjs"
     ]
-   },
-   {
-    "sha": "908542508",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): recusa trecho de gravacao grande antes de decodificar na memoria (#717)",
-    "files": [
-     "supabase/functions/upload-recording-chunk/index.ts",
-     "supabase/functions/upload-recording-chunk/uploadRules.ts",
-     "supabase/functions/upload-recording-chunk/uploadRules_test.ts"
-    ]
-   },
-   {
-    "sha": "48ab51236",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): export de dados deixa de aceitar company_id no filtro e de gerar CSV desalinhado (#716)",
-    "files": [
-     "supabase/functions/export-data/exportRules.ts",
-     "supabase/functions/export-data/exportRules_test.ts",
-     "supabase/functions/export-data/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -123645,7 +123890,7 @@
    ],
    [
     "scripts/ci/eslint-baseline.json",
-    2
+    4
    ],
    [
     "supabase/functions/check-geofence/index.ts",
@@ -123656,8 +123901,28 @@
     2
    ],
    [
-    "supabase/functions/upload-recording-chunk/index.ts",
-    2
+    "supabase/functions/generate-insights/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/generate-insights/insightRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/generate-insights/insightRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/natural-language-query/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/natural-language-query/queryRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/natural-language-query/queryRules_test.ts",
+    1
    ],
    [
     "src/components/admin/SlackDlqCard.tsx",
@@ -123697,26 +123962,6 @@
    ],
    [
     "supabase/functions/notify-new-device/deviceRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/notify-new-device/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-fallback-test/fallbackRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-fallback-test/fallbackRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-fallback-test/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-password-reset/index.ts",
     1
    ]
   ]

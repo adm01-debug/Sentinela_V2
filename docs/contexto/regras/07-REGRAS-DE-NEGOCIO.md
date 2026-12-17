@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e777a7993f` · branch `main` · 2026-12-17 09:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3cfc80e1a4` · branch `main` · 2026-12-17 09:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1232,11 +1232,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SeveridadeContestacao | warning \| critical \| breached | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | RECURSOS_PERMITIDOS | "employees", "activities", "violations", "devices", "keystroke_logs", "click_logs", | `supabase/functions/export-data/exportRules.ts` |
 | COLUNAS_FILTRAVEIS | "id", "agent_id", "device_id", "severity", "status" | `supabase/functions/export-data/exportRules.ts` |
+| InsightType | trend \| anomaly \| recommendation \| prediction | `supabase/functions/generate-insights/insightRules.ts` |
 | TIPOS_CALCULAVEIS | "productivity", "violations", "activity", "keystroke", "attendance", "summary", | `supabase/functions/generate-report/reportRules.ts` |
 | ConsentState | granted \| denied \| not_required \| pending \| timeout | `supabase/functions/live-view-agent/agentRules.ts` |
 | EstadoSessao | pending \| active \| ended \| denied \| error | `supabase/functions/live-view-agent/agentRules.ts` |
 | Recusa | agent_not_found \| agent_inactive \| forbidden \| rate_limit_admin \| agent_busy \| agent_offline | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | STATUS_OCUPAM_VAGA | "pending", "active" | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
+| TABELAS_BUSCAVEIS | "employees", "violations", "activities" | `supabase/functions/natural-language-query/queryRules.ts` |
 | NivelRisco | low \| medium \| high \| critical | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | PapelApp | admin \| user | `supabase/functions/scim-v2/provisionRules.ts` |
 | ELEVATED_ROLES | "admin", "Admin", "Manager" | `supabase/functions/send-push-notification/pushRules.ts` |
@@ -2245,7 +2247,9 @@ _nenhum item encontrado_
 | `doc.circle(centerX, centerY, radius * 0.5, 'F');` | `src/utils/pdf/pdfHelpers.ts` |
 | `* linha e a tela segue mostrando 100% de entrega) e escapava `=`, que no` | `supabase/functions/_shared/siemFormat.ts` |
 | `// campos a mais, o coletor recusava a linha e o painel seguia mostrando 100%` | `supabase/functions/_shared/siemFormat_test.ts` |
-| `if (inactiveEmployees.length > employees.length * 0.1) {` | `supabase/functions/generate-insights/index.ts` |
+| `* negativo produzia produtividade acima de 100% ou `NaN`.` | `supabase/functions/generate-insights/insightRules.ts` |
+| `else if (valor.includes(palavra)) melhorDoTermo = Math.max(melhorDoTermo, campo.peso * 0.8);` | `supabase/functions/natural-language-query/queryRules.ts` |
+| `melhorDoTermo = Math.max(melhorDoTermo, campo.peso * 0.4);` | `supabase/functions/natural-language-query/queryRules.ts` |
 | `const probability = Math.min(0.99, 0.5 + zScore * 0.1);` | `supabase/functions/predict-anomaly/index.ts` |
 | `probability: Math.min(0.99, 0.6 + zScore * 0.08),` | `supabase/functions/predict-anomaly/index.ts` |
 | `* A comparacao era `funcionariosComPoucaAtividade > total * 0.2`, usando` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
@@ -2423,12 +2427,24 @@ _nenhum item encontrado_
 | `MAX_SESSIONS_PER_RUN` | `200` | `supabase/functions/expire-recordings/index.ts` |
 | `DEFAULT_FILE_TRANSFER_DAYS` | `90` | `supabase/functions/expire-recordings/index.ts` |
 | `DIA` | `86` | `supabase/functions/expire-recordings/retention_test.ts` |
+| `TETO_AMOSTRAS` | `500` | `supabase/functions/generate-insights/insightRules.ts` |
+| `TETO_VIOLACOES` | `100` | `supabase/functions/generate-insights/insightRules.ts` |
+| `VARIACAO_MINIMA` | `20` | `supabase/functions/generate-insights/insightRules.ts` |
+| `VARIACAO_ALTA` | `50` | `supabase/functions/generate-insights/insightRules.ts` |
+| `CRITICAS_LIMITE` | `5` | `supabase/functions/generate-insights/insightRules.ts` |
+| `INATIVOS_FRACAO` | `0.1` | `supabase/functions/generate-insights/insightRules.ts` |
+| `PRODUTIVIDADE_MINIMA` | `60` | `supabase/functions/generate-insights/insightRules.ts` |
+| `HORA` | `60` | `supabase/functions/generate-insights/insightRules_test.ts` |
 | `MAX_SESSOES_POR_ADMIN` | `3` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `MAX_SESSOES_POR_AGENTE` | `1` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `JANELA_ONLINE_MS` | `60` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `VALIDADE_SESSAO_MS` | `5` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `LIMITE_PADRAO` | `100` | `supabase/functions/mcp-query/mcpRules.ts` |
 | `LIMITE_MAXIMO` | `10` | `supabase/functions/mcp-query/mcpRules.ts` |
+| `TAMANHO_MINIMO_PALAVRA` | `3` | `supabase/functions/natural-language-query/queryRules.ts` |
+| `MAX_PALAVRAS` | `6` | `supabase/functions/natural-language-query/queryRules.ts` |
+| `TETO_RESULTADOS` | `50` | `supabase/functions/natural-language-query/queryRules.ts` |
+| `TETO_RESULTADOS_PADRAO` | `20` | `supabase/functions/natural-language-query/queryRules.ts` |
 | `ASSUNTO_DISPOSITIVO` | `"Novo dispositivo detectado em sua conta"` | `supabase/functions/notify-new-device/deviceRules.ts` |
 | `HST_TREES` | `50` | `supabase/functions/ri[REDACTED]/index.ts` |
 | `HST_DEPTH` | `8` | `supabase/functions/ri[REDACTED]/index.ts` |
@@ -2553,9 +2569,8 @@ _nenhum item encontrado_
 | `const fromDate = date_from \|\| new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/analyze-activity/index.ts` |
 | `return new Date(agora - dias * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `const since = new Date(Date.now() - BASELINE_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavioral-baseline-builder/index.ts` |
-| `(a) => new Date(a.recorded_at ?? a.created_at) > new Date(Date.now() - 24 * 60 * 60 * 1000)` | `supabase/functions/generate-insights/index.ts` |
-| `d < new Date(Date.now() - 24 * 60 * 60 * 1000)` | `supabase/functions/generate-insights/index.ts` |
-| `d > new Date(Date.now() - 48 * 60 * 60 * 1000) &&` | `supabase/functions/generate-insights/index.ts` |
+| `const dia = 24 * 60 * 60 * 1000;` | `supabase/functions/generate-insights/insightRules.ts` |
+| `const HORA = 60 * 60 * 1000;` | `supabase/functions/generate-insights/insightRules_test.ts` |
 | `inicioData = new Date((fimData ?? agora).getTime() - diasPadrao * 24 * 60 * 60 * 1000);` | `supabase/functions/generate-report/reportRules.ts` |
 | `inicioData = new Date(agora.getTime() - diasPadrao * 24 * 60 * 60 * 1000);` | `supabase/functions/generate-report/reportRules.ts` |
 | `expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString(),` | `supabase/functions/get-mapbox-token/index.ts` |
@@ -2655,8 +2670,6 @@ _nenhum item encontrado_
 | 1 | `src/pages/admin/IntegrationsHealthPage.tsx` |
 | 1 | `src/providers/AuthProvider.tsx` |
 | 100 | `src/services/webhookService.ts` |
-| 100 | `supabase/functions/generate-insights/index.ts` |
-| 500 | `supabase/functions/generate-insights/index.ts` |
 | 1 | `supabase/functions/health-check/index.ts` |
 | 200 | `supabase/functions/ingest-file-transfer/index.ts` |
 | 1 | `supabase/functions/live-view-agent/index.ts` |
@@ -3593,6 +3606,8 @@ _nenhum item encontrado_
 | * Regra de negocio: `company_id IS NULL` e a politica global. Empresa que tem | `supabase/functions/expire-recordings/retention.ts` |
 | longa teria dado apagado pela regra global mais curta. | `supabase/functions/expire-recordings/retention.ts` |
 | exportaveis tem company_id; quem nao tem empresa ve apenas as linhas | `supabase/functions/export-data/index.ts` |
+| Corpo invalido nao pode derrubar a chamada: sem tipos vai a regra padrao. | `supabase/functions/generate-insights/index.ts` |
+| - `insightTypes` do corpo nao tinha validacao: `"trend"` no lugar de | `supabase/functions/generate-insights/insightRules.ts` |
 | edge roda com service_role, entao a mesma regra e aplicada aqui. | `supabase/functions/generate-report/index.ts` |
 | empurrava o limite superior para o dia seguinte em UTC e o ultimo dia do | `supabase/functions/generate-report/index.ts` |
 | inicio do dia em UTC no limite superior, entao o dia final ficava de fora | `supabase/functions/generate-report/reportRules.ts` |
@@ -3622,6 +3637,13 @@ _nenhum item encontrado_
 | FROM t LIMIT 5", 100), "SELECT * FROM t LIMIT 5"); | `supabase/functions/mcp-query/mcpRules_test.ts` |
 | Validation Schema | `supabase/functions/mobile-collector/index.ts` |
 | AGENT KEY AUTHENTICATION (REQUIRED) | `supabase/functions/mobile-collector/index.ts` |
+| * Tamanho minimo da palavra para virar termo de busca. */ | `supabase/functions/natural-language-query/queryRules.ts` |
+| utilizavel — o chamador deve devolver lista vazia em vez de buscar tudo. | `supabase/functions/natural-language-query/queryRules.ts` |
+| * `tables` vinha do corpo sem validacao. `tables: ["employees", "qualquer"]` | `supabase/functions/natural-language-query/queryRules.ts` |
+| * `maxResults` vinha do corpo sem validacao: `"abc"` virava `NaN` e | `supabase/functions/natural-language-query/queryRules.ts` |
+| `.limit(NaN)` derrubava a consulta; `0` devolvia nada sem explicar; `1e9` | `supabase/functions/natural-language-query/queryRules.ts` |
+| com 1 termo nao pode empatar com quem casa os 5 termos. | `supabase/functions/natural-language-query/queryRules.ts` |
+| * Ordena por score e corta no limite, mantendo ordem estavel no empate. */ | `supabase/functions/natural-language-query/queryRules.ts` |
 | Somente admin resolve contestacao (policy RLS "Admins can update disputes" | `supabase/functions/notify-dispute-decision/index.ts` |
 | Validation Schemas | `supabase/functions/ocr-screenshot/index.ts` |
 | `preenche_company_id`. Quando o nome nao pode ser resolvido, o id fica no | `supabase/functions/process-violation-alert/index.ts` |
