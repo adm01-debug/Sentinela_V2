@@ -2195,3 +2195,56 @@ Nao ha `package.json` com React Native ou Expo, nem pasta de app mobile —
 logo nao existe trabalho parcial de outro agente a terminar. O que ja existe
 e a base: edge `mobile-collector`, `src/pages/admin/MobileMonitoringPage.tsx`,
 `src/components/MobileDevicesMap.tsx` e o PWA instalavel.
+## (26) As migrations so chegam ao banco quando o job `migrations` roda, e ele depende de runner
+
+Medido em 17/12/2026.
+
+`docs/GAP_ANALYSIS_ENTERPRISE.md` (linha 105, antes desta sessao) declarava como
+residuo unico a aplicacao de `20261216150000_busca_ocr_historico_capturas.sql`.
+**Nao procede: ela ja esta em producao.**
+
+Prova, em quatro passos:
+
+1. A migration entrou no commit `a7834f8e` (PR #660).
+2. `git merge-base --is-ancestor a7834f8e a713369` -> verdadeiro: o commit que
+   deployou com sucesso ja trazia a migration.
+3. `deploy.yml` tem o job `migrations` que roda `supabase db push --remote
+   --include-all --yes` (linha 72) em todo push na `main`, e registra em
+   `supabase_migrations.schema_migrations`. O push de `a713369` as 22:42 de
+   16/12 terminou com `success`.
+4. `a713369` tem 183 migrations e hoje tambem sao 183 — **nenhuma migration
+   nova depois do ultimo deploy bem-sucedido**.
+
+Confirmacao independente pelo inventario do banco: `session_recordings`,
+`rate_limit_settings` e `company_rate_limit_overrides` — criadas pelas
+migrations de 14 e 15/12 — existem em producao com RLS e 2 a 3 policies cada.
+
+### O risco real que isto expoe
+
+O mecanismo de aplicar migration e **o CI, nao o merge**. Com 0 runners ativos,
+todo push na `main` gera o job `migrations` em `queued`/`pending` e o banco
+**nao** recebe o que o codigo espera. Estado das run de `deploy.yml` medidas:
+
+| status | runs (ultimas 60) |
+|---|---|
+| completed/success | 12 |
+| completed/cancelled | 38 |
+| queued | 3 |
+| pending | 1 |
+| completed/failure | 6 |
+
+As mais recentes (17/12, a partir de 00:18) estao todas `queued`/`pending`. Ou
+seja: a fila de migrations esta intacta hoje **porque nenhuma migration nova
+entrou desde o ultimo runner**, nao porque o processo esteja saudavel. O
+primeiro PR que trouxer uma migration e mergear sem runner deixa o banco atras
+do codigo, e o sintoma aparece em producao, nao no CI.
+
+Consequencia pratica ao revisar PR: **PR cuja feature depende de migration nova
+nao pode ser considerada "no ar" no merge** — precisa de confirmacao de que o
+job `migrations` concluiu, ou aplicacao manual.
+
+### Tabelas ja em producao conferidas neste passo
+
+`session_recordings`, `rate_limit_settings`, `company_rate_limit_overrides`,
+`screen_captures` — todas presentes, RLS ligado, policies 2 a 4. Nenhuma tabela
+do repositorio ficou sem chegar ao banco.

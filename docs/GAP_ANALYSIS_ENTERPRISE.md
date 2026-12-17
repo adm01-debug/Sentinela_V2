@@ -106,8 +106,12 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 1. Nenhum item desta lista está "quase pronto e esquecido": o que está marcado `⬜` não tem código. O que está
    `✅` está ligado e testado.
 2. Os três `🟡` originais foram fechados em 16/12/2026: fila de impressão no DLP (#658), busca OCR full-text no
-   histórico (#660) e métrica nomeada de burnout (#659). O único resíduo é aplicar
-   `20261216150000_busca_ocr_historico_capturas.sql` em produção.
+   histórico (#660) e métrica nomeada de burnout (#659). A migration
+   `20261216150000_busca_ocr_historico_capturas.sql` **já está aplicada em produção**: ela entrou no commit
+   `a7834f8e` (#660), e o commit `a713369` — posterior a ela e com o job `migrations` do `deploy.yml`
+   concluído com sucesso em 16/12 22:42 — a continha, logo `db push --include-all` a aplicou. Prova de
+   conjunto: 183 migrations existiam em `a713369` e 183 existem hoje, nenhuma nova depois do último deploy
+   bem-sucedido. Nada pendente deste lado.
 3. Antes de abrir frente nova, medir adoção dos recursos já entregues: `dlp_fingerprints`, `compliance_evidence`,
    `dsar_requests`, `siem_connectors`, `scim_tokens` e `behavioral_baselines` estão com zero linha em produção —
    recurso pronto sem cliente usando não justifica construir o próximo.
