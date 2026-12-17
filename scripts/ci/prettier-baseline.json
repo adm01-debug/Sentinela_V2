@@ -701,7 +701,6 @@
     "supabase/functions/expire-recordings/index.ts",
     "supabase/functions/export-data/index.ts",
     "supabase/functions/generate-report/index.ts",
-    "supabase/functions/health-check/index.ts",
     "supabase/functions/live-view-authorize/index.ts",
     "supabase/functions/mobile-collector/contract_test.ts",
     "supabase/functions/mobile-collector/index.ts",
