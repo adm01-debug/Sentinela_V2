@@ -64,8 +64,12 @@ export function contarSeveridade(
  */
 export function rotuloSeguro(valor: unknown, padrao = "sem_classificacao"): string {
   if (typeof valor !== "string") return padrao;
-  const limpo = valor
-    .replace(/[\u0000-\u001f\u007f<>]/g, "")
+  const limpo = Array.from(valor)
+    .filter((c) => {
+      const codigo = c.codePointAt(0) ?? 0;
+      return codigo > 31 && codigo !== 127 && c !== "<" && c !== ">";
+    })
+    .join("")
     .trim()
     .slice(0, 60);
   return limpo.length > 0 ? limpo : padrao;
