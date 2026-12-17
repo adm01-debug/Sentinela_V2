@@ -17,10 +17,7 @@ export const SEM_TEXTO = "[NO TEXT DETECTED]";
  * registrar o dominio), e a edge buscava com service_role e mandava o corpo
  * para o provedor. Comparar a `origin` impede o sufixo colado.
  */
-export function urlDoStoragePermitida(
-  url: string,
-  supabaseUrl: string,
-): boolean {
+export function urlDoStoragePermitida(url: string, supabaseUrl: string): boolean {
   try {
     const alvo = new URL(url);
     const base = new URL(supabaseUrl);
@@ -64,10 +61,7 @@ export interface PalavraDetectada {
  * Palavra-chave vazia e descartada: `"".indexOf("")` devolve 0 sempre e o laco
  * antigo com uma linha em branco no catalogo travava a edge em loop infinito.
  */
-export function detectarPalavras(
-  texto: string,
-  palavras: string[],
-): PalavraDetectada[] {
+export function detectarPalavras(texto: string, palavras: string[]): PalavraDetectada[] {
   const achadas: PalavraDetectada[] = [];
   const alvo = texto.toLowerCase();
 
@@ -102,7 +96,7 @@ export function temTextoUtil(extractedText: string): boolean {
 /** Cota por chamador: service_role e um balde por usuario/agente. */
 export function identificadorDeCota(
   auth: { user: { id: string } | null; isServiceRole: boolean },
-  req: Request,
+  req: Request
 ): string {
   if (auth.user?.id) return `user:${auth.user.id}`;
   if (auth.isServiceRole) {

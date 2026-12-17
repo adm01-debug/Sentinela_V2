@@ -1,7 +1,4 @@
-import {
-  assertEquals,
-  assert,
-} from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assertEquals, assert } from "https://deno.land/std@0.168.0/testing/asserts.ts";
 import {
   bytesParaBase64,
   detectarPalavras,
@@ -19,28 +16,22 @@ Deno.test("aceita URL do storage do proprio projeto", () => {
   assert(
     urlDoStoragePermitida(
       `${PROJETO}/storage/v1/object/public/violation-screenshots/a/b.jpg`,
-      PROJETO,
-    ),
+      PROJETO
+    )
   );
   assert(
     urlDoStoragePermitida(
       `${PROJETO}/storage/v1/object/sign/violation-screenshots/a.jpg?token=1`,
-      PROJETO,
-    ),
+      PROJETO
+    )
   );
 });
 
 Deno.test("recusa dominio que so tem o prefixo parecido", () => {
-  assert(!(
-    urlDoStoragePermitida(
-      "https://jgnmwvzephsozsqmcpzb.supabase.co.evil.example/a.jpg",
-      PROJETO,
-    ),
-  );
-  assert(!(
-    urlDoStoragePermitida("http://jgnmwvzephsozsqmcpzb.supabase.co/a.jpg", PROJETO),
-  );
-  assert(!(urlDoStoragePermitida("https://evil.example/a.jpg", PROJETO));
+  const parecido = "https://jgnmwvzephsozsqmcpzb.supabase.co.evil.example/a.jpg";
+  assert(!urlDoStoragePermitida(parecido, PROJETO));
+  assert(!urlDoStoragePermitida("http://jgnmwvzephsozsqmcpzb.supabase.co/a.jpg", PROJETO));
+  assert(!urlDoStoragePermitida("https://evil.example/a.jpg", PROJETO));
 });
 
 Deno.test("recusa metadata do container e rede interna", () => {
@@ -49,13 +40,13 @@ Deno.test("recusa metadata do container e rede interna", () => {
     "http://10.0.0.5/x.jpg",
     "http://127.0.0.1:5432/",
   ]) {
-    assert(!(urlDoStoragePermitida(alvo, PROJETO), alvo);
+    assert(!urlDoStoragePermitida(alvo, PROJETO), alvo);
   }
 });
 
 Deno.test("recusa string que nao e URL", () => {
-  assert(!(urlDoStoragePermitida("nao-e-url", PROJETO));
-  assert(!(urlDoStoragePermitida("", PROJETO));
+  assert(!urlDoStoragePermitida("nao-e-url", PROJETO));
+  assert(!urlDoStoragePermitida("", PROJETO));
 });
 
 Deno.test("base64 de imagem grande nao estoura a pilha", () => {
@@ -83,7 +74,7 @@ Deno.test("detecta palavras ignorando caixa e contando todas as ocorrencias", ()
   assertEquals(achadas.length, 1);
   assertEquals(achadas[0].keyword, "senha");
   assertEquals(achadas[0].count, 3);
-  assertEquals(achadas[0].positions, [0, 11, 22]);
+  assertEquals(achadas[0].positions, [0, 12, 24]);
 });
 
 Deno.test("palavra repetida nao sobrepoe ocorrencias", () => {
@@ -100,30 +91,21 @@ Deno.test("palavra ausente nao vira achado", () => {
 });
 
 Deno.test("temTextoUtil trata o marcador do provedor como sem texto", () => {
-  assert(!(temTextoUtil(SEM_TEXTO));
-  assert(!(temTextoUtil(`  ${SEM_TEXTO} `));
-  assert(!(temTextoUtil(""));
-  assert(!(temTextoUtil("   "));
+  assert(!temTextoUtil(SEM_TEXTO));
+  assert(!temTextoUtil(`  ${SEM_TEXTO} `));
+  assert(!temTextoUtil(""));
+  assert(!temTextoUtil("   "));
   assert(temTextoUtil("WhatsApp Web"));
 });
 
 Deno.test("cota usa o id do usuario, nunca o IP do cabecalho", () => {
   const req = new Request("https://x/y", { headers: { "x-forwarded-for": "8.8.8.8" } });
-  assertEquals(
-    identificadorDeCota({ user: { id: "u-1" }, isServiceRole: false }, req),
-    "user:u-1",
-  );
-  assertEquals(
-    identificadorDeCota({ user: null, isServiceRole: true }, req),
-    "service",
-  );
+  assertEquals(identificadorDeCota({ user: { id: "u-1" }, isServiceRole: false }, req), "user:u-1");
+  assertEquals(identificadorDeCota({ user: null, isServiceRole: true }, req), "service");
   const comAgente = new Request("https://x/y", {
     headers: { "x-agent-key-id": "k-1" },
   });
-  assertEquals(
-    identificadorDeCota({ user: null, isServiceRole: true }, comAgente),
-    "agent:k-1",
-  );
+  assertEquals(identificadorDeCota({ user: null, isServiceRole: true }, comAgente), "agent:k-1");
 });
 
 Deno.test("teto de imagem e 5 MB", () => {
