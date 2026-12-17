@@ -509,10 +509,6 @@
       "sha256": "0602ac84d95719f2a27075ce60333db73128e09c0b07365dce7f9c77441c9d7c"
     },
     {
-      "path": "src/hooks/useAlert.ts",
-      "sha256": "276696d6c9ca0748b932d4d8657846599c778db959d1d9f8bef6c335bb253b95"
-    },
-    {
       "path": "src/hooks/useAnalytics.ts",
       "sha256": "cb7c56340634852e8cee2af42c0dba9531a5a5746d8cfe05e9af05e1783cfde4"
     },
@@ -4649,48 +4645,6 @@
       "spanHash": "5d0a01283d299ba0f9e8d4f60ff3824eb019191e7598752e9e678cfa95c1afb5",
       "lineHash": "beb3ad46ec05ccdb6fe12994823317ce6486216fd4285781f35eb1de36479cc6",
       "contextHash": "1dfb1ef826847b4b1b902b8b157c987b1dd09b8ef810195b5596c88aacce99cc"
-    },
-    {
-      "file": "src/hooks/useAlert.ts",
-      "line": 19,
-      "column": 24,
-      "endLine": 19,
-      "endColumn": 31,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `dismiss` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useAlert.ts:19:24 17 | 18 | if (duration > 0) { > 19 | setTimeout(() => dismiss(id), duration); | ^^^^^^^ `dismiss` accessed before it is declared 20 | } 21 | return id; 22 | }, []); <ROOT>/src/hooks/useAlert.ts:24:3 22 | }, []); 23 | > 24 | const dismiss = useCallback((id: string) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 25 | setAlerts(prev => prev.filter(a => a.id !== id)); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 26 | }, []); | ^^^^^^^^^^ `dismiss` is declared here 27 | 28 | const success = useCallback((msg: string, d?: number) => show(\"success\", msg, d), [show]); 29 | const error = useCallback((msg: string, d?: number) => show(\"error\", msg, d), [show]);",
-      "spanHash": "5880072b27d45f5845c0e12c828fce98f68eb213a635114fc08ef4eeb1a2d431",
-      "lineHash": "1517e0c5f9ff5cd1d028bb7b8eeda6be2de3ec583224f1e1ad1059f4a2d1aa0d",
-      "contextHash": "fd085da113dcff958f0854f94d509c9d5880efdaa208fb1f9f8c45ff0db95a99"
-    },
-    {
-      "file": "src/hooks/useAlert.ts",
-      "line": 22,
-      "column": 6,
-      "endLine": 22,
-      "endColumn": 8,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useCallback has a missing dependency: 'dismiss'. Either include it or remove the dependency array.",
-      "spanHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "lineHash": "27c7e19d1e112eeabf093062e0e24babd319cebac309a618f8cf7a9aa324b972",
-      "contextHash": "b31760540e37fe846524fe2ad44d9917d9d8e139c592b200925250b91a78a17f"
-    },
-    {
-      "file": "src/hooks/useAlert.ts",
-      "line": 24,
-      "column": 31,
-      "endLine": 26,
-      "endColumn": 4,
-      "severity": 2,
-      "ruleId": "react-hooks/preserve-manual-memoization",
-      "messageId": null,
-      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useAlert.ts:24:31 22 | }, []); 23 | > 24 | const dismiss = useCallback((id: string) => { | ^^^^^^^^^^^^^^^^^ > 25 | setAlerts(prev => prev.filter(a => a.id !== id)); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 26 | }, []); | ^^^^ Could not preserve existing memoization 27 | 28 | const success = useCallback((msg: string, d?: number) => show(\"success\", msg, d), [show]); 29 | const error = useCallback((msg: string, d?: number) => show(\"error\", msg, d), [show]);",
-      "spanHash": "48fe7afe755cee95d69095f4af6b2dd8e0a967e68c8831f0e3e7ab321d9699a8",
-      "lineHash": "de42468a2d72780c5b7c881597fb4107b4804d73ab38de25428898d945ea6562",
-      "contextHash": "5763bcabfd527a3c5361b372c48bd12813c45848255708d6a305fa355d50e331"
     },
     {
       "file": "src/hooks/useAnalytics.ts",
