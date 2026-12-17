@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4b7e4388c7ac743192fb70fac587aac27bbfdfdf",
+  "sha": "85bcb8b2a139f58dbcda95bf19958979977baa35",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 11:43 UTC",
-  "files_total": 1785,
-  "code_files": 1434,
-  "code_lines": 228525
+  "generated_at": "2026-12-17 11:58 UTC",
+  "files_total": 1799,
+  "code_files": 1447,
+  "code_lines": 229422
  },
  "version": "1.3.2",
- "facts_hash": "4fb5636fd8be7d68",
+ "facts_hash": "ddc76cf50ac59a6c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 675,
+   ".ts": 688,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -30135,6 +30135,7 @@
      "user_roles"
     ],
     "env": [
+     "INVITE_RATE_LIMIT",
      "SITE_URL",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -34614,7 +34615,7 @@
   {
    "module": "scripts",
    "files": 56,
-   "lines": 18018,
+   "lines": 18031,
    "tables": [
     "a",
     "agent_keys",
@@ -36271,8 +36272,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 225,
-   "lines": 35684,
+   "files": 238,
+   "lines": 36568,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36369,19 +36370,19 @@
     "whatsapp-evolution.ts: EvolutionConfig, EvolutionEnvelope, toEvJid, extractEvMessageId, buildEvMediaBody",
     "ackRules.ts: AcaoDeReconhecimento, nomeDoAgente, filtroDeNome, ChaveDeAgente, ViolacaoParaEscopo, violacaoDoAgente",
     "index.ts: handleRequest",
+    "inviteRules.ts: MAX_CONVITES_POR_MINUTO, limiteDeConvites, PAPEIS_CONVIDIAVEIS, PapelConvite, PAPEIS_DE_ADMIN, ehAdmin",
     "auth.ts: requireUserOrServiceRole, callerCompanyId",
     "db.ts: Row, Call, state, resetState, createClient, inserts",
-    "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit",
+    "push_rules.ts: identificadorDeLimite",
+    "rate_limiting.ts: resetJanela, debugJanela, checkRateLimitInMemory, checkRateLimit, rateLimitResponse",
     "serve.ts: serve",
-    "gamificationRules.ts: MAX_PONTOS_POR_PREMIO, XP_POR_NIVEL, FUSO, diaDeAtividade, ProgressoAtual, ProgressoNovo",
-    "patternRules.ts: FaixaHoraria, PERIODO_PADRAO_DIAS, PERIODO_MAXIMO_DIAS, normalizarPeriodo, inicioDaJanela, FUSO_ANALISE",
-    "baselineRules.ts: PAGINA_EMPLOYEES, TETO_EMPLOYEES, padraoDeBusca, nomeCombina, filtrarPorNome, BaselineGravavel",
-    "geoRules.ts: Ponto, RAIO_TERRA_METROS, distanciaMetros, pontoDentroDoPoligono, pontoDentroDoRaio, anelExterno",
-    "retentionRules.ts: MAX_ROWS_PER_TARGET, ResultadoAlvo, SituacaoAlvo, situacaoDoAlvo, linhasApagadas, ResumoExecucao",
     "index.ts: handleRequest",
+    "removeRules.ts: MAX_REMocoes_POR_MINUTO, PAPEIS_DE_ADMIN, ehAdmin, podeRemover, DecisaoDeEscopo, decisaoDeEscopo",
     "auth.ts: requireUserOrServiceRole, callerCompanyId",
-    "db.ts: Row, Call, state, resetState, createClient, deletes",
-    "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit"
+    "db.ts: Row, Call, state, resetState, createClient, inserts",
+    "push_rules.ts: identificadorDeLimite",
+    "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit",
+    "serve.ts: serve"
    ],
    "docs": [
     "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
@@ -36452,11 +36453,24 @@
     "supabase/functions/acknowledge-violation/ackRules.ts",
     "supabase/functions/acknowledge-violation/ackRules_test.ts",
     "supabase/functions/acknowledge-violation/index.ts",
+    "supabase/functions/admin-invite-user/behavior_test.ts",
     "supabase/functions/admin-invite-user/index.ts",
+    "supabase/functions/admin-invite-user/inviteRules.ts",
+    "supabase/functions/admin-invite-user/inviteRules_test.ts",
+    "supabase/functions/admin-invite-user/test_stubs/auth.ts",
+    "supabase/functions/admin-invite-user/test_stubs/db.ts",
+    "supabase/functions/admin-invite-user/test_stubs/push_rules.ts",
+    "supabase/functions/admin-invite-user/test_stubs/rate_limiting.ts",
+    "supabase/functions/admin-invite-user/test_stubs/serve.ts",
+    "supabase/functions/admin-invite-user/test_stubs/supabase_js.ts",
+    "supabase/functions/admin-invite-user/test_stubs/zod.ts",
     "supabase/functions/admin-remove-user/behavior_test.ts",
     "supabase/functions/admin-remove-user/index.ts",
+    "supabase/functions/admin-remove-user/removeRules.ts",
+    "supabase/functions/admin-remove-user/removeRules_test.ts",
     "supabase/functions/admin-remove-user/test_stubs/auth.ts",
     "supabase/functions/admin-remove-user/test_stubs/db.ts",
+    "supabase/functions/admin-remove-user/test_stubs/push_rules.ts",
     "supabase/functions/admin-remove-user/test_stubs/rate_limiting.ts",
     "supabase/functions/admin-remove-user/test_stubs/serve.ts",
     "supabase/functions/admin-remove-user/test_stubs/supabase_js.ts",
@@ -36465,20 +36479,7 @@
     "supabase/functions/agent-collector/contract_test.ts",
     "supabase/functions/agent-collector/index.ts",
     "supabase/functions/analyze-activity/index.ts",
-    "supabase/functions/award-gamification-points/gamificationRules.ts",
-    "supabase/functions/award-gamification-points/gamificationRules_test.ts",
-    "supabase/functions/award-gamification-points/index.ts",
-    "supabase/functions/behavior-pattern/index.ts",
-    "supabase/functions/behavior-pattern/patternRules.ts",
-    "supabase/functions/behavior-pattern/patternRules_test.ts",
-    "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
-    "supabase/functions/behavioral-baseline-builder/baselineRules_test.ts",
-    "supabase/functions/behavioral-baseline-builder/index.ts",
-    "supabase/functions/check-geofence/contract_test.ts",
-    "supabase/functions/check-geofence/geoRules.ts",
-    "supabase/functions/check-geofence/geoRules_test.ts",
-    "supabase/functions/check-geofence/index.ts",
-    "supabase/functions/data-retention-enforcer/index.ts"
+    "supabase/functions/award-gamification-points/gamificationRules.ts"
    ]
   },
   {
@@ -39492,6 +39493,7 @@
     "scripts/ci/deno-check-ratchet.mjs"
    ],
    "DENO_TEST_IMPORT_MAP": [
+    "supabase/functions/admin-invite-user/behavior_test.ts",
     "supabase/functions/admin-remove-user/behavior_test.ts",
     "supabase/functions/delete-user-data/behavior_test.ts"
    ],
@@ -39532,6 +39534,9 @@
    ],
    "INVENTARIO_PERMITIR_OUTRO_PROJETO": [
     "scripts/inventario/gerar-banco.mjs"
+   ],
+   "INVITE_RATE_LIMIT": [
+    "supabase/functions/admin-invite-user/index.ts"
    ],
    "LOVABLE_API_KEY": [
     "supabase/functions/ocr-screenshot/index.ts"
@@ -40000,6 +40005,9 @@
    ],
    "tools_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "transition": [
+    "scripts/ci/check-edge-error-exposure.unit.mjs"
    ],
    "transition_multiplix_dispatch": [
     "scripts/ci/check-edge-error-exposure.unit.mjs"
@@ -41334,18 +41342,10 @@
     "chain": []
    },
    {
-    "file": "supabase/functions/admin-invite-user/index.ts",
-    "name": "InviteSchema",
-    "kind": "object",
-    "body": "{ email: z.string().trim().toLowerCase().email(), role: z.enum(VALID_ROLES).optional(), full_name: z.string().trim().min(1).max(120).optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
     "file": "supabase/functions/admin-remove-user/index.ts",
     "name": "RemoveSchema",
     "kind": "object",
-    "body": "{ user_id: z.string().uuid(), }",
+    "body": "{ user_id: z.string().uuid() }",
     "refines": [],
     "chain": []
    },
@@ -42889,6 +42889,26 @@
     "file": "supabase/functions/acknowledge-violation/ackRules.ts",
     "name": "AcaoDeReconhecimento",
     "values": "notified | acknowledged"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/inviteRules.ts",
+    "name": "PAPEIS_CONVIDIAVEIS",
+    "values": "\"user\", \"admin\", \"Admin\""
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/inviteRules.ts",
+    "name": "PAPEIS_DE_ADMIN",
+    "values": "\"admin\", \"Admin\""
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/removeRules.ts",
+    "name": "DecisaoDeEscopo",
+    "values": "ok | no_caller_company | other_company"
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/removeRules.ts",
+    "name": "PAPEIS_DE_ADMIN",
+    "values": "\"admin\", \"Admin\""
    },
    {
     "file": "supabase/functions/award-gamification-points/gamificationRules.ts",
@@ -44856,6 +44876,14 @@
     "msg": "VAPID_PUBLIC_KEY invalida: esperado ponto P-256 nao comprimido (65 bytes, base64url)"
    },
    {
+    "file": "supabase/functions/admin-invite-user/test_stubs/auth.ts",
+    "msg": "Missing authorization header"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/test_stubs/rate_limiting.ts",
+    "msg": "Rate limit exceeded"
+   },
+   {
     "file": "supabase/functions/admin-remove-user/test_stubs/auth.ts",
     "msg": "Missing authorization header"
    },
@@ -45467,22 +45495,6 @@
    },
    {
     "file": "supabase/functions/_shared/auth_test.ts",
-    "value": "admin"
-   },
-   {
-    "file": "supabase/functions/admin-invite-user/index.ts",
-    "value": "Admin"
-   },
-   {
-    "file": "supabase/functions/admin-invite-user/index.ts",
-    "value": "admin"
-   },
-   {
-    "file": "supabase/functions/admin-remove-user/index.ts",
-    "value": "Admin"
-   },
-   {
-    "file": "supabase/functions/admin-remove-user/index.ts",
     "value": "admin"
    },
    {
@@ -46220,8 +46232,68 @@
     "text": "ciencia, entao ela nao pode ser reescrita."
    },
    {
+    "file": "supabase/functions/admin-invite-user/behavior_test.ts",
+    "text": "// Prova o efeito do handler offline: supabase-js, zod, serve, auth, rate limit e"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/behavior_test.ts",
+    "text": "a regra de IP sao trocados por stubs via import map, sem rede e sem credencial."
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/behavior_test.ts",
+    "text": "// A cota real vale entre os casos (o stub de rate limit nao alcanca o import do"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/behavior_test.ts",
+    "text": "handler), por isso a execucao eleva o limite via INVITE_RATE_LIMIT."
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/behavior_test.ts",
+    "text": "`deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui."
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/behavior_test.ts",
+    "text": "sem permissao de ambiente: segue com o limite padrao"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/index.ts",
+    "text": "cliente controla, e todo mundo atras do mesmo NAT dividia o limite."
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/inviteRules.ts",
+    "text": "cliente manda; trocando o header o convite furava o limite. Pior: na mesma"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/inviteRules.ts",
+    "text": "* Limite efetivo: o padrao pode ser ajustado por `INVITE_RATE_LIMIT` sem novo"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/inviteRules.ts",
+    "text": "* Nome de exibicao: colapsa espacos e corta no limite da coluna. */"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/inviteRules_test.ts",
+    "text": "antes de qualquer regra generica de e-mail."
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/test_stubs/rate_limiting.ts",
+    "text": "Subconjunto de `_shared/rateLimiting.ts`. O comportamento da cota (limite,"
+   },
+   {
     "file": "supabase/functions/admin-remove-user/behavior_test.ts",
     "text": "zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem"
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/behavior_test.ts",
+    "text": "`deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui."
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/index.ts",
+    "text": "do mesmo NAT dividiam o limite."
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/removeRules.ts",
+    "text": "* Limite de remocoes por usuario por minuto. */"
    },
    {
     "file": "supabase/functions/agent-collector/contract_test.ts",
@@ -46638,6 +46710,14 @@
    {
     "file": "supabase/functions/send-push-notification/pushRules.ts",
     "text": "* Identificador do rate limit."
+   },
+   {
+    "file": "supabase/functions/send-push-notification/pushRules.ts",
+    "text": "como chave de cota ele dava cota nova a cada requisicao (o rate limit nao"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/pushRules.ts",
+    "text": "NAT dividindo o limite. A ordem correta e `x-real-ip` do gateway e, na falta"
    },
    {
     "file": "supabase/functions/send-scheduled-report/scheduledReportRules_test.ts",
@@ -55283,6 +55363,11 @@
     "value": "\"#0EA5E9\""
    },
    {
+    "file": "supabase/functions/admin-invite-user/inviteRules.ts",
+    "name": "MAX_CONVITES_POR_MINUTO",
+    "value": "5"
+   },
+   {
     "file": "supabase/functions/admin-remove-user/behavior_test.ts",
     "name": "ALVO",
     "value": "\"11111111-1111-4111-8111-111111111111\""
@@ -59736,16 +59821,34 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/admin-invite-user/index.ts",
+    "file": "supabase/functions/admin-invite-user/behavior_test.ts",
     "field": "role",
     "value": "admin",
-    "kind": "compara"
+    "kind": "escreve"
    },
    {
-    "file": "supabase/functions/admin-invite-user/index.ts",
+    "file": "supabase/functions/admin-invite-user/behavior_test.ts",
     "field": "role",
-    "value": "Admin",
-    "kind": "compara"
+    "value": "user",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/behavior_test.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/behavior_test.ts",
+    "field": "role",
+    "value": "Analyst",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/inviteRules_test.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/admin-remove-user/behavior_test.ts",
@@ -59758,18 +59861,6 @@
     "field": "role",
     "value": "user",
     "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/admin-remove-user/index.ts",
-    "field": "role",
-    "value": "admin",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/admin-remove-user/index.ts",
-    "field": "role",
-    "value": "Admin",
-    "kind": "compara"
    },
    {
     "file": "supabase/functions/award-gamification-points/gamificationRules.ts",
@@ -61254,6 +61345,24 @@
     "name": "gerarParP256",
     "params": "",
     "body": "const pair = await crypto.subtle.generateKey({ name: \"ECDSA\", namedCurve: \"P-256\" }, true, [ \"sign\", \"verify\", ]); const jwk = await crypto.subtle.exportKey(\"jwk\", pair.privateKey); const raw = new Uint8Array(await crypto.subtle.exportKey(\"raw\", pair.publicKey)); return { publicKey: bytesToBase64Url(raw), privateKey: jwk.d ?? \"\" };"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/test_stubs/db.ts",
+    "name": "aplicar",
+    "params": "column: string, value: unknown",
+    "body": "state.calls.push({ table, op: \"update\", filters: [...filters, [column, value]], payload }); state.tables[table] = (state.tables[table] ?? []).map((row) => matches(row, [...filters, [column, value]]) ? { ...row, ...payload } : row ); return Promise.resolve({ error: null });"
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/removeRules.ts",
+    "name": "podeRemover",
+    "params": "chamador: string, alvo: string",
+    "body": "return Boolean(alvo) && alvo !== chamador;"
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/removeRules.ts",
+    "name": "podeEsgotarAdmins",
+    "params": "adminsNaEmpresa: number, alvoEhAdmin: boolean",
+    "body": "return alvoEhAdmin && adminsNaEmpresa <= 1;"
    },
    {
     "file": "supabase/functions/award-gamification-points/gamificationRules.ts",
@@ -80648,10 +80757,10 @@
       "compara:src/pages/DashboardPage.tsx",
       "compara:src/pages/RolesPage.tsx",
       "compara:src/providers/AuthProvider.tsx",
-      "compara:supabase/functions/admin-invite-user/index.ts",
-      "compara:supabase/functions/admin-remove-user/index.ts",
       "compara:supabase/functions/delete-user-data/index.ts",
       "compara:supabase/functions/rate-limit-logs/index.ts",
+      "escreve:supabase/functions/admin-invite-user/behavior_test.ts",
+      "escreve:supabase/functions/admin-invite-user/inviteRules_test.ts",
       "escreve:supabase/functions/admin-remove-user/behavior_test.ts",
       "escreve:supabase/functions/delete-user-data/behavior_test.ts",
       "escreve:supabase/functions/scim-v2/provisionRules_test.ts",
@@ -80668,6 +80777,7 @@
      ],
      "user": [
       "escreve:src/providers/AuthProvider.tsx",
+      "escreve:supabase/functions/admin-invite-user/behavior_test.ts",
       "escreve:supabase/functions/admin-remove-user/behavior_test.ts",
       "escreve:supabase/functions/delete-user-data/behavior_test.ts",
       "escreve:supabase/functions/ocr-screenshot/index.ts",
@@ -80675,9 +80785,10 @@
      ],
      "Admin": [
       "compara:src/providers/AuthProvider.tsx",
-      "compara:supabase/functions/admin-invite-user/index.ts",
-      "compara:supabase/functions/admin-remove-user/index.ts",
       "compara:supabase/functions/delete-user-data/index.ts"
+     ],
+     "Analyst": [
+      "escreve:supabase/functions/admin-invite-user/behavior_test.ts"
      ],
      "inactive": [
       "compara:supabase/functions/scim-v2/index.ts",
@@ -88048,6 +88159,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `transition` chamada mas não definida nas migrations/types",
+    "where": [
+     "scripts/ci/check-edge-error-exposure.unit.mjs"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `transition_multiplix_dispatch` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ci/check-edge-error-exposure.unit.mjs"
@@ -90002,7 +90120,7 @@
   },
   "scripts/ci/check-edge-error-exposure.unit.mjs": {
    "path": "scripts/ci/check-edge-error-exposure.unit.mjs",
-   "lines": 325,
+   "lines": 338,
    "tables": [
     {
      "table": "x",
@@ -90016,6 +90134,7 @@
    },
    "rpc": [
     "retry_talkx_recipient",
+    "transition",
     "transition_multiplix_dispatch",
     "transition_talkx_campaign"
    ],
@@ -117734,9 +117853,50 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/admin-invite-user/behavior_test.ts": {
+   "path": "supabase/functions/admin-invite-user/behavior_test.ts",
+   "lines": 176,
+   "env": [
+    "DENO_TEST_IMPORT_MAP"
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "user",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "Analyst",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "// Prova o efeito do handler offline: supabase-js, zod, serve, auth, rate limit e",
+    "a regra de IP sao trocados por stubs via import map, sem rede e sem credencial.",
+    "// A cota real vale entre os casos (o stub de rate limit nao alcanca o import do",
+    "handler), por isso a execucao eleva o limite via INVITE_RATE_LIMIT.",
+    "`deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui.",
+    "sem permissao de ambiente: segue com o limite padrao"
+   ],
+   "doc": "Teste de comportamento da edge admin-invite-user. Prova o efeito do handler offline: supabase-js, zod, serve, auth, rate limit e a regra de IP sao trocados por stubs via import map, sem rede e sem credencial. Casos: convite grava login + papel + vinculo; falha no papel faz rollback do login; falha n …"
+  },
   "supabase/functions/admin-invite-user/index.ts": {
    "path": "supabase/functions/admin-invite-user/index.ts",
-   "lines": 163,
+   "lines": 160,
+   "exports": [
+    "const handleRequest"
+   ],
    "tables": [
     {
      "table": "user_roles",
@@ -117765,40 +117925,146 @@
     ]
    },
    "env": [
+    "INVITE_RATE_LIMIT",
     "SITE_URL",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "zod": [
+   "rule_comments": [
+    "cliente controla, e todo mundo atras do mesmo NAT dividia o limite."
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/admin-invite-user/inviteRules.ts": {
+   "path": "supabase/functions/admin-invite-user/inviteRules.ts",
+   "lines": 130,
+   "exports": [
+    "const MAX_CONVITES_POR_MINUTO",
+    "function limiteDeConvites",
+    "const PAPEIS_CONVIDIAVEIS",
+    "type PapelConvite",
+    "const PAPEIS_DE_ADMIN",
+    "function ehAdmin",
+    "function papelNormalizado",
+    "function papelPermitido",
+    "function emailNormalizado",
+    "function nomeNormalizado",
+    "function motivoDoConvite",
+    "function respostaDoConvite"
+   ],
+   "enums": [
     {
-     "name": "InviteSchema",
-     "kind": "object",
-     "body": "{ email: z.string().trim().toLowerCase().email(), role: z.enum(VALID_ROLES).optional(), full_name: z.string().trim().min(1).max(120).optional(), }",
-     "refines": [],
-     "chain": []
+     "name": "PAPEIS_CONVIDIAVEIS",
+     "values": "\"user\", \"admin\", \"Admin\""
+    },
+    {
+     "name": "PAPEIS_DE_ADMIN",
+     "values": "\"admin\", \"Admin\""
     }
    ],
+   "params": [
+    {
+     "name": "MAX_CONVITES_POR_MINUTO",
+     "value": "5"
+    }
+   ],
+   "rule_comments": [
+    "cliente manda; trocando o header o convite furava o limite. Pior: na mesma",
+    "* Limite efetivo: o padrao pode ser ajustado por `INVITE_RATE_LIMIT` sem novo",
+    "* Nome de exibicao: colapsa espacos e corta no limite da coluna. */"
+   ]
+  },
+  "supabase/functions/admin-invite-user/inviteRules_test.ts": {
+   "path": "supabase/functions/admin-invite-user/inviteRules_test.ts",
+   "lines": 96,
    "status_values": [
     {
      "field": "role",
      "value": "admin",
-     "kind": "compara"
-    },
-    {
-     "field": "role",
-     "value": "Admin",
-     "kind": "compara"
+     "kind": "escreve"
     }
    ],
-   "role_checks": [
-    "Admin",
-    "admin"
+   "rule_comments": [
+    "antes de qualquer regra generica de e-mail."
+   ]
+  },
+  "supabase/functions/admin-invite-user/test_stubs/auth.ts": {
+   "path": "supabase/functions/admin-invite-user/test_stubs/auth.ts",
+   "lines": 14,
+   "exports": [
+    "function requireUserOrServiceRole",
+    "function callerCompanyId"
    ],
-   "uses_service_role": true
+   "errors": [
+    "Missing authorization header"
+   ]
+  },
+  "supabase/functions/admin-invite-user/test_stubs/db.ts": {
+   "path": "supabase/functions/admin-invite-user/test_stubs/db.ts",
+   "lines": 138,
+   "exports": [
+    "type Row",
+    "type Call",
+    "const state",
+    "function resetState",
+    "function createClient",
+    "function inserts"
+   ],
+   "doc": "Banco em memoria que imita a parte do supabase-js usada pela edge admin-invite-user (auth.admin.inviteUserByEmail/deleteUser, user_roles, user_companies, profiles). Nenhuma rede, nenhuma credencial.",
+   "calc_fns": [
+    {
+     "name": "aplicar",
+     "params": "column: string, value: unknown",
+     "body": "state.calls.push({ table, op: \"update\", filters: [...filters, [column, value]], payload }); state.tables[table] = (state.tables[table] ?? []).map((row) => matches(row, [...filters, [column, value]]) ? { ...row, ...payload } : row ); return Promise.resolve({ error: null });"
+    }
+   ]
+  },
+  "supabase/functions/admin-invite-user/test_stubs/push_rules.ts": {
+   "path": "supabase/functions/admin-invite-user/test_stubs/push_rules.ts",
+   "lines": 15,
+   "exports": [
+    "function identificadorDeLimite"
+   ],
+   "doc": "Subconjunto de `send-push-notification/pushRules.ts` usado para a chave da cota. O real importa `../_shared/webPush.ts` (npm), o que puxaria a rede."
+  },
+  "supabase/functions/admin-invite-user/test_stubs/rate_limiting.ts": {
+   "path": "supabase/functions/admin-invite-user/test_stubs/rate_limiting.ts",
+   "lines": 24,
+   "exports": [
+    "function resetJanela",
+    "function debugJanela",
+    "function checkRateLimitInMemory",
+    "function checkRateLimit",
+    "function rateLimitResponse"
+   ],
+   "errors": [
+    "Rate limit exceeded"
+   ],
+   "rule_comments": [
+    "Subconjunto de `_shared/rateLimiting.ts`. O comportamento da cota (limite,"
+   ],
+   "doc": "Subconjunto de `_shared/rateLimiting.ts`. O comportamento da cota (limite, janela e chave) fica em teste unitario proprio; aqui o objetivo e provar o efeito do handler, entao a cota sempre libera."
+  },
+  "supabase/functions/admin-invite-user/test_stubs/serve.ts": {
+   "path": "supabase/functions/admin-invite-user/test_stubs/serve.ts",
+   "lines": 4,
+   "exports": [
+    "function serve"
+   ],
+   "doc": "serve() do Deno std: em teste o handler e exportado pela propria edge (handleRequest), entao aqui nada precisa ser ligado a uma porta."
+  },
+  "supabase/functions/admin-invite-user/test_stubs/supabase_js.ts": {
+   "path": "supabase/functions/admin-invite-user/test_stubs/supabase_js.ts",
+   "lines": 3
+  },
+  "supabase/functions/admin-invite-user/test_stubs/zod.ts": {
+   "path": "supabase/functions/admin-invite-user/test_stubs/zod.ts",
+   "lines": 4,
+   "doc": "zod real (mesma versao do import remoto da edge), emulando o modulo remoto via esm.sh para nao depender de node_modules."
   },
   "supabase/functions/admin-remove-user/behavior_test.ts": {
    "path": "supabase/functions/admin-remove-user/behavior_test.ts",
-   "lines": 136,
+   "lines": 143,
    "env": [
     "DENO_TEST_IMPORT_MAP"
    ],
@@ -117821,17 +118087,26 @@
     }
    ],
    "rule_comments": [
-    "zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem"
+    "zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem",
+    "`deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui."
    ],
    "doc": "Teste de comportamento da edge admin-remove-user. Prova o efeito do handler offline: as dependencias externas (supabase-js, zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem rede e sem credencial de producao. Local: DENO_TEST_IMPORT_MAP=admin-remove-user deno test --allow-env …"
   },
   "supabase/functions/admin-remove-user/index.ts": {
    "path": "supabase/functions/admin-remove-user/index.ts",
-   "lines": 164,
+   "lines": 198,
    "exports": [
     "const handleRequest"
    ],
    "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "user_companies",
+     "op": "select"
+    },
     {
      "table": "user_roles",
      "op": "select"
@@ -117877,28 +118152,59 @@
     {
      "name": "RemoveSchema",
      "kind": "object",
-     "body": "{ user_id: z.string().uuid(), }",
+     "body": "{ user_id: z.string().uuid() }",
      "refines": [],
      "chain": []
     }
    ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "admin",
-     "kind": "compara"
-    },
-    {
-     "field": "role",
-     "value": "Admin",
-     "kind": "compara"
-    }
-   ],
-   "role_checks": [
-    "Admin",
-    "admin"
+   "rule_comments": [
+    "do mesmo NAT dividiam o limite."
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/admin-remove-user/removeRules.ts": {
+   "path": "supabase/functions/admin-remove-user/removeRules.ts",
+   "lines": 78,
+   "exports": [
+    "const MAX_REMocoes_POR_MINUTO",
+    "const PAPEIS_DE_ADMIN",
+    "function ehAdmin",
+    "function podeRemover",
+    "type DecisaoDeEscopo",
+    "function decisaoDeEscopo",
+    "function podeEsgotarAdmins",
+    "function motivoDaRemocao",
+    "function respostaDaRemocao"
+   ],
+   "enums": [
+    {
+     "name": "DecisaoDeEscopo",
+     "values": "ok | no_caller_company | other_company"
+    },
+    {
+     "name": "PAPEIS_DE_ADMIN",
+     "values": "\"admin\", \"Admin\""
+    }
+   ],
+   "rule_comments": [
+    "* Limite de remocoes por usuario por minuto. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "podeRemover",
+     "params": "chamador: string, alvo: string",
+     "body": "return Boolean(alvo) && alvo !== chamador;"
+    },
+    {
+     "name": "podeEsgotarAdmins",
+     "params": "adminsNaEmpresa: number, alvoEhAdmin: boolean",
+     "body": "return alvoEhAdmin && adminsNaEmpresa <= 1;"
+    }
+   ]
+  },
+  "supabase/functions/admin-remove-user/removeRules_test.ts": {
+   "path": "supabase/functions/admin-remove-user/removeRules_test.ts",
+   "lines": 60
   },
   "supabase/functions/admin-remove-user/test_stubs/auth.ts": {
    "path": "supabase/functions/admin-remove-user/test_stubs/auth.ts",
@@ -117913,7 +118219,7 @@
   },
   "supabase/functions/admin-remove-user/test_stubs/db.ts": {
    "path": "supabase/functions/admin-remove-user/test_stubs/db.ts",
-   "lines": 111,
+   "lines": 127,
    "exports": [
     "type Row",
     "type Call",
@@ -117923,6 +118229,14 @@
     "function inserts"
    ],
    "doc": "Banco em memoria que imita a parte do supabase-js usada pela edge admin-remove-user. Nenhuma rede, nenhuma credencial."
+  },
+  "supabase/functions/admin-remove-user/test_stubs/push_rules.ts": {
+   "path": "supabase/functions/admin-remove-user/test_stubs/push_rules.ts",
+   "lines": 15,
+   "exports": [
+    "function identificadorDeLimite"
+   ],
+   "doc": "Subconjunto de `send-push-notification/pushRules.ts` usado para a chave da cota. O real importa `../_shared/webPush.ts` (npm), o que puxaria a rede."
   },
   "supabase/functions/admin-remove-user/test_stubs/rate_limiting.ts": {
    "path": "supabase/functions/admin-remove-user/test_stubs/rate_limiting.ts",
@@ -121948,7 +122262,7 @@
   },
   "supabase/functions/send-push-notification/pushRules.ts": {
    "path": "supabase/functions/send-push-notification/pushRules.ts",
-   "lines": 105,
+   "lines": 144,
    "exports": [
     "const MAX_AUTH_USERS_PAGES",
     "const AUTH_USERS_PER_PAGE",
@@ -121960,6 +122274,8 @@
     "interface PedidoComoChamador",
     "function podeDisparar",
     "function alcancaTerceiros",
+    "function ipDoCliente",
+    "function normalizarIp",
     "function identificadorDeLimite"
    ],
    "enums": [
@@ -121983,7 +122299,9 @@
     "* A regra ANTES era: ser atendido quando `targetUserIds` existe e todo ele e o",
     "* Regra correta: so admin/gerente alcanca qualquer aparelho; o usuario comum",
     "manda push apenas para aparelhos dele.",
-    "* Identificador do rate limit."
+    "* Identificador do rate limit.",
+    "como chave de cota ele dava cota nova a cada requisicao (o rate limit nao",
+    "NAT dividindo o limite. A ordem correta e `x-real-ip` do gateway e, na falta"
    ],
    "doc": "Regras do send-push-notification, separadas do handler para poderem ser provadas sem subir servidor HTTP.",
    "calc_fns": [
@@ -122002,7 +122320,7 @@
   },
   "supabase/functions/send-push-notification/pushRules_test.ts": {
    "path": "supabase/functions/send-push-notification/pushRules_test.ts",
-   "lines": 111
+   "lines": 145
   },
   "supabase/functions/send-scheduled-report/index.ts": {
    "path": "supabase/functions/send-scheduled-report/index.ts",
@@ -125165,10 +125483,47 @@
   }
  },
  "git": {
-  "sha": "4b7e4388c7ac743192fb70fac587aac27bbfdfdf",
+  "sha": "85bcb8b2a139f58dbcda95bf19958979977baa35",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "85bcb8b2a",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): convite e remocao de usuario fecham furo de permissao e erro do provedor nao vai para a tela (#761)",
+    "files": [
+     "scripts/ci/check-edge-error-exposure.mjs",
+     "scripts/ci/check-edge-error-exposure.unit.mjs",
+     "supabase/functions/admin-invite-user/behavior_test.ts",
+     "supabase/functions/admin-invite-user/index.ts",
+     "supabase/functions/admin-invite-user/inviteRules.ts",
+     "supabase/functions/admin-invite-user/inviteRules_test.ts",
+     "supabase/functions/admin-invite-user/test_stubs/auth.ts",
+     "supabase/functions/admin-invite-user/test_stubs/db.ts",
+     "supabase/functions/admin-invite-user/test_stubs/import_map.json",
+     "supabase/functions/admin-invite-user/test_stubs/push_rules.ts",
+     "supabase/functions/admin-invite-user/test_stubs/rate_limiting.ts",
+     "supabase/functions/admin-invite-user/test_stubs/serve.ts",
+     "supabase/functions/admin-invite-user/test_stubs/supabase_js.ts",
+     "supabase/functions/admin-invite-user/test_stubs/zod.ts",
+     "supabase/functions/admin-remove-user/behavior_test.ts",
+     "supabase/functions/admin-remove-user/index.ts",
+     "supabase/functions/admin-remove-user/removeRules.ts",
+     "supabase/functions/admin-remove-user/removeRules_test.ts",
+     "supabase/functions/admin-remove-user/test_stubs/auth.ts",
+     "supabase/functions/admin-remove-user/test_stubs/db.ts",
+     "supabase/functions/admin-remove-user/test_stubs/import_map.json",
+     "supabase/functions/admin-remove-user/test_stubs/push_rules.ts",
+     "supabase/functions/escalate-dispute-sla/index.ts",
+     "supabase/functions/live-view-agent/index.ts",
+     "supabase/functions/live-view-authorize/index.ts",
+     "supabase/functions/send-push-notification/pushRules.ts",
+     "supabase/functions/send-push-notification/pushRules_test.ts",
+     "supabase/functions/slack-mttr-monitor/index.ts",
+     "supabase/functions/sync-fonte-externa/index.ts"
+    ]
+   },
    {
     "sha": "4b7e4388c",
     "date": "2026-12-17",
@@ -125521,28 +125876,24 @@
      "supabase/functions/slack-notify/slackRules.ts",
      "supabase/functions/slack-notify/slackRules_test.ts"
     ]
-   },
-   {
-    "sha": "d244ffa19",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): gerador de relatorio para de entregar arquivo vazio como concluido (#731)",
-    "files": [
-     "scripts/ci/prettier-baseline.json",
-     "supabase/functions/generate-report/index.ts",
-     "supabase/functions/generate-report/reportRules.ts",
-     "supabase/functions/generate-report/reportRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/ci/prettier-baseline.json",
-    8
+    7
    ],
    [
     "scripts/ci/eslint-baseline.json",
     6
+   ],
+   [
+    "supabase/functions/live-view-agent/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/slack-mttr-monitor/index.ts",
+    2
    ],
    [
     "supabase/functions/award-gamification-points/gamificationRules.ts",
@@ -125577,43 +125928,35 @@
     2
    ],
    [
-    "scripts/ci/role-enum-guard.mjs",
+    "scripts/ci/check-edge-error-exposure.mjs",
     1
    ],
    [
-    "supabase/functions/send-push-notification/index.ts",
+    "scripts/ci/check-edge-error-exposure.unit.mjs",
     1
    ],
    [
-    "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+    "supabase/functions/admin-invite-user/behavior_test.ts",
     1
    ],
    [
-    "supabase/functions/sync-whatsapp-templates/templateRules_test.ts",
+    "supabase/functions/admin-invite-user/index.ts",
     1
    ],
    [
-    "supabase/functions/rate-limit-logs/index.ts",
+    "supabase/functions/admin-invite-user/inviteRules.ts",
     1
    ],
    [
-    "supabase/functions/rate-limit-logs/logRules.ts",
+    "supabase/functions/admin-invite-user/inviteRules_test.ts",
     1
    ],
    [
-    "supabase/functions/rate-limit-logs/logRules_test.ts",
+    "supabase/functions/admin-invite-user/test_stubs/auth.ts",
     1
    ],
    [
-    "supabase/functions/verify-report/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/verify-report/verifyRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/verify-report/verifyRules_test.ts",
+    "supabase/functions/admin-invite-user/test_stubs/db.ts",
     1
    ]
   ]

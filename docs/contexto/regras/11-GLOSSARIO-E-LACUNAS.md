@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b7e4388c7` · branch `main` · 2026-12-17 11:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85bcb8b2a1` · branch `main` · 2026-12-17 11:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `TrendDirection` (TS) | up \| down \| stable |  | `src/types/analytics.types.ts` |
 | `WidgetType` (TS) | metric_card \| line_chart \| bar_chart \| pie_chart \| area_chart \| heatmap \| table \| list \| map \| gauge \| sparkline \| custom |  | `src/types/analytics.types.ts` |
 | `FilterOperator` (TS) | eq \| neq \| gt \| gte \| lt \| lte \| in \| not_in \| like \| not_like \| between \| is_null \| is_not_null |  | `src/types/analytics.types.ts` |
-| … +145 linhas — lista completa em `context.json` | | | |
+| … +149 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -393,6 +393,7 @@ _nenhum item encontrado_
 | rpc | RPC `retry_talkx_recipient` chamada mas não definida nas migrations/types | `scripts/ci/check-edge-error-exposure.unit.mjs` |
 | rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `transition` chamada mas não definida nas migrations/types | `scripts/ci/check-edge-error-exposure.unit.mjs` |
 | rpc | RPC `transition_multiplix_dispatch` chamada mas não definida nas migrations/types | `scripts/ci/check-edge-error-exposure.unit.mjs` |
 | rpc | RPC `transition_talkx_campaign` chamada mas não definida nas migrations/types | `scripts/ci/check-edge-error-exposure.unit.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |

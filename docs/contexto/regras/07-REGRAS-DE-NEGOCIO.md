@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b7e4388c7` · branch `main` · 2026-12-17 11:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85bcb8b2a1` · branch `main` · 2026-12-17 11:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1008,11 +1008,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `step` | `phone` | compara | `src/components/security/MFAPhoneEnroll.tsx` |
 | `step` | `qrcode` | compara | `src/components/MFAEnroll.tsx` |
 | `step` | `verify` | compara | `src/components/security/MFAPhoneEnroll.tsx` |
-| `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/index.ts`<br>`supabase/functions/admin-remove-user/index.ts`<br>`supabase/functions/delete-user-data/index.ts` |
+| `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/delete-user-data/index.ts` |
+| `role` | `Analyst` | escreve | `supabase/functions/admin-invite-user/behavior_test.ts` |
 | `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +15 |
 | `role` | `inactive` | compara, escreve | `supabase/functions/scim-v2/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
 | `role` | `object` | compara | `src/pages/UsersPage.tsx` |
-| `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
+| `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/behavior_test.ts`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>… +1 |
 | `consent_state` | `denied` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
 | `consent_state` | `granted` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
 | `consent_state` | `not_required` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
@@ -1241,6 +1242,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | STATUS_SEM_RETRY | 400, 403, 404, 410 | `supabase/functions/_shared/slackReplay.ts` |
 | AlertLocale | pt-BR \| en-US \| es | `supabase/functions/_shared/violationEmail.ts` |
 | AcaoDeReconhecimento | notified \| acknowledged | `supabase/functions/acknowledge-violation/ackRules.ts` |
+| PAPEIS_CONVIDIAVEIS | "user", "admin", "Admin" | `supabase/functions/admin-invite-user/inviteRules.ts` |
+| PAPEIS_DE_ADMIN | "admin", "Admin" | `supabase/functions/admin-invite-user/inviteRules.ts` |
+| DecisaoDeEscopo | ok \| no_caller_company \| other_company | `supabase/functions/admin-remove-user/removeRules.ts` |
+| PAPEIS_DE_ADMIN | "admin", "Admin" | `supabase/functions/admin-remove-user/removeRules.ts` |
 | DecisaoDeEscopo | ok \| other_company \| unscoped_employee | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | PAPEIS_DE_ADMIN | "admin", "Admin" | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | SituacaoAlvo | ok \| vazio \| truncado \| erro | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
@@ -1619,13 +1624,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { violation_id: z.string().uuid(), action: z.enum(["notified", "acknowledged"]), reason: z.string().max(2000).optional(), device: z.string().max(200).optional(), }
   ```
-- **InviteSchema** (`supabase/functions/admin-invite-user/index.ts`, z.object):
-  ```ts
-  { email: z.string().trim().toLowerCase().email(), role: z.enum(VALID_ROLES).optional(), full_name: z.string().trim().min(1).max(120).optional(), }
-  ```
 - **RemoveSchema** (`supabase/functions/admin-remove-user/index.ts`, z.object):
   ```ts
-  { user_id: z.string().uuid(), }
+  { user_id: z.string().uuid() }
   ```
 - **ScreenshotDataSchema** (`supabase/functions/agent-collector/index.ts`, z.object):
   ```ts
@@ -2142,6 +2143,18 @@ _nenhum item encontrado_
   ```
   const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, [ "sign", "verify", ]); const jwk = await crypto.subtle.exportKey("jwk", pair.privateKey); const raw = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey)); return { publicKey: bytesToBase64Url(raw), privateKey: jwk.d ?? "" };
   ```
+- **aplicar(column: string, value: unknown)** — `supabase/functions/admin-invite-user/test_stubs/db.ts`
+  ```
+  state.calls.push({ table, op: "update", filters: [...filters, [column, value]], payload }); state.tables[table] = (state.tables[table] ?? []).map((row) => matches(row, [...filters, [column, value]]) ? { ...row, ...payload } : row ); return Promise.resolve({ error: null });
+  ```
+- **podeRemover(chamador: string, alvo: string)** — `supabase/functions/admin-remove-user/removeRules.ts`
+  ```
+  return Boolean(alvo) && alvo !== chamador;
+  ```
+- **podeEsgotarAdmins(adminsNaEmpresa: number, alvoEhAdmin: boolean)** — `supabase/functions/admin-remove-user/removeRules.ts`
+  ```
+  return alvoEhAdmin && adminsNaEmpresa <= 1;
+  ```
 - **pontosValidos(valor: unknown)** — `supabase/functions/award-gamification-points/gamificationRules.ts`
   ```
   if (typeof valor !== "number" || !Number.isFinite(valor)) return null; const n = Math.trunc(valor); if (n !== valor || n < 1 || n > MAX_PONTOS_POR_PREMIO) return null; return n;
@@ -2446,6 +2459,7 @@ _nenhum item encontrado_
 | `TETO_CAMPOS` | `10` | `supabase/functions/_shared/slackReplay.ts` |
 | `EMOJI_PADRAO` | `":bell:"` | `supabase/functions/_shared/slackReplay.ts` |
 | `COR_PADRAO` | `"#0EA5E9"` | `supabase/functions/_shared/slackReplay.ts` |
+| `MAX_CONVITES_POR_MINUTO` | `5` | `supabase/functions/admin-invite-user/inviteRules.ts` |
 | `ALVO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/admin-remove-user/behavior_test.ts` |
 | `MAX_PONTOS_POR_PREMIO` | `100` | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | `XP_POR_NIVEL` | `500` | `supabase/functions/award-gamification-points/gamificationRules.ts` |
@@ -3064,7 +3078,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +278 linhas — lista completa em `context.json` | |
+| … +280 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3097,10 +3111,6 @@ _nenhum item encontrado_
 | `admin` | `src/providers/AuthProvider.tsx` |
 | `admin` | `supabase/functions/_shared/auth.ts` |
 | `admin` | `supabase/functions/_shared/auth_test.ts` |
-| `Admin` | `supabase/functions/admin-invite-user/index.ts` |
-| `admin` | `supabase/functions/admin-invite-user/index.ts` |
-| `Admin` | `supabase/functions/admin-remove-user/index.ts` |
-| `admin` | `supabase/functions/admin-remove-user/index.ts` |
 | `Admin` | `supabase/functions/delete-user-data/index.ts` |
 | `admin` | `supabase/functions/delete-user-data/index.ts` |
 | `admin` | `supabase/functions/rate-limit-logs/index.ts` |
@@ -3659,7 +3669,22 @@ _nenhum item encontrado_
 | LID tem 14+ digitos: nao pode virar numero de celular. | `supabase/functions/_shared/whatsapp-evolution_test.ts` |
 | Um envelope com key vazia nao pode mascarar o id que vem depois. | `supabase/functions/_shared/whatsapp-evolution_test.ts` |
 | ciencia, entao ela nao pode ser reescrita. | `supabase/functions/acknowledge-violation/ackRules.ts` |
+| // Prova o efeito do handler offline: supabase-js, zod, serve, auth, rate limit e | `supabase/functions/admin-invite-user/behavior_test.ts` |
+| a regra de IP sao trocados por stubs via import map, sem rede e sem credencial. | `supabase/functions/admin-invite-user/behavior_test.ts` |
+| // A cota real vale entre os casos (o stub de rate limit nao alcanca o import do | `supabase/functions/admin-invite-user/behavior_test.ts` |
+| handler), por isso a execucao eleva o limite via INVITE_RATE_LIMIT. | `supabase/functions/admin-invite-user/behavior_test.ts` |
+| `deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui. | `supabase/functions/admin-invite-user/behavior_test.ts` |
+| sem permissao de ambiente: segue com o limite padrao | `supabase/functions/admin-invite-user/behavior_test.ts` |
+| cliente controla, e todo mundo atras do mesmo NAT dividia o limite. | `supabase/functions/admin-invite-user/index.ts` |
+| cliente manda; trocando o header o convite furava o limite. Pior: na mesma | `supabase/functions/admin-invite-user/inviteRules.ts` |
+| * Limite efetivo: o padrao pode ser ajustado por `INVITE_RATE_LIMIT` sem novo | `supabase/functions/admin-invite-user/inviteRules.ts` |
+| * Nome de exibicao: colapsa espacos e corta no limite da coluna. */ | `supabase/functions/admin-invite-user/inviteRules.ts` |
+| antes de qualquer regra generica de e-mail. | `supabase/functions/admin-invite-user/inviteRules_test.ts` |
+| Subconjunto de `_shared/rateLimiting.ts`. O comportamento da cota (limite, | `supabase/functions/admin-invite-user/test_stubs/rate_limiting.ts` |
 | zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem | `supabase/functions/admin-remove-user/behavior_test.ts` |
+| `deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui. | `supabase/functions/admin-remove-user/behavior_test.ts` |
+| do mesmo NAT dividiam o limite. | `supabase/functions/admin-remove-user/index.ts` |
+| * Limite de remocoes por usuario por minuto. */ | `supabase/functions/admin-remove-user/removeRules.ts` |
 | na validacao, antes de chegar ao switch. | `supabase/functions/agent-collector/contract_test.ts` |
 | VALIDATION SCHEMAS | `supabase/functions/agent-collector/index.ts` |
 | consulta aborta com 22P02, derrubando a checagem de permissao inteira. | `supabase/functions/award-gamification-points/gamificationRules_test.ts` |
@@ -3764,6 +3789,8 @@ _nenhum item encontrado_
 | * Regra correta: so admin/gerente alcanca qualquer aparelho; o usuario comum | `supabase/functions/send-push-notification/pushRules.ts` |
 | manda push apenas para aparelhos dele. | `supabase/functions/send-push-notification/pushRules.ts` |
 | * Identificador do rate limit. | `supabase/functions/send-push-notification/pushRules.ts` |
+| como chave de cota ele dava cota nova a cada requisicao (o rate limit nao | `supabase/functions/send-push-notification/pushRules.ts` |
+| NAT dividindo o limite. A ordem correta e `x-real-ip` do gateway e, na falta | `supabase/functions/send-push-notification/pushRules.ts` |
 | 2026-12-03 e quinta (getDay 4). Segunda (1) deve cair em 07/12. | `supabase/functions/send-scheduled-report/scheduledReportRules_test.ts` |
 | - **Sem teto de `blocks`**, que estoura o limite de 50 blocos do Slack. | `supabase/functions/send-slack-notification/slackRules.ts` |
 | * Webhook aceito: somente o origin oficial do Slack. */ | `supabase/functions/send-slack-notification/slackRules.ts` |
@@ -3775,21 +3802,4 @@ _nenhum item encontrado_
 | Aplica throttle (~300ms entre envios) para respeitar rate limit do Slack. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | Máximo 50 itens por invocação. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | nada foi entregue. `all_delivered` e o que o painel deve mostrar; | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
-| painel não deve ler aquilo como tentativa feita. | `supabase/functions/slack-dlq-replay/replayRules.ts` |
-| * Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */ | `supabase/functions/slack-fallback-test/index.ts` |
-| Rate limit: máx 5 testes / 10min por admin (previne abuso e custo Resend) | `supabase/functions/slack-fallback-test/index.ts` |
-| escondendo que passou do limite. | `supabase/functions/slack-mttr-monitor/mttrRules.ts` |
-| * Severidade do alerta a partir do p95, ou null quando esta dentro do limite. */ | `supabase/functions/slack-mttr-monitor/mttrRules.ts` |
-| * Mensagem do alerta. Mostra o valor real em unidade legivel e o limite, para | `supabase/functions/slack-mttr-monitor/mttrRules.ts` |
-| * Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */ | `supabase/functions/slack-notify/index.ts` |
-| + integrações globais (company_id IS NULL). Sem company_id, roteia apenas | `supabase/functions/slack-notify/index.ts` |
-| deve pausar. Falha permanente pausa na hora; transitoria pausa no limite. | `supabase/functions/slack-notify/slackRules.ts` |
-| Limite 0 ou negativo pausaria na primeira falha sem motivo claro; o padrao | `supabase/functions/slack-notify/slackRules.ts` |
-| * A integracao pausada por falha deve voltar? So com evidencia de que o webhook | `supabase/functions/slack-notify/slackRules.ts` |
-| * O fallback por e-mail deve disparar? */ | `supabase/functions/slack-notify/slackRules.ts` |
-| * Severidade da mensagem. O contrato de `slack-notify` aceita apenas | `supabase/functions/slack-weekly-digest/digestRules.ts` |
-| apenas para integracoes globais. | `supabase/functions/slack-weekly-digest/index.ts` |
-| A DLQ nao tem company_id: entra apenas no digest global. | `supabase/functions/slack-weekly-digest/index.ts` |
-| Severidade ausente/invalida nao pode sumir do relatorio: antes ela era | `supabase/functions/slack-weekly-digest/index.ts` |
-| * Limite pedido. | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| … +18 linhas — lista completa em `context.json` | |
+| … +35 linhas — lista completa em `context.json` | |
