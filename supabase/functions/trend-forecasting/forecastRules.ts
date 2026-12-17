@@ -50,9 +50,7 @@ export function serieDiaria(
   const diaFinal = new Date(agora);
   const pontos: PontoSerie[] = [];
   for (let i = total - 1; i >= 0; i--) {
-    const dia = new Date(diaFinal.getTime() - i * 24 * 60 * 60 * 1000)
-      .toISOString()
-      .slice(0, 10);
+    const dia = new Date(diaFinal.getTime() - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
     const valor = contagens[dia];
     pontos.push({ date: dia, value: Number.isFinite(valor) ? valor : 0 });
   }
@@ -65,7 +63,9 @@ export function serieDiaria(
  * Devolve `null` quando nao ha variacao no eixo X (todos os pontos no mesmo
  * dia) ou quando o calculo degenerou em `NaN`/`Infinity`.
  */
-export function regressao(pontos: readonly PontoSerie[]): { slope: number; intercept: number } | null {
+export function regressao(
+  pontos: readonly PontoSerie[]
+): { slope: number; intercept: number } | null {
   const validos = pontos.filter((p) => diaEmMs(p.date) !== null && Number.isFinite(p.value));
   if (validos.length < 2) return null;
 
@@ -137,17 +137,16 @@ export function prever(
   const horizonte =
     Number.isFinite(opcoes.horizonte) && opcoes.horizonte > 0 ? Math.floor(opcoes.horizonte) : 0;
   const ultimo = pontos[pontos.length - 1];
+  if (!ultimo) return null;
   const base = diaEmMs(pontos[0].date);
-  const alvo = ultimo && base !== null ? diaEmMs(ultimo.date)! : null;
-  if (alvo === null) return null;
+  const alvo = diaEmMs(ultimo.date);
+  if (base === null || alvo === null) return null;
 
   const xFuturo = (alvo - base) / (24 * 60 * 60 * 1000) + horizonte;
   const cru = modelo.intercept + modelo.slope * xFuturo;
   const teto = opcoes.teto;
   const piso = opcoes.piso ?? 0;
-  const previsao = Number.isFinite(cru)
-    ? Math.min(teto, Math.max(piso, Math.round(cru)))
-    : piso;
+  const previsao = Number.isFinite(cru) ? Math.min(teto, Math.max(piso, Math.round(cru))) : piso;
 
   const comDado = pontos.filter((p) => p.value > 0).length;
   return {
