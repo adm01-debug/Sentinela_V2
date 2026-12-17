@@ -973,10 +973,6 @@
       "sha256": "06621ba2cc29f05f77576fcf9190d095fb0e37722a4166607449c62ce17ef2a2"
     },
     {
-      "path": "supabase/functions/ocr-screenshot/index.ts",
-      "sha256": "5a1dcf7c0ecfd7bb213671219e10656552c5b7634bdfc3f6e95626e5bbcbb8a2"
-    },
-    {
       "path": "supabase/functions/send-password-reset/index.ts",
       "sha256": "317b1b982aa0d8f21dd21f634efe745953a48f61a7484301c723c56cf7a1125a"
     },
@@ -9057,90 +9053,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "ac210b39527b0482a0bab3ec6e5fb405d90f7cf09f2f62b77aa16996a2b84168",
       "contextHash": "dfb62eb263c602ddced7a4e3f197458e90ca8b4da0c515396deac3e736c879cc"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 157,
-      "column": 7,
-      "endLine": 157,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "031b3496e703ba66545b6633159b1023941463ab59a24b6402186d5e7c574094",
-      "contextHash": "822a3d1b4bdea2755e151d1537d4dc3e3dcc54cd9928fa8442d862afa71afe4f"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 208,
-      "column": 9,
-      "endLine": 208,
-      "endColumn": 20,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "b63719a7443ab93d32d5a7a6c7808055c3f697e8a0a093fef8d4ef1ccd1aeb99",
-      "contextHash": "411b62b858caf49601d743976baa2560e0825e039203a0ccf9ad6fba7a82d1ab"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 231,
-      "column": 7,
-      "endLine": 231,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "bdef1e5d4e0eecf0808c58dafef4f92629b2e9b69b217d8841b0401d08024ff6",
-      "contextHash": "7e758bf839b95a72199c5c35c15b777e1bff7e6a23e529c140ccaa568812b947"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 266,
-      "column": 7,
-      "endLine": 266,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "a39798de89a648196ec59e78ae9b719753c7c2d051ce13294266d3ab1dc5d4ce",
-      "contextHash": "ccf3eda745084314cb9980a769aaec3b97dc3cd52b91a1175ccc26e77a96ef57"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 270,
-      "column": 9,
-      "endLine": 270,
-      "endColumn": 20,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "e37680369405c5b65e3f5f1cda8548417f7d0ece5c2a84a5e74d274f6ab2e5c0",
-      "contextHash": "5179ea7db1bc9fd0da852a46ae750d882665e9b9aee5988987f55cd07a744775"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 298,
-      "column": 7,
-      "endLine": 298,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "593c070bb03a566ebbaeda3a7475cb9da497de4f62aa1bbdc6fd4b5bfbbae7ad",
-      "contextHash": "8601d0921edc67fd4aa23cb6a629556c99892dee2c162ff2e554ae651dccda3b"
     },
     {
       "file": "supabase/functions/send-password-reset/index.ts",

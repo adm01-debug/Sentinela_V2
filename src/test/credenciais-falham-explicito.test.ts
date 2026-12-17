@@ -61,7 +61,8 @@ describe("credencial ausente nao vira sucesso", () => {
 
   it("ocr-screenshot devolve 503 quando falta a chave, antes de baixar imagem", () => {
     const src = fonte("ocr-screenshot/index.ts");
-    const posChecagem = src.indexOf("credencialAusente('LOVABLE_API_KEY')");
+    const aspas = src.includes("credencialAusente('LOVABLE_API_KEY')") ? "'" : '"';
+    const posChecagem = src.indexOf(`credencialAusente(${aspas}LOVABLE_API_KEY${aspas})`);
     const posDownload = src.indexOf("storage");
     expect(posChecagem).toBeGreaterThan(-1);
     expect(posChecagem).toBeLessThan(posDownload);
