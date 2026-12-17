@@ -20,6 +20,9 @@ const migration = ler("supabase/migrations/20261203210000_privacidade_capturas_m
 const agente = ler("desktop-agent/src/services/screenshot.ts");
 const policySync = ler("desktop-agent/src/services/dlp/policySync.ts");
 const edgeSync = ler("supabase/functions/dlp-policy-sync/index.ts");
+// A normalizacao de `screen_capture` vive no modulo de regras; o index so a
+// delega. Os campos literais ficam la.
+const edgeSyncRegras = ler("supabase/functions/dlp-policy-sync/policySyncRules.ts");
 const collector = ler("supabase/functions/agent-collector/index.ts");
 
 describe("modo privacy-first das capturas", () => {
@@ -47,7 +50,7 @@ describe("modo privacy-first das capturas", () => {
 
   it("a política vem do servidor: edge devolve blur_sensitive e o agente consome", () => {
     expect(edgeSync).toContain('"screen_capture"');
-    expect(edgeSync).toContain("blur_sensitive");
+    expect(edgeSyncRegras).toContain("blur_sensitive");
     expect(policySync).toContain("blur_sensitive");
     expect(policySync).toContain("onScreenCapturePolicy");
   });
@@ -55,7 +58,7 @@ describe("modo privacy-first das capturas", () => {
   it("interval_minutes salvo no admin chega ao agendador de captura do agente", () => {
     // A edge já devolvia `interval_minutes`; o agente descartava o campo e
     // seguia no intervalo do build, então o valor salvo no painel não valia.
-    expect(edgeSync).toContain("interval_minutes");
+    expect(edgeSyncRegras).toContain("interval_minutes");
     expect(policySync).toContain("json.screen_capture?.interval_minutes");
     expect(agente).toContain("aplicarIntervalo(policy.intervalMinutes)");
     expect(agente).toContain("setInterval(() => this.capture(), this.captureIntervalMs)");

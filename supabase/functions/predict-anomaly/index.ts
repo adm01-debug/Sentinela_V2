@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
-import { callerCompanyId, companyScope } from "../_shared/auth.ts";
+import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
 import {
   MAX_REGISTROS,
   horasDaJanela,
@@ -55,17 +55,19 @@ export async function handleRequest(req: Request): Promise<Response> {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
   );
   // service_role ignora RLS: sem este escopo as analises leem logs de todas as empresas
-  const escopo =
-    auth.isServiceRole || !auth.user ? null : companyScope(await callerCompanyId(supabase, auth));
+  const escopo = await callerCompanyScope(supabase, auth);
 
-  const consulta = supabase
-    .from("keystroke_logs")
-    .select("employee_name, recorded_at, created_at")
-    .gte("recorded_at", since)
-    .order("recorded_at", { ascending: false })
-    .limit(MAX_REGISTROS);
+  const consulta = withCompanyScope(
+    supabase
+      .from("keystroke_logs")
+      .select("employee_name, recorded_at, created_at")
+      .gte("recorded_at", since)
+      .order("recorded_at", { ascending: false })
+      .limit(MAX_REGISTROS),
+    escopo
+  );
 
-  const { data, error } = await (escopo ? consulta.or(escopo) : consulta);
+  const { data, error } = await consulta;
 
   // Erro de banco lido como "sem atividade" produzia painel vazio e confiante
   // ("nenhuma anomalia detectada"). Agora e 500 com codigo estavel.

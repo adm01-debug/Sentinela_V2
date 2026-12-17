@@ -139,10 +139,14 @@ describe("a sessão ao vivo deixou de ser inalcançável", () => {
 
 describe("a regra de online é a mesma do backend", () => {
   it("a janela do front é a janela que a edge usa", () => {
-    const edge = readFileSync(path.join(raiz, EDGE), "utf8");
-    expect(edge).toMatch(/Date\.now\(\) - lastSeen < 60_000/);
+    // A janela e o recuso vivem no modulo de regras que a edge chama.
+    const regras = readFileSync(
+      path.join(raiz, "supabase/functions/live-view-authorize/liveViewAuth.ts"),
+      "utf8"
+    );
+    expect(regras).toContain("JANELA_ONLINE_MS = 60_000");
     expect(AGENTE_ONLINE_MS).toBe(60_000);
-    expect(edge).toContain("agent_offline");
+    expect(regras).toContain("agent_offline");
   });
 
   it("agenteOnline respeita a borda do minuto", () => {
