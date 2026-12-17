@@ -43,9 +43,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 14:20:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 13:20:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 12:20:00 | succeeded | 0.06 | 1 row |
-| 2026-12-17 11:20:00 | succeeded | 0.02 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 14:22:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 14:17:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 14:12:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 14:07:00 | succeeded | 0.02 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
