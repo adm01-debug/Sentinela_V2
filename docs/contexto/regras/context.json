@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "45326616f7b1e116de7252f224995c6818f9fa3b",
+  "sha": "6fe352b4da8db21ee791d9cad34b16e3b7e3a7dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 21:49 UTC",
-  "files_total": 1876,
-  "code_files": 1515,
-  "code_lines": 237864
+  "generated_at": "2026-12-17 21:54 UTC",
+  "files_total": 1836,
+  "code_files": 1475,
+  "code_lines": 237127
  },
  "version": "1.3.2",
- "facts_hash": "d5f815cb6de67615",
+ "facts_hash": "3f5e842a12637fcb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 752,
-   ".tsx": 513,
+   ".ts": 732,
+   ".tsx": 493,
    ".sql": 196,
    ".mjs": 40,
    ".py": 6,
@@ -32918,15 +32918,11 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 272,
+  "components_count": 256,
   "hooks": [
    {
     "name": "useContacts",
     "file": "scripts/ai-context/gerar.unit.mjs"
-   },
-   {
-    "name": "useIsMobile",
-    "file": "src/hooks/use-mobile.tsx"
    },
    {
     "name": "useAIAnalysisPage",
@@ -33401,10 +33397,6 @@
     "file": "src/hooks/useForm.ts"
    },
    {
-    "name": "useFormContext",
-    "file": "src/hooks/useFormContext.ts"
-   },
-   {
     "name": "useBadges",
     "file": "src/hooks/useGamification.ts"
    },
@@ -33539,10 +33531,6 @@
    {
     "name": "useCheckIPWhitelist",
     "file": "src/hooks/useIPWhitelist.ts"
-   },
-   {
-    "name": "useInfiniteQuery",
-    "file": "src/hooks/useInfiniteQuery.ts"
    },
    {
     "name": "useIntegrations",
@@ -33699,10 +33687,6 @@
    {
     "name": "useMonitoringPoliciesPage",
     "file": "src/hooks/useMonitoringPoliciesPage.ts"
-   },
-   {
-    "name": "useMutation",
-    "file": "src/hooks/useMutation.ts"
    },
    {
     "name": "useNetworkStatus",
@@ -33865,14 +33849,6 @@
     "file": "src/hooks/useProductivityComparison.ts"
    },
    {
-    "name": "useQuery",
-    "file": "src/hooks/useQuery.ts"
-   },
-   {
-    "name": "useQueryClient",
-    "file": "src/hooks/useQueryClient.ts"
-   },
-   {
     "name": "useRateLimit",
     "file": "src/hooks/useRateLimit.ts"
    },
@@ -33923,10 +33899,6 @@
    {
     "name": "useRecordingStorageCost",
     "file": "src/hooks/useRecordingStorageCost.ts"
-   },
-   {
-    "name": "useReducedMotion",
-    "file": "src/hooks/useReducedMotion.ts"
    },
    {
     "name": "useReports",
@@ -34003,10 +33975,6 @@
    {
     "name": "useScreenshot",
     "file": "src/hooks/useScreenshots.ts"
-   },
-   {
-    "name": "useSearchParams",
-    "file": "src/hooks/useSearchParams.ts"
    },
    {
     "name": "useSecurity",
@@ -34149,20 +34117,8 @@
     "file": "src/hooks/useTeams.ts"
    },
    {
-    "name": "useTheme",
-    "file": "src/hooks/useTheme.ts"
-   },
-   {
-    "name": "useToast",
-    "file": "src/hooks/useToast.ts"
-   },
-   {
     "name": "useToggle",
     "file": "src/hooks/useToggle.ts"
-   },
-   {
-    "name": "useTranslation",
-    "file": "src/hooks/useTranslation.ts"
    },
    {
     "name": "useTrendForecastPage",
@@ -34351,10 +34307,6 @@
    {
     "name": "useAuth",
     "file": "src/providers/AuthProvider.tsx"
-   },
-   {
-    "name": "useFeatureFlags",
-    "file": "src/providers/FeatureFlagsProvider.tsx"
    },
    {
     "name": "useSecurityContext",
@@ -34849,8 +34801,8 @@
   },
   {
    "module": "src/components",
-   "files": 272,
-   "lines": 36151,
+   "files": 256,
+   "lines": 35529,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -34883,7 +34835,6 @@
     "ApplicationRuleRow.tsx: ApplicationRuleRow",
     "BehaviorPatternsPanel.tsx: BehaviorPatternsPanelProps, BehaviorPatternsPanel",
     "BlockedIPsPanel.tsx: BlockedIPsPanel",
-    "Breadcrumbs.tsx: Breadcrumbs",
     "BurnoutCard.tsx: BurnoutCardProps, BurnoutCard",
     "CommandPalette.tsx: CommandPalette",
     "DashboardCustomizer.tsx: DashboardCustomizer",
@@ -34907,7 +34858,8 @@
     "MFAVerify.tsx: MFAVerify",
     "MobileDevicesMap.tsx: MobileDevicesMapDevice, MobileDevicesMap",
     "MonitoringNotice.tsx: MonitoringNotice, EmployeeMonitoringWidget",
-    "NetworkStatusBanner.tsx: NetworkStatusBanner"
+    "NetworkStatusBanner.tsx: NetworkStatusBanner",
+    "OcrTelemetriaCard.tsx: OcrTelemetriaCard"
    ],
    "docs": [
     "LanguageSwitcher.tsx: Troca o idioma da interface. `src/i18n/index.ts` ja carregava os 6 bundles de `src/i18n/locales/` e expunha `SUPPORTED_LANGUAGES`, `changeLanguage` e `getCurrentLanguage`, mas nenhum componente chamava: o app ficava preso no idioma inicial (`pt-BR`, ou o que estivesse em `localStorage`), sem como tr …",
@@ -34972,7 +34924,6 @@
     "src/components/ApplicationRuleRow.tsx",
     "src/components/BehaviorPatternsPanel.tsx",
     "src/components/BlockedIPsPanel.tsx",
-    "src/components/Breadcrumbs.tsx",
     "src/components/BurnoutCard.tsx",
     "src/components/CommandPalette.tsx",
     "src/components/DashboardCustomizer.tsx",
@@ -35036,7 +34987,8 @@
     "src/components/admin/SlackUptimeHistoryCard.tsx",
     "src/components/admin/SlackWebhookMttrCard.tsx",
     "src/components/admin/telemetry/TelemetryCharts.tsx",
-    "src/components/analytics/ProductivityComparison.tsx"
+    "src/components/analytics/ProductivityComparison.tsx",
+    "src/components/audit/AuditTrailPanel.tsx"
    ]
   },
   {
@@ -35123,8 +35075,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 194,
-   "lines": 30769,
+   "files": 183,
+   "lines": 30489,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -35254,8 +35206,7 @@
     "work_schedules"
    ],
    "exports": [
-    "google-analytics.ts: trackEvent, trackPageView, initGA",
-    "use-mobile.tsx: useIsMobile",
+    "google-analytics.ts: initGA, trackEvent, trackPageView",
     "use-toast.ts: reducer",
     "useAIAnalysisPage.ts: AIAnalysisResult, AIInsight, REPORT_TYPES_BY_FILTER, useAIAnalysisPage",
     "useAIInsights.ts: AIInsightType, AIInsight, AIInsightsMetadata, UseAIInsightsOptions, useAIInsights",
@@ -35293,10 +35244,11 @@
     "useCompliance.ts: ComplianceStatus, ComplianceSource, ComplianceRule, useCompliance",
     "useComplianceFrameworks.ts: EvidenceStatus, Framework, Control, Evidence, CheckResult, ControlCoverage",
     "useCountUp.ts: useCountUp",
-    "useCounter.ts: useCounter"
+    "useCounter.ts: useCounter",
+    "useDLPRedactionLogPage.ts: RedactionLogEntry, REDACTION_ACTION_LABEL, REDACTION_PERIODS, REDACTION_ALL, labelForRedactionAction, sinceISO"
    ],
    "docs": [
-    "google-analytics.ts: Stub for google-analytics",
+    "google-analytics.ts: Google Analytics 4 (gtag). Sem VITE_GA_MEASUREMENT_ID nada e enviado: as chamadas continuam validas e simplesmente nao fazem efeito, para nao quebrar ambientes sem a tag.",
     "index.ts: Hooks barrel - simplified to avoid duplicate exports Import hooks directly from their files for best results",
     "useBulkActions.ts: ============================================================ BULK ACTIONS HOOK Ações em lote para múltiplos registros ============================================================",
     "useExport.ts: ============================================================ EXPORT HOOK Exportação de dados para CSV, Excel e PDF ============================================================",
@@ -35327,7 +35279,6 @@
    "file_list": [
     "src/hooks/google-analytics.ts",
     "src/hooks/index.ts",
-    "src/hooks/use-mobile.tsx",
     "src/hooks/use-toast.ts",
     "src/hooks/useAIAnalysisPage.ts",
     "src/hooks/useAIInsights.ts",
@@ -35398,13 +35349,14 @@
     "src/hooks/useFocusTime.ts",
     "src/hooks/useFontesEspelho.ts",
     "src/hooks/useForm.ts",
-    "src/hooks/useFormContext.ts",
     "src/hooks/useGamification.ts",
     "src/hooks/useGamificationPage.ts",
     "src/hooks/useGeoBlocking.ts",
     "src/hooks/useGeofenceDashboardStats.ts",
     "src/hooks/useGeofenceEvents.ts",
-    "src/hooks/useGeofenceOccupancy.ts"
+    "src/hooks/useGeofenceOccupancy.ts",
+    "src/hooks/useGeofencePositionCheck.ts",
+    "src/hooks/useGeofenceViolations.ts"
    ]
   },
   {
@@ -35479,8 +35431,8 @@
   },
   {
    "module": "src/lib",
-   "files": 42,
-   "lines": 2821,
+   "files": 36,
+   "lines": 3100,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -35510,17 +35462,12 @@
     "index.ts: Permission, Resource, Role, hasPermission, getPermissions",
     "provider.tsx: PermissionsProvider, usePermissions, useCan",
     "async.ts: generateId, generateUUID, sleep, retry, debounce, throttle",
-    "browser.ts: copyToClipboard, downloadFile, getQueryParams",
+    "browser.ts: copyToClipboard, downloadFile, getQueryParams, isBrowser, isServer, getViewport",
     "collections.ts: groupBy, uniqueBy, sortBy, chunk, omit, pick",
-    "date.ts: formatDate, formatDateTime, formatRelativeTime",
-    "debounce.ts: debounce",
-    "identity.ts: identity",
-    "noop.ts: noop",
+    "date.ts: formatDate, formatDateTime, formatRelativeTime, isValidDate, daysDiff",
     "number.ts: formatCurrency, formatNumber, formatPercent, formatBytes, formatDuration, clamp",
-    "once.ts: once",
     "string.ts: capitalize, capitalizeWords, truncate, slugify, getInitials, maskString",
-    "throttle.ts: throttle",
-    "validation.ts: isValidEmail, isValidUrl, isValidUUID"
+    "validation.ts: isValidEmail, isValidUrl, isValidUUID, isCPF, isCNPJ, isPhone"
    ],
    "docs": [
     "apiMonitor.ts: API Response Time Monitor Tracks Supabase query durations and alerts on slow responses.",
@@ -35579,14 +35526,8 @@
     "src/lib/utils/browser.ts",
     "src/lib/utils/collections.ts",
     "src/lib/utils/date.ts",
-    "src/lib/utils/debounce.ts",
-    "src/lib/utils/identity.ts",
-    "src/lib/utils/index.ts",
-    "src/lib/utils/noop.ts",
     "src/lib/utils/number.ts",
-    "src/lib/utils/once.ts",
     "src/lib/utils/string.ts",
-    "src/lib/utils/throttle.ts",
     "src/lib/utils/validation.ts"
    ]
   },
@@ -35788,7 +35729,7 @@
   },
   {
    "module": "src/providers",
-   "files": 11,
+   "files": 8,
    "lines": 650,
    "tables": [
     "companies",
@@ -35799,13 +35740,10 @@
     "AppProviders.tsx: AppProviders",
     "AuthDependentProviders.tsx: AuthDependentProviders",
     "AuthProvider.tsx: User, AuthContextType, AuthProvider, useAuth",
-    "FeatureFlagsProvider.tsx: FeatureFlagsProvider, useFeatureFlags",
-    "QueryProvider.tsx: QueryProvider",
     "SecurityProvider.tsx: SecurityProvider, useSecurityContext, useOptionalSecurityContext",
     "SessionTimeoutGuard.tsx: SessionTimeoutGuard",
     "TenantThemeProvider.tsx: useTenantTheme, TenantThemeProvider",
-    "ThemeProvider.tsx: ThemeProvider, useTheme",
-    "index.tsx: Providers"
+    "ThemeProvider.tsx: ThemeProvider, useTheme"
    ],
    "docs": [],
    "deps": [
@@ -35825,13 +35763,10 @@
     "src/providers/AppProviders.tsx",
     "src/providers/AuthDependentProviders.tsx",
     "src/providers/AuthProvider.tsx",
-    "src/providers/FeatureFlagsProvider.tsx",
-    "src/providers/QueryProvider.tsx",
     "src/providers/SecurityProvider.tsx",
     "src/providers/SessionTimeoutGuard.tsx",
     "src/providers/TenantThemeProvider.tsx",
-    "src/providers/ThemeProvider.tsx",
-    "src/providers/index.tsx"
+    "src/providers/ThemeProvider.tsx"
    ]
   },
   {
@@ -36190,8 +36125,8 @@
   },
   {
    "module": "src/utils",
-   "files": 21,
-   "lines": 2430,
+   "files": 16,
+   "lines": 2227,
    "tables": [
     "report_signatures",
     "screen_captures"
@@ -36203,9 +36138,7 @@
     "analyticsPdf.ts: AnalyticsPdfPayload, generateAnalyticsPdf",
     "api-errors.ts: ValidationErrorDetail, ApiErrorResponse, handleApiError, isValidationError",
     "auth.ts: isTokenExpired, getTokenPayload, hasRole, hasPermission",
-    "browser.ts: BrowserInfo, getBrowserInfo, isBrowser, isServer, supportsFeature, getViewport",
     "cn.ts: cn",
-    "date.ts: formatDate, formatRelative, isValidDate, daysDiff",
     "disputeMetricsPdf.ts: exportDisputeMetricsPdf",
     "error.ts: AppError, isAppError, getErrorMessage, handleError",
     "escalationAuditPdf.ts: EscalationAuditReport, exportEscalationAuditPdf",
@@ -36213,19 +36146,16 @@
     "journeyPdf.ts: generateJourneyPdf",
     "liveViewReportPdf.ts: exportLiveViewCsv, exportLiveViewPdf",
     "logger.ts: logger",
-    "number.ts: formatNumber, formatCurrency, formatPercent, formatBytes, roundTo, clamp",
-    "string.ts: truncate, stripHtml, escapeHtml, camelToKebab, kebabToCamel, pluralize",
-    "validation.ts: isEmail, isCPF, isCNPJ, isPhone, isURL, isStrongPassword",
     "violationsPdf.ts: ViolationsPdfPayload, generateViolationsPdf",
     "pdfHelpers.ts: RGB, colors, chartColors, drawRoundedRect, drawMetricCard, drawHorizontalBarChart"
    ],
    "docs": [
     "acknowledgmentReportPdf.ts: Exportadores (CSV + PDF) do Relatório de Ciência (LGPD) por colaborador.",
     "analyticsPdf.ts: PDF export for the Analytics → Productivity page.",
-    "browser.ts: Browser utilities for Sentinela v17",
     "disputeMetricsPdf.ts: Exportador PDF do Dashboard de Métricas de Contestação (LGPD/SLA 72h).",
     "escalationAuditPdf.ts: Exportador PDF da Auditoria de Escalações de SLA. Snapshot executivo: saúde do cron, performance e erros recentes.",
-    "journeyPdf.ts: PDF export for the \"Daily Journey\" tab of an employee. Uses jsPDF + autoTable, matching the SecureWatch report visual language."
+    "journeyPdf.ts: PDF export for the \"Daily Journey\" tab of an employee. Uses jsPDF + autoTable, matching the SecureWatch report visual language.",
+    "liveViewReportPdf.ts: Exportadores (CSV + PDF) do relatório de Live View."
    ],
    "deps": [
     "clsx",
@@ -36249,9 +36179,7 @@
     "src/utils/analyticsPdf.ts",
     "src/utils/api-errors.ts",
     "src/utils/auth.ts",
-    "src/utils/browser.ts",
     "src/utils/cn.ts",
-    "src/utils/date.ts",
     "src/utils/disputeMetricsPdf.ts",
     "src/utils/error.ts",
     "src/utils/escalationAuditPdf.ts",
@@ -36259,9 +36187,6 @@
     "src/utils/journeyPdf.ts",
     "src/utils/liveViewReportPdf.ts",
     "src/utils/logger.ts",
-    "src/utils/number.ts",
-    "src/utils/string.ts",
-    "src/utils/validation.ts",
     "src/utils/violationsPdf.ts",
     "src/utils/pdf/pdfHelpers.ts"
    ]
@@ -36287,8 +36212,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 300,
-   "lines": 44601,
+   "files": 301,
+   "lines": 44690,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -39823,6 +39748,9 @@
    ],
    "VITE_FEATURE_X": [
     "scripts/ai-context/cenarios.mjs"
+   ],
+   "VITE_GA_MEASUREMENT_ID": [
+    "src/hooks/google-analytics.ts"
    ],
    "VITE_SENTRY_DSN": [
     "src/lib/errorTracker.ts"
@@ -43996,10 +43924,6 @@
     "msg": "Selecione a empresa antes de fechar o mes."
    },
    {
-    "file": "src/hooks/useFormContext.ts",
-    "msg": "useFormContext must be used within FormProvider"
-   },
-   {
     "file": "src/hooks/useGamification.ts",
     "msg": "Erro ao conceder badge"
    },
@@ -45976,8 +45900,16 @@
     "text": "') || perms.includes(permission);"
    },
    {
+    "file": "src/lib/utils/string.ts",
+    "text": "* Primeiras letras do nome (maximo 2), para avatar."
+   },
+   {
     "file": "src/lib/utils/validation.ts",
     "text": "Validation utilities"
+   },
+   {
+    "file": "src/lib/utils/validation.ts",
+    "text": "* Senha forte: minimo 8 caracteres com maiuscula, minuscula e digito."
    },
    {
     "file": "src/pages/AdminTelemetriaPage.tsx",
@@ -46710,6 +46642,14 @@
    {
     "file": "supabase/functions/notify-dispute-decision/index.ts",
     "text": "Somente admin resolve contestacao (policy RLS \"Admins can update disputes\""
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/behavior_test.ts",
+    "text": "ele mesmo tem depois da validacao; o que importa e nao seguir adiante"
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/behavior_test.ts",
+    "text": "5 MB de binario viram ~6,7 MB de base64; um byte a mais ja deve estourar."
    },
    {
     "file": "supabase/functions/ocr-screenshot/index.ts",
@@ -55066,11 +55006,6 @@
     "value": "'20.0.0'"
    },
    {
-    "file": "src/hooks/use-mobile.tsx",
-    "name": "MOBILE_BREAKPOINT",
-    "value": "768"
-   },
-   {
     "file": "src/hooks/use-toast.ts",
     "name": "TOAST_LIMIT",
     "value": "1"
@@ -56788,96 +56723,6 @@
     "file": "src/components/ui/input.tsx",
     "field": "status",
     "value": "success",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro/AnimatedButton.tsx",
-    "field": "state",
-    "value": "success",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro/AnimatedButton.tsx",
-    "field": "state",
-    "value": "error",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro/AnimatedButton.tsx",
-    "field": "state",
-    "value": "loading",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro/AnimatedButton.tsx",
-    "field": "state",
-    "value": "loading",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro/AnimatedButton.tsx",
-    "field": "state",
-    "value": "success",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro/AnimatedButton.tsx",
-    "field": "state",
-    "value": "error",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/micro/AnimatedButton.tsx",
-    "field": "state",
-    "value": "idle",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/progress/StepProgress.tsx",
-    "field": "status",
-    "value": "completed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/progress/StepProgress.tsx",
-    "field": "status",
-    "value": "current",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/progress/StepProgress.tsx",
-    "field": "status",
-    "value": "completed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/progress/StepProgress.tsx",
-    "field": "status",
-    "value": "current",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/progress/StepProgress.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/progress/StepProgress.tsx",
-    "field": "status",
-    "value": "current",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/progress/StepProgress.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/progress/StepProgress.tsx",
-    "field": "status",
-    "value": "completed",
     "kind": "compara"
    },
    {
@@ -61749,6 +61594,12 @@
     "body": "const factor = Math.pow(10, decimals); return Math.round(value * factor) / factor;"
    },
    {
+    "file": "src/lib/utils/number.ts",
+    "name": "roundTo",
+    "params": "num: number, decimals: number",
+    "body": "return Math.round(num * 10 ** decimals) / 10 ** decimals;"
+   },
+   {
     "file": "src/pages/Auth.tsx",
     "name": "validateInputs",
     "params": "",
@@ -61831,18 +61682,6 @@
     "name": "generateJourneyPdf",
     "params": "{ employeeName, date, events, summary, }: JourneyPdfPayload",
     "body": "const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; const parsedDate = parseISO(date); // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, \"F\"); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont(\"helvetica\", \"bold\"); doc.text(\"Jornada Diária\", margin, 20); doc.setFontSize(10); doc.setFont(\"helve …"
-   },
-   {
-    "file": "src/utils/number.ts",
-    "name": "formatCurrency",
-    "params": "amount: number, currency = 'USD', locale = 'en-US'",
-    "body": "new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount);"
-   },
-   {
-    "file": "src/utils/number.ts",
-    "name": "roundTo",
-    "params": "num: number, decimals: number",
-    "body": "Math.round(num * 10 ** decimals) / 10 ** decimals;"
    },
    {
     "file": "src/utils/violationsPdf.ts",
@@ -62233,10 +62072,6 @@
    {
     "file": "src/components/ui/sonner.tsx",
     "line": "setTimeout(() => { node.remove(); }, 2000);"
-   },
-   {
-    "file": "src/components/ui/micro/AnimatedButton.tsx",
-    "line": "const timer = setTimeout(() => onComplete?.(), 2000);"
    },
    {
     "file": "src/constants/index.ts",
@@ -63516,7 +63351,7 @@
    },
    {
     "file": "src/components/ui/__tests__/loading-exports.test.tsx",
-    "name": "ui barrel - estados de carregamento"
+    "name": "ui barrel - estados de carregamento e progresso"
    },
    {
     "file": "src/components/ui/__tests__/loading-exports.test.tsx",
@@ -63528,7 +63363,19 @@
    },
    {
     "file": "src/components/ui/__tests__/loading-exports.test.tsx",
-    "name": "InlineLoading e ButtonLoading renderizam o conteudo"
+    "name": "InlineLoading renderiza o texto informado"
+   },
+   {
+    "file": "src/components/ui/__tests__/loading-exports.test.tsx",
+    "name": "StepsProgress mostra todas as etapas e a atual"
+   },
+   {
+    "file": "src/components/ui/__tests__/loading-exports.test.tsx",
+    "name": "CircularProgress expoe o percentual calculado"
+   },
+   {
+    "file": "src/components/ui/__tests__/loading-exports.test.tsx",
+    "name": "SegmentedProgress pinta os segmentos concluidos"
    },
    {
     "file": "src/components/ui/__tests__/search-input.test.tsx",
@@ -80878,18 +80725,6 @@
      "live": [
       "escreve:desktop-agent/src/services/liveView.ts"
      ],
-     "success": [
-      "compara:src/components/ui/micro/AnimatedButton.tsx"
-     ],
-     "error": [
-      "compara:src/components/ui/micro/AnimatedButton.tsx"
-     ],
-     "loading": [
-      "compara:src/components/ui/micro/AnimatedButton.tsx"
-     ],
-     "idle": [
-      "compara:src/components/ui/micro/AnimatedButton.tsx"
-     ],
      "met": [
       "escreve:src/hooks/useComplianceFrameworks.ts"
      ],
@@ -80945,7 +80780,6 @@
      "completed": [
       "compara:src/components/ScreenCapturesCard.tsx",
       "compara:src/components/dashboard/DashboardOperationalWidgets.tsx",
-      "compara:src/components/ui/progress/StepProgress.tsx",
       "compara:src/hooks/useReportsPage.ts",
       "compara:src/pages/ReportDetailPage.tsx",
       "escreve:seed/generate_time_entries.cjs",
@@ -81036,7 +80870,6 @@
      ],
      "pending": [
       "compara:src/components/auth/PasswordResetApprovalPanel.tsx",
-      "compara:src/components/ui/progress/StepProgress.tsx",
       "compara:src/components/violations/ViolationDisputeDialog.tsx",
       "compara:src/hooks/useComplianceFrameworks.ts",
       "compara:src/hooks/useDisputeMetrics.ts",
@@ -81151,9 +80984,6 @@
      ],
      "warning": [
       "compara:src/components/ui/input.tsx"
-     ],
-     "current": [
-      "compara:src/components/ui/progress/StepProgress.tsx"
      ],
      "under_review": [
       "compara:src/components/violations/ViolationDisputeDialog.tsx",
@@ -84338,6 +84168,7 @@
    "supabase/functions/natural-language-query/index.ts",
    "supabase/functions/notify-dispute-decision/index.ts",
    "supabase/functions/notify-new-device/index.ts",
+   "supabase/functions/ocr-screenshot/behavior_test.ts",
    "supabase/functions/ocr-screenshot/index.ts",
    "supabase/functions/ocr-screenshot/ocrRules.ts",
    "supabase/functions/ocr-screenshot/test_stubs/db.ts",
@@ -88457,13 +88288,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `current` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/ui/progress/StepProgress.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useRealtime.ts"
@@ -92291,13 +92115,6 @@
     "case '7d': expiresAt = addDays(now, 7).toISOString(); break;"
    ]
   },
-  "src/components/Breadcrumbs.tsx": {
-   "path": "src/components/Breadcrumbs.tsx",
-   "lines": 44,
-   "exports": [
-    "function Breadcrumbs"
-   ]
-  },
   "src/components/BurnoutCard.tsx": {
    "path": "src/components/BurnoutCard.tsx",
    "lines": 52,
@@ -93874,23 +93691,6 @@
     "const ChartWrapper"
    ]
   },
-  "src/components/data-display/DataTable.tsx": {
-   "path": "src/components/data-display/DataTable.tsx",
-   "lines": 31,
-   "exports": [
-    "interface Column",
-    "interface DataTableProps",
-    "function DataTable"
-   ]
-  },
-  "src/components/data-display/VirtualList.tsx": {
-   "path": "src/components/data-display/VirtualList.tsx",
-   "lines": 23,
-   "exports": [
-    "interface VirtualListProps",
-    "function VirtualList"
-   ]
-  },
   "src/components/disputes/DisputeSlaAlertsCard.tsx": {
    "path": "src/components/disputes/DisputeSlaAlertsCard.tsx",
    "lines": 82,
@@ -94940,13 +94740,6 @@
     "function RiskScoreBadge"
    ]
   },
-  "src/components/ui/Code.tsx": {
-   "path": "src/components/ui/Code.tsx",
-   "lines": 23,
-   "exports": [
-    "function Code"
-   ]
-  },
   "src/components/ui/DataState.tsx": {
    "path": "src/components/ui/DataState.tsx",
    "lines": 161,
@@ -95038,13 +94831,6 @@
     "function Lightbox"
    ]
   },
-  "src/components/ui/LoadingOverlay.tsx": {
-   "path": "src/components/ui/LoadingOverlay.tsx",
-   "lines": 8,
-   "exports": [
-    "const LoadingOverlay"
-   ]
-  },
   "src/components/ui/LoadingSpinner.tsx": {
    "path": "src/components/ui/LoadingSpinner.tsx",
    "lines": 74,
@@ -95093,14 +94879,6 @@
     "const SearchInput"
    ]
   },
-  "src/components/ui/SimpleDataTable.tsx": {
-   "path": "src/components/ui/SimpleDataTable.tsx",
-   "lines": 80,
-   "exports": [
-    "const SimpleDataTable"
-   ],
-   "doc": "Simple DataTable for basic use cases"
-  },
   "src/components/ui/SkipLinks.tsx": {
    "path": "src/components/ui/SkipLinks.tsx",
    "lines": 47,
@@ -95108,13 +94886,6 @@
     "const SkipLinks"
    ],
    "doc": "============================================================ SKIP LINKS - Accessible skip navigation component ============================================================"
-  },
-  "src/components/ui/Spinner.tsx": {
-   "path": "src/components/ui/Spinner.tsx",
-   "lines": 9,
-   "exports": [
-    "const Spinner"
-   ]
   },
   "src/components/ui/StaleDataIndicator.tsx": {
    "path": "src/components/ui/StaleDataIndicator.tsx",
@@ -95287,7 +95058,7 @@
   },
   "src/components/ui/index.ts": {
    "path": "src/components/ui/index.ts",
-   "lines": 80,
+   "lines": 79,
    "errors": [
     ";\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent } from "
    ],
@@ -95371,7 +95142,7 @@
   },
   "src/components/ui/progress.tsx": {
    "path": "src/components/ui/progress.tsx",
-   "lines": 219
+   "lines": 263
   },
   "src/components/ui/scroll-area.tsx": {
    "path": "src/components/ui/scroll-area.tsx",
@@ -95454,13 +95225,16 @@
   },
   "src/components/ui/__tests__/loading-exports.test.tsx": {
    "path": "src/components/ui/__tests__/loading-exports.test.tsx",
-   "lines": 32,
+   "lines": 53,
    "is_test": true,
    "tests": [
-    "ui barrel - estados de carregamento",
+    "ui barrel - estados de carregamento e progresso",
     "Spinner e exportado pelo barril do ui",
     "PageLoading renderiza o esqueleto de pagina",
-    "InlineLoading e ButtonLoading renderizam o conteudo"
+    "InlineLoading renderiza o texto informado",
+    "StepsProgress mostra todas as etapas e a atual",
+    "CircularProgress expoe o percentual calculado",
+    "SegmentedProgress pinta os segmentos concluidos"
    ]
   },
   "src/components/ui/__tests__/search-input.test.tsx": {
@@ -95498,159 +95272,6 @@
     "toast acessivel",
     "anuncia erro de forma assertiva para leitores de tela",
     "anuncia sucesso de forma educada"
-   ]
-  },
-  "src/components/ui/micro/AnimatedButton.tsx": {
-   "path": "src/components/ui/micro/AnimatedButton.tsx",
-   "lines": 59,
-   "exports": [
-    "function AnimatedButton"
-   ],
-   "status_values": [
-    {
-     "field": "state",
-     "value": "success",
-     "kind": "compara"
-    },
-    {
-     "field": "state",
-     "value": "error",
-     "kind": "compara"
-    },
-    {
-     "field": "state",
-     "value": "loading",
-     "kind": "compara"
-    },
-    {
-     "field": "state",
-     "value": "loading",
-     "kind": "compara"
-    },
-    {
-     "field": "state",
-     "value": "success",
-     "kind": "compara"
-    },
-    {
-     "field": "state",
-     "value": "error",
-     "kind": "compara"
-    },
-    {
-     "field": "state",
-     "value": "idle",
-     "kind": "compara"
-    }
-   ],
-   "temporal": [
-    "const timer = setTimeout(() => onComplete?.(), 2000);"
-   ]
-  },
-  "src/components/ui/micro/AnimatedEffects.tsx": {
-   "path": "src/components/ui/micro/AnimatedEffects.tsx",
-   "lines": 56,
-   "exports": [
-    "function AnimatedToggle",
-    "function AnimatedCounter",
-    "function Shake"
-   ]
-  },
-  "src/components/ui/micro/Ripple.tsx": {
-   "path": "src/components/ui/micro/Ripple.tsx",
-   "lines": 34,
-   "exports": [
-    "function Ripple"
-   ]
-  },
-  "src/components/ui/micro/VisualEffects.tsx": {
-   "path": "src/components/ui/micro/VisualEffects.tsx",
-   "lines": 63,
-   "exports": [
-    "function PulseIndicator",
-    "function SkeletonPulse",
-    "function TypingIndicator",
-    "function FadeInView",
-    "function HoverCardEffect",
-    "function GlowEffect"
-   ]
-  },
-  "src/components/ui/progress/CircularProgress.tsx": {
-   "path": "src/components/ui/progress/CircularProgress.tsx",
-   "lines": 42,
-   "exports": [
-    "function CircularProgress"
-   ]
-  },
-  "src/components/ui/progress/LinearProgress.tsx": {
-   "path": "src/components/ui/progress/LinearProgress.tsx",
-   "lines": 38,
-   "exports": [
-    "function LinearProgress"
-   ]
-  },
-  "src/components/ui/progress/RadialProgress.tsx": {
-   "path": "src/components/ui/progress/RadialProgress.tsx",
-   "lines": 58,
-   "exports": [
-    "function RadialProgress"
-   ]
-  },
-  "src/components/ui/progress/SegmentedProgress.tsx": {
-   "path": "src/components/ui/progress/SegmentedProgress.tsx",
-   "lines": 22,
-   "exports": [
-    "function SegmentedProgress"
-   ]
-  },
-  "src/components/ui/progress/StepProgress.tsx": {
-   "path": "src/components/ui/progress/StepProgress.tsx",
-   "lines": 96,
-   "exports": [
-    "interface Step",
-    "function StepProgress"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "current",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "current",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "current",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "compara"
-    }
    ]
   },
   "src/components/versions/EntityVersionsPanel.tsx": {
@@ -95951,34 +95572,21 @@
   },
   "src/hooks/google-analytics.ts": {
    "path": "src/hooks/google-analytics.ts",
-   "lines": 4,
+   "lines": 54,
    "exports": [
+    "const initGA",
     "const trackEvent",
-    "const trackPageView",
-    "const initGA"
+    "const trackPageView"
    ],
-   "doc": "Stub for google-analytics"
+   "env": [
+    "VITE_GA_MEASUREMENT_ID"
+   ],
+   "doc": "Google Analytics 4 (gtag). Sem VITE_GA_MEASUREMENT_ID nada e enviado: as chamadas continuam validas e simplesmente nao fazem efeito, para nao quebrar ambientes sem a tag."
   },
   "src/hooks/index.ts": {
    "path": "src/hooks/index.ts",
    "lines": 12,
    "doc": "Hooks barrel - simplified to avoid duplicate exports Import hooks directly from their files for best results"
-  },
-  "src/hooks/use-mobile.tsx": {
-   "path": "src/hooks/use-mobile.tsx",
-   "lines": 20,
-   "exports": [
-    "function useIsMobile"
-   ],
-   "params": [
-    {
-     "name": "MOBILE_BREAKPOINT",
-     "value": "768"
-    }
-   ],
-   "hooks": [
-    "useIsMobile"
-   ]
   },
   "src/hooks/use-toast.ts": {
    "path": "src/hooks/use-toast.ts",
@@ -99888,19 +99496,6 @@
     "useForm"
    ]
   },
-  "src/hooks/useFormContext.ts": {
-   "path": "src/hooks/useFormContext.ts",
-   "lines": 19,
-   "exports": [
-    "function useFormContext"
-   ],
-   "errors": [
-    "useFormContext must be used within FormProvider"
-   ],
-   "hooks": [
-    "useFormContext"
-   ]
-  },
   "src/hooks/useGamification.ts": {
    "path": "src/hooks/useGamification.ts",
    "lines": 390,
@@ -100626,16 +100221,6 @@
     "useUpdateWhitelistIP",
     "useDeleteWhitelistIP",
     "useCheckIPWhitelist"
-   ]
-  },
-  "src/hooks/useInfiniteQuery.ts": {
-   "path": "src/hooks/useInfiniteQuery.ts",
-   "lines": 36,
-   "exports": [
-    "function useInfiniteQuery"
-   ],
-   "hooks": [
-    "useInfiniteQuery"
    ]
   },
   "src/hooks/useIntegrations.ts": {
@@ -101613,16 +101198,6 @@
     "useMonitoringPoliciesPage"
    ]
   },
-  "src/hooks/useMutation.ts": {
-   "path": "src/hooks/useMutation.ts",
-   "lines": 27,
-   "exports": [
-    "function useMutation"
-   ],
-   "hooks": [
-    "useMutation"
-   ]
-  },
   "src/hooks/useNetworkStatus.ts": {
    "path": "src/hooks/useNetworkStatus.ts",
    "lines": 73,
@@ -102560,26 +102135,6 @@
     }
    ]
   },
-  "src/hooks/useQuery.ts": {
-   "path": "src/hooks/useQuery.ts",
-   "lines": 43,
-   "exports": [
-    "function useQuery"
-   ],
-   "hooks": [
-    "useQuery"
-   ]
-  },
-  "src/hooks/useQueryClient.ts": {
-   "path": "src/hooks/useQueryClient.ts",
-   "lines": 30,
-   "exports": [
-    "function useQueryClient"
-   ],
-   "hooks": [
-    "useQueryClient"
-   ]
-  },
   "src/hooks/useRateLimit.ts": {
    "path": "src/hooks/useRateLimit.ts",
    "lines": 157,
@@ -103024,16 +102579,6 @@
    "pagination": [
     "500",
     "5000"
-   ]
-  },
-  "src/hooks/useReducedMotion.ts": {
-   "path": "src/hooks/useReducedMotion.ts",
-   "lines": 19,
-   "exports": [
-    "const useReducedMotion"
-   ],
-   "hooks": [
-    "useReducedMotion"
    ]
   },
   "src/hooks/useReports.ts": {
@@ -103666,16 +103211,6 @@
     "useScreenshots",
     "useDeleteScreenshot",
     "useScreenshot"
-   ]
-  },
-  "src/hooks/useSearchParams.ts": {
-   "path": "src/hooks/useSearchParams.ts",
-   "lines": 32,
-   "exports": [
-    "function useSearchParams"
-   ],
-   "hooks": [
-    "useSearchParams"
    ]
   },
   "src/hooks/useSecurity.ts": {
@@ -104537,27 +104072,6 @@
     "useRemoveTeamMember"
    ]
   },
-  "src/hooks/useTheme.ts": {
-   "path": "src/hooks/useTheme.ts",
-   "lines": 23,
-   "exports": [
-    "function useTheme"
-   ],
-   "hooks": [
-    "useTheme"
-   ]
-  },
-  "src/hooks/useToast.ts": {
-   "path": "src/hooks/useToast.ts",
-   "lines": 61,
-   "exports": [
-    "interface Toast",
-    "function useToast"
-   ],
-   "hooks": [
-    "useToast"
-   ]
-  },
   "src/hooks/useToggle.ts": {
    "path": "src/hooks/useToggle.ts",
    "lines": 16,
@@ -104566,16 +104080,6 @@
    ],
    "hooks": [
     "useToggle"
-   ]
-  },
-  "src/hooks/useTranslation.ts": {
-   "path": "src/hooks/useTranslation.ts",
-   "lines": 20,
-   "exports": [
-    "function useTranslation"
-   ],
-   "hooks": [
-    "useTranslation"
    ]
   },
   "src/hooks/useTrendForecastPage.ts": {
@@ -106156,7 +105660,7 @@
   },
   "src/lib/utils.ts": {
    "path": "src/lib/utils.ts",
-   "lines": 25,
+   "lines": 70,
    "exports": [
     "function cn"
    ],
@@ -106466,11 +105970,25 @@
   },
   "src/lib/utils/browser.ts": {
    "path": "src/lib/utils/browser.ts",
-   "lines": 56,
+   "lines": 229,
    "exports": [
     "function copyToClipboard",
     "function downloadFile",
-    "function getQueryParams"
+    "function getQueryParams",
+    "function isBrowser",
+    "function isServer",
+    "function getViewport",
+    "function getScrollPosition",
+    "function isOnline",
+    "function getLanguage",
+    "function openInNewTab",
+    "function downloadUrl",
+    "interface BrowserInfo",
+    "function getBrowserInfo",
+    "function supportsFeature",
+    "function scrollTo",
+    "function scrollToTop",
+    "function scrollToElement"
    ],
    "doc": "Browser utilities"
   },
@@ -106491,43 +106009,19 @@
   },
   "src/lib/utils/date.ts": {
    "path": "src/lib/utils/date.ts",
-   "lines": 53,
+   "lines": 68,
    "exports": [
     "function formatDate",
     "function formatDateTime",
-    "function formatRelativeTime"
+    "function formatRelativeTime",
+    "function isValidDate",
+    "function daysDiff"
    ],
    "doc": "Date formatting utilities"
   },
-  "src/lib/utils/debounce.ts": {
-   "path": "src/lib/utils/debounce.ts",
-   "lines": 5,
-   "exports": [
-    "function debounce"
-   ]
-  },
-  "src/lib/utils/identity.ts": {
-   "path": "src/lib/utils/identity.ts",
-   "lines": 5,
-   "exports": [
-    "function identity"
-   ]
-  },
-  "src/lib/utils/index.ts": {
-   "path": "src/lib/utils/index.ts",
-   "lines": 10,
-   "doc": "============================================================ Utils Library - Barrel Export ============================================================"
-  },
-  "src/lib/utils/noop.ts": {
-   "path": "src/lib/utils/noop.ts",
-   "lines": 11,
-   "exports": [
-    "function noop"
-   ]
-  },
   "src/lib/utils/number.ts": {
    "path": "src/lib/utils/number.ts",
-   "lines": 84,
+   "lines": 98,
    "exports": [
     "function formatCurrency",
     "function formatNumber",
@@ -106535,7 +106029,9 @@
     "function formatBytes",
     "function formatDuration",
     "function clamp",
-    "function round"
+    "function round",
+    "function percentage",
+    "function roundTo"
    ],
    "doc": "Number formatting utilities",
    "calc_fns": [
@@ -106548,46 +106044,48 @@
      "name": "round",
      "params": "value: number, decimals = 2",
      "body": "const factor = Math.pow(10, decimals); return Math.round(value * factor) / factor;"
+    },
+    {
+     "name": "roundTo",
+     "params": "num: number, decimals: number",
+     "body": "return Math.round(num * 10 ** decimals) / 10 ** decimals;"
     }
-   ]
-  },
-  "src/lib/utils/once.ts": {
-   "path": "src/lib/utils/once.ts",
-   "lines": 5,
-   "exports": [
-    "function once"
    ]
   },
   "src/lib/utils/string.ts": {
    "path": "src/lib/utils/string.ts",
-   "lines": 65,
+   "lines": 92,
    "exports": [
     "function capitalize",
     "function capitalizeWords",
     "function truncate",
     "function slugify",
     "function getInitials",
-    "function maskString"
+    "function maskString",
+    "function initials",
+    "function pluralize",
+    "function maskEmail"
+   ],
+   "rule_comments": [
+    "* Primeiras letras do nome (maximo 2), para avatar."
    ],
    "doc": "String manipulation utilities"
   },
-  "src/lib/utils/throttle.ts": {
-   "path": "src/lib/utils/throttle.ts",
-   "lines": 11,
-   "exports": [
-    "function throttle"
-   ]
-  },
   "src/lib/utils/validation.ts": {
    "path": "src/lib/utils/validation.ts",
-   "lines": 31,
+   "lines": 83,
    "exports": [
     "function isValidEmail",
     "function isValidUrl",
-    "function isValidUUID"
+    "function isValidUUID",
+    "function isCPF",
+    "function isCNPJ",
+    "function isPhone",
+    "function isStrongPassword"
    ],
    "rule_comments": [
-    "Validation utilities"
+    "Validation utilities",
+    "* Senha forte: minimo 8 caracteres com maiuscula, minuscula e digito."
    ],
    "doc": "Validation utilities"
   },
@@ -109618,7 +109116,7 @@
   },
   "src/providers/AnalyticsProvider.tsx": {
    "path": "src/providers/AnalyticsProvider.tsx",
-   "lines": 19,
+   "lines": 57,
    "exports": [
     "const AnalyticsProvider",
     "const useAnalytics"
@@ -109629,7 +109127,7 @@
   },
   "src/providers/AppProviders.tsx": {
    "path": "src/providers/AppProviders.tsx",
-   "lines": 29,
+   "lines": 32,
    "exports": [
     "const AppProviders"
    ]
@@ -109700,24 +109198,6 @@
     "1"
    ]
   },
-  "src/providers/FeatureFlagsProvider.tsx": {
-   "path": "src/providers/FeatureFlagsProvider.tsx",
-   "lines": 6,
-   "exports": [
-    "const FeatureFlagsProvider",
-    "const useFeatureFlags"
-   ],
-   "hooks": [
-    "useFeatureFlags"
-   ]
-  },
-  "src/providers/QueryProvider.tsx": {
-   "path": "src/providers/QueryProvider.tsx",
-   "lines": 7,
-   "exports": [
-    "function QueryProvider"
-   ]
-  },
   "src/providers/SecurityProvider.tsx": {
    "path": "src/providers/SecurityProvider.tsx",
    "lines": 41,
@@ -109785,13 +109265,6 @@
    ],
    "hooks": [
     "useTheme"
-   ]
-  },
-  "src/providers/index.tsx": {
-   "path": "src/providers/index.tsx",
-   "lines": 28,
-   "exports": [
-    "function Providers"
    ]
   },
   "src/routes/AppRoutes.tsx": {
@@ -116545,43 +116018,11 @@
     "const hasPermission"
    ]
   },
-  "src/utils/browser.ts": {
-   "path": "src/utils/browser.ts",
-   "lines": 144,
-   "exports": [
-    "interface BrowserInfo",
-    "function getBrowserInfo",
-    "function isBrowser",
-    "function isServer",
-    "function supportsFeature",
-    "function getViewport",
-    "function getScrollPosition",
-    "function scrollTo",
-    "function scrollToTop",
-    "function scrollToElement",
-    "function copyToClipboard",
-    "function openInNewTab",
-    "function downloadUrl",
-    "function isOnline",
-    "function getLanguage"
-   ],
-   "doc": "Browser utilities for Sentinela v17"
-  },
   "src/utils/cn.ts": {
    "path": "src/utils/cn.ts",
    "lines": 6,
    "exports": [
     "function cn"
-   ]
-  },
-  "src/utils/date.ts": {
-   "path": "src/utils/date.ts",
-   "lines": 7,
-   "exports": [
-    "const formatDate",
-    "const formatRelative",
-    "const isValidDate",
-    "const daysDiff"
    ]
   },
   "src/utils/disputeMetricsPdf.ts": {
@@ -116691,57 +116132,6 @@
    "lines": 7,
    "exports": [
     "const logger"
-   ]
-  },
-  "src/utils/number.ts": {
-   "path": "src/utils/number.ts",
-   "lines": 8,
-   "exports": [
-    "const formatNumber",
-    "const formatCurrency",
-    "const formatPercent",
-    "const formatBytes",
-    "const roundTo",
-    "const clamp",
-    "const percentage"
-   ],
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "amount: number, currency = 'USD', locale = 'en-US'",
-     "body": "new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount);"
-    },
-    {
-     "name": "roundTo",
-     "params": "num: number, decimals: number",
-     "body": "Math.round(num * 10 ** decimals) / 10 ** decimals;"
-    }
-   ]
-  },
-  "src/utils/string.ts": {
-   "path": "src/utils/string.ts",
-   "lines": 9,
-   "exports": [
-    "const truncate",
-    "const stripHtml",
-    "const escapeHtml",
-    "const camelToKebab",
-    "const kebabToCamel",
-    "const pluralize",
-    "const initials",
-    "const maskEmail"
-   ]
-  },
-  "src/utils/validation.ts": {
-   "path": "src/utils/validation.ts",
-   "lines": 35,
-   "exports": [
-    "const isEmail",
-    "const isCPF",
-    "const isCNPJ",
-    "const isPhone",
-    "const isURL",
-    "const isStrongPassword"
    ]
   },
   "src/utils/violationsPdf.ts": {
@@ -119054,7 +118444,7 @@
   },
   "supabase/functions/agent-collector/behavior_test.ts": {
    "path": "supabase/functions/agent-collector/behavior_test.ts",
-   "lines": 142,
+   "lines": 143,
    "params": [
     {
      "name": "CHAVE",
@@ -119434,7 +118824,7 @@
   },
   "supabase/functions/analyze-activity/index.ts": {
    "path": "supabase/functions/analyze-activity/index.ts",
-   "lines": 195,
+   "lines": 199,
    "exports": [
     "function handleRequest"
    ],
@@ -121910,7 +121300,7 @@
   },
   "supabase/functions/mobile-collector/mobileRules.ts": {
    "path": "supabase/functions/mobile-collector/mobileRules.ts",
-   "lines": 149,
+   "lines": 151,
    "exports": [
     "const MAX_APPS_POR_ENVIO",
     "const MAX_DURACAO_SEGUNDOS",
@@ -122279,6 +121669,16 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/ocr-screenshot/behavior_test.ts": {
+   "path": "supabase/functions/ocr-screenshot/behavior_test.ts",
+   "lines": 80,
+   "rule_comments": [
+    "ele mesmo tem depois da validacao; o que importa e nao seguir adiante",
+    "5 MB de binario viram ~6,7 MB de base64; um byte a mais ja deve estourar."
+   ],
+   "doc": "Testes de comportamento do `ocr-screenshot`: carregam o handler real com os stubs do import map. Cada caso abaixo protege um guarda que ja falhou ou que impediria dado errado de chegar em producao.",
+   "uses_service_role": true
+  },
   "supabase/functions/ocr-screenshot/capturePath.ts": {
    "path": "supabase/functions/ocr-screenshot/capturePath.ts",
    "lines": 40,
@@ -122292,7 +121692,10 @@
   },
   "supabase/functions/ocr-screenshot/index.ts": {
    "path": "supabase/functions/ocr-screenshot/index.ts",
-   "lines": 361,
+   "lines": 363,
+   "exports": [
+    "function handleRequest"
+   ],
    "tables": [
     {
      "table": "screen_captures",
@@ -127298,10 +126701,89 @@
   }
  },
  "git": {
-  "sha": "45326616f7b1e116de7252f224995c6818f9fa3b",
+  "sha": "6fe352b4da8db21ee791d9cad34b16e3b7e3a7dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "6fe352b4d",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore: remove seis arquivos mortos que duplicavam o debounce (#779)",
+    "files": [
+     ".env.example",
+     ".github/workflows/ci.yml",
+     "deno.lock",
+     "scripts/ci/check-edge-error-exposure.unit.mjs",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/orphan-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/Breadcrumbs.tsx",
+     "src/components/data-display/DataTable.tsx",
+     "src/components/data-display/VirtualList.tsx",
+     "src/components/ui/Code.tsx",
+     "src/components/ui/LoadingOverlay.tsx",
+     "src/components/ui/SimpleDataTable.tsx",
+     "src/components/ui/Spinner.tsx",
+     "src/components/ui/__tests__/loading-exports.test.tsx",
+     "src/components/ui/__tests__/state-stubs.test.tsx",
+     "src/components/ui/index.ts",
+     "src/components/ui/micro/AnimatedButton.tsx",
+     "src/components/ui/micro/AnimatedEffects.tsx",
+     "src/components/ui/micro/Ripple.tsx",
+     "src/components/ui/micro/VisualEffects.tsx",
+     "src/components/ui/progress.tsx",
+     "src/components/ui/progress/CircularProgress.tsx",
+     "src/components/ui/progress/LinearProgress.tsx",
+     "src/components/ui/progress/RadialProgress.tsx",
+     "src/components/ui/progress/SegmentedProgress.tsx",
+     "src/components/ui/progress/StepProgress.tsx",
+     "src/hooks/google-analytics.ts",
+     "src/hooks/use-mobile.tsx",
+     "src/hooks/useFormContext.ts",
+     "src/hooks/useInfiniteQuery.ts",
+     "src/hooks/useMutation.ts",
+     "src/hooks/useQuery.ts",
+     "src/hooks/useQueryClient.ts",
+     "src/hooks/useReducedMotion.ts",
+     "src/hooks/useSearchParams.ts",
+     "src/hooks/useTheme.ts",
+     "src/hooks/useToast.ts",
+     "src/hooks/useTranslation.ts",
+     "src/lib/utils.ts",
+     "src/lib/utils/browser.ts",
+     "src/lib/utils/date.ts",
+     "src/lib/utils/debounce.ts",
+     "src/lib/utils/identity.ts",
+     "src/lib/utils/index.ts",
+     "src/lib/utils/noop.ts",
+     "src/lib/utils/number.ts",
+     "src/lib/utils/once.ts",
+     "src/lib/utils/string.ts",
+     "src/lib/utils/throttle.ts",
+     "src/lib/utils/validation.ts",
+     "src/providers/AnalyticsProvider.tsx",
+     "src/providers/AppProviders.tsx",
+     "src/providers/FeatureFlagsProvider.tsx",
+     "src/providers/QueryProvider.tsx",
+     "src/providers/index.tsx",
+     "src/utils/browser.ts",
+     "src/utils/date.ts",
+     "src/utils/number.ts",
+     "src/utils/string.ts",
+     "src/utils/validation.ts",
+     "supabase/functions/admin-invite-user/test_stubs/zod.ts",
+     "supabase/functions/admin-remove-user/test_stubs/zod.ts",
+     "supabase/functions/agent-collector/behavior_test.ts",
+     "supabase/functions/analyze-activity/index.ts",
+     "supabase/functions/analyze-activity/test_stubs/zod.ts",
+     "supabase/functions/delete-user-data/test_stubs/zod.ts",
+     "supabase/functions/mobile-collector/mobileRules.ts",
+     "supabase/functions/ocr-screenshot/behavior_test.ts",
+     "supabase/functions/ocr-screenshot/index.ts",
+     "supabase/functions/predict-anomaly/test_stubs/zod.ts"
+    ]
+   },
    {
     "sha": "45326616f",
     "date": "2026-12-17",
@@ -127746,19 +127228,6 @@
      "supabase/functions/slack-mttr-monitor/mttrRules.ts",
      "supabase/functions/slack-mttr-monitor/mttrRules_test.ts"
     ]
-   },
-   {
-    "sha": "592c973c3",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): digest semanal deixa de sair sempre amarelo, de mentir zero e de ter titulo sem acento (#747)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "supabase/functions/slack-weekly-digest/digestRules.ts",
-     "supabase/functions/slack-weekly-digest/digestRules_test.ts",
-     "supabase/functions/slack-weekly-digest/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -127772,7 +127241,39 @@
    ],
    [
     "scripts/ci/orphan-baseline.json",
-    3
+    4
+   ],
+   [
+    "scripts/ci/check-edge-error-exposure.unit.mjs",
+    2
+   ],
+   [
+    "supabase/functions/admin-invite-user/test_stubs/zod.ts",
+    2
+   ],
+   [
+    "supabase/functions/agent-collector/behavior_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/analyze-activity/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/analyze-activity/test_stubs/zod.ts",
+    2
+   ],
+   [
+    "supabase/functions/mobile-collector/mobileRules.ts",
+    2
+   ],
+   [
+    "supabase/functions/ocr-screenshot/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/predict-anomaly/test_stubs/zod.ts",
+    2
    ],
    [
     "supabase/functions/slack-dlq-bulk-replay/index.ts",
@@ -127809,38 +127310,6 @@
    [
     "supabase/functions/sync-whatsapp-templates/index.ts",
     2
-   ],
-   [
-    "supabase/functions/health-check/index.ts",
-    2
-   ],
-   [
-    "src/components/skeletons/__tests__/table-skeletons.test.tsx",
-    1
-   ],
-   [
-    "src/pages/AttendancePage.tsx",
-    1
-   ],
-   [
-    "src/pages/TimesheetsPage.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/ueba/UEBADashboardPage.tsx",
-    1
-   ],
-   [
-    "src/components/skeletons/__tests__/skeletons.test.tsx",
-    1
-   ],
-   [
-    "src/components/skeletons/index.ts",
-    1
-   ],
-   [
-    "src/pages/HoursTrackingPage.tsx",
-    1
    ]
   ]
  }

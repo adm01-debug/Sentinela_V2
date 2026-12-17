@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `45326616f7` · branch `main` · 2026-12-17 21:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6fe352b4da` · branch `main` · 2026-12-17 21:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -229,7 +229,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 156 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 157 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -287,6 +287,7 @@
 - `supabase/functions/natural-language-query/index.ts`
 - `supabase/functions/notify-dispute-decision/index.ts`
 - `supabase/functions/notify-new-device/index.ts`
+- `supabase/functions/ocr-screenshot/behavior_test.ts`
 - `supabase/functions/ocr-screenshot/index.ts`
 - `supabase/functions/ocr-screenshot/ocrRules.ts`
 - `supabase/functions/ocr-screenshot/test_stubs/db.ts`
@@ -380,8 +381,7 @@
 - `supabase/migrations/20261203233000_ha_failover_rto_rpo.sql`
 - `supabase/migrations/20261203244000_sso_provider_domains_rls.sql`
 - `supabase/migrations/20261203245000_revoga_truncate_api.sql`
-- `supabase/migrations/20261206250000_product_feedback.sql`
-- … +6 (lista completa em `context.json`)
+- … +7 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

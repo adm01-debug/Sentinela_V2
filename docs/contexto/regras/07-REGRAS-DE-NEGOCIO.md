@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `45326616f7` · branch `main` · 2026-12-17 21:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6fe352b4da` · branch `main` · 2026-12-17 21:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -896,13 +896,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `active` | compara | `src/pages/admin/PolicyExemptionsPage.tsx` |
 | `state` | `all` | compara | `src/hooks/usePolicyExemptionsPage.ts` |
 | `state` | `denied` | compara, escreve | `desktop-agent/src/services/liveView.ts`<br>`src/hooks/useLiveViewSession.ts`<br>`supabase/functions/live-view-agent/index.ts` |
-| `state` | `error` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
 | `state` | `granted` | compara, escreve | `desktop-agent/src/services/liveView.ts`<br>`src/hooks/useLiveViewSession.ts`<br>`supabase/functions/live-view-agent/index.ts` |
 | `state` | `half-open` | compara | `src/lib/circuitBreaker.ts` |
-| `state` | `idle` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
 | `state` | `installed` | compara | `src/hooks/useServiceWorker.ts` |
 | `state` | `live` | escreve | `desktop-agent/src/services/liveView.ts` |
-| `state` | `loading` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
 | `state` | `met` | escreve | `src/hooks/useComplianceFrameworks.ts` |
 | `state` | `not_applicable` | escreve | `src/hooks/useComplianceFrameworks.ts` |
 | `state` | `not_met` | escreve | `src/hooks/useComplianceFrameworks.ts` |
@@ -910,7 +907,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `open` | compara | `src/lib/circuitBreaker.ts` |
 | `state` | `pending` | compara, escreve | `src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useLiveViewSession.ts`<br>`src/pages/LiveViewPage.tsx` |
 | `state` | `succeeded` | compara | `src/hooks/useLiveViewSession.ts` |
-| `state` | `success` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
 | `state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
 | `state` | `unknown` | escreve | `src/hooks/useComplianceFrameworks.ts` |
 | `status` | `CHANNEL_ERROR` | compara | `src/hooks/useViolationsRealtime.ts` |
@@ -928,12 +924,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `blocked` | compara | `src/pages/Settings.tsx` |
 | `status` | `busy` | compara | `src/hooks/useMonitoringPage.ts` |
 | `status` | `cancelled` | escreve | `src/hooks/useDsarRequests.ts`<br>`src/hooks/usePlanChangeRequests.ts` |
-| `status` | `completed` | compara, escreve, filtra | `seed/generate_time_entries.cjs`<br>`src/components/ScreenCapturesCard.tsx`<br>`src/components/dashboard/DashboardOperationalWidgets.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/hooks/useReportsPage.ts`<br>… +6 |
+| `status` | `completed` | compara, escreve, filtra | `seed/generate_time_entries.cjs`<br>`src/components/ScreenCapturesCard.tsx`<br>`src/components/dashboard/DashboardOperationalWidgets.tsx`<br>`src/hooks/useReportsPage.ts`<br>`src/pages/AttendancePage.tsx`<br>… +5 |
 | `status` | `compliant` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/CompliancePage.tsx` |
 | `status` | `configured` | compara | `src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
 | `status` | `connecting` | compara | `src/pages/LiveViewPage.tsx` |
 | `status` | `contacted` | compara | `src/pages/admin/PlanRequestsPage.tsx` |
-| `status` | `current` | compara | `src/components/ui/progress/StepProgress.tsx` |
 | `status` | `dead_letter` | compara | `src/hooks/useSIEMPage.ts` |
 | `status` | `degraded` | compara, escreve | `src/components/dashboard/SystemStatusWidget.tsx`<br>`supabase/functions/health-check/healthRules.ts` |
 | `status` | `delivered` | compara | `src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx` |
@@ -979,7 +974,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `partial` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/admin/IceDiagnosticsPage.tsx` |
 | `status` | `pass` | escreve | `src/types/api.types.ts` |
 | `status` | `pendente` | escreve | `src/hooks/useEvidenceExports.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useDisputeMetrics.ts`<br>… +25 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useDisputeMetrics.ts`<br>`src/hooks/useDisputeSlaAlerts.ts`<br>… +24 |
 | `status` | `present` | compara, escreve | `src/hooks/useEmployees.ts`<br>`src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx`<br>`supabase/functions/_shared/agentEvents.ts`<br>`supabase/functions/_shared/agentEvents_test.ts` |
 | `status` | `processing` | compara | `src/components/ScreenCapturesCard.tsx` |
 | `status` | `rate_limited` | escreve | `supabase/functions/health-check/index.ts` |
@@ -2040,6 +2035,10 @@ _nenhum item encontrado_
   ```
   const factor = Math.pow(10, decimals); return Math.round(value * factor) / factor;
   ```
+- **roundTo(num: number, decimals: number)** — `src/lib/utils/number.ts`
+  ```
+  return Math.round(num * 10 ** decimals) / 10 ** decimals;
+  ```
 - **validateInputs()** — `src/pages/Auth.tsx`
   ```
   const errors: string[] = []; if (mode !== "reset") { const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; if (!email.trim()) { errors.push("Email é obrigatório"); } else if (!emailRegex.test(email)) { errors.push("Email inválido"); } else if (email.length > 255) { errors.push("Email muito longo (máx. 255 caracteres)"); } } if (mode === "login" || mode === "register" || mode === "reset") { if (!password) { errors.push("Senha é obrigatória"); } else if (mode !== "login") { if (password.length < 8) err …
@@ -2095,14 +2094,6 @@ _nenhum item encontrado_
 - **generateJourneyPdf({ employeeName, date, events, summary, }: JourneyPdfPayload)** — `src/utils/journeyPdf.ts`
   ```
   const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; const parsedDate = parseISO(date); // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, "F"); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont("helvetica", "bold"); doc.text("Jornada Diária", margin, 20); doc.setFontSize(10); doc.setFont("helve …
-  ```
-- **formatCurrency(amount: number, currency = 'USD', locale = 'en-US')** — `src/utils/number.ts`
-  ```
-  new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount);
-  ```
-- **roundTo(num: number, decimals: number)** — `src/utils/number.ts`
-  ```
-  Math.round(num * 10 ** decimals) / 10 ** decimals;
   ```
 - **generateViolationsPdf(payload: ViolationsPdfPayload)** — `src/utils/violationsPdf.ts`
   ```
@@ -2375,7 +2366,6 @@ _nenhum item encontrado_
 | `UA_MAX` | `80` | `src/components/security/SessionHistoryTab.tsx` |
 | `TOTAL_MINUTES` | `24` | `src/components/timeline/DailyJourneyTimeline.tsx` |
 | `APP_VERSION` | `'20.0.0'` | `src/constants/index.ts` |
-| `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
 | `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
 | `ONLINE_WINDOW_MS` | `5` | `src/hooks/useActiveEmployees.ts` |
@@ -2630,7 +2620,6 @@ _nenhum item encontrado_
 | `if (timeFilter === "6h") return 30 * 60 * 1000;` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
 | `return 6 * 60 * 60 * 1000;` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
 | `setTimeout(() => { node.remove(); }, 2000);` | `src/components/ui/sonner.tsx` |
-| `const timer = setTimeout(() => onComplete?.(), 2000);` | `src/components/ui/micro/AnimatedButton.tsx` |
 | `REFRESH_THRESHOLD: 5 * 60 * 1000, // 5 minutes before expiry` | `src/constants/index.ts` |
 | `TIMEOUT: 30 * 60 * 1000, // 30 minutes` | `src/constants/index.ts` |
 | `const ONLINE_WINDOW_MS = 5 * 60 * 1000;` | `src/hooks/useActiveEmployees.ts` |
@@ -3043,7 +3032,6 @@ _nenhum item encontrado_
 | Nao foi possivel salvar a regiao | `src/hooks/useFinops.ts` |
 | Selecione a empresa antes de definir a regiao. | `src/hooks/useFinops.ts` |
 | Selecione a empresa antes de fechar o mes. | `src/hooks/useFinops.ts` |
-| useFormContext must be used within FormProvider | `src/hooks/useFormContext.ts` |
 | Erro ao conceder badge | `src/hooks/useGamification.ts` |
 | Erro ao conceder pontos | `src/hooks/useGamification.ts` |
 | Funcionário já possui este badge | `src/hooks/useGamification.ts` |
@@ -3111,7 +3099,8 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +292 linhas — lista completa em `context.json` | |
+| Revise o conector | `src/hooks/useSIEMPage.ts` |
+| … +291 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3161,7 +3150,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2514 testes em 208 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2517 testes em 208 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3258,6 +3247,7 @@ _nenhum item encontrado_
 | `src/test/verify-report-publico.test.tsx` | 8 | VerifyReportPage · verifica pela edge pública, não pela tabela · sem assinatura informada não afirma que a assinatura confere · assinatura divergente avisa que o documento pode ter sido alterado … |
 | `desktop-agent/src/services/dlp/policySync.test.ts` | 7 | contrato de screen_capture · o tipo aceita enabled vindo do servidor · enabled do json chega ao estado da politica · comeca fechado ate o servidor responder … |
 | `src/components/security/__tests__/painel-seguranca.test.tsx` | 7 | aba de alertas de seguranca · oferece marcar como lido quando a acao esta disponivel · nao mostra a acao em alerta ja lido · dispara onMarkAsRead com o id do alerta … |
+| `src/components/ui/__tests__/loading-exports.test.tsx` | 7 | ui barrel - estados de carregamento e progresso · Spinner e exportado pelo barril do ui · PageLoading renderiza o esqueleto de pagina · InlineLoading renderiza o texto informado … |
 | `src/hooks/__tests__/usePagination.test.ts` | 7 | usePagination · fatia a primeira pagina e calcula totais · nextPage e prevPage respeitam os limites · ultima pagina pode ter menos itens … |
 | `src/pages/__tests__/Violations.test.tsx` | 7 | ViolationsPage · renders correctly · renders charts · opens resolve dialog on button click … |
 | `src/test/ai-analysis-page.test.tsx` | 7 | useAIAnalysisPage · filtra a lista pelo nome do funcionário, não pelo id · envia employee_name e o tipo aceito pela analyze-activity · grava o resultado para a análise aparecer na lista … |
@@ -3310,7 +3300,6 @@ _nenhum item encontrado_
 | `e2e/auth.spec.ts` | 4 | deve exibir o formulario de login · deve barrar o envio com campos vazios · deve rejeitar email com formato invalido · deve alternar a visibilidade da senha |
 | `e2e/verify-report.spec.ts` | 4 | exibe o formulario de verificacao sem exigir login · botao de verificar so habilita com ID preenchido · ID so com espacos mantem o botao desabilitado · a assinatura SHA-256 e opcional |
 | `src/components/skeletons/__tests__/table-skeletons.test.tsx` | 4 | skeletons de tabela · TableSkeleton desenha a grade de colunas pedida · TableSkeleton cresce com o numero de linhas · ListSkeleton nao mostra texto de carregamento |
-| `src/components/ui/__tests__/loading-exports.test.tsx` | 4 | ui barrel - estados de carregamento · Spinner e exportado pelo barril do ui · PageLoading renderiza o esqueleto de pagina · InlineLoading e ButtonLoading renderizam o conteudo |
 | `src/components/ui/__tests__/search-input.test.tsx` | 4 | SearchInput · expõe o campo com nome acessível · limpa o texto pelo botão quando há conteúdo · não mostra botão de limpar com o campo vazio |
 | `src/hooks/__tests__/activity-trilha-oficial.test.ts` | 4 | trilha de auditoria oficial · useRealtimeActivity nao le a tabela obsoleta activity_logs · useEmployeeActivity nao le a tabela obsoleta activity_logs · useEmployeeDetailPage usa entity_type plural como o trigger grava |
 | `src/hooks/__tests__/useDebounce.test.ts` | 4 | useDebounce · devolve o valor inicial imediatamente · so propaga o valor depois do atraso · cancelar o timer anterior evita propagar valor intermediario |
@@ -3633,7 +3622,9 @@ _nenhum item encontrado_
 | (enroll → verify → unenroll) com timers, rate-limit e falhas. | `src/lib/mfa/mfaSimulator.ts` |
 | * Deterministic OTP the caller must submit to succeed. */ | `src/lib/mfa/mfaSimulator.ts` |
 | ') \|\| perms.includes(permission); | `src/lib/permissions/index.ts` |
+| * Primeiras letras do nome (maximo 2), para avatar. | `src/lib/utils/string.ts` |
 | Validation utilities | `src/lib/utils/validation.ts` |
+| * Senha forte: minimo 8 caracteres com maiuscula, minuscula e digito. | `src/lib/utils/validation.ts` |
 | ").gte("created_at", from).lte("created_at", to).order("created_at", { ascending: false }).limit(500); | `src/pages/AdminTelemetriaPage.tsx` |
 | ').order('created_at', { ascending: false }).limit(100); | `src/pages/AuditLogPage.tsx` |
 | O erro NAO pode ser descartado: `data: null` com `error` preenchido | `src/pages/AuditLogPage.tsx` |
@@ -3817,6 +3808,8 @@ _nenhum item encontrado_
 | com 1 termo nao pode empatar com quem casa os 5 termos. | `supabase/functions/natural-language-query/queryRules.ts` |
 | * Ordena por score e corta no limite, mantendo ordem estavel no empate. */ | `supabase/functions/natural-language-query/queryRules.ts` |
 | Somente admin resolve contestacao (policy RLS "Admins can update disputes" | `supabase/functions/notify-dispute-decision/index.ts` |
+| ele mesmo tem depois da validacao; o que importa e nao seguir adiante | `supabase/functions/ocr-screenshot/behavior_test.ts` |
+| 5 MB de binario viram ~6,7 MB de base64; um byte a mais ja deve estourar. | `supabase/functions/ocr-screenshot/behavior_test.ts` |
 | Validation Schemas | `supabase/functions/ocr-screenshot/index.ts` |
 | base64 ocupa ~4/3 do binario: limite equivalente em caracteres. | `supabase/functions/ocr-screenshot/index.ts` |
 | * `[NO TEXT DETECTED]` e resposta legitima (imagem sem texto) e deve ser | `supabase/functions/ocr-screenshot/ocrRules.ts` |
@@ -3838,8 +3831,4 @@ _nenhum item encontrado_
 | GET passa a ler a query: antes os filtros vinham somente do corpo e um | `supabase/functions/rate-limit-logs/index.ts` |
 | - **Data sem validacao.** `from`/`to` iam direto para `.gte/.lte`; uma data | `supabase/functions/rate-limit-logs/logRules.ts` |
 | * `limit` numerico dentro da faixa; lixo cai no padrao. */ | `supabase/functions/rate-limit-logs/logRules.ts` |
-| no vetor, em vez de zero, que o HST leria como desvio maximo. | `supabase/functions/ri[REDACTED]/index.ts` |
-| * Intervalo minimo entre o score anterior e o atual para alertar. */ | `supabase/functions/ri[REDACTED]/riskRules.ts` |
-| dado minimo nao existe -- melhor nao alertar do que mandar e tomar 400. | `supabase/functions/ri[REDACTED]/riskRules.ts` |
-| apenas o que nenhuma outra empresa ainda concede. | `supabase/functions/scim-v2/index.ts` |
-| … +70 linhas — lista completa em `context.json` | |
+| … +74 linhas — lista completa em `context.json` | |
