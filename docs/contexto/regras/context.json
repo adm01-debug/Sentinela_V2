@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "61aeba7bebdf94e102136ae7c6f5f7d9af57a7f5",
+  "sha": "5febf53c362718e0605e19e1ba6705638f8ff6da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 04:19 UTC",
-  "files_total": 1674,
-  "code_files": 1326,
-  "code_lines": 213136
+  "generated_at": "2026-12-17 08:19 UTC",
+  "files_total": 1706,
+  "code_files": 1355,
+  "code_lines": 216283
  },
  "version": "1.3.2",
- "facts_hash": "654f2d03f1ed159a",
+ "facts_hash": "088043a0ee53d2c1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,10 +269,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 572,
-   ".tsx": 506,
+   ".ts": 596,
+   ".tsx": 509,
    ".sql": 196,
-   ".mjs": 38,
+   ".mjs": 40,
    ".py": 6,
    ".js": 5,
    ".cjs": 3
@@ -29308,7 +29308,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -31553,12 +31553,6 @@
      "vw_colaboradores_completo"
     ],
     "env": [
-     "DP_SERVICE_KEY",
-     "DP_SUPABASE_URL",
-     "PROMO_GIFTS_SERVICE_KEY",
-     "PROMO_GIFTS_SUPABASE_URL",
-     "SINGU_SERVICE_KEY",
-     "SINGU_SUPABASE_URL",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -32895,7 +32889,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 267,
+  "components_count": 268,
   "hooks": [
    {
     "name": "useContacts",
@@ -34606,8 +34600,8 @@
   },
   {
    "module": "scripts",
-   "files": 54,
-   "lines": 17599,
+   "files": 56,
+   "lines": 17994,
    "tables": [
     "a",
     "agent_keys",
@@ -34633,6 +34627,7 @@
     "gerar.unit.mjs: AppRoutes, useContacts",
     "checar-cron.mjs: extrairJson, redigir, papelDoJwt, auditarSegredos, funcoesNoRepo, referencias",
     "check-bundle-secrets.mjs: extrairTokens, decodificarPayload, ehArquivoVarrido, listarArquivosVarridos, varrer, varrerEnv",
+    "check-claude-md-integrity.mjs: AGENTS, DOCS_DIR, CONJUNTO_RAIZ, REQUIRED_SECTIONS, SHRINK_THRESHOLD, FILE_SHRINK_THRESHOLD",
     "check-edge-error-exposure.mjs: acharExposicoes, listarFontes, main",
     "deno-check-ratchet.mjs: createBaseline, compareBaseline, assertCoherentOutput, describeOutput, assertUsableResult, listEntrypoints",
     "edge-functions-covered.mjs: parseConfigFunctions, collectFunctionDirs, parseCatalog, parsePanelGroups, analyze, main",
@@ -34667,6 +34662,7 @@
     "@lib/y",
     "@supabase/supabase-js",
     "@tanstack/react-query",
+    "@testing-library/jest-dom",
     "drizzle-orm",
     "express",
     "fs",
@@ -34686,8 +34682,7 @@
     "react",
     "react-router-dom",
     "somente-efeito",
-    "vue-router",
-    "x"
+    "vue-router"
    ],
    "imports_modules": [
     "src/b",
@@ -34711,6 +34706,7 @@
     "scripts/ci/check-bundle-secrets.mjs",
     "scripts/ci/check-bundle-secrets.unit.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-claude-md-integrity.unit.mjs",
     "scripts/ci/check-edge-error-exposure.mjs",
     "scripts/ci/check-edge-error-exposure.unit.mjs",
     "scripts/ci/deno-check-ratchet.mjs",
@@ -34726,6 +34722,7 @@
     "scripts/ci/orphan-guard.mjs",
     "scripts/ci/orphan-guard.unit.mjs",
     "scripts/ci/render-workflow-docs.mjs",
+    "scripts/ci/render-workflow-docs.unit.mjs",
     "scripts/ci/role-enum-guard.mjs",
     "scripts/ci/role-enum-guard.unit.mjs",
     "scripts/ci/schema-drift-guard.mjs",
@@ -34822,8 +34819,8 @@
   },
   {
    "module": "src/components",
-   "files": 267,
-   "lines": 35837,
+   "files": 268,
+   "lines": 35934,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -34873,22 +34870,22 @@
     "KeyboardShortcutsDialog.tsx: KeyboardShortcutsDialog",
     "KeyboardShortcutsProvider.tsx: KeyboardShortcutsProvider",
     "KeystrokeActivityCard.tsx: KeystrokeActivityCard",
+    "LanguageSwitcher.tsx: normalizeLanguage, LanguageSwitcher",
     "LiveViewCard.tsx: LiveViewCard",
     "MFAEnroll.tsx: MFAEnroll",
     "MFASettings.tsx: MFASettings",
     "MFAVerify.tsx: MFAVerify",
     "MobileDevicesMap.tsx: MobileDevicesMapDevice, MobileDevicesMap",
     "MonitoringNotice.tsx: MonitoringNotice, EmployeeMonitoringWidget",
-    "NetworkStatusBanner.tsx: NetworkStatusBanner",
-    "OcrTelemetriaCard.tsx: OcrTelemetriaCard"
+    "NetworkStatusBanner.tsx: NetworkStatusBanner"
    ],
    "docs": [
+    "LanguageSwitcher.tsx: Troca o idioma da interface. `src/i18n/index.ts` ja carregava os 6 bundles de `src/i18n/locales/` e expunha `SUPPORTED_LANGUAGES`, `changeLanguage` e `getCurrentLanguage`, mas nenhum componente chamava: o app ficava preso no idioma inicial (`pt-BR`, ou o que estivesse em `localStorage`), sem como tr …",
     "PageHeader.tsx: Re-export PageHeader from layout for backward compatibility",
     "format.ts: Formatação compartilhada dos painéis de transferência de arquivos.",
     "MFAStatusTab.tsx: ============================================================ MFA Status Tab ============================================================",
     "SecurityAlertsTab.tsx: ============================================================ Security Alerts Tab ============================================================",
-    "SecurityScoreCard.tsx: ============================================================ Security Score Card - Header component for UnifiedSecurityPanel ============================================================",
-    "SessionHistoryTab.tsx: ============================================================ Security Session History Tab ============================================================"
+    "SecurityScoreCard.tsx: ============================================================ Security Score Card - Header component for UnifiedSecurityPanel ============================================================"
    ],
    "deps": [
     "@radix-ui/react-alert-dialog",
@@ -34921,6 +34918,7 @@
     "src/constants",
     "src/data",
     "src/hooks",
+    "src/i18n",
     "src/integrations",
     "src/lib",
     "src/providers",
@@ -34961,6 +34959,7 @@
     "src/components/KeyboardShortcutsDialog.tsx",
     "src/components/KeyboardShortcutsProvider.tsx",
     "src/components/KeystrokeActivityCard.tsx",
+    "src/components/LanguageSwitcher.tsx",
     "src/components/LiveViewCard.tsx",
     "src/components/MFAEnroll.tsx",
     "src/components/MFASettings.tsx",
@@ -35007,8 +35006,7 @@
     "src/components/admin/SlackWebhookMttrCard.tsx",
     "src/components/admin/telemetry/TelemetryCharts.tsx",
     "src/components/analytics/ProductivityComparison.tsx",
-    "src/components/audit/AuditTrailPanel.tsx",
-    "src/components/auth/PasswordResetApprovalPanel.tsx"
+    "src/components/audit/AuditTrailPanel.tsx"
    ]
   },
   {
@@ -35565,7 +35563,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 36803,
+   "lines": 36926,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -35899,8 +35897,8 @@
   },
   {
    "module": "src/test",
-   "files": 142,
-   "lines": 23766,
+   "files": 144,
+   "lines": 23957,
    "tables": [
     "application_rules",
     "badges",
@@ -36028,6 +36026,7 @@
     "src/test/internet-access-rules-contract.test.tsx",
     "src/test/keyboard-shortcuts-dialog.test.tsx",
     "src/test/keystroke-details.test.tsx",
+    "src/test/language-switcher.test.tsx",
     "src/test/lgpd-flow.test.ts",
     "src/test/lightbox-screenshot.test.tsx",
     "src/test/live-view-card.test.tsx",
@@ -36036,8 +36035,7 @@
     "src/test/mitre-mapping.test.tsx",
     "src/test/monitoring-policies-page.test.tsx",
     "src/test/multiregion-finops-wiring.test.ts",
-    "src/test/notificacoes-leitura.test.ts",
-    "src/test/observability.test.ts"
+    "src/test/notificacoes-leitura.test.ts"
    ]
   },
   {
@@ -36260,8 +36258,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 123,
-   "lines": 21272,
+   "files": 147,
+   "lines": 23613,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36365,7 +36363,12 @@
     "db.ts: Row, Call, state, resetState, createClient, deletes",
     "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit",
     "serve.ts: serve",
-    "capturePath.ts: resolveStoragePath"
+    "retention.ts: RetentionPolicy, cutoffIso, splitPolicies, globalCompanyFilter",
+    "exportRules.ts: RECURSOS_PERMITIDOS, Recurso, COLUNAS_FILTRAVEIS, recursoValido, formatoValido, Filtro",
+    "liveViewAuth.ts: MAX_SESSOES_POR_ADMIN, MAX_SESSOES_POR_AGENTE, JANELA_ONLINE_MS, VALIDADE_SESSAO_MS, Agente, Pedido",
+    "mcpRules.ts: LIMITE_PADRAO, LIMITE_MAXIMO, limitEfetivo, ehDestrutiva, aplicaLimite, comLimite",
+    "capturePath.ts: resolveStoragePath",
+    "ssoRules.ts: GoTrueProvider, ProviderRow, domainsOf, normalizarDominios, findExisting, Recusa"
    ],
    "docs": [
     "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
@@ -36392,11 +36395,13 @@
     "supabase/functions/_shared/burnout.ts",
     "supabase/functions/_shared/burnout_test.ts",
     "supabase/functions/_shared/cors.ts",
+    "supabase/functions/_shared/cors_test.ts",
     "supabase/functions/_shared/dlpAlert.ts",
     "supabase/functions/_shared/dlpAlert_test.ts",
     "supabase/functions/_shared/env.ts",
     "supabase/functions/_shared/env_test.ts",
     "supabase/functions/_shared/halfSpaceTrees.ts",
+    "supabase/functions/_shared/halfSpaceTrees_test.ts",
     "supabase/functions/_shared/iceServers.ts",
     "supabase/functions/_shared/iceServers_test.ts",
     "supabase/functions/_shared/lgpdPurge.ts",
@@ -36404,9 +36409,11 @@
     "supabase/functions/_shared/liveViewSessions.ts",
     "supabase/functions/_shared/liveViewSessions_test.ts",
     "supabase/functions/_shared/logger.ts",
+    "supabase/functions/_shared/logger_test.ts",
     "supabase/functions/_shared/rateLimitTiered.ts",
     "supabase/functions/_shared/rateLimitTiered_test.ts",
     "supabase/functions/_shared/rateLimiting.ts",
+    "supabase/functions/_shared/rateLimiting_test.ts",
     "supabase/functions/_shared/reportAccess.ts",
     "supabase/functions/_shared/reportAccess_test.ts",
     "supabase/functions/_shared/reportVerification.ts",
@@ -36414,16 +36421,19 @@
     "supabase/functions/_shared/retention.ts",
     "supabase/functions/_shared/retention_test.ts",
     "supabase/functions/_shared/schemas.ts",
+    "supabase/functions/_shared/schemas_test.ts",
     "supabase/functions/_shared/scim.ts",
     "supabase/functions/_shared/scim_test.ts",
     "supabase/functions/_shared/siemFormat.ts",
     "supabase/functions/_shared/siemFormat_test.ts",
     "supabase/functions/_shared/validation.ts",
+    "supabase/functions/_shared/validation_test.ts",
     "supabase/functions/_shared/violationEmail.ts",
     "supabase/functions/_shared/violationEmail_test.ts",
     "supabase/functions/_shared/webPush.ts",
     "supabase/functions/_shared/webPush_test.ts",
     "supabase/functions/_shared/whatsapp-evolution.ts",
+    "supabase/functions/_shared/whatsapp-evolution_test.ts",
     "supabase/functions/acknowledge-violation/index.ts",
     "supabase/functions/admin-invite-user/index.ts",
     "supabase/functions/admin-remove-user/behavior_test.ts",
@@ -36455,14 +36465,7 @@
     "supabase/functions/delete-user-data/test_stubs/zod.ts",
     "supabase/functions/dlp-incident-report/index.ts",
     "supabase/functions/dlp-policy-sync/index.ts",
-    "supabase/functions/escalate-dispute-sla/index.ts",
-    "supabase/functions/expire-recordings/index.ts",
-    "supabase/functions/export-data/index.ts",
-    "supabase/functions/generate-insights/index.ts",
-    "supabase/functions/generate-report/index.ts",
-    "supabase/functions/get-mapbox-token/index.ts",
-    "supabase/functions/health-check/index.ts",
-    "supabase/functions/ingest-file-transfer/index.ts"
+    "supabase/functions/escalate-dispute-sla/index.ts"
    ]
   },
   {
@@ -39465,12 +39468,6 @@
     "src/lib/performanceBudget.ts",
     "src/routes/AppRoutes.tsx"
    ],
-   "DP_SERVICE_KEY": [
-    "supabase/functions/sync-fonte-externa/index.ts"
-   ],
-   "DP_SUPABASE_URL": [
-    "supabase/functions/sync-fonte-externa/index.ts"
-   ],
    "EVOLUTION_API_KEY": [
     "supabase/functions/send-whatsapp/index.ts"
    ],
@@ -39535,12 +39532,6 @@
     "src/lib/webVitals.ts",
     "src/main.tsx"
    ],
-   "PROMO_GIFTS_SERVICE_KEY": [
-    "supabase/functions/sync-fonte-externa/index.ts"
-   ],
-   "PROMO_GIFTS_SUPABASE_URL": [
-    "supabase/functions/sync-fonte-externa/index.ts"
-   ],
    "PY": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -39591,12 +39582,6 @@
    ],
    "SENTINELA_RECORDING_SEGMENT_SECONDS": [
     "desktop-agent/src/config.ts"
-   ],
-   "SINGU_SERVICE_KEY": [
-    "supabase/functions/sync-fonte-externa/index.ts"
-   ],
-   "SINGU_SUPABASE_URL": [
-    "supabase/functions/sync-fonte-externa/index.ts"
    ],
    "SITE_URL": [
     "supabase/functions/admin-invite-user/index.ts",
@@ -42861,6 +42846,36 @@
     "file": "supabase/functions/_shared/violationEmail.ts",
     "name": "AlertLocale",
     "values": "pt-BR | en-US | es"
+   },
+   {
+    "file": "supabase/functions/export-data/exportRules.ts",
+    "name": "RECURSOS_PERMITIDOS",
+    "values": "\"employees\", \"activities\", \"violations\", \"devices\", \"keystroke_logs\", \"click_logs\","
+   },
+   {
+    "file": "supabase/functions/export-data/exportRules.ts",
+    "name": "COLUNAS_FILTRAVEIS",
+    "values": "\"id\", \"agent_id\", \"device_id\", \"severity\", \"status\""
+   },
+   {
+    "file": "supabase/functions/live-view-authorize/liveViewAuth.ts",
+    "name": "Recusa",
+    "values": "agent_not_found | agent_inactive | forbidden | rate_limit_admin | agent_busy | agent_offline"
+   },
+   {
+    "file": "supabase/functions/live-view-authorize/liveViewAuth.ts",
+    "name": "STATUS_OCUPAM_VAGA",
+    "values": "\"pending\", \"active\""
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/syncRules.ts",
+    "name": "FONTES_VALIDAS",
+    "values": "\"singu\", \"departamento_pessoal\", \"promo_gifts\""
+   },
+   {
+    "file": "supabase/functions/upload-recording-chunk/uploadRules.ts",
+    "name": "RecusaBase64",
+    "values": "grande_demais | invalido | vazio"
    }
   ],
   "error_messages": [
@@ -44629,6 +44644,14 @@
     "msg": "nao deve consultar a empresa do chamador"
    },
    {
+    "file": "supabase/functions/_shared/cors_test.ts",
+    "msg": "faltou liberar ${h}"
+   },
+   {
+    "file": "supabase/functions/_shared/cors_test.ts",
+    "msg": "faltou liberar ${m}"
+   },
+   {
     "file": "supabase/functions/_shared/dlpAlert.ts",
     "msg": " resolve e-mail do gestor,\n * Slack, webhook e "
    },
@@ -44643,6 +44666,10 @@
    {
     "file": "supabase/functions/_shared/dlpAlert_test.ts",
     "msg": "rede fora"
+   },
+   {
+    "file": "supabase/functions/_shared/validation_test.ts",
+    "msg": "esperava falha"
    },
    {
     "file": "supabase/functions/_shared/violationEmail.ts",
@@ -45805,6 +45832,26 @@
     "text": "notificacao nao pode derrubar a ingestao do incidente, que ja esta gravado."
    },
    {
+    "file": "supabase/functions/_shared/halfSpaceTrees_test.ts",
+    "text": "Sem variacao nao existe referencia: o valor nao pode virar anomalia."
+   },
+   {
+    "file": "supabase/functions/_shared/halfSpaceTrees_test.ts",
+    "text": "Modelo nao treinado nao pode acusar ninguem."
+   },
+   {
+    "file": "supabase/functions/_shared/halfSpaceTrees_test.ts",
+    "text": "updateNode/scoreNode caem em 0.5 quando o indice nao existe: nao pode lancar."
+   },
+   {
+    "file": "supabase/functions/_shared/halfSpaceTrees_test.ts",
+    "text": "vetor tem que ser identicos (o resultado nao pode oscilar entre chamadas)."
+   },
+   {
+    "file": "supabase/functions/_shared/halfSpaceTrees_test.ts",
+    "text": "nao pode continuar com score alto indefinidamente."
+   },
+   {
     "file": "supabase/functions/_shared/lgpdPurge_test.ts",
     "text": "A distincao importa: erro de FK ou de permissao TEM de continuar sendo falha,"
    },
@@ -45841,6 +45888,14 @@
     "text": "RATE LIMIT RESPONSE HELPERS"
    },
    {
+    "file": "supabase/functions/_shared/rateLimiting_test.ts",
+    "text": "Esgotar A nao pode bloquear B."
+   },
+   {
+    "file": "supabase/functions/_shared/rateLimiting_test.ts",
+    "text": "Mesmo usuario em endpoints diferentes nao pode dividir o mesmo balde."
+   },
+   {
     "file": "supabase/functions/_shared/reportAccess.ts",
     "text": "status dele. A regra abaixo espelha a policy da tabela: admin gerencia todos,"
    },
@@ -45871,6 +45926,14 @@
    {
     "file": "supabase/functions/_shared/validation.ts",
     "text": "VALIDATION HELPER"
+   },
+   {
+    "file": "supabase/functions/_shared/whatsapp-evolution_test.ts",
+    "text": "LID tem 14+ digitos: nao pode virar numero de celular."
+   },
+   {
+    "file": "supabase/functions/_shared/whatsapp-evolution_test.ts",
+    "text": "Um envelope com key vazia nao pode mascarar o id que vem depois."
    },
    {
     "file": "supabase/functions/admin-remove-user/behavior_test.ts",
@@ -45929,6 +45992,14 @@
     "text": "Remove em lotes de 100 para não estourar o limite da API de storage"
    },
    {
+    "file": "supabase/functions/expire-recordings/retention.ts",
+    "text": "* Regra de negocio: `company_id IS NULL` e a politica global. Empresa que tem"
+   },
+   {
+    "file": "supabase/functions/expire-recordings/retention.ts",
+    "text": "longa teria dado apagado pela regra global mais curta."
+   },
+   {
     "file": "supabase/functions/export-data/index.ts",
     "text": "exportaveis tem company_id; quem nao tem empresa ve apenas as linhas"
    },
@@ -45957,12 +46028,60 @@
     "text": "`started_at`/`ended_at` — `live_view_sessions` tem RLS que aceita apenas"
    },
    {
-    "file": "supabase/functions/live-view-authorize/index.ts",
-    "text": "Rate limit: max 3 active sessions per admin, 1 per agent"
+    "file": "supabase/functions/live-view-authorize/liveViewAuth.ts",
+    "text": "Responder \"limite atingido\" para quem nem podia pedir a sessao revelaria"
+   },
+   {
+    "file": "supabase/functions/live-view-authorize/liveViewAuth_test.ts",
+    "text": "A ordem protege o dado: nao conta vaga nem revela limite para quem nao pode pedir."
    },
    {
     "file": "supabase/functions/mcp-query/index.ts",
     "text": "sem LIMIT recebem `LIMIT <limit>` (default 100)."
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules.ts",
+    "text": "* Limite que o chamador pode pedir quando nao informa `limit`. */"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules.ts",
+    "text": "* A service_role ignora RLS, entao `limit` arbitrario e uma varredura"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules.ts",
+    "text": "* Normaliza o `limit` vindo do JSON."
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules.ts",
+    "text": "`\"\"` em 100, mas deixa passar `-5` (vira `LIMIT -5` no SQL, erro de sintaxe)"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules.ts",
+    "text": "* O teto so entra em SELECT/WITH e so quando o SQL ainda nao tem LIMIT. */"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules_test.ts",
+    "text": "FROM t LIMIT 5\"), false);"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules_test.ts",
+    "text": "from t limit 5\"), false);"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules_test.ts",
+    "text": "FROM t\", -5), `SELECT * FROM t LIMIT ${LIMITE_PADRAO}`);"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules_test.ts",
+    "text": "FROM t\", 1e9), `SELECT * FROM t LIMIT ${LIMITE_MAXIMO}`);"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules_test.ts",
+    "text": "FROM t\", 7), \"SELECT * FROM t LIMIT 7\");"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules_test.ts",
+    "text": "FROM t LIMIT 5\", 100), \"SELECT * FROM t LIMIT 5\");"
    },
    {
     "file": "supabase/functions/mobile-collector/index.ts",
@@ -45991,6 +46110,10 @@
    {
     "file": "supabase/functions/risk-score-calculator/index.ts",
     "text": "no vetor, em vez de zero, que o HST leria como desvio maximo."
+   },
+   {
+    "file": "supabase/functions/send-password-reset/index.ts",
+    "text": "O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode"
    },
    {
     "file": "supabase/functions/send-webhook/index.ts",
@@ -46057,6 +46180,10 @@
     "text": "(JSONB array), obrigando o Sentinela a reimplementar a regra de negocio"
    },
    {
+    "file": "supabase/functions/sync-fonte-externa/syncRules.ts",
+    "text": "* Um CPF so com digitos repetidos (`000.000.000-00`, `111...`) passa na regra"
+   },
+   {
     "file": "supabase/functions/sync-whatsapp-templates/index.ts",
     "text": "graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=100`,"
    },
@@ -46067,6 +46194,10 @@
    {
     "file": "supabase/functions/upload-recording-chunk/index.ts",
     "text": "3. Validação de entrada"
+   },
+   {
+    "file": "supabase/functions/upload-recording-chunk/uploadRules_test.ts",
+    "text": "o teto de texto arredonda para cima: nao pode cortar um payload que cabe"
    },
    {
     "file": "supabase/functions/validate-agent-key/index.ts",
@@ -54582,6 +54713,41 @@
     "value": "90"
    },
    {
+    "file": "supabase/functions/expire-recordings/retention_test.ts",
+    "name": "DIA",
+    "value": "86"
+   },
+   {
+    "file": "supabase/functions/live-view-authorize/liveViewAuth.ts",
+    "name": "MAX_SESSOES_POR_ADMIN",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/live-view-authorize/liveViewAuth.ts",
+    "name": "MAX_SESSOES_POR_AGENTE",
+    "value": "1"
+   },
+   {
+    "file": "supabase/functions/live-view-authorize/liveViewAuth.ts",
+    "name": "JANELA_ONLINE_MS",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/live-view-authorize/liveViewAuth.ts",
+    "name": "VALIDADE_SESSAO_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules.ts",
+    "name": "LIMITE_PADRAO",
+    "value": "100"
+   },
+   {
+    "file": "supabase/functions/mcp-query/mcpRules.ts",
+    "name": "LIMITE_MAXIMO",
+    "value": "10"
+   },
+   {
     "file": "supabase/functions/risk-score-calculator/index.ts",
     "name": "HST_TREES",
     "value": "50"
@@ -54682,7 +54848,7 @@
     "value": "\"session-recordings\""
    },
    {
-    "file": "supabase/functions/upload-recording-chunk/index.ts",
+    "file": "supabase/functions/upload-recording-chunk/uploadRules.ts",
     "name": "MAX_CHUNK_BYTES",
     "value": "12"
    },
@@ -58480,6 +58646,36 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/schemas_test.ts",
+    "field": "type",
+    "value": "Polygon",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/schemas_test.ts",
+    "field": "type",
+    "value": "Polygon",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/schemas_test.ts",
+    "field": "type",
+    "value": "Polygon",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/schemas_test.ts",
+    "field": "type",
+    "value": "Polygon",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/schemas_test.ts",
+    "field": "type",
+    "value": "Point",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/scim.ts",
     "field": "type",
     "value": "work",
@@ -58874,18 +59070,6 @@
     "field": "status",
     "value": "pending",
     "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/live-view-authorize/index.ts",
-    "field": "status",
-    "value": "pending",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/live-view-authorize/index.ts",
-    "field": "status",
-    "value": "pending",
-    "kind": "filtra"
    },
    {
     "file": "supabase/functions/natural-language-query/index.ts",
@@ -59308,7 +59492,7 @@
     "kind": "filtra"
    },
    {
-    "file": "supabase/functions/sso-provision/index.ts",
+    "file": "supabase/functions/sso-provision/ssoRules.ts",
     "field": "type",
     "value": "saml",
     "kind": "escreve"
@@ -59814,6 +59998,12 @@
     "body": "const pair = await crypto.subtle.generateKey({ name: \"ECDSA\", namedCurve: \"P-256\" }, true, [ \"sign\", \"verify\", ]); const jwk = await crypto.subtle.exportKey(\"jwk\", pair.privateKey); const raw = new Uint8Array(await crypto.subtle.exportKey(\"raw\", pair.publicKey)); return { publicKey: bytesToBase64Url(raw), privateKey: jwk.d ?? \"\" };"
    },
    {
+    "file": "supabase/functions/export-data/exportRules.ts",
+    "name": "recursoValido",
+    "params": "valor: unknown",
+    "body": "return typeof valor === \"string\" && (RECURSOS_PERMITIDOS as readonly string[]).includes(valor);"
+   },
+   {
     "file": "supabase/functions/mobile-collector/index.ts",
     "name": "validateAgentKey",
     "params": "supabase: SupabaseClient, agentKey: string",
@@ -59836,6 +60026,18 @@
     "name": "canTargetOthers",
     "params": "admin: SupabaseClient, userId: string",
     "body": "const { data, error } = await admin .from(\"user_roles\") .select(\"role\") .eq(\"user_id\", userId) .in(\"role\", ELEVATED_ROLES) .limit(1); if (error) return false; return (data?.length ?? 0) > 0;"
+   },
+   {
+    "file": "supabase/functions/sso-provision/ssoRules.ts",
+    "name": "validarProvedor",
+    "params": "provider: ProviderRow",
+    "body": "if (provider.protocol !== \"saml\") { return { error: \"protocol_not_supported\", detail: \"O Supabase Auth deste projeto aceita apenas SAML. Provedor OIDC precisa ser configurado no IdP externo.\", }; } const xml = (provider.idp_metadata_xml ?? \"\").trim(); const url = (provider.idp_metadata_url ?? \"\").trim(); if (!xml && !url) { return { error: \"missing_metadata\", detail: \"Informe o XML de metadados ou a URL de metadados do IdP.\", }; } if (normalizarDominios(provider.domains).length === 0) { return { …"
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/syncRules.ts",
+    "name": "fonteValida",
+    "params": "valor: unknown",
+    "body": "return typeof valor === \"string\" && (FONTES_VALIDAS as readonly string[]).includes(valor);"
    },
    {
     "file": "supabase/functions/trend-forecasting/index.ts",
@@ -60144,6 +60346,10 @@
    {
     "file": "supabase/functions/_shared/rateLimiting.ts",
     "line": "REPORT: { maxRequests: 5, windowMs: 60 * 60 * 1000 },"
+   },
+   {
+    "file": "supabase/functions/_shared/rateLimiting_test.ts",
+    "line": "assertEquals(RATE_LIMITS.REPORT.windowMs, 60 * 60 * 1000);"
    },
    {
     "file": "supabase/functions/_shared/siemFormat.ts",
@@ -66342,6 +66548,18 @@
     "name": "sinaliza erro quando a leitura de keystroke_details falha"
    },
    {
+    "file": "src/test/language-switcher.test.tsx",
+    "name": "LanguageSwitcher"
+   },
+   {
+    "file": "src/test/language-switcher.test.tsx",
+    "name": "normaliza variante fora do mapa para o idioma suportado"
+   },
+   {
+    "file": "src/test/language-switcher.test.tsx",
+    "name": "lista os 6 idiomas e troca o idioma do i18n gravando a preferencia"
+   },
+   {
     "file": "src/test/lgpd-flow.test.ts",
     "name": "LGPD — assinatura de contestação"
    },
@@ -67308,6 +67526,14 @@
    {
     "file": "src/test/policy-gate.test.tsx",
     "name": "libera quando o aceite de hoje existe"
+   },
+   {
+    "file": "src/test/policy-gate.test.tsx",
+    "name": "mostra o aviso continuo de monitoramento para quem nao e isento"
+   },
+   {
+    "file": "src/test/policy-gate.test.tsx",
+    "name": "nao mostra o aviso de monitoramento para usuario isento"
    },
    {
     "file": "src/test/policy-gate.test.tsx",
@@ -69142,6 +69368,18 @@
     "name": "bloqueia quem nao e admin"
    },
    {
+    "file": "src/test/teams-rename.test.tsx",
+    "name": "TeamsPage - renomear equipe"
+   },
+   {
+    "file": "src/test/teams-rename.test.tsx",
+    "name": "o menu da equipe oferece Renomear e o submit chama useUpdateTeam com o novo nome"
+   },
+   {
+    "file": "src/test/teams-rename.test.tsx",
+    "name": "bloqueia o submit quando o nome ja existe em outra equipe"
+   },
+   {
     "file": "src/test/telas-erro-vs-vazio.test.tsx",
     "name": "Log de Auditoria"
    },
@@ -70619,6 +70857,14 @@
    },
    {
     "file": "supabase/functions/_shared/validation.ts",
+    "call": "sendWhatsAppSchema"
+   },
+   {
+    "file": "supabase/functions/_shared/validation_test.ts",
+    "call": "notify_channels"
+   },
+   {
+    "file": "supabase/functions/_shared/validation_test.ts",
     "call": "sendWhatsAppSchema"
    },
    {
@@ -77930,7 +78176,8 @@
       "compara:src/components/geofence/PolygonUpload.tsx",
       "compara:src/hooks/useGeofencingPage.ts",
       "compara:supabase/functions/check-geofence/index.ts",
-      "escreve:src/hooks/useGeofencingPage.ts"
+      "escreve:src/hooks/useGeofencingPage.ts",
+      "escreve:supabase/functions/_shared/schemas_test.ts"
      ],
      "FeatureCollection": [
       "compara:src/components/geofence/PolygonUpload.tsx"
@@ -78177,7 +78424,7 @@
      ],
      "saml": [
       "escreve:src/types/auth.types.ts",
-      "escreve:supabase/functions/sso-provision/index.ts"
+      "escreve:supabase/functions/sso-provision/ssoRules.ts"
      ],
      "card": [
       "escreve:src/types/billing.ts"
@@ -78207,6 +78454,9 @@
      ],
      "percentage": [
       "escreve:src/types/subscription.ts"
+     ],
+     "Point": [
+      "escreve:supabase/functions/_shared/schemas_test.ts"
      ],
      "work": [
       "escreve:supabase/functions/_shared/scim.ts"
@@ -78511,7 +78761,6 @@
       "filtra:src/hooks/usePlanChangeRequests.ts",
       "filtra:supabase/functions/escalate-dispute-sla/index.ts",
       "filtra:supabase/functions/live-view-agent/index.ts",
-      "filtra:supabase/functions/live-view-authorize/index.ts",
       "filtra:supabase/functions/siem-forwarder/index.ts",
       "filtra:supabase/functions/slack-weekly-digest/index.ts"
      ],
@@ -81641,6 +81890,7 @@
    "supabase/functions/dlp-policy-sync/index.ts",
    "supabase/functions/escalate-dispute-sla/index.ts",
    "supabase/functions/expire-recordings/index.ts",
+   "supabase/functions/export-data/exportRules.ts",
    "supabase/functions/export-data/index.ts",
    "supabase/functions/generate-report/index.ts",
    "supabase/functions/health-check/index.ts",
@@ -81648,6 +81898,7 @@
    "supabase/functions/live-view-agent/index.ts",
    "supabase/functions/live-view-authorize/index.ts",
    "supabase/functions/mcp-query/index.ts",
+   "supabase/functions/mcp-query/mcpRules.ts",
    "supabase/functions/mobile-collector/index.ts",
    "supabase/functions/natural-language-query/index.ts",
    "supabase/functions/notify-dispute-decision/index.ts",
@@ -88088,36 +88339,62 @@
   },
   "scripts/ci/check-claude-md-integrity.mjs": {
    "path": "scripts/ci/check-claude-md-integrity.mjs",
-   "lines": 122,
+   "lines": 165,
+   "exports": [
+    "const AGENTS",
+    "const DOCS_DIR",
+    "const CONJUNTO_RAIZ",
+    "const REQUIRED_SECTIONS",
+    "const SHRINK_THRESHOLD",
+    "const FILE_SHRINK_THRESHOLD",
+    "function bytesAtuais",
+    "function bytesNaBase",
+    "function verificarSecoes"
+   ],
    "env": [
     "CLAUDE_MD_BASE"
    ],
    "params": [
     {
      "name": "AGENTS",
-     "value": "'AGENTS.md'"
+     "value": "\"AGENTS.md\""
     },
     {
      "name": "DOCS_DIR",
-     "value": "'docs/agentes'"
+     "value": "\"docs/agentes\""
     },
     {
      "name": "SHRINK_THRESHOLD",
-     "value": "0.30"
+     "value": "0.3"
     },
     {
      "name": "FILE_SHRINK_THRESHOLD",
-     "value": "0.50"
+     "value": "0.5"
     }
    ],
    "rule_comments": [
-    "100)}% vs ${BASE} (atual: ${agora} bytes, base: ${naBase} bytes); limite por arquivo e ${Math.round(FILE_SHRINK_THRESHOLD * 100)}%.`);"
+    "100)}% vs ${BASE} (atual: ${agora} bytes, base: ${naBase} bytes); limite por arquivo e ${Math.round(FILE_SHRINK_THRESHOLD * 100)}%.`"
    ],
    "doc": "!/usr/bin/env node",
    "percents": [
     "* AGENTS.md + CLAUDE.md + docs/agentes/*.md nao encolheu >30% em bytes vs a base, e cada arquivo",
     "* vigiado (AGENTS.md e cada docs/agentes/*.md que exista na base) continua existindo com >=50% do",
     "// com >= 50% do tamanho de la. CLAUDE.md fica de fora: e so `@AGENTS.md` por design."
+   ]
+  },
+  "scripts/ci/check-claude-md-integrity.unit.mjs": {
+   "path": "scripts/ci/check-claude-md-integrity.unit.mjs",
+   "lines": 231,
+   "rule_comments": [
+    "O apoio segura o conjunto acima de 70%, isolando o limite POR ARQUIVO.",
+    "O arquivo grande existe para o conjunto nao cruzar o limite de 30%;",
+    "aqui o alvo e so o limite POR ARQUIVO."
+   ],
+   "percents": [
+    "// O apoio segura o conjunto acima de 70%, isolando o limite POR ARQUIVO.",
+    "// O arquivo grande existe para o conjunto nao cruzar o limite de 30%;",
+    "// Tres arquivos iguais: apagar dois deixa 33% do original, abaixo de 70%.",
+    "// garante que o conjunto continue acima do limiar de 30%."
    ]
   },
   "scripts/ci/check-edge-error-exposure.mjs": {
@@ -88486,7 +88763,7 @@
   },
   "scripts/ci/orphan-guard.mjs": {
    "path": "scripts/ci/orphan-guard.mjs",
-   "lines": 169,
+   "lines": 176,
    "exports": [
     "function resolveSpecifier",
     "function importSpecifiers",
@@ -88518,12 +88795,17 @@
   },
   "scripts/ci/orphan-guard.unit.mjs": {
    "path": "scripts/ci/orphan-guard.unit.mjs",
-   "lines": 82
+   "lines": 108
   },
   "scripts/ci/render-workflow-docs.mjs": {
    "path": "scripts/ci/render-workflow-docs.mjs",
    "lines": 239,
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/render-workflow-docs.unit.mjs": {
+   "path": "scripts/ci/render-workflow-docs.unit.mjs",
+   "lines": 88,
+   "doc": "Contratos do parser dos blocos `# docs:` e `# nao-e-bug:` que alimentam docs/ci/README.md. O README e gerado, mas o `--check` do lint.yml compara saida com arquivo: se o parser mudar de comportamento sem ninguem ver, o CI fica vermelho em toda PR ou — pior — o README publicado passa a descrever o wo …"
   },
   "scripts/ci/role-enum-guard.mjs": {
    "path": "scripts/ci/role-enum-guard.mjs",
@@ -89671,7 +89953,7 @@
   },
   "src/components/Header.tsx": {
    "path": "src/components/Header.tsx",
-   "lines": 438,
+   "lines": 441,
    "exports": [
     "const Header"
    ],
@@ -89721,6 +90003,15 @@
    "pagination": [
     "10"
    ]
+  },
+  "src/components/LanguageSwitcher.tsx": {
+   "path": "src/components/LanguageSwitcher.tsx",
+   "lines": 84,
+   "exports": [
+    "function normalizeLanguage",
+    "function LanguageSwitcher"
+   ],
+   "doc": "Troca o idioma da interface. `src/i18n/index.ts` ja carregava os 6 bundles de `src/i18n/locales/` e expunha `SUPPORTED_LANGUAGES`, `changeLanguage` e `getCurrentLanguage`, mas nenhum componente chamava: o app ficava preso no idioma inicial (`pt-BR`, ou o que estivesse em `localStorage`), sem como tr …"
   },
   "src/components/LiveViewCard.tsx": {
    "path": "src/components/LiveViewCard.tsx",
@@ -90011,7 +90302,7 @@
   },
   "src/components/PolicyGate.tsx": {
    "path": "src/components/PolicyGate.tsx",
-   "lines": 152,
+   "lines": 162,
    "exports": [
     "function PolicyGate"
    ],
@@ -105067,7 +105358,7 @@
   },
   "src/pages/TeamsPage.tsx": {
    "path": "src/pages/TeamsPage.tsx",
-   "lines": 271,
+   "lines": 352,
    "exports": [
     "function TeamsPage"
    ]
@@ -105658,7 +105949,7 @@
   },
   "src/pages/__tests__/Settings.test.tsx": {
    "path": "src/pages/__tests__/Settings.test.tsx",
-   "lines": 188,
+   "lines": 230,
    "is_test": true,
    "rule_comments": [
     "We must mock the actual implementation of tabs if Radix triggers are not working in the test environment"
@@ -109814,7 +110105,7 @@
   },
   "src/test/header-enhanced.test.tsx": {
    "path": "src/test/header-enhanced.test.tsx",
-   "lines": 223,
+   "lines": 226,
    "is_test": true,
    "tests": [
     "Header Enhanced Features",
@@ -109840,7 +110131,7 @@
   },
   "src/test/header-feedback.test.tsx": {
    "path": "src/test/header-feedback.test.tsx",
-   "lines": 132,
+   "lines": 135,
    "is_test": true,
    "tests": [
     "Header - feedback",
@@ -109851,7 +110142,7 @@
   },
   "src/test/header-help-center.test.tsx": {
    "path": "src/test/header-help-center.test.tsx",
-   "lines": 90,
+   "lines": 93,
    "is_test": true,
    "tests": [
     "Header - central de ajuda alcancavel",
@@ -110165,6 +110456,16 @@
     "limpar filtros devolve a lista completa",
     "nao dispara consulta quando a data fica invalida",
     "sinaliza erro quando a leitura de keystroke_details falha"
+   ]
+  },
+  "src/test/language-switcher.test.tsx": {
+   "path": "src/test/language-switcher.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "LanguageSwitcher",
+    "normaliza variante fora do mapa para o idioma suportado",
+    "lista os 6 idiomas e troca o idioma do i18n gravando a preferencia"
    ]
   },
   "src/test/lgpd-flow.test.ts": {
@@ -110562,11 +110863,13 @@
   },
   "src/test/policy-gate.test.tsx": {
    "path": "src/test/policy-gate.test.tsx",
-   "lines": 93,
+   "lines": 122,
    "is_test": true,
    "tests": [
     "PolicyGate",
     "libera quando o aceite de hoje existe",
+    "mostra o aviso continuo de monitoramento para quem nao e isento",
+    "nao mostra o aviso de monitoramento para usuario isento",
     "bloqueia quando nao ha aceite hoje",
     "libera quando o usuario e isento",
     "e fail-open: erro na consulta nunca tranca o sistema",
@@ -111387,6 +111690,16 @@
     "libera admin",
     "AdminGuard",
     "bloqueia quem nao e admin"
+   ]
+  },
+  "src/test/teams-rename.test.tsx": {
+   "path": "src/test/teams-rename.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "tests": [
+    "TeamsPage - renomear equipe",
+    "o menu da equipe oferece Renomear e o submit chama useUpdateTeam com o novo nome",
+    "bloqueia o submit quando o nome ja existe em outra equipe"
    ]
   },
   "src/test/telas-erro-vs-vazio.test.tsx": {
@@ -114408,6 +114721,14 @@
     "function handleCors"
    ]
   },
+  "supabase/functions/_shared/cors_test.ts": {
+   "path": "supabase/functions/_shared/cors_test.ts",
+   "lines": 30,
+   "errors": [
+    "faltou liberar ${h}",
+    "faltou liberar ${m}"
+   ]
+  },
   "supabase/functions/_shared/dlpAlert.ts": {
    "path": "supabase/functions/_shared/dlpAlert.ts",
    "lines": 128,
@@ -114503,6 +114824,17 @@
      "params": "value: number, mean: number, stdDev: number",
      "body": "if (stdDev === 0) return 0; return (value - mean) / stdDev;"
     }
+   ]
+  },
+  "supabase/functions/_shared/halfSpaceTrees_test.ts": {
+   "path": "supabase/functions/_shared/halfSpaceTrees_test.ts",
+   "lines": 104,
+   "rule_comments": [
+    "Sem variacao nao existe referencia: o valor nao pode virar anomalia.",
+    "Modelo nao treinado nao pode acusar ninguem.",
+    "updateNode/scoreNode caem em 0.5 quando o indice nao existe: nao pode lancar.",
+    "vetor tem que ser identicos (o resultado nao pode oscilar entre chamadas).",
+    "nao pode continuar com score alto indefinidamente."
    ]
   },
   "supabase/functions/_shared/iceServers.ts": {
@@ -114670,6 +115002,10 @@
     }
    ]
   },
+  "supabase/functions/_shared/logger_test.ts": {
+   "path": "supabase/functions/_shared/logger_test.ts",
+   "lines": 200
+  },
   "supabase/functions/_shared/rateLimitTiered.ts": {
    "path": "supabase/functions/_shared/rateLimitTiered.ts",
    "lines": 212,
@@ -114745,6 +115081,17 @@
    "doc": "============================================================ RATE LIMITING MODULE Shared rate limiting utilities for Edge Functions ============================================================",
    "temporal": [
     "REPORT: { maxRequests: 5, windowMs: 60 * 60 * 1000 },"
+   ]
+  },
+  "supabase/functions/_shared/rateLimiting_test.ts": {
+   "path": "supabase/functions/_shared/rateLimiting_test.ts",
+   "lines": 135,
+   "rule_comments": [
+    "Esgotar A nao pode bloquear B.",
+    "Mesmo usuario em endpoints diferentes nao pode dividir o mesmo balde."
+   ],
+   "temporal": [
+    "assertEquals(RATE_LIMITS.REPORT.windowMs, 60 * 60 * 1000);"
    ]
   },
   "supabase/functions/_shared/reportAccess.ts": {
@@ -115039,6 +115386,37 @@
     "notify_channels",
     "sendPush",
     "sendWhatsAppSchema"
+   ]
+  },
+  "supabase/functions/_shared/schemas_test.ts": {
+   "path": "supabase/functions/_shared/schemas_test.ts",
+   "lines": 156,
+   "status_values": [
+    {
+     "field": "type",
+     "value": "Polygon",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "Polygon",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "Polygon",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "Polygon",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "Point",
+     "kind": "escreve"
+    }
    ]
   },
   "supabase/functions/_shared/scim.ts": {
@@ -115390,6 +115768,17 @@
     "sendWhatsAppSchema"
    ]
   },
+  "supabase/functions/_shared/validation_test.ts": {
+   "path": "supabase/functions/_shared/validation_test.ts",
+   "lines": 276,
+   "errors": [
+    "esperava falha"
+   ],
+   "side_effects": [
+    "notify_channels",
+    "sendWhatsAppSchema"
+   ]
+  },
   "supabase/functions/_shared/violationEmail.ts": {
    "path": "supabase/functions/_shared/violationEmail.ts",
    "lines": 91,
@@ -115490,6 +115879,14 @@
     "function buildEvMediaBody"
    ],
    "doc": "============================================================ WHATSAPP-EVOLUTION - Envio via Evolution API (Evolution GO) ============================================================ Provider alternativo ao Meta Graph. Mesmo contrato da Evolution GO que o Zapp_Web_V2 usa (supabase/functions/_shared/e …"
+  },
+  "supabase/functions/_shared/whatsapp-evolution_test.ts": {
+   "path": "supabase/functions/_shared/whatsapp-evolution_test.ts",
+   "lines": 99,
+   "rule_comments": [
+    "LID tem 14+ digitos: nao pode virar numero de celular.",
+    "Um envelope com key vazia nao pode mascarar o id que vem depois."
+   ]
   },
   "supabase/functions/acknowledge-violation/index.ts": {
    "path": "supabase/functions/acknowledge-violation/index.ts",
@@ -116694,7 +117091,7 @@
   },
   "supabase/functions/expire-recordings/index.ts": {
    "path": "supabase/functions/expire-recordings/index.ts",
-   "lines": 183,
+   "lines": 180,
    "tables": [
     {
      "table": "recording_sessions",
@@ -116810,9 +117207,73 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/expire-recordings/retention.ts": {
+   "path": "supabase/functions/expire-recordings/retention.ts",
+   "lines": 46,
+   "exports": [
+    "interface RetentionPolicy",
+    "function cutoffIso",
+    "function splitPolicies",
+    "function globalCompanyFilter"
+   ],
+   "rule_comments": [
+    "* Regra de negocio: `company_id IS NULL` e a politica global. Empresa que tem",
+    "longa teria dado apagado pela regra global mais curta."
+   ],
+   "doc": "Regras puras de retencao usadas pela rotina de expurgo. Ficam fora do `index.ts` para poderem ser provadas sem subir a edge: um erro aqui apaga dado de cliente antes da hora, e isso nao e reversivel."
+  },
+  "supabase/functions/expire-recordings/retention_test.ts": {
+   "path": "supabase/functions/expire-recordings/retention_test.ts",
+   "lines": 86,
+   "params": [
+    {
+     "name": "DIA",
+     "value": "86"
+    }
+   ]
+  },
+  "supabase/functions/export-data/exportRules.ts": {
+   "path": "supabase/functions/export-data/exportRules.ts",
+   "lines": 83,
+   "exports": [
+    "const RECURSOS_PERMITIDOS",
+    "type Recurso",
+    "const COLUNAS_FILTRAVEIS",
+    "function recursoValido",
+    "function formatoValido",
+    "interface Filtro",
+    "function filtrosPermitidos",
+    "function csvEscape",
+    "function toCsv",
+    "function contentTypeDe"
+   ],
+   "enums": [
+    {
+     "name": "RECURSOS_PERMITIDOS",
+     "values": "\"employees\", \"activities\", \"violations\", \"devices\", \"keystroke_logs\", \"click_logs\","
+    },
+    {
+     "name": "COLUNAS_FILTRAVEIS",
+     "values": "\"id\", \"agent_id\", \"device_id\", \"severity\", \"status\""
+    }
+   ],
+   "doc": "Regras do export de dados. A edge roda com service_role, entao o escopo de tenant e o unico filtro entre o chamador e os dados das outras empresas: o que se decide aqui decide o que vaza. Dois furos que existiam antes deste modulo: 1. `filters` ia direto para `.eq(coluna, valor)`. Qualquer chave do …",
+   "calc_fns": [
+    {
+     "name": "recursoValido",
+     "params": "valor: unknown",
+     "body": "return typeof valor === \"string\" && (RECURSOS_PERMITIDOS as readonly string[]).includes(valor);"
+    }
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/export-data/exportRules_test.ts": {
+   "path": "supabase/functions/export-data/exportRules_test.ts",
+   "lines": 124
+  },
   "supabase/functions/export-data/index.ts": {
    "path": "supabase/functions/export-data/index.ts",
-   "lines": 118,
+   "lines": 127,
    "dyn_from": 1,
    "env": [
     "SUPABASE_ANON_KEY",
@@ -117368,7 +117829,7 @@
   },
   "supabase/functions/live-view-authorize/index.ts": {
    "path": "supabase/functions/live-view-authorize/index.ts",
-   "lines": 126,
+   "lines": 127,
    "tables": [
     {
      "table": "agent_keys",
@@ -117420,26 +117881,71 @@
      "field": "status",
      "value": "pending",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "filtra"
     }
-   ],
-   "rule_comments": [
-    "Rate limit: max 3 active sessions per admin, 1 per agent"
    ],
    "uses_service_role": true
   },
+  "supabase/functions/live-view-authorize/liveViewAuth.ts": {
+   "path": "supabase/functions/live-view-authorize/liveViewAuth.ts",
+   "lines": 79,
+   "exports": [
+    "const MAX_SESSOES_POR_ADMIN",
+    "const MAX_SESSOES_POR_AGENTE",
+    "const JANELA_ONLINE_MS",
+    "const VALIDADE_SESSAO_MS",
+    "interface Agente",
+    "interface Pedido",
+    "type Recusa",
+    "type Decisao",
+    "function estaOnline",
+    "function decidir",
+    "function statusDoErro",
+    "function expiraEm",
+    "const STATUS_OCUPAM_VAGA"
+   ],
+   "enums": [
+    {
+     "name": "Recusa",
+     "values": "agent_not_found | agent_inactive | forbidden | rate_limit_admin | agent_busy | agent_offline"
+    },
+    {
+     "name": "STATUS_OCUPAM_VAGA",
+     "values": "\"pending\", \"active\""
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_SESSOES_POR_ADMIN",
+     "value": "3"
+    },
+    {
+     "name": "MAX_SESSOES_POR_AGENTE",
+     "value": "1"
+    },
+    {
+     "name": "JANELA_ONLINE_MS",
+     "value": "60"
+    },
+    {
+     "name": "VALIDADE_SESSAO_MS",
+     "value": "5"
+    }
+   ],
+   "rule_comments": [
+    "Responder \"limite atingido\" para quem nem podia pedir a sessao revelaria"
+   ],
+   "doc": "Regras de autorizacao da transmissao de tela. Ficam aqui, e nao soltas no handler, porque cada uma decide se um admin pode ou nao assistir a tela de um colaborador: errar para o lado permissivo vira vazamento de dados, e errar para o lado restritivo derruba o suporte ao vivo. A ordem importa: barrei …"
+  },
+  "supabase/functions/live-view-authorize/liveViewAuth_test.ts": {
+   "path": "supabase/functions/live-view-authorize/liveViewAuth_test.ts",
+   "lines": 110,
+   "rule_comments": [
+    "A ordem protege o dado: nao conta vaga nem revela limite para quem nao pode pedir."
+   ]
+  },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 91,
+   "lines": 89,
    "env": [
     "MCP_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -117449,6 +117955,49 @@
     "sem LIMIT recebem `LIMIT <limit>` (default 100)."
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/mcp-query/mcpRules.ts": {
+   "path": "supabase/functions/mcp-query/mcpRules.ts",
+   "lines": 48,
+   "exports": [
+    "const LIMITE_PADRAO",
+    "const LIMITE_MAXIMO",
+    "function limitEfetivo",
+    "function ehDestrutiva",
+    "function aplicaLimite",
+    "function comLimite"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_PADRAO",
+     "value": "100"
+    },
+    {
+     "name": "LIMITE_MAXIMO",
+     "value": "10"
+    }
+   ],
+   "rule_comments": [
+    "* Limite que o chamador pode pedir quando nao informa `limit`. */",
+    "* A service_role ignora RLS, entao `limit` arbitrario e uma varredura",
+    "* Normaliza o `limit` vindo do JSON.",
+    "`\"\"` em 100, mas deixa passar `-5` (vira `LIMIT -5` no SQL, erro de sintaxe)",
+    "* O teto so entra em SELECT/WITH e so quando o SQL ainda nao tem LIMIT. */"
+   ],
+   "doc": "Regras do mcp-query, separadas do handler para poderem ser provadas sem subir servidor HTTP.",
+   "uses_service_role": true
+  },
+  "supabase/functions/mcp-query/mcpRules_test.ts": {
+   "path": "supabase/functions/mcp-query/mcpRules_test.ts",
+   "lines": 70,
+   "rule_comments": [
+    "FROM t LIMIT 5\"), false);",
+    "from t limit 5\"), false);",
+    "FROM t\", -5), `SELECT * FROM t LIMIT ${LIMITE_PADRAO}`);",
+    "FROM t\", 1e9), `SELECT * FROM t LIMIT ${LIMITE_MAXIMO}`);",
+    "FROM t\", 7), \"SELECT * FROM t LIMIT 7\");",
+    "FROM t LIMIT 5\", 100), \"SELECT * FROM t LIMIT 5\");"
+   ]
   },
   "supabase/functions/mobile-collector/contract_test.ts": {
    "path": "supabase/functions/mobile-collector/contract_test.ts",
@@ -118284,7 +118833,7 @@
   },
   "supabase/functions/send-password-reset/index.ts": {
    "path": "supabase/functions/send-password-reset/index.ts",
-   "lines": 230,
+   "lines": 233,
    "rpc": [
     "has_role"
    ],
@@ -118307,6 +118856,9 @@
      "value": "recovery",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode"
    ],
    "uses_service_role": true
   },
@@ -119438,7 +119990,7 @@
   },
   "supabase/functions/sso-provision/index.ts": {
    "path": "supabase/functions/sso-provision/index.ts",
-   "lines": 194,
+   "lines": 151,
    "tables": [
     {
      "table": "sso_identity_providers",
@@ -119469,6 +120021,26 @@
     "GoTrue delete ${res.status}: ${(await res.text()).slice(0, 200)}",
     "GoTrue list ${res.status}: ${(await res.text()).slice(0, 200)}"
    ],
+   "webhook_events": [
+    "delete"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/sso-provision/ssoRules.ts": {
+   "path": "supabase/functions/sso-provision/ssoRules.ts",
+   "lines": 125,
+   "exports": [
+    "interface GoTrueProvider",
+    "interface ProviderRow",
+    "function domainsOf",
+    "function normalizarDominios",
+    "function findExisting",
+    "type Recusa",
+    "function validarProvedor",
+    "function payloadGoTrue",
+    "function deveRemover",
+    "function statusDoErro"
+   ],
    "status_values": [
     {
      "field": "type",
@@ -119476,10 +120048,18 @@
      "kind": "escreve"
     }
    ],
-   "webhook_events": [
-    "delete"
-   ],
-   "uses_service_role": true
+   "doc": "Regras de espelhamento do provedor de SSO no GoTrue. Separadas do handler porque envolvem decidir qual provedor do Auth corresponde ao do painel, e errar isso sobrescreve configuracao de outra empresa.",
+   "calc_fns": [
+    {
+     "name": "validarProvedor",
+     "params": "provider: ProviderRow",
+     "body": "if (provider.protocol !== \"saml\") { return { error: \"protocol_not_supported\", detail: \"O Supabase Auth deste projeto aceita apenas SAML. Provedor OIDC precisa ser configurado no IdP externo.\", }; } const xml = (provider.idp_metadata_xml ?? \"\").trim(); const url = (provider.idp_metadata_url ?? \"\").trim(); if (!xml && !url) { return { error: \"missing_metadata\", detail: \"Informe o XML de metadados ou a URL de metadados do IdP.\", }; } if (normalizarDominios(provider.domains).length === 0) { return { …"
+    }
+   ]
+  },
+  "supabase/functions/sso-provision/ssoRules_test.ts": {
+   "path": "supabase/functions/sso-provision/ssoRules_test.ts",
+   "lines": 123
   },
   "supabase/functions/summarize-activity/index.ts": {
    "path": "supabase/functions/summarize-activity/index.ts",
@@ -119513,7 +120093,7 @@
   },
   "supabase/functions/sync-fonte-externa/index.ts": {
    "path": "supabase/functions/sync-fonte-externa/index.ts",
-   "lines": 478,
+   "lines": 461,
    "tables": [
     {
      "table": "fonte_sync_runs",
@@ -119547,12 +120127,6 @@
     "fn_vincular_tecnicas_espelho"
    ],
    "env": [
-    "DP_SERVICE_KEY",
-    "DP_SUPABASE_URL",
-    "PROMO_GIFTS_SERVICE_KEY",
-    "PROMO_GIFTS_SUPABASE_URL",
-    "SINGU_SERVICE_KEY",
-    "SINGU_SUPABASE_URL",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -119597,6 +120171,40 @@
     "(JSONB array), obrigando o Sentinela a reimplementar a regra de negocio"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/sync-fonte-externa/syncRules.ts": {
+   "path": "supabase/functions/sync-fonte-externa/syncRules.ts",
+   "lines": 56,
+   "exports": [
+    "function paraTexto",
+    "function mascararCpf",
+    "function cpfPlausivel",
+    "const FONTES_VALIDAS",
+    "type Fonte",
+    "function fonteValida",
+    "function nomeDasVariaveis"
+   ],
+   "enums": [
+    {
+     "name": "FONTES_VALIDAS",
+     "values": "\"singu\", \"departamento_pessoal\", \"promo_gifts\""
+    }
+   ],
+   "rule_comments": [
+    "* Um CPF so com digitos repetidos (`000.000.000-00`, `111...`) passa na regra"
+   ],
+   "doc": "Regras de transformacao dos dados que vem das fontes externas (Singu, DP, Promo Gifts) antes de entrar no Sentinela. Sao puras de proposito: rodam a cada linha de cada sincronizacao e nao podem depender de rede para serem verificadas.",
+   "calc_fns": [
+    {
+     "name": "fonteValida",
+     "params": "valor: unknown",
+     "body": "return typeof valor === \"string\" && (FONTES_VALIDAS as readonly string[]).includes(valor);"
+    }
+   ]
+  },
+  "supabase/functions/sync-fonte-externa/syncRules_test.ts": {
+   "path": "supabase/functions/sync-fonte-externa/syncRules_test.ts",
+   "lines": 84
   },
   "supabase/functions/sync-whatsapp-templates/index.ts": {
    "path": "supabase/functions/sync-whatsapp-templates/index.ts",
@@ -119697,7 +120305,7 @@
   },
   "supabase/functions/upload-recording-chunk/index.ts": {
    "path": "supabase/functions/upload-recording-chunk/index.ts",
-   "lines": 343,
+   "lines": 328,
    "tables": [
     {
      "table": "agent_keys",
@@ -119785,10 +120393,6 @@
     {
      "name": "BUCKET",
      "value": "\"session-recordings\""
-    },
-    {
-     "name": "MAX_CHUNK_BYTES",
-     "value": "12"
     }
    ],
    "status_values": [
@@ -119809,9 +120413,52 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/upload-recording-chunk/uploadRules.ts": {
+   "path": "supabase/functions/upload-recording-chunk/uploadRules.ts",
+   "lines": 73,
+   "exports": [
+    "const MAX_CHUNK_BYTES",
+    "function maxBase64Length",
+    "type RecusaBase64",
+    "interface Decodificado",
+    "type ResultadoDecodificacao",
+    "function decodificarChunk",
+    "function statusDaRecusa",
+    "function statusDoChecksum",
+    "function checksumConfere"
+   ],
+   "enums": [
+    {
+     "name": "RecusaBase64",
+     "values": "grande_demais | invalido | vazio"
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_CHUNK_BYTES",
+     "value": "12"
+    }
+   ],
+   "doc": "Regras do upload de trecho de gravacao. Ficam fora do handler porque cada uma decide se um arquivo entra ou nao na evidencia da empresa, e porque a ordem entre elas e o que impede abuso de memoria. Teto de 12 MB por trecho: 60s de webm VP8 a ~1.5 Mbps com folga."
+  },
+  "supabase/functions/upload-recording-chunk/uploadRules_test.ts": {
+   "path": "supabase/functions/upload-recording-chunk/uploadRules_test.ts",
+   "lines": 98,
+   "rule_comments": [
+    "o teto de texto arredonda para cima: nao pode cortar um payload que cabe"
+   ]
+  },
+  "supabase/functions/validate-agent-key/contract_test.ts": {
+   "path": "supabase/functions/validate-agent-key/contract_test.ts",
+   "lines": 58,
+   "doc": "Contrato de entrada da edge que valida a chave do agente desktop. Esta edge e a porta de entrada do coletor: se ela aceitar um corpo que nao deveria, o agente entra; se recusar um que deveria, o agente para de reportar e o cliente fica sem monitoramento sem ninguem perceber."
+  },
   "supabase/functions/validate-agent-key/index.ts": {
    "path": "supabase/functions/validate-agent-key/index.ts",
-   "lines": 115,
+   "lines": 116,
+   "exports": [
+    "const ValidateKeySchema"
+   ],
    "tables": [
     {
      "table": "agent_keys",
@@ -119887,9 +120534,25 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/webrtc-ice-config/iceRules.ts": {
+   "path": "supabase/functions/webrtc-ice-config/iceRules.ts",
+   "lines": 72,
+   "exports": [
+    "interface TurnCredencial",
+    "function ehTurn",
+    "function separarPorTipo",
+    "function credencialDe",
+    "function erroDeTurn"
+   ],
+   "doc": "Regras do diagnostico de ICE, separadas do handler para poderem serprovadas sem subir servidor HTTP."
+  },
+  "supabase/functions/webrtc-ice-config/iceRules_test.ts": {
+   "path": "supabase/functions/webrtc-ice-config/iceRules_test.ts",
+   "lines": 80
+  },
   "supabase/functions/webrtc-ice-config/index.ts": {
    "path": "supabase/functions/webrtc-ice-config/index.ts",
-   "lines": 72,
+   "lines": 64,
    "rpc": [
     "has_role"
    ],
@@ -120762,906 +121425,399 @@
   }
  },
  "git": {
-  "sha": "61aeba7bebdf94e102136ae7c6f5f7d9af57a7f5",
+  "sha": "5febf53c362718e0605e19e1ba6705638f8ff6da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
    {
-    "sha": "61aeba7be",
-    "date": "2026-12-16",
+    "sha": "5febf53c3",
+    "date": "2026-12-17",
     "author": "adm01-debug",
-    "subject": "fix(analytics): reordena os imports e fecha o lint-ratchet vermelho na main (#688)",
+    "subject": "fix(edges): sso-provision nao aponta mais para o provedor de outra empresa (#722)",
     "files": [
-     "src/pages/AnalyticsPage.tsx"
+     "supabase/functions/sso-provision/index.ts",
+     "supabase/functions/sso-provision/ssoRules.ts",
+     "supabase/functions/sso-provision/ssoRules_test.ts"
     ]
    },
    {
-    "sha": "6682deaf1",
-    "date": "2026-12-16",
+    "sha": "faad1342a",
+    "date": "2026-12-17",
     "author": "adm01-debug",
-    "subject": "docs: troca os numeros de 14/12 pelos medidos em 17/12 e declara as pendencias dos ratchets (#687)",
+    "subject": "fix(edges): diagnostico de ICE separa STUN de TURN e nao mistura credencial (#721)",
     "files": [
-     "docs/AUDITORIA_FUNCIONALIDADES.md",
-     "docs/prod-readiness.md"
+     "supabase/functions/webrtc-ice-config/iceRules.ts",
+     "supabase/functions/webrtc-ice-config/iceRules_test.ts",
+     "supabase/functions/webrtc-ice-config/index.ts"
     ]
    },
    {
-    "sha": "3d9014232",
-    "date": "2026-12-16",
+    "sha": "d4cbd1a16",
+    "date": "2026-12-17",
     "author": "adm01-debug",
-    "subject": "docs(pendencias): a migration da busca OCR ja esta em producao; mede o risco real (#686)",
+    "subject": "fix(edges): mcp-query para de aceitar limit negativo e varredura ilimitada (#720)",
     "files": [
-     "docs/GAP_ANALYSIS_ENTERPRISE.md",
+     "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/mcp-query/mcpRules.ts",
+     "supabase/functions/mcp-query/mcpRules_test.ts"
+    ]
+   },
+   {
+    "sha": "aa8b21da2",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "test(edges): prova o mascaramento de CPF e o roteamento das fontes externas (#719)",
+    "files": [
+     "supabase/functions/sync-fonte-externa/index.ts",
+     "supabase/functions/sync-fonte-externa/syncRules.ts",
+     "supabase/functions/sync-fonte-externa/syncRules_test.ts"
+    ]
+   },
+   {
+    "sha": "58493d4a0",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(ci): remove import morto e linha em branco que eu deixei nos ratchets (#718)",
+    "files": [
+     ".github/workflows/lint.yml",
+     "scripts/ci/prettier-baseline.json",
+     "supabase/functions/upload-recording-chunk/index.ts"
+    ]
+   },
+   {
+    "sha": "6471e96d9",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(ci): tira do baseline os 493 orfaos fantasmas e os 4 arquivos que nao se importam (#712)",
+    "files": []
+   },
+   {
+    "sha": "62cab9e08",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "test(ci): liga os 60 testes dos ratchets que nenhum workflow executava (#714)",
+    "files": [
+     ".github/workflows/lint.yml",
+     "scripts/ci/orphan-baseline.json",
+     "scripts/ci/orphan-guard.mjs",
+     "scripts/ci/orphan-guard.unit.mjs"
+    ]
+   },
+   {
+    "sha": "e19c3590f",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "test(ci): trava o parser que gera o README de workflows (#704)",
+    "files": [
+     "scripts/ci/render-workflow-docs.unit.mjs"
+    ]
+   },
+   {
+    "sha": "6a2fca724",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "test(ci): prova que o guarda do AGENTS.md pega o wipe que ele existe para pegar (#703)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/ci/check-claude-md-integrity.mjs",
+     "scripts/ci/check-claude-md-integrity.unit.mjs"
+    ]
+   },
+   {
+    "sha": "908542508",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): recusa trecho de gravacao grande antes de decodificar na memoria (#717)",
+    "files": [
+     "supabase/functions/upload-recording-chunk/index.ts",
+     "supabase/functions/upload-recording-chunk/uploadRules.ts",
+     "supabase/functions/upload-recording-chunk/uploadRules_test.ts"
+    ]
+   },
+   {
+    "sha": "48ab51236",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): export de dados deixa de aceitar company_id no filtro e de gerar CSV desalinhado (#716)",
+    "files": [
+     "supabase/functions/export-data/exportRules.ts",
+     "supabase/functions/export-data/exportRules_test.ts",
+     "supabase/functions/export-data/index.ts"
+    ]
+   },
+   {
+    "sha": "c858e9442",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "test(edges): prova as regras que decidem quem pode assistir a tela de alguem (#715)",
+    "files": [
+     "supabase/functions/live-view-authorize/index.ts",
+     "supabase/functions/live-view-authorize/liveViewAuth.ts",
+     "supabase/functions/live-view-authorize/liveViewAuth_test.ts"
+    ]
+   },
+   {
+    "sha": "410832543",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(ci): ignora saida de inventario e cache de ferramenta, e devolve o verde ao format-ratchet (#711)",
+    "files": [
+     ".prettierignore",
+     "scripts/ci/prettier-baseline.json"
+    ]
+   },
+   {
+    "sha": "fbd2c698e",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(ci): baixa o baseline de lint de 957 para 607 e devolve o verde ao ratchet (#710)",
+    "files": [
+     "scripts/ci/eslint-baseline.json"
+    ]
+   },
+   {
+    "sha": "7acf69ed6",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "test(edges): prova a regra que decide o que a retencao apaga (#709)",
+    "files": [
+     "supabase/functions/expire-recordings/deno.json",
+     "supabase/functions/expire-recordings/index.ts",
+     "supabase/functions/expire-recordings/retention.ts",
+     "supabase/functions/expire-recordings/retention_test.ts"
+    ]
+   },
+   {
+    "sha": "ff5eadc73",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): para de escrever o email do colaborador no log do reset de senha (#708)",
+    "files": [
+     "supabase/functions/send-password-reset/index.ts"
+    ]
+   },
+   {
+    "sha": "91e8e7d1a",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "test(edges): cobre o contrato da edge que valida a chave do agente (#707)",
+    "files": [
+     "supabase/functions/validate-agent-key/contract_test.ts",
+     "supabase/functions/validate-agent-key/index.ts"
+    ]
+   },
+   {
+    "sha": "b2f90ee5f",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): triagem dos 105 orfaos e os 43 que o guard do CI nao ve (#706)",
+    "files": [
      "docs/pendencias/_linha-de-base.md"
     ]
    },
    {
-    "sha": "abaf21a8b",
-    "date": "2026-12-16",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#656)",
+    "sha": "7dc266623",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): recupera o mapa dos 105 orfaos de src/ sem o symlink da origem (#705)",
     "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/rotas.json"
+     "docs/auditoria/orfaos-src.json",
+     "docs/auditoria/orfaos-src.md"
     ]
    },
    {
-    "sha": "0fb73d01e",
-    "date": "2026-12-16",
+    "sha": "777eb0b3f",
+    "date": "2026-12-17",
     "author": "adm01-debug",
-    "subject": "fix(inventario): alerta de RLS para de acusar as particoes mensais (#685)",
+    "subject": "feat(teams): liga o renomear de equipe, que nao tinha chamador",
     "files": [
-     "scripts/inventario/gerar-banco.mjs",
-     "scripts/inventario/gerar-banco.unit.mjs"
+     "src/pages/TeamsPage.tsx",
+     "src/test/teams-rename.test.tsx"
     ]
    },
    {
-    "sha": "d82bd64cd",
-    "date": "2026-12-16",
+    "sha": "ed40cb5c6",
+    "date": "2026-12-17",
     "author": "adm01-debug",
-    "subject": "docs(pendencias): auditoria de migrations, RLS e dos 178 itens do plano de janeiro (#684)",
+    "subject": "fix(test): devolve initReactI18next ao mock que o seletor de idioma passou a precisar",
     "files": [
-     "docs/pendencias/_linha-de-base.md"
+     "src/pages/__tests__/Settings.test.tsx"
     ]
    },
    {
-    "sha": "72f345e39",
-    "date": "2026-12-16",
+    "sha": "3f9a9265e",
+    "date": "2026-12-17",
     "author": "adm01-debug",
-    "subject": "docs(pendencias): auditoria de branches, PRs e dos 0-linhas (#683)",
+    "subject": "feat(i18n): liga o seletor de idioma no menu do usuario",
     "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "4efdadb5d",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(components): remove 86 componentes e 2 barrels sem consumidor (#682)",
-    "files": [
-     "src/components/AddEmployeeDialog.tsx",
-     "src/components/Cards.tsx",
-     "src/components/ConfirmDialog.tsx",
-     "src/components/DataTable.tsx",
-     "src/components/GenerateReportDialog.tsx",
+     "src/components/Header.tsx",
      "src/components/LanguageSwitcher.tsx",
-     "src/components/LocationMap.tsx",
-     "src/components/PageSkeletons.tsx",
-     "src/components/RecentAlerts.tsx",
-     "src/components/ReportList.tsx",
-     "src/components/ScreenshotGallery.tsx",
-     "src/components/TopEmployeesList.tsx",
-     "src/components/dashboard/DashboardStats.tsx",
-     "src/components/dashboard/RecentActivity.tsx",
-     "src/components/dashboard/RecentViolations.tsx",
-     "src/components/dashboard/chart-enhancements.tsx",
-     "src/components/dashboard/chart/ChartAnnotations.tsx",
-     "src/components/dashboard/chart/PeriodComparison.tsx",
-     "src/components/dashboard/chart/ThresholdLine.tsx",
-     "src/components/dashboard/index.ts",
-     "src/components/data-display/DataCalendar.tsx",
-     "src/components/data-display/DataCard.tsx",
-     "src/components/data-display/DataGrid.tsx",
-     "src/components/data-display/DataKanban.tsx",
-     "src/components/data-display/DataList.tsx",
-     "src/components/data-display/DataTimeline.tsx",
-     "src/components/data-display/DataTree.tsx",
-     "src/components/data-display/index.ts",
-     "src/components/security/SecurityEventCard.tsx",
-     "src/components/security/SecurityStats.tsx",
-     "src/components/security/SessionIndicator.tsx",
-     "src/components/ui/ActionButtons.tsx",
-     "src/components/ui/Blockquote.tsx",
-     "src/components/ui/BottomSheet.tsx",
-     "src/components/ui/Cards.tsx",
-     "src/components/ui/Chip.tsx",
-     "src/components/ui/ColorPicker.tsx",
-     "src/components/ui/Combobox.tsx",
-     "src/components/ui/ConfirmButton.tsx",
-     "src/components/ui/Dropdown.tsx",
-     "src/components/ui/EnhancedSystemAlert.tsx",
-     "src/components/ui/EnhancedTooltip.tsx",
-     "src/components/ui/FilterBar.tsx",
-     "src/components/ui/FormItem.tsx",
-     "src/components/ui/FormMessage.tsx",
-     "src/components/ui/GridList.tsx",
-     "src/components/ui/Heading.tsx",
-     "src/components/ui/IconBadge.tsx",
-     "src/components/ui/IconButton.tsx",
-     "src/components/ui/InfiniteScrollList.tsx",
-     "src/components/ui/InfoCard.tsx",
-     "src/components/ui/KanbanBoard.tsx",
-     "src/components/ui/MetricTrend.tsx",
-     "src/components/ui/MicroInteractions.tsx",
-     "src/components/ui/Modal.tsx",
-     "src/components/ui/Overlay.tsx",
-     "src/components/ui/PageContainer.tsx",
-     "src/components/ui/PasswordStrengthMeter.tsx",
-     "src/components/ui/Portal.tsx",
-     "src/components/ui/ProgressIndicator.tsx",
-     "src/components/ui/Radio.tsx",
-     "src/components/ui/SearchAutocomplete.tsx",
-     "src/components/ui/SecurityScoreDashboard.tsx",
-     "src/components/ui/Stepper.tsx",
-     "src/components/ui/Tag.tsx",
-     "src/components/ui/Text.tsx",
-     "src/components/ui/TimePicker.tsx",
-     "src/components/ui/TreeView.tsx",
-     "src/components/ui/TwoFactorWizard.tsx",
-     "src/components/ui/UserDisplay.tsx",
-     "src/components/ui/VirtualizedList.tsx",
-     "src/components/ui/VoiceInput.tsx",
-     "src/components/ui/a11y-button.tsx",
-     "src/components/ui/a11y-input.tsx",
-     "src/components/ui/accordion.tsx",
-     "src/components/ui/aspect-ratio.tsx",
-     "src/components/ui/carousel.tsx",
-     "src/components/ui/context-menu.tsx",
-     "src/components/ui/data-display.tsx",
-     "src/components/ui/drawer.tsx",
-     "src/components/ui/hover-card.tsx",
-     "src/components/ui/index.ts",
-     "src/components/ui/input-otp.tsx",
-     "src/components/ui/loading.tsx",
-     "src/components/ui/menubar.tsx",
-     "src/components/ui/navigation-menu.tsx",
-     "src/components/ui/radio-group.tsx",
-     "src/components/ui/resizable.tsx",
-     "src/components/ui/responsive.tsx",
-     "src/components/ui/sidebar.tsx",
-     "src/components/ui/toggle-group.tsx",
-     "src/components/user/UserAvatar.tsx",
-     "src/pages/Settings.tsx"
+     "src/test/header-enhanced.test.tsx",
+     "src/test/header-feedback.test.tsx",
+     "src/test/header-help-center.test.tsx",
+     "src/test/language-switcher.test.tsx"
     ]
    },
    {
-    "sha": "a86f4ec9c",
+    "sha": "4c3894c23",
     "date": "2026-12-16",
     "author": "adm01-debug",
-    "subject": "chore(types): remove 2 arquivos de tipo sem nenhum import (#681)",
+    "subject": "test(edges): cobre o contrato v2 do geofence, que e outro formato (#702)",
     "files": [
-     "src/types/violation.types.ts",
-     "src/types/widget.types.ts"
+     "supabase/functions/_shared/schemas_test.ts"
     ]
    },
    {
-    "sha": "cd47f43bb",
+    "sha": "eb57669c9",
     "date": "2026-12-16",
     "author": "adm01-debug",
-    "subject": "chore(hooks): remove 309 hooks sem nenhum consumidor (#680)",
+    "subject": "test(edges): cobre as regras de validacao de entrada contra payload real (#701)",
     "files": [
-     "src/hooks/api.ts",
-     "src/hooks/useA11y.ts",
-     "src/hooks/useAccordion.ts",
-     "src/hooks/useAdvancedFilters.ts",
-     "src/hooks/useAggregate.ts",
-     "src/hooks/useAnimation.ts",
-     "src/hooks/useAnnounce.ts",
-     "src/hooks/useAsync.ts",
-     "src/hooks/useAttachments.ts",
-     "src/hooks/useAudio.ts",
-     "src/hooks/useAutoSaveDraft.ts",
-     "src/hooks/useBackgroundSync.ts",
-     "src/hooks/useBackup.ts",
-     "src/hooks/useBattery.ts",
-     "src/hooks/useBeforeUnload.ts",
-     "src/hooks/useBlockNavigation.ts",
-     "src/hooks/useBoolean.ts",
-     "src/hooks/useBreadcrumbs.ts",
-     "src/hooks/useBreakpoint.ts",
-     "src/hooks/useBroadcastChannel.ts",
-     "src/hooks/useCache.ts",
-     "src/hooks/useCamera.ts",
-     "src/hooks/useCarousel.ts",
-     "src/hooks/useCategories.ts",
-     "src/hooks/useChart.ts",
-     "src/hooks/useChartAnnotations.ts",
-     "src/hooks/useChartExport.ts",
-     "src/hooks/useChartZoom.ts",
-     "src/hooks/useClickAway.ts",
-     "src/hooks/useClickOutside.ts",
-     "src/hooks/useClipboard.ts",
-     "src/hooks/useClock.ts",
-     "src/hooks/useClone.ts",
-     "src/hooks/useCohortAnalysis.ts",
-     "src/hooks/useCollapse.ts",
-     "src/hooks/useColorScheme.ts",
-     "src/hooks/useCommandPalette.ts",
-     "src/hooks/useComments.ts",
-     "src/hooks/useCompare.ts",
-     "src/hooks/useConfirm.ts",
-     "src/hooks/useConnectionQuality.ts",
-     "src/hooks/useConsent.ts",
-     "src/hooks/useConst.ts",
-     "src/hooks/useConstant.ts",
-     "src/hooks/useContextAwareDefaults.ts",
-     "src/hooks/useContextMenu.ts",
-     "src/hooks/useCookie.ts",
-     "src/hooks/useCopyToClipboard.ts",
-     "src/hooks/useCountdown.ts",
-     "src/hooks/useCurrencyFormat.ts",
-     "src/hooks/useDarkMode.ts",
-     "src/hooks/useDataGrid.ts",
-     "src/hooks/useDataRetention.ts",
-     "src/hooks/useDateFormat.ts",
-     "src/hooks/useDebounceCallback.ts",
-     "src/hooks/useDebugValue.ts",
-     "src/hooks/useDeepCompareEffect.ts",
-     "src/hooks/useDeepMerge.ts",
-     "src/hooks/useDeferredValue.ts",
-     "src/hooks/useDenormalize.ts",
-     "src/hooks/useDeviceMotion.ts",
-     "src/hooks/useDeviceOrientation.ts",
-     "src/hooks/useDeviceTrust.ts",
-     "src/hooks/useDialog.ts",
-     "src/hooks/useDiff.ts",
-     "src/hooks/useDisclosure.ts",
-     "src/hooks/useDoubleClick.ts",
-     "src/hooks/useDownload.ts",
-     "src/hooks/useDrag.ts",
-     "src/hooks/useDragAndDrop.ts",
-     "src/hooks/useDrawer.ts",
-     "src/hooks/useDrop.ts",
-     "src/hooks/useDropdown.ts",
-     "src/hooks/useDropzone.ts",
-     "src/hooks/useDuplicate.ts",
-     "src/hooks/useEffectOnce.ts",
-     "src/hooks/useElementSize.ts",
-     "src/hooks/useEmailNotification.ts",
-     "src/hooks/useErrorBoundary.ts",
-     "src/hooks/useErrorState.ts",
-     "src/hooks/useEvent.ts",
-     "src/hooks/useEventListener.ts",
-     "src/hooks/useEventSource.ts",
-     "src/hooks/useFeatureFlags.ts",
-     "src/hooks/useFetch.ts",
-     "src/hooks/useField.ts",
-     "src/hooks/useFieldArray.ts",
-     "src/hooks/useFileDrop.ts",
-     "src/hooks/useFileReader.ts",
-     "src/hooks/useFileUpload.ts",
-     "src/hooks/useFirstMountState.ts",
-     "src/hooks/useFirstRender.ts",
-     "src/hooks/useFocus.ts",
-     "src/hooks/useFocusReturn.ts",
-     "src/hooks/useFocusTrap.ts",
-     "src/hooks/useFocusVisible.ts",
-     "src/hooks/useFocusWithin.ts",
-     "src/hooks/useForceUpdate.ts",
-     "src/hooks/useFormState.ts",
-     "src/hooks/useFormValidation.ts",
-     "src/hooks/useFullscreen.ts",
-     "src/hooks/useFunnelAnalysis.ts",
-     "src/hooks/useGeolocation.ts",
-     "src/hooks/useGeolocationWatch.ts",
-     "src/hooks/useGesture.ts",
-     "src/hooks/useGetSet.ts",
-     "src/hooks/useGetSetState.ts",
-     "src/hooks/useGroupBy.ts",
-     "src/hooks/useHapticFeedback.ts",
-     "src/hooks/useHash.ts",
-     "src/hooks/useHeatmap.ts",
-     "src/hooks/useHierarchy.ts",
-     "src/hooks/useHighContrast.ts",
-     "src/hooks/useHistory.ts",
-     "src/hooks/useHotkeys.ts",
-     "src/hooks/useHover.ts",
-     "src/hooks/useI18n.ts",
-     "src/hooks/useIdle.ts",
-     "src/hooks/useIdleDetection.ts",
-     "src/hooks/useImage.ts",
-     "src/hooks/useImagePreload.ts",
-     "src/hooks/useImageUpload.ts",
-     "src/hooks/useImmer.ts",
-     "src/hooks/useImport.ts",
-     "src/hooks/useInView.ts",
-     "src/hooks/useIndexedDB.ts",
-     "src/hooks/useInfiniteScroll.ts",
-     "src/hooks/useInput.ts",
-     "src/hooks/useIntersection.ts",
-     "src/hooks/useIntersectionObserver.ts",
-     "src/hooks/useInterval.ts",
-     "src/hooks/useIsFirstRender.ts",
-     "src/hooks/useIsMounted.ts",
-     "src/hooks/useIsomorphicLayoutEffect.ts",
-     "src/hooks/useKeyDown.ts",
-     "src/hooks/useKeyPress.ts",
-     "src/hooks/useKeyboardShortcut.ts",
-     "src/hooks/useKeyboardShortcuts.ts",
-     "src/hooks/useLatest.ts",
-     "src/hooks/useLazyImage.ts",
-     "src/hooks/useLazyRef.ts",
-     "src/hooks/useLifecycle.ts",
-     "src/hooks/useLoadingState.ts",
-     "src/hooks/useLocale.ts",
-     "src/hooks/useLockBodyScroll.ts",
-     "src/hooks/useLogger.ts",
-     "src/hooks/useLongPress.ts",
-     "src/hooks/useMap.ts",
-     "src/hooks/useMapbox.ts",
-     "src/hooks/useMeasure.ts",
-     "src/hooks/useMediaDevices.ts",
-     "src/hooks/useMediaRecorder.ts",
-     "src/hooks/useMemoizedCallback.ts",
-     "src/hooks/useMerge.ts",
-     "src/hooks/useMicrophone.ts",
-     "src/hooks/useModal.ts",
-     "src/hooks/useMount.ts",
-     "src/hooks/useMounted.ts",
-     "src/hooks/useMountedState.ts",
-     "src/hooks/useMouse.ts",
-     "src/hooks/useMultiSelect.ts",
-     "src/hooks/useMultiStepWizard.ts",
-     "src/hooks/useMutationObserver.ts",
-     "src/hooks/useNaturalLanguageSearch.ts",
-     "src/hooks/useNavigation.ts",
-     "src/hooks/useNetwork.ts",
-     "src/hooks/useNetworkState.ts",
-     "src/hooks/useNormalize.ts",
-     "src/hooks/useNotification.ts",
-     "src/hooks/useNow.ts",
-     "src/hooks/useNumber.ts",
-     "src/hooks/useNumberFormat.ts",
-     "src/hooks/useOffline.ts",
-     "src/hooks/useOfflineFirst.ts",
-     "src/hooks/useOfflineStorage.ts",
-     "src/hooks/useOnClickOutside.ts",
-     "src/hooks/useOnScreen.ts",
-     "src/hooks/useOnline.ts",
-     "src/hooks/useOnlineStatus.ts",
-     "src/hooks/useOptimistic.ts",
-     "src/hooks/useOptimisticUpdate.ts",
-     "src/hooks/useOrganization.ts",
-     "src/hooks/useOrientation.ts",
-     "src/hooks/usePWA.ts",
-     "src/hooks/usePageLeave.ts",
-     "src/hooks/usePageVisibility.ts",
-     "src/hooks/usePan.ts",
-     "src/hooks/usePaste.ts",
-     "src/hooks/usePerformanceMonitor.ts",
-     "src/hooks/usePerformanceObserver.ts",
-     "src/hooks/usePermission.ts",
-     "src/hooks/usePinch.ts",
-     "src/hooks/usePinchToZoom.ts",
-     "src/hooks/usePointer.ts",
-     "src/hooks/usePolling.ts",
-     "src/hooks/usePopover.ts",
-     "src/hooks/usePortal.ts",
-     "src/hooks/usePreferredLanguage.ts",
-     "src/hooks/usePrevious.ts",
-     "src/hooks/usePrivacy.ts",
-     "src/hooks/useProjects.ts",
-     "src/hooks/usePrompt.ts",
-     "src/hooks/usePullToRefresh.ts",
-     "src/hooks/useQueryString.ts",
-     "src/hooks/useQueue.ts",
-     "src/hooks/useRaf.ts",
-     "src/hooks/useRafState.ts",
-     "src/hooks/useRealTimeMonitor.ts",
-     "src/hooks/useRealtimeSync.ts",
-     "src/hooks/useRecentValues.ts",
-     "src/hooks/useReducerWithMiddleware.ts",
-     "src/hooks/useRelativeTime.ts",
-     "src/hooks/useRenderCount.ts",
-     "src/hooks/useRerender.ts",
-     "src/hooks/useResize.ts",
-     "src/hooks/useResizeObserver.ts",
-     "src/hooks/useRetry.ts",
-     "src/hooks/useRole.ts",
-     "src/hooks/useRoles.ts",
-     "src/hooks/useRotate.ts",
-     "src/hooks/useRouteParams.ts",
-     "src/hooks/useRovingTabIndex.ts",
-     "src/hooks/useRules.ts",
-     "src/hooks/useSSE.ts",
-     "src/hooks/useSafeState.ts",
-     "src/hooks/useSchedule.ts",
-     "src/hooks/useScreenWakeLock.ts",
-     "src/hooks/useScript.ts",
-     "src/hooks/useScroll.ts",
-     "src/hooks/useScrollDirection.ts",
-     "src/hooks/useScrollIntoView.ts",
-     "src/hooks/useScrollLock.ts",
-     "src/hooks/useScrollPosition.ts",
-     "src/hooks/useScrollTo.ts",
-     "src/hooks/useSearch.ts",
-     "src/hooks/useSecurityHeaders.ts",
-     "src/hooks/useSecurityPage.ts",
-     "src/hooks/useSelection.ts",
-     "src/hooks/useServerSentEvents.ts",
-     "src/hooks/useSession.ts",
-     "src/hooks/useSessionActivity.ts",
-     "src/hooks/useSessionStorage.ts",
-     "src/hooks/useSet.ts",
-     "src/hooks/useShare.ts",
-     "src/hooks/useShifts.ts",
-     "src/hooks/useSingleton.ts",
-     "src/hooks/useSlackNotification.ts",
-     "src/hooks/useSmartRecommendations.ts",
-     "src/hooks/useSmartSuggestions.ts",
-     "src/hooks/useSnackbar.ts",
-     "src/hooks/useSoftDelete.ts",
-     "src/hooks/useSortable.ts",
-     "src/hooks/useSoundAlerts.ts",
-     "src/hooks/useSpeechRecognition.ts",
-     "src/hooks/useSpeechSynthesis.ts",
-     "src/hooks/useSpring.ts",
-     "src/hooks/useStack.ts",
-     "src/hooks/useStateHistory.ts",
-     "src/hooks/useStateMachine.ts",
-     "src/hooks/useStateWithHistory.ts",
-     "src/hooks/useStep.ts",
-     "src/hooks/useStepper.ts",
-     "src/hooks/useSteps.ts",
-     "src/hooks/useStopwatch.ts",
-     "src/hooks/useStorage.ts",
-     "src/hooks/useStylesheet.ts",
-     "src/hooks/useSummarize.ts",
-     "src/hooks/useSwipe.ts",
-     "src/hooks/useSwipeGestures.ts",
-     "src/hooks/useSync.ts",
-     "src/hooks/useTable.ts",
-     "src/hooks/useTabs.ts",
-     "src/hooks/useTags.ts",
-     "src/hooks/useTasks.ts",
-     "src/hooks/useTextSelection.ts",
-     "src/hooks/useThreatLevel.ts",
-     "src/hooks/useThrottle.ts",
-     "src/hooks/useThrottleCallback.ts",
-     "src/hooks/useTick.ts",
-     "src/hooks/useTimeAgo.ts",
-     "src/hooks/useTimeTracking.ts",
-     "src/hooks/useTimeout.ts",
-     "src/hooks/useTimer.ts",
-     "src/hooks/useTooltip.ts",
-     "src/hooks/useTouch.ts",
-     "src/hooks/useTransform.ts",
-     "src/hooks/useTransition.ts",
-     "src/hooks/useTreeData.ts",
-     "src/hooks/useTrendAnalysis.ts",
-     "src/hooks/useUndo.ts",
-     "src/hooks/useUndoRedo.ts",
-     "src/hooks/useUnmount.ts",
-     "src/hooks/useUpdateEffect.ts",
-     "src/hooks/useUser.ts",
-     "src/hooks/useValidation.ts",
-     "src/hooks/useVibrate.ts",
-     "src/hooks/useVibration.ts",
-     "src/hooks/useVideo.ts",
-     "src/hooks/useVirtualList.ts",
-     "src/hooks/useVirtualScroll.ts",
-     "src/hooks/useVisibility.ts",
-     "src/hooks/useVoiceControl.ts",
-     "src/hooks/useWatch.ts",
-     "src/hooks/useWebSocket.ts",
-     "src/hooks/useWhyDidYouUpdate.ts",
-     "src/hooks/useWindowFocus.ts",
-     "src/hooks/useWindowSize.ts",
-     "src/hooks/useWorkHours.ts",
-     "src/hooks/useZoom.ts",
-     "src/test/observability.test.ts"
+     "supabase/functions/_shared/validation_test.ts"
     ]
    },
    {
-    "sha": "e9e70f144",
+    "sha": "c87a69a3e",
     "date": "2026-12-16",
     "author": "adm01-debug",
-    "subject": "docs(help): aponta o comentario para o menu que realmente linka /help (#679)",
+    "subject": "test(edges): cobre o Logger de _shared contra as armadilhas do operador || (#700)",
     "files": [
-     "src/pages/HelpPage.tsx"
+     "deno.lock",
+     "supabase/functions/_shared/logger_test.ts"
     ]
    },
    {
-    "sha": "0c87775be",
+    "sha": "4383c6b7c",
     "date": "2026-12-16",
     "author": "adm01-debug",
-    "subject": "chore(data): remove 3 arquivos de mock e tipos sem nenhum consumidor (#678)",
+    "subject": "feat(conformidade): liga o aviso continuo de monitoramento no PolicyGate (#699)",
     "files": [
-     "src/data/employeeDetailData.ts",
-     "src/data/mockData.ts",
-     "src/data/reportData.ts"
+     "src/components/PolicyGate.tsx",
+     "src/test/policy-gate.test.tsx"
     ]
    },
    {
-    "sha": "0519d75f8",
+    "sha": "9ea168b57",
     "date": "2026-12-16",
     "author": "adm01-debug",
-    "subject": "feat(analytics): liga o seletor de tipo, os controles e a legenda do grafico (#677)",
+    "subject": "fix(git): impede o symlink node_modules de voltar ao repositorio (#698)",
     "files": [
-     "src/components/dashboard/chart/ChartTypeSwitcher.tsx",
-     "src/pages/AnalyticsPage.tsx",
-     "src/pages/__tests__/Analytics.test.tsx"
+     ".gitignore"
     ]
    },
    {
-    "sha": "6a277b54c",
+    "sha": "472a42d71",
     "date": "2026-12-16",
     "author": "adm01-debug",
-    "subject": "chore(components): remove 39 componentes de UI sem nenhum consumidor (#676)",
+    "subject": "style(edges): formata os 4 testes novos de _shared (#697)",
     "files": [
-     "src/components/LoadingState.tsx",
-     "src/components/NavLink.tsx",
-     "src/components/PageSkeletons.tsx",
-     "src/components/SuspenseWrapper.tsx",
-     "src/components/auth/PermissionGate.tsx",
-     "src/components/dashboard/RecentActivityWidget.tsx",
-     "src/components/dashboard/widgets.tsx",
-     "src/components/dashboard/widgets/ComparisonCard.tsx",
-     "src/components/dashboard/widgets/KPICard.tsx",
-     "src/components/dashboard/widgets/Sparkline.tsx",
-     "src/components/dashboard/widgets/StatWithSparkline.tsx",
-     "src/components/dashboard/widgets/WidgetCard.tsx",
-     "src/components/employees/EmployeeStats.tsx",
-     "src/components/index.ts",
-     "src/components/security/SecurityAuditLog.tsx",
-     "src/components/security/SecurityIndicators.tsx",
-     "src/components/security/index.ts",
-     "src/components/security/indicators/DeviceTrustIndicator.tsx",
-     "src/components/security/indicators/EncryptionStatus.tsx",
-     "src/components/security/indicators/PasswordStrengthMeter.tsx",
-     "src/components/security/indicators/RiskAssessment.tsx",
-     "src/components/security/indicators/SecurityScore.tsx",
-     "src/components/security/indicators/SensitiveData.tsx",
-     "src/components/security/indicators/SessionActivityItem.tsx",
-     "src/components/security/indicators/ThreatLevelBadge.tsx",
-     "src/components/security/indicators/TwoFactorStatus.tsx",
-     "src/components/skeletons/DevicesSkeleton.tsx",
-     "src/components/skeletons/EmployeeDetailSkeleton.tsx",
-     "src/components/skeletons/EmployeesSkeleton.tsx",
-     "src/components/skeletons/GamificationSkeleton.tsx",
-     "src/components/skeletons/GeofencingSkeleton.tsx",
-     "src/components/skeletons/MonitoringSkeleton.tsx",
-     "src/components/skeletons/ReportsSkeleton.tsx",
-     "src/components/skeletons/TeamsSkeleton.tsx",
-     "src/components/skeletons/ViolationsSkeleton.tsx",
-     "src/components/user/UserMenu.tsx",
-     "src/constants/api.ts",
-     "src/constants/index.ts",
-     "src/constants/priorities.ts",
-     "src/constants/roles.ts",
-     "src/constants/status.ts"
+     "supabase/functions/_shared/cors_test.ts",
+     "supabase/functions/_shared/halfSpaceTrees_test.ts",
+     "supabase/functions/_shared/rateLimiting_test.ts",
+     "supabase/functions/_shared/whatsapp-evolution_test.ts"
     ]
    },
    {
-    "sha": "604591cfb",
+    "sha": "4859e891c",
     "date": "2026-12-16",
     "author": "adm01-debug",
-    "subject": "chore(stores): remove 32 stores zustand e o shim de helpers, ambos sem uso (#675)",
+    "subject": "test(edges): cobre os 4 modulos de _shared que estavam sem teste (#696)",
     "files": [
-     "src/components/Cards/StatsCard.tsx",
-     "src/helpers/date.ts",
-     "src/helpers/index.ts",
-     "src/stores/activityStore.ts",
-     "src/stores/alertStore.ts",
-     "src/stores/analyticsStore.ts",
-     "src/stores/appStore.ts",
-     "src/stores/auditStore.ts",
-     "src/stores/billingStore.ts",
-     "src/stores/breadcrumbStore.ts",
-     "src/stores/cacheStore.ts",
-     "src/stores/clipboardStore.ts",
-     "src/stores/dashboardStore.ts",
-     "src/stores/departmentStore.ts",
-     "src/stores/employeeStore.ts",
-     "src/stores/filterStore.ts",
-     "src/stores/index.ts",
-     "src/stores/integrationStore.ts",
-     "src/stores/modalStore.ts",
-     "src/stores/notificationStore.ts",
-     "src/stores/paginationStore.ts",
-     "src/stores/preferencesStore.ts",
-     "src/stores/projectStore.ts",
-     "src/stores/reportStore.ts",
-     "src/stores/screenshotStore.ts",
-     "src/stores/searchStore.ts",
-     "src/stores/selectionStore.ts",
-     "src/stores/settingsStore.ts",
-     "src/stores/sidebarStore.ts",
-     "src/stores/sortStore.ts",
-     "src/stores/teamStore.ts",
-     "src/stores/themeStore.ts",
-     "src/stores/toastStore.ts",
-     "src/stores/userStore.ts",
-     "src/stores/websocketStore.ts"
+     "supabase/functions/_shared/cors_test.ts",
+     "supabase/functions/_shared/halfSpaceTrees_test.ts",
+     "supabase/functions/_shared/rateLimiting_test.ts",
+     "supabase/functions/_shared/whatsapp-evolution_test.ts"
     ]
    },
    {
-    "sha": "cf1361d2f",
+    "sha": "eb097b53d",
     "date": "2026-12-16",
     "author": "adm01-debug",
-    "subject": "chore(utils): remove 43 utilitarios sem nenhum import (#674)",
-    "files": [
-     "src/utils/accessibility.ts",
-     "src/utils/api.ts",
-     "src/utils/array.ts",
-     "src/utils/chunk.ts",
-     "src/utils/clipboard.ts",
-     "src/utils/color.ts",
-     "src/utils/constants.ts",
-     "src/utils/crypto.ts",
-     "src/utils/currency.ts",
-     "src/utils/deepClone.ts",
-     "src/utils/dom.ts",
-     "src/utils/download.ts",
-     "src/utils/duration.ts",
-     "src/utils/event.ts",
-     "src/utils/eventEmitter.ts",
-     "src/utils/export.ts",
-     "src/utils/file.ts",
-     "src/utils/flatten.ts",
-     "src/utils/formatters.ts",
-     "src/utils/hash.ts",
-     "src/utils/helpers.ts",
-     "src/utils/image.ts",
-     "src/utils/import.ts",
-     "src/utils/index.ts",
-     "src/utils/mask.ts",
-     "src/utils/memoize.ts",
-     "src/utils/notificationSound.ts",
-     "src/utils/object.ts",
-     "src/utils/omit.ts",
-     "src/utils/pdfExport.ts",
-     "src/utils/performance.ts",
-     "src/utils/pick.ts",
-     "src/utils/query.ts",
-     "src/utils/queue.ts",
-     "src/utils/random.ts",
-     "src/utils/regex.ts",
-     "src/utils/responsive.ts",
-     "src/utils/retry.ts",
-     "src/utils/sleep.ts",
-     "src/utils/sorting.ts",
-     "src/utils/storage.ts",
-     "src/utils/timezone.ts",
-     "src/utils/unique.ts",
-     "src/utils/url.ts",
-     "src/utils/validators.ts"
-    ]
-   },
-   {
-    "sha": "16dbceb5e",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(lib): remove 4 modulos orfaos supersedidos por versoes vivas (#673)",
-    "files": [
-     "src/lib/featureFlags.ts",
-     "src/lib/rateLimiter.ts",
-     "src/lib/stores.ts",
-     "src/services/authService.ts"
-    ]
-   },
-   {
-    "sha": "ad13cf72d",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(analytics): liga o ChartWrapper e passa a mostrar carregamento e erro (#672)",
-    "files": [
-     "src/hooks/useAnalytics.ts",
-     "src/pages/AnalyticsPage.tsx",
-     "src/pages/__tests__/Analytics.test.tsx"
-    ]
-   },
-   {
-    "sha": "c7689430a",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): atualiza auditoria de hooks orfaos com o estado de 17/12 (#671)",
+    "subject": "docs(pendencias): mede o desktop-agent em vez de supor que ele esta pronto (#692)",
     "files": [
      "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "9e70fe393",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(hooks): remove 5 hooks orfaos com equivalente vivo confirmado (#670)",
-    "files": [
-     "src/hooks/useAuditLogs.ts",
-     "src/hooks/useBilling.ts",
-     "src/hooks/useInstallPage.ts",
-     "src/hooks/useInternetAccess.ts",
-     "src/hooks/useProductivity.ts"
-    ]
-   },
-   {
-    "sha": "5b2d925ef",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): \"Ativos Agora\" conta quem esta online, nao o cadastro (#669)",
-    "files": [
-     "src/pages/DashboardPage.tsx",
-     "src/pages/__tests__/Dashboard.test.tsx"
-    ]
-   },
-   {
-    "sha": "ebc2e570c",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(hooks): remove 3 hooks orfaos cobertos por versoes vivas superiores (#668)",
-    "files": [
-     "src/hooks/useBuscaFulltext.ts",
-     "src/hooks/useGeofences.ts",
-     "src/hooks/useMonitoringSettings.ts"
-    ]
-   },
-   {
-    "sha": "1956b2a0e",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(hooks): remove 3 hooks redundantes cobertos pelas versoes *Page (#667)",
-    "files": [
-     "src/hooks/useRateLimitSettings.ts",
-     "src/hooks/useScheduledReports.ts",
-     "src/hooks/useSecurityMetrics.ts"
-    ]
-   },
-   {
-    "sha": "db0156467",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(templates): insercao assistida de variaveis no editor de modelos (#666)",
-    "files": [
-     "src/hooks/useMessageTemplatesPage.ts",
-     "src/pages/admin/MessageTemplatesPage.tsx"
-    ]
-   },
-   {
-    "sha": "a71336927",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(hooks): remove useAPIKeys orfao e corrige evidencia das violacoes (#665)",
-    "files": [
-     "src/hooks/useAPIKeys.ts"
-    ]
-   },
-   {
-    "sha": "ba9970d75",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "docs(evidencias): remove arquivos fantasma e mede o gap de OCR (#664)",
-    "files": [
-     "docs/FUNCIONALIDADES_COMPLETAS.md",
-     "docs/GAP_ANALYSIS_ENTERPRISE.md"
-    ]
-   },
-   {
-    "sha": "51b0cb995",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "docs(gap-analysis): registra o fechamento dos tres itens parciais (#661)",
-    "files": [
-     "docs/GAP_ANALYSIS_ENTERPRISE.md"
-    ]
-   },
-   {
-    "sha": "eeecfbf06",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): troca a evidencia de Session Playback e Regras de alerta pelo arquivo real (#663)",
-    "files": [
-     "docs/AUDITORIA_FUNCIONALIDADES.md"
-    ]
-   },
-   {
-    "sha": "44c2d23e9",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "docs(triagem): registra o veredito das 143 refs arquivo com evidencia por blob (#662)",
-    "files": [
-     "docs/TRIAGEM_PASSIVO_ARQUIVO.md"
-    ]
-   },
-   {
-    "sha": "a7834f8e1",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(capturas): busca OCR sobre o historico inteiro, nao so nas 50 ultimas (#660)",
-    "files": [
-     "src/components/ScreenCapturesCard.tsx",
-     "supabase/migrations/20261216150000_busca_ocr_historico_capturas.sql"
     ]
    }
   ],
   "hot_files": [
    [
+    ".github/workflows/lint.yml",
+    2
+   ],
+   [
+    "scripts/ci/prettier-baseline.json",
+    2
+   ],
+   [
+    "supabase/functions/upload-recording-chunk/index.ts",
+    2
+   ],
+   [
     "docs/pendencias/_linha-de-base.md",
-    4
-   ],
-   [
-    "src/pages/AnalyticsPage.tsx",
-    3
-   ],
-   [
-    "docs/GAP_ANALYSIS_ENTERPRISE.md",
-    3
-   ],
-   [
-    "docs/AUDITORIA_FUNCIONALIDADES.md",
     2
    ],
    [
-    "src/components/PageSkeletons.tsx",
+    "supabase/functions/_shared/cors_test.ts",
     2
    ],
    [
-    "src/pages/__tests__/Analytics.test.tsx",
+    "supabase/functions/_shared/halfSpaceTrees_test.ts",
     2
    ],
    [
-    "docs/prod-readiness.md",
+    "supabase/functions/_shared/rateLimiting_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/whatsapp-evolution_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/sso-provision/index.ts",
     1
    ],
    [
-    "inventario/estado/banco.json",
+    "supabase/functions/sso-provision/ssoRules.ts",
     1
    ],
    [
-    "inventario/estado/edges.json",
+    "supabase/functions/sso-provision/ssoRules_test.ts",
     1
    ],
    [
-    "inventario/estado/rotas.json",
+    "supabase/functions/webrtc-ice-config/iceRules.ts",
     1
    ],
    [
-    "scripts/inventario/gerar-banco.mjs",
+    "supabase/functions/webrtc-ice-config/iceRules_test.ts",
     1
    ],
    [
-    "scripts/inventario/gerar-banco.unit.mjs",
+    "supabase/functions/webrtc-ice-config/index.ts",
     1
    ],
    [
-    "src/components/AddEmployeeDialog.tsx",
+    "supabase/functions/mcp-query/index.ts",
     1
    ],
    [
-    "src/components/Cards.tsx",
+    "supabase/functions/mcp-query/mcpRules.ts",
     1
    ],
    [
-    "src/components/ConfirmDialog.tsx",
+    "supabase/functions/mcp-query/mcpRules_test.ts",
     1
    ],
    [
-    "src/components/DataTable.tsx",
+    "supabase/functions/sync-fonte-externa/index.ts",
     1
    ],
    [
-    "src/components/GenerateReportDialog.tsx",
+    "supabase/functions/sync-fonte-externa/syncRules.ts",
     1
    ],
    [
-    "src/components/LanguageSwitcher.tsx",
-    1
-   ],
-   [
-    "src/components/LocationMap.tsx",
-    1
-   ],
-   [
-    "src/components/RecentAlerts.tsx",
+    "supabase/functions/sync-fonte-externa/syncRules_test.ts",
     1
    ]
   ]

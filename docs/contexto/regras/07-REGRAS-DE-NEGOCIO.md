@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61aeba7beb` · branch `main` · 2026-12-17 04:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5febf53c36` · branch `main` · 2026-12-17 08:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -778,7 +778,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `Feature` | compara | `src/components/geofence/PolygonUpload.tsx` |
 | `type` | `FeatureCollection` | compara | `src/components/geofence/PolygonUpload.tsx` |
-| `type` | `Polygon` | compara, escreve | `src/components/geofence/PolygonUpload.tsx`<br>`src/hooks/useGeofencingPage.ts`<br>`supabase/functions/check-geofence/index.ts` |
+| `type` | `Point` | escreve | `supabase/functions/_shared/schemas_test.ts` |
+| `type` | `Polygon` | compara, escreve | `src/components/geofence/PolygonUpload.tsx`<br>`src/hooks/useGeofencingPage.ts`<br>`supabase/functions/_shared/schemas_test.ts`<br>`supabase/functions/check-geofence/index.ts` |
 | `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `SKIP_WAITING` | compara, escreve | `public/sw-enhanced.js`<br>`src/hooks/useServiceWorker.ts` |
 | `type` | `Tipo` | escreve | `supabase/functions/_shared/violationEmail.ts` |
@@ -862,7 +863,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `removed` | compara, escreve | `src/components/versions/EntityVersionsPanel.tsx`<br>`src/hooks/useVersions.ts` |
 | `type` | `resource` | escreve | `supabase/functions/smart-recommendations/index.ts` |
 | `type` | `routine` | compara, escreve | `src/hooks/useBehaviorPatterns.ts`<br>`supabase/functions/behavior-pattern/index.ts` |
-| `type` | `saml` | escreve | `src/types/auth.types.ts`<br>`supabase/functions/sso-provision/index.ts` |
+| `type` | `saml` | escreve | `src/types/auth.types.ts`<br>`supabase/functions/sso-provision/ssoRules.ts` |
 | `type` | `section` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `security` | escreve | `src/hooks/useDashboardLayout.ts`<br>`src/types/alert.ts`<br>`supabase/functions/smart-recommendations/index.ts` |
 | `type` | `security_violation` | escreve | `src/hooks/useMitreMappingPage.ts` |
@@ -1220,6 +1221,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SCIM_GROUP_ATTRIBUTES | "displayName", "members", "externalId" | `supabase/functions/_shared/scim.ts` |
 | SiemConnectorType | splunk_hec \| microsoft_sentinel \| syslog_cef \| generic_webhook | `supabase/functions/_shared/siemFormat.ts` |
 | AlertLocale | pt-BR \| en-US \| es | `supabase/functions/_shared/violationEmail.ts` |
+| RECURSOS_PERMITIDOS | "employees", "activities", "violations", "devices", "keystroke_logs", "click_logs", | `supabase/functions/export-data/exportRules.ts` |
+| COLUNAS_FILTRAVEIS | "id", "agent_id", "device_id", "severity", "status" | `supabase/functions/export-data/exportRules.ts` |
+| Recusa | agent_not_found \| agent_inactive \| forbidden \| rate_limit_admin \| agent_busy \| agent_offline | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
+| STATUS_OCUPAM_VAGA | "pending", "active" | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
+| FONTES_VALIDAS | "singu", "departamento_pessoal", "promo_gifts" | `supabase/functions/sync-fonte-externa/syncRules.ts` |
+| RecusaBase64 | grande_demais \| invalido \| vazio | `supabase/functions/upload-recording-chunk/uploadRules.ts` |
 
 ## F. Validações de entrada
 
@@ -2089,6 +2096,10 @@ _nenhum item encontrado_
   ```
   const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, [ "sign", "verify", ]); const jwk = await crypto.subtle.exportKey("jwk", pair.privateKey); const raw = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey)); return { publicKey: bytesToBase64Url(raw), privateKey: jwk.d ?? "" };
   ```
+- **recursoValido(valor: unknown)** — `supabase/functions/export-data/exportRules.ts`
+  ```
+  return typeof valor === "string" && (RECURSOS_PERMITIDOS as readonly string[]).includes(valor);
+  ```
 - **validateAgentKey(supabase: SupabaseClient, agentKey: string)** — `supabase/functions/mobile-collector/index.ts`
   ```
   valid: boolean; data?: AgentKeyData; error?: string
@@ -2104,6 +2115,14 @@ _nenhum item encontrado_
 - **canTargetOthers(admin: SupabaseClient, userId: string)** — `supabase/functions/send-push-notification/index.ts`
   ```
   const { data, error } = await admin .from("user_roles") .select("role") .eq("user_id", userId) .in("role", ELEVATED_ROLES) .limit(1); if (error) return false; return (data?.length ?? 0) > 0;
+  ```
+- **validarProvedor(provider: ProviderRow)** — `supabase/functions/sso-provision/ssoRules.ts`
+  ```
+  if (provider.protocol !== "saml") { return { error: "protocol_not_supported", detail: "O Supabase Auth deste projeto aceita apenas SAML. Provedor OIDC precisa ser configurado no IdP externo.", }; } const xml = (provider.idp_metadata_xml ?? "").trim(); const url = (provider.idp_metadata_url ?? "").trim(); if (!xml && !url) { return { error: "missing_metadata", detail: "Informe o XML de metadados ou a URL de metadados do IdP.", }; } if (normalizarDominios(provider.domains).length === 0) { return { …
+  ```
+- **fonteValida(valor: unknown)** — `supabase/functions/sync-fonte-externa/syncRules.ts`
+  ```
+  return typeof valor === "string" && (FONTES_VALIDAS as readonly string[]).includes(valor);
   ```
 - **dailyScore(s)** — `supabase/functions/trend-forecasting/index.ts`
   ```
@@ -2296,6 +2315,13 @@ _nenhum item encontrado_
 | `STALE_MINUTES` | `15` | `supabase/functions/expire-recordings/index.ts` |
 | `MAX_SESSIONS_PER_RUN` | `200` | `supabase/functions/expire-recordings/index.ts` |
 | `DEFAULT_FILE_TRANSFER_DAYS` | `90` | `supabase/functions/expire-recordings/index.ts` |
+| `DIA` | `86` | `supabase/functions/expire-recordings/retention_test.ts` |
+| `MAX_SESSOES_POR_ADMIN` | `3` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
+| `MAX_SESSOES_POR_AGENTE` | `1` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
+| `JANELA_ONLINE_MS` | `60` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
+| `VALIDADE_SESSAO_MS` | `5` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
+| `LIMITE_PADRAO` | `100` | `supabase/functions/mcp-query/mcpRules.ts` |
+| `LIMITE_MAXIMO` | `10` | `supabase/functions/mcp-query/mcpRules.ts` |
 | `HST_TREES` | `50` | `supabase/functions/ri[REDACTED]/index.ts` |
 | `HST_DEPTH` | `8` | `supabase/functions/ri[REDACTED]/index.ts` |
 | `ALERT_DELTA_SIGMA` | `2` | `supabase/functions/ri[REDACTED]/index.ts` |
@@ -2316,7 +2342,7 @@ _nenhum item encontrado_
 | `PAGINA_FONTE` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
 | `LOTE_ESCRITA` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
 | `BUCKET` | `"session-recordings"` | `supabase/functions/upload-recording-chunk/index.ts` |
-| `MAX_CHUNK_BYTES` | `12` | `supabase/functions/upload-recording-chunk/index.ts` |
+| `MAX_CHUNK_BYTES` | `12` | `supabase/functions/upload-recording-chunk/uploadRules.ts` |
 | `RATE_LIMIT_MAX` | `20` | `supabase/functions/verify-report/index.ts` |
 | `RATE_LIMIT_WINDOW_SECONDS` | `60` | `supabase/functions/verify-report/index.ts` |
 
@@ -2399,6 +2425,7 @@ _nenhum item encontrado_
 | `setTimeout(() => { set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })); }, 5000);` | `src/stores/uiStore.ts` |
 | `GATEWAY_TIMEOUT: 504,` | `src/types/api.types.ts` |
 | `REPORT: { maxRequests: 5, windowMs: 60 * 60 * 1000 },` | `supabase/functions/_shared/rateLimiting.ts` |
+| `assertEquals(RATE_LIMITS.REPORT.windowMs, 60 * 60 * 1000);` | `supabase/functions/_shared/rateLimiting_test.ts` |
 | `export const CIRCUIT_BREAKER_PAUSE_MS = 15 * 60 * 1000;` | `supabase/functions/_shared/siemFormat.ts` |
 | `const fromDate = date_from \|\| new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/analyze-activity/index.ts` |
 | `const since = new Date(Date.now() - analysisPeriod * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavior-pattern/index.ts` |
@@ -2825,7 +2852,7 @@ _nenhum item encontrado_
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
 | Revise o conector | `src/hooks/useSIEMPage.ts` |
-| … +256 linhas — lista completa em `context.json` | |
+| … +259 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2877,7 +2904,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2475 testes em 200 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2483 testes em 202 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2962,6 +2989,7 @@ _nenhum item encontrado_
 | `src/test/focus-time-wiring.test.ts` | 9 | focus time - derivado da atividade ja coletada · deriva de keystroke_logs, nao cria coleta nova · isola por empresa e recusa quem nao pertence · usa os limiares configurados por empresa com default … |
 | `src/test/forensics-custody-wiring.test.ts` | 9 | forensics - pacote de custodia da prova · cria as tabelas do pacote com RLS e GRANT · exige admin nas RPCs que criam e verificam o pacote · o hash cobre a ordem e o recorte, nao so as linhas … |
 | `src/test/plan-change-requests.test.tsx` | 9 | usePlanChangeRequests · expõe o pedido pendente do usuário · grava o pedido com empresa, plano atual e status padrão do banco · não duplica pedido pendente: 23505 vira aviso, não erro … |
+| `src/test/policy-gate.test.tsx` | 9 | PolicyGate · libera quando o aceite de hoje existe · mostra o aviso continuo de monitoramento para quem nao e isento · nao mostra o aviso de monitoramento para usuario isento … |
 | `src/test/rate-limit-front-consume.test.tsx` | 9 | toRateLimitState · le a linha devolvida por consume_rate_limit (TABLE vem como array) · linha vazia nao bloqueia: sem controle, libera degradado · liberado() nunca bloqueia … |
 | `src/components/__tests__/BehaviorPatternsPanel.test.tsx` | 8 | BehaviorPatternsPanel · analisa ao abrir e mostra o estado vazio · repassa o nome do funcionário para o filtro do backend · lista o padrão com tipo, confiança, frequência e recomendações … |
 | `src/hooks/__tests__/useActivityHeatmap.test.tsx` | 8 | summarizeAuditRows · agrega por dia da semana e hora no fuso de Sao Paulo · joga o evento para o dia anterior quando passa da meia-noite em UTC · descarta data invalida em vez de gravar celula no dia 0 … |
@@ -2981,7 +3009,6 @@ _nenhum item encontrado_
 | `src/test/geofences.test.tsx` | 7 | GeofencePositionCheck · mostra o estado inicial e os campos preenchidos · exibe o resultado com áreas dentro e fora e o total de violações · informa quando nenhuma cerca foi avaliada … |
 | `src/test/ha-failover-wiring.test.ts` | 7 | alta disponibilidade e failover · migration cria as tabelas e o cálculo que o front usa · RPCs do banco são as mesmas que o hook chama · as metas da migration batem com as prometidas no runbook … |
 | `src/test/multiregion-finops-wiring.test.ts` | 7 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
-| `src/test/policy-gate.test.tsx` | 7 | PolicyGate · libera quando o aceite de hoje existe · bloqueia quando nao ha aceite hoje · libera quando o usuario e isento … |
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
 | `src/hooks/__tests__/useWorker.test.tsx` | 6 | useWorker / useWorkerFn · useWorker libera o loading quando o Worker falha · useWorker entrega o resultado e sai do loading no sucesso · useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha … |
 | `src/pages/__tests__/Employees.test.tsx` | 6 | EmployeesPage · renders correctly · navigates to create page on button click · abre o dialog de edicao quando isEditOpen esta ligado … |
@@ -3071,12 +3098,14 @@ _nenhum item encontrado_
 | `src/test/gamification-period.test.tsx` | 3 | useGamificationPage -- recorte por periodo · semana e mes somam points_history e reordenam o ranking · periodo Geral usa total_points acumulado e nao consulta points_history |
 | `src/test/geofence-occupancy-map.test.tsx` | 3 | GeofenceOccupancyMap · plota quem esta dentro usando a ultima coordenada do evento · explica quando quem esta dentro nao tem coordenada registrada |
 | `src/test/internet-access-rules-contract.test.tsx` | 3 | internet_access_rules - contrato com o banco · grava somente colunas que existem na tabela · le a tabela de regras e nao a tabela por colaborador |
+| `src/test/language-switcher.test.tsx` | 3 | LanguageSwitcher · normaliza variante fora do mapa para o idioma suportado · lista os 6 idiomas e troca o idioma do i18n gravando a preferencia |
 | `src/test/lightbox-screenshot.test.tsx` | 3 | ScreenshotDetailPage · abre a captura num lightbox com zoom · descreve a imagem para quem nao ve a foto |
 | `src/test/rate-limit-alerts-contract.test.tsx` | 3 | rate_limit_alerts - contrato com o banco · le a tabela rate_limit_alerts com as colunas que existem · propaga erro do banco em vez de devolver lista vazia |
 | `src/test/report-runs-panel.test.tsx` | 3 | Painel de execucoes do gerador de relatorios · lista as execucoes da tabela reports com status e estatisticas · dispara o gerador cria registro em reports e invoca a edge generate-report |
 | `src/test/roles-crud.test.tsx` | 3 | funcoes e permissoes - cadastro · cria uma funcao nova com nome e descricao · nao oferece excluir para funcao do sistema |
 | `src/test/security-posture-card.test.tsx` | 3 | SecurityPostureCard · mostra a nota e o nivel calculados · lista os controles e aponta os pendentes |
 | `src/test/security-provider-singleton.test.tsx` | 3 | SecurityProvider - instancia unica do useSecurity · desloga e avisa uma unica vez com aviso e badge consumindo o mesmo estado · expoe o mesmo estado (mesma referencia) para todos os consumidores |
+| `src/test/teams-rename.test.tsx` | 3 | TeamsPage - renomear equipe · o menu da equipe oferece Renomear e o submit chama useUpdateTeam com o novo nome · bloqueia o submit quando o nome ja existe em outra equipe |
 | `src/test/violations-bulk-resolve.test.tsx` | 3 | useViolationsPage - resolução em lote · resolve todas as violações selecionadas em uma única chamada · descarta sem preencher resolved_at quando o status é dismissed |
 | `e2e/not-found.spec.ts` | 2 | rota inexistente mostra a pagina 404 · 404 oferece caminho de volta para o dashboard |
 | `src/test/header-help-center.test.tsx` | 2 | Header - central de ajuda alcancavel · o menu do usuario abre a central de ajuda em /help |
@@ -3188,6 +3217,8 @@ _nenhum item encontrado_
 | `notify_channels` | `supabase/functions/_shared/validation.ts` |
 | `sendPush` | `supabase/functions/_shared/validation.ts` |
 | `sendWhatsAppSchema` | `supabase/functions/_shared/validation.ts` |
+| `notify_channels` | `supabase/functions/_shared/validation_test.ts` |
+| `sendWhatsAppSchema` | `supabase/functions/_shared/validation_test.ts` |
 | `invoke(` | `supabase/functions/check-geofence/index.ts` |
 | `invoke(` | `supabase/functions/dlp-incident-report/index.ts` |
 | `fcm.` | `supabase/functions/escalate-dispute-sla/index.ts` |
@@ -3367,6 +3398,11 @@ _nenhum item encontrado_
 | * Features que sao RAZAO em [0,1]. Desvio zero nelas nao pode virar 1: com | `supabase/functions/_shared/behavioralFeatures.ts` |
 | "Sem dado" nao pode ser 0: com 0, work_hours_start/end significam "jornada | `supabase/functions/_shared/behavioralFeatures_test.ts` |
 | notificacao nao pode derrubar a ingestao do incidente, que ja esta gravado. | `supabase/functions/_shared/dlpAlert.ts` |
+| Sem variacao nao existe referencia: o valor nao pode virar anomalia. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
+| Modelo nao treinado nao pode acusar ninguem. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
+| updateNode/scoreNode caem em 0.5 quando o indice nao existe: nao pode lancar. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
+| vetor tem que ser identicos (o resultado nao pode oscilar entre chamadas). | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
+| nao pode continuar com score alto indefinidamente. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
 | A distincao importa: erro de FK ou de permissao TEM de continuar sendo falha, | `supabase/functions/_shared/lgpdPurge_test.ts` |
 | faria a maquina do colaborador abrir a tela para quem nao tem permissao. | `supabase/functions/_shared/liveViewSessions.ts` |
 | do isolate — o limite efetivo era `N x (numero de isolates vivos)`, nao `N`. | `supabase/functions/_shared/rateLimitTiered.ts` |
@@ -3376,6 +3412,8 @@ _nenhum item encontrado_
 | Plano fora do CHECK caia em 'free' no banco; a mesma regra vale aqui, senao | `supabase/functions/_shared/rateLimitTiered_test.ts` |
 | Fail-open testado: se o RPC de limite falha, o collector continua. O custo | `supabase/functions/_shared/rateLimitTiered_test.ts` |
 | RATE LIMIT RESPONSE HELPERS | `supabase/functions/_shared/rateLimiting.ts` |
+| Esgotar A nao pode bloquear B. | `supabase/functions/_shared/rateLimiting_test.ts` |
+| Mesmo usuario em endpoints diferentes nao pode dividir o mesmo balde. | `supabase/functions/_shared/rateLimiting_test.ts` |
 | status dele. A regra abaixo espelha a policy da tabela: admin gerencia todos, | `supabase/functions/_shared/reportAccess.ts` |
 | * A verificacao passa a ser feita por uma edge publica que responde APENAS o | `supabase/functions/_shared/reportVerification.ts` |
 | `file_transfers`), mas apenas dois tinham efeito em producao — | `supabase/functions/_shared/retention.ts` |
@@ -3384,6 +3422,8 @@ _nenhum item encontrado_
 | RATE LIMIT ALERT SCHEMAS | `supabase/functions/_shared/schemas.ts` |
 | RATE LIMIT ALERT SCHEMAS | `supabase/functions/_shared/validation.ts` |
 | VALIDATION HELPER | `supabase/functions/_shared/validation.ts` |
+| LID tem 14+ digitos: nao pode virar numero de celular. | `supabase/functions/_shared/whatsapp-evolution_test.ts` |
+| Um envelope com key vazia nao pode mascarar o id que vem depois. | `supabase/functions/_shared/whatsapp-evolution_test.ts` |
 | zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem | `supabase/functions/admin-remove-user/behavior_test.ts` |
 | na validacao, antes de chegar ao switch. | `supabase/functions/agent-collector/contract_test.ts` |
 | VALIDATION SCHEMAS | `supabase/functions/agent-collector/index.ts` |
@@ -3398,6 +3438,8 @@ _nenhum item encontrado_
 | slack falha não deve bloquear o resto */ | `supabase/functions/escalate-dispute-sla/index.ts` |
 | 2. Expira sessões que passaram da retenção e apaga os binários | `supabase/functions/expire-recordings/index.ts` |
 | Remove em lotes de 100 para não estourar o limite da API de storage | `supabase/functions/expire-recordings/index.ts` |
+| * Regra de negocio: `company_id IS NULL` e a politica global. Empresa que tem | `supabase/functions/expire-recordings/retention.ts` |
+| longa teria dado apagado pela regra global mais curta. | `supabase/functions/expire-recordings/retention.ts` |
 | exportaveis tem company_id; quem nao tem empresa ve apenas as linhas | `supabase/functions/export-data/index.ts` |
 | edge roda com service_role, entao a mesma regra e aplicada aqui. | `supabase/functions/generate-report/index.ts` |
 | Validation Schema for optional query params | `supabase/functions/get-mapbox-token/index.ts` |
@@ -3405,8 +3447,20 @@ _nenhum item encontrado_
 | 2. Rate limit — 60 lotes/min cobre replay de fila offline sem abrir DoS | `supabase/functions/ingest-file-transfer/index.ts` |
 | 3. Validação de entrada | `supabase/functions/ingest-file-transfer/index.ts` |
 | `started_at`/`ended_at` — `live_view_sessions` tem RLS que aceita apenas | `supabase/functions/live-view-agent/index.ts` |
-| Rate limit: max 3 active sessions per admin, 1 per agent | `supabase/functions/live-view-authorize/index.ts` |
+| Responder "limite atingido" para quem nem podia pedir a sessao revelaria | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
+| A ordem protege o dado: nao conta vaga nem revela limite para quem nao pode pedir. | `supabase/functions/live-view-authorize/liveViewAuth_test.ts` |
 | sem LIMIT recebem `LIMIT <limit>` (default 100). | `supabase/functions/mcp-query/index.ts` |
+| * Limite que o chamador pode pedir quando nao informa `limit`. */ | `supabase/functions/mcp-query/mcpRules.ts` |
+| * A service_role ignora RLS, entao `limit` arbitrario e uma varredura | `supabase/functions/mcp-query/mcpRules.ts` |
+| * Normaliza o `limit` vindo do JSON. | `supabase/functions/mcp-query/mcpRules.ts` |
+| `""` em 100, mas deixa passar `-5` (vira `LIMIT -5` no SQL, erro de sintaxe) | `supabase/functions/mcp-query/mcpRules.ts` |
+| * O teto so entra em SELECT/WITH e so quando o SQL ainda nao tem LIMIT. */ | `supabase/functions/mcp-query/mcpRules.ts` |
+| FROM t LIMIT 5"), false); | `supabase/functions/mcp-query/mcpRules_test.ts` |
+| from t limit 5"), false); | `supabase/functions/mcp-query/mcpRules_test.ts` |
+| FROM t", -5), `SELECT * FROM t LIMIT ${LIMITE_PADRAO}`); | `supabase/functions/mcp-query/mcpRules_test.ts` |
+| FROM t", 1e9), `SELECT * FROM t LIMIT ${LIMITE_MAXIMO}`); | `supabase/functions/mcp-query/mcpRules_test.ts` |
+| FROM t", 7), "SELECT * FROM t LIMIT 7"); | `supabase/functions/mcp-query/mcpRules_test.ts` |
+| FROM t LIMIT 5", 100), "SELECT * FROM t LIMIT 5"); | `supabase/functions/mcp-query/mcpRules_test.ts` |
 | Validation Schema | `supabase/functions/mobile-collector/index.ts` |
 | AGENT KEY AUTHENTICATION (REQUIRED) | `supabase/functions/mobile-collector/index.ts` |
 | Somente admin resolve contestacao (policy RLS "Admins can update disputes" | `supabase/functions/notify-dispute-decision/index.ts` |
@@ -3414,6 +3468,7 @@ _nenhum item encontrado_
 | A leitura anterior era `.eq('enabled', true).limit(1)` sem filtro de | `supabase/functions/process-violation-alert/index.ts` |
 | * rate_limit_logs e somente service_role por RLS (USING (false)), entao o | `supabase/functions/rate-limit-logs/index.ts` |
 | no vetor, em vez de zero, que o HST leria como desvio maximo. | `supabase/functions/ri[REDACTED]/index.ts` |
+| O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode | `supabase/functions/send-password-reset/index.ts` |
 | O schema v1 aceita body sem event_type, mas sem ele o evento nao pode ser | `supabase/functions/send-webhook/index.ts` |
 | Validation Schemas | `supabase/functions/send-whatsapp/index.ts` |
 | Nao deve acontecer: a janela foi montada a partir dos conectores | `supabase/functions/siem-forwarder/index.ts` |
@@ -3430,9 +3485,11 @@ _nenhum item encontrado_
 | Sort by priority and limit | `supabase/functions/smart-recommendations/index.ts` |
 | * O erro do `upsert` NAO pode ser engolido: um lote inteiro de 500 linhas cai | `supabase/functions/sync-fonte-externa/index.ts` |
 | (JSONB array), obrigando o Sentinela a reimplementar a regra de negocio | `supabase/functions/sync-fonte-externa/index.ts` |
+| * Um CPF so com digitos repetidos (`000.000.000-00`, `111...`) passa na regra | `supabase/functions/sync-fonte-externa/syncRules.ts` |
 | graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=100`, | `supabase/functions/sync-whatsapp-templates/index.ts` |
 | 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de | `supabase/functions/upload-recording-chunk/index.ts` |
 | 3. Validação de entrada | `supabase/functions/upload-recording-chunk/index.ts` |
+| o teto de texto arredonda para cima: nao pode cortar um payload que cabe | `supabase/functions/upload-recording-chunk/uploadRules_test.ts` |
 | Rate-limit by IP to prevent brute-force enumeration of agent keys | `supabase/functions/validate-agent-key/index.ts` |
 | armazenada NAO e devolvida: quem tem apenas o identificador recebe | `supabase/functions/verify-report/index.ts` |
 | INTO v_settings FROM geo_blocking_settings LIMIT 1; | `supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql` |

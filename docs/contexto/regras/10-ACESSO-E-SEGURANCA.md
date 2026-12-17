@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61aeba7beb` · branch `main` · 2026-12-17 04:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5febf53c36` · branch `main` · 2026-12-17 08:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -229,7 +229,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 131 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 133 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -267,6 +267,7 @@
 - `supabase/functions/dlp-policy-sync/index.ts`
 - `supabase/functions/escalate-dispute-sla/index.ts`
 - `supabase/functions/expire-recordings/index.ts`
+- `supabase/functions/export-data/exportRules.ts`
 - `supabase/functions/export-data/index.ts`
 - `supabase/functions/generate-report/index.ts`
 - `supabase/functions/health-check/index.ts`
@@ -274,6 +275,7 @@
 - `supabase/functions/live-view-agent/index.ts`
 - `supabase/functions/live-view-authorize/index.ts`
 - `supabase/functions/mcp-query/index.ts`
+- `supabase/functions/mcp-query/mcpRules.ts`
 - `supabase/functions/mobile-collector/index.ts`
 - `supabase/functions/natural-language-query/index.ts`
 - `supabase/functions/notify-dispute-decision/index.ts`
