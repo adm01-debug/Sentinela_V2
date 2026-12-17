@@ -31,7 +31,9 @@ export class Esquema {
   }
 
   optional(): Esquema {
-    return new Esquema((v) => (v === undefined || v === null ? { ok: true, valor: undefined } : this.regra(v)));
+    return new Esquema((v) =>
+      v === undefined || v === null ? { ok: true, valor: undefined } : this.regra(v)
+    );
   }
 
   nullable(): Esquema {
@@ -52,7 +54,14 @@ export class Esquema {
     const r = this.regra(valor);
     return r.ok
       ? { success: true as const, data: r.valor }
-      : { success: false as const, error: { issues: [{ message: "validation" }] } };
+      : {
+          success: false as const,
+          error: {
+            issues: [
+              { code: "custom", message: "valor invalido", path: [] as (string | number)[] },
+            ],
+          },
+        };
   }
 }
 
@@ -130,7 +139,8 @@ const numeroEsquema = (): Esquema => {
     },
   };
 
-  return Object.assign(esquema, metodos) as unknown as Esquema;
+  const comMetodos = Object.assign(esquema, metodos);
+  return comMetodos as unknown as Esquema;
 };
 
 const objetoEsquema = (formato: Record<string, Esquema>): Esquema => {
@@ -194,10 +204,13 @@ const listaEsquema = (item: Esquema): Esquema => {
   return Object.assign(esquema, metodos) as unknown as Esquema;
 };
 
-const booleanoEsquema = () => new Esquema((v) => (typeof v === "boolean" ? { ok: true, valor: v } : { ok: false }));
+const booleanoEsquema = () =>
+  new Esquema((v) => (typeof v === "boolean" ? { ok: true, valor: v } : { ok: false }));
 
 const literalEsquema = (valores: readonly string[]) =>
-  new Esquema((v) => (typeof v === "string" && valores.includes(v) ? { ok: true, valor: v } : { ok: false }));
+  new Esquema((v) =>
+    typeof v === "string" && valores.includes(v) ? { ok: true, valor: v } : { ok: false }
+  );
 
 const registroEsquema = (valor: Esquema) =>
   new Esquema((v) => {

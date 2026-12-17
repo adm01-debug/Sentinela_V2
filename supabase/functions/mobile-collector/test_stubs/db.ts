@@ -1,6 +1,6 @@
 // Banco em memoria que imita a parte do supabase-js usada pela mobile-collector:
-// select/eq/maybeSingle/single, update, insert (com select), e os erros de
-// codigo que o PostgREST devolveria.
+// select/eq/maybeSingle/single, update e insert (com retorno `.select()`), alem
+// dos erros de codigo que o PostgREST devolveria.
 
 export type Row = Record<string, unknown>;
 export type SupabaseClient = ReturnType<typeof createClient>;
@@ -10,6 +10,8 @@ export const state: {
   erros: Record<string, string | null>;
   sequencia: number;
 } = { tables: {}, erros: {}, sequencia: 0 };
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function seed(tables: Record<string, Row[]>) {
   state.tables = tables;
@@ -21,82 +23,87 @@ export function resetState(tables: Record<string, Row[]> = {}) {
   seed(tables);
 }
 
-function projetar(linhas: Row[], colunas: string): Row[] {
-  if (colunas.trim() === "*") return linhas;
-  const pedidas = colunas.split(",").map((c) => c.trim()).filter(Boolean);
-  return linhas.map((linha) =>
-    Object.fromEntries(pedidas.filter((c) => c in linha).map((c) => [c, linha[c]])),
-  );
-}
-
-function erroDe(tabela: string) {
-  const codigo = state.erros[tabela];
-  return codigo ? { code: codigo, message: `erro simulado em ${tabela}` } : null;
-}
-
-function novoId() {
-  state.sequencia += 1;
-  const n = String(state.sequencia).padStart(12, "0");
-  return `22222222-2222-4222-8222-${n}`;
-}
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function linhas(tabela: string) {
+function linhas(tabela: string): Row[] {
   if (!state.tables[tabela]) state.tables[tabela] = [];
   return state.tables[tabela];
 }
 
+function novoId(): string {
+  state.sequencia += 1;
+  return `22222222-2222-4222-8222-${String(state.sequencia).padStart(12, "0")}`;
+}
+
+type Filtro = { coluna: string; valor: unknown; tipo: "eq" | "in" };
+
 function query(tabela: string) {
-  const filtros: Array<{ coluna: string; valor: unknown; tipo: "eq" | "in" }> = [];
-  let colunas = "*";
+  const filtros: Filtro[] = [];
+  let colunas: string | null = null;
   let acao: "select" | "update" | "insert" = "select";
   let valores: Row | Row[] | null = null;
   let quantos: "many" | "single" | "maybeSingle" = "many";
 
-  const aplicar = (linha: Row) =>
+  const casar = (linha: Row) =>
     filtros.every((f) =>
-      f.tipo === "eq" ? linha[f.coluna] === f.valor : (f.valor as unknown[]).includes(linha[f.coluna]),
+      f.tipo === "eq"
+        ? linha[f.coluna] === f.valor
+        : (f.valor as unknown[]).includes(linha[f.coluna])
     );
 
+  const projetar = (entradas: Row[]) => {
+    if (!colunas || colunas.trim() === "*") return entradas;
+    const pedidas = colunas
+      .split(",")
+      .map((c) => c.trim())
+      .filter(Boolean);
+    return entradas.map((linha) => Object.fromEntries(pedidas.map((c) => [c, linha[c]])));
+  };
+
   const executar = (): { data: unknown; error: unknown; count?: number } => {
-    const erro = erroDe(tabela);
-    if (erro) return { data: null, error: erro };
+    const codigo = state.erros[tabela];
+    if (codigo)
+      return { data: null, error: { code: codigo, message: `erro simulado em ${tabela}` } };
 
     if (acao === "insert") {
       const entradas = (Array.isArray(valores) ? valores : [valores]) as Row[];
-      const gravadas = entradas.map((linha) => ({ id: linha.id ?? novoId(), ...linha }));
+
+      // mobile_activity_logs.device_id e uuid com FK: valor textual ou ausente
+      // e recusado pelo Postgres (22P02). E o bug que a edge tinha.
       if (
         tabela === "mobile_activity_logs" &&
-        entradas.some((linha) => !UUID.test(String(linha.device_id ?? "")))
+        entradas.some((l) => !UUID.test(String(l.device_id ?? "")))
       ) {
-        // imita a coluna uuid com FK: device_id ausente, textual ou de outro
-        // aparelho seria recusado pelo Postgres
-        return { data: null, error: { code: "22P02", message: "invalid input syntax for type uuid" } };
+        return {
+          data: null,
+          error: { code: "22P02", message: "invalid input syntax for type uuid" },
+        };
       }
+
+      const gravadas = entradas.map((linha) => ({ ...linha, id: linha.id ?? novoId() }));
       linhas(tabela).push(...gravadas);
-      return { data: projetar(gravadas, colunas), error: null };
+      const saida = projetar(gravadas);
+      return { data: quantos === "many" ? saida : (saida[0] ?? null), error: null };
     }
 
-    let resultado = linhas(tabela).filter(aplicar);
+    let resultado = linhas(tabela).filter(casar);
 
     if (acao === "update") {
       const mudanca = valores as Row;
       resultado.forEach((linha) => Object.assign(linha, mudanca));
-      return { data: projetar(resultado, colunas), error: null };
+      const saida = projetar(resultado);
+      return { data: quantos === "many" ? saida : (saida[0] ?? null), error: null };
     }
 
-    resultado = projetar(resultado, colunas);
+    resultado = projetar(resultado);
 
     if (quantos === "single") {
       if (resultado.length !== 1) {
-        return { data: null, error: { code: "PGRST116", message: "no rows" } };
+        return { data: null, error: { code: "PGRST116", message: "esperava exatamente 1 linha" } };
       }
       return { data: resultado[0], error: null };
     }
     if (quantos === "maybeSingle") {
       if (resultado.length > 1) {
-        return { data: null, error: { code: "PGRST116", message: "multiple rows" } };
+        return { data: null, error: { code: "PGRST116", message: "mais de uma linha" } };
       }
       return { data: resultado[0] ?? null, error: null };
     }
@@ -106,11 +113,14 @@ function query(tabela: string) {
 
   const builder: Record<string, unknown> = {
     then(resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) {
-      return Promise.resolve(executar()).then(resolve, reject);
+      try {
+        return Promise.resolve(executar()).then(resolve, reject);
+      } catch (erro) {
+        return Promise.reject(erro).then(resolve, reject);
+      }
     },
     select(colunasEscolhidas?: string) {
       if (typeof colunasEscolhidas === "string") colunas = colunasEscolhidas;
-      if (acao !== "insert" && acao !== "update") acao = "select";
       return builder;
     },
     eq(coluna: string, valor: unknown) {

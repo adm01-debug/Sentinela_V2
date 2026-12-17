@@ -83,7 +83,6 @@ Deno.test({
       location: { latitude: -23.5, longitude: -46.6, accuracy: 10 },
     });
 
-    if (status !== 200) console.log("DEBUG", status, JSON.stringify(corpo));
     assertEquals(status, 200);
     assertEquals(corpo.success, true);
     assertEquals(corpo.activities_recorded, 1);
@@ -147,7 +146,7 @@ Deno.test({
             is_active: true,
           },
         ],
-      }),
+      })
     );
 
     await chamar({ location: { latitude: 1, longitude: 2 } });
@@ -172,7 +171,7 @@ Deno.test({
             employee_name: "Outro Funcionario",
           },
         ],
-      }),
+      })
     );
 
     const { status, corpo } = await chamar({ location: { latitude: 1, longitude: 2 } });
@@ -242,7 +241,7 @@ Deno.test({
   fn: async () => {
     seed(tabelas());
     const { status } = await chamar({ location: { latitude: 999, longitude: 0 } });
-    assertEquals(status, 400);
+    assertEquals(status, 422);
   },
 });
 
@@ -273,7 +272,10 @@ Deno.test({
     });
 
     assertEquals(corpo.activities_recorded, 2);
-    assertEquals(state.tables.mobile_activity_logs.map((l) => l.activity_type), ["app_usage", "app_usage"]);
+    assertEquals(
+      state.tables.mobile_activity_logs.map((l) => l.activity_type),
+      ["app_usage", "app_usage"]
+    );
   },
 });
 
@@ -287,13 +289,8 @@ Deno.test({
         method: "POST",
         headers: { "content-type": "application/json", "x-agent-key": CHAVE },
         body: "{quebrado",
-      }),
+      })
     );
     assertEquals(resposta.status, 400);
   },
-});
-
-Deno.test("DEBUG validacao", () => {
-  const { validateInput } = (globalThis as Record<string, unknown>).__validation as never;
-  console.log("DEBUG VALIDATION", JSON.stringify(validateInput));
 });

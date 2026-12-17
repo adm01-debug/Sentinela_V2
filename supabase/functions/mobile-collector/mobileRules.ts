@@ -28,7 +28,7 @@ export async function hashAgentKey(chave: string): Promise<string> {
 export function identificadorDoAparelho(
   companyId: string | null,
   deviceName: string | null,
-  keyName: string,
+  keyName: string
 ): string {
   const base = (deviceName || keyName || "").trim() || "aparelho";
   return companyId ? `${companyId}:${base}` : base;
@@ -69,7 +69,7 @@ export function registrosDeAtividade(
     location?: { latitude: number; longitude: number; accuracy?: number; altitude?: number };
     apps?: Array<{ package_name: string; app_name: string; usage_time?: number }>;
   },
-  recordedAt: string,
+  recordedAt: string
 ): Array<Record<string, unknown>> {
   const linhas: Array<Record<string, unknown>> = [];
 
@@ -118,7 +118,7 @@ export function payloadDoAparelho(
   payload: {
     location?: { latitude: number; longitude: number };
   },
-  now: string,
+  now: string
 ): Record<string, unknown> {
   const corpo: Record<string, unknown> = {
     device_id: deviceId,
@@ -136,9 +136,10 @@ export function payloadDoAparelho(
 }
 
 /** Resumo por app, usado no retorno e nos testes. */
-export function resumoDeApps(
-  apps: Array<{ app_name: string; usage_time?: number }> | undefined,
-): { total: number; segundos: number } {
+export function resumoDeApps(apps: Array<{ app_name: string; usage_time?: number }> | undefined): {
+  total: number;
+  segundos: number;
+} {
   const lista = apps ?? [];
   return {
     total: lista.length,
