@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 1 |
+| branches | 2 |
 
 ```json
 {
@@ -19,6 +19,14 @@
     "walg_enabled": true
   },
   "branches": [
+    {
+      "git_branch": "copilot/feat-agent-collector-1218",
+      "id": "bd29b0c7-8ad0-40a7-9759-e20ee39e95a1",
+      "is_default": false,
+      "name": "copilot/feat-agent-collector-1218",
+      "persistent": false,
+      "status": "CREATING_PROJECT"
+    },
     {
       "git_branch": "main",
       "id": "cddd0f0b-cddc-4540-97b5-c4d513bc3d20",
