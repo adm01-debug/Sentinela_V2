@@ -10,6 +10,17 @@ import {
   sendWebPush,
   type WebPushPayload,
 } from "../_shared/webPush.ts";
+import {
+  AUTH_USERS_PER_PAGE,
+  alcancaTerceiros,
+  ELEVATED_ROLES,
+  emailsProcurados,
+  fimDaPaginacao,
+  identificadorDeLimite,
+  MAX_AUTH_USERS_PAGES,
+  podeDisparar,
+  tagValida,
+} from "./pushRules.ts";
 
 /**
  * Entrega de push para o navegador (Web Push/VAPID) e, quando existir token
@@ -34,12 +45,7 @@ const corsHeaders = {
 
 // Papeis que podem disparar push para outra pessoa. Valores conforme o enum
 // public.app_role (o enum tem variantes em maiuscula, por isso os dois).
-const ELEVATED_ROLES = ["admin", "Admin", "Manager"];
-const MAX_AUTH_USERS_PAGES = 5;
-const AUTH_USERS_PER_PAGE = 1000;
 const TTL_SECONDS = 3600;
-// RFC 8030: topic aceita [A-Za-z0-9-_] com ate 32 caracteres.
-const TOPIC_PATTERN = /^[A-Za-z0-9_-]{1,32}$/;
 
 // Mensagens prontas para os chamadores que mandam so o `type` (ex.: o hook de
 // ciencia de politica, que nunca envia title/body).
@@ -122,13 +128,7 @@ async function resolveUserIdsByEmployeeIds(
     .in("id", employeeIds);
   if (error) throw error;
 
-  const wantedEmails = new Set(
-    (employees ?? [])
-      .map((employee) =>
-        typeof employee.email === "string" ? employee.email.toLowerCase().trim() : ""
-      )
-      .filter(Boolean)
-  );
+  const wantedEmails = emailsProcurados(employees as Array<{ email?: unknown }> | null);
   if (wantedEmails.size === 0) return { userIds: [], unresolved: employeeIds.length };
 
   const found = new Map<string, string>();
@@ -143,7 +143,8 @@ async function resolveUserIdsByEmployeeIds(
       const email = user.email?.toLowerCase();
       if (email && wantedEmails.has(email) && !found.has(email)) found.set(email, user.id);
     }
-    if (users.length < AUTH_USERS_PER_PAGE || found.size === wantedEmails.size) break;
+    if (users.length < AUTH_USERS_PER_PAGE || fimDaPaginacao(page, found.size, wantedEmails.size))
+      break;
   }
 
   return { userIds: [...new Set(found.values())], unresolved: wantedEmails.size - found.size };
@@ -167,8 +168,8 @@ serve(async (req) => {
       return json({ error: "Unauthorized" }, 401);
     }
 
-    const clientIP = req.headers.get("x-forwarded-for") || "unknown";
-    const rateLimitResult = await checkRateLimit(clientIP, "send-push", 30, 60);
+    const limiteId = identificadorDeLimite(caller.user?.id, req.headers.get("x-forwarded-for"));
+    const rateLimitResult = await checkRateLimit(limiteId, "send-push", 30, 60);
     if (!rateLimitResult.allowed) {
       return json({ error: "Rate limit exceeded" }, 429);
     }
@@ -203,8 +204,18 @@ serve(async (req) => {
 
     if (!caller.isServiceRole) {
       const callerId = caller.user?.id ?? "";
-      const isSelfOnly = targetUserIds.length > 0 && targetUserIds.every((id) => id === callerId);
-      if (!isSelfOnly && !(await canTargetOthers(admin, callerId))) {
+      // device_tokens e device_id sao caminho para APARELHO, nao para pessoa:
+      // sem contar os dois aqui, `user_ids: []` + `device_tokens: [token alheio]`
+      // nao era "so ele mesmo" nem passava pelo papel -- chegava ao FCM.
+      const temAlvoFora = alcancaTerceiros({
+        targetUserIds,
+        callerId,
+        deviceTokens: legacyDeviceTokens,
+        deviceId: requestedDeviceId,
+      });
+      const decidir = (temPapelElevado: boolean) =>
+        podeDisparar({ alvoEhSoEleMesmo: false, temPapelElevado }, temAlvoFora);
+      if (!decidir(await canTargetOthers(admin, callerId))) {
         return json({ error: "Forbidden: apenas admin/gerente envia push para outra pessoa" }, 403);
       }
     }
@@ -259,10 +270,7 @@ serve(async (req) => {
       );
     }
 
-    const cleanTag =
-      validationResult.data.tag && TOPIC_PATTERN.test(validationResult.data.tag)
-        ? validationResult.data.tag
-        : undefined;
+    const cleanTag = tagValida(validationResult.data.tag);
     const payload: WebPushPayload = {
       title,
       body: messageBody,
