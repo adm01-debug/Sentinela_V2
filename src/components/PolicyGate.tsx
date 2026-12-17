@@ -1,10 +1,11 @@
 import { useState, useEffect, ReactNode } from "react";
 import { Shield, AlertTriangle, Lock } from "lucide-react";
+import { PolicyAcknowledgmentDialog } from "./PolicyAcknowledgmentDialog";
+import { EmployeeMonitoringWidget } from "./MonitoringNotice";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
-import { PolicyAcknowledgmentDialog } from "./PolicyAcknowledgmentDialog";
 
 interface PolicyGateProps {
   children: ReactNode;
@@ -147,5 +148,14 @@ export function PolicyGate({ children }: PolicyGateProps) {
     );
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      {/* Aviso continuo de monitoramento para quem executa, nao so o aceite
+          diario do dialog. O widget existia em MonitoringNotice.tsx desde antes
+          e nunca tinha chamador; aqui e o unico ponto por onde todo usuario
+          monitorado passa. Exento nao recebe: nao esta sendo monitorado. */}
+      <EmployeeMonitoringWidget />
+    </>
+  );
 }

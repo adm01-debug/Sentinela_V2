@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MemoryRouter } from "react-router-dom";
 import { PolicyGate } from "@/components/PolicyGate";
 
 const rpc = vi.fn();
@@ -24,9 +25,11 @@ vi.mock("@/lib/logger", () => ({ logger: { error: vi.fn(), warn: vi.fn(), info: 
 const renderGate = (children = <div>conteudo-protegido</div>) => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <QueryClientProvider client={qc}>
-      <PolicyGate>{children}</PolicyGate>
-    </QueryClientProvider>
+    <MemoryRouter>
+      <QueryClientProvider client={qc}>
+        <PolicyGate>{children}</PolicyGate>
+      </QueryClientProvider>
+    </MemoryRouter>
   );
 };
 
@@ -50,6 +53,32 @@ describe("PolicyGate", () => {
     renderGate();
     await waitFor(() => expect(screen.getByText("conteudo-protegido")).toBeTruthy());
     expect(rpc).toHaveBeenCalledWith("my_policy_acknowledgment_status");
+  });
+
+  it("mostra o aviso continuo de monitoramento para quem nao e isento", async () => {
+    rpc.mockResolvedValue({
+      data: [
+        {
+          has_acknowledged_today: true,
+          last_acknowledged_at: "2026-11-22T10:00:00Z",
+          is_exempt: false,
+        },
+      ],
+      error: null,
+    });
+    renderGate();
+    await waitFor(() => expect(screen.getByText("conteudo-protegido")).toBeTruthy());
+    expect(screen.getByText(/Monitoramento ativo/i)).toBeTruthy();
+  });
+
+  it("nao mostra o aviso de monitoramento para usuario isento", async () => {
+    rpc.mockResolvedValue({
+      data: [{ has_acknowledged_today: false, last_acknowledged_at: null, is_exempt: true }],
+      error: null,
+    });
+    renderGate();
+    await waitFor(() => expect(screen.getByText("conteudo-protegido")).toBeTruthy());
+    expect(screen.queryByText(/Monitoramento ativo/i)).toBeNull();
   });
 
   it("bloqueia quando nao ha aceite hoje", async () => {
