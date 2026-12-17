@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c33d953f48894ca8a163d93e58223bdddb066651",
+  "sha": "e78e562da21eb1ab0b7c86a27a1b27ccc18a2fb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 10:41 UTC",
-  "files_total": 1767,
-  "code_files": 1416,
-  "code_lines": 226200
+  "generated_at": "2026-12-17 10:45 UTC",
+  "files_total": 1769,
+  "code_files": 1418,
+  "code_lines": 226465
  },
  "version": "1.3.2",
- "facts_hash": "fc36381a6e672710",
+ "facts_hash": "8771f21509c12fc1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 657,
+   ".ts": 659,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -36276,8 +36276,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 207,
-   "lines": 33383,
+   "files": 209,
+   "lines": 33648,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36372,6 +36372,7 @@
     "violationEmail.ts: AlertLocale, ViolationEmailData, resolveLocale, escapeHtml, buildViolationEmail",
     "webPush.ts: VapidJwkPair, base64UrlToBytes, bytesToBase64Url, buildVapidJwkPair, VapidConfig, readVapidConfig",
     "whatsapp-evolution.ts: EvolutionConfig, EvolutionEnvelope, toEvJid, extractEvMessageId, buildEvMediaBody",
+    "ackRules.ts: AcaoDeReconhecimento, nomeDoAgente, filtroDeNome, ChaveDeAgente, ViolacaoParaEscopo, violacaoDoAgente",
     "index.ts: handleRequest",
     "auth.ts: requireUserOrServiceRole, callerCompanyId",
     "db.ts: Row, Call, state, resetState, createClient, inserts",
@@ -36385,8 +36386,7 @@
     "auth.ts: requireUserOrServiceRole, callerCompanyId",
     "db.ts: Row, Call, state, resetState, createClient, deletes",
     "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit",
-    "serve.ts: serve",
-    "policySyncRules.ts: TETO_CAPTURA_MINUTOS, PISO_CAPTURA_MINUTOS, CAPTURA_PADRAO_MINUTOS, TETO_PATTERN, TETO_ITENS_SCOPE, TETO_ITENS_KEYWORDS"
+    "serve.ts: serve"
    ],
    "docs": [
     "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
@@ -36454,6 +36454,8 @@
     "supabase/functions/_shared/webPush_test.ts",
     "supabase/functions/_shared/whatsapp-evolution.ts",
     "supabase/functions/_shared/whatsapp-evolution_test.ts",
+    "supabase/functions/acknowledge-violation/ackRules.ts",
+    "supabase/functions/acknowledge-violation/ackRules_test.ts",
     "supabase/functions/acknowledge-violation/index.ts",
     "supabase/functions/admin-invite-user/index.ts",
     "supabase/functions/admin-remove-user/behavior_test.ts",
@@ -36481,9 +36483,7 @@
     "supabase/functions/check-geofence/index.ts",
     "supabase/functions/data-retention-enforcer/index.ts",
     "supabase/functions/data-retention-enforcer/retentionRules.ts",
-    "supabase/functions/data-retention-enforcer/retentionRules_test.ts",
-    "supabase/functions/delete-user-data/behavior_test.ts",
-    "supabase/functions/delete-user-data/contract_test.ts"
+    "supabase/functions/data-retention-enforcer/retentionRules_test.ts"
    ]
   },
   {
@@ -41336,7 +41336,7 @@
     "file": "supabase/functions/acknowledge-violation/index.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ violation_id: z.string().uuid(), action: z.enum(['notified', 'acknowledged']), reason: z.string().max(2000).optional(), device: z.string().max(200).optional(), }",
+    "body": "{ violation_id: z.string().uuid(), action: z.enum([\"notified\", \"acknowledged\"]), reason: z.string().max(2000).optional(), device: z.string().max(200).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -42891,6 +42891,11 @@
     "file": "supabase/functions/_shared/violationEmail.ts",
     "name": "AlertLocale",
     "values": "pt-BR | en-US | es"
+   },
+   {
+    "file": "supabase/functions/acknowledge-violation/ackRules.ts",
+    "name": "AcaoDeReconhecimento",
+    "values": "notified | acknowledged"
    },
    {
     "file": "supabase/functions/data-retention-enforcer/retentionRules.ts",
@@ -46210,6 +46215,10 @@
    {
     "file": "supabase/functions/_shared/whatsapp-evolution_test.ts",
     "text": "Um envelope com key vazia nao pode mascarar o id que vem depois."
+   },
+   {
+    "file": "supabase/functions/acknowledge-violation/ackRules.ts",
+    "text": "ciencia, entao ela nao pode ser reescrita."
    },
    {
     "file": "supabase/functions/admin-remove-user/behavior_test.ts",
@@ -117458,9 +117467,38 @@
     "Um envelope com key vazia nao pode mascarar o id que vem depois."
    ]
   },
+  "supabase/functions/acknowledge-violation/ackRules.ts": {
+   "path": "supabase/functions/acknowledge-violation/ackRules.ts",
+   "lines": 122,
+   "exports": [
+    "type AcaoDeReconhecimento",
+    "function nomeDoAgente",
+    "function filtroDeNome",
+    "interface ChaveDeAgente",
+    "interface ViolacaoParaEscopo",
+    "function violacaoDoAgente",
+    "interface DecisaoDeReconhecimento",
+    "function corpoDoAck",
+    "function decisaoDoUpdate",
+    "function resumoDoAck"
+   ],
+   "enums": [
+    {
+     "name": "AcaoDeReconhecimento",
+     "values": "notified | acknowledged"
+    }
+   ],
+   "rule_comments": [
+    "ciencia, entao ela nao pode ser reescrita."
+   ]
+  },
+  "supabase/functions/acknowledge-violation/ackRules_test.ts": {
+   "path": "supabase/functions/acknowledge-violation/ackRules_test.ts",
+   "lines": 104
+  },
   "supabase/functions/acknowledge-violation/index.ts": {
    "path": "supabase/functions/acknowledge-violation/index.ts",
-   "lines": 189,
+   "lines": 209,
    "tables": [
     {
      "table": "agent_keys",
@@ -117473,6 +117511,10 @@
     {
      "table": "security_violations",
      "op": "update"
+    },
+    {
+     "table": "security_violations",
+     "op": "select"
     },
     {
      "table": "settings_audit_log",
@@ -117489,6 +117531,7 @@
     ],
     "security_violations": [
      "company_id",
+     "employee_ack_signature",
      "employee_acknowledged_at",
      "employee_name",
      "id"
@@ -117505,7 +117548,7 @@
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ violation_id: z.string().uuid(), action: z.enum(['notified', 'acknowledged']), reason: z.string().max(2000).optional(), device: z.string().max(200).optional(), }",
+     "body": "{ violation_id: z.string().uuid(), action: z.enum([\"notified\", \"acknowledged\"]), reason: z.string().max(2000).optional(), device: z.string().max(200).optional(), }",
      "refines": [],
      "chain": []
     }
@@ -120581,7 +120624,7 @@
   },
   "supabase/functions/pending-employee-violations/index.ts": {
    "path": "supabase/functions/pending-employee-violations/index.ts",
-   "lines": 72,
+   "lines": 91,
    "tables": [
     {
      "table": "agent_keys",
@@ -120604,6 +120647,7 @@
      "created_at",
      "description",
      "employee_acknowledged_at",
+     "employee_name",
      "employee_notified_at",
      "id",
      "policy_name",
@@ -124620,10 +124664,22 @@
   }
  },
  "git": {
-  "sha": "c33d953f48894ca8a163d93e58223bdddb066651",
+  "sha": "e78e562da21eb1ab0b7c86a27a1b27ccc18a2fb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "e78e562da",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): reconhecimento de violacao deixa de recusar o colaborador com acento e de reescrever a assinatura (#755)",
+    "files": [
+     "supabase/functions/acknowledge-violation/ackRules.ts",
+     "supabase/functions/acknowledge-violation/ackRules_test.ts",
+     "supabase/functions/acknowledge-violation/index.ts",
+     "supabase/functions/pending-employee-violations/index.ts"
+    ]
+   },
    {
     "sha": "c33d953f4",
     "date": "2026-12-17",
@@ -124963,17 +125019,6 @@
      "supabase/functions/summarize-activity/summaryRules.ts",
      "supabase/functions/summarize-activity/summaryRules_test.ts"
     ]
-   },
-   {
-    "sha": "796e98d0c",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): DLP de arquivo passa a valer pela politica mais severa, nao pela ordem do banco (#725)",
-    "files": [
-     "supabase/functions/ingest-file-transfer/dlpTransferRules.ts",
-     "supabase/functions/ingest-file-transfer/dlpTransferRules_test.ts",
-     "supabase/functions/ingest-file-transfer/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -125004,6 +125049,22 @@
    [
     "supabase/functions/check-geofence/index.ts",
     2
+   ],
+   [
+    "supabase/functions/acknowledge-violation/ackRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/acknowledge-violation/ackRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/acknowledge-violation/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/pending-employee-violations/index.ts",
+    1
    ],
    [
     "supabase/functions/get-mapbox-token/index.ts",
@@ -125039,22 +125100,6 @@
    ],
    [
     "supabase/functions/siem-forwarder/forwardRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/siem-forwarder/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/data-retention-enforcer/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/data-retention-enforcer/retentionRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/data-retention-enforcer/retentionRules_test.ts",
     1
    ]
   ]

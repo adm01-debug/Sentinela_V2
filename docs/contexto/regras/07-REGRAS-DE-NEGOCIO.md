@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c33d953f48` · branch `main` · 2026-12-17 10:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e78e562da2` · branch `main` · 2026-12-17 10:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1240,6 +1240,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Severidade | warning \| critical \| breached | `supabase/functions/_shared/slackReplay.ts` |
 | STATUS_SEM_RETRY | 400, 403, 404, 410 | `supabase/functions/_shared/slackReplay.ts` |
 | AlertLocale | pt-BR \| en-US \| es | `supabase/functions/_shared/violationEmail.ts` |
+| AcaoDeReconhecimento | notified \| acknowledged | `supabase/functions/acknowledge-violation/ackRules.ts` |
 | SituacaoAlvo | ok \| vazio \| truncado \| erro | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
 | SeveridadeContestacao | warning \| critical \| breached | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | RECURSOS_PERMITIDOS | "employees", "activities", "violations", "devices", "keystroke_logs", "click_logs", | `supabase/functions/export-data/exportRules.ts` |
@@ -1614,7 +1615,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **BodySchema** (`supabase/functions/acknowledge-violation/index.ts`, z.object):
   ```ts
-  { violation_id: z.string().uuid(), action: z.enum(['notified', 'acknowledged']), reason: z.string().max(2000).optional(), device: z.string().max(200).optional(), }
+  { violation_id: z.string().uuid(), action: z.enum(["notified", "acknowledged"]), reason: z.string().max(2000).optional(), device: z.string().max(200).optional(), }
   ```
 - **InviteSchema** (`supabase/functions/admin-invite-user/index.ts`, z.object):
   ```ts
@@ -3628,6 +3629,7 @@ _nenhum item encontrado_
 | VALIDATION HELPER | `supabase/functions/_shared/validation.ts` |
 | LID tem 14+ digitos: nao pode virar numero de celular. | `supabase/functions/_shared/whatsapp-evolution_test.ts` |
 | Um envelope com key vazia nao pode mascarar o id que vem depois. | `supabase/functions/_shared/whatsapp-evolution_test.ts` |
+| ciencia, entao ela nao pode ser reescrita. | `supabase/functions/acknowledge-violation/ackRules.ts` |
 | zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem | `supabase/functions/admin-remove-user/behavior_test.ts` |
 | na validacao, antes de chegar ao switch. | `supabase/functions/agent-collector/contract_test.ts` |
 | VALIDATION SCHEMAS | `supabase/functions/agent-collector/index.ts` |
@@ -3761,5 +3763,4 @@ _nenhum item encontrado_
 | 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de | `supabase/functions/upload-recording-chunk/index.ts` |
 | 3. Validação de entrada | `supabase/functions/upload-recording-chunk/index.ts` |
 | o teto de texto arredonda para cima: nao pode cortar um payload que cabe | `supabase/functions/upload-recording-chunk/uploadRules_test.ts` |
-| Rate-limit by IP to prevent brute-force enumeration of agent keys | `supabase/functions/validate-agent-key/index.ts` |
-| … +5 linhas — lista completa em `context.json` | |
+| … +6 linhas — lista completa em `context.json` | |
