@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ac13e359ea0cda8672ea91922c2799f099243779",
+  "sha": "d061df9db338cf88c1abd704ab5f5fbb0bd1627e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 11:08 UTC",
-  "files_total": 1781,
-  "code_files": 1430,
-  "code_lines": 227928
+  "generated_at": "2026-12-17 11:13 UTC",
+  "files_total": 1785,
+  "code_files": 1434,
+  "code_lines": 228506
  },
  "version": "1.3.2",
- "facts_hash": "b6b0e671d4b6ff17",
+ "facts_hash": "28cc0e09c7189730",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 671,
+   ".ts": 675,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -30262,7 +30262,7 @@
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    },
    {
     "name": "behavior-pattern",
@@ -31601,9 +31601,7 @@
      "WHATSAPP_ACCESS_TOKEN",
      "WHATSAPP_PHONE_NUMBER_ID"
     ],
-    "external": [
-     "https://graph.facebook.com/v18.0/${phoneNumberId}/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -36273,8 +36271,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 221,
-   "lines": 35111,
+   "files": 225,
+   "lines": 35689,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36375,6 +36373,7 @@
     "db.ts: Row, Call, state, resetState, createClient, inserts",
     "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit",
     "serve.ts: serve",
+    "gamificationRules.ts: MAX_PONTOS_POR_PREMIO, XP_POR_NIVEL, FUSO, diaDeAtividade, ProgressoAtual, ProgressoNovo",
     "patternRules.ts: FaixaHoraria, PERIODO_PADRAO_DIAS, PERIODO_MAXIMO_DIAS, normalizarPeriodo, inicioDaJanela, FUSO_ANALISE",
     "baselineRules.ts: PAGINA_EMPLOYEES, TETO_EMPLOYEES, padraoDeBusca, nomeCombina, filtrarPorNome, BaselineGravavel",
     "geoRules.ts: Ponto, RAIO_TERRA_METROS, distanciaMetros, pontoDentroDoPoligono, pontoDentroDoRaio, anelExterno",
@@ -36382,8 +36381,7 @@
     "index.ts: handleRequest",
     "auth.ts: requireUserOrServiceRole, callerCompanyId",
     "db.ts: Row, Call, state, resetState, createClient, deletes",
-    "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit",
-    "serve.ts: serve"
+    "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit"
    ],
    "docs": [
     "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
@@ -36467,6 +36465,8 @@
     "supabase/functions/agent-collector/contract_test.ts",
     "supabase/functions/agent-collector/index.ts",
     "supabase/functions/analyze-activity/index.ts",
+    "supabase/functions/award-gamification-points/gamificationRules.ts",
+    "supabase/functions/award-gamification-points/gamificationRules_test.ts",
     "supabase/functions/award-gamification-points/index.ts",
     "supabase/functions/behavior-pattern/index.ts",
     "supabase/functions/behavior-pattern/patternRules.ts",
@@ -36478,9 +36478,7 @@
     "supabase/functions/check-geofence/geoRules.ts",
     "supabase/functions/check-geofence/geoRules_test.ts",
     "supabase/functions/check-geofence/index.ts",
-    "supabase/functions/data-retention-enforcer/index.ts",
-    "supabase/functions/data-retention-enforcer/retentionRules.ts",
-    "supabase/functions/data-retention-enforcer/retentionRules_test.ts"
+    "supabase/functions/data-retention-enforcer/index.ts"
    ]
   },
   {
@@ -37086,12 +37084,11 @@
      "supabase/functions/award-gamification-points/index.ts"
     ],
     "update": [
-     "src/hooks/useGamification.ts"
+     "src/hooks/useGamification.ts",
+     "supabase/functions/award-gamification-points/index.ts"
     ],
     "insert": [
-     "src/hooks/useGamification.ts"
-    ],
-    "upsert": [
+     "src/hooks/useGamification.ts",
      "supabase/functions/award-gamification-points/index.ts"
     ]
    },
@@ -40250,8 +40247,7 @@
     "supabase/functions/send-push-notification/index.ts"
    ],
    "https://graph.facebook.com": [
-    "supabase/functions/send-whatsapp/index.ts",
-    "supabase/functions/sync-whatsapp-templates/index.ts"
+    "supabase/functions/send-whatsapp/index.ts"
    ],
    "https://nominatim.openstreetmap.org": [
     "src/components/PolicyAcknowledgmentDialog.tsx"
@@ -42895,6 +42891,11 @@
     "values": "notified | acknowledged"
    },
    {
+    "file": "supabase/functions/award-gamification-points/gamificationRules.ts",
+    "name": "DecisaoDeEscopo",
+    "values": "ok | other_company | unscoped_employee"
+   },
+   {
     "file": "supabase/functions/data-retention-enforcer/retentionRules.ts",
     "name": "SituacaoAlvo",
     "values": "ok | vazio | truncado | erro"
@@ -45480,10 +45481,6 @@
     "value": "admin"
    },
    {
-    "file": "supabase/functions/award-gamification-points/index.ts",
-    "value": "super_admin"
-   },
-   {
     "file": "supabase/functions/delete-user-data/index.ts",
     "value": "Admin"
    },
@@ -46763,7 +46760,15 @@
    },
    {
     "file": "supabase/functions/sync-whatsapp-templates/index.ts",
-    "text": "graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=100`,"
+    "text": "graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=${TEMPLATES_POR_PAGINA}`;"
+   },
+   {
+    "file": "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+    "text": "cliente): trocando o header a sincronizacao nao batia no limite."
+   },
+   {
+    "file": "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+    "text": "provedor, mas um corpo adulterado no meio do caminho nao pode virar POST"
    },
    {
     "file": "supabase/functions/trend-forecasting/forecastRules.ts",
@@ -55274,6 +55279,26 @@
     "value": "\"11111111-1111-4111-8111-111111111111\""
    },
    {
+    "file": "supabase/functions/award-gamification-points/gamificationRules.ts",
+    "name": "MAX_PONTOS_POR_PREMIO",
+    "value": "100"
+   },
+   {
+    "file": "supabase/functions/award-gamification-points/gamificationRules.ts",
+    "name": "XP_POR_NIVEL",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/award-gamification-points/gamificationRules.ts",
+    "name": "FUSO",
+    "value": "\"America/Sao_Paulo\""
+   },
+   {
+    "file": "supabase/functions/award-gamification-points/index.ts",
+    "name": "TENTATIVAS",
+    "value": "3"
+   },
+   {
     "file": "supabase/functions/behavior-pattern/patternRules.ts",
     "name": "PERIODO_PADRAO_DIAS",
     "value": "30"
@@ -55712,6 +55737,26 @@
     "file": "supabase/functions/sync-fonte-externa/index.ts",
     "name": "LOTE_ESCRITA",
     "value": "500"
+   },
+   {
+    "file": "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+    "name": "TEMPLATES_POR_PAGINA",
+    "value": "100"
+   },
+   {
+    "file": "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+    "name": "MAX_PAGINAS",
+    "value": "20"
+   },
+   {
+    "file": "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+    "name": "TAMANHO_DO_LOTE",
+    "value": "100"
+   },
+   {
+    "file": "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+    "name": "HOST_META",
+    "value": "\"graph.facebook.com\""
    },
    {
     "file": "supabase/functions/trend-forecasting/forecastRules.ts",
@@ -59718,10 +59763,10 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/award-gamification-points/index.ts",
+    "file": "supabase/functions/award-gamification-points/gamificationRules.ts",
     "field": "role",
-    "value": "super_admin",
-    "kind": "compara"
+    "value": "admin",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/award-gamification-points/index.ts",
@@ -60708,6 +60753,24 @@
     "kind": "filtra"
    },
    {
+    "file": "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+    "field": "status",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sync-whatsapp-templates/templateRules_test.ts",
+    "field": "status",
+    "value": "approved",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/upload-recording-chunk/index.ts",
     "field": "status",
     "value": "recording",
@@ -61188,6 +61251,12 @@
     "name": "gerarParP256",
     "params": "",
     "body": "const pair = await crypto.subtle.generateKey({ name: \"ECDSA\", namedCurve: \"P-256\" }, true, [ \"sign\", \"verify\", ]); const jwk = await crypto.subtle.exportKey(\"jwk\", pair.privateKey); const raw = new Uint8Array(await crypto.subtle.exportKey(\"raw\", pair.publicKey)); return { publicKey: bytesToBase64Url(raw), privateKey: jwk.d ?? \"\" };"
+   },
+   {
+    "file": "supabase/functions/award-gamification-points/gamificationRules.ts",
+    "name": "pontosValidos",
+    "params": "valor: unknown",
+    "body": "if (typeof valor !== \"number\" || !Number.isFinite(valor)) return null; const n = Math.trunc(valor); if (n !== valor || n < 1 || n > MAX_PONTOS_POR_PREMIO) return null; return n;"
    },
    {
     "file": "supabase/functions/behavior-pattern/patternRules.ts",
@@ -79570,6 +79639,7 @@
      "string": [
       "compara:src/hooks/useCommandSearch.ts",
       "compara:supabase/functions/check-geofence/geoRules.ts",
+      "compara:supabase/functions/sync-whatsapp-templates/templateRules.ts",
       "escreve:desktop-agent/src/main.ts"
      ],
      "boolean": [
@@ -80214,7 +80284,8 @@
       "escreve:src/hooks/usePasswordResetRequests.ts",
       "escreve:src/hooks/useWhatsAppIntegrationPage.ts",
       "escreve:src/hooks/useWorkSchedulesPage.ts",
-      "escreve:src/pages/TimesheetsPage.tsx"
+      "escreve:src/pages/TimesheetsPage.tsx",
+      "escreve:supabase/functions/sync-whatsapp-templates/templateRules_test.ts"
      ],
      "rejected": [
       "compara:src/components/auth/PasswordResetApprovalPanel.tsx",
@@ -80527,7 +80598,8 @@
       "escreve:supabase/functions/health-check/index.ts"
      ],
      "string": [
-      "compara:supabase/functions/live-view-agent/agentRules.ts"
+      "compara:supabase/functions/live-view-agent/agentRules.ts",
+      "compara:supabase/functions/sync-whatsapp-templates/templateRules.ts"
      ],
      "failure": [
       "escreve:supabase/functions/siem-forwarder/index.ts"
@@ -80580,6 +80652,7 @@
       "escreve:supabase/functions/admin-remove-user/behavior_test.ts",
       "escreve:supabase/functions/delete-user-data/behavior_test.ts",
       "escreve:supabase/functions/scim-v2/provisionRules_test.ts",
+      "filtra:supabase/functions/award-gamification-points/gamificationRules.ts",
       "filtra:supabase/functions/award-gamification-points/index.ts",
       "filtra:supabase/functions/send-scheduled-report/index.ts",
       "filtra:supabase/functions/send-webhook/index.ts",
@@ -80603,9 +80676,6 @@
       "compara:supabase/functions/admin-invite-user/index.ts",
       "compara:supabase/functions/admin-remove-user/index.ts",
       "compara:supabase/functions/delete-user-data/index.ts"
-     ],
-     "super_admin": [
-      "compara:supabase/functions/award-gamification-points/index.ts"
      ],
      "inactive": [
       "compara:supabase/functions/scim-v2/index.ts",
@@ -83383,6 +83453,7 @@
    "supabase/functions/admin-remove-user/index.ts",
    "supabase/functions/agent-collector/index.ts",
    "supabase/functions/analyze-activity/index.ts",
+   "supabase/functions/award-gamification-points/gamificationRules.ts",
    "supabase/functions/award-gamification-points/index.ts",
    "supabase/functions/behavior-pattern/index.ts",
    "supabase/functions/behavioral-baseline-builder/index.ts",
@@ -118112,9 +118183,67 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/award-gamification-points/gamificationRules.ts": {
+   "path": "supabase/functions/award-gamification-points/gamificationRules.ts",
+   "lines": 125,
+   "exports": [
+    "const MAX_PONTOS_POR_PREMIO",
+    "const XP_POR_NIVEL",
+    "const FUSO",
+    "function diaDeAtividade",
+    "interface ProgressoAtual",
+    "interface ProgressoNovo",
+    "function progressoDaPremiacao",
+    "function pontosValidos",
+    "type DecisaoDeEscopo",
+    "function decisaoDeEscopo",
+    "function ehAdministrador",
+    "function ehSuperAdministrador",
+    "function respostaDaPremiacao"
+   ],
+   "enums": [
+    {
+     "name": "DecisaoDeEscopo",
+     "values": "ok | other_company | unscoped_employee"
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_PONTOS_POR_PREMIO",
+     "value": "100"
+    },
+    {
+     "name": "XP_POR_NIVEL",
+     "value": "500"
+    },
+    {
+     "name": "FUSO",
+     "value": "\"America/Sao_Paulo\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "filtra"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "pontosValidos",
+     "params": "valor: unknown",
+     "body": "if (typeof valor !== \"number\" || !Number.isFinite(valor)) return null; const n = Math.trunc(valor); if (n !== valor || n < 1 || n > MAX_PONTOS_POR_PREMIO) return null; return n;"
+    }
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/award-gamification-points/gamificationRules_test.ts": {
+   "path": "supabase/functions/award-gamification-points/gamificationRules_test.ts",
+   "lines": 122
+  },
   "supabase/functions/award-gamification-points/index.ts": {
    "path": "supabase/functions/award-gamification-points/index.ts",
-   "lines": 164,
+   "lines": 215,
    "tables": [
     {
      "table": "user_roles",
@@ -118130,7 +118259,11 @@
     },
     {
      "table": "employee_points",
-     "op": "upsert"
+     "op": "select,update"
+    },
+    {
+     "table": "employee_points",
+     "op": "insert"
     },
     {
      "table": "points_history",
@@ -118166,20 +118299,18 @@
      "chain": []
     }
    ],
-   "status_values": [
+   "params": [
     {
-     "field": "role",
-     "value": "super_admin",
-     "kind": "compara"
-    },
+     "name": "TENTATIVAS",
+     "value": "3"
+    }
+   ],
+   "status_values": [
     {
      "field": "role",
      "value": "admin",
      "kind": "filtra"
     }
-   ],
-   "role_checks": [
-    "super_admin"
    ],
    "uses_service_role": true
   },
@@ -123672,7 +123803,7 @@
   },
   "supabase/functions/sync-whatsapp-templates/index.ts": {
    "path": "supabase/functions/sync-whatsapp-templates/index.ts",
-   "lines": 134,
+   "lines": 172,
    "tables": [
     {
      "table": "user_roles",
@@ -123698,9 +123829,6 @@
      "phone_number_id"
     ]
    },
-   "external_urls": [
-    "https://graph.facebook.com/v18.0/${phoneNumberId}/…"
-   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL",
@@ -123715,12 +123843,74 @@
     }
    ],
    "rule_comments": [
-    "graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=100`,"
+    "graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=${TEMPLATES_POR_PAGINA}`;"
    ],
    "pagination": [
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/sync-whatsapp-templates/templateRules.ts": {
+   "path": "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+   "lines": 148,
+   "exports": [
+    "const TEMPLATES_POR_PAGINA",
+    "const MAX_PAGINAS",
+    "const TAMANHO_DO_LOTE",
+    "interface TemplateMeta",
+    "function templatesDaPagina",
+    "function proximaPagina",
+    "function motivoDaMeta",
+    "function linhasDoUpsert",
+    "function lotes",
+    "interface TotaisDaSincronizacao",
+    "function resumoDaSincronizacao"
+   ],
+   "params": [
+    {
+     "name": "TEMPLATES_POR_PAGINA",
+     "value": "100"
+    },
+    {
+     "name": "MAX_PAGINAS",
+     "value": "20"
+    },
+    {
+     "name": "TAMANHO_DO_LOTE",
+     "value": "100"
+    },
+    {
+     "name": "HOST_META",
+     "value": "\"graph.facebook.com\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "string",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "cliente): trocando o header a sincronizacao nao batia no limite.",
+    "provedor, mas um corpo adulterado no meio do caminho nao pode virar POST"
+   ]
+  },
+  "supabase/functions/sync-whatsapp-templates/templateRules_test.ts": {
+   "path": "supabase/functions/sync-whatsapp-templates/templateRules_test.ts",
+   "lines": 94,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "escreve"
+    }
+   ]
   },
   "supabase/functions/trend-forecasting/forecastRules.ts": {
    "path": "supabase/functions/trend-forecasting/forecastRules.ts",
@@ -124972,10 +125162,24 @@
   }
  },
  "git": {
-  "sha": "ac13e359ea0cda8672ea91922c2799f099243779",
+  "sha": "d061df9db338cf88c1abd704ab5f5fbb0bd1627e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "d061df9db",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): premiacao para de perder pontos em concorrencia e sincronizacao de templates deixa de parar nos primeiros 100 (#759)",
+    "files": [
+     "supabase/functions/award-gamification-points/gamificationRules.ts",
+     "supabase/functions/award-gamification-points/gamificationRules_test.ts",
+     "supabase/functions/award-gamification-points/index.ts",
+     "supabase/functions/sync-whatsapp-templates/index.ts",
+     "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+     "supabase/functions/sync-whatsapp-templates/templateRules_test.ts"
+    ]
+   },
    {
     "sha": "ac13e359e",
     "date": "2026-12-17",
@@ -125321,18 +125525,6 @@
     "files": [
      "supabase/functions/ocr-screenshot/index.ts"
     ]
-   },
-   {
-    "sha": "cfc5af42d",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): alerta de violacao de cerca volta a chegar ao gestor (#729)",
-    "files": [
-     "supabase/functions/check-geofence/index.ts",
-     "supabase/functions/process-violation-alert/index.ts",
-     "supabase/functions/process-violation-alert/violationRules.ts",
-     "supabase/functions/process-violation-alert/violationRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -125359,6 +125551,30 @@
    [
     "desktop-agent/src/services/dlp/policySync.test.ts",
     2
+   ],
+   [
+    "supabase/functions/award-gamification-points/gamificationRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/award-gamification-points/gamificationRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/award-gamification-points/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/sync-whatsapp-templates/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/sync-whatsapp-templates/templateRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/sync-whatsapp-templates/templateRules_test.ts",
+    1
    ],
    [
     "supabase/functions/rate-limit-logs/index.ts",
@@ -125390,30 +125606,6 @@
    ],
    [
     "supabase/functions/send-email-notification/emailRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-email-notification/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-slack-notification/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-slack-notification/slackRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-slack-notification/slackRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/dlp-incident-report/incidentRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/dlp-incident-report/incidentRules_test.ts",
     1
    ]
   ]

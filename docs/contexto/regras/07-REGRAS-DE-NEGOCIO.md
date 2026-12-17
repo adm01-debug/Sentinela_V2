@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ac13e359ea` · branch `main` · 2026-12-17 11:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d061df9db3` · branch `main` · 2026-12-17 11:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -872,7 +872,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `separator` | escreve | `desktop-agent/src/main.ts` |
 | `type` | `spring` | escreve | `src/components/AppSidebar.tsx` |
 | `type` | `stats` | escreve | `src/hooks/useDashboardLayout.ts` |
-| `type` | `string` | compara, escreve | `desktop-agent/src/main.ts`<br>`src/hooks/useCommandSearch.ts`<br>`supabase/functions/check-geofence/geoRules.ts` |
+| `type` | `string` | compara, escreve | `desktop-agent/src/main.ts`<br>`src/hooks/useCommandSearch.ts`<br>`supabase/functions/check-geofence/geoRules.ts`<br>`supabase/functions/sync-whatsapp-templates/templateRules.ts` |
 | `type` | `success` | escreve | `src/components/ui/alert.tsx`<br>`src/hooks/useAlert.ts`<br>`src/types/async.types.ts` |
 | `type` | `summary` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `sync` | escreve | `src/types/integration.ts` |
@@ -920,7 +920,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `adulterado` | compara | `src/pages/admin/ForensicsPage.tsx` |
 | `status` | `all` | compara, escreve | `src/components/ViolationsDrilldownDialog.tsx`<br>`src/hooks/useDevicesPage.ts`<br>`src/hooks/usePlanChangeRequests.ts`<br>`src/hooks/useRecordingSessions.ts`<br>`src/utils/violationsPdf.ts` |
 | `status` | `allowed` | compara, escreve | `src/components/ApplicationRuleRow.tsx`<br>`src/data/settingsData.ts`<br>`src/hooks/useSettings.ts`<br>`src/pages/Settings.tsx` |
-| `status` | `approved` | compara, escreve | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/hooks/useOvertimeRequests.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/hooks/useWorkSchedulesPage.ts`<br>… +2 |
+| `status` | `approved` | compara, escreve | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/hooks/useOvertimeRequests.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/hooks/useWorkSchedulesPage.ts`<br>… +3 |
 | `status` | `archived` | escreve | `src/hooks/useBulkActions.ts` |
 | `status` | `authorizing` | compara | `src/pages/LiveViewPage.tsx` |
 | `status` | `blocked` | compara | `src/pages/Settings.tsx` |
@@ -989,7 +989,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `restore_falhou` | compara | `src/pages/admin/DisasterRecoveryPage.tsx` |
 | `status` | `sent` | compara, escreve | `src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>`supabase/functions/siem-forwarder/index.ts` |
 | `status` | `strict_ok` | compara | `src/pages/VerifyReportPage.tsx` |
-| `status` | `string` | compara | `supabase/functions/live-view-agent/agentRules.ts` |
+| `status` | `string` | compara | `supabase/functions/live-view-agent/agentRules.ts`<br>`supabase/functions/sync-whatsapp-templates/templateRules.ts` |
 | `status` | `success` | compara, escreve | `src/components/admin/SlackFallbackSettingsCard.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`src/components/ui/input.tsx`<br>`src/hooks/useSIEMPage.ts`<br>`src/pages/ScheduledReportsPage.tsx`<br>… +7 |
 | `status` | `trialing` | compara | `src/hooks/useSubscription.ts` |
 | `status` | `under_review` | compara | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useDisputeMetrics.ts`<br>`supabase/functions/escalate-dispute-sla/disputeRules.ts` |
@@ -1009,10 +1009,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `step` | `qrcode` | compara | `src/components/MFAEnroll.tsx` |
 | `step` | `verify` | compara | `src/components/security/MFAPhoneEnroll.tsx` |
 | `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/index.ts`<br>`supabase/functions/admin-remove-user/index.ts`<br>`supabase/functions/delete-user-data/index.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +15 |
+| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +16 |
 | `role` | `inactive` | compara, escreve | `supabase/functions/scim-v2/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
 | `role` | `object` | compara | `src/pages/UsersPage.tsx` |
-| `role` | `super_admin` | compara | `supabase/functions/award-gamification-points/index.ts` |
 | `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
 | `consent_state` | `denied` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
 | `consent_state` | `granted` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
@@ -1242,6 +1241,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | STATUS_SEM_RETRY | 400, 403, 404, 410 | `supabase/functions/_shared/slackReplay.ts` |
 | AlertLocale | pt-BR \| en-US \| es | `supabase/functions/_shared/violationEmail.ts` |
 | AcaoDeReconhecimento | notified \| acknowledged | `supabase/functions/acknowledge-violation/ackRules.ts` |
+| DecisaoDeEscopo | ok \| other_company \| unscoped_employee | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | SituacaoAlvo | ok \| vazio \| truncado \| erro | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
 | SeveridadeContestacao | warning \| critical \| breached | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | RECURSOS_PERMITIDOS | "employees", "activities", "violations", "devices", "keystroke_logs", "click_logs", | `supabase/functions/export-data/exportRules.ts` |
@@ -2141,6 +2141,10 @@ _nenhum item encontrado_
   ```
   const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, [ "sign", "verify", ]); const jwk = await crypto.subtle.exportKey("jwk", pair.privateKey); const raw = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey)); return { publicKey: bytesToBase64Url(raw), privateKey: jwk.d ?? "" };
   ```
+- **pontosValidos(valor: unknown)** — `supabase/functions/award-gamification-points/gamificationRules.ts`
+  ```
+  if (typeof valor !== "number" || !Number.isFinite(valor)) return null; const n = Math.trunc(valor); if (n !== valor || n < 1 || n > MAX_PONTOS_POR_PREMIO) return null; return n;
+  ```
 - **mediaValida(valores: readonly number[])** — `supabase/functions/behavior-pattern/patternRules.ts`
   ```
   const validos = valores.filter((v) => Number.isFinite(v)); if (validos.length === 0) return 0; return validos.reduce((s, v) => s + v, 0) / validos.length;
@@ -2442,6 +2446,10 @@ _nenhum item encontrado_
 | `EMOJI_PADRAO` | `":bell:"` | `supabase/functions/_shared/slackReplay.ts` |
 | `COR_PADRAO` | `"#0EA5E9"` | `supabase/functions/_shared/slackReplay.ts` |
 | `ALVO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/admin-remove-user/behavior_test.ts` |
+| `MAX_PONTOS_POR_PREMIO` | `100` | `supabase/functions/award-gamification-points/gamificationRules.ts` |
+| `XP_POR_NIVEL` | `500` | `supabase/functions/award-gamification-points/gamificationRules.ts` |
+| `FUSO` | `"America/Sao_Paulo"` | `supabase/functions/award-gamification-points/gamificationRules.ts` |
+| `TENTATIVAS` | `3` | `supabase/functions/award-gamification-points/index.ts` |
 | `PERIODO_PADRAO_DIAS` | `30` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `PERIODO_MAXIMO_DIAS` | `366` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `FUSO_ANALISE` | `"America/Sao_Paulo"` | `supabase/functions/behavior-pattern/patternRules.ts` |
@@ -2530,6 +2538,10 @@ _nenhum item encontrado_
 | `AMOSTRA_MINIMA_ATIVIDADES` | `50` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | `PAGINA_FONTE` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
 | `LOTE_ESCRITA` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
+| `TEMPLATES_POR_PAGINA` | `100` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
+| `MAX_PAGINAS` | `20` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
+| `TAMANHO_DO_LOTE` | `100` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
+| `HOST_META` | `"graph.facebook.com"` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
 | `HORIZONTE_PADRAO_DIAS` | `7` | `supabase/functions/trend-forecasting/forecastRules.ts` |
 | `HORIZONTE_MAXIMO_DIAS` | `90` | `supabase/functions/trend-forecasting/forecastRules.ts` |
 | `DIAS_HISTORICO` | `30` | `supabase/functions/trend-forecasting/index.ts` |
@@ -3088,7 +3100,6 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/admin-invite-user/index.ts` |
 | `Admin` | `supabase/functions/admin-remove-user/index.ts` |
 | `admin` | `supabase/functions/admin-remove-user/index.ts` |
-| `super_admin` | `supabase/functions/award-gamification-points/index.ts` |
 | `Admin` | `supabase/functions/delete-user-data/index.ts` |
 | `admin` | `supabase/functions/delete-user-data/index.ts` |
 | `admin` | `supabase/functions/rate-limit-logs/index.ts` |
@@ -3780,4 +3791,4 @@ _nenhum item encontrado_
 | Severidade ausente/invalida nao pode sumir do relatorio: antes ela era | `supabase/functions/slack-weekly-digest/index.ts` |
 | * Limite pedido. | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | * `slice(0, limit)` recebia o valor cru do corpo: `NaN` devolvia lista vazia | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| … +15 linhas — lista completa em `context.json` | |
+| … +17 linhas — lista completa em `context.json` | |
