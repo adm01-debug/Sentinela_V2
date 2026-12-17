@@ -174,8 +174,10 @@ test("os dois edges corrigidos neste repo estão limpos — e a regressão deles
     },
     {
       caminho: "supabase/functions/dlp-incident-report/index.ts",
-      atual: /JSON\.stringify\(\{\s*error:\s*["']Internal server error["']\s*\}\)/u,
-      antigo: 'JSON.stringify({ error: err instanceof Error ? err.message : "Unknown" })',
+      // o edge responde pelo helper `json(...)`; o corpo antigo deixa de ser
+      // detectavel se a guarda parar de enxergar esse helper.
+      atual: /\bjson\(\s*\{\s*error:\s*["']Internal server error["']\s*\}/u,
+      antigo: null,
     },
   ];
   for (const { caminho, atual, antigo } of alvos) {
@@ -189,6 +191,7 @@ test("os dois edges corrigidos neste repo estão limpos — e a regressão deles
       [],
       `${caminho} nao deveria expor detalhe interno`
     );
+    if (antigo === null) continue;
     const comRegressao = fonte.replace(trecho, antigo);
     assert.notEqual(comRegressao, fonte, `${caminho}: a forma antiga precisa ser substituivel`);
     assert.equal(
@@ -321,4 +324,14 @@ test("#2880 MUTAÇÃO: os três pontos reais revertidos reprovam a varredura do 
     vazando.replace("transitionError.message", "safeDbErrorCode(transitionError)")
   );
   assert.equal(main(raiz, []), 0, "com o código saneado a varredura passa");
+});
+
+test("resposta montada com o helper json( e lida pela guarda", () => {
+  const fonte = [
+    "const { error: rpcErr } = await supabase.rpc('transition');",
+    "if (rpcErr) return json({ error: 'failed', detail: rpcErr.message }, 500);",
+  ].join("\n");
+  const achados = acharExposicoes(fonte, "edge.ts");
+  assert.equal(achados.length, 1);
+  assert.equal(achados[0].padrao, "error.message do banco na resposta");
 });

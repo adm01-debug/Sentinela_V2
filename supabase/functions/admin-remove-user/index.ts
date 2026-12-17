@@ -3,30 +3,29 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
 import { callerCompanyId, requireUserOrServiceRole } from "../_shared/auth.ts";
+import { identificadorDeLimite } from "../send-push-notification/pushRules.ts";
+import {
+  decisaoDeEscopo,
+  ehAdmin,
+  MAX_REMocoes_POR_MINUTO,
+  motivoDaRemocao,
+  podeEsgotarAdmins,
+  podeRemover,
+  respostaDaRemocao,
+} from "./removeRules.ts";
 
 // Remocao de usuario da conta (tela /users, `UsersPage` -> `useDeleteUser`).
 //
-// Antes o front apagava a linha de `profiles` direto pelo PostgREST e nao havia
-// policy de DELETE: o PostgREST apagava 0 linhas sem erro e a tela anunciava
-// "Usuario removido". Pior: apagar so `profiles` nao tira o acesso, porque o
-// login vive em `auth.users` e o app autentica por `auth.users` + `user_roles`.
-//
-// Aqui a remocao e de verdade: `auth.admin.deleteUser` apaga o login e o
-// cascade de `profiles.id`/`user_roles.user_id` (ambos
-// `REFERENCES auth.users(id) ON DELETE CASCADE`) limpa o resto. `user_companies`
-// nao tem FK para `auth.users`, entao e apagada na mao.
-//
-// Quem pode: admin (`user_roles`) da mesma empresa do alvo. Ninguem remove a si
-// mesmo por aqui.
+// `auth.admin.deleteUser` apaga o login e o cascade de `profiles.id` /
+// `user_roles.user_id` limpa o resto. `user_companies` nao tem FK para
+// `auth.users`, entao e apagada na mao.
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const RemoveSchema = z.object({
-  user_id: z.string().uuid(),
-});
+const RemoveSchema = z.object({ user_id: z.string().uuid() });
 
 export const handleRequest = async (req: Request): Promise<Response> => {
   const respond = (body: unknown, status = 200) =>
@@ -40,8 +39,22 @@ export const handleRequest = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const clientIP = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-    const rateLimitResult = await checkRateLimit(clientIP, "admin-remove-user", 5, 60);
+    let user;
+    try {
+      ({ user } = await requireUserOrServiceRole(req));
+    } catch {
+      user = null;
+    }
+    if (!user) return respond({ error: "Unauthorized" }, 401);
+
+    // Cota por usuario: o IP vinha do header do proprio cliente e todos atras
+    // do mesmo NAT dividiam o limite.
+    const rateLimitResult = await checkRateLimit(
+      identificadorDeLimite(user.id, req.headers),
+      "admin-remove-user",
+      MAX_REMocoes_POR_MINUTO,
+      60
+    );
     if (!rateLimitResult.allowed) {
       return respond(
         { error: "Rate limit exceeded", retry_after: rateLimitResult.retryAfter },
@@ -49,18 +62,11 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       );
     }
 
-    const { user } = await requireUserOrServiceRole(req);
-    if (!user) {
-      return respond({ error: "Unauthorized" }, 401);
-    }
-
     const payload = RemoveSchema.safeParse(await req.json().catch(() => null));
-    if (!payload.success) {
-      return respond({ error: "Invalid payload", details: payload.error.flatten() }, 400);
-    }
+    if (!payload.success) return respond({ error: "invalid_payload" }, 400);
     const targetId = payload.data.user_id;
 
-    if (targetId === user.id) {
+    if (!podeRemover(user.id, targetId)) {
       return respond({ error: "Nao e possivel remover o proprio usuario" }, 400);
     }
 
@@ -74,17 +80,12 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       .select("role")
       .eq("user_id", user.id);
 
+    // Erro de banco nao e "nao e admin".
     if (rolesError) {
-      return respond({ error: "Falha ao validar permissao" }, 500);
+      console.error("admin-remove-user papeis:", rolesError.message);
+      return respond({ error: "role_lookup_failed" }, 503);
     }
-
-    // `user_roles.role` guarda mais valores que a migration original (o tipo
-    // gerado em src/integrations/supabase/types.ts lista admin, user, Admin,
-    // Analyst, Manager, User) e o AdminGuard aceita 'admin' e 'Admin'.
-    const isAdmin = (callerRoles ?? []).some(
-      (row: { role: string }) => row.role === "admin" || row.role === "Admin"
-    );
-    if (!isAdmin) {
+    if (!ehAdmin((callerRoles ?? []).map((row: { role: string }) => String(row.role)))) {
       return respond({ error: "Apenas admin pode remover usuario" }, 403);
     }
 
@@ -96,15 +97,45 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       .eq("user_id", targetId);
 
     if (linkError) {
-      return respond({ error: "Falha ao consultar o usuario" }, 500);
+      console.error("admin-remove-user vinculos:", linkError.message);
+      return respond({ error: "link_lookup_failed" }, 503);
     }
 
     const companies = (targetLinks ?? []).map((row: { company_id: string }) => row.company_id);
-    if (!companies.length) {
-      return respond({ error: "Usuario nao encontrado" }, 404);
+    const escopo = decisaoDeEscopo(callerCompany, companies);
+    if (escopo === "no_caller_company") {
+      return respond({ error: "Voce nao esta vinculado a uma empresa" }, 400);
     }
-    if (callerCompany && !companies.includes(callerCompany)) {
+    if (escopo !== "ok") {
       return respond({ error: "Usuario de outra empresa" }, 403);
+    }
+
+    // Remover o ultimo admin deixaria a conta sem ninguem para convidar,
+    // remover e premiar; antes isso passava sem checagem.
+    const { data: alvoRoles, error: alvoRolesError } = await admin
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", targetId);
+    if (alvoRolesError) {
+      console.error("admin-remove-user papeis do alvo:", alvoRolesError.message);
+      return respond({ error: "role_lookup_failed" }, 503);
+    }
+    const alvoEhAdmin = ehAdmin((alvoRoles ?? []).map((row: { role: string }) => String(row.role)));
+
+    if (alvoEhAdmin) {
+      const { data: irmaos, error: irmaosError } = await admin
+        .from("user_companies")
+        .select("user_id, user_roles!inner(role)")
+        .in("company_id", companies)
+        .in("user_roles.role", ["admin", "Admin"])
+        .neq("user_id", targetId);
+      if (irmaosError) {
+        console.error("admin-remove-user admins da empresa:", irmaosError.message);
+        return respond({ error: "role_lookup_failed" }, 503);
+      }
+      if (podeEsgotarAdmins((irmaos ?? []).length, alvoEhAdmin)) {
+        return respond({ error: "last_admin_of_company" }, 409);
+      }
     }
 
     const { error: unlinkError } = await admin
@@ -112,13 +143,12 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       .delete()
       .eq("user_id", targetId);
     if (unlinkError) {
-      return respond({ error: "Falha ao desvincular empresa" }, 500);
+      console.error("admin-remove-user desvinculo:", unlinkError.message);
+      return respond({ error: "unlink_failed" }, 503);
     }
 
     // Os dados que identificam o removido somem no deleteUser (cascade), entao
-    // sao lidos antes. Sem isso a tela dizia "Usuario removido" e o sistema
-    // ficava sem saber quem saiu, quando e por quem - ao contrario do SCIM,
-    // que preserva historico marcando `deprovisioned_at`.
+    // sao lidos antes.
     const { data: alvo } = await admin
       .from("profiles")
       .select("email, full_name, department")
@@ -132,7 +162,10 @@ export const handleRequest = async (req: Request): Promise<Response> => {
 
     const { error: deleteError } = await admin.auth.admin.deleteUser(targetId);
     if (deleteError) {
-      return respond({ error: deleteError.message }, 500);
+      // A mensagem do provedor nao vai para a tela.
+      const motivo = motivoDaRemocao(deleteError.message);
+      console.error("admin-remove-user delete:", motivo.error);
+      return respond({ error: motivo.error }, motivo.status);
     }
 
     const { error: auditError } = await admin.from("audit_logs").insert({
@@ -151,12 +184,13 @@ export const handleRequest = async (req: Request): Promise<Response> => {
         company_ids: companies,
       },
     });
+    if (auditError) console.error("admin-remove-user auditoria:", auditError.message);
 
-    return respond({ success: true, removed_user_id: targetId, audit_logged: !auditError });
+    const resposta = respostaDaRemocao({ removeu: true, auditado: !auditError });
+    return respond({ ...resposta.body, removed_user_id: targetId }, resposta.status);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Erro interno";
-    const status = message.includes("authorization") || message.includes("token") ? 401 : 500;
-    return respond({ error: message }, status);
+    console.error("admin-remove-user error:", error);
+    return respond({ error: "Internal server error" }, 500);
   }
 };
 

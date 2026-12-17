@@ -11,7 +11,9 @@ export type Call = {
 
 export const state: {
   tables: Record<string, Row[]>;
+  /** Aceita o nome antigo (`company`) e o novo (`companyId`). */
   company: string | null;
+  companyId?: string | null;
   authenticated: boolean;
   calls: Call[];
   adminId: string;
@@ -30,6 +32,7 @@ export const state: {
 export function resetState(seed: Record<string, Row[]>) {
   state.tables = seed;
   state.company = "company-1";
+  state.companyId = undefined;
   state.authenticated = true;
   state.calls = [];
   state.adminId = "admin-1";
@@ -49,6 +52,17 @@ function query(table: string) {
     },
     eq(column: string, value: unknown) {
       filters.push([column, value]);
+      return builder;
+    },
+    neq(column: string, value: unknown) {
+      filters.push([`neq:${column}`, value]);
+      return builder;
+    },
+    in(column: string, values: unknown[]) {
+      filters.push([`in:${column}`, values]);
+      return builder;
+    },
+    limit() {
       return builder;
     },
     maybeSingle() {
@@ -93,6 +107,8 @@ export function createClient() {
             : { data: { user: null }, error: { message: "invalid token" } }
         ),
       admin: {
+        // `_shared/auth.ts` faz um probe com listUsers para descobrir o papel.
+        listUsers: () => Promise.resolve({ data: { users: [] }, error: null }),
         deleteUser: (id: string) => {
           if (state.deleteUserError) {
             return Promise.resolve({ error: { message: state.deleteUserError } });

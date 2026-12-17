@@ -16,7 +16,14 @@
 import { assertEquals, assert } from "https://deno.land/std@0.168.0/testing/asserts.ts";
 import { inserts, resetState, state, type Row } from "./test_stubs/db.ts";
 
-const importMapInUse = Deno.env.get("DENO_TEST_IMPORT_MAP") === "admin-remove-user";
+// `deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui.
+const importMapInUse = (() => {
+  try {
+    return Deno.env.get("DENO_TEST_IMPORT_MAP") === "admin-remove-user";
+  } catch {
+    return false;
+  }
+})();
 const edge: { handleRequest?: (req: Request) => Promise<Response> } = importMapInUse
   ? await import("./index.ts")
   : {};

@@ -78,7 +78,7 @@ serve(async (req) => {
     .single();
 
   if (erroRun || !run) {
-    return json({ error: "Falha ao abrir o ledger", detalhe: erroRun?.message }, 500);
+    return json({ error: "ledger_open_failed" }, 500);
   }
 
   const { url, key } = envDaFonte(fonte);
