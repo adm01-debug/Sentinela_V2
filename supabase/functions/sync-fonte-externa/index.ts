@@ -2,10 +2,14 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, handleCors } from "../_shared/cors.ts";
 import { requireCronOrServiceRole } from "../_shared/auth.ts";
-
-type Fonte = "singu" | "departamento_pessoal" | "promo_gifts";
-
-const FONTES_VALIDAS: Fonte[] = ["singu", "departamento_pessoal", "promo_gifts"];
+import {
+  FONTES_VALIDAS,
+  fonteValida,
+  mascararCpf,
+  nomeDasVariaveis,
+  paraTexto,
+  type Fonte,
+} from "./syncRules.ts";
 
 /**
  * Forma minima do client que precisamos. Tipar como `SupabaseClient` de uma
@@ -24,30 +28,9 @@ interface Resultado {
 }
 
 /** Mascara o CPF preservando os 3 primeiros e os 2 ultimos digitos. */
-function mascararCpf(cpf: string | null | undefined): string | null {
-  if (!cpf) return null;
-  const digitos = cpf.replace(/\D/g, "");
-  if (digitos.length !== 11) return null;
-  return `${digitos.slice(0, 3)}.***.***-${digitos.slice(9)}`;
-}
-
-/** Junta um array da origem (TEXT[]) em texto unico; null quando vazio. */
-function paraTexto(valor: unknown): string | null {
-  if (!Array.isArray(valor) || valor.length === 0) return null;
-  return valor.filter((v) => v != null && String(v).trim() !== "").join(", ") || null;
-}
-
 function envDaFonte(fonte: Fonte): { url?: string; key?: string } {
-  if (fonte === "singu") {
-    return { url: Deno.env.get("SINGU_SUPABASE_URL"), key: Deno.env.get("SINGU_SERVICE_KEY") };
-  }
-  if (fonte === "departamento_pessoal") {
-    return { url: Deno.env.get("DP_SUPABASE_URL"), key: Deno.env.get("DP_SERVICE_KEY") };
-  }
-  return {
-    url: Deno.env.get("PROMO_GIFTS_SUPABASE_URL"),
-    key: Deno.env.get("PROMO_GIFTS_SERVICE_KEY"),
-  };
+  const nomes = nomeDasVariaveis(fonte);
+  return { url: Deno.env.get(nomes.url), key: Deno.env.get(nomes.key) };
 }
 
 function json(body: unknown, status: number): Response {
@@ -79,7 +62,7 @@ serve(async (req) => {
   }
 
   const fonte = corpo.fonte as Fonte | undefined;
-  if (!fonte || !FONTES_VALIDAS.includes(fonte)) {
+  if (!fonteValida(fonte)) {
     return json({ error: "fonte invalida", aceitas: FONTES_VALIDAS }, 400);
   }
 
