@@ -52,13 +52,16 @@ Deno.test("ocr-screenshot: sem nenhuma das tres fontes de imagem devolve 400", a
   assertEquals(corpo.error.length > 0, true);
 });
 
-Deno.test("ocr-screenshot: image_base64 acima de 5 MB e recusado antes de chamar o provedor", async () => {
-  // 5 MB de binario viram ~6,7 MB de base64; um byte a mais ja deve estourar.
-  const grande = "A".repeat(Math.ceil((5 * 1024 * 1024 * 4) / 3) + 1);
-  const resposta = await handleRequest(requisicao({ image_base64: grande }));
-  assertEquals(resposta.status, 413);
-  assertEquals((await resposta.json()).code, "image_too_large");
-});
+Deno.test(
+  "ocr-screenshot: image_base64 acima de 5 MB e recusado antes de chamar o provedor",
+  async () => {
+    // 5 MB de binario viram ~6,7 MB de base64; um byte a mais ja deve estourar.
+    const grande = "A".repeat(Math.ceil((5 * 1024 * 1024 * 4) / 3) + 1);
+    const resposta = await handleRequest(requisicao({ image_base64: grande }));
+    assertEquals(resposta.status, 413);
+    assertEquals((await resposta.json()).code, "image_too_large");
+  }
+);
 
 Deno.test("ocr-screenshot: image_url fora do storage do projeto nao vira proxy", async () => {
   const resposta = await handleRequest(
