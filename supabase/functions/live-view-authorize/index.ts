@@ -1,6 +1,12 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { buildIceServers } from '../_shared/iceServers.ts';
+import {
+  decidir,
+  expiraEm,
+  STATUS_OCUPAM_VAGA,
+  statusDoErro,
+} from './liveViewAuth.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -43,35 +49,30 @@ Deno.serve(async (req) => {
       .select('id, company_id, last_seen_at, is_active')
       .eq('id', body.agent_id)
       .maybeSingle();
-    if (agentErr || !agent) return json({ error: 'agent_not_found' }, 404);
-    if (!agent.is_active) return json({ error: 'agent_inactive' }, 409);
-
-    // Verify admin role + same company
     const [{ data: hasRole }, { data: inCompany }] = await Promise.all([
       admin.rpc('has_role', { _user_id: user.id, _role: 'admin' }),
-      admin.rpc('user_in_company', { _user_id: user.id, _company_id: agent.company_id }),
+      admin.rpc('user_in_company', { _user_id: user.id, _company_id: agent?.company_id ?? '' }),
     ]);
-    if (!hasRole || !inCompany) return json({ error: 'forbidden' }, 403);
 
-    // Rate limit: max 3 active sessions per admin, 1 per agent
     const { count: perAdmin } = await admin
       .from('live_view_sessions')
       .select('id', { count: 'exact', head: true })
       .eq('requested_by', user.id)
-      .in('status', ['pending', 'active']);
-    if ((perAdmin ?? 0) >= 3) return json({ error: 'rate_limit_admin' }, 429);
-
+      .in('status', [...STATUS_OCUPAM_VAGA]);
     const { count: perAgent } = await admin
       .from('live_view_sessions')
       .select('id', { count: 'exact', head: true })
-      .eq('agent_id', agent.id)
-      .in('status', ['pending', 'active']);
-    if ((perAgent ?? 0) >= 1) return json({ error: 'agent_busy' }, 409);
+      .eq('agent_id', body.agent_id)
+      .in('status', [...STATUS_OCUPAM_VAGA]);
 
-    // Agent online check (last_seen_at < 60s)
-    const lastSeen = agent.last_seen_at ? new Date(agent.last_seen_at).getTime() : 0;
-    const online = Date.now() - lastSeen < 60_000;
-    if (!online) return json({ error: 'agent_offline' }, 409);
+    const decisao = decidir(
+      agentErr ? null : (agent ?? null),
+      { isAdmin: !!hasRole, mesmaEmpresa: !!inCompany },
+      { porAdmin: perAdmin ?? 0, porAgente: perAgent ?? 0 },
+      Date.now(),
+    );
+    if (!decisao.ok) return json({ error: decisao.erro }, statusDoErro(decisao.erro));
+    if (!agent) return json({ error: 'agent_not_found' }, 404);
 
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null;
     const ua = req.headers.get('user-agent') ?? null;
@@ -110,7 +111,7 @@ Deno.serve(async (req) => {
       session_id: session.id,
       channel: `live-view:${agent.id}`,
       ice_servers: ice.servers,
-      expires_at: new Date(Date.now() + 5 * 60_000).toISOString(),
+      expires_at: expiraEm(Date.now()),
     });
   } catch (e) {
     return json({ error: 'internal', detail: (e as Error).message }, 500);
