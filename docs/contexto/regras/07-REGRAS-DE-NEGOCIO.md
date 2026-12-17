@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9dfaddc1a8` · branch `main` · 2026-12-17 14:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b5b9f12509` · branch `main` · 2026-12-17 15:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2778,7 +2778,6 @@ _nenhum item encontrado_
 | 1 | `src/pages/OrgChartPage.tsx` |
 | 2000 | `src/pages/OrgChartPage.tsx` |
 | 500 | `src/pages/OrgChartPage.tsx` |
-| 20 | `src/pages/WebhooksPage.tsx` |
 | 100 | `src/pages/admin/DLPIncidentsPage.tsx` |
 | 200 | `src/pages/admin/DisputeEscalationAuditPage.tsx` |
 | 100 | `src/pages/admin/EdgeFunctionDashboard.tsx` |
@@ -3162,7 +3161,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2495 testes em 204 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2501 testes em 205 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3271,6 +3270,7 @@ _nenhum item encontrado_
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
 | `src/hooks/__tests__/useWorker.test.tsx` | 6 | useWorker / useWorkerFn · useWorker libera o loading quando o Worker falha · useWorker entrega o resultado e sai do loading no sucesso · useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha … |
 | `src/pages/__tests__/Employees.test.tsx` | 6 | EmployeesPage · renders correctly · navigates to create page on button click · abre o dialog de edicao quando isEditOpen esta ligado … |
+| `src/services/__tests__/webhookService.test.ts` | 6 | webhookService · testWebhook envia event_type porque a edge recusa sem ele · testWebhook devolve o resultado da entrega · testWebhook troca a mensagem generica pelo motivo que a edge devolveu … |
 | `src/test/browser-push-card.test.tsx` | 6 | BrowserPushCard · avisa quando o navegador nao suporta push e deixa o switch desabilitado · avisa quando a chave VAPID publica nao esta configurada · bloqueia a ativacao quando a permissao esta negada … |
 | `src/test/live-view-card.test.tsx` | 6 | LiveViewCard lê a tabela certa · mostra a captura real de screen_captures, não  · resolve caminho de bucket (linha do agente) para URL assinada · URL absoluta (linha antiga) não chama o storage … |
 | `src/test/performance-budget.test.ts` | 6 | performanceBudget · auditPerformanceBudget · returns empty array when DOM is within budget · createRenderTracker … |
@@ -3453,7 +3453,6 @@ _nenhum item encontrado_
 | `notify_high` | `src/pages/NotificationSettingsPage.tsx` |
 | `notify_low` | `src/pages/NotificationSettingsPage.tsx` |
 | `notify_medium` | `src/pages/NotificationSettingsPage.tsx` |
-| `invoke(` | `src/pages/WebhooksPage.tsx` |
 | `invoke(` | `src/pages/admin/DisputeEscalationAuditPage.tsx` |
 | `notify` | `src/pages/admin/IntegrationsHealthPage.tsx` |
 | `notifying` | `src/pages/admin/MobileMonitoringPage.tsx` |
