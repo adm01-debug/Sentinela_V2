@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c4912c71d` · branch `main` · 2026-12-17 10:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b3f11442d` · branch `main` · 2026-12-17 10:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `TrendDirection` (TS) | up \| down \| stable |  | `src/types/analytics.types.ts` |
 | `WidgetType` (TS) | metric_card \| line_chart \| bar_chart \| pie_chart \| area_chart \| heatmap \| table \| list \| map \| gauge \| sparkline \| custom |  | `src/types/analytics.types.ts` |
 | `FilterOperator` (TS) | eq \| neq \| gt \| gte \| lt \| lte \| in \| not_in \| like \| not_like \| between \| is_null \| is_not_null |  | `src/types/analytics.types.ts` |
-| … +139 linhas — lista completa em `context.json` | | | |
+| … +142 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -325,7 +325,6 @@ _nenhum item encontrado_
 | status | valor `redacted` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ScreenCapturesCard.tsx` |
 | status | valor `no-text` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ScreenCapturesCard.tsx` |
 | status | valor `operational` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/dashboard/SystemStatusWidget.tsx`<br>`escreve:src/hooks/useDashboardWidgets.ts` |
-| status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/SystemStatusWidget.tsx`<br>`compara:supabase/functions/health-check/index.ts` |
 | status | valor `current` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/progress/StepProgress.tsx` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealtime.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useViolationsRealtime.ts` |
@@ -336,9 +335,7 @@ _nenhum item encontrado_
 | status | valor `strict_ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VerifyReportPage.tsx` |
 | status | valor `found_only` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/VerifyReportPage.tsx` |
 | status | valor `restore_falhou` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/DisasterRecoveryPage.tsx` |
-| status | valor `healthy` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/health-check/index.ts`<br>`escreve:src/types/api.types.ts`<br>`escreve:supabase/functions/health-check/index.ts` |
 | status | valor `pass` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/types/api.types.ts` |
-| status | valor `unhealthy` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/health-check/index.ts` |
 | status | valor `failure` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/siem-forwarder/index.ts` |
 | status | valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/sync-fonte-externa/index.ts` |
 | status | valor `choose` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/MFAEnroll.tsx` |

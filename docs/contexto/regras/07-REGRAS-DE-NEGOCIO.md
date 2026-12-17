@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c4912c71d` · branch `main` · 2026-12-17 10:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b3f11442d` · branch `main` · 2026-12-17 10:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -932,7 +932,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `contacted` | compara | `src/pages/admin/PlanRequestsPage.tsx` |
 | `status` | `current` | compara | `src/components/ui/progress/StepProgress.tsx` |
 | `status` | `dead_letter` | compara | `src/hooks/useSIEMPage.ts` |
-| `status` | `degraded` | compara | `src/components/dashboard/SystemStatusWidget.tsx`<br>`supabase/functions/health-check/index.ts` |
+| `status` | `degraded` | compara, escreve | `src/components/dashboard/SystemStatusWidget.tsx`<br>`supabase/functions/health-check/healthRules.ts` |
 | `status` | `delivered` | compara | `src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx` |
 | `status` | `denied` | compara, escreve | `supabase/functions/_shared/liveViewSessions.ts`<br>`supabase/functions/_shared/liveViewSessions_test.ts`<br>`supabase/functions/live-view-agent/index.ts` |
 | `status` | `desligado` | compara | `supabase/functions/sync-fonte-externa/index.ts` |
@@ -950,7 +950,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `fulfilled` | compara | `src/hooks/useCompliance.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>`supabase/functions/send-push-notification/index.ts` |
 | `status` | `generating` | compara, escreve | `src/hooks/useReportsPage.ts`<br>`supabase/functions/generate-report/index.ts` |
 | `status` | `granted` | compara | `desktop-agent/src/services/permissions.ts` |
-| `status` | `healthy` | compara, escreve | `src/types/api.types.ts`<br>`supabase/functions/health-check/index.ts` |
+| `status` | `healthy` | escreve | `src/types/api.types.ts`<br>`supabase/functions/health-check/healthRules.ts`<br>`supabase/functions/health-check/index.ts` |
 | `status` | `idle` | compara | `src/hooks/useMonitoringPage.ts`<br>`src/pages/LiveViewPage.tsx` |
 | `status` | `in_progress` | compara, escreve | `src/hooks/useDsarRequests.ts`<br>`src/pages/admin/DsarRequestsPage.tsx` |
 | `status` | `inactive` | compara | `src/pages/IntegrationsPage.tsx` |
@@ -1030,6 +1030,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `string` | compara | `supabase/functions/generate-report/reportRules.ts` |
 | `tipo` | `violations` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `weekly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
+| `estado` | `degraded` | compara | `supabase/functions/health-check/healthRules.ts` |
+| `estado` | `healthy` | compara | `supabase/functions/health-check/healthRules.ts` |
 
 ### E.4 Enums e listas de valores
 
@@ -1244,6 +1246,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | COLUNAS_FILTRAVEIS | "id", "agent_id", "device_id", "severity", "status" | `supabase/functions/export-data/exportRules.ts` |
 | InsightType | trend \| anomaly \| recommendation \| prediction | `supabase/functions/generate-insights/insightRules.ts` |
 | TIPOS_CALCULAVEIS | "productivity", "violations", "activity", "keystroke", "attendance", "summary", | `supabase/functions/generate-report/reportRules.ts` |
+| EscopoToken | public \| temporary \| restricted | `supabase/functions/get-mapbox-token/tokenRules.ts` |
+| EstadoServico | healthy \| degraded \| unhealthy | `supabase/functions/health-check/healthRules.ts` |
+| EstadoPlataforma | healthy \| degraded \| unhealthy | `supabase/functions/health-check/healthRules.ts` |
 | ConsentState | granted \| denied \| not_required \| pending \| timeout | `supabase/functions/live-view-agent/agentRules.ts` |
 | EstadoSessao | pending \| active \| ended \| denied \| error | `supabase/functions/live-view-agent/agentRules.ts` |
 | Recusa | agent_not_found \| agent_inactive \| forbidden \| rate_limit_admin \| agent_busy \| agent_offline | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
@@ -1670,14 +1675,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **PayloadSchema** (`supabase/functions/delete-user-data/index.ts`, z.object):
   ```ts
   { employee_id: z.string().uuid(), confirm_name: z.string().min(1).optional(), dry_run: z.boolean().optional(), }
-  ```
-- **TokenRequestSchema** (`supabase/functions/get-mapbox-token/index.ts`, z.object):
-  ```ts
-  { scope: z.enum(["public", "temporary", "restricted"]).default("public"), duration_minutes: z.number().int().min(5).max(60).default(30), }
-  ```
-- **HealthCheckQuerySchema** (`supabase/functions/health-check/index.ts`, z.object):
-  ```ts
-  { detailed: z.enum(['true', 'false']).transform(v => v === 'true').optional(), include_db: z.enum(['true', 'false']).transform(v => v === 'true').optional(), include_storage: z.enum(['true', 'false']).transform(v => v === 'true').optional(), }
   ```
 - **TransferSchema** (`supabase/functions/ingest-file-transfer/index.ts`, z.object):
   ```ts
@@ -2162,6 +2159,10 @@ _nenhum item encontrado_
   ```
   return interpretarData(valor) !== null;
   ```
+- **validadeDoToken(agoraMs: number, minutos: number)** — `supabase/functions/get-mapbox-token/tokenRules.ts`
+  ```
+  return new Date(agoraMs + duracaoEmMinutos(minutos) * 60_000).toISOString();
+  ```
 - **podeReativar(status: unknown, endedAt: string | null | undefined)** — `supabase/functions/live-view-agent/agentRules.ts`
   ```
   pode: boolean; motivo?: "sessao_encerrada"
@@ -2469,6 +2470,7 @@ _nenhum item encontrado_
 | `INATIVOS_FRACAO` | `0.1` | `supabase/functions/generate-insights/insightRules.ts` |
 | `PRODUTIVIDADE_MINIMA` | `60` | `supabase/functions/generate-insights/insightRules.ts` |
 | `HORA` | `60` | `supabase/functions/generate-insights/insightRules_test.ts` |
+| `LATENCIA_LENTA_MS` | `2000` | `supabase/functions/health-check/healthRules.ts` |
 | `MAX_SESSOES_POR_ADMIN` | `3` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `MAX_SESSOES_POR_AGENTE` | `1` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `JANELA_ONLINE_MS` | `60` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
@@ -2609,7 +2611,6 @@ _nenhum item encontrado_
 | `const HORA = 60 * 60 * 1000;` | `supabase/functions/generate-insights/insightRules_test.ts` |
 | `inicioData = new Date((fimData ?? agora).getTime() - diasPadrao * 24 * 60 * 60 * 1000);` | `supabase/functions/generate-report/reportRules.ts` |
 | `inicioData = new Date(agora.getTime() - diasPadrao * 24 * 60 * 60 * 1000);` | `supabase/functions/generate-report/reportRules.ts` |
-| `expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString(),` | `supabase/functions/get-mapbox-token/index.ts` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/pending-employee-violations/index.ts` |
 | `const since = new Date(Date.now() - hoursAgo * 60 * 60 * 1000).toISOString();` | `supabase/functions/predict-anomaly/index.ts` |
 | `return { janela, inicio: new Date(Date.now() - DIAS[janela] * 24 * 60 * 60 * 1000) };` | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
@@ -3668,8 +3669,13 @@ _nenhum item encontrado_
 | Devolve `null` quando nao ha calculo para o valor -- o chamador deve recusar | `supabase/functions/generate-report/reportRules.ts` |
 | `attendance_records`, e comparar com ISO completo empurra o limite superior | `supabase/functions/generate-report/reportRules.ts` |
 | Valor presente mas invalido nao pode virar "sem filtro": o usuario pediu um | `supabase/functions/generate-report/reportRules.ts` |
-| Validation Schema for optional query params | `supabase/functions/get-mapbox-token/index.ts` |
-| Validation Schema for optional query params | `supabase/functions/health-check/index.ts` |
+| "restricted" nao pode ser servido aqui. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
+| (mapa) precisa saber que o token nao expira na validade informada. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
+| Token publico do Mapbox nao expira; `expires_at` aqui e a validade da | `supabase/functions/get-mapbox-token/tokenRules.ts` |
+| RESPOSTA (quando o cliente deve pedir outro), nao do token. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
+| saude. Parametro desconhecido deve ser ignorado, nao derrubar o check. | `supabase/functions/health-check/healthRules.ts` |
+| - respondeu, mas lento (> 2 s) → `degraded`, porque esta no limite do | `supabase/functions/health-check/healthRules.ts` |
+| monitor nao pode receber "erro de parametro" no lugar da saude. | `supabase/functions/health-check/healthRules.ts` |
 | 2. Rate limit — 60 lotes/min cobre replay de fila offline sem abrir DoS | `supabase/functions/ingest-file-transfer/index.ts` |
 | 3. Validação de entrada | `supabase/functions/ingest-file-transfer/index.ts` |
 | * Sessao que ja terminou nao pode ser "ressuscitada". | `supabase/functions/live-view-agent/agentRules.ts` |
@@ -3756,8 +3762,4 @@ _nenhum item encontrado_
 | 3. Validação de entrada | `supabase/functions/upload-recording-chunk/index.ts` |
 | o teto de texto arredonda para cima: nao pode cortar um payload que cabe | `supabase/functions/upload-recording-chunk/uploadRules_test.ts` |
 | Rate-limit by IP to prevent brute-force enumeration of agent keys | `supabase/functions/validate-agent-key/index.ts` |
-| armazenada NAO e devolvida: quem tem apenas o identificador recebe | `supabase/functions/verify-report/index.ts` |
-| INTO v_settings FROM geo_blocking_settings LIMIT 1; | `supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql` |
-| INTO v_settings FROM geo_blocking_settings LIMIT 1; | `supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql` |
-| 9 policies de SELECT usavam USING (true), expondo dados de negocio de | `supabase/migrations/20261122030000_harden_violations_and_open_selects.sql` |
-| checagem no corpo: `has_role` nao pode ser contornada pelo chamador. | `supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql` |
+| … +5 linhas — lista completa em `context.json` | |

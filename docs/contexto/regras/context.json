@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4c4912c71dc303fb68a1e75e85a93b28a766730a",
+  "sha": "3b3f11442df298d99239749ee9d4b6e7c913ed85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 10:26 UTC",
-  "files_total": 1763,
-  "code_files": 1412,
-  "code_lines": 225870
+  "generated_at": "2026-12-17 10:35 UTC",
+  "files_total": 1767,
+  "code_files": 1416,
+  "code_lines": 226197
  },
  "version": "1.3.2",
- "facts_hash": "55283cd2255b6fb6",
+ "facts_hash": "cde7c45678fe5ae0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 653,
+   ".ts": 657,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -30593,14 +30593,15 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "cron_secrets",
+     "edge_function_logs",
      "rate_limit_logs"
     ],
     "env": [
      "MAPBOX_PUBLIC_TOKEN",
-     "MAPBOX_SECRET_TOKEN",
-     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
@@ -36275,8 +36276,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 203,
-   "lines": 33053,
+   "files": 207,
+   "lines": 33380,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37030,6 +37031,7 @@
     "insert": [
      "supabase/functions/_shared/logger.ts",
      "supabase/functions/escalate-dispute-sla/index.ts",
+     "supabase/functions/get-mapbox-token/index.ts",
      "supabase/functions/slack-dlq-bulk-replay/index.ts",
      "supabase/functions/slack-dlq-replay/index.ts",
      "supabase/functions/slack-mttr-monitor/index.ts",
@@ -39543,9 +39545,6 @@
    "MAPBOX_PUBLIC_TOKEN": [
     "supabase/functions/get-mapbox-token/index.ts"
    ],
-   "MAPBOX_SECRET_TOKEN": [
-    "supabase/functions/get-mapbox-token/index.ts"
-   ],
    "MCP_SECRET": [
     "supabase/functions/mcp-query/index.ts"
    ],
@@ -39651,7 +39650,6 @@
     "supabase/functions/agent-collector/agent-collector_test.ts",
     "supabase/functions/export-data/index.ts",
     "supabase/functions/generate-insights/index.ts",
-    "supabase/functions/get-mapbox-token/index.ts",
     "supabase/functions/live-view-agent/index.ts",
     "supabase/functions/live-view-authorize/index.ts",
     "supabase/functions/natural-language-query/index.ts",
@@ -39690,6 +39688,7 @@
     "supabase/functions/expire-recordings/index.ts",
     "supabase/functions/export-data/index.ts",
     "supabase/functions/generate-report/index.ts",
+    "supabase/functions/get-mapbox-token/index.ts",
     "supabase/functions/health-check/index.ts",
     "supabase/functions/ingest-file-transfer/index.ts",
     "supabase/functions/live-view-agent/index.ts",
@@ -41462,22 +41461,6 @@
     "chain": []
    },
    {
-    "file": "supabase/functions/get-mapbox-token/index.ts",
-    "name": "TokenRequestSchema",
-    "kind": "object",
-    "body": "{ scope: z.enum([\"public\", \"temporary\", \"restricted\"]).default(\"public\"), duration_minutes: z.number().int().min(5).max(60).default(30), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/health-check/index.ts",
-    "name": "HealthCheckQuerySchema",
-    "kind": "object",
-    "body": "{ detailed: z.enum(['true', 'false']).transform(v => v === 'true').optional(), include_db: z.enum(['true', 'false']).transform(v => v === 'true').optional(), include_storage: z.enum(['true', 'false']).transform(v => v === 'true').optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
     "file": "supabase/functions/ingest-file-transfer/index.ts",
     "name": "TransferSchema",
     "kind": "object",
@@ -42938,6 +42921,21 @@
     "file": "supabase/functions/generate-report/reportRules.ts",
     "name": "TIPOS_CALCULAVEIS",
     "values": "\"productivity\", \"violations\", \"activity\", \"keystroke\", \"attendance\", \"summary\","
+   },
+   {
+    "file": "supabase/functions/get-mapbox-token/tokenRules.ts",
+    "name": "EscopoToken",
+    "values": "public | temporary | restricted"
+   },
+   {
+    "file": "supabase/functions/health-check/healthRules.ts",
+    "name": "EstadoServico",
+    "values": "healthy | degraded | unhealthy"
+   },
+   {
+    "file": "supabase/functions/health-check/healthRules.ts",
+    "name": "EstadoPlataforma",
+    "values": "healthy | degraded | unhealthy"
    },
    {
     "file": "supabase/functions/live-view-agent/agentRules.ts",
@@ -46378,12 +46376,32 @@
     "text": "Valor presente mas invalido nao pode virar \"sem filtro\": o usuario pediu um"
    },
    {
-    "file": "supabase/functions/get-mapbox-token/index.ts",
-    "text": "Validation Schema for optional query params"
+    "file": "supabase/functions/get-mapbox-token/tokenRules.ts",
+    "text": "\"restricted\" nao pode ser servido aqui."
    },
    {
-    "file": "supabase/functions/health-check/index.ts",
-    "text": "Validation Schema for optional query params"
+    "file": "supabase/functions/get-mapbox-token/tokenRules.ts",
+    "text": "(mapa) precisa saber que o token nao expira na validade informada."
+   },
+   {
+    "file": "supabase/functions/get-mapbox-token/tokenRules.ts",
+    "text": "Token publico do Mapbox nao expira; `expires_at` aqui e a validade da"
+   },
+   {
+    "file": "supabase/functions/get-mapbox-token/tokenRules.ts",
+    "text": "RESPOSTA (quando o cliente deve pedir outro), nao do token."
+   },
+   {
+    "file": "supabase/functions/health-check/healthRules.ts",
+    "text": "saude. Parametro desconhecido deve ser ignorado, nao derrubar o check."
+   },
+   {
+    "file": "supabase/functions/health-check/healthRules.ts",
+    "text": "- respondeu, mas lento (> 2 s) → `degraded`, porque esta no limite do"
+   },
+   {
+    "file": "supabase/functions/health-check/healthRules.ts",
+    "text": "monitor nao pode receber \"erro de parametro\" no lugar da saude."
    },
    {
     "file": "supabase/functions/ingest-file-transfer/index.ts",
@@ -55384,6 +55402,11 @@
     "value": "60"
    },
    {
+    "file": "supabase/functions/health-check/healthRules.ts",
+    "name": "LATENCIA_LENTA_MS",
+    "value": "2000"
+   },
+   {
     "file": "supabase/functions/live-view-authorize/liveViewAuth.ts",
     "name": "MAX_SESSOES_POR_ADMIN",
     "value": "3"
@@ -59902,6 +59925,30 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/health-check/healthRules.ts",
+    "field": "status",
+    "value": "degraded",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/health-check/healthRules.ts",
+    "field": "status",
+    "value": "healthy",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/health-check/healthRules.ts",
+    "field": "estado",
+    "value": "healthy",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/health-check/healthRules.ts",
+    "field": "estado",
+    "value": "degraded",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/health-check/index.ts",
     "field": "status",
     "value": "healthy",
@@ -59934,6 +59981,12 @@
    {
     "file": "supabase/functions/health-check/index.ts",
     "field": "status",
+    "value": "unhealthy",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/health-check/index.ts",
+    "field": "status",
     "value": "healthy",
     "kind": "escreve"
    },
@@ -59942,18 +59995,6 @@
     "field": "status",
     "value": "unhealthy",
     "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/health-check/index.ts",
-    "field": "status",
-    "value": "healthy",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/health-check/index.ts",
-    "field": "status",
-    "value": "degraded",
-    "kind": "compara"
    },
    {
     "file": "supabase/functions/live-view-agent/agentRules.ts",
@@ -61086,6 +61127,12 @@
     "body": "return interpretarData(valor) !== null;"
    },
    {
+    "file": "supabase/functions/get-mapbox-token/tokenRules.ts",
+    "name": "validadeDoToken",
+    "params": "agoraMs: number, minutos: number",
+    "body": "return new Date(agoraMs + duracaoEmMinutos(minutos) * 60_000).toISOString();"
+   },
+   {
     "file": "supabase/functions/live-view-agent/agentRules.ts",
     "name": "podeReativar",
     "params": "status: unknown, endedAt: string | null | undefined",
@@ -61554,10 +61601,6 @@
    {
     "file": "supabase/functions/generate-report/reportRules.ts",
     "line": "inicioData = new Date(agora.getTime() - diasPadrao * 24 * 60 * 60 * 1000);"
-   },
-   {
-    "file": "supabase/functions/get-mapbox-token/index.ts",
-    "line": "expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString(),"
    },
    {
     "file": "supabase/functions/pending-employee-violations/index.ts",
@@ -80076,7 +80119,7 @@
      ],
      "degraded": [
       "compara:src/components/dashboard/SystemStatusWidget.tsx",
-      "compara:supabase/functions/health-check/index.ts"
+      "escreve:supabase/functions/health-check/healthRules.ts"
      ],
      "recording": [
       "compara:src/components/recordings/RecordingPlayer.tsx",
@@ -80348,8 +80391,8 @@
       "compara:src/pages/admin/PlanRequestsPage.tsx"
      ],
      "healthy": [
-      "compara:supabase/functions/health-check/index.ts",
       "escreve:src/types/api.types.ts",
+      "escreve:supabase/functions/health-check/healthRules.ts",
       "escreve:supabase/functions/health-check/index.ts"
      ],
      "pass": [
@@ -80514,6 +80557,14 @@
      ],
      "monthly": [
       "compara:supabase/functions/send-scheduled-report/scheduledReportRules.ts"
+     ]
+    },
+    "estado": {
+     "healthy": [
+      "compara:supabase/functions/health-check/healthRules.ts"
+     ],
+     "degraded": [
+      "compara:supabase/functions/health-check/healthRules.ts"
      ]
     }
    }
@@ -83232,6 +83283,7 @@
    "supabase/functions/export-data/exportRules.ts",
    "supabase/functions/export-data/index.ts",
    "supabase/functions/generate-report/index.ts",
+   "supabase/functions/get-mapbox-token/index.ts",
    "supabase/functions/health-check/index.ts",
    "supabase/functions/ingest-file-transfer/index.ts",
    "supabase/functions/live-view-agent/index.ts",
@@ -87350,14 +87402,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/dashboard/SystemStatusWidget.tsx",
-     "compara:supabase/functions/health-check/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `current` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/ui/progress/StepProgress.tsx"
@@ -87429,25 +87473,9 @@
    },
    {
     "kind": "status",
-    "msg": "valor `healthy` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/health-check/index.ts",
-     "escreve:src/types/api.types.ts",
-     "escreve:supabase/functions/health-check/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `pass` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/types/api.types.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `unhealthy` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/health-check/index.ts"
     ]
    },
    {
@@ -119500,32 +119528,121 @@
   },
   "supabase/functions/get-mapbox-token/index.ts": {
    "path": "supabase/functions/get-mapbox-token/index.ts",
-   "lines": 118,
+   "lines": 107,
+   "tables": [
+    {
+     "table": "edge_function_logs",
+     "op": "insert"
+    }
+   ],
    "env": [
     "MAPBOX_PUBLIC_TOKEN",
-    "MAPBOX_SECRET_TOKEN",
-    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "zod": [
+   "uses_service_role": true
+  },
+  "supabase/functions/get-mapbox-token/tokenRules.ts": {
+   "path": "supabase/functions/get-mapbox-token/tokenRules.ts",
+   "lines": 78,
+   "exports": [
+    "type EscopoToken",
+    "const DURACAO_MINUTOS",
+    "function duracaoEmMinutos",
+    "function validadeDoToken",
+    "function escopoAtendido",
+    "function variavelDoEscopo",
+    "function respostaDoToken"
+   ],
+   "enums": [
     {
-     "name": "TokenRequestSchema",
-     "kind": "object",
-     "body": "{ scope: z.enum([\"public\", \"temporary\", \"restricted\"]).default(\"public\"), duration_minutes: z.number().int().min(5).max(60).default(30), }",
-     "refines": [],
-     "chain": []
+     "name": "EscopoToken",
+     "values": "public | temporary | restricted"
     }
    ],
    "rule_comments": [
-    "Validation Schema for optional query params"
+    "\"restricted\" nao pode ser servido aqui.",
+    "(mapa) precisa saber que o token nao expira na validade informada.",
+    "Token publico do Mapbox nao expira; `expires_at` aqui e a validade da",
+    "RESPOSTA (quando o cliente deve pedir outro), nao do token."
    ],
-   "temporal": [
-    "expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString(),"
+   "calc_fns": [
+    {
+     "name": "validadeDoToken",
+     "params": "agoraMs: number, minutos: number",
+     "body": "return new Date(agoraMs + duracaoEmMinutos(minutos) * 60_000).toISOString();"
+    }
    ]
+  },
+  "supabase/functions/get-mapbox-token/tokenRules_test.ts": {
+   "path": "supabase/functions/get-mapbox-token/tokenRules_test.ts",
+   "lines": 58
+  },
+  "supabase/functions/health-check/healthRules.ts": {
+   "path": "supabase/functions/health-check/healthRules.ts",
+   "lines": 97,
+   "exports": [
+    "type EstadoServico",
+    "type EstadoPlataforma",
+    "const LATENCIA_LENTA_MS",
+    "function estadoDoServico",
+    "function estadoDaPlataforma",
+    "function statusHttpDoEstado",
+    "function paramLigado",
+    "interface OpcoesDoCheck",
+    "function opcoesDoCheck"
+   ],
+   "enums": [
+    {
+     "name": "EstadoServico",
+     "values": "healthy | degraded | unhealthy"
+    },
+    {
+     "name": "EstadoPlataforma",
+     "values": "healthy | degraded | unhealthy"
+    }
+   ],
+   "params": [
+    {
+     "name": "LATENCIA_LENTA_MS",
+     "value": "2000"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "degraded",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "healthy",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "healthy",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "degraded",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "saude. Parametro desconhecido deve ser ignorado, nao derrubar o check.",
+    "- respondeu, mas lento (> 2 s) → `degraded`, porque esta no limite do",
+    "monitor nao pode receber \"erro de parametro\" no lugar da saude."
+   ]
+  },
+  "supabase/functions/health-check/healthRules_test.ts": {
+   "path": "supabase/functions/health-check/healthRules_test.ts",
+   "lines": 95
   },
   "supabase/functions/health-check/index.ts": {
    "path": "supabase/functions/health-check/index.ts",
-   "lines": 155,
+   "lines": 165,
    "tables": [
     {
      "table": "employees",
@@ -119542,15 +119659,6 @@
     "HEALTH_STORAGE_BUCKET",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "zod": [
-    {
-     "name": "HealthCheckQuerySchema",
-     "kind": "object",
-     "body": "{ detailed: z.enum(['true', 'false']).transform(v => v === 'true').optional(), include_db: z.enum(['true', 'false']).transform(v => v === 'true').optional(), include_storage: z.enum(['true', 'false']).transform(v => v === 'true').optional(), }",
-     "refines": [],
-     "chain": []
-    }
    ],
    "status_values": [
     {
@@ -119580,6 +119688,11 @@
     },
     {
      "field": "status",
+     "value": "unhealthy",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "healthy",
      "kind": "escreve"
     },
@@ -119587,20 +119700,7 @@
      "field": "status",
      "value": "unhealthy",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "healthy",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "degraded",
-     "kind": "compara"
     }
-   ],
-   "rule_comments": [
-    "Validation Schema for optional query params"
    ],
    "pagination": [
     "1"
@@ -124520,10 +124620,25 @@
   }
  },
  "git": {
-  "sha": "4c4912c71dc303fb68a1e75e85a93b28a766730a",
+  "sha": "3b3f11442df298d99239749ee9d4b6e7c913ed85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "3b3f11442",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): status HTTP do health-check passa a refletir a saude real e token do Mapbox respeita a duracao pedida (#753)",
+    "files": [
+     "scripts/ci/prettier-baseline.json",
+     "supabase/functions/get-mapbox-token/index.ts",
+     "supabase/functions/get-mapbox-token/tokenRules.ts",
+     "supabase/functions/get-mapbox-token/tokenRules_test.ts",
+     "supabase/functions/health-check/healthRules.ts",
+     "supabase/functions/health-check/healthRules_test.ts",
+     "supabase/functions/health-check/index.ts"
+    ]
+   },
    {
     "sha": "4c4912c71",
     "date": "2026-12-17",
@@ -124861,23 +124976,12 @@
      "supabase/functions/risk-score-calculator/riskRules.ts",
      "supabase/functions/risk-score-calculator/riskRules_test.ts"
     ]
-   },
-   {
-    "sha": "b9e49724d",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): send-push deixa de aceitar token de aparelho alheio sem papel elevado (#723)",
-    "files": [
-     "supabase/functions/send-push-notification/index.ts",
-     "supabase/functions/send-push-notification/pushRules.ts",
-     "supabase/functions/send-push-notification/pushRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/ci/prettier-baseline.json",
-    7
+    8
    ],
    [
     "scripts/ci/eslint-baseline.json",
@@ -124898,6 +125002,30 @@
    [
     "supabase/functions/check-geofence/index.ts",
     2
+   ],
+   [
+    "supabase/functions/get-mapbox-token/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/get-mapbox-token/tokenRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/get-mapbox-token/tokenRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/health-check/healthRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/health-check/healthRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/health-check/index.ts",
+    1
    ],
    [
     "supabase/functions/slack-dlq-replay/replayRules.ts",
@@ -124929,30 +125057,6 @@
    ],
    [
     "supabase/functions/data-retention-enforcer/retentionRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/behavioral-baseline-builder/baselineRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/behavioral-baseline-builder/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-mttr-monitor/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-mttr-monitor/mttrRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-mttr-monitor/mttrRules_test.ts",
     1
    ]
   ]
