@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5febf53c36` · branch `main` · 2026-12-17 08:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a1629646f1` · branch `main` · 2026-12-17 09:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -229,7 +229,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 133 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 137 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -286,15 +286,19 @@
 - `supabase/functions/process-violation-alert/index.ts`
 - `supabase/functions/rate-limit-logs/index.ts`
 - `supabase/functions/ri[REDACTED]/index.ts`
+- `supabase/functions/ri[REDACTED]/riskRules.ts`
 - `supabase/functions/scim-v2/index.ts`
 - `supabase/functions/send-password-reset/index.ts`
+- `supabase/functions/send-password-reset/mailRules.ts`
 - `supabase/functions/send-push-notification/index.ts`
+- `supabase/functions/send-push-notification/pushRules.ts`
 - `supabase/functions/send-scheduled-report/index.ts`
 - `supabase/functions/send-webhook/index.ts`
 - `supabase/functions/send-whatsapp/index.ts`
 - `supabase/functions/siem-forwarder/index.ts`
 - `supabase/functions/slack-dlq-bulk-replay/index.ts`
 - `supabase/functions/slack-dlq-replay/index.ts`
+- `supabase/functions/slack-fallback-test/fallbackRules.ts`
 - `supabase/functions/slack-fallback-test/index.ts`
 - `supabase/functions/slack-mttr-monitor/index.ts`
 - `supabase/functions/slack-notify/index.ts`

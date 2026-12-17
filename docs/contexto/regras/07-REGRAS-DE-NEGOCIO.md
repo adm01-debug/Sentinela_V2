@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5febf53c36` · branch `main` · 2026-12-17 08:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a1629646f1` · branch `main` · 2026-12-17 09:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -778,8 +778,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `Feature` | compara | `src/components/geofence/PolygonUpload.tsx` |
 | `type` | `FeatureCollection` | compara | `src/components/geofence/PolygonUpload.tsx` |
-| `type` | `Point` | escreve | `supabase/functions/_shared/schemas_test.ts` |
-| `type` | `Polygon` | compara, escreve | `src/components/geofence/PolygonUpload.tsx`<br>`src/hooks/useGeofencingPage.ts`<br>`supabase/functions/_shared/schemas_test.ts`<br>`supabase/functions/check-geofence/index.ts` |
+| `type` | `POLYGON` | escreve | `supabase/functions/check-geofence/geoRules_test.ts` |
+| `type` | `Point` | escreve | `supabase/functions/_shared/schemas_test.ts`<br>`supabase/functions/check-geofence/geoRules_test.ts` |
+| `type` | `Polygon` | compara, escreve | `src/components/geofence/PolygonUpload.tsx`<br>`src/hooks/useGeofencingPage.ts`<br>`supabase/functions/_shared/schemas_test.ts`<br>`supabase/functions/check-geofence/geoRules_test.ts` |
 | `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `SKIP_WAITING` | compara, escreve | `public/sw-enhanced.js`<br>`src/hooks/useServiceWorker.ts` |
 | `type` | `Tipo` | escreve | `supabase/functions/_shared/violationEmail.ts` |
@@ -845,13 +846,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `percentage` | escreve | `src/types/subscription.ts` |
 | `type` | `phone` | compara | `src/components/security/MFAStatusTab.tsx`<br>`src/components/security/UnifiedMFAPanel.tsx`<br>`src/lib/mfa/mfaSimulator.ts` |
 | `type` | `plain_text` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
-| `type` | `policy` | escreve | `supabase/functions/smart-recommendations/index.ts` |
+| `type` | `policy` | escreve | `supabase/functions/smart-recommendations/index.ts`<br>`supabase/functions/smart-recommendations/recommendationRules_test.ts` |
 | `type` | `policy_acknowledgment` | escreve | `src/hooks/usePolicyAckPendings.ts`<br>`src/hooks/usePolicyAcknowledgments.ts` |
-| `type` | `polygon` | compara, escreve | `src/hooks/useGeofencingPage.ts`<br>`supabase/functions/check-geofence/index.ts` |
+| `type` | `polygon` | compara, escreve | `src/hooks/useGeofencingPage.ts` |
 | `type` | `positive` | escreve | `src/hooks/useAIAnalysisPage.ts` |
 | `type` | `previous_period` | escreve | `src/types/analytics.types.ts` |
 | `type` | `private` | compara | `supabase/functions/_shared/webPush_test.ts` |
-| `type` | `productivity` | compara, escreve | `supabase/functions/generate-report/index.ts`<br>`supabase/functions/smart-recommendations/index.ts` |
+| `type` | `productivity` | compara, escreve | `supabase/functions/generate-report/index.ts`<br>`supabase/functions/smart-recommendations/index.ts`<br>`supabase/functions/smart-recommendations/recommendationRules_test.ts` |
 | `type` | `public-key` | escreve | `src/hooks/useWebAuthn.ts` |
 | `type` | `push` | escreve | `src/pages/IntegrationsPage.tsx` |
 | `type` | `ranking` | escreve | `src/hooks/useDashboardLayout.ts` |
@@ -865,12 +866,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `routine` | compara, escreve | `src/hooks/useBehaviorPatterns.ts`<br>`supabase/functions/behavior-pattern/index.ts` |
 | `type` | `saml` | escreve | `src/types/auth.types.ts`<br>`supabase/functions/sso-provision/ssoRules.ts` |
 | `type` | `section` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
-| `type` | `security` | escreve | `src/hooks/useDashboardLayout.ts`<br>`src/types/alert.ts`<br>`supabase/functions/smart-recommendations/index.ts` |
+| `type` | `security` | escreve | `src/hooks/useDashboardLayout.ts`<br>`src/types/alert.ts`<br>`supabase/functions/smart-recommendations/index.ts`<br>`supabase/functions/smart-recommendations/recommendationRules_test.ts` |
 | `type` | `security_violation` | escreve | `src/hooks/useMitreMappingPage.ts` |
 | `type` | `separator` | escreve | `desktop-agent/src/main.ts` |
 | `type` | `spring` | escreve | `src/components/AppSidebar.tsx` |
 | `type` | `stats` | escreve | `src/hooks/useDashboardLayout.ts` |
-| `type` | `string` | compara, escreve | `desktop-agent/src/main.ts`<br>`src/hooks/useCommandSearch.ts` |
+| `type` | `string` | compara, escreve | `desktop-agent/src/main.ts`<br>`src/hooks/useCommandSearch.ts`<br>`supabase/functions/check-geofence/geoRules.ts` |
 | `type` | `success` | escreve | `src/components/ui/alert.tsx`<br>`src/hooks/useAlert.ts`<br>`src/types/async.types.ts` |
 | `type` | `summary` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `sync` | escreve | `src/types/integration.ts` |
@@ -974,7 +975,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `partial` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/admin/IceDiagnosticsPage.tsx` |
 | `status` | `pass` | escreve | `src/types/api.types.ts` |
 | `status` | `pendente` | escreve | `src/hooks/useEvidenceExports.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useDisputeMetrics.ts`<br>… +24 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useDisputeMetrics.ts`<br>… +25 |
 | `status` | `present` | compara, escreve | `src/hooks/useEmployees.ts`<br>`src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx`<br>`supabase/functions/_shared/agentEvents.ts`<br>`supabase/functions/_shared/agentEvents_test.ts` |
 | `status` | `processing` | compara | `src/components/ScreenCapturesCard.tsx` |
 | `status` | `rate_limited` | escreve | `supabase/functions/health-check/index.ts` |
@@ -986,9 +987,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `restore_falhou` | compara | `src/pages/admin/DisasterRecoveryPage.tsx` |
 | `status` | `sent` | compara, escreve | `src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>`supabase/functions/siem-forwarder/index.ts` |
 | `status` | `strict_ok` | compara | `src/pages/VerifyReportPage.tsx` |
+| `status` | `string` | compara | `supabase/functions/live-view-agent/agentRules.ts` |
 | `status` | `success` | compara, escreve | `src/components/admin/SlackFallbackSettingsCard.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`src/components/ui/input.tsx`<br>`src/hooks/useSIEMPage.ts`<br>`src/pages/ScheduledReportsPage.tsx`<br>… +7 |
 | `status` | `trialing` | compara | `src/hooks/useSubscription.ts` |
-| `status` | `under_review` | compara | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useDisputeMetrics.ts` |
+| `status` | `under_review` | compara | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useDisputeMetrics.ts`<br>`supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | `status` | `unhealthy` | escreve | `supabase/functions/health-check/index.ts` |
 | `status` | `unknown` | compara | `desktop-agent/src/services/permissions.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>`src/pages/admin/ComplianceFrameworksPage.tsx` |
 | `status` | `unverified` | compara, escreve | `src/hooks/useMFA.ts`<br>`src/lib/mfa/mfaSimulator.ts` |
@@ -1011,10 +1013,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `super_admin` | compara | `supabase/functions/award-gamification-points/index.ts` |
 | `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts` |
 | `consent_state` | `denied` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
-| `consent_state` | `granted` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts`<br>`supabase/functions/live-view-agent/index.ts` |
+| `consent_state` | `granted` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
 | `consent_state` | `not_required` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
 | `consent_state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
 | `siem_outbox_status` | `pending` | escreve | `src/integrations/supabase/types.ts` |
+| `tipo` | `politica_nao_informada` | escreve | `supabase/functions/process-violation-alert/violationRules.ts` |
+| `tipo` | `polygon` | compara | `supabase/functions/check-geofence/geoRules.ts` |
+| `tipo` | `string` | compara | `supabase/functions/generate-report/reportRules.ts` |
 
 ### E.4 Enums e listas de valores
 
@@ -1221,11 +1226,23 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SCIM_GROUP_ATTRIBUTES | "displayName", "members", "externalId" | `supabase/functions/_shared/scim.ts` |
 | SiemConnectorType | splunk_hec \| microsoft_sentinel \| syslog_cef \| generic_webhook | `supabase/functions/_shared/siemFormat.ts` |
 | AlertLocale | pt-BR \| en-US \| es | `supabase/functions/_shared/violationEmail.ts` |
+| SeveridadeContestacao | warning \| critical \| breached | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | RECURSOS_PERMITIDOS | "employees", "activities", "violations", "devices", "keystroke_logs", "click_logs", | `supabase/functions/export-data/exportRules.ts` |
 | COLUNAS_FILTRAVEIS | "id", "agent_id", "device_id", "severity", "status" | `supabase/functions/export-data/exportRules.ts` |
+| TIPOS_CALCULAVEIS | "productivity", "violations", "activity", "keystroke", "attendance", "summary", | `supabase/functions/generate-report/reportRules.ts` |
+| ConsentState | granted \| denied \| not_required \| pending \| timeout | `supabase/functions/live-view-agent/agentRules.ts` |
+| EstadoSessao | pending \| active \| ended \| denied \| error | `supabase/functions/live-view-agent/agentRules.ts` |
 | Recusa | agent_not_found \| agent_inactive \| forbidden \| rate_limit_admin \| agent_busy \| agent_offline | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | STATUS_OCUPAM_VAGA | "pending", "active" | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
+| NivelRisco | low \| medium \| high \| critical | `supabase/functions/ri[REDACTED]/riskRules.ts` |
+| ELEVATED_ROLES | "admin", "Admin", "Manager" | `supabase/functions/send-push-notification/pushRules.ts` |
+| ModoCaos | real \| timeout \| error_429 \| error_500 \| partial_failure | `supabase/functions/slack-fallback-test/fallbackRules.ts` |
+| SeveridadeSlack | warning \| critical \| breached | `supabase/functions/slack-notify/slackRules.ts` |
+| Impacto | low \| medium \| high | `supabase/functions/smart-recommendations/recommendationRules.ts` |
+| Contexto | general \| security \| productivity \| policy \| resource | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | FONTES_VALIDAS | "singu", "departamento_pessoal", "promo_gifts" | `supabase/functions/sync-fonte-externa/syncRules.ts` |
+| Tendencia | increasing \| decreasing \| stable | `supabase/functions/trend-forecasting/forecastRules.ts` |
+| METRICAS_VALIDAS | "activity", "violations", "productivity" | `supabase/functions/trend-forecasting/forecastRules.ts` |
 | RecusaBase64 | grande_demais \| invalido \| vazio | `supabase/functions/upload-recording-chunk/uploadRules.ts` |
 
 ## F. Validações de entrada
@@ -1659,10 +1676,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   { screenshot_id: z.string().uuid().optional(), image_base64: z.string().min(1).optional(), image_url: z.string().url().optional(), language: z.enum(['eng', 'por', 'spa', 'auto']).default('auto'), detect_keywords: z.boolean().default(true), keywords: z.array(z.string()).optional(), employee_id: z.string().uuid().optional(), }
   ```
   - Regras cruzadas (refine): “Either screenshot_id, image_base64, or image_url is required”
-- **ViolationAlertSchema** (`supabase/functions/process-violation-alert/index.ts`, z.object):
+- **ViolationAlertSchema** (`supabase/functions/process-violation-alert/index.ts`, z.object, encadeia refine):
   ```ts
-  { employee_name: z.string().min(1), violation_type: z.string().min(1), severity: z.enum(['low', 'medium', 'high', 'critical']), policy_name: z.string().min(1), description: z.string().max(2000).optional(), device: z.string().optional(), ip_address: z.string().optional(), location: z.string().optional(), screenshot_url: z.string().url().optional(), // Empresa dona do fato. Quem chama server-to-server (ocr-screenshot, // check-geofence, ri[REDACTED], dlp-incident-report e // ingest-file-transfer) sabe de qual empresa e; sem este campo a violacao // dependia do trigger `preenche_company_id` (20261125200000:28), que casa // `employees.name` por igualdade exata, e nascia NULL quando o nome vem do // agente. A policy RESTRICTIVE de 20261125193000 libera `company_id IS NULL` // para qualquer aute …
+  { // `employee_name` e o nome de exibicao. Chamador que so conhece o id manda // `employee_id` e a funcao resolve o nome -- antes o schema exigia o nome e // a chamada virava 400 silencioso. employee_name: z.string().min(1).optional(), employee_id: z.string().uuid().optional(), violation_type: z.string().min(1), severity: z.enum(["low", "medium", "high", "critical"]), // Opcional: quando o chamador nao tem politica cadastrada, cai para o tipo // da violacao em vez de recusar o alerta inteiro (nomeDaPolitica). policy_name: z.string().min(1).optional(), description: z.string().max(2000).optional(), device: z.string().optional(), ip_address: z.string().optional(), location: z.string().optional(), screenshot_url: z.string().url().optional(), // Empresa dona do fato. Quem chama server-to-server …
   ```
+  - Regras cruzadas (refine): “employee_name ou employee_id e obrigatorio”
 - **PushNotificationSchema** (`supabase/functions/send-push-notification/index.ts`, z.object, encadeia superRefine):
   ```ts
   { user_ids: z.array(z.string().min(1)).max(200).optional(), employee_ids: z.array(z.string().min(1)).max(200).optional(), device_id: z.string().min(1).optional(), device_tokens: z.array(z.string().min(1)).max(100).optional(), title: z.string().min(1).max(120).optional(), body: z.string().min(1).max(500).optional(), type: z.string().min(1).max(60).optional(), url: z.string().max(500).optional(), tag: z.string().max(60).optional(), data: z.record(z.unknown()).optional(), priority: z.enum(["high", "normal"]).default("normal"), }
@@ -2096,13 +2114,37 @@ _nenhum item encontrado_
   ```
   const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, [ "sign", "verify", ]); const jwk = await crypto.subtle.exportKey("jwk", pair.privateKey); const raw = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey)); return { publicKey: bytesToBase64Url(raw), privateKey: jwk.d ?? "" };
   ```
+- **mediaValida(valores: readonly number[])** — `supabase/functions/behavior-pattern/patternRules.ts`
+  ```
+  const validos = valores.filter((v) => Number.isFinite(v)); if (validos.length === 0) return 0; return validos.reduce((s, v) => s + v, 0) / validos.length;
+  ```
+- **arredondarHoras(horas: number)** — `supabase/functions/escalate-dispute-sla/disputeRules.ts`
+  ```
+  const r = Math.round(horas * 10) / 10; return r === 0 && horas > 0 ? 0.1 : r;
+  ```
+- **canaisDe(severidade: SeveridadeContestacao)** — `supabase/functions/escalate-dispute-sla/disputeRules.ts`
+  ```
+  email: boolean; push: boolean; slack: boolean;
+  ```
 - **recursoValido(valor: unknown)** — `supabase/functions/export-data/exportRules.ts`
   ```
   return typeof valor === "string" && (RECURSOS_PERMITIDOS as readonly string[]).includes(valor);
   ```
+- **dataValida(valor: unknown)** — `supabase/functions/generate-report/reportRules.ts`
+  ```
+  return interpretarData(valor) !== null;
+  ```
+- **podeReativar(status: unknown, endedAt: string | null | undefined)** — `supabase/functions/live-view-agent/agentRules.ts`
+  ```
+  pode: boolean; motivo?: "sessao_encerrada"
+  ```
 - **validateAgentKey(supabase: SupabaseClient, agentKey: string)** — `supabase/functions/mobile-collector/index.ts`
   ```
   valid: boolean; data?: AgentKeyData; error?: string
+  ```
+- **destinatariosValidos(lista: unknown)** — `supabase/functions/process-violation-alert/violationRules.ts`
+  ```
+  if (!Array.isArray(lista)) return []; const vistos = new Set<string>(); for (const item of lista) { if (typeof item !== "string") continue; const limpo = item.trim(); if (limpo.length === 0) continue; vistos.add(limpo); } return Array.from(vistos);
   ```
 - **computeCurrentMetrics(supabase: SupabaseClient, employeeName: string, companyId: string | null, days: number, now: Date)** — `supabase/functions/ri[REDACTED]/index.ts`
   ```
@@ -2112,9 +2154,41 @@ _nenhum item encontrado_
   ```
   const mappings = await groupMappings(supabase, ctx.companyId); const resolved = resolveRoleFromGroups(idpGroups, mappings, ctx.defaultRole); await supabase.from("user_companies").upsert( { user_id: userId, company_id: ctx.companyId, role: resolved.companyRole ?? resolved.appRole, }, { onConflict: "user_id,company_id" } ); await supabase.from("user_roles").delete().eq("user_id", userId); await supabase.from("user_roles").insert({ user_id: userId, role: resolved.appRole }); return resolved;
   ```
+- **emailValido(valor: unknown)** — `supabase/functions/send-password-reset/mailRules.ts`
+  ```
+  if (typeof valor !== "string") return false; const email = valor.trim(); if (email.length < 5 || email.length > 254) return false; if (/[\s\r\n,;<>]/.test(email)) return false; return /^[^@]+@[^@.]+(\.[^@.]+)+$/.test(email);
+  ```
 - **canTargetOthers(admin: SupabaseClient, userId: string)** — `supabase/functions/send-push-notification/index.ts`
   ```
   const { data, error } = await admin .from("user_roles") .select("role") .eq("user_id", userId) .in("role", ELEVATED_ROLES) .limit(1); if (error) return false; return (data?.length ?? 0) > 0;
+  ```
+- **tagValida(tag: string | null | undefined)** — `supabase/functions/send-push-notification/pushRules.ts`
+  ```
+  return tag && TOPIC_PATTERN.test(tag) ? tag : undefined;
+  ```
+- **podeDisparar(pedido: PedidoComoChamador, temAlvoForaDeSi: boolean)** — `supabase/functions/send-push-notification/pushRules.ts`
+  ```
+  if (!temAlvoForaDeSi) return true; return pedido.temPapelElevado;
+  ```
+- **destinatariosValidos(bruto: unknown)** — `supabase/functions/slack-fallback-test/fallbackRules.ts`
+  ```
+  const lista = Array.isArray(bruto) ? bruto : typeof bruto === "string" ? [bruto] : []; const vistos = new Set<string>(); const saida: string[] = []; for (const item of lista) { if (typeof item !== "string") continue; const email = item.trim().toLowerCase(); if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(email)) continue; if (vistos.has(email)) continue; vistos.add(email); saida.push(email); } return saida;
+  ```
+- **severidadeValida(valor: unknown)** — `supabase/functions/slack-notify/slackRules.ts`
+  ```
+  return typeof valor === "string" && Object.prototype.hasOwnProperty.call(RANK_SEVERIDADE, valor);
+  ```
+- **rankDe(valor: unknown)** — `supabase/functions/slack-notify/slackRules.ts`
+  ```
+  if (typeof valor !== "string") return 0; return RANK_SEVERIDADE[valor.toLowerCase()] ?? 0;
+  ```
+- **podeReativarPausada(entrada: { autoPausadaEm: string | null | undefined; ultimoSucessoEm: string | null | undefined; agora: Date; horasDeEsp)** — `supabase/functions/slack-notify/slackRules.ts`
+  ```
+  if (!entrada.autoPausadaEm) return false; // nao foi pausada por falha const pausada = new Date(entrada.autoPausadaEm); if (Number.isNaN(pausada.getTime())) return false; const esperaHoras = entrada.horasDeEspera ?? 24; const horasPausada = (entrada.agora.getTime() - pausada.getTime()) / (60 * 60 * 1000); if (horasPausada < esperaHoras) return false; // Se nunca houve sucesso depois da pausa, nao ha por que confiar no webhook. if (!entrada.ultimoSucessoEm) return false; const sucesso = new Date( …
+  ```
+- **emailsValidos(lista: unknown)** — `supabase/functions/slack-notify/slackRules.ts`
+  ```
+  if (!Array.isArray(lista)) return []; const vistos = new Set<string>(); for (const item of lista) { if (typeof item !== "string") continue; const limpo = item.trim(); if (!limpo.includes("@")) continue; vistos.add(limpo); } return Array.from(vistos);
   ```
 - **validarProvedor(provider: ProviderRow)** — `supabase/functions/sso-provision/ssoRules.ts`
   ```
@@ -2123,6 +2197,10 @@ _nenhum item encontrado_
 - **fonteValida(valor: unknown)** — `supabase/functions/sync-fonte-externa/syncRules.ts`
   ```
   return typeof valor === "string" && (FONTES_VALIDAS as readonly string[]).includes(valor);
+  ```
+- **diaValido(data: unknown)** — `supabase/functions/trend-forecasting/forecastRules.ts`
+  ```
+  return typeof data === "string" && diaEmMs(data) !== null;
   ```
 - **dailyScore(s)** — `supabase/functions/trend-forecasting/index.ts`
   ```
@@ -2151,12 +2229,12 @@ _nenhum item encontrado_
 | `doc.circle(centerX, centerY, radius * 0.5, 'F');` | `src/utils/pdf/pdfHelpers.ts` |
 | `* linha e a tela segue mostrando 100% de entrega) e escapava `=`, que no` | `supabase/functions/_shared/siemFormat.ts` |
 | `// campos a mais, o coletor recusava a linha e o painel seguia mostrando 100%` | `supabase/functions/_shared/siemFormat_test.ts` |
-| `([_, count]) => count > activities.length * 0.01` | `supabase/functions/behavior-pattern/index.ts` |
-| `if (weekendAvg > weekdayAvg * 0.3) {` | `supabase/functions/behavior-pattern/index.ts` |
 | `if (inactiveEmployees.length > employees.length * 0.1) {` | `supabase/functions/generate-insights/index.ts` |
 | `const probability = Math.min(0.99, 0.5 + zScore * 0.1);` | `supabase/functions/predict-anomaly/index.ts` |
 | `probability: Math.min(0.99, 0.6 + zScore * 0.08),` | `supabase/functions/predict-anomaly/index.ts` |
-| `if (employeesWithLowActivity > employees.length * 0.2) {` | `supabase/functions/smart-recommendations/index.ts` |
+| `* A comparacao era `funcionariosComPoucaAtividade > total * 0.2`, usando` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
+| `// entra no denominador e a soma nunca fecha 100%.` | `supabase/functions/summarize-activity/index.ts` |
+| `* das porcentagens dos apps nunca fechava 100%.` | `supabase/functions/summarize-activity/summaryRules.ts` |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -2192,6 +2270,7 @@ _nenhum item encontrado_
 | `REFRESH_INTERVAL_MS` | `15` | `desktop-agent/src/services/dlp/policySync.ts` |
 | `STATIC_CACHE` | `"sentinela-static-v2"` | `public/sw-enhanced.js` |
 | `DYNAMIC_CACHE` | `"sentinela-dynamic-v2"` | `public/sw-enhanced.js` |
+| `TODOS` | `'todos'` | `src/components/ActivityFilters.tsx` |
 | `DEFAULT_FACTOR_LABEL` | `'Aplicativo autenticador'` | `src/components/MFASettings.tsx` |
 | `CODE_LENGTH` | `6` | `src/components/MFAVerify.tsx` |
 | `STALE_AFTER_MS` | `30` | `src/components/admin/ChaosCoverageCard.tsx` |
@@ -2302,15 +2381,20 @@ _nenhum item encontrado_
 | `CIRCUIT_BREAKER_FAILURES` | `10` | `supabase/functions/_shared/siemFormat.ts` |
 | `CIRCUIT_BREAKER_PAUSE_MS` | `15` | `supabase/functions/_shared/siemFormat.ts` |
 | `ALVO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/admin-remove-user/behavior_test.ts` |
+| `PERIODO_PADRAO_DIAS` | `30` | `supabase/functions/behavior-pattern/patternRules.ts` |
+| `PERIODO_MAXIMO_DIAS` | `366` | `supabase/functions/behavior-pattern/patternRules.ts` |
+| `FUSO_ANALISE` | `"America/Sao_Paulo"` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `BASELINE_DAYS` | `30` | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | `MIN_SAMPLES` | `7` | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | `ROW_LIMIT` | `10000` | `supabase/functions/behavioral-baseline-builder/index.ts` |
+| `RAIO_TERRA_METROS` | `6371000` | `supabase/functions/check-geofence/geoRules.ts` |
+| `TOLERANCIA_METROS` | `0.01` | `supabase/functions/check-geofence/geoRules.ts` |
 | `MAX_ROWS_PER_TARGET` | `5000` | `supabase/functions/data-retention-enforcer/index.ts` |
 | `FINGERPRINT_ROW_LIMIT` | `5000` | `supabase/functions/dlp-policy-sync/index.ts` |
-| `SLA_HOURS` | `72` | `supabase/functions/escalate-dispute-sla/index.ts` |
-| `WARNING_H` | `12` | `supabase/functions/escalate-dispute-sla/index.ts` |
-| `CRITICAL_H` | `4` | `supabase/functions/escalate-dispute-sla/index.ts` |
-| `DEDUP_HOURS` | `6` | `supabase/functions/escalate-dispute-sla/index.ts` |
+| `SLA_HOURS` | `72` | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
+| `WARNING_H` | `12` | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
+| `CRITICAL_H` | `4` | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
+| `DEDUP_HOURS` | `6` | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | `BUCKET` | `'session-recordings'` | `supabase/functions/expire-recordings/index.ts` |
 | `STALE_MINUTES` | `15` | `supabase/functions/expire-recordings/index.ts` |
 | `MAX_SESSIONS_PER_RUN` | `200` | `supabase/functions/expire-recordings/index.ts` |
@@ -2324,23 +2408,36 @@ _nenhum item encontrado_
 | `LIMITE_MAXIMO` | `10` | `supabase/functions/mcp-query/mcpRules.ts` |
 | `HST_TREES` | `50` | `supabase/functions/ri[REDACTED]/index.ts` |
 | `HST_DEPTH` | `8` | `supabase/functions/ri[REDACTED]/index.ts` |
-| `ALERT_DELTA_SIGMA` | `2` | `supabase/functions/ri[REDACTED]/index.ts` |
+| `ALERT_DELTA_SIGMA` | `2` | `supabase/functions/ri[REDACTED]/riskRules.ts` |
+| `ALERT_SCORE_MINIMO` | `51` | `supabase/functions/ri[REDACTED]/riskRules.ts` |
+| `DESCRICAO_MAXIMA` | `2000` | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | `JSON_TYPE` | `"application/scim+json"` | `supabase/functions/scim-v2/index.ts` |
-| `MAX_AUTH_USERS_PAGES` | `5` | `supabase/functions/send-push-notification/index.ts` |
-| `AUTH_USERS_PER_PAGE` | `1000` | `supabase/functions/send-push-notification/index.ts` |
+| `TITULO` | `"Redefini\u00e7\u00e3o de Senha"` | `supabase/functions/send-password-reset/mailRules.ts` |
+| `ASSUNTO` | `"Redefini\u00e7\u00e3o de Senha Aprovada"` | `supabase/functions/send-password-reset/mailRules.ts` |
 | `TTL_SECONDS` | `3600` | `supabase/functions/send-push-notification/index.ts` |
+| `MAX_AUTH_USERS_PAGES` | `5` | `supabase/functions/send-push-notification/pushRules.ts` |
+| `AUTH_USERS_PER_PAGE` | `1000` | `supabase/functions/send-push-notification/pushRules.ts` |
 | `BATCH_SIZE` | `200` | `supabase/functions/siem-forwarder/index.ts` |
 | `LEASE_MS` | `10` | `supabase/functions/siem-forwarder/index.ts` |
 | `MAX_BATCH` | `50` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | `DELAY_MS` | `300` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
+| `ASSUNTO_TESTE` | `"[TESTE] Fallback Resend - SecureWatch"` | `supabase/functions/slack-fallback-test/fallbackRules.ts` |
 | `WARNING_THRESHOLD` | `1800` | `supabase/functions/slack-mttr-monitor/index.ts` |
 | `CRITICAL_THRESHOLD` | `3600` | `supabase/functions/slack-mttr-monitor/index.ts` |
 | `DEDUP_WINDOW_HOURS` | `6` | `supabase/functions/slack-mttr-monitor/index.ts` |
 | `MAX_ATTEMPTS` | `3` | `supabase/functions/slack-notify/index.ts` |
 | `BASE_DELAY_MS` | `500` | `supabase/functions/slack-notify/index.ts` |
 | `MAX_DELAY_MS` | `4000` | `supabase/functions/slack-notify/index.ts` |
+| `LIMITE_PADRAO` | `10` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
+| `LIMITE_MAXIMO` | `50` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
+| `LIMIAR_ATIVIDADE_MINIMA` | `10` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
+| `FRACAO_SEM_COBERTURA` | `0.2` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
+| `AMOSTRA_MINIMA_ATIVIDADES` | `50` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | `PAGINA_FONTE` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
 | `LOTE_ESCRITA` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
+| `HORIZONTE_PADRAO_DIAS` | `7` | `supabase/functions/trend-forecasting/forecastRules.ts` |
+| `HORIZONTE_MAXIMO_DIAS` | `90` | `supabase/functions/trend-forecasting/forecastRules.ts` |
+| `DIAS_HISTORICO` | `30` | `supabase/functions/trend-forecasting/index.ts` |
 | `BUCKET` | `"session-recordings"` | `supabase/functions/upload-recording-chunk/index.ts` |
 | `MAX_CHUNK_BYTES` | `12` | `supabase/functions/upload-recording-chunk/uploadRules.ts` |
 | `RATE_LIMIT_MAX` | `20` | `supabase/functions/verify-report/index.ts` |
@@ -2428,11 +2525,13 @@ _nenhum item encontrado_
 | `assertEquals(RATE_LIMITS.REPORT.windowMs, 60 * 60 * 1000);` | `supabase/functions/_shared/rateLimiting_test.ts` |
 | `export const CIRCUIT_BREAKER_PAUSE_MS = 15 * 60 * 1000;` | `supabase/functions/_shared/siemFormat.ts` |
 | `const fromDate = date_from \|\| new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/analyze-activity/index.ts` |
-| `const since = new Date(Date.now() - analysisPeriod * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavior-pattern/index.ts` |
+| `return new Date(agora - dias * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `const since = new Date(Date.now() - BASELINE_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | `(a) => new Date(a.recorded_at ?? a.created_at) > new Date(Date.now() - 24 * 60 * 60 * 1000)` | `supabase/functions/generate-insights/index.ts` |
 | `d < new Date(Date.now() - 24 * 60 * 60 * 1000)` | `supabase/functions/generate-insights/index.ts` |
 | `d > new Date(Date.now() - 48 * 60 * 60 * 1000) &&` | `supabase/functions/generate-insights/index.ts` |
+| `inicioData = new Date((fimData ?? agora).getTime() - diasPadrao * 24 * 60 * 60 * 1000);` | `supabase/functions/generate-report/reportRules.ts` |
+| `inicioData = new Date(agora.getTime() - diasPadrao * 24 * 60 * 60 * 1000);` | `supabase/functions/generate-report/reportRules.ts` |
 | `expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString(),` | `supabase/functions/get-mapbox-token/index.ts` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/pending-employee-violations/index.ts` |
 | `const since = new Date(Date.now() - hoursAgo * 60 * 60 * 1000).toISOString();` | `supabase/functions/predict-anomaly/index.ts` |
@@ -2443,8 +2542,12 @@ _nenhum item encontrado_
 | `const timeout = setTimeout(() => controller.abort(), 5000);` | `supabase/functions/slack-dlq-replay/index.ts` |
 | `await new Promise((r) => setTimeout(r, 8000));` | `supabase/functions/slack-fallback-test/index.ts` |
 | `const timeout = setTimeout(() => controller.abort(), 5000);` | `supabase/functions/slack-notify/index.ts` |
+| `const horasPausada = (entrada.agora.getTime() - pausada.getTime()) / (60 * 60 * 1000);` | `supabase/functions/slack-notify/slackRules.ts` |
 | `new Date(Date.now() - periodHours * 60 * 60 * 1000).toISOString();` | `supabase/functions/summarize-activity/index.ts` |
-| `const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/trend-forecasting/index.ts` |
+| `const dia = new Date(diaFinal.getTime() - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);` | `supabase/functions/trend-forecasting/forecastRules.ts` |
+| `const xFuturo = (alvo - base) / (24 * 60 * 60 * 1000) + horizonte;` | `supabase/functions/trend-forecasting/forecastRules.ts` |
+| `const xs = validos.map((p) => (diaEmMs(p.date)! - base) / (24 * 60 * 60 * 1000));` | `supabase/functions/trend-forecasting/forecastRules.ts` |
+| `const thirtyDaysAgo = new Date(Date.now() - DIAS_HISTORICO * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/trend-forecasting/index.ts` |
 | `current_period_end timestamptz NOT NULL DEFAULT now() + interval '30 days',` | `supabase/migrations/20261122040000_create_missing_config_tables.sql` |
 | `due_at timestamptz NOT NULL DEFAULT (now() + interval '15 days'),` | `supabase/migrations/20261202080000_dsar_requests.sql` |
 
@@ -2852,7 +2955,7 @@ _nenhum item encontrado_
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
 | Revise o conector | `src/hooks/useSIEMPage.ts` |
-| … +259 linhas — lista completa em `context.json` | |
+| … +269 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3231,13 +3334,18 @@ _nenhum item encontrado_
 | `invoke(` | `supabase/functions/process-violation-alert/index.ts` |
 | `notify` | `supabase/functions/process-violation-alert/index.ts` |
 | `notifyError` | `supabase/functions/process-violation-alert/index.ts` |
-| `notify_critical` | `supabase/functions/process-violation-alert/index.ts` |
-| `notify_high` | `supabase/functions/process-violation-alert/index.ts` |
-| `notify_low` | `supabase/functions/process-violation-alert/index.ts` |
 | `notify_managers` | `supabase/functions/process-violation-alert/index.ts` |
-| `notify_medium` | `supabase/functions/process-violation-alert/index.ts` |
+| `notify_critical` | `supabase/functions/process-violation-alert/violationRules.ts` |
+| `notify_high` | `supabase/functions/process-violation-alert/violationRules.ts` |
+| `notify_low` | `supabase/functions/process-violation-alert/violationRules.ts` |
+| `notify_medium` | `supabase/functions/process-violation-alert/violationRules.ts` |
+| `notify_critical` | `supabase/functions/process-violation-alert/violationRules_test.ts` |
+| `notify_high` | `supabase/functions/process-violation-alert/violationRules_test.ts` |
+| `notify_low` | `supabase/functions/process-violation-alert/violationRules_test.ts` |
+| `notify_medium` | `supabase/functions/process-violation-alert/violationRules_test.ts` |
 | `invoke(` | `supabase/functions/ri[REDACTED]/index.ts` |
-| `notify_managers` | `supabase/functions/ri[REDACTED]/index.ts` |
+| `notify_managers` | `supabase/functions/ri[REDACTED]/riskRules.ts` |
+| `notify_managers` | `supabase/functions/ri[REDACTED]/riskRules_test.ts` |
 | `fcm.` | `supabase/functions/send-push-notification/index.ts` |
 | `notify` | `supabase/functions/slack-mttr-monitor/index.ts` |
 | `notifyRes` | `supabase/functions/slack-mttr-monitor/index.ts` |
@@ -3247,6 +3355,7 @@ _nenhum item encontrado_
 | `notify_high` | `supabase/functions/slack-notify/index.ts` |
 | `notify_low` | `supabase/functions/slack-notify/index.ts` |
 | `notify_medium` | `supabase/functions/slack-notify/index.ts` |
+| `notify` | `supabase/functions/slack-notify/slackRules.ts` |
 | `notify` | `supabase/functions/slack-weekly-digest/index.ts` |
 | `notify_admin` | `supabase/migrations/20251217231614_f25792d2-2bd5-45e0-acb1-f1378cb11556.sql` |
 | `notify_employee` | `supabase/migrations/20251217231614_f25792d2-2bd5-45e0-acb1-f1378cb11556.sql` |
@@ -3427,6 +3536,10 @@ _nenhum item encontrado_
 | zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem | `supabase/functions/admin-remove-user/behavior_test.ts` |
 | na validacao, antes de chegar ao switch. | `supabase/functions/agent-collector/contract_test.ts` |
 | VALIDATION SCHEMAS | `supabase/functions/agent-collector/index.ts` |
+| desse bloco, nao o maximo global. | `supabase/functions/behavior-pattern/patternRules.ts` |
+| a regra disparava sozinha (falso positivo de "burnout"). Agora a comparacao | `supabase/functions/behavior-pattern/patternRules.ts` |
+| estava no limite. | `supabase/functions/check-geofence/geoRules.ts` |
+| * Regra que faltava: a distancia de uma violacao de cerca OBRIGATORIA e medida | `supabase/functions/check-geofence/geoRules.ts` |
 | * Antes desta funcao, dos seis `data_type` aceitos pela tabela apenas dois | `supabase/functions/data-retention-enforcer/index.ts` |
 | e `security_violations` cresciam sem limite, e a politica que o admin | `supabase/functions/data-retention-enforcer/index.ts` |
 | Seleciona os ids antes de apagar: `delete().select('id')` sem limite | `supabase/functions/data-retention-enforcer/index.ts` |
@@ -3434,6 +3547,10 @@ _nenhum item encontrado_
 | Jornada de trabalho tem guarda legal propria: NAO deve ser apagada. | `supabase/functions/delete-user-data/behavior_test.ts` |
 | Erro real (permissao, FK) TEM de continuar reprovando: senao o titular recebe | `supabase/functions/delete-user-data/behavior_test.ts` |
 | A validacao acontece somente fora do dry_run. | `supabase/functions/delete-user-data/contract_test.ts` |
+| desligado, Slack fora do ar) nao pode bloquear a reescalada — senao a | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
+| * Disputa encerrada nao pode ser escalada, mesmo com a linha vinda da consulta. */ | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
+| Data invalida nao pode virar NaN: `severidadeDeSla(NaN)` devolvia null e | `supabase/functions/escalate-dispute-sla/index.ts` |
+| (push, Slack ou email). Rodada sem entrega nao pode bloquear a reescalada. | `supabase/functions/escalate-dispute-sla/index.ts` |
 | mobile_devices não tem vínculo com usuário (apenas employee_name), então os | `supabase/functions/escalate-dispute-sla/index.ts` |
 | slack falha não deve bloquear o resto */ | `supabase/functions/escalate-dispute-sla/index.ts` |
 | 2. Expira sessões que passaram da retenção e apaga os binários | `supabase/functions/expire-recordings/index.ts` |
@@ -3442,10 +3559,17 @@ _nenhum item encontrado_
 | longa teria dado apagado pela regra global mais curta. | `supabase/functions/expire-recordings/retention.ts` |
 | exportaveis tem company_id; quem nao tem empresa ve apenas as linhas | `supabase/functions/export-data/index.ts` |
 | edge roda com service_role, entao a mesma regra e aplicada aqui. | `supabase/functions/generate-report/index.ts` |
+| empurrava o limite superior para o dia seguinte em UTC e o ultimo dia do | `supabase/functions/generate-report/index.ts` |
+| inicio do dia em UTC no limite superior, entao o dia final ficava de fora | `supabase/functions/generate-report/reportRules.ts` |
+| Devolve `null` quando nao ha calculo para o valor -- o chamador deve recusar | `supabase/functions/generate-report/reportRules.ts` |
+| `attendance_records`, e comparar com ISO completo empurra o limite superior | `supabase/functions/generate-report/reportRules.ts` |
+| Valor presente mas invalido nao pode virar "sem filtro": o usuario pediu um | `supabase/functions/generate-report/reportRules.ts` |
 | Validation Schema for optional query params | `supabase/functions/get-mapbox-token/index.ts` |
 | Validation Schema for optional query params | `supabase/functions/health-check/index.ts` |
 | 2. Rate limit — 60 lotes/min cobre replay de fila offline sem abrir DoS | `supabase/functions/ingest-file-transfer/index.ts` |
 | 3. Validação de entrada | `supabase/functions/ingest-file-transfer/index.ts` |
+| * Sessao que ja terminou nao pode ser "ressuscitada". | `supabase/functions/live-view-agent/agentRules.ts` |
+| * Encerramento idempotente: repetir `ended` nao pode trocar o motivo original. | `supabase/functions/live-view-agent/agentRules.ts` |
 | `started_at`/`ended_at` — `live_view_sessions` tem RLS que aceita apenas | `supabase/functions/live-view-agent/index.ts` |
 | Responder "limite atingido" para quem nem podia pedir a sessao revelaria | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | A ordem protege o dado: nao conta vaga nem revela limite para quem nao pode pedir. | `supabase/functions/live-view-authorize/liveViewAuth_test.ts` |
@@ -3465,10 +3589,23 @@ _nenhum item encontrado_
 | AGENT KEY AUTHENTICATION (REQUIRED) | `supabase/functions/mobile-collector/index.ts` |
 | Somente admin resolve contestacao (policy RLS "Admins can update disputes" | `supabase/functions/notify-dispute-decision/index.ts` |
 | Validation Schemas | `supabase/functions/ocr-screenshot/index.ts` |
+| `preenche_company_id`. Quando o nome nao pode ser resolvido, o id fica no | `supabase/functions/process-violation-alert/index.ts` |
 | A leitura anterior era `.eq('enabled', true).limit(1)` sem filtro de | `supabase/functions/process-violation-alert/index.ts` |
+| string vazia, porque o alerta nao pode desaparecer so por falta de nome. | `supabase/functions/process-violation-alert/violationRules.ts` |
+| * O canal de e-mail deve disparar para esta severidade? */ | `supabase/functions/process-violation-alert/violationRules.ts` |
+| * `notified_admin` deve refletir "algum canal entregou", nao so o e-mail. | `supabase/functions/process-violation-alert/violationRules.ts` |
+| Violacao sem empresa identificada nao pode vazar para webhook de empresa. | `supabase/functions/process-violation-alert/violationRules.ts` |
 | * rate_limit_logs e somente service_role por RLS (USING (false)), entao o | `supabase/functions/rate-limit-logs/index.ts` |
 | no vetor, em vez de zero, que o HST leria como desvio maximo. | `supabase/functions/ri[REDACTED]/index.ts` |
+| * Intervalo minimo entre o score anterior e o atual para alertar. */ | `supabase/functions/ri[REDACTED]/riskRules.ts` |
+| dado minimo nao existe -- melhor nao alertar do que mandar e tomar 400. | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode | `supabase/functions/send-password-reset/index.ts` |
+| * URL de destino aceita apenas por http/https. */ | `supabase/functions/send-password-reset/mailRules.ts` |
+| * Deve encerrar a paginacao de auth.users? */ | `supabase/functions/send-push-notification/pushRules.ts` |
+| * A regra ANTES era: ser atendido quando `targetUserIds` existe e todo ele e o | `supabase/functions/send-push-notification/pushRules.ts` |
+| * Regra correta: so admin/gerente alcanca qualquer aparelho; o usuario comum | `supabase/functions/send-push-notification/pushRules.ts` |
+| manda push apenas para aparelhos dele. | `supabase/functions/send-push-notification/pushRules.ts` |
+| * Identificador do rate limit. | `supabase/functions/send-push-notification/pushRules.ts` |
 | O schema v1 aceita body sem event_type, mas sem ele o evento nao pode ser | `supabase/functions/send-webhook/index.ts` |
 | Validation Schemas | `supabase/functions/send-whatsapp/index.ts` |
 | Nao deve acontecer: a janela foi montada a partir dos conectores | `supabase/functions/siem-forwarder/index.ts` |
@@ -3480,13 +3617,19 @@ _nenhum item encontrado_
 | Rate limit: máx 5 testes / 10min por admin (previne abuso e custo Resend) | `supabase/functions/slack-fallback-test/index.ts` |
 | * Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */ | `supabase/functions/slack-notify/index.ts` |
 | + integrações globais (company_id IS NULL). Sem company_id, roteia apenas | `supabase/functions/slack-notify/index.ts` |
+| deve pausar. Falha permanente pausa na hora; transitoria pausa no limite. | `supabase/functions/slack-notify/slackRules.ts` |
+| Limite 0 ou negativo pausaria na primeira falha sem motivo claro; o padrao | `supabase/functions/slack-notify/slackRules.ts` |
+| * A integracao pausada por falha deve voltar? So com evidencia de que o webhook | `supabase/functions/slack-notify/slackRules.ts` |
+| * O fallback por e-mail deve disparar? */ | `supabase/functions/slack-notify/slackRules.ts` |
 | as métricas, roteando apenas para integrações globais. | `supabase/functions/slack-weekly-digest/index.ts` |
 | DLQ (global — não há company_id na DLQ; incluímos apenas no digest global) | `supabase/functions/slack-weekly-digest/index.ts` |
-| Sort by priority and limit | `supabase/functions/smart-recommendations/index.ts` |
+| * Limite pedido. | `supabase/functions/smart-recommendations/recommendationRules.ts` |
+| * `slice(0, limit)` recebia o valor cru do corpo: `NaN` devolvia lista vazia | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | * O erro do `upsert` NAO pode ser engolido: um lote inteiro de 500 linhas cai | `supabase/functions/sync-fonte-externa/index.ts` |
 | (JSONB array), obrigando o Sentinela a reimplementar a regra de negocio | `supabase/functions/sync-fonte-externa/index.ts` |
 | * Um CPF so com digitos repetidos (`000.000.000-00`, `111...`) passa na regra | `supabase/functions/sync-fonte-externa/syncRules.ts` |
 | graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=100`, | `supabase/functions/sync-whatsapp-templates/index.ts` |
+| * `minimo` e o menor passo diario que conta como tendencia (1 item/dia para | `supabase/functions/trend-forecasting/forecastRules.ts` |
 | 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de | `supabase/functions/upload-recording-chunk/index.ts` |
 | 3. Validação de entrada | `supabase/functions/upload-recording-chunk/index.ts` |
 | o teto de texto arredonda para cima: nao pode cortar um payload que cabe | `supabase/functions/upload-recording-chunk/uploadRules_test.ts` |
