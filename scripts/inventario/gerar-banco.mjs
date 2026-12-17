@@ -301,13 +301,13 @@ export function montarInventario(dado, uso, edges = compararEdges(null, [])) {
   // cima, rolbypassrls). Pode ser de proposito (tabela so-interna), mas hoje fica invisivel: nem
   // tabela_sem_rls (tem RLS) nem nenhum outro alerta aponta — inclusive tabela vazia hoje (ex. um
   // cofre de credencial ainda sem linha) merece o aviso do mesmo jeito.
+  // Particao (`*_partitioned_AAAA_MM`) herda a policy da tabela-pai no Postgres: as 4 tabelas
+  // particionadas tem policy no pai, e cada mes nasce com 0 policy propria. Sem `ehTabelaIgnorada`
+  // o alerta acusava as 27 particoes em todo run e o alarme virava ruido permanente.
   const rlsSemPolicy = tabelas
     .filter(
       (t) =>
-        t.rls &&
-        t.policies === 0 &&
-        !ehSemPolicyDeProposito(t.nome) &&
-        !t.nome.startsWith("_arquivo_")
+        t.rls && t.policies === 0 && !ehSemPolicyDeProposito(t.nome) && !ehTabelaIgnorada(t.nome)
     )
     .map((t) => t.nome);
   if (rlsSemPolicy.length) alertas.push({ tipo: "rls_sem_policy", detalhe: rlsSemPolicy });
