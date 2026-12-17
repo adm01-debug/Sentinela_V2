@@ -27,7 +27,7 @@ function json(body: unknown, status = 200) {
   });
 }
 
-Deno.serve(async (req) => {
+export async function handleRequest(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const startedAt = Date.now();
 
@@ -231,4 +231,6 @@ Deno.serve(async (req) => {
     stopped_by_status: stoppedBy,
     results,
   });
-});
+}
+
+if (import.meta.main) Deno.serve(handleRequest);
