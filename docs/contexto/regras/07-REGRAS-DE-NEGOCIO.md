@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e7f619ecc8` · branch `main` · 2026-12-17 15:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `45326616f7` · branch `main` · 2026-12-17 15:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3161,7 +3161,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2510 testes em 207 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2514 testes em 208 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3309,6 +3309,7 @@ _nenhum item encontrado_
 | `src/test/violation-rules-page.test.tsx` | 5 | ViolationRulesPage · oferece os tipos aceitos pelo banco e nenhum tipo inexistente · abre o formulario de criacao e so salva com valor preenchido · lista a regra com severidade e permite alternar o status … |
 | `e2e/auth.spec.ts` | 4 | deve exibir o formulario de login · deve barrar o envio com campos vazios · deve rejeitar email com formato invalido · deve alternar a visibilidade da senha |
 | `e2e/verify-report.spec.ts` | 4 | exibe o formulario de verificacao sem exigir login · botao de verificar so habilita com ID preenchido · ID so com espacos mantem o botao desabilitado · a assinatura SHA-256 e opcional |
+| `src/components/skeletons/__tests__/table-skeletons.test.tsx` | 4 | skeletons de tabela · TableSkeleton desenha a grade de colunas pedida · TableSkeleton cresce com o numero de linhas · ListSkeleton nao mostra texto de carregamento |
 | `src/components/ui/__tests__/loading-exports.test.tsx` | 4 | ui barrel - estados de carregamento · Spinner e exportado pelo barril do ui · PageLoading renderiza o esqueleto de pagina · InlineLoading e ButtonLoading renderizam o conteudo |
 | `src/components/ui/__tests__/search-input.test.tsx` | 4 | SearchInput · expõe o campo com nome acessível · limpa o texto pelo botão quando há conteúdo · não mostra botão de limpar com o campo vazio |
 | `src/hooks/__tests__/activity-trilha-oficial.test.ts` | 4 | trilha de auditoria oficial · useRealtimeActivity nao le a tabela obsoleta activity_logs · useEmployeeActivity nao le a tabela obsoleta activity_logs · useEmployeeDetailPage usa entity_type plural como o trigger grava |

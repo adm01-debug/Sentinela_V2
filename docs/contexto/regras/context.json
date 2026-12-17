@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e7f619ecc8df54cdd4074d61710afec1c5177e87",
+  "sha": "45326616f7b1e116de7252f224995c6818f9fa3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 15:49 UTC",
-  "files_total": 1875,
-  "code_files": 1514,
-  "code_lines": 237786
+  "generated_at": "2026-12-17 15:53 UTC",
+  "files_total": 1876,
+  "code_files": 1515,
+  "code_lines": 237864
  },
  "version": "1.3.2",
- "facts_hash": "15b557b4e1d14d16",
+ "facts_hash": "d5f815cb6de67615",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 752,
-   ".tsx": 512,
+   ".tsx": 513,
    ".sql": 196,
    ".mjs": 40,
    ".py": 6,
@@ -29421,10 +29421,13 @@
     "path": "/attendance",
     "file": "src/pages/AttendancePage.tsx",
     "component": "AttendancePage",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "product_feedback",
+     "user_companies"
+    ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 49
    },
    {
     "path": "/calendar",
@@ -29676,10 +29679,13 @@
     "path": "/timesheets",
     "file": "src/pages/TimesheetsPage.tsx",
     "component": "TimesheetsPage",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "product_feedback",
+     "user_companies"
+    ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 43
    },
    {
     "path": "/verify-report",
@@ -32912,7 +32918,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 271,
+  "components_count": 272,
   "hooks": [
    {
     "name": "useContacts",
@@ -34843,8 +34849,8 @@
   },
   {
    "module": "src/components",
-   "files": 271,
-   "lines": 36117,
+   "files": 272,
+   "lines": 36151,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -35587,7 +35593,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 36877,
+   "lines": 36921,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -63479,6 +63485,22 @@
    {
     "file": "src/components/skeletons/__tests__/skeletons.test.tsx",
     "name": "ListSkeleton cresce com o numero de linhas pedido"
+   },
+   {
+    "file": "src/components/skeletons/__tests__/table-skeletons.test.tsx",
+    "name": "skeletons de tabela"
+   },
+   {
+    "file": "src/components/skeletons/__tests__/table-skeletons.test.tsx",
+    "name": "TableSkeleton desenha a grade de colunas pedida"
+   },
+   {
+    "file": "src/components/skeletons/__tests__/table-skeletons.test.tsx",
+    "name": "TableSkeleton cresce com o numero de linhas"
+   },
+   {
+    "file": "src/components/skeletons/__tests__/table-skeletons.test.tsx",
+    "name": "ListSkeleton nao mostra texto de carregamento"
    },
    {
     "file": "src/components/ui/__tests__/SkipLinks.test.tsx",
@@ -94872,6 +94894,17 @@
     "ListSkeleton cresce com o numero de linhas pedido"
    ]
   },
+  "src/components/skeletons/__tests__/table-skeletons.test.tsx": {
+   "path": "src/components/skeletons/__tests__/table-skeletons.test.tsx",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "skeletons de tabela",
+    "TableSkeleton desenha a grade de colunas pedida",
+    "TableSkeleton cresce com o numero de linhas",
+    "ListSkeleton nao mostra texto de carregamento"
+   ]
+  },
   "src/components/timeline/DailyJourneyTimeline.tsx": {
    "path": "src/components/timeline/DailyJourneyTimeline.tsx",
    "lines": 118,
@@ -106744,7 +106777,7 @@
   },
   "src/pages/AttendancePage.tsx": {
    "path": "src/pages/AttendancePage.tsx",
-   "lines": 329,
+   "lines": 334,
    "exports": [
     "default AttendancePage"
    ],
@@ -107956,7 +107989,7 @@
   },
   "src/pages/TimesheetsPage.tsx": {
    "path": "src/pages/TimesheetsPage.tsx",
-   "lines": 224,
+   "lines": 229,
    "exports": [
     "default TimesheetsPage"
    ],
@@ -109450,7 +109483,7 @@
   },
   "src/pages/admin/ueba/UEBADashboardPage.tsx": {
    "path": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-   "lines": 168,
+   "lines": 202,
    "exports": [
     "const UEBADashboardPage"
    ],
@@ -127265,10 +127298,24 @@
   }
  },
  "git": {
-  "sha": "e7f619ecc8df54cdd4074d61710afec1c5177e87",
+  "sha": "45326616f7b1e116de7252f224995c6818f9fa3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "45326616f",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat: troca o texto Carregando por skeleton nas telas de tabela (#776)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/skeletons/__tests__/table-skeletons.test.tsx",
+     "src/pages/AttendancePage.tsx",
+     "src/pages/TimesheetsPage.tsx",
+     "src/pages/admin/ueba/UEBADashboardPage.tsx"
+    ]
+   },
    {
     "sha": "e7f619ecc",
     "date": "2026-12-17",
@@ -127712,19 +127759,6 @@
      "supabase/functions/slack-weekly-digest/digestRules_test.ts",
      "supabase/functions/slack-weekly-digest/index.ts"
     ]
-   },
-   {
-    "sha": "20967b2cb",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): relatorio agendado passa a gerar dado real, enviar aos destinatarios e respeitar o cronograma (#746)",
-    "files": [
-     "desktop-agent/src/services/dlp/policySync.test.ts",
-     "scripts/ci/prettier-baseline.json",
-     "supabase/functions/send-scheduled-report/index.ts",
-     "supabase/functions/send-scheduled-report/scheduledReportRules.ts",
-     "supabase/functions/send-scheduled-report/scheduledReportRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -127734,7 +127768,7 @@
    ],
    [
     "scripts/ci/eslint-baseline.json",
-    7
+    8
    ],
    [
     "scripts/ci/orphan-baseline.json",
@@ -127781,6 +127815,22 @@
     2
    ],
    [
+    "src/components/skeletons/__tests__/table-skeletons.test.tsx",
+    1
+   ],
+   [
+    "src/pages/AttendancePage.tsx",
+    1
+   ],
+   [
+    "src/pages/TimesheetsPage.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/ueba/UEBADashboardPage.tsx",
+    1
+   ],
+   [
     "src/components/skeletons/__tests__/skeletons.test.tsx",
     1
    ],
@@ -127790,22 +127840,6 @@
    ],
    [
     "src/pages/HoursTrackingPage.tsx",
-    1
-   ],
-   [
-    "src/pages/ProjectsPage.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useAlert.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAlert.ts",
-    1
-   ],
-   [
-    "src/hooks/useWebhooks.ts",
     1
    ]
   ]
