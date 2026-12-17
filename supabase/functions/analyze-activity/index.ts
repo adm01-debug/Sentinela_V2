@@ -2,8 +2,12 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
-import { requireUserOrServiceRole } from "../_shared/auth.ts";
-import { callerCompanyId, companyScope } from "../_shared/auth.ts";
+import {
+  callerCompanyId,
+  companyScope,
+  requireUserOrServiceRole,
+  withCompanyScope,
+} from "../_shared/auth.ts";
 import { identificadorDeLimite } from "../send-push-notification/pushRules.ts";
 import {
   dataParaFiltro,
@@ -129,7 +133,7 @@ export async function handleRequest(req: Request): Promise<Response> {
       .lte(colunaData, ate);
 
     // Sem empresa (chamador interno) o escopo e null e a consulta vai intacta.
-    const { data, error } = await (scope ? consulta.or(scope) : consulta);
+    const { data, error } = await withCompanyScope(consulta, scope);
 
     // Erro de banco lido como "nenhum registro" produzia relatorio zerado e
     // confiante. Agora vira 500 com codigo estavel, sem detalhe do banco.
