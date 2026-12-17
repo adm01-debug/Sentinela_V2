@@ -14,15 +14,22 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { XlsxExportButton } from '@/components/exports/XlsxExportButton';
 
-
 export const ActivitiesPage = () => {
   const { t } = useTranslation();
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState<{
+    startDate: string;
+    endDate: string;
+    employeeId?: string;
+  }>({
     startDate: format(subDays(new Date(), 7), 'yyyy-MM-dd'),
     endDate: format(new Date(), 'yyyy-MM-dd'),
   });
   const { data: activities, isLoading } = useActivities(filters);
-  const { summary } = useActivitySummary({ startDate: filters.startDate, endDate: filters.endDate });
+  const { summary } = useActivitySummary({
+    startDate: filters.startDate,
+    endDate: filters.endDate,
+    employeeId: filters.employeeId,
+  });
   const { data: heatmap } = useActivityHeatmap();
 
   const hourlyData = (summary?.hourlyDistribution ?? []).map((item) => ({
@@ -34,7 +41,9 @@ export const ActivitiesPage = () => {
     duration: app.count,
     percentage: app.percentage,
   }));
-  const activityList = Array.isArray(activities) ? activities : ((activities as { data?: unknown[] })?.data || []);
+  const activityList = Array.isArray(activities)
+    ? activities
+    : (activities as { data?: unknown[] })?.data || [];
 
   return (
     <div className="space-y-6">
@@ -45,27 +54,30 @@ export const ActivitiesPage = () => {
         actions={
           <XlsxExportButton
             filename="atividades"
-            sheets={[{
-              name: 'Atividades',
-              rows: (activityList as Array<Record<string, unknown>>).map(a => ({ ...a })),
-            }]}
+            sheets={[
+              {
+                name: 'Atividades',
+                rows: (activityList as Array<Record<string, unknown>>).map((a) => ({ ...a })),
+              },
+            ]}
             disabled={activityList.length === 0}
           />
         }
       />
       <ActivityFilters filters={filters} onChange={setFilters} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2"><ActivityChart data={hourlyData} /></div>
-        <div><ApplicationBreakdown data={appsData} /></div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <ActivityChart data={hourlyData} />
+        </div>
+        <div>
+          <ApplicationBreakdown data={appsData} />
+        </div>
       </div>
 
       <TooltipProvider>
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-          <ActivityHeatmap
-            title="Atividade por dia e hora"
-            data={heatmap?.hourly ?? []}
-          />
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+          <ActivityHeatmap title="Atividade por dia e hora" data={heatmap?.hourly ?? []} />
           <div className="space-y-2">
             <h3 className="text-sm font-semibold">Atividade nos ultimos 12 meses</h3>
             <CalendarHeatmap data={heatmap?.daily ?? []} />
@@ -75,7 +87,10 @@ export const ActivitiesPage = () => {
 
       <AnomalyDetectionPanel />
 
-      <ActivityTable activities={activityList as Parameters<typeof ActivityTable>[0]['activities']} isLoading={isLoading} />
+      <ActivityTable
+        activities={activityList as Parameters<typeof ActivityTable>[0]['activities']}
+        isLoading={isLoading}
+      />
     </div>
   );
 };
