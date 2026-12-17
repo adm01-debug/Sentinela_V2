@@ -10,67 +10,15 @@ import {
 import { corsHeaders } from "../_shared/cors.ts";
 import { Logger } from "../_shared/logger.ts";
 import { callerCompanyScope, requireUserOrServiceRole, withCompanyScope } from "../_shared/auth.ts";
-
-// Point in polygon check using ray casting algorithm
-function isPointInPolygon(
-  point: { latitude: number; longitude: number },
-  polygon: { latitude: number; longitude: number }[]
-): boolean {
-  let inside = false;
-  const x = point.longitude;
-  const y = point.latitude;
-
-  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const xi = polygon[i].longitude;
-    const yi = polygon[i].latitude;
-    const xj = polygon[j].longitude;
-    const yj = polygon[j].latitude;
-
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
-      inside = !inside;
-    }
-  }
-
-  return inside;
-}
-
-// Distancia em metros entre dois pontos (haversine)
-function haversineMeters(
-  point: { latitude: number; longitude: number },
-  center: { latitude: number; longitude: number }
-): number {
-  const R = 6371000;
-  const dLat = ((point.latitude - center.latitude) * Math.PI) / 180;
-  const dLon = ((point.longitude - center.longitude) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((center.latitude * Math.PI) / 180) *
-      Math.cos((point.latitude * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-// Check if point is within radius of center (haversine formula)
-function isPointInRadius(
-  point: { latitude: number; longitude: number },
-  center: { latitude: number; longitude: number },
-  radiusMeters: number
-): boolean {
-  const R = 6371000; // Earth radius in meters
-  const dLat = ((point.latitude - center.latitude) * Math.PI) / 180;
-  const dLon = ((point.longitude - center.longitude) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((center.latitude * Math.PI) / 180) *
-      Math.cos((point.latitude * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  const distance = R * c;
-
-  return distance <= radiusMeters;
-}
+import {
+  acaoTomada,
+  distanciaAteCerca,
+  estaDentro,
+  umaViolacaoPorPonto,
+  violaCerca,
+  type CercaCalculavel,
+  type Ponto,
+} from "./geoRules.ts";
 
 serve(async (req) => {
   const logger = new Logger("check-geofence");
@@ -160,6 +108,7 @@ serve(async (req) => {
     }
 
     const { employee_id, device_id, location, timestamp, check_all, geofence_ids } = validatedData;
+    const localizacao: Ponto = { latitude: location.latitude, longitude: location.longitude };
 
     const now = timestamp || new Date().toISOString();
 
@@ -188,7 +137,8 @@ serve(async (req) => {
       event_type?: "enter" | "exit" | "stay";
     }> = [];
 
-    const violations: string[] = [];
+    // Cercas que o ponto viola; a vencedora e escolhida depois do loop.
+    const cercasVioladas: CercaCalculavel[] = [];
 
     // Estado anterior por cerca vem de geofence_states (uma linha por
     // funcionario/device/cerca); geofence_violations guarda violacao, nao estado.
@@ -203,30 +153,8 @@ serve(async (req) => {
     );
     const knownStates = new Set((previousState ?? []).map((s) => s.geofence_id));
 
-    for (const geofence of geofences || []) {
-      let isInside = false;
-
-      // Check based on geofence type
-      if (
-        (geofence.geometry?.type === "Polygon" || geofence.geometry?.type === "polygon") &&
-        geofence.geometry?.coordinates
-      ) {
-        const polygon = geofence.geometry.coordinates[0].map((c: number[]) => ({
-          latitude: c[1],
-          longitude: c[0],
-        }));
-        isInside = isPointInPolygon(location, polygon);
-      } else if (
-        geofence.latitude != null &&
-        geofence.longitude != null &&
-        geofence.radius_meters
-      ) {
-        isInside = isPointInRadius(
-          location,
-          { latitude: geofence.latitude, longitude: geofence.longitude },
-          geofence.radius_meters
-        );
-      }
+    for (const geofence of (geofences ?? []) as CercaCalculavel[]) {
+      const isInside = estaDentro(localizacao, geofence);
 
       const wasInside = previousStates.get(geofence.id);
       let eventType: "enter" | "exit" | "stay" | undefined;
@@ -248,13 +176,10 @@ serve(async (req) => {
         event_type: eventType,
       });
 
-      // Check for violations
-      if (geofence.restricted && isInside) {
-        violations.push(geofence.id);
-      }
-      if (geofence.required && !isInside) {
-        violations.push(geofence.id);
-      }
+      // Duas cercas sobrepostas (predio e sala segura) violavam no mesmo
+      // evento e o chamador disparava dois alertas identicos; so a mais
+      // especifica e reportada.
+      if (violaCerca(localizacao, geofence)) cercasVioladas.push(geofence);
 
       // Estado atual em geofence_states (sobrescreve a linha do par
       // funcionario/device/cerca). Nao grava em geofence_violations: aquela
@@ -291,43 +216,39 @@ serve(async (req) => {
         });
         if (eventError) throw eventError;
       }
-
-      // Violacao de verdade: cerca restrita invadida ou cerca obrigatoria
-      // abandonada. Antes disso o insert acontecia para toda checagem e
-      // enchia a tela de violacoes com registros que nao eram violacao.
-      if ((geofence.restricted && isInside) || (geofence.required && !isInside)) {
-        await supabase.from("geofence_violations").insert({
-          // a cerca carrega o dono da empresa; `employee_name` aqui recebe o id do
-          // funcionario, então o trigger de preenchimento não consegue resolver
-          company_id: geofence.company_id ?? scope,
-          employee_name: employee_id,
-          device: device_id,
-          nearest_geofence_id: geofence.id,
-          latitude: location.latitude,
-          longitude: location.longitude,
-          distance_meters: Math.round(
-            haversineMeters(location, {
-              latitude: geofence.latitude,
-              longitude: geofence.longitude,
-            })
-          ),
-          action_taken: isInside ? "inside" : "outside",
-        });
-      }
     }
 
-    // Create violations if any
-    for (const geofenceId of violations) {
+    // Estado por cerca fora do loop para que o chamador saiba quais violaram.
+    const vencedoras = umaViolacaoPorPonto(
+      cercasVioladas.map((c) => ({ id: c.id, radius_meters: c.radius_meters }))
+    );
+    for (const id of vencedoras) {
+      const cerca = cercasVioladas.find((c) => c.id === id)!;
+      const dentro = estaDentro(localizacao, cerca);
+      const distancia = distanciaAteCerca(localizacao, cerca);
+      await supabase.from("geofence_violations").insert({
+        // a cerca carrega o dono da empresa; `employee_name` aqui recebe o id do
+        // funcionario, ent?o o trigger de preenchimento n?o consegue resolver
+        company_id: cerca.company_id ?? scope,
+        employee_name: employee_id,
+        device: device_id,
+        nearest_geofence_id: cerca.id,
+        latitude: location.latitude,
+        longitude: location.longitude,
+        distance_meters: distancia === null ? null : Math.round(distancia),
+        action_taken: acaoTomada(dentro),
+      });
+
       await supabase.functions.invoke("process-violation-alert", {
         body: {
           violation_id: crypto.randomUUID(),
           employee_id,
           violation_type: "geofence_breach",
           severity: "high",
-          description: `Employee breached geofence ${geofenceId}`,
+          description: `Employee breached geofence ${cerca.id}`,
           evidence: {
             location,
-            metadata: { geofence_id: geofenceId },
+            metadata: { geofence_id: cerca.id },
           },
         },
       });
@@ -337,14 +258,14 @@ serve(async (req) => {
       method: req.method,
       status: 200,
       employee_id,
-      payload_summary: { results_count: results.length, violations_count: violations.length },
+      payload_summary: { results_count: results.length, violations_count: vencedoras.length },
     });
 
     return new Response(
       JSON.stringify({
         success: true,
         results,
-        violations_count: violations.length,
+        violations_count: vencedoras.length,
         timestamp: now,
       }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }

@@ -698,7 +698,6 @@
     "supabase/functions/acknowledge-violation/index.ts",
     "supabase/functions/agent-collector/agent-collector_test.ts",
     "supabase/functions/analyze-activity/index.ts",
-    "supabase/functions/check-geofence/contract_test.ts",
     "supabase/functions/escalate-dispute-sla/index.ts",
     "supabase/functions/expire-recordings/index.ts",
     "supabase/functions/export-data/index.ts",
