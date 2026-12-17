@@ -15,7 +15,7 @@
 | Typecheck (ratchet)  | `node scripts/ci/typecheck-ratchet.mjs` | **OK** exit 0   | baseline=0, atual=0, novas=0                                       |
 | Lint (ratchet)       | `node scripts/ci/lint-ratchet.mjs`      | **VER ABAIXO**  | baseline=957, atual=957, 350 já pagas; 1 nova (`AnalyticsPage.tsx`) |
 | Formatação (ratchet) | `node scripts/ci/format-ratchet.mjs`    | **VER ABAIXO**  | baseline=1243, atual=728, 522 já pagas; 7 novos                     |
-| Testes               | `npm test` (vitest run)                 | **OK** (14/12)  | 2489 passed / 176 arquivos — medido antes das remoções; hoje são 187 arquivos |
+| Testes               | `npm test` (vitest run)                 | **OK** exit 0   | 2524 passed / 182 arquivos, medido em 17/12 na `main` |
 | Build                | `npm run build` (vite)                  | **OK** exit 0   | verde local na `main`                                              |
 
 **Pendências conhecidas dos ratchets (17/12/2026, herdadas na `main`, não introduzidas por esta medição):**
