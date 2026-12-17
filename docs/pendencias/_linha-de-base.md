@@ -368,12 +368,12 @@ Decisao: **nao ligar** nenhum deles sem antes portar o hook para o schema real.
 > **Revisado em 17/12/2026 — esta tabela nao vale mais.** Os hooks foram portados
 > para o schema real e ligados nas telas:
 >
-> | Hook | Estado medido em 17/12 |
-> | --- | --- |
-> | `useViolationRulesPage` | **ligado** — consumido por `ViolationRulesPage` |
-> | `useMonitoringPoliciesPage` | **ligado** — consumido por `MonitoringPoliciesPage` |
+> | Hook                        | Estado medido em 17/12                                                                                                                                                                                                                          |
+> | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+> | `useViolationRulesPage`     | **ligado** — consumido por `ViolationRulesPage`                                                                                                                                                                                                 |
+> | `useMonitoringPoliciesPage` | **ligado** — consumido por `MonitoringPoliciesPage`                                                                                                                                                                                             |
 > | `useRateLimitDashboardPage` | **ligado** — consumido por `admin/RateLimitDashboardPage.tsx:58` e por 7 testes em `src/test/rate-limit-escopo-empresa.test.tsx`. O bloqueio citado abaixo ("admin nao le") foi resolvido: a tela le e escreve, com create/update/delete/toggle |
-> | `useMessageTemplatesPage` | **removido** (#666) — a API de CRUD era inferior a `useMessageTemplates` (8 funcoes). A unica parte util, o catalogo de variaveis, foi levada para `admin/MessageTemplatesPage.tsx` |
+> | `useMessageTemplatesPage`   | **removido** (#666) — a API de CRUD era inferior a `useMessageTemplates` (8 funcoes). A unica parte util, o catalogo de variaveis, foi levada para `admin/MessageTemplatesPage.tsx`                                                             |
 >
 > A afirmacao "`rate_limit_settings` existe na migration mas nao em `types.ts`"
 > tambem caiu: a tabela esta em `src/integrations/supabase/types.ts:5923`.
@@ -386,7 +386,7 @@ Decisao: **nao ligar** nenhum deles sem antes portar o hook para o schema real.
 > Levantamento completo com as tabelas que cada um consulta:
 > `grep` do nome exportado em todo `src/` — os que consultam banco foram
 > analisados um a um e removidos nas #667, #668 e #670 quando havia equivalente vivo.
-Varios exigem DDL (regra 8).
+> Varios exigem DDL (regra 8).
 
 ### Falsos orfaos confirmados
 
@@ -2079,7 +2079,7 @@ se apaga o que se prova incorporado à main ou obsoleto. Medido hoje:
 - **`origin/contexto` NÃO é trabalho perdido**: é artefato gerado. O
   `.github/workflows/contexto.yml` da main declara na linha 6
   `# nao-e-bug: a branch 'contexto' e gerada; nunca abra PR dela nem a mergeie
-  em main.` Ela tem histórico órfão (`--orphan`, linha 119) e publica
+em main.` Ela tem histórico órfão (`--orphan`, linha 119) e publica
   `docs/contexto/supabase`, `docs/contexto/regras` e `00-INDEX.md`. Os
   geradores (`scripts/regras_negocio/indice.py`,
   `scripts/supabase_snapshot/snapshot.py`) **já estão na main**.
@@ -2101,7 +2101,6 @@ falta de implementação**: `company_regions` tem `useFinops` + RPC
 (`verify_jwt = false`), rota `/admin/sso`, entrada no menu e teste
 `sso-empresarial-wiring.test.ts`. `siem_connectors` tem CRUD completo em
 `SIEMPage` + `useSIEMPage`.
-
 
 ---
 
@@ -2159,19 +2158,19 @@ O arquivo tem aviso de obsoleto datado de 09/12, mas nunca tinha sido
 conferido item a item. Conferido agora contra a arvore: **tudo ja existe**,
 em alguns casos com outro nome.
 
-| Plano pede | Onde esta hoje |
-| --- | --- |
-| `docs/ARCHITECTURE.md` | `docs/architecture.md` |
-| `docs/DEPLOYMENT.md` | `docs/deployment.md` |
-| `docs/SECURITY.md` | `SECURITY.md` (raiz) + `docs/SECURITY_PRACTICES.md` |
-| `docs/CONTRIBUTING.md` | `CONTRIBUTING.md` (raiz) + `docs/CONTRIBUTING_DETAILED.md` |
-| `docs/CHANGELOG.md` | `CHANGELOG.md` (raiz) |
-| `docs/TROUBLESHOOTING.md` | `docs/troubleshooting.md` |
-| `docs/components/` | `docs/COMPONENTS.md` |
-| `docs/hooks/` | `docs/HOOKS.md` + `docs/HOOKS_GUIDE.md` |
-| `docs/edge-functions/` | `docs/EDGE_FUNCTIONS.md` |
-| Playwright + `e2e/` | `playwright.config.ts` + 5 specs |
-| PWA / service worker | `public/manifest.json` + `sw-enhanced.js` + `sw.js` |
+| Plano pede                | Onde esta hoje                                             |
+| ------------------------- | ---------------------------------------------------------- |
+| `docs/ARCHITECTURE.md`    | `docs/architecture.md`                                     |
+| `docs/DEPLOYMENT.md`      | `docs/deployment.md`                                       |
+| `docs/SECURITY.md`        | `SECURITY.md` (raiz) + `docs/SECURITY_PRACTICES.md`        |
+| `docs/CONTRIBUTING.md`    | `CONTRIBUTING.md` (raiz) + `docs/CONTRIBUTING_DETAILED.md` |
+| `docs/CHANGELOG.md`       | `CHANGELOG.md` (raiz)                                      |
+| `docs/TROUBLESHOOTING.md` | `docs/troubleshooting.md`                                  |
+| `docs/components/`        | `docs/COMPONENTS.md`                                       |
+| `docs/hooks/`             | `docs/HOOKS.md` + `docs/HOOKS_GUIDE.md`                    |
+| `docs/edge-functions/`    | `docs/EDGE_FUNCTIONS.md`                                   |
+| Playwright + `e2e/`       | `playwright.config.ts` + 5 specs                           |
+| PWA / service worker      | `public/manifest.json` + `sw-enhanced.js` + `sw.js`        |
 
 Storybook e `src/design-system/` continuam ausentes, mas o design system vive
 em `docs/DESIGN_SYSTEM.md` + `src/components/ui/`; montar Storybook seria
@@ -2195,6 +2194,7 @@ Nao ha `package.json` com React Native ou Expo, nem pasta de app mobile —
 logo nao existe trabalho parcial de outro agente a terminar. O que ja existe
 e a base: edge `mobile-collector`, `src/pages/admin/MobileMonitoringPage.tsx`,
 `src/components/MobileDevicesMap.tsx` e o PWA instalavel.
+
 ## (26) As migrations so chegam ao banco quando o job `migrations` roda, e ele depende de runner
 
 Medido em 17/12/2026.
@@ -2209,7 +2209,7 @@ Prova, em quatro passos:
 2. `git merge-base --is-ancestor a7834f8e a713369` -> verdadeiro: o commit que
    deployou com sucesso ja trazia a migration.
 3. `deploy.yml` tem o job `migrations` que roda `supabase db push --remote
-   --include-all --yes` (linha 72) em todo push na `main`, e registra em
+--include-all --yes` (linha 72) em todo push na `main`, e registra em
    `supabase_migrations.schema_migrations`. O push de `a713369` as 22:42 de
    16/12 terminou com `success`.
 4. `a713369` tem 183 migrations e hoje tambem sao 183 — **nenhuma migration
@@ -2225,13 +2225,13 @@ O mecanismo de aplicar migration e **o CI, nao o merge**. Com 0 runners ativos,
 todo push na `main` gera o job `migrations` em `queued`/`pending` e o banco
 **nao** recebe o que o codigo espera. Estado das run de `deploy.yml` medidas:
 
-| status | runs (ultimas 60) |
-|---|---|
-| completed/success | 12 |
-| completed/cancelled | 38 |
-| queued | 3 |
-| pending | 1 |
-| completed/failure | 6 |
+| status              | runs (ultimas 60) |
+| ------------------- | ----------------- |
+| completed/success   | 12                |
+| completed/cancelled | 38                |
+| queued              | 3                 |
+| pending             | 1                 |
+| completed/failure   | 6                 |
 
 As mais recentes (17/12, a partir de 00:18) estao todas `queued`/`pending`. Ou
 seja: a fila de migrations esta intacta hoje **porque nenhuma migration nova
@@ -2248,3 +2248,45 @@ job `migrations` concluiu, ou aplicacao manual.
 `session_recordings`, `rate_limit_settings`, `company_rate_limit_overrides`,
 `screen_captures` — todas presentes, RLS ligado, policies 2 a 4. Nenhuma tabela
 do repositorio ficou sem chegar ao banco.
+
+## (27) O desktop-agent esta integro: empacota e roda testes; o que falta nao e codigo
+
+Medido em 17/12/2026.
+
+Existe uma entrega que roda na maquina do usuario e nao passa pelo navegador:
+`desktop-agent/` (`sentinela-agent`, Electron 28.3.3 via electron-vite). Ela e
+buildada pelo workflow `Desktop Build` em matriz windows/macos/linux.
+
+Medido, nao estimado:
+
+| Verificacao                      | Comando                              | Resultado                                         |
+| -------------------------------- | ------------------------------------ | ------------------------------------------------- |
+| Typecheck                        | `npx tsc --noEmit`                   | **EXIT=0**                                        |
+| Testes unitarios                 | `npx vitest run`                     | **107 passed / 12 arquivos, 0 falhas**            |
+| Bundle (main, preload, renderer) | `npx electron-vite build`            | **ok** (preload 3.25 kB, renderer 7.68 kB)        |
+| Empacotamento nativo             | `npx electron-builder --linux --dir` | **ok** — `release/linux-unpacked` gerado (221 MB) |
+
+### Por que `--win` falha dentro do WSL, e nao e defeito do projeto
+
+```
+⨯ wine is required, please see https://electron.build/multi-platform-build#linux
+⨯ app-builder process failed ERR_ELECTRON_BUILDER_CANNOT_EXECUTE
+```
+
+Empacotar alvo **Windows a partir de Linux** exige `wine` instalado. O WSL nao
+tem. Nao ha nada a corrigir no repositorio: o workflow `Desktop Build` roda em
+`runs-on: ${{ matrix.os }}` com um runner por sistema, entao o `.exe` sai de um
+runner Windows, onde o wine nao e necessario. O que falta e **runner**, nao
+codigo — o mesmo bloqueio de 0 runners do bloco (26).
+
+### Consequencia pratica
+
+O unico item do desktop que **nao** pode ser validado por CI — testar o
+instalador gerado na maquina real — tambem nao pode ser validado por esta
+auditoria, porque o workflow nunca roda. Nao e lacuna de implementacao: e fila
+de runner. O codigo esta pronto e testado.
+
+### Limpeza
+
+`release/` gerado pelo teste foi apagado; esta coberto pelo `.gitignore` da raiz
+(linhas 7 e 12: `dist/` e `release/`), entao um build local nao polui o repo.
