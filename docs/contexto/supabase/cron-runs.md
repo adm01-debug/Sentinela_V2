@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 11:12:00 | succeeded | 0.02 | 1 row |
+| 2026-12-17 11:07:00 | succeeded | 0.01 | 1 row |
 | 2026-12-17 11:02:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 10:57:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 10:52:00 | succeeded | 0.02 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
