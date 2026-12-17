@@ -281,6 +281,14 @@
     },
     "branches": [
       {
+        "git_branch": "copilot/fix-validacao-de-cpf-na-sincronizacao-1228",
+        "id": "68066e75-a3db-4e7f-a6cc-655a85907ae6",
+        "is_default": false,
+        "name": "copilot/fix-validacao-de-cpf-na-sincronizacao-1228",
+        "persistent": false,
+        "status": "MIGRATIONS_FAILED"
+      },
+      {
         "git_branch": "main",
         "id": "cddd0f0b-cddc-4540-97b5-c4d513bc3d20",
         "is_default": true,
