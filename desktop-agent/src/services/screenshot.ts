@@ -109,6 +109,21 @@ export class ScreenshotService {
     }
   }
 
+  /**
+   * Intervalo vindo do handshake de autenticacao (`validate-agent-key` ->
+   * `config.screenshotInterval`, em segundos). O `policySync` so chega depois,
+   * entao sem isso o agente usava o valor do build na primeira captura.
+   * `0` significa captura desligada pela politica.
+   */
+  setCaptureIntervalSeconds(segundos: number | null | undefined): void {
+    if (typeof segundos !== "number" || !Number.isFinite(segundos)) return;
+    if (segundos <= 0) {
+      this.habilitada = false;
+      return;
+    }
+    this.aplicarIntervalo(segundos / 60);
+  }
+
   start(): void {
     if (!this.habilitada) {
       log.info("Screenshot service started but captures are disabled by policy");
