@@ -10,7 +10,7 @@ export interface TurnCredencial {
 }
 
 interface EntradaIce {
-  server: { urls: string | string[]; username?: string; credential?: string; [k: string]: unknown };
+  server: { urls: string | string[]; username?: string; credential?: string };
   label: string | null;
 }
 
@@ -39,7 +39,10 @@ export function separarPorTipo(entries: EntradaIce[]): {
     if (ehTurn(entry)) {
       turn.push({ ...entry.server, label: entry.label ?? `TURN #${turn.length + 1}` });
     } else {
-      stun.push({ ...entry.server, label: entry.label ?? (stun.length === 0 ? "STUN padrão" : `STUN #${stun.length + 1}`) });
+      stun.push({
+        ...entry.server,
+        label: entry.label ?? (stun.length === 0 ? "STUN padrão" : `STUN #${stun.length + 1}`),
+      });
     }
   }
   return { stun, turn };
@@ -57,7 +60,8 @@ export function credencialDe(server: EntradaIce["server"], turn: boolean): TurnC
   if (!turn) return {};
   const out: TurnCredencial = {};
   if (typeof server.username === "string" && server.username) out.username = server.username;
-  if (typeof server.credential === "string" && server.credential) out.credential = server.credential;
+  if (typeof server.credential === "string" && server.credential)
+    out.credential = server.credential;
   return out;
 }
 

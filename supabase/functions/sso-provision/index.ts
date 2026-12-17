@@ -1,6 +1,16 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { callerTenant, mayActOnCompany, requireUserOrServiceRole } from "../_shared/auth.ts";
+import {
+  deveRemover,
+  findExisting,
+  normalizarDominios,
+  payloadGoTrue,
+  statusDoErro,
+  validarProvedor,
+  type GoTrueProvider,
+  type ProviderRow,
+} from "./ssoRules.ts";
 
 /**
  * Espelha um provedor de identidade do painel (`sso_identity_providers`) no
@@ -14,19 +24,6 @@ import { callerTenant, mayActOnCompany, requireUserOrServiceRole } from "../_sha
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-type GoTrueProvider = { id: string; domains?: { domain?: string }[] };
-type ProviderRow = {
-  id: string;
-  company_id: string;
-  name: string;
-  protocol: string;
-  idp_metadata_url: string | null;
-  idp_metadata_xml: string | null;
-  domains: string[];
-  attribute_mapping: Record<string, unknown> | null;
-  is_active: boolean;
-};
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -50,16 +47,6 @@ async function listGoTrueProviders(): Promise<GoTrueProvider[]> {
   if (!res.ok) throw new Error(`GoTrue list ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const body = (await res.json()) as { items?: GoTrueProvider[] };
   return body.items ?? [];
-}
-
-function domainsOf(provider: GoTrueProvider): string[] {
-  return (provider.domains ?? []).map((d) => (d.domain ?? "").toLowerCase()).filter(Boolean);
-}
-
-/** O GoTrue so diz qual provider cobre um dominio; casamos pelos dominios do painel. */
-function findExisting(providers: GoTrueProvider[], domains: string[]): GoTrueProvider | undefined {
-  const alvo = new Set(domains.map((d) => d.toLowerCase()));
-  return providers.find((p) => domainsOf(p).some((d) => alvo.has(d)));
 }
 
 Deno.serve(async (req) => {
@@ -102,11 +89,11 @@ Deno.serve(async (req) => {
     const tenant = await callerTenant(admin, ctx);
     if (!mayActOnCompany(tenant, provider.company_id)) return json({ error: "forbidden" }, 403);
 
-    const existing = findExisting(await listGoTrueProviders(), provider.domains ?? []);
+    const existing = findExisting(await listGoTrueProviders(), provider.domains);
 
     // Remover do Auth tambem quando o painel desativa: provider inativo no
     // produto tem que parar de aceitar login no IdP.
-    const mustDelete = action === "delete" || !provider.is_active;
+    const mustDelete = deveRemover(action, provider.is_active);
 
     if (mustDelete) {
       if (!existing) return json({ ok: true, action: "deleted", gotrue_provider_id: null });
@@ -120,43 +107,12 @@ Deno.serve(async (req) => {
       return json({ ok: true, action: "deleted", gotrue_provider_id: existing.id });
     }
 
-    if (provider.protocol !== "saml") {
-      return json(
-        {
-          error: "protocol_not_supported",
-          detail:
-            "O Supabase Auth deste projeto aceita apenas SAML. Provedor OIDC precisa ser configurado no IdP externo.",
-        },
-        422
-      );
-    }
+    const recusa = validarProvedor(provider);
+    if (recusa) return json(recusa, 422);
 
-    const metadataXml = (provider.idp_metadata_xml ?? "").trim();
-    const metadataUrl = (provider.idp_metadata_url ?? "").trim();
-    if (!metadataXml && !metadataUrl) {
-      return json(
-        {
-          error: "missing_metadata",
-          detail: "Informe o XML de metadados ou a URL de metadados do IdP.",
-        },
-        422
-      );
-    }
-
-    const domains = (provider.domains ?? []).map((d) => d.toLowerCase()).filter(Boolean);
-    if (domains.length === 0) {
-      return json(
-        { error: "missing_domain", detail: "Informe ao menos um domínio de e-mail." },
-        422
-      );
-    }
-
-    const payload: Record<string, unknown> = { type: "saml", domains };
-    if (metadataXml) payload.metadata_xml = metadataXml;
-    else payload.metadata_url = metadataUrl;
-
-    const mapping = provider.attribute_mapping;
-    if (mapping && Object.keys(mapping).length > 0) payload.attribute_mapping = mapping;
+    const payload = payloadGoTrue(provider);
+    if (!payload) return json({ error: "invalid_provider" }, 422);
+    const domains = normalizarDominios(provider.domains);
 
     const target = existing
       ? `${SUPABASE_URL}/auth/v1/admin/sso/providers/${existing.id}`
@@ -187,7 +143,8 @@ Deno.serve(async (req) => {
     });
   } catch (e) {
     const message = (e as Error).message;
-    if (/authorization|invalid token/i.test(message)) return json({ error: "unauthorized" }, 401);
+    const status = statusDoErro(message);
+    if (status === 401) return json({ error: "unauthorized" }, 401);
     return json({ error: "internal", detail: message.slice(0, 300) }, 500);
   }
 });

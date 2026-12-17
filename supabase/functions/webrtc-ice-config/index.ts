@@ -1,6 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { buildIceServerEntries } from '../_shared/iceServers.ts';
+import { credencialDe, erroDeTurn, separarPorTipo } from './iceRules.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -36,27 +37,18 @@ Deno.serve(async (req) => {
       console.warn(`TURN_CREDENTIALS invalido: ${ice.error}`);
     }
 
-    const urlsOf = (server: { urls: string | string[] }) =>
-      Array.isArray(server.urls) ? server.urls : [server.urls];
-    const isTurn = (entry: { server: { urls: string | string[] } }) =>
-      urlsOf(entry.server).some((url) => url.startsWith('turn'));
-
-    const stunServers = ice.entries
-      .filter((entry) => !isTurn(entry))
-      .map((entry, i) => ({
-        ...entry.server,
-        label: entry.label ?? (i === 0 ? 'STUN padrão' : `STUN #${i + 1}`),
-      }));
-    const turnServers = ice.entries
-      .filter(isTurn)
-      .map((entry, i) => ({ ...entry.server, label: entry.label ?? `TURN #${i + 1}` }));
+    const { stun, turn } = separarPorTipo(ice.entries);
 
     return json({
-      stun_servers: stunServers,
-      turn_servers: turnServers,
+      stun_servers: stun,
+      turn_servers: turn.map((server) => ({
+        urls: server.urls,
+        ...credencialDe(server, true),
+        label: server.label,
+      })),
       turn_configured: Boolean(TURN_CREDENTIALS),
       turn_skipped: ice.skipped,
-      turn_error: ice.error ? `TURN_CREDENTIALS inválido: ${ice.error}` : null,
+      turn_error: erroDeTurn(ice.error),
     });
   } catch (e) {
     return json({ error: 'internal', detail: (e as Error).message }, 500);

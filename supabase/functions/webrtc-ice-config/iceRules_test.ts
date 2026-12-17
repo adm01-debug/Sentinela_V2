@@ -18,9 +18,19 @@ Deno.test("entrada com urls mistas conta como turn (precisa de credencial)", () 
 });
 
 Deno.test("rotulo padrao do STUN e do TURN vem do modulo", () => {
-  const { stun: s, turn: t } = separarPorTipo([stun("stun:a:1"), turn("turn:b:2"), turn("turn:c:3")]);
-  assertEquals(s.map((x) => x.label), ["STUN padrão"]);
-  assertEquals(t.map((x) => x.label), ["TURN #1", "TURN #2"]);
+  const { stun: s, turn: t } = separarPorTipo([
+    stun("stun:a:1"),
+    turn("turn:b:2"),
+    turn("turn:c:3"),
+  ]);
+  assertEquals(
+    s.map((x) => x.label),
+    ["STUN padrão"]
+  );
+  assertEquals(
+    t.map((x) => x.label),
+    ["TURN #1", "TURN #2"]
+  );
 });
 
 Deno.test("rotulo explicito em TURN_CREDENTIALS vence o padrao", () => {
@@ -35,8 +45,14 @@ Deno.test("numeracao do STUN e do TURN nao se contaminam", () => {
     stun("stun:c:3"),
     turn("turn:d:4"),
   ]);
-  assertEquals(s.map((x) => x.label), ["STUN padrão", "STUN #2"]);
-  assertEquals(t.map((x) => x.label), ["TURN #1", "TURN #2"]);
+  assertEquals(
+    s.map((x) => x.label),
+    ["STUN padrão", "STUN #2"]
+  );
+  assertEquals(
+    t.map((x) => x.label),
+    ["TURN #1", "TURN #2"]
+  );
 });
 
 Deno.test("STUN nunca carrega credencial", () => {
@@ -51,7 +67,10 @@ Deno.test("TURN leva username e credential para o teste de relay", () => {
 });
 
 Deno.test("campos vazios ou de tipo errado nao viram credencial", () => {
-  assertEquals(credencialDe({ urls: "turn:a:1", username: "", credential: 123 } as never, true), {});
+  assertEquals(
+    credencialDe({ urls: "turn:a:1", username: "", credential: 123 } as never, true),
+    {}
+  );
 });
 
 Deno.test("erro de TURN_CREDENTIALS vira texto estavel", () => {
