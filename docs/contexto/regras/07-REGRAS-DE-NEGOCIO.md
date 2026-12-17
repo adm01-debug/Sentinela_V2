@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5258368d5` · branch `main` · 2026-12-17 13:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf5a6987df` · branch `main` · 2026-12-17 13:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1026,8 +1026,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `anomalies` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `attendance` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `daily` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
-| `tipo` | `eq` | compara, escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts` |
-| `tipo` | `in` | escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts` |
+| `tipo` | `eq` | compara, escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>`supabase/functions/validate-agent-key/test_stubs/db.ts` |
+| `tipo` | `in` | escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>`supabase/functions/validate-agent-key/test_stubs/db.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `monthly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
@@ -3098,7 +3098,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +285 linhas — lista completa em `context.json` | |
+| … +286 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3824,4 +3824,4 @@ _nenhum item encontrado_
 | O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode | `supabase/functions/send-password-reset/index.ts` |
 | * URL de destino aceita apenas por http/https. */ | `supabase/functions/send-password-reset/mailRules.ts` |
 | * Deve encerrar a paginacao de auth.users? */ | `supabase/functions/send-push-notification/pushRules.ts` |
-| … +57 linhas — lista completa em `context.json` | |
+| … +60 linhas — lista completa em `context.json` | |

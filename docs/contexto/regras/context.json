@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e5258368d5a2ebb4bceb8d866df8803b2cfa4e12",
+  "sha": "bf5a6987df853b346aabf0e353ccee6a8eb7bde2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 13:45 UTC",
-  "files_total": 1841,
-  "code_files": 1484,
-  "code_lines": 233930
+  "generated_at": "2026-12-17 13:59 UTC",
+  "files_total": 1849,
+  "code_files": 1491,
+  "code_lines": 234976
  },
  "version": "1.3.2",
- "facts_hash": "ea0baa2f238da290",
+ "facts_hash": "7a7fbf75109f9e09",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 725,
+   ".ts": 732,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -31673,6 +31673,7 @@
     "tables": [
      "agent_keys",
      "edge_function_logs",
+     "monitoring_settings",
      "rate_limit_logs"
     ],
     "env": [
@@ -34448,7 +34449,7 @@
   {
    "module": "desktop-agent",
    "files": 46,
-   "lines": 6485,
+   "lines": 6509,
    "tables": [],
    "exports": [
     "electron.vite.config.ts: defineConfig",
@@ -36270,8 +36271,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 275,
-   "lines": 41067,
+   "files": 282,
+   "lines": 42089,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37489,7 +37490,8 @@
      "src/components/security/UnifiedSecurityPanel.tsx",
      "src/hooks/useMonitoringPoliciesPage.ts",
      "src/hooks/useScreenCapturePrivacy.ts",
-     "supabase/functions/dlp-policy-sync/index.ts"
+     "supabase/functions/dlp-policy-sync/index.ts",
+     "supabase/functions/validate-agent-key/index.ts"
     ],
     "upsert": [
      "src/components/security/UnifiedSecurityPanel.tsx"
@@ -45082,6 +45084,10 @@
     "msg": "Falha no upload do trecho: ${uploadError.message}"
    },
    {
+    "file": "supabase/functions/validate-agent-key/test_stubs/zod.ts",
+    "msg": "validation"
+   },
+   {
     "file": "supabase/migrations/20251219152952_3b94a55b-9574-438e-9036-5d69b26dc555.sql",
     "msg": ",\n  message_content TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT "
    },
@@ -46978,8 +46984,20 @@
     "text": "o teto de texto arredonda para cima: nao pode cortar um payload que cabe"
    },
    {
+    "file": "supabase/functions/validate-agent-key/agentKeyRules.ts",
+    "text": "Captura desligada pela politica: o intervalo nao pode prometer coleta"
+   },
+   {
     "file": "supabase/functions/validate-agent-key/index.ts",
-    "text": "Rate-limit by IP to prevent brute-force enumeration of agent keys"
+    "text": "revogado\" de \"chave digitada errada\", e o agente nao pode ficar pedindo a"
+   },
+   {
+    "file": "supabase/functions/validate-agent-key/test_stubs/zod.ts",
+    "text": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e"
+   },
+   {
+    "file": "supabase/functions/validate-agent-key/test_stubs/zod.ts",
+    "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
    },
    {
     "file": "supabase/functions/verify-report/index.ts",
@@ -61171,6 +61189,30 @@
     "file": "supabase/functions/upload-recording-chunk/index.ts",
     "field": "status",
     "value": "recording",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/validate-agent-key/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/validate-agent-key/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/validate-agent-key/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "in",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/validate-agent-key/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
     "kind": "compara"
    }
   ],
@@ -81166,14 +81208,17 @@
       "compara:supabase/functions/mobile-collector/test_stubs/db.ts",
       "compara:supabase/functions/ocr-screenshot/test_stubs/db.ts",
       "compara:supabase/functions/send-webhook/test_stubs/db.ts",
+      "compara:supabase/functions/validate-agent-key/test_stubs/db.ts",
       "escreve:supabase/functions/mobile-collector/test_stubs/db.ts",
       "escreve:supabase/functions/ocr-screenshot/test_stubs/db.ts",
-      "escreve:supabase/functions/send-webhook/test_stubs/db.ts"
+      "escreve:supabase/functions/send-webhook/test_stubs/db.ts",
+      "escreve:supabase/functions/validate-agent-key/test_stubs/db.ts"
      ],
      "in": [
       "escreve:supabase/functions/mobile-collector/test_stubs/db.ts",
       "escreve:supabase/functions/ocr-screenshot/test_stubs/db.ts",
-      "escreve:supabase/functions/send-webhook/test_stubs/db.ts"
+      "escreve:supabase/functions/send-webhook/test_stubs/db.ts",
+      "escreve:supabase/functions/validate-agent-key/test_stubs/db.ts"
      ],
      "politica_nao_informada": [
       "escreve:supabase/functions/process-violation-alert/violationRules.ts"
@@ -83975,7 +84020,9 @@
    "supabase/functions/sync-whatsapp-templates/index.ts",
    "supabase/functions/trend-forecasting/index.ts",
    "supabase/functions/upload-recording-chunk/index.ts",
+   "supabase/functions/validate-agent-key/behavior_test.ts",
    "supabase/functions/validate-agent-key/index.ts",
+   "supabase/functions/validate-agent-key/test_stubs/db.ts",
    "supabase/functions/verify-report/index.ts",
    "supabase/functions/webrtc-ice-config/index.ts",
    "supabase/migrations/20251220135659_8e8993a0-f57f-4df1-a68e-17b56ca74359.sql",
@@ -88836,7 +88883,7 @@
   },
   "desktop-agent/src/main.ts": {
    "path": "desktop-agent/src/main.ts",
-   "lines": 702,
+   "lines": 711,
    "env": [
     "DBUS_SESSION_BUS_ADDRESS",
     "XDG_DESKTOP_PORTAL_DIR"
@@ -89499,7 +89546,7 @@
   },
   "desktop-agent/src/services/screenshot.ts": {
    "path": "desktop-agent/src/services/screenshot.ts",
-   "lines": 452,
+   "lines": 467,
    "exports": [
     "class ScreenshotService"
    ],
@@ -125429,6 +125476,34 @@
     "o teto de texto arredonda para cima: nao pode cortar um payload que cabe"
    ]
   },
+  "supabase/functions/validate-agent-key/agentKeyRules.ts": {
+   "path": "supabase/functions/validate-agent-key/agentKeyRules.ts",
+   "lines": 137,
+   "exports": [
+    "function chaveNormalizada",
+    "function hashDaChave",
+    "interface DispositivoResumido",
+    "function resumirDispositivo",
+    "function identificadorDeTentativa",
+    "function mensagemDaRecusa",
+    "interface LinhaDeConfiguracao",
+    "function configuracaoDoAgente",
+    "function ipDoGateway"
+   ],
+   "rule_comments": [
+    "Captura desligada pela politica: o intervalo nao pode prometer coleta"
+   ],
+   "doc": "Regras puras do `validate-agent-key`. Esta edge e a porta de entrada do agente desktop: quem acerta a chave recebe `valid: true` e passa a coletar dados da estacao. Cada funcao aqui existe porque a versao anterior deixava passar um caso concreto."
+  },
+  "supabase/functions/validate-agent-key/agentKeyRules_test.ts": {
+   "path": "supabase/functions/validate-agent-key/agentKeyRules_test.ts",
+   "lines": 175
+  },
+  "supabase/functions/validate-agent-key/behavior_test.ts": {
+   "path": "supabase/functions/validate-agent-key/behavior_test.ts",
+   "lines": 179,
+   "uses_service_role": true
+  },
   "supabase/functions/validate-agent-key/contract_test.ts": {
    "path": "supabase/functions/validate-agent-key/contract_test.ts",
    "lines": 58,
@@ -125436,13 +125511,18 @@
   },
   "supabase/functions/validate-agent-key/index.ts": {
    "path": "supabase/functions/validate-agent-key/index.ts",
-   "lines": 116,
+   "lines": 182,
    "exports": [
-    "const ValidateKeySchema"
+    "const ValidateKeySchema",
+    "function handleRequest"
    ],
    "tables": [
     {
      "table": "agent_keys",
+     "op": "select"
+    },
+    {
+     "table": "monitoring_settings",
      "op": "select"
     },
     {
@@ -125457,6 +125537,10 @@
      "employee_name",
      "id",
      "is_active"
+    ],
+    "monitoring_settings": [
+     "setting_key",
+     "setting_value"
     ]
    },
    "env": [
@@ -125473,9 +125557,73 @@
     }
    ],
    "rule_comments": [
-    "Rate-limit by IP to prevent brute-force enumeration of agent keys"
+    "revogado\" de \"chave digitada errada\", e o agente nao pode ficar pedindo a"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/validate-agent-key/test_stubs/db.ts": {
+   "path": "supabase/functions/validate-agent-key/test_stubs/db.ts",
+   "lines": 200,
+   "exports": [
+    "type Row",
+    "type SupabaseClient",
+    "const state",
+    "function seed",
+    "function resetState",
+    "function createClient"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "in",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Banco em memoria que imita a parte do supabase-js usada pela mobile-collector: select/eq/maybeSingle/single, update e insert (com retorno `.select()`), alem dos erros de codigo que o PostgREST devolveria.",
+   "uses_service_role": true
+  },
+  "supabase/functions/validate-agent-key/test_stubs/serve.ts": {
+   "path": "supabase/functions/validate-agent-key/test_stubs/serve.ts",
+   "lines": 4,
+   "exports": [
+    "function serve"
+   ],
+   "doc": "serve() do Deno std: em teste o handler e exportado pela propria edge (handleRequest), entao aqui nada precisa ser ligado a uma porta."
+  },
+  "supabase/functions/validate-agent-key/test_stubs/supabase_js.ts": {
+   "path": "supabase/functions/validate-agent-key/test_stubs/supabase_js.ts",
+   "lines": 3
+  },
+  "supabase/functions/validate-agent-key/test_stubs/zod.ts": {
+   "path": "supabase/functions/validate-agent-key/test_stubs/zod.ts",
+   "lines": 258,
+   "exports": [
+    "class Esquema",
+    "const z"
+   ],
+   "errors": [
+    "validation"
+   ],
+   "rule_comments": [
+    "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+   ],
+   "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
   "supabase/functions/verify-report/index.ts": {
    "path": "supabase/functions/verify-report/index.ts",
@@ -126422,10 +126570,30 @@
   }
  },
  "git": {
-  "sha": "e5258368d5a2ebb4bceb8d866df8803b2cfa4e12",
+  "sha": "bf5a6987df853b346aabf0e353ccee6a8eb7bde2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "bf5a6987d",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(validate-agent-key): distingue chave revogada de invalida e aplica a politica da empresa (#768)",
+    "files": [
+     "desktop-agent/src/main.ts",
+     "desktop-agent/src/services/screenshot.ts",
+     "scripts/ci/eslint-baseline.json",
+     "supabase/functions/validate-agent-key/agentKeyRules.ts",
+     "supabase/functions/validate-agent-key/agentKeyRules_test.ts",
+     "supabase/functions/validate-agent-key/behavior_test.ts",
+     "supabase/functions/validate-agent-key/index.ts",
+     "supabase/functions/validate-agent-key/test_stubs/db.ts",
+     "supabase/functions/validate-agent-key/test_stubs/import_map.json",
+     "supabase/functions/validate-agent-key/test_stubs/serve.ts",
+     "supabase/functions/validate-agent-key/test_stubs/supabase_js.ts",
+     "supabase/functions/validate-agent-key/test_stubs/zod.ts"
+    ]
+   },
    {
     "sha": "e5258368d",
     "date": "2026-12-17",
@@ -126844,27 +127012,20 @@
      "supabase/functions/notify-new-device/deviceRules_test.ts",
      "supabase/functions/notify-new-device/index.ts"
     ]
-   },
-   {
-    "sha": "a1629646f",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): teste de fallback para de registrar simulacao como falha e de expor caixa dos gestores (#738)",
-    "files": [
-     "supabase/functions/slack-fallback-test/fallbackRules.ts",
-     "supabase/functions/slack-fallback-test/fallbackRules_test.ts",
-     "supabase/functions/slack-fallback-test/index.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/ci/eslint-baseline.json",
+    9
+   ],
    [
     "scripts/ci/prettier-baseline.json",
     9
    ],
    [
-    "scripts/ci/eslint-baseline.json",
-    8
+    "desktop-agent/src/services/screenshot.ts",
+    2
    ],
    [
     "src/test/credenciais-falham-explicito.test.ts",
@@ -126911,31 +127072,27 @@
     2
    ],
    [
-    "supabase/functions/ocr-screenshot/index.ts",
+    "desktop-agent/src/main.ts",
     1
    ],
    [
-    "supabase/functions/ocr-screenshot/ocrRules.ts",
+    "supabase/functions/validate-agent-key/agentKeyRules.ts",
     1
    ],
    [
-    "supabase/functions/ocr-screenshot/ocrRules_test.ts",
+    "supabase/functions/validate-agent-key/agentKeyRules_test.ts",
     1
    ],
    [
-    "supabase/functions/ocr-screenshot/test_stubs/db.ts",
+    "supabase/functions/validate-agent-key/behavior_test.ts",
     1
    ],
    [
-    "supabase/functions/ocr-screenshot/test_stubs/import_map.json",
+    "supabase/functions/validate-agent-key/index.ts",
     1
    ],
    [
-    "supabase/functions/ocr-screenshot/test_stubs/serve.ts",
-    1
-   ],
-   [
-    "supabase/functions/ocr-screenshot/test_stubs/supabase_js.ts",
+    "supabase/functions/validate-agent-key/test_stubs/db.ts",
     1
    ]
   ]
