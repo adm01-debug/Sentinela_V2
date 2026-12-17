@@ -281,10 +281,10 @@
     },
     "branches": [
       {
-        "git_branch": "copilot/fix-validacao-de-cpf-na-sincronizacao-1228",
-        "id": "68066e75-a3db-4e7f-a6cc-655a85907ae6",
+        "git_branch": "copilot/fix-cpf-plausivel-na-sincronizacao-261217",
+        "id": "78aacd5d-7c52-4c0d-a435-38f24cf28e25",
         "is_default": false,
-        "name": "copilot/fix-validacao-de-cpf-na-sincronizacao-1228",
+        "name": "copilot/fix-cpf-plausivel-na-sincronizacao-261217",
         "persistent": false,
         "status": "MIGRATIONS_FAILED"
       },
