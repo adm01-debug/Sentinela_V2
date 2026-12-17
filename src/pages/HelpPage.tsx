@@ -1,7 +1,7 @@
 /**
  * Central de ajuda em /help.
  *
- * O item "Ajuda" do menu do usuario (`components/user/UserMenu.tsx`) aponta para
+ * O item "Ajuda" do menu do usuario (`components/Header.tsx`) aponta para
  * /help desde que o menu existe, mas a rota nunca foi registrada: o clique caia
  * no catch-all do 404. E o mesmo caso de /monitoring-policies, que foi resolvido
  * criando a pagina.
