@@ -6,6 +6,7 @@ import {
   parseVerificationInput,
   type SignatureRow,
 } from "../_shared/reportVerification.ts";
+import { chaveDaCota } from "./verifyRules.ts";
 
 /**
  * Portal publico de verificacao de relatorio.
@@ -42,9 +43,13 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const clientIP = req.headers.get("x-forwarded-for") || "unknown";
+    // Chave da cota pelo IP menos forjavel da cadeia (ver verifyRules.ts).
+    const chaveCota = chaveDaCota({
+      realIp: req.headers.get("x-real-ip"),
+      forwardedFor: req.headers.get("x-forwarded-for"),
+    });
     const rate = await checkRateLimit(
-      clientIP,
+      chaveCota,
       "verify-report",
       RATE_LIMIT_MAX,
       RATE_LIMIT_WINDOW_SECONDS
