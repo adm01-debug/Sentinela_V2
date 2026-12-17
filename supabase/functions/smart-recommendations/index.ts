@@ -2,6 +2,19 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
 import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
+import {
+  LIMIAR_ATIVIDADE_MINIMA,
+  classificarViolacoes,
+  coberturaInsuficiente,
+  contarSeveridade,
+  filtraPorContexto,
+  mediaProdutividade,
+  normalizarContexto,
+  normalizarLimite,
+  ordenarPorPrioridade,
+  razaoDeProdutividade,
+  rotuloSeguro,
+} from "./recommendationRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -65,7 +78,9 @@ serve(async (req) => {
     // service_role ignora RLS: sem este escopo as analises leem logs de todas as empresas
     const scope = await callerCompanyScope(supabase, auth);
 
-    const { context = "general", limit = 10 } = await req.json();
+    const pedido = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+    const context = normalizarContexto(pedido.context);
+    const limit = normalizarLimite(pedido.limit);
     const recommendations: Recommendation[] = [];
 
     const [activitiesRes, violationsRes, employeesRes] = await Promise.all([
@@ -93,19 +108,14 @@ serve(async (req) => {
     const employees = (employeesRes.data || []) as EmployeeRow[];
 
     // Analyze violation patterns for policy recommendations
-    const violationTypes: Record<string, number> = {};
-    violations.forEach((v) => {
-      const key = v.violation_type || v.policy_name || "sem_classificacao";
-      violationTypes[key] = (violationTypes[key] || 0) + 1;
-    });
-
-    const topViolationType = Object.entries(violationTypes).sort((a, b) => b[1] - a[1])[0];
-    if (topViolationType && topViolationType[1] > 10) {
+    const topViolationType = classificarViolacoes(violations);
+    if (topViolationType && topViolationType.total > 10) {
+      const rotulo = rotuloSeguro(topViolationType.chave);
       recommendations.push({
         id: crypto.randomUUID(),
         type: "policy",
-        title: `Address Frequent ${topViolationType[0]} Violations`,
-        description: `${topViolationType[1]} violations of type "${topViolationType[0]}" detected. Consider updating policies.`,
+        title: `Address Frequent ${rotulo} Violations`,
+        description: `${topViolationType.total} violations of type "${rotulo}" detected. Consider updating policies.`,
         impact: "high",
         effort: "medium",
         priority: 90,
@@ -114,22 +124,15 @@ serve(async (req) => {
           "Communicate updated guidelines to employees",
           "Consider automated prevention measures",
         ],
-        metrics: { violationCount: topViolationType[1], type: topViolationType[0] },
+        metrics: { violationCount: topViolationType.total, type: rotulo },
       });
     }
 
     // Productivity recommendations
     const productivityRatios = activities
-      .map((a) => {
-        const active = Number(a.active_time_seconds ?? 0);
-        const idle = Number(a.idle_time_seconds ?? 0);
-        return active + idle > 0 ? (active / (active + idle)) * 100 : null;
-      })
+      .map((a) => razaoDeProdutividade(a.active_time_seconds, a.idle_time_seconds))
       .filter((v): v is number => v !== null);
-    const avgProductivity =
-      productivityRatios.length > 0
-        ? productivityRatios.reduce((a, b) => a + b, 0) / productivityRatios.length
-        : 0;
+    const avgProductivity = mediaProdutividade(productivityRatios);
 
     if (avgProductivity < 50) {
       recommendations.push({
@@ -151,8 +154,8 @@ serve(async (req) => {
     }
 
     // Security recommendations
-    const criticalViolations = violations.filter((v) => v.severity === "critical").length;
-    const highViolations = violations.filter((v) => v.severity === "high").length;
+    const criticalViolations = contarSeveridade(violations, "critical");
+    const highViolations = contarSeveridade(violations, "high");
 
     if (criticalViolations > 0 || highViolations > 5) {
       recommendations.push({
@@ -174,12 +177,23 @@ serve(async (req) => {
     }
 
     // Resource optimization
-    const employeesWithLowActivity = employees.filter((e) => {
-      const empActivities = activities.filter((a) => a.employee_name === e.name);
-      return empActivities.length < 10;
-    }).length;
+    const atividadesPorFuncionario: Record<string, number> = {};
+    activities.forEach((a) => {
+      if (typeof a.employee_name !== "string") return;
+      atividadesPorFuncionario[a.employee_name] =
+        (atividadesPorFuncionario[a.employee_name] ?? 0) + 1;
+    });
+    const employeesWithLowActivity = employees.filter(
+      (e) => (atividadesPorFuncionario[e.name] ?? 0) < LIMIAR_ATIVIDADE_MINIMA
+    ).length;
 
-    if (employeesWithLowActivity > employees.length * 0.2) {
+    const cobertura = coberturaInsuficiente(
+      employees.length,
+      employeesWithLowActivity,
+      activities.length
+    );
+
+    if (cobertura.sugerir) {
       recommendations.push({
         id: crypto.randomUUID(),
         type: "resource",
@@ -198,16 +212,17 @@ serve(async (req) => {
       });
     }
 
-    // Sort by priority and limit
-    const sortedRecommendations = recommendations
-      .sort((a, b) => b.priority - a.priority)
-      .slice(0, limit);
+    // Sort by priority, respeita o contexto pedido e limita
+    const sortedRecommendations = ordenarPorPrioridade(
+      filtraPorContexto(recommendations, context)
+    ).slice(0, limit);
 
     return new Response(
       JSON.stringify({
         recommendations: sortedRecommendations,
         metadata: {
           context,
+          contextMatched: sortedRecommendations.length,
           generatedAt: new Date().toISOString(),
           dataAnalyzed: {
             activities: activities.length,
