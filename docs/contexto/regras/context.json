@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1eec42dae6a0c6188e77edc40aeabb0622975186",
+  "sha": "e7f619ecc8df54cdd4074d61710afec1c5177e87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 15:31 UTC",
-  "files_total": 1873,
-  "code_files": 1512,
-  "code_lines": 237742
+  "generated_at": "2026-12-17 15:44 UTC",
+  "files_total": 1875,
+  "code_files": 1514,
+  "code_lines": 237786
  },
  "version": "1.3.2",
- "facts_hash": "62589fec84f14639",
+ "facts_hash": "15b557b4e1d14d16",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 751,
-   ".tsx": 511,
+   ".ts": 752,
+   ".tsx": 512,
    ".sql": 196,
    ".mjs": 40,
    ".py": 6,
@@ -29518,10 +29518,13 @@
     "path": "/hours-tracking",
     "file": "src/pages/HoursTrackingPage.tsx",
     "component": "HoursTrackingPage",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "product_feedback",
+     "user_companies"
+    ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 43
    },
    {
     "path": "/integrations",
@@ -29611,10 +29614,13 @@
     "path": "/projects",
     "file": "src/pages/ProjectsPage.tsx",
     "component": "ProjectsPage",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "product_feedback",
+     "user_companies"
+    ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 45
    },
    {
     "path": "/reports/:id",
@@ -32906,7 +32912,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 269,
+  "components_count": 271,
   "hooks": [
    {
     "name": "useContacts",
@@ -34837,8 +34843,8 @@
   },
   {
    "module": "src/components",
-   "files": 269,
-   "lines": 36075,
+   "files": 271,
+   "lines": 36117,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -35581,7 +35587,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 36875,
+   "lines": 36877,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -63461,6 +63467,18 @@
    {
     "file": "src/components/security/__tests__/painel-seguranca.test.tsx",
     "name": "mostra os valores reais gravados nas chaves"
+   },
+   {
+    "file": "src/components/skeletons/__tests__/skeletons.test.tsx",
+    "name": "skeletons de carregamento"
+   },
+   {
+    "file": "src/components/skeletons/__tests__/skeletons.test.tsx",
+    "name": "ChartSkeleton desenha blocos animados em vez de texto de carregamento"
+   },
+   {
+    "file": "src/components/skeletons/__tests__/skeletons.test.tsx",
+    "name": "ListSkeleton cresce com o numero de linhas pedido"
    },
    {
     "file": "src/components/ui/__tests__/SkipLinks.test.tsx",
@@ -94839,6 +94857,21 @@
     "function SkeletonPageLayout"
    ]
   },
+  "src/components/skeletons/index.ts": {
+   "path": "src/components/skeletons/index.ts",
+   "lines": 14,
+   "doc": "Skeletons de carregamento reutilizaveis. O arquivo original chama-se DashboardSkeleton por causa do primeiro uso, mas exporta tambem pecas genericas (ChartSkeleton, ListSkeleton, TableSkeleton, ListPageSkeleton, DetailPageSkeleton) usadas por telas fora do dashboard."
+  },
+  "src/components/skeletons/__tests__/skeletons.test.tsx": {
+   "path": "src/components/skeletons/__tests__/skeletons.test.tsx",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "skeletons de carregamento",
+    "ChartSkeleton desenha blocos animados em vez de texto de carregamento",
+    "ListSkeleton cresce com o numero de linhas pedido"
+   ]
+  },
   "src/components/timeline/DailyJourneyTimeline.tsx": {
    "path": "src/components/timeline/DailyJourneyTimeline.tsx",
    "lines": 118,
@@ -107193,7 +107226,7 @@
   },
   "src/pages/HoursTrackingPage.tsx": {
    "path": "src/pages/HoursTrackingPage.tsx",
-   "lines": 191,
+   "lines": 192,
    "exports": [
     "default HoursTrackingPage"
    ],
@@ -107591,7 +107624,7 @@
   },
   "src/pages/ProjectsPage.tsx": {
    "path": "src/pages/ProjectsPage.tsx",
-   "lines": 751,
+   "lines": 752,
    "exports": [
     "default ProjectsPage"
    ],
@@ -127232,10 +127265,23 @@
   }
  },
  "git": {
-  "sha": "1eec42dae6a0c6188e77edc40aeabb0622975186",
+  "sha": "e7f619ecc8df54cdd4074d61710afec1c5177e87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "e7f619ecc",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat: usa os skeletons orfaos nas telas de horas e projetos (#775)",
+    "files": [
+     "scripts/ci/orphan-baseline.json",
+     "src/components/skeletons/__tests__/skeletons.test.tsx",
+     "src/components/skeletons/index.ts",
+     "src/pages/HoursTrackingPage.tsx",
+     "src/pages/ProjectsPage.tsx"
+    ]
+   },
    {
     "sha": "1eec42dae",
     "date": "2026-12-17",
@@ -127679,17 +127725,6 @@
      "supabase/functions/send-scheduled-report/scheduledReportRules.ts",
      "supabase/functions/send-scheduled-report/scheduledReportRules_test.ts"
     ]
-   },
-   {
-    "sha": "1a8480cbd",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(agent): interruptor de captura do painel passa a parar a captura na maquina (#745)",
-    "files": [
-     "desktop-agent/src/services/dlp/policySync.test.ts",
-     "desktop-agent/src/services/dlp/policySync.ts",
-     "desktop-agent/src/services/screenshot.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -127703,7 +127738,7 @@
    ],
    [
     "scripts/ci/orphan-baseline.json",
-    2
+    3
    ],
    [
     "supabase/functions/slack-dlq-bulk-replay/index.ts",
@@ -127711,10 +127746,6 @@
    ],
    [
     "supabase/functions/pending-employee-violations/index.ts",
-    2
-   ],
-   [
-    "desktop-agent/src/services/screenshot.ts",
     2
    ],
    [
@@ -127750,8 +127781,20 @@
     2
    ],
    [
-    "desktop-agent/src/services/dlp/policySync.test.ts",
-    2
+    "src/components/skeletons/__tests__/skeletons.test.tsx",
+    1
+   ],
+   [
+    "src/components/skeletons/index.ts",
+    1
+   ],
+   [
+    "src/pages/HoursTrackingPage.tsx",
+    1
+   ],
+   [
+    "src/pages/ProjectsPage.tsx",
+    1
    ],
    [
     "src/hooks/__tests__/useAlert.test.tsx",
@@ -127763,14 +127806,6 @@
    ],
    [
     "src/hooks/useWebhooks.ts",
-    1
-   ],
-   [
-    "src/pages/WebhooksPage.tsx",
-    1
-   ],
-   [
-    "src/services/__tests__/webhookService.test.ts",
     1
    ]
   ]

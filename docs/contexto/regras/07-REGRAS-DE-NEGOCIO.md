@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1eec42dae6` · branch `main` · 2026-12-17 15:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e7f619ecc8` · branch `main` · 2026-12-17 15:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3161,7 +3161,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2507 testes em 206 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2510 testes em 207 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3347,6 +3347,7 @@ _nenhum item encontrado_
 | `src/components/charts/__tests__/PieChart.test.tsx` | 3 | BasePieChart · renders correctly with data · renders empty state when data is empty |
 | `src/components/charts/__tests__/RadarChart.test.tsx` | 3 | BaseRadarChart · renders correctly with data · renders empty state when data is empty |
 | `src/components/charts/__tests__/ScatterChart.test.tsx` | 3 | BaseScatterChart · renders correctly with data · renders empty state when data is empty |
+| `src/components/skeletons/__tests__/skeletons.test.tsx` | 3 | skeletons de carregamento · ChartSkeleton desenha blocos animados em vez de texto de carregamento · ListSkeleton cresce com o numero de linhas pedido |
 | `src/components/ui/__tests__/SkipLinks.test.tsx` | 3 | SkipLinks · renderiza os alvos com os rotulos traduzidos · move o foco para o alvo e libera o tabindex ao sair |
 | `src/components/ui/__tests__/state-stubs.test.tsx` | 3 | estados de erro e carregamento · ErrorFallback nao renderiza texto placeholder e traz acao de tentar de novo · LoadingOverlay usa a implementacao real com spinner e mensagem |
 | `src/components/ui/__tests__/toast-a11y.test.tsx` | 3 | toast acessivel · anuncia erro de forma assertiva para leitores de tela · anuncia sucesso de forma educada |
