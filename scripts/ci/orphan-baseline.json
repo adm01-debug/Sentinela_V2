@@ -2,7 +2,6 @@
   "schemaVersion": 1,
   "files": [
     "src/components/Breadcrumbs.tsx",
-    "src/components/DashboardSkeleton.tsx",
     "src/components/auth/index.ts",
     "src/components/charts/charts.types.ts",
     "src/components/data-display/DataTable.tsx",

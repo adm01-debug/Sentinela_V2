@@ -7,6 +7,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { PageHeader } from '@/components/layout/PageHeader';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ChartSkeleton } from '@/components/skeletons';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { SearchInput } from '@/components/ui/SearchInput';
 
@@ -116,7 +117,7 @@ function HoursTrackingPage() {
       <Card>
         <CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 className="h-5 w-5" /> Horas por Dia</CardTitle></CardHeader>
         <CardContent>
-          {isLoading ? <p className="text-muted-foreground text-center py-8">Carregando...</p> : (
+          {isLoading ? <ChartSkeleton height={300} /> : (
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={dailyData}>
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
