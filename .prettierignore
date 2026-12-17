@@ -9,9 +9,9 @@ package-lock.json
 pnpm-lock.yaml
 yarn.lock
 
-# Saidas geradas pelos scripts de inventario (inventario/estado/*.json)
-inventario/estado/
-
-# Cache de ferramenta local, nunca versionado como codigo
+# Caches de ferramenta: nao sao codigo e variam por maquina.
 .impeccable/
 .pytest_cache/
+
+# Saidas geradas pelos scripts de inventario (inventario/estado/*.json).
+inventario/estado/

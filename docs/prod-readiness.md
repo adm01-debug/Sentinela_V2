@@ -10,20 +10,19 @@
 
 ## 1. Qualidade (build/typecheck/lint/tests) — rodado local na `main` `a0276a8ec`
 
-| Gate                 | Comando do CI                           | Resultado       | Evidência                                                          |
-| -------------------- | --------------------------------------- | --------------- | ------------------------------------------------------------------ |
-| Typecheck (ratchet)  | `node scripts/ci/typecheck-ratchet.mjs` | **OK** exit 0   | baseline=0, atual=0, novas=0                                       |
-| Lint (ratchet)       | `node scripts/ci/lint-ratchet.mjs`      | **VER ABAIXO**  | baseline=957, atual=957, 350 já pagas; 1 nova (`AnalyticsPage.tsx`) |
-| Formatação (ratchet) | `node scripts/ci/format-ratchet.mjs`    | **VER ABAIXO**  | baseline=1243, atual=728, 522 já pagas; 7 novos                     |
-| Testes               | `npm test` (vitest run)                 | **OK** exit 0   | 2524 passed / 182 arquivos, medido em 17/12 na `main` |
-| Build                | `npm run build` (vite)                  | **OK** exit 0   | verde local na `main`                                              |
+| Gate                 | Comando do CI                           | Resultado      | Evidência                                                           |
+| -------------------- | --------------------------------------- | -------------- | ------------------------------------------------------------------- |
+| Typecheck (ratchet)  | `node scripts/ci/typecheck-ratchet.mjs` | **OK** exit 0  | baseline=0, atual=0, novas=0                                        |
+| Lint (ratchet)       | `node scripts/ci/lint-ratchet.mjs`      | **VER ABAIXO** | baseline=957, atual=957, 350 já pagas; 1 nova (`AnalyticsPage.tsx`) |
+| Formatação (ratchet) | `node scripts/ci/format-ratchet.mjs`    | **VER ABAIXO** | baseline=1243, atual=728, 522 já pagas; 7 novos                     |
+| Testes               | `npm test` (vitest run)                 | **OK** exit 0  | 2524 passed / 182 arquivos, medido em 17/12 na `main`               |
+| Build                | `npm run build` (vite)                  | **OK** exit 0  | verde local na `main`                                               |
 
 **Pendências conhecidas dos ratchets (17/12/2026, herdadas na `main`, não introduzidas por esta medição):**
 
 - `lint-ratchet`: 1 ocorrência nova, `src/pages/AnalyticsPage.tsx:4:1` (`import/order` — `lucide-react` depois de `@/components/PageTransition`). Veio dos PRs #672/#677. Correção é mover o import; o baseline **não** deve ser baixado sem decisão explícita.
 - `format-ratchet`: 7 arquivos novos fora do padrão — 2 são caches de ferramenta (`.impeccable/hook.cache.json`, `.pytest_cache/README.md`), 3 são artefatos gerados (`inventario/estado/*.json`) e 2 são docs longos que já estavam fora do padrão antes (`_linha-de-base.md`, `AUDITORIA_FUNCIONALIDADES.md`).
 - Os dois avisos de "dívida já paga" (350 no lint, 522 no format) indicam baseline **acima** do código: o registro ainda cobra dívida que já foi quitada. Baixar o baseline é o passo correto, mas altera o registro do CI — por isso está sinalizado e não foi feito.
-
 
 **Confirmação CI na `main` `a0276a8ec`** (via `gh run list`): `Lint` success, `CodeQL` success, `CI` em execução. `Deploy` e `Performance` aparecem como **failure** por `DEPLOYMENT_PAUSED` na Vercel (ver §3).
 

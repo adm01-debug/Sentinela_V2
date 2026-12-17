@@ -50,18 +50,18 @@
 
 ## 3. MONITORAMENTO DE FUNCIONÁRIOS
 
-| #     | Funcionalidade     | Status | Evidência                                                         |
-| ----- | ------------------ | ------ | ----------------------------------------------------------------- |
-| 3.1.1 | Lista com filtros  | ✅     | `EmployeesPage.tsx`                                               |
-| 3.1.2 | Criação            | ✅     | `EmployeeCreatePage.tsx`                                          |
-| 3.1.3 | Detalhes           | ✅     | `EmployeeDetailPage.tsx`                                          |
-| 3.1.4 | Edição             | ✅     | Implementado diálogo de edição e exclusão no `EmployeeHeader.tsx` |
-| 3.2.1 | Atividades         | ✅     | `ActivitiesPage.tsx`                                              |
-| 3.2.2 | Detalhe atividade  | ✅     | `ActivityDetailPage.tsx`                                          |
-| 3.2.3 | Timeline           | ✅     | `ActivityTimelinePage.tsx`                                        |
-| 3.3.1 | Screenshots        | ✅     | `ScreenshotsPage.tsx`                                             |
-| 3.3.2 | Detalhe screenshot | ✅     | `ScreenshotDetailPage.tsx`                                        |
-| 3.4.1 | Live View          | ✅     | `LiveViewCard.tsx` com Realtime                                   |
+| #     | Funcionalidade     | Status | Evidência                                                                  |
+| ----- | ------------------ | ------ | -------------------------------------------------------------------------- |
+| 3.1.1 | Lista com filtros  | ✅     | `EmployeesPage.tsx`                                                        |
+| 3.1.2 | Criação            | ✅     | `EmployeeCreatePage.tsx`                                                   |
+| 3.1.3 | Detalhes           | ✅     | `EmployeeDetailPage.tsx`                                                   |
+| 3.1.4 | Edição             | ✅     | Implementado diálogo de edição e exclusão no `EmployeeHeader.tsx`          |
+| 3.2.1 | Atividades         | ✅     | `ActivitiesPage.tsx`                                                       |
+| 3.2.2 | Detalhe atividade  | ✅     | `ActivityDetailPage.tsx`                                                   |
+| 3.2.3 | Timeline           | ✅     | `ActivityTimelinePage.tsx`                                                 |
+| 3.3.1 | Screenshots        | ✅     | `ScreenshotsPage.tsx`                                                      |
+| 3.3.2 | Detalhe screenshot | ✅     | `ScreenshotDetailPage.tsx`                                                 |
+| 3.4.1 | Live View          | ✅     | `LiveViewCard.tsx` com Realtime                                            |
 | 3.4.2 | Session Playback   | ✅     | `components/recordings/RecordingPlayer.tsx` em `SessionRecordingsPage.tsx` |
 
 ---
@@ -106,7 +106,7 @@
 | --- | -------------------- | ------ | ------------------------------------------------------------ |
 | 7.1 | Alertas              | ✅     | `AlertsPage.tsx`                                             |
 | 7.2 | Detalhe alerta       | ✅     | `AlertDetailPage.tsx`                                        |
-| 7.3 | Regras de alerta     | ✅     | `/admin/violation-rules` (`/alerts/rules` redireciona) |
+| 7.3 | Regras de alerta     | ✅     | `/admin/violation-rules` (`/alerts/rules` redireciona)       |
 | 7.4 | Violações            | ✅     | `ViolationsPage.tsx` — filtros, stats, resolve, detalhes     |
 | 7.5 | Detalhe violação     | ✅     | `ViolationDetailPage.tsx`                                    |
 | 7.6 | Monitoramento geral  | ✅     | `MonitoringPage.tsx` — grid/list, stats, detalhe funcionário |
