@@ -1,6 +1,18 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { callerCompanyId, companyScope } from "../_shared/auth.ts";
+import {
+  ASSUNTO_TESTE,
+  corpoDoTeste,
+  destinatariosValidos,
+  dividirEntrega,
+  mascararEmail,
+  normalizarModo,
+  resumoErroProvedor,
+  statusParcial,
+  testeBemSucedido,
+  type ModoCaos,
+} from "./fallbackRules.ts";
 
 /** Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */
 function safeError(e: unknown, max = 200): string {
@@ -17,19 +29,12 @@ Deno.serve(async (req) => {
 
   try {
     // Parse mode do body (chaos engineering) — default 'real'
-    type ChaosMode = "real" | "timeout" | "error_429" | "error_500" | "partial_failure";
-    let mode: ChaosMode = "real";
+    let modo: ModoCaos = "real";
     if (req.method !== "GET") {
-      try {
-        const bodyJson = await req.json().catch(() => ({}));
-        const requested = (bodyJson?.mode ?? "real") as string;
-        if (["real", "timeout", "error_429", "error_500", "partial_failure"].includes(requested)) {
-          mode = requested as ChaosMode;
-        }
-      } catch {
-        /* noop */
-      }
+      const bodyJson = await req.json().catch(() => ({}));
+      modo = normalizarModo((bodyJson as { mode?: unknown } | null)?.mode);
     }
+    const mode = modo;
 
     const authHeader = req.headers.get("Authorization") ?? "";
     const jwt = authHeader.replace("Bearer ", "");
@@ -141,20 +146,7 @@ Deno.serve(async (req) => {
     }
 
     const from = Deno.env.get("RESEND_FROM_EMAIL") ?? "SecureWatch <alerts@securewatch.app>";
-    const html = `
-      <div style="font-family: system-ui, sans-serif; padding: 24px; background: #f9fafb;">
-        <div style="max-width: 560px; margin: 0 auto; background: white; border-radius: 8px; padding: 24px;">
-          <h2 style="margin: 0 0 12px; color: #111827;">Teste de Fallback Resend</h2>
-          <p style="color: #4b5563;">
-            Este é um <b>e-mail de teste</b> disparado manualmente do painel de auditoria.
-            Se você recebeu esta mensagem, o fallback via Resend está funcionando corretamente.
-          </p>
-          <p style="color: #6b7280; font-size: 12px; margin-top: 24px;">
-            Disparado por: ${userData.user.email} · ${new Date().toISOString()}
-          </p>
-        </div>
-      </div>
-    `;
+    const html = corpoDoTeste(userData.user.email ?? "sistema", new Date());
 
     // Dispatcher com injeção de falhas para prever gaps do sistema
     let emailStatus = 0;
@@ -176,15 +168,15 @@ Deno.serve(async (req) => {
       body = JSON.stringify({ simulated: true, reason: "upstream_provider_error" });
     } else if (mode === "partial_failure") {
       // Metade entrega, metade falha (simula bounce/reject por destinatário)
-      const half = Math.max(1, Math.floor(recipients.length / 2));
+      const { entregues } = dividirEntrega(recipients.length);
       perRecipient = recipients.map((email, i) => ({
         email,
-        delivered: i < half,
-        error: i < half ? undefined : "invalid_recipient",
+        delivered: i < entregues,
+        error: i < entregues ? undefined : "invalid_recipient",
       }));
-      const delivered = perRecipient.filter((r) => r.delivered).length;
+      const delivered = entregues;
       emailOk = delivered > 0;
-      emailStatus = emailOk ? 207 : 502; // 207 Multi-Status
+      emailStatus = statusParcial(delivered, recipients.length);
       body = JSON.stringify({ simulated: true, delivered, failed: recipients.length - delivered });
     } else {
       // Modo real
@@ -194,7 +186,7 @@ Deno.serve(async (req) => {
         body: JSON.stringify({
           from,
           to: recipients,
-          subject: "[TESTE] Fallback Resend - SecureWatch",
+          subject: ASSUNTO_TESTE,
           html,
         }),
       });
@@ -208,7 +200,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    const success = mode === "real" ? emailOk : mode === "partial_failure" && emailOk;
+    const success = testeBemSucedido(mode, mode === "real" ? recipients.length : (perRecipient ?? []).filter((r) => r.delivered).length, recipients.length) || (mode === "real" && emailOk);
 
     // Auditoria — persiste em edge_function_logs para o card de histórico
     await supabase.from("edge_function_logs").insert({
@@ -220,11 +212,13 @@ Deno.serve(async (req) => {
         mode,
         simulated: mode !== "real",
         recipients_count: recipients.length,
-        recipients,
-        per_recipient: perRecipient,
+        // A lista ia inteira para edge_function_logs, tabela que qualquer
+        // admin le: expunha a caixa de todo gestor de outra empresa.
+        recipients: recipients.map(mascararEmail),
+        per_recipient: perRecipient?.map((r) => ({ ...r, email: mascararEmail(r.email) })) ?? null,
         resend_status: emailStatus,
         resend_id: resendId,
-        error: success ? null : body.slice(0, 500),
+        error: success ? null : resumoErroProvedor(body, 500),
       },
     });
 
@@ -236,7 +230,7 @@ Deno.serve(async (req) => {
           simulated: mode !== "real",
           status: emailStatus,
           per_recipient: perRecipient,
-          details: body,
+          details: resumoErroProvedor(body),
         }),
         { status: emailStatus, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );

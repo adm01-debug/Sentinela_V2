@@ -77,10 +77,11 @@ Deno.test("escaparAtributo neutraliza aspas e marcacao", () => {
   assertEquals(escaparAtributo('"><script>'), "&quot;&gt;&lt;script&gt;");
 });
 
-Deno.test("corpoDoEmail contem o link escapado nos dois pontos", () => {
+Deno.test("corpoDoEmail escapa o link em todos os pontos", () => {
   const html = corpoDoEmail("https://x.com/reset?a=1&b=2");
   assertEquals(html.includes("a=1&amp;b=2"), true);
-  assertEquals(html.split("a=1&amp;b=2").length, 3);
+  assertEquals(html.split("a=1&amp;b=2").length, 4);
+  assertEquals(html.includes("a=1&b=2"), false);
 });
 
 Deno.test("corpoDoEmail traz o titulo acentuado correto", () => {
