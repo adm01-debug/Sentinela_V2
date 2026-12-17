@@ -79,3 +79,29 @@ test("sem entrypoint nao inventa orfaos (repo nao construido)", () => {
   const root = makeRepo({ "src/components/A.tsx": "export const A = 1;" });
   assert.deepEqual(findOrphans(root).orphans, []);
 });
+
+test("declaracao global de tipo (.d.ts) nunca e orfa: nao se importa", () => {
+  const root = makeRepo({
+    "src/main.tsx": "console.log(1);",
+    "src/vite-env.d.ts": '/// <reference types="vite/client" />',
+    "src/types/supabase-augment.d.ts": "export type A = 1;",
+  });
+  assert.deepEqual(findOrphans(root).orphans, []);
+});
+
+test("infraestrutura de teste carregada por config nao e orfa", () => {
+  const root = makeRepo({
+    "src/main.tsx": "console.log(1);",
+    "src/test/setup.ts": 'import "@testing-library/jest-dom";',
+    "src/test/test-utils.tsx": "export const render = () => null;",
+  });
+  assert.deepEqual(findOrphans(root).orphans, []);
+});
+
+test("componente de teste fora de src/test continua sendo orfao", () => {
+  const root = makeRepo({
+    "src/main.tsx": "console.log(1);",
+    "src/components/helpers/test-utils.tsx": "export const helper = 1;",
+  });
+  assert.deepEqual(findOrphans(root).orphans, ["src/components/helpers/test-utils.tsx"]);
+});

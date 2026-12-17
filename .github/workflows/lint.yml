@@ -55,3 +55,13 @@ jobs:
       # Sem o --check, o README desatualiza no primeiro PR que mexe num gatilho.
       - name: Documentação dos workflows em dia
         run: node scripts/ci/render-workflow-docs.mjs --check
+
+      # Testes dos proprios ratchets. Sem eles passar aqui, um ratchet pode
+      # quebrar sem ninguem perceber e passar a aprovar tudo em silencio.
+      - name: Testes do ratchet de lint
+        run: node --test scripts/ci/lint-ratchet.unit.mjs
+      - name: Testes do ratchet de tipos
+        run: node --test scripts/ci/typecheck-ratchet.unit.mjs
+      - name: Testes do ratchet de formatacao
+        run: node --test scripts/ci/format-ratchet.unit.mjs
+

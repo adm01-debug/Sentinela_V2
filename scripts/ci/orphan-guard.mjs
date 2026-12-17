@@ -27,6 +27,13 @@ const SCHEMA_VERSION = 1;
 const DEFAULT_BASELINE = "scripts/ci/orphan-baseline.json";
 const ENTRY_RE = /^src\/(main|App|index)\.tsx?$|^src\/routes\//;
 const TEST_RE = /\.(test|spec)\.(ts|tsx)$/;
+/**
+ * Arquivos que NAO podem ser importados por natureza e por isso nunca sao
+ * orfaos: declaracoes globais de tipo (`.d.ts`) e a infraestrutura de teste
+ * (`src/test/setup.ts`, `test-utils.tsx`), que o Vitest carrega por config e
+ * nao por import. Sem esta lista o guard acusava os tres como orfaos.
+ */
+const NAO_IMPORTavel_RE = /\.d\.ts$|^src\/test\/(setup|test-utils)\.(ts|tsx)$/;
 const SCAN_DIR = "src";
 const SKIP_DIRS = new Set(["node_modules", "dist", "build", "coverage", ".git"]);
 const MAX_REPORTED = 50;
@@ -71,7 +78,7 @@ export function importSpecifiers(text) {
 export function collectGraph(root) {
   const files = walk(root, SCAN_DIR);
   const fileSet = new Set(files);
-  const prod = files.filter((f) => !TEST_RE.test(f));
+  const prod = files.filter((f) => !TEST_RE.test(f) && !NAO_IMPORTavel_RE.test(f));
   const tests = files.filter((f) => TEST_RE.test(f));
   const readCache = new Map();
   const deps = (file) => {
