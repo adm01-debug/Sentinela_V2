@@ -13,6 +13,7 @@ import {
   type SiemConnectorLike,
   type SiemEventLike,
 } from "../_shared/siemFormat.ts";
+import { mensagemDePerda, resumoDaDrenagem } from "./forwardRules.ts";
 
 /**
  * Drena `siem_event_outbox` para os conectores SIEM cadastrados.
@@ -160,21 +161,19 @@ serve(async (req) => {
     }
 
     if (rows.length === 0) {
-      const result = {
-        success: true,
-        picked: 0,
-        sent: 0,
-        retried: 0,
-        dead_letter: 0,
-        connectors: connectors.size,
-      };
+      const result = { success: true, picked: 0, sent: 0, retried: 0, dead_letter: 0 };
       await logger.log(supabase, { status: 200, method: req.method, payload_summary: result });
-      return json({ ...result, duration_ms: Date.now() - startedAt });
+      return json(
+        { ...result, connectors: connectors.size, duration_ms: Date.now() - startedAt },
+        200
+      );
     }
 
     let sent = 0;
     let retried = 0;
     let deadLetter = 0;
+    /** Dead letters por conector: e o que explica a perda no log. */
+    const perdasPorConector = new Map<string, number>();
 
     /**
      * Falhas por conector DESDE A ULTIMA ENTREGA bem-sucedida nesta execucao.
@@ -219,8 +218,10 @@ serve(async (req) => {
         })
         .eq("id", row.id);
 
-      if (exhausted) deadLetter++;
-      else retried++;
+      if (exhausted) {
+        deadLetter++;
+        perdasPorConector.set(row.connector_id, (perdasPorConector.get(row.connector_id) ?? 0) + 1);
+      } else retried++;
 
       await recordDelivery(row, {
         status: "failure",
@@ -342,16 +343,22 @@ serve(async (req) => {
       await supabase.from("siem_connectors").update(patch).eq("id", connectorId);
     }
 
-    const result = {
-      success: true,
+    // Dead letter nao volta sozinho: e alerta de seguranca que nunca chegou ao
+    // SIEM do cliente. Antes, isso saia como `success: true` e HTTP 200.
+    const resumo = resumoDaDrenagem({
       picked: rows.length,
       sent,
       retried,
       dead_letter: deadLetter,
       connectors: connectors.size,
-    };
-    await logger.log(supabase, { status: 200, method: req.method, payload_summary: result });
-    return json({ ...result, duration_ms: Date.now() - startedAt });
+    });
+    await logger.log(supabase, {
+      status: resumo.statusHttp,
+      method: req.method,
+      payload_summary: resumo,
+      error_message: mensagemDePerda(perdasPorConector, deadLetter),
+    });
+    return json({ ...resumo, duration_ms: Date.now() - startedAt }, resumo.statusHttp);
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : "Unknown error";
     await logger.log(supabase, { status: 500, method: req.method, error_message: msg });
