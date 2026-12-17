@@ -127,7 +127,12 @@ jobs:
           # toda consulta feita com service_role).
           # --allow-read=supabase,src/integrations: contratos tambem conferem o
           # config.toml e se as tabelas apagadas existem no schema tipado.
-          find supabase/functions \( -name "*_test.ts" -o -name "*.test.ts" \) -print0 | xargs -0 -I {} deno test --allow-env --allow-net --allow-read=supabase,src/integrations --node-modules-dir=none {}
+          # `! -name behavior_test.ts`: esses testes carregam o handler real e
+          # dependem do import map da funcao (job deno-behavior-tests). Sem o
+          # mapa, `createClient` vem do supabase-js de verdade, a autenticacao
+          # falha e todo caso responde 403 — ou seja, a busca bruta sempre
+          # deixava 8 casos vermelhos por motivo de infraestrutura.
+          find supabase/functions \( -name "*_test.ts" -o -name "*.test.ts" \) ! -name behavior_test.ts -print0 | xargs -0 -I {} deno test --allow-env --allow-net --allow-read=supabase,src/integrations --node-modules-dir=none {}
 
   # Testes de comportamento das edges (carregam o handler real com as
   # dependencias externas trocadas por stubs via import map). Rodam separados
