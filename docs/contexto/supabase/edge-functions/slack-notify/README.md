@@ -4,9 +4,9 @@
 |---|---|
 | nome | slack-notify |
 | status | ACTIVE |
-| versão | 544 |
+| versão | 545 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1bdd7825-2292-4ec8-80ed-dbaec1cf380d_544/source/supabase/functions/slack-notify/index.ts |
+| entrypoint | file:///app/supabase/functions/slack-notify/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/slack-notify |
 | fonte no repo | `supabase/functions/slack-notify/` |
