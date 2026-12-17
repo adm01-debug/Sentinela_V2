@@ -1,0 +1,76 @@
+import { assertEquals } from "jsr:@std/assert@1";
+import {
+  ehAdmin,
+  emailNormalizado,
+  motivoDoConvite,
+  nomeNormalizado,
+  papelNormalizado,
+  papelPermitido,
+  respostaDoConvite,
+} from "./inviteRules.ts";
+
+Deno.test("admin e Admin contam como administrador", () => {
+  assertEquals(ehAdmin(["admin"]), true);
+  assertEquals(ehAdmin(["Admin"]), true);
+  assertEquals(ehAdmin(["user"]), false);
+});
+
+Deno.test("papel ausente vira user", () => {
+  assertEquals(papelNormalizado(undefined), "user");
+  assertEquals(papelNormalizado(""), "user");
+});
+
+Deno.test("papel fora do enum e recusado", () => {
+  assertEquals(papelNormalizado("Analyst"), null);
+  assertEquals(papelNormalizado("Manager"), null);
+  assertEquals(papelNormalizado(42), null);
+});
+
+Deno.test("grafia Admin e preservada", () => {
+  assertEquals(papelNormalizado("Admin"), "Admin");
+  assertEquals(papelNormalizado("ADMIN"), "admin");
+});
+
+Deno.test("admin pode conceder admin", () => {
+  assertEquals(papelPermitido("admin", ["admin"]), { ok: true, role: "admin" });
+});
+
+Deno.test("nao-admin nao concede admin", () => {
+  assertEquals(papelPermitido("admin", ["user"]), {
+    ok: false,
+    reason: "not_allowed_to_grant_admin",
+  });
+});
+
+Deno.test("email e normalizado", () => {
+  assertEquals(emailNormalizado("  Fulano@Exemplo.COM "), "fulano@exemplo.com");
+});
+
+Deno.test("email invalido e recusado", () => {
+  assertEquals(emailNormalizado("sem-arroba"), null);
+  assertEquals(emailNormalizado("a@b.c"), null);
+});
+
+Deno.test("nome colapsa espacos", () => {
+  assertEquals(nomeNormalizado("  Ana   Maria "), "Ana Maria");
+});
+
+Deno.test("erro de duplicidade responde 409", () => {
+  assertEquals(motivoDoConvite("User already registered"), {
+    status: 409,
+    error: "email_already_registered",
+  });
+});
+
+Deno.test("falha de SMTP responde 503", () => {
+  assertEquals(motivoDoConvite("Error sending invite email").status, 503);
+});
+
+Deno.test("mensagem desconhecida nao vira 409", () => {
+  assertEquals(motivoDoConvite("boom").error, "invite_failed");
+});
+
+Deno.test("rollback e informado na resposta", () => {
+  assertEquals(respostaDoConvite({ ok: false, falhou: "role" }).body.rolled_back, true);
+  assertEquals(respostaDoConvite({ ok: true }).status, 200);
+});
