@@ -8,6 +8,14 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { callerTenant, mayActOnCompany } from '../_shared/auth.ts';
+import {
+  deveAbortarLote,
+  erroDeRespostaHttp,
+  erroResumido,
+  patchAposTentativa,
+  payloadDoReplay,
+  proximaTentativa,
+} from '../_shared/slackReplay.ts';
 
 const MAX_BATCH = 50;
 const DELAY_MS = 300;
@@ -17,65 +25,6 @@ function json(body: unknown, status = 200) {
     status,
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
-}
-
-const SEVERITY_EMOJI: Record<string, string> = {
-  warning: ':warning:',
-  critical: ':rotating_light:',
-  breached: ':fire:',
-};
-const SEVERITY_COLOR: Record<string, string> = {
-  warning: '#F5A524',
-  critical: '#F31260',
-  breached: '#7828C8',
-};
-
-function buildPayload(item: any) {
-  const emoji = SEVERITY_EMOJI[item.severity] ?? ':bell:';
-  const color = SEVERITY_COLOR[item.severity] ?? '#0EA5E9';
-  const fields = (item.fields ?? {}) as Record<string, string>;
-  const fieldBlocks = Object.entries(fields).map(([k, v]) => ({
-    type: 'mrkdwn',
-    text: `*${k}:*\n${v}`,
-  }));
-  return {
-    text: `${emoji} [REPLAY-BULK] ${item.title}`,
-    attachments: [
-      {
-        color,
-        blocks: [
-          { type: 'header', text: { type: 'plain_text', text: `${emoji} ${item.title}` } },
-          { type: 'section', text: { type: 'mrkdwn', text: item.message } },
-          ...(fieldBlocks.length > 0
-            ? [{ type: 'section', fields: fieldBlocks.slice(0, 10) }]
-            : []),
-          ...(item.url
-            ? [
-                {
-                  type: 'actions',
-                  elements: [
-                    {
-                      type: 'button',
-                      text: { type: 'plain_text', text: 'Abrir no painel' },
-                      url: item.url,
-                    },
-                  ],
-                },
-              ]
-            : []),
-          {
-            type: 'context',
-            elements: [
-              {
-                type: 'mrkdwn',
-                text: `SecureWatch • replay em lote • ${new Date().toISOString()}`,
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  };
 }
 
 Deno.serve(async (req) => {
@@ -147,6 +96,8 @@ Deno.serve(async (req) => {
 
   let succeeded = 0;
   let failed = 0;
+  /** Resultado do ultimo item: o lote parou de propósito (webhook recusou). */
+  let stoppedBy: number | null = null;
   const results: Array<{ id: string; ok: boolean; status?: number; error?: string }> = [];
 
   for (let i = 0; i < items.length; i++) {
@@ -161,7 +112,9 @@ Deno.serve(async (req) => {
       const res = await fetch(integration.webhook_url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(buildPayload(item)),
+        body: JSON.stringify(
+          payloadDoReplay(item, { rotulo: '[REPLAY-BULK]', origem: 'replay em lote' }),
+        ),
         signal: controller.signal,
       });
       clearTimeout(timeout);
@@ -169,34 +122,51 @@ Deno.serve(async (req) => {
       ok = res.ok;
       if (!ok) {
         const text = await res.text().catch(() => '');
-        errMsg = `HTTP ${res.status} ${text.slice(0, 200)}`;
+        errMsg = erroDeRespostaHttp(res.status, text);
       }
-    } catch (e: any) {
-      errMsg = String(e?.message ?? e).slice(0, 200);
+    } catch (e: unknown) {
+      // AbortError virava "The operation was aborted": sem dizer que foi timeout.
+      const nome = e instanceof Error ? e.name : '';
+      errMsg = nome === 'AbortError' ? 'timeout: webhook nao respondeu em 5s' : erroResumido(e);
     }
 
-    await admin
+    // Falha NAO marca `replayed_at`: o item continua na fila (o painel lista
+    // `replayed_at IS NULL`) e pode ser reenviado. Antes o lote gravava
+    // `replayed_at` sempre, e a mensagem sumia da tela como se tivesse sido
+    // entregue — sem segunda tentativa possivel.
+    const patch = {
+      ...patchAposTentativa(
+        ok,
+        status ?? null,
+        errMsg,
+        userRes.user.id,
+        new Date().toISOString(),
+        item.last_error,
+      ),
+      attempts: proximaTentativa(item.attempts),
+    };
+    const { error: patchErr } = await admin
       .from('slack_notification_dlq')
-      .update({
-        replayed_at: new Date().toISOString(),
-        replayed_by: userRes.user.id,
-        replay_success: ok,
-        last_error: ok ? item.last_error : errMsg,
-        last_status: status ?? item.last_status,
-        attempts: item.attempts + 1,
-      })
+      .update(patch)
       .eq('id', item.id);
 
-    results.push({ id: item.id, ok, status, error: errMsg ?? undefined });
-    if (ok) succeeded++;
+    // Entrega feita mas fila nao marcada: a linha volta a ser elegivel e o
+    // mesmo alerta sai de novo. Registra como falha para o operador ver.
+    const erroFinal = patchErr ? `entregue mas a fila nao foi marcada: ${patchErr.message}` : errMsg;
+    const okFinal = ok && !patchErr;
+
+    results.push({ id: item.id, ok: okFinal, status, error: erroFinal ?? undefined });
+    if (okFinal) succeeded++;
     else failed++;
 
-    // Aborta em cascata se webhook começou a rejeitar permanentemente
-    if (!ok && status && [400, 403, 404, 410].includes(status)) {
+    // Aborta em cascata se o webhook recusou o proprio pedido.
+    if (!okFinal && ok && patchErr) break;
+    if (!ok && deveAbortarLote(status)) {
+      stoppedBy = status ?? null;
       break;
     }
 
-    // Throttle entre envios (exceto no último)
+    // Throttle entre envios (exceto no ultimo)
     if (i < items.length - 1) {
       await new Promise((r) => setTimeout(r, DELAY_MS));
     }
@@ -204,7 +174,8 @@ Deno.serve(async (req) => {
 
   await admin.from('edge_function_logs').insert({
     function_name: 'slack-dlq-bulk-replay',
-    status: failed === 0 ? 200 : 207,
+    // 200 so quando tudo saiu; 207 parcial; 502 quando nada foi entregue.
+    status: failed === 0 ? 200 : succeeded > 0 ? 207 : 502,
     duration_ms: Date.now() - startedAt,
     error_message: failed > 0 ? `${failed} item(s) falharam` : null,
     payload_summary: {
@@ -212,6 +183,7 @@ Deno.serve(async (req) => {
       processed: results.length,
       succeeded,
       failed,
+      stopped_by_status: stoppedBy,
     },
   });
 
@@ -221,6 +193,11 @@ Deno.serve(async (req) => {
     processed: results.length,
     succeeded,
     failed,
+    // `ok: true` com failed > 0 deixava o painel dizer "concluido" mesmo quando
+    // nada foi entregue. `all_delivered` e o que o painel deve mostrar;
+    // `stopped_by_status` explica por que o lote parou antes das 50 vagas.
+    all_delivered: failed === 0,
+    stopped_by_status: stoppedBy,
     results,
   });
 });
