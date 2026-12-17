@@ -712,7 +712,6 @@
     "supabase/functions/send-slack-notification/index.ts",
     "supabase/functions/send-webhook/contract_test.ts",
     "supabase/functions/send-webhook/index.ts",
-    "supabase/functions/slack-mttr-monitor/index.ts",
     "supabase/functions/webrtc-ice-config/index.ts",
     "tsconfig.app.json",
     "tsconfig.json",
