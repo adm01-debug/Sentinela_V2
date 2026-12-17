@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `604591cfbb` · branch `main` · 2026-12-17 00:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61aeba7beb` · branch `main` · 2026-12-17 04:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -231,19 +231,12 @@
 | `EmptyStateType` (TS) | no-data \| no-results \| no-users \| no-files \| no-activity \| no-violations \| no-reports \| no-settings \| error \| offline \| no-permission \| coming-soon \| no-database \| no-filters \| no-schedule \| custom |  | `src/components/EmptyStates.tsx` |
 | `ChartType` (TS) | line \| bar \| area \| pie |  | `src/components/dashboard/chart/ChartTypeSwitcher.tsx` |
 | `AlertSeverity` (TS) | critical \| high \| medium \| low |  | `src/components/security/SecurityAlertsTab.tsx` |
-| `AuditCategory` (TS) | auth \| data \| admin \| system \| security |  | `src/components/security/SecurityAuditLog.tsx` |
-| `AuditSeverity` (TS) | info \| warning \| error \| critical |  | `src/components/security/SecurityAuditLog.tsx` |
 | `LoginEventType` (TS) | login_success \| login_failed \| new_device \| logout |  | `src/components/security/SessionHistoryTab.tsx` |
-| `ThreatLevel` (TS) | critical \| high \| medium \| low \| none |  | `src/components/security/indicators/ThreatLevelBadge.tsx` |
 | `StatusType` (TS) | active \| inactive \| pending \| success \| error \| warning \| info \| loading \| paused \| stopped \| online \| offline \| visible \| hidden \| locked \| unlocked \| secure \| insecure \| verified \| idle \| busy \| default |  | `src/components/ui/StatusBadge.tsx` |
 | `PUBLIC_ROUTES` (TS) | ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.FORGOT_PASSWORD, ROUTES.RESET_PASSWORD, ROUTES.VERIFY_EMAIL, |  | `src/constants/routes.ts` |
 | `ADMIN_ROUTES` (TS) | ROUTES.ADMIN, ROUTES.ADMIN_USERS, ROUTES.ADMIN_ROLES, ROUTES.ADMIN_DEPARTMENTS, ROUTES.ADMIN_TEAMS, ROUTES.ADMIN_AUDIT, ROUTES.ADMIN_SECURITY, ROUTES.ADMIN_COMPLIANCE_FRAMEWORKS, ROUTES.ADMIN_SCREEN_PRIVACY, ROUTES.ADMIN_FINOPS, ROUTES.ADMIN_DISASTER_RECOVERY, ROUTES.ADMIN_FORENSICS, ROUTES.ADMIN_BE … |  | `src/constants/routes.ts` |
 | `SETTINGS_ROUTES` (TS) | ROUTES.SETTINGS, ROUTES.SETTINGS_PROFILE, ROUTES.SETTINGS_SECURITY, ROUTES.SETTINGS_NOTIFICATIONS, ROUTES.SETTINGS_INTEGRATIONS, ROUTES.SETTINGS_BILLING, ROUTES.SETTINGS_API, |  | `src/constants/routes.ts` |
-| `ApplicationCategory` (TS) | productive \| neutral \| unproductive |  | `src/data/employeeDetailData.ts` |
-| `ReportSeverity` (TS) | low \| medium \| high \| critical |  | `src/data/reportData.ts` |
 | `AIInsightType` (TS) | anomaly \| trend \| recommendation \| prediction |  | `src/hooks/useAIInsights.ts` |
-| `FilterOperator` (TS) | equals \| not_equals \| contains \| not_contains \| starts_with \| ends_with \| greater_than \| less_than \| greater_or_equal \| less_or_equal \| between \| in \| not_in \| is_empty \| is_not_empty |  | `src/hooks/useAdvancedFilters.ts` |
-| `FilterValueType` (TS) | string \| number \| date \| boolean \| select \| multi_select |  | `src/hooks/useAdvancedFilters.ts` |
 | `AnomalySeverity` (TS) | low \| medium \| high \| critical |  | `src/hooks/useAnomalyDetection.ts` |
 | `ProductivityCategory` (TS) | productive \| neutral \| unproductive |  | `src/hooks/useAppCategories.ts` |
 | `AppType` (TS) | application \| website \| domain |  | `src/hooks/useAppCategories.ts` |
@@ -254,7 +247,6 @@
 | `AUDIT_ACTIONS` (TS) | "create", "update", "delete", "view", "export" |  | `src/hooks/useAuditTrail.ts` |
 | `BurnoutLevel` (TS) | low \| moderate \| high |  | `src/hooks/useBehaviorPatterns.ts` |
 | `BulkActionType` (TS) | delete \| archive \| restore \| update \| export \| duplicate \| assign \| tag \| status |  | `src/hooks/useBulkActions.ts` |
-| `ExportFormat` (TS) | png \| svg \| pdf \| csv |  | `src/hooks/useChartExport.ts` |
 | `ColorBlindMode` (TS) | none \| protanopia \| deuteranopia \| tritanopia \| achromatopsia |  | `src/hooks/useColorBlindMode.tsx` |
 | `CommandSearchResultType` (TS) | employee \| violation \| activity |  | `src/hooks/useCommandSearch.ts` |
 | `ComplianceStatus` (TS) | compliant \| non-compliant \| partial |  | `src/hooks/useCompliance.ts` |
@@ -272,7 +264,6 @@
 | `TransferSensitivity` (TS) | unclassified \| public \| internal \| confidential \| restricted |  | `src/hooks/useFileTransfers.ts` |
 | `TRANSFER_CHANNELS` (TS) | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', |  | `src/hooks/useFileTransfers.ts` |
 | `PapelEmpresa` (TS) | cliente \| fornecedor \| transportadora |  | `src/hooks/useFontesEspelho.ts` |
-| `HapticPattern` (TS) | light \| medium \| heavy \| success \| warning \| error \| selection |  | `src/hooks/useHapticFeedback.ts` |
 | `LiveViewStatus` (TS) | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error |  | `src/hooks/useLiveViewSession.ts` |
 | `ConsentState` (TS) | pending \| granted \| denied \| not_required \| timeout |  | `src/hooks/useLiveViewSession.ts` |
 | `IncidentType` (TS) | dlp_incident \| security_violation |  | `src/hooks/useMitreMappingPage.ts` |
@@ -292,9 +283,7 @@
 | `SEVERITY_OPTIONS` (TS) | { value: "low", label: "Baixa" }, { value: "medium", label: "Média" }, { value: "high", label: "Alta" }, { value: "critical", label: "Crítica" }, |  | `src/hooks/useSIEMPage.ts` |
 | `RiskLevel` (TS) | low \| medium \| high \| critical |  | `src/hooks/useSecurityPosture.ts` |
 | `ViolationStatus` (TS) | open \| acknowledged \| investigating \| resolved \| dismissed \| escalated |  | `src/hooks/useSecurityViolations.ts` |
-| `SoundType` (TS) | notification \| success \| error \| warning \| message |  | `src/hooks/useSoundAlerts.ts` |
 | `SsoProtocol` (TS) | saml \| oidc |  | `src/hooks/useSsoProviders.ts` |
-| `ThreatLevel` (TS) | low \| medium \| high \| critical |  | `src/hooks/useThreatLevel.ts` |
 | `ViolationActionType` (TS) | acknowledge \| investigate \| warn \| escalate \| resolve \| dismiss \| reopen |  | `src/hooks/useViolationActions.ts` |
 | `DisputeCategory` (TS) | false_positive \| misclassified \| context_missing \| policy_unclear \| technical_error \| other |  | `src/hooks/useViolationDisputes.ts` |
 | `DisputeStatus` (TS) | pending \| under_review \| approved \| rejected \| withdrawn |  | `src/hooks/useViolationDisputes.ts` |
@@ -307,7 +296,18 @@
 | `SupportedLanguage` (TS) | pt-BR \| en-US \| es \| fr \| de \| it |  | `src/i18n/index.ts` |
 | `RiskLevel` (TS) | low \| medium \| high \| critical |  | `src/lib/uebaLevels.ts` |
 | `FactorType` (TS) | totp \| phone |  | `src/lib/mfa/mfaSimulator.ts` |
-| … +130 linhas — lista completa em `context.json` | | | |
+| `FactorStatus` (TS) | unverified \| verified |  | `src/lib/mfa/mfaSimulator.ts` |
+| `MFAErrorCode` (TS) | invalid_code \| expired \| locked \| not_found \| already_verified \| not_verified \| too_many_pending \| sms_cooldown \| invalid_input |  | `src/lib/mfa/mfaSimulator.ts` |
+| `Permission` (TS) | read \| write \| delete \| admin \| * |  | `src/lib/permissions/index.ts` |
+| `Resource` (TS) | employees \| activities \| reports \| alerts \| settings \| users \| geofences \| dlp \| ueba \| audit_logs \| devices \| integrations \| billing |  | `src/lib/permissions/index.ts` |
+| `Role` (TS) | admin \| manager \| analyst \| viewer \| security_officer \| hr |  | `src/lib/permissions/index.ts` |
+| `Period` (TS) | day \| week \| month |  | `src/pages/dashboard/dashboardData.ts` |
+| `TimeGranularity` (TS) | minute \| hour \| day \| week \| month \| quarter \| year |  | `src/types/analytics.types.ts` |
+| `MetricType` (TS) | count \| sum \| average \| min \| max \| percentile \| rate |  | `src/types/analytics.types.ts` |
+| `TrendDirection` (TS) | up \| down \| stable |  | `src/types/analytics.types.ts` |
+| `WidgetType` (TS) | metric_card \| line_chart \| bar_chart \| pie_chart \| area_chart \| heatmap \| table \| list \| map \| gauge \| sparkline \| custom |  | `src/types/analytics.types.ts` |
+| `FilterOperator` (TS) | eq \| neq \| gt \| gte \| lt \| lte \| in \| not_in \| like \| not_like \| between \| is_null \| is_not_null |  | `src/types/analytics.types.ts` |
+| … +111 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -319,8 +319,6 @@ _nenhum item encontrado_
 
 | Tipo | Problema | Onde |
 |---|---|---|
-| status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
-| status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
 | status | valor `succeeded` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useLiveViewSession.ts` |
 | status | valor `installed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useServiceWorker.ts` |
 | status | valor `half-open` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/circuitBreaker.ts` |
@@ -328,13 +326,8 @@ _nenhum item encontrado_
 | status | valor `no-text` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ScreenCapturesCard.tsx` |
 | status | valor `operational` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/dashboard/SystemStatusWidget.tsx`<br>`escreve:src/hooks/useDashboardWidgets.ts` |
 | status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/SystemStatusWidget.tsx`<br>`compara:supabase/functions/health-check/index.ts` |
-| status | valor `expiring` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/SessionIndicator.tsx` |
-| status | valor `good` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/SecurityScoreDashboard.tsx` |
 | status | valor `current` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/progress/StepProgress.tsx` |
-| status | valor `backing-up` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useBackup.ts` |
-| status | valor `restoring` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useBackup.ts` |
 | status | valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/DisasterRecoveryPage.tsx`<br>`compara:src/pages/admin/IceDiagnosticsPage.tsx`<br>`compara:src/utils/escalationAuditPdf.ts`<br>`escreve:src/hooks/useDisasterRecovery.ts` |
-| status | valor `loaded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useImage.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealtime.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useViolationsRealtime.ts` |
 | status | valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useViolationsRealtime.ts` |
@@ -351,12 +344,10 @@ _nenhum item encontrado_
 | status | valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/sync-fonte-externa/index.ts` |
 | status | valor `choose` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/MFAEnroll.tsx` |
 | status | valor `qrcode` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/MFAEnroll.tsx` |
-| status | valor `intro` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/PolicyAcknowledgmentDialog.tsx`<br>`compara:src/components/ui/TwoFactorWizard.tsx` |
+| status | valor `intro` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/PolicyAcknowledgmentDialog.tsx` |
 | status | valor `camera` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/PolicyAcknowledgmentDialog.tsx` |
 | status | valor `confirm` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/PolicyAcknowledgmentDialog.tsx` |
-| status | valor `verify` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MFAPhoneEnroll.tsx`<br>`compara:src/components/ui/TwoFactorWizard.tsx` |
-| status | valor `setup` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/TwoFactorWizard.tsx` |
-| status | valor `complete` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/TwoFactorWizard.tsx` |
+| status | valor `verify` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MFAPhoneEnroll.tsx` |
 | coluna | coluna `role` usada no código não existe no schema de `reports` |  |
 | coluna | coluna `ocr_cloud_ms` usada no código não existe no schema de `screen_captures` |  |
 | coluna | coluna `ocr_cloud_reason` usada no código não existe no schema de `screen_captures` |  |
@@ -410,12 +401,9 @@ _nenhum item encontrado_
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
 | dinâmico | 7 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useBulkActions.ts` |
-| dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useDuplicate.ts` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useInfiniteScroll.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useMetrics.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useRecordingSessions.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useScreenshots.ts` |
-| dinâmico | 6 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useSoftDelete.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useVersions.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/test/data-contract.test.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/data-retention-enforcer/index.ts` |
