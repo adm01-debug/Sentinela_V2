@@ -143,7 +143,8 @@ async function resolveUserIdsByEmployeeIds(
       const email = user.email?.toLowerCase();
       if (email && wantedEmails.has(email) && !found.has(email)) found.set(email, user.id);
     }
-    if (users.length < AUTH_USERS_PER_PAGE || fimDaPaginacao(page, found.size, wantedEmails.size)) break;
+    if (users.length < AUTH_USERS_PER_PAGE || fimDaPaginacao(page, found.size, wantedEmails.size))
+      break;
   }
 
   return { userIds: [...new Set(found.values())], unresolved: wantedEmails.size - found.size };
