@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf5a6987df` · branch `main` · 2026-12-17 14:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ef33242240` · branch `main` · 2026-12-17 14:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1026,8 +1026,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `anomalies` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `attendance` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `daily` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
-| `tipo` | `eq` | compara, escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>`supabase/functions/validate-agent-key/test_stubs/db.ts` |
-| `tipo` | `in` | escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>`supabase/functions/validate-agent-key/test_stubs/db.ts` |
+| `tipo` | `eq` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>`supabase/functions/validate-agent-key/test_stubs/db.ts` |
+| `tipo` | `in` | escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>`supabase/functions/validate-agent-key/test_stubs/db.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `monthly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
@@ -1254,6 +1254,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | PAPEIS_DE_ADMIN | "admin", "Admin" | `supabase/functions/admin-invite-user/inviteRules.ts` |
 | DecisaoDeEscopo | ok \| no_caller_company \| other_company | `supabase/functions/admin-remove-user/removeRules.ts` |
 | PAPEIS_DE_ADMIN | "admin", "Admin" | `supabase/functions/admin-remove-user/removeRules.ts` |
+| RecusaBase64 | vazio \| invalido \| grande_demais | `supabase/functions/agent-collector/collectorRules.ts` |
 | DecisaoDeEscopo | ok \| other_company \| unscoped_employee | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | PAPEIS_DE_ADMIN | "admin", "Admin" | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | SituacaoAlvo | ok \| vazio \| truncado \| erro | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
@@ -2466,6 +2467,9 @@ _nenhum item encontrado_
 | `COR_PADRAO` | `"#0EA5E9"` | `supabase/functions/_shared/slackReplay.ts` |
 | `MAX_CONVITES_POR_MINUTO` | `5` | `supabase/functions/admin-invite-user/inviteRules.ts` |
 | `ALVO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/admin-remove-user/behavior_test.ts` |
+| `CHAVE` | `"chave-coletor-123456"` | `supabase/functions/agent-collector/behavior_test.ts` |
+| `MAX_CAPTURA_BYTES` | `8` | `supabase/functions/agent-collector/collectorRules.ts` |
+| `MAX_CHAVE_CHARS` | `200` | `supabase/functions/agent-collector/collectorRules.ts` |
 | `MAX_ANALISES_POR_MINUTO` | `20` | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `MAX_PONTOS_POR_PREMIO` | `100` | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | `XP_POR_NIVEL` | `500` | `supabase/functions/award-gamification-points/gamificationRules.ts` |
@@ -2772,6 +2776,7 @@ _nenhum item encontrado_
 | 1 | `src/pages/admin/IntegrationsHealthPage.tsx` |
 | 1 | `src/providers/AuthProvider.tsx` |
 | 100 | `src/services/webhookService.ts` |
+| 1 | `supabase/functions/agent-collector/index.ts` |
 | 1 | `supabase/functions/health-check/index.ts` |
 | 200 | `supabase/functions/ingest-file-transfer/index.ts` |
 | 1 | `supabase/functions/live-view-agent/index.ts` |
@@ -3098,7 +3103,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +286 linhas — lista completa em `context.json` | |
+| … +287 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3707,8 +3712,12 @@ _nenhum item encontrado_
 | `deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui. | `supabase/functions/admin-remove-user/behavior_test.ts` |
 | do mesmo NAT dividiam o limite. | `supabase/functions/admin-remove-user/index.ts` |
 | * Limite de remocoes por usuario por minuto. */ | `supabase/functions/admin-remove-user/removeRules.ts` |
+| captura a cada minuto mais teclado e atividade consumia o limite e passava a | `supabase/functions/agent-collector/collectorRules.ts` |
 | na validacao, antes de chegar ao switch. | `supabase/functions/agent-collector/contract_test.ts` |
 | VALIDATION SCHEMAS | `supabase/functions/agent-collector/index.ts` |
+| `limit(1)` em vez de `.single()`: homonimo na mesma empresa devolvia | `supabase/functions/agent-collector/index.ts` |
+| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/agent-collector/test_stubs/zod.ts` |
+| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/agent-collector/test_stubs/zod.ts` |
 | * Anomalias que o analista humano precisa ver. Regra explicita, porque o | `supabase/functions/analyze-activity/analysisRules.ts` |
 | mao. Antes `analysis_type: 'anomalies'` (ou 'patterns') devolvia apenas | `supabase/functions/analyze-activity/analysisRules.ts` |
 | zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem | `supabase/functions/analyze-activity/behavior_test.ts` |
@@ -3820,8 +3829,4 @@ _nenhum item encontrado_
 | * Papel que deve persistir em `user_roles` (tabela global). | `supabase/functions/scim-v2/provisionRules.ts` |
 | nao pode rebaixar o admin que ele tem na empresa B. O papel final e o maior | `supabase/functions/scim-v2/provisionRules.ts` |
 | * Monta a mensagem ou explica por que ela nao pode ser enviada. */ | `supabase/functions/send-email-notification/emailRules.ts` |
-| * Traduz a resposta do provedor. Corpo que nao e JSON (502 de proxy) nao pode | `supabase/functions/send-email-notification/emailRules.ts` |
-| O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode | `supabase/functions/send-password-reset/index.ts` |
-| * URL de destino aceita apenas por http/https. */ | `supabase/functions/send-password-reset/mailRules.ts` |
-| * Deve encerrar a paginacao de auth.users? */ | `supabase/functions/send-push-notification/pushRules.ts` |
-| … +60 linhas — lista completa em `context.json` | |
+| … +64 linhas — lista completa em `context.json` | |
