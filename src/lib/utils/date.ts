@@ -50,3 +50,18 @@ export function formatRelativeTime(date: Date | string | number, locale = 'pt-BR
   if (diffInSeconds < 31536000) return rtf.format(-Math.floor(diffInSeconds / 2592000), 'month');
   return rtf.format(-Math.floor(diffInSeconds / 31536000), 'year');
 }
+
+/**
+ * Data valida: Date real ou string ISO interpretavel.
+ */
+export function isValidDate(date: unknown): boolean {
+  if (date instanceof Date) return !Number.isNaN(date.getTime());
+  return typeof date === 'string' && !Number.isNaN(Date.parse(date));
+}
+
+/**
+ * Dias inteiros entre duas datas.
+ */
+export function daysDiff(start: Date, end: Date): number {
+  return Math.floor((end.getTime() - start.getTime()) / 86400000);
+}

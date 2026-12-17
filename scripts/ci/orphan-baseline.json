@@ -47,11 +47,6 @@
     "src/providers/QueryProvider.tsx",
     "src/providers/index.tsx",
     "src/types/employee.ts",
-    "src/types/report.ts",
-    "src/utils/browser.ts",
-    "src/utils/date.ts",
-    "src/utils/number.ts",
-    "src/utils/string.ts",
-    "src/utils/validation.ts"
+    "src/types/report.ts"
   ]
 }

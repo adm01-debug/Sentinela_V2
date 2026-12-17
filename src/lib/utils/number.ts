@@ -81,3 +81,17 @@ export function round(value: number, decimals = 2): number {
   const factor = Math.pow(10, decimals);
   return Math.round(value * factor) / factor;
 }
+
+/**
+ * Percentual de value sobre total; total zero devolve 0.
+ */
+export function percentage(value: number, total: number): number {
+  return total === 0 ? 0 : (value / total) * 100;
+}
+
+/**
+ * Arredonda para N casas decimais.
+ */
+export function roundTo(num: number, decimals: number): number {
+  return Math.round(num * 10 ** decimals) / 10 ** decimals;
+}

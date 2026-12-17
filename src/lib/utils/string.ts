@@ -62,3 +62,30 @@ export function maskString(str: string, visibleStart = 4, visibleEnd = 4, maskCh
   const masked = maskChar.repeat(str.length - visibleStart - visibleEnd);
   return start + masked + end;
 }
+
+/**
+ * Primeiras letras do nome (maximo 2), para avatar.
+ */
+export function initials(name: string): string {
+  return name
+    .split(' ')
+    .map((n) => n[0])
+    .join('')
+    .toUpperCase()
+    .slice(0, 2);
+}
+
+/**
+ * Plural simples: sem plural informado, adiciona "s".
+ */
+export function pluralize(count: number, singular: string, plural?: string): string {
+  return count === 1 ? singular : plural || singular + 's';
+}
+
+/**
+ * E-mail mascarado para exibicao: "j***@dominio.com".
+ */
+export function maskEmail(email: string): string {
+  const [user, domain] = email.split('@');
+  return user[0] + '***@' + domain;
+}

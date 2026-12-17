@@ -15,10 +15,55 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 // Re-export all utilities from sub-modules
-export { formatDate, formatDateTime, formatRelativeTime } from './utils/date';
-export { formatCurrency, formatNumber, formatPercent, formatBytes, formatDuration, clamp, round } from './utils/number';
-export { capitalize, capitalizeWords, truncate, slugify, getInitials, maskString } from './utils/string';
+export { formatDate, formatDateTime, formatRelativeTime, isValidDate, daysDiff } from './utils/date';
+export {
+  formatCurrency,
+  formatNumber,
+  formatPercent,
+  formatBytes,
+  formatDuration,
+  clamp,
+  round,
+  percentage,
+  roundTo,
+} from './utils/number';
+export {
+  capitalize,
+  capitalizeWords,
+  truncate,
+  slugify,
+  getInitials,
+  maskString,
+  initials,
+  pluralize,
+  maskEmail,
+} from './utils/string';
 export { generateId, generateUUID, sleep, retry, debounce, throttle, memoize } from './utils/async';
 export { groupBy, uniqueBy, sortBy, chunk, omit, pick, deepClone, isEmpty } from './utils/collections';
-export { isValidEmail, isValidUrl, isValidUUID } from './utils/validation';
-export { copyToClipboard, downloadFile, getQueryParams } from './utils/browser';
+export {
+  isValidEmail,
+  isValidUrl,
+  isValidUUID,
+  isCPF,
+  isCNPJ,
+  isPhone,
+  isStrongPassword,
+} from './utils/validation';
+export {
+  copyToClipboard,
+  downloadFile,
+  getQueryParams,
+  isBrowser,
+  isServer,
+  getViewport,
+  getScrollPosition,
+  isOnline,
+  getLanguage,
+  openInNewTab,
+  downloadUrl,
+  getBrowserInfo,
+  supportsFeature,
+  scrollTo,
+  scrollToTop,
+  scrollToElement,
+} from './utils/browser';
