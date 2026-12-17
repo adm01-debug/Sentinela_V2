@@ -1,13 +1,21 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
+import { mensagemDoSlack, resultadoDoSlack, webhookEscolhido } from "./slackRules.ts";
 
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
+
 serve(async (req) => {
-  if (req.method === 'OPTIONS') {
+  if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
@@ -17,43 +25,63 @@ serve(async (req) => {
     try {
       await requireUserOrServiceRole(req);
     } catch {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      return json({ error: "Unauthorized" }, 401);
+    }
+
+    let bruto: Record<string, unknown>;
+    try {
+      bruto = await req.json();
+    } catch {
+      return json({ error: "invalid_json" }, 400);
+    }
+    if (!bruto || typeof bruto !== "object" || Array.isArray(bruto)) {
+      return json({ error: "invalid_payload" }, 400);
+    }
+
+    const escolhido = webhookEscolhido(bruto.webhookUrl, Deno.env.get("SLACK_WEBHOOK_URL"));
+    if (!escolhido.url) {
+      return json({ error: "slack_webhook_not_configured" }, 503);
+    }
+
+    const mensagem = mensagemDoSlack(bruto);
+    if (!mensagem) {
+      return json({ error: "message_required" }, 400);
+    }
+
+    const payload: Record<string, unknown> = { text: mensagem.text };
+    if (mensagem.channel) payload.channel = mensagem.channel;
+    if (mensagem.blocks) payload.blocks = mensagem.blocks;
+
+    let resposta: Response;
+    try {
+      resposta = await fetch(escolhido.url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
+    } catch (e) {
+      console.error("send-slack-notification rede:", e);
+      return json({ error: "slack_unreachable" }, 502);
     }
 
-    const { channel, message, blocks, webhookUrl } = await req.json();
-
-    const slackWebhook = webhookUrl || Deno.env.get('SLACK_WEBHOOK_URL');
-    
-    if (!slackWebhook) {
-      throw new Error('Slack webhook URL not configured');
+    // O Slack responde 200 com o motivo da recusa no corpo.
+    const corpo = await resposta.text();
+    const resultado = resultadoDoSlack(resposta.status, corpo);
+    if (!resultado.ok) {
+      console.error("send-slack-notification slack:", resultado.motivo);
+      return json(
+        {
+          error: "slack_send_failed",
+          reason: resultado.motivo,
+          ignored_webhook_url: escolhido.descartada,
+        },
+        resultado.status
+      );
     }
 
-    const payload: Record<string, unknown> = { text: message };
-    if (channel) payload.channel = channel;
-    if (blocks) payload.blocks = blocks;
-
-    const response = await fetch(slackWebhook, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Slack API error: ${response.statusText}`);
-    }
-
-    return new Response(
-      JSON.stringify({ success: true }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    return json({ success: true, ignored_webhook_url: escolhido.descartada });
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Unknown error';
-    return new Response(
-      JSON.stringify({ error: message }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    console.error("send-slack-notification error:", error);
+    return json({ error: "Internal server error" }, 500);
   }
 });
