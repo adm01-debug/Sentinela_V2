@@ -14,8 +14,14 @@ const REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 min
  * (`monitoring_settings.setting_key = 'screen_capture'`).
  */
 export interface ScreenCapturePolicy {
+  /**
+   * `enabled` de `screen_capture`. Ate agora a edge nao mandava o campo e o
+   * interruptor do painel nao tinha efeito nenhum no endpoint; o agente passa
+   * a parar de capturar quando o admin desliga.
+   */
+  enabled: boolean;
   blurSensitive: boolean;
-  /** `interval_minutes` do servidor; `null` mantém o intervalo do build. */
+  /** `interval_minutes` efetivo do servidor; `null` mantem o intervalo do build. */
   intervalMinutes: number | null;
   companyName: string | null;
   employeeName: string | null;
@@ -25,6 +31,9 @@ export class PolicySync {
   private agentKey: string;
   private timer: NodeJS.Timeout | null = null;
   private screenCapturePolicy: ScreenCapturePolicy = {
+    // Fecha sozinho ate o servidor responder: captura ligada por engano e mais
+    // caro que captura atrasada - o servidor responde antes da primeira captura.
+    enabled: false,
     blurSensitive: false,
     intervalMinutes: null,
     companyName: null,
@@ -83,7 +92,11 @@ export class PolicySync {
         classifiers: DLPClassifier[];
         policies: DLPPolicy[];
         fingerprints?: Fingerprint[];
-        screen_capture?: { blur_sensitive?: boolean; interval_minutes?: number | null };
+        screen_capture?: {
+          enabled?: boolean;
+          blur_sensitive?: boolean;
+          interval_minutes?: number | null;
+        };
         company_name?: string | null;
         employee_name?: string | null;
       };
@@ -95,6 +108,7 @@ export class PolicySync {
       );
 
       this.screenCapturePolicy = {
+        enabled: json.screen_capture?.enabled === true,
         blurSensitive: json.screen_capture?.blur_sensitive === true,
         intervalMinutes:
           typeof json.screen_capture?.interval_minutes === "number"

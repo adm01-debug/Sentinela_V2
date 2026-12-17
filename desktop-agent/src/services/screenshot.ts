@@ -22,6 +22,7 @@ export class ScreenshotService {
   private timer: NodeJS.Timeout | null = null;
   private blurSensitive = false;
   private captureIntervalMs = CONFIG.SCREENSHOT_INTERVAL_MS;
+  private habilitada = true;
   private companyName: string | null = null;
   private employeeName: string | null = null;
   private ocrEngine: OcrEngine | null = null;
@@ -53,6 +54,7 @@ export class ScreenshotService {
    * `PolicySync`). Sem isso o agente capturava a tela crua sempre.
    */
   setPrivacyPolicy(policy: {
+    enabled?: boolean;
     blurSensitive: boolean;
     intervalMinutes?: number | null;
     companyName?: string | null;
@@ -65,6 +67,27 @@ export class ScreenshotService {
     this.companyName = policy.companyName ?? this.companyName;
     this.employeeName = policy.employeeName ?? this.employeeName;
     this.aplicarIntervalo(policy.intervalMinutes);
+    // `enabled` ausente (agente/servidor antigo) mantem o que ja estava: nao
+    // pode desligar a captura por falta de informacao.
+    if (typeof policy.enabled === "boolean") this.aplicarHabilitada(policy.enabled);
+  }
+
+  /**
+   * Liga/desliga a captura sem reiniciar o agente.
+   *
+   * O interruptor de `/admin/screen-capture-privacy` so existia no banco: a
+   * edge nem mandava o campo e o servico continuava capturando.
+   */
+  private aplicarHabilitada(habilitada: boolean): void {
+    if (habilitada === this.habilitada) return;
+    this.habilitada = habilitada;
+    if (habilitada) {
+      log.info("Screenshot captures resumed by server policy");
+      this.start();
+    } else {
+      log.info("Screenshot captures paused by server policy");
+      this.stop();
+    }
   }
 
   /**
@@ -87,6 +110,10 @@ export class ScreenshotService {
   }
 
   start(): void {
+    if (!this.habilitada) {
+      log.info("Screenshot service started but captures are disabled by policy");
+      return;
+    }
     log.info("Screenshot service started");
     this.capture(); // Initial capture
     this.timer = setInterval(() => this.capture(), this.captureIntervalMs);
