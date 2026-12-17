@@ -25,9 +25,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 14:30:00 | succeeded | 0.01 | 1 row |
 | 2026-12-17 14:15:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 14:00:00 | succeeded | 0.01 | 1 row |
-| 2026-12-17 13:45:00 | succeeded | 0.01 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 14:32:00 | succeeded | 0.02 | 1 row |
+| 2026-12-17 14:27:00 | succeeded | 0.03 | 1 row |
 | 2026-12-17 14:22:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 14:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 14:12:00 | succeeded | 0.02 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
