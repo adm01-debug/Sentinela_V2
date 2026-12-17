@@ -4,6 +4,7 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { consumeTieredRateLimit, tiered429 } from "../_shared/rateLimitTiered.ts";
 import { Logger } from "../_shared/logger.ts";
 import { validateInput, createValidationErrorResponse } from "../_shared/validation.ts";
+import { checksumConfere, decodificarChunk, statusDaRecusa } from "./uploadRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -12,7 +13,6 @@ const corsHeaders = {
 
 const BUCKET = "session-recordings";
 /** 12 MB é o teto por trecho (60s de webm VP8 a ~1.5 Mbps com folga). */
-const MAX_CHUNK_BYTES = 12 * 1024 * 1024;
 
 const ChunkSchema = z.object({
   session_id: z.string().uuid().optional(),
@@ -41,13 +41,6 @@ function json(body: unknown, status = 200): Response {
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
-}
-
-function decodeBase64(value: string): Uint8Array<ArrayBuffer> {
-  const binary = atob(value);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return bytes;
 }
 
 async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
@@ -139,33 +132,25 @@ serve(async (req) => {
     const payload = validation.data;
 
     // 4. Decodificação + verificação de integridade
-    let bytes: Uint8Array<ArrayBuffer>;
-    try {
-      bytes = decodeBase64(payload.chunk_base64);
-    } catch {
+    // O teto de tamanho roda ANTES da decodificacao: antes, um chunk_base64 de
+    // gigabytes era decodificado inteiro na memoria e so depois recusado.
+    const decodificado = decodificarChunk(payload.chunk_base64);
+    if (!decodificado.ok) {
       await logger.log(supabase, {
-        status: 422,
+        status: statusDaRecusa(decodificado.motivo),
         method: req.method,
         agent_key_id: agentKeyId,
         company_id: companyId,
-        error_message: "chunk_base64 is not valid base64",
+        error_message: `chunk_base64 recusado: ${decodificado.motivo}`,
       });
-      return json({ error: "chunk_base64 inválido", code: "INVALID_PAYLOAD" }, 422);
+      return json(
+        { error: "chunk_base64 inv?lido", motivo: decodificado.motivo },
+        statusDaRecusa(decodificado.motivo)
+      );
     }
-
-    if (bytes.byteLength === 0 || bytes.byteLength > MAX_CHUNK_BYTES) {
-      await logger.log(supabase, {
-        status: 413,
-        method: req.method,
-        agent_key_id: agentKeyId,
-        company_id: companyId,
-        error_message: `Chunk size out of bounds: ${bytes.byteLength}`,
-      });
-      return json({ error: "Tamanho de trecho inválido", max_bytes: MAX_CHUNK_BYTES }, 413);
-    }
-
+    const bytes = decodificado.bytes;
     const digest = await sha256Hex(bytes);
-    if (payload.sha256 && payload.sha256.toLowerCase() !== digest) {
+    if (!checksumConfere(payload.sha256, digest)) {
       await logger.log(supabase, {
         status: 422,
         method: req.method,
