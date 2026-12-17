@@ -10,12 +10,9 @@ import {
   type WindowMetrics,
 } from "../_shared/behavioralFeatures.ts";
 import {
-  ALERT_DELTA_SIGMA,
   avisoDeRisco,
   deveAlertar,
-  headerDaServiceRole,
   levelFromScore,
-  type NivelRisco,
 } from "./riskRules.ts";
 
 const corsHeaders = {
@@ -297,12 +294,15 @@ async function processEmployee(
     // process-violation-alert (campo que falta ou com tipo errado) virava
     // silencio -- `user_risk_scores.alert_triggered` ficava true e nenhum
     // gestor era notificado.
-    const { error: envioErro } = await supabase.functions.invoke("process-violation-alert", {
-      body: aviso,
-      headers: { Authorization: `Bearer ${serviceRoleKey}` },
-    });
-    if (envioErro) {
-      console.error("alert dispatch failed:", envioErro.message);
+    if (!aviso) {
+      console.error("alert dispatch skipped: employee_name vazio");
+    } else {
+      const { error: envioErro } = await supabase.functions.invoke("process-violation-alert", {
+        body: aviso,
+      });
+      if (envioErro) {
+        console.error("alert dispatch failed:", envioErro.message);
+      }
     }
   }
 

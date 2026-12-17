@@ -39,7 +39,10 @@ Deno.test("deveAlertar exige salto maior que 20 pontos", () => {
 });
 
 Deno.test("deveAlertar exige score >= 51", () => {
-  assert(!deveAlertar({ shadowMode: false, delta: 80, score: ALERT_SCORE_MINIMO - 1 }), "abaixo do piso");
+  assert(
+    !deveAlertar({ shadowMode: false, delta: 80, score: ALERT_SCORE_MINIMO - 1 }),
+    "abaixo do piso"
+  );
   assert(deveAlertar({ shadowMode: false, delta: 80, score: ALERT_SCORE_MINIMO }), "no piso");
 });
 
@@ -71,7 +74,13 @@ Deno.test("montarDescricao sem fator e sem mitre nao deixar virgula solta", () =
 
 Deno.test("montarDescricao corta em 2000: o schema recusa acima disso", () => {
   const muitos = Array.from({ length: 400 }, (_, i) => ({ nome: `fator_${i}`, z: i }));
-  const d = montarDescricao({ score: 99, level: "critical", delta: 50, fatores: muitos, mitre: ["T1567"] });
+  const d = montarDescricao({
+    score: 99,
+    level: "critical",
+    delta: 50,
+    fatores: muitos,
+    mitre: ["T1567"],
+  });
   eq(d.length, DESCRICAO_MAXIMA, "bate no teto");
   assert(d.endsWith("…"), "reticencia");
 });
@@ -111,7 +120,14 @@ Deno.test("avisoDeRisco omite company_id quando nao ha empresa", () => {
 });
 
 Deno.test("avisoDeRisco devolve null sem nome: o schema recusa min(1)", () => {
-  const base = { companyId: null, score: 90, level: "critical" as const, delta: 60, fatores: [], mitre: [] };
+  const base = {
+    companyId: null,
+    score: 90,
+    level: "critical" as const,
+    delta: 60,
+    fatores: [],
+    mitre: [],
+  };
   eq(avisoDeRisco({ ...base, nome: "" }), null, "vazio");
   eq(avisoDeRisco({ ...base, nome: "   " }), null, "so espaco");
   eq(avisoDeRisco({ ...base, nome: null as unknown as string }), null, "null");

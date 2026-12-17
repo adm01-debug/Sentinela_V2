@@ -5,6 +5,13 @@ import { checkRateLimit } from "../_shared/rateLimiting.ts";
 import { Logger } from "../_shared/logger.ts";
 import { validateInput, createValidationErrorResponse } from "../_shared/validation.ts";
 import { dispatchDlpAlerts, type DlpIncidentLike } from "../_shared/dlpAlert.ts";
+import {
+  normalizarExtensao,
+  politicaVencedora,
+  vereditoFinal,
+  type DlpPolicyLike,
+  type TransferLike,
+} from "./dlpTransferRules.ts";
 
 /**
  * Ingestão de eventos de transferência de arquivo emitidos pelo agente desktop.
@@ -34,8 +41,6 @@ const CHANNELS = [
 ] as const;
 
 /** Escopos de política DLP que se aplicam a movimentação de arquivos. */
-const FILE_SCOPES = new Set(["file", "upload", "usb", "file_transfer", "print", "email"]);
-
 const TransferSchema = z.object({
   file_name: z.string().trim().min(1).max(400),
   file_extension: z.string().trim().max(20).optional(),
@@ -69,8 +74,6 @@ const BodySchema = z.object({
   events: z.array(TransferSchema).min(1).max(100),
 });
 
-type TransferInput = z.infer<typeof TransferSchema>;
-
 interface DlpPolicyRow {
   id: string;
   name: string;
@@ -86,43 +89,6 @@ function json(body: unknown, status = 200): Response {
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
-}
-
-function normalizeExtension(input: TransferInput): string | null {
-  if (input.file_extension) return input.file_extension.replace(/^\./, "").toLowerCase();
-  const match = input.file_name.match(/\.([A-Za-z0-9]{1,12})$/);
-  return match ? match[1].toLowerCase() : null;
-}
-
-/** Texto avaliado pelas regras: nome do arquivo + caminhos + destino. */
-function haystack(input: TransferInput): string {
-  return [input.file_name, input.source_path, input.destination_path, input.destination_domain]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-}
-
-function matchPolicy(input: TransferInput, policies: DlpPolicyRow[]): DlpPolicyRow | null {
-  const text = haystack(input);
-  for (const policy of policies) {
-    const scoped = (policy.scope ?? []).some((s) => FILE_SCOPES.has(s));
-    if (!scoped) continue;
-
-    const keywordHit = (policy.keywords ?? []).some(
-      (kw) => kw.trim().length > 0 && text.includes(kw.trim().toLowerCase())
-    );
-    let patternHit = false;
-    if (!keywordHit && policy.custom_pattern) {
-      try {
-        patternHit = new RegExp(policy.custom_pattern, "i").test(text);
-      } catch {
-        // Padrão inválido cadastrado pelo usuário: ignora sem derrubar a ingestão.
-        patternHit = false;
-      }
-    }
-    if (keywordHit || patternHit) return policy;
-  }
-  return null;
 }
 
 serve(async (req) => {
@@ -233,14 +199,11 @@ serve(async (req) => {
     const incidentsToAlert: DlpIncidentLike[] = [];
 
     for (const event of body.events) {
-      const policy = matchPolicy(event, policies);
-      let verdict = event.verdict;
+      const policy = politicaVencedora(event as TransferLike, policies as DlpPolicyLike[]);
+      let verdict = vereditoFinal(event.verdict, policy);
       let incidentId: string | null = null;
 
       if (policy) {
-        if (policy.action === "block") verdict = "blocked";
-        else if (verdict === "allowed") verdict = "flagged";
-
         const { data: incident } = await supabase
           .from("dlp_incidents")
           .insert({
@@ -288,7 +251,7 @@ serve(async (req) => {
         company_id: companyId ?? null,
         employee_id: employeeId,
         file_name: event.file_name,
-        file_extension: normalizeExtension(event),
+        file_extension: normalizarExtensao(event),
         file_size_bytes: event.file_size_bytes,
         file_hash: event.file_hash?.toLowerCase() ?? null,
         source_path: event.source_path ?? null,
