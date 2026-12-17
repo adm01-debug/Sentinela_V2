@@ -1,6 +1,14 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { callerCompanyId, companyScope, withCompanyScope } from '../_shared/auth.ts';
+import {
+  contentTypeDe,
+  filtrosPermitidos,
+  formatoValido,
+  RECURSOS_PERMITIDOS,
+  recursoValido,
+  toCsv,
+} from './exportRules.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -8,14 +16,8 @@ const corsHeaders = {
 };
 
 // Whitelist explicita: a edge usa service_role, entao o recurso nunca vem livre do request.
-const ALLOWED_RESOURCES = new Set([
-  'employees',
-  'activities',
-  'violations',
-  'devices',
-  'keystroke_logs',
-  'click_logs',
-]);
+// Fonte unica em exportRules.ts, onde o teste cobre o que fica de fora.
+const ALLOWED_RESOURCES = RECURSOS_PERMITIDOS;
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -58,11 +60,18 @@ serve(async (req) => {
     const dateTo = body.date_to;
     const filters = body.filters ?? {};
 
-    if (typeof resource !== 'string' || !ALLOWED_RESOURCES.has(resource)) {
+    if (!recursoValido(resource)) {
       return new Response(
         JSON.stringify({
-          error: `Recurso invalido. Permitidos: ${[...ALLOWED_RESOURCES].join(', ')}`,
+          error: `Recurso invalido. Permitidos: ${ALLOWED_RESOURCES.join(', ')}`,
         }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    if (body.format !== undefined && !formatoValido(body.format)) {
+      return new Response(
+        JSON.stringify({ error: 'Formato invalido. Permitidos: csv, json' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -78,8 +87,10 @@ serve(async (req) => {
 
     let query = withCompanyScope(supabase.from(resource).select('*'), scope);
 
-    for (const [key, value] of Object.entries(filters)) {
-      query = query.eq(key, value as string);
+    // Só colunas da whitelist viram filtro. Antes, qualquer chave do corpo era
+    // aceita — inclusive `company_id`, que anulava o escopo de tenant acima.
+    for (const { coluna, valor } of filtrosPermitidos(filters)) {
+      query = query.eq(coluna, valor);
     }
     if (dateFrom) query = query.gte('created_at', dateFrom as string);
     if (dateTo) query = query.lte('created_at', dateTo as string);
@@ -91,13 +102,11 @@ serve(async (req) => {
     let contentType: string;
 
     if (format === 'csv') {
-      const headers = data && data.length > 0 ? Object.keys(data[0]).join(',') : '';
-      const rows = data?.map(row => Object.values(row).join(',')) || [];
-      content = [headers, ...rows].join('\n');
-      contentType = 'text/csv';
+      content = toCsv(data as Record<string, unknown>[] | null);
+      contentType = contentTypeDe('csv');
     } else {
       content = JSON.stringify(data, null, 2);
-      contentType = 'application/json';
+      contentType = contentTypeDe('json');
     }
 
     return new Response(content, {
