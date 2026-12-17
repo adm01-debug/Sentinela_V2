@@ -15,6 +15,7 @@ import {
   payloadDoReplay,
   proximaTentativa,
 } from "../_shared/slackReplay.ts";
+import { destinoPermitido } from "../slack-dlq-replay/replayRules.ts";
 
 const MAX_BATCH = 50;
 const DELAY_MS = 300;
@@ -65,7 +66,7 @@ Deno.serve(async (req) => {
     .select("id, name, webhook_url, is_active, auto_paused_at, company_id")
     .eq("id", integrationId)
     .maybeSingle();
-  if (intErr) return json({ error: intErr.message }, 500);
+  if (intErr) return json({ error: erroResumido(intErr) }, 500);
   if (!integration) return json({ error: "integration_not_found" }, 404);
   // Escopo de empresa. O `has_role('admin')` acima e GLOBAL e a integracao e
   // buscada por id com service_role, que ignora RLS. Sem isto o admin da
@@ -83,6 +84,29 @@ Deno.serve(async (req) => {
     );
   }
 
+  // O destino tem de ser da empresa das MENSAGENS: usar a empresa da propria
+  // integracao escolhida para autorizar permitia ao admin da A drenar a fila da
+  // B para o Slack da A.
+  const { data: amostra, error: amostraErr } = await admin
+    .from("slack_notification_dlq")
+    .select("company_id")
+    .eq("integration_id", integrationId)
+    .is("replayed_at", null)
+    .limit(1);
+  if (amostraErr) return json({ error: erroResumido(amostraErr) }, 500);
+  const empresaDasMensagens = (amostra?.[0] as { company_id?: string | null } | undefined)
+    ?.company_id;
+  if (
+    amostra &&
+    amostra.length > 0 &&
+    !destinoPermitido(
+      empresaDasMensagens,
+      (integration as { company_id: string | null }).company_id
+    )
+  ) {
+    return json({ error: "integration_not_found" }, 404);
+  }
+
   const { data: items, error: itemsErr } = await admin
     .from("slack_notification_dlq")
     .select("*")
@@ -90,7 +114,7 @@ Deno.serve(async (req) => {
     .is("replayed_at", null)
     .order("created_at", { ascending: true })
     .limit(MAX_BATCH);
-  if (itemsErr) return json({ error: itemsErr.message }, 500);
+  if (itemsErr) return json({ error: erroResumido(itemsErr) }, 500);
   if (!items || items.length === 0)
     return json({ ok: true, processed: 0, succeeded: 0, failed: 0 });
 
@@ -176,7 +200,9 @@ Deno.serve(async (req) => {
 
   await admin.from("edge_function_logs").insert({
     function_name: "slack-dlq-bulk-replay",
-    // 200 so quando tudo saiu; 207 parcial; 502 quando nada foi entregue.
+    // 200 so quando tudo saiu; 207 parcial; 502 quando nada foi entregue. O
+    // status do log fica o real (e o que o painel de integracoes diagnostica);
+    // o HTTP para o painel e sempre 2xx (ver abaixo).
     status: failed === 0 ? 200 : succeeded > 0 ? 207 : 502,
     duration_ms: Date.now() - startedAt,
     error_message: failed > 0 ? `${failed} item(s) falharam` : null,
@@ -189,8 +215,11 @@ Deno.serve(async (req) => {
     },
   });
 
+  // HTTP sempre 2xx depois de tentar: `functions.invoke` transforma nao-2xx em
+  // erro generico e o toast do painel perdia `succeeded`/`failed`/motivo. O que
+  // diz se o lote foi bem e `all_delivered`, nao o status HTTP.
   return json({
-    ok: true,
+    ok: failed === 0,
     integration: integration.name,
     processed: results.length,
     succeeded,

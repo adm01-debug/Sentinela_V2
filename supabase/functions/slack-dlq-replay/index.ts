@@ -18,6 +18,7 @@ import {
   podeReenviar,
   proximaTentativa,
 } from "../_shared/slackReplay.ts";
+import { destinoPermitido, respostaDoReplay, statusDoLog } from "./replayRules.ts";
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -85,6 +86,15 @@ Deno.serve(async (req) => {
     .maybeSingle();
   if (intErr) return json({ error: erroResumido(intErr) }, 500);
   if (!integration) return json({ error: "integration_not_found" }, 404);
+  // O destino tem de ser da empresa da MENSAGEM, nao da propria escolha: usar a
+  // empresa do destino para autorizar deixava o admin da A redirecionar a
+  // mensagem da B para o Slack da A.
+  const empresaDaMensagem = (item as { company_id?: string | null }).company_id ?? null;
+  if (
+    !destinoPermitido(empresaDaMensagem, (integration as { company_id: string | null }).company_id)
+  ) {
+    return json({ error: "integration_not_found" }, 404);
+  }
   // Escopo de empresa. O `has_role('admin')` acima e GLOBAL e a integracao e
   // buscada por id com service_role, que ignora RLS. Sem isto o admin da
   // empresa A reenviava a notificacao da B para o Slack da B — e, informando
@@ -147,9 +157,15 @@ Deno.serve(async (req) => {
   const okFinal = ok && !patchErr;
   const erroFinal = patchErr ? `entregue mas a fila nao foi marcada: ${patchErr.message}` : errMsg;
 
+  const resposta = respostaDoReplay({
+    entregue: okFinal,
+    status,
+    erro: erroFinal,
+  });
+
   await admin.from("edge_function_logs").insert({
     function_name: "slack-dlq-replay",
-    status: okFinal ? 200 : (status ?? 502),
+    status: statusDoLog({ entregue: okFinal, status }),
     duration_ms: Date.now() - startedAt,
     error_message: okFinal ? null : erroFinal,
     payload_summary: {
@@ -160,6 +176,8 @@ Deno.serve(async (req) => {
     },
   });
 
-  if (!okFinal) return json({ error: "delivery_failed", status, detail: erroFinal }, 502);
-  return json({ ok: true, integration: integration.name });
+  if (okFinal) return json({ ok: true, integration: integration.name });
+  // 2xx com `delivered: false`: `functions.invoke` do painel transforma nao-2xx
+  // em erro generico e o toast perdia o motivo real da recusa do Slack.
+  return json({ ...resposta, error: resposta.motivo, status, detail: erroFinal }, 200);
 });
