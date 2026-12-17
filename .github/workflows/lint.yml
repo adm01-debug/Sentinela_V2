@@ -64,4 +64,3 @@ jobs:
         run: node --test scripts/ci/typecheck-ratchet.unit.mjs
       - name: Testes do ratchet de formatacao
         run: node --test scripts/ci/format-ratchet.unit.mjs
-

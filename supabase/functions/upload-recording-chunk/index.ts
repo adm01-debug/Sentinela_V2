@@ -4,12 +4,7 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { consumeTieredRateLimit, tiered429 } from "../_shared/rateLimitTiered.ts";
 import { Logger } from "../_shared/logger.ts";
 import { validateInput, createValidationErrorResponse } from "../_shared/validation.ts";
-import {
-  checksumConfere,
-  decodificarChunk,
-  MAX_CHUNK_BYTES,
-  statusDaRecusa,
-} from "./uploadRules.ts";
+import { checksumConfere, decodificarChunk, statusDaRecusa } from "./uploadRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
