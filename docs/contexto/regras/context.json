@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b6e62d469a90f7f0f77712dcd48d958e3cb7a0b8",
+  "sha": "e5258368d5a2ebb4bceb8d866df8803b2cfa4e12",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 13:23 UTC",
-  "files_total": 1834,
-  "code_files": 1478,
-  "code_lines": 233210
+  "generated_at": "2026-12-17 13:41 UTC",
+  "files_total": 1841,
+  "code_files": 1484,
+  "code_lines": 233930
  },
  "version": "1.3.2",
- "facts_hash": "ffa2f7f8effb0f99",
+ "facts_hash": "ea0baa2f238da290",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 719,
+   ".ts": 725,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -35910,7 +35910,7 @@
   {
    "module": "src/test",
    "files": 144,
-   "lines": 23965,
+   "lines": 23966,
    "tables": [
     "application_rules",
     "badges",
@@ -36270,8 +36270,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 269,
-   "lines": 40348,
+   "files": 275,
+   "lines": 41067,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -41478,7 +41478,7 @@
     "file": "supabase/functions/ocr-screenshot/index.ts",
     "name": "OCRRequestSchema",
     "kind": "object",
-    "body": "{ screenshot_id: z.string().uuid().optional(), image_base64: z.string().min(1).optional(), image_url: z.string().url().optional(), language: z.enum(['eng', 'por', 'spa', 'auto']).default('auto'), detect_keywords: z.boolean().default(true), keywords: z.array(z.string()).optional(), employee_id: z.string().uuid().optional(), }",
+    "body": "{ screenshot_id: z.string().uuid().optional(), image_base64: z.string().min(1).optional(), image_url: z.string().url().optional(), language: z.enum([\"eng\", \"por\", \"spa\", \"auto\"]).default(\"auto\"), detect_keywords: z.boolean().default(true), keywords: z.array(z.string()).optional(), employee_id: z.string().uuid().optional(), }",
     "refines": [
      "Either screenshot_id, image_base64, or image_url is required"
     ],
@@ -44970,6 +44970,10 @@
     "msg": ", {\n          body: {\n            employee_id,\n            company_id: scope ?? undefined,\n            violation_type: "
    },
    {
+    "file": "supabase/functions/ocr-screenshot/test_stubs/zod.ts",
+    "msg": "validation"
+   },
+   {
     "file": "supabase/functions/risk-score-calculator/index.ts",
     "msg": ", {\n        body: aviso,\n      });\n      if (envioErro) {\n        console.error("
    },
@@ -46656,6 +46660,22 @@
    {
     "file": "supabase/functions/ocr-screenshot/index.ts",
     "text": "Validation Schemas"
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/index.ts",
+    "text": "base64 ocupa ~4/3 do binario: limite equivalente em caracteres."
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/ocrRules.ts",
+    "text": "* `[NO TEXT DETECTED]` e resposta legitima (imagem sem texto) e deve ser"
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/test_stubs/zod.ts",
+    "text": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e"
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/test_stubs/zod.ts",
+    "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
    },
    {
     "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
@@ -55740,6 +55760,26 @@
     "value": "\"Novo dispositivo detectado em sua conta\""
    },
    {
+    "file": "supabase/functions/ocr-screenshot/ocrRules.ts",
+    "name": "MAX_IMAGEM_BYTES",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/ocrRules.ts",
+    "name": "SEM_TEXTO",
+    "value": "\"[NO TEXT DETECTED]\""
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/ocrRules.ts",
+    "name": "BLOCO",
+    "value": "0"
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/ocrRules_test.ts",
+    "name": "PROJETO",
+    "value": "\"https://jgnmwvzephsozsqmcpzb.supabase.co\""
+   },
+   {
     "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
     "name": "MAX_REGISTROS",
     "value": "1000"
@@ -60526,6 +60566,30 @@
     "field": "type",
     "value": "image_url",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "in",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/ocr-screenshot/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
@@ -81100,12 +81164,15 @@
      ],
      "eq": [
       "compara:supabase/functions/mobile-collector/test_stubs/db.ts",
+      "compara:supabase/functions/ocr-screenshot/test_stubs/db.ts",
       "compara:supabase/functions/send-webhook/test_stubs/db.ts",
       "escreve:supabase/functions/mobile-collector/test_stubs/db.ts",
+      "escreve:supabase/functions/ocr-screenshot/test_stubs/db.ts",
       "escreve:supabase/functions/send-webhook/test_stubs/db.ts"
      ],
      "in": [
       "escreve:supabase/functions/mobile-collector/test_stubs/db.ts",
+      "escreve:supabase/functions/ocr-screenshot/test_stubs/db.ts",
       "escreve:supabase/functions/send-webhook/test_stubs/db.ts"
      ],
      "politica_nao_informada": [
@@ -83873,6 +83940,8 @@
    "supabase/functions/notify-dispute-decision/index.ts",
    "supabase/functions/notify-new-device/index.ts",
    "supabase/functions/ocr-screenshot/index.ts",
+   "supabase/functions/ocr-screenshot/ocrRules.ts",
+   "supabase/functions/ocr-screenshot/test_stubs/db.ts",
    "supabase/functions/pending-employee-violations/index.ts",
    "supabase/functions/predict-anomaly/index.ts",
    "supabase/functions/process-violation-alert/index.ts",
@@ -110924,7 +110993,7 @@
   },
   "src/test/credenciais-falham-explicito.test.ts": {
    "path": "src/test/credenciais-falham-explicito.test.ts",
-   "lines": 118,
+   "lines": 119,
    "is_test": true,
    "rule_comments": [
     "`escalated` nao pode mais ser incrementado sem entrega nenhuma."
@@ -121674,7 +121743,7 @@
   },
   "supabase/functions/ocr-screenshot/index.ts": {
    "path": "supabase/functions/ocr-screenshot/index.ts",
-   "lines": 329,
+   "lines": 361,
    "tables": [
     {
      "table": "screen_captures",
@@ -121717,7 +121786,7 @@
     {
      "name": "OCRRequestSchema",
      "kind": "object",
-     "body": "{ screenshot_id: z.string().uuid().optional(), image_base64: z.string().min(1).optional(), image_url: z.string().url().optional(), language: z.enum(['eng', 'por', 'spa', 'auto']).default('auto'), detect_keywords: z.boolean().default(true), keywords: z.array(z.string()).optional(), employee_id: z.string().uuid().optional(), }",
+     "body": "{ screenshot_id: z.string().uuid().optional(), image_base64: z.string().min(1).optional(), image_url: z.string().url().optional(), language: z.enum([\"eng\", \"por\", \"spa\", \"auto\"]).default(\"auto\"), detect_keywords: z.boolean().default(true), keywords: z.array(z.string()).optional(), employee_id: z.string().uuid().optional(), }",
      "refines": [
       "Either screenshot_id, image_base64, or image_url is required"
      ],
@@ -121744,12 +121813,121 @@
     }
    ],
    "rule_comments": [
-    "Validation Schemas"
+    "Validation Schemas",
+    "base64 ocupa ~4/3 do binario: limite equivalente em caracteres."
    ],
    "side_effects": [
     "invoke("
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/ocr-screenshot/ocrRules.ts": {
+   "path": "supabase/functions/ocr-screenshot/ocrRules.ts",
+   "lines": 108,
+   "exports": [
+    "const MAX_IMAGEM_BYTES",
+    "const SEM_TEXTO",
+    "function urlDoStoragePermitida",
+    "function bytesParaBase64",
+    "function mimeSeguro",
+    "interface PalavraDetectada",
+    "function detectarPalavras",
+    "function temTextoUtil",
+    "function identificadorDeCota"
+   ],
+   "params": [
+    {
+     "name": "MAX_IMAGEM_BYTES",
+     "value": "5"
+    },
+    {
+     "name": "SEM_TEXTO",
+     "value": "\"[NO TEXT DETECTED]\""
+    },
+    {
+     "name": "BLOCO",
+     "value": "0"
+    }
+   ],
+   "rule_comments": [
+    "* `[NO TEXT DETECTED]` e resposta legitima (imagem sem texto) e deve ser"
+   ],
+   "doc": "Regras puras do `ocr-screenshot`. Ficam fora do `index.ts` porque cada uma delas protege uma falha que hoje so apareceria em producao.",
+   "uses_service_role": true
+  },
+  "supabase/functions/ocr-screenshot/ocrRules_test.ts": {
+   "path": "supabase/functions/ocr-screenshot/ocrRules_test.ts",
+   "lines": 114,
+   "params": [
+    {
+     "name": "PROJETO",
+     "value": "\"https://jgnmwvzephsozsqmcpzb.supabase.co\""
+    }
+   ]
+  },
+  "supabase/functions/ocr-screenshot/test_stubs/db.ts": {
+   "path": "supabase/functions/ocr-screenshot/test_stubs/db.ts",
+   "lines": 200,
+   "exports": [
+    "type Row",
+    "type SupabaseClient",
+    "const state",
+    "function seed",
+    "function resetState",
+    "function createClient"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "in",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Banco em memoria que imita a parte do supabase-js usada pela mobile-collector: select/eq/maybeSingle/single, update e insert (com retorno `.select()`), alem dos erros de codigo que o PostgREST devolveria.",
+   "uses_service_role": true
+  },
+  "supabase/functions/ocr-screenshot/test_stubs/serve.ts": {
+   "path": "supabase/functions/ocr-screenshot/test_stubs/serve.ts",
+   "lines": 4,
+   "exports": [
+    "function serve"
+   ],
+   "doc": "serve() do Deno std: em teste o handler e exportado pela propria edge (handleRequest), entao aqui nada precisa ser ligado a uma porta."
+  },
+  "supabase/functions/ocr-screenshot/test_stubs/supabase_js.ts": {
+   "path": "supabase/functions/ocr-screenshot/test_stubs/supabase_js.ts",
+   "lines": 3
+  },
+  "supabase/functions/ocr-screenshot/test_stubs/zod.ts": {
+   "path": "supabase/functions/ocr-screenshot/test_stubs/zod.ts",
+   "lines": 258,
+   "exports": [
+    "class Esquema",
+    "const z"
+   ],
+   "errors": [
+    "validation"
+   ],
+   "rule_comments": [
+    "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+   ],
+   "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
   "supabase/functions/pending-employee-violations/index.ts": {
    "path": "supabase/functions/pending-employee-violations/index.ts",
@@ -126244,10 +126422,29 @@
   }
  },
  "git": {
-  "sha": "b6e62d469a90f7f0f77712dcd48d958e3cb7a0b8",
+  "sha": "e5258368d5a2ebb4bceb8d866df8803b2cfa4e12",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "e5258368d",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat: ocr-screenshot valida origem da imagem, limita tamanho e nao trava com palavra vazia (#767)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/test/credenciais-falham-explicito.test.ts",
+     "supabase/functions/ocr-screenshot/index.ts",
+     "supabase/functions/ocr-screenshot/ocrRules.ts",
+     "supabase/functions/ocr-screenshot/ocrRules_test.ts",
+     "supabase/functions/ocr-screenshot/test_stubs/db.ts",
+     "supabase/functions/ocr-screenshot/test_stubs/import_map.json",
+     "supabase/functions/ocr-screenshot/test_stubs/serve.ts",
+     "supabase/functions/ocr-screenshot/test_stubs/supabase_js.ts",
+     "supabase/functions/ocr-screenshot/test_stubs/zod.ts"
+    ]
+   },
    {
     "sha": "b6e62d469",
     "date": "2026-12-17",
@@ -126658,27 +126855,20 @@
      "supabase/functions/slack-fallback-test/fallbackRules_test.ts",
      "supabase/functions/slack-fallback-test/index.ts"
     ]
-   },
-   {
-    "sha": "573ce5e43",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): e-mail de recuperacao de senha para de chegar escrito errado e de vazar erro do provedor (#737)",
-    "files": [
-     "supabase/functions/send-password-reset/index.ts",
-     "supabase/functions/send-password-reset/mailRules.ts",
-     "supabase/functions/send-password-reset/mailRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/ci/prettier-baseline.json",
-    8
+    9
    ],
    [
     "scripts/ci/eslint-baseline.json",
-    7
+    8
+   ],
+   [
+    "src/test/credenciais-falham-explicito.test.ts",
+    2
    ],
    [
     "supabase/functions/predict-anomaly/index.ts",
@@ -126721,35 +126911,31 @@
     2
    ],
    [
-    "src/test/credenciais-falham-explicito.test.ts",
+    "supabase/functions/ocr-screenshot/index.ts",
     1
    ],
    [
-    "src/test/screen-privacy-wiring.test.ts",
+    "supabase/functions/ocr-screenshot/ocrRules.ts",
     1
    ],
    [
-    "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    "supabase/functions/ocr-screenshot/ocrRules_test.ts",
     1
    ],
    [
-    "supabase/functions/send-webhook/contract_test.ts",
+    "supabase/functions/ocr-screenshot/test_stubs/db.ts",
     1
    ],
    [
-    "supabase/functions/send-webhook/behavior_test.ts",
+    "supabase/functions/ocr-screenshot/test_stubs/import_map.json",
     1
    ],
    [
-    "supabase/functions/send-webhook/index.ts",
+    "supabase/functions/ocr-screenshot/test_stubs/serve.ts",
     1
    ],
    [
-    "supabase/functions/send-webhook/test_stubs/db.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-webhook/test_stubs/import_map.json",
+    "supabase/functions/ocr-screenshot/test_stubs/supabase_js.ts",
     1
    ]
   ]

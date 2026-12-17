@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6e62d469a` · branch `main` · 2026-12-17 13:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5258368d5` · branch `main` · 2026-12-17 13:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1026,8 +1026,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `anomalies` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `attendance` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `daily` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
-| `tipo` | `eq` | compara, escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts` |
-| `tipo` | `in` | escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts` |
+| `tipo` | `eq` | compara, escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts` |
+| `tipo` | `in` | escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `monthly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
@@ -1699,7 +1699,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **OCRRequestSchema** (`supabase/functions/ocr-screenshot/index.ts`, z.object, encadeia refine):
   ```ts
-  { screenshot_id: z.string().uuid().optional(), image_base64: z.string().min(1).optional(), image_url: z.string().url().optional(), language: z.enum(['eng', 'por', 'spa', 'auto']).default('auto'), detect_keywords: z.boolean().default(true), keywords: z.array(z.string()).optional(), employee_id: z.string().uuid().optional(), }
+  { screenshot_id: z.string().uuid().optional(), image_base64: z.string().min(1).optional(), image_url: z.string().url().optional(), language: z.enum(["eng", "por", "spa", "auto"]).default("auto"), detect_keywords: z.boolean().default(true), keywords: z.array(z.string()).optional(), employee_id: z.string().uuid().optional(), }
   ```
   - Regras cruzadas (refine): “Either screenshot_id, image_base64, or image_url is required”
 - **ViolationAlertSchema** (`supabase/functions/process-violation-alert/index.ts`, z.object, encadeia refine):
@@ -2523,6 +2523,10 @@ _nenhum item encontrado_
 | `TETO_RESULTADOS` | `50` | `supabase/functions/natural-language-query/queryRules.ts` |
 | `TETO_RESULTADOS_PADRAO` | `20` | `supabase/functions/natural-language-query/queryRules.ts` |
 | `ASSUNTO_DISPOSITIVO` | `"Novo dispositivo detectado em sua conta"` | `supabase/functions/notify-new-device/deviceRules.ts` |
+| `MAX_IMAGEM_BYTES` | `5` | `supabase/functions/ocr-screenshot/ocrRules.ts` |
+| `SEM_TEXTO` | `"[NO TEXT DETECTED]"` | `supabase/functions/ocr-screenshot/ocrRules.ts` |
+| `BLOCO` | `0` | `supabase/functions/ocr-screenshot/ocrRules.ts` |
+| `PROJETO` | `"https://jgnmwvzephsozsqmcpzb.supabase.co"` | `supabase/functions/ocr-screenshot/ocrRules_test.ts` |
 | `MAX_REGISTROS` | `1000` | `supabase/functions/predict-anomaly/anomalyRules.ts` |
 | `Z_SCORE_MINIMO` | `2` | `supabase/functions/predict-anomaly/anomalyRules.ts` |
 | `Z_SCORE_USUARIO` | `2.5` | `supabase/functions/predict-anomaly/anomalyRules.ts` |
@@ -3094,7 +3098,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +284 linhas — lista completa em `context.json` | |
+| … +285 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3791,6 +3795,10 @@ _nenhum item encontrado_
 | * Ordena por score e corta no limite, mantendo ordem estavel no empate. */ | `supabase/functions/natural-language-query/queryRules.ts` |
 | Somente admin resolve contestacao (policy RLS "Admins can update disputes" | `supabase/functions/notify-dispute-decision/index.ts` |
 | Validation Schemas | `supabase/functions/ocr-screenshot/index.ts` |
+| base64 ocupa ~4/3 do binario: limite equivalente em caracteres. | `supabase/functions/ocr-screenshot/index.ts` |
+| * `[NO TEXT DETECTED]` e resposta legitima (imagem sem texto) e deve ser | `supabase/functions/ocr-screenshot/ocrRules.ts` |
+| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/ocr-screenshot/test_stubs/zod.ts` |
+| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/ocr-screenshot/test_stubs/zod.ts` |
 | * Limite da tela em 0 < threshold <= 1. Fora disso o chamador nao filtra nada | `supabase/functions/predict-anomaly/anomalyRules.ts` |
 | e tambem em 0.99 (o limite e `>=`). | `supabase/functions/predict-anomaly/anomalyRules_test.ts` |
 | outra empresa com volume absurdo: nao pode influenciar a estatistica | `supabase/functions/predict-anomaly/behavior_test.ts` |
@@ -3816,8 +3824,4 @@ _nenhum item encontrado_
 | O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode | `supabase/functions/send-password-reset/index.ts` |
 | * URL de destino aceita apenas por http/https. */ | `supabase/functions/send-password-reset/mailRules.ts` |
 | * Deve encerrar a paginacao de auth.users? */ | `supabase/functions/send-push-notification/pushRules.ts` |
-| * A regra ANTES era: ser atendido quando `targetUserIds` existe e todo ele e o | `supabase/functions/send-push-notification/pushRules.ts` |
-| * Regra correta: so admin/gerente alcanca qualquer aparelho; o usuario comum | `supabase/functions/send-push-notification/pushRules.ts` |
-| manda push apenas para aparelhos dele. | `supabase/functions/send-push-notification/pushRules.ts` |
-| * Identificador do rate limit. | `supabase/functions/send-push-notification/pushRules.ts` |
-| … +53 linhas — lista completa em `context.json` | |
+| … +57 linhas — lista completa em `context.json` | |
