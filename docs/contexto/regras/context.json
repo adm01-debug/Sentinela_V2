@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e78e562da21eb1ab0b7c86a27a1b27ccc18a2fb0",
+  "sha": "2a9614c69f516639275a84a9d39d0d50c5d5fbd2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 10:45 UTC",
-  "files_total": 1769,
-  "code_files": 1418,
-  "code_lines": 226465
+  "generated_at": "2026-12-17 10:50 UTC",
+  "files_total": 1773,
+  "code_files": 1422,
+  "code_lines": 227157
  },
  "version": "1.3.2",
- "facts_hash": "8771f21509c12fc1",
+ "facts_hash": "b4039e7b61b30332",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 659,
+   ".ts": 663,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -30419,7 +30419,7 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     ",\n      severity: i.severity || "
+     ",\n        bbox_count: 0,\n      }));\n      const { error: logError } = await supabase.from("
     ],
     "side_effects": [
      "invoke("
@@ -36276,8 +36276,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 209,
-   "lines": 33648,
+   "files": 213,
+   "lines": 34340,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -44893,8 +44893,12 @@
     "msg": "Missing authorization header"
    },
    {
+    "file": "supabase/functions/dlp-incident-report/incidentRules.ts",
+    "msg": ",\n      // A coluna guarda o valor normalizado: "
+   },
+   {
     "file": "supabase/functions/dlp-incident-report/index.ts",
-    "msg": ",\n      severity: i.severity || "
+    "msg": ",\n        bbox_count: 0,\n      }));\n      const { error: logError } = await supabase.from("
    },
    {
     "file": "supabase/functions/dlp-policy-sync/policySyncRules_test.ts",
@@ -46295,6 +46299,10 @@
    {
     "file": "supabase/functions/delete-user-data/contract_test.ts",
     "text": "A validacao acontece somente fora do dry_run."
+   },
+   {
+    "file": "supabase/functions/dlp-incident-report/incidentRules.ts",
+    "text": "* Fatias de `TAMANHO_DO_BLOCO` para o INSERT nao estourar o limite da edge. */"
    },
    {
     "file": "supabase/functions/dlp-policy-sync/index.ts",
@@ -55296,6 +55304,21 @@
     "value": "5000"
    },
    {
+    "file": "supabase/functions/dlp-incident-report/incidentRules.ts",
+    "name": "MAX_LOTE",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/dlp-incident-report/incidentRules.ts",
+    "name": "TAMANHO_DO_BLOCO",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/dlp-incident-report/incidentRules.ts",
+    "name": "FOLGA_FUTURO_MS",
+    "value": "5"
+   },
+   {
     "file": "supabase/functions/dlp-policy-sync/index.ts",
     "name": "FINGERPRINT_ROW_LIMIT",
     "value": "5000"
@@ -61594,6 +61617,10 @@
    {
     "file": "supabase/functions/behavioral-baseline-builder/index.ts",
     "line": "const since = new Date(Date.now() - BASELINE_DAYS * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "supabase/functions/dlp-incident-report/incidentRules.ts",
+    "line": "export const FOLGA_FUTURO_MS = 5 * 60 * 1000;"
    },
    {
     "file": "supabase/functions/generate-insights/insightRules.ts",
@@ -118660,9 +118687,58 @@
    "lines": 4,
    "doc": "zod real (mesma versao do import remoto da edge), emulando o modulo remoto via esm.sh para nao depender de node_modules."
   },
+  "supabase/functions/dlp-incident-report/incidentRules.ts": {
+   "path": "supabase/functions/dlp-incident-report/incidentRules.ts",
+   "lines": 231,
+   "exports": [
+    "const MAX_LOTE",
+    "const TAMANHO_DO_BLOCO",
+    "const FOLGA_FUTURO_MS",
+    "function idUuid",
+    "function textoOuNulo",
+    "function codigoDoClassificador",
+    "function politicaDoIncidente",
+    "function contagemDeOcorrencias",
+    "function carimboDaDeteccao",
+    "interface ChaveDoAgente",
+    "interface LinhaDeIncidente",
+    "interface RemessaNormalizada",
+    "function normalizarRemessa",
+    "function blocosDeInsert",
+    "interface ResumoDaRemessa",
+    "function resumoDaRemessa"
+   ],
+   "errors": [
+    ",\n      // A coluna guarda o valor normalizado: "
+   ],
+   "params": [
+    {
+     "name": "MAX_LOTE",
+     "value": "500"
+    },
+    {
+     "name": "TAMANHO_DO_BLOCO",
+     "value": "200"
+    },
+    {
+     "name": "FOLGA_FUTURO_MS",
+     "value": "5"
+    }
+   ],
+   "rule_comments": [
+    "* Fatias de `TAMANHO_DO_BLOCO` para o INSERT nao estourar o limite da edge. */"
+   ],
+   "temporal": [
+    "export const FOLGA_FUTURO_MS = 5 * 60 * 1000;"
+   ]
+  },
+  "supabase/functions/dlp-incident-report/incidentRules_test.ts": {
+   "path": "supabase/functions/dlp-incident-report/incidentRules_test.ts",
+   "lines": 163
+  },
   "supabase/functions/dlp-incident-report/index.ts": {
    "path": "supabase/functions/dlp-incident-report/index.ts",
-   "lines": 119,
+   "lines": 149,
    "tables": [
     {
      "table": "agent_keys",
@@ -118697,7 +118773,7 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    ",\n      severity: i.severity || "
+    ",\n        bbox_count: 0,\n      }));\n      const { error: logError } = await supabase.from("
    ],
    "side_effects": [
     "invoke("
@@ -120411,9 +120487,28 @@
    "path": "supabase/functions/natural-language-query/queryRules_test.ts",
    "lines": 231
   },
+  "supabase/functions/notify-dispute-decision/disputeRules.ts": {
+   "path": "supabase/functions/notify-dispute-decision/disputeRules.ts",
+   "lines": 114,
+   "exports": [
+    "const ROTULOS",
+    "function rotuloDoStatus",
+    "function tituloDoPush",
+    "function corpoDoPush",
+    "function filtroDeAparelhos",
+    "interface Aparelho",
+    "function aparelhosDoColaborador",
+    "interface ResultadoNotificacao",
+    "function resultadoDaNotificacao"
+   ]
+  },
+  "supabase/functions/notify-dispute-decision/disputeRules_test.ts": {
+   "path": "supabase/functions/notify-dispute-decision/disputeRules_test.ts",
+   "lines": 122
+  },
   "supabase/functions/notify-dispute-decision/index.ts": {
    "path": "supabase/functions/notify-dispute-decision/index.ts",
-   "lines": 189,
+   "lines": 221,
    "tables": [
     {
      "table": "violation_disputes",
@@ -124664,10 +124759,26 @@
   }
  },
  "git": {
-  "sha": "e78e562da21eb1ab0b7c86a27a1b27ccc18a2fb0",
+  "sha": "2a9614c69f516639275a84a9d39d0d50c5d5fbd2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "2a9614c69",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): push de decisao de disputa vai para a empresa certa e ingestao DLP deixa de perder a remessa inteira (#756)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "supabase/functions/dlp-incident-report/incidentRules.ts",
+     "supabase/functions/dlp-incident-report/incidentRules_test.ts",
+     "supabase/functions/dlp-incident-report/index.ts",
+     "supabase/functions/notify-dispute-decision/disputeRules.ts",
+     "supabase/functions/notify-dispute-decision/disputeRules_test.ts",
+     "supabase/functions/notify-dispute-decision/index.ts"
+    ]
+   },
    {
     "sha": "e78e562da",
     "date": "2026-12-17",
@@ -125006,29 +125117,16 @@
      "supabase/functions/check-geofence/geoRules_test.ts",
      "supabase/functions/check-geofence/index.ts"
     ]
-   },
-   {
-    "sha": "2ed0f268d",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): resumo de atividade volta a filtrar por funcionario e a somar 100% nos apps (#726)",
-    "files": [
-     "src/components/ActivityFilters.tsx",
-     "src/pages/ActivitiesPage.tsx",
-     "supabase/functions/summarize-activity/index.ts",
-     "supabase/functions/summarize-activity/summaryRules.ts",
-     "supabase/functions/summarize-activity/summaryRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/ci/prettier-baseline.json",
-    8
+    9
    ],
    [
     "scripts/ci/eslint-baseline.json",
-    6
+    7
    ],
    [
     "supabase/functions/health-check/index.ts",
@@ -125049,6 +125147,30 @@
    [
     "supabase/functions/check-geofence/index.ts",
     2
+   ],
+   [
+    "supabase/functions/dlp-incident-report/incidentRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/dlp-incident-report/incidentRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/dlp-incident-report/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/notify-dispute-decision/disputeRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/notify-dispute-decision/disputeRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/notify-dispute-decision/index.ts",
+    1
    ],
    [
     "supabase/functions/acknowledge-violation/ackRules.ts",
@@ -125076,30 +125198,6 @@
    ],
    [
     "supabase/functions/get-mapbox-token/tokenRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/health-check/healthRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/health-check/healthRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-dlq-replay/replayRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-dlq-replay/replayRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/siem-forwarder/forwardRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/siem-forwarder/forwardRules_test.ts",
     1
    ]
   ]

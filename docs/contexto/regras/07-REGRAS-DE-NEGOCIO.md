@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e78e562da2` · branch `main` · 2026-12-17 10:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2a9614c69f` · branch `main` · 2026-12-17 10:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2448,6 +2448,9 @@ _nenhum item encontrado_
 | `RAIO_TERRA_METROS` | `6371000` | `supabase/functions/check-geofence/geoRules.ts` |
 | `TOLERANCIA_METROS` | `0.01` | `supabase/functions/check-geofence/geoRules.ts` |
 | `MAX_ROWS_PER_TARGET` | `5000` | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
+| `MAX_LOTE` | `500` | `supabase/functions/dlp-incident-report/incidentRules.ts` |
+| `TAMANHO_DO_BLOCO` | `200` | `supabase/functions/dlp-incident-report/incidentRules.ts` |
+| `FOLGA_FUTURO_MS` | `5` | `supabase/functions/dlp-incident-report/incidentRules.ts` |
 | `FINGERPRINT_ROW_LIMIT` | `5000` | `supabase/functions/dlp-policy-sync/index.ts` |
 | `TETO_CAPTURA_MINUTOS` | `1440` | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
 | `PISO_CAPTURA_MINUTOS` | `1` | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
@@ -2608,6 +2611,7 @@ _nenhum item encontrado_
 | `const fromDate = date_from \|\| new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/analyze-activity/index.ts` |
 | `return new Date(agora - dias * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `const since = new Date(Date.now() - BASELINE_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavioral-baseline-builder/index.ts` |
+| `export const FOLGA_FUTURO_MS = 5 * 60 * 1000;` | `supabase/functions/dlp-incident-report/incidentRules.ts` |
 | `const dia = 24 * 60 * 60 * 1000;` | `supabase/functions/generate-insights/insightRules.ts` |
 | `const HORA = 60 * 60 * 1000;` | `supabase/functions/generate-insights/insightRules_test.ts` |
 | `inicioData = new Date((fimData ?? agora).getTime() - diasPadrao * 24 * 60 * 60 * 1000);` | `supabase/functions/generate-report/reportRules.ts` |
@@ -3036,7 +3040,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +278 linhas — lista completa em `context.json` | |
+| … +279 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3649,6 +3653,7 @@ _nenhum item encontrado_
 | Jornada de trabalho tem guarda legal propria: NAO deve ser apagada. | `supabase/functions/delete-user-data/behavior_test.ts` |
 | Erro real (permissao, FK) TEM de continuar reprovando: senao o titular recebe | `supabase/functions/delete-user-data/behavior_test.ts` |
 | A validacao acontece somente fora do dry_run. | `supabase/functions/delete-user-data/contract_test.ts` |
+| * Fatias de `TAMANHO_DO_BLOCO` para o INSERT nao estourar o limite da edge. */ | `supabase/functions/dlp-incident-report/incidentRules.ts` |
 | Erro de leitura nao pode devolver politica "aberta" silenciosamente: o | `supabase/functions/dlp-policy-sync/index.ts` |
 | patologicamente longa travava o matcher a cada arquivo, sem limite. | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
 | - `chunk_hash` sem validacao: o agente compara hash exato, entao linha com | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
@@ -3762,5 +3767,4 @@ _nenhum item encontrado_
 | * `minimo` e o menor passo diario que conta como tendencia (1 item/dia para | `supabase/functions/trend-forecasting/forecastRules.ts` |
 | 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de | `supabase/functions/upload-recording-chunk/index.ts` |
 | 3. Validação de entrada | `supabase/functions/upload-recording-chunk/index.ts` |
-| o teto de texto arredonda para cima: nao pode cortar um payload que cabe | `supabase/functions/upload-recording-chunk/uploadRules_test.ts` |
-| … +6 linhas — lista completa em `context.json` | |
+| … +7 linhas — lista completa em `context.json` | |
