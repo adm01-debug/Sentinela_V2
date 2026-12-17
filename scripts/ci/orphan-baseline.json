@@ -27,7 +27,6 @@
     "src/components/ui/toaster.tsx",
     "src/components/ui/toggle.tsx",
     "src/hooks/use-mobile.tsx",
-    "src/hooks/useAlert.ts",
     "src/hooks/useFormContext.ts",
     "src/hooks/useInfiniteQuery.ts",
     "src/hooks/useMutation.ts",
