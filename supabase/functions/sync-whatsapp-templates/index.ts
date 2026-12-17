@@ -3,13 +3,24 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, handleCors } from "../_shared/cors.ts";
 import { verifyAuth } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
+import { identificadorDeLimite } from "../send-push-notification/pushRules.ts";
+import {
+  linhasDoUpsert,
+  lotes,
+  MAX_PAGINAS,
+  motivoDaMeta,
+  proximaPagina,
+  resumoDaSincronizacao,
+  TEMPLATES_POR_PAGINA,
+  templatesDaPagina,
+  type TemplateMeta,
+} from "./templateRules.ts";
 
-interface MetaTemplate {
-  id: string;
-  name: string;
-  language?: string;
-  status?: string;
-  category?: string;
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
 }
 
 serve(async (req) => {
@@ -17,24 +28,22 @@ serve(async (req) => {
   if (cors) return cors;
 
   try {
-    const address = req.headers.get("x-forwarded-for") || "unknown";
-    const rateLimit = await checkRateLimit(address, "sync-whatsapp-templates", 10, 60);
-    if (!rateLimit.allowed) {
-      return new Response(JSON.stringify({ error: "Rate limit exceeded" }), {
-        status: 429,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
     let user;
     try {
       user = await verifyAuth(req);
     } catch {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return json({ error: "Unauthorized" }, 401);
     }
+
+    // Cota por usuario: antes era o header `x-forwarded-for` inteiro, cujo
+    // primeiro item vem do cliente.
+    const rateLimit = await checkRateLimit(
+      identificadorDeLimite(user.id, req.headers.get("x-forwarded-for")),
+      "sync-whatsapp-templates",
+      10,
+      60
+    );
+    if (!rateLimit.allowed) return json({ error: "Rate limit exceeded" }, 429);
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
@@ -48,16 +57,17 @@ serve(async (req) => {
       .from("user_roles")
       .select("role")
       .eq("user_id", user.id)
-      .in("role", ["admin"]);
-    if (rolesError || !roles || roles.length === 0) {
-      return new Response(JSON.stringify({ error: "Forbidden: admin role required" }), {
-        status: 403,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      .in("role", ["admin", "super_admin"]);
+    if (rolesError) {
+      console.error("sync-whatsapp-templates papeis:", rolesError.message);
+      return json({ error: "role_lookup_failed" }, 503);
+    }
+    if (!roles || roles.length === 0) {
+      return json({ error: "Forbidden: admin role required" }, 403);
     }
 
-    // Credenciais da integração lidas da tabela whatsapp_config (se acess_token
-    // não estiver em env), ou das env vars padrão das demais functions.
+    // Credenciais da integracao lidas da tabela whatsapp_config (se access_token
+    // nao estiver em env), ou das env vars padrao das demais functions.
     const envToken = Deno.env.get("WHATSAPP_ACCESS_TOKEN");
     const envPhoneNumberId = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID");
 
@@ -71,7 +81,10 @@ serve(async (req) => {
         .eq("is_active", true)
         .limit(1)
         .maybeSingle();
-      if (cfgErr) throw cfgErr;
+      if (cfgErr) {
+        console.error("sync-whatsapp-templates config:", cfgErr.message);
+        return json({ error: "config_lookup_failed" }, 503);
+      }
       if (cfg) {
         accessToken = cfg.access_token ?? accessToken;
         phoneNumberId = cfg.phone_number_id ?? phoneNumberId;
@@ -79,55 +92,80 @@ serve(async (req) => {
     }
 
     if (!accessToken || !phoneNumberId) {
-      return new Response(JSON.stringify({ error: "WhatsApp API not configured" }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return json({ error: "whatsapp_not_configured" }, 503);
     }
 
-    const response = await fetch(
-      `https://graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=100`,
-      {
-        headers: { Authorization: `Bearer ${accessToken}` },
+    // A Meta pagina o resultado: ler uma pagina so deixava a lista incompleta
+    // para sempre em contas com mais de 100 templates.
+    let url: string | null =
+      `https://graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=${TEMPLATES_POR_PAGINA}`;
+    let paginas = 0;
+    let recebidos = 0;
+    let descartados = 0;
+    let truncada = false;
+    const coletados: TemplateMeta[] = [];
+
+    while (url && paginas < MAX_PAGINAS) {
+      let resposta: Response;
+      try {
+        resposta = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } });
+      } catch (e) {
+        console.error("sync-whatsapp-templates rede:", e);
+        return json({ error: "meta_unreachable" }, 502);
       }
-    );
-    const result = await response.json();
-    if (!response.ok) {
-      const msg = result?.error?.message || "Failed to fetch templates from Meta";
-      return new Response(JSON.stringify({ error: msg }), {
-        status: 502,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+
+      const texto = await resposta.text();
+      let corpo: unknown = null;
+      try {
+        corpo = texto ? JSON.parse(texto) : null;
+      } catch {
+        corpo = null;
+      }
+
+      if (!resposta.ok) {
+        const motivo = motivoDaMeta(resposta.status, corpo);
+        console.error("sync-whatsapp-templates meta:", motivo);
+        return json({ error: "meta_request_failed", reason: motivo }, 502);
+      }
+
+      const pagina = templatesDaPagina(corpo);
+      coletados.push(...pagina.templates);
+      recebidos += pagina.templates.length + pagina.descartados;
+      descartados += pagina.descartados;
+      paginas += 1;
+      url = proximaPagina(corpo);
     }
 
-    const templates: MetaTemplate[] = result?.data ?? [];
-    let upserted = 0;
-    let failed = 0;
+    if (url) truncada = true;
 
-    for (const t of templates) {
-      const { error } = await supabase.from("whatsapp_templates").upsert(
-        {
-          template_id: t.id,
-          name: t.name,
-          language: t.language ?? "pt_BR",
-          status: t.status ?? "pending",
-          category: t.category ?? null,
-        },
-        { onConflict: "template_id" }
-      );
-      if (error) failed += 1;
-      else upserted += 1;
+    // Lotes em vez de um upsert por template (100 requisicoes em serie estouravam
+    // o tempo da edge e a conta ficava meio sincronizada).
+    const agora = new Date().toISOString();
+    let gravados = 0;
+    let falhas = 0;
+    for (const lote of lotes(linhasDoUpsert(coletados, agora))) {
+      const { error } = await supabase
+        .from("whatsapp_templates")
+        .upsert(lote, { onConflict: "template_id" });
+      if (error) {
+        falhas += lote.length;
+        console.error("sync-whatsapp-templates upsert:", error.message);
+        continue;
+      }
+      gravados += lote.length;
     }
 
-    return new Response(
-      JSON.stringify({ success: true, fetched: templates.length, upserted, failed }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return new Response(JSON.stringify({ error: message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    const resposta = resumoDaSincronizacao({
+      paginas,
+      recebidos,
+      descartados,
+      gravados,
+      falhas,
+      truncada,
     });
+    return json(resposta.body, resposta.status);
+  } catch (err) {
+    console.error("sync-whatsapp-templates error:", err);
+    return json({ error: "Internal server error" }, 500);
   }
 });
