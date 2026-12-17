@@ -2290,3 +2290,59 @@ de runner. O codigo esta pronto e testado.
 
 `release/` gerado pelo teste foi apagado; esta coberto pelo `.gitignore` da raiz
 (linhas 7 e 12: `dist/` e `release/`), entao um build local nao polui o repo.
+
+## (28) Os 105 orfaos de src/: triagem feita, nada era trabalho perdido
+
+Medido em 18/12/2026, a partir de `docs/auditoria/orfaos-src.json`
+(commit base `fa60fc670`, recuperado em 7dc266623).
+
+Metodo: grafo de imports a partir de `src/main.tsx`, aliases do `tsconfig`,
+`import()`/`lazy`. Reexport em barrel **nao** conta como uso. Teste **nao**
+conta como consumidor — e aqui esta o ponto.
+
+### O guard do CI nao ve estes arquivos
+
+`scripts/ci/orphan-guard.mjs` congela 565 arquivos em
+`scripts/ci/orphan-baseline.json`, mas trata **teste como consumidor**: um
+arquivo que so um teste importa conta como usado. A auditoria e mais rigorosa.
+Diferenca medida:
+
+| Conjunto                                           | Quantidade |
+| -------------------------------------------------- | ---------- |
+| congelado no baseline do guard                     | 565        |
+| orfao real (nem teste importa ou so teste importa) | 105        |
+| **orfao real que o guard NAO ve**                  | **43**     |
+
+Os 43 visiveis so pela auditoria incluem `src/hooks/usePagination.ts`,
+`useSchema.ts`, `useWorkerFn.ts`, `lib/circuitBreaker.ts`,
+`lib/requestDedup.ts` — todos com teste e nenhum consumidor de producao.
+
+### Triagem dos 105: nenhum e funcionalidade esperando tela
+
+| Categoria              | Qtd | O que e de fato                            | Veredito |
+| ---------------------- | --- | ------------------------------------------ | -------- |
+| **B** — duplicata      | 54  | existe versao viva melhor em outro caminho | resíduo  |
+| **C** — sem consumidor | 37  | biblioteca de UI e barrels mortos          | resíduo  |
+| **D** — so teste/tipo  | 14  | fixtures e tipagem sem consumidor          | resíduo  |
+
+Conferencia que sustentou o veredito: em **todas** as 42 duplicatas nao-teste de
+categoria B, o vivo e **igual ou maior** que o orfao — nenhum caso de "o orfao
+era a versao melhor". Os `index.ts` de `auth/`, `employees/`, `layout/` e
+`navigation/` nao tem um unico importador (conferido com grep no `src/` inteiro).
+`Breadcrumbs` do orfao e duplicata exata do vivo, que esta ligado em
+`MainLayout.tsx:81`.
+
+### O caso que parecia grave e nao era
+
+`src/utils/auth.ts:isTokenExpired` e a **unica** implementacao de verificacao de
+expiracao de JWT no front e **nao tem consumidor de producao**. Parecia uma
+lacuna de seguranca. Nao e: `AuthProvider.tsx:237` registra
+`onAuthStateChange`, e o client do Supabase e quem renova o token e emite
+`SIGNED_OUT` quando a sessao morre. Checar o JWT a mao no cliente **duplicaria**
+esse controle, com risco de divergir dele. Deixar como esta e o correto.
+
+### O que isso decide
+
+Nenhuma das 105 e melhoria pendente. O risco real nao esta nos arquivos: esta em
+o **guard nao enxergar** os 43 que so a auditoria ve. Enquanto "teste conta como
+consumidor", um componente novo que nasce so com teste nunca e barrado.
