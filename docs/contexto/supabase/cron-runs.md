@@ -34,9 +34,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 10:35:00 | succeeded | 0.06 | 1 row |
 | 2026-12-17 10:05:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 09:35:00 | succeeded | 0.01 | 1 row |
-| 2026-12-17 09:05:00 | succeeded | 0.01 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 10:37:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 10:32:00 | succeeded | 0.01 | 1 row |
 | 2026-12-17 10:27:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 10:22:00 | succeeded | 0.02 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
