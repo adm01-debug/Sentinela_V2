@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ef33242240` · branch `main` · 2026-12-17 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f064e4b83` · branch `main` · 2026-12-17 14:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -229,7 +229,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 152 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 154 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -290,7 +290,9 @@
 - `supabase/functions/ocr-screenshot/index.ts`
 - `supabase/functions/ocr-screenshot/ocrRules.ts`
 - `supabase/functions/ocr-screenshot/test_stubs/db.ts`
+- `supabase/functions/pending-employee-violations/behavior_test.ts`
 - `supabase/functions/pending-employee-violations/index.ts`
+- `supabase/functions/pending-employee-violations/test_stubs/db.ts`
 - `supabase/functions/predict-anomaly/index.ts`
 - `supabase/functions/process-violation-alert/index.ts`
 - `supabase/functions/rate-limit-logs/index.ts`
@@ -379,9 +381,7 @@
 - `supabase/migrations/20261206250000_product_feedback.sql`
 - `supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql`
 - `supabase/migrations/20261207040000_vincular_espelhos_em_lote.sql`
-- `supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql`
-- `supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql`
-- … +2 (lista completa em `context.json`)
+- … +4 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

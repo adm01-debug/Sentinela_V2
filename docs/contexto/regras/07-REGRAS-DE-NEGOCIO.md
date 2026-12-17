@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ef33242240` · branch `main` · 2026-12-17 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f064e4b83` · branch `main` · 2026-12-17 14:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1026,8 +1026,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `anomalies` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `attendance` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `daily` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
-| `tipo` | `eq` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>`supabase/functions/validate-agent-key/test_stubs/db.ts` |
-| `tipo` | `in` | escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>`supabase/functions/validate-agent-key/test_stubs/db.ts` |
+| `tipo` | `eq` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>… +1 |
+| `tipo` | `gte` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
+| `tipo` | `in` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>… +1 |
+| `tipo` | `is` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `monthly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
@@ -1035,6 +1037,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `politica_nao_informada` | escreve | `supabase/functions/process-violation-alert/violationRules.ts` |
 | `tipo` | `polygon` | compara | `supabase/functions/check-geofence/geoRules.ts` |
 | `tipo` | `productivity` | compara | `supabase/functions/analyze-activity/analysisRules.ts`<br>`supabase/functions/send-scheduled-report/index.ts` |
+| `tipo` | `regex` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
 | `tipo` | `string` | compara | `supabase/functions/generate-report/reportRules.ts` |
 | `tipo` | `summary` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `violations` | compara | `supabase/functions/send-scheduled-report/index.ts` |
@@ -2531,6 +2534,7 @@ _nenhum item encontrado_
 | `SEM_TEXTO` | `"[NO TEXT DETECTED]"` | `supabase/functions/ocr-screenshot/ocrRules.ts` |
 | `BLOCO` | `0` | `supabase/functions/ocr-screenshot/ocrRules.ts` |
 | `PROJETO` | `"https://jgnmwvzephsozsqmcpzb.supabase.co"` | `supabase/functions/ocr-screenshot/ocrRules_test.ts` |
+| `CHAVE` | `"chave-bandeira-123456"` | `supabase/functions/pending-employee-violations/behavior_test.ts` |
 | `MAX_REGISTROS` | `1000` | `supabase/functions/predict-anomaly/anomalyRules.ts` |
 | `Z_SCORE_MINIMO` | `2` | `supabase/functions/predict-anomaly/anomalyRules.ts` |
 | `Z_SCORE_USUARIO` | `2.5` | `supabase/functions/predict-anomaly/anomalyRules.ts` |
@@ -3103,7 +3107,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +287 linhas — lista completa em `context.json` | |
+| … +288 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3808,6 +3812,8 @@ _nenhum item encontrado_
 | * `[NO TEXT DETECTED]` e resposta legitima (imagem sem texto) e deve ser | `supabase/functions/ocr-screenshot/ocrRules.ts` |
 | Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/ocr-screenshot/test_stubs/zod.ts` |
 | por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/ocr-screenshot/test_stubs/zod.ts` |
+| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/pending-employee-violations/test_stubs/zod.ts` |
+| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/pending-employee-violations/test_stubs/zod.ts` |
 | * Limite da tela em 0 < threshold <= 1. Fora disso o chamador nao filtra nada | `supabase/functions/predict-anomaly/anomalyRules.ts` |
 | e tambem em 0.99 (o limite e `>=`). | `supabase/functions/predict-anomaly/anomalyRules_test.ts` |
 | outra empresa com volume absurdo: nao pode influenciar a estatistica | `supabase/functions/predict-anomaly/behavior_test.ts` |
@@ -3827,6 +3833,4 @@ _nenhum item encontrado_
 | dado minimo nao existe -- melhor nao alertar do que mandar e tomar 400. | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | apenas o que nenhuma outra empresa ainda concede. | `supabase/functions/scim-v2/index.ts` |
 | * Papel que deve persistir em `user_roles` (tabela global). | `supabase/functions/scim-v2/provisionRules.ts` |
-| nao pode rebaixar o admin que ele tem na empresa B. O papel final e o maior | `supabase/functions/scim-v2/provisionRules.ts` |
-| * Monta a mensagem ou explica por que ela nao pode ser enviada. */ | `supabase/functions/send-email-notification/emailRules.ts` |
-| … +64 linhas — lista completa em `context.json` | |
+| … +66 linhas — lista completa em `context.json` | |
