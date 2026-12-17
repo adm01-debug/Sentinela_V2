@@ -997,10 +997,6 @@
       "sha256": "a04c4750f38b1ab2821b5e51f2ee7a0685e49dfdc1a38be9b5bf4e73917109bb"
     },
     {
-      "path": "supabase/functions/slack-weekly-digest/index.ts",
-      "sha256": "37a9baca1d569a18afce7e2583fdd864f825a1127c859bbd38dba96bcc812f63"
-    },
-    {
       "path": "supabase/functions/smart-recommendations/index.ts",
       "sha256": "ce7e5fd0f7e4b716b8872d467a1fc554ce8011b0717f74e3385bddb83b529646"
     },
@@ -9339,48 +9335,6 @@
       "spanHash": "1fedbd3b080b8b643e3a3101b5717a83c583e6a64a9e4ccf81e5a72cd047b64e",
       "lineHash": "2dfa35aa5f6030821a6064995b2388dfd8981523c1478b761bd328f2e0092a73",
       "contextHash": "95e49d1745a0ace6f132895bd41c91d82ef46e76d2492cce5fe01a13b59cdb84"
-    },
-    {
-      "file": "supabase/functions/slack-weekly-digest/index.ts",
-      "line": 144,
-      "column": 51,
-      "endLine": 144,
-      "endColumn": 54,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "4aec985961214031cb4fd968e43b449b2726e4956d3cef541fe4e1f699f7aa66",
-      "contextHash": "804068a32d3d0a896916cff63719b44ff2e5a81f40e707bd9444e7e9e7a99087"
-    },
-    {
-      "file": "supabase/functions/slack-weekly-digest/index.ts",
-      "line": 41,
-      "column": 21,
-      "endLine": 41,
-      "endColumn": 24,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "74178979d41e52c61ca0f5b358979bff81435f8377509e2b4a36a43030ec5e25",
-      "contextHash": "6f75dc4738d9652e9d44524b191188158836e90a860505669f60b410167e5d9d"
-    },
-    {
-      "file": "supabase/functions/slack-weekly-digest/index.ts",
-      "line": 68,
-      "column": 44,
-      "endLine": 68,
-      "endColumn": 47,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "3e49326543a285c20461963942be094f78705c3a62b0f3a66a721c9ce36a1f5f",
-      "contextHash": "c8570ffec7d0b2a257d8e021ebef880e3fe43d1d55feaa160976fab893efd0f2"
     },
     {
       "file": "supabase/functions/smart-recommendations/index.ts",
