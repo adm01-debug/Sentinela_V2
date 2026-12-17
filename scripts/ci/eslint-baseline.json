@@ -177,14 +177,6 @@
       "sha256": "5b1491f9529d9bd4b1018d549e7bf41e0f32bfe23b68bb947094df79ddb3cc0b"
     },
     {
-      "path": "src/components/data-display/DataTable.tsx",
-      "sha256": "915dc7811be13aef305b0abff3471f5a8c4b734ef4e6544c831d327f596fcd81"
-    },
-    {
-      "path": "src/components/data-display/VirtualList.tsx",
-      "sha256": "7b0b3f31f34c52150e9e92aa378633deaeca6690a20cd2e320c7fe96bb09e0df"
-    },
-    {
       "path": "src/components/DateRangePicker.tsx",
       "sha256": "444e4b948203e5785a2f7750034fb5dee1da6ba95db9fd78795685f5f1907463"
     },
@@ -437,10 +429,6 @@
       "sha256": "bb85cef8c5b5cbba721498aac2ab6d1d737cd29372d1211f77b5f112612ce1e9"
     },
     {
-      "path": "src/components/ui/SimpleDataTable.tsx",
-      "sha256": "2a3d5879c3c563e094ceacb7f1368a3d8d982f5f7d36cea38db0323df6f3ff93"
-    },
-    {
       "path": "src/components/ui/Spinner.tsx",
       "sha256": "0e5727ed85050d3541bb2a8faf4da771fb555d3212ca10d4a697f76126dfb43f"
     },
@@ -495,14 +483,6 @@
     {
       "path": "src/components/WelcomeBanner.tsx",
       "sha256": "071425d0c7d8b8278e30729e1fc0e99816d3fc485919637053043de08ddbfe9c"
-    },
-    {
-      "path": "src/hooks/google-analytics.ts",
-      "sha256": "e9960d4b218b6ac101643c71e11ba661078fd580c6fc295bbe2802ca56dd4c76"
-    },
-    {
-      "path": "src/hooks/use-mobile.tsx",
-      "sha256": "21eff740f9e5c965c7f0782925a7e8f67ddfcdf0f58b6613550f99c3e1c454e9"
     },
     {
       "path": "src/hooks/use-toast.ts",
@@ -615,10 +595,6 @@
     {
       "path": "src/hooks/usePasswordResetRequests.ts",
       "sha256": "863d951577e7424cd7f743b6339e7eee7afe960620fb8f83520c58bd0f0ad338"
-    },
-    {
-      "path": "src/hooks/useQueryClient.ts",
-      "sha256": "0189fbf46db3061e7b15a243c0f36a7cb81adbe3c79c07657e6645a93deb7dac"
     },
     {
       "path": "src/hooks/useRiskScores.ts",
@@ -939,10 +915,6 @@
     {
       "path": "src/utils/logger.ts",
       "sha256": "0909bcaf83966c193e8e1a0964a54abd93cb3995c8c39f907cc2ead628e57ce2"
-    },
-    {
-      "path": "src/utils/validation.ts",
-      "sha256": "5cf1dd4e73d8739a623364a7359e8cfef741b46fa1eb0fa30e1cc59417366e4c"
     },
     {
       "path": "supabase/functions/_shared/logger_test.ts",
@@ -2209,34 +2181,6 @@
       "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
       "lineHash": "59bbd3e1d7b00c591a2b09a6490418505f2e67992c7f7628f6e9bb6aed45fd02",
       "contextHash": "e47fbfe5604180275170e6e6c8d94a72434ba101703bd8999e39cb29d796e147"
-    },
-    {
-      "file": "src/components/data-display/DataTable.tsx",
-      "line": 13,
-      "column": 80,
-      "endLine": 13,
-      "endColumn": 117,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-expressions",
-      "messageId": "unusedExpression",
-      "message": "Expected an assignment or function call and instead saw an expression.",
-      "spanHash": "a6080524099bb9034d0f6d4e217b5fe8cbfcfc3d8e6de472536b3f2db8eab200",
-      "lineHash": "ce19d1b48792f75528c6fc8cb2ab0cdee3854b1ad2afe4c28a7f49d99384272e",
-      "contextHash": "5b96977377ebe0d8a51b18a7d14ec8208f81f33f8d7928300ead099b1086d8de"
-    },
-    {
-      "file": "src/components/data-display/VirtualList.tsx",
-      "line": 1,
-      "column": 48,
-      "endLine": 1,
-      "endColumn": 57,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useEffect' is defined but never used.",
-      "spanHash": "b6e70b1b405eb57370e5e306072a25c1eb49b94b04e1246eb388a66216efcc81",
-      "lineHash": "bb55f94ba26d50ba5ec4eac54c54c705209400cb426528e6af761510f5a067c1",
-      "contextHash": "a6b7619fd1f7d099527285942f705a23af3c01941b66fde970b30e50d03e42f7"
     },
     {
       "file": "src/components/DateRangePicker.tsx",
@@ -4171,20 +4115,6 @@
       "contextHash": "f75f72eecc49bad9f86ed5945a76bc578daf946d42a00f71eaad37be1b06ab70"
     },
     {
-      "file": "src/components/ui/SimpleDataTable.tsx",
-      "line": 13,
-      "column": 1,
-      "endLine": 13,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/table`",
-      "spanHash": "d7248d1cefe38d228c3cdd941a771173bee5bce05d5be3f6d279f2b4f9cc4d02",
-      "lineHash": "d7248d1cefe38d228c3cdd941a771173bee5bce05d5be3f6d279f2b4f9cc4d02",
-      "contextHash": "1836410c510637a484b605c5b654f377ca0d45eac032f5363a13f2beeb171c8b"
-    },
-    {
       "file": "src/components/ui/Spinner.tsx",
       "line": 2,
       "column": 1,
@@ -4561,76 +4491,6 @@
       "spanHash": "38da1505ca8373288489495101b14f24ac95078f520ad64df18272aa6054f750",
       "lineHash": "f14aa523fd4dcd24eb6be5bbae1158db7166600121688b7f732612e99c48ac25",
       "contextHash": "f5625edd5ef2decd17bdea9e59ad7cabae3d8454e039c1527e400af9e8eca48f"
-    },
-    {
-      "file": "src/hooks/google-analytics.ts",
-      "line": 2,
-      "column": 28,
-      "endLine": 2,
-      "endColumn": 33,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'event' is defined but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "b8e1f80bd70ae0784c7855a451731b745fddb67749d23f637be9082b75e9575b",
-      "lineHash": "99de71a2661cf4afc12f826133fdea87610259f81df6a30ff7879945ca8af675",
-      "contextHash": "838cea2fcf8f0d40e00870b99fab19c2a959b6898a072b13ce14609797e2ae6c"
-    },
-    {
-      "file": "src/hooks/google-analytics.ts",
-      "line": 2,
-      "column": 43,
-      "endLine": 2,
-      "endColumn": 49,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'params' is defined but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "a20b52fae57cc7a99c9651f1b573950fd211823e3ace3bb9c273c06430f24cd3",
-      "lineHash": "99de71a2661cf4afc12f826133fdea87610259f81df6a30ff7879945ca8af675",
-      "contextHash": "838cea2fcf8f0d40e00870b99fab19c2a959b6898a072b13ce14609797e2ae6c"
-    },
-    {
-      "file": "src/hooks/google-analytics.ts",
-      "line": 3,
-      "column": 31,
-      "endLine": 3,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'path' is defined but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "a0af9f865bf637e6736817f4ce552e4cdf7b8c36ea75bc254c1d1f0af744b5bf",
-      "lineHash": "2625957cf8c1cc91f455722c3fb2e2ec8d07d9c8b3700e55dd54690479e232d1",
-      "contextHash": "6f8e858af43b2c78a4a24a010ae571ee00da909f7164d7cc9a1d08035ce2ccb5"
-    },
-    {
-      "file": "src/hooks/google-analytics.ts",
-      "line": 4,
-      "column": 24,
-      "endLine": 4,
-      "endColumn": 34,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'trackingId' is defined but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "0686f6089f390c1f3d587dd350e5083d6e823308c6ae8d4109e4a79812e8b26b",
-      "lineHash": "ab48bf64e492e90ae5c082ee83042a1d1059c2d4daa81adbf2e5108a874f13ea",
-      "contextHash": "0a38a1aaafd25ee300be48ed930c63cc2dfb78bb9760c8bff74ab0899e1bf4d2"
-    },
-    {
-      "file": "src/hooks/use-mobile.tsx",
-      "line": 14,
-      "column": 5,
-      "endLine": 14,
-      "endColumn": 16,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/use-mobile.tsx:14:5 12 | }; 13 | mql.addEventListener(\"change\", onChange); > 14 | setIsMobile(window.innerWidth < MOBILE_BREAKPOINT); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 15 | return () => mql.removeEventListener(\"change\", onChange); 16 | }, []); 17 |",
-      "spanHash": "d553751b7382079cfa6663c34cacbbf7aef9ed16fb9d58d8be31c23da6a0f27c",
-      "lineHash": "d8bb55786408d9ce58454900702892dd87cfe8de6605b26a1619fe216d3acf04",
-      "contextHash": "b17cc1b7127f7fc8f0478047e019d11a4190e909d97366b4767be84f5fcc5c04"
     },
     {
       "file": "src/hooks/use-toast.ts",
@@ -5345,20 +5205,6 @@
       "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "contextHash": "3c4e1471ed494bd008c55275a40e2d970dc75bf429691dc35781145470dcc633"
-    },
-    {
-      "file": "src/hooks/useQueryClient.ts",
-      "line": 1,
-      "column": 10,
-      "endLine": 1,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useState' is defined but never used.",
-      "spanHash": "2d15bcb160433286d6e0a1f858bc932a0b63e5715c0b9fe595e6b33cabe088ae",
-      "lineHash": "93a24e12b2301960dacc9344f56d04ef5b76786861f955a7ef7eb1c41342d3d2",
-      "contextHash": "f62af98010ad80bcd01c4e03d90a8992c2d3813c6a85709ceac5f418414fe87a"
     },
     {
       "file": "src/hooks/useRiskScores.ts",
@@ -8775,20 +8621,6 @@
       "spanHash": "925d6c50d09a224b32709455a50047be599cfd630a9123d9dd6321a3b1e1f534",
       "lineHash": "067ad02e3d3a9a6e7189f1b920b0d177b6bc9c81a467151cfe6d1aa93657829a",
       "contextHash": "9083a4508e6ca3ee72195ff746032aae2f1401865c88b3e52193dfd5df36bafe"
-    },
-    {
-      "file": "src/utils/validation.ts",
-      "line": 4,
-      "column": 30,
-      "endLine": 4,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "no-control-regex",
-      "messageId": "unexpected",
-      "message": "Unexpected control character(s) in regular expression: \\x01.",
-      "spanHash": "d1e7f1a021b61a7475fbee08482e424975269726b5a0902f0f72c996e80d2eca",
-      "lineHash": "b69bc1c95f1710cad70fe6a08e9df95a2d32b9e316951fe1a3e513c8918f583e",
-      "contextHash": "87623fe52609010a8cd8bbb161d12d05463a23a8fa90b6923fa496719b4ebf42"
     },
     {
       "file": "supabase/functions/_shared/logger_test.ts",

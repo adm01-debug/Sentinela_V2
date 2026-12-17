@@ -117,6 +117,8 @@ export function payloadDoAparelho(
   employeeName: string,
   payload: {
     location?: { latitude: number; longitude: number };
+    // Chega no corpo mas nao e gravado: mobile_devices nao tem essas colunas.
+    battery?: { level?: number; is_charging?: boolean };
   },
   now: string
 ): Record<string, unknown> {
