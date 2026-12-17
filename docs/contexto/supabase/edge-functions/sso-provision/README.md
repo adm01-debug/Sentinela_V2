@@ -4,9 +4,9 @@
 |---|---|
 | nome | sso-provision |
 | status | ACTIVE |
-| versão | 148 |
+| versão | 150 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_8b9dbf34-fc7b-4b05-bad3-be5c83fc81ca_148/source/supabase/functions/sso-provision/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_8b9dbf34-fc7b-4b05-bad3-be5c83fc81ca_150/source/supabase/functions/sso-provision/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/sso-provision |
 | fonte no repo | `supabase/functions/sso-provision/` |
