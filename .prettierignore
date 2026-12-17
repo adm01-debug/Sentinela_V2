@@ -8,3 +8,9 @@ coverage
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+
+# Caches de ferramenta: nao sao codigo e variam por maquina.
+.impeccable/
+.pytest_cache/
+
+# Saidas geradas pelos scripts de inventario (inventario/estado/*.json).
