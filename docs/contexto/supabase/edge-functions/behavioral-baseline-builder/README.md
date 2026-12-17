@@ -4,9 +4,9 @@
 |---|---|
 | nome | behavioral-baseline-builder |
 | status | ACTIVE |
-| versão | 263 |
+| versão | 265 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_4786f579-b2d3-4e8f-aaa6-bc9e8124b409_263/source/supabase/functions/behavioral-baseline-builder/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_4786f579-b2d3-4e8f-aaa6-bc9e8124b409_265/source/supabase/functions/behavioral-baseline-builder/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/behavioral-baseline-builder |
 | fonte no repo | `supabase/functions/behavioral-baseline-builder/` |
