@@ -10,19 +10,20 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { callerTenant, mayActOnCompany } from "../_shared/auth.ts";
+import {
+  erroDeRespostaHttp,
+  erroResumido,
+  patchAposTentativa,
+  payloadDoReplay,
+  podeReenviar,
+  proximaTentativa,
+} from "../_shared/slackReplay.ts";
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
-}
-
-/** Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */
-function safeError(e: unknown, max = 200): string {
-  const raw = e instanceof Error ? e.message : String(e);
-  const firstLine = raw.split("\n")[0]?.trim() ?? "";
-  return firstLine.slice(0, max) || "unknown_error";
 }
 
 Deno.serve(async (req) => {
@@ -65,10 +66,13 @@ Deno.serve(async (req) => {
     .select("*")
     .eq("id", dlqId)
     .maybeSingle();
-  if (itemErr) return json({ error: safeError(itemErr) }, 500);
+  if (itemErr) return json({ error: erroResumido(itemErr) }, 500);
   if (!item) return json({ error: "not_found" }, 404);
-  if (item.replayed_at && item.replay_success) {
-    return json({ error: "already_replayed" }, 409);
+  // So bloqueia o que comprovadamente JA SAIU. Os arquivos anteriores gravavam
+  // `replayed_at` tambem quando a entrega falhava; esses itens ficaram presos
+  // (fora da lista do painel e recusados aqui). `podeReenviar` os reabre.
+  if (!podeReenviar(item)) {
+    return json({ error: "already_replayed", replayed_at: item.replayed_at }, 409);
   }
 
   const targetId = overrideIntegration ?? item.integration_id;
@@ -79,7 +83,7 @@ Deno.serve(async (req) => {
     .select("id, name, webhook_url, is_active, auto_paused_at, company_id")
     .eq("id", targetId)
     .maybeSingle();
-  if (intErr) return json({ error: safeError(intErr) }, 500);
+  if (intErr) return json({ error: erroResumido(intErr) }, 500);
   if (!integration) return json({ error: "integration_not_found" }, 404);
   // Escopo de empresa. O `has_role('admin')` acima e GLOBAL e a integracao e
   // buscada por id com service_role, que ignora RLS. Sem isto o admin da
@@ -100,63 +104,7 @@ Deno.serve(async (req) => {
     );
   }
 
-  // Reconstroi o payload Slack Block Kit a partir do item da DLQ.
-  const SEVERITY_EMOJI: Record<string, string> = {
-    warning: ":warning:",
-    critical: ":rotating_light:",
-    breached: ":fire:",
-  };
-  const SEVERITY_COLOR: Record<string, string> = {
-    warning: "#F5A524",
-    critical: "#F31260",
-    breached: "#7828C8",
-  };
-  const emoji = SEVERITY_EMOJI[item.severity] ?? ":bell:";
-  const color = SEVERITY_COLOR[item.severity] ?? "#0EA5E9";
-  const fields = (item.fields ?? {}) as Record<string, string>;
-  const fieldBlocks = Object.entries(fields).map(([k, v]) => ({
-    type: "mrkdwn",
-    text: `*${k}:*\n${v}`,
-  }));
-
-  const payload = {
-    text: `${emoji} [REPLAY] ${item.title}`,
-    attachments: [
-      {
-        color,
-        blocks: [
-          { type: "header", text: { type: "plain_text", text: `${emoji} ${item.title}` } },
-          { type: "section", text: { type: "mrkdwn", text: item.message } },
-          ...(fieldBlocks.length > 0
-            ? [{ type: "section", fields: fieldBlocks.slice(0, 10) }]
-            : []),
-          ...(item.url
-            ? [
-                {
-                  type: "actions",
-                  elements: [
-                    {
-                      type: "button",
-                      text: { type: "plain_text", text: "Abrir no painel" },
-                      url: item.url,
-                    },
-                  ],
-                },
-              ]
-            : []),
-          {
-            type: "context",
-            elements: [
-              {
-                type: "mrkdwn",
-                text: `SecureWatch • replay manual • ${new Date().toISOString()}`,
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  };
+  const payload = payloadDoReplay(item, { rotulo: "[REPLAY]", origem: "replay manual" });
 
   let ok = false;
   let status: number | undefined;
@@ -175,37 +123,43 @@ Deno.serve(async (req) => {
     ok = res.ok;
     if (!ok) {
       const text = await res.text().catch(() => "");
-      errMsg = `HTTP ${res.status} ${text.slice(0, 200)}`;
+      errMsg = erroDeRespostaHttp(res.status, text);
     }
   } catch (e: unknown) {
-    errMsg = safeError(e);
+    const nome = e instanceof Error ? e.name : "";
+    errMsg = nome === "AbortError" ? "timeout: webhook nao respondeu em 5s" : erroResumido(e);
   }
 
-  await admin
+  const { error: patchErr } = await admin
     .from("slack_notification_dlq")
     .update({
-      replayed_at: new Date().toISOString(),
-      replayed_by: userRes.user.id,
-      replay_success: ok,
-      last_error: ok ? item.last_error : errMsg,
-      last_status: status ?? item.last_status,
-      attempts: item.attempts + 1,
+      ...patchAposTentativa(
+        ok,
+        status ?? null,
+        errMsg,
+        userRes.user.id,
+        new Date().toISOString(),
+        item.last_error
+      ),
+      attempts: proximaTentativa(item.attempts),
     })
     .eq("id", item.id);
+  const okFinal = ok && !patchErr;
+  const erroFinal = patchErr ? `entregue mas a fila nao foi marcada: ${patchErr.message}` : errMsg;
 
   await admin.from("edge_function_logs").insert({
     function_name: "slack-dlq-replay",
-    status: ok ? 200 : (status ?? 500),
+    status: okFinal ? 200 : (status ?? 502),
     duration_ms: Date.now() - startedAt,
-    error_message: ok ? null : errMsg,
+    error_message: okFinal ? null : erroFinal,
     payload_summary: {
       dlq_id: item.id,
       integration_id: integration.id,
-      success: ok,
+      success: okFinal,
       status,
     },
   });
 
-  if (!ok) return json({ error: "delivery_failed", status, detail: errMsg }, 502);
+  if (!okFinal) return json({ error: "delivery_failed", status, detail: erroFinal }, 502);
   return json({ ok: true, integration: integration.name });
 });

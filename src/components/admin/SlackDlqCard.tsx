@@ -82,16 +82,29 @@ export function SlackDlqCard() {
         body: { integration_id: integrationId },
       });
       if (error) throw error;
-      return data as { processed: number; succeeded: number; failed: number };
+      return data as {
+        processed: number;
+        succeeded: number;
+        failed: number;
+        all_delivered?: boolean;
+        stopped_by_status?: number | null;
+      };
     },
     onSuccess: (data) => {
-      toast.success(
-        `Replay em lote concluído: ${data.succeeded}/${data.processed} entregues${
-          data.failed > 0 ? ` • ${data.failed} falharam` : ""
-        }.`
-      );
+      // A edge responde 200 mesmo com itens falhando (o corpo diz o que
+      // aconteceu). Antes o painel anunciava "concluido" sempre, inclusive
+      // quando nada foi entregue.
+      const resumo = `${data.succeeded}/${data.processed} entregues`;
       qc.invalidateQueries({ queryKey: ["slack-dlq"] });
       qc.invalidateQueries({ queryKey: ["slack-integrations"] });
+      if (data.all_delivered === false) {
+        const parada = data.stopped_by_status
+          ? ` O webhook recusou (HTTP ${data.stopped_by_status}) e o lote parou.`
+          : "";
+        toast.error(`Replay em lote incompleto: ${resumo}, ${data.failed} falharam.${parada}`);
+        return;
+      }
+      toast.success(`Replay em lote concluído: ${resumo}.`);
     },
     onError: (e: Error) => toast.error(`Falha no lote: ${e.message}`),
   });

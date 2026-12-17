@@ -998,19 +998,15 @@
     },
     {
       "path": "supabase/functions/ocr-screenshot/index.ts",
-      "sha256": "6145c583f3191fd77390f58ea58fe67e821e4c4947289cf79a29bc533074425a"
+      "sha256": "5a1dcf7c0ecfd7bb213671219e10656552c5b7634bdfc3f6e95626e5bbcbb8a2"
     },
     {
       "path": "supabase/functions/send-password-reset/index.ts",
-      "sha256": "6d0d615e58fe0f73be399e838c1187a412b603dfe97b09f0f35ba032e33c36a5"
+      "sha256": "317b1b982aa0d8f21dd21f634efe745953a48f61a7484301c723c56cf7a1125a"
     },
     {
       "path": "supabase/functions/send-webhook/index.ts",
       "sha256": "a04c4750f38b1ab2821b5e51f2ee7a0685e49dfdc1a38be9b5bf4e73917109bb"
-    },
-    {
-      "path": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "sha256": "1df51be4e9aa9b458609319db0f21db2e8b033a01fce4e4fb1f347af511fcf16"
     },
     {
       "path": "supabase/functions/slack-weekly-digest/index.ts",
@@ -1018,7 +1014,7 @@
     },
     {
       "path": "supabase/functions/smart-recommendations/index.ts",
-      "sha256": "fdc0cde97ef91b9ba47349d531bfb81f0ef99f2bb07289535c32c902c2404b3b"
+      "sha256": "ce7e5fd0f7e4b716b8872d467a1fc554ce8011b0717f74e3385bddb83b529646"
     },
     {
       "path": "supabase/functions/validate-agent-key/index.ts",
@@ -9354,13 +9350,13 @@
       "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
       "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
       "lineHash": "e37680369405c5b65e3f5f1cda8548417f7d0ece5c2a84a5e74d274f6ab2e5c0",
-      "contextHash": "64cd76adbab7f96d93e391154b960030cf129ece36d7f54a284ecffa0d30be04"
+      "contextHash": "5179ea7db1bc9fd0da852a46ae750d882665e9b9aee5988987f55cd07a744775"
     },
     {
       "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 293,
+      "line": 298,
       "column": 7,
-      "endLine": 293,
+      "endLine": 298,
       "endColumn": 18,
       "severity": 1,
       "ruleId": "no-console",
@@ -9372,9 +9368,9 @@
     },
     {
       "file": "supabase/functions/send-password-reset/index.ts",
-      "line": 16,
+      "line": 23,
       "column": 3,
-      "endLine": 16,
+      "endLine": 23,
       "endColumn": 14,
       "severity": 1,
       "ruleId": "no-console",
@@ -9397,48 +9393,6 @@
       "spanHash": "1fedbd3b080b8b643e3a3101b5717a83c583e6a64a9e4ccf81e5a72cd047b64e",
       "lineHash": "2dfa35aa5f6030821a6064995b2388dfd8981523c1478b761bd328f2e0092a73",
       "contextHash": "95e49d1745a0ace6f132895bd41c91d82ef46e76d2492cce5fe01a13b59cdb84"
-    },
-    {
-      "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "line": 106,
-      "column": 13,
-      "endLine": 106,
-      "endColumn": 16,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "7b9c51c07899d7b1c323d34b26c5eb90a66dded4f1164a1adc6a2ff08878a7bd",
-      "contextHash": "90663622955f267a4fd4a03aea5ca3bb8dd26a698abd3de8aa78faf2e38626ae"
-    },
-    {
-      "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "line": 174,
-      "column": 17,
-      "endLine": 174,
-      "endColumn": 20,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "3869298a4657284d7b05d6f4173ed60b4ada61afbce01ea292d93a2b0508b064",
-      "contextHash": "035298ac16d06d681bfd39a5b732ddd530113389d2970390a69d27022acf10ab"
-    },
-    {
-      "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "line": 33,
-      "column": 29,
-      "endLine": 33,
-      "endColumn": 32,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "ab4d0f9ee3a54103efb99e11fd3fdad8641d7ed2652c2cff1de99332e51ce8db",
-      "contextHash": "8d3249340bb3d6895c5ea161c062f06c177199c303d0e759d285264e35a66787"
     },
     {
       "file": "supabase/functions/slack-weekly-digest/index.ts",
@@ -9484,9 +9438,9 @@
     },
     {
       "file": "supabase/functions/smart-recommendations/index.ts",
-      "line": 20,
+      "line": 33,
       "column": 28,
-      "endLine": 20,
+      "endLine": 33,
       "endColumn": 31,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
