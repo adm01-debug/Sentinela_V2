@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aa059b060ec014d07aabfa5ab0298cc464a62720",
+  "sha": "b527729e7c1143b7c7331b451810c34c4bf94667",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 12:45 UTC",
-  "files_total": 1818,
-  "code_files": 1464,
-  "code_lines": 230927
+  "generated_at": "2026-12-17 12:50 UTC",
+  "files_total": 1826,
+  "code_files": 1471,
+  "code_lines": 231996
  },
  "version": "1.3.2",
- "facts_hash": "51cf4e0ed33aea2d",
+ "facts_hash": "e94e39641f6d1276",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 705,
+   ".ts": 712,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -36270,8 +36270,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 255,
-   "lines": 38073,
+   "files": 262,
+   "lines": 39142,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37459,9 +37459,6 @@
     ],
     "insert": [
      "supabase/functions/mobile-collector/index.ts"
-    ],
-    "ref": [
-     "supabase/functions/mobile-collector/index.ts"
     ]
    },
    "mobile_devices": {
@@ -37483,7 +37480,7 @@
     "delete": [
      "src/hooks/useMobileDevices.ts"
     ],
-    "insert": [
+    "ref": [
      "supabase/functions/mobile-collector/index.ts"
     ]
    },
@@ -39496,6 +39493,7 @@
     "supabase/functions/admin-remove-user/behavior_test.ts",
     "supabase/functions/analyze-activity/behavior_test.ts",
     "supabase/functions/delete-user-data/behavior_test.ts",
+    "supabase/functions/mobile-collector/behavior_test.ts",
     "supabase/functions/predict-anomaly/behavior_test.ts"
    ],
    "DEV": [
@@ -41216,7 +41214,7 @@
     "file": "supabase/functions/_shared/validation.ts",
     "name": "agentCollectorSchema",
     "kind": "object",
-    "body": "{ employee_id: uuidSchema, device_id: z.string().min(1), data_type: z.enum(['screenshot', 'activity', 'keystroke', 'application', 'website']), data: z.record(z.unknown()), timestamp: dateTimeSchema.optional(), metadata: z.object({ os: z.string().optional(), app_version: z.string().optional(), screen_resolution: z.string().optional(), }).optional(), }",
+    "body": "{ employee_id: uuidSchema, device_id: z.string().min(1), data_type: z.enum([\"screenshot\", \"activity\", \"keystroke\", \"application\", \"website\"]), data: z.record(z.unknown()), timestamp: dateTimeSchema.optional(), metadata: z .object({ os: z.string().optional(), app_version: z.string().optional(), screen_resolution: z.string().optional(), }) .optional(), }",
     "refines": [],
     "chain": []
    },
@@ -41224,7 +41222,7 @@
     "file": "supabase/functions/_shared/validation.ts",
     "name": "mobileCollectorSchema",
     "kind": "object",
-    "body": "{ employee_id: uuidSchema, device_id: z.string().min(1), location: z.object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().positive().optional(), altitude: z.number().optional(), speed: z.number().optional(), }).optional(), battery_level: z.number().min(0).max(100).optional(), app_usage: z.array(z.object({ app_name: z.string(), duration_seconds: z.number().positive(), })).optional(), timestamp: dateTimeSchema.optional(), }",
+    "body": "{ employee_id: uuidSchema.optional(), device_id: z.string().min(1).optional(), location: z .object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().positive().optional(), altitude: z.number().optional(), speed: z.number().optional(), }) .optional(), battery_level: z.number().min(0).max(100).optional(), battery: z .object({ level: z.number().min(0).max(100), is_charging: z.boolean(), }) .optional(), app_usage: z .array( z.object({ app_name: z.string(), duration_seconds: z.number().positive(), }) ) .optional(), apps: z .array( z.object({ package_name: z.string().min(1), app_name: z.string().min(1), usage_time: z.number().optional(), }) ) .max(200) .optional(), network: z .object({ type: z.enum([\"wifi\", \"cellular\", \"none\"]), ssid: z.strin …",
     "refines": [],
     "chain": []
    },
@@ -41240,7 +41238,7 @@
     "file": "supabase/functions/_shared/validation.ts",
     "name": "processViolationAlertSchema",
     "kind": "object",
-    "body": "{ violation_id: uuidSchema, employee_id: uuidSchema, violation_type: z.string().min(1), severity: z.enum(['low', 'medium', 'high', 'critical']), details: z.record(z.unknown()).optional(), notify_channels: z.array(z.enum(['email', 'whatsapp', 'push', 'webhook'])).optional(), }",
+    "body": "{ violation_id: uuidSchema, employee_id: uuidSchema, violation_type: z.string().min(1), severity: z.enum([\"low\", \"medium\", \"high\", \"critical\"]), details: z.record(z.unknown()).optional(), notify_channels: z.array(z.enum([\"email\", \"whatsapp\", \"push\", \"webhook\"])).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -41324,7 +41322,7 @@
     "file": "supabase/functions/_shared/validation.ts",
     "name": "analyzeActivitySchema",
     "kind": "object",
-    "body": "{ employee_id: uuidSchema, period: z.enum(['day', 'week', 'month']).optional(), start_date: dateTimeSchema.optional(), end_date: dateTimeSchema.optional(), include_screenshots: z.boolean().optional(), include_keystrokes: z.boolean().optional(), }",
+    "body": "{ employee_id: uuidSchema, period: z.enum([\"day\", \"week\", \"month\"]).optional(), start_date: dateTimeSchema.optional(), end_date: dateTimeSchema.optional(), include_screenshots: z.boolean().optional(), include_keystrokes: z.boolean().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -41332,7 +41330,7 @@
     "file": "supabase/functions/_shared/validation.ts",
     "name": "versionSchema",
     "kind": "enum",
-    "body": "['v1', 'v2']",
+    "body": "[\"v1\", \"v2\"]",
     "refines": [],
     "chain": [
      "default"
@@ -41471,14 +41469,6 @@
     "name": "BodySchema",
     "kind": "object",
     "body": "{ device: z.string().max(200).optional(), employee_name: z.string().max(200).optional(), events: z.array(TransferSchema).min(1).max(100), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/mobile-collector/index.ts",
-    "name": "MobileDataSchema",
-    "kind": "object",
-    "body": "{ employee_id: z.string().uuid().optional(), device_id: z.string().min(1).optional(), location: z.object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().optional(), altitude: z.number().optional(), }).optional(), battery: z.object({ level: z.number().min(0).max(100), is_charging: z.boolean(), }).optional(), apps: z.array(z.object({ package_name: z.string(), app_name: z.string(), usage_time: z.number().optional(), })).optional(), network: z.object({ type: z.enum(['wifi', 'cellular', 'none']), ssid: z.string().optional(), }).optional(), timestamp: z.string().datetime().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -44978,6 +44968,10 @@
     "msg": "Falha ao gravar transferência: ${insertError.message}"
    },
    {
+    "file": "supabase/functions/mobile-collector/test_stubs/zod.ts",
+    "msg": "validation"
+   },
+   {
     "file": "supabase/functions/ocr-screenshot/index.ts",
     "msg": ", {\n          body: {\n            employee_id,\n            company_id: scope ?? undefined,\n            violation_type: "
    },
@@ -46598,12 +46592,32 @@
     "text": "FROM t LIMIT 5\", 100), \"SELECT * FROM t LIMIT 5\");"
    },
    {
+    "file": "supabase/functions/mobile-collector/behavior_test.ts",
+    "text": "// Import map troca serve, supabase-js e zod por stubs; a cota e a validacao"
+   },
+   {
+    "file": "supabase/functions/mobile-collector/behavior_test.ts",
+    "text": "de `_shared/rateLimiting` e `_shared/validation` rodam de verdade."
+   },
+   {
     "file": "supabase/functions/mobile-collector/index.ts",
-    "text": "Validation Schema"
+    "text": "Contrato em `_shared/validation.ts`: mesma validacao usada pelo contract_test."
    },
    {
     "file": "supabase/functions/mobile-collector/index.ts",
     "text": "AGENT KEY AUTHENTICATION (REQUIRED)"
+   },
+   {
+    "file": "supabase/functions/mobile-collector/mobileRules_test.ts",
+    "text": "device_id e UNIQUE: trocar a chave do agente nao pode criar um aparelho novo"
+   },
+   {
+    "file": "supabase/functions/mobile-collector/test_stubs/zod.ts",
+    "text": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e"
+   },
+   {
+    "file": "supabase/functions/mobile-collector/test_stubs/zod.ts",
+    "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
    },
    {
     "file": "supabase/functions/natural-language-query/queryRules.ts",
@@ -55664,6 +55678,21 @@
     "value": "10"
    },
    {
+    "file": "supabase/functions/mobile-collector/behavior_test.ts",
+    "name": "CHAVE",
+    "value": "\"chave-do-app-abc\""
+   },
+   {
+    "file": "supabase/functions/mobile-collector/mobileRules.ts",
+    "name": "MAX_APPS_POR_ENVIO",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/mobile-collector/mobileRules.ts",
+    "name": "MAX_DURACAO_SEGUNDOS",
+    "value": "24"
+   },
+   {
     "file": "supabase/functions/natural-language-query/queryRules.ts",
     "name": "TAMANHO_MINIMO_PALAVRA",
     "value": "3"
@@ -60385,6 +60414,36 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/mobile-collector/behavior_test.ts",
+    "field": "type",
+    "value": "wifi",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mobile-collector/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mobile-collector/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mobile-collector/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "in",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/mobile-collector/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/natural-language-query/index.ts",
     "field": "type",
     "value": "employee",
@@ -61440,7 +61499,7 @@
     "file": "supabase/functions/_shared/validation.ts",
     "name": "createValidationErrorResponse",
     "params": "error: string, details: z.ZodIssue[], corsHeaders: Record<string, string>",
-    "body": "return new Response( JSON.stringify({ error: { code: 'VALIDATION_ERROR', message: error, details: details.map(issue => ({ field: issue.path.join('.'), message: issue.message, code: issue.code, })), } }), { status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' }, } );"
+    "body": "return new Response( JSON.stringify({ error: { code: \"VALIDATION_ERROR\", message: error, details: details.map((issue) => ({ field: issue.path.join(\".\"), message: issue.message, code: issue.code, })), }, }), { status: 422, headers: { ...corsHeaders, \"Content-Type\": \"application/json\" }, } );"
    },
    {
     "file": "supabase/functions/_shared/webPush_test.ts",
@@ -61993,6 +62052,10 @@
    {
     "file": "supabase/functions/generate-report/reportRules.ts",
     "line": "inicioData = new Date(agora.getTime() - diasPadrao * 24 * 60 * 60 * 1000);"
+   },
+   {
+    "file": "supabase/functions/mobile-collector/mobileRules.ts",
+    "line": "export const MAX_DURACAO_SEGUNDOS = 24 * 60 * 60;"
    },
    {
     "file": "supabase/functions/pending-employee-violations/index.ts",
@@ -80249,6 +80312,9 @@
      "summary": [
       "compara:supabase/functions/generate-report/index.ts"
      ],
+     "wifi": [
+      "escreve:supabase/functions/mobile-collector/behavior_test.ts"
+     ],
      "violation": [
       "escreve:supabase/functions/natural-language-query/index.ts"
      ],
@@ -80950,6 +81016,13 @@
      ],
      "string": [
       "compara:supabase/functions/generate-report/reportRules.ts"
+     ],
+     "eq": [
+      "compara:supabase/functions/mobile-collector/test_stubs/db.ts",
+      "escreve:supabase/functions/mobile-collector/test_stubs/db.ts"
+     ],
+     "in": [
+      "escreve:supabase/functions/mobile-collector/test_stubs/db.ts"
      ],
      "politica_nao_informada": [
       "escreve:supabase/functions/process-violation-alert/violationRules.ts"
@@ -83710,6 +83783,7 @@
    "supabase/functions/live-view-authorize/index.ts",
    "supabase/functions/mcp-query/index.ts",
    "supabase/functions/mcp-query/mcpRules.ts",
+   "supabase/functions/mobile-collector/behavior_test.ts",
    "supabase/functions/mobile-collector/index.ts",
    "supabase/functions/natural-language-query/index.ts",
    "supabase/functions/notify-dispute-decision/index.ts",
@@ -117575,7 +117649,7 @@
   },
   "supabase/functions/_shared/validation.ts": {
    "path": "supabase/functions/_shared/validation.ts",
-   "lines": 275,
+   "lines": 314,
    "exports": [
     "const uuidSchema",
     "const emailSchema",
@@ -117648,14 +117722,14 @@
     {
      "name": "agentCollectorSchema",
      "kind": "object",
-     "body": "{ employee_id: uuidSchema, device_id: z.string().min(1), data_type: z.enum(['screenshot', 'activity', 'keystroke', 'application', 'website']), data: z.record(z.unknown()), timestamp: dateTimeSchema.optional(), metadata: z.object({ os: z.string().optional(), app_version: z.string().optional(), screen_resolution: z.string().optional(), }).optional(), }",
+     "body": "{ employee_id: uuidSchema, device_id: z.string().min(1), data_type: z.enum([\"screenshot\", \"activity\", \"keystroke\", \"application\", \"website\"]), data: z.record(z.unknown()), timestamp: dateTimeSchema.optional(), metadata: z .object({ os: z.string().optional(), app_version: z.string().optional(), screen_resolution: z.string().optional(), }) .optional(), }",
      "refines": [],
      "chain": []
     },
     {
      "name": "mobileCollectorSchema",
      "kind": "object",
-     "body": "{ employee_id: uuidSchema, device_id: z.string().min(1), location: z.object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().positive().optional(), altitude: z.number().optional(), speed: z.number().optional(), }).optional(), battery_level: z.number().min(0).max(100).optional(), app_usage: z.array(z.object({ app_name: z.string(), duration_seconds: z.number().positive(), })).optional(), timestamp: dateTimeSchema.optional(), }",
+     "body": "{ employee_id: uuidSchema.optional(), device_id: z.string().min(1).optional(), location: z .object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().positive().optional(), altitude: z.number().optional(), speed: z.number().optional(), }) .optional(), battery_level: z.number().min(0).max(100).optional(), battery: z .object({ level: z.number().min(0).max(100), is_charging: z.boolean(), }) .optional(), app_usage: z .array( z.object({ app_name: z.string(), duration_seconds: z.number().positive(), }) ) .optional(), apps: z .array( z.object({ package_name: z.string().min(1), app_name: z.string().min(1), usage_time: z.number().optional(), }) ) .max(200) .optional(), network: z .object({ type: z.enum([\"wifi\", \"cellular\", \"none\"]), ssid: z.strin …",
      "refines": [],
      "chain": []
     },
@@ -117669,7 +117743,7 @@
     {
      "name": "processViolationAlertSchema",
      "kind": "object",
-     "body": "{ violation_id: uuidSchema, employee_id: uuidSchema, violation_type: z.string().min(1), severity: z.enum(['low', 'medium', 'high', 'critical']), details: z.record(z.unknown()).optional(), notify_channels: z.array(z.enum(['email', 'whatsapp', 'push', 'webhook'])).optional(), }",
+     "body": "{ violation_id: uuidSchema, employee_id: uuidSchema, violation_type: z.string().min(1), severity: z.enum([\"low\", \"medium\", \"high\", \"critical\"]), details: z.record(z.unknown()).optional(), notify_channels: z.array(z.enum([\"email\", \"whatsapp\", \"push\", \"webhook\"])).optional(), }",
      "refines": [],
      "chain": []
     },
@@ -117743,14 +117817,14 @@
     {
      "name": "analyzeActivitySchema",
      "kind": "object",
-     "body": "{ employee_id: uuidSchema, period: z.enum(['day', 'week', 'month']).optional(), start_date: dateTimeSchema.optional(), end_date: dateTimeSchema.optional(), include_screenshots: z.boolean().optional(), include_keystrokes: z.boolean().optional(), }",
+     "body": "{ employee_id: uuidSchema, period: z.enum([\"day\", \"week\", \"month\"]).optional(), start_date: dateTimeSchema.optional(), end_date: dateTimeSchema.optional(), include_screenshots: z.boolean().optional(), include_keystrokes: z.boolean().optional(), }",
      "refines": [],
      "chain": []
     },
     {
      "name": "versionSchema",
      "kind": "enum",
-     "body": "['v1', 'v2']",
+     "body": "[\"v1\", \"v2\"]",
      "refines": [],
      "chain": [
       "default"
@@ -117765,7 +117839,7 @@
     {
      "name": "createValidationErrorResponse",
      "params": "error: string, details: z.ZodIssue[], corsHeaders: Record<string, string>",
-     "body": "return new Response( JSON.stringify({ error: { code: 'VALIDATION_ERROR', message: error, details: details.map(issue => ({ field: issue.path.join('.'), message: issue.message, code: issue.code, })), } }), { status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' }, } );"
+     "body": "return new Response( JSON.stringify({ error: { code: \"VALIDATION_ERROR\", message: error, details: details.map((issue) => ({ field: issue.path.join(\".\"), message: issue.message, code: issue.code, })), }, }), { status: 422, headers: { ...corsHeaders, \"Content-Type\": \"application/json\" }, } );"
     }
    ],
    "side_effects": [
@@ -121034,13 +121108,42 @@
     "FROM t LIMIT 5\", 100), \"SELECT * FROM t LIMIT 5\");"
    ]
   },
+  "supabase/functions/mobile-collector/behavior_test.ts": {
+   "path": "supabase/functions/mobile-collector/behavior_test.ts",
+   "lines": 297,
+   "env": [
+    "DENO_TEST_IMPORT_MAP"
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "\"chave-do-app-abc\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "wifi",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "// Import map troca serve, supabase-js e zod por stubs; a cota e a validacao",
+    "de `_shared/rateLimiting` e `_shared/validation` rodam de verdade."
+   ],
+   "doc": "Teste de comportamento da edge mobile-collector. Import map troca serve, supabase-js e zod por stubs; a cota e a validacao de `_shared/rateLimiting` e `_shared/validation` rodam de verdade. Local: DENO_TEST_IMPORT_MAP=mobile deno test --allow-env \\ --import-map=supabase/functions/mobile-collector/te …",
+   "uses_service_role": true
+  },
   "supabase/functions/mobile-collector/contract_test.ts": {
    "path": "supabase/functions/mobile-collector/contract_test.ts",
    "lines": 33
   },
   "supabase/functions/mobile-collector/index.ts": {
    "path": "supabase/functions/mobile-collector/index.ts",
-   "lines": 224,
+   "lines": 248,
+   "exports": [
+    "function handleRequest"
+   ],
    "tables": [
     {
      "table": "agent_keys",
@@ -121060,20 +121163,17 @@
     },
     {
      "table": "mobile_devices",
-     "op": "insert"
-    },
-    {
-     "table": "mobile_activity_logs",
-     "op": "insert"
-    },
-    {
-     "table": "mobile_activity_logs",
      "op": "ref"
+    },
+    {
+     "table": "mobile_activity_logs",
+     "op": "insert"
     }
    ],
    "table_cols": {
     "agent_keys": [
      "agent_key",
+     "company_id",
      "device_name",
      "employee_name",
      "id",
@@ -121090,17 +121190,8 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "zod": [
-    {
-     "name": "MobileDataSchema",
-     "kind": "object",
-     "body": "{ employee_id: z.string().uuid().optional(), device_id: z.string().min(1).optional(), location: z.object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().optional(), altitude: z.number().optional(), }).optional(), battery: z.object({ level: z.number().min(0).max(100), is_charging: z.boolean(), }).optional(), apps: z.array(z.object({ package_name: z.string(), app_name: z.string(), usage_time: z.number().optional(), })).optional(), network: z.object({ type: z.enum(['wifi', 'cellular', 'none']), ssid: z.string().optional(), }).optional(), timestamp: z.string().datetime().optional(), }",
-     "refines": [],
-     "chain": []
-    }
-   ],
    "rule_comments": [
-    "Validation Schema",
+    "Contrato em `_shared/validation.ts`: mesma validacao usada pelo contract_test.",
     "AGENT KEY AUTHENTICATION (REQUIRED)"
    ],
    "calc_fns": [
@@ -121111,6 +121202,106 @@
     }
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/mobile-collector/mobileRules.ts": {
+   "path": "supabase/functions/mobile-collector/mobileRules.ts",
+   "lines": 149,
+   "exports": [
+    "const MAX_APPS_POR_ENVIO",
+    "const MAX_DURACAO_SEGUNDOS",
+    "function hashAgentKey",
+    "function identificadorDoAparelho",
+    "function nomeDoAparelho",
+    "function duracaoSegura",
+    "function carimboDeColeta",
+    "function registrosDeAtividade",
+    "function payloadDoAparelho",
+    "function resumoDeApps"
+   ],
+   "params": [
+    {
+     "name": "MAX_APPS_POR_ENVIO",
+     "value": "200"
+    },
+    {
+     "name": "MAX_DURACAO_SEGUNDOS",
+     "value": "24"
+    }
+   ],
+   "doc": "Regras puras da coleta mobile: identidade do aparelho, codificacao da chave e montagem dos registros que vao para o banco. mobile_activity_logs.device_id e UUID com FK para mobile_devices.id, e mobile_devices.device_id e UNIQUE global. Os dois pontos foram origem de perda de dados: a edge gravava o …",
+   "temporal": [
+    "export const MAX_DURACAO_SEGUNDOS = 24 * 60 * 60;"
+   ]
+  },
+  "supabase/functions/mobile-collector/mobileRules_test.ts": {
+   "path": "supabase/functions/mobile-collector/mobileRules_test.ts",
+   "lines": 145,
+   "rule_comments": [
+    "device_id e UNIQUE: trocar a chave do agente nao pode criar um aparelho novo"
+   ]
+  },
+  "supabase/functions/mobile-collector/test_stubs/db.ts": {
+   "path": "supabase/functions/mobile-collector/test_stubs/db.ts",
+   "lines": 160,
+   "exports": [
+    "type Row",
+    "type SupabaseClient",
+    "const state",
+    "function seed",
+    "function resetState",
+    "function createClient"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "in",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Banco em memoria que imita a parte do supabase-js usada pela mobile-collector: select/eq/maybeSingle/single, update e insert (com retorno `.select()`), alem dos erros de codigo que o PostgREST devolveria."
+  },
+  "supabase/functions/mobile-collector/test_stubs/serve.ts": {
+   "path": "supabase/functions/mobile-collector/test_stubs/serve.ts",
+   "lines": 4,
+   "exports": [
+    "function serve"
+   ],
+   "doc": "serve() do Deno std: em teste o handler e exportado pela propria edge (handleRequest), entao aqui nada precisa ser ligado a uma porta."
+  },
+  "supabase/functions/mobile-collector/test_stubs/supabase_js.ts": {
+   "path": "supabase/functions/mobile-collector/test_stubs/supabase_js.ts",
+   "lines": 3
+  },
+  "supabase/functions/mobile-collector/test_stubs/zod.ts": {
+   "path": "supabase/functions/mobile-collector/test_stubs/zod.ts",
+   "lines": 248,
+   "exports": [
+    "class Esquema",
+    "const z"
+   ],
+   "errors": [
+    "validation"
+   ],
+   "rule_comments": [
+    "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+   ],
+   "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
   "supabase/functions/natural-language-query/index.ts": {
    "path": "supabase/functions/natural-language-query/index.ts",
@@ -125835,10 +126026,28 @@
   }
  },
  "git": {
-  "sha": "aa059b060ec014d07aabfa5ab0298cc464a62720",
+  "sha": "b527729e7c1143b7c7331b451810c34c4bf94667",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "b527729e7",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(mobile-collector): atividade mobile grava o id do aparelho e falha deixa de ser silenciosa (#764)",
+    "files": [
+     "supabase/functions/_shared/validation.ts",
+     "supabase/functions/mobile-collector/behavior_test.ts",
+     "supabase/functions/mobile-collector/index.ts",
+     "supabase/functions/mobile-collector/mobileRules.ts",
+     "supabase/functions/mobile-collector/mobileRules_test.ts",
+     "supabase/functions/mobile-collector/test_stubs/db.ts",
+     "supabase/functions/mobile-collector/test_stubs/import_map.json",
+     "supabase/functions/mobile-collector/test_stubs/serve.ts",
+     "supabase/functions/mobile-collector/test_stubs/supabase_js.ts",
+     "supabase/functions/mobile-collector/test_stubs/zod.ts"
+    ]
+   },
    {
     "sha": "aa059b060",
     "date": "2026-12-17",
@@ -126232,17 +126441,6 @@
      "supabase/functions/trend-forecasting/forecastRules_test.ts",
      "supabase/functions/trend-forecasting/index.ts"
     ]
-   },
-   {
-    "sha": "661dea0a4",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): analise de padrao comportamental para de errar o fuso e de acusar burnout falso (#734)",
-    "files": [
-     "supabase/functions/behavior-pattern/index.ts",
-     "supabase/functions/behavior-pattern/patternRules.ts",
-     "supabase/functions/behavior-pattern/patternRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -126291,39 +126489,39 @@
     2
    ],
    [
-    "supabase/functions/predict-anomaly/anomalyRules.ts",
+    "supabase/functions/_shared/validation.ts",
     1
    ],
    [
-    "supabase/functions/predict-anomaly/anomalyRules_test.ts",
+    "supabase/functions/mobile-collector/behavior_test.ts",
     1
    ],
    [
-    "supabase/functions/predict-anomaly/behavior_test.ts",
+    "supabase/functions/mobile-collector/index.ts",
     1
    ],
    [
-    "supabase/functions/predict-anomaly/index.ts",
+    "supabase/functions/mobile-collector/mobileRules.ts",
     1
    ],
    [
-    "supabase/functions/predict-anomaly/test_stubs/auth.ts",
+    "supabase/functions/mobile-collector/mobileRules_test.ts",
     1
    ],
    [
-    "supabase/functions/predict-anomaly/test_stubs/db.ts",
+    "supabase/functions/mobile-collector/test_stubs/db.ts",
     1
    ],
    [
-    "supabase/functions/predict-anomaly/test_stubs/import_map.json",
+    "supabase/functions/mobile-collector/test_stubs/import_map.json",
     1
    ],
    [
-    "supabase/functions/predict-anomaly/test_stubs/serve.ts",
+    "supabase/functions/mobile-collector/test_stubs/serve.ts",
     1
    ],
    [
-    "supabase/functions/predict-anomaly/test_stubs/supabase_js.ts",
+    "supabase/functions/mobile-collector/test_stubs/supabase_js.ts",
     1
    ]
   ]

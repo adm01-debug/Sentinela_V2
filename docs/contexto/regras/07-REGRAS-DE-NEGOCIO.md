@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa059b060e` · branch `main` · 2026-12-17 12:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b527729e7c` · branch `main` · 2026-12-17 12:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -890,6 +890,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `violations` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `webhook` | escreve | `src/hooks/useIntegrations.ts`<br>`src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
 | `type` | `whatsapp` | escreve | `src/hooks/useIntegrations.ts`<br>`src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
+| `type` | `wifi` | escreve | `supabase/functions/mobile-collector/behavior_test.ts` |
 | `type` | `window` | escreve | `public/sw-enhanced.js`<br>`public/sw.js` |
 | `type` | `work` | escreve | `supabase/functions/_shared/scim.ts` |
 | `state` | `active` | compara | `src/pages/admin/PolicyExemptionsPage.tsx` |
@@ -1025,6 +1026,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `anomalies` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `attendance` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `daily` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
+| `tipo` | `eq` | compara, escreve | `supabase/functions/mobile-collector/test_stubs/db.ts` |
+| `tipo` | `in` | escreve | `supabase/functions/mobile-collector/test_stubs/db.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `monthly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
@@ -1567,11 +1570,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **agentCollectorSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
-  { employee_id: uuidSchema, device_id: z.string().min(1), data_type: z.enum(['screenshot', 'activity', 'keystroke', 'application', 'website']), data: z.record(z.unknown()), timestamp: dateTimeSchema.optional(), metadata: z.object({ os: z.string().optional(), app_version: z.string().optional(), screen_resolution: z.string().optional(), }).optional(), }
+  { employee_id: uuidSchema, device_id: z.string().min(1), data_type: z.enum(["screenshot", "activity", "keystroke", "application", "website"]), data: z.record(z.unknown()), timestamp: dateTimeSchema.optional(), metadata: z .object({ os: z.string().optional(), app_version: z.string().optional(), screen_resolution: z.string().optional(), }) .optional(), }
   ```
 - **mobileCollectorSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
-  { employee_id: uuidSchema, device_id: z.string().min(1), location: z.object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().positive().optional(), altitude: z.number().optional(), speed: z.number().optional(), }).optional(), battery_level: z.number().min(0).max(100).optional(), app_usage: z.array(z.object({ app_name: z.string(), duration_seconds: z.number().positive(), })).optional(), timestamp: dateTimeSchema.optional(), }
+  { employee_id: uuidSchema.optional(), device_id: z.string().min(1).optional(), location: z .object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().positive().optional(), altitude: z.number().optional(), speed: z.number().optional(), }) .optional(), battery_level: z.number().min(0).max(100).optional(), battery: z .object({ level: z.number().min(0).max(100), is_charging: z.boolean(), }) .optional(), app_usage: z .array( z.object({ app_name: z.string(), duration_seconds: z.number().positive(), }) ) .optional(), apps: z .array( z.object({ package_name: z.string().min(1), app_name: z.string().min(1), usage_time: z.number().optional(), }) ) .max(200) .optional(), network: z .object({ type: z.enum(["wifi", "cellular", "none"]), ssid: z.strin …
   ```
 - **checkGeofenceSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
@@ -1579,7 +1582,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **processViolationAlertSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
-  { violation_id: uuidSchema, employee_id: uuidSchema, violation_type: z.string().min(1), severity: z.enum(['low', 'medium', 'high', 'critical']), details: z.record(z.unknown()).optional(), notify_channels: z.array(z.enum(['email', 'whatsapp', 'push', 'webhook'])).optional(), }
+  { violation_id: uuidSchema, employee_id: uuidSchema, violation_type: z.string().min(1), severity: z.enum(["low", "medium", "high", "critical"]), details: z.record(z.unknown()).optional(), notify_channels: z.array(z.enum(["email", "whatsapp", "push", "webhook"])).optional(), }
   ```
 - **sendWhatsAppSchema** (`supabase/functions/_shared/validation.ts`, z.object, encadeia refine):
   ```ts
@@ -1620,11 +1623,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **analyzeActivitySchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
-  { employee_id: uuidSchema, period: z.enum(['day', 'week', 'month']).optional(), start_date: dateTimeSchema.optional(), end_date: dateTimeSchema.optional(), include_screenshots: z.boolean().optional(), include_keystrokes: z.boolean().optional(), }
+  { employee_id: uuidSchema, period: z.enum(["day", "week", "month"]).optional(), start_date: dateTimeSchema.optional(), end_date: dateTimeSchema.optional(), include_screenshots: z.boolean().optional(), include_keystrokes: z.boolean().optional(), }
   ```
 - **versionSchema** (`supabase/functions/_shared/validation.ts`, z.enum, encadeia default):
   ```ts
-  ['v1', 'v2']
+  ["v1", "v2"]
   ```
 - **BodySchema** (`supabase/functions/acknowledge-violation/index.ts`, z.object):
   ```ts
@@ -1693,10 +1696,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **BodySchema** (`supabase/functions/ingest-file-transfer/index.ts`, z.object):
   ```ts
   { device: z.string().max(200).optional(), employee_name: z.string().max(200).optional(), events: z.array(TransferSchema).min(1).max(100), }
-  ```
-- **MobileDataSchema** (`supabase/functions/mobile-collector/index.ts`, z.object):
-  ```ts
-  { employee_id: z.string().uuid().optional(), device_id: z.string().min(1).optional(), location: z.object({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180), accuracy: z.number().optional(), altitude: z.number().optional(), }).optional(), battery: z.object({ level: z.number().min(0).max(100), is_charging: z.boolean(), }).optional(), apps: z.array(z.object({ package_name: z.string(), app_name: z.string(), usage_time: z.number().optional(), })).optional(), network: z.object({ type: z.enum(['wifi', 'cellular', 'none']), ssid: z.string().optional(), }).optional(), timestamp: z.string().datetime().optional(), }
   ```
 - **OCRRequestSchema** (`supabase/functions/ocr-screenshot/index.ts`, z.object, encadeia refine):
   ```ts
@@ -2143,7 +2142,7 @@ _nenhum item encontrado_
   ```
 - **createValidationErrorResponse(error: string, details: z.ZodIssue[], corsHeaders: Record<string, string>)** — `supabase/functions/_shared/validation.ts`
   ```
-  return new Response( JSON.stringify({ error: { code: 'VALIDATION_ERROR', message: error, details: details.map(issue => ({ field: issue.path.join('.'), message: issue.message, code: issue.code, })), } }), { status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' }, } );
+  return new Response( JSON.stringify({ error: { code: "VALIDATION_ERROR", message: error, details: details.map((issue) => ({ field: issue.path.join("."), message: issue.message, code: issue.code, })), }, }), { status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" }, } );
   ```
 - **gerarParP256()** — `supabase/functions/_shared/webPush_test.ts`
   ```
@@ -2520,6 +2519,9 @@ _nenhum item encontrado_
 | `VALIDADE_SESSAO_MS` | `5` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `LIMITE_PADRAO` | `100` | `supabase/functions/mcp-query/mcpRules.ts` |
 | `LIMITE_MAXIMO` | `10` | `supabase/functions/mcp-query/mcpRules.ts` |
+| `CHAVE` | `"chave-do-app-abc"` | `supabase/functions/mobile-collector/behavior_test.ts` |
+| `MAX_APPS_POR_ENVIO` | `200` | `supabase/functions/mobile-collector/mobileRules.ts` |
+| `MAX_DURACAO_SEGUNDOS` | `24` | `supabase/functions/mobile-collector/mobileRules.ts` |
 | `TAMANHO_MINIMO_PALAVRA` | `3` | `supabase/functions/natural-language-query/queryRules.ts` |
 | `MAX_PALAVRAS` | `6` | `supabase/functions/natural-language-query/queryRules.ts` |
 | `TETO_RESULTADOS` | `50` | `supabase/functions/natural-language-query/queryRules.ts` |
@@ -2668,6 +2670,7 @@ _nenhum item encontrado_
 | `const HORA = 60 * 60 * 1000;` | `supabase/functions/generate-insights/insightRules_test.ts` |
 | `inicioData = new Date((fimData ?? agora).getTime() - diasPadrao * 24 * 60 * 60 * 1000);` | `supabase/functions/generate-report/reportRules.ts` |
 | `inicioData = new Date(agora.getTime() - diasPadrao * 24 * 60 * 60 * 1000);` | `supabase/functions/generate-report/reportRules.ts` |
+| `export const MAX_DURACAO_SEGUNDOS = 24 * 60 * 60;` | `supabase/functions/mobile-collector/mobileRules.ts` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/pending-employee-violations/index.ts` |
 | `const since = new Date(Date.now() - horas * 60 * 60 * 1000).toISOString();` | `supabase/functions/predict-anomaly/index.ts` |
 | `return { janela, inicio: new Date(Date.now() - DIAS[janela] * 24 * 60 * 60 * 1000) };` | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
@@ -3091,7 +3094,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +281 linhas — lista completa em `context.json` | |
+| … +282 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3770,8 +3773,13 @@ _nenhum item encontrado_
 | FROM t", 1e9), `SELECT * FROM t LIMIT ${LIMITE_MAXIMO}`); | `supabase/functions/mcp-query/mcpRules_test.ts` |
 | FROM t", 7), "SELECT * FROM t LIMIT 7"); | `supabase/functions/mcp-query/mcpRules_test.ts` |
 | FROM t LIMIT 5", 100), "SELECT * FROM t LIMIT 5"); | `supabase/functions/mcp-query/mcpRules_test.ts` |
-| Validation Schema | `supabase/functions/mobile-collector/index.ts` |
+| // Import map troca serve, supabase-js e zod por stubs; a cota e a validacao | `supabase/functions/mobile-collector/behavior_test.ts` |
+| de `_shared/rateLimiting` e `_shared/validation` rodam de verdade. | `supabase/functions/mobile-collector/behavior_test.ts` |
+| Contrato em `_shared/validation.ts`: mesma validacao usada pelo contract_test. | `supabase/functions/mobile-collector/index.ts` |
 | AGENT KEY AUTHENTICATION (REQUIRED) | `supabase/functions/mobile-collector/index.ts` |
+| device_id e UNIQUE: trocar a chave do agente nao pode criar um aparelho novo | `supabase/functions/mobile-collector/mobileRules_test.ts` |
+| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
+| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
 | * Tamanho minimo da palavra para virar termo de busca. */ | `supabase/functions/natural-language-query/queryRules.ts` |
 | utilizavel — o chamador deve devolver lista vazia em vez de buscar tudo. | `supabase/functions/natural-language-query/queryRules.ts` |
 | * `tables` vinha do corpo sem validacao. `tables: ["employees", "qualquer"]` | `supabase/functions/natural-language-query/queryRules.ts` |
@@ -3810,9 +3818,4 @@ _nenhum item encontrado_
 | * Regra correta: so admin/gerente alcanca qualquer aparelho; o usuario comum | `supabase/functions/send-push-notification/pushRules.ts` |
 | manda push apenas para aparelhos dele. | `supabase/functions/send-push-notification/pushRules.ts` |
 | * Identificador do rate limit. | `supabase/functions/send-push-notification/pushRules.ts` |
-| como chave de cota ele dava cota nova a cada requisicao (o rate limit nao | `supabase/functions/send-push-notification/pushRules.ts` |
-| NAT dividindo o limite. A ordem correta e `x-real-ip` do gateway e, na falta | `supabase/functions/send-push-notification/pushRules.ts` |
-| 2026-12-03 e quinta (getDay 4). Segunda (1) deve cair em 07/12. | `supabase/functions/send-scheduled-report/scheduledReportRules_test.ts` |
-| - **Sem teto de `blocks`**, que estoura o limite de 50 blocos do Slack. | `supabase/functions/send-slack-notification/slackRules.ts` |
-| * Webhook aceito: somente o origin oficial do Slack. */ | `supabase/functions/send-slack-notification/slackRules.ts` |
-| … +43 linhas — lista completa em `context.json` | |
+| … +48 linhas — lista completa em `context.json` | |

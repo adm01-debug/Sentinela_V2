@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-17 12:28 UTC · HEAD `aa059b060e` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-17 12:50 UTC · HEAD `b527729e7c` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -10,7 +10,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 |---|---|---|---|
 | Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 0 min atrás |
 | Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | ok · 0 min atrás |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | desatualizado · 214h atrás · ⚠️ desatualizado há 214h14; gerado no commit `2205b0d`, HEAD é `aa059b0` |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | desatualizado · 214h atrás · ⚠️ desatualizado há 214h36; gerado no commit `2205b0d`, HEAD é `b527729` |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
