@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6fe352b4da8db21ee791d9cad34b16e3b7e3a7dd",
+  "sha": "fde2ba5dcb8268d7de1b695aae8d67391b41e6c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 22:14 UTC",
+  "generated_at": "2026-12-17 22:44 UTC",
   "files_total": 1836,
   "code_files": 1475,
   "code_lines": 237127
@@ -126701,10 +126701,20 @@
   }
  },
  "git": {
-  "sha": "6fe352b4da8db21ee791d9cad34b16e3b7e3a7dd",
+  "sha": "fde2ba5dcb8268d7de1b695aae8d67391b41e6c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "fde2ba5dc",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): traz a correcao do veredito do EmployeeMonitoringWidget (#780)",
+    "files": [
+     "docs/auditoria/orfaos-src.json",
+     "docs/auditoria/orfaos-src.md"
+    ]
+   },
    {
     "sha": "6fe352b4d",
     "date": "2026-12-17",
@@ -127216,24 +127226,12 @@
      "supabase/functions/behavioral-baseline-builder/baselineRules_test.ts",
      "supabase/functions/behavioral-baseline-builder/index.ts"
     ]
-   },
-   {
-    "sha": "c7750899a",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): alerta de MTTR para de ser engolido quando o Slack falha e de chegar sem acento (#748)",
-    "files": [
-     "scripts/ci/prettier-baseline.json",
-     "supabase/functions/slack-mttr-monitor/index.ts",
-     "supabase/functions/slack-mttr-monitor/mttrRules.ts",
-     "supabase/functions/slack-mttr-monitor/mttrRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/ci/prettier-baseline.json",
-    10
+    9
    ],
    [
     "scripts/ci/eslint-baseline.json",
@@ -127292,10 +127290,6 @@
     2
    ],
    [
-    "supabase/functions/slack-mttr-monitor/index.ts",
-    2
-   ],
-   [
     "supabase/functions/award-gamification-points/gamificationRules.ts",
     2
    ],
@@ -127309,6 +127303,10 @@
    ],
    [
     "supabase/functions/sync-whatsapp-templates/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/health-check/index.ts",
     2
    ]
   ]
