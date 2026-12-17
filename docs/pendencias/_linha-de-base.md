@@ -2063,3 +2063,41 @@ disco, inclusive `desktop-agent/scripts/postinst.sh` referenciado por `desktop-a
 `docs/PLANO_MELHORIAS_PENDENTES_v20.md`, `PLANO_IMPLEMENTACAO_COMPLETO.md`, `PLANO_IMPLEMENTACAO_EXAUSTIVO.md`,
 `PROMPT_CONTINUACAO_v14.md`, `AUDITORIA_FUNCIONALIDADES.md` e `QA_AUDIT_REPORT_v20.md` (todos com aviso de
 documento historico).
+
+## Auditoria de branches e PRs (16/12/2026)
+
+Pedido do dono: nenhuma branch ou PR de outro agente pode ser perdida, e só
+se apaga o que se prova incorporado à main ou obsoleto. Medido hoje:
+
+- **289 refs remotas**; só **3 não são histórico nem artefato**:
+  `origin/contexto`, `origin/automation/inventario-estado` e
+  `origin/contexto` aparecendo duas vezes no `branch -r`.
+- **286 refs são preservação do vigia**, não branches de trabalho:
+  143 `origin-arquivo/vigia/...`, 141 `remotes/arquivo/vigia/...`,
+  2 `arquivo/...`. São o mecanismo que garante a regra "nenhum trabalho é
+  perdido" — **não apagar**. Existem 125 tags `arquivo/*` no repositório.
+- **`origin/contexto` NÃO é trabalho perdido**: é artefato gerado. O
+  `.github/workflows/contexto.yml` da main declara na linha 6
+  `# nao-e-bug: a branch 'contexto' e gerada; nunca abra PR dela nem a mergeie
+  em main.` Ela tem histórico órfão (`--orphan`, linha 119) e publica
+  `docs/contexto/supabase`, `docs/contexto/regras` e `00-INDEX.md`. Os
+  geradores (`scripts/regras_negocio/indice.py`,
+  `scripts/supabase_snapshot/snapshot.py`) **já estão na main**.
+- **`origin/automation/inventario-estado`** é a branch da PR #656,
+  escopo de outro agente (gera `inventario/estado/*.json`). Não tocar.
+- **PRs abertas: só a #656.** Zero PR de outro agente perdida.
+
+### O que mudou na varredura de órfãos (16/12/2026)
+
+O `deno-check-ratchet` **não está mais vermelho**: o baseline está em
+`issues: []` e `deno check supabase/functions/*/index.ts` roda com
+**EXIT=0** nas 88 edges. Os 49 erros congelados descritos acima foram
+corrigidos de fato — qualquer erro novo agora quebra o job, como pretendido.
+
+As três telas de "0 linhas" do roadmap foram conferidas e **são uso, não
+falta de implementação**: `company_regions` tem `useFinops` + RPC
+`get_company_finops`/`snapshot_company_finops` + teste de wiring
+`multiregion-finops-wiring.test.ts`; `scim_tokens` tem a edge `scim-v2`
+(`verify_jwt = false`), rota `/admin/sso`, entrada no menu e teste
+`sso-empresarial-wiring.test.ts`. `siem_connectors` tem CRUD completo em
+`SIEMPage` + `useSIEMPage`.
