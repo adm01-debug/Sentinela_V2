@@ -4,7 +4,7 @@
 |---|---|
 | nome | slack-dlq-bulk-replay |
 | status | ACTIVE |
-| versão | 462 |
+| versão | 466 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/slack-dlq-bulk-replay/index.ts |
 | import_map |  |

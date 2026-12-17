@@ -4,7 +4,7 @@
 |---|---|
 | nome | predict-anomaly |
 | status | ACTIVE |
-| versão | 440 |
+| versão | 447 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/predict-anomaly/index.ts |
 | import_map |  |

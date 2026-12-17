@@ -4,7 +4,7 @@
 |---|---|
 | nome | send-webhook |
 | status | ACTIVE |
-| versão | 446 |
+| versão | 452 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/send-webhook/index.ts |
 | import_map |  |

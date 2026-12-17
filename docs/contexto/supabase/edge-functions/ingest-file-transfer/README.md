@@ -4,7 +4,7 @@
 |---|---|
 | nome | ingest-file-transfer |
 | status | ACTIVE |
-| versão | 430 |
+| versão | 438 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/ingest-file-transfer/index.ts |
 | import_map |  |

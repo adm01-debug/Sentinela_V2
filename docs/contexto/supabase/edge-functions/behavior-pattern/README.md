@@ -4,7 +4,7 @@
 |---|---|
 | nome | behavior-pattern |
 | status | ACTIVE |
-| versão | 415 |
+| versão | 422 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/behavior-pattern/index.ts |
 | import_map |  |
