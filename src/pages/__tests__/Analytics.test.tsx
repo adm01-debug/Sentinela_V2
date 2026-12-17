@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -29,11 +30,17 @@ vi.mock('@/hooks/useAnalytics', () => ({
 vi.mock('recharts', () => ({
   ResponsiveContainer: ({ children }: any) => <div>{children}</div>,
   AreaChart: () => <div data-testid="area-chart" />,
+  BarChart: () => <div data-testid="bar-chart" />,
+  LineChart: () => <div data-testid="line-chart" />,
   Area: () => <div />,
+  Bar: () => <div />,
+  Line: () => <div />,
+  Cell: () => <div />,
   XAxis: () => <div />,
   YAxis: () => <div />,
   CartesianGrid: () => <div />,
   Tooltip: () => <div />,
+  Legend: () => <div />,
 }));
 
 vi.mock('@/components/PageTransition', () => ({
@@ -114,5 +121,27 @@ describe('AnalyticsPage', () => {
 
     expect(screen.queryByTestId('area-chart')).not.toBeInTheDocument();
     expect(screen.getByText('Tentar novamente')).toBeInTheDocument();
+  });
+
+  it('troca o tipo do grafico ao usar o seletor', async () => {
+    const user = userEvent.setup();
+    renderAnalytics();
+
+    expect(screen.getByTestId('area-chart')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Gráfico de barras' }));
+    expect(screen.getByTestId('bar-chart')).toBeInTheDocument();
+    expect(screen.queryByTestId('area-chart')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Gráfico de linhas' }));
+    expect(screen.getByTestId('line-chart')).toBeInTheDocument();
+  });
+
+  it('a legenda identifica a serie exibida', () => {
+    renderAnalytics();
+    // "Produtividade" tambem aparece no card de KPI, por isso o escopo dentro do grafico
+    const grafico = screen.getByText('Produtividade ao longo do tempo').closest('div.bg-card');
+    expect(grafico).not.toBeNull();
+    expect(within(grafico as HTMLElement).getByText('Produtividade')).toBeInTheDocument();
   });
 });
