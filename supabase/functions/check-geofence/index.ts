@@ -20,6 +20,24 @@ import {
   type Ponto,
 } from "./geoRules.ts";
 
+/**
+ * `employee_name` de `security_violations` e texto livre, mas aqui so temos o
+ * id do funcionario. Resolve o nome real; se nao achar, cai no id para nao
+ * perder o alerta (o schema so exige string nao vazia).
+ */
+async function nomeDoFuncionario(
+  supabase: { from: ReturnType<typeof createClient>["from"] },
+  employeeId: string
+): Promise<string> {
+  const { data } = await supabase
+    .from("employees")
+    .select("name")
+    .eq("id", employeeId)
+    .maybeSingle();
+  const nome = (data as unknown as { name?: string | null } | null)?.name;
+  return typeof nome === "string" && nome.trim().length > 0 ? nome.trim() : employeeId;
+}
+
 serve(async (req) => {
   const logger = new Logger("check-geofence");
 
@@ -239,17 +257,24 @@ serve(async (req) => {
         action_taken: acaoTomada(dentro),
       });
 
+      // Contrato de `process-violation-alert` (ViolationAlertSchema): exige
+      // `employee_name`, `policy_name` e `violation_type` e NAO aceita campos
+      // desconhecidos. O payload anterior mandava `employee_id` + `evidence` e
+      // omitia `employee_name`/`policy_name`, entao a edge recusava com 400 e,
+      // como `invoke` nao lanca em 4xx, a cerca violada ficava so em
+      // `geofence_violations` -- nenhum gestor era avisado.
       await supabase.functions.invoke("process-violation-alert", {
         body: {
-          violation_id: crypto.randomUUID(),
-          employee_id,
+          company_id: cerca.company_id ?? scope,
+          employee_name: await nomeDoFuncionario(supabase, employee_id),
           violation_type: "geofence_breach",
           severity: "high",
-          description: `Employee breached geofence ${cerca.id}`,
-          evidence: {
-            location,
-            metadata: { geofence_id: cerca.id },
-          },
+          policy_name: cerca.name,
+          device: device_id ?? undefined,
+          description:
+            `Funcionario saiu da cerca "${cerca.name}" ` +
+            `(${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)})`,
+          locale: "pt-BR",
         },
       });
     }
