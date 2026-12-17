@@ -35,6 +35,18 @@ import {
   type ScimGroupPayload,
   type ScimUserPayload,
 } from "../_shared/scim.ts";
+import {
+  acaoDoVinculo,
+  camposPermitidos,
+  documentoScim,
+  mantemAcesso,
+  normalizarPaginacao,
+  papelGlobal,
+  pertenceAEmpresa,
+  pertenceAOutraEmpresa,
+  TETO_MEMBROS_EMPRESA,
+  valorFiltroSeguro,
+} from "./provisionRules.ts";
 
 type GroupMapping = ScimGroupMapping & { id: string };
 
@@ -138,15 +150,8 @@ async function userGroups(
   companyId: string,
   userId: string
 ): Promise<string[]> {
-  const { data } = await supabase
-    .from("sso_group_role_mappings")
-    .select("idp_group")
-    .eq("company_id", companyId)
-    .is("company_role", null)
-    .limit(0);
-  // Grupos do usuário não têm tabela própria: são os mapeamentos cujo papel
-  // ele carrega hoje. Mantido determinístico para o GET e o PATCH ficarem iguais.
-  void data;
+  // Grupos do usuario nao tem tabela propria: sao os mapeamentos cujo papel
+  // ele carrega hoje. Mantido deterministico para o GET e o PATCH ficarem iguais.
   const mappings = await groupMappings(supabase, companyId);
   const { data: uc } = await supabase
     .from("user_companies")
@@ -178,8 +183,23 @@ async function applyGroups(
     { onConflict: "user_id,company_id" }
   );
 
-  await supabase.from("user_roles").delete().eq("user_id", userId);
-  await supabase.from("user_roles").insert({ user_id: userId, role: resolved.appRole });
+  // `user_roles` e global: apagar tudo e reinserir um papel rebaixava o admin
+  // que o usuario tem em outra empresa a cada troca de grupo no IdP desta.
+  const membros = await membrosDe(supabase, userId);
+  const outras = membros.filter((m) => m.company_id !== ctx.companyId).map((m) => m.role);
+  const papel = papelGlobal(outras, resolved.appRole);
+
+  const { data: atuais } = await supabase.from("user_roles").select("role").eq("user_id", userId);
+  const manter = (atuais ?? []).some((r) => (r as { role: string }).role === papel);
+  for (const atual of atuais ?? []) {
+    const valor = (atual as { role: string }).role;
+    if (valor !== papel && papelGlobal(outras, valor) !== valor) {
+      await supabase.from("user_roles").delete().eq("user_id", userId).eq("role", valor);
+    }
+  }
+  if (!manter) {
+    await supabase.from("user_roles").insert({ user_id: userId, role: papel });
+  }
 
   return resolved;
 }
@@ -188,6 +208,30 @@ function groupsFromPayload(payload: ScimUserPayload): string[] {
   return (payload.groups ?? [])
     .map((g) => g.display ?? g.value)
     .filter((g): g is string => Boolean(g && g.trim()));
+}
+
+/** Empresas (com papel) de um usuario. `profiles` nao tem company_id. */
+async function membrosDe(
+  supabase: SupabaseClient,
+  userId: string
+): Promise<Array<{ company_id: string; role: string | null }>> {
+  const { data } = await supabase
+    .from("user_companies")
+    .select("company_id, role")
+    .eq("user_id", userId);
+  return (data ?? []) as Array<{ company_id: string; role: string | null }>;
+}
+
+/** Usuarios ativos da empresa do token. */
+async function membrosDaEmpresa(supabase: SupabaseClient, companyId: string): Promise<string[]> {
+  const { data } = await supabase
+    .from("user_companies")
+    .select("user_id, role")
+    .eq("company_id", companyId)
+    .limit(TETO_MEMBROS_EMPRESA);
+  return (data ?? [])
+    .filter((r) => (r as { role?: string | null }).role !== "inactive")
+    .map((r) => (r as { user_id: string }).user_id);
 }
 
 async function findUser(
@@ -201,7 +245,12 @@ async function findUser(
     .eq("external_id", decodeURIComponent(id))
     .eq("idp_id", ctx.idpId)
     .maybeSingle();
-  if (data) return data as ProfileRow;
+  // A busca por UUID abaixo nao filtrava empresa: o token de um cliente
+  // alcançava perfil de outro e o PUT/DELETE alterava a conta alheia.
+  if (data) {
+    const membros = await membrosDe(supabase, (data as ProfileRow).id);
+    return pertenceAEmpresa(membros, ctx.companyId) ? (data as ProfileRow) : null;
+  }
 
   const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   if (!uuidRe.test(id)) return null;
@@ -211,7 +260,9 @@ async function findUser(
     .select(USER_COLUMNS)
     .eq("id", id)
     .maybeSingle();
-  return (byId as ProfileRow) ?? null;
+  if (!byId) return null;
+  const membros = await membrosDe(supabase, id);
+  return pertenceAEmpresa(membros, ctx.companyId) ? (byId as ProfileRow) : null;
 }
 
 async function createOrLinkUser(
@@ -234,9 +285,37 @@ async function createOrLinkUser(
     .maybeSingle();
 
   if (existing) {
+    const membros = await membrosDe(supabase, existing.id);
+    const acao = acaoDoVinculo(membros, ctx.companyId);
+
+    // Pessoa que ja existe em outra empresa: entra nesta sem que o IdP desta
+    // sequestre o `external_id`/`idp_id` que o outro cliente gravou (a busca do
+    // SCIM daquele cliente quebraria).
+    const protegidos = pertenceAOutraEmpresa(membros, ctx.companyId)
+      ? camposPermitidos(existing, patch)
+      : {};
+    let alteracao = { ...patch, ...protegidos, updated_at: new Date().toISOString() };
+
+    if (acao === "adicionar") {
+      alteracao = Object.fromEntries(
+        Object.entries(alteracao).filter(
+          ([chave]) => !["idp_id", "external_id", "provisioned_by"].includes(chave)
+        )
+      ) as typeof alteracao;
+      const { error: vinculoErr } = await supabase
+        .from("user_companies")
+        .upsert(
+          { user_id: existing.id, company_id: ctx.companyId, role: ctx.defaultRole },
+          { onConflict: "user_id,company_id" }
+        );
+      if (vinculoErr) {
+        return { ok: false, response: scimResponse(scimError(500, vinculoErr.message), 500) };
+      }
+    }
+
     const { data: updated, error } = await supabase
       .from("profiles")
-      .update({ ...patch, updated_at: new Date().toISOString() })
+      .update(alteracao)
       .eq("id", existing.id)
       .select(USER_COLUMNS)
       .single();
@@ -377,22 +456,48 @@ async function usersHandler(
       .eq("company_id", ctx.companyId)
       .eq("user_id", row.id);
 
+    // `user_companies.role = 'inactive'` nao revoga nada: o acesso vem de
+    // `user_roles`, que ficava intacta e o desligado continuava admin. Remove
+    // apenas o que nenhuma outra empresa ainda concede.
+    const membros = await membrosDe(supabase, row.id);
+    const outras = membros.filter((m) => m.company_id !== ctx.companyId).map((m) => m.role);
+    if (mantemAcesso(outras)) {
+      const papel = papelGlobal(outras, "user");
+      await supabase.from("user_roles").delete().eq("user_id", row.id).neq("role", papel);
+      await supabase
+        .from("user_roles")
+        .upsert({ user_id: row.id, role: papel }, { onConflict: "user_id,role" });
+    } else {
+      await supabase.from("user_roles").delete().eq("user_id", row.id);
+    }
+
     return new Response(null, { status: 204, headers: corsHeaders });
   }
 
   if (!id && method === "GET") {
     const url = new URL(req.url);
-    const startIndex = Math.max(1, Number(url.searchParams.get("startIndex") ?? "1"));
-    const count = Math.min(200, Math.max(1, Number(url.searchParams.get("count") ?? "100")));
+    // `Number("abc")` dava NaN: `.range(NaN, ...)` derrubava a listagem.
+    const { startIndex, count } = normalizarPaginacao(
+      url.searchParams.get("startIndex"),
+      url.searchParams.get("count")
+    );
+
+    // `profiles` nao tem company_id: sem esta lista a chamada devolvia os
+    // usuarios de TODAS as empresas para o IdP de um cliente.
+    const daEmpresa = await membrosDaEmpresa(supabase, ctx.companyId);
+    if (daEmpresa.length === 0) {
+      return scimResponse(toListResponse([], 0, startIndex, count));
+    }
 
     // O filtro entra no texto da query: reatribuir o builder em cadeia estoura
     // a inferencia de tipos do supabase-js (TS2589) e nao muda o resultado.
     const filtro = parseSimpleFilter(url.searchParams.get("filter"));
+    const valorFiltro = filtro ? valorFiltroSeguro(filtro.value) : null;
     const textoQuery = ["email.not.is.null"].concat(
-      filtro?.attribute === "userName"
-        ? [`email.eq.${filtro.value.toLowerCase()}`]
-        : filtro?.attribute === "externalId"
-          ? [`external_id.eq.${filtro.value}`]
+      filtro?.attribute === "userName" && valorFiltro
+        ? [`email.eq.${valorFiltro.toLowerCase()}`]
+        : filtro?.attribute === "externalId" && valorFiltro
+          ? [`external_id.eq.${valorFiltro}`]
           : filtro?.attribute === "active"
             ? [
                 filtro.value === "true"
@@ -409,6 +514,7 @@ async function usersHandler(
     } = await supabase
       .from("profiles")
       .select<string, ProfileRow>(USER_COLUMNS, { count: "exact" })
+      .in("id", daEmpresa)
       .or(textoQuery.join(","))
       .order("created_at")
       .range(startIndex - 1, startIndex - 1 + count - 1);
@@ -529,12 +635,15 @@ async function groupsHandler(
 
   if (req.method === "GET") {
     const url = new URL(req.url);
-    const startIndex = Math.max(1, Number(url.searchParams.get("startIndex") ?? "1"));
-    const count = Math.min(200, Math.max(1, Number(url.searchParams.get("count") ?? "100")));
+    const { startIndex, count } = normalizarPaginacao(
+      url.searchParams.get("startIndex"),
+      url.searchParams.get("count")
+    );
     const filter = parseSimpleFilter(url.searchParams.get("filter"));
+    const valorFiltro = filter ? valorFiltroSeguro(filter.value) : null;
     const visible =
-      filter?.attribute === "displayName"
-        ? mappings.filter((m) => m.idp_group === filter.value)
+      filter?.attribute === "displayName" && valorFiltro
+        ? mappings.filter((m) => m.idp_group === valorFiltro)
         : mappings;
     const page = visible.slice(startIndex - 1, startIndex - 1 + count);
 
@@ -621,22 +730,9 @@ serve(async (req) => {
       resource === "ResourceTypes" ||
       resource === "Schemas"
     ) {
-      return scimResponse({
-        schemas: ["urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig"],
-        patch: { supported: true },
-        bulk: { supported: false, maxOperations: 0, maxPayloadSize: 0 },
-        filter: { supported: true, maxResults: 200 },
-        changePassword: { supported: false },
-        sort: { supported: false },
-        etag: { supported: false },
-        authenticationSchemes: [
-          {
-            type: "oauthbearertoken",
-            name: "OAuth Bearer Token",
-            description: "Token criado em Configurações de SSO > SCIM.",
-          },
-        ],
-      });
+      // Os tres recursos devolviam o MESMO corpo de ServiceProviderConfig: o
+      // IdP lia ResourceTypes sem `Resources` e recusava a conexao.
+      return scimResponse(documentoScim(resource));
     }
     return scimResponse(scimError(404, `Recurso SCIM desconhecido: ${resource ?? "(vazio)"}`), 404);
   } catch (error) {
