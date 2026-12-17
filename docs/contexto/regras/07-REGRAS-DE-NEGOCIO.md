@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bfcbef0a0f` · branch `main` · 2026-12-17 10:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c4912c71d` · branch `main` · 2026-12-17 10:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -967,6 +967,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `not_applicable` | compara | `src/hooks/useComplianceFrameworks.ts`<br>`src/pages/admin/ComplianceFrameworksPage.tsx` |
 | `status` | `not_found` | compara | `src/pages/VerifyReportPage.tsx` |
 | `status` | `not_met` | compara | `src/hooks/useComplianceFrameworks.ts` |
+| `status` | `number` | compara | `supabase/functions/slack-dlq-replay/replayRules.ts` |
 | `status` | `offline` | compara, escreve | `src/hooks/useMonitoringPage.ts`<br>`src/pages/TimeClockPage.tsx` |
 | `status` | `ok` | compara, escreve | `src/hooks/useDisasterRecovery.ts`<br>`src/pages/admin/DisasterRecoveryPage.tsx`<br>`src/pages/admin/IceDiagnosticsPage.tsx`<br>`src/utils/escalationAuditPdf.ts` |
 | `status` | `online` | compara, escreve, filtra | `src/hooks/useActiveEmployees.ts`<br>`src/hooks/useMonitoringPage.ts`<br>`src/pages/TimeClockPage.tsx` |
@@ -2615,6 +2616,8 @@ _nenhum item encontrado_
 | `const LEASE_MS = 10 * 60 * 1000;` | `supabase/functions/siem-forwarder/index.ts` |
 | `const timeout = setTimeout(() => controller.abort(), 5000);` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | `const timeout = setTimeout(() => controller.abort(), 5000);` | `supabase/functions/slack-dlq-replay/index.ts` |
+| `assertEquals(r.detalhe, "timeout: 5s");` | `supabase/functions/slack-dlq-replay/replayRules_test.ts` |
+| `const r = respostaDoReplay({ entregue: false, status: null, erro: "timeout: 5s" });` | `supabase/functions/slack-dlq-replay/replayRules_test.ts` |
 | `await new Promise((r) => setTimeout(r, 8000));` | `supabase/functions/slack-fallback-test/index.ts` |
 | `const timeout = setTimeout(() => controller.abort(), 5000);` | `supabase/functions/slack-notify/index.ts` |
 | `const horasPausada = (entrada.agora.getTime() - pausada.getTime()) / (60 * 60 * 1000);` | `supabase/functions/slack-notify/slackRules.ts` |
@@ -2718,6 +2721,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/send-scheduled-report/index.ts` |
 | 5000 | `supabase/functions/send-scheduled-report/index.ts` |
 | 1 | `supabase/functions/send-whatsapp/index.ts` |
+| 1 | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | 1 | `supabase/functions/slack-fallback-test/index.ts` |
 | 1 | `supabase/functions/slack-mttr-monitor/index.ts` |
 | 1 | `supabase/functions/slack-notify/index.ts` |
@@ -3725,6 +3729,7 @@ _nenhum item encontrado_
 | Aplica throttle (~300ms entre envios) para respeitar rate limit do Slack. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | Máximo 50 itens por invocação. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | nada foi entregue. `all_delivered` e o que o painel deve mostrar; | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
+| painel não deve ler aquilo como tentativa feita. | `supabase/functions/slack-dlq-replay/replayRules.ts` |
 | * Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */ | `supabase/functions/slack-fallback-test/index.ts` |
 | Rate limit: máx 5 testes / 10min por admin (previne abuso e custo Resend) | `supabase/functions/slack-fallback-test/index.ts` |
 | escondendo que passou do limite. | `supabase/functions/slack-mttr-monitor/mttrRules.ts` |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bfcbef0a0fddc0d4b7e188ef5da18e0fca946549",
+  "sha": "4c4912c71dc303fb68a1e75e85a93b28a766730a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 10:22 UTC",
-  "files_total": 1761,
-  "code_files": 1410,
-  "code_lines": 225684
+  "generated_at": "2026-12-17 10:26 UTC",
+  "files_total": 1763,
+  "code_files": 1412,
+  "code_lines": 225870
  },
  "version": "1.3.2",
- "facts_hash": "e339bcd3ca08b150",
+ "facts_hash": "55283cd2255b6fb6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 651,
+   ".ts": 653,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -36275,8 +36275,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 201,
-   "lines": 32867,
+   "files": 203,
+   "lines": 33053,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -39255,6 +39255,7 @@
    ],
    "slack_notification_dlq": [
     "attempts",
+    "company_id",
     "created_at",
     "event_type",
     "id",
@@ -40610,6 +40611,10 @@
    {
     "table": "screen_captures",
     "column": "ocr_ms"
+   },
+   {
+    "table": "slack_notification_dlq",
+    "column": "company_id"
    },
    {
     "table": "security_violations",
@@ -46615,6 +46620,10 @@
    {
     "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
     "text": "nada foi entregue. `all_delivered` e o que o painel deve mostrar;"
+   },
+   {
+    "file": "supabase/functions/slack-dlq-replay/replayRules.ts",
+    "text": "painel não deve ler aquilo como tentativa feita."
    },
    {
     "file": "supabase/functions/slack-fallback-test/index.ts",
@@ -60367,6 +60376,12 @@
     "kind": "filtra"
    },
    {
+    "file": "supabase/functions/slack-dlq-replay/replayRules.ts",
+    "field": "status",
+    "value": "number",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/slack-mttr-monitor/index.ts",
     "field": "role",
     "value": "admin",
@@ -61567,6 +61582,14 @@
    {
     "file": "supabase/functions/slack-dlq-replay/index.ts",
     "line": "const timeout = setTimeout(() => controller.abort(), 5000);"
+   },
+   {
+    "file": "supabase/functions/slack-dlq-replay/replayRules_test.ts",
+    "line": "assertEquals(r.detalhe, \"timeout: 5s\");"
+   },
+   {
+    "file": "supabase/functions/slack-dlq-replay/replayRules_test.ts",
+    "line": "const r = respostaDoReplay({ entregue: false, status: null, erro: \"timeout: 5s\" });"
    },
    {
     "file": "supabase/functions/slack-fallback-test/index.ts",
@@ -78980,6 +79003,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/slack-fallback-test/index.ts",
     "limit": "1"
    },
@@ -80347,6 +80374,9 @@
      ],
      "failure": [
       "escreve:supabase/functions/siem-forwarder/index.ts"
+     ],
+     "number": [
+      "compara:supabase/functions/slack-dlq-replay/replayRules.ts"
      ],
      "falha": [
       "escreve:supabase/functions/sync-fonte-externa/index.ts"
@@ -87494,6 +87524,11 @@
    {
     "kind": "coluna",
     "msg": "coluna `ocr_ms` usada no código não existe no schema de `screen_captures`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `company_id` usada no código não existe no schema de `slack_notification_dlq`",
     "where": []
    },
    {
@@ -122056,10 +122091,14 @@
   },
   "supabase/functions/slack-dlq-bulk-replay/index.ts": {
    "path": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-   "lines": 206,
+   "lines": 235,
    "tables": [
     {
      "table": "slack_integrations",
+     "op": "select"
+    },
+    {
+     "table": "slack_notification_dlq",
      "op": "select"
     },
     {
@@ -122085,6 +122124,7 @@
      "webhook_url"
     ],
     "slack_notification_dlq": [
+     "company_id",
      "id",
      "integration_id",
      "replayed_at"
@@ -122120,11 +122160,14 @@
    "temporal": [
     "const timeout = setTimeout(() => controller.abort(), 5000);"
    ],
+   "pagination": [
+    "1"
+   ],
    "uses_service_role": true
   },
   "supabase/functions/slack-dlq-replay/index.ts": {
    "path": "supabase/functions/slack-dlq-replay/index.ts",
-   "lines": 166,
+   "lines": 184,
    "tables": [
     {
      "table": "slack_notification_dlq",
@@ -122172,6 +122215,35 @@
     "const timeout = setTimeout(() => controller.abort(), 5000);"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/slack-dlq-replay/replayRules.ts": {
+   "path": "supabase/functions/slack-dlq-replay/replayRules.ts",
+   "lines": 77,
+   "exports": [
+    "type CodigoFinal",
+    "interface RespostaReplay",
+    "function respostaDoReplay",
+    "function statusDoLog",
+    "function destinoPermitido"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "number",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "painel não deve ler aquilo como tentativa feita."
+   ]
+  },
+  "supabase/functions/slack-dlq-replay/replayRules_test.ts": {
+   "path": "supabase/functions/slack-dlq-replay/replayRules_test.ts",
+   "lines": 62,
+   "temporal": [
+    "assertEquals(r.detalhe, \"timeout: 5s\");",
+    "const r = respostaDoReplay({ entregue: false, status: null, erro: \"timeout: 5s\" });"
+   ]
   },
   "supabase/functions/slack-fallback-test/fallbackRules.ts": {
    "path": "supabase/functions/slack-fallback-test/fallbackRules.ts",
@@ -124448,10 +124520,22 @@
   }
  },
  "git": {
-  "sha": "bfcbef0a0fddc0d4b7e188ef5da18e0fca946549",
+  "sha": "4c4912c71dc303fb68a1e75e85a93b28a766730a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "4c4912c71",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): replay da DLQ mostra o motivo real da recusa e nao deixa mais o admin da A drenar a fila da B (#752)",
+    "files": [
+     "supabase/functions/slack-dlq-bulk-replay/index.ts",
+     "supabase/functions/slack-dlq-replay/index.ts",
+     "supabase/functions/slack-dlq-replay/replayRules.ts",
+     "supabase/functions/slack-dlq-replay/replayRules_test.ts"
+    ]
+   },
    {
     "sha": "bfcbef0a0",
     "date": "2026-12-17",
@@ -124788,17 +124872,6 @@
      "supabase/functions/send-push-notification/pushRules.ts",
      "supabase/functions/send-push-notification/pushRules_test.ts"
     ]
-   },
-   {
-    "sha": "5febf53c3",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): sso-provision nao aponta mais para o provedor de outra empresa (#722)",
-    "files": [
-     "supabase/functions/sso-provision/index.ts",
-     "supabase/functions/sso-provision/ssoRules.ts",
-     "supabase/functions/sso-provision/ssoRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -124811,12 +124884,28 @@
     6
    ],
    [
+    "supabase/functions/slack-dlq-bulk-replay/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/slack-dlq-replay/index.ts",
+    2
+   ],
+   [
     "desktop-agent/src/services/dlp/policySync.test.ts",
     2
    ],
    [
     "supabase/functions/check-geofence/index.ts",
     2
+   ],
+   [
+    "supabase/functions/slack-dlq-replay/replayRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/slack-dlq-replay/replayRules_test.ts",
+    1
    ],
    [
     "supabase/functions/siem-forwarder/forwardRules.ts",
@@ -124864,22 +124953,6 @@
    ],
    [
     "supabase/functions/slack-mttr-monitor/mttrRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-weekly-digest/digestRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-weekly-digest/digestRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-weekly-digest/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-scheduled-report/index.ts",
     1
    ]
   ]

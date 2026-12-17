@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bfcbef0a0f` · branch `main` · 2026-12-17 10:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c4912c71d` · branch `main` · 2026-12-17 10:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -351,6 +351,7 @@ _nenhum item encontrado_
 | coluna | coluna `ocr_cloud_ms` usada no código não existe no schema de `screen_captures` |  |
 | coluna | coluna `ocr_cloud_reason` usada no código não existe no schema de `screen_captures` |  |
 | coluna | coluna `ocr_ms` usada no código não existe no schema de `screen_captures` |  |
+| coluna | coluna `company_id` usada no código não existe no schema de `slack_notification_dlq` |  |
 | coluna | coluna `source` usada no código não existe no schema de `security_violations` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `employees` |  |
 | coluna | coluna `policy_id` usada no código não existe no schema de `policy_acknowledgments` |  |
