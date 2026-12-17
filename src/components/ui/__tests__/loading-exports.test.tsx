@@ -33,7 +33,7 @@ describe("ui barrel - estados de carregamento e progresso", () => {
       <StepsProgress
         steps={[{ label: "Coleta" }, { label: "Analise" }, { label: "Relatorio" }]}
         currentStep={1}
-      />,
+      />
     );
     expect(screen.getByText("Coleta")).toBeInTheDocument();
     expect(screen.getByText("Relatorio")).toBeInTheDocument();
