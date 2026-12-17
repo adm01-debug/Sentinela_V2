@@ -57,7 +57,8 @@ serve(async (req) => {
       .from("user_roles")
       .select("role")
       .eq("user_id", user.id)
-      .in("role", ["admin", "super_admin"]);
+      // `super_admin` nao existe em app_role: no filtro, abortaria com 22P02.
+      .in("role", ["admin", "Admin"]);
     if (rolesError) {
       console.error("sync-whatsapp-templates papeis:", rolesError.message);
       return json({ error: "role_lookup_failed" }, 503);

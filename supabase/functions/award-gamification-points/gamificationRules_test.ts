@@ -3,7 +3,7 @@ import {
   decisaoDeEscopo,
   diaDeAtividade,
   ehAdministrador,
-  ehSuperAdministrador,
+  PAPEIS_DE_ADMIN,
   MAX_PONTOS_POR_PREMIO,
   pontosValidos,
   progressoDaPremiacao,
@@ -56,42 +56,42 @@ Deno.test("pontos validos passam", () => {
   assertEquals(pontosValidos(10), 10);
 });
 
-Deno.test("super admin premia qualquer empresa", () => {
-  assertEquals(
-    decisaoDeEscopo({ isSuperAdmin: true, callerCompany: "c1", employeeCompany: "c2" }),
-    "ok"
-  );
-});
-
 Deno.test("admin de outra empresa e recusado", () => {
   assertEquals(
-    decisaoDeEscopo({ isSuperAdmin: false, callerCompany: "c1", employeeCompany: "c2" }),
+    decisaoDeEscopo({ callerCompany: "c1", employeeCompany: "c2" }),
     "other_company"
   );
 });
 
 Deno.test("funcionario sem empresa e recusado para admin comum", () => {
   assertEquals(
-    decisaoDeEscopo({ isSuperAdmin: false, callerCompany: "c1", employeeCompany: null }),
+    decisaoDeEscopo({ callerCompany: "c1", employeeCompany: null }),
     "unscoped_employee"
   );
 });
 
 Deno.test("mesma empresa passa", () => {
   assertEquals(
-    decisaoDeEscopo({ isSuperAdmin: false, callerCompany: "c1", employeeCompany: "c1" }),
+    decisaoDeEscopo({ callerCompany: "c1", employeeCompany: "c1" }),
     "ok"
   );
 });
 
-Deno.test("super_admin conta como administrador", () => {
-  assertEquals(ehAdministrador(["super_admin"]), true);
-  assertEquals(ehSuperAdministrador(["super_admin"]), true);
+Deno.test("admin e Admin contam como administrador", () => {
+  assertEquals(ehAdministrador(["admin"]), true);
+  assertEquals(ehAdministrador(["Admin"]), true);
 });
 
-Deno.test("admin comum nao e super", () => {
-  assertEquals(ehAdministrador(["admin"]), true);
-  assertEquals(ehSuperAdministrador(["admin"]), false);
+Deno.test("papel comum nao e administrador", () => {
+  assertEquals(ehAdministrador(["user"]), false);
+  assertEquals(ehAdministrador([]), false);
+});
+
+// Guarda da #341/#759: `super_admin` nao existe em app_role e no filtro de
+// consulta aborta com 22P02, derrubando a checagem de permissao inteira.
+Deno.test("nenhum papel de filtro sai do enum app_role", () => {
+  const permitidos = ["admin", "user", "Admin", "Analyst", "Manager", "User"];
+  for (const papel of PAPEIS_DE_ADMIN) assertEquals(permitidos.includes(papel), true);
 });
 
 Deno.test("usuario comum nao e admin", () => {

@@ -8,7 +8,7 @@ import {
   decisaoDeEscopo,
   diaDeAtividade,
   ehAdministrador,
-  ehSuperAdministrador,
+  PAPEIS_DE_ADMIN,
   pontosValidos,
   progressoDaPremiacao,
   respostaDaPremiacao,
@@ -70,13 +70,11 @@ serve(async (req) => {
       return json({ error: "Rate limit exceeded", retry_after: rateLimitResult.retryAfter }, 429);
     }
 
-    // `super_admin` tem de aparecer na consulta: com `.in(["admin"])` a linha
-    // dele nunca voltava e o ramo `isSuperAdmin` era morto.
     const { data: roles, error: rolesError } = await supabase
       .from("user_roles")
       .select("role")
       .eq("user_id", user.id)
-      .in("role", ["admin", "super_admin"]);
+      .in("role", PAPEIS_DE_ADMIN as unknown as string[]);
     if (rolesError) {
       console.error("award-gamification-points papeis:", rolesError.message);
       return json({ error: "role_lookup_failed" }, 503);
@@ -85,7 +83,6 @@ serve(async (req) => {
     if (!ehAdministrador(papeis)) {
       return json({ error: "Forbidden: admin role required" }, 403);
     }
-    const isSuperAdmin = ehSuperAdministrador(papeis);
 
     let payload: z.infer<typeof AwardSchema>;
     try {
@@ -119,7 +116,6 @@ serve(async (req) => {
     if (!employee) return json({ error: "Employee not found" }, 404);
 
     const escopo = decisaoDeEscopo({
-      isSuperAdmin,
       callerCompany,
       employeeCompany: (employee.company_id as string | null) ?? null,
     });
