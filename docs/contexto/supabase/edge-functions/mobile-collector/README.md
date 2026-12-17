@@ -4,7 +4,7 @@
 |---|---|
 | nome | mobile-collector |
 | status | ACTIVE |
-| versão | 431 |
+| versão | 440 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/mobile-collector/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | expire-recordings |
 | status | ACTIVE |
-| versão | 415 |
+| versão | 421 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/expire-recordings/index.ts |
 | import_map |  |

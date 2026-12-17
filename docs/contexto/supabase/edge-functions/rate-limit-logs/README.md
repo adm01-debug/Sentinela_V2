@@ -4,7 +4,7 @@
 |---|---|
 | nome | rate-limit-logs |
 | status | ACTIVE |
-| versão | 352 |
+| versão | 357 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/rate-limit-logs/index.ts |
 | import_map |  |

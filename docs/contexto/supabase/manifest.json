@@ -1,15 +1,8 @@
 {
-  "carried": [
-    "grants"
-  ],
+  "carried": [],
   "entrada": "README.md",
-  "erros": [
-    {
-      "error": "Management API 400: {\"message\":\"Failed to run sql query: ERROR:  57014: canceling statement due to statement timeout\\n\"}",
-      "section": "grants"
-    }
-  ],
-  "gerado_em": "2026-12-16T22:27:15Z",
+  "erros": [],
+  "gerado_em": "2026-12-17T00:28:52Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }
