@@ -1,6 +1,6 @@
-import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
 import { resolve } from "path";
+import { describe, it, expect } from "vitest";
 
 /**
  * O interruptor de `/admin/screen-capture-privacy` (`screen_capture.enabled`)

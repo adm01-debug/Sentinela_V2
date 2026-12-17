@@ -709,7 +709,6 @@
     "supabase/functions/ocr-screenshot/index.ts",
     "supabase/functions/pending-employee-violations/index.ts",
     "supabase/functions/risk-score-calculator/index.ts",
-    "supabase/functions/send-scheduled-report/index.ts",
     "supabase/functions/send-slack-notification/index.ts",
     "supabase/functions/send-webhook/contract_test.ts",
     "supabase/functions/send-webhook/index.ts",
