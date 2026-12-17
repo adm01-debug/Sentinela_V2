@@ -981,10 +981,6 @@
       "sha256": "8aaba239d98ffacf2e2c786dc98deebe44a1f3c692c0a081ca93fea107605f2a"
     },
     {
-      "path": "supabase/functions/generate-insights/index.ts",
-      "sha256": "fd7a99f14db9d049c4949c1b7b3efdc6060577dcac979bc49f65e83084e1fec3"
-    },
-    {
       "path": "supabase/functions/mobile-collector/index.ts",
       "sha256": "a33e1290a7d083f0453e20c2b44637cbe14dfd81caa04ef468a499c8d9640347"
     },
@@ -9123,20 +9119,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "11d726c9231524884f077e367609045f59fb9b72ce851bbaa946d4d33f2ef2a1",
       "contextHash": "36fdd8c434188d3a78a3aeb7edf243d6a6878aaee222be5fd60dd184905abfd3"
-    },
-    {
-      "file": "supabase/functions/generate-insights/index.ts",
-      "line": 33,
-      "column": 25,
-      "endLine": 33,
-      "endColumn": 28,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "f9d019ec5db474beb0b3c22c6f0700f491c40db18817af986504936c9180a70e",
-      "contextHash": "bf139ee43cd99afb5417d68a61803bacbdb06d14569dcc730ae029449c629566"
     },
     {
       "file": "supabase/functions/mobile-collector/index.ts",
