@@ -216,4 +216,42 @@ const StepsProgress = ({ steps, currentStep, className }: StepsProgressProps) =>
   );
 };
 
-export { Progress, CircularProgress, StepsProgress, progressVariants };
+interface SegmentedProgressProps {
+  segments: number;
+  completed: number;
+  size?: "sm" | "md" | "lg";
+  gap?: number;
+  className?: string;
+}
+
+/**
+ * Barra dividida em N segmentos (dias de uma semana, etapas de um checklist).
+ * Veio de `progress/SegmentedProgress.tsx`, que nao tinha consumidor.
+ */
+const SegmentedProgress = ({ segments, completed, size = "md", gap = 2, className }: SegmentedProgressProps) => {
+  const sizeStyles = { sm: "h-1", md: "h-2", lg: "h-3" };
+  const total = Math.max(0, segments);
+
+  return (
+    <div
+      className={cn("flex w-full", sizeStyles[size], className)}
+      style={{ gap }}
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={Math.min(Math.max(completed, 0), total)}
+    >
+      {Array.from({ length: total }).map((_, index) => (
+        <div
+          key={index}
+          className={cn(
+            "flex-1 rounded-full transition-colors duration-300",
+            index < completed ? "bg-primary" : "bg-muted"
+          )}
+        />
+      ))}
+    </div>
+  );
+};
+
+export { Progress, CircularProgress, StepsProgress, SegmentedProgress, progressVariants };
