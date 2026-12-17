@@ -25,27 +25,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-17 16:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 16:15:00 | succeeded | 0.04 | 1 row |
-| 2026-12-17 16:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-17 21:45:00 | succeeded | 0.05 | 1 row |
+| 2026-12-17 21:30:00 | succeeded | 0.01 | 1 row |
+| 2026-12-17 21:15:00 | succeeded | 0.01 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-17 16:35:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 16:05:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 15:35:00 | succeeded | 0.01 | 1 row |
+| 2026-12-17 21:35:00 | succeeded | 0.02 | 1 row |
+| 2026-12-17 21:05:00 | succeeded | 0.04 | 1 row |
+| 2026-12-17 20:35:00 | succeeded | 0.02 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-17 16:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-17 15:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-17 14:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-17 21:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-17 20:20:00 | succeeded | 0.01 | 1 row |
+| 2026-12-17 19:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-17 16:42:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 16:37:00 | succeeded | 0.01 | 1 row |
-| 2026-12-17 16:32:00 | succeeded | 0.02 | 1 row |
+| 2026-12-17 21:52:00 | succeeded | 0.02 | 1 row |
+| 2026-12-17 21:47:00 | succeeded | 0.02 | 1 row |
+| 2026-12-17 21:42:00 | succeeded | 0.02 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
@@ -86,24 +86,24 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 18:17:00 | succeeded | 0.01 | 1 row |
 | 2026-12-17 12:17:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 06:17:00 | succeeded | 0.01 | 1 row |
-| 2026-12-17 00:17:00 | succeeded | 0.01 | 1 row |
 
 
 ## 44 · sync-dp-every-6h
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 18:22:00 | succeeded | 0.07 | 1 row |
 | 2026-12-17 12:22:00 | succeeded | 0.03 | 1 row |
 | 2026-12-17 06:22:00 | succeeded | 0.07 | 1 row |
-| 2026-12-17 00:22:00 | succeeded | 0.04 | 1 row |
 
 
 ## 45 · sync-promo-gifts-every-6h
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 18:27:00 | succeeded | 0.06 | 1 row |
 | 2026-12-17 12:27:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 06:27:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 00:27:00 | succeeded | 0.03 | 1 row |
