@@ -12,11 +12,20 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  useWebhooks,
+  useCreateWebhook,
+  useUpdateWebhook,
+  useDeleteWebhook,
+  useToggleWebhook,
+  useTestWebhook,
+  type Webhook,
+} from "@/hooks/useWebhooks";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -49,16 +58,7 @@ const EVENT_OPTIONS = [
   { value: "test", label: "Teste manual" },
 ];
 
-interface WebhookRow {
-  id: string;
-  name: string;
-  url: string;
-  events: string[] | null;
-  is_active: boolean;
-  last_status: string | null;
-  last_triggered_at: string | null;
-  created_at: string;
-}
+type WebhookRow = Webhook;
 
 interface WebhookLogRow {
   id: string;
@@ -73,7 +73,6 @@ interface WebhookLogRow {
 
 export default function WebhooksPage() {
   const { toast } = useToast();
-  const queryClient = useQueryClient();
   const [isOpen, setIsOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -98,17 +97,7 @@ export default function WebhooksPage() {
     setIsOpen(true);
   };
 
-  const { data: webhooks = [], isLoading } = useQuery<WebhookRow[]>({
-    queryKey: ["webhooks"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("webhooks")
-        .select("id, name, url, events, is_active, last_status, last_triggered_at, created_at")
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return (data || []) as WebhookRow[];
-    },
-  });
+  const { data: webhooks = [], isLoading } = useWebhooks();
 
   const {
     data: deliveries = [],
@@ -132,92 +121,61 @@ export default function WebhooksPage() {
     },
   });
 
-  const saveWebhook = useMutation({
-    mutationFn: async () => {
-      const input = { name, url, events };
-      const { error } = editingId
-        ? await supabase
-            .from("webhooks")
-            .update({ ...input, updated_at: new Date().toISOString() })
-            .eq("id", editingId)
-        : await supabase.from("webhooks").insert(input);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["webhooks"] });
-      toast({ title: editingId ? "Webhook atualizado!" : "Webhook criado!" });
-      closeDialog();
-    },
-    onError: (err: Error) =>
-      toast({ title: "Erro", description: err.message, variant: "destructive" }),
-  });
+  const createWebhook = useCreateWebhook();
+  const updateWebhook = useUpdateWebhook();
+  const toggleWebhook = useToggleWebhook();
+  const deleteWebhook = useDeleteWebhook();
+  const testWebhook = useTestWebhook();
 
-  const toggleWebhook = useMutation({
-    mutationFn: async ({ id, is_active }: { id: string; is_active: boolean }) => {
-      const { error } = await supabase
-        .from("webhooks")
-        .update({ is_active, updated_at: new Date().toISOString() })
-        .eq("id", id);
-      if (error) throw error;
+  const saveWebhook = {
+    isPending: createWebhook.isPending || updateWebhook.isPending,
+    mutate: () => {
+      if (editingId) {
+        updateWebhook.mutate(
+          { id: editingId, name, url, events },
+          { onSuccess: closeDialog }
+        );
+      } else {
+        createWebhook.mutate({ name, url, events }, { onSuccess: closeDialog });
+      }
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["webhooks"] }),
-    onError: (err: Error) =>
-      toast({ title: "Erro", description: err.message, variant: "destructive" }),
-  });
+  };
 
-  const deleteWebhook = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from("webhooks").delete().eq("id", id);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["webhooks"] });
-      setDeletingId(null);
-      toast({ title: "Webhook excluído!" });
-    },
-    onError: (err: Error) =>
-      toast({ title: "Erro", description: err.message, variant: "destructive" }),
-  });
+  const removerWebhook = {
+    mutate: (id: string) => deleteWebhook.mutate(id, { onSuccess: () => setDeletingId(null) }),
+  };
 
-  const testDelivery = useMutation({
-    mutationFn: async (wh: WebhookRow) => {
+  // O toast detalhado (sucesso x HTTP do destino) fica na pagina porque
+  // depende do corpo que a edge devolve; o hook cuida do envio e invalida o
+  // cache. O tratamento do erro da edge (context.json) e preservado.
+  const testDelivery = {
+    isPending: testWebhook.isPending,
+    mutate: (wh: WebhookRow) => {
       const subscribed = wh.events || [];
       const eventType = subscribed.includes("test") ? "test" : subscribed[0];
-      const { data, error } = await supabase.functions.invoke("send-webhook", {
-        body: {
-          webhook_id: wh.id,
-          event_type: eventType,
-          payload: { message: "Entrega de teste", source: "WebhooksPage" },
-        },
-      });
-      if (error) {
-        const detail = await (
-          error as { context?: { json?: () => Promise<{ error?: string }> } }
-        ).context
-          ?.json?.()
-          .catch(() => null);
-        throw new Error(detail?.error || error.message);
-      }
-      return data as { success?: boolean; status?: number } | null;
+      if (!eventType) return;
+      testWebhook.mutate(
+        { id: wh.id, eventType },
+        {
+          onSuccess: (data) => {
+            toast({
+              title: data?.success ? "Entrega de teste aceita" : "Entrega de teste falhou",
+              description: data?.success
+                ? "O destino respondeu com sucesso. Veja o resultado em Entregas."
+                : `O destino respondeu HTTP ${data?.status ?? "desconhecido"}. Veja o detalhe em Entregas.`,
+              variant: data?.success ? "default" : "destructive",
+            });
+          },
+          onError: (err: Error) =>
+            toast({
+              title: "Erro ao testar webhook",
+              description: err.message,
+              variant: "destructive",
+            }),
+        }
+      );
     },
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ["webhooks"] });
-      queryClient.invalidateQueries({ queryKey: ["webhook_logs"] });
-      toast({
-        title: data?.success ? "Entrega de teste aceita" : "Entrega de teste falhou",
-        description: data?.success
-          ? "O destino respondeu com sucesso. Veja o resultado em Entregas."
-          : `O destino respondeu HTTP ${data?.status ?? "desconhecido"}. Veja o detalhe em Entregas.`,
-        variant: data?.success ? "default" : "destructive",
-      });
-    },
-    onError: (err: Error) =>
-      toast({
-        title: "Erro ao testar webhook",
-        description: err.message,
-        variant: "destructive",
-      }),
-  });
+  };
 
   const statusIcon = (status: string | null) => {
     if (!status) return <Clock className="text-muted-foreground h-4 w-4" />;
@@ -490,7 +448,7 @@ export default function WebhooksPage() {
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              onClick={() => deletingId && deleteWebhook.mutate(deletingId)}
+              onClick={() => deletingId && removerWebhook.mutate(deletingId)}
             >
               Excluir
             </AlertDialogAction>

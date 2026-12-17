@@ -7,29 +7,38 @@ import { webhookService } from "@/services/webhookService";
 // TYPES
 // ============================================================
 
+// Campos conforme public.webhooks. Nao existe failure_count: o estado da
+// ultima entrega vem de last_status/last_response_code.
 export interface Webhook {
   id: string;
   name: string;
   url: string;
-  secret?: string;
-  events: string[];
+  secret?: string | null;
+  events: string[] | null;
+  headers?: Record<string, string> | null;
   is_active: boolean;
-  last_triggered_at?: string;
-  failure_count: number;
-  retry_count?: number;
-  timeout_seconds?: number;
+  retry_count?: number | null;
+  timeout_seconds?: number | null;
+  last_triggered_at?: string | null;
+  last_status?: string | null;
+  last_response_code?: number | null;
   created_at: string;
   updated_at: string;
 }
 
+// Campos conforme public.webhook_logs: a coluna e status (texto) e o codigo
+// HTTP e response_code, nao success/response_status.
 export interface WebhookLog {
   id: string;
   webhook_id: string;
   event_type: string;
   payload: unknown;
-  response_status?: number;
-  response_body?: string;
-  success: boolean;
+  status: string;
+  response_code: number | null;
+  response_body?: string | null;
+  error_message?: string | null;
+  duration_ms?: number | null;
+  attempt_number: number;
   created_at: string;
 }
 
@@ -148,7 +157,8 @@ export function useTestWebhook() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: (id: string) => webhookService.testWebhook(id),
+    mutationFn: ({ id, eventType }: { id: string; eventType: string }) =>
+      webhookService.testWebhook(id, eventType),
     onSuccess: () => {
       toast({
         title: "Teste enviado",
