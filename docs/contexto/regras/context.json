@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3612f67d9be15d79977e147eee6979b29ae0b32d",
+  "sha": "9dfaddc1a854b8e0f724b2f7551e276d2d853757",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 14:44 UTC",
-  "files_total": 1870,
-  "code_files": 1509,
-  "code_lines": 237488
+  "generated_at": "2026-12-17 14:59 UTC",
+  "files_total": 1871,
+  "code_files": 1510,
+  "code_lines": 237583
  },
  "version": "1.3.2",
- "facts_hash": "0e2d50effc93ba55",
+ "facts_hash": "9e70c803283d457e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 750,
-   ".tsx": 509,
+   ".tsx": 510,
    ".sql": 196,
    ".mjs": 40,
    ".py": 6,
@@ -29841,7 +29841,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 56
+    "deps_count": 57
    },
    {
     "path": "ROUTES.ANALYTICS_TRENDS",
@@ -29936,7 +29936,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "ROUTES.HELP",
@@ -32901,7 +32901,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 268,
+  "components_count": 269,
   "hooks": [
    {
     "name": "useContacts",
@@ -34832,8 +34832,8 @@
   },
   {
    "module": "src/components",
-   "files": 268,
-   "lines": 35982,
+   "files": 269,
+   "lines": 36075,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -35010,6 +35010,7 @@
     "src/components/__tests__/AIInsightsPanel.test.tsx",
     "src/components/__tests__/AnomalyDetectionPanel.test.tsx",
     "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+    "src/components/__tests__/StatCard.sparkline.test.tsx",
     "src/components/admin/ChaosCoverageCard.tsx",
     "src/components/admin/SlackDlqCard.tsx",
     "src/components/admin/SlackFallbackHistoryCard.tsx",
@@ -35018,8 +35019,7 @@
     "src/components/admin/SlackUptimeHistoryCard.tsx",
     "src/components/admin/SlackWebhookMttrCard.tsx",
     "src/components/admin/telemetry/TelemetryCharts.tsx",
-    "src/components/analytics/ProductivityComparison.tsx",
-    "src/components/audit/AuditTrailPanel.tsx"
+    "src/components/analytics/ProductivityComparison.tsx"
    ]
   },
   {
@@ -35576,7 +35576,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 36942,
+   "lines": 36944,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -45735,6 +45735,10 @@
    {
     "file": "src/components/ScreenCapturesCard.tsx",
     "text": "chamada impura (regra react-hooks/purity)."
+   },
+   {
+    "file": "src/components/charts/Sparkline.tsx",
+    "text": "`useId` nao pode ficar depois do return condicional, entao o id do"
    },
    {
     "file": "src/components/compliance/MyDsarRequestsCard.tsx",
@@ -61530,6 +61534,12 @@
     "body": "if (score >= 70) return \"bg-success/10 text-success border-success/20\"; if (score >= 50) return \"bg-warning/10 text-warning border-warning/20\"; return \"bg-destructive/10 text-destructive border-destructive/20\";"
    },
    {
+    "file": "src/components/charts/Sparkline.tsx",
+    "name": "valorDoPonto",
+    "params": "p: SparklinePoint",
+    "body": "(typeof p === \"number\" ? p : (p?.value ?? 0));"
+   },
+   {
     "file": "src/components/geofence/PolygonUpload.tsx",
     "name": "validateAndUpload",
     "params": "input: string",
@@ -63356,6 +63366,26 @@
    {
     "file": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
     "name": "nao mostra o card quando o risco e baixo"
+   },
+   {
+    "file": "src/components/__tests__/StatCard.sparkline.test.tsx",
+    "name": "StatCard — mini grafico de tendencia"
+   },
+   {
+    "file": "src/components/__tests__/StatCard.sparkline.test.tsx",
+    "name": "desenha o sparkline quando ha serie com mais de um ponto"
+   },
+   {
+    "file": "src/components/__tests__/StatCard.sparkline.test.tsx",
+    "name": "nao desenha nada com um unico ponto, que nao forma tendencia"
+   },
+   {
+    "file": "src/components/__tests__/StatCard.sparkline.test.tsx",
+    "name": "segue sem sparkline quando a serie nao e informada"
+   },
+   {
+    "file": "src/components/__tests__/StatCard.sparkline.test.tsx",
+    "name": "aceita a serie crua de numeros que os graficos do dashboard produzem"
    },
    {
     "file": "src/components/charts/__tests__/AreaChart.test.tsx",
@@ -92826,7 +92856,7 @@
   },
   "src/components/StatCard.tsx": {
    "path": "src/components/StatCard.tsx",
-   "lines": 185,
+   "lines": 212,
    "exports": [
     "function StatCard",
     "function StatCardsGrid"
@@ -92913,7 +92943,7 @@
   },
   "src/components/Cards/StatsCard.tsx": {
    "path": "src/components/Cards/StatsCard.tsx",
-   "lines": 132,
+   "lines": 129,
    "exports": [
     "function StatsCard"
    ]
@@ -92955,6 +92985,18 @@
     "BehaviorPatternsPanel - burnout",
     "mostra o card de burnout com os sinais quando o risco nao e baixo",
     "nao mostra o card quando o risco e baixo"
+   ]
+  },
+  "src/components/__tests__/StatCard.sparkline.test.tsx": {
+   "path": "src/components/__tests__/StatCard.sparkline.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "StatCard — mini grafico de tendencia",
+    "desenha o sparkline quando ha serie com mais de um ponto",
+    "nao desenha nada com um unico ponto, que nao forma tendencia",
+    "segue sem sparkline quando a serie nao e informada",
+    "aceita a serie crua de numeros que os graficos do dashboard produzem"
    ]
   },
   "src/components/admin/ChaosCoverageCard.tsx": {
@@ -93471,9 +93513,20 @@
   },
   "src/components/charts/Sparkline.tsx": {
    "path": "src/components/charts/Sparkline.tsx",
-   "lines": 38,
+   "lines": 59,
    "exports": [
+    "type SparklinePoint",
     "function Sparkline"
+   ],
+   "rule_comments": [
+    "`useId` nao pode ficar depois do return condicional, entao o id do"
+   ],
+   "calc_fns": [
+    {
+     "name": "valorDoPonto",
+     "params": "p: SparklinePoint",
+     "body": "(typeof p === \"number\" ? p : (p?.value ?? 0));"
+    }
    ]
   },
   "src/components/charts/charts.types.ts": {
@@ -106889,7 +106942,7 @@
   },
   "src/pages/DashboardPage.tsx": {
    "path": "src/pages/DashboardPage.tsx",
-   "lines": 325,
+   "lines": 327,
    "exports": [
     "const DashboardPage"
    ],
@@ -127184,10 +127237,25 @@
   }
  },
  "git": {
-  "sha": "3612f67d9be15d79977e147eee6979b29ae0b32d",
+  "sha": "9dfaddc1a854b8e0f724b2f7551e276d2d853757",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "9dfaddc1a",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat: reaproveita o sparkline do StatsCard orfao nos cards do dashboard (#772)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/Cards/StatsCard.tsx",
+     "src/components/StatCard.tsx",
+     "src/components/__tests__/StatCard.sparkline.test.tsx",
+     "src/components/charts/Sparkline.tsx",
+     "src/pages/DashboardPage.tsx"
+    ]
+   },
    {
     "sha": "3612f67d9",
     "date": "2026-12-17",
@@ -127625,27 +127693,15 @@
      "supabase/functions/generate-insights/insightRules.ts",
      "supabase/functions/generate-insights/insightRules_test.ts"
     ]
-   },
-   {
-    "sha": "54917e0a4",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): busca em linguagem natural para de aceitar injecao de filtro e de perder acento (#742)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "supabase/functions/natural-language-query/index.ts",
-     "supabase/functions/natural-language-query/queryRules.ts",
-     "supabase/functions/natural-language-query/queryRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/ci/eslint-baseline.json",
-    8
+    "scripts/ci/prettier-baseline.json",
+    9
    ],
    [
-    "scripts/ci/prettier-baseline.json",
+    "scripts/ci/eslint-baseline.json",
     8
    ],
    [
@@ -127697,27 +127753,27 @@
     2
    ],
    [
+    "src/components/Cards/StatsCard.tsx",
+    1
+   ],
+   [
+    "src/components/StatCard.tsx",
+    1
+   ],
+   [
+    "src/components/__tests__/StatCard.sparkline.test.tsx",
+    1
+   ],
+   [
+    "src/components/charts/Sparkline.tsx",
+    1
+   ],
+   [
+    "src/pages/DashboardPage.tsx",
+    1
+   ],
+   [
     "supabase/functions/slack-dlq-bulk-replay/behavior_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-dlq-bulk-replay/test_stubs/cors.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-dlq-bulk-replay/test_stubs/db.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-dlq-bulk-replay/test_stubs/import_map.json",
-    1
-   ],
-   [
-    "supabase/functions/slack-dlq-bulk-replay/test_stubs/serve.ts",
-    1
-   ],
-   [
-    "supabase/functions/slack-dlq-bulk-replay/test_stubs/supabase_js.ts",
     1
    ]
   ]

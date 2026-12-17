@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3612f67d9b` · branch `main` · 2026-12-17 14:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9dfaddc1a8` · branch `main` · 2026-12-17 14:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1896,6 +1896,10 @@ _nenhum item encontrado_
   ```
   if (score >= 70) return "bg-success/10 text-success border-success/20"; if (score >= 50) return "bg-warning/10 text-warning border-warning/20"; return "bg-destructive/10 text-destructive border-destructive/20";
   ```
+- **valorDoPonto(p: SparklinePoint)** — `src/components/charts/Sparkline.tsx`
+  ```
+  (typeof p === "number" ? p : (p?.value ?? 0));
+  ```
 - **validateAndUpload(input: string)** — `src/components/geofence/PolygonUpload.tsx`
   ```
   { try { const data = JSON.parse(input); // Support GeoJSON format let coordinates: number[][] = []; if (data.type === 'Feature' && data.geometry?.type === 'Polygon') { coordinates = data.geometry.coordinates[0]; } else if (data.type === 'Polygon' && Array.isArray(data.coordinates)) { coordinates = data.coordinates[0]; } else if (data.type === 'FeatureCollection' && data.featur
@@ -3158,7 +3162,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2490 testes em 203 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2495 testes em 204 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3282,6 +3286,7 @@ _nenhum item encontrado_
 | `desktop-agent/src/services/dlp/fingerprintMatcher.test.ts` | 5 | paridade cliente -> desktop · constantes iguais as do cliente · normalizeText colapsa espacos e apara pontas · hashes identicos: ${name} … |
 | `src/components/__tests__/AIInsightsPanel.test.tsx` | 5 | AIInsightsPanel · gera insights ao abrir pedindo apenas os tipos suportados · lista o insight com tipo, severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/AnomalyDetectionPanel.test.tsx` | 5 | AnomalyDetectionPanel · analisa ao abrir e mostra o estado vazio · lista a anomalia com severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
+| `src/components/__tests__/StatCard.sparkline.test.tsx` | 5 | StatCard — mini grafico de tendencia · desenha o sparkline quando ha serie com mais de um ponto · nao desenha nada com um unico ponto, que nao forma tendencia · segue sem sparkline quando a serie nao e informada … |
 | `src/hooks/__tests__/useActivityTimeline.test.tsx` | 5 | useActivityTimeline · le do settings_audit_log, nao do activity_logs obsoleto · filtra pelo colaborador e por entity_type employees · com data, recorta o dia inteiro no fuso de Sao Paulo … |
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
 | `src/pages/__tests__/Monitoring.test.tsx` | 5 | MonitoringPage · renders correctly · renders stats · renders employee grid … |
@@ -3566,6 +3571,7 @@ _nenhum item encontrado_
 | Serial para não estourar rate limit da API de auth | `src/components/MFASettings.tsx` |
 | A RPC responde apenas pelo proprio usuario (security definer). Ler a tabela | `src/components/PolicyGate.tsx` |
 | chamada impura (regra react-hooks/purity). | `src/components/ScreenCapturesCard.tsx` |
+| `useId` nao pode ficar depois do return condicional, entao o id do | `src/components/charts/Sparkline.tsx` |
 | prazo. Aqui o proprio titular abre o pedido e acompanha. | `src/components/compliance/MyDsarRequestsCard.tsx` |
 | Deterministic, rule-based insights generated from current KPIs. | `src/components/dashboard/AIInsights.tsx` |
 | titular (LGPD art. 18) com prazo legal correndo. Antes o widget so existia | `src/components/dashboard/DashboardOperationalWidgets.tsx` |
@@ -3834,5 +3840,4 @@ _nenhum item encontrado_
 | * Intervalo minimo entre o score anterior e o atual para alertar. */ | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | dado minimo nao existe -- melhor nao alertar do que mandar e tomar 400. | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | apenas o que nenhuma outra empresa ainda concede. | `supabase/functions/scim-v2/index.ts` |
-| * Papel que deve persistir em `user_roles` (tabela global). | `supabase/functions/scim-v2/provisionRules.ts` |
-| … +69 linhas — lista completa em `context.json` | |
+| … +70 linhas — lista completa em `context.json` | |
