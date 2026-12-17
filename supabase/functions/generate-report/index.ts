@@ -8,6 +8,15 @@ import {
   withCompanyScope,
 } from "../_shared/auth.ts";
 import { canAccessReport } from "../_shared/reportAccess.ts";
+import {
+  fimDoDia,
+  inicioDoDia,
+  normalizarPeriodo,
+  razaoDeProdutividade,
+  resolverTipo,
+  somar,
+  tituloDoRelatorio,
+} from "./reportRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -48,8 +57,8 @@ serve(async (req) => {
     // Contratos do front: { reportId } (useReportsPage), { report_id } (useScheduledReportsPage),
     // { name, type, description } (CustomReportsPage) e o legado { type, startDate, endDate }.
     let type: string | undefined = body.type;
-    let startDate: string | undefined = body.startDate;
-    let endDate: string | undefined = body.endDate;
+    const startDate: string | undefined = body.startDate;
+    const endDate: string | undefined = body.endDate;
     const reportId: string | undefined = body.reportId ?? body.report_id;
 
     if (reportId) {
@@ -109,14 +118,39 @@ serve(async (req) => {
       );
     }
 
-    if (!startDate) {
-      const d = new Date();
-      d.setDate(d.getDate() - 30);
-      startDate = d.toISOString();
+    // Sem isto, um `type` sem ramo (`custom` do CustomReportsPage, `security` do
+    // schemas.ts, `report_type` de scheduled_reports) passava por todos os ifs,
+    // gravava `insights: {}` e devolvia `status: completed` -- o usuario via
+    // "relatorio gerado" com zero dado.
+    const tipoResolvido = resolverTipo(type);
+    if (!tipoResolvido) {
+      return new Response(
+        JSON.stringify({
+          error: `Tipo de relatorio sem calculo disponivel: ${type}`,
+          tipos_aceitos: ['productivity', 'violations', 'activity', 'keystroke', 'attendance', 'summary'],
+        }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
-    if (!endDate) {
-      endDate = new Date().toISOString();
+    type = tipoResolvido;
+
+    // Periodo normalizado: recusa data invalida e periodo invertido, que antes
+    // devolviam zero linha com `status: completed`.
+    const periodo = normalizarPeriodo(startDate, endDate);
+    if (!periodo) {
+      return new Response(
+        JSON.stringify({
+          error: 'Periodo invalido: informe datas validas com inicio anterior ao fim',
+        }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
+
+    // `attendance_records.date` e `date` (sem hora). Comparar com ISO completo
+    // empurrava o limite superior para o dia seguinte em UTC e o ultimo dia do
+    // periodo ficava de fora.
+    const filtroInicio = type === 'attendance' ? inicioDoDia(periodo.inicio)! : periodo.inicio;
+    const filtroFim = type === 'attendance' ? fimDoDia(periodo.fim)! : periodo.fim;
 
     currentReportId = reportId;
     if (reportId) {
@@ -133,29 +167,25 @@ serve(async (req) => {
             "employee_name, productive_time_seconds, unproductive_time_seconds, neutral_time_seconds, apps_used",
             { count: "exact" }
           )
-          .gte("recorded_date", startDate)
-          .lte("recorded_date", endDate),
+          .gte("recorded_date", filtroInicio)
+          .lte("recorded_date", filtroFim),
         scope
       );
 
-      const totalProductive = data?.reduce((s, r) => s + (r.productive_time_seconds || 0), 0) || 0;
-      const totalUnproductive =
-        data?.reduce((s, r) => s + (r.unproductive_time_seconds || 0), 0) || 0;
+      const totalProductive = somar(data, "productive_time_seconds");
+      const totalUnproductive = somar(data, "unproductive_time_seconds");
 
       reportData.records = count || 0;
       reportData.total_productive_seconds = totalProductive;
       reportData.total_unproductive_seconds = totalUnproductive;
-      reportData.productivity_ratio =
-        totalProductive + totalUnproductive > 0
-          ? Math.round((totalProductive / (totalProductive + totalUnproductive)) * 100)
-          : 0;
+      reportData.productivity_ratio = razaoDeProdutividade(totalProductive, totalUnproductive);
     } else if (type === "violations") {
       const { data, count } = await withCompanyScope(
         supabase
           .from("security_violations")
           .select("*", { count: "exact" })
-          .gte("created_at", startDate)
-          .lte("created_at", endDate),
+          .gte("created_at", filtroInicio)
+          .lte("created_at", filtroFim),
         scope
       );
 
@@ -168,15 +198,14 @@ serve(async (req) => {
           .select("employee_name, keystrokes_count, active_time_seconds, idle_time_seconds", {
             count: "exact",
           })
-          .gte("recorded_at", startDate)
-          .lte("recorded_at", endDate),
+          .gte("recorded_at", filtroInicio)
+          .lte("recorded_at", filtroFim),
         scope
       );
 
       reportData.records = count || 0;
-      reportData.total_keystrokes = data?.reduce((s, r) => s + (r.keystrokes_count || 0), 0) || 0;
-      reportData.total_active_seconds =
-        data?.reduce((s, r) => s + (r.active_time_seconds || 0), 0) || 0;
+      reportData.total_keystrokes = somar(data, "keystrokes_count");
+      reportData.total_active_seconds = somar(data, "active_time_seconds");
     } else if (type === "attendance") {
       // attendance_records nao tem company_id; a policy escopa pelo join com
       // employees. Para o usuario usamos o client dele (RLS vale); chamador
@@ -188,8 +217,8 @@ serve(async (req) => {
           "employee_id, actual_start, actual_end, status, late_minutes, total_worked_minutes",
           { count: "exact" }
         )
-        .gte("date", startDate)
-        .lte("date", endDate);
+        .gte("date", filtroInicio)
+        .lte("date", filtroFim);
 
       reportData.records = count || 0;
       reportData.attendance = data;
@@ -199,52 +228,44 @@ serve(async (req) => {
           supabase
             .from("productivity_logs")
             .select("productive_time_seconds, unproductive_time_seconds", { count: "exact" })
-            .gte("recorded_date", startDate)
-            .lte("recorded_date", endDate),
+            .gte("recorded_date", filtroInicio)
+            .lte("recorded_date", filtroFim),
           scope
         ),
         withCompanyScope(
           supabase
             .from("security_violations")
             .select("id", { count: "exact" })
-            .gte("created_at", startDate)
-            .lte("created_at", endDate),
+            .gte("created_at", filtroInicio)
+            .lte("created_at", filtroFim),
           scope
         ),
         withCompanyScope(
           supabase
             .from("keystroke_logs")
             .select("keystrokes_count", { count: "exact" })
-            .gte("recorded_at", startDate)
-            .lte("recorded_at", endDate),
+            .gte("recorded_at", filtroInicio)
+            .lte("recorded_at", filtroFim),
           scope
         ),
       ]);
 
       const prod = productivity.data ?? [];
-      const totalProductive = prod.reduce((s, r) => s + (r.productive_time_seconds || 0), 0);
-      const totalUnproductive = prod.reduce((s, r) => s + (r.unproductive_time_seconds || 0), 0);
+      const totalProductive = somar(prod, "productive_time_seconds");
+      const totalUnproductive = somar(prod, "unproductive_time_seconds");
 
       reportData.productivity_records = productivity.count || 0;
-      reportData.productivity_ratio =
-        totalProductive + totalUnproductive > 0
-          ? Math.round((totalProductive / (totalProductive + totalUnproductive)) * 100)
-          : 0;
+      reportData.productivity_ratio = razaoDeProdutividade(totalProductive, totalUnproductive);
       reportData.total_violations = violations.count || 0;
-      reportData.total_keystrokes = (keystrokes.data ?? []).reduce(
-        (s, r) => s + (r.keystrokes_count || 0),
-        0
-      );
+      reportData.total_keystrokes = somar(keystrokes.data, "keystrokes_count");
     }
 
     const report = {
       report_type: type,
-      summary: body.name
-        ? `Relatório ${body.name} (${type}) de ${startDate} a ${endDate}`
-        : `Relatório ${type} de ${startDate} a ${endDate}`,
+      summary: tituloDoRelatorio(body.name, type, periodo),
       insights: reportData,
-      analysis_period_start: startDate,
-      analysis_period_end: endDate,
+      analysis_period_start: periodo.inicio,
+      analysis_period_end: periodo.fim,
     };
 
     const { error } = await supabase.from("ai_analysis_reports").insert(report);
