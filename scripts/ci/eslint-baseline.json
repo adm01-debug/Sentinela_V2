@@ -969,14 +969,6 @@
       "sha256": "ce17e74e9b89d0f199a5218c47b19026ebaa53cbe8e45ae305dc27a805f18f05"
     },
     {
-      "path": "supabase/functions/analyze-activity/index.ts",
-      "sha256": "14c953a8522745fe145b6ad951bc83a24fa9d89a28397c63fe1027af6c699206"
-    },
-    {
-      "path": "supabase/functions/mobile-collector/index.ts",
-      "sha256": "a33e1290a7d083f0453e20c2b44637cbe14dfd81caa04ef468a499c8d9640347"
-    },
-    {
       "path": "supabase/functions/notify-dispute-decision/index.ts",
       "sha256": "06621ba2cc29f05f77576fcf9190d095fb0e37722a4166607449c62ce17ef2a2"
     },
@@ -990,7 +982,7 @@
     },
     {
       "path": "supabase/functions/send-webhook/index.ts",
-      "sha256": "a04c4750f38b1ab2821b5e51f2ee7a0685e49dfdc1a38be9b5bf4e73917109bb"
+      "sha256": "d5ccb809f385ab84d79f541f210e13d4e052be412e1fe9d7750a55f5293f9a71"
     },
     {
       "path": "supabase/functions/smart-recommendations/index.ts",
@@ -9053,132 +9045,6 @@
       "contextHash": "24c50b92bd531d959cb6f1c5605ce2f863c2104d3deb95af36d1da76f26c963c"
     },
     {
-      "file": "supabase/functions/analyze-activity/index.ts",
-      "line": 183,
-      "column": 47,
-      "endLine": 183,
-      "endColumn": 50,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "edf715398ad65f4bdead0bb962e590009dcec8dee78f1a6497febea5f98fe8e8",
-      "contextHash": "ed38548164afa05717f689ff110ab2aee94fd80355838fb2854b5a70e0279208"
-    },
-    {
-      "file": "supabase/functions/analyze-activity/index.ts",
-      "line": 188,
-      "column": 45,
-      "endLine": 188,
-      "endColumn": 48,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "4841fc923da65bedfba66dbc632a9d6235f37e3ee5a3adaa65ad072a6b9f2ae8",
-      "contextHash": "a0d8b2da4f280b052b0a92426867a197618e7badec533f84ada8d7398cc93a27"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 108,
-      "column": 7,
-      "endLine": 108,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "050702a26142e8e41ffa7c0fce18a6a5822f34dcdede50b51e5f1a875672d900",
-      "contextHash": "bc92b773a0b63ea499e6e51c30af0172bc2f864624ce406f567c498e3d37de39"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 116,
-      "column": 5,
-      "endLine": 116,
-      "endColumn": 16,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "a08fe9c7b5c56889bce900216b5d922e1e74e1686be11b7778e75c8452e98349",
-      "contextHash": "2760914e58ff70b9fded041bd7114232207a6cef2ecbd1348197704021485865"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 131,
-      "column": 11,
-      "endLine": 131,
-      "endColumn": 21,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'apiVersion' is assigned a value but never used.",
-      "spanHash": "43fbae3732c3fc06c9d95afa1286e277cbf85e980bfdc08014289beab5fe07e3",
-      "lineHash": "8da5edf84056388c10af87cec16aeff0e642c054eab082ddee1c2da0576a7ccf",
-      "contextHash": "92832a8dfa353b2e45a5deca4337082a3a247e9b02f9ce3872639acff81eee09"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 139,
-      "column": 23,
-      "endLine": 139,
-      "endColumn": 30,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'battery' is assigned a value but never used.",
-      "spanHash": "f3d1701e1d575e1294786989517866986bc97343e07af63e201f46ba0be5806a",
-      "lineHash": "6c5f9fe6de5112d31b5efd7f9ae6fb6cb32bc4c4d5b56eebdcc335b863cd17e9",
-      "contextHash": "bebea149b4da52031bd7b2a1bf29edd2db3abe28d7100b517e8be581b5187f00"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 139,
-      "column": 38,
-      "endLine": 139,
-      "endColumn": 45,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'network' is assigned a value but never used.",
-      "spanHash": "3009be769fb8f956e8413ee9f3e0836e34968bc40457d0a10c549d2edcf00cc1",
-      "lineHash": "6c5f9fe6de5112d31b5efd7f9ae6fb6cb32bc4c4d5b56eebdcc335b863cd17e9",
-      "contextHash": "bebea149b4da52031bd7b2a1bf29edd2db3abe28d7100b517e8be581b5187f00"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 64,
-      "column": 7,
-      "endLine": 64,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "ca59a39b51bebe72c061edfc341cb674ac08ed582389b083c62d318287d22e3d",
-      "contextHash": "8539b1b3eeb2164d3ff6c02e2de26a0946146eeb54de4d9b9ef74b8d3eedbabb"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 98,
-      "column": 7,
-      "endLine": 98,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "fb20fa409f7f123adc360ed0020d5742837645997b61b533d5dc0947251c9f03",
-      "contextHash": "654d8517a55193439848ff9c347f1b63df07c57f6debc21e8a8717d52fe9e6b2"
-    },
-    {
       "file": "supabase/functions/notify-dispute-decision/index.ts",
       "line": 201,
       "column": 10,
@@ -9292,17 +9158,17 @@
     },
     {
       "file": "supabase/functions/send-webhook/index.ts",
-      "line": 13,
-      "column": 7,
-      "endLine": 13,
-      "endColumn": 27,
+      "line": 6,
+      "column": 1,
+      "endLine": 12,
+      "endColumn": 35,
       "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'WebhookPayloadSchema' is assigned a value but never used.",
-      "spanHash": "1fedbd3b080b8b643e3a3101b5717a83c583e6a64a9e4ccf81e5a72cd047b64e",
-      "lineHash": "2dfa35aa5f6030821a6064995b2388dfd8981523c1478b761bd328f2e0092a73",
-      "contextHash": "95e49d1745a0ace6f132895bd41c91d82ef46e76d2492cce5fe01a13b59cdb84"
+      "ruleId": "import/order",
+      "messageId": null,
+      "message": "`../_shared/validation.ts` import should occur before import of `./webhookRules.ts`",
+      "spanHash": "7542650a4857c995a71fc0eedbbe556f5d026b007704546fdf7792141a4112e0",
+      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "contextHash": "3b3ad0f885bcf2796dd58c118afb2dfa1ec919890d960af6833606a4ebd4107d"
     },
     {
       "file": "supabase/functions/smart-recommendations/index.ts",
