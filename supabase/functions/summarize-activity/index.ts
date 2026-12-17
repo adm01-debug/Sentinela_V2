@@ -10,7 +10,6 @@ import {
   nomeParaFiltrar,
   picoDeHoras,
   pontuacaoDeProdutividade,
-  type KeystrokeLike,
 } from "./summaryRules.ts";
 
 const corsHeaders = {
