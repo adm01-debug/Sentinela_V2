@@ -135,9 +135,11 @@ export const DashboardPage = () => {
   const statsCards = useMemo(() => [
     { title: t('dashboard.totalEmployees'), value: stats?.totalEmployees ?? 0, icon: Users, iconColor: 'bg-primary/10 text-primary', trend: stats ? { value: stats.employeesTrend, label: `admissoes ${trendLabel}` } : undefined, accentColor: 'primary' as const },
     { title: t('dashboard.activeNow'), value: onlineNow ?? 0, icon: Activity, iconColor: 'bg-success/10 text-success', accentColor: 'success' as const, pulse: true },
-    { title: t('dashboard.productivity'), value: (stats?.averageProductivity ?? 0) + '%', icon: TrendingUp, iconColor: 'bg-warning/10 text-warning', trend: stats?.hasProductivityData ? { value: stats.productivityTrend, label: trendLabel } : undefined, accentColor: 'warning' as const },
-    { title: t('dashboard.alerts'), value: stats?.alertsInPeriod ?? 0, icon: AlertTriangle, iconColor: 'bg-destructive/10 text-destructive', trend: stats ? { value: stats.alertsTrend, label: trendLabel, isPositive: stats.alertsTrend <= 0 } : undefined, accentColor: 'destructive' as const },
-  ], [stats, t, trendLabel, onlineNow]);
+    // A serie diaria ja alimenta o grafico de produtividade do periodo: o mesmo
+    // dado vira o mini grafico do card, sem requisicao nova.
+    { title: t('dashboard.productivity'), value: (stats?.averageProductivity ?? 0) + '%', icon: TrendingUp, iconColor: 'bg-warning/10 text-warning', trend: stats?.hasProductivityData ? { value: stats.productivityTrend, label: trendLabel } : undefined, accentColor: 'warning' as const, sparklineData: productivityPoints, sparklineColor: 'hsl(var(--warning))' },
+    { title: t('dashboard.alerts'), value: stats?.alertsInPeriod ?? 0, icon: AlertTriangle, iconColor: 'bg-destructive/10 text-destructive', trend: stats ? { value: stats.alertsTrend, label: trendLabel, isPositive: stats.alertsTrend <= 0 } : undefined, accentColor: 'destructive' as const, sparklineData: activityPoints, sparklineColor: 'hsl(var(--destructive))' },
+  ], [stats, t, trendLabel, onlineNow, productivityPoints, activityPoints]);
 
   const alerts = useMemo(() => realAlerts ?? [], [realAlerts]);
   const activities = useMemo(() => realActivity ?? [], [realActivity]);

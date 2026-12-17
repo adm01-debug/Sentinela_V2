@@ -86,7 +86,7 @@
     },
     {
       "path": "src/components/Cards/StatsCard.tsx",
-      "sha256": "e8f0812f2b95883f4b411cc45c7949ecdf9642e3036c364deaec469357536f6d"
+      "sha256": "52b20598ae66b52085635719c6590d09ee84083c1d374517b77745c6ca82a7df"
     },
     {
       "path": "src/components/charts/__tests__/AreaChart.test.tsx",
@@ -367,10 +367,6 @@
     {
       "path": "src/components/skeletons/SettingsSkeleton.tsx",
       "sha256": "448671c3f2b7e7c2136180195b02a462742f0378d8ad5f6480e75ef24cdbd2f4"
-    },
-    {
-      "path": "src/components/StatCard.tsx",
-      "sha256": "79fa437be8a387f7042165a49909a846d5477fbd318c8eba5c7f8a6d9db3b2ff"
     },
     {
       "path": "src/components/timeline/TeamComparisonCard.tsx",
@@ -966,7 +962,7 @@
     },
     {
       "path": "supabase/functions/agent-collector/index.ts",
-      "sha256": "ce17e74e9b89d0f199a5218c47b19026ebaa53cbe8e45ae305dc27a805f18f05"
+      "sha256": "746bb8e5108ffc11978c09d697ff7ff1b3cb99dd5eaf5508ad59f70ab5ed6a10"
     },
     {
       "path": "supabase/functions/notify-dispute-decision/index.ts",
@@ -1534,20 +1530,6 @@
     },
     {
       "file": "src/components/Cards/StatsCard.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 65,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/components/ui/card`",
-      "spanHash": "fb997e043071aeb38423fa81b54c1a79749f382c1609ceff5b476e0f93dcfac4",
-      "lineHash": "fb997e043071aeb38423fa81b54c1a79749f382c1609ceff5b476e0f93dcfac4",
-      "contextHash": "35f3fdf6f558627e1098654b01644a8fce9b2ab81cbf82af37e6b7d0ebb9793d"
-    },
-    {
-      "file": "src/components/Cards/StatsCard.tsx",
       "line": 6,
       "column": 1,
       "endLine": 6,
@@ -1558,7 +1540,7 @@
       "message": "`react` import should occur before import of `@/components/ui/card`",
       "spanHash": "4e96e4e5b6d88096ea05e668038eb049345909ee114655200d4506ce5dc08b69",
       "lineHash": "4e96e4e5b6d88096ea05e668038eb049345909ee114655200d4506ce5dc08b69",
-      "contextHash": "6bc360fec4d8d62e6d1bc6befb42b916b484b5c33e62895cfbe4443fe95b040a"
+      "contextHash": "949a30f14cf56f83a0e6852b4d8c20b43eb174003a8d83fd550912fe56929a5d"
     },
     {
       "file": "src/components/charts/__tests__/AreaChart.test.tsx",
@@ -3827,76 +3809,6 @@
       "spanHash": "6120b516850dfb20f572944c071ae76ea4ff8331fa189d87be28c55304649db4",
       "lineHash": "6120b516850dfb20f572944c071ae76ea4ff8331fa189d87be28c55304649db4",
       "contextHash": "21aeac58ccefbb1f87189a41b11b6e63cf77daf9af05be2f78174895a1801ac6"
-    },
-    {
-      "file": "src/components/StatCard.tsx",
-      "line": 1,
-      "column": 41,
-      "endLine": 1,
-      "endColumn": 50,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'CardTitle' is defined but never used.",
-      "spanHash": "a683178436f997e766dbc7c84c3b653859b31b9c6271c28ebe876910a50d5800",
-      "lineHash": "a84d4824193549cc64e11dcfa87388967d2fa26e66fb82bbe0dde5a007d2679d",
-      "contextHash": "d0a039e413caac6315105a1a8dbf5c7c75bffccc7181933019a73733522cb78f"
-    },
-    {
-      "file": "src/components/StatCard.tsx",
-      "line": 19,
-      "column": 7,
-      "endLine": 19,
-      "endColumn": 17,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/StatCard.tsx:19:7 17 | window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; 18 | if (prefersReduced || target === 0) { > 19 | setCurrent(target); | ^^^^^^^^^^ Avoid calling setState() directly within an effect 20 | return; 21 | } 22 | const start = performance.now();",
-      "spanHash": "0b50eb92149b563f778019d230495018726d69770a072e092d9ee49836b30881",
-      "lineHash": "e4dc2067440296e7f2a626197ce922c1d338704f879041436cd0c3405e4bc5e4",
-      "contextHash": "733a6a85f0ea8558282b168679f94a215e479e78096b25c76c7ac644fe6aba1a"
-    },
-    {
-      "file": "src/components/StatCard.tsx",
-      "line": 2,
-      "column": 1,
-      "endLine": 2,
-      "endColumn": 69,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "40c2696cd7268c091022e24ce89660593fdffc166a5c5533c59b1f152836bc36",
-      "lineHash": "40c2696cd7268c091022e24ce89660593fdffc166a5c5533c59b1f152836bc36",
-      "contextHash": "5b811fd5f7cf6d61abf87ecadb10d9ce230305f5ff15cbbca338d62e58764409"
-    },
-    {
-      "file": "src/components/StatCard.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 64,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ec736307c8225a6fb404bb7a339f22d33642f6f9591b49be87d68b7492b02a87",
-      "lineHash": "ec736307c8225a6fb404bb7a339f22d33642f6f9591b49be87d68b7492b02a87",
-      "contextHash": "60cdb4128d64b517915b097df42786e54972fc5cf8f04008ceca5ec8c3715c4b"
-    },
-    {
-      "file": "src/components/StatCard.tsx",
-      "line": 77,
-      "column": 3,
-      "endLine": 77,
-      "endColumn": 10,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'variant' is assigned a value but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "cb7bf562420b82e97ee182f019c22e010e50b29334c036a8c23b8d7e617ed23c",
-      "lineHash": "b75d0aba57a9df11543822b17264c36af7d68b4f421ae9207473149d979315ff",
-      "contextHash": "b3a6e386ba9e30241cfe13b7dffb170660c348bac0442bd0e13109b86142a31a"
     },
     {
       "file": "src/components/timeline/TeamComparisonCard.tsx",
@@ -9024,9 +8936,9 @@
     },
     {
       "file": "supabase/functions/agent-collector/index.ts",
-      "line": 247,
+      "line": 282,
       "column": 26,
-      "endLine": 247,
+      "endLine": 282,
       "endColumn": 29,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
