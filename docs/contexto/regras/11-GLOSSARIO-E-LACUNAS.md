@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3cfc80e1a4` · branch `main` · 2026-12-17 09:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7750899ad` · branch `main` · 2026-12-17 10:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `TrendDirection` (TS) | up \| down \| stable |  | `src/types/analytics.types.ts` |
 | `WidgetType` (TS) | metric_card \| line_chart \| bar_chart \| pie_chart \| area_chart \| heatmap \| table \| list \| map \| gauge \| sparkline \| custom |  | `src/types/analytics.types.ts` |
 | `FilterOperator` (TS) | eq \| neq \| gt \| gte \| lt \| lte \| in \| not_in \| like \| not_like \| between \| is_null \| is_not_null |  | `src/types/analytics.types.ts` |
-| … +134 linhas — lista completa em `context.json` | | | |
+| … +138 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
