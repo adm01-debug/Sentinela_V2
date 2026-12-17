@@ -4,9 +4,9 @@
 |---|---|
 | nome | analyze-activity |
 | status | ACTIVE |
-| versão | 476 |
+| versão | 477 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_fb38a1b3-656a-4db8-9547-e1d1e006969b_476/source/supabase/functions/analyze-activity/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_fb38a1b3-656a-4db8-9547-e1d1e006969b_477/source/supabase/functions/analyze-activity/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/analyze-activity |
 | fonte no repo | `supabase/functions/analyze-activity/` |
