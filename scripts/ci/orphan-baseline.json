@@ -57,7 +57,6 @@
     "src/utils/browser.ts",
     "src/utils/date.ts",
     "src/utils/number.ts",
-    "src/utils/string.ts",
-    "src/utils/validation.ts"
+    "src/utils/string.ts"
   ]
 }

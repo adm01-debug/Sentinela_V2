@@ -22,6 +22,9 @@ export function mascararCpf(cpf: string | null | undefined): string | null {
   if (!cpf) return null;
   const digitos = String(cpf).replace(/\D/g, "");
   if (digitos.length !== 11) return null;
+  // Documento com todos os digitos iguais tem 11 digitos mas nunca e CPF
+  // real: mascarar daria a impressao de identificador confiavel.
+  if (/^(\d)\1{10}$/.test(digitos)) return null;
   return `${digitos.slice(0, 3)}.***.***-${digitos.slice(9)}`;
 }
 

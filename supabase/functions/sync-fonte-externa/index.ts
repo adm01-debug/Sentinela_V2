@@ -2,14 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, handleCors } from "../_shared/cors.ts";
 import { requireCronOrServiceRole } from "../_shared/auth.ts";
-import {
-  FONTES_VALIDAS,
-  fonteValida,
-  mascararCpf,
-  nomeDasVariaveis,
-  paraTexto,
-  type Fonte,
-} from "./syncRules.ts";
+import { FONTES_VALIDAS, cpfPlausivel, fonteValida, mascararCpf, nomeDasVariaveis, paraTexto, type Fonte } from "./syncRules.ts";
 
 /**
  * Forma minima do client que precisamos. Tipar como `SupabaseClient` de uma
@@ -357,7 +350,9 @@ async function sincronizarDepartamentoPessoal(
       origem_id: origemId,
       nome,
       email_corporativo: c.email_corporativo ?? null,
-      cpf_mascarado: mascararCpf(c.cpf as string | undefined),
+      cpf_mascarado: cpfPlausivel(c.cpf as string | undefined)
+        ? mascararCpf(c.cpf as string | undefined)
+        : null,
       cargo: c.cargo_nome ?? null,
       departamento: c.departamento_nome ?? null,
       data_admissao: c.data_admissao ?? null,

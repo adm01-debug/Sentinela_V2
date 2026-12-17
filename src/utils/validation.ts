@@ -1,7 +1,7 @@
-export const isEmail = (value): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-export const isCPF = (cpf): boolean => {
+export const isEmail = (value: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+export const isCPF = (cpf: string): boolean => {
   const clean = cpf.replace(/\D/g, '');
-  if (clean.length !== 11 || /^(\d)+$/.test(clean)) return false;
+  if (clean.length !== 11 || /^(\d)\1{10}$/.test(clean)) return false;
   let sum = 0, rest;
   for (let i = 1; i <= 9; i++) sum += parseInt(clean[i - 1]) * (11 - i);
   rest = (sum * 10) % 11;
@@ -13,9 +13,9 @@ export const isCPF = (cpf): boolean => {
   if (rest === 10 || rest === 11) rest = 0;
   return rest === parseInt(clean[10]);
 };
-export const isCNPJ = (cnpj): boolean => {
+export const isCNPJ = (cnpj: string): boolean => {
   const clean = cnpj.replace(/\D/g, '');
-  if (clean.length !== 14 || /^(\d)\1+$/.test(clean)) return false;
+  if (clean.length !== 14 || /^(\d)\1{13}$/.test(clean)) return false;
   const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
   const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
   let sum = 0;
@@ -29,6 +29,6 @@ export const isCNPJ = (cnpj): boolean => {
   if (d2 > 9) d2 = 0;
   return parseInt(clean[13]) === d2;
 };
-export const isPhone = (phone): boolean => /^\+?[\d\s()-]{10,}$/.test(phone);
-export const isURL = (url): boolean => { try { new URL(url); return true; } catch { return false; } };
-export const isStrongPassword = (pwd): boolean => pwd.length >= 8 && /[A-Z]/.test(pwd) && /[a-z]/.test(pwd) && /\d/.test(pwd);
+export const isPhone = (phone: string): boolean => /^\+?[\d\s()-]{10,}$/.test(phone);
+export const isURL = (url: string): boolean => { try { new URL(url); return true; } catch { return false; } };
+export const isStrongPassword = (pwd: string): boolean => pwd.length >= 8 && /[A-Z]/.test(pwd) && /[a-z]/.test(pwd) && /\d/.test(pwd);
