@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c7750899ad3fba8f0581a455f52038b938253ff8",
+  "sha": "bfcbef0a0fddc0d4b7e188ef5da18e0fca946549",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 10:11 UTC",
-  "files_total": 1755,
-  "code_files": 1404,
-  "code_lines": 224972
+  "generated_at": "2026-12-17 10:22 UTC",
+  "files_total": 1761,
+  "code_files": 1410,
+  "code_lines": 225684
  },
  "version": "1.3.2",
- "facts_hash": "c373f76d864865a5",
+ "facts_hash": "e339bcd3ca08b150",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 645,
+   ".ts": 651,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -30296,13 +30296,9 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "behavioral_baselines",
-     "click_logs",
      "cron_secrets",
-     "dlp_incidents",
      "edge_function_logs",
-     "employees",
-     "keystroke_logs",
-     "security_violations"
+     "employees"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -30311,7 +30307,9 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [],
+    "errors": [
+     "${fonte.tabela}: ${error.message}"
+    ],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -30373,7 +30371,7 @@
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    },
    {
     "name": "delete-user-data",
@@ -36277,8 +36275,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 195,
-   "lines": 32155,
+   "files": 201,
+   "lines": 32867,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36379,15 +36377,15 @@
     "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit",
     "serve.ts: serve",
     "patternRules.ts: FaixaHoraria, PERIODO_PADRAO_DIAS, PERIODO_MAXIMO_DIAS, normalizarPeriodo, inicioDaJanela, FUSO_ANALISE",
+    "baselineRules.ts: PAGINA_EMPLOYEES, TETO_EMPLOYEES, padraoDeBusca, nomeCombina, filtrarPorNome, BaselineGravavel",
     "geoRules.ts: Ponto, RAIO_TERRA_METROS, distanciaMetros, pontoDentroDoPoligono, pontoDentroDoRaio, anelExterno",
+    "retentionRules.ts: MAX_ROWS_PER_TARGET, ResultadoAlvo, SituacaoAlvo, situacaoDoAlvo, linhasApagadas, ResumoExecucao",
     "index.ts: handleRequest",
     "auth.ts: requireUserOrServiceRole, callerCompanyId",
     "db.ts: Row, Call, state, resetState, createClient, deletes",
     "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit",
     "serve.ts: serve",
-    "policySyncRules.ts: TETO_CAPTURA_MINUTOS, PISO_CAPTURA_MINUTOS, CAPTURA_PADRAO_MINUTOS, TETO_PATTERN, TETO_ITENS_SCOPE, TETO_ITENS_KEYWORDS",
-    "disputeRules.ts: SLA_HOURS, WARNING_H, CRITICAL_H, DEDUP_HOURS, SeveridadeContestacao, severidadeDeSla",
-    "retention.ts: RetentionPolicy, cutoffIso, splitPolicies, globalCompanyFilter"
+    "policySyncRules.ts: TETO_CAPTURA_MINUTOS, PISO_CAPTURA_MINUTOS, CAPTURA_PADRAO_MINUTOS, TETO_PATTERN, TETO_ITENS_SCOPE, TETO_ITENS_KEYWORDS"
    ],
    "docs": [
     "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
@@ -36473,18 +36471,18 @@
     "supabase/functions/behavior-pattern/index.ts",
     "supabase/functions/behavior-pattern/patternRules.ts",
     "supabase/functions/behavior-pattern/patternRules_test.ts",
+    "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
+    "supabase/functions/behavioral-baseline-builder/baselineRules_test.ts",
     "supabase/functions/behavioral-baseline-builder/index.ts",
     "supabase/functions/check-geofence/contract_test.ts",
     "supabase/functions/check-geofence/geoRules.ts",
     "supabase/functions/check-geofence/geoRules_test.ts",
     "supabase/functions/check-geofence/index.ts",
     "supabase/functions/data-retention-enforcer/index.ts",
+    "supabase/functions/data-retention-enforcer/retentionRules.ts",
+    "supabase/functions/data-retention-enforcer/retentionRules_test.ts",
     "supabase/functions/delete-user-data/behavior_test.ts",
-    "supabase/functions/delete-user-data/contract_test.ts",
-    "supabase/functions/delete-user-data/index.ts",
-    "supabase/functions/delete-user-data/test_stubs/auth.ts",
-    "supabase/functions/delete-user-data/test_stubs/db.ts",
-    "supabase/functions/delete-user-data/test_stubs/rate_limiting.ts"
+    "supabase/functions/delete-user-data/contract_test.ts"
    ]
   },
   {
@@ -36770,7 +36768,6 @@
      "src/hooks/useDailyJourney.ts",
      "src/hooks/useMonitoringPage.ts",
      "supabase/functions/analyze-activity/index.ts",
-     "supabase/functions/behavioral-baseline-builder/index.ts",
      "supabase/functions/risk-score-calculator/index.ts"
     ],
     "insert": [
@@ -36967,7 +36964,6 @@
      "src/hooks/useMitreMappingPage.ts",
      "src/hooks/useSecurityPosture.ts",
      "src/pages/admin/DLPIncidentsPage.tsx",
-     "supabase/functions/behavioral-baseline-builder/index.ts",
      "supabase/functions/dlp-incident-report/index.ts",
      "supabase/functions/ingest-file-transfer/index.ts",
      "supabase/functions/risk-score-calculator/index.ts"
@@ -37397,7 +37393,6 @@
      "src/test/data-operations.test.ts",
      "supabase/functions/analyze-activity/index.ts",
      "supabase/functions/behavior-pattern/index.ts",
-     "supabase/functions/behavioral-baseline-builder/index.ts",
      "supabase/functions/generate-insights/index.ts",
      "supabase/functions/generate-report/index.ts",
      "supabase/functions/natural-language-query/index.ts",
@@ -37935,7 +37930,6 @@
      "src/services/notificationService.ts",
      "src/test/data-operations.test.ts",
      "supabase/functions/acknowledge-violation/index.ts",
-     "supabase/functions/behavioral-baseline-builder/index.ts",
      "supabase/functions/generate-insights/index.ts",
      "supabase/functions/generate-report/index.ts",
      "supabase/functions/natural-language-query/index.ts",
@@ -40297,6 +40291,10 @@
    },
    {
     "file": "src/test/data-contract.test.ts",
+    "count": 1
+   },
+   {
+    "file": "supabase/functions/behavioral-baseline-builder/index.ts",
     "count": 1
    },
    {
@@ -42907,6 +42905,11 @@
     "values": "pt-BR | en-US | es"
    },
    {
+    "file": "supabase/functions/data-retention-enforcer/retentionRules.ts",
+    "name": "SituacaoAlvo",
+    "values": "ok | vazio | truncado | erro"
+   },
+   {
     "file": "supabase/functions/escalate-dispute-sla/disputeRules.ts",
     "name": "SeveridadeContestacao",
     "values": "warning | critical | breached"
@@ -44862,6 +44865,10 @@
     "msg": "Invalid screenshot data"
    },
    {
+    "file": "supabase/functions/behavioral-baseline-builder/index.ts",
+    "msg": "${fonte.tabela}: ${error.message}"
+   },
+   {
     "file": "supabase/functions/check-geofence/geoRules_test.ts",
     "msg": "${msg}: esperado ${JSON.stringify(esperado)}, veio ${JSON.stringify(actual)}"
    },
@@ -46222,6 +46229,18 @@
     "text": "a regra disparava sozinha (falso positivo de \"burnout\"). Agora a comparacao"
    },
    {
+    "file": "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
+    "text": "* Mantem apenas as linhas cujo `employee_name` e do colaborador. */"
+   },
+   {
+    "file": "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
+    "text": "* Nome vazio nao identifica ninguem: nao pode virar baseline nem consulta. */"
+   },
+   {
+    "file": "supabase/functions/behavioral-baseline-builder/index.ts",
+    "text": "Fonte ilegivel nao pode virar \"sem atividade\": pular o colaborador"
+   },
+   {
     "file": "supabase/functions/check-geofence/geoRules.ts",
     "text": "estava no limite."
    },
@@ -46240,6 +46259,14 @@
    {
     "file": "supabase/functions/data-retention-enforcer/index.ts",
     "text": "Seleciona os ids antes de apagar: `delete().select('id')` sem limite"
+   },
+   {
+    "file": "supabase/functions/data-retention-enforcer/retentionRules.ts",
+    "text": "- O log gravava sempre `200`, entao uma falha sistematica de permissao ou de"
+   },
+   {
+    "file": "supabase/functions/data-retention-enforcer/retentionRules.ts",
+    "text": "* Uma linha por (tipo, empresa, cutoff): o plano nao pode aplicar a mesma coisa duas vezes. */"
    },
    {
     "file": "supabase/functions/delete-user-data/behavior_test.ts",
@@ -46564,6 +46591,10 @@
    {
     "file": "supabase/functions/send-whatsapp/index.ts",
     "text": "Validation Schemas"
+   },
+   {
+    "file": "supabase/functions/siem-forwarder/forwardRules.ts",
+    "text": "* Regra: toda vez que um evento se perde, a execucao nao e sucesso. O codigo"
    },
    {
     "file": "supabase/functions/siem-forwarder/index.ts",
@@ -55189,6 +55220,16 @@
     "value": "\"America/Sao_Paulo\""
    },
    {
+    "file": "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
+    "name": "PAGINA_EMPLOYEES",
+    "value": "1000"
+   },
+   {
+    "file": "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
+    "name": "TETO_EMPLOYEES",
+    "value": "20000"
+   },
+   {
     "file": "supabase/functions/behavioral-baseline-builder/index.ts",
     "name": "BASELINE_DAYS",
     "value": "30"
@@ -55214,7 +55255,7 @@
     "value": "0.01"
    },
    {
-    "file": "supabase/functions/data-retention-enforcer/index.ts",
+    "file": "supabase/functions/data-retention-enforcer/retentionRules.ts",
     "name": "MAX_ROWS_PER_TARGET",
     "value": "5000"
    },
@@ -61100,6 +61141,12 @@
     "name": "destinatariosValidos",
     "params": "valor: unknown",
     "body": "const lista = Array.isArray(valor) ? valor : typeof valor === \"string\" ? [valor] : []; const vistos = new Set<string>(); const saida: string[] = []; for (const item of lista) { const email = texto(item).toLowerCase(); if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) continue; if (vistos.has(email)) continue; vistos.add(email); saida.push(email); if (saida.length >= 50) break; } return saida;"
+   },
+   {
+    "file": "supabase/functions/siem-forwarder/forwardRules.ts",
+    "name": "taxaDeEntrega",
+    "params": "c: Pick<ContagemDrenagem, \"picked\" | \"sent\">",
+    "body": "if (c.picked <= 0) return null; const pct = (Math.max(0, c.sent) / c.picked) * 100; return Math.round(pct * 10) / 10;"
    },
    {
     "file": "supabase/functions/slack-fallback-test/fallbackRules.ts",
@@ -87288,16 +87335,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/admin/DisasterRecoveryPage.tsx",
-     "compara:src/pages/admin/IceDiagnosticsPage.tsx",
-     "compara:src/utils/escalationAuditPdf.ts",
-     "escreve:src/hooks/useDisasterRecovery.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useRealtime.ts"
@@ -87827,6 +87864,13 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/test/data-contract.test.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "supabase/functions/behavioral-baseline-builder/index.ts"
     ]
    },
    {
@@ -118029,28 +118073,47 @@
    "path": "supabase/functions/behavior-pattern/patternRules_test.ts",
    "lines": 158
   },
+  "supabase/functions/behavioral-baseline-builder/baselineRules.ts": {
+   "path": "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
+   "lines": 113,
+   "exports": [
+    "const PAGINA_EMPLOYEES",
+    "const TETO_EMPLOYEES",
+    "function padraoDeBusca",
+    "function nomeCombina",
+    "function filtrarPorNome",
+    "interface BaselineGravavel",
+    "function featuresGravaveis",
+    "function faixasDePagina",
+    "function nomeUtilizavel",
+    "interface ResumoBaseline",
+    "function resumoDaExecucao"
+   ],
+   "params": [
+    {
+     "name": "PAGINA_EMPLOYEES",
+     "value": "1000"
+    },
+    {
+     "name": "TETO_EMPLOYEES",
+     "value": "20000"
+    }
+   ],
+   "rule_comments": [
+    "* Mantem apenas as linhas cujo `employee_name` e do colaborador. */",
+    "* Nome vazio nao identifica ninguem: nao pode virar baseline nem consulta. */"
+   ]
+  },
+  "supabase/functions/behavioral-baseline-builder/baselineRules_test.ts": {
+   "path": "supabase/functions/behavioral-baseline-builder/baselineRules_test.ts",
+   "lines": 96
+  },
   "supabase/functions/behavioral-baseline-builder/index.ts": {
    "path": "supabase/functions/behavioral-baseline-builder/index.ts",
-   "lines": 194,
+   "lines": 266,
    "tables": [
     {
      "table": "employees",
-     "op": "select"
-    },
-    {
-     "table": "keystroke_logs",
-     "op": "select"
-    },
-    {
-     "table": "click_logs",
-     "op": "select"
-    },
-    {
-     "table": "dlp_incidents",
-     "op": "select"
-    },
-    {
-     "table": "security_violations",
      "op": "select"
     },
     {
@@ -118064,30 +118127,15 @@
      "id",
      "name",
      "status"
-    ],
-    "keystroke_logs": [
-     "employee_name",
-     "keystrokes_count",
-     "recorded_at"
-    ],
-    "click_logs": [
-     "app_name",
-     "employee_name",
-     "recorded_at"
-    ],
-    "dlp_incidents": [
-     "detected_at",
-     "employee_name"
-    ],
-    "security_violations": [
-     "created_at",
-     "employee_name",
-     "screenshot_url"
     ]
    },
+   "dyn_from": 1,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "errors": [
+    "${fonte.tabela}: ${error.message}"
    ],
    "params": [
     {
@@ -118109,6 +118157,9 @@
      "value": "active",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "Fonte ilegivel nao pode virar \"sem atividade\": pular o colaborador"
    ],
    "temporal": [
     "const since = new Date(Date.now() - BASELINE_DAYS * 24 * 60 * 60 * 1000).toISOString();"
@@ -118288,7 +118339,7 @@
   },
   "supabase/functions/data-retention-enforcer/index.ts": {
    "path": "supabase/functions/data-retention-enforcer/index.ts",
-   "lines": 210,
+   "lines": 213,
    "tables": [
     {
      "table": "data_retention_policies",
@@ -118308,6 +118359,34 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
+   "rule_comments": [
+    "* Antes desta funcao, dos seis `data_type` aceitos pela tabela apenas dois",
+    "e `security_violations` cresciam sem limite, e a politica que o admin",
+    "Seleciona os ids antes de apagar: `delete().select('id')` sem limite"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/data-retention-enforcer/retentionRules.ts": {
+   "path": "supabase/functions/data-retention-enforcer/retentionRules.ts",
+   "lines": 147,
+   "exports": [
+    "const MAX_ROWS_PER_TARGET",
+    "interface ResultadoAlvo",
+    "type SituacaoAlvo",
+    "function situacaoDoAlvo",
+    "function linhasApagadas",
+    "interface ResumoExecucao",
+    "function resumoDaExecucao",
+    "function alvosUnicos",
+    "function ehDryRun",
+    "function escopoDaEntrada"
+   ],
+   "enums": [
+    {
+     "name": "SituacaoAlvo",
+     "values": "ok | vazio | truncado | erro"
+    }
+   ],
    "params": [
     {
      "name": "MAX_ROWS_PER_TARGET",
@@ -118315,11 +118394,13 @@
     }
    ],
    "rule_comments": [
-    "* Antes desta funcao, dos seis `data_type` aceitos pela tabela apenas dois",
-    "e `security_violations` cresciam sem limite, e a politica que o admin",
-    "Seleciona os ids antes de apagar: `delete().select('id')` sem limite"
-   ],
-   "uses_service_role": true
+    "- O log gravava sempre `200`, entao uma falha sistematica de permissao ou de",
+    "* Uma linha por (tipo, empresa, cutoff): o plano nao pode aplicar a mesma coisa duas vezes. */"
+   ]
+  },
+  "supabase/functions/data-retention-enforcer/retentionRules_test.ts": {
+   "path": "supabase/functions/data-retention-enforcer/retentionRules_test.ts",
+   "lines": 141
   },
   "supabase/functions/delete-user-data/behavior_test.ts": {
    "path": "supabase/functions/delete-user-data/behavior_test.ts",
@@ -121837,9 +121918,34 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/siem-forwarder/forwardRules.ts": {
+   "path": "supabase/functions/siem-forwarder/forwardRules.ts",
+   "lines": 70,
+   "exports": [
+    "interface ContagemDrenagem",
+    "interface ResumoDrenagem",
+    "function taxaDeEntrega",
+    "function resumoDaDrenagem",
+    "function mensagemDePerda"
+   ],
+   "rule_comments": [
+    "* Regra: toda vez que um evento se perde, a execucao nao e sucesso. O codigo"
+   ],
+   "calc_fns": [
+    {
+     "name": "taxaDeEntrega",
+     "params": "c: Pick<ContagemDrenagem, \"picked\" | \"sent\">",
+     "body": "if (c.picked <= 0) return null; const pct = (Math.max(0, c.sent) / c.picked) * 100; return Math.round(pct * 10) / 10;"
+    }
+   ]
+  },
+  "supabase/functions/siem-forwarder/forwardRules_test.ts": {
+   "path": "supabase/functions/siem-forwarder/forwardRules_test.ts",
+   "lines": 63
+  },
   "supabase/functions/siem-forwarder/index.ts": {
    "path": "supabase/functions/siem-forwarder/index.ts",
-   "lines": 361,
+   "lines": 368,
    "tables": [
     {
      "table": "siem_connectors",
@@ -124342,10 +124448,43 @@
   }
  },
  "git": {
-  "sha": "c7750899ad3fba8f0581a455f52038b938253ff8",
+  "sha": "bfcbef0a0fddc0d4b7e188ef5da18e0fca946549",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "bfcbef0a0",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): evento de SIEM que vai para dead letter deixa de sair como sucesso verde (#751)",
+    "files": [
+     "supabase/functions/siem-forwarder/forwardRules.ts",
+     "supabase/functions/siem-forwarder/forwardRules_test.ts",
+     "supabase/functions/siem-forwarder/index.ts"
+    ]
+   },
+   {
+    "sha": "8e57c4af3",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): expurgo de retencao para de reportar sucesso quando nao apagou nada (#750)",
+    "files": [
+     "supabase/functions/data-retention-enforcer/index.ts",
+     "supabase/functions/data-retention-enforcer/retentionRules.ts",
+     "supabase/functions/data-retention-enforcer/retentionRules_test.ts"
+    ]
+   },
+   {
+    "sha": "61156be87",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): baseline UEBA deixa de perder colaborador com acento, de misturar empresas e de apagar historico bom (#749)",
+    "files": [
+     "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
+     "supabase/functions/behavioral-baseline-builder/baselineRules_test.ts",
+     "supabase/functions/behavioral-baseline-builder/index.ts"
+    ]
+   },
    {
     "sha": "c7750899a",
     "date": "2026-12-17",
@@ -124660,39 +124799,6 @@
      "supabase/functions/sso-provision/ssoRules.ts",
      "supabase/functions/sso-provision/ssoRules_test.ts"
     ]
-   },
-   {
-    "sha": "faad1342a",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): diagnostico de ICE separa STUN de TURN e nao mistura credencial (#721)",
-    "files": [
-     "supabase/functions/webrtc-ice-config/iceRules.ts",
-     "supabase/functions/webrtc-ice-config/iceRules_test.ts",
-     "supabase/functions/webrtc-ice-config/index.ts"
-    ]
-   },
-   {
-    "sha": "d4cbd1a16",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): mcp-query para de aceitar limit negativo e varredura ilimitada (#720)",
-    "files": [
-     "supabase/functions/mcp-query/index.ts",
-     "supabase/functions/mcp-query/mcpRules.ts",
-     "supabase/functions/mcp-query/mcpRules_test.ts"
-    ]
-   },
-   {
-    "sha": "aa8b21da2",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "test(edges): prova o mascaramento de CPF e o roteamento das fontes externas (#719)",
-    "files": [
-     "supabase/functions/sync-fonte-externa/index.ts",
-     "supabase/functions/sync-fonte-externa/syncRules.ts",
-     "supabase/functions/sync-fonte-externa/syncRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -124711,6 +124817,42 @@
    [
     "supabase/functions/check-geofence/index.ts",
     2
+   ],
+   [
+    "supabase/functions/siem-forwarder/forwardRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/siem-forwarder/forwardRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/siem-forwarder/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/data-retention-enforcer/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/data-retention-enforcer/retentionRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/data-retention-enforcer/retentionRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/behavioral-baseline-builder/baselineRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/behavioral-baseline-builder/index.ts",
+    1
    ],
    [
     "supabase/functions/slack-mttr-monitor/index.ts",
@@ -124738,42 +124880,6 @@
    ],
    [
     "supabase/functions/send-scheduled-report/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-scheduled-report/scheduledReportRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-scheduled-report/scheduledReportRules_test.ts",
-    1
-   ],
-   [
-    "desktop-agent/src/services/dlp/policySync.ts",
-    1
-   ],
-   [
-    "desktop-agent/src/services/screenshot.ts",
-    1
-   ],
-   [
-    "supabase/functions/dlp-policy-sync/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/dlp-policy-sync/policySyncRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/dlp-policy-sync/policySyncRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/generate-insights/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/generate-insights/insightRules.ts",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7750899ad` · branch `main` · 2026-12-17 10:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bfcbef0a0f` · branch `main` · 2026-12-17 10:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1237,6 +1237,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Severidade | warning \| critical \| breached | `supabase/functions/_shared/slackReplay.ts` |
 | STATUS_SEM_RETRY | 400, 403, 404, 410 | `supabase/functions/_shared/slackReplay.ts` |
 | AlertLocale | pt-BR \| en-US \| es | `supabase/functions/_shared/violationEmail.ts` |
+| SituacaoAlvo | ok \| vazio \| truncado \| erro | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
 | SeveridadeContestacao | warning \| critical \| breached | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | RECURSOS_PERMITIDOS | "employees", "activities", "violations", "devices", "keystroke_logs", "click_logs", | `supabase/functions/export-data/exportRules.ts` |
 | COLUNAS_FILTRAVEIS | "id", "agent_id", "device_id", "severity", "status" | `supabase/functions/export-data/exportRules.ts` |
@@ -2208,6 +2209,10 @@ _nenhum item encontrado_
   ```
   const lista = Array.isArray(valor) ? valor : typeof valor === "string" ? [valor] : []; const vistos = new Set<string>(); const saida: string[] = []; for (const item of lista) { const email = texto(item).toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) continue; if (vistos.has(email)) continue; vistos.add(email); saida.push(email); if (saida.length >= 50) break; } return saida;
   ```
+- **taxaDeEntrega(c: Pick<ContagemDrenagem, "picked" | "sent">)** — `supabase/functions/siem-forwarder/forwardRules.ts`
+  ```
+  if (c.picked <= 0) return null; const pct = (Math.max(0, c.sent) / c.picked) * 100; return Math.round(pct * 10) / 10;
+  ```
 - **destinatariosValidos(bruto: unknown)** — `supabase/functions/slack-fallback-test/fallbackRules.ts`
   ```
   const lista = Array.isArray(bruto) ? bruto : typeof bruto === "string" ? [bruto] : []; const vistos = new Set<string>(); const saida: string[] = []; for (const item of lista) { if (typeof item !== "string") continue; const email = item.trim().toLowerCase(); if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(email)) continue; if (vistos.has(email)) continue; vistos.add(email); saida.push(email); } return saida;
@@ -2432,12 +2437,14 @@ _nenhum item encontrado_
 | `PERIODO_PADRAO_DIAS` | `30` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `PERIODO_MAXIMO_DIAS` | `366` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `FUSO_ANALISE` | `"America/Sao_Paulo"` | `supabase/functions/behavior-pattern/patternRules.ts` |
+| `PAGINA_EMPLOYEES` | `1000` | `supabase/functions/behavioral-baseline-builder/baselineRules.ts` |
+| `TETO_EMPLOYEES` | `20000` | `supabase/functions/behavioral-baseline-builder/baselineRules.ts` |
 | `BASELINE_DAYS` | `30` | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | `MIN_SAMPLES` | `7` | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | `ROW_LIMIT` | `10000` | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | `RAIO_TERRA_METROS` | `6371000` | `supabase/functions/check-geofence/geoRules.ts` |
 | `TOLERANCIA_METROS` | `0.01` | `supabase/functions/check-geofence/geoRules.ts` |
-| `MAX_ROWS_PER_TARGET` | `5000` | `supabase/functions/data-retention-enforcer/index.ts` |
+| `MAX_ROWS_PER_TARGET` | `5000` | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
 | `FINGERPRINT_ROW_LIMIT` | `5000` | `supabase/functions/dlp-policy-sync/index.ts` |
 | `TETO_CAPTURA_MINUTOS` | `1440` | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
 | `PISO_CAPTURA_MINUTOS` | `1` | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
@@ -3023,7 +3030,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +277 linhas — lista completa em `context.json` | |
+| … +278 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3621,11 +3628,16 @@ _nenhum item encontrado_
 | VALIDATION SCHEMAS | `supabase/functions/agent-collector/index.ts` |
 | desse bloco, nao o maximo global. | `supabase/functions/behavior-pattern/patternRules.ts` |
 | a regra disparava sozinha (falso positivo de "burnout"). Agora a comparacao | `supabase/functions/behavior-pattern/patternRules.ts` |
+| * Mantem apenas as linhas cujo `employee_name` e do colaborador. */ | `supabase/functions/behavioral-baseline-builder/baselineRules.ts` |
+| * Nome vazio nao identifica ninguem: nao pode virar baseline nem consulta. */ | `supabase/functions/behavioral-baseline-builder/baselineRules.ts` |
+| Fonte ilegivel nao pode virar "sem atividade": pular o colaborador | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | estava no limite. | `supabase/functions/check-geofence/geoRules.ts` |
 | * Regra que faltava: a distancia de uma violacao de cerca OBRIGATORIA e medida | `supabase/functions/check-geofence/geoRules.ts` |
 | * Antes desta funcao, dos seis `data_type` aceitos pela tabela apenas dois | `supabase/functions/data-retention-enforcer/index.ts` |
 | e `security_violations` cresciam sem limite, e a politica que o admin | `supabase/functions/data-retention-enforcer/index.ts` |
 | Seleciona os ids antes de apagar: `delete().select('id')` sem limite | `supabase/functions/data-retention-enforcer/index.ts` |
+| - O log gravava sempre `200`, entao uma falha sistematica de permissao ou de | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
+| * Uma linha por (tipo, empresa, cutoff): o plano nao pode aplicar a mesma coisa duas vezes. */ | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
 | rate limit compartilhados) sao trocadas por stubs via import map | `supabase/functions/delete-user-data/behavior_test.ts` |
 | Jornada de trabalho tem guarda legal propria: NAO deve ser apagada. | `supabase/functions/delete-user-data/behavior_test.ts` |
 | Erro real (permissao, FK) TEM de continuar reprovando: senao o titular recebe | `supabase/functions/delete-user-data/behavior_test.ts` |
@@ -3707,6 +3719,7 @@ _nenhum item encontrado_
 | 2026-12-03 e quinta (getDay 4). Segunda (1) deve cair em 07/12. | `supabase/functions/send-scheduled-report/scheduledReportRules_test.ts` |
 | O schema v1 aceita body sem event_type, mas sem ele o evento nao pode ser | `supabase/functions/send-webhook/index.ts` |
 | Validation Schemas | `supabase/functions/send-whatsapp/index.ts` |
+| * Regra: toda vez que um evento se perde, a execucao nao e sucesso. O codigo | `supabase/functions/siem-forwarder/forwardRules.ts` |
 | Nao deve acontecer: a janela foi montada a partir dos conectores | `supabase/functions/siem-forwarder/index.ts` |
 | O erro deste update NAO pode ser engolido: POST entregue com | `supabase/functions/siem-forwarder/index.ts` |
 | Aplica throttle (~300ms entre envios) para respeitar rate limit do Slack. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
