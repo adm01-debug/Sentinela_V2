@@ -54,6 +54,7 @@ function query(tabela: string) {
   let acao: "select" | "update" | "insert" = "select";
   let valores: Row | Row[] | null = null;
   let quantos: "many" | "single" | "maybeSingle" = "many";
+  let limite: number | null = null;
 
   const casar = (linha: Row) =>
     filtros.every((f) =>
@@ -121,6 +122,8 @@ function query(tabela: string) {
       return { data: resultado[0] ?? null, error: null };
     }
 
+    if (limite !== null) resultado = resultado.slice(0, limite);
+
     return { data: resultado, error: null, count: resultado.length };
   };
 
@@ -154,6 +157,10 @@ function query(tabela: string) {
       valores = entradas;
       return builder;
     },
+    limit(n: number) {
+      limite = n;
+      return builder;
+    },
     single() {
       quantos = "single";
       return builder;
@@ -167,9 +174,23 @@ function query(tabela: string) {
   return builder;
 }
 
+export const storage: {
+  uploads: { bucket: string; path: string; bytes: Uint8Array; contentType?: string }[];
+} = {
+  uploads: [],
+};
+
 export function createClient() {
   return {
     from: (tabela: string) => query(tabela),
+    storage: {
+      from: (bucket: string) => ({
+        upload: (path: string, bytes: Uint8Array, opcoes?: { contentType?: string }) => {
+          storage.uploads.push({ bucket, path, bytes, contentType: opcoes?.contentType });
+          return Promise.resolve({ data: { path }, error: null });
+        },
+      }),
+    },
     // get_user_company_id e o unico rpc que _shared/auth usa para o tenant.
     rpc: (fn: string) =>
       Promise.resolve({

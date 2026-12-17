@@ -1,10 +1,11 @@
 import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import { resetState, state } from "./test_stubs/db.ts";
+import { resetState, state, storage } from "./test_stubs/db.ts";
 import { handleRequest } from "./index.ts";
 
 const CHAVE = "chave-coletor-123456";
 
 function bancoCom(opcoes: { ativa?: boolean; funcionarios?: unknown[] } = {}) {
+  storage.uploads = [];
   resetState({
     agent_keys: [
       {
@@ -76,19 +77,23 @@ Deno.test("captura PNG e gravada com o MIME correto e pasta do funcionario", asy
     req({
       data_type: "screenshot",
       data: { image_base64: btoa(String.fromCharCode(...png)) },
-    }),
+    })
   );
   assertEquals(res.status, 200);
   const gravadas = state.tables.screen_captures ?? [];
   assertEquals(gravadas.length, 1);
   assertEquals(String(gravadas[0].capture_url).startsWith("emp-1/k1/"), true);
   assertEquals(String(gravadas[0].capture_url).endsWith(".png"), true);
+  assertEquals(storage.uploads.length, 1);
+  assertEquals(storage.uploads[0].contentType, "image/png");
 });
 
 Deno.test("captura acima do teto devolve 413 sem gravar", async () => {
   bancoCom();
   const gigante = "A".repeat(11 * 1024 * 1024);
-  const res = await handleRequest(req({ data_type: "screenshot", data: { image_base64: gigante } }));
+  const res = await handleRequest(
+    req({ data_type: "screenshot", data: { image_base64: gigante } })
+  );
   assertEquals(res.status, 413);
   assertEquals((await res.json()).motivo, "grande_demais");
   assertEquals((state.tables.screen_captures ?? []).length, 0);
@@ -97,7 +102,7 @@ Deno.test("captura acima do teto devolve 413 sem gravar", async () => {
 Deno.test("base64 invalido devolve 422", async () => {
   bancoCom();
   const res = await handleRequest(
-    req({ data_type: "screenshot", data: { image_base64: "nao-e-base64!!!" } }),
+    req({ data_type: "screenshot", data: { image_base64: "nao-e-base64!!!" } })
   );
   assertEquals(res.status, 422);
 });
@@ -106,7 +111,7 @@ Deno.test("estacao sem funcionario vinculado usa a pasta da chave", async () => 
   bancoCom({ funcionarios: [] });
   const png = [0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4];
   const res = await handleRequest(
-    req({ data_type: "screenshot", data: { image_base64: btoa(String.fromCharCode(...png)) } }),
+    req({ data_type: "screenshot", data: { image_base64: btoa(String.fromCharCode(...png)) } })
   );
   assertEquals(res.status, 200);
   const gravadas = state.tables.screen_captures ?? [];
@@ -120,9 +125,7 @@ Deno.test("homonimo na empresa nao deixa a estacao sem vinculo", async () => {
       { id: "emp-2", name: "Ana Silva", company_id: "c1" },
     ],
   });
-  const res = await handleRequest(
-    req({ data_type: "keystroke", data: { total_keystrokes: 40 } }),
-  );
+  const res = await handleRequest(req({ data_type: "keystroke", data: { total_keystrokes: 40 } }));
   assertEquals(res.status, 200);
   const gravados = state.tables.keystroke_logs ?? [];
   assertEquals(gravados.length, 1);
@@ -131,7 +134,7 @@ Deno.test("homonimo na empresa nao deixa a estacao sem vinculo", async () => {
 Deno.test("evento sem heartbeat obrigatorio ainda grava o dado", async () => {
   bancoCom();
   const res = await handleRequest(
-    req({ data_type: "activity", data: { keystrokes: 10, idle_time: 5 } }),
+    req({ data_type: "activity", data: { keystrokes: 10, idle_time: 5 } })
   );
   assertEquals(res.status, 200);
   assertEquals((state.tables.keystroke_logs ?? []).length, 1);

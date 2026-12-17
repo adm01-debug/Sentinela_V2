@@ -62,10 +62,7 @@ Deno.test("statusDaRecusa mapeia 413 so para tamanho", () => {
 Deno.test("mimeDaCaptura fareja PNG, JPEG e WebP", () => {
   assertEquals(mimeDaCaptura(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4])), "image/png");
   assertEquals(mimeDaCaptura(new Uint8Array([0xff, 0xd8, 0xff, 1])), "image/jpeg");
-  assertEquals(
-    mimeDaCaptura(new Uint8Array([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0])),
-    "image/webp"
-  );
+  assertEquals(mimeDaCaptura(new Uint8Array([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0])), "image/webp");
   assertEquals(mimeDaCaptura(new Uint8Array([1, 2])), "application/octet-stream");
 });
 
@@ -81,13 +78,8 @@ Deno.test("caminhoDaCaptura usa o funcionario quando existe", () => {
 });
 
 Deno.test("caminhoDaCaptura separa estacoes sem funcionario", () => {
-  assertEquals(
-    caminhoDaCaptura(null, "k1", 1700000000000, "jpg"),
-    "chave-k1/k1/1700000000000.jpg"
-  );
-  assert(
-    caminhoDaCaptura(null, "k1", 1, "jpg") !== caminhoDaCaptura(null, "k2", 1, "jpg")
-  );
+  assertEquals(caminhoDaCaptura(null, "k1", 1700000000000, "jpg"), "chave-k1/k1/1700000000000.jpg");
+  assert(caminhoDaCaptura(null, "k1", 1, "jpg") !== caminhoDaCaptura(null, "k2", 1, "jpg"));
 });
 
 Deno.test("caminhoDaCaptura limpa caractere perigoso do id", () => {
@@ -121,9 +113,16 @@ Deno.test("nomeDoFuncionario apara e recusa invalido", () => {
 });
 
 Deno.test("identificadorDeCota separa por estacao, tipo e origem", () => {
-  assertEquals(identificadorDeCota("k1", "activity", "203.0.113.5"), "agent:k1:activity:203.0.113.5");
-  assert(identificadorDeCota("k1", "activity", null) !== identificadorDeCota("k1", "screenshot", null));
-  assert(identificadorDeCota("k1", "activity", null) !== identificadorDeCota("k2", "activity", null));
+  assertEquals(
+    identificadorDeCota("k1", "activity", "203.0.113.5"),
+    "agent:k1:activity:203.0.113.5"
+  );
+  assert(
+    identificadorDeCota("k1", "activity", null) !== identificadorDeCota("k1", "screenshot", null)
+  );
+  assert(
+    identificadorDeCota("k1", "activity", null) !== identificadorDeCota("k2", "activity", null)
+  );
 });
 
 Deno.test("identificadorDeCota neutraliza tipo e IP fora do padrao", () => {

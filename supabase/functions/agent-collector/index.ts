@@ -2,17 +2,6 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
-import {
-  caminhoDaCaptura,
-  chaveDoAgente,
-  decodificarCaptura,
-  extensaoDoMime,
-  identificadorDeCota,
-  ipDoGateway,
-  mimeDaCaptura,
-  nomeDoFuncionario,
-  statusDaRecusa,
-} from "./collectorRules.ts";
 import { Logger } from "../_shared/logger.ts";
 import {
   validateInput,
@@ -151,8 +140,7 @@ const AgentDataSchema = z.object({
 // MAIN HANDLER
 // ============================================================
 
-// Exportado para o teste de comportamento exercitar sem subir a edge.
-export async function handleRequest(req: Request, clienteExterno?: any): Promise<Response> {
+serve(async (req) => {
   const logger = new Logger("agent-collector");
 
   if (req.method === "OPTIONS") {
@@ -161,7 +149,7 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  const supabase = clienteExterno ?? createClient(supabaseUrl, supabaseKey);
+  const supabase = createClient(supabaseUrl, supabaseKey);
 
   let agentKeyId: string | undefined;
   let employeeId: string | undefined;
@@ -169,7 +157,7 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
 
   try {
     // 1. Authenticate via Agent Key
-    const agentKey = chaveDoAgente(req.headers.get("x-agent-key"));
+    const agentKey = req.headers.get("x-agent-key");
 
     if (!agentKey) {
       await logger.log(supabase, {
@@ -206,33 +194,21 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
     companyId = authData.company_id;
 
     // 2. Resolve Employee
-    const nomeFuncionario = nomeDoFuncionario(authData.employee_name);
-    if (nomeFuncionario) {
-      // `limit(1)` em vez de `.single()`: homonimo na mesma empresa devolvia
-      // erro PGRST116 e a estacao ficava sem `employee_id` em silencio, o que
-      // zerava o vinculo de presenca e de produtividade desse funcionario.
-      const { data: funcionarios } = await supabase
+    if (authData.employee_name) {
+      const { data: employee } = await supabase
         .from("employees")
         .select("id")
-        .eq("name", nomeFuncionario)
+        .eq("name", authData.employee_name)
         .eq("company_id", companyId)
-        .limit(1);
+        .single();
 
-      if (funcionarios && funcionarios.length > 0) {
-        employeeId = funcionarios[0].id;
+      if (employee) {
+        employeeId = employee.id;
       }
     }
 
-    // 3. Rate Limiting. O balde e por estacao + tipo de evento + origem: antes
-    // era um balde unico por estacao, e teclado + atividade + captura dividiam
-    // os mesmos 100 req/60 s, resultando em 429 em rajada e evento perdido.
-    const tipoDoEvento = req.headers.get("x-data-type") ?? "";
-    const rateLimitResult = await checkRateLimit(
-      identificadorDeCota(agentKeyId as string, tipoDoEvento || "geral", ipDoGateway(req)),
-      "agent-collector",
-      100,
-      60
-    );
+    // 3. Rate Limiting
+    const rateLimitResult = await checkRateLimit(`agent:${agentKeyId}`, "agent-collector", 100, 60);
     if (!rateLimitResult.allowed) {
       await logger.log(supabase, {
         status: 429,
@@ -249,15 +225,7 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
 
     // 4. Validate Input & Version
     const apiVersion = getApiVersion(req);
-    let body: unknown;
-    try {
-      body = await req.json();
-    } catch {
-      return new Response(
-        JSON.stringify({ error: "Request body is not valid JSON", code: "INVALID_JSON" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
+    const body = await req.json();
     const validation = validateInput(AgentDataSchema, body);
 
     if (!validation.success) {
@@ -284,45 +252,16 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
         if (!sValidation.success) throw new Error("Invalid screenshot data");
         const sData = sValidation.data;
 
-        // Teto e decodificacao incremental: o `atob` cru estourava memoria
-        // com captura 4K e respondia 500 para o agente.
-        const decodificada = decodificarCaptura(sData.image_base64);
-        if (!decodificada.ok) {
-          await logger.log(supabase, {
-            status: statusDaRecusa(decodificada.motivo),
-            method: req.method,
-            agent_key_id: agentKeyId,
-            company_id: companyId,
-            error_message: `image_base64 recusado: ${decodificada.motivo}`,
-          });
-          return new Response(
-            JSON.stringify({
-              error: "Invalid screenshot payload",
-              code: "INVALID_SCREENSHOT",
-              motivo: decodificada.motivo,
-            }),
-            {
-              status: statusDaRecusa(decodificada.motivo),
-              headers: { ...corsHeaders, "Content-Type": "application/json" },
-            }
-          );
-        }
-
-        const mime = mimeDaCaptura(decodificada.bytes);
-        const fileName = caminhoDaCaptura(
-          employeeId,
-          agentKeyId as string,
-          Date.now(),
-          extensaoDoMime(mime)
-        );
+        const fileName = `${employeeId || "unknown"}/${agentKeyId}/${Date.now()}.jpg`;
+        const imageBuffer = Uint8Array.from(atob(sData.image_base64), (c) => c.charCodeAt(0));
 
         const { error: uploadError } = await supabase.storage
           .from("violation-screenshots")
-          .upload(fileName, decodificada.bytes, { contentType: mime });
+          .upload(fileName, imageBuffer, { contentType: "image/jpeg" });
 
         if (!uploadError) {
           result = await supabase.from("screen_captures").insert({
-            employee_name: nomeFuncionario || "Unknown",
+            employee_name: authData.employee_name || "Unknown",
             device: agentKeyId,
             capture_url: fileName,
             window_title: sData.window_title,
@@ -358,7 +297,7 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
         const { error: incidentError } = await supabase.from("dlp_incidents").insert({
           company_id: companyId,
           agent_key_id: agentKeyId,
-          employee_name: nomeFuncionario,
+          employee_name: authData.employee_name || null,
           source_type: iData.source_type,
           action_taken: iData.action_taken,
           severity: iData.severity,
@@ -385,7 +324,7 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
         const violacao = violationFromActiveWindow(aData.active_window);
         if (violacao) {
           const { error: violErr } = await supabase.from("security_violations").insert({
-            employee_name: nomeFuncionario || "Unknown",
+            employee_name: authData.employee_name || "Unknown",
             violation_type: violacao.violation_type,
             severity: violacao.severity,
             policy_name: violacao.policy_name,
@@ -400,7 +339,7 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
         }
 
         result = await supabase.from("keystroke_logs").insert({
-          employee_name: nomeFuncionario || "Unknown",
+          employee_name: authData.employee_name || "Unknown",
           device: agentKeyId,
           keystrokes_count: aData.keystrokes || 0,
           active_time_seconds: 60 - (aData.idle_time || 0),
@@ -414,7 +353,7 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
       case "application": {
         const appData = ApplicationDataSchema.parse(data);
         result = await supabase.from("productivity_logs").insert({
-          employee_name: nomeFuncionario || "Unknown",
+          employee_name: authData.employee_name || "Unknown",
           device: agentKeyId,
           productive_time_seconds: appData.is_productive ? appData.duration_seconds || 0 : 0,
           unproductive_time_seconds:
@@ -437,7 +376,7 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
       case "url": {
         const urlData = UrlDataSchema.parse(data);
         result = await supabase.from("click_logs").insert({
-          employee_name: nomeFuncionario || "Unknown",
+          employee_name: authData.employee_name || "Unknown",
           device: agentKeyId,
           url: urlData.url,
           window_title: urlData.title,
@@ -455,7 +394,7 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
         const kData = KeystrokeDataSchema.parse(data);
         result = await supabase.from("keystroke_logs").insert(
           keystrokeRow(kData, {
-            employeeName: nomeFuncionario || "Unknown",
+            employeeName: authData.employee_name || "Unknown",
             device: agentKeyId ?? null,
             companyId: companyId ?? null,
             at: now,
@@ -468,7 +407,7 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
         const iData = IdleDataSchema.parse(data);
         result = await supabase.from("keystroke_logs").insert(
           idleRow(iData.duration_seconds, {
-            employeeName: nomeFuncionario || "Unknown",
+            employeeName: authData.employee_name || "Unknown",
             device: agentKeyId ?? null,
             companyId: companyId ?? null,
             at: now,
@@ -570,6 +509,4 @@ export async function handleRequest(req: Request, clienteExterno?: any): Promise
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-}
-
-serve((req) => handleRequest(req));
+});

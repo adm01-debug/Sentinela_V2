@@ -12,8 +12,7 @@ const BASE64_RE = /^[A-Za-z0-9+/\r\n]+={0,2}$/;
 export type RecusaBase64 = "vazio" | "invalido" | "grande_demais";
 
 export type ResultadoDecodificacao =
-  | { ok: true; bytes: Uint8Array }
-  | { ok: false; motivo: RecusaBase64 };
+  { ok: true; bytes: Uint8Array } | { ok: false; motivo: RecusaBase64 };
 
 /** Teto do texto base64 para `maxBytes`, com folga para o padding. */
 export function maxBase64Length(maxBytes: number = MAX_CAPTURA_BYTES): number {
@@ -62,13 +61,25 @@ export function statusDaRecusa(motivo: RecusaBase64): number {
  * nao abre. O sniffing pelos 4 primeiros bytes resolve os dois formatos.
  */
 export function mimeDaCaptura(bytes: Uint8Array): string {
-  if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) {
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47
+  ) {
     return "image/png";
   }
   if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
     return "image/jpeg";
   }
-  if (bytes.length >= 4 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) {
+  if (
+    bytes.length >= 4 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46
+  ) {
     return "image/webp";
   }
   return "application/octet-stream";
@@ -148,7 +159,9 @@ export function identificadorDeCota(
 }
 
 export function ipDoGateway(req: Request): string | null {
-  const bruto = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-real-ip") ??
+  const bruto =
+    req.headers.get("cf-connecting-ip") ??
+    req.headers.get("x-real-ip") ??
     (req.headers.get("x-forwarded-for") ?? "").split(",")[0];
   const ip = (bruto ?? "").trim();
   return /^[0-9a-f.:]{3,45}$/.test(ip) ? ip : null;
