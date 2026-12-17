@@ -33,7 +33,7 @@ export function isValidUUID(uuid): boolean {
  * CPF valido: 11 digitos confereis pelo digito verificador.
  */
 export function isCPF(cpf: string): boolean {
-  const clean = cpf.replace(/\D/g, '');
+  const clean = cpf.replace(/\D/g, "");
   if (clean.length !== 11 || /^(\d)\1{10}$/.test(clean)) return false;
   let sum = 0;
   for (let i = 1; i <= 9; i++) sum += parseInt(clean[i - 1], 10) * (11 - i);
@@ -51,7 +51,7 @@ export function isCPF(cpf: string): boolean {
  * CNPJ valido: 14 digitos conferidos pelos dois digitos verificadores.
  */
 export function isCNPJ(cnpj: string): boolean {
-  const clean = cnpj.replace(/\D/g, '');
+  const clean = cnpj.replace(/\D/g, "");
   if (clean.length !== 14 || /^(\d)\1{13}$/.test(clean)) return false;
   const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
   const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
