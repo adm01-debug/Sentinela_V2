@@ -1,6 +1,15 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
+import {
+  extrairPalavras,
+  filtroIlike,
+  mensagemErroPublica,
+  normalizarLimite,
+  normalizarTabelas,
+  pontuar,
+  ranquear,
+} from "./queryRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -13,7 +22,24 @@ interface SearchResult {
   title: string;
   description?: string;
   score: number;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
+}
+
+const COLUNAS_EMPREGAADO = ["name", "email", "department"] as const;
+const COLUNAS_VIOLACAO = [
+  "violation_type",
+  "policy_name",
+  "description",
+  "severity",
+  "employee_name",
+] as const;
+const COLUNAS_ATIVIDADE = ["app_name", "employee_name", "device"] as const;
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
 }
 
 serve(async (req) => {
@@ -22,13 +48,9 @@ serve(async (req) => {
   }
 
   try {
-    // Authenticate the caller
     const authHeader = req.headers.get("authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      return new Response(JSON.stringify({ error: "Missing or invalid authorization header" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return json({ error: "Missing or invalid authorization header" }, 401);
     }
 
     const token = authHeader.replace("Bearer ", "");
@@ -40,12 +62,7 @@ serve(async (req) => {
       data: { user },
       error: authError,
     } = await anonClient.auth.getUser(token);
-    if (authError || !user) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    if (authError || !user) return json({ error: "Unauthorized" }, 401);
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
@@ -55,170 +72,143 @@ serve(async (req) => {
     const scope = await callerCompanyScope(supabase, { user, isServiceRole: false });
 
     const body = await req.json().catch(() => ({}));
-    const { query, tables = ["employees", "activities", "violations"], maxResults = 20 } = body;
+    const { query } = body ?? {};
 
-    // Validate query is a non-empty string
     if (typeof query !== "string" || !query.trim()) {
-      return new Response(
-        JSON.stringify({ error: "Field 'query' is required and must be a non-empty string" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+      return json({ error: "Field 'query' is required and must be a non-empty string" }, 400);
     }
 
-    const results: SearchResult[] = [];
-    const queryLower = query.toLowerCase();
+    // `tables`, `maxResults` e a propria pergunta vinham crus para o filtro do
+    // PostgREST. As regras normalizam antes de qualquer consulta.
+    const tabelas = normalizarTabelas(body?.tables);
+    const limite = normalizarLimite(body?.maxResults);
+    const keywords = extrairPalavras(query);
 
-    // Extract keywords
-    const keywords = queryLower
-      .replace(/[^a-z0-9\s]/g, " ")
-      .split(/\s+/)
-      .filter(
-        (w: string) =>
-          w.length > 2 &&
-          !["the", "and", "for", "with", "from", "show", "find", "get", "all"].includes(w)
-      );
-
-    // If no meaningful keywords, return empty results
     if (keywords.length === 0) {
-      return new Response(
-        JSON.stringify({
-          results: [],
-          query,
-          keywords: [],
-          totalResults: 0,
-          generatedAt: new Date().toISOString(),
-        }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
-
-    // Search employees
-    if (tables.includes("employees")) {
-      const { data: employees } = await withCompanyScope(
-        supabase
-          .from("employees")
-          .select("id, name, email, department, position, status")
-          .or(
-            keywords
-              .map((k: string) => `name.ilike.%${k}%,email.ilike.%${k}%,department.ilike.%${k}%`)
-              .join(",")
-          )
-          .limit(maxResults),
-        scope
-      );
-
-      employees?.forEach((emp) => {
-        const score = keywords.reduce((s: number, k: string) => {
-          if (emp.name?.toLowerCase().includes(k)) s += 0.4;
-          if (emp.email?.toLowerCase().includes(k)) s += 0.3;
-          if (emp.department?.toLowerCase().includes(k)) s += 0.2;
-          return s;
-        }, 0.1);
-
-        results.push({
-          id: emp.id,
-          type: "employee",
-          title: emp.name,
-          description: `${emp.position || "Employee"} - ${emp.department || "N/A"} (${emp.status})`,
-          score: Math.min(score, 1),
-          metadata: emp,
-        });
+      return json({
+        results: [],
+        query,
+        keywords: [],
+        totalResults: 0,
+        generatedAt: new Date().toISOString(),
       });
     }
 
-    // Search violations
-    if (tables.includes("violations")) {
-      const { data: violations } = await withCompanyScope(
+    const results: SearchResult[] = [];
+    // Filtro nulo = nenhum termo utilizavel sobrou. Antes, `.or("")` chegava ao
+    // PostgREST e a busca devolvia a tabela inteira sem filtro nenhum.
+    const filtroEmpregado = filtroIlike(COLUNAS_EMPREGAADO, keywords);
+    const filtroViolacao = filtroIlike(COLUNAS_VIOLACAO, keywords);
+    const filtroAtividade = filtroIlike(COLUNAS_ATIVIDADE, keywords);
+
+    if (filtroEmpregado && tabelas.includes("employees")) {
+      const { data: employees, error } = await withCompanyScope(
+        supabase
+          .from("employees")
+          .select("id, name, email, department, position, status")
+          .or(filtroEmpregado)
+          .limit(limite),
+        scope
+      );
+      if (error) throw error;
+
+      for (const emp of employees ?? []) {
+        results.push({
+          id: emp.id,
+          type: "employee",
+          title: emp.name ?? "(sem nome)",
+          description: `${emp.position || "Funcion\u00e1rio"} - ${emp.department || "N/A"} (${emp.status})`,
+          score: pontuar(
+            [
+              { texto: emp.name, peso: 1 },
+              { texto: emp.email, peso: 0.7 },
+              { texto: emp.department, peso: 0.5 },
+            ],
+            keywords
+          ),
+          metadata: emp,
+        });
+      }
+    }
+
+    if (filtroViolacao && tabelas.includes("violations")) {
+      const { data: violations, error } = await withCompanyScope(
         supabase
           .from("security_violations")
           .select(
             "id, violation_type, policy_name, severity, description, employee_name, created_at"
           )
-          .or(
-            keywords
-              .map(
-                (k: string) =>
-                  `violation_type.ilike.%${k}%,policy_name.ilike.%${k}%,description.ilike.%${k}%,severity.ilike.%${k}%`
-              )
-              .join(",")
-          )
-          .limit(maxResults),
+          .or(filtroViolacao)
+          .limit(limite),
         scope
       );
+      if (error) throw error;
 
-      violations?.forEach((vio) => {
-        const score = keywords.reduce((s: number, k: string) => {
-          if (vio.violation_type?.toLowerCase().includes(k)) s += 0.4;
-          if (vio.policy_name?.toLowerCase().includes(k)) s += 0.3;
-          if (vio.description?.toLowerCase().includes(k)) s += 0.3;
-          if (vio.severity?.toLowerCase().includes(k)) s += 0.2;
-          return s;
-        }, 0.1);
-
+      for (const vio of violations ?? []) {
+        const descricao = typeof vio.description === "string" ? vio.description : "";
         results.push({
           id: vio.id,
           type: "violation",
-          title: vio.violation_type,
-          description: `${vio.severity} - ${vio.description?.substring(0, 100)}`,
-          score: Math.min(score, 1),
+          title: vio.violation_type ?? "(sem tipo)",
+          description: `${vio.severity ?? "N/A"} - ${descricao.substring(0, 100)}`,
+          score: pontuar(
+            [
+              { texto: vio.violation_type, peso: 1 },
+              { texto: vio.policy_name, peso: 0.8 },
+              { texto: vio.employee_name, peso: 0.8 },
+              { texto: descricao, peso: 0.5 },
+              { texto: vio.severity, peso: 0.3 },
+            ],
+            keywords
+          ),
           metadata: vio,
         });
-      });
+      }
     }
 
-    // Search activities
-    if (tables.includes("activities")) {
-      const { data: activities } = await withCompanyScope(
+    if (filtroAtividade && tabelas.includes("activities")) {
+      const { data: activities, error } = await withCompanyScope(
         supabase
           .from("keystroke_logs")
-          .select("id, app_name, employee_name, recorded_at")
-          .or(
-            keywords
-              .map(
-                (k: string) =>
-                  `app_name.ilike.%${k}%,employee_name.ilike.%${k}%,device.ilike.%${k}%`
-              )
-              .join(",")
-          )
-          .limit(maxResults),
+          .select("id, app_name, employee_name, device, recorded_at")
+          .or(filtroAtividade)
+          .limit(limite),
         scope
       );
+      if (error) throw error;
 
-      activities?.forEach((act) => {
-        const score = keywords.reduce((s: number, k: string) => {
-          if (act.app_name?.toLowerCase().includes(k)) s += 0.3;
-          if (act.employee_name?.toLowerCase().includes(k)) s += 0.4;
-          return s;
-        }, 0.1);
-
+      for (const act of activities ?? []) {
+        const nome = act.employee_name ?? "(sem nome)";
+        const app = act.app_name ?? "Sem aplicativo";
         results.push({
           id: act.id,
           type: "activity",
-          title: `${act.employee_name} - ${act.app_name ?? "Sem aplicativo"}`,
-          description: `Activity: ${act.app_name ?? "N/A"}`,
-          score: Math.min(score, 1),
+          title: `${nome} - ${app}`,
+          description: `Atividade: ${app}`,
+          score: pontuar(
+            [
+              { texto: act.employee_name, peso: 1 },
+              { texto: act.app_name, peso: 0.7 },
+              { texto: act.device, peso: 0.4 },
+            ],
+            keywords
+          ),
           metadata: act,
         });
-      });
+      }
     }
 
-    const sortedResults = results.sort((a, b) => b.score - a.score).slice(0, maxResults);
+    const sortedResults = ranquear(results, limite);
 
-    return new Response(
-      JSON.stringify({
-        results: sortedResults,
-        query,
-        keywords,
-        totalResults: sortedResults.length,
-        generatedAt: new Date().toISOString(),
-      }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
-  } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Unknown error";
-    return new Response(JSON.stringify({ error: message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    return json({
+      results: sortedResults,
+      query,
+      keywords,
+      totalResults: sortedResults.length,
+      generatedAt: new Date().toISOString(),
     });
+  } catch (error: unknown) {
+    // Detalhe do banco (nome de tabela/coluna, filtro) nao vai para o cliente.
+    return json({ error: mensagemErroPublica(error) }, 500);
   }
 });
