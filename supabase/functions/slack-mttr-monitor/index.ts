@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
 
   if (error) {
     console.error("mttr-monitor: falha ao ler slack_webhook_mttr", error);
-    return json({ error: "view_fetch_failed", details: error.message }, 500);
+    return json({ error: "view_fetch_failed" }, 500);
   }
 
   const alerts: Array<{ integration: string; severity: string; p95: number }> = [];
@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
 
     if (dedupError) {
       console.error("mttr-monitor: falha na checagem de dedupe", dedupError);
-      return json({ error: "dedup_check_failed", details: dedupError.message }, 500);
+      return json({ error: "dedup_check_failed" }, 500);
     }
 
     if ((count ?? 0) > 0) {

@@ -9,5 +9,5 @@ export async function requireUserOrServiceRole(req: Request) {
 }
 
 export async function callerCompanyId() {
-  return state.company;
+  return state.companyId ?? state.company;
 }

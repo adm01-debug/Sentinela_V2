@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
     .select("id, violation_id, employee_name, category, status, created_at")
     .in("status", ["pending", "under_review"]);
 
-  if (error) return json({ error: error.message }, 500);
+  if (error) return json({ error: "sla_escalation_failed" }, 500);
 
   const now = Date.now();
   const atRisk: Array<DisputeRow & { severity: SeveridadeContestacao; hoursUntilBreach: number }> =

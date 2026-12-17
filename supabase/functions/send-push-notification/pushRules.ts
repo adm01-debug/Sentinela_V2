@@ -94,11 +94,50 @@ export function alcancaTerceiros(entrada: {
  * mesma cota (`unknown`) e header forjado dava cota nova por requisicao. O
  * usuario autenticado e estavel; IP fica como fallback para service_role.
  */
+/**
+ * IP do cliente a partir dos cabecalhos do gateway.
+ *
+ * O **primeiro** item de `x-forwarded-for` e o que o proprio cliente manda:
+ * como chave de cota ele dava cota nova a cada requisicao (o rate limit nao
+ * existia na pratica) e, em edges de admin, deixava todo mundo atras do mesmo
+ * NAT dividindo o limite. A ordem correta e `x-real-ip` do gateway e, na falta
+ * dele, o **ultimo** item da cadeia (o que o proxy do provedor acrescentou).
+ */
+export function ipDoCliente(headers: Headers): string {
+  const real = (headers.get("x-real-ip") ?? "").trim();
+  if (real) return normalizarIp(real);
+  const cadeia = (headers.get("x-forwarded-for") ?? "")
+    .split(",")
+    .map((parte) => parte.trim())
+    .filter(Boolean);
+  if (cadeia.length) return normalizarIp(cadeia[cadeia.length - 1]);
+  return "unknown";
+}
+
+/** Tira porta IPv4, `[ipv6]:porta` e prefixo `::ffff:`. */
+export function normalizarIp(valor: string): string {
+  let ip = valor.trim();
+  if (!ip) return "unknown";
+  if (ip.startsWith("[")) {
+    const fim = ip.indexOf("]");
+    if (fim > 0) ip = ip.slice(1, fim);
+  } else if (/^\d{1,3}(\.\d{1,3}){3}:\d+$/.test(ip)) {
+    ip = ip.slice(0, ip.lastIndexOf(":"));
+  }
+  if (ip.toLowerCase().startsWith("::ffff:")) ip = ip.slice(7);
+  return ip || "unknown";
+}
+
 export function identificadorDeLimite(
   userId: string | null | undefined,
-  forwardedFor: string | null
+  forwardedFor: string | null | Headers
 ): string {
   if (userId) return `user:${userId}`;
-  const ip = (forwardedFor ?? "").split(",")[0].trim();
-  return `ip:${ip || "unknown"}`;
+  if (forwardedFor instanceof Headers) return `ip:${ipDoCliente(forwardedFor)}`;
+  // Chamador antigo: so o cabecalho. O primeiro item e do cliente, entao vale o ultimo.
+  const partes = (forwardedFor ?? "")
+    .split(",")
+    .map((parte) => parte.trim())
+    .filter(Boolean);
+  return `ip:${partes.length ? normalizarIp(partes[partes.length - 1]) : "unknown"}`;
 }
