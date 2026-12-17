@@ -9,6 +9,11 @@ import {
   windowMetrics,
   type WindowMetrics,
 } from "../_shared/behavioralFeatures.ts";
+import {
+  avisoDeRisco,
+  deveAlertar,
+  levelFromScore,
+} from "./riskRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -17,7 +22,6 @@ const corsHeaders = {
 
 const HST_TREES = 50;
 const HST_DEPTH = 8;
-const ALERT_DELTA_SIGMA = 2;
 
 interface Baseline {
   feature_name: string;
@@ -60,13 +64,6 @@ const FACTOR_TO_MITRE: Record<string, string[]> = {
   screenshot_violations: ["T1119"],
   volume_anomaly: ["T1071"],
 };
-
-function levelFromScore(score: number): string {
-  if (score >= 76) return "critical";
-  if (score >= 51) return "high";
-  if (score >= 26) return "medium";
-  return "low";
-}
 
 /**
  * Metricas da janela atual, na MESMA unidade do baseline: media por dia, em
@@ -265,7 +262,7 @@ async function processEmployee(
 
   const prevScore = (prev as { score: number } | null)?.score ?? 0;
   const delta = Math.abs(finalScore - prevScore);
-  const shouldAlert = !shadowMode && delta > ALERT_DELTA_SIGMA * 10 && finalScore >= 51;
+  const shouldAlert = deveAlertar({ shadowMode, delta, score: finalScore });
 
   await supabase.from("user_risk_scores").insert({
     employee_id: employee.id,
@@ -283,31 +280,29 @@ async function processEmployee(
   });
 
   if (shouldAlert) {
-    try {
-      await supabase.functions.invoke("process-violation-alert", {
-        // Contrato do ViolationAlertSchema (process-violation-alert/index.ts:12):
-        // employee_name, violation_type, severity e policy_name sao
-        // OBRIGATORIOS. O payload anterior mandava `type`, `employee_id` e
-        // `metadata`, que nao existem no schema, e omitia violation_type e
-        // policy_name: todo alerta de UEBA era recusado com 400 e sumia no
-        // catch abaixo. O painel registrava `alert_triggered: true` e nenhuma
-        // notificacao saia.
-        body: {
-          employee_name: employee.name,
-          violation_type: "Anomalia comportamental (UEBA)",
-          severity: level === "critical" ? "critical" : "high",
-          policy_name: "Deteccao de anomalia comportamental",
-          description:
-            `Score de risco em ${finalScore} (${level}), variacao de ${delta} ` +
-            `em relacao ao calculo anterior. Fatores: ` +
-            (contributions.map((c) => `${c.name} (z=${c.z_score})`).join(", ") || "nenhum acima do limiar") +
-            (detectedMitre.size > 0 ? `. MITRE: ${Array.from(detectedMitre).join(", ")}` : ""),
-          company_id: employee.company_id ?? undefined,
-          notify_managers: true,
-        },
+    const aviso = avisoDeRisco({
+      nome: employee.name,
+      companyId: employee.company_id,
+      score: finalScore,
+      level,
+      delta,
+      fatores: contributions.map((c) => ({ nome: c.name, z: c.z_score })),
+      mitre: Array.from(detectedMitre),
+    });
+    // `invoke` com 4xx/5xx do destino NAO lanca: devolve `{ error }`. O try/catch
+    // abaixo so cobria falha de rede, entao a recusa do schema em
+    // process-violation-alert (campo que falta ou com tipo errado) virava
+    // silencio -- `user_risk_scores.alert_triggered` ficava true e nenhum
+    // gestor era notificado.
+    if (!aviso) {
+      console.error("alert dispatch skipped: employee_name vazio");
+    } else {
+      const { error: envioErro } = await supabase.functions.invoke("process-violation-alert", {
+        body: aviso,
       });
-    } catch (e) {
-      console.error("alert dispatch failed:", e instanceof Error ? e.message : e);
+      if (envioErro) {
+        console.error("alert dispatch failed:", envioErro.message);
+      }
     }
   }
 
