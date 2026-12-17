@@ -24,6 +24,14 @@ Deno.test("mascararCpf: vazio e nulo viram null", () => {
   assertEquals(mascararCpf(""), null);
 });
 
+Deno.test("mascararCpf: CPF com todos os digitos iguais nao vira identificador", () => {
+  // "111.111.111-11" tem 11 digitos e passaria na checagem de tamanho, mas
+  // nao e documento real: mascarado, viraria um identificador que parece
+  // confiavel e depois casa cadastro errado.
+  assertEquals(mascararCpf("111.111.111-11"), null);
+  assertEquals(mascararCpf("00000000000"), null);
+});
+
 Deno.test("mascararCpf: nao deixa o miolo do documento vazar", () => {
   const r = mascararCpf("987.654.321-00");
   assert(r !== null);
