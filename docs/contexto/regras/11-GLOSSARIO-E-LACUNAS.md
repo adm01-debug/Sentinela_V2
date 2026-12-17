@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7834f8e10` · branch `main` · 2026-12-16 23:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `604591cfbb` · branch `main` · 2026-12-17 00:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -275,8 +275,6 @@
 | `HapticPattern` (TS) | light \| medium \| heavy \| success \| warning \| error \| selection |  | `src/hooks/useHapticFeedback.ts` |
 | `LiveViewStatus` (TS) | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error |  | `src/hooks/useLiveViewSession.ts` |
 | `ConsentState` (TS) | pending \| granted \| denied \| not_required \| timeout |  | `src/hooks/useLiveViewSession.ts` |
-| `TEMPLATE_CATEGORIES` (TS) | { value: 'notification', label: 'Notificação', icon: 'Bell' }, { value: 'alert', label: 'Alerta', icon: 'AlertTriangle' }, { value: 'reminder', label: 'Lembrete', icon: 'Clock' }, { value: 'welcome', label: 'Boas-vindas', icon: 'UserPlus' }, { value: 'violation', label: 'Violação', icon: 'ShieldAler … |  | `src/hooks/useMessageTemplatesPage.ts` |
-| `TEMPLATE_VARIABLES` (TS) | { key: '{{employee_name}}', description: 'Nome do funcionário' }, { key: '{{employee_email}}', description: 'Email do funcionário' }, { key: '{{date}}', description: 'Data atual' }, { key: '{{time}}', description: 'Hora atual' }, { key: '{{company_name}}', description: 'Nome da empresa' }, { key: '{ … |  | `src/hooks/useMessageTemplatesPage.ts` |
 | `IncidentType` (TS) | dlp_incident \| security_violation |  | `src/hooks/useMitreMappingPage.ts` |
 | `PlanKey` (TS) | free \| starter \| professional \| enterprise |  | `src/hooks/usePlanChangeRequests.ts` |
 | `PlanRequestStatus` (TS) | pending \| contacted \| approved \| rejected \| cancelled |  | `src/hooks/usePlanChangeRequests.ts` |
@@ -307,7 +305,9 @@
 | `InsightSeverity` (TS) | positive \| warning \| critical \| info |  | `src/hooks/useWeeklyProductivityInsights.ts` |
 | `WEEKDAYS` (TS) | { value: 1, label: "Segunda", short: "Seg" }, { value: 2, label: "Terça", short: "Ter" }, { value: 3, label: "Quarta", short: "Qua" }, { value: 4, label: "Quinta", short: "Qui" }, { value: 5, label: "Sexta", short: "Sex" }, { value: 6, label: "Sábado", short: "Sáb" }, { value: 0, label: "Domingo", s … |  | `src/hooks/useWorkSchedulesPage.ts` |
 | `SupportedLanguage` (TS) | pt-BR \| en-US \| es \| fr \| de \| it |  | `src/i18n/index.ts` |
-| … +138 linhas — lista completa em `context.json` | | | |
+| `RiskLevel` (TS) | low \| medium \| high \| critical |  | `src/lib/uebaLevels.ts` |
+| `FactorType` (TS) | totp \| phone |  | `src/lib/mfa/mfaSimulator.ts` |
+| … +130 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -346,8 +346,6 @@ _nenhum item encontrado_
 | status | valor `restore_falhou` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/DisasterRecoveryPage.tsx` |
 | status | valor `healthy` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/health-check/index.ts`<br>`escreve:src/types/api.types.ts`<br>`escreve:supabase/functions/health-check/index.ts` |
 | status | valor `pass` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/types/api.types.ts` |
-| status | valor `Excelente` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/utils/pdfExport.ts` |
-| status | valor `Regular` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/utils/pdfExport.ts` |
 | status | valor `unhealthy` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/health-check/index.ts` |
 | status | valor `failure` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/siem-forwarder/index.ts` |
 | status | valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/sync-fonte-externa/index.ts` |
@@ -412,7 +410,6 @@ _nenhum item encontrado_
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
 | dinâmico | 7 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useBulkActions.ts` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useBuscaFulltext.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useDuplicate.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useInfiniteScroll.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useMetrics.ts` |

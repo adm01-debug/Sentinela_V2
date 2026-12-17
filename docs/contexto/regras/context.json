@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a7834f8e10f9fb7486540fde975e0ea453069a50",
+  "sha": "604591cfbb3d670599f9ca340c16a2a7a7905941",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-16 23:03 UTC",
-  "files_total": 2212,
-  "code_files": 1865,
-  "code_lines": 240273
+  "generated_at": "2026-12-17 00:58 UTC",
+  "files_total": 2118,
+  "code_files": 1770,
+  "code_lines": 232801
  },
  "version": "1.3.2",
- "facts_hash": "7d86a610490706eb",
+ "facts_hash": "876bbf763769905b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 989,
+   ".ts": 894,
    ".tsx": 628,
    ".sql": 196,
    ".mjs": 38,
@@ -29805,7 +29805,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 40
    },
    {
     "path": "ROUTES.ANALYTICS_APPLICATIONS",
@@ -29859,6 +29859,7 @@
      "dashboard_layouts",
      "dlp_incidents",
      "dsar_requests",
+     "employee_status",
      "employees",
      "productivity_logs",
      "projects",
@@ -29869,7 +29870,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "ROUTES.EMPLOYEES",
@@ -32935,10 +32936,6 @@
     "file": "src/hooks/useAIInsights.ts"
    },
    {
-    "name": "useAPIKeys",
-    "file": "src/hooks/useAPIKeys.ts"
-   },
-   {
     "name": "useAccessControl",
     "file": "src/hooks/useAccessControl.ts"
    },
@@ -33087,10 +33084,6 @@
     "file": "src/hooks/useAuditLog.ts"
    },
    {
-    "name": "useAuditLogs",
-    "file": "src/hooks/useAuditLogs.ts"
-   },
-   {
     "name": "useAuditTrail",
     "file": "src/hooks/useAuditTrail.ts"
    },
@@ -33151,10 +33144,6 @@
     "file": "src/hooks/useBenchmarking.ts"
    },
    {
-    "name": "useBilling",
-    "file": "src/hooks/useBilling.ts"
-   },
-   {
     "name": "useBlockNavigation",
     "file": "src/hooks/useBlockNavigation.ts"
    },
@@ -33189,22 +33178,6 @@
    {
     "name": "useBulkActions",
     "file": "src/hooks/useBulkActions.ts"
-   },
-   {
-    "name": "useBuscaFulltext",
-    "file": "src/hooks/useBuscaFulltext.ts"
-   },
-   {
-    "name": "useSearchEmployees",
-    "file": "src/hooks/useBuscaFulltext.ts"
-   },
-   {
-    "name": "useSearchAlerts",
-    "file": "src/hooks/useBuscaFulltext.ts"
-   },
-   {
-    "name": "useFulltextSearch",
-    "file": "src/hooks/useBuscaFulltext.ts"
    },
    {
     "name": "useCache",
@@ -33895,34 +33868,6 @@
     "file": "src/hooks/useGeofenceViolations.ts"
    },
    {
-    "name": "useGeofences",
-    "file": "src/hooks/useGeofences.ts"
-   },
-   {
-    "name": "useActiveGeofences",
-    "file": "src/hooks/useGeofences.ts"
-   },
-   {
-    "name": "useGeofence",
-    "file": "src/hooks/useGeofences.ts"
-   },
-   {
-    "name": "useCreateGeofence",
-    "file": "src/hooks/useGeofences.ts"
-   },
-   {
-    "name": "useUpdateGeofence",
-    "file": "src/hooks/useGeofences.ts"
-   },
-   {
-    "name": "useDeleteGeofence",
-    "file": "src/hooks/useGeofences.ts"
-   },
-   {
-    "name": "useToggleGeofence",
-    "file": "src/hooks/useGeofences.ts"
-   },
-   {
     "name": "useGeofencingPage",
     "file": "src/hooks/useGeofencingPage.ts"
    },
@@ -34119,28 +34064,8 @@
     "file": "src/hooks/useInput.ts"
    },
    {
-    "name": "useInstallPage",
-    "file": "src/hooks/useInstallPage.ts"
-   },
-   {
     "name": "useIntegrations",
     "file": "src/hooks/useIntegrations.ts"
-   },
-   {
-    "name": "useInternetAccessRules",
-    "file": "src/hooks/useInternetAccess.ts"
-   },
-   {
-    "name": "useCreateInternetAccessRule",
-    "file": "src/hooks/useInternetAccess.ts"
-   },
-   {
-    "name": "useUpdateInternetAccessRule",
-    "file": "src/hooks/useInternetAccess.ts"
-   },
-   {
-    "name": "useDeleteInternetAccessRule",
-    "file": "src/hooks/useInternetAccess.ts"
    },
    {
     "name": "useInternetAccessPage",
@@ -34379,10 +34304,6 @@
     "file": "src/hooks/useMessageTemplates.ts"
    },
    {
-    "name": "useMessageTemplatesPage",
-    "file": "src/hooks/useMessageTemplatesPage.ts"
-   },
-   {
     "name": "useMetrics",
     "file": "src/hooks/useMetrics.ts"
    },
@@ -34441,14 +34362,6 @@
    {
     "name": "useMonitoringPoliciesPage",
     "file": "src/hooks/useMonitoringPoliciesPage.ts"
-   },
-   {
-    "name": "useMonitoringSettings",
-    "file": "src/hooks/useMonitoringSettings.ts"
-   },
-   {
-    "name": "useUpdateMonitoringSettings",
-    "file": "src/hooks/useMonitoringSettings.ts"
    },
    {
     "name": "useMount",
@@ -34787,10 +34700,6 @@
     "file": "src/hooks/useProcessMining.ts"
    },
    {
-    "name": "useProductivity",
-    "file": "src/hooks/useProductivity.ts"
-   },
-   {
     "name": "useProductivityData",
     "file": "src/hooks/useProductivityComparison.ts"
    },
@@ -34857,18 +34766,6 @@
    {
     "name": "useRateLimitAlerts",
     "file": "src/hooks/useRateLimitLogs.ts"
-   },
-   {
-    "name": "useRateLimitSettings",
-    "file": "src/hooks/useRateLimitSettings.ts"
-   },
-   {
-    "name": "useUpdateRateLimitSettings",
-    "file": "src/hooks/useRateLimitSettings.ts"
-   },
-   {
-    "name": "useToggleRateLimitSetting",
-    "file": "src/hooks/useRateLimitSettings.ts"
    },
    {
     "name": "useRealTimeMonitor",
@@ -35035,30 +34932,6 @@
     "file": "src/hooks/useSchedule.ts"
    },
    {
-    "name": "useScheduledReports",
-    "file": "src/hooks/useScheduledReports.ts"
-   },
-   {
-    "name": "useScheduledReport",
-    "file": "src/hooks/useScheduledReports.ts"
-   },
-   {
-    "name": "useCreateScheduledReport",
-    "file": "src/hooks/useScheduledReports.ts"
-   },
-   {
-    "name": "useUpdateScheduledReport",
-    "file": "src/hooks/useScheduledReports.ts"
-   },
-   {
-    "name": "useDeleteScheduledReport",
-    "file": "src/hooks/useScheduledReports.ts"
-   },
-   {
-    "name": "useRunScheduledReport",
-    "file": "src/hooks/useScheduledReports.ts"
-   },
-   {
     "name": "useScheduledReportsPage",
     "file": "src/hooks/useScheduledReportsPage.ts"
    },
@@ -35129,10 +35002,6 @@
    {
     "name": "useSecurityHeaders",
     "file": "src/hooks/useSecurityHeaders.ts"
-   },
-   {
-    "name": "useSecurityMetrics",
-    "file": "src/hooks/useSecurityMetrics.ts"
    },
    {
     "name": "useSecurityNotifications",
@@ -35759,30 +35628,6 @@
     "file": "src/lib/permissions/provider.tsx"
    },
    {
-    "name": "useSidebarStore",
-    "file": "src/lib/stores.ts"
-   },
-   {
-    "name": "useGlobalFiltersStore",
-    "file": "src/lib/stores.ts"
-   },
-   {
-    "name": "useNotificationsStore",
-    "file": "src/lib/stores.ts"
-   },
-   {
-    "name": "useUserPreferencesStore",
-    "file": "src/lib/stores.ts"
-   },
-   {
-    "name": "useAuthStateStore",
-    "file": "src/lib/stores.ts"
-   },
-   {
-    "name": "useDashboardLayoutStore",
-    "file": "src/lib/stores.ts"
-   },
-   {
     "name": "useAnalytics",
     "file": "src/providers/AnalyticsProvider.tsx"
    },
@@ -35811,152 +35656,12 @@
     "file": "src/providers/ThemeProvider.tsx"
    },
    {
-    "name": "useActivityStore",
-    "file": "src/stores/activityStore.ts"
-   },
-   {
-    "name": "useAlertStore",
-    "file": "src/stores/alertStore.ts"
-   },
-   {
-    "name": "useAnalyticsStore",
-    "file": "src/stores/analyticsStore.ts"
-   },
-   {
-    "name": "useAppStore",
-    "file": "src/stores/appStore.ts"
-   },
-   {
-    "name": "useAuditStore",
-    "file": "src/stores/auditStore.ts"
-   },
-   {
-    "name": "useBillingStore",
-    "file": "src/stores/billingStore.ts"
-   },
-   {
-    "name": "useBreadcrumbStore",
-    "file": "src/stores/breadcrumbStore.ts"
-   },
-   {
-    "name": "useCacheStore",
-    "file": "src/stores/cacheStore.ts"
-   },
-   {
-    "name": "useClipboardStore",
-    "file": "src/stores/clipboardStore.ts"
-   },
-   {
-    "name": "useClipboard",
-    "file": "src/stores/clipboardStore.ts"
-   },
-   {
     "name": "useCommandStore",
     "file": "src/stores/commandStore.ts"
    },
    {
-    "name": "useDashboardStore",
-    "file": "src/stores/dashboardStore.ts"
-   },
-   {
-    "name": "useDepartmentStore",
-    "file": "src/stores/departmentStore.ts"
-   },
-   {
-    "name": "useEmployeeStore",
-    "file": "src/stores/employeeStore.ts"
-   },
-   {
-    "name": "useFilterStore",
-    "file": "src/stores/filterStore.ts"
-   },
-   {
-    "name": "useIntegrationStore",
-    "file": "src/stores/integrationStore.ts"
-   },
-   {
-    "name": "useModalStore",
-    "file": "src/stores/modalStore.ts"
-   },
-   {
-    "name": "useModal",
-    "file": "src/stores/modalStore.ts"
-   },
-   {
-    "name": "useConfirmDialog",
-    "file": "src/stores/modalStore.ts"
-   },
-   {
-    "name": "useNotificationStore",
-    "file": "src/stores/notificationStore.ts"
-   },
-   {
-    "name": "usePaginationStore",
-    "file": "src/stores/paginationStore.ts"
-   },
-   {
-    "name": "usePreferencesStore",
-    "file": "src/stores/preferencesStore.ts"
-   },
-   {
-    "name": "useProjectStore",
-    "file": "src/stores/projectStore.ts"
-   },
-   {
-    "name": "useReportStore",
-    "file": "src/stores/reportStore.ts"
-   },
-   {
-    "name": "useScreenshotStore",
-    "file": "src/stores/screenshotStore.ts"
-   },
-   {
-    "name": "useSearchStore",
-    "file": "src/stores/searchStore.ts"
-   },
-   {
-    "name": "useSelectionStore",
-    "file": "src/stores/selectionStore.ts"
-   },
-   {
-    "name": "useSelection",
-    "file": "src/stores/selectionStore.ts"
-   },
-   {
-    "name": "useSettingsStore",
-    "file": "src/stores/settingsStore.ts"
-   },
-   {
-    "name": "useSidebarStore",
-    "file": "src/stores/sidebarStore.ts"
-   },
-   {
-    "name": "useSortStore",
-    "file": "src/stores/sortStore.ts"
-   },
-   {
-    "name": "useTeamStore",
-    "file": "src/stores/teamStore.ts"
-   },
-   {
-    "name": "useThemeStore",
-    "file": "src/stores/themeStore.ts"
-   },
-   {
-    "name": "useToastStore",
-    "file": "src/stores/toastStore.ts"
-   },
-   {
     "name": "useUIStore",
     "file": "src/stores/uiStore.ts"
-   },
-   {
-    "name": "useUserStore",
-    "file": "src/stores/userStore.ts"
-   },
-   {
-    "name": "useWebSocketStore",
-    "file": "src/stores/websocketStore.ts"
    }
   ],
   "middleware_matchers": [],
@@ -36521,7 +36226,6 @@
    "imports_modules": [
     "src/constants",
     "src/data",
-    "src/helpers",
     "src/hooks",
     "src/i18n",
     "src/integrations",
@@ -36712,33 +36416,9 @@
    ]
   },
   {
-   "module": "src/helpers",
-   "files": 2,
-   "lines": 24,
-   "tables": [],
-   "exports": [
-    "date.ts: formatDate, formatRelative, formatDateTime"
-   ],
-   "docs": [
-    "date.ts: Date helpers",
-    "index.ts: Re-export cn utility for backwards compatibility"
-   ],
-   "deps": [
-    "date-fns"
-   ],
-   "imports_modules": [
-    "src/lib",
-    "src/utils"
-   ],
-   "file_list": [
-    "src/helpers/date.ts",
-    "src/helpers/index.ts"
-   ]
-  },
-  {
    "module": "src/hooks",
-   "files": 515,
-   "lines": 41881,
+   "files": 502,
+   "lines": 40233,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36875,7 +36555,6 @@
     "useA11y.ts: useArrowNavigation, usePrefersReducedMotion, usePrefersHighContrast, SkipLinkProps",
     "useAIAnalysisPage.ts: AIAnalysisResult, AIInsight, REPORT_TYPES_BY_FILTER, useAIAnalysisPage",
     "useAIInsights.ts: AIInsightType, AIInsight, AIInsightsMetadata, UseAIInsightsOptions, useAIInsights",
-    "useAPIKeys.ts: useAPIKeys",
     "useAccessControl.ts: useAccessControl",
     "useAccordion.ts: useAccordion",
     "useAcknowledgmentReport.ts: AckViolationRow, EmployeeAckStats, AckReportData, useAcknowledgmentReport, formatAckDuration",
@@ -36902,12 +36581,13 @@
     "useAttachments.ts: useAttachments",
     "useAudio.ts: useAudio",
     "useAuditLog.ts: AuditLogEntry, useAuditLog",
-    "useAuditLogs.ts: AuditLog, useAuditLogs",
     "useAuditTrail.ts: AUDIT_TRAIL_LIMIT, AuditEntry, AUDIT_QUERY_KEY, AUDIT_ACTIONS, actionLabel, entityLabel",
     "useAuth.ts: useUpdateProfile, useChangePassword, useAuth",
     "useAuthPage.ts: useAuthPage",
     "useAutoSaveDraft.ts: UseAutoSaveDraftOptions, useAutoSaveDraft",
-    "useBackgroundSync.ts: SyncItem, UseBackgroundSyncOptions, useBackgroundSync"
+    "useBackgroundSync.ts: SyncItem, UseBackgroundSyncOptions, useBackgroundSync",
+    "useBackup.ts: useBackup",
+    "useBattery.ts: useBattery"
    ],
    "docs": [
     "api.ts: API hooks - typed interfaces for Supabase operations",
@@ -36915,7 +36595,7 @@
     "index.ts: Hooks barrel - simplified to avoid duplicate exports Import hooks directly from their files for best results",
     "useAdvancedFilters.ts: ============================================================ ADVANCED FILTERS HOOK Filtros avançados com múltiplos critérios e operadores ============================================================",
     "useBulkActions.ts: ============================================================ BULK ACTIONS HOOK Ações em lote para múltiplos registros ============================================================",
-    "useBuscaFulltext.ts: ============================================================ FULLTEXT SEARCH HOOK Busca em múltiplas colunas com debounce e highlight ============================================================"
+    "useDuplicate.ts: ============================================================ DUPLICATE HOOK Duplicação inteligente de registros ============================================================"
    ],
    "deps": [
     "@tanstack/react-query",
@@ -36949,7 +36629,6 @@
     "src/hooks/useA11y.ts",
     "src/hooks/useAIAnalysisPage.ts",
     "src/hooks/useAIInsights.ts",
-    "src/hooks/useAPIKeys.ts",
     "src/hooks/useAccessControl.ts",
     "src/hooks/useAccordion.ts",
     "src/hooks/useAcknowledgmentReport.ts",
@@ -36976,7 +36655,6 @@
     "src/hooks/useAttachments.ts",
     "src/hooks/useAudio.ts",
     "src/hooks/useAuditLog.ts",
-    "src/hooks/useAuditLogs.ts",
     "src/hooks/useAuditTrail.ts",
     "src/hooks/useAuth.ts",
     "src/hooks/useAuthPage.ts",
@@ -36988,7 +36666,6 @@
     "src/hooks/useBehaviorPatterns.ts",
     "src/hooks/useBehavioralBaseline.ts",
     "src/hooks/useBenchmarking.ts",
-    "src/hooks/useBilling.ts",
     "src/hooks/useBlockNavigation.ts",
     "src/hooks/useBlockedIPs.ts",
     "src/hooks/useBoolean.ts",
@@ -36996,7 +36673,6 @@
     "src/hooks/useBreakpoint.ts",
     "src/hooks/useBroadcastChannel.ts",
     "src/hooks/useBulkActions.ts",
-    "src/hooks/useBuscaFulltext.ts",
     "src/hooks/useCache.ts",
     "src/hooks/useCalendar.ts",
     "src/hooks/useCamera.ts",
@@ -37020,7 +36696,11 @@
     "src/hooks/useCommandSearch.ts",
     "src/hooks/useComments.ts",
     "src/hooks/useCompanyAppUsage.ts",
-    "src/hooks/useCompare.ts"
+    "src/hooks/useCompare.ts",
+    "src/hooks/useCompliance.ts",
+    "src/hooks/useComplianceFrameworks.ts",
+    "src/hooks/useConfirm.ts",
+    "src/hooks/useConnectionQuality.ts"
    ]
   },
   {
@@ -37095,28 +36775,24 @@
   },
   {
    "module": "src/lib",
-   "files": 45,
-   "lines": 3255,
+   "files": 42,
+   "lines": 2821,
    "tables": [
     "error_reports",
     "feature_flags",
-    "geofences",
-    "monitoring_settings"
+    "geofences"
    ],
    "exports": [
     "apiMonitor.ts: apiMonitor, runHealthCheck",
     "circuitBreaker.ts: circuitBreakers",
     "errorTracker.ts: errorTracker, initErrorTracking, captureError",
-    "featureFlags.ts: FeatureFlag, loadFeatureFlags, isFeatureEnabled, setFeatureFlag, FEATURE_FLAGS",
     "logger.ts: logger",
     "performanceBudget.ts: createRenderTracker, auditPerformanceBudget, initPerformanceMonitoring",
     "queryClient.ts: CACHE_TIMES, REFETCH_INTERVALS, queryKeys, queryClient, queryPresets, invalidateRelated",
-    "rateLimiter.ts: apiRateLimiter, authRateLimiter, exportRateLimiter",
     "requestDedup.ts: dedup, withDedup, clearDedup, requestDedup",
     "schemas.ts: emailSchema, passwordSchema, nameSchema, idSchema, dateSchema, phoneSchema",
     "securityHeaders.ts: applySecurityHeaders",
     "serviceWorker.ts: APP_SERVICE_WORKER, registerAppServiceWorker",
-    "stores.ts: useSidebarStore, useGlobalFiltersStore, useNotificationsStore, useUserPreferencesStore, useAuthStateStore, useDashboardLayoutStore",
     "structuredData.ts: injectStructuredData",
     "uebaLevels.ts: RiskLevel, RiskLevelMeta, levelFromScore, getLevelMeta, RISK_LEVEL_ORDER",
     "utils.ts: cn",
@@ -37146,9 +36822,9 @@
     "apiMonitor.ts: API Response Time Monitor Tracks Supabase query durations and alerts on slow responses.",
     "circuitBreaker.ts: Circuit Breaker pattern for external service integrations. Prevents cascading failures when external APIs are down.",
     "errorTracker.ts: ============================================================ ERROR TRACKER - Centralized error collection & reporting Captures unhandled errors, promise rejections, and manual reports ============================================================",
-    "featureFlags.ts: Feature Flags — runtime toggles for gradual rollouts and graceful degradation. Flags can be configured via the monitoring_settings table or localStorage for dev.",
     "index.ts: LIB BARREL EXPORT - SENTINELA",
-    "logger.ts: Structured Logger — centralized logging with levels, context, and structured output. Replaces ad-hoc console.log calls with a consistent, filterable logging system."
+    "logger.ts: Structured Logger — centralized logging with levels, context, and structured output. Replaces ad-hoc console.log calls with a consistent, filterable logging system.",
+    "performanceBudget.ts: Performance budget monitoring - warns when thresholds are exceeded. Only active in development mode."
    ],
    "deps": [
     "@sentry/react",
@@ -37160,8 +36836,7 @@
     "tailwind-merge",
     "vitest",
     "xlsx",
-    "zod",
-    "zustand"
+    "zod"
    ],
    "imports_modules": [
     "src/integrations"
@@ -37170,17 +36845,14 @@
     "src/lib/apiMonitor.ts",
     "src/lib/circuitBreaker.ts",
     "src/lib/errorTracker.ts",
-    "src/lib/featureFlags.ts",
     "src/lib/index.ts",
     "src/lib/logger.ts",
     "src/lib/performanceBudget.ts",
     "src/lib/queryClient.ts",
-    "src/lib/rateLimiter.ts",
     "src/lib/requestDedup.ts",
     "src/lib/schemas.ts",
     "src/lib/securityHeaders.ts",
     "src/lib/serviceWorker.ts",
-    "src/lib/stores.ts",
     "src/lib/structuredData.ts",
     "src/lib/supabase.ts",
     "src/lib/uebaLevels.ts",
@@ -37217,7 +36889,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 36618,
+   "lines": 36713,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37484,8 +37156,8 @@
   },
   {
    "module": "src/services",
-   "files": 8,
-   "lines": 968,
+   "files": 7,
+   "lines": 895,
    "tables": [
     "ai_analysis_reports",
     "attendance_records",
@@ -37495,13 +37167,11 @@
     "keystroke_logs",
     "productivity_logs",
     "security_violations",
-    "user_roles",
     "webhook_logs",
     "webhooks"
    ],
    "exports": [
     "analyticsService.ts: DashboardMetrics, AppAnalytics, ProductivityAnalytics, TrendsAnalytics, analyticsService",
-    "authService.ts: authService",
     "employeeService.ts: employeeService",
     "geofenceService.ts: Geofence, CreateGeofenceInput, UpdateGeofenceInput, GeofenceCheckRow, GeofenceCheckResponse, geofenceService",
     "notificationService.ts: notificationService",
@@ -37510,18 +37180,15 @@
    ],
    "docs": [],
    "deps": [
-    "@supabase/supabase-js",
     "vitest"
    ],
    "imports_modules": [
     "src/hooks",
     "src/integrations",
-    "src/providers",
     "src/utils"
    ],
    "file_list": [
     "src/services/analyticsService.ts",
-    "src/services/authService.ts",
     "src/services/employeeService.ts",
     "src/services/geofenceService.ts",
     "src/services/notificationService.ts",
@@ -37532,97 +37199,25 @@
   },
   {
    "module": "src/stores",
-   "files": 34,
-   "lines": 2547,
-   "tables": [
-    "employees",
-    "teams"
-   ],
+   "files": 3,
+   "lines": 245,
+   "tables": [],
    "exports": [
-    "activityStore.ts: useActivityStore",
-    "alertStore.ts: useAlertStore",
-    "analyticsStore.ts: useAnalyticsStore",
-    "appStore.ts: useAppStore",
-    "auditStore.ts: useAuditStore, selectLogsByUser, selectLogsByAction, selectRecentLogs",
-    "billingStore.ts: useBillingStore, selectCurrentPlan, selectUnpaidInvoices, selectUsagePercentage",
-    "breadcrumbStore.ts: useBreadcrumbStore",
-    "cacheStore.ts: useCacheStore",
-    "clipboardStore.ts: useClipboardStore, useClipboard",
     "commandStore.ts: useCommandStore, selectFilteredCommands",
-    "dashboardStore.ts: useDashboardStore",
-    "departmentStore.ts: useDepartmentStore",
-    "employeeStore.ts: useEmployeeStore",
-    "filterStore.ts: useFilterStore",
-    "integrationStore.ts: useIntegrationStore, selectActiveIntegrations, selectIntegrationsByType",
-    "modalStore.ts: useModalStore, useModal, useConfirmDialog",
-    "notificationStore.ts: useNotificationStore",
-    "paginationStore.ts: usePaginationStore",
-    "preferencesStore.ts: usePreferencesStore",
-    "projectStore.ts: useProjectStore, selectProjectById, selectActiveProjects, selectProjectsByTeam",
-    "reportStore.ts: useReportStore",
-    "screenshotStore.ts: useScreenshotStore",
-    "searchStore.ts: useSearchStore, selectGroupedResults",
-    "selectionStore.ts: createSelectionStore, useSelectionStore, useSelection",
-    "settingsStore.ts: useSettingsStore",
-    "sidebarStore.ts: useSidebarStore",
-    "sortStore.ts: useSortStore",
-    "teamStore.ts: useTeamStore",
-    "themeStore.ts: useThemeStore",
-    "toastStore.ts: useToastStore, toast",
-    "uiStore.ts: useUIStore",
-    "userStore.ts: useUserStore",
-    "websocketStore.ts: useWebSocketStore"
+    "uiStore.ts: useUIStore"
    ],
    "docs": [
-    "analyticsStore.ts: Analytics Store for Sentinela v17",
-    "auditStore.ts: Audit Store for Sentinela v17",
-    "billingStore.ts: Billing Store for Sentinela v17",
-    "breadcrumbStore.ts: Breadcrumb Store for Sentinela v17",
-    "clipboardStore.ts: Clipboard Store for Sentinela v17",
-    "commandStore.ts: Command Store for Sentinela v17 (Command Palette)"
+    "commandStore.ts: Command Store for Sentinela v17 (Command Palette)",
+    "index.ts: Stores barrel file for Sentinela v20"
    ],
    "deps": [
     "zustand"
    ],
-   "imports_modules": [
-    "src/integrations",
-    "src/types"
-   ],
+   "imports_modules": [],
    "file_list": [
-    "src/stores/activityStore.ts",
-    "src/stores/alertStore.ts",
-    "src/stores/analyticsStore.ts",
-    "src/stores/appStore.ts",
-    "src/stores/auditStore.ts",
-    "src/stores/billingStore.ts",
-    "src/stores/breadcrumbStore.ts",
-    "src/stores/cacheStore.ts",
-    "src/stores/clipboardStore.ts",
     "src/stores/commandStore.ts",
-    "src/stores/dashboardStore.ts",
-    "src/stores/departmentStore.ts",
-    "src/stores/employeeStore.ts",
-    "src/stores/filterStore.ts",
     "src/stores/index.ts",
-    "src/stores/integrationStore.ts",
-    "src/stores/modalStore.ts",
-    "src/stores/notificationStore.ts",
-    "src/stores/paginationStore.ts",
-    "src/stores/preferencesStore.ts",
-    "src/stores/projectStore.ts",
-    "src/stores/reportStore.ts",
-    "src/stores/screenshotStore.ts",
-    "src/stores/searchStore.ts",
-    "src/stores/selectionStore.ts",
-    "src/stores/settingsStore.ts",
-    "src/stores/sidebarStore.ts",
-    "src/stores/sortStore.ts",
-    "src/stores/teamStore.ts",
-    "src/stores/themeStore.ts",
-    "src/stores/toastStore.ts",
-    "src/stores/uiStore.ts",
-    "src/stores/userStore.ts",
-    "src/stores/websocketStore.ts"
+    "src/stores/uiStore.ts"
    ]
   },
   {
@@ -37893,61 +37488,42 @@
   },
   {
    "module": "src/utils",
-   "files": 66,
-   "lines": 5516,
+   "files": 21,
+   "lines": 2430,
    "tables": [
     "report_signatures",
     "screen_captures"
    ],
    "exports": [
-    "accessibility.ts: announceToScreenReader, trapFocus, getFocusableElements, isElementVisible, getContrastRatio, meetsWCAGAA",
     "acknowledgmentReportPdf.ts: exportAcknowledgmentCsv, exportAcknowledgmentPdf",
     "agenteAoVivo.ts: AGENTE_ONLINE_MS, agenteOnline, caminhoAoVivo, motivoIndisponivel",
     "analysisReportPdf.ts: AnalysisReportPdfData, analysisReportPdf, exportAnalysisReportPdf",
     "analyticsPdf.ts: AnalyticsPdfPayload, generateAnalyticsPdf",
     "api-errors.ts: ValidationErrorDetail, ApiErrorResponse, handleApiError, isValidationError",
-    "api.ts: ApiError, fetcher, buildQueryString, parseQueryString",
-    "array.ts: unique, chunk, shuffle, groupBy, sortBy, last",
     "auth.ts: isTokenExpired, getTokenPayload, hasRole, hasPermission",
     "browser.ts: BrowserInfo, getBrowserInfo, isBrowser, isServer, supportsFeature, getViewport",
-    "chunk.ts: chunk",
-    "clipboard.ts: copyToClipboard, readFromClipboard",
     "cn.ts: cn",
-    "color.ts: hexToRgb, rgbToHex",
-    "constants.ts: API_BASE_URL, API_TIMEOUT, AUTH_TOKEN_KEY, AUTH_REFRESH_KEY, AUTH_USER_KEY, SESSION_DURATION",
-    "crypto.ts: generateUUID, randomBytes, randomString",
-    "currency.ts: CurrencyOptions, formatCurrency, parseCurrency, formatCompactCurrency, convertCurrency, roundCurrency",
     "date.ts: formatDate, formatRelative, isValidDate, daysDiff",
-    "deepClone.ts: deepClone, deepMerge, deepEqual, deepFreeze, deepDiff, pick",
     "disputeMetricsPdf.ts: exportDisputeMetricsPdf",
-    "dom.ts: $, $$, createElement, addClass, removeClass, toggleClass",
-    "download.ts: downloadFile, downloadBlob, downloadJSON, downloadCSV",
-    "duration.ts: Duration, toMilliseconds, fromMilliseconds, formatDuration, formatTimeAgo, formatTimeRemaining",
     "error.ts: AppError, isAppError, getErrorMessage, handleError",
     "escalationAuditPdf.ts: EscalationAuditReport, exportEscalationAuditPdf",
-    "event.ts: on, on, on, on, off, once",
-    "eventEmitter.ts: eventBus",
-    "export.ts: toCSV, toJSON",
-    "file.ts: FileInfo, getFileInfo, getFileExtension, getFileName, getFileNameWithoutExtension, formatFileSize",
-    "flatten.ts: flatten",
-    "formatters.ts: formatDate, formatDateTime, formatTime, formatRelativeDate, formatTimeAgo, formatNumber",
     "geofenceReport.ts: generateGeofencePDFReport",
-    "hash.ts: sha256, sha512, md5, hashCode, simpleHash, fileHash",
-    "helpers.ts: sleep, debounce, throttle, isEmpty, clamp, randomId",
-    "image.ts: ImageDimensions, getImageDimensions, loadImage, resizeImage, cropImage, rotateImage",
-    "import.ts: parseCSV, parseJSON",
     "journeyPdf.ts: generateJourneyPdf",
     "liveViewReportPdf.ts: exportLiveViewCsv, exportLiveViewPdf",
     "logger.ts: logger",
-    "mask.ts: applyMask, removeMask, maskCPF, maskCNPJ, maskCPFCNPJ, maskPhone"
+    "number.ts: formatNumber, formatCurrency, formatPercent, formatBytes, roundTo, clamp",
+    "string.ts: truncate, stripHtml, escapeHtml, camelToKebab, kebabToCamel, pluralize",
+    "validation.ts: isEmail, isCPF, isCNPJ, isPhone, isURL, isStrongPassword",
+    "violationsPdf.ts: ViolationsPdfPayload, generateViolationsPdf",
+    "pdfHelpers.ts: RGB, colors, chartColors, drawRoundedRect, drawMetricCard, drawHorizontalBarChart"
    ],
    "docs": [
-    "accessibility.ts: Accessibility utilities for Sentinela v17",
     "acknowledgmentReportPdf.ts: Exportadores (CSV + PDF) do Relatório de Ciência (LGPD) por colaborador.",
     "analyticsPdf.ts: PDF export for the Analytics → Productivity page.",
     "browser.ts: Browser utilities for Sentinela v17",
-    "constants.ts: Application constants",
-    "currency.ts: Currency utilities for Sentinela v17"
+    "disputeMetricsPdf.ts: Exportador PDF do Dashboard de Métricas de Contestação (LGPD/SLA 72h).",
+    "escalationAuditPdf.ts: Exportador PDF da Auditoria de Escalações de SLA. Snapshot executivo: saúde do cron, performance e erros recentes.",
+    "journeyPdf.ts: PDF export for the \"Daily Journey\" tab of an employee. Uses jsPDF + autoTable, matching the SecureWatch report visual language."
    ],
    "deps": [
     "clsx",
@@ -37965,70 +37541,25 @@
     "src/lib"
    ],
    "file_list": [
-    "src/utils/accessibility.ts",
     "src/utils/acknowledgmentReportPdf.ts",
     "src/utils/agenteAoVivo.ts",
     "src/utils/analysisReportPdf.ts",
     "src/utils/analyticsPdf.ts",
     "src/utils/api-errors.ts",
-    "src/utils/api.ts",
-    "src/utils/array.ts",
     "src/utils/auth.ts",
     "src/utils/browser.ts",
-    "src/utils/chunk.ts",
-    "src/utils/clipboard.ts",
     "src/utils/cn.ts",
-    "src/utils/color.ts",
-    "src/utils/constants.ts",
-    "src/utils/crypto.ts",
-    "src/utils/currency.ts",
     "src/utils/date.ts",
-    "src/utils/deepClone.ts",
     "src/utils/disputeMetricsPdf.ts",
-    "src/utils/dom.ts",
-    "src/utils/download.ts",
-    "src/utils/duration.ts",
     "src/utils/error.ts",
     "src/utils/escalationAuditPdf.ts",
-    "src/utils/event.ts",
-    "src/utils/eventEmitter.ts",
-    "src/utils/export.ts",
-    "src/utils/file.ts",
-    "src/utils/flatten.ts",
-    "src/utils/formatters.ts",
     "src/utils/geofenceReport.ts",
-    "src/utils/hash.ts",
-    "src/utils/helpers.ts",
-    "src/utils/image.ts",
-    "src/utils/import.ts",
-    "src/utils/index.ts",
     "src/utils/journeyPdf.ts",
     "src/utils/liveViewReportPdf.ts",
     "src/utils/logger.ts",
-    "src/utils/mask.ts",
-    "src/utils/memoize.ts",
-    "src/utils/notificationSound.ts",
     "src/utils/number.ts",
-    "src/utils/object.ts",
-    "src/utils/omit.ts",
-    "src/utils/pdfExport.ts",
-    "src/utils/performance.ts",
-    "src/utils/pick.ts",
-    "src/utils/query.ts",
-    "src/utils/queue.ts",
-    "src/utils/random.ts",
-    "src/utils/regex.ts",
-    "src/utils/responsive.ts",
-    "src/utils/retry.ts",
-    "src/utils/sleep.ts",
-    "src/utils/sorting.ts",
-    "src/utils/storage.ts",
     "src/utils/string.ts",
-    "src/utils/timezone.ts",
-    "src/utils/unique.ts",
-    "src/utils/url.ts",
     "src/utils/validation.ts",
-    "src/utils/validators.ts",
     "src/utils/violationsPdf.ts",
     "src/utils/pdf/pdfHelpers.ts"
    ]
@@ -38363,7 +37894,6 @@
     "select": [
      "scripts/ci/edge-gate-guard.unit.mjs",
      "src/hooks/useAgentKeysPage.ts",
-     "src/hooks/useInstallPage.ts",
      "src/hooks/useLiveViewReport.ts",
      "src/pages/AgentOnboardingPage.tsx",
      "src/pages/admin/LiveViewReportPage.tsx",
@@ -38381,7 +37911,6 @@
     ],
     "insert": [
      "src/hooks/useAgentKeysPage.ts",
-     "src/hooks/useInstallPage.ts",
      "src/pages/AgentOnboardingPage.tsx"
     ],
     "update": [
@@ -38558,7 +38087,6 @@
    "companies": {
     "select": [
      "src/components/admin/SlackIntegrationsCard.tsx",
-     "src/hooks/useBilling.ts",
      "src/hooks/useDLPRedactionLogPage.ts",
      "src/hooks/useFocusTime.ts",
      "src/hooks/useRateLimitDashboardPage.ts",
@@ -38899,7 +38427,6 @@
      "src/hooks/api.ts",
      "src/hooks/useAIAnalysisPage.ts",
      "src/hooks/useActiveEmployees.ts",
-     "src/hooks/useBilling.ts",
      "src/hooks/useDailyJourney.ts",
      "src/hooks/useDashboard.ts",
      "src/hooks/useEmployeeDetailPage.ts",
@@ -38919,7 +38446,6 @@
      "src/pages/TimeClockPage.tsx",
      "src/services/analyticsService.ts",
      "src/services/employeeService.ts",
-     "src/stores/departmentStore.ts",
      "src/test/data-operations.test.ts",
      "src/test/employees.test.ts",
      "supabase/functions/agent-collector/index.ts",
@@ -39143,19 +38669,15 @@
    },
    "internet_access_rules": {
     "select": [
-     "src/hooks/useInternetAccess.ts",
      "src/hooks/useInternetAccessPage.ts"
     ],
     "insert": [
-     "src/hooks/useInternetAccess.ts",
      "src/hooks/useInternetAccessPage.ts"
     ],
     "update": [
-     "src/hooks/useInternetAccess.ts",
      "src/hooks/useInternetAccessPage.ts"
     ],
     "delete": [
-     "src/hooks/useInternetAccess.ts",
      "src/hooks/useInternetAccessPage.ts"
     ]
    },
@@ -39174,7 +38696,6 @@
      "src/components/KeystrokeActivityCard.tsx",
      "src/hooks/useActivities.ts",
      "src/hooks/useMonitoringPage.ts",
-     "src/hooks/useProductivity.ts",
      "src/services/employeeService.ts",
      "src/test/data-operations.test.ts",
      "supabase/functions/analyze-activity/index.ts",
@@ -39220,7 +38741,6 @@
    },
    "login_security_events": {
     "select": [
-     "src/hooks/useAuditLogs.ts",
      "src/hooks/useDeviceDetection.ts",
      "src/pages/AuditLogPage.tsx"
     ],
@@ -39230,20 +38750,16 @@
    },
    "message_templates": {
     "select": [
-     "src/hooks/useMessageTemplates.ts",
-     "src/hooks/useMessageTemplatesPage.ts"
+     "src/hooks/useMessageTemplates.ts"
     ],
     "insert": [
-     "src/hooks/useMessageTemplates.ts",
-     "src/hooks/useMessageTemplatesPage.ts"
+     "src/hooks/useMessageTemplates.ts"
     ],
     "update": [
-     "src/hooks/useMessageTemplates.ts",
-     "src/hooks/useMessageTemplatesPage.ts"
+     "src/hooks/useMessageTemplates.ts"
     ],
     "delete": [
-     "src/hooks/useMessageTemplates.ts",
-     "src/hooks/useMessageTemplatesPage.ts"
+     "src/hooks/useMessageTemplates.ts"
     ]
    },
    "mitre_techniques": {
@@ -39289,10 +38805,8 @@
     "select": [
      "src/components/security/UnifiedSecurityPanel.tsx",
      "src/hooks/useMonitoringPoliciesPage.ts",
-     "src/hooks/useMonitoringSettings.ts",
      "src/hooks/useScreenCapturePrivacy.ts",
      "src/hooks/useSecurityPage.ts",
-     "src/lib/featureFlags.ts",
      "supabase/functions/dlp-policy-sync/index.ts"
     ],
     "upsert": [
@@ -39301,12 +38815,10 @@
     ],
     "insert": [
      "src/hooks/useMonitoringPoliciesPage.ts",
-     "src/hooks/useMonitoringSettings.ts",
      "src/hooks/useScreenCapturePrivacy.ts"
     ],
     "update": [
      "src/hooks/useMonitoringPoliciesPage.ts",
-     "src/hooks/useMonitoringSettings.ts",
      "src/hooks/useScreenCapturePrivacy.ts"
     ]
    },
@@ -39505,12 +39017,10 @@
    },
    "rate_limit_settings": {
     "select": [
-     "src/hooks/useRateLimitDashboardPage.ts",
-     "src/hooks/useRateLimitSettings.ts"
+     "src/hooks/useRateLimitDashboardPage.ts"
     ],
     "update": [
-     "src/hooks/useRateLimitDashboardPage.ts",
-     "src/hooks/useRateLimitSettings.ts"
+     "src/hooks/useRateLimitDashboardPage.ts"
     ],
     "insert": [
      "src/hooks/useRateLimitDashboardPage.ts"
@@ -39644,21 +39154,17 @@
    },
    "scheduled_reports": {
     "select": [
-     "src/hooks/useScheduledReports.ts",
      "src/hooks/useScheduledReportsPage.ts",
      "supabase/functions/send-scheduled-report/index.ts"
     ],
     "insert": [
-     "src/hooks/useScheduledReports.ts",
      "src/hooks/useScheduledReportsPage.ts"
     ],
     "update": [
-     "src/hooks/useScheduledReports.ts",
      "src/hooks/useScheduledReportsPage.ts",
      "supabase/functions/send-scheduled-report/index.ts"
     ],
     "delete": [
-     "src/hooks/useScheduledReports.ts",
      "src/hooks/useScheduledReportsPage.ts"
     ]
    },
@@ -39728,7 +39234,6 @@
      "src/hooks/useMitreMappingPage.ts",
      "src/hooks/useProductivityComparison.ts",
      "src/hooks/useRecordingSessions.ts",
-     "src/hooks/useSecurityMetrics.ts",
      "src/hooks/useSecurityPage.ts",
      "src/hooks/useSecurityViolations.ts",
      "src/hooks/useViolationsPage.ts",
@@ -39982,20 +39487,16 @@
      "src/hooks/useTeams.ts",
      "src/hooks/useViolationRulesPage.ts",
      "src/pages/OrgChartPage.tsx",
-     "src/stores/teamStore.ts",
      "src/test/data-operations.test.ts"
     ],
     "insert": [
-     "src/hooks/useTeams.ts",
-     "src/stores/teamStore.ts"
+     "src/hooks/useTeams.ts"
     ],
     "update": [
-     "src/hooks/useTeams.ts",
-     "src/stores/teamStore.ts"
+     "src/hooks/useTeams.ts"
     ],
     "delete": [
-     "src/hooks/useTeams.ts",
-     "src/stores/teamStore.ts"
+     "src/hooks/useTeams.ts"
     ]
    },
    "time_entries": {
@@ -40038,7 +39539,6 @@
    "user_companies": {
     "select": [
      "src/hooks/useAppCategories.ts",
-     "src/hooks/useBilling.ts",
      "src/hooks/useFeedback.ts",
      "src/hooks/useUsers.ts",
      "src/pages/admin/DLPPoliciesPage.tsx",
@@ -40094,7 +39594,6 @@
      "src/hooks/useSecurityScore.ts",
      "src/hooks/useUsers.ts",
      "src/providers/AuthProvider.tsx",
-     "src/services/authService.ts",
      "supabase/functions/admin-invite-user/index.ts",
      "supabase/functions/admin-remove-user/index.ts",
      "supabase/functions/award-gamification-points/index.ts",
@@ -40405,9 +39904,7 @@
    "companies": [
     "id",
     "is_active",
-    "max_employees",
     "name",
-    "plan",
     "settings",
     "slug"
    ],
@@ -41640,8 +41137,7 @@
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "VITE_API_URL": [
-    "src/constants/api.ts",
-    "src/utils/constants.ts"
+    "src/constants/api.ts"
    ],
    "VITE_C": [
     "scripts/ai-context/cenarios.mjs"
@@ -41965,7 +41461,6 @@
     "src/hooks/usePolicyAcknowledgments.ts"
    ],
    "send-scheduled-report": [
-    "src/hooks/useScheduledReports.ts",
     "src/hooks/useScheduledReportsPage.ts"
    ],
    "send-slack-notification": [
@@ -42113,10 +41608,6 @@
    {
     "file": "src/hooks/useBulkActions.ts",
     "count": 7
-   },
-   {
-    "file": "src/hooks/useBuscaFulltext.ts",
-    "count": 1
    },
    {
     "file": "src/hooks/useDuplicate.ts",
@@ -44034,16 +43525,6 @@
     "values": "pending | granted | denied | not_required | timeout"
    },
    {
-    "file": "src/hooks/useMessageTemplatesPage.ts",
-    "name": "TEMPLATE_CATEGORIES",
-    "values": "{ value: 'notification', label: 'Notificação', icon: 'Bell' }, { value: 'alert', label: 'Alerta', icon: 'AlertTriangle' }, { value: 'reminder', label: 'Lembrete', icon: 'Clock' }, { value: 'welcome', label: 'Boas-vindas', icon: 'UserPlus' }, { value: 'violation', label: 'Violação', icon: 'ShieldAler …"
-   },
-   {
-    "file": "src/hooks/useMessageTemplatesPage.ts",
-    "name": "TEMPLATE_VARIABLES",
-    "values": "{ key: '{{employee_name}}', description: 'Nome do funcionário' }, { key: '{{employee_email}}', description: 'Email do funcionário' }, { key: '{{date}}', description: 'Data atual' }, { key: '{{time}}', description: 'Hora atual' }, { key: '{{company_name}}', description: 'Nome da empresa' }, { key: '{ …"
-   },
-   {
     "file": "src/hooks/useMitreMappingPage.ts",
     "name": "IncidentType",
     "values": "dlp_incident | security_violation"
@@ -44792,36 +44273,6 @@
     "file": "src/types/widget.types.ts",
     "name": "WidgetType",
     "values": "stat | chart | list | table | map | calendar | activity | alerts | custom"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "PAGE_SIZE_OPTIONS",
-    "values": "10, 20, 50, 100"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "DEPARTMENTS",
-    "values": "'Engineering', 'Product', 'Design', 'Marketing', 'Sales', 'Customer Success', 'Human Resources', 'Finance', 'Operations', 'Legal',"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "REPORT_TYPES",
-    "values": "{ value: 'productivity', label: 'Produtividade' }, { value: 'violations', label: 'Violações' }, { value: 'attendance', label: 'Presença' }, { value: 'summary', label: 'Resumo Executivo' },"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "EXPORT_FORMATS",
-    "values": "{ value: 'pdf', label: 'PDF', icon: '📄' }, { value: 'csv', label: 'CSV', icon: '📊' }, { value: 'xlsx', label: 'Excel', icon: '📈' },"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "THEMES",
-    "values": "'light', 'dark', 'system'"
-   },
-   {
-    "file": "src/utils/notificationSound.ts",
-    "name": "SoundType",
-    "values": "chime | alert | alarm | bell | none"
    },
    {
     "file": "supabase/functions/_shared/agentEvents.ts",
@@ -45898,22 +45349,6 @@
     "msg": "País já está na lista"
    },
    {
-    "file": "src/hooks/useGeofences.ts",
-    "msg": "Erro ao alterar status"
-   },
-   {
-    "file": "src/hooks/useGeofences.ts",
-    "msg": "Erro ao atualizar geofence"
-   },
-   {
-    "file": "src/hooks/useGeofences.ts",
-    "msg": "Erro ao criar geofence"
-   },
-   {
-    "file": "src/hooks/useGeofences.ts",
-    "msg": "Erro ao excluir geofence"
-   },
-   {
     "file": "src/hooks/useGeofencingPage.ts",
     "msg": "Erro ao atualizar"
    },
@@ -45962,26 +45397,6 @@
     "msg": "Este IP já está na whitelist"
    },
    {
-    "file": "src/hooks/useInstallPage.ts",
-    "msg": "Erro ao copiar"
-   },
-   {
-    "file": "src/hooks/useInstallPage.ts",
-    "msg": "Erro ao gerar chave"
-   },
-   {
-    "file": "src/hooks/useInternetAccess.ts",
-    "msg": "Erro ao atualizar"
-   },
-   {
-    "file": "src/hooks/useInternetAccess.ts",
-    "msg": "Erro ao criar regra"
-   },
-   {
-    "file": "src/hooks/useInternetAccess.ts",
-    "msg": "Erro ao excluir"
-   },
-   {
     "file": "src/hooks/useMFA.ts",
     "msg": "Código inválido"
    },
@@ -46018,22 +45433,6 @@
     "msg": "Erro ao excluir template"
    },
    {
-    "file": "src/hooks/useMessageTemplatesPage.ts",
-    "msg": ", label: "
-   },
-   {
-    "file": "src/hooks/useMessageTemplatesPage.ts",
-    "msg": "Erro ao atualizar template"
-   },
-   {
-    "file": "src/hooks/useMessageTemplatesPage.ts",
-    "msg": "Erro ao criar template"
-   },
-   {
-    "file": "src/hooks/useMessageTemplatesPage.ts",
-    "msg": "Erro ao excluir template"
-   },
-   {
     "file": "src/hooks/useMitreMappingPage.ts",
     "msg": "Erro ao remover classificacao"
    },
@@ -46064,10 +45463,6 @@
    {
     "file": "src/hooks/useMobileMonitoringPage.ts",
     "msg": "Erro ao atualizar o dispositivo"
-   },
-   {
-    "file": "src/hooks/useMonitoringSettings.ts",
-    "msg": "Erro ao salvar"
    },
    {
     "file": "src/hooks/useOvertimeRequests.ts",
@@ -46170,14 +45565,6 @@
     "msg": "Resposta vazia do rate-limit-logs"
    },
    {
-    "file": "src/hooks/useRateLimitSettings.ts",
-    "msg": "Erro ao alterar status"
-   },
-   {
-    "file": "src/hooks/useRateLimitSettings.ts",
-    "msg": "Erro ao atualizar configurações"
-   },
-   {
     "file": "src/hooks/useReauthentication.ts",
     "msg": "Usuário não autenticado"
    },
@@ -46212,22 +45599,6 @@
    {
     "file": "src/hooks/useSavedFilters.ts",
     "msg": "Erro ao salvar filtro"
-   },
-   {
-    "file": "src/hooks/useScheduledReports.ts",
-    "msg": "Erro ao agendar relatório"
-   },
-   {
-    "file": "src/hooks/useScheduledReports.ts",
-    "msg": "Erro ao atualizar relatório"
-   },
-   {
-    "file": "src/hooks/useScheduledReports.ts",
-    "msg": "Erro ao excluir relatório"
-   },
-   {
-    "file": "src/hooks/useScheduledReports.ts",
-    "msg": "Erro ao executar relatório"
    },
    {
     "file": "src/hooks/useScreenCapturePrivacy.ts",
@@ -46496,10 +45867,6 @@
    {
     "file": "src/lib/circuitBreaker.ts",
     "msg": "Circuit breaker [${this.name}] is OPEN"
-   },
-   {
-    "file": "src/lib/rateLimiter.ts",
-    "msg": "Rate limit timeout exceeded for key: ${key}"
    },
    {
     "file": "src/lib/error-handling/boundary.tsx",
@@ -46790,20 +46157,8 @@
     "msg": ";\nexport * from "
    },
    {
-    "file": "src/utils/accessibility.ts",
-    "msg": ", alertdialog: "
-   },
-   {
     "file": "src/utils/api-errors.ts",
     "msg": "Erro de validação: ${fieldErrors}"
-   },
-   {
-    "file": "src/utils/image.ts",
-    "msg": "Canvas context not available"
-   },
-   {
-    "file": "src/utils/retry.ts",
-    "msg": "Retry aborted"
    },
    {
     "file": "supabase/functions/_shared/auth.ts",
@@ -47942,10 +47297,6 @@
     "text": "dlp_fingerprints guarda apenas hashes SHA-256 dos chunks, escrita"
    },
    {
-    "file": "src/services/authService.ts",
-    "text": "pelo proprio usuario via auth.updateUser, entao nao pode conceder acesso."
-   },
-   {
     "file": "src/types/auth.types.ts",
     "text": "Permission Types"
    },
@@ -47976,54 +47327,6 @@
    {
     "file": "src/utils/error.ts",
     "text": "`Error`. Sem este ramo, uma falha de permissao na RLS virava"
-   },
-   {
-    "file": "src/utils/mask.ts",
-    "text": "Validation helpers"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "* Validation utility functions"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "Email validation"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "Password strength validation"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "CPF validation"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "CNPJ validation"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "Phone validation (BR)"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "URL validation"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "Required validation"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "Min length validation"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "Max length validation"
-   },
-   {
-    "file": "src/utils/validators.ts",
-    "text": "Range validation"
    },
    {
     "file": "src/validators/schemas.ts",
@@ -56657,11 +55960,6 @@
     "value": "200"
    },
    {
-    "file": "src/lib/featureFlags.ts",
-    "name": "CACHE_TTL_MS",
-    "value": "60000"
-   },
-   {
     "file": "src/lib/serviceWorker.ts",
     "name": "APP_SERVICE_WORKER",
     "value": "\"/sw-enhanced.js\""
@@ -56692,49 +55990,9 @@
     "value": "5"
    },
    {
-    "file": "src/stores/searchStore.ts",
-    "name": "MAX_RECENT_SEARCHES",
-    "value": "10"
-   },
-   {
-    "file": "src/stores/searchStore.ts",
-    "name": "MAX_RECENT_RESULTS",
-    "value": "5"
-   },
-   {
     "file": "src/utils/agenteAoVivo.ts",
     "name": "AGENTE_ONLINE_MS",
     "value": "60"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "API_TIMEOUT",
-    "value": "30000"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "SESSION_DURATION",
-    "value": "30"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "DEFAULT_PAGE_SIZE",
-    "value": "20"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "DATE_FORMAT",
-    "value": "'dd/MM/yyyy'"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "DATETIME_FORMAT",
-    "value": "'dd/MM/yyyy HH:mm'"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "name": "TIME_FORMAT",
-    "value": "'HH:mm'"
    },
    {
     "file": "supabase/functions/_shared/behavioralFeatures.ts",
@@ -58014,24 +57272,6 @@
     "field": "status",
     "value": "active",
     "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useAPIKeys.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useAPIKeys.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useAPIKeys.ts",
-    "field": "status",
-    "value": "revoked",
-    "kind": "escreve"
    },
    {
     "file": "src/hooks/useActiveEmployees.ts",
@@ -59546,18 +58786,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/hooks/useSecurityMetrics.ts",
-    "field": "status",
-    "value": "resolved",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useSecurityMetrics.ts",
-    "field": "status",
-    "value": "open",
-    "kind": "compara"
-   },
-   {
     "file": "src/hooks/useSecurityViolations.ts",
     "field": "status",
     "value": "open",
@@ -59957,12 +59185,6 @@
     "file": "src/lib/performanceBudget.ts",
     "field": "type",
     "value": "layout-shift",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/stores.ts",
-    "field": "type",
-    "value": "info",
     "kind": "escreve"
    },
    {
@@ -60908,120 +60130,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/services/authService.ts",
-    "field": "role",
-    "value": "user",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/services/authService.ts",
-    "field": "role",
-    "value": "admin",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/stores/billingStore.ts",
-    "field": "status",
-    "value": "pending",
-    "kind": "compara"
-   },
-   {
-    "file": "src/stores/billingStore.ts",
-    "field": "status",
-    "value": "overdue",
-    "kind": "compara"
-   },
-   {
-    "file": "src/stores/clipboardStore.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "compara"
-   },
-   {
-    "file": "src/stores/employeeStore.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/stores/integrationStore.ts",
-    "field": "status",
-    "value": "connected",
-    "kind": "compara"
-   },
-   {
-    "file": "src/stores/notificationStore.ts",
-    "field": "type",
-    "value": "info",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/stores/projectStore.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "compara"
-   },
-   {
-    "file": "src/stores/reportStore.ts",
-    "field": "status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/stores/toastStore.ts",
-    "field": "type",
-    "value": "success",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/stores/toastStore.ts",
-    "field": "type",
-    "value": "error",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/stores/toastStore.ts",
-    "field": "type",
-    "value": "loading",
-    "kind": "compara"
-   },
-   {
-    "file": "src/stores/websocketStore.ts",
-    "field": "status",
-    "value": "disconnected",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/stores/websocketStore.ts",
-    "field": "status",
-    "value": "connecting",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/stores/websocketStore.ts",
-    "field": "status",
-    "value": "connected",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/stores/websocketStore.ts",
-    "field": "status",
-    "value": "disconnected",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/stores/websocketStore.ts",
-    "field": "status",
-    "value": "error",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/stores/websocketStore.ts",
-    "field": "status",
-    "value": "disconnected",
-    "kind": "escreve"
-   },
-   {
     "file": "src/types/activity.ts",
     "field": "type",
     "value": "application",
@@ -61238,12 +60346,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/utils/accessibility.ts",
-    "field": "status",
-    "value": "status",
-    "kind": "escreve"
-   },
-   {
     "file": "src/utils/escalationAuditPdf.ts",
     "field": "status",
     "value": "ok",
@@ -61277,54 +60379,6 @@
     "file": "src/utils/liveViewReportPdf.ts",
     "field": "consent_state",
     "value": "not_required",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/notificationSound.ts",
-    "field": "type",
-    "value": "sine",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/notificationSound.ts",
-    "field": "type",
-    "value": "square",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/notificationSound.ts",
-    "field": "type",
-    "value": "sawtooth",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/notificationSound.ts",
-    "field": "type",
-    "value": "sine",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/notificationSound.ts",
-    "field": "state",
-    "value": "suspended",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/pdfExport.ts",
-    "field": "status",
-    "value": "Excelente",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/pdfExport.ts",
-    "field": "status",
-    "value": "Regular",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/timezone.ts",
-    "field": "type",
-    "value": "timeZoneName",
     "kind": "compara"
    },
    {
@@ -62518,12 +61572,6 @@
     "body": "// Every 1000 points = 1 level return Math.floor(totalPoints / 1000) + 1;"
    },
    {
-    "file": "src/hooks/useInstallPage.ts",
-    "name": "generateKey",
-    "params": "",
-    "body": "try { const key = crypto.randomUUID(); const { error } = await supabase .from('agent_keys') .insert({ agent_key: key, key_name: 'New Agent Key' }); if (error) throw error; setAgentKey(key); toast({ title: 'Chave gerada com sucesso' }); agentKeysQuery.refetch(); } catch (error) { const message = error instanceof Error ? error.message : 'Erro desconhecido'; toast({ title: 'Erro ao gerar chave', description: message, variant: 'destructive' }); }"
-   },
-   {
     "file": "src/hooks/useMitreMappingPage.ts",
     "name": "validateMappingForm",
     "params": "form: MappingFormData",
@@ -62674,18 +61722,6 @@
     "body": "const { data, error } = await supabase .from('ai_analysis_reports') .insert({ report_type: params.type || 'general', summary: params.summary || 'Report generated', }) .select() .maybeSingle(); if (error) throw error; return data;"
    },
    {
-    "file": "src/stores/clipboardStore.ts",
-    "name": "generateId",
-    "params": "",
-    "body": "Math.random().toString(36).substring(2, 9);"
-   },
-   {
-    "file": "src/stores/toastStore.ts",
-    "name": "generateId",
-    "params": "",
-    "body": "Math.random().toString(36).substring(2, 9);"
-   },
-   {
     "file": "src/types/pagination.ts",
     "name": "calculatePagination",
     "params": "page: number, pageSize: number, total: number",
@@ -62696,12 +61732,6 @@
     "name": "generatePageNumbers",
     "params": "currentPage: number, totalPages: number, siblingCount = 1",
     "body": "const pages: (number | 'ellipsis')[] = []; const leftSibling = Math.max(currentPage - siblingCount, 1); const rightSibling = Math.min(currentPage + siblingCount, totalPages); const showLeftEllipsis = leftSibling > 2; const showRightEllipsis = rightSibling < totalPages - 1; if (leftSibling > 1) pages.push(1); if (showLeftEllipsis) pages.push('ellipsis'); for (let i = leftSibling; i <= rightSibling; i++) { pages.push(i); } if (showRightEllipsis) pages.push('ellipsis'); if (rightSibling < totalPage …"
-   },
-   {
-    "file": "src/utils/accessibility.ts",
-    "name": "generateAriaId",
-    "params": "prefix: string = 'aria'",
-    "body": "return `${prefix}-${Math.random().toString(36).substring(2, 9)}`;"
    },
    {
     "file": "src/utils/analysisReportPdf.ts",
@@ -62716,64 +61746,16 @@
     "body": "const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, 'F'); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont('helvetica', 'bold'); doc.text('Analytics de Produtividade', margin, 20); doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.t …"
    },
    {
-    "file": "src/utils/crypto.ts",
-    "name": "generateUUID",
-    "params": "",
-    "body": "crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16); });"
-   },
-   {
-    "file": "src/utils/currency.ts",
-    "name": "formatCurrency",
-    "params": "amount: number, options: CurrencyOptions = {}",
-    "body": "const { currency = \"BRL\", locale = \"pt-BR\", minimumFractionDigits = 2, maximumFractionDigits = 2, notation = \"standard\", } = options; return new Intl.NumberFormat(locale, { style: \"currency\", currency, minimumFractionDigits, maximumFractionDigits, notation, }).format(amount);"
-   },
-   {
-    "file": "src/utils/currency.ts",
-    "name": "convertCurrency",
-    "params": "amount: number, fromRate: number, toRate: number",
-    "body": "return (amount / fromRate) * toRate;"
-   },
-   {
-    "file": "src/utils/currency.ts",
-    "name": "roundCurrency",
-    "params": "amount: number, decimals = 2",
-    "body": "const factor = Math.pow(10, decimals); return Math.round(amount * factor) / factor;"
-   },
-   {
-    "file": "src/utils/currency.ts",
-    "name": "calculatePercentageChange",
-    "params": "oldValue: number, newValue: number",
-    "body": "if (oldValue === 0) return newValue === 0 ? 0 : 100; return ((newValue - oldValue) / Math.abs(oldValue)) * 100;"
-   },
-   {
-    "file": "src/utils/formatters.ts",
-    "name": "formatCurrency",
-    "params": "amount: number, currency = 'BRL'",
-    "body": ""
-   },
-   {
     "file": "src/utils/geofenceReport.ts",
     "name": "generateGeofencePDFReport",
     "params": "violations: GeofenceViolationRow[], periodName: string",
     "body": "const doc = new jsPDF(); const now = format(new Date(), \"dd/MM/yyyy HH:mm\"); // Title doc.setFontSize(20); doc.setTextColor(44, 62, 80); doc.text('Relatório Mensal de Violações de Geofence', 14, 22); doc.setFontSize(10); doc.setTextColor(127, 140, 141); doc.text(`Período: ${periodName} | Gerado em: ${now}`, 14, 30); // Executive Summary doc.setFontSize(14); doc.setTextColor(44, 62, 80); doc.text('Resumo Executivo', 14, 45); const totalViolations = violations.length; const uniqueEmployees = new S …"
    },
    {
-    "file": "src/utils/hash.ts",
-    "name": "generateChecksum",
-    "params": "data",
-    "body": "let checksum = 0; for (let i = 0; i < data.length; i++) { checksum = (checksum + data.charCodeAt(i)) & 0xFFFFFFFF; } return checksum.toString(16).padStart(8, '0');"
-   },
-   {
     "file": "src/utils/journeyPdf.ts",
     "name": "generateJourneyPdf",
     "params": "{ employeeName, date, events, summary, }: JourneyPdfPayload",
     "body": "const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; const parsedDate = parseISO(date); // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, \"F\"); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont(\"helvetica\", \"bold\"); doc.text(\"Jornada Diária\", margin, 20); doc.setFontSize(10); doc.setFont(\"helve …"
-   },
-   {
-    "file": "src/utils/mask.ts",
-    "name": "applyMask",
-    "params": "value: string, mask: string",
-    "body": "let result = ''; let valueIndex = 0; const cleanValue = value.replace(/\\D/g, ''); for (let i = 0; i < mask.length && valueIndex < cleanValue.length; i++) { if (mask[i] === '9') { result += cleanValue[valueIndex]; valueIndex++; } else { result += mask[i]; } } return result;"
    },
    {
     "file": "src/utils/number.ts",
@@ -62786,24 +61768,6 @@
     "name": "roundTo",
     "params": "num: number, decimals: number",
     "body": "Math.round(num * 10 ** decimals) / 10 ** decimals;"
-   },
-   {
-    "file": "src/utils/pdfExport.ts",
-    "name": "generatePDF",
-    "params": "reportData: PdfReportData",
-    "body": "const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; // ==================== PAGE 1: COVER & SUMMARY ==================== doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 50, 'F'); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(28); doc.setFont('helvetica', 'bold'); doc.text('SecureWatch', margin, 25); doc.setFontSize(12 …"
-   },
-   {
-    "file": "src/utils/retry.ts",
-    "name": "calculateDelay",
-    "params": "attempt: number, options: Required<RetryOptions>",
-    "body": "let delay: number; switch (options.backoff) { case 'linear': delay = options.delay * attempt; break; case 'exponential': delay = options.delay * Math.pow(options.backoffFactor, attempt - 1); break; case 'fixed': default: delay = options.delay; } return Math.min(delay, options.maxDelay);"
-   },
-   {
-    "file": "src/utils/timezone.ts",
-    "name": "convertToTimezone",
-    "params": "date: Date, targetTimezone: string",
-    "body": "return new Date(date.toLocaleString('en-US', { timeZone: targetTimezone }));"
    },
    {
     "file": "src/utils/violationsPdf.ts",
@@ -63068,10 +62032,6 @@
     "line": "? new Date(Date.now() + input.duration_hours * 60 * 60 * 1000).toISOString()"
    },
    {
-    "file": "src/hooks/useBuscaFulltext.ts",
-    "line": "gcTime: 5 * 60 * 1000, // 5 minutos (era cacheTime)"
-   },
-   {
     "file": "src/hooks/useClipboard.ts",
     "line": "export function useClipboard(timeout = 2000) {"
    },
@@ -63114,10 +62074,6 @@
    {
     "file": "src/hooks/useIdleDetection.ts",
     "line": "timeout = 300000, // 5 minutes default"
-   },
-   {
-    "file": "src/hooks/useInstallPage.ts",
-    "line": "setTimeout(() => setCopied(false), 2000);"
    },
    {
     "file": "src/hooks/useMapbox.ts",
@@ -63264,60 +62220,12 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
-    "file": "src/stores/analyticsStore.ts",
-    "line": "const lastWeek = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];"
-   },
-   {
-    "file": "src/stores/cacheStore.ts",
-    "line": "set: (key, data, ttl = 5 * 60 * 1000) => set((s) => {"
-   },
-   {
-    "file": "src/stores/toastStore.ts",
-    "line": "setTimeout(() => get().remove(id), 5000);"
-   },
-   {
     "file": "src/stores/uiStore.ts",
     "line": "setTimeout(() => { set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })); }, 5000);"
    },
    {
     "file": "src/types/api.types.ts",
     "line": "GATEWAY_TIMEOUT: 504,"
-   },
-   {
-    "file": "src/utils/accessibility.ts",
-    "line": "setTimeout(() => document.body.removeChild(announcement), 1000);"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "line": "export const API_TIMEOUT = 30000;"
-   },
-   {
-    "file": "src/utils/constants.ts",
-    "line": "export const SESSION_DURATION = 30 * 60 * 1000; // 30 minutes"
-   },
-   {
-    "file": "src/utils/duration.ts",
-    "line": "day: 24 * 60 * 60 * 1000,"
-   },
-   {
-    "file": "src/utils/duration.ts",
-    "line": "hour: 60 * 60 * 1000,"
-   },
-   {
-    "file": "src/utils/duration.ts",
-    "line": "month: 30 * 24 * 60 * 60 * 1000,"
-   },
-   {
-    "file": "src/utils/duration.ts",
-    "line": "week: 7 * 24 * 60 * 60 * 1000,"
-   },
-   {
-    "file": "src/utils/duration.ts",
-    "line": "year: 365 * 24 * 60 * 60 * 1000,"
-   },
-   {
-    "file": "src/utils/performance.ts",
-    "line": "export function idleCallback(callback: () => void, timeout = 1000): void {"
    },
    {
     "file": "supabase/functions/_shared/rateLimiting.ts",
@@ -64642,6 +63550,14 @@
    {
     "file": "src/pages/__tests__/Analytics.test.tsx",
     "name": "changes period when select is used"
+   },
+   {
+    "file": "src/pages/__tests__/Analytics.test.tsx",
+    "name": "mostra carregamento em vez de zero enquanto busca os dados"
+   },
+   {
+    "file": "src/pages/__tests__/Analytics.test.tsx",
+    "name": "mostra o erro e o botao de tentar novamente quando a consulta falha"
    },
    {
     "file": "src/pages/__tests__/AuditLog.test.tsx",
@@ -73620,10 +72536,6 @@
     "call": "invoke("
    },
    {
-    "file": "src/hooks/useScheduledReports.ts",
-    "call": "invoke("
-   },
-   {
     "file": "src/hooks/useScheduledReportsPage.ts",
     "call": "invoke("
    },
@@ -80423,10 +79335,6 @@
     "limit": "100"
    },
    {
-    "file": "src/hooks/useAuditLogs.ts",
-    "limit": "100"
-   },
-   {
     "file": "src/hooks/useDLPRedactionLogPage.ts",
     "limit": "500"
    },
@@ -80533,10 +79441,6 @@
    {
     "file": "src/hooks/usePlanChangeRequests.ts",
     "limit": "200"
-   },
-   {
-    "file": "src/hooks/useProductivity.ts",
-    "limit": "500"
    },
    {
     "file": "src/hooks/useRateLimitLogs.ts",
@@ -81153,9 +80057,7 @@
      "info": [
       "escreve:src/components/dashboard/NotificationsWidget.tsx",
       "escreve:src/hooks/useDashboardWidgets.ts",
-      "escreve:src/hooks/useNotifications.ts",
-      "escreve:src/lib/stores.ts",
-      "escreve:src/stores/notificationStore.ts"
+      "escreve:src/hooks/useNotifications.ts"
      ],
      "Feature": [
       "compara:src/components/geofence/PolygonUpload.tsx"
@@ -81202,7 +80104,6 @@
       "escreve:src/components/ui/alert.tsx",
       "escreve:src/hooks/useAlert.ts",
       "escreve:src/hooks/useSnackbar.ts",
-      "escreve:src/stores/toastStore.ts",
       "escreve:src/types/async.types.ts"
      ],
      "password": [
@@ -81394,7 +80295,6 @@
       "escreve:src/hooks/useWebAuthn.ts"
      ],
      "text": [
-      "compara:src/stores/clipboardStore.ts",
       "escreve:src/hooks/useWhatsAppIntegrationPage.ts",
       "escreve:supabase/functions/ocr-screenshot/index.ts",
       "escreve:supabase/functions/send-whatsapp/index.ts"
@@ -81429,14 +80329,6 @@
       "escreve:src/pages/OrgChartPage.tsx",
       "escreve:supabase/functions/natural-language-query/index.ts"
      ],
-     "error": [
-      "escreve:src/stores/toastStore.ts",
-      "escreve:src/types/async.types.ts"
-     ],
-     "loading": [
-      "compara:src/stores/toastStore.ts",
-      "escreve:src/types/async.types.ts"
-     ],
      "relative": [
       "escreve:src/types/analytics.types.ts"
      ],
@@ -81448,6 +80340,12 @@
      ],
      "time": [
       "escreve:src/types/application.ts"
+     ],
+     "loading": [
+      "escreve:src/types/async.types.ts"
+     ],
+     "error": [
+      "escreve:src/types/async.types.ts"
      ],
      "image": [
       "escreve:src/types/attachment.ts"
@@ -81485,18 +80383,6 @@
      ],
      "refresh": [
       "escreve:src/types/widget.types.ts"
-     ],
-     "sine": [
-      "escreve:src/utils/notificationSound.ts"
-     ],
-     "square": [
-      "escreve:src/utils/notificationSound.ts"
-     ],
-     "sawtooth": [
-      "escreve:src/utils/notificationSound.ts"
-     ],
-     "timeZoneName": [
-      "compara:src/utils/timezone.ts"
      ],
      "work": [
       "escreve:supabase/functions/_shared/scim.ts"
@@ -81669,9 +80555,6 @@
      ],
      "active": [
       "compara:src/pages/admin/PolicyExemptionsPage.tsx"
-     ],
-     "suspended": [
-      "compara:src/utils/notificationSound.ts"
      ]
     },
     "status": {
@@ -81711,17 +80594,14 @@
       "compara:src/hooks/useEmployeesPage.ts",
       "compara:src/hooks/useSubscription.ts",
       "compara:src/pages/BillingSettingsPage.tsx",
-      "compara:src/stores/projectStore.ts",
       "compara:supabase/functions/_shared/liveViewSessions.ts",
       "escreve:src/components/ui/data-display.tsx",
-      "escreve:src/hooks/useAPIKeys.ts",
       "escreve:src/hooks/useBulkActions.ts",
       "escreve:src/hooks/useEmployeesPage.ts",
       "escreve:src/hooks/useProjects.ts",
       "escreve:src/hooks/useSubscription.ts",
       "escreve:src/pages/EmployeeCreatePage.tsx",
       "escreve:src/pages/TimeClockPage.tsx",
-      "escreve:src/stores/employeeStore.ts",
       "escreve:src/types/employee.ts",
       "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
       "escreve:supabase/functions/live-view-agent/index.ts",
@@ -81797,7 +80677,6 @@
       "compara:src/pages/admin/ComplianceFrameworksPage.tsx",
       "compara:src/pages/admin/DsarRequestsPage.tsx",
       "compara:src/pages/admin/PlanRequestsPage.tsx",
-      "compara:src/stores/billingStore.ts",
       "compara:supabase/functions/_shared/liveViewSessions.ts",
       "compara:supabase/functions/notify-dispute-decision/index.ts",
       "escreve:src/hooks/useAsync.ts",
@@ -81805,7 +80684,6 @@
       "escreve:src/hooks/usePasswordResetRequests.ts",
       "escreve:src/hooks/useReportsPage.ts",
       "escreve:src/pages/TimesheetsPage.tsx",
-      "escreve:src/stores/reportStore.ts",
       "escreve:src/types/analytics.types.ts",
       "escreve:src/types/attachment.ts",
       "escreve:src/types/report.ts",
@@ -81903,7 +80781,6 @@
       "compara:src/pages/admin/IntegrationsHealthPage.tsx",
       "compara:supabase/functions/_shared/liveViewSessions.ts",
       "escreve:src/hooks/useAsync.ts",
-      "escreve:src/stores/websocketStore.ts",
       "escreve:supabase/functions/_shared/liveViewSessions_test.ts",
       "escreve:supabase/functions/send-webhook/index.ts"
      ],
@@ -81923,9 +80800,6 @@
       "escreve:src/hooks/useMonitoringPage.ts",
       "escreve:src/pages/TimeClockPage.tsx",
       "filtra:src/hooks/useActiveEmployees.ts"
-     ],
-     "revoked": [
-      "escreve:src/hooks/useAPIKeys.ts"
      ],
      "idle": [
       "compara:src/hooks/useMonitoringPage.ts",
@@ -81962,7 +80836,6 @@
      ],
      "open": [
       "compara:src/hooks/useComplianceFrameworks.ts",
-      "compara:src/hooks/useSecurityMetrics.ts",
       "compara:src/hooks/useSecurityViolations.ts",
       "compara:src/hooks/useViolationsPage.ts",
       "compara:src/pages/ViolationDetailPage.tsx",
@@ -82053,17 +80926,16 @@
      "dead_letter": [
       "compara:src/hooks/useSIEMPage.ts"
      ],
-     "resolved": [
-      "compara:src/hooks/useSecurityMetrics.ts",
-      "compara:src/hooks/useSecurityViolations.ts",
-      "compara:src/hooks/useViolationsPage.ts",
-      "compara:src/pages/ViolationDetailPage.tsx",
-      "escreve:src/pages/ViolationDetailPage.tsx"
-     ],
      "investigating": [
       "compara:src/hooks/useSecurityViolations.ts",
       "compara:src/hooks/useViolationsPage.ts",
       "compara:src/pages/ViolationDetailPage.tsx"
+     ],
+     "resolved": [
+      "compara:src/hooks/useSecurityViolations.ts",
+      "compara:src/hooks/useViolationsPage.ts",
+      "compara:src/pages/ViolationDetailPage.tsx",
+      "escreve:src/pages/ViolationDetailPage.tsx"
      ],
      "dismissed": [
       "compara:src/hooks/useSecurityViolations.ts",
@@ -82071,9 +80943,7 @@
      ],
      "connected": [
       "compara:src/hooks/useServerSentEvents.ts",
-      "compara:src/hooks/useWebSocket.ts",
-      "compara:src/stores/integrationStore.ts",
-      "escreve:src/stores/websocketStore.ts"
+      "compara:src/hooks/useWebSocket.ts"
      ],
      "trialing": [
       "compara:src/hooks/useSubscription.ts"
@@ -82113,8 +80983,7 @@
       "compara:src/pages/LiveViewPage.tsx"
      ],
      "connecting": [
-      "compara:src/pages/LiveViewPage.tsx",
-      "escreve:src/stores/websocketStore.ts"
+      "compara:src/pages/LiveViewPage.tsx"
      ],
      "waiting_consent": [
       "compara:src/pages/LiveViewPage.tsx"
@@ -82155,12 +81024,6 @@
      "contacted": [
       "compara:src/pages/admin/PlanRequestsPage.tsx"
      ],
-     "overdue": [
-      "compara:src/stores/billingStore.ts"
-     ],
-     "disconnected": [
-      "escreve:src/stores/websocketStore.ts"
-     ],
      "healthy": [
       "compara:supabase/functions/health-check/index.ts",
       "escreve:src/types/api.types.ts",
@@ -82169,17 +81032,8 @@
      "pass": [
       "escreve:src/types/api.types.ts"
      ],
-     "status": [
-      "escreve:src/utils/accessibility.ts"
-     ],
      "warn": [
       "compara:src/utils/escalationAuditPdf.ts"
-     ],
-     "Excelente": [
-      "compara:src/utils/pdfExport.ts"
-     ],
-     "Regular": [
-      "compara:src/utils/pdfExport.ts"
      ],
      "denied": [
       "compara:supabase/functions/_shared/liveViewSessions.ts",
@@ -82219,7 +81073,6 @@
       "compara:supabase/functions/rate-limit-logs/index.ts",
       "escreve:supabase/functions/admin-remove-user/behavior_test.ts",
       "escreve:supabase/functions/delete-user-data/behavior_test.ts",
-      "filtra:src/services/authService.ts",
       "filtra:supabase/functions/award-gamification-points/index.ts",
       "filtra:supabase/functions/send-scheduled-report/index.ts",
       "filtra:supabase/functions/send-webhook/index.ts",
@@ -82231,7 +81084,6 @@
      ],
      "user": [
       "escreve:src/providers/AuthProvider.tsx",
-      "escreve:src/services/authService.ts",
       "escreve:supabase/functions/admin-remove-user/behavior_test.ts",
       "escreve:supabase/functions/delete-user-data/behavior_test.ts",
       "escreve:supabase/functions/ocr-screenshot/index.ts"
@@ -89282,20 +88134,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `Excelente` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/utils/pdfExport.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `Regular` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/utils/pdfExport.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `unhealthy` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/health-check/index.ts"
@@ -89726,13 +88564,6 @@
     "msg": "7 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/useBulkActions.ts"
-    ]
-   },
-   {
-    "kind": "dinâmico",
-    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
-    "where": [
-     "src/hooks/useBuscaFulltext.ts"
     ]
    },
    {
@@ -97810,21 +96641,6 @@
     "/admin/roles, que e o que o negocio realmente controla."
    ]
   },
-  "src/helpers/date.ts": {
-   "path": "src/helpers/date.ts",
-   "lines": 16,
-   "exports": [
-    "function formatDate",
-    "function formatRelative",
-    "function formatDateTime"
-   ],
-   "doc": "Date helpers"
-  },
-  "src/helpers/index.ts": {
-   "path": "src/helpers/index.ts",
-   "lines": 8,
-   "doc": "Re-export cn utility for backwards compatibility"
-  },
   "src/hooks/api.ts": {
    "path": "src/hooks/api.ts",
    "lines": 47,
@@ -98043,33 +96859,6 @@
    ],
    "side_effects": [
     "invoke("
-   ]
-  },
-  "src/hooks/useAPIKeys.ts": {
-   "path": "src/hooks/useAPIKeys.ts",
-   "lines": 36,
-   "exports": [
-    "function useAPIKeys"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "revoked",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "useAPIKeys"
    ]
   },
   "src/hooks/useAccessControl.ts": {
@@ -98519,7 +97308,7 @@
   },
   "src/hooks/useAnalytics.ts": {
    "path": "src/hooks/useAnalytics.ts",
-   "lines": 87,
+   "lines": 95,
    "exports": [
     "function useAnalytics",
     "function useApplicationAnalytics",
@@ -98922,26 +97711,6 @@
     "100"
    ]
   },
-  "src/hooks/useAuditLogs.ts": {
-   "path": "src/hooks/useAuditLogs.ts",
-   "lines": 44,
-   "exports": [
-    "interface AuditLog",
-    "function useAuditLogs"
-   ],
-   "tables": [
-    {
-     "table": "login_security_events",
-     "op": "select"
-    }
-   ],
-   "hooks": [
-    "useAuditLogs"
-   ],
-   "pagination": [
-    "100"
-   ]
-  },
   "src/hooks/useAuditTrail.ts": {
    "path": "src/hooks/useAuditTrail.ts",
    "lines": 219,
@@ -99263,47 +98032,6 @@
     "useSalvarBenchmarkSettings"
    ]
   },
-  "src/hooks/useBilling.ts": {
-   "path": "src/hooks/useBilling.ts",
-   "lines": 75,
-   "exports": [
-    "function useBilling"
-   ],
-   "tables": [
-    {
-     "table": "user_companies",
-     "op": "select"
-    },
-    {
-     "table": "companies",
-     "op": "select"
-    },
-    {
-     "table": "employees",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "user_companies": [
-     "company_id",
-     "user_id"
-    ],
-    "companies": [
-     "id",
-     "is_active",
-     "max_employees",
-     "name",
-     "plan"
-    ],
-    "employees": [
-     "company_id",
-     "id"
-    ]
-   },
-   "hooks": [
-    "useBilling"
-   ]
-  },
   "src/hooks/useBlockNavigation.ts": {
    "path": "src/hooks/useBlockNavigation.ts",
    "lines": 24,
@@ -99446,29 +98174,6 @@
    "doc": "============================================================ BULK ACTIONS HOOK Ações em lote para múltiplos registros ============================================================",
    "hooks": [
     "useBulkActions"
-   ]
-  },
-  "src/hooks/useBuscaFulltext.ts": {
-   "path": "src/hooks/useBuscaFulltext.ts",
-   "lines": 217,
-   "exports": [
-    "interface SearchConfig",
-    "interface SearchResult",
-    "function useBuscaFulltext",
-    "function useSearchEmployees",
-    "function useSearchAlerts",
-    "function useFulltextSearch"
-   ],
-   "dyn_from": 1,
-   "doc": "============================================================ FULLTEXT SEARCH HOOK Busca em múltiplas colunas com debounce e highlight ============================================================",
-   "hooks": [
-    "useBuscaFulltext",
-    "useSearchEmployees",
-    "useSearchAlerts",
-    "useFulltextSearch"
-   ],
-   "temporal": [
-    "gcTime: 5 * 60 * 1000, // 5 minutos (era cacheTime)"
    ]
   },
   "src/hooks/useCache.ts": {
@@ -103544,34 +102249,6 @@
     "useGeofenceViolations"
    ]
   },
-  "src/hooks/useGeofences.ts": {
-   "path": "src/hooks/useGeofences.ts",
-   "lines": 230,
-   "exports": [
-    "function useGeofences",
-    "function useActiveGeofences",
-    "function useGeofence",
-    "function useCreateGeofence",
-    "function useUpdateGeofence",
-    "function useDeleteGeofence",
-    "function useToggleGeofence"
-   ],
-   "errors": [
-    "Erro ao alterar status",
-    "Erro ao atualizar geofence",
-    "Erro ao criar geofence",
-    "Erro ao excluir geofence"
-   ],
-   "hooks": [
-    "useGeofences",
-    "useActiveGeofences",
-    "useGeofence",
-    "useCreateGeofence",
-    "useUpdateGeofence",
-    "useDeleteGeofence",
-    "useToggleGeofence"
-   ]
-  },
   "src/hooks/useGeofencingPage.ts": {
    "path": "src/hooks/useGeofencingPage.ts",
    "lines": 303,
@@ -104196,45 +102873,6 @@
     "useInput"
    ]
   },
-  "src/hooks/useInstallPage.ts": {
-   "path": "src/hooks/useInstallPage.ts",
-   "lines": 68,
-   "exports": [
-    "function useInstallPage"
-   ],
-   "tables": [
-    {
-     "table": "agent_keys",
-     "op": "select"
-    },
-    {
-     "table": "agent_keys",
-     "op": "insert"
-    }
-   ],
-   "table_cols": {
-    "agent_keys": [
-     "is_active"
-    ]
-   },
-   "errors": [
-    "Erro ao copiar",
-    "Erro ao gerar chave"
-   ],
-   "hooks": [
-    "useInstallPage"
-   ],
-   "calc_fns": [
-    {
-     "name": "generateKey",
-     "params": "",
-     "body": "try { const key = crypto.randomUUID(); const { error } = await supabase .from('agent_keys') .insert({ agent_key: key, key_name: 'New Agent Key' }); if (error) throw error; setAgentKey(key); toast({ title: 'Chave gerada com sucesso' }); agentKeysQuery.refetch(); } catch (error) { const message = error instanceof Error ? error.message : 'Erro desconhecido'; toast({ title: 'Erro ao gerar chave', description: message, variant: 'destructive' }); }"
-    }
-   ],
-   "temporal": [
-    "setTimeout(() => setCopied(false), 2000);"
-   ]
-  },
   "src/hooks/useIntegrations.ts": {
    "path": "src/hooks/useIntegrations.ts",
    "lines": 86,
@@ -104306,51 +102944,6 @@
    "pagination": [
     "10",
     "50"
-   ]
-  },
-  "src/hooks/useInternetAccess.ts": {
-   "path": "src/hooks/useInternetAccess.ts",
-   "lines": 103,
-   "exports": [
-    "interface InternetAccessRule",
-    "function useInternetAccessRules",
-    "function useCreateInternetAccessRule",
-    "function useUpdateInternetAccessRule",
-    "function useDeleteInternetAccessRule"
-   ],
-   "tables": [
-    {
-     "table": "internet_access_rules",
-     "op": "select"
-    },
-    {
-     "table": "internet_access_rules",
-     "op": "insert,select"
-    },
-    {
-     "table": "internet_access_rules",
-     "op": "select,update"
-    },
-    {
-     "table": "internet_access_rules",
-     "op": "delete"
-    }
-   ],
-   "table_cols": {
-    "internet_access_rules": [
-     "id"
-    ]
-   },
-   "errors": [
-    "Erro ao atualizar",
-    "Erro ao criar regra",
-    "Erro ao excluir"
-   ],
-   "hooks": [
-    "useInternetAccessRules",
-    "useCreateInternetAccessRule",
-    "useUpdateInternetAccessRule",
-    "useDeleteInternetAccessRule"
    ]
   },
   "src/hooks/useInternetAccessPage.ts": {
@@ -105162,63 +103755,6 @@
     "useDuplicateMessageTemplate"
    ]
   },
-  "src/hooks/useMessageTemplatesPage.ts": {
-   "path": "src/hooks/useMessageTemplatesPage.ts",
-   "lines": 320,
-   "exports": [
-    "interface MessageTemplate",
-    "interface TemplateFormData",
-    "const TEMPLATE_CATEGORIES",
-    "const TEMPLATE_VARIABLES",
-    "function useMessageTemplatesPage"
-   ],
-   "tables": [
-    {
-     "table": "message_templates",
-     "op": "select"
-    },
-    {
-     "table": "message_templates",
-     "op": "insert"
-    },
-    {
-     "table": "message_templates",
-     "op": "update"
-    },
-    {
-     "table": "message_templates",
-     "op": "delete"
-    },
-    {
-     "table": "message_templates",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "message_templates": [
-     "id"
-    ]
-   },
-   "errors": [
-    ", label: ",
-    "Erro ao atualizar template",
-    "Erro ao criar template",
-    "Erro ao excluir template"
-   ],
-   "enums": [
-    {
-     "name": "TEMPLATE_CATEGORIES",
-     "values": "{ value: 'notification', label: 'Notificação', icon: 'Bell' }, { value: 'alert', label: 'Alerta', icon: 'AlertTriangle' }, { value: 'reminder', label: 'Lembrete', icon: 'Clock' }, { value: 'welcome', label: 'Boas-vindas', icon: 'UserPlus' }, { value: 'violation', label: 'Violação', icon: 'ShieldAler …"
-    },
-    {
-     "name": "TEMPLATE_VARIABLES",
-     "values": "{ key: '{{employee_name}}', description: 'Nome do funcionário' }, { key: '{{employee_email}}', description: 'Email do funcionário' }, { key: '{{date}}', description: 'Data atual' }, { key: '{{time}}', description: 'Hora atual' }, { key: '{{company_name}}', description: 'Nome da empresa' }, { key: '{ …"
-    }
-   ],
-   "hooks": [
-    "useMessageTemplatesPage"
-   ]
-  },
   "src/hooks/useMetrics.ts": {
    "path": "src/hooks/useMetrics.ts",
    "lines": 44,
@@ -105640,45 +104176,6 @@
    },
    "hooks": [
     "useMonitoringPoliciesPage"
-   ]
-  },
-  "src/hooks/useMonitoringSettings.ts": {
-   "path": "src/hooks/useMonitoringSettings.ts",
-   "lines": 80,
-   "exports": [
-    "interface MonitoringSettings",
-    "function useMonitoringSettings",
-    "function useUpdateMonitoringSettings"
-   ],
-   "tables": [
-    {
-     "table": "monitoring_settings",
-     "op": "select"
-    },
-    {
-     "table": "monitoring_settings",
-     "op": "select"
-    },
-    {
-     "table": "monitoring_settings",
-     "op": "select,update"
-    },
-    {
-     "table": "monitoring_settings",
-     "op": "insert,select"
-    }
-   ],
-   "table_cols": {
-    "monitoring_settings": [
-     "id"
-    ]
-   },
-   "errors": [
-    "Erro ao salvar"
-   ],
-   "hooks": [
-    "useMonitoringSettings",
-    "useUpdateMonitoringSettings"
    ]
   },
   "src/hooks/useMount.ts": {
@@ -107020,34 +105517,6 @@
     "useSalvarProcessSettings"
    ]
   },
-  "src/hooks/useProductivity.ts": {
-   "path": "src/hooks/useProductivity.ts",
-   "lines": 85,
-   "exports": [
-    "function useProductivity"
-   ],
-   "tables": [
-    {
-     "table": "keystroke_logs",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "keystroke_logs": [
-     "active_time_seconds",
-     "employee_name",
-     "idle_time_seconds",
-     "keystrokes_count",
-     "recorded_at"
-    ]
-   },
-   "hooks": [
-    "useProductivity"
-   ],
-   "pagination": [
-    "500"
-   ]
-  },
   "src/hooks/useProductivityComparison.ts": {
    "path": "src/hooks/useProductivityComparison.ts",
    "lines": 321,
@@ -107411,45 +105880,6 @@
    "pagination": [
     "200",
     "500"
-   ]
-  },
-  "src/hooks/useRateLimitSettings.ts": {
-   "path": "src/hooks/useRateLimitSettings.ts",
-   "lines": 117,
-   "exports": [
-    "interface RateLimitSettings",
-    "interface UpdateRateLimitSettingsInput",
-    "function useRateLimitSettings",
-    "function useUpdateRateLimitSettings",
-    "function useToggleRateLimitSetting"
-   ],
-   "tables": [
-    {
-     "table": "rate_limit_settings",
-     "op": "select"
-    },
-    {
-     "table": "rate_limit_settings",
-     "op": "select,update"
-    },
-    {
-     "table": "rate_limit_settings",
-     "op": "select,update"
-    }
-   ],
-   "table_cols": {
-    "rate_limit_settings": [
-     "id"
-    ]
-   },
-   "errors": [
-    "Erro ao alterar status",
-    "Erro ao atualizar configurações"
-   ],
-   "hooks": [
-    "useRateLimitSettings",
-    "useUpdateRateLimitSettings",
-    "useToggleRateLimitSetting"
    ]
   },
   "src/hooks/useRealTimeMonitor.ts": {
@@ -108425,68 +106855,6 @@
     "useSchedule"
    ]
   },
-  "src/hooks/useScheduledReports.ts": {
-   "path": "src/hooks/useScheduledReports.ts",
-   "lines": 211,
-   "exports": [
-    "interface ScheduledReport",
-    "interface CreateScheduledReportInput",
-    "interface UpdateScheduledReportInput",
-    "function useScheduledReports",
-    "function useScheduledReport",
-    "function useCreateScheduledReport",
-    "function useUpdateScheduledReport",
-    "function useDeleteScheduledReport",
-    "function useRunScheduledReport"
-   ],
-   "tables": [
-    {
-     "table": "scheduled_reports",
-     "op": "select"
-    },
-    {
-     "table": "scheduled_reports",
-     "op": "select"
-    },
-    {
-     "table": "scheduled_reports",
-     "op": "insert,select"
-    },
-    {
-     "table": "scheduled_reports",
-     "op": "select,update"
-    },
-    {
-     "table": "scheduled_reports",
-     "op": "delete"
-    }
-   ],
-   "table_cols": {
-    "scheduled_reports": [
-     "id"
-    ]
-   },
-   "invokes": [
-    "send-scheduled-report"
-   ],
-   "errors": [
-    "Erro ao agendar relatório",
-    "Erro ao atualizar relatório",
-    "Erro ao excluir relatório",
-    "Erro ao executar relatório"
-   ],
-   "hooks": [
-    "useScheduledReports",
-    "useScheduledReport",
-    "useCreateScheduledReport",
-    "useUpdateScheduledReport",
-    "useDeleteScheduledReport",
-    "useRunScheduledReport"
-   ],
-   "side_effects": [
-    "invoke("
-   ]
-  },
   "src/hooks/useScheduledReportsPage.ts": {
    "path": "src/hooks/useScheduledReportsPage.ts",
    "lines": 344,
@@ -108817,45 +107185,6 @@
    ],
    "hooks": [
     "useSecurityHeaders"
-   ]
-  },
-  "src/hooks/useSecurityMetrics.ts": {
-   "path": "src/hooks/useSecurityMetrics.ts",
-   "lines": 70,
-   "exports": [
-    "interface SecurityMetrics",
-    "function useSecurityMetrics"
-   ],
-   "tables": [
-    {
-     "table": "security_violations",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "security_violations": [
-     "created_at",
-     "employee_name",
-     "id",
-     "severity",
-     "status",
-     "violation_type"
-    ]
-   },
-   "status_values": [
-    {
-     "field": "status",
-     "value": "resolved",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "open",
-     "kind": "compara"
-    }
-   ],
-   "hooks": [
-    "useSecurityMetrics"
    ]
   },
   "src/hooks/useSecurityNotifications.ts": {
@@ -111886,36 +110215,6 @@
    ],
    "doc": "============================================================ ERROR TRACKER - Centralized error collection & reporting Captures unhandled errors, promise rejections, and manual reports ============================================================"
   },
-  "src/lib/featureFlags.ts": {
-   "path": "src/lib/featureFlags.ts",
-   "lines": 82,
-   "exports": [
-    "interface FeatureFlag",
-    "function loadFeatureFlags",
-    "function isFeatureEnabled",
-    "function setFeatureFlag",
-    "const FEATURE_FLAGS"
-   ],
-   "tables": [
-    {
-     "table": "monitoring_settings",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "monitoring_settings": [
-     "setting_key",
-     "setting_value"
-    ]
-   },
-   "params": [
-    {
-     "name": "CACHE_TTL_MS",
-     "value": "60000"
-    }
-   ],
-   "doc": "Feature Flags — runtime toggles for gradual rollouts and graceful degradation. Flags can be configured via the monitoring_settings table or localStorage for dev."
-  },
   "src/lib/index.ts": {
    "path": "src/lib/index.ts",
    "lines": 6,
@@ -111969,19 +110268,6 @@
    "temporal": [
     "IMMUTABLE: 1000 * 60 * 60,"
    ]
-  },
-  "src/lib/rateLimiter.ts": {
-   "path": "src/lib/rateLimiter.ts",
-   "lines": 104,
-   "exports": [
-    "const apiRateLimiter",
-    "const authRateLimiter",
-    "const exportRateLimiter"
-   ],
-   "errors": [
-    "Rate limit timeout exceeded for key: ${key}"
-   ],
-   "doc": "============================================================ CLIENT-SIDE RATE LIMITER Prevents excessive API calls from the frontend ============================================================"
   },
   "src/lib/requestDedup.ts": {
    "path": "src/lib/requestDedup.ts",
@@ -112200,33 +110486,6 @@
     }
    ],
    "doc": "Um unico service worker cobre o app inteiro: cache de assets, HTML network-first com fallback para offline.html, Web Push e clique na notificacao. Dois SW no mesmo escopo nao coexistem, por isso o caminho e exportado aqui em vez de repetido em cada chamador."
-  },
-  "src/lib/stores.ts": {
-   "path": "src/lib/stores.ts",
-   "lines": 248,
-   "exports": [
-    "const useSidebarStore",
-    "const useGlobalFiltersStore",
-    "const useNotificationsStore",
-    "const useUserPreferencesStore",
-    "const useAuthStateStore",
-    "const useDashboardLayoutStore"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "info",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "useSidebarStore",
-    "useGlobalFiltersStore",
-    "useNotificationsStore",
-    "useUserPreferencesStore",
-    "useAuthStateStore",
-    "useDashboardLayoutStore"
-   ]
   },
   "src/lib/structuredData.ts": {
    "path": "src/lib/structuredData.ts",
@@ -112826,7 +111085,7 @@
   },
   "src/pages/AnalyticsPage.tsx": {
    "path": "src/pages/AnalyticsPage.tsx",
-   "lines": 41,
+   "lines": 51,
    "exports": [
     "function AnalyticsPage"
    ]
@@ -113146,7 +111405,7 @@
   },
   "src/pages/DashboardPage.tsx": {
    "path": "src/pages/DashboardPage.tsx",
-   "lines": 321,
+   "lines": 325,
    "exports": [
     "const DashboardPage"
    ],
@@ -114446,13 +112705,15 @@
   },
   "src/pages/__tests__/Analytics.test.tsx": {
    "path": "src/pages/__tests__/Analytics.test.tsx",
-   "lines": 91,
+   "lines": 119,
    "is_test": true,
    "tests": [
     "AnalyticsPage",
     "renders correctly",
     "renders chart",
-    "changes period when select is used"
+    "changes period when select is used",
+    "mostra carregamento em vez de zero enquanto busca os dados",
+    "mostra o erro e o botao de tentar novamente quando a consulta falha"
    ]
   },
   "src/pages/__tests__/AuditLog.test.tsx": {
@@ -114478,7 +112739,7 @@
   },
   "src/pages/__tests__/Dashboard.test.tsx": {
    "path": "src/pages/__tests__/Dashboard.test.tsx",
-   "lines": 289,
+   "lines": 300,
    "is_test": true,
    "rule_comments": [
     "texto na tela (era o bug: `period` alimentava apenas o rotulo da tendencia e"
@@ -115342,7 +113603,7 @@
   },
   "src/pages/admin/MessageTemplatesPage.tsx": {
    "path": "src/pages/admin/MessageTemplatesPage.tsx",
-   "lines": 470,
+   "lines": 512,
    "exports": [
     "function MessageTemplatesPage"
    ],
@@ -116739,40 +115000,6 @@
     }
    ]
   },
-  "src/services/authService.ts": {
-   "path": "src/services/authService.ts",
-   "lines": 73,
-   "exports": [
-    "const authService"
-   ],
-   "tables": [
-    {
-     "table": "user_roles",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "user_roles": [
-     "role",
-     "user_id"
-    ]
-   },
-   "status_values": [
-    {
-     "field": "role",
-     "value": "user",
-     "kind": "escreve"
-    },
-    {
-     "field": "role",
-     "value": "admin",
-     "kind": "filtra"
-    }
-   ],
-   "rule_comments": [
-    "pelo proprio usuario via auth.updateUser, entao nao pode conceder acesso."
-   ]
-  },
   "src/services/employeeService.ts": {
    "path": "src/services/employeeService.ts",
    "lines": 117,
@@ -117041,141 +115268,6 @@
     "não inventa tendência com menos de dois meses de dados"
    ]
   },
-  "src/stores/activityStore.ts": {
-   "path": "src/stores/activityStore.ts",
-   "lines": 39,
-   "exports": [
-    "const useActivityStore"
-   ],
-   "hooks": [
-    "useActivityStore"
-   ]
-  },
-  "src/stores/alertStore.ts": {
-   "path": "src/stores/alertStore.ts",
-   "lines": 53,
-   "exports": [
-    "const useAlertStore"
-   ],
-   "hooks": [
-    "useAlertStore"
-   ]
-  },
-  "src/stores/analyticsStore.ts": {
-   "path": "src/stores/analyticsStore.ts",
-   "lines": 120,
-   "exports": [
-    "const useAnalyticsStore"
-   ],
-   "doc": "Analytics Store for Sentinela v17",
-   "hooks": [
-    "useAnalyticsStore"
-   ],
-   "temporal": [
-    "const lastWeek = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];"
-   ]
-  },
-  "src/stores/appStore.ts": {
-   "path": "src/stores/appStore.ts",
-   "lines": 30,
-   "exports": [
-    "const useAppStore"
-   ],
-   "hooks": [
-    "useAppStore"
-   ]
-  },
-  "src/stores/auditStore.ts": {
-   "path": "src/stores/auditStore.ts",
-   "lines": 69,
-   "exports": [
-    "const useAuditStore",
-    "const selectLogsByUser",
-    "const selectLogsByAction",
-    "const selectRecentLogs"
-   ],
-   "doc": "Audit Store for Sentinela v17",
-   "hooks": [
-    "useAuditStore"
-   ]
-  },
-  "src/stores/billingStore.ts": {
-   "path": "src/stores/billingStore.ts",
-   "lines": 81,
-   "exports": [
-    "const useBillingStore",
-    "const selectCurrentPlan",
-    "const selectUnpaidInvoices",
-    "const selectUsagePercentage"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "overdue",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Billing Store for Sentinela v17",
-   "hooks": [
-    "useBillingStore"
-   ]
-  },
-  "src/stores/breadcrumbStore.ts": {
-   "path": "src/stores/breadcrumbStore.ts",
-   "lines": 110,
-   "exports": [
-    "const useBreadcrumbStore"
-   ],
-   "doc": "Breadcrumb Store for Sentinela v17",
-   "hooks": [
-    "useBreadcrumbStore"
-   ]
-  },
-  "src/stores/cacheStore.ts": {
-   "path": "src/stores/cacheStore.ts",
-   "lines": 31,
-   "exports": [
-    "const useCacheStore"
-   ],
-   "hooks": [
-    "useCacheStore"
-   ],
-   "temporal": [
-    "set: (key, data, ttl = 5 * 60 * 1000) => set((s) => {"
-   ]
-  },
-  "src/stores/clipboardStore.ts": {
-   "path": "src/stores/clipboardStore.ts",
-   "lines": 149,
-   "exports": [
-    "const useClipboardStore",
-    "function useClipboard"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Clipboard Store for Sentinela v17",
-   "hooks": [
-    "useClipboardStore",
-    "useClipboard"
-   ],
-   "calc_fns": [
-    {
-     "name": "generateId",
-     "params": "",
-     "body": "Math.random().toString(36).substring(2, 9);"
-    }
-   ]
-  },
   "src/stores/commandStore.ts": {
    "path": "src/stores/commandStore.ts",
    "lines": 165,
@@ -117194,348 +115286,10 @@
     "useCommandStore"
    ]
   },
-  "src/stores/dashboardStore.ts": {
-   "path": "src/stores/dashboardStore.ts",
-   "lines": 22,
-   "exports": [
-    "const useDashboardStore"
-   ],
-   "hooks": [
-    "useDashboardStore"
-   ]
-  },
-  "src/stores/departmentStore.ts": {
-   "path": "src/stores/departmentStore.ts",
-   "lines": 97,
-   "exports": [
-    "const useDepartmentStore"
-   ],
-   "tables": [
-    {
-     "table": "employees",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "employees": [
-     "department"
-    ]
-   },
-   "doc": "Department Store for Sentinela - Supabase integrated",
-   "hooks": [
-    "useDepartmentStore"
-   ]
-  },
-  "src/stores/employeeStore.ts": {
-   "path": "src/stores/employeeStore.ts",
-   "lines": 44,
-   "exports": [
-    "const useEmployeeStore"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "useEmployeeStore"
-   ]
-  },
-  "src/stores/filterStore.ts": {
-   "path": "src/stores/filterStore.ts",
-   "lines": 38,
-   "exports": [
-    "const useFilterStore"
-   ],
-   "hooks": [
-    "useFilterStore"
-   ]
-  },
   "src/stores/index.ts": {
    "path": "src/stores/index.ts",
-   "lines": 45,
+   "lines": 14,
    "doc": "Stores barrel file for Sentinela v20"
-  },
-  "src/stores/integrationStore.ts": {
-   "path": "src/stores/integrationStore.ts",
-   "lines": 96,
-   "exports": [
-    "const useIntegrationStore",
-    "const selectActiveIntegrations",
-    "const selectIntegrationsByType"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "connected",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Integration Store for Sentinela v17",
-   "hooks": [
-    "useIntegrationStore"
-   ]
-  },
-  "src/stores/modalStore.ts": {
-   "path": "src/stores/modalStore.ts",
-   "lines": 123,
-   "exports": [
-    "const useModalStore",
-    "const useModal",
-    "const useConfirmDialog"
-   ],
-   "doc": "Modal Store for Sentinela v17",
-   "hooks": [
-    "useModalStore",
-    "useModal",
-    "useConfirmDialog"
-   ]
-  },
-  "src/stores/notificationStore.ts": {
-   "path": "src/stores/notificationStore.ts",
-   "lines": 57,
-   "exports": [
-    "const useNotificationStore"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "info",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "useNotificationStore"
-   ]
-  },
-  "src/stores/paginationStore.ts": {
-   "path": "src/stores/paginationStore.ts",
-   "lines": 7,
-   "exports": [
-    "const usePaginationStore"
-   ],
-   "hooks": [
-    "usePaginationStore"
-   ]
-  },
-  "src/stores/preferencesStore.ts": {
-   "path": "src/stores/preferencesStore.ts",
-   "lines": 8,
-   "exports": [
-    "const usePreferencesStore"
-   ],
-   "hooks": [
-    "usePreferencesStore"
-   ]
-  },
-  "src/stores/projectStore.ts": {
-   "path": "src/stores/projectStore.ts",
-   "lines": 105,
-   "exports": [
-    "const useProjectStore",
-    "const selectProjectById",
-    "const selectActiveProjects",
-    "const selectProjectsByTeam"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Project Store for Sentinela v17",
-   "hooks": [
-    "useProjectStore"
-   ]
-  },
-  "src/stores/reportStore.ts": {
-   "path": "src/stores/reportStore.ts",
-   "lines": 36,
-   "exports": [
-    "const useReportStore"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "useReportStore"
-   ]
-  },
-  "src/stores/screenshotStore.ts": {
-   "path": "src/stores/screenshotStore.ts",
-   "lines": 106,
-   "exports": [
-    "const useScreenshotStore"
-   ],
-   "doc": "Screenshot Store for Sentinela v17",
-   "hooks": [
-    "useScreenshotStore"
-   ]
-  },
-  "src/stores/searchStore.ts": {
-   "path": "src/stores/searchStore.ts",
-   "lines": 169,
-   "exports": [
-    "const useSearchStore",
-    "const selectGroupedResults"
-   ],
-   "params": [
-    {
-     "name": "MAX_RECENT_SEARCHES",
-     "value": "10"
-    },
-    {
-     "name": "MAX_RECENT_RESULTS",
-     "value": "5"
-    }
-   ],
-   "doc": "Search Store for Sentinela v17",
-   "hooks": [
-    "useSearchStore"
-   ]
-  },
-  "src/stores/selectionStore.ts": {
-   "path": "src/stores/selectionStore.ts",
-   "lines": 155,
-   "exports": [
-    "const createSelectionStore",
-    "const useSelectionStore",
-    "function useSelection"
-   ],
-   "doc": "Selection Store for Sentinela v17",
-   "hooks": [
-    "useSelectionStore",
-    "useSelection"
-   ]
-  },
-  "src/stores/settingsStore.ts": {
-   "path": "src/stores/settingsStore.ts",
-   "lines": 39,
-   "exports": [
-    "const useSettingsStore"
-   ],
-   "hooks": [
-    "useSettingsStore"
-   ]
-  },
-  "src/stores/sidebarStore.ts": {
-   "path": "src/stores/sidebarStore.ts",
-   "lines": 108,
-   "exports": [
-    "const useSidebarStore"
-   ],
-   "doc": "Sidebar Store for Sentinela v17",
-   "hooks": [
-    "useSidebarStore"
-   ]
-  },
-  "src/stores/sortStore.ts": {
-   "path": "src/stores/sortStore.ts",
-   "lines": 7,
-   "exports": [
-    "const useSortStore"
-   ],
-   "hooks": [
-    "useSortStore"
-   ]
-  },
-  "src/stores/teamStore.ts": {
-   "path": "src/stores/teamStore.ts",
-   "lines": 139,
-   "exports": [
-    "const useTeamStore"
-   ],
-   "tables": [
-    {
-     "table": "teams",
-     "op": "select"
-    },
-    {
-     "table": "teams",
-     "op": "select"
-    },
-    {
-     "table": "teams",
-     "op": "select"
-    },
-    {
-     "table": "teams",
-     "op": "insert,select"
-    },
-    {
-     "table": "teams",
-     "op": "select,update"
-    },
-    {
-     "table": "teams",
-     "op": "delete"
-    }
-   ],
-   "table_cols": {
-    "teams": [
-     "id"
-    ]
-   },
-   "doc": "Team Store for Sentinela - Supabase integrated",
-   "hooks": [
-    "useTeamStore"
-   ]
-  },
-  "src/stores/themeStore.ts": {
-   "path": "src/stores/themeStore.ts",
-   "lines": 24,
-   "exports": [
-    "const useThemeStore"
-   ],
-   "hooks": [
-    "useThemeStore"
-   ]
-  },
-  "src/stores/toastStore.ts": {
-   "path": "src/stores/toastStore.ts",
-   "lines": 138,
-   "exports": [
-    "const useToastStore",
-    "const toast"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "success",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "error",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "loading",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Toast Store for Sentinela v17",
-   "hooks": [
-    "useToastStore"
-   ],
-   "calc_fns": [
-    {
-     "name": "generateId",
-     "params": "",
-     "body": "Math.random().toString(36).substring(2, 9);"
-    }
-   ],
-   "temporal": [
-    "setTimeout(() => get().remove(id), 5000);"
-   ]
   },
   "src/stores/uiStore.ts": {
    "path": "src/stores/uiStore.ts",
@@ -117548,58 +115302,6 @@
    ],
    "temporal": [
     "setTimeout(() => { set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })); }, 5000);"
-   ]
-  },
-  "src/stores/userStore.ts": {
-   "path": "src/stores/userStore.ts",
-   "lines": 40,
-   "exports": [
-    "const useUserStore"
-   ],
-   "hooks": [
-    "useUserStore"
-   ]
-  },
-  "src/stores/websocketStore.ts": {
-   "path": "src/stores/websocketStore.ts",
-   "lines": 31,
-   "exports": [
-    "const useWebSocketStore"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "disconnected",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "connecting",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "connected",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "disconnected",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "error",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "disconnected",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "useWebSocketStore"
    ]
   },
   "src/test/ai-analysis-page.test.tsx": {
@@ -123236,45 +120938,6 @@
     }
    ]
   },
-  "src/utils/accessibility.ts": {
-   "path": "src/utils/accessibility.ts",
-   "lines": 110,
-   "exports": [
-    "function announceToScreenReader",
-    "function trapFocus",
-    "function getFocusableElements",
-    "function isElementVisible",
-    "function getContrastRatio",
-    "function meetsWCAGAA",
-    "function meetsWCAGAAA",
-    "function prefersReducedMotion",
-    "function prefersColorScheme",
-    "function prefersHighContrast",
-    "function generateAriaId",
-    "const ARIA_ROLES"
-   ],
-   "errors": [
-    ", alertdialog: "
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "status",
-     "kind": "escreve"
-    }
-   ],
-   "doc": "Accessibility utilities for Sentinela v17",
-   "calc_fns": [
-    {
-     "name": "generateAriaId",
-     "params": "prefix: string = 'aria'",
-     "body": "return `${prefix}-${Math.random().toString(36).substring(2, 9)}`;"
-    }
-   ],
-   "temporal": [
-    "setTimeout(() => document.body.removeChild(announcement), 1000);"
-   ]
-  },
   "src/utils/acknowledgmentReportPdf.ts": {
    "path": "src/utils/acknowledgmentReportPdf.ts",
    "lines": 225,
@@ -123348,29 +121011,6 @@
     "Erro de validação: ${fieldErrors}"
    ]
   },
-  "src/utils/api.ts": {
-   "path": "src/utils/api.ts",
-   "lines": 25,
-   "exports": [
-    "class ApiError",
-    "const fetcher",
-    "const buildQueryString",
-    "const parseQueryString"
-   ]
-  },
-  "src/utils/array.ts": {
-   "path": "src/utils/array.ts",
-   "lines": 8,
-   "exports": [
-    "const unique",
-    "const chunk",
-    "const shuffle",
-    "const groupBy",
-    "const sortBy",
-    "const last",
-    "const range"
-   ]
-  },
   "src/utils/auth.ts": {
    "path": "src/utils/auth.ts",
    "lines": 5,
@@ -123403,173 +121043,11 @@
    ],
    "doc": "Browser utilities for Sentinela v17"
   },
-  "src/utils/chunk.ts": {
-   "path": "src/utils/chunk.ts",
-   "lines": 8,
-   "exports": [
-    "function chunk"
-   ]
-  },
-  "src/utils/clipboard.ts": {
-   "path": "src/utils/clipboard.ts",
-   "lines": 3,
-   "exports": [
-    "const copyToClipboard",
-    "const readFromClipboard"
-   ]
-  },
   "src/utils/cn.ts": {
    "path": "src/utils/cn.ts",
    "lines": 6,
    "exports": [
     "function cn"
-   ]
-  },
-  "src/utils/color.ts": {
-   "path": "src/utils/color.ts",
-   "lines": 6,
-   "exports": [
-    "const hexToRgb",
-    "const rgbToHex"
-   ]
-  },
-  "src/utils/constants.ts": {
-   "path": "src/utils/constants.ts",
-   "lines": 101,
-   "exports": [
-    "const API_BASE_URL",
-    "const API_TIMEOUT",
-    "const AUTH_TOKEN_KEY",
-    "const AUTH_REFRESH_KEY",
-    "const AUTH_USER_KEY",
-    "const SESSION_DURATION",
-    "const DEFAULT_PAGE_SIZE",
-    "const PAGE_SIZE_OPTIONS",
-    "const DATE_FORMAT",
-    "const DATETIME_FORMAT",
-    "const TIME_FORMAT",
-    "const VIOLATION_SEVERITIES",
-    "const VIOLATION_STATUSES",
-    "const EMPLOYEE_STATUSES",
-    "const DEPARTMENTS",
-    "const REPORT_TYPES",
-    "const EXPORT_FORMATS",
-    "const THEME_KEY",
-    "const THEMES",
-    "const ROUTES",
-    "const KEYBOARD_SHORTCUTS"
-   ],
-   "env": [
-    "VITE_API_URL"
-   ],
-   "enums": [
-    {
-     "name": "PAGE_SIZE_OPTIONS",
-     "values": "10, 20, 50, 100"
-    },
-    {
-     "name": "DEPARTMENTS",
-     "values": "'Engineering', 'Product', 'Design', 'Marketing', 'Sales', 'Customer Success', 'Human Resources', 'Finance', 'Operations', 'Legal',"
-    },
-    {
-     "name": "REPORT_TYPES",
-     "values": "{ value: 'productivity', label: 'Produtividade' }, { value: 'violations', label: 'Violações' }, { value: 'attendance', label: 'Presença' }, { value: 'summary', label: 'Resumo Executivo' },"
-    },
-    {
-     "name": "EXPORT_FORMATS",
-     "values": "{ value: 'pdf', label: 'PDF', icon: '📄' }, { value: 'csv', label: 'CSV', icon: '📊' }, { value: 'xlsx', label: 'Excel', icon: '📈' },"
-    },
-    {
-     "name": "THEMES",
-     "values": "'light', 'dark', 'system'"
-    }
-   ],
-   "params": [
-    {
-     "name": "API_TIMEOUT",
-     "value": "30000"
-    },
-    {
-     "name": "SESSION_DURATION",
-     "value": "30"
-    },
-    {
-     "name": "DEFAULT_PAGE_SIZE",
-     "value": "20"
-    },
-    {
-     "name": "DATE_FORMAT",
-     "value": "'dd/MM/yyyy'"
-    },
-    {
-     "name": "DATETIME_FORMAT",
-     "value": "'dd/MM/yyyy HH:mm'"
-    },
-    {
-     "name": "TIME_FORMAT",
-     "value": "'HH:mm'"
-    }
-   ],
-   "doc": "Application constants",
-   "temporal": [
-    "export const API_TIMEOUT = 30000;",
-    "export const SESSION_DURATION = 30 * 60 * 1000; // 30 minutes"
-   ]
-  },
-  "src/utils/crypto.ts": {
-   "path": "src/utils/crypto.ts",
-   "lines": 4,
-   "exports": [
-    "const generateUUID",
-    "const randomBytes",
-    "const randomString"
-   ],
-   "calc_fns": [
-    {
-     "name": "generateUUID",
-     "params": "",
-     "body": "crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16); });"
-    }
-   ]
-  },
-  "src/utils/currency.ts": {
-   "path": "src/utils/currency.ts",
-   "lines": 91,
-   "exports": [
-    "interface CurrencyOptions",
-    "function formatCurrency",
-    "function parseCurrency",
-    "function formatCompactCurrency",
-    "function convertCurrency",
-    "function roundCurrency",
-    "function getCurrencySymbol",
-    "const CURRENCY_CODES",
-    "type CurrencyCode",
-    "function formatPercentage",
-    "function calculatePercentageChange"
-   ],
-   "doc": "Currency utilities for Sentinela v17",
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "amount: number, options: CurrencyOptions = {}",
-     "body": "const { currency = \"BRL\", locale = \"pt-BR\", minimumFractionDigits = 2, maximumFractionDigits = 2, notation = \"standard\", } = options; return new Intl.NumberFormat(locale, { style: \"currency\", currency, minimumFractionDigits, maximumFractionDigits, notation, }).format(amount);"
-    },
-    {
-     "name": "convertCurrency",
-     "params": "amount: number, fromRate: number, toRate: number",
-     "body": "return (amount / fromRate) * toRate;"
-    },
-    {
-     "name": "roundCurrency",
-     "params": "amount: number, decimals = 2",
-     "body": "const factor = Math.pow(10, decimals); return Math.round(amount * factor) / factor;"
-    },
-    {
-     "name": "calculatePercentageChange",
-     "params": "oldValue: number, newValue: number",
-     "body": "if (oldValue === 0) return newValue === 0 ? 0 : 100; return ((newValue - oldValue) / Math.abs(oldValue)) * 100;"
-    }
    ]
   },
   "src/utils/date.ts": {
@@ -123582,20 +121060,6 @@
     "const daysDiff"
    ]
   },
-  "src/utils/deepClone.ts": {
-   "path": "src/utils/deepClone.ts",
-   "lines": 156,
-   "exports": [
-    "function deepClone",
-    "function deepMerge",
-    "function deepEqual",
-    "function deepFreeze",
-    "function deepDiff",
-    "function pick",
-    "function omit"
-   ],
-   "doc": "Deep clone/merge utilities for Sentinela v17"
-  },
   "src/utils/disputeMetricsPdf.ts": {
    "path": "src/utils/disputeMetricsPdf.ts",
    "lines": 187,
@@ -123603,73 +121067,6 @@
     "function exportDisputeMetricsPdf"
    ],
    "doc": "Exportador PDF do Dashboard de Métricas de Contestação (LGPD/SLA 72h)."
-  },
-  "src/utils/dom.ts": {
-   "path": "src/utils/dom.ts",
-   "lines": 129,
-   "exports": [
-    "function $",
-    "function $$",
-    "function createElement",
-    "function addClass",
-    "function removeClass",
-    "function toggleClass",
-    "function hasClass",
-    "function getElement",
-    "function getRect",
-    "function isInViewport",
-    "function getOffset",
-    "function setStyles",
-    "function getComputedStyle",
-    "function show",
-    "function hide",
-    "function isHidden",
-    "function insertAfter",
-    "function insertBefore",
-    "function removeElement",
-    "function emptyElement",
-    "function replaceElement",
-    "function getParents",
-    "function getClosest",
-    "function getSiblings",
-    "function getIndex",
-    "function ready"
-   ],
-   "doc": "DOM utilities for Sentinela v17"
-  },
-  "src/utils/download.ts": {
-   "path": "src/utils/download.ts",
-   "lines": 5,
-   "exports": [
-    "const downloadFile",
-    "const downloadBlob",
-    "const downloadJSON",
-    "const downloadCSV"
-   ]
-  },
-  "src/utils/duration.ts": {
-   "path": "src/utils/duration.ts",
-   "lines": 127,
-   "exports": [
-    "interface Duration",
-    "function toMilliseconds",
-    "function fromMilliseconds",
-    "function formatDuration",
-    "function formatTimeAgo",
-    "function formatTimeRemaining",
-    "function addDuration",
-    "function subtractDuration",
-    "function humanReadableDuration",
-    "function parseIsoDuration"
-   ],
-   "doc": "Duration utilities for Sentinela v17",
-   "temporal": [
-    "day: 24 * 60 * 60 * 1000,",
-    "hour: 60 * 60 * 1000,",
-    "month: 30 * 24 * 60 * 60 * 1000,",
-    "week: 7 * 24 * 60 * 60 * 1000,",
-    "year: 365 * 24 * 60 * 60 * 1000,"
-   ]
   },
   "src/utils/error.ts": {
    "path": "src/utils/error.ts",
@@ -123710,105 +121107,6 @@
    ],
    "doc": "Exportador PDF da Auditoria de Escalações de SLA. Snapshot executivo: saúde do cron, performance e erros recentes."
   },
-  "src/utils/event.ts": {
-   "path": "src/utils/event.ts",
-   "lines": 162,
-   "exports": [
-    "function on",
-    "function on",
-    "function on",
-    "function on",
-    "function off",
-    "function once",
-    "function delegate",
-    "function emit",
-    "function preventDefault",
-    "function stopPropagation",
-    "function stopImmediatePropagation",
-    "class EventEmitter",
-    "function waitForEvent",
-    "function throttleEvent",
-    "function debounceEvent"
-   ],
-   "doc": "Event utilities for Sentinela v17"
-  },
-  "src/utils/eventEmitter.ts": {
-   "path": "src/utils/eventEmitter.ts",
-   "lines": 33,
-   "exports": [
-    "const eventBus"
-   ]
-  },
-  "src/utils/export.ts": {
-   "path": "src/utils/export.ts",
-   "lines": 9,
-   "exports": [
-    "const toCSV",
-    "const toJSON"
-   ]
-  },
-  "src/utils/file.ts": {
-   "path": "src/utils/file.ts",
-   "lines": 124,
-   "exports": [
-    "interface FileInfo",
-    "function getFileInfo",
-    "function getFileExtension",
-    "function getFileName",
-    "function getFileNameWithoutExtension",
-    "function formatFileSize",
-    "function isImage",
-    "function isVideo",
-    "function isAudio",
-    "function isDocument",
-    "function isArchive",
-    "function getMimeType",
-    "function readFileAsText",
-    "function readFileAsDataURL",
-    "function readFileAsArrayBuffer",
-    "function downloadFile",
-    "function downloadBlob"
-   ],
-   "doc": "File utilities for Sentinela v17"
-  },
-  "src/utils/flatten.ts": {
-   "path": "src/utils/flatten.ts",
-   "lines": 4,
-   "exports": [
-    "function flatten"
-   ]
-  },
-  "src/utils/formatters.ts": {
-   "path": "src/utils/formatters.ts",
-   "lines": 84,
-   "exports": [
-    "const formatDate",
-    "const formatDateTime",
-    "const formatTime",
-    "const formatRelativeDate",
-    "const formatTimeAgo",
-    "const formatNumber",
-    "const formatCurrency",
-    "const formatPercent",
-    "const formatCompact",
-    "const capitalize",
-    "const titleCase",
-    "const truncate",
-    "const slugify",
-    "const formatFileSize",
-    "const formatPhone",
-    "const formatCPF",
-    "const formatCNPJ"
-   ],
-   "doc": "Utility functions for formatting data",
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "amount: number, currency = 'BRL'",
-     "body": ""
-    }
-   ]
-  },
   "src/utils/geofenceReport.ts": {
    "path": "src/utils/geofenceReport.ts",
    "lines": 69,
@@ -123822,78 +121120,6 @@
      "body": "const doc = new jsPDF(); const now = format(new Date(), \"dd/MM/yyyy HH:mm\"); // Title doc.setFontSize(20); doc.setTextColor(44, 62, 80); doc.text('Relatório Mensal de Violações de Geofence', 14, 22); doc.setFontSize(10); doc.setTextColor(127, 140, 141); doc.text(`Período: ${periodName} | Gerado em: ${now}`, 14, 30); // Executive Summary doc.setFontSize(14); doc.setTextColor(44, 62, 80); doc.text('Resumo Executivo', 14, 45); const totalViolations = violations.length; const uniqueEmployees = new S …"
     }
    ]
-  },
-  "src/utils/hash.ts": {
-   "path": "src/utils/hash.ts",
-   "lines": 88,
-   "exports": [
-    "function sha256",
-    "function sha512",
-    "function md5",
-    "function hashCode",
-    "function simpleHash",
-    "function fileHash",
-    "function generateChecksum",
-    "function verifyChecksum",
-    "function createFingerprint",
-    "function obfuscate",
-    "function deobfuscate"
-   ],
-   "doc": "Hash utilities for Sentinela v17",
-   "calc_fns": [
-    {
-     "name": "generateChecksum",
-     "params": "data",
-     "body": "let checksum = 0; for (let i = 0; i < data.length; i++) { checksum = (checksum + data.charCodeAt(i)) & 0xFFFFFFFF; } return checksum.toString(16).padStart(8, '0');"
-    }
-   ]
-  },
-  "src/utils/helpers.ts": {
-   "path": "src/utils/helpers.ts",
-   "lines": 15,
-   "exports": [
-    "const sleep",
-    "const debounce",
-    "const throttle",
-    "const isEmpty",
-    "const clamp",
-    "const randomId",
-    "const capitalize",
-    "const slugify"
-   ]
-  },
-  "src/utils/image.ts": {
-   "path": "src/utils/image.ts",
-   "lines": 132,
-   "exports": [
-    "interface ImageDimensions",
-    "function getImageDimensions",
-    "function loadImage",
-    "function resizeImage",
-    "function cropImage",
-    "function rotateImage",
-    "function imageToBase64",
-    "function base64ToBlob",
-    "function createThumbnail",
-    "function getAspectRatio"
-   ],
-   "errors": [
-    "Canvas context not available"
-   ],
-   "doc": "Image utilities for Sentinela v17"
-  },
-  "src/utils/import.ts": {
-   "path": "src/utils/import.ts",
-   "lines": 11,
-   "exports": [
-    "const parseCSV",
-    "const parseJSON"
-   ]
-  },
-  "src/utils/index.ts": {
-   "path": "src/utils/index.ts",
-   "lines": 35,
-   "doc": "Utils barrel file for Sentinela v17"
   },
   "src/utils/journeyPdf.ts": {
    "path": "src/utils/journeyPdf.ts",
@@ -123943,102 +121169,6 @@
     "const logger"
    ]
   },
-  "src/utils/mask.ts": {
-   "path": "src/utils/mask.ts",
-   "lines": 159,
-   "exports": [
-    "function applyMask",
-    "function removeMask",
-    "function maskCPF",
-    "function maskCNPJ",
-    "function maskCPFCNPJ",
-    "function maskPhone",
-    "function maskCEP",
-    "function maskDate",
-    "function maskTime",
-    "function maskDateTime",
-    "function maskCurrency",
-    "function maskCreditCard",
-    "function maskCreditCardExpiry",
-    "function maskCVV",
-    "function maskPercentage",
-    "function maskUpperCase",
-    "function maskLowerCase",
-    "function maskCapitalize",
-    "function maskEmail",
-    "function maskAlphanumeric",
-    "function maskNumeric",
-    "function maskDecimal",
-    "function createCustomMask",
-    "function isValidCPF",
-    "function isValidCNPJ"
-   ],
-   "rule_comments": [
-    "Validation helpers"
-   ],
-   "doc": "Mask utilities for Sentinela v17",
-   "calc_fns": [
-    {
-     "name": "applyMask",
-     "params": "value: string, mask: string",
-     "body": "let result = ''; let valueIndex = 0; const cleanValue = value.replace(/\\D/g, ''); for (let i = 0; i < mask.length && valueIndex < cleanValue.length; i++) { if (mask[i] === '9') { result += cleanValue[valueIndex]; valueIndex++; } else { result += mask[i]; } } return result;"
-    }
-   ]
-  },
-  "src/utils/memoize.ts": {
-   "path": "src/utils/memoize.ts",
-   "lines": 150,
-   "exports": [
-    "function memoize",
-    "function memoizeAsync",
-    "function memoizeOne",
-    "class MemoCache"
-   ],
-   "doc": "Memoization utilities for Sentinela v17"
-  },
-  "src/utils/notificationSound.ts": {
-   "path": "src/utils/notificationSound.ts",
-   "lines": 115,
-   "exports": [
-    "type SoundType",
-    "const playNotificationSound",
-    "const playSoundBySeverity",
-    "const testSound"
-   ],
-   "enums": [
-    {
-     "name": "SoundType",
-     "values": "chime | alert | alarm | bell | none"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "sine",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "square",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "sawtooth",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "sine",
-     "kind": "escreve"
-    },
-    {
-     "field": "state",
-     "value": "suspended",
-     "kind": "compara"
-    }
-   ]
-  },
   "src/utils/number.ts": {
    "path": "src/utils/number.ts",
    "lines": 8,
@@ -124064,208 +121194,6 @@
     }
    ]
   },
-  "src/utils/object.ts": {
-   "path": "src/utils/object.ts",
-   "lines": 8,
-   "exports": [
-    "const pick",
-    "const omit",
-    "const deepClone",
-    "const isEqual",
-    "const merge",
-    "const isEmpty",
-    "const hasKey"
-   ]
-  },
-  "src/utils/omit.ts": {
-   "path": "src/utils/omit.ts",
-   "lines": 10,
-   "exports": [
-    "function omit"
-   ]
-  },
-  "src/utils/pdfExport.ts": {
-   "path": "src/utils/pdfExport.ts",
-   "lines": 176,
-   "exports": [
-    "interface PdfReportData",
-    "const generatePDF"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "Excelente",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "Regular",
-     "kind": "compara"
-    }
-   ],
-   "doc": "PDF report generator (SecureWatch). All jsPDF calls are strongly typed via helpers in ./pdf/pdfHelpers.",
-   "calc_fns": [
-    {
-     "name": "generatePDF",
-     "params": "reportData: PdfReportData",
-     "body": "const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; // ==================== PAGE 1: COVER & SUMMARY ==================== doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 50, 'F'); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(28); doc.setFont('helvetica', 'bold'); doc.text('SecureWatch', margin, 25); doc.setFontSize(12 …"
-    }
-   ]
-  },
-  "src/utils/performance.ts": {
-   "path": "src/utils/performance.ts",
-   "lines": 167,
-   "exports": [
-    "interface PerformanceMetrics",
-    "function getPerformanceMetrics",
-    "function measureTime",
-    "function measureTimeAsync",
-    "class PerformanceTracker",
-    "const tracker",
-    "function debounce",
-    "function throttle",
-    "function rafThrottle",
-    "function idleCallback"
-   ],
-   "temporal": [
-    "export function idleCallback(callback: () => void, timeout = 1000): void {"
-   ]
-  },
-  "src/utils/pick.ts": {
-   "path": "src/utils/pick.ts",
-   "lines": 6,
-   "exports": [
-    "function pick"
-   ]
-  },
-  "src/utils/query.ts": {
-   "path": "src/utils/query.ts",
-   "lines": 95,
-   "exports": [
-    "interface QueryParams",
-    "function stringify",
-    "function parse",
-    "function get",
-    "function getAll",
-    "function has",
-    "function set",
-    "function remove",
-    "function clear",
-    "function merge",
-    "function toObject",
-    "const query"
-   ],
-   "doc": "Query utilities for Sentinela v17"
-  },
-  "src/utils/queue.ts": {
-   "path": "src/utils/queue.ts",
-   "lines": 33,
-   "exports": [
-    "class AsyncQueue",
-    "function createQueue"
-   ]
-  },
-  "src/utils/random.ts": {
-   "path": "src/utils/random.ts",
-   "lines": 92,
-   "exports": [
-    "function randomInt",
-    "function randomFloat",
-    "function randomString",
-    "function randomHex",
-    "function randomAlphanumeric",
-    "function randomBoolean",
-    "function randomElement",
-    "function randomElements",
-    "function shuffle",
-    "function uuid",
-    "function nanoid",
-    "function randomColor",
-    "function randomRgb",
-    "function randomDate",
-    "function weightedRandom"
-   ],
-   "doc": "Random utilities for Sentinela v17"
-  },
-  "src/utils/regex.ts": {
-   "path": "src/utils/regex.ts",
-   "lines": 11,
-   "exports": [
-    "const patterns",
-    "const isEmail",
-    "const isURL",
-    "const isUUID"
-   ]
-  },
-  "src/utils/responsive.ts": {
-   "path": "src/utils/responsive.ts",
-   "lines": 6,
-   "exports": [
-    "const breakpoints",
-    "const isMobile",
-    "const isTablet",
-    "const isDesktop",
-    "const getBreakpoint"
-   ]
-  },
-  "src/utils/retry.ts": {
-   "path": "src/utils/retry.ts",
-   "lines": 137,
-   "exports": [
-    "interface RetryOptions",
-    "function retry",
-    "function retryable",
-    "function retryWithFallback",
-    "function retryUntil",
-    "class RetryError",
-    "function isRetryable"
-   ],
-   "errors": [
-    "Retry aborted"
-   ],
-   "doc": "Retry utilities for Sentinela v17",
-   "calc_fns": [
-    {
-     "name": "calculateDelay",
-     "params": "attempt: number, options: Required<RetryOptions>",
-     "body": "let delay: number; switch (options.backoff) { case 'linear': delay = options.delay * attempt; break; case 'exponential': delay = options.delay * Math.pow(options.backoffFactor, attempt - 1); break; case 'fixed': default: delay = options.delay; } return Math.min(delay, options.maxDelay);"
-    }
-   ]
-  },
-  "src/utils/sleep.ts": {
-   "path": "src/utils/sleep.ts",
-   "lines": 121,
-   "exports": [
-    "function sleep",
-    "function delay",
-    "function timeout",
-    "function debouncePromise",
-    "function wait",
-    "function waitFor",
-    "function nextTick",
-    "function nextFrame",
-    "function idle",
-    "class Deferred"
-   ],
-   "doc": "Sleep/Delay utilities for Sentinela v17"
-  },
-  "src/utils/sorting.ts": {
-   "path": "src/utils/sorting.ts",
-   "lines": 26,
-   "exports": [
-    "function sortBy",
-    "function sortByMultiple",
-    "function naturalSort"
-   ]
-  },
-  "src/utils/storage.ts": {
-   "path": "src/utils/storage.ts",
-   "lines": 14,
-   "exports": [
-    "const localStorage",
-    "const sessionStorage"
-   ]
-  },
   "src/utils/string.ts": {
    "path": "src/utils/string.ts",
    "lines": 9,
@@ -124280,67 +121208,6 @@
     "const maskEmail"
    ]
   },
-  "src/utils/timezone.ts": {
-   "path": "src/utils/timezone.ts",
-   "lines": 95,
-   "exports": [
-    "interface TimezoneInfo",
-    "function getLocalTimezone",
-    "function getTimezoneOffset",
-    "function formatTimezoneOffset",
-    "function convertToTimezone",
-    "function formatInTimezone",
-    "function getTimezoneAbbreviation",
-    "function isDST",
-    "const BRAZIL_TIMEZONES",
-    "const COMMON_TIMEZONES",
-    "function getAllTimezones",
-    "function isValidTimezone",
-    "function getTimeDifference"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "timeZoneName",
-     "kind": "compara"
-    }
-   ],
-   "doc": "Timezone utilities for Sentinela v17",
-   "calc_fns": [
-    {
-     "name": "convertToTimezone",
-     "params": "date: Date, targetTimezone: string",
-     "body": "return new Date(date.toLocaleString('en-US', { timeZone: targetTimezone }));"
-    }
-   ]
-  },
-  "src/utils/unique.ts": {
-   "path": "src/utils/unique.ts",
-   "lines": 8,
-   "exports": [
-    "function unique",
-    "function uniqueBy"
-   ]
-  },
-  "src/utils/url.ts": {
-   "path": "src/utils/url.ts",
-   "lines": 93,
-   "exports": [
-    "function buildUrl",
-    "function parseUrl",
-    "function getQueryParams",
-    "function updateQueryParam",
-    "function removeQueryParams",
-    "function isAbsoluteUrl",
-    "function isValidUrl",
-    "function joinPaths",
-    "function getPathSegments",
-    "function getDomain",
-    "function getProtocol",
-    "function normalizeUrl"
-   ],
-   "doc": "URL utilities for Sentinela v17"
-  },
   "src/utils/validation.ts": {
    "path": "src/utils/validation.ts",
    "lines": 35,
@@ -124352,37 +121219,6 @@
     "const isURL",
     "const isStrongPassword"
    ]
-  },
-  "src/utils/validators.ts": {
-   "path": "src/utils/validators.ts",
-   "lines": 94,
-   "exports": [
-    "const isValidEmail",
-    "const isStrongPassword",
-    "const getPasswordStrength",
-    "const isValidCPF",
-    "const isValidCNPJ",
-    "const isValidPhone",
-    "const isValidURL",
-    "const isRequired",
-    "const minLength",
-    "const maxLength",
-    "const inRange"
-   ],
-   "rule_comments": [
-    "* Validation utility functions",
-    "Email validation",
-    "Password strength validation",
-    "CPF validation",
-    "CNPJ validation",
-    "Phone validation (BR)",
-    "URL validation",
-    "Required validation",
-    "Min length validation",
-    "Max length validation",
-    "Range validation"
-   ],
-   "doc": "Validation utility functions"
   },
   "src/utils/violationsPdf.ts": {
    "path": "src/utils/violationsPdf.ts",
@@ -131203,10 +128039,239 @@
   }
  },
  "git": {
-  "sha": "a7834f8e10f9fb7486540fde975e0ea453069a50",
+  "sha": "604591cfbb3d670599f9ca340c16a2a7a7905941",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "604591cfb",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(stores): remove 32 stores zustand e o shim de helpers, ambos sem uso (#675)",
+    "files": [
+     "src/components/Cards/StatsCard.tsx",
+     "src/helpers/date.ts",
+     "src/helpers/index.ts",
+     "src/stores/activityStore.ts",
+     "src/stores/alertStore.ts",
+     "src/stores/analyticsStore.ts",
+     "src/stores/appStore.ts",
+     "src/stores/auditStore.ts",
+     "src/stores/billingStore.ts",
+     "src/stores/breadcrumbStore.ts",
+     "src/stores/cacheStore.ts",
+     "src/stores/clipboardStore.ts",
+     "src/stores/dashboardStore.ts",
+     "src/stores/departmentStore.ts",
+     "src/stores/employeeStore.ts",
+     "src/stores/filterStore.ts",
+     "src/stores/index.ts",
+     "src/stores/integrationStore.ts",
+     "src/stores/modalStore.ts",
+     "src/stores/notificationStore.ts",
+     "src/stores/paginationStore.ts",
+     "src/stores/preferencesStore.ts",
+     "src/stores/projectStore.ts",
+     "src/stores/reportStore.ts",
+     "src/stores/screenshotStore.ts",
+     "src/stores/searchStore.ts",
+     "src/stores/selectionStore.ts",
+     "src/stores/settingsStore.ts",
+     "src/stores/sidebarStore.ts",
+     "src/stores/sortStore.ts",
+     "src/stores/teamStore.ts",
+     "src/stores/themeStore.ts",
+     "src/stores/toastStore.ts",
+     "src/stores/userStore.ts",
+     "src/stores/websocketStore.ts"
+    ]
+   },
+   {
+    "sha": "cf1361d2f",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(utils): remove 43 utilitarios sem nenhum import (#674)",
+    "files": [
+     "src/utils/accessibility.ts",
+     "src/utils/api.ts",
+     "src/utils/array.ts",
+     "src/utils/chunk.ts",
+     "src/utils/clipboard.ts",
+     "src/utils/color.ts",
+     "src/utils/constants.ts",
+     "src/utils/crypto.ts",
+     "src/utils/currency.ts",
+     "src/utils/deepClone.ts",
+     "src/utils/dom.ts",
+     "src/utils/download.ts",
+     "src/utils/duration.ts",
+     "src/utils/event.ts",
+     "src/utils/eventEmitter.ts",
+     "src/utils/export.ts",
+     "src/utils/file.ts",
+     "src/utils/flatten.ts",
+     "src/utils/formatters.ts",
+     "src/utils/hash.ts",
+     "src/utils/helpers.ts",
+     "src/utils/image.ts",
+     "src/utils/import.ts",
+     "src/utils/index.ts",
+     "src/utils/mask.ts",
+     "src/utils/memoize.ts",
+     "src/utils/notificationSound.ts",
+     "src/utils/object.ts",
+     "src/utils/omit.ts",
+     "src/utils/pdfExport.ts",
+     "src/utils/performance.ts",
+     "src/utils/pick.ts",
+     "src/utils/query.ts",
+     "src/utils/queue.ts",
+     "src/utils/random.ts",
+     "src/utils/regex.ts",
+     "src/utils/responsive.ts",
+     "src/utils/retry.ts",
+     "src/utils/sleep.ts",
+     "src/utils/sorting.ts",
+     "src/utils/storage.ts",
+     "src/utils/timezone.ts",
+     "src/utils/unique.ts",
+     "src/utils/url.ts",
+     "src/utils/validators.ts"
+    ]
+   },
+   {
+    "sha": "16dbceb5e",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(lib): remove 4 modulos orfaos supersedidos por versoes vivas (#673)",
+    "files": [
+     "src/lib/featureFlags.ts",
+     "src/lib/rateLimiter.ts",
+     "src/lib/stores.ts",
+     "src/services/authService.ts"
+    ]
+   },
+   {
+    "sha": "ad13cf72d",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(analytics): liga o ChartWrapper e passa a mostrar carregamento e erro (#672)",
+    "files": [
+     "src/hooks/useAnalytics.ts",
+     "src/pages/AnalyticsPage.tsx",
+     "src/pages/__tests__/Analytics.test.tsx"
+    ]
+   },
+   {
+    "sha": "c7689430a",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): atualiza auditoria de hooks orfaos com o estado de 17/12 (#671)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
+   {
+    "sha": "9e70fe393",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(hooks): remove 5 hooks orfaos com equivalente vivo confirmado (#670)",
+    "files": [
+     "src/hooks/useAuditLogs.ts",
+     "src/hooks/useBilling.ts",
+     "src/hooks/useInstallPage.ts",
+     "src/hooks/useInternetAccess.ts",
+     "src/hooks/useProductivity.ts"
+    ]
+   },
+   {
+    "sha": "5b2d925ef",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): \"Ativos Agora\" conta quem esta online, nao o cadastro (#669)",
+    "files": [
+     "src/pages/DashboardPage.tsx",
+     "src/pages/__tests__/Dashboard.test.tsx"
+    ]
+   },
+   {
+    "sha": "ebc2e570c",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(hooks): remove 3 hooks orfaos cobertos por versoes vivas superiores (#668)",
+    "files": [
+     "src/hooks/useBuscaFulltext.ts",
+     "src/hooks/useGeofences.ts",
+     "src/hooks/useMonitoringSettings.ts"
+    ]
+   },
+   {
+    "sha": "1956b2a0e",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(hooks): remove 3 hooks redundantes cobertos pelas versoes *Page (#667)",
+    "files": [
+     "src/hooks/useRateLimitSettings.ts",
+     "src/hooks/useScheduledReports.ts",
+     "src/hooks/useSecurityMetrics.ts"
+    ]
+   },
+   {
+    "sha": "db0156467",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(templates): insercao assistida de variaveis no editor de modelos (#666)",
+    "files": [
+     "src/hooks/useMessageTemplatesPage.ts",
+     "src/pages/admin/MessageTemplatesPage.tsx"
+    ]
+   },
+   {
+    "sha": "a71336927",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(hooks): remove useAPIKeys orfao e corrige evidencia das violacoes (#665)",
+    "files": [
+     "src/hooks/useAPIKeys.ts"
+    ]
+   },
+   {
+    "sha": "ba9970d75",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(evidencias): remove arquivos fantasma e mede o gap de OCR (#664)",
+    "files": [
+     "docs/FUNCIONALIDADES_COMPLETAS.md",
+     "docs/GAP_ANALYSIS_ENTERPRISE.md"
+    ]
+   },
+   {
+    "sha": "51b0cb995",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(gap-analysis): registra o fechamento dos tres itens parciais (#661)",
+    "files": [
+     "docs/GAP_ANALYSIS_ENTERPRISE.md"
+    ]
+   },
+   {
+    "sha": "eeecfbf06",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): troca a evidencia de Session Playback e Regras de alerta pelo arquivo real (#663)",
+    "files": [
+     "docs/AUDITORIA_FUNCIONALIDADES.md"
+    ]
+   },
+   {
+    "sha": "44c2d23e9",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(triagem): registra o veredito das 143 refs arquivo com evidencia por blob (#662)",
+    "files": [
+     "docs/TRIAGEM_PASSIVO_ARQUIVO.md"
+    ]
+   },
    {
     "sha": "a7834f8e1",
     "date": "2026-12-16",
@@ -131364,205 +128429,15 @@
      "src/test/gamification-period.test.tsx",
      "supabase/migrations/20261215140000_restaura_ranking_gamificacao_arquivado.sql"
     ]
-   },
-   {
-    "sha": "bdf1a935e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(db): remove tabela inexistente da agenda de particoes",
-    "files": [
-     "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
-    ]
-   },
-   {
-    "sha": "29324a17e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "infra(docker): Dockerfile deixa de ser Next e passa a servir a SPA Vite (#636)",
-    "files": [
-     "Dockerfile",
-     "Dockerfile.dev",
-     "docker-compose.dev.yml",
-     "docker-compose.prod.yml",
-     "docker-compose.yml",
-     "docs/DOCKER.md",
-     "docs/QUICK_START.md",
-     "docs/guides/INSTALLATION.md",
-     "docs/installation.md",
-     "nginx.conf",
-     "scripts/docker-dev.sh"
-    ]
-   },
-   {
-    "sha": "ccfe3df3f",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(db): guarda de empresa nas RPC sem regredir a configuracao de rate limit (#649)",
-    "files": [
-     "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
-    ]
-   },
-   {
-    "sha": "6789b36af",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(db): views, funcoes e particoes que so existiam no banco + valores reais do app_role (#615)",
-    "files": [
-     "scripts/ci/schema-drift-baseline.json",
-     "supabase/migrations/20251218210000_app_role_valores_de_producao.sql",
-     "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql"
-    ]
-   },
-   {
-    "sha": "a100b9354",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(db): cria as 8 tabelas que existiam so no banco, sem DDL no repo (#614)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
-   },
-   {
-    "sha": "75a1ffa07",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(db): revoga EXECUTE de anon nas RPCs SECURITY DEFINER sensiveis (#613)",
-    "files": [
-     "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql"
-    ]
-   },
-   {
-    "sha": "298f9eb2e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(rate-limit): OCR respeita o teto do plano e hook de IP sai de cena (#648)",
-    "files": [
-     "docs/RATE_LIMITING.md",
-     "docs/SECURITY_PRACTICES.md",
-     "scripts/ci/orphan-baseline.json",
-     "src/components/ScreenCapturesCard.tsx",
-     "src/hooks/useRateLimit.ts",
-     "src/hooks/useRateLimitByIP.ts",
-     "src/integrations/supabase/types.ts",
-     "src/test/rate-limit-front-consume.test.tsx"
-    ]
-   },
-   {
-    "sha": "2f510fb11",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(rate-limit): tela cria limite por empresa, nao so global (#647)",
-    "files": [
-     "docs/RATE_LIMITING.md",
-     "src/hooks/useRateLimitDashboardPage.ts",
-     "src/pages/admin/RateLimitDashboardPage.tsx",
-     "src/test/rate-limit-escopo-empresa.test.tsx"
-    ]
-   },
-   {
-    "sha": "8143cd4ad",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(rate-limit): descreve o teto efetivo e a prova em producao (#646)",
-    "files": [
-     "docs/RATE_LIMITING.md"
-    ]
-   },
-   {
-    "sha": "f7544f5ba",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(db): remove os registros de demonstracao de session_recordings e o acesso anonimo (#640)",
-    "files": [
-     "supabase/migrations/20261214143000_session_recordings_sem_mock_nem_anon.sql"
-    ]
-   },
-   {
-    "sha": "c097ec199",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(rate-limit): teto efetivo passa a ler rate_limit_settings (#644)",
-    "files": [
-     "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql"
-    ]
-   },
-   {
-    "sha": "f9cce912f",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(pwa): tirar o usuario preso no sw.js antigo (#645)",
-    "files": [
-     "public/sw.js",
-     "src/test/pwa-instalavel.test.ts"
-    ]
-   },
-   {
-    "sha": "30fa8c044",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(pwa): ligar o service worker unico com aviso de atualizacao (#642)",
-    "files": [
-     "public/push-sw.js",
-     "public/sw-enhanced.js",
-     "src/components/ServiceWorkerUpdateNotice.tsx",
-     "src/hooks/usePWAPushNotifications.ts",
-     "src/hooks/useServiceWorker.ts",
-     "src/layouts/MainLayout.tsx",
-     "src/lib/serviceWorker.ts",
-     "src/main.tsx",
-     "src/test/pwa-instalavel.test.ts"
-    ]
-   },
-   {
-    "sha": "bf7734112",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(infra): cinco guias param de descrever um sistema que nao e este (#641)",
-    "files": [
-     "docs/CACHING.md",
-     "docs/COMPLIANCE_GUIDE.md",
-     "docs/DATA_PRIVACY.md",
-     "docs/ENCRYPTION.md",
-     "docs/PERFORMANCE.md"
-    ]
-   },
-   {
-    "sha": "0b965e018",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(seguranca): sete guias param de descrever autenticacao, monitoramento e auditoria que nao existem (#643)",
-    "files": [
-     "docs/AUDIT_TRAIL.md",
-     "docs/AUTHENTICATION.md",
-     "docs/BACKUP_RESTORE.md",
-     "docs/DISASTER_RECOVERY.md",
-     "docs/DOCKER.md",
-     "docs/INCIDENT_RESPONSE.md",
-     "docs/MOBILE_APP.md",
-     "docs/MONITORING.md",
-     "docs/MONITORING_GUIDE.md",
-     "docs/RATE_LIMITING.md",
-     "docs/SECURITY_PRACTICES.md",
-     "docs/SELF_HOSTING.md",
-     "docs/SLA.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/RATE_LIMITING.md",
-    4
-   ],
-   [
-    "src/components/ScreenCapturesCard.tsx",
+    "docs/GAP_ANALYSIS_ENTERPRISE.md",
     2
    ],
    [
     ".github/workflows/inventario-estado-semanal.yml",
-    2
-   ],
-   [
-    "scripts/ci/orphan-baseline.json",
     2
    ],
    [
@@ -131582,51 +128457,59 @@
     2
    ],
    [
-    "src/hooks/useRateLimitDashboardPage.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/pages/admin/RateLimitDashboardPage.tsx",
-    2
-   ],
-   [
-    "src/test/rate-limit-escopo-empresa.test.tsx",
-    2
-   ],
-   [
-    "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
-    2
-   ],
-   [
-    "docs/DOCKER.md",
-    2
-   ],
-   [
-    "docs/SECURITY_PRACTICES.md",
-    2
-   ],
-   [
-    "src/test/pwa-instalavel.test.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20261216150000_busca_ocr_historico_capturas.sql",
+    "src/components/Cards/StatsCard.tsx",
     1
    ],
    [
-    "src/components/BehaviorPatternsPanel.tsx",
+    "src/helpers/date.ts",
     1
    ],
    [
-    "src/components/BurnoutCard.tsx",
+    "src/helpers/index.ts",
     1
    ],
    [
-    "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+    "src/stores/activityStore.ts",
+    1
+   ],
+   [
+    "src/stores/alertStore.ts",
+    1
+   ],
+   [
+    "src/stores/analyticsStore.ts",
+    1
+   ],
+   [
+    "src/stores/appStore.ts",
+    1
+   ],
+   [
+    "src/stores/auditStore.ts",
+    1
+   ],
+   [
+    "src/stores/billingStore.ts",
+    1
+   ],
+   [
+    "src/stores/breadcrumbStore.ts",
+    1
+   ],
+   [
+    "src/stores/cacheStore.ts",
+    1
+   ],
+   [
+    "src/stores/clipboardStore.ts",
+    1
+   ],
+   [
+    "src/stores/dashboardStore.ts",
+    1
+   ],
+   [
+    "src/stores/departmentStore.ts",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7834f8e10` · branch `main` · 2026-12-16 23:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `604591cfbb` · branch `main` · 2026-12-17 00:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -823,18 +823,18 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `employee` | compara, escreve | `src/pages/OrgChartPage.tsx`<br>`supabase/functions/natural-language-query/index.ts` |
 | `type` | `employees` | escreve | `src/hooks/useDashboardLayout.ts` |
 | `type` | `entry` | escreve | `src/types/geofence.types.ts` |
-| `type` | `error` | escreve | `src/stores/toastStore.ts`<br>`src/types/async.types.ts` |
+| `type` | `error` | escreve | `src/types/async.types.ts` |
 | `type` | `header` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `image` | escreve | `src/types/attachment.ts` |
 | `type` | `image_url` | escreve | `supabase/functions/ocr-screenshot/index.ts` |
 | `type` | `inbound-rtp` | compara | `src/hooks/useLiveViewSession.ts` |
-| `type` | `info` | escreve | `src/components/dashboard/NotificationsWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts`<br>`src/hooks/useNotifications.ts`<br>`src/lib/stores.ts`<br>`src/stores/notificationStore.ts` |
+| `type` | `info` | escreve | `src/components/dashboard/NotificationsWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts`<br>`src/hooks/useNotifications.ts` |
 | `type` | `item` | escreve | `src/hooks/useSmartRecommendations.ts` |
 | `type` | `keystroke` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `largest-contentful-paint` | escreve | `src/lib/performanceBudget.ts` |
 | `type` | `layout-shift` | escreve | `src/lib/performanceBudget.ts` |
 | `type` | `line` | escreve | `src/hooks/useChartAnnotations.ts` |
-| `type` | `loading` | compara, escreve | `src/stores/toastStore.ts`<br>`src/types/async.types.ts` |
+| `type` | `loading` | escreve | `src/types/async.types.ts` |
 | `type` | `local` | compara, escreve | `src/hooks/useStorage.ts` |
 | `type` | `location_request` | escreve | `src/hooks/useMobileDevices.ts` |
 | `type` | `login` | escreve | `src/hooks/useSessionActivity.ts` |
@@ -872,25 +872,21 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `resource` | escreve | `supabase/functions/smart-recommendations/index.ts` |
 | `type` | `routine` | compara, escreve | `src/hooks/useBehaviorPatterns.ts`<br>`supabase/functions/behavior-pattern/index.ts` |
 | `type` | `saml` | escreve | `src/types/auth.types.ts`<br>`supabase/functions/sso-provision/index.ts` |
-| `type` | `sawtooth` | escreve | `src/utils/notificationSound.ts` |
 | `type` | `screenshot` | escreve | `src/types/violation.types.ts` |
 | `type` | `section` | escreve | `src/hooks/useSlackNotification.ts`<br>`supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `security` | escreve | `src/hooks/useDashboardLayout.ts`<br>`src/types/alert.ts`<br>`supabase/functions/smart-recommendations/index.ts` |
 | `type` | `security_violation` | escreve | `src/hooks/useMitreMappingPage.ts` |
 | `type` | `separator` | escreve | `desktop-agent/src/main.ts` |
-| `type` | `sine` | escreve | `src/utils/notificationSound.ts` |
 | `type` | `spring` | escreve | `src/components/AppSidebar.tsx` |
-| `type` | `square` | escreve | `src/utils/notificationSound.ts` |
 | `type` | `stats` | escreve | `src/hooks/useDashboardLayout.ts` |
 | `type` | `string` | compara, escreve | `desktop-agent/src/main.ts`<br>`src/hooks/useCommandSearch.ts` |
-| `type` | `success` | escreve | `src/components/ui/alert.tsx`<br>`src/hooks/useAlert.ts`<br>`src/hooks/useSnackbar.ts`<br>`src/stores/toastStore.ts`<br>`src/types/async.types.ts` |
+| `type` | `success` | escreve | `src/components/ui/alert.tsx`<br>`src/hooks/useAlert.ts`<br>`src/hooks/useSnackbar.ts`<br>`src/types/async.types.ts` |
 | `type` | `summary` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `sync` | escreve | `src/types/integration.ts` |
 | `type` | `team` | compara, escreve | `src/pages/OrgChartPage.tsx` |
 | `type` | `template` | escreve | `supabase/functions/send-whatsapp/index.ts` |
-| `type` | `text` | compara, escreve | `src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/stores/clipboardStore.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>`supabase/functions/send-whatsapp/index.ts` |
+| `type` | `text` | escreve | `src/hooks/useWhatsAppIntegrationPage.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>`supabase/functions/send-whatsapp/index.ts` |
 | `type` | `time` | escreve | `src/types/application.ts` |
-| `type` | `timeZoneName` | compara | `src/utils/timezone.ts` |
 | `type` | `tipo` | escreve | `src/hooks/useSmartRecommendationsPage.ts` |
 | `type` | `totp` | compara | `src/components/MFAEnroll.tsx`<br>`src/components/security/MFAStatusTab.tsx`<br>`src/components/security/UnifiedMFAPanel.tsx`<br>`src/lib/mfa/mfaSimulator.ts` |
 | `type` | `trend` | escreve | `supabase/functions/behavior-pattern/index.ts`<br>`supabase/functions/generate-insights/index.ts` |
@@ -925,17 +921,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `recording` | compara | `src/hooks/useMediaRecorder.ts` |
 | `state` | `succeeded` | compara | `src/hooks/useLiveViewSession.ts` |
 | `state` | `success` | compara | `src/components/ui/micro/AnimatedButton.tsx` |
-| `state` | `suspended` | compara | `src/utils/notificationSound.ts` |
 | `state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
 | `state` | `unknown` | escreve | `src/hooks/useComplianceFrameworks.ts` |
 | `status` | `CHANNEL_ERROR` | compara | `src/hooks/useViolationsRealtime.ts` |
-| `status` | `Excelente` | compara | `src/utils/pdfExport.ts` |
-| `status` | `Regular` | compara | `src/utils/pdfExport.ts` |
 | `status` | `SUBSCRIBED` | compara | `src/hooks/useRealtime.ts` |
 | `status` | `TIMED_OUT` | compara | `src/hooks/useViolationsRealtime.ts` |
 | `status` | `absent` | compara | `src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx` |
 | `status` | `acknowledged` | escreve | `src/pages/ViolationDetailPage.tsx` |
-| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/components/security/SessionIndicator.tsx`<br>`src/components/ui/data-display.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useAPIKeys.ts`<br>… +26 |
+| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/components/security/SessionIndicator.tsx`<br>`src/components/ui/data-display.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useActiveEmployees.ts`<br>… +23 |
 | `status` | `adulterado` | compara | `src/pages/admin/ForensicsPage.tsx` |
 | `status` | `all` | compara, escreve | `src/components/ViolationsDrilldownDialog.tsx`<br>`src/hooks/useDevicesPage.ts`<br>`src/hooks/usePlanChangeRequests.ts`<br>`src/hooks/useRecordingSessions.ts`<br>`src/utils/violationsPdf.ts` |
 | `status` | `allowed` | compara, escreve | `src/components/ApplicationRuleRow.tsx`<br>`src/data/settingsData.ts`<br>`src/hooks/useSettings.ts`<br>`src/pages/Settings.tsx` |
@@ -949,8 +942,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `completed` | compara, escreve, filtra | `seed/generate_time_entries.cjs`<br>`src/components/ScreenCapturesCard.tsx`<br>`src/components/dashboard/DashboardOperationalWidgets.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/hooks/useReportsPage.ts`<br>… +6 |
 | `status` | `compliant` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/CompliancePage.tsx` |
 | `status` | `configured` | compara | `src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
-| `status` | `connected` | compara, escreve | `src/hooks/useServerSentEvents.ts`<br>`src/hooks/useWebSocket.ts`<br>`src/stores/integrationStore.ts`<br>`src/stores/websocketStore.ts` |
-| `status` | `connecting` | compara, escreve | `src/pages/LiveViewPage.tsx`<br>`src/stores/websocketStore.ts` |
+| `status` | `connected` | compara | `src/hooks/useServerSentEvents.ts`<br>`src/hooks/useWebSocket.ts` |
+| `status` | `connecting` | compara | `src/pages/LiveViewPage.tsx` |
 | `status` | `contacted` | compara | `src/pages/admin/PlanRequestsPage.tsx` |
 | `status` | `current` | compara | `src/components/ui/progress/StepProgress.tsx` |
 | `status` | `dead_letter` | compara | `src/hooks/useSIEMPage.ts` |
@@ -958,13 +951,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `delivered` | compara | `src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx` |
 | `status` | `denied` | compara, escreve | `supabase/functions/_shared/liveViewSessions.ts`<br>`supabase/functions/_shared/liveViewSessions_test.ts`<br>`supabase/functions/live-view-agent/index.ts` |
 | `status` | `desligado` | compara | `supabase/functions/sync-fonte-externa/index.ts` |
-| `status` | `disconnected` | escreve | `src/stores/websocketStore.ts` |
 | `status` | `dismissed` | compara | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts` |
 | `status` | `done` | compara | `src/pages/ProjectsPage.tsx` |
 | `status` | `down` | compara | `src/components/dashboard/SystemStatusWidget.tsx` |
 | `status` | `em_andamento` | compara, escreve | `src/hooks/useFontesEspelho.ts`<br>`src/pages/FontesSincronizacaoPage.tsx`<br>`supabase/functions/sync-fonte-externa/index.ts` |
 | `status` | `ended` | compara, escreve | `src/hooks/useLiveViewSession.ts`<br>`src/pages/LiveViewPage.tsx`<br>`supabase/functions/_shared/liveViewSessions.ts`<br>`supabase/functions/_shared/liveViewSessions_test.ts`<br>`supabase/functions/live-view-agent/index.ts` |
-| `status` | `error` | compara, escreve | `src/components/ui/input.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useImage.ts`<br>`src/pages/VerifyReportPage.tsx`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>… +4 |
+| `status` | `error` | compara, escreve | `src/components/ui/input.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useImage.ts`<br>`src/pages/VerifyReportPage.tsx`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>… +3 |
 | `status` | `expired` | compara, escreve, filtra | `src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingStorageCost.ts`<br>`supabase/functions/expire-recordings/index.ts` |
 | `status` | `expiring` | compara | `src/components/security/SessionIndicator.tsx` |
 | `status` | `failed` | compara, escreve | `src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingSessions.ts`<br>`src/hooks/useReportsPage.ts`<br>`src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>… +5 |
@@ -997,13 +989,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `offline` | compara, escreve | `src/hooks/useMonitoringPage.ts`<br>`src/pages/TimeClockPage.tsx` |
 | `status` | `ok` | compara, escreve | `src/hooks/useDisasterRecovery.ts`<br>`src/pages/admin/DisasterRecoveryPage.tsx`<br>`src/pages/admin/IceDiagnosticsPage.tsx`<br>`src/utils/escalationAuditPdf.ts` |
 | `status` | `online` | compara, escreve, filtra | `src/data/mockData.ts`<br>`src/hooks/useActiveEmployees.ts`<br>`src/hooks/useMonitoringPage.ts`<br>`src/pages/TimeClockPage.tsx` |
-| `status` | `open` | compara, escreve | `src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useSecurityMetrics.ts`<br>`src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx`<br>… +2 |
+| `status` | `open` | compara, escreve | `src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx`<br>`src/pages/ViolationsPage.tsx`<br>… +1 |
 | `status` | `operational` | escreve | `src/components/dashboard/SystemStatusWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts` |
-| `status` | `overdue` | compara | `src/stores/billingStore.ts` |
 | `status` | `partial` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/admin/IceDiagnosticsPage.tsx` |
 | `status` | `pass` | escreve | `src/types/api.types.ts` |
 | `status` | `pendente` | escreve | `src/hooks/useEvidenceExports.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>… +27 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/ui/progress/StepProgress.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>… +25 |
 | `status` | `present` | compara, escreve | `src/hooks/useEmployees.ts`<br>`src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx`<br>`supabase/functions/_shared/agentEvents.ts`<br>`supabase/functions/_shared/agentEvents_test.ts` |
 | `status` | `processing` | compara | `src/components/ScreenCapturesCard.tsx` |
 | `status` | `rate_limited` | escreve | `supabase/functions/health-check/index.ts` |
@@ -1011,12 +1002,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `recording` | compara, escreve, filtra | `src/components/recordings/RecordingPlayer.tsx`<br>`src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingSessions.ts`<br>`supabase/functions/expire-recordings/index.ts`<br>`supabase/functions/upload-recording-chunk/index.ts` |
 | `status` | `redacted` | compara | `src/components/ScreenCapturesCard.tsx` |
 | `status` | `rejected` | compara, escreve | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/hooks/useDsarRequests.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useWorkSchedulesPage.ts`<br>`supabase/functions/send-push-notification/index.ts` |
-| `status` | `resolved` | compara, escreve | `src/hooks/useSecurityMetrics.ts`<br>`src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx` |
+| `status` | `resolved` | compara, escreve | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx` |
 | `status` | `restore_falhou` | compara | `src/pages/admin/DisasterRecoveryPage.tsx` |
 | `status` | `restoring` | escreve | `src/hooks/useBackup.ts` |
-| `status` | `revoked` | escreve | `src/hooks/useAPIKeys.ts` |
 | `status` | `sent` | compara, escreve | `src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>`supabase/functions/siem-forwarder/index.ts` |
-| `status` | `status` | escreve | `src/utils/accessibility.ts` |
 | `status` | `strict_ok` | compara | `src/pages/VerifyReportPage.tsx` |
 | `status` | `success` | compara, escreve | `src/components/admin/SlackFallbackSettingsCard.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`src/components/ui/input.tsx`<br>`src/hooks/useAsync.ts`<br>`src/hooks/useSIEMPage.ts`<br>… +8 |
 | `status` | `trialing` | compara | `src/hooks/useSubscription.ts` |
@@ -1030,12 +1019,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `warn` | compara | `src/utils/escalationAuditPdf.ts` |
 | `status` | `warning` | compara | `src/components/ui/input.tsx` |
 | `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/index.ts`<br>`supabase/functions/admin-remove-user/index.ts`<br>`supabase/functions/delete-user-data/index.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +13 |
+| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +12 |
 | `role` | `developer` | escreve | `src/components/AddEmployeeDialog.tsx` |
 | `role` | `inactive` | escreve | `supabase/functions/scim-v2/index.ts` |
 | `role` | `object` | compara | `src/pages/UsersPage.tsx` |
 | `role` | `super_admin` | compara | `supabase/functions/award-gamification-points/index.ts` |
-| `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`src/services/authService.ts`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts` |
+| `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts` |
 | `step` | `camera` | compara | `src/components/PolicyAcknowledgmentDialog.tsx` |
 | `step` | `choose` | compara | `src/components/MFAEnroll.tsx` |
 | `step` | `complete` | compara | `src/components/ui/TwoFactorWizard.tsx` |
@@ -1113,8 +1102,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | HapticPattern | light \| medium \| heavy \| success \| warning \| error \| selection | `src/hooks/useHapticFeedback.ts` |
 | LiveViewStatus | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error | `src/hooks/useLiveViewSession.ts` |
 | ConsentState | pending \| granted \| denied \| not_required \| timeout | `src/hooks/useLiveViewSession.ts` |
-| TEMPLATE_CATEGORIES | { value: 'notification', label: 'Notificação', icon: 'Bell' }, { value: 'alert', label: 'Alerta', icon: 'AlertTriangle' }, { value: 'reminder', label: 'Lembrete', icon: 'Clock' }, { value: 'welcome', label: 'Boas-vindas', icon: 'UserPlus' }, { value: 'violation', label: 'Violação', icon: 'ShieldAler … | `src/hooks/useMessageTemplatesPage.ts` |
-| TEMPLATE_VARIABLES | { key: '{{employee_name}}', description: 'Nome do funcionário' }, { key: '{{employee_email}}', description: 'Email do funcionário' }, { key: '{{date}}', description: 'Data atual' }, { key: '{{time}}', description: 'Hora atual' }, { key: '{{company_name}}', description: 'Nome da empresa' }, { key: '{ … | `src/hooks/useMessageTemplatesPage.ts` |
 | IncidentType | dlp_incident \| security_violation | `src/hooks/useMitreMappingPage.ts` |
 | PlanKey | free \| starter \| professional \| enterprise | `src/hooks/usePlanChangeRequests.ts` |
 | PlanRequestStatus | pending \| contacted \| approved \| rejected \| cancelled | `src/hooks/usePlanChangeRequests.ts` |
@@ -1265,12 +1252,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | WebhookStatus | active \| paused \| failed \| disabled | `src/types/webhook.ts` |
 | DeliveryStatus | pending \| success \| failed \| retrying | `src/types/webhook.ts` |
 | WidgetType | stat \| chart \| list \| table \| map \| calendar \| activity \| alerts \| custom | `src/types/widget.types.ts` |
-| PAGE_SIZE_OPTIONS | 10, 20, 50, 100 | `src/utils/constants.ts` |
-| DEPARTMENTS | 'Engineering', 'Product', 'Design', 'Marketing', 'Sales', 'Customer Success', 'Human Resources', 'Finance', 'Operations', 'Legal', | `src/utils/constants.ts` |
-| REPORT_TYPES | { value: 'productivity', label: 'Produtividade' }, { value: 'violations', label: 'Violações' }, { value: 'attendance', label: 'Presença' }, { value: 'summary', label: 'Resumo Executivo' }, | `src/utils/constants.ts` |
-| EXPORT_FORMATS | { value: 'pdf', label: 'PDF', icon: '📄' }, { value: 'csv', label: 'CSV', icon: '📊' }, { value: 'xlsx', label: 'Excel', icon: '📈' }, | `src/utils/constants.ts` |
-| THEMES | 'light', 'dark', 'system' | `src/utils/constants.ts` |
-| SoundType | chime \| alert \| alarm \| bell \| none | `src/utils/notificationSound.ts` |
 | Severity | low \| medium \| high \| critical | `supabase/functions/_shared/agentEvents.ts` |
 | BEHAVIORAL_FEATURES | "daily_keystrokes", "daily_clicks", "daily_apps_used", "weekend_activity_ratio", "night_activity_ratio", "clipboard_dlp_matches_per_day", "screenshot_violations_per_day", "work_hours_start", "work_hours_end", | `supabase/functions/_shared/behavioralFeatures.ts` |
 | BurnoutLevel | low \| moderate \| high | `supabase/functions/_shared/burnout.ts` |
@@ -1989,10 +1970,6 @@ _nenhum item encontrado_
   ```
   // Every 1000 points = 1 level return Math.floor(totalPoints / 1000) + 1;
   ```
-- **generateKey()** — `src/hooks/useInstallPage.ts`
-  ```
-  try { const key = crypto.randomUUID(); const { error } = await supabase .from('agent_keys') .insert({ agent_key: key, key_name: 'New Agent Key' }); if (error) throw error; setAgentKey(key); toast({ title: 'Chave gerada com sucesso' }); agentKeysQuery.refetch(); } catch (error) { const message = error instanceof Error ? error.message : 'Erro desconhecido'; toast({ title: 'Erro ao gerar chave', description: message, variant: 'destructive' }); }
-  ```
 - **validateMappingForm(form: MappingFormData)** — `src/hooks/useMitreMappingPage.ts`
   ```
   const errors: MappingFormErrors = {}; if (!INCIDENT_TYPES.includes(form.incidentType)) { errors.incidentType = "Selecione o tipo do incidente."; } if (form.incidentId.trim() === "") { errors.incidentId = "Selecione o incidente."; } else if (!isUuid(form.incidentId)) { errors.incidentId = "Identificador de incidente invalido."; } if (form.techniqueId.trim() === "") { errors.techniqueId = "Selecione a tecnica MITRE."; } if (parseConfidence(form.confidence) === null) { errors.confidence = "Confianc …
@@ -2093,14 +2070,6 @@ _nenhum item encontrado_
   ```
   const { data, error } = await supabase .from('ai_analysis_reports') .insert({ report_type: params.type || 'general', summary: params.summary || 'Report generated', }) .select() .maybeSingle(); if (error) throw error; return data;
   ```
-- **generateId()** — `src/stores/clipboardStore.ts`
-  ```
-  Math.random().toString(36).substring(2, 9);
-  ```
-- **generateId()** — `src/stores/toastStore.ts`
-  ```
-  Math.random().toString(36).substring(2, 9);
-  ```
 - **calculatePagination(page: number, pageSize: number, total: number)** — `src/types/pagination.ts`
   ```
   const totalPages = Math.ceil(total / pageSize); return { page, pageSize, total, totalPages, hasNext: page < totalPages, hasPrevious: page > 1, };
@@ -2108,10 +2077,6 @@ _nenhum item encontrado_
 - **generatePageNumbers(currentPage: number, totalPages: number, siblingCount = 1)** — `src/types/pagination.ts`
   ```
   const pages: (number | 'ellipsis')[] = []; const leftSibling = Math.max(currentPage - siblingCount, 1); const rightSibling = Math.min(currentPage + siblingCount, totalPages); const showLeftEllipsis = leftSibling > 2; const showRightEllipsis = rightSibling < totalPages - 1; if (leftSibling > 1) pages.push(1); if (showLeftEllipsis) pages.push('ellipsis'); for (let i = leftSibling; i <= rightSibling; i++) { pages.push(i); } if (showRightEllipsis) pages.push('ellipsis'); if (rightSibling < totalPage …
-  ```
-- **generateAriaId(prefix: string = 'aria')** — `src/utils/accessibility.ts`
-  ```
-  return `${prefix}-${Math.random().toString(36).substring(2, 9)}`;
   ```
 - **analysisReportPdf(data: AnalysisReportPdfData)** — `src/utils/analysisReportPdf.ts`
   ```
@@ -2121,45 +2086,13 @@ _nenhum item encontrado_
   ```
   const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, 'F'); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont('helvetica', 'bold'); doc.text('Analytics de Produtividade', margin, 20); doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.t …
   ```
-- **generateUUID()** — `src/utils/crypto.ts`
-  ```
-  crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16); });
-  ```
-- **formatCurrency(amount: number, options: CurrencyOptions = {})** — `src/utils/currency.ts`
-  ```
-  const { currency = "BRL", locale = "pt-BR", minimumFractionDigits = 2, maximumFractionDigits = 2, notation = "standard", } = options; return new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits, maximumFractionDigits, notation, }).format(amount);
-  ```
-- **convertCurrency(amount: number, fromRate: number, toRate: number)** — `src/utils/currency.ts`
-  ```
-  return (amount / fromRate) * toRate;
-  ```
-- **roundCurrency(amount: number, decimals = 2)** — `src/utils/currency.ts`
-  ```
-  const factor = Math.pow(10, decimals); return Math.round(amount * factor) / factor;
-  ```
-- **calculatePercentageChange(oldValue: number, newValue: number)** — `src/utils/currency.ts`
-  ```
-  if (oldValue === 0) return newValue === 0 ? 0 : 100; return ((newValue - oldValue) / Math.abs(oldValue)) * 100;
-  ```
-- **formatCurrency(amount: number, currency = 'BRL')** — `src/utils/formatters.ts`
-  ```
-  
-  ```
 - **generateGeofencePDFReport(violations: GeofenceViolationRow[], periodName: string)** — `src/utils/geofenceReport.ts`
   ```
   const doc = new jsPDF(); const now = format(new Date(), "dd/MM/yyyy HH:mm"); // Title doc.setFontSize(20); doc.setTextColor(44, 62, 80); doc.text('Relatório Mensal de Violações de Geofence', 14, 22); doc.setFontSize(10); doc.setTextColor(127, 140, 141); doc.text(`Período: ${periodName} | Gerado em: ${now}`, 14, 30); // Executive Summary doc.setFontSize(14); doc.setTextColor(44, 62, 80); doc.text('Resumo Executivo', 14, 45); const totalViolations = violations.length; const uniqueEmployees = new S …
   ```
-- **generateChecksum(data)** — `src/utils/hash.ts`
-  ```
-  let checksum = 0; for (let i = 0; i < data.length; i++) { checksum = (checksum + data.charCodeAt(i)) & 0xFFFFFFFF; } return checksum.toString(16).padStart(8, '0');
-  ```
 - **generateJourneyPdf({ employeeName, date, events, summary, }: JourneyPdfPayload)** — `src/utils/journeyPdf.ts`
   ```
   const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; const parsedDate = parseISO(date); // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, "F"); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont("helvetica", "bold"); doc.text("Jornada Diária", margin, 20); doc.setFontSize(10); doc.setFont("helve …
-  ```
-- **applyMask(value: string, mask: string)** — `src/utils/mask.ts`
-  ```
-  let result = ''; let valueIndex = 0; const cleanValue = value.replace(/\D/g, ''); for (let i = 0; i < mask.length && valueIndex < cleanValue.length; i++) { if (mask[i] === '9') { result += cleanValue[valueIndex]; valueIndex++; } else { result += mask[i]; } } return result;
   ```
 - **formatCurrency(amount: number, currency = 'USD', locale = 'en-US')** — `src/utils/number.ts`
   ```
@@ -2168,18 +2101,6 @@ _nenhum item encontrado_
 - **roundTo(num: number, decimals: number)** — `src/utils/number.ts`
   ```
   Math.round(num * 10 ** decimals) / 10 ** decimals;
-  ```
-- **generatePDF(reportData: PdfReportData)** — `src/utils/pdfExport.ts`
-  ```
-  const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const pageHeight = doc.internal.pageSize.getHeight(); const margin = 14; // ==================== PAGE 1: COVER & SUMMARY ==================== doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 50, 'F'); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(28); doc.setFont('helvetica', 'bold'); doc.text('SecureWatch', margin, 25); doc.setFontSize(12 …
-  ```
-- **calculateDelay(attempt: number, options: Required<RetryOptions>)** — `src/utils/retry.ts`
-  ```
-  let delay: number; switch (options.backoff) { case 'linear': delay = options.delay * attempt; break; case 'exponential': delay = options.delay * Math.pow(options.backoffFactor, attempt - 1); break; case 'fixed': default: delay = options.delay; } return Math.min(delay, options.maxDelay);
-  ```
-- **convertToTimezone(date: Date, targetTimezone: string)** — `src/utils/timezone.ts`
-  ```
-  return new Date(date.toLocaleString('en-US', { timeZone: targetTimezone }));
   ```
 - **generateViolationsPdf(payload: ViolationsPdfPayload)** — `src/utils/violationsPdf.ts`
   ```
@@ -2395,22 +2316,13 @@ _nenhum item encontrado_
 | `SLOW_THRESHOLD_MS` | `3000` | `src/lib/apiMonitor.ts` |
 | `VERY_SLOW_THRESHOLD_MS` | `8000` | `src/lib/apiMonitor.ts` |
 | `MAX_HISTORY` | `200` | `src/lib/apiMonitor.ts` |
-| `CACHE_TTL_MS` | `60000` | `src/lib/featureFlags.ts` |
 | `APP_SERVICE_WORKER` | `"/sw-enhanced.js"` | `src/lib/serviceWorker.ts` |
 | `ALL` | `"__all__"` | `src/pages/admin/KeystrokeDetailsPage.tsx` |
 | `GLOBAL_SCOPE` | `"__global__"` | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | `WARNING_SECONDS` | `5` | `src/providers/SessionTimeoutGuard.tsx` |
 | `DAY_MS` | `86` | `src/services/analyticsService.ts` |
 | `MAX_RECENT` | `5` | `src/stores/commandStore.ts` |
-| `MAX_RECENT_SEARCHES` | `10` | `src/stores/searchStore.ts` |
-| `MAX_RECENT_RESULTS` | `5` | `src/stores/searchStore.ts` |
 | `AGENTE_ONLINE_MS` | `60` | `src/utils/agenteAoVivo.ts` |
-| `API_TIMEOUT` | `30000` | `src/utils/constants.ts` |
-| `SESSION_DURATION` | `30` | `src/utils/constants.ts` |
-| `DEFAULT_PAGE_SIZE` | `20` | `src/utils/constants.ts` |
-| `DATE_FORMAT` | `'dd/MM/yyyy'` | `src/utils/constants.ts` |
-| `DATETIME_FORMAT` | `'dd/MM/yyyy HH:mm'` | `src/utils/constants.ts` |
-| `TIME_FORMAT` | `'HH:mm'` | `src/utils/constants.ts` |
 | `NIGHT_START_HOUR` | `22` | `supabase/functions/_shared/behavioralFeatures.ts` |
 | `NIGHT_END_HOUR` | `6` | `supabase/functions/_shared/behavioralFeatures.ts` |
 | `BURNOUT_LONG_DAY_HOURS` | `10` | `supabase/functions/_shared/burnout.ts` |
@@ -2513,7 +2425,6 @@ _nenhum item encontrado_
 | `const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useActivityHeatmap.ts` |
 | `const MAX_LOCKOUT_MS = 30 * 60 * 1000; // 30 minutes max` | `src/hooks/useAuthPage.ts` |
 | `? new Date(Date.now() + input.duration_hours * 60 * 60 * 1000).toISOString()` | `src/hooks/useBlockedIPs.ts` |
-| `gcTime: 5 * 60 * 1000, // 5 minutos (era cacheTime)` | `src/hooks/useBuscaFulltext.ts` |
 | `export function useClipboard(timeout = 2000) {` | `src/hooks/useClipboard.ts` |
 | `setTimeout(() => setCopied(false), 2000);` | `src/hooks/useCopyToClipboard.ts` |
 | `const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);` | `src/hooks/useDeviceStats.ts` |
@@ -2525,7 +2436,6 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/hooks/useGranularPermissions.ts` |
 | `export function useIdle(timeout = 60000) {` | `src/hooks/useIdle.ts` |
 | `timeout = 300000, // 5 minutes default` | `src/hooks/useIdleDetection.ts` |
-| `setTimeout(() => setCopied(false), 2000);` | `src/hooks/useInstallPage.ts` |
 | `const timer = setTimeout(() => { setIsLoaded(true); }, 1000);` | `src/hooks/useMapbox.ts` |
 | `staleTime: 1000 * 60 * 60, // 1 hour` | `src/hooks/useMapbox.ts` |
 | `setTimeout(() => { queryClient.invalidateQueries({ queryKey: queryKeys.mobileDevices.locations() }); queryClient.invalidateQueries({ queryKey: ["mobile-devices" …` | `src/hooks/useMobileDevices.ts` |
@@ -2562,20 +2472,8 @@ _nenhum item encontrado_
 | `setTimeout(() => setCopiado(null), 2000);` | `src/pages/admin/SsoSettingsPage.tsx` |
 | `setTimeout(() => { if (!queryDone) { logger.warn(`[AuthProvider] Role check timed out for ${mapped.id}; releasing UI`); } if (mountedRef.current) setIsRoleLoadi …` | `src/providers/AuthProvider.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/providers/TenantThemeProvider.tsx` |
-| `const lastWeek = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `src/stores/analyticsStore.ts` |
-| `set: (key, data, ttl = 5 * 60 * 1000) => set((s) => {` | `src/stores/cacheStore.ts` |
-| `setTimeout(() => get().remove(id), 5000);` | `src/stores/toastStore.ts` |
 | `setTimeout(() => { set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })); }, 5000);` | `src/stores/uiStore.ts` |
 | `GATEWAY_TIMEOUT: 504,` | `src/types/api.types.ts` |
-| `setTimeout(() => document.body.removeChild(announcement), 1000);` | `src/utils/accessibility.ts` |
-| `export const API_TIMEOUT = 30000;` | `src/utils/constants.ts` |
-| `export const SESSION_DURATION = 30 * 60 * 1000; // 30 minutes` | `src/utils/constants.ts` |
-| `day: 24 * 60 * 60 * 1000,` | `src/utils/duration.ts` |
-| `hour: 60 * 60 * 1000,` | `src/utils/duration.ts` |
-| `month: 30 * 24 * 60 * 60 * 1000,` | `src/utils/duration.ts` |
-| `week: 7 * 24 * 60 * 60 * 1000,` | `src/utils/duration.ts` |
-| `year: 365 * 24 * 60 * 60 * 1000,` | `src/utils/duration.ts` |
-| `export function idleCallback(callback: () => void, timeout = 1000): void {` | `src/utils/performance.ts` |
 | `REPORT: { maxRequests: 5, windowMs: 60 * 60 * 1000 },` | `supabase/functions/_shared/rateLimiting.ts` |
 | `export const CIRCUIT_BREAKER_PAUSE_MS = 15 * 60 * 1000;` | `supabase/functions/_shared/siemFormat.ts` |
 | `const fromDate = date_from \|\| new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/analyze-activity/index.ts` |
@@ -2623,7 +2521,6 @@ _nenhum item encontrado_
 | 100 | `src/hooks/useAlerts.ts` |
 | 1 | `src/hooks/useAppConfigPage.ts` |
 | 100 | `src/hooks/useAuditLog.ts` |
-| 100 | `src/hooks/useAuditLogs.ts` |
 | 500 | `src/hooks/useDLPRedactionLogPage.ts` |
 | 200 | `src/hooks/useDailyJourney.ts` |
 | 1 | `src/hooks/useDashboardWidgets.ts` |
@@ -2651,7 +2548,6 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useOvertimeRequests.ts` |
 | 20 | `src/hooks/usePlanChangeRequests.ts` |
 | 200 | `src/hooks/usePlanChangeRequests.ts` |
-| 500 | `src/hooks/useProductivity.ts` |
 | 200 | `src/hooks/useRateLimitLogs.ts` |
 | 500 | `src/hooks/useRateLimitLogs.ts` |
 | 100 | `src/hooks/useRealtimeActivity.ts` |
@@ -2959,10 +2855,6 @@ _nenhum item encontrado_
 | Erro ao atualizar status | `src/hooks/useGeoBlocking.ts` |
 | Erro ao remover país | `src/hooks/useGeoBlocking.ts` |
 | País já está na lista | `src/hooks/useGeoBlocking.ts` |
-| Erro ao alterar status | `src/hooks/useGeofences.ts` |
-| Erro ao atualizar geofence | `src/hooks/useGeofences.ts` |
-| Erro ao criar geofence | `src/hooks/useGeofences.ts` |
-| Erro ao excluir geofence | `src/hooks/useGeofences.ts` |
 | Erro ao atualizar | `src/hooks/useGeofencingPage.ts` |
 | Erro ao criar geofence | `src/hooks/useGeofencingPage.ts` |
 | Erro ao excluir | `src/hooks/useGeofencingPage.ts` |
@@ -2975,11 +2867,6 @@ _nenhum item encontrado_
 | Erro ao atualizar IP:  | `src/hooks/useIPWhitelist.ts` |
 | Erro ao remover IP:  | `src/hooks/useIPWhitelist.ts` |
 | Este IP já está na whitelist | `src/hooks/useIPWhitelist.ts` |
-| Erro ao copiar | `src/hooks/useInstallPage.ts` |
-| Erro ao gerar chave | `src/hooks/useInstallPage.ts` |
-| Erro ao atualizar | `src/hooks/useInternetAccess.ts` |
-| Erro ao criar regra | `src/hooks/useInternetAccess.ts` |
-| Erro ao excluir | `src/hooks/useInternetAccess.ts` |
 | Código inválido | `src/hooks/useMFA.ts` |
 | Erro ao configurar MFA | `src/hooks/useMFA.ts` |
 | Erro ao desativar MFA | `src/hooks/useMFA.ts` |
@@ -2989,10 +2876,6 @@ _nenhum item encontrado_
 | Erro ao criar template | `src/hooks/useMessageTemplates.ts` |
 | Erro ao duplicar template | `src/hooks/useMessageTemplates.ts` |
 | Erro ao excluir template | `src/hooks/useMessageTemplates.ts` |
-| , label:  | `src/hooks/useMessageTemplatesPage.ts` |
-| Erro ao atualizar template | `src/hooks/useMessageTemplatesPage.ts` |
-| Erro ao criar template | `src/hooks/useMessageTemplatesPage.ts` |
-| Erro ao excluir template | `src/hooks/useMessageTemplatesPage.ts` |
 | Erro ao remover classificacao | `src/hooks/useMitreMappingPage.ts` |
 | Erro ao salvar classificacao | `src/hooks/useMitreMappingPage.ts` |
 | Essa tecnica ja esta vinculada a este incidente. | `src/hooks/useMitreMappingPage.ts` |
@@ -3001,12 +2884,25 @@ _nenhum item encontrado_
 | Erro ao remover dispositivo | `src/hooks/useMobileDevices.ts` |
 | Erro ao solicitar localização | `src/hooks/useMobileDevices.ts` |
 | Erro ao atualizar o dispositivo | `src/hooks/useMobileMonitoringPage.ts` |
-| Erro ao salvar | `src/hooks/useMonitoringSettings.ts` |
 | Erro ao atualizar | `src/hooks/useOvertimeRequests.ts` |
 | Erro ao aprovar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao enviar solicitação | `src/hooks/usePasswordResetRequests.ts` |
 | Erro ao rejeitar solicitação | `src/hooks/usePasswordResetRequests.ts` |
-| … +299 linhas — lista completa em `context.json` | |
+| Erro ao remover solicitação | `src/hooks/usePasswordResetRequests.ts` |
+| Request not found | `src/hooks/usePasswordResetRequests.ts` |
+| Entre na sua conta para solicitar mudanca de plano. | `src/hooks/usePlanChangeRequests.ts` |
+| Este pedido nao esta mais em aberto. | `src/hooks/usePlanChangeRequests.ts` |
+| Nao foi possivel atualizar | `src/hooks/usePlanChangeRequests.ts` |
+| Nao foi possivel cancelar | `src/hooks/usePlanChangeRequests.ts` |
+| Nao foi possivel registrar a solicitacao | `src/hooks/usePlanChangeRequests.ts` |
+| Policy not found | `src/hooks/usePolicies.ts` |
+| Erro ao enviar pedido | `src/hooks/usePolicyAckPendings.ts` |
+| Selecione pelo menos um colaborador | `src/hooks/usePolicyAckPendings.ts` |
+| Erro ao atualizar | `src/hooks/usePolicyAcknowledgments.ts` |
+| Erro ao criar política | `src/hooks/usePolicyAcknowledgments.ts` |
+| Erro ao enviar | `src/hooks/usePolicyAcknowledgments.ts` |
+| Erro ao excluir | `src/hooks/usePolicyAcknowledgments.ts` |
+| … +275 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3061,7 +2957,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2471 testes em 200 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2473 testes em 200 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3167,6 +3063,7 @@ _nenhum item encontrado_
 | `src/test/policy-gate.test.tsx` | 7 | PolicyGate · libera quando o aceite de hoje existe · bloqueia quando nao ha aceite hoje · libera quando o usuario e isento … |
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
 | `src/hooks/__tests__/useWorker.test.tsx` | 6 | useWorker / useWorkerFn · useWorker libera o loading quando o Worker falha · useWorker entrega o resultado e sai do loading no sucesso · useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha … |
+| `src/pages/__tests__/Analytics.test.tsx` | 6 | AnalyticsPage · renders correctly · renders chart · changes period when select is used … |
 | `src/pages/__tests__/Employees.test.tsx` | 6 | EmployeesPage · renders correctly · navigates to create page on button click · abre o dialog de edicao quando isEditOpen esta ligado … |
 | `src/test/browser-push-card.test.tsx` | 6 | BrowserPushCard · avisa quando o navegador nao suporta push e deixa o switch desabilitado · avisa quando a chave VAPID publica nao esta configurada · bloqueia a ativacao quando a permissao esta negada … |
 | `src/test/live-view-card.test.tsx` | 6 | LiveViewCard lê a tabela certa · mostra a captura real de screen_captures, não  · resolve caminho de bucket (linha do agente) para URL assinada · URL absoluta (linha antiga) não chama o storage … |
@@ -3211,7 +3108,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useForm.test.ts` | 4 | useForm · comeca com os valores iniciais · handleChange atualiza apenas o campo informado · handleSubmit previne o padrao e envia os valores atuais |
 | `src/lib/__tests__/error-boundary.test.tsx` | 4 | ErrorBoundary global · mostra mensagem em portugues e nao vaza detalhe tecnico ao usuario · reporta o erro mesmo com DEV=false (producao) · reexport de ui/error-boundary aponta para o mesmo componente |
 | `src/pages/__tests__/Activities.test.tsx` | 4 | ActivitiesPage · renders correctly · liga os heatmaps na pagina com a serie agregada · leva a distribuicao horaria e os aplicativos do resumo para os graficos |
-| `src/pages/__tests__/Analytics.test.tsx` | 4 | AnalyticsPage · renders correctly · renders chart · changes period when select is used |
 | `src/pages/__tests__/Auth.test.tsx` | 4 | Auth Page · renders login mode by default · switches to register mode · redirects if authenticated |
 | `src/pages/__tests__/Devices.test.tsx` | 4 | DevicesPage · renders correctly · renders stats and charts · calls handleRefresh on button click |
 | `src/pages/__tests__/ForgotPassword.test.tsx` | 4 | ForgotPasswordPage · renders correctly · shows error for invalid email · calls supabase resetPasswordForEmail on valid submit |
@@ -3330,7 +3226,6 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/usePolicyAckPendings.ts` |
 | `invoke(` | `src/hooks/usePolicyAcknowledgments.ts` |
 | `invoke(` | `src/hooks/useReportsPage.ts` |
-| `invoke(` | `src/hooks/useScheduledReports.ts` |
 | `invoke(` | `src/hooks/useScheduledReportsPage.ts` |
 | `notify_critical` | `src/hooks/useSettings.ts` |
 | `notify_high` | `src/hooks/useSettings.ts` |
@@ -3546,7 +3441,6 @@ _nenhum item encontrado_
 | para sempre. Aqui ele e limpo apenas quando o fluxo termina de fato. | `src/providers/AuthProvider.tsx` |
 | Audit nao tem permissao propria no seed; exige admin como as demais telas de auditoria. */} | `src/routes/AppRoutes.tsx` |
 | dlp_fingerprints guarda apenas hashes SHA-256 dos chunks, escrita | `src/routes/AppRoutes.tsx` |
-| pelo proprio usuario via auth.updateUser, entao nao pode conceder acesso. | `src/services/authService.ts` |
 | Permission Types | `src/types/auth.types.ts` |
 | from './permission'; | `src/types/index.ts` |
 | from './validation.types'; | `src/types/index.ts` |
@@ -3555,18 +3449,6 @@ _nenhum item encontrado_
 | Permission types for Sentinela v17 | `src/types/permission.ts` |
 | * A regra de "online" e a MESMA da edge que autoriza | `src/utils/agenteAoVivo.ts` |
 | `Error`. Sem este ramo, uma falha de permissao na RLS virava | `src/utils/error.ts` |
-| Validation helpers | `src/utils/mask.ts` |
-| * Validation utility functions | `src/utils/validators.ts` |
-| Email validation | `src/utils/validators.ts` |
-| Password strength validation | `src/utils/validators.ts` |
-| CPF validation | `src/utils/validators.ts` |
-| CNPJ validation | `src/utils/validators.ts` |
-| Phone validation (BR) | `src/utils/validators.ts` |
-| URL validation | `src/utils/validators.ts` |
-| Required validation | `src/utils/validators.ts` |
-| Min length validation | `src/utils/validators.ts` |
-| Max length validation | `src/utils/validators.ts` |
-| Range validation | `src/utils/validators.ts` |
 | * Shared Zod validation schemas for frontend and backend. | `src/validators/schemas.ts` |
 | Single source of truth for data validation. | `src/validators/schemas.ts` |
 | APPLICATION RULE | `src/validators/schemas.ts` |
