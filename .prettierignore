@@ -14,3 +14,4 @@ yarn.lock
 .pytest_cache/
 
 # Saidas geradas pelos scripts de inventario (inventario/estado/*.json).
+inventario/estado/

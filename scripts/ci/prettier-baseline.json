@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "command": "prettier --list-different --ignore-unknown .",
   "prettierVersion": "3.10.2",
-  "configSha256": "610c930cdac030d7c6a741190e5dc11488590d8fdc392a453d273f1e74ffccd2",
+  "configSha256": "d921890810e94df869fa17c40c584ab0f6b6acb2c56909f9e53eac4fb34f4f99",
   "files": [
     ".github/ISSUE_TEMPLATE/bug_report.md",
     ".github/ISSUE_TEMPLATE/feature_request.md",
@@ -124,9 +124,6 @@
     "examples/with-i18n/README.md",
     "grafana/dashboards/main.json",
     "grafana/dashboards/performance.json",
-    "inventario/estado/banco.json",
-    "inventario/estado/edges.json",
-    "inventario/estado/rotas.json",
     "k8s/configmap.yaml",
     "k8s/hpa.yaml",
     "k8s/ingress.yaml",
