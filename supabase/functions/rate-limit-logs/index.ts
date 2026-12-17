@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
+import { filtrosDeLog, respostaDeFalha } from "./logRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -59,16 +60,23 @@ serve(async (req) => {
       }
     }
 
-    const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
-    const endpoint: string | undefined = body.endpoint;
-    const identifierType: string | undefined = body.identifierType ?? body.identifier_type;
-    const search: string | undefined = body.search;
-    const from: string | undefined = body.from;
-    const to: string | undefined = body.to;
-    const requestedLimit = Number(body.limit ?? 100);
-    const limit = Number.isFinite(requestedLimit)
-      ? Math.min(Math.max(Math.trunc(requestedLimit), 1), 500)
-      : 100;
+    // GET passa a ler a query: antes os filtros vinham somente do corpo e um
+    // GET com `?endpoint=` devolvia a lista inteira, calado.
+    const url = new URL(req.url);
+    const fonte: Record<string, unknown> =
+      req.method === "POST" ? await req.json().catch(() => ({})) : {};
+    if (req.method !== "POST") {
+      for (const [chave, valor] of url.searchParams) fonte[chave] = valor;
+    }
+
+    const filtros = filtrosDeLog(fonte);
+    if ("erro" in filtros) {
+      return new Response(JSON.stringify({ error: filtros.erro }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const { endpoint, identifierType, search, from, to, limit } = filtros;
 
     let query = supabase
       .from("rate_limit_logs")
@@ -76,10 +84,9 @@ serve(async (req) => {
       .order("created_at", { ascending: false })
       .limit(limit);
 
-    if (endpoint && endpoint !== "all") query = query.eq("endpoint", endpoint);
-    if (identifierType && identifierType !== "all") {
-      query = query.eq("identifier_type", identifierType);
-    }
+    if (endpoint) query = query.eq("endpoint", endpoint);
+    if (identifierType) query = query.eq("identifier_type", identifierType);
+    // `search` ja vem com `%`/`_` escapados: o texto do usuario e literal.
     if (search) query = query.ilike("identifier", `%${search}%`);
     if (from) query = query.gte("created_at", from);
     if (to) query = query.lte("created_at", to);
@@ -118,9 +125,12 @@ serve(async (req) => {
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Erro ao ler os logs";
-    return new Response(JSON.stringify({ error: message }), {
-      status: 500,
+    // Mensagem do Postgres nao sai daqui: o dashboard exibia o texto cru do
+    // banco ao admin.
+    console.error("rate-limit-logs:", error instanceof Error ? error.message : error);
+    const falha = respostaDeFalha(error);
+    return new Response(JSON.stringify(falha.body), {
+      status: falha.status,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
