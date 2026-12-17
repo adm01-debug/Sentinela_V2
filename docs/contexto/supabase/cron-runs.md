@@ -43,9 +43,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 12:20:00 | succeeded | 0.06 | 1 row |
 | 2026-12-17 11:20:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 10:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-17 09:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 12:22:00 | succeeded | 0.03 | 1 row |
 | 2026-12-17 12:17:00 | succeeded | 0.02 | 1 row |
 | 2026-12-17 12:12:00 | succeeded | 0.02 | 1 row |
-| 2026-12-17 12:07:00 | succeeded | 0.01 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
@@ -95,9 +95,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-17 12:22:00 | succeeded | 0.03 | 1 row |
 | 2026-12-17 06:22:00 | succeeded | 0.07 | 1 row |
 | 2026-12-17 00:22:00 | succeeded | 0.04 | 1 row |
-| 2026-12-16 18:22:00 | succeeded | 0.02 | 1 row |
 
 
 ## 45 · sync-promo-gifts-every-6h
