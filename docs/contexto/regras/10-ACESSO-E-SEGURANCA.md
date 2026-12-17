@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f064e4b83` · branch `main` · 2026-12-17 14:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3612f67d9b` · branch `main` · 2026-12-17 14:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -229,7 +229,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 154 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 156 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -311,7 +311,9 @@
 - `supabase/functions/send-webhook/webhookRules.ts`
 - `supabase/functions/send-whatsapp/index.ts`
 - `supabase/functions/siem-forwarder/index.ts`
+- `supabase/functions/slack-dlq-bulk-replay/behavior_test.ts`
 - `supabase/functions/slack-dlq-bulk-replay/index.ts`
+- `supabase/functions/slack-dlq-bulk-replay/test_stubs/db.ts`
 - `supabase/functions/slack-dlq-replay/index.ts`
 - `supabase/functions/slack-fallback-test/fallbackRules.ts`
 - `supabase/functions/slack-fallback-test/index.ts`
@@ -379,9 +381,7 @@
 - `supabase/migrations/20261203244000_sso_provider_domains_rls.sql`
 - `supabase/migrations/20261203245000_revoga_truncate_api.sql`
 - `supabase/migrations/20261206250000_product_feedback.sql`
-- `supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql`
-- `supabase/migrations/20261207040000_vincular_espelhos_em_lote.sql`
-- … +4 (lista completa em `context.json`)
+- … +6 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

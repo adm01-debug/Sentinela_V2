@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f064e4b83` · branch `main` · 2026-12-17 14:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3612f67d9b` · branch `main` · 2026-12-17 14:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1026,10 +1026,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `anomalies` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `attendance` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `daily` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
-| `tipo` | `eq` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>… +1 |
+| `tipo` | `eq` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>… +2 |
 | `tipo` | `gte` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
-| `tipo` | `in` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>… +1 |
-| `tipo` | `is` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
+| `tipo` | `in` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>… +2 |
+| `tipo` | `is` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/slack-dlq-bulk-replay/test_stubs/db.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `monthly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
@@ -2564,6 +2564,7 @@ _nenhum item encontrado_
 | `MAX_RESPOSTA_GUARDADA` | `4000` | `supabase/functions/send-webhook/webhookRules.ts` |
 | `BATCH_SIZE` | `200` | `supabase/functions/siem-forwarder/index.ts` |
 | `LEASE_MS` | `10` | `supabase/functions/siem-forwarder/index.ts` |
+| `INTEGRACAO` | `"33333333-3333-4333-8333-333333333333"` | `supabase/functions/slack-dlq-bulk-replay/behavior_test.ts` |
 | `MAX_BATCH` | `50` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | `DELAY_MS` | `300` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | `ASSUNTO_TESTE` | `"[TESTE] Fallback Resend - SecureWatch"` | `supabase/functions/slack-fallback-test/fallbackRules.ts` |
@@ -3107,7 +3108,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +288 linhas — lista completa em `context.json` | |
+| … +292 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3504,6 +3505,7 @@ _nenhum item encontrado_
 | `slack.com` | `supabase/functions/send-slack-notification/slackRules_test.ts` |
 | `slack.com` | `supabase/functions/send-webhook/behavior_test.ts` |
 | `slack.com` | `supabase/functions/send-webhook/webhookRules_test.ts` |
+| `slack.com` | `supabase/functions/slack-dlq-bulk-replay/behavior_test.ts` |
 | `notify` | `supabase/functions/slack-mttr-monitor/index.ts` |
 | `notifyRes` | `supabase/functions/slack-mttr-monitor/index.ts` |
 | `notify_status` | `supabase/functions/slack-mttr-monitor/index.ts` |
@@ -3833,4 +3835,4 @@ _nenhum item encontrado_
 | dado minimo nao existe -- melhor nao alertar do que mandar e tomar 400. | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | apenas o que nenhuma outra empresa ainda concede. | `supabase/functions/scim-v2/index.ts` |
 | * Papel que deve persistir em `user_roles` (tabela global). | `supabase/functions/scim-v2/provisionRules.ts` |
-| … +66 linhas — lista completa em `context.json` | |
+| … +69 linhas — lista completa em `context.json` | |
