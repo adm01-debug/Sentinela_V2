@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b527729e7c1143b7c7331b451810c34c4bf94667",
+  "sha": "817a00b1f006f5defa4a3411dc9a85dd713d9961",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 12:50 UTC",
-  "files_total": 1826,
-  "code_files": 1471,
-  "code_lines": 231996
+  "generated_at": "2026-12-17 13:11 UTC",
+  "files_total": 1834,
+  "code_files": 1478,
+  "code_lines": 233199
  },
  "version": "1.3.2",
- "facts_hash": "e94e39641f6d1276",
+ "facts_hash": "f5629e2cc22e5cf3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 712,
+   ".ts": 719,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -36270,8 +36270,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 262,
-   "lines": 39142,
+   "files": 269,
+   "lines": 40345,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -39494,7 +39494,8 @@
     "supabase/functions/analyze-activity/behavior_test.ts",
     "supabase/functions/delete-user-data/behavior_test.ts",
     "supabase/functions/mobile-collector/behavior_test.ts",
-    "supabase/functions/predict-anomaly/behavior_test.ts"
+    "supabase/functions/predict-anomaly/behavior_test.ts",
+    "supabase/functions/send-webhook/behavior_test.ts"
    ],
    "DEV": [
     "scripts/inventario/gerar-rotas.mjs",
@@ -39771,6 +39772,7 @@
     "supabase/functions/send-password-reset/index.ts",
     "supabase/functions/send-push-notification/index.ts",
     "supabase/functions/send-scheduled-report/index.ts",
+    "supabase/functions/send-webhook/behavior_test.ts",
     "supabase/functions/send-webhook/index.ts",
     "supabase/functions/send-whatsapp/index.ts",
     "supabase/functions/siem-forwarder/index.ts",
@@ -41513,14 +41515,6 @@
     "name": "ScheduledReportSchema",
     "kind": "object",
     "body": "{ // Obrigatorio so para o botao \"executar agora\". O pg_cron chama sem // `report_id` e a edge percorre todos os relatorios ativos. report_id: z.string().uuid().optional(), manual: z.boolean().default(false), force: z.boolean().default(false), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/send-webhook/index.ts",
-    "name": "WebhookPayloadSchema",
-    "kind": "object",
-    "body": "{ webhook_id: z.string().uuid(), event_type: z.string().min(1).max(100), payload: z.record(z.unknown()), retry_count: z.number().int().min(0).max(10).default(0), }",
     "refines": [],
     "chain": []
    },
@@ -45004,6 +44998,14 @@
     "msg": "Slack API\n *   error: "
    },
    {
+    "file": "supabase/functions/send-webhook/behavior_test.ts",
+    "msg": "payload ruim"
+   },
+   {
+    "file": "supabase/functions/send-webhook/test_stubs/zod.ts",
+    "msg": "validation"
+   },
+   {
     "file": "supabase/functions/send-whatsapp/index.ts",
     "msg": "Evolution API not configured (evolution_api_url / evolution_instance_token "
    },
@@ -46792,8 +46794,28 @@
     "text": "* Webhook aceito: somente o origin oficial do Slack. */"
    },
    {
+    "file": "supabase/functions/send-webhook/behavior_test.ts",
+    "text": "_shared/rateLimiting e _shared/validation rodam de verdade."
+   },
+   {
+    "file": "supabase/functions/send-webhook/behavior_test.ts",
+    "text": "Instalado no carregamento do modulo: a validacao do token dentro de"
+   },
+   {
+    "file": "supabase/functions/send-webhook/behavior_test.ts",
+    "text": "_shared/auth.ts ja faz fetch e nao pode sair para a rede."
+   },
+   {
     "file": "supabase/functions/send-webhook/index.ts",
     "text": "O schema v1 aceita body sem event_type, mas sem ele o evento nao pode ser"
+   },
+   {
+    "file": "supabase/functions/send-webhook/test_stubs/zod.ts",
+    "text": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e"
+   },
+   {
+    "file": "supabase/functions/send-webhook/test_stubs/zod.ts",
+    "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
    },
    {
     "file": "supabase/functions/send-whatsapp/index.ts",
@@ -55833,6 +55855,26 @@
     "value": "4000"
    },
    {
+    "file": "supabase/functions/send-webhook/behavior_test.ts",
+    "name": "COMPANY_A",
+    "value": "\"11111111-1111-4111-8111-111111111111\""
+   },
+   {
+    "file": "supabase/functions/send-webhook/behavior_test.ts",
+    "name": "COMPANY_B",
+    "value": "\"33333333-3333-4333-8333-333333333333\""
+   },
+   {
+    "file": "supabase/functions/send-webhook/webhookRules.ts",
+    "name": "MAX_TIMEOUT_SEGUNDOS",
+    "value": "30"
+   },
+   {
+    "file": "supabase/functions/send-webhook/webhookRules.ts",
+    "name": "MAX_RESPOSTA_GUARDADA",
+    "value": "4000"
+   },
+   {
     "file": "supabase/functions/siem-forwarder/index.ts",
     "name": "BATCH_SIZE",
     "value": "200"
@@ -60732,6 +60774,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/send-webhook/behavior_test.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/send-webhook/index.ts",
     "field": "status",
     "value": "error",
@@ -60742,6 +60790,30 @@
     "field": "role",
     "value": "admin",
     "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/send-webhook/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-webhook/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-webhook/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "in",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-webhook/test_stubs/db.ts",
+    "field": "tipo",
+    "value": "eq",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/send-whatsapp/index.ts",
@@ -72718,6 +72790,14 @@
     "call": "slack.com"
    },
    {
+    "file": "supabase/functions/send-webhook/behavior_test.ts",
+    "call": "slack.com"
+   },
+   {
+    "file": "supabase/functions/send-webhook/webhookRules_test.ts",
+    "call": "slack.com"
+   },
+   {
     "file": "supabase/functions/slack-mttr-monitor/index.ts",
     "call": "notify"
    },
@@ -80937,6 +81017,7 @@
       "escreve:supabase/functions/admin-remove-user/behavior_test.ts",
       "escreve:supabase/functions/delete-user-data/behavior_test.ts",
       "escreve:supabase/functions/scim-v2/provisionRules_test.ts",
+      "escreve:supabase/functions/send-webhook/behavior_test.ts",
       "filtra:supabase/functions/award-gamification-points/gamificationRules.ts",
       "filtra:supabase/functions/send-scheduled-report/index.ts",
       "filtra:supabase/functions/send-webhook/index.ts",
@@ -81019,10 +81100,13 @@
      ],
      "eq": [
       "compara:supabase/functions/mobile-collector/test_stubs/db.ts",
-      "escreve:supabase/functions/mobile-collector/test_stubs/db.ts"
+      "compara:supabase/functions/send-webhook/test_stubs/db.ts",
+      "escreve:supabase/functions/mobile-collector/test_stubs/db.ts",
+      "escreve:supabase/functions/send-webhook/test_stubs/db.ts"
      ],
      "in": [
-      "escreve:supabase/functions/mobile-collector/test_stubs/db.ts"
+      "escreve:supabase/functions/mobile-collector/test_stubs/db.ts",
+      "escreve:supabase/functions/send-webhook/test_stubs/db.ts"
      ],
      "politica_nao_informada": [
       "escreve:supabase/functions/process-violation-alert/violationRules.ts"
@@ -83802,7 +83886,10 @@
    "supabase/functions/send-push-notification/index.ts",
    "supabase/functions/send-push-notification/pushRules.ts",
    "supabase/functions/send-scheduled-report/index.ts",
+   "supabase/functions/send-webhook/behavior_test.ts",
    "supabase/functions/send-webhook/index.ts",
+   "supabase/functions/send-webhook/test_stubs/db.ts",
+   "supabase/functions/send-webhook/webhookRules.ts",
    "supabase/functions/send-whatsapp/index.ts",
    "supabase/functions/siem-forwarder/index.ts",
    "supabase/functions/slack-dlq-bulk-replay/index.ts",
@@ -123205,13 +123292,54 @@
     "slack.com"
    ]
   },
+  "supabase/functions/send-webhook/behavior_test.ts": {
+   "path": "supabase/functions/send-webhook/behavior_test.ts",
+   "lines": 485,
+   "env": [
+    "DENO_TEST_IMPORT_MAP",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "payload ruim"
+   ],
+   "params": [
+    {
+     "name": "COMPANY_A",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    },
+    {
+     "name": "COMPANY_B",
+     "value": "\"33333333-3333-4333-8333-333333333333\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "_shared/rateLimiting e _shared/validation rodam de verdade.",
+    "Instalado no carregamento do modulo: a validacao do token dentro de",
+    "_shared/auth.ts ja faz fetch e nao pode sair para a rede."
+   ],
+   "doc": "Teste de comportamento da edge send-webhook. Import map troca serve, supabase-js e zod por stubs; _shared/auth, _shared/rateLimiting e _shared/validation rodam de verdade. Local: DENO_TEST_IMPORT_MAP=webhook deno test --allow-env \\ --import-map=supabase/functions/send-webhook/test_stubs/import_map.j …",
+   "side_effects": [
+    "slack.com"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/send-webhook/contract_test.ts": {
    "path": "supabase/functions/send-webhook/contract_test.ts",
    "lines": 57
   },
   "supabase/functions/send-webhook/index.ts": {
    "path": "supabase/functions/send-webhook/index.ts",
-   "lines": 229,
+   "lines": 235,
+   "exports": [
+    "function handleRequest"
+   ],
    "tables": [
     {
      "table": "user_roles",
@@ -123247,15 +123375,6 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "zod": [
-    {
-     "name": "WebhookPayloadSchema",
-     "kind": "object",
-     "body": "{ webhook_id: z.string().uuid(), event_type: z.string().min(1).max(100), payload: z.record(z.unknown()), retry_count: z.number().int().min(0).max(10).default(0), }",
-     "refines": [],
-     "chain": []
-    }
-   ],
    "status_values": [
     {
      "field": "status",
@@ -123275,6 +123394,105 @@
     "O schema v1 aceita body sem event_type, mas sem ele o evento nao pode ser"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/send-webhook/webhookRules.ts": {
+   "path": "supabase/functions/send-webhook/webhookRules.ts",
+   "lines": 124,
+   "exports": [
+    "const MAX_TIMEOUT_SEGUNDOS",
+    "const MAX_RESPOSTA_GUARDADA",
+    "function ehEnderecoInterno",
+    "function urlDeWebhookValida",
+    "function timeoutSeguro",
+    "function cabecalhosDaConfiguracao",
+    "function assinarCorpo",
+    "function respostaParaLog",
+    "function eventoAssinado",
+    "function deveTentarDeNovo"
+   ],
+   "params": [
+    {
+     "name": "MAX_TIMEOUT_SEGUNDOS",
+     "value": "30"
+    },
+    {
+     "name": "MAX_RESPOSTA_GUARDADA",
+     "value": "4000"
+    }
+   ],
+   "doc": "Regras puras da entrega de webhook: para onde a edge pode ir, com que cabecalhos, como assina e o que registrar do outro lado.",
+   "uses_service_role": true
+  },
+  "supabase/functions/send-webhook/webhookRules_test.ts": {
+   "path": "supabase/functions/send-webhook/webhookRules_test.ts",
+   "lines": 123,
+   "side_effects": [
+    "slack.com"
+   ]
+  },
+  "supabase/functions/send-webhook/test_stubs/db.ts": {
+   "path": "supabase/functions/send-webhook/test_stubs/db.ts",
+   "lines": 200,
+   "exports": [
+    "type Row",
+    "type SupabaseClient",
+    "const state",
+    "function seed",
+    "function resetState",
+    "function createClient"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "in",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "eq",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Banco em memoria que imita a parte do supabase-js usada pela mobile-collector: select/eq/maybeSingle/single, update e insert (com retorno `.select()`), alem dos erros de codigo que o PostgREST devolveria.",
+   "uses_service_role": true
+  },
+  "supabase/functions/send-webhook/test_stubs/serve.ts": {
+   "path": "supabase/functions/send-webhook/test_stubs/serve.ts",
+   "lines": 4,
+   "exports": [
+    "function serve"
+   ],
+   "doc": "serve() do Deno std: em teste o handler e exportado pela propria edge (handleRequest), entao aqui nada precisa ser ligado a uma porta."
+  },
+  "supabase/functions/send-webhook/test_stubs/supabase_js.ts": {
+   "path": "supabase/functions/send-webhook/test_stubs/supabase_js.ts",
+   "lines": 3
+  },
+  "supabase/functions/send-webhook/test_stubs/zod.ts": {
+   "path": "supabase/functions/send-webhook/test_stubs/zod.ts",
+   "lines": 258,
+   "exports": [
+    "class Esquema",
+    "const z"
+   ],
+   "errors": [
+    "validation"
+   ],
+   "rule_comments": [
+    "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+   ],
+   "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
   "supabase/functions/send-whatsapp/contract_test.ts": {
    "path": "supabase/functions/send-whatsapp/contract_test.ts",
@@ -126026,10 +126244,29 @@
   }
  },
  "git": {
-  "sha": "b527729e7c1143b7c7331b451810c34c4bf94667",
+  "sha": "817a00b1f006f5defa4a3411dc9a85dd713d9961",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "817a00b1f",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(send-webhook): bloqueia SSRF, respeita cabecalhos e timeout da configuracao (#765)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "supabase/functions/send-webhook/behavior_test.ts",
+     "supabase/functions/send-webhook/index.ts",
+     "supabase/functions/send-webhook/test_stubs/db.ts",
+     "supabase/functions/send-webhook/test_stubs/import_map.json",
+     "supabase/functions/send-webhook/test_stubs/serve.ts",
+     "supabase/functions/send-webhook/test_stubs/supabase_js.ts",
+     "supabase/functions/send-webhook/test_stubs/zod.ts",
+     "supabase/functions/send-webhook/webhookRules.ts",
+     "supabase/functions/send-webhook/webhookRules_test.ts"
+    ]
+   },
    {
     "sha": "b527729e7",
     "date": "2026-12-17",
@@ -126430,27 +126667,16 @@
      "supabase/functions/smart-recommendations/recommendationRules.ts",
      "supabase/functions/smart-recommendations/recommendationRules_test.ts"
     ]
-   },
-   {
-    "sha": "c464fa45b",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): previsao de tendencia passa a olhar o calendario real e para de extrapolar buraco de coleta (#735)",
-    "files": [
-     "supabase/functions/trend-forecasting/forecastRules.ts",
-     "supabase/functions/trend-forecasting/forecastRules_test.ts",
-     "supabase/functions/trend-forecasting/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/ci/prettier-baseline.json",
-    7
+    8
    ],
    [
     "scripts/ci/eslint-baseline.json",
-    6
+    7
    ],
    [
     "supabase/functions/slack-mttr-monitor/index.ts",
@@ -126489,39 +126715,39 @@
     2
    ],
    [
-    "supabase/functions/_shared/validation.ts",
+    "supabase/functions/send-webhook/behavior_test.ts",
     1
    ],
    [
-    "supabase/functions/mobile-collector/behavior_test.ts",
+    "supabase/functions/send-webhook/index.ts",
     1
    ],
    [
-    "supabase/functions/mobile-collector/index.ts",
+    "supabase/functions/send-webhook/test_stubs/db.ts",
     1
    ],
    [
-    "supabase/functions/mobile-collector/mobileRules.ts",
+    "supabase/functions/send-webhook/test_stubs/import_map.json",
     1
    ],
    [
-    "supabase/functions/mobile-collector/mobileRules_test.ts",
+    "supabase/functions/send-webhook/test_stubs/serve.ts",
     1
    ],
    [
-    "supabase/functions/mobile-collector/test_stubs/db.ts",
+    "supabase/functions/send-webhook/test_stubs/supabase_js.ts",
     1
    ],
    [
-    "supabase/functions/mobile-collector/test_stubs/import_map.json",
+    "supabase/functions/send-webhook/test_stubs/zod.ts",
     1
    ],
    [
-    "supabase/functions/mobile-collector/test_stubs/serve.ts",
+    "supabase/functions/send-webhook/webhookRules.ts",
     1
    ],
    [
-    "supabase/functions/mobile-collector/test_stubs/supabase_js.ts",
+    "supabase/functions/send-webhook/webhookRules_test.ts",
     1
    ]
   ]

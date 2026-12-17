@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b527729e7c` · branch `main` · 2026-12-17 12:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `817a00b1f0` · branch `main` · 2026-12-17 13:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -229,7 +229,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 143 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 146 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -299,7 +299,10 @@
 - `supabase/functions/send-push-notification/index.ts`
 - `supabase/functions/send-push-notification/pushRules.ts`
 - `supabase/functions/send-scheduled-report/index.ts`
+- `supabase/functions/send-webhook/behavior_test.ts`
 - `supabase/functions/send-webhook/index.ts`
+- `supabase/functions/send-webhook/test_stubs/db.ts`
+- `supabase/functions/send-webhook/webhookRules.ts`
 - `supabase/functions/send-whatsapp/index.ts`
 - `supabase/functions/siem-forwarder/index.ts`
 - `supabase/functions/slack-dlq-bulk-replay/index.ts`

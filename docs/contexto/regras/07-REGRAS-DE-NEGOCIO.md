@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b527729e7c` · branch `main` · 2026-12-17 12:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `817a00b1f0` · branch `main` · 2026-12-17 13:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1012,7 +1012,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `step` | `verify` | compara | `src/components/security/MFAPhoneEnroll.tsx` |
 | `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/delete-user-data/index.ts` |
 | `role` | `Analyst` | escreve | `supabase/functions/admin-invite-user/behavior_test.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +15 |
+| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +16 |
 | `role` | `inactive` | compara, escreve | `supabase/functions/scim-v2/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
 | `role` | `object` | compara | `src/pages/UsersPage.tsx` |
 | `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/behavior_test.ts`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>… +1 |
@@ -1026,8 +1026,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `anomalies` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `attendance` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `daily` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
-| `tipo` | `eq` | compara, escreve | `supabase/functions/mobile-collector/test_stubs/db.ts` |
-| `tipo` | `in` | escreve | `supabase/functions/mobile-collector/test_stubs/db.ts` |
+| `tipo` | `eq` | compara, escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts` |
+| `tipo` | `in` | escreve | `supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `monthly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
@@ -1715,10 +1715,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **ScheduledReportSchema** (`supabase/functions/send-scheduled-report/index.ts`, z.object):
   ```ts
   { // Obrigatorio so para o botao "executar agora". O pg_cron chama sem // `report_id` e a edge percorre todos os relatorios ativos. report_id: z.string().uuid().optional(), manual: z.boolean().default(false), force: z.boolean().default(false), }
-  ```
-- **WebhookPayloadSchema** (`supabase/functions/send-webhook/index.ts`, z.object):
-  ```ts
-  { webhook_id: z.string().uuid(), event_type: z.string().min(1).max(100), payload: z.record(z.unknown()), retry_count: z.number().int().min(0).max(10).default(0), }
   ```
 - **WhatsAppMessageSchema** (`supabase/functions/send-whatsapp/index.ts`, z.object, encadeia refine):
   ```ts
@@ -2550,6 +2546,10 @@ _nenhum item encontrado_
 | `TETO_RELATORIOS` | `50` | `supabase/functions/send-scheduled-report/index.ts` |
 | `MAX_BLOCOS` | `50` | `supabase/functions/send-slack-notification/slackRules.ts` |
 | `MAX_TEXTO` | `4000` | `supabase/functions/send-slack-notification/slackRules.ts` |
+| `COMPANY_A` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/send-webhook/behavior_test.ts` |
+| `COMPANY_B` | `"33333333-3333-4333-8333-333333333333"` | `supabase/functions/send-webhook/behavior_test.ts` |
+| `MAX_TIMEOUT_SEGUNDOS` | `30` | `supabase/functions/send-webhook/webhookRules.ts` |
+| `MAX_RESPOSTA_GUARDADA` | `4000` | `supabase/functions/send-webhook/webhookRules.ts` |
 | `BATCH_SIZE` | `200` | `supabase/functions/siem-forwarder/index.ts` |
 | `LEASE_MS` | `10` | `supabase/functions/siem-forwarder/index.ts` |
 | `MAX_BATCH` | `50` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
@@ -3094,7 +3094,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +282 linhas — lista completa em `context.json` | |
+| … +284 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3489,6 +3489,8 @@ _nenhum item encontrado_
 | `notifyError` | `supabase/functions/send-scheduled-report/index.ts` |
 | `slack.com` | `supabase/functions/send-slack-notification/slackRules.ts` |
 | `slack.com` | `supabase/functions/send-slack-notification/slackRules_test.ts` |
+| `slack.com` | `supabase/functions/send-webhook/behavior_test.ts` |
+| `slack.com` | `supabase/functions/send-webhook/webhookRules_test.ts` |
 | `notify` | `supabase/functions/slack-mttr-monitor/index.ts` |
 | `notifyRes` | `supabase/functions/slack-mttr-monitor/index.ts` |
 | `notify_status` | `supabase/functions/slack-mttr-monitor/index.ts` |
@@ -3818,4 +3820,4 @@ _nenhum item encontrado_
 | * Regra correta: so admin/gerente alcanca qualquer aparelho; o usuario comum | `supabase/functions/send-push-notification/pushRules.ts` |
 | manda push apenas para aparelhos dele. | `supabase/functions/send-push-notification/pushRules.ts` |
 | * Identificador do rate limit. | `supabase/functions/send-push-notification/pushRules.ts` |
-| … +48 linhas — lista completa em `context.json` | |
+| … +53 linhas — lista completa em `context.json` | |
