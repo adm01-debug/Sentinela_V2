@@ -1,7 +1,6 @@
 {
   "schemaVersion": 1,
   "files": [
-    "src/components/Breadcrumbs.tsx",
     "src/components/auth/index.ts",
     "src/components/charts/charts.types.ts",
     "src/components/employees/index.ts",
@@ -29,9 +28,6 @@
     "src/lib/feature-flags/exports.ts",
     "src/lib/index.ts",
     "src/lib/permissions/exports.ts",
-    "src/providers/FeatureFlagsProvider.tsx",
-    "src/providers/QueryProvider.tsx",
-    "src/providers/index.tsx",
     "src/types/employee.ts",
     "src/types/report.ts"
   ]
