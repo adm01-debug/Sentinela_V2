@@ -2,6 +2,15 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
 import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
+import {
+  contarAplicativos,
+  contarPorSeveridade,
+  distribuicaoPorHora,
+  horasDoPeriodo,
+  nomeParaFiltrar,
+  picoDeHoras,
+  pontuacaoDeProdutividade,
+} from "./summaryRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -98,7 +107,7 @@ serve(async (req) => {
 
     const { period = "day", employeeId, startDate, endDate } = await req.json();
 
-    const periodHours = period === "day" ? 24 : period === "week" ? 168 : 720;
+    const periodHours = horasDoPeriodo(period);
     const since =
       spDay(startDate, "start") ??
       new Date(Date.now() - periodHours * 60 * 60 * 1000).toISOString();
@@ -110,65 +119,47 @@ serve(async (req) => {
       .select("*")
       .gte("recorded_at", since)
       .lte("recorded_at", until);
-    if (employeeId) activityQuery = activityQuery.eq("employee_name", employeeId);
+    // O campo se chama `employeeId` por heranca da API, mas carrega o NOME do
+    // funcionario: a tabela nao tem `employee_id` e o front manda
+    // `row.employee_name` (src/hooks/useActivities.ts).
+    const funcionario = nomeParaFiltrar(employeeId);
+    if (funcionario) activityQuery = activityQuery.eq("employee_name", funcionario);
     const { data: activitiesRaw } = await withCompanyScope(activityQuery, scope);
     const activities = (activitiesRaw ?? []) as KeystrokeRow[];
 
     // Fetch violations
-    const violationQuery = supabase
+    let violationQuery = supabase
       .from("security_violations")
       .select("*")
       .gte("created_at", since)
       .lte("created_at", until);
+    // Sem este filtro o card de violacoes de um funcionario contava as de toda a empresa.
+    if (funcionario) violationQuery = violationQuery.eq("employee_name", funcionario);
     const { data: violations } = await withCompanyScope(violationQuery, scope);
 
     // Calculate metrics
     const totalActivities = activities?.length || 0;
     const uniqueUsers = new Set(activities?.map((a) => a.employee_name)).size;
 
-    // Top applications
-    const appCounts: Record<string, number> = {};
-    activities?.forEach((a) => {
-      const app = a.app_name;
-      if (app) appCounts[app] = (appCounts[app] || 0) + 1;
-    });
-    const topApplications = Object.entries(appCounts)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5)
-      .map(([name, count]) => ({
-        name,
-        count,
-        percentage: Math.round((count / totalActivities) * 100),
-      }));
-
-    // Productivity score (productive vs active time)
-    const totalActive =
-      activities?.reduce((s: number, a) => s + (a.active_time_seconds || 0), 0) || 0;
-    const totalIdle = activities?.reduce((s: number, a) => s + (a.idle_time_seconds || 0), 0) || 0;
-    const productivityScore =
-      totalActive + totalIdle > 0 ? Math.round((totalActive / (totalActive + totalIdle)) * 100) : 0;
-
-    // Peak hours
-    const hourCounts: Record<number, number> = {};
-    activities?.forEach((a) => {
-      const hour = hourOf(a.recorded_at ?? a.created_at);
-      if (hour === null) return;
-      hourCounts[hour] = (hourCounts[hour] || 0) + 1;
-    });
-    const peakHours = Object.entries(hourCounts)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 3)
-      .map(([hour, count]) => ({ hour: parseInt(hour), count }));
-    const hourlyDistribution = Array.from({ length: 24 }, (_, hour) => ({
-      hour,
-      count: hourCounts[hour] ?? 0,
+    // Top applications: porcentagem sobre as linhas COM app, senao app nulo
+    // entra no denominador e a soma nunca fecha 100%.
+    const topApplications = contarAplicativos(activities).map((a) => ({
+      name: a.nome,
+      count: a.count,
+      percentage: a.percentage,
     }));
 
+    // Productivity score (productive vs active time)
+    const productivityScore = pontuacaoDeProdutividade(activities);
+
+    // Peak hours
+    const { porHora, distribuicao: hourlyDistribution } = distribuicaoPorHora(activities, hourOf);
+    const peakHours = picoDeHoras(porHora);
+
     // Violations summary
-    const violationsBySeverity: Record<string, number> = {};
-    violations?.forEach((v: { severity: string }) => {
-      violationsBySeverity[v.severity] = (violationsBySeverity[v.severity] || 0) + 1;
-    });
+    const violationsBySeverity = contarPorSeveridade(
+      (violations ?? []) as Array<{ severity?: string | null }>
+    );
 
     // Generate highlights
     const highlights: string[] = [];
