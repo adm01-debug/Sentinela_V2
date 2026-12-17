@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le AppRoutes.tsx, routes.ts, AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 120,
+    "urls": 121,
     "rotas_protegidas": 56,
     "rotas_so_dev": 3,
-    "telas_com_arquivo": 112,
-    "itens_de_menu": 78,
-    "hooks_distintos": 226,
+    "telas_com_arquivo": 113,
+    "itens_de_menu": 84,
+    "hooks_distintos": 232,
     "problemas": 3
   },
   "urls": [
@@ -65,7 +65,9 @@
       "caminho": "/admin/acknowledgment-report",
       "componente": "AcknowledgmentReportPage",
       "arquivo": "src/pages/admin/AcknowledgmentReportPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -75,7 +77,9 @@
       "caminho": "/admin/app-config",
       "componente": "AppConfigPage",
       "arquivo": "src/pages/admin/AppConfigPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -85,7 +89,9 @@
       "caminho": "/admin/audit",
       "componente": "AuditLogPage",
       "arquivo": "src/pages/AuditLogPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -95,7 +101,9 @@
       "caminho": "/admin/benchmarking",
       "componente": "BenchmarkingPage",
       "arquivo": "src/pages/admin/BenchmarkingPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -105,7 +113,9 @@
       "caminho": "/admin/compliance-frameworks",
       "componente": "ComplianceFrameworksPage",
       "arquivo": "src/pages/admin/ComplianceFrameworksPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -135,7 +145,9 @@
       "caminho": "/admin/disaster-recovery",
       "componente": "DisasterRecoveryPage",
       "arquivo": "src/pages/admin/DisasterRecoveryPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -145,7 +157,9 @@
       "caminho": "/admin/dispute-escalation-audit",
       "componente": "DisputeEscalationAuditPage",
       "arquivo": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -155,7 +169,9 @@
       "caminho": "/admin/dispute-metrics",
       "componente": "DisputeMetricsPage",
       "arquivo": "src/pages/admin/DisputeMetricsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -165,7 +181,9 @@
       "caminho": "/admin/dlp/fingerprints",
       "componente": "DlpFingerprintsPage",
       "arquivo": "src/pages/admin/DlpFingerprintsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -175,7 +193,9 @@
       "caminho": "/admin/dlp/incidents",
       "componente": "DLPIncidentsPage",
       "arquivo": "src/pages/admin/DLPIncidentsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -185,7 +205,9 @@
       "caminho": "/admin/dlp/keywords",
       "componente": "SensitiveKeywordsPage",
       "arquivo": "src/pages/admin/SensitiveKeywordsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -195,7 +217,9 @@
       "caminho": "/admin/dlp/policies",
       "componente": "DLPPoliciesPage",
       "arquivo": "src/pages/admin/DLPPoliciesPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -205,7 +229,9 @@
       "caminho": "/admin/dlp/redactions",
       "componente": "DLPRedactionLogPage",
       "arquivo": "src/pages/admin/DLPRedactionLogPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -215,7 +241,9 @@
       "caminho": "/admin/dsar",
       "componente": "DsarRequestsPage",
       "arquivo": "src/pages/admin/DsarRequestsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -225,7 +253,9 @@
       "caminho": "/admin/edge-functions",
       "componente": "EdgeFunctionDashboard",
       "arquivo": "src/pages/admin/EdgeFunctionDashboard.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -235,7 +265,9 @@
       "caminho": "/admin/feature-flags",
       "componente": "FeatureFlagsPage",
       "arquivo": "src/pages/admin/FeatureFlagsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -245,7 +277,9 @@
       "caminho": "/admin/file-transfers",
       "componente": "FileTransfersPage",
       "arquivo": "src/pages/admin/FileTransfersPage.tsx",
-      "guards": ["SupervisorGuard"],
+      "guards": [
+        "SupervisorGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -255,7 +289,9 @@
       "caminho": "/admin/finops",
       "componente": "FinopsPage",
       "arquivo": "src/pages/admin/FinopsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -265,7 +301,9 @@
       "caminho": "/admin/focus-time",
       "componente": "FocusTimePage",
       "arquivo": "src/pages/admin/FocusTimePage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -275,7 +313,9 @@
       "caminho": "/admin/fontes-sincronizacao",
       "componente": "FontesSincronizacaoPage",
       "arquivo": "src/pages/FontesSincronizacaoPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -285,7 +325,9 @@
       "caminho": "/admin/forensics",
       "componente": "ForensicsPage",
       "arquivo": "src/pages/admin/ForensicsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -295,7 +337,9 @@
       "caminho": "/admin/ice-diagnostics",
       "componente": "IceDiagnosticsPage",
       "arquivo": "src/pages/admin/IceDiagnosticsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -305,7 +349,9 @@
       "caminho": "/admin/integrations-health",
       "componente": "IntegrationsHealthPage",
       "arquivo": "src/pages/admin/IntegrationsHealthPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -315,7 +361,9 @@
       "caminho": "/admin/keystrokes",
       "componente": "KeystrokeDetailsPage",
       "arquivo": "src/pages/admin/KeystrokeDetailsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -325,7 +373,9 @@
       "caminho": "/admin/live-view-report",
       "componente": "LiveViewReportPage",
       "arquivo": "src/pages/admin/LiveViewReportPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -335,7 +385,9 @@
       "caminho": "/admin/message-templates",
       "componente": "MessageTemplatesPage",
       "arquivo": "src/pages/admin/MessageTemplatesPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -345,7 +397,9 @@
       "caminho": "/admin/mitre",
       "componente": "MitreMappingPage",
       "arquivo": "src/pages/admin/MitreMappingPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -355,7 +409,9 @@
       "caminho": "/admin/mobile-monitoring",
       "componente": "MobileMonitoringPage",
       "arquivo": "src/pages/admin/MobileMonitoringPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -365,7 +421,9 @@
       "caminho": "/admin/monitoring-policies",
       "componente": "MonitoringPoliciesPage",
       "arquivo": "src/pages/admin/MonitoringPoliciesPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -375,7 +433,9 @@
       "caminho": "/admin/plan-requests",
       "componente": "PlanRequestsPage",
       "arquivo": "src/pages/admin/PlanRequestsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -385,7 +445,9 @@
       "caminho": "/admin/policy-exemptions",
       "componente": "PolicyExemptionsPage",
       "arquivo": "src/pages/admin/PolicyExemptionsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -395,7 +457,9 @@
       "caminho": "/admin/process-mining",
       "componente": "ProcessMiningPage",
       "arquivo": "src/pages/admin/ProcessMiningPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -405,7 +469,9 @@
       "caminho": "/admin/rate-limits",
       "componente": "RateLimitDashboardPage",
       "arquivo": "src/pages/admin/RateLimitDashboardPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -415,7 +481,9 @@
       "caminho": "/admin/retention",
       "componente": "RetentionPoliciesPage",
       "arquivo": "src/pages/admin/RetentionPoliciesPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -425,7 +493,9 @@
       "caminho": "/admin/roles",
       "componente": "RolesPage",
       "arquivo": "src/pages/RolesPage.tsx",
-      "guards": ["PermissionGuard"],
+      "guards": [
+        "PermissionGuard"
+      ],
       "protegida": true,
       "permissao": "ADMIN_ROLES",
       "redireciona": null,
@@ -435,7 +505,9 @@
       "caminho": "/admin/screen-capture-privacy",
       "componente": "ScreenCapturePrivacyPage",
       "arquivo": "src/pages/admin/ScreenCapturePrivacyPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -445,7 +517,9 @@
       "caminho": "/admin/security",
       "componente": "AdminSecurityPage",
       "arquivo": "src/pages/AdminSecurityPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -455,7 +529,9 @@
       "caminho": "/admin/session-recordings",
       "componente": "SessionRecordingsPage",
       "arquivo": "src/pages/admin/SessionRecordingsPage.tsx",
-      "guards": ["SupervisorGuard"],
+      "guards": [
+        "SupervisorGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -465,7 +541,9 @@
       "caminho": "/admin/siem",
       "componente": "SIEMPage",
       "arquivo": "src/pages/admin/SIEMPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -475,7 +553,9 @@
       "caminho": "/admin/sso",
       "componente": "SsoSettingsPage",
       "arquivo": "src/pages/admin/SsoSettingsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -485,7 +565,9 @@
       "caminho": "/admin/teams",
       "componente": "TeamsPage",
       "arquivo": "src/pages/TeamsPage.tsx",
-      "guards": ["PermissionGuard"],
+      "guards": [
+        "PermissionGuard"
+      ],
       "protegida": true,
       "permissao": "TEAMS_VIEW",
       "redireciona": null,
@@ -505,7 +587,9 @@
       "caminho": "/admin/telemetria",
       "componente": "AdminTelemetriaPage",
       "arquivo": "src/pages/AdminTelemetriaPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -515,7 +599,9 @@
       "caminho": "/admin/ueba",
       "componente": "UEBADashboardPage",
       "arquivo": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -525,7 +611,9 @@
       "caminho": "/admin/ueba/:employeeId",
       "componente": "EmployeeRiskProfilePage",
       "arquivo": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -535,7 +623,9 @@
       "caminho": "/admin/ueba/settings",
       "componente": "UEBASettingsPage",
       "arquivo": "src/pages/admin/ueba/UEBASettingsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -545,7 +635,9 @@
       "caminho": "/admin/users",
       "componente": "UsersPage",
       "arquivo": "src/pages/UsersPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -555,7 +647,9 @@
       "caminho": "/admin/users/:id",
       "componente": "UserDetailPage",
       "arquivo": "src/pages/UserDetailPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -565,7 +659,9 @@
       "caminho": "/admin/users/invite",
       "componente": "InviteUserPage",
       "arquivo": "src/pages/InviteUserPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -575,7 +671,9 @@
       "caminho": "/admin/violation-rules",
       "componente": "ViolationRulesPage",
       "arquivo": "src/pages/admin/ViolationRulesPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -585,7 +683,9 @@
       "caminho": "/agents/:agentId/live",
       "componente": "LiveViewPage",
       "arquivo": "src/pages/LiveViewPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -595,7 +695,9 @@
       "caminho": "/agents/onboarding",
       "componente": "AgentOnboardingPage",
       "arquivo": "src/pages/AgentOnboardingPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -725,7 +827,9 @@
       "caminho": "/auth",
       "componente": "Auth",
       "arquivo": "src/pages/Auth.tsx",
-      "guards": ["GuestGuard"],
+      "guards": [
+        "GuestGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -855,7 +959,9 @@
       "caminho": "/forgot-password",
       "componente": "ForgotPasswordPage",
       "arquivo": "src/pages/ForgotPasswordPage.tsx",
-      "guards": ["GuestGuard"],
+      "guards": [
+        "GuestGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -875,7 +981,9 @@
       "caminho": "/geofencing",
       "componente": "GeofencingPage",
       "arquivo": "src/pages/GeofencingPage.tsx",
-      "guards": ["SupervisorGuard"],
+      "guards": [
+        "SupervisorGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -885,8 +993,20 @@
       "caminho": "/geofencing/alerts",
       "componente": "GeofenceViolationsPage",
       "arquivo": "src/pages/GeofenceViolationsPage.tsx",
-      "guards": ["SupervisorGuard"],
+      "guards": [
+        "SupervisorGuard"
+      ],
       "protegida": true,
+      "permissao": null,
+      "redireciona": null,
+      "so_dev": false
+    },
+    {
+      "caminho": "/help",
+      "componente": "HelpPage",
+      "arquivo": "src/pages/HelpPage.tsx",
+      "guards": [],
+      "protegida": false,
       "permissao": null,
       "redireciona": null,
       "so_dev": false
@@ -1045,7 +1165,9 @@
       "caminho": "/reports/scheduled",
       "componente": "ScheduledReportsPage",
       "arquivo": "src/pages/ScheduledReportsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "protegida": true,
       "permissao": null,
       "redireciona": null,
@@ -1276,6 +1398,18 @@
         {
           "rotulo": "nav.analytics",
           "caminho": "/analytics"
+        },
+        {
+          "rotulo": "Produtividade",
+          "caminho": "/analytics/productivity"
+        },
+        {
+          "rotulo": "Aplicativos",
+          "caminho": "/analytics/applications"
+        },
+        {
+          "rotulo": "Tendencias de Uso",
+          "caminho": "/analytics/trends"
         },
         {
           "rotulo": "nav.reports",
@@ -1560,6 +1694,18 @@
           "caminho": "/settings"
         },
         {
+          "rotulo": "Seguranca da Conta",
+          "caminho": "/settings/security"
+        },
+        {
+          "rotulo": "Integracoes (Configuracoes)",
+          "caminho": "/settings/integrations"
+        },
+        {
+          "rotulo": "Plano e Faturamento",
+          "caminho": "/settings/billing"
+        },
+        {
           "rotulo": "nav.apiKeys",
           "caminho": "/settings/api"
         },
@@ -1597,11 +1743,15 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useActivities",
           "arquivo": "src/hooks/useActivities.ts"
+        },
+        {
+          "nome": "useActivityHeatmap",
+          "arquivo": "src/hooks/useActivityHeatmap.ts"
         },
         {
           "nome": "useActivitySummary",
@@ -1625,9 +1775,15 @@
         }
       ],
       "buckets": [],
-      "edges": ["predict-anomaly", "summarize-activity"],
+      "edges": [
+        "predict-anomaly",
+        "summarize-activity"
+      ],
       "rpcs": [],
-      "tabelas": ["keystroke_logs"],
+      "tabelas": [
+        "keystroke_logs",
+        "settings_audit_log"
+      ],
       "imports_quebrados": []
     },
     {
@@ -1647,7 +1803,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["keystroke_logs"],
+      "tabelas": [
+        "keystroke_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -1692,7 +1850,9 @@
       "caminho": "/admin/acknowledgment-report",
       "componente": "AcknowledgmentReportPage",
       "arquivo": "src/pages/admin/AcknowledgmentReportPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 20,
@@ -1715,7 +1875,9 @@
         }
       ],
       "buckets": [],
-      "edges": ["send-push-notification"],
+      "edges": [
+        "send-push-notification"
+      ],
       "rpcs": [],
       "tabelas": [
         "employees",
@@ -1730,7 +1892,9 @@
       "caminho": "/admin/app-config",
       "componente": "AppConfigPage",
       "arquivo": "src/pages/admin/AppConfigPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 8,
@@ -1746,15 +1910,21 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": ["get_user_company_id"],
-      "tabelas": ["app_config"],
+      "rpcs": [
+        "get_user_company_id"
+      ],
+      "tabelas": [
+        "app_config"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/audit",
       "componente": "AuditLogPage",
       "arquivo": "src/pages/AuditLogPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 9,
@@ -1767,14 +1937,20 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["audit_logs", "login_security_events", "settings_audit_log"],
+      "tabelas": [
+        "audit_logs",
+        "login_security_events",
+        "settings_audit_log"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/benchmarking",
       "componente": "BenchmarkingPage",
       "arquivo": "src/pages/admin/BenchmarkingPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 14,
@@ -1798,15 +1974,24 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": ["benchmark_sector_series", "benchmark_sectors", "benchmark_settings_for"],
-      "tabelas": ["benchmark_settings", "companies"],
+      "rpcs": [
+        "benchmark_sector_series",
+        "benchmark_sectors",
+        "benchmark_settings_for"
+      ],
+      "tabelas": [
+        "benchmark_settings",
+        "companies"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/compliance-frameworks",
       "componente": "ComplianceFrameworksPage",
       "arquivo": "src/pages/admin/ComplianceFrameworksPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 16,
@@ -1826,7 +2011,9 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": ["audit_chain_status"],
+      "rpcs": [
+        "audit_chain_status"
+      ],
       "tabelas": [
         "companies",
         "compliance_controls",
@@ -1865,7 +2052,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["departments"],
+      "tabelas": [
+        "departments"
+      ],
       "imports_quebrados": []
     },
     {
@@ -1875,8 +2064,12 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 17,
       "hooks": [
+        {
+          "nome": "useDashboardStats",
+          "arquivo": "src/hooks/useDashboard.ts"
+        },
         {
           "nome": "useDepartment",
           "arquivo": "src/hooks/useDepartments.ts"
@@ -1885,14 +2078,21 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["departments"],
+      "tabelas": [
+        "departments",
+        "employees",
+        "productivity_logs",
+        "security_violations"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/disaster-recovery",
       "componente": "DisasterRecoveryPage",
       "arquivo": "src/pages/admin/DisasterRecoveryPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 11,
@@ -1920,15 +2120,23 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": ["backup_health", "dr_drill_status", "record_backup_probe"],
-      "tabelas": ["dr_drills"],
+      "rpcs": [
+        "backup_health",
+        "dr_drill_status",
+        "record_backup_probe"
+      ],
+      "tabelas": [
+        "dr_drills"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/dispute-escalation-audit",
       "componente": "DisputeEscalationAuditPage",
       "arquivo": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 22,
@@ -1968,7 +2176,9 @@
       "caminho": "/admin/dispute-metrics",
       "componente": "DisputeMetricsPage",
       "arquivo": "src/pages/admin/DisputeMetricsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 20,
@@ -1991,16 +2201,22 @@
         }
       ],
       "buckets": [],
-      "edges": ["notify-dispute-decision"],
+      "edges": [
+        "notify-dispute-decision"
+      ],
       "rpcs": [],
-      "tabelas": ["violation_disputes"],
+      "tabelas": [
+        "violation_disputes"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/dlp/fingerprints",
       "componente": "DlpFingerprintsPage",
       "arquivo": "src/pages/admin/DlpFingerprintsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 17,
@@ -2017,14 +2233,18 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["dlp_fingerprints"],
+      "tabelas": [
+        "dlp_fingerprints"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/dlp/incidents",
       "componente": "DLPIncidentsPage",
       "arquivo": "src/pages/admin/DLPIncidentsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 1,
@@ -2032,14 +2252,18 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["dlp_incidents"],
+      "tabelas": [
+        "dlp_incidents"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/dlp/keywords",
       "componente": "SensitiveKeywordsPage",
       "arquivo": "src/pages/admin/SensitiveKeywordsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 15,
@@ -2056,14 +2280,18 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["sensitive_keywords"],
+      "tabelas": [
+        "sensitive_keywords"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/dlp/policies",
       "componente": "DLPPoliciesPage",
       "arquivo": "src/pages/admin/DLPPoliciesPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 2,
@@ -2076,14 +2304,20 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["dlp_classifiers", "dlp_policies", "user_companies"],
+      "tabelas": [
+        "dlp_classifiers",
+        "dlp_policies",
+        "user_companies"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/dlp/redactions",
       "componente": "DLPRedactionLogPage",
       "arquivo": "src/pages/admin/DLPRedactionLogPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 16,
@@ -2096,14 +2330,19 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["companies", "dlp_redaction_log"],
+      "tabelas": [
+        "companies",
+        "dlp_redaction_log"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/dsar",
       "componente": "DsarRequestsPage",
       "arquivo": "src/pages/admin/DsarRequestsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 16,
@@ -2124,14 +2363,18 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["dsar_requests"],
+      "tabelas": [
+        "dsar_requests"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/edge-functions",
       "componente": "EdgeFunctionDashboard",
       "arquivo": "src/pages/admin/EdgeFunctionDashboard.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 1,
@@ -2139,14 +2382,18 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["edge_function_logs"],
+      "tabelas": [
+        "edge_function_logs"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/feature-flags",
       "componente": "FeatureFlagsPage",
       "arquivo": "src/pages/admin/FeatureFlagsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 15,
@@ -2162,15 +2409,21 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": ["get_user_company_id"],
-      "tabelas": ["feature_flags"],
+      "rpcs": [
+        "get_user_company_id"
+      ],
+      "tabelas": [
+        "feature_flags"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/file-transfers",
       "componente": "FileTransfersPage",
       "arquivo": "src/pages/admin/FileTransfersPage.tsx",
-      "guards": ["SupervisorGuard"],
+      "guards": [
+        "SupervisorGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 16,
@@ -2191,14 +2444,18 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["file_transfers"],
+      "tabelas": [
+        "file_transfers"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/finops",
       "componente": "FinopsPage",
       "arquivo": "src/pages/admin/FinopsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 15,
@@ -2230,7 +2487,10 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": ["get_company_finops", "snapshot_company_finops"],
+      "rpcs": [
+        "get_company_finops",
+        "snapshot_company_finops"
+      ],
       "tabelas": [
         "companies",
         "company_region_history",
@@ -2245,7 +2505,9 @@
       "caminho": "/admin/focus-time",
       "componente": "FocusTimePage",
       "arquivo": "src/pages/admin/FocusTimePage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 12,
@@ -2265,15 +2527,23 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": ["focus_blocks_for_day", "focus_daily_summary"],
-      "tabelas": ["companies", "focus_settings"],
+      "rpcs": [
+        "focus_blocks_for_day",
+        "focus_daily_summary"
+      ],
+      "tabelas": [
+        "companies",
+        "focus_settings"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/fontes-sincronizacao",
       "componente": "FontesSincronizacaoPage",
       "arquivo": "src/pages/FontesSincronizacaoPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 2,
@@ -2312,7 +2582,9 @@
       "caminho": "/admin/forensics",
       "componente": "ForensicsPage",
       "arquivo": "src/pages/admin/ForensicsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 12,
@@ -2328,21 +2600,31 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": ["create_evidence_export", "evidence_manifest_for", "verify_evidence_export"],
-      "tabelas": ["evidence_exports"],
+      "rpcs": [
+        "create_evidence_export",
+        "evidence_manifest_for",
+        "verify_evidence_export"
+      ],
+      "tabelas": [
+        "evidence_exports"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/ice-diagnostics",
       "componente": "IceDiagnosticsPage",
       "arquivo": "src/pages/admin/IceDiagnosticsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 13,
       "hooks": [],
       "buckets": [],
-      "edges": ["webrtc-ice-config"],
+      "edges": [
+        "webrtc-ice-config"
+      ],
       "rpcs": [],
       "tabelas": [],
       "imports_quebrados": []
@@ -2351,7 +2633,9 @@
       "caminho": "/admin/integrations-health",
       "componente": "IntegrationsHealthPage",
       "arquivo": "src/pages/admin/IntegrationsHealthPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 21,
@@ -2393,7 +2677,9 @@
       "caminho": "/admin/keystrokes",
       "componente": "KeystrokeDetailsPage",
       "arquivo": "src/pages/admin/KeystrokeDetailsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 16,
@@ -2406,14 +2692,19 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["employees", "keystroke_details"],
+      "tabelas": [
+        "employees",
+        "keystroke_details"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/live-view-report",
       "componente": "LiveViewReportPage",
       "arquivo": "src/pages/admin/LiveViewReportPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 16,
@@ -2426,14 +2717,21 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["agent_keys", "live_view_audit", "live_view_sessions", "profiles"],
+      "tabelas": [
+        "agent_keys",
+        "live_view_audit",
+        "live_view_sessions",
+        "profiles"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/message-templates",
       "componente": "MessageTemplatesPage",
       "arquivo": "src/pages/admin/MessageTemplatesPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 17,
@@ -2470,14 +2768,18 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["message_templates"],
+      "tabelas": [
+        "message_templates"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/mitre",
       "componente": "MitreMappingPage",
       "arquivo": "src/pages/admin/MitreMappingPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 18,
@@ -2510,7 +2812,9 @@
       "caminho": "/admin/mobile-monitoring",
       "componente": "MobileMonitoringPage",
       "arquivo": "src/pages/admin/MobileMonitoringPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 21,
@@ -2541,7 +2845,9 @@
         }
       ],
       "buckets": [],
-      "edges": ["send-push-notification"],
+      "edges": [
+        "send-push-notification"
+      ],
       "rpcs": [],
       "tabelas": [
         "employee_devices",
@@ -2555,7 +2861,9 @@
       "caminho": "/admin/monitoring-policies",
       "componente": "MonitoringPoliciesPage",
       "arquivo": "src/pages/admin/MonitoringPoliciesPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 6,
@@ -2572,14 +2880,18 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["monitoring_settings"],
+      "tabelas": [
+        "monitoring_settings"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/plan-requests",
       "componente": "PlanRequestsPage",
       "arquivo": "src/pages/admin/PlanRequestsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 16,
@@ -2604,14 +2916,19 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["plan_change_requests", "profiles"],
+      "tabelas": [
+        "plan_change_requests",
+        "profiles"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/policy-exemptions",
       "componente": "PolicyExemptionsPage",
       "arquivo": "src/pages/admin/PolicyExemptionsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 17,
@@ -2628,14 +2945,19 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["employees", "policy_exemptions"],
+      "tabelas": [
+        "employees",
+        "policy_exemptions"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/process-mining",
       "componente": "ProcessMiningPage",
       "arquivo": "src/pages/admin/ProcessMiningPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 14,
@@ -2674,14 +2996,19 @@
         "process_risk_alerts",
         "process_roi"
       ],
-      "tabelas": ["companies", "process_mining_settings"],
+      "tabelas": [
+        "companies",
+        "process_mining_settings"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/rate-limits",
       "componente": "RateLimitDashboardPage",
       "arquivo": "src/pages/admin/RateLimitDashboardPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 18,
@@ -2700,16 +3027,26 @@
         }
       ],
       "buckets": [],
-      "edges": ["rate-limit-logs"],
+      "edges": [
+        "rate-limit-logs"
+      ],
       "rpcs": [],
-      "tabelas": ["rate_limit_alerts", "rate_limit_logs", "rate_limit_settings"],
+      "tabelas": [
+        "companies",
+        "company_rate_limit_overrides",
+        "rate_limit_alerts",
+        "rate_limit_logs",
+        "rate_limit_settings"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/retention",
       "componente": "RetentionPoliciesPage",
       "arquivo": "src/pages/admin/RetentionPoliciesPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 15,
@@ -2726,14 +3063,19 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["companies", "data_retention_policies"],
+      "tabelas": [
+        "companies",
+        "data_retention_policies"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/roles",
       "componente": "RolesPage",
       "arquivo": "src/pages/RolesPage.tsx",
-      "guards": ["PermissionGuard"],
+      "guards": [
+        "PermissionGuard"
+      ],
       "permissao": "ADMIN_ROLES",
       "no_menu": true,
       "arquivos_lidos": 7,
@@ -2769,15 +3111,25 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": ["get_user_permissions", "has_permission"],
-      "tabelas": ["permissions", "role_permissions", "roles", "user_roles"],
+      "rpcs": [
+        "get_user_permissions",
+        "has_permission"
+      ],
+      "tabelas": [
+        "permissions",
+        "role_permissions",
+        "roles",
+        "user_roles"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/screen-capture-privacy",
       "componente": "ScreenCapturePrivacyPage",
       "arquivo": "src/pages/admin/ScreenCapturePrivacyPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 7,
@@ -2794,17 +3146,21 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["monitoring_settings"],
+      "tabelas": [
+        "monitoring_settings"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/security",
       "componente": "AdminSecurityPage",
       "arquivo": "src/pages/AdminSecurityPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2839,6 +3195,10 @@
           "arquivo": "src/hooks/usePasswordResetRequests.ts"
         },
         {
+          "nome": "useReauthentication",
+          "arquivo": "src/hooks/useReauthentication.ts"
+        },
+        {
           "nome": "useSecurityNotifications",
           "arquivo": "src/hooks/useSecurityNotifications.ts"
         },
@@ -2864,8 +3224,13 @@
         }
       ],
       "buckets": [],
-      "edges": ["notify-new-device", "send-password-reset"],
-      "rpcs": ["get_ip_whitelist_info"],
+      "edges": [
+        "notify-new-device",
+        "send-password-reset"
+      ],
+      "rpcs": [
+        "get_ip_whitelist_info"
+      ],
       "tabelas": [
         "blocked_ips",
         "geo_blocking_settings",
@@ -2888,7 +3253,9 @@
       "caminho": "/admin/session-recordings",
       "componente": "SessionRecordingsPage",
       "arquivo": "src/pages/admin/SessionRecordingsPage.tsx",
-      "guards": ["SupervisorGuard"],
+      "guards": [
+        "SupervisorGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 18,
@@ -2918,7 +3285,9 @@
           "arquivo": "src/providers/ThemeProvider.tsx"
         }
       ],
-      "buckets": ["session-recordings"],
+      "buckets": [
+        "session-recordings"
+      ],
       "edges": [],
       "rpcs": [],
       "tabelas": [
@@ -2934,7 +3303,9 @@
       "caminho": "/admin/siem",
       "componente": "SIEMPage",
       "arquivo": "src/pages/admin/SIEMPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 17,
@@ -2951,14 +3322,20 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["siem_connectors", "siem_delivery_log", "siem_event_outbox"],
+      "tabelas": [
+        "siem_connectors",
+        "siem_delivery_log",
+        "siem_event_outbox"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/sso",
       "componente": "SsoSettingsPage",
       "arquivo": "src/pages/admin/SsoSettingsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 15,
@@ -2973,16 +3350,29 @@
         }
       ],
       "buckets": [],
-      "edges": ["scim-v2"],
-      "rpcs": ["create_scim_token", "revoke_scim_token"],
-      "tabelas": ["companies", "scim_tokens", "sso_group_role_mappings", "sso_identity_providers"],
+      "edges": [
+        "scim-v2",
+        "sso-provision"
+      ],
+      "rpcs": [
+        "create_scim_token",
+        "revoke_scim_token"
+      ],
+      "tabelas": [
+        "companies",
+        "scim_tokens",
+        "sso_group_role_mappings",
+        "sso_identity_providers"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/teams",
       "componente": "TeamsPage",
       "arquivo": "src/pages/TeamsPage.tsx",
-      "guards": ["PermissionGuard"],
+      "guards": [
+        "PermissionGuard"
+      ],
       "permissao": "TEAMS_VIEW",
       "no_menu": true,
       "arquivos_lidos": 31,
@@ -3015,7 +3405,10 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["employees", "teams"],
+      "tabelas": [
+        "employees",
+        "teams"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3055,14 +3448,19 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["employees", "teams"],
+      "tabelas": [
+        "employees",
+        "teams"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/telemetria",
       "componente": "AdminTelemetriaPage",
       "arquivo": "src/pages/AdminTelemetriaPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 14,
@@ -3079,14 +3477,18 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["query_telemetry"],
+      "tabelas": [
+        "query_telemetry"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/ueba",
       "componente": "UEBADashboardPage",
       "arquivo": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 14,
@@ -3105,16 +3507,22 @@
         }
       ],
       "buckets": [],
-      "edges": ["risk-score-calculator"],
+      "edges": [
+        "risk-score-calculator"
+      ],
       "rpcs": [],
-      "tabelas": ["user_risk_scores"],
+      "tabelas": [
+        "user_risk_scores"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/ueba/:employeeId",
       "componente": "EmployeeRiskProfilePage",
       "arquivo": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": false,
       "arquivos_lidos": 16,
@@ -3143,14 +3551,20 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["behavioral_baselines", "mitre_techniques", "user_risk_scores"],
+      "tabelas": [
+        "behavioral_baselines",
+        "mitre_techniques",
+        "user_risk_scores"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/ueba/settings",
       "componente": "UEBASettingsPage",
       "arquivo": "src/pages/admin/ueba/UEBASettingsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": false,
       "arquivos_lidos": 2,
@@ -3158,14 +3572,18 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["risk_score_factors"],
+      "tabelas": [
+        "risk_score_factors"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/users",
       "componente": "UsersPage",
       "arquivo": "src/pages/UsersPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 7,
@@ -3188,16 +3606,25 @@
         }
       ],
       "buckets": [],
-      "edges": ["admin-invite-user", "admin-remove-user"],
+      "edges": [
+        "admin-invite-user",
+        "admin-remove-user"
+      ],
       "rpcs": [],
-      "tabelas": ["profiles", "user_companies", "user_roles"],
+      "tabelas": [
+        "profiles",
+        "user_companies",
+        "user_roles"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/users/:id",
       "componente": "UserDetailPage",
       "arquivo": "src/pages/UserDetailPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": false,
       "arquivos_lidos": 5,
@@ -3208,16 +3635,25 @@
         }
       ],
       "buckets": [],
-      "edges": ["admin-invite-user", "admin-remove-user"],
+      "edges": [
+        "admin-invite-user",
+        "admin-remove-user"
+      ],
       "rpcs": [],
-      "tabelas": ["profiles", "user_companies", "user_roles"],
+      "tabelas": [
+        "profiles",
+        "user_companies",
+        "user_roles"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/users/invite",
       "componente": "InviteUserPage",
       "arquivo": "src/pages/InviteUserPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": false,
       "arquivos_lidos": 5,
@@ -3228,16 +3664,25 @@
         }
       ],
       "buckets": [],
-      "edges": ["admin-invite-user", "admin-remove-user"],
+      "edges": [
+        "admin-invite-user",
+        "admin-remove-user"
+      ],
       "rpcs": [],
-      "tabelas": ["profiles", "user_companies", "user_roles"],
+      "tabelas": [
+        "profiles",
+        "user_companies",
+        "user_roles"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/admin/violation-rules",
       "componente": "ViolationRulesPage",
       "arquivo": "src/pages/admin/ViolationRulesPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 6,
@@ -3254,14 +3699,19 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["teams", "violation_rules"],
+      "tabelas": [
+        "teams",
+        "violation_rules"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/agents/:agentId/live",
       "componente": "LiveViewPage",
       "arquivo": "src/pages/LiveViewPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": false,
       "arquivos_lidos": 15,
@@ -3272,16 +3722,23 @@
         }
       ],
       "buckets": [],
-      "edges": ["live-view-authorize"],
+      "edges": [
+        "live-view-authorize"
+      ],
       "rpcs": [],
-      "tabelas": ["live_view_audit", "live_view_sessions"],
+      "tabelas": [
+        "live_view_audit",
+        "live_view_sessions"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/agents/onboarding",
       "componente": "AgentOnboardingPage",
       "arquivo": "src/pages/AgentOnboardingPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 14,
@@ -3294,7 +3751,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["agent_keys"],
+      "tabelas": [
+        "agent_keys"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3324,9 +3783,16 @@
         }
       ],
       "buckets": [],
-      "edges": ["analyze-activity", "behavior-pattern", "generate-insights"],
+      "edges": [
+        "analyze-activity",
+        "behavior-pattern",
+        "generate-insights"
+      ],
       "rpcs": [],
-      "tabelas": ["ai_analysis_reports", "employees"],
+      "tabelas": [
+        "ai_analysis_reports",
+        "employees"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3344,7 +3810,9 @@
         }
       ],
       "buckets": [],
-      "edges": ["smart-recommendations"],
+      "edges": [
+        "smart-recommendations"
+      ],
       "rpcs": [],
       "tabelas": [],
       "imports_quebrados": []
@@ -3372,7 +3840,9 @@
         }
       ],
       "buckets": [],
-      "edges": ["trend-forecasting"],
+      "edges": [
+        "trend-forecasting"
+      ],
       "rpcs": [],
       "tabelas": [],
       "imports_quebrados": []
@@ -3454,7 +3924,10 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["security_violations", "violation_rules"],
+      "tabelas": [
+        "security_violations",
+        "violation_rules"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3482,7 +3955,10 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": [],
+      "tabelas": [
+        "employees",
+        "productivity_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3491,7 +3967,7 @@
       "arquivo": "src/pages/AnalyticsApplicationsPage.tsx",
       "guards": [],
       "permissao": null,
-      "no_menu": false,
+      "no_menu": true,
       "arquivos_lidos": 4,
       "hooks": [
         {
@@ -3502,7 +3978,10 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": [],
+      "tabelas": [
+        "employees",
+        "productivity_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3511,7 +3990,7 @@
       "arquivo": "src/pages/AnalyticsProductivityPage.tsx",
       "guards": [],
       "permissao": null,
-      "no_menu": false,
+      "no_menu": true,
       "arquivos_lidos": 39,
       "hooks": [
         {
@@ -3597,7 +4076,7 @@
       "arquivo": "src/pages/AnalyticsTrendsPage.tsx",
       "guards": [],
       "permissao": null,
-      "no_menu": false,
+      "no_menu": true,
       "arquivos_lidos": 4,
       "hooks": [
         {
@@ -3608,7 +4087,10 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": [],
+      "tabelas": [
+        "employees",
+        "productivity_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3636,17 +4118,22 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["attendance_records", "time_entries"],
+      "tabelas": [
+        "attendance_records",
+        "time_entries"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/auth",
       "componente": "Auth",
       "arquivo": "src/pages/Auth.tsx",
-      "guards": ["GuestGuard"],
+      "guards": [
+        "GuestGuard"
+      ],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3663,7 +4150,9 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "resolve_sso_provider"
+      ],
       "tabelas": [],
       "imports_quebrados": []
     },
@@ -3684,7 +4173,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["attendance_records"],
+      "tabelas": [
+        "attendance_records"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3721,9 +4212,13 @@
           "arquivo": "src/hooks/use-toast.ts"
         }
       ],
-      "buckets": ["acknowledgment-photos"],
+      "buckets": [
+        "acknowledgment-photos"
+      ],
       "edges": [],
-      "rpcs": ["audit_chain_status"],
+      "rpcs": [
+        "audit_chain_status"
+      ],
       "tabelas": [
         "audit_logs",
         "data_retention_policies",
@@ -3743,11 +4238,15 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 46,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useActivityChart",
           "arquivo": "src/hooks/useDashboard.ts"
+        },
+        {
+          "nome": "useAdminDsarRequests",
+          "arquivo": "src/hooks/useDsarRequests.ts"
         },
         {
           "nome": "useAuth",
@@ -3762,8 +4261,16 @@
           "arquivo": "src/hooks/useDashboardLayout.ts"
         },
         {
+          "nome": "useDashboardNotifications",
+          "arquivo": "src/hooks/useDashboardWidgets.ts"
+        },
+        {
           "nome": "useDashboardStats",
           "arquivo": "src/hooks/useDashboard.ts"
+        },
+        {
+          "nome": "useDashboardTasks",
+          "arquivo": "src/hooks/useDashboardWidgets.ts"
         },
         {
           "nome": "useDepartmentDistribution",
@@ -3790,8 +4297,16 @@
           "arquivo": "src/hooks/useDashboard.ts"
         },
         {
+          "nome": "useSystemStatus",
+          "arquivo": "src/hooks/useDashboardWidgets.ts"
+        },
+        {
           "nome": "useTheme",
           "arquivo": "src/providers/ThemeProvider.tsx"
+        },
+        {
+          "nome": "useToast",
+          "arquivo": "src/hooks/use-toast.ts"
         },
         {
           "nome": "useTopApplications",
@@ -3803,14 +4318,19 @@
         }
       ],
       "buckets": [],
-      "edges": [],
+      "edges": [
+        "health-check"
+      ],
       "rpcs": [],
       "tabelas": [
         "dashboard_layouts",
         "dlp_incidents",
+        "dsar_requests",
         "employees",
         "productivity_logs",
+        "projects",
         "security_violations",
+        "tasks",
         "user_risk_scores"
       ],
       "imports_quebrados": []
@@ -3844,7 +4364,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["devices"],
+      "tabelas": [
+        "devices"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3874,7 +4396,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 40,
+      "arquivos_lidos": 42,
       "hooks": [
         {
           "nome": "useAssignDevice",
@@ -3945,7 +4467,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 50,
+      "arquivos_lidos": 51,
       "hooks": [
         {
           "nome": "useActivityTimeline",
@@ -4032,6 +4554,10 @@
           "arquivo": "src/hooks/useOvertimeRequests.ts"
         },
         {
+          "nome": "useScreenshot",
+          "arquivo": "src/hooks/useScreenshots.ts"
+        },
+        {
           "nome": "useSubjectDataPreview",
           "arquivo": "src/hooks/useDeleteSubjectData.ts"
         },
@@ -4064,8 +4590,13 @@
           "arquivo": "src/hooks/useWorkSchedules.ts"
         }
       ],
-      "buckets": [],
-      "edges": ["delete-user-data", "notify-dispute-decision"],
+      "buckets": [
+        "violation-screenshots"
+      ],
+      "edges": [
+        "delete-user-data",
+        "notify-dispute-decision"
+      ],
       "rpcs": [],
       "tabelas": [
         "attendance_records",
@@ -4137,7 +4668,9 @@
         }
       ],
       "buckets": [],
-      "edges": ["export-data"],
+      "edges": [
+        "export-data"
+      ],
       "rpcs": [],
       "tabelas": [],
       "imports_quebrados": []
@@ -4146,7 +4679,9 @@
       "caminho": "/forgot-password",
       "componente": "ForgotPasswordPage",
       "arquivo": "src/pages/ForgotPasswordPage.tsx",
-      "guards": ["GuestGuard"],
+      "guards": [
+        "GuestGuard"
+      ],
       "permissao": null,
       "no_menu": false,
       "arquivos_lidos": 5,
@@ -4161,9 +4696,13 @@
         }
       ],
       "buckets": [],
-      "edges": ["send-password-reset"],
+      "edges": [
+        "send-password-reset"
+      ],
       "rpcs": [],
-      "tabelas": ["password_reset_requests"],
+      "tabelas": [
+        "password_reset_requests"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4205,16 +4744,26 @@
         }
       ],
       "buckets": [],
-      "edges": ["award-gamification-points"],
+      "edges": [
+        "award-gamification-points"
+      ],
       "rpcs": [],
-      "tabelas": ["badges", "employee_badges", "employee_points", "employees", "points_history"],
+      "tabelas": [
+        "badges",
+        "employee_badges",
+        "employee_points",
+        "employees",
+        "points_history"
+      ],
       "imports_quebrados": []
     },
     {
       "caminho": "/geofencing",
       "componente": "GeofencingPage",
       "arquivo": "src/pages/GeofencingPage.tsx",
-      "guards": ["SupervisorGuard"],
+      "guards": [
+        "SupervisorGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 29,
@@ -4249,7 +4798,9 @@
         }
       ],
       "buckets": [],
-      "edges": ["check-geofence"],
+      "edges": [
+        "check-geofence"
+      ],
       "rpcs": [],
       "tabelas": [
         "employee_geofences",
@@ -4265,7 +4816,9 @@
       "caminho": "/geofencing/alerts",
       "componente": "GeofenceViolationsPage",
       "arquivo": "src/pages/GeofenceViolationsPage.tsx",
-      "guards": ["SupervisorGuard"],
+      "guards": [
+        "SupervisorGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 19,
@@ -4282,7 +4835,24 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["geofence_violations"],
+      "tabelas": [
+        "geofence_violations"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/help",
+      "componente": "HelpPage",
+      "arquivo": "src/pages/HelpPage.tsx",
+      "guards": [],
+      "permissao": null,
+      "no_menu": false,
+      "arquivos_lidos": 1,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -4297,7 +4867,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["time_entries"],
+      "tabelas": [
+        "time_entries"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4317,7 +4889,11 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["alert_notification_settings", "webhooks", "whatsapp_notification_settings"],
+      "tabelas": [
+        "alert_notification_settings",
+        "webhooks",
+        "whatsapp_notification_settings"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4335,9 +4911,14 @@
         }
       ],
       "buckets": [],
-      "edges": ["send-webhook"],
+      "edges": [
+        "send-webhook"
+      ],
       "rpcs": [],
-      "tabelas": ["webhook_logs", "webhooks"],
+      "tabelas": [
+        "webhook_logs",
+        "webhooks"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4359,9 +4940,16 @@
         }
       ],
       "buckets": [],
-      "edges": ["send-whatsapp", "sync-whatsapp-templates"],
+      "edges": [
+        "send-whatsapp",
+        "sync-whatsapp-templates"
+      ],
       "rpcs": [],
-      "tabelas": ["whatsapp_config", "whatsapp_message_logs", "whatsapp_templates"],
+      "tabelas": [
+        "whatsapp_config",
+        "whatsapp_message_logs",
+        "whatsapp_templates"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4385,7 +4973,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["internet_access_rules"],
+      "tabelas": [
+        "internet_access_rules"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4395,7 +4985,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -4410,20 +5000,30 @@
           "arquivo": "src/hooks/useOcrTelemetria.ts"
         },
         {
+          "nome": "useRateLimit",
+          "arquivo": "src/hooks/useRateLimit.ts"
+        },
+        {
           "nome": "useTheme",
           "arquivo": "src/providers/ThemeProvider.tsx"
         }
       ],
-      "buckets": [],
-      "edges": ["ocr-screenshot"],
-      "rpcs": [],
+      "buckets": [
+        "violation-screenshots"
+      ],
+      "edges": [
+        "ocr-screenshot"
+      ],
+      "rpcs": [
+        "consume_rate_limit",
+        "get_user_company_id"
+      ],
       "tabelas": [
         "click_logs",
         "employees",
         "keystroke_logs",
         "productivity_logs",
         "screen_captures",
-        "session_recordings",
         "violation_rules"
       ],
       "imports_quebrados": []
@@ -4455,7 +5055,12 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["companies", "departments", "employees", "teams"],
+      "tabelas": [
+        "companies",
+        "departments",
+        "employees",
+        "teams"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4475,7 +5080,11 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["projects", "tasks", "time_entries"],
+      "tabelas": [
+        "projects",
+        "tasks",
+        "time_entries"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4505,9 +5114,14 @@
         }
       ],
       "buckets": [],
-      "edges": ["generate-report"],
+      "edges": [
+        "generate-report"
+      ],
       "rpcs": [],
-      "tabelas": ["ai_analysis_reports", "reports"],
+      "tabelas": [
+        "ai_analysis_reports",
+        "reports"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4527,7 +5141,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["ai_analysis_reports"],
+      "tabelas": [
+        "ai_analysis_reports"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4545,9 +5161,13 @@
         }
       ],
       "buckets": [],
-      "edges": ["generate-report"],
+      "edges": [
+        "generate-report"
+      ],
       "rpcs": [],
-      "tabelas": ["ai_analysis_reports"],
+      "tabelas": [
+        "ai_analysis_reports"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4574,7 +5194,9 @@
       "caminho": "/reports/scheduled",
       "componente": "ScheduledReportsPage",
       "arquivo": "src/pages/ScheduledReportsPage.tsx",
-      "guards": ["AdminGuard"],
+      "guards": [
+        "AdminGuard"
+      ],
       "permissao": null,
       "no_menu": true,
       "arquivos_lidos": 6,
@@ -4589,9 +5211,14 @@
         }
       ],
       "buckets": [],
-      "edges": ["send-scheduled-report"],
+      "edges": [
+        "send-scheduled-report"
+      ],
       "rpcs": [],
-      "tabelas": ["report_logs", "scheduled_reports"],
+      "tabelas": [
+        "report_logs",
+        "scheduled_reports"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4644,7 +5271,9 @@
           "arquivo": "src/hooks/use-toast.ts"
         }
       ],
-      "buckets": ["violation-screenshots"],
+      "buckets": [
+        "violation-screenshots"
+      ],
       "edges": [],
       "rpcs": [],
       "tabelas": [
@@ -4671,10 +5300,15 @@
           "arquivo": "src/hooks/useScreenshots.ts"
         }
       ],
-      "buckets": ["violation-screenshots"],
+      "buckets": [
+        "violation-screenshots"
+      ],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["employees", "screen_captures"],
+      "tabelas": [
+        "employees",
+        "screen_captures"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4684,7 +5318,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 44,
+      "arquivos_lidos": 45,
       "hooks": [
         {
           "nome": "useAlertSettings",
@@ -4716,7 +5350,9 @@
         }
       ],
       "buckets": [],
-      "edges": ["send-push-notification"],
+      "edges": [
+        "send-push-notification"
+      ],
       "rpcs": [],
       "tabelas": [
         "alert_notification_settings",
@@ -4736,11 +5372,15 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useAgentKeysPage",
           "arquivo": "src/hooks/useAgentKeysPage.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
         },
         {
           "nome": "useToast",
@@ -4750,7 +5390,9 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["agent_keys"],
+      "tabelas": [
+        "agent_keys"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4759,7 +5401,7 @@
       "arquivo": "src/pages/BillingSettingsPage.tsx",
       "guards": [],
       "permissao": null,
-      "no_menu": false,
+      "no_menu": true,
       "arquivos_lidos": 6,
       "hooks": [
         {
@@ -4782,7 +5424,11 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["plan_change_requests", "profiles", "subscriptions"],
+      "tabelas": [
+        "plan_change_requests",
+        "profiles",
+        "subscriptions"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4791,7 +5437,7 @@
       "arquivo": "src/pages/IntegrationSettingsPage.tsx",
       "guards": [],
       "permissao": null,
-      "no_menu": false,
+      "no_menu": true,
       "arquivos_lidos": 2,
       "hooks": [
         {
@@ -4802,7 +5448,11 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["alert_notification_settings", "webhooks", "whatsapp_notification_settings"],
+      "tabelas": [
+        "alert_notification_settings",
+        "webhooks",
+        "whatsapp_notification_settings"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4812,7 +5462,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "usePWAPushNotifications",
@@ -4826,7 +5476,10 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["alert_notification_settings", "push_subscriptions"],
+      "tabelas": [
+        "alert_notification_settings",
+        "push_subscriptions"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4863,7 +5516,7 @@
       "arquivo": "src/pages/SecuritySettingsPage.tsx",
       "guards": [],
       "permissao": null,
-      "no_menu": false,
+      "no_menu": true,
       "arquivos_lidos": 18,
       "hooks": [
         {
@@ -4890,7 +5543,10 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["blocked_ips", "user_sessions"],
+      "tabelas": [
+        "blocked_ips",
+        "user_sessions"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4910,7 +5566,11 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["employee_status", "employees", "time_entries"],
+      "tabelas": [
+        "employee_status",
+        "employees",
+        "time_entries"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4930,7 +5590,10 @@
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": ["time_entries", "timesheets"],
+      "tabelas": [
+        "time_entries",
+        "timesheets"
+      ],
       "imports_quebrados": []
     },
     {
@@ -4943,7 +5606,9 @@
       "arquivos_lidos": 1,
       "hooks": [],
       "buckets": [],
-      "edges": ["verify-report"],
+      "edges": [
+        "verify-report"
+      ],
       "rpcs": [],
       "tabelas": [],
       "imports_quebrados": []
@@ -4955,7 +5620,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useBulkActions",
@@ -4986,10 +5651,13 @@
           "arquivo": "src/hooks/useViolationsRealtime.ts"
         }
       ],
-      "buckets": [],
+      "buckets": [
+        "violation-screenshots"
+      ],
       "edges": [],
       "rpcs": [],
       "tabelas": [
+        "employees",
         "profiles",
         "report_signatures",
         "screen_captures",
@@ -5005,7 +5673,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5060,10 +5728,16 @@
           "arquivo": "src/hooks/useViolationDisputes.ts"
         }
       ],
-      "buckets": [],
-      "edges": ["acknowledge-violation", "notify-dispute-decision"],
+      "buckets": [
+        "violation-screenshots"
+      ],
+      "edges": [
+        "acknowledge-violation",
+        "notify-dispute-decision"
+      ],
       "rpcs": [],
       "tabelas": [
+        "employees",
         "profiles",
         "screen_captures",
         "security_violations",
@@ -5163,111 +5837,175 @@
   "hooks": {
     "useAIAnalysisPage": {
       "arquivo": "src/hooks/useAIAnalysisPage.ts",
-      "rotas": ["/ai-analysis"]
+      "rotas": [
+        "/ai-analysis"
+      ]
     },
     "useAIInsights": {
       "arquivo": "src/hooks/useAIInsights.ts",
-      "rotas": ["/ai-analysis"]
+      "rotas": [
+        "/ai-analysis"
+      ]
     },
     "useAcknowledgeAlert": {
       "arquivo": "src/hooks/index.ts",
-      "rotas": ["/alerts", "/alerts/:id"]
+      "rotas": [
+        "/alerts",
+        "/alerts/:id"
+      ]
     },
     "useAcknowledgeAllAlerts": {
       "arquivo": "src/hooks/index.ts",
-      "rotas": ["/alerts"]
+      "rotas": [
+        "/alerts"
+      ]
     },
     "useAcknowledgmentReport": {
       "arquivo": "src/hooks/useAcknowledgmentReport.ts",
-      "rotas": ["/admin/acknowledgment-report"]
+      "rotas": [
+        "/admin/acknowledgment-report"
+      ]
     },
     "useActivities": {
       "arquivo": "src/hooks/useActivities.ts",
-      "rotas": ["/activities", "/activities/timeline"]
+      "rotas": [
+        "/activities",
+        "/activities/timeline"
+      ]
     },
     "useActivity": {
       "arquivo": "src/hooks/useActivities.ts",
-      "rotas": ["/activities/:id"]
+      "rotas": [
+        "/activities/:id"
+      ]
     },
     "useActivityChart": {
       "arquivo": "src/hooks/useDashboard.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/dashboard"
+      ]
+    },
+    "useActivityHeatmap": {
+      "arquivo": "src/hooks/useActivityHeatmap.ts",
+      "rotas": [
+        "/activities"
+      ]
     },
     "useActivitySummary": {
       "arquivo": "src/hooks/useActivitySummary.ts",
-      "rotas": ["/activities"]
+      "rotas": [
+        "/activities"
+      ]
     },
     "useActivityTimeline": {
       "arquivo": "src/hooks/index.ts",
-      "rotas": ["/employees/:id"]
+      "rotas": [
+        "/employees/:id"
+      ]
     },
     "useAddTeamMember": {
       "arquivo": "src/hooks/useTeams.ts",
-      "rotas": ["/admin/teams/:id"]
+      "rotas": [
+        "/admin/teams/:id"
+      ]
     },
     "useAdminDsarRequests": {
       "arquivo": "src/hooks/useDsarRequests.ts",
-      "rotas": ["/admin/dsar"]
+      "rotas": [
+        "/admin/dsar",
+        "/dashboard"
+      ]
     },
     "useAdminPlanChangeRequests": {
       "arquivo": "src/hooks/usePlanChangeRequests.ts",
-      "rotas": ["/admin/plan-requests"]
+      "rotas": [
+        "/admin/plan-requests"
+      ]
     },
     "useAgentKeysPage": {
       "arquivo": "src/hooks/useAgentKeysPage.ts",
-      "rotas": ["/settings/api"]
+      "rotas": [
+        "/settings/api"
+      ]
     },
     "useAlert": {
       "arquivo": "src/hooks/useAlerts.ts",
-      "rotas": ["/alerts/:id"]
+      "rotas": [
+        "/alerts/:id"
+      ]
     },
     "useAlertSettings": {
       "arquivo": "src/hooks/useAlertSettings.ts",
-      "rotas": ["/settings"]
+      "rotas": [
+        "/settings"
+      ]
     },
     "useAlerts": {
       "arquivo": "src/hooks/index.ts",
-      "rotas": ["/alerts"]
+      "rotas": [
+        "/alerts"
+      ]
     },
     "useAnalytics": {
       "arquivo": "src/hooks/useAnalytics.ts",
-      "rotas": ["/analytics"]
+      "rotas": [
+        "/analytics"
+      ]
     },
     "useAnomalyDetection": {
       "arquivo": "src/hooks/useAnomalyDetection.ts",
-      "rotas": ["/activities"]
+      "rotas": [
+        "/activities"
+      ]
     },
     "useAppCategories": {
       "arquivo": "src/hooks/useAppCategories.ts",
-      "rotas": ["/analytics/productivity"]
+      "rotas": [
+        "/analytics/productivity"
+      ]
     },
     "useAppConfigPage": {
       "arquivo": "src/hooks/useAppConfigPage.ts",
-      "rotas": ["/admin/app-config"]
+      "rotas": [
+        "/admin/app-config"
+      ]
     },
     "useApplicationAnalytics": {
       "arquivo": "src/hooks/useAnalytics.ts",
-      "rotas": ["/analytics/applications"]
+      "rotas": [
+        "/analytics/applications"
+      ]
     },
     "useApplicationRules": {
       "arquivo": "src/hooks/useApplicationRules.ts",
-      "rotas": ["/settings"]
+      "rotas": [
+        "/settings"
+      ]
     },
     "useAssignDevice": {
       "arquivo": "src/hooks/useEmployees.ts",
-      "rotas": ["/employees"]
+      "rotas": [
+        "/employees"
+      ]
     },
     "useAssignEmployeeSchedule": {
       "arquivo": "src/hooks/useEmployeeSchedules.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "useAuditLog": {
       "arquivo": "src/hooks/useAuditLog.ts",
-      "rotas": ["/settings"]
+      "rotas": [
+        "/settings"
+      ]
     },
     "useAuditTrail": {
       "arquivo": "src/hooks/useAuditTrail.ts",
-      "rotas": ["/admin/audit"]
+      "rotas": [
+        "/admin/audit"
+      ]
     },
     "useAuth": {
       "arquivo": "src/hooks/useAuth.ts",
@@ -5286,6 +6024,7 @@
         "/gamification",
         "/reports",
         "/reset-password",
+        "/settings/api",
         "/settings/billing",
         "/settings/profile",
         "/violations/:id"
@@ -5293,55 +6032,82 @@
     },
     "useAuthPage": {
       "arquivo": "src/hooks/useAuthPage.ts",
-      "rotas": ["/auth"]
+      "rotas": [
+        "/auth"
+      ]
     },
     "useAvailableEmployees": {
       "arquivo": "src/hooks/useTeams.ts",
-      "rotas": ["/admin/teams/:id"]
+      "rotas": [
+        "/admin/teams/:id"
+      ]
     },
     "useAwardBadge": {
       "arquivo": "src/hooks/useGamification.ts",
-      "rotas": ["/gamification"]
+      "rotas": [
+        "/gamification"
+      ]
     },
     "useBackupHealth": {
       "arquivo": "src/hooks/useDisasterRecovery.ts",
-      "rotas": ["/admin/disaster-recovery"]
+      "rotas": [
+        "/admin/disaster-recovery"
+      ]
     },
     "useBehaviorPatterns": {
       "arquivo": "src/hooks/useBehaviorPatterns.ts",
-      "rotas": ["/ai-analysis"]
+      "rotas": [
+        "/ai-analysis"
+      ]
     },
     "useBehavioralBaseline": {
       "arquivo": "src/hooks/useBehavioralBaseline.ts",
-      "rotas": ["/admin/ueba/:employeeId"]
+      "rotas": [
+        "/admin/ueba/:employeeId"
+      ]
     },
     "useBenchmarkSectors": {
       "arquivo": "src/hooks/useBenchmarking.ts",
-      "rotas": ["/admin/benchmarking"]
+      "rotas": [
+        "/admin/benchmarking"
+      ]
     },
     "useBenchmarkSeries": {
       "arquivo": "src/hooks/useBenchmarking.ts",
-      "rotas": ["/admin/benchmarking"]
+      "rotas": [
+        "/admin/benchmarking"
+      ]
     },
     "useBenchmarkSettings": {
       "arquivo": "src/hooks/useBenchmarking.ts",
-      "rotas": ["/admin/benchmarking"]
+      "rotas": [
+        "/admin/benchmarking"
+      ]
     },
     "useBlockedIPs": {
       "arquivo": "src/hooks/useBlockedIPs.ts",
-      "rotas": ["/admin/security", "/settings/security"]
+      "rotas": [
+        "/admin/security",
+        "/settings/security"
+      ]
     },
     "useBulkActions": {
       "arquivo": "src/hooks/useBulkActions.ts",
-      "rotas": ["/violations"]
+      "rotas": [
+        "/violations"
+      ]
     },
     "useBulkUpdateRolePermissions": {
       "arquivo": "src/hooks/useGranularPermissions.ts",
-      "rotas": ["/admin/roles"]
+      "rotas": [
+        "/admin/roles"
+      ]
     },
     "useCalendar": {
       "arquivo": "src/hooks/useCalendar.ts",
-      "rotas": ["/calendar"]
+      "rotas": [
+        "/calendar"
+      ]
     },
     "useChartColors": {
       "arquivo": "src/hooks/useChartColors.ts",
@@ -5373,187 +6139,298 @@
     },
     "useColaboradoresEspelho": {
       "arquivo": "src/hooks/useFontesEspelho.ts",
-      "rotas": ["/admin/fontes-sincronizacao"]
+      "rotas": [
+        "/admin/fontes-sincronizacao"
+      ]
     },
     "useColorBlindMode": {
       "arquivo": "src/hooks/useColorBlindMode.tsx",
-      "rotas": ["/settings/security"]
+      "rotas": [
+        "/settings/security"
+      ]
     },
     "useCompanyAppUsage": {
       "arquivo": "src/hooks/useCompanyAppUsage.ts",
-      "rotas": ["/analytics/productivity"]
+      "rotas": [
+        "/analytics/productivity"
+      ]
     },
     "useCompanyFinops": {
       "arquivo": "src/hooks/useFinops.ts",
-      "rotas": ["/admin/finops"]
+      "rotas": [
+        "/admin/finops"
+      ]
     },
     "useCompanyRegions": {
       "arquivo": "src/hooks/useFinops.ts",
-      "rotas": ["/admin/finops"]
+      "rotas": [
+        "/admin/finops"
+      ]
     },
     "useCompliance": {
       "arquivo": "src/hooks/useCompliance.ts",
-      "rotas": ["/compliance"]
+      "rotas": [
+        "/compliance"
+      ]
     },
     "useComplianceFrameworks": {
       "arquivo": "src/hooks/useComplianceFrameworks.ts",
-      "rotas": ["/admin/compliance-frameworks"]
+      "rotas": [
+        "/admin/compliance-frameworks"
+      ]
     },
     "useCreateDispute": {
       "arquivo": "src/hooks/useViolationDisputes.ts",
-      "rotas": ["/employees/:id", "/violations/:id"]
+      "rotas": [
+        "/employees/:id",
+        "/violations/:id"
+      ]
     },
     "useCreateEmployee": {
       "arquivo": "src/hooks/useEmployees.ts",
-      "rotas": ["/employees", "/employees/new"]
+      "rotas": [
+        "/employees",
+        "/employees/new"
+      ]
     },
     "useCreateMessageTemplate": {
       "arquivo": "src/hooks/useMessageTemplates.ts",
-      "rotas": ["/admin/message-templates"]
+      "rotas": [
+        "/admin/message-templates"
+      ]
     },
     "useCreateRole": {
       "arquivo": "src/hooks/useGranularPermissions.ts",
-      "rotas": ["/admin/roles"]
+      "rotas": [
+        "/admin/roles"
+      ]
     },
     "useCreateTeam": {
       "arquivo": "src/hooks/useTeams.ts",
-      "rotas": ["/admin/teams"]
+      "rotas": [
+        "/admin/teams"
+      ]
     },
     "useCreateViolationComment": {
       "arquivo": "src/hooks/useViolationComments.ts",
-      "rotas": ["/violations/:id"]
+      "rotas": [
+        "/violations/:id"
+      ]
     },
     "useCreateWhitelistIP": {
       "arquivo": "src/hooks/useIPWhitelist.ts",
-      "rotas": ["/admin/security"]
+      "rotas": [
+        "/admin/security"
+      ]
     },
     "useCreateWorkSchedule": {
       "arquivo": "src/hooks/useWorkSchedules.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "useDLPRedactionLogPage": {
       "arquivo": "src/hooks/useDLPRedactionLogPage.ts",
-      "rotas": ["/admin/dlp/redactions"]
+      "rotas": [
+        "/admin/dlp/redactions"
+      ]
     },
     "useDailyJourney": {
       "arquivo": "src/hooks/useDailyJourney.ts",
-      "rotas": ["/employees/:id"]
+      "rotas": [
+        "/employees/:id"
+      ]
     },
     "useDashboardLayout": {
       "arquivo": "src/hooks/useDashboardLayout.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/dashboard"
+      ]
+    },
+    "useDashboardNotifications": {
+      "arquivo": "src/hooks/useDashboardWidgets.ts",
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useDashboardStats": {
       "arquivo": "src/hooks/useDashboard.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/admin/departments/:id",
+        "/dashboard"
+      ]
+    },
+    "useDashboardTasks": {
+      "arquivo": "src/hooks/useDashboardWidgets.ts",
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useDeleteEmployee": {
       "arquivo": "src/hooks/useEmployees.ts",
-      "rotas": ["/employees", "/employees/:id"]
+      "rotas": [
+        "/employees",
+        "/employees/:id"
+      ]
     },
     "useDeleteMessageTemplate": {
       "arquivo": "src/hooks/useMessageTemplates.ts",
-      "rotas": ["/admin/message-templates"]
+      "rotas": [
+        "/admin/message-templates"
+      ]
     },
     "useDeleteRole": {
       "arquivo": "src/hooks/useGranularPermissions.ts",
-      "rotas": ["/admin/roles"]
+      "rotas": [
+        "/admin/roles"
+      ]
     },
     "useDeleteSubjectData": {
       "arquivo": "src/hooks/useDeleteSubjectData.ts",
-      "rotas": ["/employees/:id"]
+      "rotas": [
+        "/employees/:id"
+      ]
     },
     "useDeleteTeam": {
       "arquivo": "src/hooks/useTeams.ts",
-      "rotas": ["/admin/teams"]
+      "rotas": [
+        "/admin/teams"
+      ]
     },
     "useDeleteUser": {
       "arquivo": "src/hooks/useUsers.ts",
-      "rotas": ["/admin/users"]
+      "rotas": [
+        "/admin/users"
+      ]
     },
     "useDeleteViolationComment": {
       "arquivo": "src/hooks/useViolationComments.ts",
-      "rotas": ["/violations/:id"]
+      "rotas": [
+        "/violations/:id"
+      ]
     },
     "useDeleteWhitelistIP": {
       "arquivo": "src/hooks/useIPWhitelist.ts",
-      "rotas": ["/admin/security"]
+      "rotas": [
+        "/admin/security"
+      ]
     },
     "useDeleteWorkSchedule": {
       "arquivo": "src/hooks/useWorkSchedules.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "useDepartment": {
       "arquivo": "src/hooks/useDepartments.ts",
-      "rotas": ["/admin/departments/:id"]
+      "rotas": [
+        "/admin/departments/:id"
+      ]
     },
     "useDepartmentDistribution": {
       "arquivo": "src/hooks/useDashboard.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useDepartments": {
       "arquivo": "src/hooks/useDepartments.ts",
-      "rotas": ["/admin/departments"]
+      "rotas": [
+        "/admin/departments"
+      ]
     },
     "useDeviceDetection": {
       "arquivo": "src/hooks/useDeviceDetection.ts",
-      "rotas": ["/admin/security"]
+      "rotas": [
+        "/admin/security"
+      ]
     },
     "useDeviceStats": {
       "arquivo": "src/hooks/useDeviceStats.ts",
-      "rotas": ["/admin/mobile-monitoring"]
+      "rotas": [
+        "/admin/mobile-monitoring"
+      ]
     },
     "useDevicesPage": {
       "arquivo": "src/hooks/useDevicesPage.ts",
-      "rotas": ["/devices"]
+      "rotas": [
+        "/devices"
+      ]
     },
     "useDisputeMetrics": {
       "arquivo": "src/hooks/useDisputeMetrics.ts",
-      "rotas": ["/admin/dispute-metrics"]
+      "rotas": [
+        "/admin/dispute-metrics"
+      ]
     },
     "useDisputeSlaAlerts": {
       "arquivo": "src/hooks/useDisputeSlaAlerts.ts",
-      "rotas": ["/admin/dispute-metrics"]
+      "rotas": [
+        "/admin/dispute-metrics"
+      ]
     },
     "useDlpFingerprintsPage": {
       "arquivo": "src/hooks/useDlpFingerprintsPage.ts",
-      "rotas": ["/admin/dlp/fingerprints"]
+      "rotas": [
+        "/admin/dlp/fingerprints"
+      ]
     },
     "useDlpIncidentSummary": {
       "arquivo": "src/hooks/useSecurityPosture.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useDrDrills": {
       "arquivo": "src/hooks/useDisasterRecovery.ts",
-      "rotas": ["/admin/disaster-recovery"]
+      "rotas": [
+        "/admin/disaster-recovery"
+      ]
     },
     "useDrObjectives": {
       "arquivo": "src/hooks/useDisasterRecovery.ts",
-      "rotas": ["/admin/disaster-recovery"]
+      "rotas": [
+        "/admin/disaster-recovery"
+      ]
     },
     "useDuplicateMessageTemplate": {
       "arquivo": "src/hooks/useMessageTemplates.ts",
-      "rotas": ["/admin/message-templates"]
+      "rotas": [
+        "/admin/message-templates"
+      ]
     },
     "useEmployee": {
       "arquivo": "src/hooks/useEmployees.ts",
-      "rotas": ["/employees/:id"]
+      "rotas": [
+        "/employees/:id"
+      ]
     },
     "useEmployeeGamification": {
       "arquivo": "src/hooks/useEmployeeGamification.ts",
-      "rotas": ["/gamification"]
+      "rotas": [
+        "/gamification"
+      ]
     },
     "useEmployeeSchedule": {
       "arquivo": "src/hooks/useWorkSchedules.ts",
-      "rotas": ["/employees/:id"]
+      "rotas": [
+        "/employees/:id"
+      ]
     },
     "useEmployeeSchedules": {
       "arquivo": "src/hooks/useEmployeeSchedules.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "useEmployeeStats": {
       "arquivo": "src/hooks/useEmployees.ts",
-      "rotas": ["/employees/:id"]
+      "rotas": [
+        "/employees/:id"
+      ]
     },
     "useEmployees": {
       "arquivo": "src/hooks/useEmployees.ts",
@@ -5568,227 +6445,353 @@
     },
     "useEmployeesPage": {
       "arquivo": "src/hooks/useEmployeesPage.ts",
-      "rotas": ["/employees"]
+      "rotas": [
+        "/employees"
+      ]
     },
     "useEmpresasEspelho": {
       "arquivo": "src/hooks/useFontesEspelho.ts",
-      "rotas": ["/admin/fontes-sincronizacao"]
+      "rotas": [
+        "/admin/fontes-sincronizacao"
+      ]
     },
     "useEvidenceExports": {
       "arquivo": "src/hooks/useEvidenceExports.ts",
-      "rotas": ["/admin/forensics"]
+      "rotas": [
+        "/admin/forensics"
+      ]
     },
     "useExport": {
       "arquivo": "src/hooks/useExport.ts",
-      "rotas": ["/admin/users"]
+      "rotas": [
+        "/admin/users"
+      ]
     },
     "useFeatureFlagsPage": {
       "arquivo": "src/hooks/useFeatureFlagsPage.ts",
-      "rotas": ["/admin/feature-flags"]
+      "rotas": [
+        "/admin/feature-flags"
+      ]
     },
     "useFileTransfers": {
       "arquivo": "src/hooks/useFileTransfers.ts",
-      "rotas": ["/admin/file-transfers"]
+      "rotas": [
+        "/admin/file-transfers"
+      ]
     },
     "useFocusBlocks": {
       "arquivo": "src/hooks/useFocusTime.ts",
-      "rotas": ["/admin/focus-time"]
+      "rotas": [
+        "/admin/focus-time"
+      ]
     },
     "useFocusTime": {
       "arquivo": "src/hooks/useFocusTime.ts",
-      "rotas": ["/admin/focus-time"]
+      "rotas": [
+        "/admin/focus-time"
+      ]
     },
     "useFontesSyncRuns": {
       "arquivo": "src/hooks/useFontesEspelho.ts",
-      "rotas": ["/admin/fontes-sincronizacao"]
+      "rotas": [
+        "/admin/fontes-sincronizacao"
+      ]
     },
     "useGamificationPage": {
       "arquivo": "src/hooks/useGamificationPage.ts",
-      "rotas": ["/gamification"]
+      "rotas": [
+        "/gamification"
+      ]
     },
     "useGeoBlocking": {
       "arquivo": "src/hooks/useGeoBlocking.ts",
-      "rotas": ["/admin/security"]
+      "rotas": [
+        "/admin/security"
+      ]
     },
     "useGeofenceDashboardStats": {
       "arquivo": "src/hooks/useGeofenceDashboardStats.ts",
-      "rotas": ["/geofencing"]
+      "rotas": [
+        "/geofencing"
+      ]
     },
     "useGeofenceEvents": {
       "arquivo": "src/hooks/useGeofenceEvents.ts",
-      "rotas": ["/geofencing"]
+      "rotas": [
+        "/geofencing"
+      ]
     },
     "useGeofenceOccupancy": {
       "arquivo": "src/hooks/useGeofenceOccupancy.ts",
-      "rotas": ["/geofencing"]
+      "rotas": [
+        "/geofencing"
+      ]
     },
     "useGeofencePositionCheck": {
       "arquivo": "src/hooks/useGeofencePositionCheck.ts",
-      "rotas": ["/geofencing"]
+      "rotas": [
+        "/geofencing"
+      ]
     },
     "useGeofenceViolations": {
       "arquivo": "src/hooks/useGeofenceViolations.ts",
-      "rotas": ["/geofencing/alerts"]
+      "rotas": [
+        "/geofencing/alerts"
+      ]
     },
     "useGeofencingPage": {
       "arquivo": "src/hooks/useGeofencingPage.ts",
-      "rotas": ["/geofencing"]
+      "rotas": [
+        "/geofencing"
+      ]
     },
     "useIntegrations": {
       "arquivo": "src/hooks/useIntegrations.ts",
-      "rotas": ["/integrations", "/settings/integrations"]
+      "rotas": [
+        "/integrations",
+        "/settings/integrations"
+      ]
     },
     "useInternetAccessPage": {
       "arquivo": "src/hooks/useInternetAccessPage.ts",
-      "rotas": ["/internet-access"]
+      "rotas": [
+        "/internet-access"
+      ]
     },
     "useInviteUser": {
       "arquivo": "src/hooks/useUsers.ts",
-      "rotas": ["/admin/users/invite"]
+      "rotas": [
+        "/admin/users/invite"
+      ]
     },
     "useKeystrokeDetailsPage": {
       "arquivo": "src/hooks/useKeystrokeDetailsPage.ts",
-      "rotas": ["/admin/keystrokes"]
+      "rotas": [
+        "/admin/keystrokes"
+      ]
     },
     "useLiveViewReport": {
       "arquivo": "src/hooks/useLiveViewReport.ts",
-      "rotas": ["/admin/live-view-report"]
+      "rotas": [
+        "/admin/live-view-report"
+      ]
     },
     "useLiveViewSession": {
       "arquivo": "src/hooks/useLiveViewSession.ts",
-      "rotas": ["/agents/:agentId/live"]
+      "rotas": [
+        "/agents/:agentId/live"
+      ]
     },
     "useLocalStorage": {
       "arquivo": "src/hooks/useLocalStorage.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useMFA": {
       "arquivo": "src/hooks/useMFA.ts",
-      "rotas": ["/admin/security", "/settings", "/settings/security"]
+      "rotas": [
+        "/admin/security",
+        "/settings",
+        "/settings/security"
+      ]
     },
     "useMessageTemplates": {
       "arquivo": "src/hooks/useMessageTemplates.ts",
-      "rotas": ["/admin/message-templates"]
+      "rotas": [
+        "/admin/message-templates"
+      ]
     },
     "useMetrics": {
       "arquivo": "src/hooks/useMetrics.ts",
-      "rotas": ["/reports/metrics"]
+      "rotas": [
+        "/reports/metrics"
+      ]
     },
     "useMitreMappingPage": {
       "arquivo": "src/hooks/useMitreMappingPage.ts",
-      "rotas": ["/admin/mitre"]
+      "rotas": [
+        "/admin/mitre"
+      ]
     },
     "useMitreTechniques": {
       "arquivo": "src/hooks/useMitreTechniques.ts",
-      "rotas": ["/admin/mitre", "/admin/ueba/:employeeId"]
+      "rotas": [
+        "/admin/mitre",
+        "/admin/ueba/:employeeId"
+      ]
     },
     "useMobileMonitoringPage": {
       "arquivo": "src/hooks/useMobileMonitoringPage.ts",
-      "rotas": ["/admin/mobile-monitoring"]
+      "rotas": [
+        "/admin/mobile-monitoring"
+      ]
     },
     "useMonitoringPage": {
       "arquivo": "src/hooks/useMonitoringPage.ts",
-      "rotas": ["/monitoring"]
+      "rotas": [
+        "/monitoring"
+      ]
     },
     "useMonitoringPoliciesPage": {
       "arquivo": "src/hooks/useMonitoringPoliciesPage.ts",
-      "rotas": ["/admin/monitoring-policies"]
+      "rotas": [
+        "/admin/monitoring-policies"
+      ]
     },
     "useMyDsarRequests": {
       "arquivo": "src/hooks/useDsarRequests.ts",
-      "rotas": ["/compliance"]
+      "rotas": [
+        "/compliance"
+      ]
     },
     "useOcrTelemetria": {
       "arquivo": "src/hooks/useOcrTelemetria.ts",
-      "rotas": ["/monitoring"]
+      "rotas": [
+        "/monitoring"
+      ]
     },
     "useOvertimeNotifications": {
       "arquivo": "src/hooks/useOvertimeNotifications.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "useOvertimeRequests": {
       "arquivo": "src/hooks/useOvertimeRequests.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "usePWAPushNotifications": {
       "arquivo": "src/hooks/usePWAPushNotifications.ts",
-      "rotas": ["/settings", "/settings/notifications"]
+      "rotas": [
+        "/settings",
+        "/settings/notifications"
+      ]
     },
     "usePasswordResetRequests": {
       "arquivo": "src/hooks/usePasswordResetRequests.ts",
-      "rotas": ["/admin/security", "/forgot-password"]
+      "rotas": [
+        "/admin/security",
+        "/forgot-password"
+      ]
     },
     "usePendingAcknowledgments": {
       "arquivo": "src/hooks/usePolicyAckPendings.ts",
-      "rotas": ["/admin/acknowledgment-report"]
+      "rotas": [
+        "/admin/acknowledgment-report"
+      ]
     },
     "usePermissionsByModule": {
       "arquivo": "src/hooks/useGranularPermissions.ts",
-      "rotas": ["/admin/roles"]
+      "rotas": [
+        "/admin/roles"
+      ]
     },
     "usePlanChangeRequests": {
       "arquivo": "src/hooks/usePlanChangeRequests.ts",
-      "rotas": ["/settings/billing"]
+      "rotas": [
+        "/settings/billing"
+      ]
     },
     "usePolicies": {
       "arquivo": "src/hooks/usePolicies.ts",
-      "rotas": ["/settings"]
+      "rotas": [
+        "/settings"
+      ]
     },
     "usePolicyExemptionsPage": {
       "arquivo": "src/hooks/usePolicyExemptionsPage.ts",
-      "rotas": ["/admin/policy-exemptions"]
+      "rotas": [
+        "/admin/policy-exemptions"
+      ]
     },
     "useProcessFunnel": {
       "arquivo": "src/hooks/useProcessMining.ts",
-      "rotas": ["/admin/process-mining"]
+      "rotas": [
+        "/admin/process-mining"
+      ]
     },
     "useProcessPaths": {
       "arquivo": "src/hooks/useProcessMining.ts",
-      "rotas": ["/admin/process-mining"]
+      "rotas": [
+        "/admin/process-mining"
+      ]
     },
     "useProcessRisks": {
       "arquivo": "src/hooks/useProcessMining.ts",
-      "rotas": ["/admin/process-mining"]
+      "rotas": [
+        "/admin/process-mining"
+      ]
     },
     "useProcessRoi": {
       "arquivo": "src/hooks/useProcessMining.ts",
-      "rotas": ["/admin/process-mining"]
+      "rotas": [
+        "/admin/process-mining"
+      ]
     },
     "useProcessSettings": {
       "arquivo": "src/hooks/useProcessMining.ts",
-      "rotas": ["/admin/process-mining"]
+      "rotas": [
+        "/admin/process-mining"
+      ]
     },
     "useProductivityAnalytics": {
       "arquivo": "src/hooks/useAnalytics.ts",
-      "rotas": ["/analytics/productivity"]
+      "rotas": [
+        "/analytics/productivity"
+      ]
     },
     "useProductivityChart": {
       "arquivo": "src/hooks/useDashboard.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useProductivityData": {
       "arquivo": "src/hooks/useProductivityComparison.ts",
-      "rotas": ["/analytics/productivity"]
+      "rotas": [
+        "/analytics/productivity"
+      ]
     },
     "useProductivityDepartments": {
       "arquivo": "src/hooks/useProductivityComparison.ts",
-      "rotas": ["/analytics/productivity"]
+      "rotas": [
+        "/analytics/productivity"
+      ]
     },
     "useProductivityStats": {
       "arquivo": "src/hooks/useProductivityComparison.ts",
-      "rotas": ["/analytics/productivity"]
+      "rotas": [
+        "/analytics/productivity"
+      ]
     },
     "useProdutosEspelho": {
       "arquivo": "src/hooks/useFontesEspelho.ts",
-      "rotas": ["/admin/fontes-sincronizacao"]
+      "rotas": [
+        "/admin/fontes-sincronizacao"
+      ]
+    },
+    "useRateLimit": {
+      "arquivo": "src/hooks/useRateLimit.ts",
+      "rotas": [
+        "/monitoring"
+      ]
     },
     "useRateLimitAlerts": {
       "arquivo": "src/hooks/useRateLimitLogs.ts",
-      "rotas": ["/admin/rate-limits"]
+      "rotas": [
+        "/admin/rate-limits"
+      ]
     },
     "useRateLimitDashboardPage": {
       "arquivo": "src/hooks/useRateLimitDashboardPage.ts",
-      "rotas": ["/admin/rate-limits"]
+      "rotas": [
+        "/admin/rate-limits"
+      ]
     },
     "useRealtime": {
       "arquivo": "src/hooks/useRealtime.ts",
@@ -5804,185 +6807,294 @@
         "/work-schedules"
       ]
     },
+    "useReauthentication": {
+      "arquivo": "src/hooks/useReauthentication.ts",
+      "rotas": [
+        "/admin/security"
+      ]
+    },
     "useRecentActivity": {
       "arquivo": "src/hooks/useDashboard.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useRecentAlerts": {
       "arquivo": "src/hooks/useDashboard.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useRecentStationBlocks": {
       "arquivo": "src/hooks/useOvertimeRequests.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "useRecordBackupProbe": {
       "arquivo": "src/hooks/useDisasterRecovery.ts",
-      "rotas": ["/admin/disaster-recovery"]
+      "rotas": [
+        "/admin/disaster-recovery"
+      ]
     },
     "useRecordViolationAction": {
       "arquivo": "src/hooks/useViolationActions.ts",
-      "rotas": ["/violations/:id"]
+      "rotas": [
+        "/violations/:id"
+      ]
     },
     "useRecordingChunks": {
       "arquivo": "src/hooks/useRecordingSessions.ts",
-      "rotas": ["/admin/session-recordings"]
+      "rotas": [
+        "/admin/session-recordings"
+      ]
     },
     "useRecordingSessions": {
       "arquivo": "src/hooks/useRecordingSessions.ts",
-      "rotas": ["/admin/session-recordings"]
+      "rotas": [
+        "/admin/session-recordings"
+      ]
     },
     "useRecordingStorageCost": {
       "arquivo": "src/hooks/useRecordingStorageCost.ts",
-      "rotas": ["/admin/finops", "/admin/session-recordings"]
+      "rotas": [
+        "/admin/finops",
+        "/admin/session-recordings"
+      ]
     },
     "useRecordingTimeline": {
       "arquivo": "src/hooks/useRecordingSessions.ts",
-      "rotas": ["/admin/session-recordings"]
+      "rotas": [
+        "/admin/session-recordings"
+      ]
     },
     "useRegisterDrill": {
       "arquivo": "src/hooks/useDisasterRecovery.ts",
-      "rotas": ["/admin/disaster-recovery"]
+      "rotas": [
+        "/admin/disaster-recovery"
+      ]
     },
     "useRemoveEmployeeSchedule": {
       "arquivo": "src/hooks/useEmployeeSchedules.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "useRemoveTeamMember": {
       "arquivo": "src/hooks/useTeams.ts",
-      "rotas": ["/admin/teams/:id"]
+      "rotas": [
+        "/admin/teams/:id"
+      ]
     },
     "useReport": {
       "arquivo": "src/hooks/useReports.ts",
-      "rotas": ["/reports/:id"]
+      "rotas": [
+        "/reports/:id"
+      ]
     },
     "useReports": {
       "arquivo": "src/hooks/useReports.ts",
-      "rotas": ["/reports"]
+      "rotas": [
+        "/reports"
+      ]
     },
     "useReportsPage": {
       "arquivo": "src/hooks/useReportsPage.ts",
-      "rotas": ["/reports"]
+      "rotas": [
+        "/reports"
+      ]
     },
     "useRequestAcknowledgment": {
       "arquivo": "src/hooks/usePolicyAckPendings.ts",
-      "rotas": ["/admin/acknowledgment-report"]
+      "rotas": [
+        "/admin/acknowledgment-report"
+      ]
     },
     "useRequestDeviceLocation": {
       "arquivo": "src/hooks/useMobileDevices.ts",
-      "rotas": ["/admin/mobile-monitoring"]
+      "rotas": [
+        "/admin/mobile-monitoring"
+      ]
     },
     "useResolveDispute": {
       "arquivo": "src/hooks/useViolationDisputes.ts",
-      "rotas": ["/employees/:id", "/violations/:id"]
+      "rotas": [
+        "/employees/:id",
+        "/violations/:id"
+      ]
     },
     "useRetentionPoliciesPage": {
       "arquivo": "src/hooks/useRetentionPoliciesPage.ts",
-      "rotas": ["/admin/retention"]
+      "rotas": [
+        "/admin/retention"
+      ]
     },
     "useReviewOvertimeRequest": {
       "arquivo": "src/hooks/useOvertimeRequests.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "useReviewPlanChangeRequest": {
       "arquivo": "src/hooks/usePlanChangeRequests.ts",
-      "rotas": ["/admin/plan-requests"]
+      "rotas": [
+        "/admin/plan-requests"
+      ]
     },
     "useRiskScores": {
       "arquivo": "src/hooks/useRiskScores.ts",
-      "rotas": ["/admin/ueba/:employeeId"]
+      "rotas": [
+        "/admin/ueba/:employeeId"
+      ]
     },
     "useRolesWithPermissions": {
       "arquivo": "src/hooks/useGranularPermissions.ts",
-      "rotas": ["/admin/roles"]
+      "rotas": [
+        "/admin/roles"
+      ]
     },
     "useSIEMPage": {
       "arquivo": "src/hooks/useSIEMPage.ts",
-      "rotas": ["/admin/siem"]
+      "rotas": [
+        "/admin/siem"
+      ]
     },
     "useSalvarBenchmarkSettings": {
       "arquivo": "src/hooks/useBenchmarking.ts",
-      "rotas": ["/admin/benchmarking"]
+      "rotas": [
+        "/admin/benchmarking"
+      ]
     },
     "useSalvarProcessSettings": {
       "arquivo": "src/hooks/useProcessMining.ts",
-      "rotas": ["/admin/process-mining"]
+      "rotas": [
+        "/admin/process-mining"
+      ]
     },
     "useSavedFilters": {
       "arquivo": "src/hooks/useSavedFilters.ts",
-      "rotas": ["/analytics/productivity"]
+      "rotas": [
+        "/analytics/productivity"
+      ]
     },
     "useScheduledReportsPage": {
       "arquivo": "src/hooks/useScheduledReportsPage.ts",
-      "rotas": ["/reports/scheduled"]
+      "rotas": [
+        "/reports/scheduled"
+      ]
     },
     "useScreenCapturePrivacy": {
       "arquivo": "src/hooks/useScreenCapturePrivacy.ts",
-      "rotas": ["/admin/screen-capture-privacy"]
+      "rotas": [
+        "/admin/screen-capture-privacy"
+      ]
     },
     "useScreenshot": {
       "arquivo": "src/hooks/useScreenshots.ts",
-      "rotas": ["/screenshots/:id"]
+      "rotas": [
+        "/employees/:id",
+        "/screenshots/:id"
+      ]
     },
     "useScreenshots": {
       "arquivo": "src/hooks/useScreenshots.ts",
-      "rotas": ["/screenshots"]
+      "rotas": [
+        "/screenshots"
+      ]
     },
     "useSecurityNotifications": {
       "arquivo": "src/hooks/useSecurityNotifications.ts",
-      "rotas": ["/admin/security"]
+      "rotas": [
+        "/admin/security"
+      ]
     },
     "useSecurityScore": {
       "arquivo": "src/hooks/useSecurityScore.ts",
-      "rotas": ["/admin/security"]
+      "rotas": [
+        "/admin/security"
+      ]
     },
     "useSecurityViolations": {
       "arquivo": "src/hooks/useSecurityViolations.ts",
-      "rotas": ["/violations"]
+      "rotas": [
+        "/violations"
+      ]
     },
     "useSendPushNotification": {
       "arquivo": "src/hooks/useMobileDevices.ts",
-      "rotas": ["/admin/mobile-monitoring"]
+      "rotas": [
+        "/admin/mobile-monitoring"
+      ]
     },
     "useSensitiveKeywordsPage": {
       "arquivo": "src/hooks/useSensitiveKeywordsPage.ts",
-      "rotas": ["/admin/dlp/keywords"]
+      "rotas": [
+        "/admin/dlp/keywords"
+      ]
     },
     "useSessionManager": {
       "arquivo": "src/hooks/useSessionManager.ts",
-      "rotas": ["/settings/security"]
+      "rotas": [
+        "/settings/security"
+      ]
     },
     "useSmartRecommendationsPage": {
       "arquivo": "src/hooks/useSmartRecommendationsPage.ts",
-      "rotas": ["/ai/recommendations"]
+      "rotas": [
+        "/ai/recommendations"
+      ]
     },
     "useSsoProviders": {
       "arquivo": "src/hooks/useSsoProviders.ts",
-      "rotas": ["/admin/sso"]
+      "rotas": [
+        "/admin/sso"
+      ]
     },
     "useSubjectDataPreview": {
       "arquivo": "src/hooks/useDeleteSubjectData.ts",
-      "rotas": ["/employees/:id"]
+      "rotas": [
+        "/employees/:id"
+      ]
     },
     "useSubscription": {
       "arquivo": "src/hooks/useSubscription.ts",
-      "rotas": ["/settings/billing"]
+      "rotas": [
+        "/settings/billing"
+      ]
+    },
+    "useSystemStatus": {
+      "arquivo": "src/hooks/useDashboardWidgets.ts",
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useTeam": {
       "arquivo": "src/hooks/useTeams.ts",
-      "rotas": ["/admin/teams/:id"]
+      "rotas": [
+        "/admin/teams/:id"
+      ]
     },
     "useTeamMembers": {
       "arquivo": "src/hooks/useTeams.ts",
-      "rotas": ["/admin/teams/:id"]
+      "rotas": [
+        "/admin/teams/:id"
+      ]
     },
     "useTeamProductivityAverage": {
       "arquivo": "src/hooks/useTeamProductivityAverage.ts",
-      "rotas": ["/employees/:id"]
+      "rotas": [
+        "/employees/:id"
+      ]
     },
     "useTeams": {
       "arquivo": "src/hooks/useTeams.ts",
-      "rotas": ["/admin/teams", "/employees"]
+      "rotas": [
+        "/admin/teams",
+        "/employees"
+      ]
     },
     "useTheme": {
       "arquivo": "src/providers/ThemeProvider.tsx",
@@ -6051,6 +7163,7 @@
         "/attendance",
         "/auth",
         "/compliance",
+        "/dashboard",
         "/devices",
         "/docs/api",
         "/employees",
@@ -6085,135 +7198,205 @@
     },
     "useToggleMessageTemplate": {
       "arquivo": "src/hooks/useMessageTemplates.ts",
-      "rotas": ["/admin/message-templates"]
+      "rotas": [
+        "/admin/message-templates"
+      ]
     },
     "useTopApplications": {
       "arquivo": "src/hooks/useDashboard.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useTopRiskEmployees": {
       "arquivo": "src/hooks/useSecurityPosture.ts",
-      "rotas": ["/dashboard"]
+      "rotas": [
+        "/dashboard"
+      ]
     },
     "useTopRiskyUsers": {
       "arquivo": "src/hooks/useRiskScores.ts",
-      "rotas": ["/admin/ueba"]
+      "rotas": [
+        "/admin/ueba"
+      ]
     },
     "useTrendForecastPage": {
       "arquivo": "src/hooks/useTrendForecastPage.ts",
-      "rotas": ["/ai/trends"]
+      "rotas": [
+        "/ai/trends"
+      ]
     },
     "useTrendsAnalytics": {
       "arquivo": "src/hooks/useAnalytics.ts",
-      "rotas": ["/analytics/trends"]
+      "rotas": [
+        "/analytics/trends"
+      ]
     },
     "useUnassignDevice": {
       "arquivo": "src/hooks/useEmployees.ts",
-      "rotas": ["/employees"]
+      "rotas": [
+        "/employees"
+      ]
     },
     "useUpdateEmployee": {
       "arquivo": "src/hooks/useEmployees.ts",
-      "rotas": ["/employees", "/employees/:id"]
+      "rotas": [
+        "/employees",
+        "/employees/:id"
+      ]
     },
     "useUpdateMessageTemplate": {
       "arquivo": "src/hooks/useMessageTemplates.ts",
-      "rotas": ["/admin/message-templates"]
+      "rotas": [
+        "/admin/message-templates"
+      ]
     },
     "useUpdateMobileDevice": {
       "arquivo": "src/hooks/useMobileDevices.ts",
-      "rotas": ["/admin/mobile-monitoring"]
+      "rotas": [
+        "/admin/mobile-monitoring"
+      ]
     },
     "useUpdateProfile": {
       "arquivo": "src/hooks/useAuth.ts",
-      "rotas": ["/settings/profile"]
+      "rotas": [
+        "/settings/profile"
+      ]
     },
     "useUpdateRole": {
       "arquivo": "src/hooks/useGranularPermissions.ts",
-      "rotas": ["/admin/roles"]
+      "rotas": [
+        "/admin/roles"
+      ]
     },
     "useUpdateViolationComment": {
       "arquivo": "src/hooks/useViolationComments.ts",
-      "rotas": ["/violations/:id"]
+      "rotas": [
+        "/violations/:id"
+      ]
     },
     "useUpdateViolationStatus": {
       "arquivo": "src/hooks/useSecurityViolations.ts",
-      "rotas": ["/violations/:id"]
+      "rotas": [
+        "/violations/:id"
+      ]
     },
     "useUpdateWhitelistIP": {
       "arquivo": "src/hooks/useIPWhitelist.ts",
-      "rotas": ["/admin/security"]
+      "rotas": [
+        "/admin/security"
+      ]
     },
     "useUpdateWorkSchedule": {
       "arquivo": "src/hooks/useWorkSchedules.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "useUserDetail": {
       "arquivo": "src/hooks/useUsers.ts",
-      "rotas": ["/admin/users/:id"]
+      "rotas": [
+        "/admin/users/:id"
+      ]
     },
     "useUsers": {
       "arquivo": "src/hooks/useUsers.ts",
-      "rotas": ["/admin/users"]
+      "rotas": [
+        "/admin/users"
+      ]
     },
     "useVersions": {
       "arquivo": "src/hooks/useVersions.ts",
-      "rotas": ["/employees/:id"]
+      "rotas": [
+        "/employees/:id"
+      ]
     },
     "useViolation": {
       "arquivo": "src/hooks/useSecurityViolations.ts",
-      "rotas": ["/violations/:id"]
+      "rotas": [
+        "/violations/:id"
+      ]
     },
     "useViolationActions": {
       "arquivo": "src/hooks/useViolationActions.ts",
-      "rotas": ["/violations/:id"]
+      "rotas": [
+        "/violations/:id"
+      ]
     },
     "useViolationComments": {
       "arquivo": "src/hooks/useViolationComments.ts",
-      "rotas": ["/violations/:id"]
+      "rotas": [
+        "/violations/:id"
+      ]
     },
     "useViolationDisputes": {
       "arquivo": "src/hooks/useViolationDisputes.ts",
-      "rotas": ["/employees/:id", "/violations/:id"]
+      "rotas": [
+        "/employees/:id",
+        "/violations/:id"
+      ]
     },
     "useViolationRulesPage": {
       "arquivo": "src/hooks/useViolationRulesPage.ts",
-      "rotas": ["/admin/violation-rules"]
+      "rotas": [
+        "/admin/violation-rules"
+      ]
     },
     "useViolationsPage": {
       "arquivo": "src/hooks/useViolationsPage.ts",
-      "rotas": ["/violations"]
+      "rotas": [
+        "/violations"
+      ]
     },
     "useViolationsRealtime": {
       "arquivo": "src/hooks/useViolationsRealtime.ts",
-      "rotas": ["/violations"]
+      "rotas": [
+        "/violations"
+      ]
     },
     "useWebAuthn": {
       "arquivo": "src/hooks/useWebAuthn.ts",
-      "rotas": ["/admin/security"]
+      "rotas": [
+        "/admin/security"
+      ]
     },
     "useWeeklyProductivityInsights": {
       "arquivo": "src/hooks/useWeeklyProductivityInsights.ts",
-      "rotas": ["/analytics/productivity"]
+      "rotas": [
+        "/analytics/productivity"
+      ]
     },
     "useWeeklyProductivityRanking": {
       "arquivo": "src/hooks/useWeeklyProductivityRanking.ts",
-      "rotas": ["/analytics/productivity"]
+      "rotas": [
+        "/analytics/productivity"
+      ]
     },
     "useWhatsAppIntegrationPage": {
       "arquivo": "src/hooks/useWhatsAppIntegrationPage.ts",
-      "rotas": ["/integrations/whatsapp"]
+      "rotas": [
+        "/integrations/whatsapp"
+      ]
     },
     "useWhitelistedIPs": {
       "arquivo": "src/hooks/useIPWhitelist.ts",
-      "rotas": ["/admin/security"]
+      "rotas": [
+        "/admin/security"
+      ]
     },
     "useWorkSchedules": {
       "arquivo": "src/hooks/useWorkSchedules.ts",
-      "rotas": ["/employees/:id", "/work-schedules"]
+      "rotas": [
+        "/employees/:id",
+        "/work-schedules"
+      ]
     },
     "useWorkSchedulesPage": {
       "arquivo": "src/hooks/useWorkSchedulesPage.ts",
-      "rotas": ["/work-schedules"]
+      "rotas": [
+        "/work-schedules"
+      ]
     }
   },
   "problemas": [
