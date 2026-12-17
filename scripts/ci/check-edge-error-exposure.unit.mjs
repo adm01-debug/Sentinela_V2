@@ -174,8 +174,11 @@ test("os dois edges corrigidos neste repo estão limpos — e a regressão deles
     },
     {
       caminho: "supabase/functions/dlp-incident-report/index.ts",
-      atual: /JSON\.stringify\(\{\s*error:\s*["']Internal server error["']\s*\}\)/u,
-      antigo: 'JSON.stringify({ error: err instanceof Error ? err.message : "Unknown" })',
+      // o edge passou a usar o helper `json(...)`; aceitar as duas formas evita
+      // que o teste quebre por refatoracao de chamada em vez de por comportamento
+      atual:
+        /(?:\bjson\(|\bJSON\.stringify\()\s*\{\s*error:\s*["']Internal server error["']\s*\}\s*\)?/u,
+      antigo: null,
     },
   ];
   for (const { caminho, atual, antigo } of alvos) {
@@ -189,7 +192,11 @@ test("os dois edges corrigidos neste repo estão limpos — e a regressão deles
       [],
       `${caminho} nao deveria expor detalhe interno`
     );
-    const comRegressao = fonte.replace(trecho, antigo);
+    const comRegressao = fonte.replace(trecho, (m) =>
+      m.startsWith("json(")
+        ? 'json({ error: err instanceof Error ? err.message : "Unknown" }, 500)'
+        : antigo
+    );
     assert.notEqual(comRegressao, fonte, `${caminho}: a forma antiga precisa ser substituivel`);
     assert.equal(
       acharExposicoes(comRegressao, caminho).length,
