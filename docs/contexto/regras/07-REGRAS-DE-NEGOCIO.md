@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `333ef40503` · branch `main` · 2026-12-17 10:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ac13e359ea` · branch `main` · 2026-12-17 11:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2491,6 +2491,8 @@ _nenhum item encontrado_
 | `TETO_RESULTADOS` | `50` | `supabase/functions/natural-language-query/queryRules.ts` |
 | `TETO_RESULTADOS_PADRAO` | `20` | `supabase/functions/natural-language-query/queryRules.ts` |
 | `ASSUNTO_DISPOSITIVO` | `"Novo dispositivo detectado em sua conta"` | `supabase/functions/notify-new-device/deviceRules.ts` |
+| `LIMITE_PADRAO` | `100` | `supabase/functions/rate-limit-logs/logRules.ts` |
+| `LIMITE_MAXIMO` | `500` | `supabase/functions/rate-limit-logs/logRules.ts` |
 | `HST_TREES` | `50` | `supabase/functions/ri[REDACTED]/index.ts` |
 | `HST_DEPTH` | `8` | `supabase/functions/ri[REDACTED]/index.ts` |
 | `ALERT_DELTA_SIGMA` | `2` | `supabase/functions/ri[REDACTED]/riskRules.ts` |
@@ -3731,6 +3733,9 @@ _nenhum item encontrado_
 | * `notified_admin` deve refletir "algum canal entregou", nao so o e-mail. | `supabase/functions/process-violation-alert/violationRules.ts` |
 | Violacao sem empresa identificada nao pode vazar para webhook de empresa. | `supabase/functions/process-violation-alert/violationRules.ts` |
 | * rate_limit_logs e somente service_role por RLS (USING (false)), entao o | `supabase/functions/rate-limit-logs/index.ts` |
+| GET passa a ler a query: antes os filtros vinham somente do corpo e um | `supabase/functions/rate-limit-logs/index.ts` |
+| - **Data sem validacao.** `from`/`to` iam direto para `.gte/.lte`; uma data | `supabase/functions/rate-limit-logs/logRules.ts` |
+| * `limit` numerico dentro da faixa; lixo cai no padrao. */ | `supabase/functions/rate-limit-logs/logRules.ts` |
 | no vetor, em vez de zero, que o HST leria como desvio maximo. | `supabase/functions/ri[REDACTED]/index.ts` |
 | * Intervalo minimo entre o score anterior e o atual para alertar. */ | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | dado minimo nao existe -- melhor nao alertar do que mandar e tomar 400. | `supabase/functions/ri[REDACTED]/riskRules.ts` |
@@ -3775,7 +3780,4 @@ _nenhum item encontrado_
 | Severidade ausente/invalida nao pode sumir do relatorio: antes ela era | `supabase/functions/slack-weekly-digest/index.ts` |
 | * Limite pedido. | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | * `slice(0, limit)` recebia o valor cru do corpo: `NaN` devolvia lista vazia | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| * O erro do `upsert` NAO pode ser engolido: um lote inteiro de 500 linhas cai | `supabase/functions/sync-fonte-externa/index.ts` |
-| (JSONB array), obrigando o Sentinela a reimplementar a regra de negocio | `supabase/functions/sync-fonte-externa/index.ts` |
-| * Um CPF so com digitos repetidos (`000.000.000-00`, `111...`) passa na regra | `supabase/functions/sync-fonte-externa/syncRules.ts` |
-| … +11 linhas — lista completa em `context.json` | |
+| … +15 linhas — lista completa em `context.json` | |
