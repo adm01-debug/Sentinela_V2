@@ -172,7 +172,11 @@ export async function handleRequest(req: Request): Promise<Response> {
     return createValidationErrorResponse(validationResult.error, validationResult.details, corsHeaders);
   }
 
-  const { location, apps, timestamp } = validationResult.data;
+  const { location, apps, timestamp } = validationResult.data as {
+    location?: { latitude: number; longitude: number };
+    apps?: Array<{ package_name: string; app_name: string; usage_time?: number }>;
+    timestamp?: string;
+  };
 
   // Use authenticated values - IGNORE client-provided employee_id/device_id
   const employeeName = authenticatedAgent.employee_name || 'Unknown';
@@ -223,6 +227,7 @@ export async function handleRequest(req: Request): Promise<Response> {
       .insert({ ...devicePayload, device_model: nomeDoAparelho(authenticatedAgent.device_name, authenticatedAgent.key_name) })
       .select('id')
       .single();
+    console.log('DEBUG INSERT', JSON.stringify(inserido), error?.code ?? 'sem-erro');
     if (error || !inserido) {
       console.error('mobile-collector: falha ao registrar aparelho', error?.code ?? '');
       return json({ error: 'device_register_failed' }, 500);
@@ -238,7 +243,7 @@ export async function handleRequest(req: Request): Promise<Response> {
     if (error) {
       // Antes o insert falhava sem checagem: o app recebia success e a tela de
       // monitoramento nunca mostrava a atividade.
-      console.error('mobile-collector: falha ao gravar atividades', error.code ?? '');
+      console.error('mobile-collector: falha ao gravar atividades', error.code ?? '', error.message ?? '');
       return json({ error: 'activity_insert_failed' }, 500);
     }
   }
