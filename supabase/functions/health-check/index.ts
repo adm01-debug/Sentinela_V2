@@ -152,7 +152,10 @@ serve(async (req) => {
       }
 
       healthStatus.status = estadoDaPlataforma(estados);
-      healthStatus.checks.functions = { status: "healthy" };
+      // A edge respondendo ja prova o proprio runtime; o campo existe so para o
+      // painel de detalhe (`detailed`) e era fixo antes porque nao havia nada
+      // melhor para medir aqui.
+      if (detailed) healthStatus.checks.functions = { status: "healthy" };
     }
 
     return json(healthStatus, statusHttpDoEstado(healthStatus.status));
