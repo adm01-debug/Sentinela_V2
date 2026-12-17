@@ -1,0 +1,33 @@
+name: Sonda CDN
+
+on:
+  push:
+    branches: [copilot/chore-remove-debounce-duplicado-1229]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch zod 5x e hash
+        run: |
+          for i in 1 2 3 4 5; do
+            curl -sL "https://esm.sh/zod@3.22.4/denonext/zod.mjs" -o /tmp/z$i.mjs
+            echo "run $i: $(sha256sum /tmp/z$i.mjs) bytes=$(wc -c < /tmp/z$i.mjs)"
+          done
+          echo "shim esm.sh/zod@3.22.4:"
+          curl -sL "https://esm.sh/zod@3.22.4" | tee /tmp/shim.js
+          echo "sha shim: $(sha256sum /tmp/shim.js)"
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        with:
+          deno-version: v2.9.8
+      - name: Deno cache do zod contra o lock
+        run: |
+          deno --version
+          deno cache --node-modules-dir=none https://esm.sh/zod@3.22.4 2>&1 | tail -20 || true
+          echo "=== lock alterado?"
+          git diff --stat deno.lock
+          git diff deno.lock | head -40
