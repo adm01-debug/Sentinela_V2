@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d061df9db3` · branch `main` · 2026-12-17 11:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b7e4388c7` · branch `main` · 2026-12-17 11:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1009,7 +1009,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `step` | `qrcode` | compara | `src/components/MFAEnroll.tsx` |
 | `step` | `verify` | compara | `src/components/security/MFAPhoneEnroll.tsx` |
 | `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/index.ts`<br>`supabase/functions/admin-remove-user/index.ts`<br>`supabase/functions/delete-user-data/index.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +16 |
+| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +15 |
 | `role` | `inactive` | compara, escreve | `supabase/functions/scim-v2/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
 | `role` | `object` | compara | `src/pages/UsersPage.tsx` |
 | `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
@@ -1242,6 +1242,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AlertLocale | pt-BR \| en-US \| es | `supabase/functions/_shared/violationEmail.ts` |
 | AcaoDeReconhecimento | notified \| acknowledged | `supabase/functions/acknowledge-violation/ackRules.ts` |
 | DecisaoDeEscopo | ok \| other_company \| unscoped_employee | `supabase/functions/award-gamification-points/gamificationRules.ts` |
+| PAPEIS_DE_ADMIN | "admin", "Admin" | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | SituacaoAlvo | ok \| vazio \| truncado \| erro | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
 | SeveridadeContestacao | warning \| critical \| breached | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | RECURSOS_PERMITIDOS | "employees", "activities", "violations", "devices", "keystroke_logs", "click_logs", | `supabase/functions/export-data/exportRules.ts` |
@@ -2207,7 +2208,7 @@ _nenhum item encontrado_
   ```
 - **canTargetOthers(admin: SupabaseClient, userId: string)** — `supabase/functions/send-push-notification/index.ts`
   ```
-  const { data, error } = await admin .from("user_roles") .select("role") .eq("user_id", userId) .in("role", ELEVATED_ROLES) .limit(1); if (error) return false; return (data?.length ?? 0) > 0;
+  const { data, error } = await admin .from("user_roles") .select("role") .eq("user_id", userId) .in("role", PAPEIS_ELEVADOS) .limit(1); if (error) return false; return (data?.length ?? 0) > 0;
   ```
 - **tagValida(tag: string | null | undefined)** — `supabase/functions/send-push-notification/pushRules.ts`
   ```
@@ -3661,6 +3662,7 @@ _nenhum item encontrado_
 | zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem | `supabase/functions/admin-remove-user/behavior_test.ts` |
 | na validacao, antes de chegar ao switch. | `supabase/functions/agent-collector/contract_test.ts` |
 | VALIDATION SCHEMAS | `supabase/functions/agent-collector/index.ts` |
+| consulta aborta com 22P02, derrubando a checagem de permissao inteira. | `supabase/functions/award-gamification-points/gamificationRules_test.ts` |
 | desse bloco, nao o maximo global. | `supabase/functions/behavior-pattern/patternRules.ts` |
 | a regra disparava sozinha (falso positivo de "burnout"). Agora a comparacao | `supabase/functions/behavior-pattern/patternRules.ts` |
 | * Mantem apenas as linhas cujo `employee_name` e do colaborador. */ | `supabase/functions/behavioral-baseline-builder/baselineRules.ts` |
@@ -3790,5 +3792,4 @@ _nenhum item encontrado_
 | A DLQ nao tem company_id: entra apenas no digest global. | `supabase/functions/slack-weekly-digest/index.ts` |
 | Severidade ausente/invalida nao pode sumir do relatorio: antes ela era | `supabase/functions/slack-weekly-digest/index.ts` |
 | * Limite pedido. | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| * `slice(0, limit)` recebia o valor cru do corpo: `NaN` devolvia lista vazia | `supabase/functions/smart-recommendations/recommendationRules.ts` |
-| … +17 linhas — lista completa em `context.json` | |
+| … +18 linhas — lista completa em `context.json` | |
