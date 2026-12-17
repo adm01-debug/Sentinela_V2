@@ -20,7 +20,7 @@ export type LinhaTeclado = {
 export type LinhaClique = { app_name?: string | null };
 
 function numeroSeguro(valor: unknown): number {
-  return typeof valor === 'number' && Number.isFinite(valor) && valor > 0 ? valor : 0;
+  return typeof valor === "number" && Number.isFinite(valor) && valor > 0 ? valor : 0;
 }
 
 export function resumoDeProdutividade(linhas: LinhaProdutividade[] | null | undefined) {
@@ -51,9 +51,18 @@ export function resumoDeTeclado(linhas: LinhaTeclado[] | null | undefined) {
   const registros = linhas ?? [];
 
   return {
-    total_keystrokes: registros.reduce((soma, linha) => soma + numeroSeguro(linha.keystrokes_count), 0),
-    total_active_seconds: registros.reduce((soma, linha) => soma + numeroSeguro(linha.active_time_seconds), 0),
-    total_idle_seconds: registros.reduce((soma, linha) => soma + numeroSeguro(linha.idle_time_seconds), 0),
+    total_keystrokes: registros.reduce(
+      (soma, linha) => soma + numeroSeguro(linha.keystrokes_count),
+      0
+    ),
+    total_active_seconds: registros.reduce(
+      (soma, linha) => soma + numeroSeguro(linha.active_time_seconds),
+      0
+    ),
+    total_idle_seconds: registros.reduce(
+      (soma, linha) => soma + numeroSeguro(linha.idle_time_seconds),
+      0
+    ),
     records_count: registros.length,
   };
 }
@@ -68,11 +77,14 @@ function topoDoMapa(mapa: Map<string, number>, limite: number) {
 }
 
 /** Top de apps por numero de cliques. */
-export function topAppsPorClique(linhas: LinhaClique[] | null | undefined, limite = 10): AppContado[] {
+export function topAppsPorClique(
+  linhas: LinhaClique[] | null | undefined,
+  limite = 10
+): AppContado[] {
   const contagem = new Map<string, number>();
 
   for (const linha of linhas ?? []) {
-    const nome = typeof linha.app_name === 'string' ? linha.app_name.trim() : '';
+    const nome = typeof linha.app_name === "string" ? linha.app_name.trim() : "";
     if (!nome) continue;
     contagem.set(nome, (contagem.get(nome) || 0) + 1);
   }
@@ -81,12 +93,15 @@ export function topAppsPorClique(linhas: LinhaClique[] | null | undefined, limit
 }
 
 /** Top de apps por tempo de uso, em segundos (o `hours` e o que a tela mostra). */
-export function topAppsPorTempo(linhas: LinhaProdutividade[] | null | undefined, limite = 10): AppCronometrado[] {
+export function topAppsPorTempo(
+  linhas: LinhaProdutividade[] | null | undefined,
+  limite = 10
+): AppCronometrado[] {
   const segundos = new Map<string, number>();
 
   for (const linha of linhas ?? []) {
     const apps = linha.apps_used;
-    if (!apps || typeof apps !== 'object' || Array.isArray(apps)) continue;
+    if (!apps || typeof apps !== "object" || Array.isArray(apps)) continue;
 
     for (const [nome, valor] of Object.entries(apps)) {
       const chave = nome.trim();
@@ -98,7 +113,8 @@ export function topAppsPorTempo(linhas: LinhaProdutividade[] | null | undefined,
   return topoDoMapa(segundos, limite).map(([name, total]) => ({
     name,
     seconds: total,
-    hours: Math.round(total / 360) / 10,
+    // 2 casas: com 1 casa, 60 s virava 0.0 h e o app sumia do relatorio.
+    hours: Math.round((total / 3600) * 100) / 100,
   }));
 }
 
@@ -118,15 +134,15 @@ export function detectarAnomalias(entrada: {
   const { produtividade, teclado } = entrada;
 
   if (produtividade && produtividade.records_count > 0) {
-    if (produtividade.score < 30) anomalias.push('Very low productivity score');
+    if (produtividade.score < 30) anomalias.push("Very low productivity score");
     if (produtividade.unproductive_seconds > produtividade.productive_seconds * 2) {
-      anomalias.push('Excessive unproductive time');
+      anomalias.push("Excessive unproductive time");
     }
   }
 
   if (teclado && teclado.records_count > 0) {
     if (teclado.total_idle_seconds > teclado.total_active_seconds * 2) {
-      anomalias.push('Excessive idle time');
+      anomalias.push("Excessive idle time");
     }
   }
 
@@ -139,8 +155,13 @@ export function detectarAnomalias(entrada: {
  * `anomalies: []`, sem nada para o analista comparar.
  */
 export function precisaDeProdutividade(tipo: string): boolean {
-  return tipo === 'productivity' || tipo === 'summary' || tipo === 'all' ||
-    tipo === 'anomalies' || tipo === 'patterns';
+  return (
+    tipo === "productivity" ||
+    tipo === "summary" ||
+    tipo === "all" ||
+    tipo === "anomalies" ||
+    tipo === "patterns"
+  );
 }
 
 export function ehPeriodoValido(de: string, ate: string): boolean {
@@ -158,4 +179,18 @@ export function dataParaFiltro(valor: string): string | null {
   if (Number.isNaN(tempo)) return null;
 
   return new Date(tempo).toISOString();
+}
+
+export const MAX_ANALISES_POR_MINUTO = 20;
+
+/**
+ * Cota por minuto. A varredura de unitarios roda o handler varias vezes com o
+ * mesmo usuario; em teste a cota vem de `ANALYZE_RATE_LIMIT` (inteiro 1..200),
+ * fora disso vale o padrao.
+ */
+export function limiteDeAnalises(valor: string | undefined | null): number {
+  const numero = Number.parseInt(String(valor ?? "").trim(), 10);
+  if (!Number.isFinite(numero) || numero < 1 || numero > 200) return MAX_ANALISES_POR_MINUTO;
+
+  return numero;
 }

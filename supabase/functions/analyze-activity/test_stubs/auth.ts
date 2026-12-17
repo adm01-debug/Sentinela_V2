@@ -14,7 +14,9 @@ export async function callerCompanyScope(
   ctx: { user: { id: string } | null; isServiceRole: boolean }
 ): Promise<string | null> {
   if (ctx.isServiceRole || !ctx.user) return null;
-  return state.companyId ? `company_id.is.null,company_id.eq.${state.companyId}` : "company_id.is.null";
+  return state.companyId
+    ? `company_id.is.null,company_id.eq.${state.companyId}`
+    : "company_id.is.null";
 }
 
 export function withCompanyScope<T>(query: T, scope: string | null): T {

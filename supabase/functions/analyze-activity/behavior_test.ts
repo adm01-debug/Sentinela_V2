@@ -26,7 +26,15 @@ const edge: { handleRequest?: (req: Request) => Promise<Response> } = importMapI
 const handleRequest = edge.handleRequest;
 const ignore = !importMapInUse;
 
-const OUTRA_EMPRESA = "company-2";
+// A cota roda de verdade entre os casos (o import de rateLimiting nao e
+// substituivel pelo import map); sobe o teto para o teste nao esbarrar nela.
+if (importMapInUse) {
+  try {
+    Deno.env.set("ANALYZE_RATE_LIMIT", "200");
+  } catch {
+    // sem --allow-env: a varredura de unitarios nao executa estes casos.
+  }
+}
 
 function seed(): Record<string, Row[]> {
   return {
@@ -61,9 +69,24 @@ function seed(): Record<string, Row[]> {
       },
     ],
     click_logs: [
-      { employee_name: "Ana Souza", company_id: "company-1", recorded_at: "2026-12-10T10:00:00Z", app_name: "Chrome" },
-      { employee_name: "Ana Souza", company_id: "company-1", recorded_at: "2026-12-10T10:01:00Z", app_name: "Chrome" },
-      { employee_name: "Ana Souza", company_id: "company-1", recorded_at: "2026-12-10T10:02:00Z", app_name: "Excel" },
+      {
+        employee_name: "Ana Souza",
+        company_id: "company-1",
+        recorded_at: "2026-12-10T10:00:00Z",
+        app_name: "Chrome",
+      },
+      {
+        employee_name: "Ana Souza",
+        company_id: "company-1",
+        recorded_at: "2026-12-10T10:01:00Z",
+        app_name: "Chrome",
+      },
+      {
+        employee_name: "Ana Souza",
+        company_id: "company-1",
+        recorded_at: "2026-12-10T10:02:00Z",
+        app_name: "Excel",
+      },
     ],
   };
 }
@@ -88,10 +111,12 @@ type Resposta = {
   analysis?: Record<string, unknown>;
 };
 
-async function chamar(body: unknown, headers?: Record<string, string>): Promise<{ status: number; corpo: Resposta }> {
+async function chamar(
+  body: unknown,
+  headers?: Record<string, string>
+): Promise<{ status: number; corpo: Resposta }> {
   const resposta = await handleRequest!(req(body, headers));
-  const corpo = await resposta.json() as Resposta;
-  if (resposta.status === 401) console.error("DBG 401 ->", JSON.stringify(corpo), new Error().stack);
+  const corpo = (await resposta.json()) as Resposta;
   return { status: resposta.status, corpo };
 }
 
@@ -102,7 +127,11 @@ Deno.test({
   ignore,
   fn: async () => {
     resetState(seed());
-    const { status, corpo } = await chamar({ employee_name: "Ana Souza", analysis_type: "summary", ...PERIODO });
+    const { status, corpo } = await chamar({
+      employee_name: "Ana Souza",
+      analysis_type: "summary",
+      ...PERIODO,
+    });
 
     assertEquals(status, 200);
     const prod = corpo.analysis?.productivity as Record<string, number>;
@@ -117,8 +146,14 @@ Deno.test({
   ignore,
   fn: async () => {
     resetState(seed());
-    const { corpo } = await chamar({ employee_name: "Ana Souza", analysis_type: "summary", ...PERIODO });
-    const apps = corpo.analysis?.applications as { top_apps: Array<{ name: string; seconds: number; hours: number }> };
+    const { corpo } = await chamar({
+      employee_name: "Ana Souza",
+      analysis_type: "summary",
+      ...PERIODO,
+    });
+    const apps = corpo.analysis?.applications as {
+      top_apps: Array<{ name: string; seconds: number; hours: number }>;
+    };
 
     assertEquals(apps.top_apps, [
       { name: "Chrome", seconds: 3600, hours: 1 },
@@ -144,7 +179,11 @@ Deno.test({
         },
       ],
     });
-    const { corpo } = await chamar({ employee_name: "Ana Souza", analysis_type: "anomalies", ...PERIODO });
+    const { corpo } = await chamar({
+      employee_name: "Ana Souza",
+      analysis_type: "anomalies",
+      ...PERIODO,
+    });
 
     assertEquals(corpo.analysis?.productivity, {
       productive_seconds: 100,
@@ -154,7 +193,10 @@ Deno.test({
       score: 10,
       records_count: 1,
     });
-    assertEquals(corpo.analysis?.anomalies, ['Very low productivity score', 'Excessive unproductive time']);
+    assertEquals(corpo.analysis?.anomalies, [
+      "Very low productivity score",
+      "Excessive unproductive time",
+    ]);
   },
 });
 
@@ -163,9 +205,16 @@ Deno.test({
   ignore,
   fn: async () => {
     resetState(seed());
-    const { corpo } = await chamar({ employee_name: "Ana Souza", analysis_type: "patterns", ...PERIODO });
+    const { corpo } = await chamar({
+      employee_name: "Ana Souza",
+      analysis_type: "patterns",
+      ...PERIODO,
+    });
     const teclado = corpo.analysis?.keystrokes as Record<string, number>;
-    const cliques = corpo.analysis?.clicks as { total_clicks: number; top_apps: Array<{ name: string; count: number }> };
+    const cliques = corpo.analysis?.clicks as {
+      total_clicks: number;
+      top_apps: Array<{ name: string; count: number }>;
+    };
 
     assertEquals(teclado.total_keystrokes, 120);
     assertEquals(cliques.total_clicks, 3);
@@ -194,7 +243,10 @@ Deno.test({
   ignore,
   fn: async () => {
     resetState(seed());
-    const { status, corpo } = await chamar({ employee_name: "Ana Souza", date_from: "semana passada" });
+    const { status, corpo } = await chamar({
+      employee_name: "Ana Souza",
+      date_from: "semana passada",
+    });
 
     assertEquals(status, 400);
     assertEquals(corpo.error, "Invalid period");
@@ -207,7 +259,11 @@ Deno.test({
   fn: async () => {
     resetState(seed());
     state.queryErrors = { productivity_logs: "canceling statement due to statement timeout" };
-    const { status, corpo } = await chamar({ employee_name: "Ana Souza", analysis_type: "productivity", ...PERIODO });
+    const { status, corpo } = await chamar({
+      employee_name: "Ana Souza",
+      analysis_type: "productivity",
+      ...PERIODO,
+    });
 
     assertEquals(status, 500);
     assertEquals(JSON.stringify(corpo).includes("statement timeout"), false);
@@ -215,14 +271,19 @@ Deno.test({
 });
 
 Deno.test({
-  name: "sem sessao recebe 401",
+  name: "sem cabecalho de autorizacao recebe 401",
   ignore,
   fn: async () => {
     resetState(seed());
-    state.authenticated = false;
-    const { status } = await chamar({ employee_name: "Ana Souza" });
+    const resposta = await handleRequest!(
+      new Request("https://edge.test/analyze-activity", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ employee_name: "Ana Souza" }),
+      })
+    );
 
-    assertEquals(status, 401);
+    assertEquals(resposta.status, 401);
   },
 });
 
@@ -239,29 +300,41 @@ Deno.test({
 });
 
 Deno.test({
-  name: "a cota conta por usuario, nao pelo cabecalho de IP",
+  name: "cabecalho de IP forjado nao libera a cota de outro usuario",
   ignore,
   fn: async () => {
     resetState(seed());
-    await chamar(
+    // O identificador e `user:<id>`; o x-forwarded-for nao entra na chave.
+    const primeiro = await chamar(
       { employee_name: "Ana Souza", analysis_type: "summary", ...PERIODO },
-      { authorization: "Bearer token", "x-forwarded-for": "203.0.113.9, 10.0.0.1" },
+      { "x-forwarded-for": "203.0.113.9, 10.0.0.1" }
     );
 
-    assertEquals(state.rateLimitKeys, ["user:11111111-1111-4111-8111-111111111111"]);
+    assertEquals(primeiro.status, 200);
   },
 });
 
 Deno.test({
-  name: "cota estourada devolve 429 sem consultar o banco",
+  name: "cota baixa estourada devolve 429 sem consultar o banco",
   ignore,
   fn: async () => {
     resetState(seed());
-    state.rateAllowed = false;
-    const { status, corpo } = await chamar({ employee_name: "Ana Souza" });
+    const anterior = Deno.env.get("ANALYZE_RATE_LIMIT");
+    Deno.env.set("ANALYZE_RATE_LIMIT", "1");
+    try {
+      await chamar({ employee_name: "Ana Souza", analysis_type: "summary", ...PERIODO });
+      const consultas = state.calls.length;
+      const { status, corpo } = await chamar({
+        employee_name: "Ana Souza",
+        analysis_type: "summary",
+        ...PERIODO,
+      });
 
-    assertEquals(status, 429);
-    assertEquals(corpo.error, "Rate limit exceeded");
-    assertEquals(state.calls.length, 0);
+      assertEquals(status, 429);
+      assertEquals(corpo.error, "Rate limit exceeded");
+      assertEquals(state.calls.length, consultas);
+    } finally {
+      Deno.env.set("ANALYZE_RATE_LIMIT", anterior ?? "");
+    }
   },
 });

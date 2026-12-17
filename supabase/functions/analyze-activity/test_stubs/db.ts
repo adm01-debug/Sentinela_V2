@@ -16,8 +16,6 @@ export const state: {
   serviceRole: boolean;
   userId: string;
   companyId: string | null;
-  rateAllowed: boolean;
-  rateLimitKeys: string[];
   queryErrors: Record<string, string>;
 } = {
   tables: {},
@@ -26,8 +24,6 @@ export const state: {
   serviceRole: false,
   userId: "11111111-1111-4111-8111-111111111111",
   companyId: "company-1",
-  rateAllowed: true,
-  rateLimitKeys: [],
   queryErrors: {},
 };
 
@@ -52,7 +48,8 @@ function matchesScope(row: Row, scope: string | null) {
   return empresa === alvo;
 }
 
-function query(table: string, columns: string) {
+function query(table: string) {
+  let columns = "*";
   const filters: Array<[string, unknown]> = [];
   let scope: string | null = null;
 
@@ -62,10 +59,11 @@ function query(table: string, columns: string) {
     return (state.tables[table] ?? []).filter((row) => {
       if (!matchesScope(row, scope)) return false;
       return filters.every(([column, value]) => {
-        const atual = row[column];
-        if (column.endsWith("_gte")) return String(atual ?? "") >= String(value ?? "");
-        if (column.endsWith("_lte")) return String(atual ?? "") <= String(value ?? "");
-        return String(atual ?? "") === String(value ?? "");
+        const [campo, operador] = column.split("|");
+        const atual = String(row[campo] ?? "");
+        if (operador === "gte") return atual >= String(value ?? "");
+        if (operador === "lte") return atual <= String(value ?? "");
+        return atual === String(value ?? "");
       });
     });
   };
@@ -75,9 +73,13 @@ function query(table: string, columns: string) {
       state.calls.push({ table, columns, filters: [...filters], scope });
       const erro = state.queryErrors[table];
       const data = erro ? null : avaliar();
-      return Promise.resolve({ data, error: erro ? { message: erro } : null }).then(resolve, reject);
+      return Promise.resolve({ data, error: erro ? { message: erro } : null }).then(
+        resolve,
+        reject
+      );
     },
-    select() {
+    select(colunas?: string) {
+      if (typeof colunas === "string") columns = colunas;
       return builder;
     },
     eq(column: string, value: unknown) {
@@ -85,11 +87,11 @@ function query(table: string, columns: string) {
       return builder;
     },
     gte(column: string, value: unknown) {
-      filters.push([`${column}_gte`, value]);
+      filters.push([`${column}|gte`, value]);
       return builder;
     },
     lte(column: string, value: unknown) {
-      filters.push([`${column}_lte`, value]);
+      filters.push([`${column}|lte`, value]);
       return builder;
     },
     or(expressao: string) {
@@ -103,9 +105,7 @@ function query(table: string, columns: string) {
 
 export function createClient() {
   return {
-    from: (table: string) => ({
-      select: (columns: string) => query(table, columns),
-    }),
+    from: (table: string) => query(table),
     rpc: (fn: string) =>
       Promise.resolve({ data: fn === "get_user_company_id" ? state.companyId : null, error: null }),
     // `_shared/auth.ts` real: valida o JWT de usuario e prova a service_role
