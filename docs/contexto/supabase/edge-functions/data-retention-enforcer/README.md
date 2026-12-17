@@ -4,7 +4,7 @@
 |---|---|
 | nome | data-retention-enforcer |
 | status | ACTIVE |
-| versão | 239 |
+| versão | 243 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/data-retention-enforcer/index.ts |
 | import_map |  |

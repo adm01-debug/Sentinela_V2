@@ -4,7 +4,7 @@
 |---|---|
 | nome | notify-new-device |
 | status | ACTIVE |
-| versão | 464 |
+| versão | 468 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/notify-new-device/index.ts |
 | import_map |  |
