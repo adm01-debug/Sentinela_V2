@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { ErrorFallback } from "@/components/ui/ErrorFallback";
-import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { LoadingOverlay } from "@/components/ui/LoadingStates";
 
 describe("estados de erro e carregamento", () => {
   it("ErrorFallback nao renderiza texto placeholder e traz acao de tentar de novo", () => {

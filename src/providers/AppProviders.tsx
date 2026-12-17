@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
+import { AnalyticsProvider } from "./AnalyticsProvider";
 import { AuthProvider } from "./AuthProvider";
 import { AuthDependentProviders } from "./AuthDependentProviders";
 import { ErrorBoundary } from "@/lib/error-handling";
@@ -15,11 +16,13 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <ScrollToTop />
-          <ThemeProvider defaultTheme="system">
-            <AuthProvider>
-              <AuthDependentProviders>{children}</AuthDependentProviders>
-            </AuthProvider>
-          </ThemeProvider>
+          <AnalyticsProvider>
+            <ThemeProvider defaultTheme="system">
+              <AuthProvider>
+                <AuthDependentProviders>{children}</AuthDependentProviders>
+              </AuthProvider>
+            </ThemeProvider>
+          </AnalyticsProvider>
           <Toaster position="top-right" />
         </BrowserRouter>
       </QueryClientProvider>

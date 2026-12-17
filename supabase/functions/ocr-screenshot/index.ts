@@ -39,7 +39,7 @@ const OCRRequestSchema = z
 // Lovable AI API endpoint for vision models
 const LOVABLE_AI_URL = "https://api.lovable.dev/v1/chat/completions";
 
-serve(async (req) => {
+export async function handleRequest(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -357,4 +357,6 @@ ONLY return the extracted text, nothing else. If no text is visible, return "[NO
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}
+
+serve((req) => handleRequest(req));

@@ -1,10 +1,11 @@
 import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
 import { resetState, state, storage } from "./test_stubs/db.ts";
+import type { Row } from "./test_stubs/db.ts";
 import { handleRequest } from "./index.ts";
 
 const CHAVE = "chave-coletor-123456";
 
-function bancoCom(opcoes: { ativa?: boolean; funcionarios?: unknown[] } = {}) {
+function bancoCom(opcoes: { ativa?: boolean; funcionarios?: Row[] } = {}) {
   storage.uploads = [];
   resetState({
     agent_keys: [

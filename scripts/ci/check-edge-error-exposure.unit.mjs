@@ -169,7 +169,7 @@ test("os dois edges corrigidos neste repo estão limpos — e a regressão deles
   const alvos = [
     {
       caminho: "supabase/functions/validate-agent-key/index.ts",
-      atual: /JSON\.stringify\(\{\s*error:\s*["']Internal server error["']\s*\}\)/u,
+      atual: /["']?error["']?\s*:\s*["']Internal server error["']/u,
       antigo: "JSON.stringify({ error: error.message })",
     },
     {
