@@ -9,7 +9,8 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const ValidateKeySchema = z.object({
+// Exportado para o contrato poder ser exercitado sem subir a edge.
+export const ValidateKeySchema = z.object({
   agentKey: z.string().min(1),
   deviceInfo: z.record(z.unknown()).optional(),
 });
