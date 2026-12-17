@@ -1,11 +1,13 @@
 # 🔍 AUDITORIA EXAUSTIVA - Sentinela v20
 
-> **Aviso (14/12/2026) — documento historico, nao e estado atual.** Os numeros e o status abaixo sao
-> do momento em que foram escritos e nao foram remedidos. Estado medido em 14/12/2026 na `main`
-> `a0276a8ec`: **124** rotas, **59** edge functions, **173** migrations, **501** hooks, **176** arquivos
-> de teste (2489 testes), lint-ratchet **957**, format-ratchet **1274**, typecheck **0**, zero
-> `TODO:`/`FIXME:`/`WIP:` em `src` e `supabase/functions`. Producao responde **503
-> `DEPLOYMENT_PAUSED`** na Vercel. Fonte de verdade: `docs/pendencias/_linha-de-base.md`.
+> **Aviso (17/12/2026) — documento historico, nao e estado atual.** Os numeros e o status abaixo sao
+> do momento em que foram escritos e nao foram remedidos. Estado medido em 17/12/2026 na `main`
+> `3d9014232`: **124** rotas, **59** edge functions, **183** migrations, **180** hooks, **187** arquivos
+> de teste, **14** workflows, lint-ratchet **957** (1 nova em `AnalyticsPage.tsx`), format-ratchet
+> **1243**, typecheck **0**, zero `TODO:`/`FIXME:`/`WIP:` em `src` e `supabase/functions`. Banco com
+> **235 tabelas, 0 sem RLS (235/235), 498 policies**, e todas as 183 migrations aplicadas. Producao
+> respondendo **HTTP 200** (o `503 DEPLOYMENT_PAUSED` de 14/12 nao vale mais). Fonte de verdade:
+> `docs/pendencias/_linha-de-base.md`.
 > Data: 15/03/2026 | Status: ✅ AUDITORIA COMPLETA — TODAS IMPLEMENTADAS
 
 ---
