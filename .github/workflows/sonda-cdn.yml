@@ -1,0 +1,26 @@
+name: Sonda CDN
+
+on:
+  push:
+    branches: [copilot/chore-remove-debounce-duplicado-1229]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        with:
+          deno-version: v2.9.8
+      - name: Deno check do zod contra o lock
+        run: |
+          deno cache --quiet https://esm.sh/zod@3.22.4 || echo "FALHOU zod"
+          echo "=== lock alterado?"
+          git --no-pager diff --stat deno.lock || true
+          git --no-pager diff deno.lock || true
