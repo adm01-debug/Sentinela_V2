@@ -18,9 +18,12 @@ jobs:
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
           deno-version: v2.9.8
-      - name: Deno check do zod contra o lock
+      - name: Descobrir o par correto
         run: |
-          deno cache --quiet https://esm.sh/zod@3.22.4 || echo "FALHOU zod"
-          echo "=== lock alterado?"
-          git --no-pager diff --stat deno.lock || true
-          git --no-pager diff deno.lock || true
+          for f in "/denonext/zod.mjs" "/es2022/zod.mjs" "/esm.sh/zod@3.22.4" ""; do
+            echo "### $f"
+            DENO_DIR=/tmp/d"$(echo $f | tr -d '/.')" deno cache --no-lock --quiet "https://esm.sh/zod@3.22.4$f" 2>&1 | tail -3
+            find /tmp/d"$(echo $f | tr -d '/.')" -name "*.metadata.json" -newermt "-2 minutes" 2>/dev/null | head -3 | while read m; do
+              echo "meta: $m"; head -c 300 "$m"; echo
+            done
+          done
