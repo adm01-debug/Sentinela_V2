@@ -68,8 +68,14 @@ function readBracketed(source, openIndex) {
   return null;
 }
 
+/**
+ * Declaracao de constante array no proprio arquivo. Aceita `readonly string[]`,
+ * `as const` e comentarios de linha entre o tipo e o `=` — sem isso a constante
+ * era lida como valor literal e virava falso positivo (`ELEVATED_ROLES` em
+ * `send-push-notification`), escondendo violacoes reais.
+ */
 export function resolveConstant(source, name) {
-  const declaration = new RegExp(`(?:const|let|var)\\s+${name}\\s*(?::[^=]+)?=\\s*\\[`).exec(
+  const declaration = new RegExp(`(?:const|let|var)\\s+${name}\\s*(?::[^=;]+)?=\\s*\\[`).exec(
     source
   );
   if (!declaration) return null;
@@ -108,7 +114,25 @@ export function extractRoleFilters(source) {
       continue;
     }
     if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(argument)) {
-      filters.push({ line, values: resolveConstant(source, argument), argument });
+      const declarado = resolveConstant(source, argument);
+      if (declarado) {
+        filters.push({ line, values: declarado, argument });
+        continue;
+      }
+      // Nome TODO MAIUSCULO e constante importada (`ELEVATED_ROLES`): existe um
+      // valor por tras e ele nao foi provado aqui, entao e acusado.
+      // Identificador camelCase e variavel local (`.eq("role", valor)`): o valor
+      // vem do banco e nao da para provar — fica como dinamico.
+      const CONSTANTE = /^[A-Z][A-Z0-9_]*$/;
+      filters.push({ line, values: CONSTANTE.test(argument) ? null : "dinamico", argument });
+      continue;
+    }
+    // Nome de variavel/constante: pode ser o papel em si (`.eq("role", papel)`,
+    // `.delete().eq("role", valor)`) ou uma lista que nao deu para resolver. Nos
+    // dois casos o valor nao pode ser provado na analise estatica — tratar como
+    // "dinamico" em vez de acusar o identificador como se fosse um papel.
+    if (/^[A-Za-z_$][A-Za-z0-9_$.]*$/.test(argument)) {
+      filters.push({ line, values: "dinamico", argument });
       continue;
     }
     // Expressao dinamica (ex.: `role.name.toLowerCase()`): o valor nao pode ser

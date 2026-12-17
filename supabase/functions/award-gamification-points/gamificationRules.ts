@@ -9,7 +9,7 @@
  * - **Erro de banco virava "funcionario inexistente"** (`{ data: employee }`
  *   sem `error`) — e, pior, erro na leitura de `employee_points` virava
  *   `baseTotal = 0`: o upsert **zerava** o total acumulado do colaborador.
- * - **`isSuperAdmin` era sempre `false`.** A consulta filtrava
+ * - **Papel de super admin inexistente no enum.** A consulta filtrava
  *   `.in("role", ["admin"])`, entao a linha `super_admin` nunca aparecia e o
  *   super admin tomava 403 na empresa que supervisiona (ramo morto).
  * - **Funcionario sem `company_id` passava para qualquer admin** — o vinculo
@@ -79,23 +79,23 @@ export type DecisaoDeEscopo = "ok" | "other_company" | "unscoped_employee";
  * service_role, entao a RLS nao protege: o recorte tem de ser aqui.
  */
 export function decisaoDeEscopo(entrada: {
-  isSuperAdmin: boolean;
   callerCompany: string | null;
   employeeCompany: string | null;
 }): DecisaoDeEscopo {
-  if (entrada.isSuperAdmin) return "ok";
   if (!entrada.employeeCompany) return "unscoped_employee";
   if (entrada.employeeCompany !== entrada.callerCompany) return "other_company";
   return "ok";
 }
 
-/** `super_admin` tambem premia; antes o filtro `.in(["admin"])` o escondia. */
-export function ehAdministrador(papeis: readonly string[]): boolean {
-  return papeis.some((p) => p === "admin" || p === "super_admin");
-}
+/**
+ * Papeis de administracao que existem em `app_role` (o enum da producao tem
+ * `admin` e `Admin`; `super_admin` NAO existe e vai no filtro de consulta
+ * abortaria com 22P02 — licao da #341).
+ */
+export const PAPEIS_DE_ADMIN = ["admin", "Admin"] as const;
 
-export function ehSuperAdministrador(papeis: readonly string[]): boolean {
-  return papeis.includes("super_admin");
+export function ehAdministrador(papeis: readonly string[]): boolean {
+  return papeis.some((p) => (PAPEIS_DE_ADMIN as readonly string[]).includes(p));
 }
 
 /**
