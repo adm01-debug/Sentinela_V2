@@ -8,3 +8,10 @@ coverage
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+
+# Saidas geradas pelos scripts de inventario (inventario/estado/*.json)
+inventario/estado/
+
+# Cache de ferramenta local, nunca versionado como codigo
+.impeccable/
+.pytest_cache/
