@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2a9614c69f516639275a84a9d39d0d50c5d5fbd2",
+  "sha": "333ef405038a7ca25113147e94d8f2a1d4127795",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 10:50 UTC",
-  "files_total": 1773,
-  "code_files": 1422,
-  "code_lines": 227157
+  "generated_at": "2026-12-17 10:58 UTC",
+  "files_total": 1777,
+  "code_files": 1426,
+  "code_lines": 227629
  },
  "version": "1.3.2",
- "facts_hash": "b4039e7b61b30332",
+ "facts_hash": "0ad7b443ed0130eb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 663,
+   ".ts": 667,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -31197,10 +31197,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Slack API error: ${response.statusText}",
-     "Slack webhook URL not configured"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -36276,8 +36273,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 213,
-   "lines": 34340,
+   "files": 217,
+   "lines": 34812,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -44961,12 +44958,8 @@
     "msg": "Envio de e-mail falhou: ${notifyError.message}"
    },
    {
-    "file": "supabase/functions/send-slack-notification/index.ts",
-    "msg": "Slack API error: ${response.statusText}"
-   },
-   {
-    "file": "supabase/functions/send-slack-notification/index.ts",
-    "msg": "Slack webhook URL not configured"
+    "file": "supabase/functions/send-slack-notification/slackRules.ts",
+    "msg": "Slack API\n *   error: "
    },
    {
     "file": "supabase/functions/send-whatsapp/index.ts",
@@ -46593,6 +46586,14 @@
     "text": "nao pode rebaixar o admin que ele tem na empresa B. O papel final e o maior"
    },
    {
+    "file": "supabase/functions/send-email-notification/emailRules.ts",
+    "text": "* Monta a mensagem ou explica por que ela nao pode ser enviada. */"
+   },
+   {
+    "file": "supabase/functions/send-email-notification/emailRules.ts",
+    "text": "* Traduz a resposta do provedor. Corpo que nao e JSON (502 de proxy) nao pode"
+   },
+   {
     "file": "supabase/functions/send-password-reset/index.ts",
     "text": "O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode"
    },
@@ -46623,6 +46624,14 @@
    {
     "file": "supabase/functions/send-scheduled-report/scheduledReportRules_test.ts",
     "text": "2026-12-03 e quinta (getDay 4). Segunda (1) deve cair em 07/12."
+   },
+   {
+    "file": "supabase/functions/send-slack-notification/slackRules.ts",
+    "text": "- **Sem teto de `blocks`**, que estoura o limite de 50 blocos do Slack."
+   },
+   {
+    "file": "supabase/functions/send-slack-notification/slackRules.ts",
+    "text": "* Webhook aceito: somente o origin oficial do Slack. */"
    },
    {
     "file": "supabase/functions/send-webhook/index.ts",
@@ -55534,6 +55543,16 @@
     "value": "5000"
    },
    {
+    "file": "supabase/functions/send-email-notification/emailRules.ts",
+    "name": "REMETENTE_PADRAO",
+    "value": "\"Sentinela <noreply@sentinela.app>\""
+   },
+   {
+    "file": "supabase/functions/send-email-notification/emailRules.ts",
+    "name": "MAX_DESTINATARIOS",
+    "value": "50"
+   },
+   {
     "file": "supabase/functions/send-password-reset/mailRules.ts",
     "name": "TITULO",
     "value": "\"Redefini\\u00e7\\u00e3o de Senha\""
@@ -55562,6 +55581,16 @@
     "file": "supabase/functions/send-scheduled-report/index.ts",
     "name": "TETO_RELATORIOS",
     "value": "50"
+   },
+   {
+    "file": "supabase/functions/send-slack-notification/slackRules.ts",
+    "name": "MAX_BLOCOS",
+    "value": "50"
+   },
+   {
+    "file": "supabase/functions/send-slack-notification/slackRules.ts",
+    "name": "MAX_TEXTO",
+    "value": "4000"
    },
    {
     "file": "supabase/functions/siem-forwarder/index.ts",
@@ -60371,6 +60400,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/send-slack-notification/slackRules_test.ts",
+    "field": "type",
+    "value": "divider",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/send-webhook/index.ts",
     "field": "status",
     "value": "error",
@@ -61205,6 +61240,12 @@
     "name": "valorFiltroSeguro",
     "params": "valor: string, max = 120",
     "body": "const texto = String(valor ?? \"\").trim(); if (!texto || texto.length > max) return null; if (/[,()*%\\\\'\"\\n\\r]/.test(texto)) return null; return texto; } /** Limitacao de membros lidos para escopar a listagem por empresa. */ export const TETO_MEMBROS_EMPRESA = 5000; /** Documento de descoberta do SCIM. Nao e o mesmo corpo para os tres recursos. */ export function documentoScim( recurso: \"ServiceProviderConfig\" | \"ResourceTypes\" | \"Sch"
+   },
+   {
+    "file": "supabase/functions/send-email-notification/emailRules.ts",
+    "name": "emailValido",
+    "params": "valor: unknown",
+    "body": "if (typeof valor !== \"string\") return false; const t = valor.trim(); return t.length <= 254 && EMAIL.test(t);"
    },
    {
     "file": "supabase/functions/send-password-reset/mailRules.ts",
@@ -72291,6 +72332,14 @@
     "call": "notifyError"
    },
    {
+    "file": "supabase/functions/send-slack-notification/slackRules.ts",
+    "call": "slack.com"
+   },
+   {
+    "file": "supabase/functions/send-slack-notification/slackRules_test.ts",
+    "call": "slack.com"
+   },
+   {
     "file": "supabase/functions/slack-mttr-monitor/index.ts",
     "call": "notify"
    },
@@ -79902,6 +79951,9 @@
      ],
      "recovery": [
       "escreve:supabase/functions/send-password-reset/index.ts"
+     ],
+     "divider": [
+      "escreve:supabase/functions/send-slack-notification/slackRules_test.ts"
      ],
      "template": [
       "escreve:supabase/functions/send-whatsapp/index.ts"
@@ -121473,9 +121525,50 @@
     }
    ]
   },
+  "supabase/functions/send-email-notification/emailRules.ts": {
+   "path": "supabase/functions/send-email-notification/emailRules.ts",
+   "lines": 156,
+   "exports": [
+    "interface MensagemDeEmail",
+    "const REMETENTE_PADRAO",
+    "const MAX_DESTINATARIOS",
+    "function emailValido",
+    "function destinatarios",
+    "function assuntoSeguro",
+    "function escaparHtml",
+    "function corpoDoEmail",
+    "function montarMensagem",
+    "function resultadoDoProvedor"
+   ],
+   "params": [
+    {
+     "name": "REMETENTE_PADRAO",
+     "value": "\"Sentinela <noreply@sentinela.app>\""
+    },
+    {
+     "name": "MAX_DESTINATARIOS",
+     "value": "50"
+    }
+   ],
+   "rule_comments": [
+    "* Monta a mensagem ou explica por que ela nao pode ser enviada. */",
+    "* Traduz a resposta do provedor. Corpo que nao e JSON (502 de proxy) nao pode"
+   ],
+   "calc_fns": [
+    {
+     "name": "emailValido",
+     "params": "valor: unknown",
+     "body": "if (typeof valor !== \"string\") return false; const t = valor.trim(); return t.length <= 254 && EMAIL.test(t);"
+    }
+   ]
+  },
+  "supabase/functions/send-email-notification/emailRules_test.ts": {
+   "path": "supabase/functions/send-email-notification/emailRules_test.ts",
+   "lines": 100
+  },
   "supabase/functions/send-email-notification/index.ts": {
    "path": "supabase/functions/send-email-notification/index.ts",
-   "lines": 74,
+   "lines": 94,
    "external_urls": [
     "https://api.resend.com/emails"
    ],
@@ -122004,13 +122097,56 @@
   },
   "supabase/functions/send-slack-notification/index.ts": {
    "path": "supabase/functions/send-slack-notification/index.ts",
-   "lines": 60,
+   "lines": 88,
    "env": [
     "SLACK_WEBHOOK_URL"
+   ]
+  },
+  "supabase/functions/send-slack-notification/slackRules.ts": {
+   "path": "supabase/functions/send-slack-notification/slackRules.ts",
+   "lines": 85,
+   "exports": [
+    "const MAX_BLOCOS",
+    "const MAX_TEXTO",
+    "function webhookAceito",
+    "function webhookEscolhido",
+    "interface MensagemSlack",
+    "function mensagemDoSlack",
+    "function resultadoDoSlack"
    ],
    "errors": [
-    "Slack API error: ${response.statusText}",
-    "Slack webhook URL not configured"
+    "Slack API\n *   error: "
+   ],
+   "params": [
+    {
+     "name": "MAX_BLOCOS",
+     "value": "50"
+    },
+    {
+     "name": "MAX_TEXTO",
+     "value": "4000"
+    }
+   ],
+   "rule_comments": [
+    "- **Sem teto de `blocks`**, que estoura o limite de 50 blocos do Slack.",
+    "* Webhook aceito: somente o origin oficial do Slack. */"
+   ],
+   "side_effects": [
+    "slack.com"
+   ]
+  },
+  "supabase/functions/send-slack-notification/slackRules_test.ts": {
+   "path": "supabase/functions/send-slack-notification/slackRules_test.ts",
+   "lines": 83,
+   "status_values": [
+    {
+     "field": "type",
+     "value": "divider",
+     "kind": "escreve"
+    }
+   ],
+   "side_effects": [
+    "slack.com"
    ]
   },
   "supabase/functions/send-webhook/contract_test.ts": {
@@ -124759,10 +124895,25 @@
   }
  },
  "git": {
-  "sha": "2a9614c69f516639275a84a9d39d0d50c5d5fbd2",
+  "sha": "333ef405038a7ca25113147e94d8f2a1d4127795",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "333ef4050",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): e-mail para de vazar resposta do provedor e Slack recusa webhook fora do dominio (#757)",
+    "files": [
+     "scripts/ci/prettier-baseline.json",
+     "supabase/functions/send-email-notification/emailRules.ts",
+     "supabase/functions/send-email-notification/emailRules_test.ts",
+     "supabase/functions/send-email-notification/index.ts",
+     "supabase/functions/send-slack-notification/index.ts",
+     "supabase/functions/send-slack-notification/slackRules.ts",
+     "supabase/functions/send-slack-notification/slackRules_test.ts"
+    ]
+   },
    {
     "sha": "2a9614c69",
     "date": "2026-12-17",
@@ -125104,19 +125255,6 @@
      "supabase/functions/escalate-dispute-sla/disputeRules_test.ts",
      "supabase/functions/escalate-dispute-sla/index.ts"
     ]
-   },
-   {
-    "sha": "b13d1b7ad",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): cerca virtual para de acusar quem esta na borda e de disparar dois alertas do mesmo evento (#727)",
-    "files": [
-     "scripts/ci/prettier-baseline.json",
-     "supabase/functions/check-geofence/contract_test.ts",
-     "supabase/functions/check-geofence/geoRules.ts",
-     "supabase/functions/check-geofence/geoRules_test.ts",
-     "supabase/functions/check-geofence/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -125145,8 +125283,28 @@
     2
    ],
    [
-    "supabase/functions/check-geofence/index.ts",
-    2
+    "supabase/functions/send-email-notification/emailRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-email-notification/emailRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-email-notification/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-slack-notification/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-slack-notification/slackRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-slack-notification/slackRules_test.ts",
+    1
    ],
    [
     "supabase/functions/dlp-incident-report/incidentRules.ts",
@@ -125178,26 +125336,6 @@
    ],
    [
     "supabase/functions/acknowledge-violation/ackRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/acknowledge-violation/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/pending-employee-violations/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/get-mapbox-token/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/get-mapbox-token/tokenRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/get-mapbox-token/tokenRules_test.ts",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2a9614c69f` · branch `main` · 2026-12-17 10:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `333ef40503` · branch `main` · 2026-12-17 10:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -815,6 +815,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `department` | compara, escreve | `src/pages/OrgChartPage.tsx` |
 | `type` | `desktop` | escreve | `src/types/session.ts` |
 | `type` | `deviation` | compara, escreve | `src/hooks/useBehaviorPatterns.ts`<br>`supabase/functions/behavior-pattern/index.ts` |
+| `type` | `divider` | escreve | `supabase/functions/send-slack-notification/slackRules_test.ts` |
 | `type` | `dlp_incident` | escreve | `src/hooks/useMitreMappingPage.ts` |
 | `type` | `dragenter` | compara | `src/components/geofence/PolygonUpload.tsx` |
 | `type` | `dragleave` | compara | `src/components/geofence/PolygonUpload.tsx` |
@@ -2192,6 +2193,10 @@ _nenhum item encontrado_
   ```
   const texto = String(valor ?? "").trim(); if (!texto || texto.length > max) return null; if (/[,()*%\\'"\n\r]/.test(texto)) return null; return texto; } /** Limitacao de membros lidos para escopar a listagem por empresa. */ export const TETO_MEMBROS_EMPRESA = 5000; /** Documento de descoberta do SCIM. Nao e o mesmo corpo para os tres recursos. */ export function documentoScim( recurso: "ServiceProviderConfig" | "ResourceTypes" | "Sch
   ```
+- **emailValido(valor: unknown)** — `supabase/functions/send-email-notification/emailRules.ts`
+  ```
+  if (typeof valor !== "string") return false; const t = valor.trim(); return t.length <= 254 && EMAIL.test(t);
+  ```
 - **emailValido(valor: unknown)** — `supabase/functions/send-password-reset/mailRules.ts`
   ```
   if (typeof valor !== "string") return false; const email = valor.trim(); if (email.length < 5 || email.length > 254) return false; if (/[\s\r\n,;<>]/.test(email)) return false; return /^[^@]+@[^@.]+(\.[^@.]+)+$/.test(email);
@@ -2494,12 +2499,16 @@ _nenhum item encontrado_
 | `JSON_TYPE` | `"application/scim+json"` | `supabase/functions/scim-v2/index.ts` |
 | `PAPEL_MEMBRO_INATIVO` | `"inactive"` | `supabase/functions/scim-v2/provisionRules.ts` |
 | `TETO_MEMBROS_EMPRESA` | `5000` | `supabase/functions/scim-v2/provisionRules.ts` |
+| `REMETENTE_PADRAO` | `"Sentinela <noreply@sentinela.app>"` | `supabase/functions/send-email-notification/emailRules.ts` |
+| `MAX_DESTINATARIOS` | `50` | `supabase/functions/send-email-notification/emailRules.ts` |
 | `TITULO` | `"Redefini\u00e7\u00e3o de Senha"` | `supabase/functions/send-password-reset/mailRules.ts` |
 | `ASSUNTO` | `"Redefini\u00e7\u00e3o de Senha Aprovada"` | `supabase/functions/send-password-reset/mailRules.ts` |
 | `TTL_SECONDS` | `3600` | `supabase/functions/send-push-notification/index.ts` |
 | `MAX_AUTH_USERS_PAGES` | `5` | `supabase/functions/send-push-notification/pushRules.ts` |
 | `AUTH_USERS_PER_PAGE` | `1000` | `supabase/functions/send-push-notification/pushRules.ts` |
 | `TETO_RELATORIOS` | `50` | `supabase/functions/send-scheduled-report/index.ts` |
+| `MAX_BLOCOS` | `50` | `supabase/functions/send-slack-notification/slackRules.ts` |
+| `MAX_TEXTO` | `4000` | `supabase/functions/send-slack-notification/slackRules.ts` |
 | `BATCH_SIZE` | `200` | `supabase/functions/siem-forwarder/index.ts` |
 | `LEASE_MS` | `10` | `supabase/functions/siem-forwarder/index.ts` |
 | `MAX_BATCH` | `50` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
@@ -3040,7 +3049,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +279 linhas — lista completa em `context.json` | |
+| … +278 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3438,6 +3447,8 @@ _nenhum item encontrado_
 | `fcm.` | `supabase/functions/send-push-notification/index.ts` |
 | `invoke(` | `supabase/functions/send-scheduled-report/index.ts` |
 | `notifyError` | `supabase/functions/send-scheduled-report/index.ts` |
+| `slack.com` | `supabase/functions/send-slack-notification/slackRules.ts` |
+| `slack.com` | `supabase/functions/send-slack-notification/slackRules_test.ts` |
 | `notify` | `supabase/functions/slack-mttr-monitor/index.ts` |
 | `notifyRes` | `supabase/functions/slack-mttr-monitor/index.ts` |
 | `notify_status` | `supabase/functions/slack-mttr-monitor/index.ts` |
@@ -3726,6 +3737,8 @@ _nenhum item encontrado_
 | apenas o que nenhuma outra empresa ainda concede. | `supabase/functions/scim-v2/index.ts` |
 | * Papel que deve persistir em `user_roles` (tabela global). | `supabase/functions/scim-v2/provisionRules.ts` |
 | nao pode rebaixar o admin que ele tem na empresa B. O papel final e o maior | `supabase/functions/scim-v2/provisionRules.ts` |
+| * Monta a mensagem ou explica por que ela nao pode ser enviada. */ | `supabase/functions/send-email-notification/emailRules.ts` |
+| * Traduz a resposta do provedor. Corpo que nao e JSON (502 de proxy) nao pode | `supabase/functions/send-email-notification/emailRules.ts` |
 | O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode | `supabase/functions/send-password-reset/index.ts` |
 | * URL de destino aceita apenas por http/https. */ | `supabase/functions/send-password-reset/mailRules.ts` |
 | * Deve encerrar a paginacao de auth.users? */ | `supabase/functions/send-push-notification/pushRules.ts` |
@@ -3734,6 +3747,8 @@ _nenhum item encontrado_
 | manda push apenas para aparelhos dele. | `supabase/functions/send-push-notification/pushRules.ts` |
 | * Identificador do rate limit. | `supabase/functions/send-push-notification/pushRules.ts` |
 | 2026-12-03 e quinta (getDay 4). Segunda (1) deve cair em 07/12. | `supabase/functions/send-scheduled-report/scheduledReportRules_test.ts` |
+| - **Sem teto de `blocks`**, que estoura o limite de 50 blocos do Slack. | `supabase/functions/send-slack-notification/slackRules.ts` |
+| * Webhook aceito: somente o origin oficial do Slack. */ | `supabase/functions/send-slack-notification/slackRules.ts` |
 | O schema v1 aceita body sem event_type, mas sem ele o evento nao pode ser | `supabase/functions/send-webhook/index.ts` |
 | Validation Schemas | `supabase/functions/send-whatsapp/index.ts` |
 | * Regra: toda vez que um evento se perde, a execucao nao e sucesso. O codigo | `supabase/functions/siem-forwarder/forwardRules.ts` |
@@ -3763,8 +3778,4 @@ _nenhum item encontrado_
 | * O erro do `upsert` NAO pode ser engolido: um lote inteiro de 500 linhas cai | `supabase/functions/sync-fonte-externa/index.ts` |
 | (JSONB array), obrigando o Sentinela a reimplementar a regra de negocio | `supabase/functions/sync-fonte-externa/index.ts` |
 | * Um CPF so com digitos repetidos (`000.000.000-00`, `111...`) passa na regra | `supabase/functions/sync-fonte-externa/syncRules.ts` |
-| graph.facebook.com/v18.0/${phoneNumberId}/message_templates?limit=100`, | `supabase/functions/sync-whatsapp-templates/index.ts` |
-| * `minimo` e o menor passo diario que conta como tendencia (1 item/dia para | `supabase/functions/trend-forecasting/forecastRules.ts` |
-| 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de | `supabase/functions/upload-recording-chunk/index.ts` |
-| 3. Validação de entrada | `supabase/functions/upload-recording-chunk/index.ts` |
-| … +7 linhas — lista completa em `context.json` | |
+| … +11 linhas — lista completa em `context.json` | |
