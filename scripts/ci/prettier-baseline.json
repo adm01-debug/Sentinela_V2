@@ -700,7 +700,6 @@
     "supabase/functions/generate-report/index.ts",
     "supabase/functions/live-view-authorize/index.ts",
     "supabase/functions/mobile-collector/contract_test.ts",
-    "supabase/functions/ocr-screenshot/index.ts",
     "supabase/functions/risk-score-calculator/index.ts",
     "supabase/functions/webrtc-ice-config/index.ts",
     "tsconfig.app.json",
