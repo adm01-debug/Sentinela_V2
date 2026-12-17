@@ -1,7 +1,7 @@
-import { PageTransition } from '@/components/PageTransition';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { useState } from 'react';
 import { BarChart3, Clock, TrendingUp, Users } from 'lucide-react';
+import { PageTransition } from '@/components/PageTransition';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { BaseAreaChart, BaseBarChart, BaseLineChart } from '@/components/charts';
