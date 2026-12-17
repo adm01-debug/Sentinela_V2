@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { filtroDeNome, nomeDoAgente, violacaoDoAgente } from "../acknowledge-violation/ackRules.ts";
 
 const corsHeaders = {
@@ -22,14 +22,15 @@ function json(body: unknown, status = 200): Response {
  * "JOSE DA SILVA" ? a bandeja do agente ficava vazia e ele nao reconhecia nada.
  * Agora usa o mesmo casamento tolerante a acento/caixa de `acknowledge-violation`.
  */
-serve(async (req) => {
+// Exportado para o teste de comportamento exercitar sem subir a edge.
+export async function handleRequest(req: Request, clienteExterno?: SupabaseClient): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
     const agentKey = req.headers.get("x-agent-key");
     if (!agentKey) return json({ error: "Missing x-agent-key" }, 401);
 
-    const supabase = createClient(
+    const supabase: SupabaseClient = clienteExterno ?? createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
@@ -87,4 +88,6 @@ serve(async (req) => {
     console.error("pending-employee-violations error:", error);
     return json({ error: "Erro inesperado ao listar violacoes pendentes" }, 500);
   }
-});
+}
+
+serve((req) => handleRequest(req));
