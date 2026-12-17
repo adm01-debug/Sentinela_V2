@@ -90,11 +90,13 @@ export function motivoDoConvite(
   if (/rate limit|too many/.test(texto)) {
     return { status: 429, error: "invite_rate_limited" };
   }
-  if (/smtp|sending|mailer|email/.test(texto)) {
-    return { status: 503, error: "email_delivery_unavailable" };
-  }
+  // Antes de "falha de e-mail": a mensagem de duplicidade tambem cita e-mail, e
+  // um `/email/` generico classificava conta existente como SMTP fora do ar.
   if (/invalid|malformed/.test(texto)) {
     return { status: 400, error: "invalid_email" };
+  }
+  if (/smtp|sending|mailer|error sending/.test(texto)) {
+    return { status: 503, error: "email_delivery_unavailable" };
   }
   return { status: 500, error: "invite_failed" };
 }

@@ -133,3 +133,4 @@ export function createClient() {
 export function inserts(table: string) {
   return state.calls.filter((call) => call.op === "insert" && call.table === table);
 }
+

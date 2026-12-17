@@ -10,6 +10,7 @@
 
 import { assertEquals, assert } from "https://deno.land/std@0.168.0/testing/asserts.ts";
 import { inserts, resetState, state, type Row } from "./test_stubs/db.ts";
+import { resetJanela } from "./test_stubs/rate_limiting.ts";
 
 const importMapInUse = Deno.env.get("DENO_TEST_IMPORT_MAP") === "admin-invite-user";
 const edge: { handleRequest?: (req: Request) => Promise<Response> } = importMapInUse
@@ -38,6 +39,7 @@ Deno.test({
   name: "convite grava login, papel e vinculo com a empresa",
   ignore,
   fn: async () => {
+    resetJanela();
     resetState(seed());
 
     const res = await handleRequest!(pedido({ email: "  Maria@Empresa.com ", full_name: "Maria" }));
@@ -58,6 +60,7 @@ Deno.test({
   name: "falha ao gravar o papel desfaz o login",
   ignore,
   fn: async () => {
+    resetJanela();
     resetState(seed());
     state.inviteRoleError = "duplicate key value violates unique constraint";
 
@@ -75,6 +78,7 @@ Deno.test({
   name: "falha ao vincular a empresa desfaz o login",
   ignore,
   fn: async () => {
+    resetJanela();
     resetState(seed());
     state.linkError = "insert or update on table violates foreign key constraint";
 
@@ -90,6 +94,7 @@ Deno.test({
   name: "admin comum nao promove ninguem a admin",
   ignore,
   fn: async () => {
+    resetJanela();
     const base = seed();
     base.user_roles = [{ user_id: state.adminId, role: "user" }];
     resetState(base);
@@ -106,6 +111,7 @@ Deno.test({
   name: "papel inexistente em app_role e recusado",
   ignore,
   fn: async () => {
+    resetJanela();
     resetState(seed());
 
     const res = await handleRequest!(pedido({ email: "x@empresa.com", role: "Analyst" }));
@@ -121,7 +127,9 @@ Deno.test({
   name: "e-mail duplicado responde 409 sem vazar mensagem do provedor",
   ignore,
   fn: async () => {
+    resetJanela();
     resetState(seed());
+    // Cada teste roda como um minuto novo do mesmo chamador.
     state.inviteError = "A user with this email address has already been registered";
 
     const res = await handleRequest!(pedido({ email: "x@empresa.com" }));
@@ -137,6 +145,7 @@ Deno.test({
   name: "sem sessao recebe 401",
   ignore,
   fn: async () => {
+    resetJanela();
     resetState(seed());
     state.authenticated = false;
 

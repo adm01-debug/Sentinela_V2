@@ -74,3 +74,12 @@ Deno.test("rollback e informado na resposta", () => {
   assertEquals(respostaDoConvite({ ok: false, falhou: "role" }).body.rolled_back, true);
   assertEquals(respostaDoConvite({ ok: true }).status, 200);
 });
+
+// A mensagem de duplicidade tambem cita e-mail; a classificacao tem de vir
+// antes de qualquer regra generica de e-mail.
+Deno.test("conta existente nao vira falha de SMTP", () => {
+  assertEquals(motivoDoConvite("A user with this email address has already been registered"), {
+    status: 409,
+    error: "email_already_registered",
+  });
+});
