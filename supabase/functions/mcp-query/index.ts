@@ -17,6 +17,8 @@
  * destrutivas (DROP/TRUNCATE/ALTER SYSTEM/RESET ALL) sao bloqueadas. SELECTs
  * sem LIMIT recebem `LIMIT <limit>` (default 100).
  */
+import { comLimite, ehDestrutiva, limitEfetivo } from "./mcpRules.ts";
+
 const SECRET = Deno.env.get("MCP_SECRET");
 
 const CORS = {
@@ -24,9 +26,6 @@ const CORS = {
   "Access-Control-Allow-Headers": "x-mcp-secret, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
-
-const DESTRUCTIVE = /\b(DROP|TRUNCATE|ALTER\s+SYSTEM|RESET\s+ALL)\b/i;
-const IS_SELECT = /^\s*(SELECT|WITH)\b/i;
 
 function decodeB64(b64: string): string {
   const bin = atob(b64);
@@ -69,12 +68,11 @@ Deno.serve(async (req) => {
   }
   sql = sql.trim();
   if (!sql) return json({ error: "empty sql" }, 400);
-  if (DESTRUCTIVE.test(sql)) {
+  if (ehDestrutiva(sql)) {
     return json({ error: "Query destrutiva bloqueada (DROP/TRUNCATE/ALTER SYSTEM)" }, 400);
   }
 
-  const limit = Number(body.limit) || 100;
-  const finalSql = IS_SELECT.test(sql) && !/\blimit\b/i.test(sql) ? `${sql} LIMIT ${limit}` : sql;
+  const finalSql = comLimite(sql, limitEfetivo(body.limit));
 
   const res = await fetch(`${url}/rest/v1/rpc/exec_sql`, {
     method: "POST",

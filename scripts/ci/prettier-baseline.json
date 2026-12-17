@@ -143,7 +143,6 @@
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
-    "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/lint-ratchet.mjs",
     "scripts/ci/lint-ratchet.unit.mjs",
     "scripts/ci/typecheck-ratchet.mjs",
