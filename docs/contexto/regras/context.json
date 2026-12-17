@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "817a00b1f006f5defa4a3411dc9a85dd713d9961",
+  "sha": "b6e62d469a90f7f0f77712dcd48d958e3cb7a0b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 13:19 UTC",
+  "generated_at": "2026-12-17 13:23 UTC",
   "files_total": 1834,
   "code_files": 1478,
-  "code_lines": 233199
+  "code_lines": 233210
  },
  "version": "1.3.2",
- "facts_hash": "f5629e2cc22e5cf3",
+ "facts_hash": "ffa2f7f8effb0f99",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35910,7 +35910,7 @@
   {
    "module": "src/test",
    "files": 144,
-   "lines": 23957,
+   "lines": 23965,
    "tables": [
     "application_rules",
     "badges",
@@ -36271,7 +36271,7 @@
   {
    "module": "supabase/functions",
    "files": 269,
-   "lines": 40345,
+   "lines": 40348,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -110924,7 +110924,7 @@
   },
   "src/test/credenciais-falham-explicito.test.ts": {
    "path": "src/test/credenciais-falham-explicito.test.ts",
-   "lines": 117,
+   "lines": 118,
    "is_test": true,
    "rule_comments": [
     "`escalated` nao pode mais ser incrementado sem entrega nenhuma."
@@ -113218,7 +113218,7 @@
   },
   "src/test/screen-privacy-wiring.test.ts": {
    "path": "src/test/screen-privacy-wiring.test.ts",
-   "lines": 72,
+   "lines": 75,
    "is_test": true,
    "tests": [
     "modo privacy-first das capturas",
@@ -113408,7 +113408,7 @@
   },
   "src/test/sessao-ao-vivo-alcancavel.test.tsx": {
    "path": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
-   "lines": 291,
+   "lines": 295,
    "is_test": true,
    "params": [
     {
@@ -121893,7 +121893,7 @@
   },
   "supabase/functions/predict-anomaly/index.ts": {
    "path": "supabase/functions/predict-anomaly/index.ts",
-   "lines": 99,
+   "lines": 101,
    "exports": [
     "function handleRequest"
    ],
@@ -123332,7 +123332,7 @@
   },
   "supabase/functions/send-webhook/contract_test.ts": {
    "path": "supabase/functions/send-webhook/contract_test.ts",
-   "lines": 57
+   "lines": 58
   },
   "supabase/functions/send-webhook/index.ts": {
    "path": "supabase/functions/send-webhook/index.ts",
@@ -126244,10 +126244,23 @@
   }
  },
  "git": {
-  "sha": "817a00b1f006f5defa4a3411dc9a85dd713d9961",
+  "sha": "b6e62d469a90f7f0f77712dcd48d958e3cb7a0b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "b6e62d469",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix: restaura os seis testes herdados que estavam vermelhos na main (#766)",
+    "files": [
+     "src/test/credenciais-falham-explicito.test.ts",
+     "src/test/screen-privacy-wiring.test.ts",
+     "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+     "supabase/functions/predict-anomaly/index.ts",
+     "supabase/functions/send-webhook/contract_test.ts"
+    ]
+   },
    {
     "sha": "817a00b1f",
     "date": "2026-12-17",
@@ -126656,17 +126669,6 @@
      "supabase/functions/send-password-reset/mailRules.ts",
      "supabase/functions/send-password-reset/mailRules_test.ts"
     ]
-   },
-   {
-    "sha": "ab66304a5",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): recomendacoes automaticas param de sumir, de ignorar contexto e de acusar falta de agente (#736)",
-    "files": [
-     "supabase/functions/smart-recommendations/index.ts",
-     "supabase/functions/smart-recommendations/recommendationRules.ts",
-     "supabase/functions/smart-recommendations/recommendationRules_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -126677,6 +126679,10 @@
    [
     "scripts/ci/eslint-baseline.json",
     7
+   ],
+   [
+    "supabase/functions/predict-anomaly/index.ts",
+    2
    ],
    [
     "supabase/functions/slack-mttr-monitor/index.ts",
@@ -126715,6 +126721,22 @@
     2
    ],
    [
+    "src/test/credenciais-falham-explicito.test.ts",
+    1
+   ],
+   [
+    "src/test/screen-privacy-wiring.test.ts",
+    1
+   ],
+   [
+    "src/test/sessao-ao-vivo-alcancavel.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/send-webhook/contract_test.ts",
+    1
+   ],
+   [
     "supabase/functions/send-webhook/behavior_test.ts",
     1
    ],
@@ -126728,26 +126750,6 @@
    ],
    [
     "supabase/functions/send-webhook/test_stubs/import_map.json",
-    1
-   ],
-   [
-    "supabase/functions/send-webhook/test_stubs/serve.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-webhook/test_stubs/supabase_js.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-webhook/test_stubs/zod.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-webhook/webhookRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-webhook/webhookRules_test.ts",
     1
    ]
   ]
