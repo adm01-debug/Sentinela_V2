@@ -3,6 +3,18 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
 import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
 import { assessBurnout } from "../_shared/burnout.ts";
+import {
+  compararSemanas,
+  diaDaSemanaLocal,
+  diaLocal,
+  distribuicaoPorHora,
+  faixaHoraria,
+  fimDeSemanaPesado,
+  inicioDaJanela,
+  mediaValida,
+  normalizarPeriodo,
+  razaoDeProdutividade,
+} from "./patternRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -52,10 +64,18 @@ serve(async (req) => {
     // service_role ignora RLS: sem este escopo as analises leem logs de todas as empresas
     const scope = await callerCompanyScope(supabase, auth);
 
-    const { employeeName: employeeNameBody, employeeId, analysisPeriod = 30 } = await req.json();
+    const corpo = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+    const employeeNameBody = corpo.employeeName;
+    const employeeId = corpo.employeeId;
     // `employeeId` segue aceito como alias: o bundle em cache envia o nome nesse campo.
-    const employeeName: string | undefined = employeeNameBody ?? employeeId;
-    const since = new Date(Date.now() - analysisPeriod * 24 * 60 * 60 * 1000).toISOString();
+    const employeeNameBruto = employeeNameBody ?? employeeId;
+    const employeeName =
+      typeof employeeNameBruto === "string" && employeeNameBruto.length > 0
+        ? employeeNameBruto
+        : undefined;
+    const periodo = normalizarPeriodo(corpo.analysisPeriod);
+    const analysisPeriod = periodo.dias;
+    const since = inicioDaJanela(analysisPeriod);
 
     // Fetch activities
     let query = supabase.from("keystroke_logs").select("*").gte("recorded_at", since);
@@ -80,28 +100,21 @@ serve(async (req) => {
     }
 
     // Analyze work hour patterns
-    const hourDistribution: Record<number, number> = {};
-    activities.forEach((a) => {
-      const ts = a.recorded_at ?? a.created_at;
-      if (!ts) return;
-      const hour = new Date(ts).getHours();
-      hourDistribution[hour] = (hourDistribution[hour] || 0) + 1;
-    });
-
-    const workHours = Object.entries(hourDistribution).filter(
-      ([_, count]) => count > activities.length * 0.01
+    const hourDistribution = distribuicaoPorHora(
+      activities.map((a) => a.recorded_at ?? a.created_at)
     );
-    const startHour = Math.min(...workHours.map(([h]) => parseInt(h)));
-    const endHour = Math.max(...workHours.map(([h]) => parseInt(h)));
+    const faixa = faixaHoraria(hourDistribution, activities.length);
 
-    patterns.push({
-      id: crypto.randomUUID(),
-      type: "routine",
-      description: `Typical work hours: ${startHour}:00 to ${endHour}:00`,
-      confidence: 0.85,
-      frequency: "daily",
-      affectedMetrics: ["work_hours", "availability"],
-    });
+    if (faixa) {
+      patterns.push({
+        id: crypto.randomUUID(),
+        type: "routine",
+        description: `Typical work hours: ${faixa.inicio}:00 to ${faixa.fim}:00`,
+        confidence: 0.85,
+        frequency: "daily",
+        affectedMetrics: ["work_hours", "availability"],
+      });
+    }
 
     // Analyze application usage patterns
     const appUsage: Record<string, { count: number; totalTime: number }> = {};
@@ -137,27 +150,30 @@ serve(async (req) => {
       const ts = a.recorded_at ?? a.created_at;
       if (!ts) return;
       const active = Number(a.active_time_seconds ?? 0);
-      const idle = Number(a.idle_time_seconds ?? 0);
-      const day = ts.split("T")[0];
-      dailyActiveSeconds[day] = (dailyActiveSeconds[day] ?? 0) + active;
-      if (active + idle > 0) {
+      const day = diaLocal(ts);
+      if (!day) return;
+      if (Number.isFinite(active) && active > 0) {
+        dailyActiveSeconds[day] = (dailyActiveSeconds[day] ?? 0) + active;
+      }
+      const razao = razaoDeProdutividade(a.active_time_seconds, a.idle_time_seconds);
+      if (razao !== null) {
         if (!dailyProductivity[day]) dailyProductivity[day] = [];
-        dailyProductivity[day].push((active / (active + idle)) * 100);
+        dailyProductivity[day].push(razao);
       }
     });
 
     const dailyAverages = Object.entries(dailyProductivity)
       .map(([day, scores]) => ({
         day,
-        avg: scores.reduce((a, b) => a + b, 0) / scores.length,
+        avg: mediaValida(scores),
         activeHours: Number(((dailyActiveSeconds[day] ?? 0) / 3600).toFixed(2)),
       }))
       .sort((a, b) => a.day.localeCompare(b.day));
 
-    if (dailyAverages.length >= 7) {
-      const firstWeek = dailyAverages.slice(0, 7).reduce((s, d) => s + d.avg, 0) / 7;
-      const lastWeek = dailyAverages.slice(-7).reduce((s, d) => s + d.avg, 0) / 7;
-      const trend = lastWeek - firstWeek;
+    const semanas = compararSemanas(dailyAverages.map((d) => d.avg));
+
+    if (semanas.confiavel) {
+      const trend = semanas.delta;
 
       if (Math.abs(trend) > 5) {
         patterns.push({
@@ -182,16 +198,16 @@ serve(async (req) => {
     // Detect unusual patterns (deviations)
     const dayOfWeekActivity: Record<number, number> = {};
     activities.forEach((a) => {
-      const ts = a.created_at;
+      const ts = a.created_at ?? a.recorded_at;
       if (!ts) return;
-      const dow = new Date(ts).getDay();
-      dayOfWeekActivity[dow] = (dayOfWeekActivity[dow] || 0) + 1;
+      const dow = diaDaSemanaLocal(ts);
+      if (dow === null) return;
+      dayOfWeekActivity[dow] = (dayOfWeekActivity[dow] ?? 0) + 1;
     });
 
-    const weekdayAvg = [1, 2, 3, 4, 5].reduce((s, d) => s + (dayOfWeekActivity[d] || 0), 0) / 5;
-    const weekendAvg = [0, 6].reduce((s, d) => s + (dayOfWeekActivity[d] || 0), 0) / 2;
+    const fimDeSemana = fimDeSemanaPesado(dayOfWeekActivity, analysisPeriod);
 
-    if (weekendAvg > weekdayAvg * 0.3) {
+    if (fimDeSemana.pesado) {
       patterns.push({
         id: crypto.randomUUID(),
         type: "deviation",
@@ -220,6 +236,7 @@ serve(async (req) => {
         metadata: {
           employeeName,
           analysisPeriod,
+          analysisPeriodAdjusted: periodo.ajustado,
           activitiesAnalyzed: activities.length,
           generatedAt: new Date().toISOString(),
         },

@@ -90,6 +90,10 @@ export function fimDoDia(valor: string | null | undefined): string | null {
   return data.toISOString().slice(0, 10);
 }
 
+function ehInformado(valor: unknown): boolean {
+  return typeof valor === "string" && valor.trim().length > 0;
+}
+
 function interpretarData(valor: unknown): Date | null {
   if (typeof valor !== "string") return null;
   const limpo = valor.trim();
@@ -116,19 +120,23 @@ export function normalizarPeriodo(
   inicio: unknown,
   fim: unknown,
   agora: Date = new Date(),
-  diasPadrao = 30,
+  diasPadrao = 30
 ): { inicio: string; fim: string } | null {
+  // Valor presente mas invalido nao pode virar "sem filtro": o usuario pediu um
+  // periodo e receberia outro sem saber.
+  const inicioInformado = ehInformado(inicio);
+  const fimInformado = ehInformado(fim);
   let inicioData = interpretarData(inicio);
   let fimData = interpretarData(fim);
+  if (inicioInformado && !inicioData) return null;
+  if (fimInformado && !fimData) return null;
 
   if (!inicioData && !fimData) {
     fimData = agora;
     inicioData = new Date(agora.getTime() - diasPadrao * 24 * 60 * 60 * 1000);
   } else if (!inicioData) {
     // So o fim veio: usa os 30 dias anteriores a ele, nao a "agora".
-    inicioData = new Date(
-      (fimData ?? agora).getTime() - diasPadrao * 24 * 60 * 60 * 1000,
-    );
+    inicioData = new Date((fimData ?? agora).getTime() - diasPadrao * 24 * 60 * 60 * 1000);
   } else if (!fimData) {
     fimData = agora;
   }
@@ -153,7 +161,7 @@ export function razaoDeProdutividade(produtivo: number, improvutivo: number): nu
 /** Soma tolerante a nulo/NaN nas colunas numericas dos logs. */
 export function somar(
   linhas: ReadonlyArray<Record<string, unknown>> | null | undefined,
-  campo: string,
+  campo: string
 ): number {
   if (!Array.isArray(linhas)) return 0;
   let total = 0;
@@ -168,7 +176,7 @@ export function somar(
 export function tituloDoRelatorio(
   name: unknown,
   tipo: string,
-  periodo: { inicio: string; fim: string },
+  periodo: { inicio: string; fim: string }
 ): string {
   const nome = typeof name === "string" ? name.trim() : "";
   const inicio = periodo.inicio.slice(0, 10);

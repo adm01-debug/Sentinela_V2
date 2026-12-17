@@ -111,10 +111,7 @@ Deno.test("razaoDeProdutividade arredonda", () => {
 });
 
 Deno.test("somar ignora nulo e NaN", () => {
-  assertEquals(
-    somar([{ n: 10 }, { n: null }, { n: NaN }, { n: 5 }, { outro: 3 }], "n"),
-    15,
-  );
+  assertEquals(somar([{ n: 10 }, { n: null }, { n: NaN }, { n: 5 }, { outro: 3 }], "n"), 15);
 });
 
 Deno.test("somar devolve zero para entrada nao-lista", () => {
@@ -126,7 +123,7 @@ Deno.test("tituloDoRelatorio usa o nome quando existe", () => {
   const p = { inicio: "2026-12-01T00:00:00.000Z", fim: "2026-12-17T00:00:00.000Z" };
   assertEquals(
     tituloDoRelatorio("Fechamento", "summary", p),
-    "Relatorio Fechamento (summary) de 2026-12-01 a 2026-12-17",
+    "Relatorio Fechamento (summary) de 2026-12-01 a 2026-12-17"
   );
 });
 
@@ -134,6 +131,6 @@ Deno.test("tituloDoRelatorio omite nome vazio", () => {
   const p = { inicio: "2026-12-01T00:00:00.000Z", fim: "2026-12-17T00:00:00.000Z" };
   assertEquals(
     tituloDoRelatorio("   ", "productivity", p),
-    "Relatorio productivity de 2026-12-01 a 2026-12-17",
+    "Relatorio productivity de 2026-12-01 a 2026-12-17"
   );
 });
