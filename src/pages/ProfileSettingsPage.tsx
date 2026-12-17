@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { User, Save, Loader2 } from "lucide-react";
+import { User, Save } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { ButtonLoading } from "@/components/ui";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -73,11 +74,13 @@ export default function ProfileSettingsPage() {
           </div>
           <Button onClick={handleSave} disabled={updateProfile.isPending}>
             {updateProfile.isPending ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <ButtonLoading className="mr-2">Salvando</ButtonLoading>
             ) : (
-              <Save className="mr-2 h-4 w-4" />
+              <>
+                <Save className="mr-2 h-4 w-4" />
+                Salvar
+              </>
             )}
-            {updateProfile.isPending ? "Salvando..." : "Salvar"}
           </Button>
         </CardContent>
       </Card>
