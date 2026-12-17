@@ -41,6 +41,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 interface HeaderProps {
   onMenuClick?: () => void;
@@ -419,6 +420,8 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
               <HelpCircle className="h-3.5 w-3.5" />
               {t("header.help")}
             </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <LanguageSwitcher />
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={handleLogout}
