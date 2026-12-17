@@ -18,6 +18,16 @@
 
 export const MAX_CONVITES_POR_MINUTO = 5;
 
+/**
+ * Limite efetivo: o padrao pode ser ajustado por `INVITE_RATE_LIMIT` sem novo
+ * deploy. Valor invalido ou fora de 1..100 cai no padrao.
+ */
+export function limiteDeConvites(valor: string | undefined): number {
+  const n = Number(valor);
+  if (!Number.isInteger(n) || n < 1 || n > 100) return MAX_CONVITES_POR_MINUTO;
+  return n;
+}
+
 /** Papeis aceitos, do enum global `app_role` que a RLS e o AuthProvider leem. */
 export const PAPEIS_CONVIDIAVEIS = ["user", "admin", "Admin"] as const;
 export type PapelConvite = (typeof PAPEIS_CONVIDIAVEIS)[number];
@@ -46,15 +56,12 @@ export function papelNormalizado(pedido: unknown): PapelConvite | null {
  */
 export function papelPermitido(
   pedido: PapelConvite,
-  papeisDoChamador: readonly string[],
+  papeisDoChamador: readonly string[]
 ): { ok: true; role: PapelConvite } | { ok: false; reason: string } {
   if (!(PAPEIS_CONVIDIAVEIS as readonly string[]).includes(pedido)) {
     return { ok: false, reason: "invalid_role" };
   }
-  if (
-    (PAPEIS_DE_ADMIN as readonly string[]).includes(pedido) &&
-    !ehAdmin(papeisDoChamador)
-  ) {
+  if ((PAPEIS_DE_ADMIN as readonly string[]).includes(pedido) && !ehAdmin(papeisDoChamador)) {
     return { ok: false, reason: "not_allowed_to_grant_admin" };
   }
   return { ok: true, role: pedido };
@@ -80,9 +87,7 @@ export function nomeNormalizado(valor: unknown): string | null {
  * Traducao do erro do Supabase Auth. Devolve status e codigo estavel — o texto
  * cru do provedor (`inviteError.message`) nao vai para a tela.
  */
-export function motivoDoConvite(
-  mensagem: string,
-): { status: number; error: string } {
+export function motivoDoConvite(mensagem: string): { status: number; error: string } {
   const texto = mensagem.toLowerCase();
   if (/already|registered|exists|duplicate/.test(texto)) {
     return { status: 409, error: "email_already_registered" };
@@ -106,10 +111,10 @@ export function motivoDoConvite(
  * existem. Antes o rollback do login respondia 500 com a mensagem do banco e
  * deixa o operador sem saber se podia tentar de novo.
  */
-export function respostaDoConvite(etapa: {
-  ok: boolean;
-  falhou?: "role" | "company";
-}): { status: number; body: Record<string, unknown> } {
+export function respostaDoConvite(etapa: { ok: boolean; falhou?: "role" | "company" }): {
+  status: number;
+  body: Record<string, unknown>;
+} {
   if (etapa.ok) return { status: 200, body: { success: true } };
   if (etapa.falhou === "role") {
     return {

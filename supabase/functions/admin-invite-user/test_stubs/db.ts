@@ -121,6 +121,8 @@ export function createClient() {
           state.invited.push({ email, id });
           return Promise.resolve({ data: { user: { id, email } }, error: null });
         },
+        // `_shared/auth.ts` faz um probe com listUsers para descobrir o papel.
+        listUsers: () => Promise.resolve({ data: { users: [] }, error: null }),
         deleteUser: (id: string) => {
           state.deletedUsers.push(id);
           return Promise.resolve({ error: null });
@@ -133,4 +135,3 @@ export function createClient() {
 export function inserts(table: string) {
   return state.calls.filter((call) => call.op === "insert" && call.table === table);
 }
-

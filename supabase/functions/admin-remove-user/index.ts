@@ -120,9 +120,7 @@ export const handleRequest = async (req: Request): Promise<Response> => {
       console.error("admin-remove-user papeis do alvo:", alvoRolesError.message);
       return respond({ error: "role_lookup_failed" }, 503);
     }
-    const alvoEhAdmin = ehAdmin(
-      (alvoRoles ?? []).map((row: { role: string }) => String(row.role))
-    );
+    const alvoEhAdmin = ehAdmin((alvoRoles ?? []).map((row: { role: string }) => String(row.role)));
 
     if (alvoEhAdmin) {
       const { data: irmaos, error: irmaosError } = await admin

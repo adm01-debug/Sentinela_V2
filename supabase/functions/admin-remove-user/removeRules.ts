@@ -49,10 +49,7 @@ export function decisaoDeEscopo(
  * Conta quantos admins existem nas empresas do alvo. Remover o ultimo admin
  * deixaria a conta sem ninguem para convidar, remover e premiar.
  */
-export function podeEsgotarAdmins(
-  adminsNaEmpresa: number,
-  alvoEhAdmin: boolean
-): boolean {
+export function podeEsgotarAdmins(adminsNaEmpresa: number, alvoEhAdmin: boolean): boolean {
   return alvoEhAdmin && adminsNaEmpresa <= 1;
 }
 
@@ -65,10 +62,10 @@ export function motivoDaRemocao(mensagem: string): { status: number; error: stri
 }
 
 /** Sem o registro de auditoria o 200 seria mentira: responde 207. */
-export function respostaDaRemocao(etapa: {
-  removeu: boolean;
-  auditado: boolean;
-}): { status: number; body: Record<string, unknown> } {
+export function respostaDaRemocao(etapa: { removeu: boolean; auditado: boolean }): {
+  status: number;
+  body: Record<string, unknown>;
+} {
   if (!etapa.removeu) return { status: 500, body: { success: false, error: "delete_failed" } };
   if (!etapa.auditado) {
     return {

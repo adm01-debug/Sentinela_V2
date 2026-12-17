@@ -6,7 +6,7 @@ import { identificadorDeLimite } from "../send-push-notification/pushRules.ts";
 import {
   ehAdmin,
   emailNormalizado,
-  MAX_CONVITES_POR_MINUTO,
+  limiteDeConvites,
   motivoDoConvite,
   nomeNormalizado,
   papelNormalizado,
@@ -52,7 +52,7 @@ export const handleRequest = async (req: Request): Promise<Response> => {
     const rateLimitResult = await checkRateLimit(
       identificadorDeLimite(user.id, req.headers),
       "admin-invite-user",
-      MAX_CONVITES_POR_MINUTO,
+      limiteDeConvites(Deno.env.get("INVITE_RATE_LIMIT")),
       60
     );
     if (!rateLimitResult.allowed) {

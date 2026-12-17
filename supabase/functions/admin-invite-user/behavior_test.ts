@@ -7,17 +7,36 @@
 // login; falha no vinculo tambem; admin comum nao concede admin; papel fora do
 // enum e recusado; e-mail duplicado responde 409 sem vazar mensagem do provedor;
 // sem sessao recebe 401.
+//
+// A cota real vale entre os casos (o stub de rate limit nao alcanca o import do
+// handler), por isso a execucao eleva o limite via INVITE_RATE_LIMIT.
 
 import { assertEquals, assert } from "https://deno.land/std@0.168.0/testing/asserts.ts";
 import { inserts, resetState, state, type Row } from "./test_stubs/db.ts";
 import { resetJanela } from "./test_stubs/rate_limiting.ts";
 
-const importMapInUse = Deno.env.get("DENO_TEST_IMPORT_MAP") === "admin-invite-user";
+// `deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui.
+const importMapInUse = (() => {
+  try {
+    return Deno.env.get("DENO_TEST_IMPORT_MAP") === "admin-invite-user";
+  } catch {
+    return false;
+  }
+})();
 const edge: { handleRequest?: (req: Request) => Promise<Response> } = importMapInUse
   ? await import("./index.ts")
   : {};
 const handleRequest = edge.handleRequest;
 const ignore = !importMapInUse;
+
+// Folga para varios casos convidarem na mesma execucao. Sem --allow-env a cota
+// fica no padrao e os convites seguintes param em 429, o que nao afeta a
+// varredura de unitarios (os casos estao ignorados sem import map).
+try {
+  Deno.env.set("INVITE_RATE_LIMIT", "100");
+} catch {
+  // sem permissao de ambiente: segue com o limite padrao
+}
 
 function seed(): Record<string, Row[]> {
   return {
@@ -129,7 +148,6 @@ Deno.test({
   fn: async () => {
     resetJanela();
     resetState(seed());
-    // Cada teste roda como um minuto novo do mesmo chamador.
     state.inviteError = "A user with this email address has already been registered";
 
     const res = await handleRequest!(pedido({ email: "x@empresa.com" }));

@@ -7,6 +7,8 @@ import {
   papelNormalizado,
   papelPermitido,
   respostaDoConvite,
+  limiteDeConvites,
+  MAX_CONVITES_POR_MINUTO,
 } from "./inviteRules.ts";
 
 Deno.test("admin e Admin contam como administrador", () => {
@@ -82,4 +84,12 @@ Deno.test("conta existente nao vira falha de SMTP", () => {
     status: 409,
     error: "email_already_registered",
   });
+});
+
+Deno.test("limite por env aceita 1..100 e cai no padrao fora disso", () => {
+  assertEquals(limiteDeConvites("20"), 20);
+  assertEquals(limiteDeConvites(undefined), MAX_CONVITES_POR_MINUTO);
+  assertEquals(limiteDeConvites("0"), MAX_CONVITES_POR_MINUTO);
+  assertEquals(limiteDeConvites("101"), MAX_CONVITES_POR_MINUTO);
+  assertEquals(limiteDeConvites("abc"), MAX_CONVITES_POR_MINUTO);
 });

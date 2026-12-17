@@ -46,7 +46,6 @@ function matches(row: Row, filters: Array<[string, unknown]>) {
 
 function query(table: string) {
   const filters: Array<[string, unknown]> = [];
-  const lista: Array<[string, unknown]> = [];
   const builder: Record<string, unknown> = {
     select() {
       return builder;
@@ -108,6 +107,8 @@ export function createClient() {
             : { data: { user: null }, error: { message: "invalid token" } }
         ),
       admin: {
+        // `_shared/auth.ts` faz um probe com listUsers para descobrir o papel.
+        listUsers: () => Promise.resolve({ data: { users: [] }, error: null }),
         deleteUser: (id: string) => {
           if (state.deleteUserError) {
             return Promise.resolve({ error: { message: state.deleteUserError } });

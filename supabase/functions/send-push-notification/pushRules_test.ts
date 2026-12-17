@@ -10,7 +10,7 @@ import {
   ipDoCliente,
   normalizarIp,
   podeDisparar,
-  tagValida
+  tagValida,
 } from "./pushRules.ts";
 
 Deno.test("topic invalido e descartado em vez de quebrar o envio", () => {
