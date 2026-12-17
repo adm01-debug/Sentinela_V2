@@ -10,6 +10,12 @@ import {
   MAX_SESSION_MS,
 } from "../_shared/liveViewSessions.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
+import {
+  consentimentoPermiteAtivar,
+  motivoDeEncerramento,
+  permiteNovaDecisao,
+  podeReativar,
+} from "./agentRules.ts";
 
 /**
  * Lado-agente do Live View.
@@ -112,7 +118,7 @@ Deno.serve(async (req) => {
     const { data: session, error: sessionErr } = await admin
       .from("live_view_sessions")
       .select(
-        "id, agent_id, company_id, status, consent_state, consent_granted, created_at, started_at"
+        "id, agent_id, company_id, status, consent_state, consent_granted, created_at, started_at, ended_at, end_reason"
       )
       .eq("id", sessionId)
       .maybeSingle();
@@ -156,6 +162,11 @@ Deno.serve(async (req) => {
       }
       const reason = typeof body.reason === "string" ? body.reason.slice(0, 200) : null;
 
+      const decisao = permiteNovaDecisao(session!.consent_state, session!.status);
+      if (!decisao.permitido) {
+        return json({ ok: false, reason: decisao.motivo }, 409);
+      }
+
       const { error: updErr } = await admin
         .from("live_view_sessions")
         .update({
@@ -178,12 +189,16 @@ Deno.serve(async (req) => {
     }
 
     if (action === "active") {
-      if (session!.consent_state !== "granted") {
+      if (!consentimentoPermiteAtivar(session!.consent_state, session!.consent_granted)) {
         return json({ error: "consent_required", consent_state: session!.consent_state }, 409);
+      }
+      const reativacao = podeReativar(session!.status, session!.ended_at);
+      if (!reativacao.pode) {
+        return json({ ok: false, reason: reativacao.motivo }, 409);
       }
       const { error: updErr } = await admin
         .from("live_view_sessions")
-        .update({ status: "active", started_at: session!.started_at ?? now })
+        .update({ status: "active", started_at: session!.started_at ?? now, ended_at: null })
         .eq("id", sessionId);
       if (updErr) return json({ error: "active_update_failed", detail: updErr.message }, 500);
 
@@ -193,6 +208,15 @@ Deno.serve(async (req) => {
 
     if (action === "ended") {
       const endReason = isEndReason(body.end_reason) ? body.end_reason : "viewer_stopped";
+      const encerramento = motivoDeEncerramento(
+        session!.status,
+        session!.ended_at,
+        session!.end_reason,
+        endReason
+      );
+      if (encerramento.jaEncerrada) {
+        return json({ ok: true, end_reason: encerramento.motivo, already: true });
+      }
       const { error: updErr } = await admin
         .from("live_view_sessions")
         .update({ status: "ended", ended_at: now, end_reason: endReason })
