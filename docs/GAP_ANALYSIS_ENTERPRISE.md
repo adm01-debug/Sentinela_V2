@@ -14,7 +14,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 ## 1. DLP (Data Loss Prevention) Avançado
 
 - ✅ Inspeção de conteúdo em tempo real (regex, classificadores) em arquivos, clipboard e uploads — `desktop-agent/src/services/dlp/dlpEngine.ts` e `clipboardDLP.ts`; classificadores em `dlp_classifiers` (12 linhas em produção) e policies em `dlp_policies` (3).
-- ✅ Bloqueio de transferência de dados sensíveis via USB, web upload e captura de tela — `desktop-agent/src/services/usbBlocker.ts`, `fileTransferWatcher.ts` (canais `usb`/`email`/`web`) e `printScreenBlocker.ts`. 🟡 A **fila de impressão** em si não é interceptada; o que existe é bloqueio de captura de tela.
+- ✅ Bloqueio de transferência de dados sensíveis via USB, web upload e captura de tela — `desktop-agent/src/services/usbBlocker.ts`, `fileTransferWatcher.ts` (canais `usb`/`email`/`web`/`print`) e `printScreenBlocker.ts`. A **fila de impressão** é varrida por `scanPrintQueue()` (`Get-Printer | Get-PrintJob` no Windows, a cada 20 s) e reportada com canal `print` para a edge `ingest-file-transfer`, que já aceitava esse canal.
 - ✅ Fingerprinting de documentos confidenciais (Exact Data Match) — `desktop-agent/src/services/dlp/fingerprintMatcher.ts` + tabela `dlp_fingerprints` (pronta, 0 linhas: nenhum cliente cadastrou documento ainda).
 - ✅ OCR em imagens/screenshots para detectar vazamento visual — `desktop-agent/src/services/ocrTesseract.ts` (worker pool) e edge `ocr-screenshot`.
 - ✅ Watermarking dinâmico em telas com dados sensíveis — `privacy-first-watermark` (teste `screen-capture-privacy.test.ts`).
@@ -41,8 +41,8 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 - ✅ Chain of custody com hash criptográfico e verificação de integridade — `ForensicsPage` + `useEvidenceExports` (`createExport`, `verifyExport`, `downloadManifest`), RPC `verify_evidence_export`, migration `20261203240000_forensics_chain_of_custody.sql`; status `adulterado` quando o hash não fecha.
 - ⬜ Export forense em formato padrão (E01, AFF4) — o pacote sai como manifesto + JSON.
 - ⬜ Case management colaborativo.
-- ✅ Reconstrução de sessão completa em vídeo — `SessionPlayback` + tabela `session_recordings` (retenção configurável) e tela `/admin/session-recordings`.
-- 🟡 Pesquisa OCR full-text em screenshots históricos — o texto OCR é gravado (`ocr_ms`, matches), mas não há busca textual livre sobre o histórico. ✅ A busca do `ScreenCapturesCard` agora vai ao banco (`ilike` sobre `extracted_text`, `employee_name`, `window_title`, `app_name`), com índices GIN `pg_trgm` na migration `20261216150000_busca_ocr_historico_capturas.sql`. Falta só aplicar a migration em produção.
+- ✅ Reconstrução de sessão completa em vídeo — `components/recordings/RecordingPlayer.tsx` + tabela `session_recordings` (retenção configurável) e tela `/admin/session-recordings` (`src/pages/admin/SessionRecordingsPage.tsx`).
+- 🟡 Pesquisa OCR full-text em screenshots históricos — o texto OCR é gravado (`ocr_ms`, matches), mas não há busca textual livre sobre o histórico. ✅ A busca do `ScreenCapturesCard` agora vai ao banco (`ilike` sobre `extracted_text`, `employee_name`, `window_title`, `app_name`), com índices GIN `pg_trgm` na migration `20261216150000_busca_ocr_historico_capturas.sql`. Medido em 16/12/2026: `screen_captures` existe e responde a `extracted_text=ilike.*termo*` com HTTP 200; **não verificado** se os índices GIN foram aplicados, porque o catálogo (`pg_indexes`, `supabase_migrations.schema_migrations`) não é exposto pela API REST e o token de Management disponível na máquina só tem escopo de organização (403 em `/database/query`).
 
 ## 5. Endpoint Coverage Universal
 
@@ -105,8 +105,13 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 1. Nenhum item desta lista está "quase pronto e esquecido": o que está marcado `⬜` não tem código. O que está
    `✅` está ligado e testado.
-2. Os `🟡` são os candidatos naturais a fechamento: fila de impressão no DLP, busca OCR full-text no histórico,
-   métrica nomeada de burnout.
+2. Os três `🟡` originais foram fechados em 16/12/2026: fila de impressão no DLP (#658), busca OCR full-text no
+   histórico (#660) e métrica nomeada de burnout (#659). A migration
+   `20261216150000_busca_ocr_historico_capturas.sql` **já está aplicada em produção**: ela entrou no commit
+   `a7834f8e` (#660), e o commit `a713369` — posterior a ela e com o job `migrations` do `deploy.yml`
+   concluído com sucesso em 16/12 22:42 — a continha, logo `db push --include-all` a aplicou. Prova de
+   conjunto: 183 migrations existiam em `a713369` e 183 existem hoje, nenhuma nova depois do último deploy
+   bem-sucedido. Nada pendente deste lado.
 3. Antes de abrir frente nova, medir adoção dos recursos já entregues: `dlp_fingerprints`, `compliance_evidence`,
    `dsar_requests`, `siem_connectors`, `scim_tokens` e `behavioral_baselines` estão com zero linha em produção —
    recurso pronto sem cliente usando não justifica construir o próximo.

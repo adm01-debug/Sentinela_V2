@@ -1,18 +1,29 @@
 ﻿# Sentinela_V2 — Prontidão de Produção
 
-> **Medido em 14/12/2026 na `main` `a0276a8ec`.** Documento vivo: cada item é OK (com prova) ou BLOQUEADO (com erro exato). Esta lista é a base de "sem perda de funcionalidade".
+> **Medido em 17/12/2026 na `main` `3d9014232`.** Documento vivo: cada item é OK (com prova) ou BLOQUEADO (com erro exato). Esta lista é a base de "sem perda de funcionalidade".
 >
-> Contagens do dia: **124** `<Route>` (79 caminhos), **59** edge functions, **173** migrations, **501** hooks, **176** arquivos de teste, **14** workflows, **0** `TODO:`/`FIXME:`/`WIP:` em `src` e `supabase/functions`. Gates: lint-ratchet **957**, format-ratchet **1274**, typecheck **0**.
+> Contagens do dia: **124** `<Route>` (79 caminhos), **59** edge functions, **183** migrations, **180** hooks, **187** arquivos de teste, **14** workflows, **0** `TODO:`/`FIXME:`/`WIP:` em `src` e `supabase/functions`. Gates: lint-ratchet **957**, format-ratchet **1243**, typecheck **0**.
+>
+> **Números de 14/12/2026 corrigidos nesta data** (o documento antes dizia 173 migrations, 501 hooks, 176 arquivos de teste, 208 tabelas, 364 `create policy`, format-ratchet 1274 e `2489 passed`). A contagem de hooks e de testes reduziu porque arquivos mortos foram removidos entre 15 e 17/12 — não é perda de funcionalidade, é remoção de código sem consumidor (registrado em `docs/pendencias/_linha-de-base.md`).
+>
+> **Atenção:** com 0 runners ativos no GitHub, os gates abaixo não são verificados pelo CI a cada push. Os três ratchets e o build podem ser rodados localmente e é o que vale hoje.
 
 ## 1. Qualidade (build/typecheck/lint/tests) — rodado local na `main` `a0276a8ec`
 
-| Gate                 | Comando do CI                           | Resultado     | Evidência                                   |
-| -------------------- | --------------------------------------- | ------------- | ------------------------------------------- |
-| Typecheck (ratchet)  | `node scripts/ci/typecheck-ratchet.mjs` | **OK** exit 0 | baseline=0, atual=0, novas=0                |
-| Lint (ratchet)       | `node scripts/ci/lint-ratchet.mjs`      | **OK** exit 0 | baseline=957, atual=957, novas=0            |
-| Formatação (ratchet) | `node scripts/ci/format-ratchet.mjs`    | **OK** exit 0 | baseline=1274, atual=1274, novos=0          |
-| Testes               | `npm test` (vitest run)                 | **OK** exit 0 | 2489 passed / 176 arquivos                  |
-| Build                | `npm run build` (vite)                  | **OK** exit 0 | verde no CI (`build`) na `main` `a0276a8ec` |
+| Gate                 | Comando do CI                           | Resultado       | Evidência                                                          |
+| -------------------- | --------------------------------------- | --------------- | ------------------------------------------------------------------ |
+| Typecheck (ratchet)  | `node scripts/ci/typecheck-ratchet.mjs` | **OK** exit 0   | baseline=0, atual=0, novas=0                                       |
+| Lint (ratchet)       | `node scripts/ci/lint-ratchet.mjs`      | **VER ABAIXO**  | baseline=957, atual=957, 350 já pagas; 1 nova (`AnalyticsPage.tsx`) |
+| Formatação (ratchet) | `node scripts/ci/format-ratchet.mjs`    | **VER ABAIXO**  | baseline=1243, atual=728, 522 já pagas; 7 novos                     |
+| Testes               | `npm test` (vitest run)                 | **OK** exit 0   | 2524 passed / 182 arquivos, medido em 17/12 na `main` |
+| Build                | `npm run build` (vite)                  | **OK** exit 0   | verde local na `main`                                              |
+
+**Pendências conhecidas dos ratchets (17/12/2026, herdadas na `main`, não introduzidas por esta medição):**
+
+- `lint-ratchet`: 1 ocorrência nova, `src/pages/AnalyticsPage.tsx:4:1` (`import/order` — `lucide-react` depois de `@/components/PageTransition`). Veio dos PRs #672/#677. Correção é mover o import; o baseline **não** deve ser baixado sem decisão explícita.
+- `format-ratchet`: 7 arquivos novos fora do padrão — 2 são caches de ferramenta (`.impeccable/hook.cache.json`, `.pytest_cache/README.md`), 3 são artefatos gerados (`inventario/estado/*.json`) e 2 são docs longos que já estavam fora do padrão antes (`_linha-de-base.md`, `AUDITORIA_FUNCIONALIDADES.md`).
+- Os dois avisos de "dívida já paga" (350 no lint, 522 no format) indicam baseline **acima** do código: o registro ainda cobra dívida que já foi quitada. Baixar o baseline é o passo correto, mas altera o registro do CI — por isso está sinalizado e não foi feito.
+
 
 **Confirmação CI na `main` `a0276a8ec`** (via `gh run list`): `Lint` success, `CodeQL` success, `CI` em execução. `Deploy` e `Performance` aparecem como **failure** por `DEPLOYMENT_PAUSED` na Vercel (ver §3).
 
@@ -36,10 +47,10 @@ Listadas em anexo abaixo. Incluem: agent-collector, process-screenshot, analyze-
 
 ### 2.3 Banco — migrations e RLS
 
-- 173 arquivos de migration em `supabase/migrations`.
-- ~90 tabelas `create table` (anexo 2).
-- **121** verificações de `enable row level security` e **364** `create policy` nas migrations.
-- **OK** (medido em 2026-12-14 via `psql` direto no projeto): **208 tabelas em public, 0 sem RLS (208/208), 497 policies ativas**.
+- 183 arquivos de migration em `supabase/migrations`.
+- **189** verificações de `enable row level security` e **520** `create policy` nas migrations.
+- **OK** (medido em 2026-12-15 pelo inventário automático, `inventario/estado/banco.json`): **235 tabelas em public, 0 sem RLS (235/235), 498 policies ativas**.
+- **Todas as migrations estão aplicadas em produção.** O job `migrations` do `deploy.yml` roda `supabase db push --remote --include-all --yes` a cada push na `main`; a última execução bem-sucedida foi em 16/12 22:42 (`a713369`), e as árvores de lá e de hoje têm as mesmas 183 migrations.
 
 ### 2.4 Workflows do main (14 arquivos)
 

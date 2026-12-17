@@ -1,55 +1,83 @@
-import { memo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Globe } from 'lucide-react';
+/**
+ * Troca o idioma da interface.
+ *
+ * `src/i18n/index.ts` ja carregava os 6 bundles de `src/i18n/locales/` e expunha
+ * `SUPPORTED_LANGUAGES`, `changeLanguage` e `getCurrentLanguage`, mas nenhum
+ * componente chamava: o app ficava preso no idioma inicial (`pt-BR`, ou o que
+ * estivesse em `localStorage`), sem como trocar pela interface.
+ */
+import { Globe } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Button } from '@/components/ui/button';
-import { SUPPORTED_LANGUAGES, type SupportedLanguage, changeLanguage } from '@/i18n';
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useToast } from "@/hooks/use-toast";
+import { logger } from "@/lib/logger";
+import { SUPPORTED_LANGUAGES, changeLanguage, getCurrentLanguage } from "@/i18n";
+import type { SupportedLanguage } from "@/i18n";
 
-// ============================================================
-// LANGUAGE SWITCHER COMPONENT
-// ============================================================
+const CODIGOS = Object.keys(SUPPORTED_LANGUAGES) as SupportedLanguage[];
 
-export const LanguageSwitcher = memo(function LanguageSwitcher() {
-  const { i18n } = useTranslation();
-  const currentLanguage = i18n.language as SupportedLanguage;
-  const currentInfo = SUPPORTED_LANGUAGES[currentLanguage] || SUPPORTED_LANGUAGES['pt-BR'];
+/**
+ * `i18n.language` pode vir com variante que nao esta no mapa (`pt`, `en`,
+ * `es-AR`); sem normalizar, o radio nao marcaria nenhuma opcao.
+ */
+export function normalizeLanguage(bruto: string | undefined): SupportedLanguage {
+  if (!bruto) return "pt-BR";
+  if (CODIGOS.includes(bruto as SupportedLanguage)) return bruto as SupportedLanguage;
+  const base = bruto.split("-")[0].toLowerCase();
+  return CODIGOS.find((c) => c.split("-")[0].toLowerCase() === base) ?? "pt-BR";
+}
 
-  const handleChangeLanguage = async (lang: SupportedLanguage) => {
-    await changeLanguage(lang);
+export function LanguageSwitcher() {
+  const { t, i18n } = useTranslation();
+  const { toast } = useToast();
+  // `i18n` e opcional no retorno tipado do react-i18next em testes que mockam
+  // o modulo; cair em getCurrentLanguage() mantem o radio marcado.
+  const atual = normalizeLanguage(i18n?.language || getCurrentLanguage());
+
+  const trocar = async (valor: string) => {
+    const idioma = normalizeLanguage(valor);
+    if (idioma === atual) return;
+    try {
+      await changeLanguage(idioma);
+    } catch (erro) {
+      logger.error("Falha ao trocar o idioma da interface", erro);
+      toast({
+        title: t("common.error", "Erro"),
+        description: t("settings.language", "Idioma"),
+        variant: "destructive",
+      });
+    }
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button 
-          variant="ghost" 
-          size="sm" 
-          className="gap-2"
-          aria-label="Selecionar idioma"
-        >
-          <Globe className="h-4 w-4" />
-          <span className="hidden sm:inline">{currentInfo.flag}</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        {Object.entries(SUPPORTED_LANGUAGES).map(([code, info]) => (
-          <DropdownMenuItem
-            key={code}
-            onClick={() => handleChangeLanguage(code as SupportedLanguage)}
-            className={currentLanguage === code ? 'bg-accent' : ''}
-          >
-            <span className="mr-2">{info.flag}</span>
-            {info.name}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger className="cursor-pointer gap-2 text-xs">
+        <Globe className="h-3.5 w-3.5" />
+        {t("settings.language")}
+        <span className="text-muted-foreground ml-auto pl-2">
+          {SUPPORTED_LANGUAGES[atual].flag}
+        </span>
+      </DropdownMenuSubTrigger>
+      <DropdownMenuSubContent>
+        <DropdownMenuRadioGroup value={atual} onValueChange={trocar}>
+          {CODIGOS.map((codigo) => (
+            <DropdownMenuRadioItem
+              key={codigo}
+              value={codigo}
+              className="cursor-pointer gap-2 text-xs"
+            >
+              <span aria-hidden="true">{SUPPORTED_LANGUAGES[codigo].flag}</span>
+              {SUPPORTED_LANGUAGES[codigo].name}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>
   );
-});
-
-export default LanguageSwitcher;
+}

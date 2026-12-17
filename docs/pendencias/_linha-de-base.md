@@ -364,7 +364,29 @@ entao **ligar em UI produz 400/PGRST204 do Postgres**.
 | `useRateLimitDashboardPage` | `rate_limit_logs` tem policy `"Service role only" USING (false)` — admin nao le, dashboard mostraria zero para sempre. `rate_limit_settings` existe na migration mas nao em `types.ts` |
 
 Decisao: **nao ligar** nenhum deles sem antes portar o hook para o schema real.
-Varios exigem DDL (regra 8).
+
+> **Revisado em 17/12/2026 — esta tabela nao vale mais.** Os hooks foram portados
+> para o schema real e ligados nas telas:
+>
+> | Hook                        | Estado medido em 17/12                                                                                                                                                                                                                          |
+> | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+> | `useViolationRulesPage`     | **ligado** — consumido por `ViolationRulesPage`                                                                                                                                                                                                 |
+> | `useMonitoringPoliciesPage` | **ligado** — consumido por `MonitoringPoliciesPage`                                                                                                                                                                                             |
+> | `useRateLimitDashboardPage` | **ligado** — consumido por `admin/RateLimitDashboardPage.tsx:58` e por 7 testes em `src/test/rate-limit-escopo-empresa.test.tsx`. O bloqueio citado abaixo ("admin nao le") foi resolvido: a tela le e escreve, com create/update/delete/toggle |
+> | `useMessageTemplatesPage`   | **removido** (#666) — a API de CRUD era inferior a `useMessageTemplates` (8 funcoes). A unica parte util, o catalogo de variaveis, foi levada para `admin/MessageTemplatesPage.tsx`                                                             |
+>
+> A afirmacao "`rate_limit_settings` existe na migration mas nao em `types.ts`"
+> tambem caiu: a tabela esta em `src/integrations/supabase/types.ts:5923`.
+>
+> Sobraram **296 hooks sem consumidor** em `src/hooks/` (de 504 arquivos). Nao sao
+> features incompletas: vieram na importacao inicial do repositorio (o repo tem 47
+> commits; o primeiro trouxe o projeto inteiro) e nunca foram ligados. Sao
+> utilitarios genericos (`useBoolean`, `useConst`, `useMount`, `useInterval`,
+> `usePrevious`, `useQueue`...) e variacoes de hooks que ja existem com outro nome.
+> Levantamento completo com as tabelas que cada um consulta:
+> `grep` do nome exportado em todo `src/` — os que consultam banco foram
+> analisados um a um e removidos nas #667, #668 e #670 quando havia equivalente vivo.
+> Varios exigem DDL (regra 8).
 
 ### Falsos orfaos confirmados
 
@@ -2041,3 +2063,230 @@ disco, inclusive `desktop-agent/scripts/postinst.sh` referenciado por `desktop-a
 `docs/PLANO_MELHORIAS_PENDENTES_v20.md`, `PLANO_IMPLEMENTACAO_COMPLETO.md`, `PLANO_IMPLEMENTACAO_EXAUSTIVO.md`,
 `PROMPT_CONTINUACAO_v14.md`, `AUDITORIA_FUNCIONALIDADES.md` e `QA_AUDIT_REPORT_v20.md` (todos com aviso de
 documento historico).
+
+## Auditoria de branches e PRs (16/12/2026)
+
+Pedido do dono: nenhuma branch ou PR de outro agente pode ser perdida, e só
+se apaga o que se prova incorporado à main ou obsoleto. Medido hoje:
+
+- **289 refs remotas**; só **3 não são histórico nem artefato**:
+  `origin/contexto`, `origin/automation/inventario-estado` e
+  `origin/contexto` aparecendo duas vezes no `branch -r`.
+- **286 refs são preservação do vigia**, não branches de trabalho:
+  143 `origin-arquivo/vigia/...`, 141 `remotes/arquivo/vigia/...`,
+  2 `arquivo/...`. São o mecanismo que garante a regra "nenhum trabalho é
+  perdido" — **não apagar**. Existem 125 tags `arquivo/*` no repositório.
+- **`origin/contexto` NÃO é trabalho perdido**: é artefato gerado. O
+  `.github/workflows/contexto.yml` da main declara na linha 6
+  `# nao-e-bug: a branch 'contexto' e gerada; nunca abra PR dela nem a mergeie
+em main.` Ela tem histórico órfão (`--orphan`, linha 119) e publica
+  `docs/contexto/supabase`, `docs/contexto/regras` e `00-INDEX.md`. Os
+  geradores (`scripts/regras_negocio/indice.py`,
+  `scripts/supabase_snapshot/snapshot.py`) **já estão na main**.
+- **`origin/automation/inventario-estado`** é a branch da PR #656,
+  escopo de outro agente (gera `inventario/estado/*.json`). Não tocar.
+- **PRs abertas: só a #656.** Zero PR de outro agente perdida.
+
+### O que mudou na varredura de órfãos (16/12/2026)
+
+O `deno-check-ratchet` **não está mais vermelho**: o baseline está em
+`issues: []` e `deno check supabase/functions/*/index.ts` roda com
+**EXIT=0** nas 88 edges. Os 49 erros congelados descritos acima foram
+corrigidos de fato — qualquer erro novo agora quebra o job, como pretendido.
+
+As três telas de "0 linhas" do roadmap foram conferidas e **são uso, não
+falta de implementação**: `company_regions` tem `useFinops` + RPC
+`get_company_finops`/`snapshot_company_finops` + teste de wiring
+`multiregion-finops-wiring.test.ts`; `scim_tokens` tem a edge `scim-v2`
+(`verify_jwt = false`), rota `/admin/sso`, entrada no menu e teste
+`sso-empresarial-wiring.test.ts`. `siem_connectors` tem CRUD completo em
+`SIEMPage` + `useSIEMPage`.
+
+---
+
+## Auditoria de banco, migrations e docs (16/12/2026)
+
+Varredura exaustiva para encontrar trabalho deixado pela metade na camada de
+banco e na pasta `docs/`. Resultado: **nenhuma pendência real escondida**, e
+tres afirmacoes erradas que circulavam entre agentes ficaram corrigidas.
+
+### Migrations: 183 arquivos, nenhum vazio
+
+- Todas as 183 migrations tem conteudo; nao ha arquivo so-comentario nem
+  esqueleto `TODO`.
+- **158 tabelas** criadas por migration. O front chama **138 tabelas**
+  distintas. Cruzando as duas listas sobram 6 tabelas que o codigo usa e que
+  nao tem `CREATE TABLE` no historico versionado: `departments`,
+  `geo_blocking_settings`, `geo_blocks`, `geofence_events`, `geofence_states`
+  e `policy_acknowledgments`. **Nao e debito**: todas recebem `ALTER TABLE`
+  nas migrations (ex.: `20261122021000_fix_departments_write_rls.sql`,
+  `20261126120000_habilitar_rls_policies_inertes.sql`) e aparecem em
+  `src/integrations/supabase/types.ts`, que e gerado a partir do banco real.
+  Foram criadas antes do historico de migrations ser versionado.
+
+### RLS: 173 tabelas protegidas, catálogos com `USING (true)` sao intencionais
+
+Sete politicas usam `USING (true)`. Cinco estao em **tabelas de catalogo**
+(`risk_score_factors`, `mitre_techniques`, `dr_objectives`, `dr_drills`,
+`role_permissions`): dado global, sem dono por empresa, leitura autenticada e
+o comportamento correto.
+
+As duas restantes sao de WhatsApp e **ja foram endurecidas** por
+`20261121120001_harden_whatsapp_rls.sql`:
+
+- `whatsapp_config` passou de "qualquer authenticated le" para **somente
+  admin** via `public.has_role(auth.uid(), 'admin')`. O motivo esta escrito
+  na propria migration: a tabela guarda o `access_token` da Meta, segredo de
+  negocio.
+- `whatsapp_message_logs` manteve SELECT para authenticated **por decisao
+  registrada** (operador precisa ver o historico de envios) e passou INSERT
+  para admin; a edge `send-whatsapp` grava com `service_role`, que ignora RLS.
+
+### `public/sw.js` e correcao de seguranca, nao arquivo morto
+
+`public/sw.js` (27 linhas) parece orfao porque nada o registra — o app
+registra `/sw-enhanced.js` (`src/lib/serviceWorker.ts:7`). **Nao remover.**
+E o trampolim de saida do service worker antigo, que respondia todo `fetch`
+do cache, inclusive `/rest/v1/` autenticado. Sem esse arquivo, quem ainda tem
+o SW velho registrado nunca recebe o HTML novo e fica com resposta de uma
+conta servida para outra. Ele limpa os caches, se desregistra e recarrega as
+abas abertas.
+
+### `PLANO_IMPLEMENTACAO_COMPLETO.md`: os 178 itens estao cumpridos
+
+O arquivo tem aviso de obsoleto datado de 09/12, mas nunca tinha sido
+conferido item a item. Conferido agora contra a arvore: **tudo ja existe**,
+em alguns casos com outro nome.
+
+| Plano pede                | Onde esta hoje                                             |
+| ------------------------- | ---------------------------------------------------------- |
+| `docs/ARCHITECTURE.md`    | `docs/architecture.md`                                     |
+| `docs/DEPLOYMENT.md`      | `docs/deployment.md`                                       |
+| `docs/SECURITY.md`        | `SECURITY.md` (raiz) + `docs/SECURITY_PRACTICES.md`        |
+| `docs/CONTRIBUTING.md`    | `CONTRIBUTING.md` (raiz) + `docs/CONTRIBUTING_DETAILED.md` |
+| `docs/CHANGELOG.md`       | `CHANGELOG.md` (raiz)                                      |
+| `docs/TROUBLESHOOTING.md` | `docs/troubleshooting.md`                                  |
+| `docs/components/`        | `docs/COMPONENTS.md`                                       |
+| `docs/hooks/`             | `docs/HOOKS.md` + `docs/HOOKS_GUIDE.md`                    |
+| `docs/edge-functions/`    | `docs/EDGE_FUNCTIONS.md`                                   |
+| Playwright + `e2e/`       | `playwright.config.ts` + 5 specs                           |
+| PWA / service worker      | `public/manifest.json` + `sw-enhanced.js` + `sw.js`        |
+
+Storybook e `src/design-system/` continuam ausentes, mas o design system vive
+em `docs/DESIGN_SYSTEM.md` + `src/components/ui/`; montar Storybook seria
+construir algo que ninguem pediu, nao recuperar trabalho parcial.
+
+### Os 6 itens abertos do `ROADMAP_Q1_2026.md` sao bloqueio externo, nao codigo
+
+Cada um ja traz a razao escrita no proprio item:
+
+- Latencia P95 <800ms — falta medir em hardware real, nao implementar.
+- Edge `dlp-fingerprint-upload` — **desnecessaria por decisao de seguranca**:
+  o hashing roda no navegador, o texto do documento nao sai do cliente.
+- Notarization via Apple Developer ID — exige conta Apple Developer do dono.
+- Teste em Intel Mac e Apple Silicon — sem hardware Apple.
+- Validacao de captura/clipboard/idle — depende do item anterior.
+- Repositorio APT/YUM — depende de hospedagem e assinatura.
+
+### App mobile nativo: base pronta, app nao iniciado
+
+Nao ha `package.json` com React Native ou Expo, nem pasta de app mobile —
+logo nao existe trabalho parcial de outro agente a terminar. O que ja existe
+e a base: edge `mobile-collector`, `src/pages/admin/MobileMonitoringPage.tsx`,
+`src/components/MobileDevicesMap.tsx` e o PWA instalavel.
+
+## (26) As migrations so chegam ao banco quando o job `migrations` roda, e ele depende de runner
+
+Medido em 17/12/2026.
+
+`docs/GAP_ANALYSIS_ENTERPRISE.md` (linha 105, antes desta sessao) declarava como
+residuo unico a aplicacao de `20261216150000_busca_ocr_historico_capturas.sql`.
+**Nao procede: ela ja esta em producao.**
+
+Prova, em quatro passos:
+
+1. A migration entrou no commit `a7834f8e` (PR #660).
+2. `git merge-base --is-ancestor a7834f8e a713369` -> verdadeiro: o commit que
+   deployou com sucesso ja trazia a migration.
+3. `deploy.yml` tem o job `migrations` que roda `supabase db push --remote
+--include-all --yes` (linha 72) em todo push na `main`, e registra em
+   `supabase_migrations.schema_migrations`. O push de `a713369` as 22:42 de
+   16/12 terminou com `success`.
+4. `a713369` tem 183 migrations e hoje tambem sao 183 — **nenhuma migration
+   nova depois do ultimo deploy bem-sucedido**.
+
+Confirmacao independente pelo inventario do banco: `session_recordings`,
+`rate_limit_settings` e `company_rate_limit_overrides` — criadas pelas
+migrations de 14 e 15/12 — existem em producao com RLS e 2 a 3 policies cada.
+
+### O risco real que isto expoe
+
+O mecanismo de aplicar migration e **o CI, nao o merge**. Com 0 runners ativos,
+todo push na `main` gera o job `migrations` em `queued`/`pending` e o banco
+**nao** recebe o que o codigo espera. Estado das run de `deploy.yml` medidas:
+
+| status              | runs (ultimas 60) |
+| ------------------- | ----------------- |
+| completed/success   | 12                |
+| completed/cancelled | 38                |
+| queued              | 3                 |
+| pending             | 1                 |
+| completed/failure   | 6                 |
+
+As mais recentes (17/12, a partir de 00:18) estao todas `queued`/`pending`. Ou
+seja: a fila de migrations esta intacta hoje **porque nenhuma migration nova
+entrou desde o ultimo runner**, nao porque o processo esteja saudavel. O
+primeiro PR que trouxer uma migration e mergear sem runner deixa o banco atras
+do codigo, e o sintoma aparece em producao, nao no CI.
+
+Consequencia pratica ao revisar PR: **PR cuja feature depende de migration nova
+nao pode ser considerada "no ar" no merge** — precisa de confirmacao de que o
+job `migrations` concluiu, ou aplicacao manual.
+
+### Tabelas ja em producao conferidas neste passo
+
+`session_recordings`, `rate_limit_settings`, `company_rate_limit_overrides`,
+`screen_captures` — todas presentes, RLS ligado, policies 2 a 4. Nenhuma tabela
+do repositorio ficou sem chegar ao banco.
+
+## (27) O desktop-agent esta integro: empacota e roda testes; o que falta nao e codigo
+
+Medido em 17/12/2026.
+
+Existe uma entrega que roda na maquina do usuario e nao passa pelo navegador:
+`desktop-agent/` (`sentinela-agent`, Electron 28.3.3 via electron-vite). Ela e
+buildada pelo workflow `Desktop Build` em matriz windows/macos/linux.
+
+Medido, nao estimado:
+
+| Verificacao                      | Comando                              | Resultado                                         |
+| -------------------------------- | ------------------------------------ | ------------------------------------------------- |
+| Typecheck                        | `npx tsc --noEmit`                   | **EXIT=0**                                        |
+| Testes unitarios                 | `npx vitest run`                     | **107 passed / 12 arquivos, 0 falhas**            |
+| Bundle (main, preload, renderer) | `npx electron-vite build`            | **ok** (preload 3.25 kB, renderer 7.68 kB)        |
+| Empacotamento nativo             | `npx electron-builder --linux --dir` | **ok** — `release/linux-unpacked` gerado (221 MB) |
+
+### Por que `--win` falha dentro do WSL, e nao e defeito do projeto
+
+```
+⨯ wine is required, please see https://electron.build/multi-platform-build#linux
+⨯ app-builder process failed ERR_ELECTRON_BUILDER_CANNOT_EXECUTE
+```
+
+Empacotar alvo **Windows a partir de Linux** exige `wine` instalado. O WSL nao
+tem. Nao ha nada a corrigir no repositorio: o workflow `Desktop Build` roda em
+`runs-on: ${{ matrix.os }}` com um runner por sistema, entao o `.exe` sai de um
+runner Windows, onde o wine nao e necessario. O que falta e **runner**, nao
+codigo — o mesmo bloqueio de 0 runners do bloco (26).
+
+### Consequencia pratica
+
+O unico item do desktop que **nao** pode ser validado por CI — testar o
+instalador gerado na maquina real — tambem nao pode ser validado por esta
+auditoria, porque o workflow nunca roda. Nao e lacuna de implementacao: e fila
+de runner. O codigo esta pronto e testado.
+
+### Limpeza
+
+`release/` gerado pelo teste foi apagado; esta coberto pelo `.gitignore` da raiz
+(linhas 7 e 12: `dist/` e `release/`), entao um build local nao polui o repo.

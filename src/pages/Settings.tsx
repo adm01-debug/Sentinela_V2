@@ -20,7 +20,7 @@ import { type ApplicationRule } from "@/hooks/useSettings";
 import { usePolicies } from "@/hooks/usePolicies";
 import { useApplicationRules } from "@/hooks/useApplicationRules";
 import { type SecurityPolicy, categoryLabels } from "@/data/settingsData";
-import { SettingsSkeleton } from "@/components/PageSkeletons";
+import { SettingsSkeleton } from "@/components/skeletons/SettingsSkeleton";
 
 const SettingsContent = memo(function SettingsContent() {
   const { t } = useTranslation();

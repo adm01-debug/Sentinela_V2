@@ -1,15 +1,46 @@
+import { useState } from 'react';
+import { BarChart3, Clock, TrendingUp, Users } from 'lucide-react';
 import { PageTransition } from '@/components/PageTransition';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { useState } from 'react';
-import { BarChart3, TrendingUp, Users, Clock } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { BaseAreaChart } from '@/components/charts';
+import { BaseAreaChart, BaseBarChart, BaseLineChart } from '@/components/charts';
+import { ChartWrapper } from '@/components/dashboard/chart/ChartWrapper';
+import type { ChartType } from '@/components/dashboard/chart/ChartTypeSwitcher';
+import { ChartControls } from '@/components/dashboard/chart/ChartControls';
 import { useAnalytics } from '@/hooks/useAnalytics';
+import { getErrorMessage } from '@/utils/error';
+
+const PERIOD_LABEL: Record<string, string> = {
+  '7d': 'Últimos 7 dias',
+  '30d': 'Últimos 30 dias',
+  '90d': 'Últimos 90 dias',
+};
+
+const CHART_SERIES_LABEL = 'Produtividade';
+
+/**
+ * Exporta a serie do grafico em CSV. O `ChartControls` pede tres formatos
+ * (png/svg/pdf), mas nenhum deles tem implementacao no projeto; CSV e o unico
+ * que entrega o dado bruto sem dependencia nova.
+ */
+function exportCsv(rows: Array<{ date: string; productivity: number }>, label: string) {
+  const linhas = ['Data,Produtividade (%)', ...rows.map((r) => `${r.date},${r.productivity}`)];
+  const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `analytics-produtividade-${label}.csv`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
 
 export default function AnalyticsPage() {
   const [period, setPeriod] = useState('7d');
-  const { data } = useAnalytics({ period });
+  const [chartType, setChartType] = useState<ChartType>('area');
+  const { data, isLoading, isError, error, refetch } = useAnalytics({ period });
+  const chartData = data?.chartData || [];
+  const seriesLabel = PERIOD_LABEL[period] ?? period;
 
   return (<PageTransition>
     <div className="space-y-6">
@@ -34,7 +65,47 @@ export default function AnalyticsPage() {
         <Card><CardContent className="pt-6"><div className="flex items-center gap-2"><Users className="h-4 w-4 text-accent-foreground" /><span className="text-sm text-muted-foreground">Usuários Ativos</span></div><p className="text-2xl font-bold mt-2">{data?.activeUsers || 0}</p></CardContent></Card>
         <Card><CardContent className="pt-6"><div className="flex items-center gap-2"><BarChart3 className="h-4 w-4 text-warning" /><span className="text-sm text-muted-foreground">Apps Usados</span></div><p className="text-2xl font-bold mt-2">{data?.appsUsed || 0}</p></CardContent></Card>
       </div>
-      <Card><CardHeader><CardTitle>Produtividade ao longo do tempo</CardTitle></CardHeader><CardContent><div className="h-80"><BaseAreaChart data={data?.chartData || []} series={[{ dataKey: 'productivity', label: 'Produtividade' }]} xAxisKey="date" height={320} /></div></CardContent></Card>
+      <ChartWrapper
+        title="Produtividade ao longo do tempo"
+        subtitle={seriesLabel}
+        loading={isLoading}
+        error={isError ? getErrorMessage(error) : undefined}
+        onRetry={() => refetch()}
+        chartType={chartType}
+        availableChartTypes={['area', 'bar', 'line']}
+        onChartTypeChange={setChartType}
+        controls={<ChartControls onExport={() => exportCsv(chartData, period)} />}
+        legend={[
+          { id: 'productivity', label: CHART_SERIES_LABEL, color: 'hsl(243, 75%, 59%)' },
+        ]}
+      >
+        <div className="h-80">
+          {chartType === 'area' && (
+            <BaseAreaChart
+              data={chartData}
+              series={[{ dataKey: 'productivity', label: CHART_SERIES_LABEL }]}
+              xAxisKey="date"
+              height={320}
+            />
+          )}
+          {chartType === 'bar' && (
+            <BaseBarChart
+              data={chartData}
+              series={[{ dataKey: 'productivity', label: CHART_SERIES_LABEL }]}
+              xAxisKey="date"
+              height={320}
+            />
+          )}
+          {chartType === 'line' && (
+            <BaseLineChart
+              data={chartData}
+              series={[{ dataKey: 'productivity', label: CHART_SERIES_LABEL }]}
+              xAxisKey="date"
+              height={320}
+            />
+          )}
+        </div>
+      </ChartWrapper>
     </div>
   </PageTransition>);
 }

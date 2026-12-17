@@ -130,7 +130,7 @@
 
 - [x] Página de alertas (`AlertsPage`)
 - [x] Detalhe de alerta (`AlertDetailPage`)
-- [x] Regras de alerta configuráveis (`AlertRulesPage`)
+- [x] Regras de alerta configuráveis (`/admin/violation-rules`; `/alerts/rules` redireciona)
 - [x] Níveis de severidade: Critical, High, Medium, Low
 - [x] Configurações de notificação de alertas (`alert_notification_settings`)
 

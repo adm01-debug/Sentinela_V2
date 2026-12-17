@@ -24,6 +24,14 @@ const hookCalls = {
   productivityChart: [] as unknown[][],
 };
 
+vi.mock('@/hooks/useActiveEmployees', () => ({
+  // "Ativos Agora" le employee_status (quem esta online), nao o cadastro.
+  // O valor e diferente de activeEmployees (50) de proposito: o teste abaixo
+  // falha se o card voltar a usar o cadastro.
+  useOnlineEmployeesCount: () => ({ data: 7, isLoading: false }),
+  useActiveEmployees: () => ({ data: [], isLoading: false }),
+}));
+
 vi.mock('@/hooks/useDashboard', () => ({
   ALL_DEPARTMENTS: 'all',
   SEM_DEPARTAMENTO: 'Sem departamento',
@@ -184,7 +192,10 @@ describe('DashboardPage', () => {
     
     const values = screen.getAllByTestId('stat-value');
     expect(values.some(v => v.textContent === '100')).toBe(true);
-    expect(values.some(v => v.textContent === '50')).toBe(true);
+    // "Ativos Agora" e quem esta online (employee_status), nao o cadastro:
+    // 7 vem de useOnlineEmployeesCount; 50 (activeEmployees) e o valor errado.
+    expect(values.some(v => v.textContent === '7')).toBe(true);
+    expect(values.some(v => v.textContent === '50')).toBe(false);
     expect(values.some(v => v.textContent === '87%')).toBe(true);
     // O card de alertas mostra `alertsInPeriod` (2), a grandeza que a propria
     // tendencia "vs periodo anterior" descreve. Antes mostrava `alertsCount`

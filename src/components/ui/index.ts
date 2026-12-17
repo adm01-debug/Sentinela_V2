@@ -46,10 +46,7 @@ export {
   AlertDialogDescription, AlertDialogAction, AlertDialogCancel,
 } from './alert-dialog';
 export { Alert, AlertTitle, AlertDescription } from './alert';
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './accordion';
 export { Collapsible, CollapsibleTrigger, CollapsibleContent } from './collapsible';
-export { RadioGroup, RadioGroupItem } from './radio-group';
-export { HoverCard, HoverCardTrigger, HoverCardContent } from './hover-card';
 export { Sheet, SheetPortal, SheetOverlay, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription } from './sheet';
 export { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator } from './command';
 export { Calendar } from './calendar';
@@ -57,31 +54,13 @@ export { Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage, F
 export { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from './breadcrumb';
 export { Toaster } from './sonner';
 export { Toggle, toggleVariants } from './toggle';
-export { ToggleGroup, ToggleGroupItem } from './toggle-group';
 export { LoadingSpinner } from './LoadingSpinner';
 
 // Custom components - explicit exports to avoid duplicates
-export { default as ActionButtons } from './ActionButtons';
-export { Blockquote } from './Blockquote';
-export { BottomSheet } from './BottomSheet';
-export { Chip } from './Chip';
 export { Code } from './Code';
-export { ColorPicker } from './ColorPicker';
-export { ConfirmButton } from './ConfirmButton';
-export { EnhancedSystemAlert } from './EnhancedSystemAlert';
-export { EnhancedTooltip } from './EnhancedTooltip';
 export { ErrorFallback } from './ErrorFallback';
-export { FilterBar } from './FilterBar';
-export { Heading } from './Heading';
-export { IconButton } from './IconButton';
 export { ImageGallery } from './ImageGallery';
-export { KanbanBoard } from './KanbanBoard';
-export { PasswordStrengthMeter } from './PasswordStrengthMeter';
-export { SearchAutocomplete } from './SearchAutocomplete';
-export { SecurityScoreDashboard } from './SecurityScoreDashboard';
 export { StatCard } from './StatCard';
-export { Stepper } from './Stepper';
-export { Tag } from './Tag';
 export {
   Spinner,
   PulseDots,
@@ -91,22 +70,10 @@ export {
   InlineLoading,
   ButtonLoading,
 } from './LoadingStates';
-export { TwoFactorWizard } from './TwoFactorWizard';
-export { default as UserDisplay } from './UserDisplay';
-export { VoiceInput } from './VoiceInput';
 
 // Re-export from files that don't conflict
-export * from './aspect-ratio';
-export * from './carousel';
 export * from './chart';
-export * from './context-menu';
-export * from './drawer';
-export * from './input-otp';
-export * from './menubar';
-export * from './navigation-menu';
 export * from './pagination';
-export * from './resizable';
-export * from './sidebar';
 export * from './toast';
 // Note: ./toaster is NOT re-exported here to avoid duplicate 'Toaster' with ./sonner (line 58)
 // Import Toaster from './toaster' directly if needed.

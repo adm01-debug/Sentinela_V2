@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { LucideIcon, TrendingUp, TrendingDown } from "lucide-react";
-import { cn } from "@/helpers";
+import { cn } from "@/lib/utils";
 import { useCountUp } from "@/hooks/useCountUp";
 import { ResponsiveContainer, AreaChart, Area } from "recharts";
 import { useMemo } from "react";

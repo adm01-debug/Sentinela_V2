@@ -1,5 +1,8 @@
 # Dependencies
-node_modules/
+# Sem a barra final de proposito: `node_modules/` so casa diretorio e deixava
+# passar um symlink `node_modules` (que apontava para /home/user/Sentinela_V2/node_modules)
+# commitado por engano. O symlink ja esteve na main no commit 9ffaa7437.
+node_modules
 .pnp
 .pnp.js
 

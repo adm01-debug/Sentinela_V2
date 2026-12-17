@@ -97,6 +97,29 @@ test("tabela com RLS e sem policy de proposito nao vira alerta", () => {
   assert.deepEqual(alerta?.detalhe, ["esquecida"]);
 });
 
+test("particao sem policy propria nao vira alerta: herda a policy da tabela-pai", () => {
+  const tabelas = [
+    {
+      nome: "keystroke_logs_partitioned",
+      rls: true,
+      policies: 2,
+      linhas: 0,
+      citada_no_banco: true,
+    },
+    {
+      nome: "keystroke_logs_partitioned_2027_01",
+      rls: true,
+      policies: 0,
+      linhas: 0,
+      citada_no_banco: false,
+    },
+    { nome: "esquecida", rls: true, policies: 0, linhas: 1, citada_no_banco: true },
+  ];
+  const inv = montarInventario({ ...dado([]), tabelas }, {});
+  const alerta = inv.alertas.find((a) => a.tipo === "rls_sem_policy");
+  assert.deepEqual(alerta?.detalhe, ["esquecida"]);
+});
+
 test("montarInventario sinaliza fonte de sincronizacao que falhou", () => {
   const inv = montarInventario(
     {
