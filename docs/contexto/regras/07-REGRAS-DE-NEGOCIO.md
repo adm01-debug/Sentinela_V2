@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85bcb8b2a1` · branch `main` · 2026-12-17 11:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f01ac47c33` · branch `main` · 2026-12-17 12:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1020,15 +1020,19 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `consent_state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
 | `siem_outbox_status` | `pending` | escreve | `src/integrations/supabase/types.ts` |
 | `tipo` | `activity` | compara | `supabase/functions/send-scheduled-report/index.ts` |
+| `tipo` | `all` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
+| `tipo` | `anomalies` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `attendance` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `daily` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `monthly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
+| `tipo` | `patterns` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `politica_nao_informada` | escreve | `supabase/functions/process-violation-alert/violationRules.ts` |
 | `tipo` | `polygon` | compara | `supabase/functions/check-geofence/geoRules.ts` |
-| `tipo` | `productivity` | compara | `supabase/functions/send-scheduled-report/index.ts` |
+| `tipo` | `productivity` | compara | `supabase/functions/analyze-activity/analysisRules.ts`<br>`supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `string` | compara | `supabase/functions/generate-report/reportRules.ts` |
+| `tipo` | `summary` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `violations` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `weekly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `estado` | `degraded` | compara | `supabase/functions/health-check/healthRules.ts` |
@@ -1670,7 +1674,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **AnalyzeActivitySchema** (`supabase/functions/analyze-activity/index.ts`, z.object):
   ```ts
-  { employee_name: z.string().min(1), date_from: z.string().optional(), date_to: z.string().optional(), analysis_type: z.enum(['productivity', 'patterns', 'anomalies', 'summary', 'all']).default('summary'), include_apps: z.boolean().default(true), include_keystrokes: z.boolean().default(true), include_clicks: z.boolean().default(true), }
+  { employee_name: z.string().trim().min(1), date_from: z.string().optional(), date_to: z.string().optional(), analysis_type: z .enum(["productivity", "patterns", "anomalies", "summary", "all"]) .default("summary"), include_apps: z.boolean().default(true), include_keystrokes: z.boolean().default(true), include_clicks: z.boolean().default(true), }
   ```
 - **AwardSchema** (`supabase/functions/award-gamification-points/index.ts`, z.object):
   ```ts
@@ -2461,6 +2465,7 @@ _nenhum item encontrado_
 | `COR_PADRAO` | `"#0EA5E9"` | `supabase/functions/_shared/slackReplay.ts` |
 | `MAX_CONVITES_POR_MINUTO` | `5` | `supabase/functions/admin-invite-user/inviteRules.ts` |
 | `ALVO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/admin-remove-user/behavior_test.ts` |
+| `MAX_ANALISES_POR_MINUTO` | `20` | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `MAX_PONTOS_POR_PREMIO` | `100` | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | `XP_POR_NIVEL` | `500` | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | `FUSO` | `"America/Sao_Paulo"` | `supabase/functions/award-gamification-points/gamificationRules.ts` |
@@ -2646,7 +2651,7 @@ _nenhum item encontrado_
 | `REPORT: { maxRequests: 5, windowMs: 60 * 60 * 1000 },` | `supabase/functions/_shared/rateLimiting.ts` |
 | `assertEquals(RATE_LIMITS.REPORT.windowMs, 60 * 60 * 1000);` | `supabase/functions/_shared/rateLimiting_test.ts` |
 | `export const CIRCUIT_BREAKER_PAUSE_MS = 15 * 60 * 1000;` | `supabase/functions/_shared/siemFormat.ts` |
-| `const fromDate = date_from \|\| new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/analyze-activity/index.ts` |
+| `validation.data.date_from ?? new Date(agora.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString()` | `supabase/functions/analyze-activity/index.ts` |
 | `return new Date(agora - dias * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `const since = new Date(Date.now() - BASELINE_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | `export const FOLGA_FUTURO_MS = 5 * 60 * 1000;` | `supabase/functions/dlp-incident-report/incidentRules.ts` |
@@ -3078,7 +3083,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +280 linhas — lista completa em `context.json` | |
+| … +281 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3687,6 +3692,10 @@ _nenhum item encontrado_
 | * Limite de remocoes por usuario por minuto. */ | `supabase/functions/admin-remove-user/removeRules.ts` |
 | na validacao, antes de chegar ao switch. | `supabase/functions/agent-collector/contract_test.ts` |
 | VALIDATION SCHEMAS | `supabase/functions/agent-collector/index.ts` |
+| * Anomalias que o analista humano precisa ver. Regra explicita, porque o | `supabase/functions/analyze-activity/analysisRules.ts` |
+| mao. Antes `analysis_type: 'anomalies'` (ou 'patterns') devolvia apenas | `supabase/functions/analyze-activity/analysisRules.ts` |
+| zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem | `supabase/functions/analyze-activity/behavior_test.ts` |
+| `deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui. | `supabase/functions/analyze-activity/behavior_test.ts` |
 | consulta aborta com 22P02, derrubando a checagem de permissao inteira. | `supabase/functions/award-gamification-points/gamificationRules_test.ts` |
 | desse bloco, nao o maximo global. | `supabase/functions/behavior-pattern/patternRules.ts` |
 | a regra disparava sozinha (falso positivo de "burnout"). Agora a comparacao | `supabase/functions/behavior-pattern/patternRules.ts` |
@@ -3798,8 +3807,4 @@ _nenhum item encontrado_
 | Validation Schemas | `supabase/functions/send-whatsapp/index.ts` |
 | * Regra: toda vez que um evento se perde, a execucao nao e sucesso. O codigo | `supabase/functions/siem-forwarder/forwardRules.ts` |
 | Nao deve acontecer: a janela foi montada a partir dos conectores | `supabase/functions/siem-forwarder/index.ts` |
-| O erro deste update NAO pode ser engolido: POST entregue com | `supabase/functions/siem-forwarder/index.ts` |
-| Aplica throttle (~300ms entre envios) para respeitar rate limit do Slack. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
-| Máximo 50 itens por invocação. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
-| nada foi entregue. `all_delivered` e o que o painel deve mostrar; | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
-| … +35 linhas — lista completa em `context.json` | |
+| … +39 linhas — lista completa em `context.json` | |
