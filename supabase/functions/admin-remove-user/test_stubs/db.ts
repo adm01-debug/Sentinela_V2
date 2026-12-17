@@ -11,7 +11,9 @@ export type Call = {
 
 export const state: {
   tables: Record<string, Row[]>;
+  /** Aceita o nome antigo (`company`) e o novo (`companyId`). */
   company: string | null;
+  companyId?: string | null;
   authenticated: boolean;
   calls: Call[];
   adminId: string;
@@ -30,6 +32,7 @@ export const state: {
 export function resetState(seed: Record<string, Row[]>) {
   state.tables = seed;
   state.company = "company-1";
+  state.companyId = undefined;
   state.authenticated = true;
   state.calls = [];
   state.adminId = "admin-1";
@@ -43,12 +46,24 @@ function matches(row: Row, filters: Array<[string, unknown]>) {
 
 function query(table: string) {
   const filters: Array<[string, unknown]> = [];
+  const lista: Array<[string, unknown]> = [];
   const builder: Record<string, unknown> = {
     select() {
       return builder;
     },
     eq(column: string, value: unknown) {
       filters.push([column, value]);
+      return builder;
+    },
+    neq(column: string, value: unknown) {
+      filters.push([`neq:${column}`, value]);
+      return builder;
+    },
+    in(column: string, values: unknown[]) {
+      filters.push([`in:${column}`, values]);
+      return builder;
+    },
+    limit() {
       return builder;
     },
     maybeSingle() {

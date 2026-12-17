@@ -1,41 +1,33 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
 import { callerCompanyId, requireUserOrServiceRole } from "../_shared/auth.ts";
+import { identificadorDeLimite } from "../send-push-notification/pushRules.ts";
+import {
+  ehAdmin,
+  emailNormalizado,
+  MAX_CONVITES_POR_MINUTO,
+  motivoDoConvite,
+  nomeNormalizado,
+  papelNormalizado,
+  papelPermitido,
+  respostaDoConvite,
+} from "./inviteRules.ts";
 
 // Convite de usuario (tela /admin/users/invite -> InviteUserPage -> useInviteUser).
 //
-// Antes nao existia convite: `useInviteUser` em src/hooks/useUsers.ts era um stub
-// que devolvia `{ email, role }` sem chamar nada e o botao "Convidar" apontava para
-// a rota /users/invite, que nao existia (404). Aqui o convite e de verdade:
 //   1. `auth.admin.inviteUserByEmail` cria o login e envia o link;
 //   2. `user_roles` recebe o papel escolhido (e por esta tabela que o app autoriza);
 //   3. `user_companies` vincula o convidado a empresa de quem convidou.
 // Se o passo 2 ou 3 falhar, o login recem-criado e apagado (rollback), para nao
 // deixar usuario sem papel e sem empresa.
-//
-// O e-mail so sai com SMTP configurado no projeto Supabase; quando nao esta, o
-// `inviteUserByEmail` falha e a mensagem real e devolvida para a tela.
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-// Valores aceitos em `user_roles.role`: uniao do enum criado pelas migrations
-// (admin, user) com os que o banco de producao mostra no types.ts gerado
-// (admin, user, Admin, Analyst, Manager, User). AuthProvider/AdminGuard aceitam
-// 'admin' e 'Admin'.
-const VALID_ROLES = ["user", "admin", "Admin", "Analyst", "Manager", "User"] as const;
-
-const InviteSchema = z.object({
-  email: z.string().trim().toLowerCase().email(),
-  role: z.enum(VALID_ROLES).optional(),
-  full_name: z.string().trim().min(1).max(120).optional(),
-});
-
-serve(async (req) => {
+export const handleRequest = async (req: Request): Promise<Response> => {
   const respond = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), {
       status,
@@ -47,8 +39,22 @@ serve(async (req) => {
   }
 
   try {
-    const clientIP = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-    const rateLimitResult = await checkRateLimit(clientIP, "admin-invite-user", 5, 60);
+    let user;
+    try {
+      ({ user } = await requireUserOrServiceRole(req));
+    } catch {
+      user = null;
+    }
+    if (!user) return respond({ error: "Unauthorized" }, 401);
+
+    // Cota por usuario: antes era o primeiro item de `x-forwarded-for`, que o
+    // cliente controla, e todo mundo atras do mesmo NAT dividia o limite.
+    const rateLimitResult = await checkRateLimit(
+      identificadorDeLimite(user.id, req.headers),
+      "admin-invite-user",
+      MAX_CONVITES_POR_MINUTO,
+      60
+    );
     if (!rateLimitResult.allowed) {
       return respond(
         { error: "Rate limit exceeded", retry_after: rateLimitResult.retryAfter },
@@ -56,18 +62,13 @@ serve(async (req) => {
       );
     }
 
-    const { user } = await requireUserOrServiceRole(req);
-    if (!user) {
-      return respond({ error: "Unauthorized" }, 401);
-    }
+    const corpo = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+    const email = emailNormalizado(corpo?.email);
+    if (!email) return respond({ error: "invalid_email" }, 400);
 
-    const payload = InviteSchema.safeParse(await req.json().catch(() => null));
-    if (!payload.success) {
-      return respond({ error: "Invalid payload", details: payload.error.flatten() }, 400);
-    }
-
-    const email = payload.data.email;
-    const role = payload.data.role ?? "user";
+    const papel = papelNormalizado(corpo?.role);
+    if (!papel) return respond({ error: "invalid_role" }, 400);
+    const fullName = nomeNormalizado(corpo?.full_name);
 
     const admin = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
@@ -79,16 +80,21 @@ serve(async (req) => {
       .select("role")
       .eq("user_id", user.id);
 
+    // Erro de banco nao e "nao e admin".
     if (rolesError) {
-      return respond({ error: "Falha ao validar permissao" }, 500);
+      console.error("admin-invite-user papeis:", rolesError.message);
+      return respond({ error: "role_lookup_failed" }, 503);
     }
 
-    const isAdmin = (callerRoles ?? []).some(
-      (row: { role: string }) => row.role === "admin" || row.role === "Admin"
-    );
-    if (!isAdmin) {
+    const papeisDoChamador = (callerRoles ?? []).map((row: { role: string }) => String(row.role));
+    if (!ehAdmin(papeisDoChamador)) {
       return respond({ error: "Apenas admin pode convidar usuario" }, 403);
     }
+
+    // Admin comum nao promove ninguem a admin.
+    const permissao = papelPermitido(papel, papeisDoChamador);
+    if (!permissao.ok) return respond({ error: permissao.reason }, 403);
+    const role = permissao.role;
 
     const companyId = await callerCompanyId(admin, { user, isServiceRole: false });
     if (!companyId) {
@@ -106,16 +112,10 @@ serve(async (req) => {
     });
 
     if (inviteError || !invited?.user) {
-      const message = inviteError?.message ?? "Falha ao convidar";
-      const duplicated = /already|registered|exists/i.test(message);
-      return respond(
-        {
-          error: duplicated
-            ? "Ja existe um usuario com este e-mail"
-            : `Falha ao enviar o convite: ${message}`,
-        },
-        duplicated ? 409 : 500
-      );
+      // A mensagem do provedor nao vai para a tela.
+      const motivo = motivoDoConvite(inviteError?.message ?? "");
+      if (motivo.status >= 500) console.error("admin-invite-user convite:", motivo.error);
+      return respond({ error: motivo.error }, motivo.status);
     }
 
     const invitedId = invited.user.id;
@@ -125,8 +125,10 @@ serve(async (req) => {
       .insert({ user_id: invitedId, role });
 
     if (roleInsertError) {
+      console.error("admin-invite-user papel:", roleInsertError.message);
       await admin.auth.admin.deleteUser(invitedId);
-      return respond({ error: `Falha ao definir o papel: ${roleInsertError.message}` }, 500);
+      const resposta = respostaDoConvite({ ok: false, falhou: "role" });
+      return respond(resposta.body, resposta.status);
     }
 
     const { error: linkError } = await admin
@@ -134,29 +136,24 @@ serve(async (req) => {
       .insert({ user_id: invitedId, company_id: companyId });
 
     if (linkError) {
+      console.error("admin-invite-user vinculo:", linkError.message);
       await admin.auth.admin.deleteUser(invitedId);
-      return respond({ error: `Falha ao vincular a empresa: ${linkError.message}` }, 500);
+      const resposta = respostaDoConvite({ ok: false, falhou: "company" });
+      return respond(resposta.body, resposta.status);
     }
 
-    if (payload.data.full_name) {
+    if (fullName) {
       // Nome e cosmetico: o perfil ja existe (o e-mail veio do convite), entao a
       // falha aqui nao desfaz o convite.
-      await admin
-        .from("profiles")
-        .update({ full_name: payload.data.full_name })
-        .eq("id", invitedId);
+      await admin.from("profiles").update({ full_name: fullName }).eq("id", invitedId);
     }
 
-    return respond({
-      success: true,
-      user_id: invitedId,
-      email,
-      role,
-      company_id: companyId,
-    });
+    const resposta = respostaDoConvite({ ok: true });
+    return respond({ ...resposta.body, user_id: invitedId, email, role, company_id: companyId });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Erro interno";
-    const status = message.includes("authorization") || message.includes("token") ? 401 : 500;
-    return respond({ error: message }, status);
+    console.error("admin-invite-user error:", error);
+    return respond({ error: "Internal server error" }, 500);
   }
-});
+};
+
+serve(handleRequest);
