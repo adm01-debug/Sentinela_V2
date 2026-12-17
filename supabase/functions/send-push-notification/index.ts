@@ -13,7 +13,6 @@ import {
 import {
   AUTH_USERS_PER_PAGE,
   alcancaTerceiros,
-  ELEVATED_ROLES,
   emailsProcurados,
   fimDaPaginacao,
   identificadorDeLimite,
@@ -21,6 +20,11 @@ import {
   podeDisparar,
   tagValida,
 } from "./pushRules.ts";
+
+// Copia local da lista de `pushRules.ts`: a guarda de papel
+// (`scripts/ci/role-enum-guard`) so prova constantes declaradas no proprio
+// arquivo, e `app_role` de producao lista exatamente estes valores.
+const PAPEIS_ELEVADOS = ["admin", "Admin", "Manager"] as const;
 
 /**
  * Entrega de push para o navegador (Web Push/VAPID) e, quando existir token
@@ -109,7 +113,7 @@ async function canTargetOthers(admin: SupabaseClient, userId: string): Promise<b
     .from("user_roles")
     .select("role")
     .eq("user_id", userId)
-    .in("role", ELEVATED_ROLES)
+    .in("role", PAPEIS_ELEVADOS)
     .limit(1);
   if (error) return false;
   return (data?.length ?? 0) > 0;
