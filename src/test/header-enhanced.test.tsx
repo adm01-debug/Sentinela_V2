@@ -36,6 +36,9 @@ function renderWithProviders(ui: React.ReactElement) {
 }
 
 vi.mock('react-i18next', () => ({
+  // `src/i18n/index.ts` chama `i18n.use(initReactI18next)`; o mock precisa
+  // expor o plugin, senao o import de @/i18n pela arvore do Header quebra.
+  initReactI18next: { type: '3rdParty', init: () => {} },
   useTranslation: () => ({
     t: (key) => {
       const translations: Record<string, string> = {
