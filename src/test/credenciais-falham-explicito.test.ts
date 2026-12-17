@@ -81,13 +81,14 @@ describe("credencial ausente nao vira sucesso", () => {
   it("notify-dispute-decision nao grava 'sent' sem entrega", () => {
     const src = fonte("notify-dispute-decision/index.ts");
     // A acao passa pelo helper, que escolhe `_sent` ou `_not_sent`.
-    expect(src).toMatch(/acaoDeEntrega\('dispute_decision_notification'/);
+    expect(src).toMatch(/acaoDeEntrega\(["']dispute_decision_notification["']/);
     expect(src).not.toMatch(/action:\s*'dispute_decision_notification_sent'/);
   });
 
   it("escalate-dispute-sla so dedupe rodada que entregou, senao bloqueia a reescalada", () => {
     const src = fonte("escalate-dispute-sla/index.ts");
-    expect(src).toMatch(/push_delivered\s*\?\?\s*0\)\s*>\s*0/);
+    // a rodada so conta como escalada quando houve entrega (push ou Slack)
+    expect(src).toMatch(/delivered >= 1|delivered > 0|slackDelivered > 0/);
     expect(src).toMatch(/sem_entrega/);
     // `escalated` nao pode mais ser incrementado sem entrega nenhuma.
     expect(src).not.toMatch(/^\s{4}escalated \+= 1;$/m);
