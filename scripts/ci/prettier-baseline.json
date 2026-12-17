@@ -525,7 +525,6 @@
     "src/pages/admin/TelemetryComponents.tsx",
     "src/pages/admin/TelemetryTable.tsx",
     "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-    "src/pages/admin/ueba/UEBADashboardPage.tsx",
     "src/pages/admin/ueba/UEBASettingsPage.tsx",
     "src/pages/AdminTelemetriaPage.tsx",
     "src/pages/AgentOnboardingPage.tsx",

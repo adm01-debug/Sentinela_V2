@@ -766,7 +766,7 @@
     },
     {
       "path": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "sha256": "5f2f97e6a8821119c4103e8594185e5949b8de9a154e34af9790c44a25c8aa55"
+      "sha256": "148df959f2245f5308a71af64107618ae2464aee66706ef63e01abf89ac2dda2"
     },
     {
       "path": "src/pages/admin/ueba/UEBASettingsPage.tsx",
@@ -802,7 +802,7 @@
     },
     {
       "path": "src/pages/AttendancePage.tsx",
-      "sha256": "e45e111e76d6ff4117a04152b78591f341e57fcb3ef6ff3208600a4bea7dcaec"
+      "sha256": "336097df799d03522c3eea84a48812cb919b061a489cc1f2502b95ff2583d185"
     },
     {
       "path": "src/pages/AuditLogPage.tsx",
@@ -6630,13 +6630,27 @@
       "ruleId": "import/order",
       "messageId": null,
       "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "025a417b0c45048192fc2d26b4912344d69067ec0a04875e5506c13abfd47810",
-      "lineHash": "025a417b0c45048192fc2d26b4912344d69067ec0a04875e5506c13abfd47810",
-      "contextHash": "48e8bf39bac0af03f33f27606bf66e8d6c4af8d3bce3d48837b0f878d8d9fe7d"
+      "spanHash": "cf93887dfd27be57023b3493dea02998d02eb1880238d199906534ced34d416a",
+      "lineHash": "cf93887dfd27be57023b3493dea02998d02eb1880238d199906534ced34d416a",
+      "contextHash": "08180ab48f19c54de05aca5072d72241c967dffc2452dbcc2043e245fa3f774a"
     },
     {
       "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 108,
+      "line": 12,
+      "column": 1,
+      "endLine": 21,
+      "endColumn": 19,
+      "severity": 2,
+      "ruleId": "import/order",
+      "messageId": null,
+      "message": "`recharts` import should occur before import of `@/components/ui/card`",
+      "spanHash": "0a9634511c775ff487439e110a7522197bbde29629e60e2a9376870c92ae6157",
+      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "contextHash": "1de85364f61c6c9d070d6ac6669842e71c3d1905149538385b4999a6a1daa8d3"
+    },
+    {
+      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
+      "line": 132,
       "column": 64,
       "endLine": 0,
       "endColumn": 0,
@@ -6646,11 +6660,11 @@
       "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
       "spanHash": null,
       "lineHash": "2965d06017548ca5d8d59230f0a48f460c08eeddfca664441ef9f5c202ee4bdc",
-      "contextHash": "302a7fb7de7bebd1c196a7ec4c1fed2d32bf5aee1c6393ee02f7f9fbf35a49ea"
+      "contextHash": "470e68e5e9582b73206f14319e366a8bb067c366e064484f4f1594ca7a7fb588"
     },
     {
       "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 108,
+      "line": 132,
       "column": 75,
       "endLine": 0,
       "endColumn": 0,
@@ -6660,21 +6674,7 @@
       "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
       "spanHash": null,
       "lineHash": "2965d06017548ca5d8d59230f0a48f460c08eeddfca664441ef9f5c202ee4bdc",
-      "contextHash": "302a7fb7de7bebd1c196a7ec4c1fed2d32bf5aee1c6393ee02f7f9fbf35a49ea"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 107,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/components/ui/card`",
-      "spanHash": "863d66627ff606b1364abca9c9fce6ed4db013833cc1a5701d53331c90233ee5",
-      "lineHash": "863d66627ff606b1364abca9c9fce6ed4db013833cc1a5701d53331c90233ee5",
-      "contextHash": "ae8481d6d98f83f354f4b27456aad1170512074f0c012736150a8dabb7fc5de4"
+      "contextHash": "470e68e5e9582b73206f14319e366a8bb067c366e064484f4f1594ca7a7fb588"
     },
     {
       "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
@@ -6686,9 +6686,9 @@
       "ruleId": "import/order",
       "messageId": null,
       "message": "`sonner` import should occur before import of `@/components/ui/card`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "f98eb759ef1bd09d70f3ce3f8b2f1640bde77bb36ba49f20cbab8792e8db814c"
+      "spanHash": "3604c8182d5dd85cea19cb311b6e43809ec5f81f22f75016577b802f4561cd36",
+      "lineHash": "3604c8182d5dd85cea19cb311b6e43809ec5f81f22f75016577b802f4561cd36",
+      "contextHash": "d75e9aaa88967088d2e5a00a7dabf9e81fa6280f9404b4bf1c609d6ec7679e2e"
     },
     {
       "file": "src/pages/admin/ueba/UEBASettingsPage.tsx",
@@ -6930,14 +6930,14 @@
     },
     {
       "file": "src/pages/AttendancePage.tsx",
-      "line": 94,
+      "line": 95,
       "column": 9,
-      "endLine": 103,
+      "endLine": 104,
       "endColumn": 4,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'stats' object makes the dependencies of useMemo Hook (at line 127) change on every render. To fix this, wrap the initialization of 'stats' in its own useMemo() Hook.",
+      "message": "The 'stats' object makes the dependencies of useMemo Hook (at line 128) change on every render. To fix this, wrap the initialization of 'stats' in its own useMemo() Hook.",
       "spanHash": "d8c5e61bca4556ddf8c2cd56db3c987cd79ecf71ece556a0c15f6a484a26ddcb",
       "lineHash": "1c5f946a1a09bc3faf195f4027f8a430f37fa284f5445d31f0207105584d681d",
       "contextHash": "508e8c9b597cf304cfca1e96e1fd3d214ae0479808f0bd3a98a421f1317fb18d"
