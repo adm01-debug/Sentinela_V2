@@ -31,7 +31,10 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    console.log("Processing password reset for:", email);
+    // O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode
+    // ir para o log da edge, e este `console.log` rodava antes ate da checagem
+    // de admin. O log de auditoria util (quem pediu, para qual id) fica depois
+    // da autorizacao e sem o email em claro.
 
     // Create Supabase admin client
     const supabaseAdmin = createClient(
