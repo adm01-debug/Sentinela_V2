@@ -91,7 +91,8 @@ const fonteKeys = {
     ["fontes-espelho", "contatos", empresaOrigemId ?? "todos"] as const,
   colaboradores: (busca: string) => ["fontes-espelho", "colaboradores", busca] as const,
   produtos: (busca: string) => ["fontes-espelho", "produtos", busca] as const,
-  tecnicas: ["fontes-espelho", "tecnicas"] as const,
+  tecnicas: (produtoOrigemId: string) =>
+    ["fontes-espelho", "tecnicas", produtoOrigemId] as const,
   runs: ["fontes-espelho", "runs"] as const,
 };
 
@@ -182,15 +183,17 @@ export function useProdutosEspelho(busca = "") {
   });
 }
 
-export function useTecnicasProduto() {
+export function useTecnicasProduto(produtoOrigemId: string) {
   return useQuery({
-    queryKey: fonteKeys.tecnicas,
+    queryKey: fonteKeys.tecnicas(produtoOrigemId),
+    enabled: Boolean(produtoOrigemId),
     queryFn: async (): Promise<TecnicaProdutoEspelho[]> => {
       const { data, error } = await supabase
         .from("produto_tecnicas_espelho")
         .select("*")
+        .eq("produto_origem_id", produtoOrigemId)
         .order("tecnica", { ascending: true })
-        .limit(2000);
+        .limit(200);
 
       if (error) throw error;
       return (data ?? []) as TecnicaProdutoEspelho[];

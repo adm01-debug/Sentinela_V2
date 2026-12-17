@@ -7,10 +7,21 @@ import {
   Search,
   AlertCircle,
   CheckCircle2,
+  UserRound,
+  Paintbrush,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import {
   Table,
   TableBody,
@@ -27,7 +38,11 @@ import {
   useColaboradoresEspelho,
   useProdutosEspelho,
   useFontesSyncRuns,
+  useContatosEmpresa,
+  useTecnicasProduto,
+  type EmpresaEspelho,
   type PapelEmpresa,
+  type ProdutoEspelho,
 } from "@/hooks/useFontesEspelho";
 
 const PAPEL_LABEL: Record<PapelEmpresa, string> = {
@@ -63,6 +78,103 @@ function LinhaCarregando({ colunas }: { colunas: number }) {
         </TableCell>
       ))}
     </TableRow>
+  );
+}
+
+function ContatosDaEmpresa({ empresa }: { empresa: EmpresaEspelho }) {
+  const contatos = useContatosEmpresa(empresa.origem_id);
+
+  return (
+    <DialogContent className="max-w-2xl">
+      <DialogHeader>
+        <DialogTitle>{empresa.razao_social}</DialogTitle>
+        <DialogDescription>Contatos espelhados do Singu. Somente consulta.</DialogDescription>
+      </DialogHeader>
+      {contatos.isError ? (
+        <p className="text-destructive text-sm">Não foi possível carregar os contatos.</p>
+      ) : contatos.isLoading ? (
+        <div className="space-y-2">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <Skeleton key={i} className="h-10 w-full" />
+          ))}
+        </div>
+      ) : (contatos.data ?? []).length === 0 ? (
+        <p className="text-muted-foreground text-sm">
+          Nenhum contato sincronizado para esta empresa.
+        </p>
+      ) : (
+        <ul className="divide-y" aria-label="Contatos da empresa">
+          {(contatos.data ?? []).map((c) => (
+            <li key={c.id} className="flex flex-col gap-0.5 py-3">
+              <span className="flex items-center gap-2 font-medium">
+                {[c.nome, c.sobrenome].filter(Boolean).join(" ")}
+                {c.papel && <Badge variant="outline">{c.papel}</Badge>}
+              </span>
+              {c.cargo && <span className="text-muted-foreground text-sm">{c.cargo}</span>}
+              <span className="text-muted-foreground text-sm">
+                {[c.email, c.telefone, c.whatsapp].filter(Boolean).join(" · ") ||
+                  "Sem canal de contato registrado"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </DialogContent>
+  );
+}
+
+function TecnicasDoProduto({ produto }: { produto: ProdutoEspelho }) {
+  const tecnicas = useTecnicasProduto(produto.origem_id);
+
+  return (
+    <DialogContent className="max-w-2xl">
+      <DialogHeader>
+        <DialogTitle>{produto.nome}</DialogTitle>
+        <DialogDescription>
+          Técnicas de personalização espelhadas do Promo Gifts. Somente consulta.
+        </DialogDescription>
+      </DialogHeader>
+      {tecnicas.isError ? (
+        <p className="text-destructive text-sm">Não foi possível carregar as técnicas.</p>
+      ) : tecnicas.isLoading ? (
+        <div className="space-y-2">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <Skeleton key={i} className="h-10 w-full" />
+          ))}
+        </div>
+      ) : (tecnicas.data ?? []).length === 0 ? (
+        <p className="text-muted-foreground text-sm">
+          Nenhuma técnica de personalização sincronizada para este produto.
+        </p>
+      ) : (
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Técnica</TableHead>
+              <TableHead>Local</TableHead>
+              <TableHead>Área máx.</TableHead>
+              <TableHead>Prazo</TableHead>
+              <TableHead>Qtd. mín.</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {(tecnicas.data ?? []).map((t) => (
+              <TableRow key={t.id}>
+                <TableCell className="font-medium">{t.tecnica}</TableCell>
+                <TableCell className="text-sm">{t.local_aplicacao ?? "—"}</TableCell>
+                <TableCell className="text-sm">{t.area_maxima ?? "—"}</TableCell>
+                <TableCell className="text-muted-foreground text-sm">
+                  {t.prazo_dias != null ? `${t.prazo_dias} dias` : "—"}
+                </TableCell>
+                <TableCell className="text-muted-foreground text-sm">
+                  {t.quantidade_minima != null ? t.quantidade_minima : "—"}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </DialogContent>
   );
 }
 
@@ -194,13 +306,14 @@ export default function FontesSincronizacaoPage() {
                       <TableHead>Papéis</TableHead>
                       <TableHead>Contato</TableHead>
                       <TableHead>Local</TableHead>
+                      <TableHead>Contatos</TableHead>
                       <TableHead>Sincronizado</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {empresas.isLoading
                       ? Array.from({ length: 5 }).map((_, i) => (
-                          <LinhaCarregando key={i} colunas={5} />
+                          <LinhaCarregando key={i} colunas={6} />
                         ))
                       : (empresas.data ?? []).map((e) => (
                           <TableRow key={e.id}>
@@ -219,6 +332,17 @@ export default function FontesSincronizacaoPage() {
                             </TableCell>
                             <TableCell className="text-muted-foreground text-sm">
                               {[e.cidade, e.uf].filter(Boolean).join(" / ") || "—"}
+                            </TableCell>
+                            <TableCell>
+                              <Dialog>
+                                <DialogTrigger asChild>
+                                  <Button variant="ghost" size="sm">
+                                    <UserRound className="h-4 w-4" aria-hidden="true" />
+                                    Contatos
+                                  </Button>
+                                </DialogTrigger>
+                                <ContatosDaEmpresa empresa={e} />
+                              </Dialog>
                             </TableCell>
                             <TableCell className="text-muted-foreground text-sm">
                               {formatarData(e.sincronizado_em)}
@@ -337,12 +461,13 @@ export default function FontesSincronizacaoPage() {
                       <TableHead>SKU</TableHead>
                       <TableHead>Categoria</TableHead>
                       <TableHead>Material</TableHead>
+                      <TableHead>Técnicas</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {produtos.isLoading
                       ? Array.from({ length: 5 }).map((_, i) => (
-                          <LinhaCarregando key={i} colunas={4} />
+                          <LinhaCarregando key={i} colunas={5} />
                         ))
                       : (produtos.data ?? []).map((p) => (
                           <TableRow key={p.id}>
@@ -351,6 +476,17 @@ export default function FontesSincronizacaoPage() {
                             <TableCell className="text-sm">{p.categoria ?? "—"}</TableCell>
                             <TableCell className="text-muted-foreground text-sm">
                               {p.material ?? "—"}
+                            </TableCell>
+                            <TableCell>
+                              <Dialog>
+                                <DialogTrigger asChild>
+                                  <Button variant="ghost" size="sm">
+                                    <Paintbrush className="h-4 w-4" aria-hidden="true" />
+                                    Técnicas
+                                  </Button>
+                                </DialogTrigger>
+                                <TecnicasDoProduto produto={p} />
+                              </Dialog>
                             </TableCell>
                           </TableRow>
                         ))}
