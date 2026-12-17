@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f01ac47c33fed544bd7a04791c58b6dfd19e9f86",
+  "sha": "aa059b060ec014d07aabfa5ab0298cc464a62720",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 12:24 UTC",
-  "files_total": 1809,
-  "code_files": 1456,
-  "code_lines": 230274
+  "generated_at": "2026-12-17 12:28 UTC",
+  "files_total": 1818,
+  "code_files": 1464,
+  "code_lines": 230927
  },
  "version": "1.3.2",
- "facts_hash": "ea92dad8b63e797a",
+ "facts_hash": "51cf4e0ed33aea2d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 697,
+   ".ts": 705,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -36270,8 +36270,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 247,
-   "lines": 37420,
+   "files": 255,
+   "lines": 38073,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -39495,7 +39495,8 @@
     "supabase/functions/admin-invite-user/behavior_test.ts",
     "supabase/functions/admin-remove-user/behavior_test.ts",
     "supabase/functions/analyze-activity/behavior_test.ts",
-    "supabase/functions/delete-user-data/behavior_test.ts"
+    "supabase/functions/delete-user-data/behavior_test.ts",
+    "supabase/functions/predict-anomaly/behavior_test.ts"
    ],
    "DEV": [
     "scripts/inventario/gerar-rotas.mjs",
@@ -42993,6 +42994,11 @@
     "file": "supabase/functions/natural-language-query/queryRules.ts",
     "name": "TABELAS_BUSCAVEIS",
     "values": "\"employees\", \"violations\", \"activities\""
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
+    "name": "Severidade",
+    "values": "low | medium | high | critical"
    },
    {
     "file": "supabase/functions/risk-score-calculator/riskRules.ts",
@@ -46634,6 +46640,22 @@
    {
     "file": "supabase/functions/ocr-screenshot/index.ts",
     "text": "Validation Schemas"
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
+    "text": "* Limite da tela em 0 < threshold <= 1. Fora disso o chamador nao filtra nada"
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/anomalyRules_test.ts",
+    "text": "e tambem em 0.99 (o limite e `>=`)."
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/behavior_test.ts",
+    "text": "outra empresa com volume absurdo: nao pode influenciar a estatistica"
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/test_stubs/db.ts",
+    "text": "select com gte, ordem, limite e o filtro `or` do escopo de empresa."
    },
    {
     "file": "supabase/functions/process-violation-alert/index.ts",
@@ -55667,6 +55689,21 @@
     "value": "\"Novo dispositivo detectado em sua conta\""
    },
    {
+    "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
+    "name": "MAX_REGISTROS",
+    "value": "1000"
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
+    "name": "Z_SCORE_MINIMO",
+    "value": "2"
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
+    "name": "Z_SCORE_USUARIO",
+    "value": "2.5"
+   },
+   {
     "file": "supabase/functions/rate-limit-logs/logRules.ts",
     "name": "LIMITE_PADRAO",
     "value": "100"
@@ -60390,10 +60427,16 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/predict-anomaly/index.ts",
+    "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
     "field": "type",
     "value": "abnormal_user_activity",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/behavior_test.ts",
+    "field": "type",
+    "value": "unusual_high_activity",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/process-violation-alert/violationRules.ts",
@@ -61484,6 +61527,12 @@
     "body": "const texto = String(bruto ?? \"\").trim(); if (!texto) return null; if (/^(\\d{1,3}\\.){3}\\d{1,3}$/.test(texto)) { return texto.split(\".\").every((p) => Number(p) <= 255) ? texto : null; } // IPv6 (com ou sem compressao) e IPv4-mapeado // IPv4-mapeado em IPv6 (`::ffff:192.168.0.1`) tem ponto no fim. if (/^[0-9a-fA-F:.]{2,45}$/.test(texto) && texto.includes(\":\")) { const semIpv4 = texto.replace(/(\\d{1,3}\\.){3}\\d{1,3}$/, \"\"); return semIpv4.split(\":\").length >= 2 || semIpv4.startsWith(\"::\") ? texto : …"
    },
    {
+    "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
+    "name": "zScoreRobusto",
+    "params": "valor: number, centro: number, mad: number",
+    "body": "if (mad > 0) return Math.abs(valor - centro) / (1.4826 * mad); return Math.abs(valor - centro) === 0 ? 0 : Number.POSITIVE_INFINITY;"
+   },
+   {
     "file": "supabase/functions/process-violation-alert/violationRules.ts",
     "name": "destinatariosValidos",
     "params": "lista: unknown",
@@ -61951,7 +62000,7 @@
    },
    {
     "file": "supabase/functions/predict-anomaly/index.ts",
-    "line": "const since = new Date(Date.now() - hoursAgo * 60 * 60 * 1000).toISOString();"
+    "line": "const since = new Date(Date.now() - horas * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "supabase/functions/send-scheduled-report/scheduledReportRules.ts",
@@ -62104,12 +62153,12 @@
     "line": "melhorDoTermo = Math.max(melhorDoTermo, campo.peso * 0.4);"
    },
    {
-    "file": "supabase/functions/predict-anomaly/index.ts",
-    "line": "const probability = Math.min(0.99, 0.5 + zScore * 0.1);"
+    "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
+    "line": "const probabilidade = Math.min(0.99, 0.6 + zScore * 0.08);"
    },
    {
-    "file": "supabase/functions/predict-anomaly/index.ts",
-    "line": "probability: Math.min(0.99, 0.6 + zScore * 0.08),"
+    "file": "supabase/functions/predict-anomaly/anomalyRules.ts",
+    "line": "return Math.min(0.99, 0.5 + Math.abs(zScore) * 0.1);"
    },
    {
     "file": "supabase/functions/slack-weekly-digest/digestRules.ts",
@@ -79357,10 +79406,6 @@
     "limit": "20"
    },
    {
-    "file": "supabase/functions/predict-anomaly/index.ts",
-    "limit": "1000"
-   },
-   {
     "file": "supabase/functions/process-violation-alert/index.ts",
     "limit": "1"
    },
@@ -80211,7 +80256,10 @@
       "escreve:supabase/functions/ocr-screenshot/index.ts"
      ],
      "abnormal_user_activity": [
-      "escreve:supabase/functions/predict-anomaly/index.ts"
+      "escreve:supabase/functions/predict-anomaly/anomalyRules.ts"
+     ],
+     "unusual_high_activity": [
+      "compara:supabase/functions/predict-anomaly/behavior_test.ts"
      ],
      "oauthbearertoken": [
       "escreve:supabase/functions/scim-v2/provisionRules.ts"
@@ -121470,23 +121518,52 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/predict-anomaly/index.ts": {
-   "path": "supabase/functions/predict-anomaly/index.ts",
-   "lines": 167,
-   "tables": [
+  "supabase/functions/predict-anomaly/anomalyRules.ts": {
+   "path": "supabase/functions/predict-anomaly/anomalyRules.ts",
+   "lines": 242,
+   "exports": [
+    "type LinhaAtividade",
+    "type Severidade",
+    "type Previsao",
+    "const HORAS_POR_JANELA",
+    "const MAX_REGISTROS",
+    "const Z_SCORE_MINIMO",
+    "const Z_SCORE_USUARIO",
+    "function horasDaJanela",
+    "function limiteDeProbabilidade",
+    "function media",
+    "function desvioPadrao",
+    "function agruparPorHora",
+    "function agruparPorFuncionario",
+    "function probabilidadePorZScore",
+    "function severidadePorZScore",
+    "function severidadeDeUsuario",
+    "type OpcoesDeDeteccao",
+    "function preverPorHora",
+    "function preverPorFuncionario",
+    "function mediana",
+    "function desvioAbsolutoMedio",
+    "function zScoreRobusto"
+   ],
+   "enums": [
     {
-     "table": "keystroke_logs",
-     "op": "select"
+     "name": "Severidade",
+     "values": "low | medium | high | critical"
     }
    ],
-   "table_cols": {
-    "keystroke_logs": [
-     "recorded_at"
-    ]
-   },
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
+   "params": [
+    {
+     "name": "MAX_REGISTROS",
+     "value": "1000"
+    },
+    {
+     "name": "Z_SCORE_MINIMO",
+     "value": "2"
+    },
+    {
+     "name": "Z_SCORE_USUARIO",
+     "value": "2.5"
+    }
    ],
    "status_values": [
     {
@@ -121495,17 +121572,110 @@
      "kind": "escreve"
     }
    ],
-   "temporal": [
-    "const since = new Date(Date.now() - hoursAgo * 60 * 60 * 1000).toISOString();"
+   "rule_comments": [
+    "* Limite da tela em 0 < threshold <= 1. Fora disso o chamador nao filtra nada"
+   ],
+   "doc": "Regras puras da predict-anomaly: estatistica por hora e por funcionario, severidade e probabilidade. O handler so consulta e devolve.",
+   "calc_fns": [
+    {
+     "name": "zScoreRobusto",
+     "params": "valor: number, centro: number, mad: number",
+     "body": "if (mad > 0) return Math.abs(valor - centro) / (1.4826 * mad); return Math.abs(valor - centro) === 0 ? 0 : Number.POSITIVE_INFINITY;"
+    }
    ],
    "percents": [
-    "const probability = Math.min(0.99, 0.5 + zScore * 0.1);",
-    "probability: Math.min(0.99, 0.6 + zScore * 0.08),"
+    "const probabilidade = Math.min(0.99, 0.6 + zScore * 0.08);",
+    "return Math.min(0.99, 0.5 + Math.abs(zScore) * 0.1);"
+   ]
+  },
+  "supabase/functions/predict-anomaly/anomalyRules_test.ts": {
+   "path": "supabase/functions/predict-anomaly/anomalyRules_test.ts",
+   "lines": 176,
+   "rule_comments": [
+    "e tambem em 0.99 (o limite e `>=`)."
+   ]
+  },
+  "supabase/functions/predict-anomaly/behavior_test.ts": {
+   "path": "supabase/functions/predict-anomaly/behavior_test.ts",
+   "lines": 190,
+   "env": [
+    "DENO_TEST_IMPORT_MAP"
    ],
-   "pagination": [
-    "1000"
+   "status_values": [
+    {
+     "field": "type",
+     "value": "unusual_high_activity",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "outra empresa com volume absurdo: nao pode influenciar a estatistica"
+   ],
+   "doc": "Teste de comportamento da edge predict-anomaly. Prova o efeito do handler offline: supabase-js e serve sao trocados por stubs via import map (auth e o real, apontando para o banco em memoria). Local: DENO_TEST_IMPORT_MAP=predict-anomaly deno test --allow-env --allow-read=supabase/functions \\ supabas …"
+  },
+  "supabase/functions/predict-anomaly/index.ts": {
+   "path": "supabase/functions/predict-anomaly/index.ts",
+   "lines": 99,
+   "exports": [
+    "function handleRequest"
+   ],
+   "tables": [
+    {
+     "table": "keystroke_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "keystroke_logs": [
+     "created_at",
+     "employee_name",
+     "recorded_at"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "temporal": [
+    "const since = new Date(Date.now() - horas * 60 * 60 * 1000).toISOString();"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/predict-anomaly/test_stubs/auth.ts": {
+   "path": "supabase/functions/predict-anomaly/test_stubs/auth.ts",
+   "lines": 2
+  },
+  "supabase/functions/predict-anomaly/test_stubs/db.ts": {
+   "path": "supabase/functions/predict-anomaly/test_stubs/db.ts",
+   "lines": 100,
+   "exports": [
+    "type Row",
+    "type Call",
+    "const state",
+    "function resetState",
+    "function createClient"
+   ],
+   "rule_comments": [
+    "select com gte, ordem, limite e o filtro `or` do escopo de empresa."
+   ],
+   "doc": "Banco em memoria que imita a parte do supabase-js usada pela predict-anomaly: select com gte, ordem, limite e o filtro `or` do escopo de empresa."
+  },
+  "supabase/functions/predict-anomaly/test_stubs/serve.ts": {
+   "path": "supabase/functions/predict-anomaly/test_stubs/serve.ts",
+   "lines": 4,
+   "exports": [
+    "function serve"
+   ],
+   "doc": "serve() do Deno std: em teste o handler e exportado pela propria edge (handleRequest), entao aqui nada precisa ser ligado a uma porta."
+  },
+  "supabase/functions/predict-anomaly/test_stubs/supabase_js.ts": {
+   "path": "supabase/functions/predict-anomaly/test_stubs/supabase_js.ts",
+   "lines": 3
+  },
+  "supabase/functions/predict-anomaly/test_stubs/zod.ts": {
+   "path": "supabase/functions/predict-anomaly/test_stubs/zod.ts",
+   "lines": 4,
+   "doc": "zod real (mesma versao do import remoto da edge), emulando o modulo remoto via esm.sh para nao depender de node_modules."
   },
   "supabase/functions/process-violation-alert/index.ts": {
    "path": "supabase/functions/process-violation-alert/index.ts",
@@ -125665,10 +125835,28 @@
   }
  },
  "git": {
-  "sha": "f01ac47c33fed544bd7a04791c58b6dfd19e9f86",
+  "sha": "aa059b060ec014d07aabfa5ab0298cc464a62720",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "aa059b060",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(predict-anomaly): deteccao por mediana e MAD, escopo de empresa e erro do banco explicito (#763)",
+    "files": [
+     "supabase/functions/predict-anomaly/anomalyRules.ts",
+     "supabase/functions/predict-anomaly/anomalyRules_test.ts",
+     "supabase/functions/predict-anomaly/behavior_test.ts",
+     "supabase/functions/predict-anomaly/index.ts",
+     "supabase/functions/predict-anomaly/test_stubs/auth.ts",
+     "supabase/functions/predict-anomaly/test_stubs/db.ts",
+     "supabase/functions/predict-anomaly/test_stubs/import_map.json",
+     "supabase/functions/predict-anomaly/test_stubs/serve.ts",
+     "supabase/functions/predict-anomaly/test_stubs/supabase_js.ts",
+     "supabase/functions/predict-anomaly/test_stubs/zod.ts"
+    ]
+   },
    {
     "sha": "f01ac47c3",
     "date": "2026-12-17",
@@ -126055,17 +126243,6 @@
      "supabase/functions/behavior-pattern/patternRules.ts",
      "supabase/functions/behavior-pattern/patternRules_test.ts"
     ]
-   },
-   {
-    "sha": "e758baf49",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): consentimento do Live View nao pode ser trocado e sessao encerrada nao ressuscita (#733)",
-    "files": [
-     "supabase/functions/live-view-agent/agentRules.ts",
-     "supabase/functions/live-view-agent/agentRules_test.ts",
-     "supabase/functions/live-view-agent/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -126076,10 +126253,6 @@
    [
     "scripts/ci/eslint-baseline.json",
     6
-   ],
-   [
-    "supabase/functions/live-view-agent/index.ts",
-    2
    ],
    [
     "supabase/functions/slack-mttr-monitor/index.ts",
@@ -126118,35 +126291,39 @@
     2
    ],
    [
-    "supabase/functions/analyze-activity/analysisRules.ts",
+    "supabase/functions/predict-anomaly/anomalyRules.ts",
     1
    ],
    [
-    "supabase/functions/analyze-activity/analysisRules_test.ts",
+    "supabase/functions/predict-anomaly/anomalyRules_test.ts",
     1
    ],
    [
-    "supabase/functions/analyze-activity/behavior_test.ts",
+    "supabase/functions/predict-anomaly/behavior_test.ts",
     1
    ],
    [
-    "supabase/functions/analyze-activity/index.ts",
+    "supabase/functions/predict-anomaly/index.ts",
     1
    ],
    [
-    "supabase/functions/analyze-activity/test_stubs/auth.ts",
+    "supabase/functions/predict-anomaly/test_stubs/auth.ts",
     1
    ],
    [
-    "supabase/functions/analyze-activity/test_stubs/db.ts",
+    "supabase/functions/predict-anomaly/test_stubs/db.ts",
     1
    ],
    [
-    "supabase/functions/analyze-activity/test_stubs/import_map.json",
+    "supabase/functions/predict-anomaly/test_stubs/import_map.json",
     1
    ],
    [
-    "supabase/functions/analyze-activity/test_stubs/push_rules.ts",
+    "supabase/functions/predict-anomaly/test_stubs/serve.ts",
+    1
+   ],
+   [
+    "supabase/functions/predict-anomaly/test_stubs/supabase_js.ts",
     1
    ]
   ]
