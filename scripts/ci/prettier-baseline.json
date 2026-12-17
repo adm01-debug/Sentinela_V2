@@ -564,6 +564,7 @@
     "src/pages/TeamsPage.tsx",
     "src/pages/TimeClockPage.tsx",
     "src/pages/TimesheetsPage.tsx",
+    "src/pages/WebhooksPage.tsx",
     "src/providers/AnalyticsProvider.tsx",
     "src/providers/FeatureFlagsProvider.tsx",
     "src/providers/index.tsx",

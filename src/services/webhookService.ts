@@ -67,18 +67,31 @@ export const webhookService = {
     if (error) throw error;
   },
 
-  async testWebhook(id: string) {
+  // A edge exige event_type e recusa evento nao assinado pelo webhook, entao
+  // quem chama precisa informar o evento (a pagina usa "test" quando assinado,
+  // senao o primeiro evento da lista). O campo `test` antigo nao existe no
+  // schema da edge e era descartado em silencio.
+  async testWebhook(id: string, eventType: string) {
     const { data, error } = await supabase.functions.invoke('send-webhook', {
-      body: { 
-        webhook_id: id, 
-        test: true,
-        event_type: 'test',
-        payload: { message: 'Test webhook' },
+      body: {
+        webhook_id: id,
+        event_type: eventType,
+        payload: { message: 'Test webhook', source: 'webhookService' },
       },
     });
 
-    if (error) throw error;
-    return data;
+    if (error) {
+      // A edge responde com {error} descritivo (evento nao assinado, url nao
+      // permitida, webhook inativo). Sem ler o corpo o usuario so via
+      // "Edge Function returned a non-2xx status code".
+      const detalhe = await (
+        error as { context?: { json?: () => Promise<{ error?: string }> } }
+      ).context
+        ?.json?.()
+        .catch(() => null);
+      throw new Error(detalhe?.error || error.message);
+    }
+    return data as { success?: boolean; status?: number } | null;
   },
 
   async toggleWebhook(id: string, is_active: boolean) {
