@@ -228,7 +228,13 @@ interface SegmentedProgressProps {
  * Barra dividida em N segmentos (dias de uma semana, etapas de um checklist).
  * Veio de `progress/SegmentedProgress.tsx`, que nao tinha consumidor.
  */
-const SegmentedProgress = ({ segments, completed, size = "md", gap = 2, className }: SegmentedProgressProps) => {
+const SegmentedProgress = ({
+  segments,
+  completed,
+  size = "md",
+  gap = 2,
+  className,
+}: SegmentedProgressProps) => {
   const sizeStyles = { sm: "h-1", md: "h-2", lg: "h-3" };
   const total = Math.max(0, segments);
 
