@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { requireServiceRole } from "../_shared/auth.ts";
+import { montarMensagem, resultadoDoProvedor } from "./emailRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -7,67 +8,86 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader)
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    if (!authHeader) return json({ error: "Unauthorized" }, 401);
     await requireServiceRole(req);
 
     const resendKey = Deno.env.get("RESEND_API_KEY");
-    if (!resendKey) {
-      return new Response(JSON.stringify({ error: "RESEND_API_KEY not configured" }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    // 503 e nao 500: sem a chave o envio esta indisponivel, nao quebrado.
+    if (!resendKey) return json({ error: "email_provider_not_configured" }, 503);
+
+    let bruto: Record<string, unknown>;
+    try {
+      bruto = await req.json();
+    } catch {
+      return json({ error: "invalid_json" }, 400);
+    }
+    if (!bruto || typeof bruto !== "object" || Array.isArray(bruto)) {
+      return json({ error: "invalid_payload" }, 400);
     }
 
-    const { to, subject, html, text, from } = await req.json();
+    const montada = montarMensagem(bruto);
+    if ("erro" in montada) return json({ error: montada.erro }, 400);
 
-    if (!to || !subject) {
-      return new Response(JSON.stringify({ error: "to and subject required" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+    let resposta: Response;
+    try {
+      resposta = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: montada.mensagem.from,
+          to: montada.mensagem.to,
+          subject: montada.mensagem.subject,
+          html: montada.mensagem.html,
+          text: montada.mensagem.text || undefined,
+        }),
       });
+    } catch (e) {
+      // Provedor inalcancavel (DNS/timeout) nao e erro interno do Sentinela.
+      console.error("send-email-notification rede:", e);
+      return json({ error: "email_provider_unreachable" }, 502);
     }
 
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: from || "Sentinela <noreply@sentinela.app>",
-        to: Array.isArray(to) ? to : [to],
-        subject,
-        html: html || text || subject,
-        text: text || undefined,
-      }),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      return new Response(JSON.stringify({ error: "Email send failed", details: data }), {
-        status: response.status,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    // Corpo lido como texto e so entao parseado: 502 de proxy responde HTML e
+    // o `response.json()` direto lancava TypeError.
+    const texto = await resposta.text();
+    let corpo: unknown = null;
+    try {
+      corpo = texto ? JSON.parse(texto) : null;
+    } catch {
+      corpo = null;
     }
 
-    return new Response(JSON.stringify({ success: true, id: data.id }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    const resultado = resultadoDoProvedor(resposta.status, corpo);
+    if (!resultado.ok) {
+      console.error("send-email-notification provedor:", resultado.motivo);
+      return json(
+        {
+          error: "email_send_failed",
+          reason: resultado.motivo,
+          rejected: montada.invalidos,
+        },
+        resultado.status
+      );
+    }
+
+    return json({ success: true, id: resultado.id, rejected: montada.invalidos });
   } catch (err) {
     console.error("send-email-notification error:", err);
-    return new Response(JSON.stringify({ error: "Internal server error" }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return json({ error: "Internal server error" }, 500);
   }
 });
