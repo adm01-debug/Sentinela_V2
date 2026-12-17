@@ -977,10 +977,6 @@
       "sha256": "3542ab25f50bd0ff8c0b81e682f1e8d3e7f7d90fd19dcf71c3fb774a893ae6f2"
     },
     {
-      "path": "supabase/functions/dlp-policy-sync/index.ts",
-      "sha256": "8aaba239d98ffacf2e2c786dc98deebe44a1f3c692c0a081ca93fea107605f2a"
-    },
-    {
       "path": "supabase/functions/mobile-collector/index.ts",
       "sha256": "a33e1290a7d083f0453e20c2b44637cbe14dfd81caa04ef468a499c8d9640347"
     },
@@ -9105,20 +9101,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "f5ca5e8f721ff90c77100dc421cc7de8e9d0152dd588d23b90930143fe2dd715",
       "contextHash": "904816cc90fd4fe109c7422937a10457e079caaa11bf7f68f87fd7151226c9f4"
-    },
-    {
-      "file": "supabase/functions/dlp-policy-sync/index.ts",
-      "line": 60,
-      "column": 19,
-      "endLine": 60,
-      "endColumn": 22,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "11d726c9231524884f077e367609045f59fb9b72ce851bbaa946d4d33f2ef2a1",
-      "contextHash": "36fdd8c434188d3a78a3aeb7edf243d6a6878aaee222be5fd60dd184905abfd3"
     },
     {
       "file": "supabase/functions/mobile-collector/index.ts",

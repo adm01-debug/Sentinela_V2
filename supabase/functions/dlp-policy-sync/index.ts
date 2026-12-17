@@ -1,4 +1,12 @@
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import {
+  normalizarClassificador,
+  normalizarFingerprint,
+  normalizarPolitica,
+  type PoliticaBruta,
+  type PoliticaCaptura,
+  politicaDeCaptura,
+} from "./policySyncRules.ts";
 
 // Teto de linhas de fingerprint por sync. Um documento grande gera ate 2000
 // chunks (MAX_CHUNKS_PER_DOCUMENT no cliente), entao 5000 cobre ~2 documentos
@@ -11,18 +19,24 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "GET, OPTIONS",
 };
 
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const agentKey = req.headers.get("x-agent-key");
+    // Pode vir em `x-agent-key` (header) ou `?agent_key=` (agente antigo).
+    const agentKey =
+      req.headers.get("x-agent-key") ?? new URL(req.url).searchParams.get("agent_key");
     if (!agentKey) {
-      return new Response(JSON.stringify({ error: "Missing x-agent-key" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return json({ error: "missing_agent_key" }, 401);
     }
 
     const supabase = createClient(
@@ -30,7 +44,6 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
-    // Resolve agent key -> company
     const { data: keyRow, error: keyErr } = await supabase
       .from("agent_keys")
       .select("id, company_id, employee_name, is_active")
@@ -38,83 +51,39 @@ Deno.serve(async (req) => {
       .maybeSingle();
 
     if (keyErr || !keyRow || !keyRow.is_active) {
-      return new Response(JSON.stringify({ error: "Invalid agent key" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return json({ error: "invalid_agent_key" }, 401);
     }
 
-    // Update last_seen
     await supabase
       .from("agent_keys")
       .update({ last_seen_at: new Date().toISOString() })
       .eq("id", keyRow.id);
 
-    // Fetch built-in / active classifiers
-    const { data: classifiers } = await supabase
+    const { data: classifierRows, error: clsErr } = await supabase
       .from("dlp_classifiers")
-      .select("code, name, pattern, validator, default_severity, default_action")
+      .select("id, code, name, pattern, validator, default_severity, default_action")
       .eq("is_active", true);
+    if (clsErr) throw clsErr;
 
-    // Fetch active policies for this company
-    let policies: any[] = [];
-    if (keyRow.company_id) {
-      const { data: policyRows } = await supabase
-        .from("dlp_policies")
-        .select(
-          "id, name, classifier_id, custom_pattern, keywords, severity, action, scope, is_active"
-        )
-        .eq("company_id", keyRow.company_id)
-        .eq("is_active", true);
-
-      if (policyRows && policyRows.length > 0) {
-        // Resolve classifier codes
-        const classifierIds = policyRows.map((p) => p.classifier_id).filter(Boolean);
-        const codeMap = new Map<string, string>();
-        if (classifierIds.length > 0) {
-          const { data: cls } = await supabase
-            .from("dlp_classifiers")
-            .select("id, code")
-            .in("id", classifierIds);
-          for (const c of cls || []) codeMap.set(c.id, c.code);
-        }
-        policies = policyRows.map((p) => ({
-          id: p.id,
-          name: p.name,
-          classifier_code: p.classifier_id ? codeMap.get(p.classifier_id) : null,
-          custom_pattern: p.custom_pattern,
-          keywords: p.keywords,
-          severity: p.severity,
-          action: p.action,
-          scope: p.scope,
-          is_active: p.is_active,
-        }));
-      }
+    const codigosPorId = new Map<string, string>();
+    const classifiers: Array<Record<string, string | null>> = [];
+    for (const linha of classifierRows ?? []) {
+      const c = normalizarClassificador(linha);
+      if (!c) continue;
+      if (linha.id) codigosPorId.set(String(linha.id), String(c.code));
+      classifiers.push(c);
     }
 
-    // Fingerprints de documento cadastrados em /admin/dlp/fingerprints. Sem
-    // isso o matcher local do agente nao tem com o que comparar e a feature
-    // nunca dispara. So o hash sai daqui: o texto original do documento nao
-    // trafega nem fica no agente.
-    const { data: fingerprints } = await supabase
-      .from("dlp_fingerprints")
-      .select(
-        "id, document_name, document_type, chunk_hash, chunk_index, total_chunks, severity, action"
-      )
-      .eq("company_id", keyRow.company_id)
-      .eq("is_active", true)
-      .limit(FINGERPRINT_ROW_LIMIT);
-
+    const policies = await loadPolicies(supabase, keyRow.company_id, codigosPorId);
+    const fingerprints = await loadFingerprints(supabase, keyRow.company_id);
     const screenCapture = await loadScreenCapturePolicy(supabase, keyRow.company_id);
     const companyName = await loadCompanyName(supabase, keyRow.company_id);
 
     return new Response(
       JSON.stringify({
-        classifiers: classifiers || [],
+        classifiers,
         policies,
-        fingerprints: fingerprints || [],
-        // Politica de privacidade da captura: o agente so redigia nada porque
-        // `blur_sensitive` existia em `monitoring_settings` sem consumidor.
+        fingerprints,
         screen_capture: screenCapture,
         company_name: companyName,
         employee_name: keyRow.employee_name || null,
@@ -130,39 +99,71 @@ Deno.serve(async (req) => {
     );
   } catch (err) {
     console.error("dlp-policy-sync error", err);
-    return new Response(JSON.stringify({ error: "Internal server error" }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return json({ error: "internal_error" }, 500);
   }
 });
 
-/** `blur_sensitive` da chave `screen_capture`, com default FECHADO. */
+async function loadPolicies(
+  supabase: SupabaseClient,
+  companyId: string | null,
+  codigosPorId: Map<string, string>
+): Promise<ReturnType<typeof normalizarPolitica>[]> {
+  if (!companyId) return [];
+  const { data, error } = await supabase
+    .from("dlp_policies")
+    .select("id, name, classifier_id, custom_pattern, keywords, severity, action, scope, is_active")
+    .eq("company_id", companyId)
+    .eq("is_active", true);
+  if (error) throw error;
+  return (data ?? [])
+    .map((p) => normalizarPolitica(p as unknown as PoliticaBruta, codigosPorId))
+    .filter((p): p is NonNullable<typeof p> => p !== null);
+}
+
+async function loadFingerprints(
+  supabase: SupabaseClient,
+  companyId: string | null
+): Promise<ReturnType<typeof normalizarFingerprint>[]> {
+  if (!companyId) return [];
+  const { data, error } = await supabase
+    .from("dlp_fingerprints")
+    .select(
+      "id, document_name, document_type, chunk_hash, chunk_index, total_chunks, severity, action"
+    )
+    .eq("company_id", companyId)
+    .eq("is_active", true)
+    .limit(FINGERPRINT_ROW_LIMIT);
+  if (error) throw error;
+  return (data ?? [])
+    .map((f) => normalizarFingerprint(f))
+    .filter((f): f is NonNullable<typeof f> => f !== null);
+}
+
+/** `screen_capture` da empresa, com a global (`company_id NULL`) como reserva. */
 async function loadScreenCapturePolicy(
   supabase: SupabaseClient,
   companyId: string | null
-): Promise<{ blur_sensitive: boolean; interval_minutes: number | null }> {
+): Promise<PoliticaCaptura> {
   const query = supabase
     .from("monitoring_settings")
     .select("setting_value, company_id")
     .eq("setting_key", "screen_capture");
 
-  // Politica da empresa vence a global (company_id NULL).
-  const { data } = companyId
+  const { data, error } = companyId
     ? await query.or(`company_id.eq.${companyId},company_id.is.null`)
     : await query.is("company_id", null);
+  // Erro de leitura nao pode devolver politica "aberta" silenciosamente: o
+  // chamador veria blur desligado por falha, nao por escolha do admin.
+  if (error) throw error;
 
-  const rows = (data || []) as Array<{
+  const rows = (data ?? []) as Array<{
     setting_value: Record<string, unknown> | null;
     company_id: string | null;
   }>;
-  const escolhida = rows.find((r) => r.company_id === companyId) ?? rows[0];
-  const valor = escolhida?.setting_value || {};
-
-  return {
-    blur_sensitive: valor.blur_sensitive === true,
-    interval_minutes: typeof valor.interval_minutes === "number" ? valor.interval_minutes : null,
-  };
+  // Politica da empresa vence a global. Sem depender da ordem do `or`.
+  const escolhida =
+    rows.find((r) => r.company_id === companyId) ?? rows.find((r) => r.company_id === null);
+  return politicaDeCaptura(escolhida?.setting_value);
 }
 
 async function loadCompanyName(
