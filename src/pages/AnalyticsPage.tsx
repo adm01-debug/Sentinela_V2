@@ -1,17 +1,31 @@
 import { PageTransition } from '@/components/PageTransition';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { useState } from 'react';
-import { BarChart3, TrendingUp, Users, Clock } from 'lucide-react';
+import { Bar, BarChart3, Clock, LineChart, TrendingUp, Users } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { BaseAreaChart } from '@/components/charts';
+import { BaseAreaChart, BaseBarChart, BaseLineChart } from '@/components/charts';
 import { ChartWrapper } from '@/components/dashboard/chart/ChartWrapper';
+import type { ChartType } from '@/components/dashboard/chart/ChartTypeSwitcher';
+import { ChartControls } from '@/components/dashboard/chart/ChartControls';
 import { useAnalytics } from '@/hooks/useAnalytics';
 import { getErrorMessage } from '@/utils/error';
 
+const PERIOD_LABEL: Record<string, string> = {
+  '7d': 'Últimos 7 dias',
+  '30d': 'Últimos 30 dias',
+  '90d': 'Últimos 90 dias',
+};
+
+const CHART_SERIES_LABEL = 'Produtividade';
+
 export default function AnalyticsPage() {
   const [period, setPeriod] = useState('7d');
+  const [chartType, setChartType] = useState<ChartType>('area');
+  const [hiddenSeries, setHiddenSeries] = useState<string[]>([]);
   const { data, isLoading, isError, error, refetch } = useAnalytics({ period });
+  const chartData = data?.chartData || [];
+  const seriesLabel = PERIOD_LABEL[period] ?? period;
 
   return (<PageTransition>
     <div className="space-y-6">
@@ -38,12 +52,42 @@ export default function AnalyticsPage() {
       </div>
       <ChartWrapper
         title="Produtividade ao longo do tempo"
-        subtitle={period === '7d' ? 'Últimos 7 dias' : period === '30d' ? 'Últimos 30 dias' : 'Últimos 90 dias'}
+        subtitle={seriesLabel}
         loading={isLoading}
         error={isError ? getErrorMessage(error) : undefined}
         onRetry={() => refetch()}
+        chartType={chartType}
+        availableChartTypes={['area', 'bar', 'line']}
+        onChartTypeChange={setChartType}
+        controls={<ChartControls onExport={() => exportCsv(chartData)} />}
+        legend={[{ id: 'productivity', label: CHART_SERIES_LABEL }]}
       >
-        <div className="h-80"><BaseAreaChart data={data?.chartData || []} series={[{ dataKey: 'productivity', label: 'Produtividade' }]} xAxisKey="date" height={320} /></div>
+        <div className="h-80">
+          {chartType === 'area' && (
+            <BaseAreaChart
+              data={chartData}
+              series={[{ dataKey: 'productivity', label: CHART_SERIES_LABEL }]}
+              xAxisKey="date"
+              height={320}
+            />
+          )}
+          {chartType === 'bar' && (
+            <BaseBarChart
+              data={chartData}
+              series={[{ dataKey: 'productivity', label: CHART_SERIES_LABEL }]}
+              xAxisKey="date"
+              height={320}
+            />
+          )}
+          {chartType === 'line' && (
+            <BaseLineChart
+              data={chartData}
+              series={[{ dataKey: 'productivity', label: CHART_SERIES_LABEL }]}
+              xAxisKey="date"
+              height={320}
+            />
+          )}
+        </div>
       </ChartWrapper>
     </div>
   </PageTransition>);
