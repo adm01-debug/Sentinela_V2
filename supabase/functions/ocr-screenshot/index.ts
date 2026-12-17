@@ -268,17 +268,22 @@ ONLY return the extracted text, nothing else. If no text is visible, return "[NO
       // Create violation if sensitive keywords found
       if (detectedKeywords.length > 0 && employee_id) {
         console.log('[OCR] Creating violation alert for detected keywords');
+        // Contrato de process-violation-alert (ViolationAlertSchema): so aceita os
+        // campos declarados e exige employee_name ou employee_id. Antes ia
+        // violation_id + evidence (desconhecidos) e sem policy_name, entao o schema
+        // respondia 400 -- e invoke nao lanca em 4xx: a violacao de palavra-chave
+        // nunca virava alerta. scope (de callerCompanyScope) vai junto porque sem
+        // company_id o trigger preenche_company_id nao casa e a violacao nasce
+        // NULL, legivel por outra empresa pela policy RESTRICTIVE.
         await supabase.functions.invoke('process-violation-alert', {
           body: {
-            violation_id: crypto.randomUUID(),
             employee_id,
+            company_id: scope ?? undefined,
             violation_type: 'keyword_detected',
             severity: 'high',
-            description: `Sensitive keywords detected: ${detectedKeywords.map(k => k.keyword).join(', ')}`,
-            evidence: {
-              screenshot_id,
-              metadata: { keywords: detectedKeywords },
-            },
+            policy_name: 'Deteccao de palavras-chave sensiveis',
+            description: `Palavras-chave sensiveis detectadas: ${detectedKeywords.map(k => k.keyword).join(', ')} (captura ${screenshot_id})`,
+            locale: 'pt-BR',
           },
         });
       }
