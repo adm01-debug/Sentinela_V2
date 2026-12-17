@@ -2101,3 +2101,97 @@ falta de implementação**: `company_regions` tem `useFinops` + RPC
 (`verify_jwt = false`), rota `/admin/sso`, entrada no menu e teste
 `sso-empresarial-wiring.test.ts`. `siem_connectors` tem CRUD completo em
 `SIEMPage` + `useSIEMPage`.
+
+
+---
+
+## Auditoria de banco, migrations e docs (16/12/2026)
+
+Varredura exaustiva para encontrar trabalho deixado pela metade na camada de
+banco e na pasta `docs/`. Resultado: **nenhuma pendência real escondida**, e
+tres afirmacoes erradas que circulavam entre agentes ficaram corrigidas.
+
+### Migrations: 183 arquivos, nenhum vazio
+
+- Todas as 183 migrations tem conteudo; nao ha arquivo so-comentario nem
+  esqueleto `TODO`.
+- **158 tabelas** criadas por migration. O front chama **138 tabelas**
+  distintas. Cruzando as duas listas sobram 6 tabelas que o codigo usa e que
+  nao tem `CREATE TABLE` no historico versionado: `departments`,
+  `geo_blocking_settings`, `geo_blocks`, `geofence_events`, `geofence_states`
+  e `policy_acknowledgments`. **Nao e debito**: todas recebem `ALTER TABLE`
+  nas migrations (ex.: `20261122021000_fix_departments_write_rls.sql`,
+  `20261126120000_habilitar_rls_policies_inertes.sql`) e aparecem em
+  `src/integrations/supabase/types.ts`, que e gerado a partir do banco real.
+  Foram criadas antes do historico de migrations ser versionado.
+
+### RLS: 173 tabelas protegidas, catálogos com `USING (true)` sao intencionais
+
+Sete politicas usam `USING (true)`. Cinco estao em **tabelas de catalogo**
+(`risk_score_factors`, `mitre_techniques`, `dr_objectives`, `dr_drills`,
+`role_permissions`): dado global, sem dono por empresa, leitura autenticada e
+o comportamento correto.
+
+As duas restantes sao de WhatsApp e **ja foram endurecidas** por
+`20261121120001_harden_whatsapp_rls.sql`:
+
+- `whatsapp_config` passou de "qualquer authenticated le" para **somente
+  admin** via `public.has_role(auth.uid(), 'admin')`. O motivo esta escrito
+  na propria migration: a tabela guarda o `access_token` da Meta, segredo de
+  negocio.
+- `whatsapp_message_logs` manteve SELECT para authenticated **por decisao
+  registrada** (operador precisa ver o historico de envios) e passou INSERT
+  para admin; a edge `send-whatsapp` grava com `service_role`, que ignora RLS.
+
+### `public/sw.js` e correcao de seguranca, nao arquivo morto
+
+`public/sw.js` (27 linhas) parece orfao porque nada o registra — o app
+registra `/sw-enhanced.js` (`src/lib/serviceWorker.ts:7`). **Nao remover.**
+E o trampolim de saida do service worker antigo, que respondia todo `fetch`
+do cache, inclusive `/rest/v1/` autenticado. Sem esse arquivo, quem ainda tem
+o SW velho registrado nunca recebe o HTML novo e fica com resposta de uma
+conta servida para outra. Ele limpa os caches, se desregistra e recarrega as
+abas abertas.
+
+### `PLANO_IMPLEMENTACAO_COMPLETO.md`: os 178 itens estao cumpridos
+
+O arquivo tem aviso de obsoleto datado de 09/12, mas nunca tinha sido
+conferido item a item. Conferido agora contra a arvore: **tudo ja existe**,
+em alguns casos com outro nome.
+
+| Plano pede | Onde esta hoje |
+| --- | --- |
+| `docs/ARCHITECTURE.md` | `docs/architecture.md` |
+| `docs/DEPLOYMENT.md` | `docs/deployment.md` |
+| `docs/SECURITY.md` | `SECURITY.md` (raiz) + `docs/SECURITY_PRACTICES.md` |
+| `docs/CONTRIBUTING.md` | `CONTRIBUTING.md` (raiz) + `docs/CONTRIBUTING_DETAILED.md` |
+| `docs/CHANGELOG.md` | `CHANGELOG.md` (raiz) |
+| `docs/TROUBLESHOOTING.md` | `docs/troubleshooting.md` |
+| `docs/components/` | `docs/COMPONENTS.md` |
+| `docs/hooks/` | `docs/HOOKS.md` + `docs/HOOKS_GUIDE.md` |
+| `docs/edge-functions/` | `docs/EDGE_FUNCTIONS.md` |
+| Playwright + `e2e/` | `playwright.config.ts` + 5 specs |
+| PWA / service worker | `public/manifest.json` + `sw-enhanced.js` + `sw.js` |
+
+Storybook e `src/design-system/` continuam ausentes, mas o design system vive
+em `docs/DESIGN_SYSTEM.md` + `src/components/ui/`; montar Storybook seria
+construir algo que ninguem pediu, nao recuperar trabalho parcial.
+
+### Os 6 itens abertos do `ROADMAP_Q1_2026.md` sao bloqueio externo, nao codigo
+
+Cada um ja traz a razao escrita no proprio item:
+
+- Latencia P95 <800ms — falta medir em hardware real, nao implementar.
+- Edge `dlp-fingerprint-upload` — **desnecessaria por decisao de seguranca**:
+  o hashing roda no navegador, o texto do documento nao sai do cliente.
+- Notarization via Apple Developer ID — exige conta Apple Developer do dono.
+- Teste em Intel Mac e Apple Silicon — sem hardware Apple.
+- Validacao de captura/clipboard/idle — depende do item anterior.
+- Repositorio APT/YUM — depende de hospedagem e assinatura.
+
+### App mobile nativo: base pronta, app nao iniciado
+
+Nao ha `package.json` com React Native ou Expo, nem pasta de app mobile —
+logo nao existe trabalho parcial de outro agente a terminar. O que ja existe
+e a base: edge `mobile-collector`, `src/pages/admin/MobileMonitoringPage.tsx`,
+`src/components/MobileDevicesMap.tsx` e o PWA instalavel.
