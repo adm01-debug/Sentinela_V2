@@ -18,7 +18,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { useTeams, useCreateTeam, useDeleteTeam } from '@/hooks/useTeams';
+import { useTeams, useCreateTeam, useUpdateTeam, useDeleteTeam } from '@/hooks/useTeams';
 import { useChartColors } from '@/hooks/useChartColors';
 import { useTranslation } from 'react-i18next';
 import { BaseBarChart } from '@/components/charts';
@@ -31,10 +31,15 @@ export default function TeamsPage() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [teamName, setTeamName] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  // Renomear: a tela criava e excluia, mas `useUpdateTeam` nao tinha chamador e
+  // o item "Editar" levava a TeamDetailPage, que so mexe nos membros.
+  const [renameTeam, setRenameTeam] = useState<{ id: string; name: string } | null>(null);
+  const [renameName, setRenameName] = useState('');
 
   const { data: teams, isLoading, isError, error, refetch } = useTeams();
   const createTeam = useCreateTeam();
   const deleteTeam = useDeleteTeam();
+  const updateTeam = useUpdateTeam();
   const colors = useChartColors();
 
   const filtered = useMemo(() =>
@@ -79,11 +84,37 @@ export default function TeamsPage() {
     [teams]
   );
 
+  const openRename = (team: { id: string; name: string }) => {
+    setRenameTeam({ id: team.id, name: team.name });
+    setRenameName(team.name);
+  };
+
+  const handleRename = async () => {
+    const name = renameName.trim();
+    if (!renameTeam || !name || name === renameTeam.name || duplicateRenameName) return;
+    try {
+      await updateTeam.mutateAsync({ id: renameTeam.id, name });
+      setRenameTeam(null);
+      setRenameName('');
+    } catch {
+      // Error toast handled by mutation
+    }
+  };
+
   const duplicateName = useMemo(() => {
     const name = teamName.trim().toLowerCase();
     if (!name) return false;
     return (teams || []).some(team => team.name.toLowerCase() === name);
   }, [teamName, teams]);
+
+  const renameId = renameTeam?.id ?? null;
+  const renameNameNormalized = renameName.trim().toLowerCase();
+  const duplicateRenameName =
+    renameNameNormalized !== '' &&
+    renameId !== null &&
+    (teams || []).some(
+      team => team.id !== renameId && team.name.toLowerCase() === renameNameNormalized
+    );
 
   return (
     <PageTransition>
@@ -166,16 +197,25 @@ export default function TeamsPage() {
                   </div>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-8 w-8">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        aria-label={t('teams.actions', 'Ações da equipe') + ' ' + team.name}
+                      >
                         <MoreVertical className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem asChild>
                         <Link to={generateRoute.team(team.id)}>
-                          <Edit className="mr-2 h-4 w-4" />
-                          {t('common.edit')}
+                          <Users className="mr-2 h-4 w-4" />
+                          {t('teams.manageMembers', 'Gerenciar membros')}
                         </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => openRename(team)}>
+                        <Edit className="mr-2 h-4 w-4" />
+                        {t('teams.rename', 'Renomear')}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-destructive focus:text-destructive"
@@ -240,6 +280,47 @@ export default function TeamsPage() {
                 disabled={!teamName.trim() || duplicateName || createTeam.isPending}
               >
                 {createTeam.isPending ? t('common.saving') : t('common.create')}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog
+          open={renameTeam !== null}
+          onOpenChange={(open) => { if (!open) { setRenameTeam(null); setRenameName(''); } }}
+        >
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{t('teams.rename', 'Renomear')}</DialogTitle>
+              <DialogDescription>Dê um nome único para identificar a equipe.</DialogDescription>
+            </DialogHeader>
+            <div className="py-4 space-y-2">
+              <Input
+                value={renameName}
+                onChange={e => setRenameName(e.target.value)}
+                aria-label={t('teams.rename', 'Renomear')}
+                maxLength={80}
+                aria-invalid={duplicateRenameName}
+                onKeyDown={e => { if (e.key === 'Enter' && !duplicateRenameName) handleRename(); }}
+              />
+              {duplicateRenameName && (
+                <p className="text-xs text-destructive">Já existe uma equipe com esse nome.</p>
+              )}
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setRenameTeam(null)}>
+                {t('common.cancel')}
+              </Button>
+              <Button
+                onClick={handleRename}
+                disabled={
+                  !renameName.trim() ||
+                  renameName.trim() === renameTeam?.name ||
+                  duplicateRenameName ||
+                  updateTeam.isPending
+                }
+              >
+                {updateTeam.isPending ? t('common.saving') : t('common.save')}
               </Button>
             </DialogFooter>
           </DialogContent>

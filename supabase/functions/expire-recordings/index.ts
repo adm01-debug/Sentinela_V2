@@ -2,6 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { Logger } from '../_shared/logger.ts';
 import { requireCronOrServiceRole } from '../_shared/auth.ts';
+import { cutoffIso, globalCompanyFilter, splitPolicies } from './retention.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -125,14 +126,12 @@ serve(async (req) => {
       .eq('data_type', 'file_transfers')
       .eq('is_active', true);
 
-    const globalDays =
-      ftPolicies?.find((p) => p.company_id === null)?.retention_days ?? DEFAULT_FILE_TRANSFER_DAYS;
-    const perCompany = (ftPolicies ?? []).filter((p) => p.company_id !== null);
+    const { globalDays, perCompany } = splitPolicies(ftPolicies, DEFAULT_FILE_TRANSFER_DAYS);
 
     let purgedFileTransfers = 0;
 
     for (const policy of perCompany) {
-      const cutoff = new Date(Date.now() - policy.retention_days * 86_400_000).toISOString();
+      const cutoff = cutoffIso(policy.retention_days);
       const { data: removed, error } = await supabase
         .from('file_transfers')
         .delete()
@@ -147,16 +146,14 @@ serve(async (req) => {
     }
 
     // Empresas sem política própria caem no padrão global.
-    const globalCutoff = new Date(Date.now() - globalDays * 86_400_000).toISOString();
+    const globalCutoff = cutoffIso(globalDays);
     let globalQuery = supabase
       .from('file_transfers')
       .delete()
       .lt('occurred_at', globalCutoff);
-    const excluded = perCompany.map((p) => p.company_id as string);
-    if (excluded.length > 0) {
-      globalQuery = globalQuery.or(
-        `company_id.is.null,company_id.not.in.(${excluded.join(',')})`,
-      );
+    const filtroGlobal = globalCompanyFilter(perCompany);
+    if (filtroGlobal !== null) {
+      globalQuery = globalQuery.or(filtroGlobal);
     }
     const { data: globalRemoved, error: globalError } = await globalQuery.select('id');
     if (globalError) {
