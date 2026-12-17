@@ -9,6 +9,15 @@ import {
   type PlannedPurge,
   type RetentionPolicyRow,
 } from "../_shared/retention.ts";
+import {
+  alvosUnicos,
+  ehDryRun,
+  escopoDaEntrada,
+  linhasApagadas,
+  MAX_ROWS_PER_TARGET,
+  resumoDaExecucao,
+  type ResultadoAlvo,
+} from "./retentionRules.ts";
 
 /**
  * Aplica as politicas de `data_retention_policies` que nenhum job aplicava.
@@ -31,9 +40,6 @@ const corsHeaders = {
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type, x-cron-secret",
 };
-
-/** Teto por entrada do plano, para uma execucao nao estourar o tempo da edge. */
-const MAX_ROWS_PER_TARGET = 5000;
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -63,8 +69,7 @@ serve(async (req) => {
   // conferir o efeito antes de ligar uma politica nova.
   let dryRun = false;
   try {
-    const body = await req.json();
-    dryRun = body?.dry_run === true;
+    dryRun = ehDryRun(await req.json());
   } catch {
     dryRun = false;
   }
@@ -77,18 +82,11 @@ serve(async (req) => {
     if (polErr) throw polErr;
 
     const { planned, skipped } = planPurges((policies ?? []) as RetentionPolicyRow[], startedAt);
-    const plan = orderPlan(planned);
+    // Sem dedupe, duas linhas de politica com o mesmo tipo/empresa/cutoff
+    // apareciam duas vezes no detalhe e o log contava em dobro.
+    const plan = alvosUnicos(orderPlan(planned));
 
-    const executed: Array<{
-      data_type: string;
-      table: string;
-      company_id: string | null;
-      retention_days: number;
-      cutoff: string;
-      removed: number;
-      truncado: boolean;
-      error?: string;
-    }> = [];
+    const executed: ResultadoAlvo[] = [];
 
     for (const entry of plan as PlannedPurge[]) {
       if (dryRun) {
@@ -113,9 +111,10 @@ serve(async (req) => {
         .lt(entry.timeColumn, entry.cutoff)
         .limit(MAX_ROWS_PER_TARGET);
 
-      if (entry.companyId !== null) {
-        sel = sel.eq("company_id", entry.companyId);
-      } else if (entry.excludeCompanyIds.length > 0) {
+      const escopo = escopoDaEntrada(entry);
+      if (escopo === "empresa") {
+        sel = sel.eq("company_id", entry.companyId as string);
+      } else if (escopo === "global_exclusiva") {
         // A empresa com politica propria nao entra no alcance da global.
         sel = sel.not("company_id", "in", `(${entry.excludeCompanyIds.join(",")})`);
       }
@@ -149,7 +148,18 @@ serve(async (req) => {
         continue;
       }
 
-      const { error: delErr } = await supabase.from(entry.table).delete().in("id", ids);
+      // `.select("id")` devolve quantas linhas o banco realmente apagou. Sem
+      // isso o log reportava o que se pretendia apagar, nao o que se apagou.
+      const { data: apagadas, error: delErr } = await supabase
+        .from(entry.table)
+        .delete()
+        .in("id", ids)
+        .select("id");
+
+      const { removidos, truncado } = linhasApagadas(
+        delErr ? 0 : (apagadas ?? []).length,
+        ids.length
+      );
 
       executed.push({
         data_type: entry.dataType,
@@ -157,50 +167,43 @@ serve(async (req) => {
         company_id: entry.companyId,
         retention_days: entry.retentionDays,
         cutoff: entry.cutoff,
-        removed: delErr ? 0 : ids.length,
-        // Lote cheio: sobrou registro vencido para a proxima execucao.
-        truncado: ids.length === MAX_ROWS_PER_TARGET,
+        removed: removidos,
+        truncado,
         ...(delErr ? { error: delErr.message } : {}),
       });
     }
 
-    const removidos = executed.reduce((n, e) => n + e.removed, 0);
-    const falhas = executed.filter((e) => e.error);
-    const truncados = executed.filter((e) => e.truncado);
+    const resumo = resumoDaExecucao(executed, dryRun);
 
     const result = {
-      success: true,
+      success: resumo.success,
       dry_run: dryRun,
       tipos_aplicados: ENFORCED_TYPES,
       entradas_no_plano: plan.length,
-      removidos,
-      falhas: falhas.length,
-      truncados: truncados.length,
+      removidos: resumo.removidos,
+      falhas: resumo.falhas,
+      truncados: resumo.truncados,
+      vazios: resumo.vazios,
       detalhe: executed,
       ignorados: skipped,
       duration_ms: Date.now() - startedAt,
     };
 
     await logger.log(supabase, {
-      status: 200,
+      status: resumo.statusLog,
       method: req.method,
       payload_summary: {
         dry_run: dryRun,
         entradas: plan.length,
-        removidos,
-        falhas: falhas.length,
-        truncados: truncados.length,
+        removidos: resumo.removidos,
+        falhas: resumo.falhas,
+        truncados: resumo.truncados,
+        vazios: resumo.vazios,
       },
-      error_message:
-        falhas.length > 0
-          ? falhas
-              .map((f) => `${f.table}: ${f.error}`)
-              .slice(0, 3)
-              .join("; ")
-          : undefined,
+      error_message: resumo.mensagemErro,
     });
 
-    return json(result);
+    return json(result, resumo.statusHttp);
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : "Unknown error";
     await logger.log(supabase, { status: 500, method: req.method, error_message: msg });
