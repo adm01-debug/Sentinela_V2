@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a1629646f1` · branch `main` · 2026-12-17 09:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e777a7993f` · branch `main` · 2026-12-17 09:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`Admin`, `Analyst`, `Manager`, `User`, `admin`, `default`, `denied`, `granted`, `manager`, `media`, `object`, `owner`, `p`, `permission`, `super_admin`, `supervisor`, `user`, `viewer`
+`Admin`, `Analyst`, `Manager`, `User`, `admin`, `default`, `denied`, `granted`, `inactive`, `manager`, `media`, `object`, `owner`, `p`, `papel`, `permission`, `super_admin`, `supervisor`, `user`, `viewer`
 
 - Tabelas de perfil/permissão: `user_roles`, `team_members`, `role_permissions`, `permissions`, `roles`, `sso_group_role_mappings`
 - Colunas de perfil: `user_roles.role` (TEXT NOT NULL DEFAULT 'user'), `team_members.role` (TEXT DEFAULT 'member'), `user_companies.role` (TEXT DEFAULT 'member'), `contatos_empresa_espelho.papel` (TEXT)
@@ -229,7 +229,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 137 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 138 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -288,6 +288,7 @@
 - `supabase/functions/ri[REDACTED]/index.ts`
 - `supabase/functions/ri[REDACTED]/riskRules.ts`
 - `supabase/functions/scim-v2/index.ts`
+- `supabase/functions/scim-v2/provisionRules.ts`
 - `supabase/functions/send-password-reset/index.ts`
 - `supabase/functions/send-password-reset/mailRules.ts`
 - `supabase/functions/send-push-notification/index.ts`

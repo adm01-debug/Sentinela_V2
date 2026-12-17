@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a1629646f1` · branch `main` · 2026-12-17 09:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e777a7993f` · branch `main` · 2026-12-17 09:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -787,7 +787,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `Type` | escreve | `supabase/functions/_shared/violationEmail.ts` |
 | `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `abnormal_user_activity` | escreve | `supabase/functions/predict-anomaly/index.ts` |
-| `type` | `actions` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `actions` | compara, escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/_shared/slackReplay_test.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `activity` | compara, escreve | `src/types/report.ts`<br>`supabase/functions/generate-report/index.ts`<br>`supabase/functions/natural-language-query/index.ts` |
 | `type` | `added` | compara, escreve | `src/components/versions/EntityVersionsPanel.tsx`<br>`src/hooks/useVersions.ts`<br>`src/types/subscription.ts` |
 | `type` | `alerts` | escreve | `src/hooks/useDashboardLayout.ts` |
@@ -803,14 +803,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `body` | escreve | `supabase/functions/send-whatsapp/index.ts` |
 | `type` | `boolean` | escreve | `desktop-agent/src/main.ts` |
 | `type` | `broadcast` | escreve | `src/hooks/useLiveViewSession.ts` |
-| `type` | `button` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `button` | escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `candidate-pair` | compara | `src/hooks/useLiveViewSession.ts` |
 | `type` | `card` | escreve | `src/types/billing.ts` |
 | `type` | `changed` | compara, escreve | `src/components/versions/EntityVersionsPanel.tsx`<br>`src/hooks/useVersions.ts` |
 | `type` | `chart` | escreve | `src/hooks/useDashboardLayout.ts` |
 | `type` | `circle` | compara, escreve | `src/hooks/useGeofencingPage.ts`<br>`src/pages/GeofencingPage.tsx` |
 | `type` | `company` | compara, escreve | `src/pages/OrgChartPage.tsx` |
-| `type` | `context` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `context` | escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `custom` | compara, escreve | `src/components/EmptyStates.tsx`<br>`src/hooks/useDashboardLayout.ts` |
 | `type` | `department` | compara, escreve | `src/pages/OrgChartPage.tsx` |
 | `type` | `desktop` | escreve | `src/types/session.ts` |
@@ -824,7 +824,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `employees` | escreve | `src/hooks/useDashboardLayout.ts` |
 | `type` | `entry` | escreve | `src/types/geofence.types.ts` |
 | `type` | `error` | escreve | `src/types/async.types.ts` |
-| `type` | `header` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `header` | compara, escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/_shared/slackReplay_test.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `image` | escreve | `src/types/attachment.ts` |
 | `type` | `image_url` | escreve | `supabase/functions/ocr-screenshot/index.ts` |
 | `type` | `inbound-rtp` | compara | `src/hooks/useLiveViewSession.ts` |
@@ -838,14 +838,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `login_success` | compara | `src/components/security/SessionHistoryTab.tsx` |
 | `type` | `logout` | compara | `src/components/security/SessionHistoryTab.tsx` |
 | `type` | `lowercase` | escreve | `src/types/import.ts` |
-| `type` | `mrkdwn` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `new_device` | compara | `src/components/security/SessionHistoryTab.tsx` |
 | `type` | `number` | escreve | `src/types/analytics.types.ts` |
-| `type` | `oauthbearertoken` | escreve | `supabase/functions/scim-v2/index.ts` |
+| `type` | `oauthbearertoken` | escreve | `supabase/functions/scim-v2/provisionRules.ts` |
 | `type` | `password` | compara | `src/components/ui/input.tsx` |
 | `type` | `percentage` | escreve | `src/types/subscription.ts` |
 | `type` | `phone` | compara | `src/components/security/MFAStatusTab.tsx`<br>`src/components/security/UnifiedMFAPanel.tsx`<br>`src/lib/mfa/mfaSimulator.ts` |
-| `type` | `plain_text` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `plain_text` | escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `policy` | escreve | `supabase/functions/smart-recommendations/index.ts`<br>`supabase/functions/smart-recommendations/recommendationRules_test.ts` |
 | `type` | `policy_acknowledgment` | escreve | `src/hooks/usePolicyAckPendings.ts`<br>`src/hooks/usePolicyAcknowledgments.ts` |
 | `type` | `polygon` | compara, escreve | `src/hooks/useGeofencingPage.ts` |
@@ -865,7 +865,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `resource` | escreve | `supabase/functions/smart-recommendations/index.ts` |
 | `type` | `routine` | compara, escreve | `src/hooks/useBehaviorPatterns.ts`<br>`supabase/functions/behavior-pattern/index.ts` |
 | `type` | `saml` | escreve | `src/types/auth.types.ts`<br>`supabase/functions/sso-provision/ssoRules.ts` |
-| `type` | `section` | escreve | `supabase/functions/slack-dlq-bulk-replay/index.ts`<br>`supabase/functions/slack-dlq-replay/index.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `section` | escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `security` | escreve | `src/hooks/useDashboardLayout.ts`<br>`src/types/alert.ts`<br>`supabase/functions/smart-recommendations/index.ts`<br>`supabase/functions/smart-recommendations/recommendationRules_test.ts` |
 | `type` | `security_violation` | escreve | `src/hooks/useMitreMappingPage.ts` |
 | `type` | `separator` | escreve | `desktop-agent/src/main.ts` |
@@ -1007,16 +1007,17 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `step` | `qrcode` | compara | `src/components/MFAEnroll.tsx` |
 | `step` | `verify` | compara | `src/components/security/MFAPhoneEnroll.tsx` |
 | `role` | `Admin` | compara | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-invite-user/index.ts`<br>`supabase/functions/admin-remove-user/index.ts`<br>`supabase/functions/delete-user-data/index.ts` |
-| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +12 |
-| `role` | `inactive` | escreve | `supabase/functions/scim-v2/index.ts` |
+| `role` | `admin` | compara, escreve, filtra | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/guards/index.tsx`<br>`src/pages/ApiKeysPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/RolesPage.tsx`<br>… +13 |
+| `role` | `inactive` | compara, escreve | `supabase/functions/scim-v2/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
 | `role` | `object` | compara | `src/pages/UsersPage.tsx` |
 | `role` | `super_admin` | compara | `supabase/functions/award-gamification-points/index.ts` |
-| `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts` |
+| `role` | `user` | escreve | `src/providers/AuthProvider.tsx`<br>`supabase/functions/admin-remove-user/behavior_test.ts`<br>`supabase/functions/delete-user-data/behavior_test.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>`supabase/functions/scim-v2/provisionRules_test.ts` |
 | `consent_state` | `denied` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
 | `consent_state` | `granted` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
 | `consent_state` | `not_required` | compara | `src/pages/admin/LiveViewReportPage.tsx`<br>`src/utils/liveViewReportPdf.ts` |
 | `consent_state` | `timeout` | escreve | `src/hooks/useLiveViewSession.ts` |
 | `siem_outbox_status` | `pending` | escreve | `src/integrations/supabase/types.ts` |
+| `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
 | `tipo` | `politica_nao_informada` | escreve | `supabase/functions/process-violation-alert/violationRules.ts` |
 | `tipo` | `polygon` | compara | `supabase/functions/check-geofence/geoRules.ts` |
 | `tipo` | `string` | compara | `supabase/functions/generate-report/reportRules.ts` |
@@ -1225,6 +1226,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SCIM_USER_ATTRIBUTES | "userName", "name.givenName", "name.familyName", "displayName", "emails", "active", "externalId", "department", "groups", | `supabase/functions/_shared/scim.ts` |
 | SCIM_GROUP_ATTRIBUTES | "displayName", "members", "externalId" | `supabase/functions/_shared/scim.ts` |
 | SiemConnectorType | splunk_hec \| microsoft_sentinel \| syslog_cef \| generic_webhook | `supabase/functions/_shared/siemFormat.ts` |
+| Severidade | warning \| critical \| breached | `supabase/functions/_shared/slackReplay.ts` |
+| STATUS_SEM_RETRY | 400, 403, 404, 410 | `supabase/functions/_shared/slackReplay.ts` |
 | AlertLocale | pt-BR \| en-US \| es | `supabase/functions/_shared/violationEmail.ts` |
 | SeveridadeContestacao | warning \| critical \| breached | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | RECURSOS_PERMITIDOS | "employees", "activities", "violations", "devices", "keystroke_logs", "click_logs", | `supabase/functions/export-data/exportRules.ts` |
@@ -1235,6 +1238,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Recusa | agent_not_found \| agent_inactive \| forbidden \| rate_limit_admin \| agent_busy \| agent_offline | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | STATUS_OCUPAM_VAGA | "pending", "active" | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | NivelRisco | low \| medium \| high \| critical | `supabase/functions/ri[REDACTED]/riskRules.ts` |
+| PapelApp | admin \| user | `supabase/functions/scim-v2/provisionRules.ts` |
 | ELEVATED_ROLES | "admin", "Admin", "Manager" | `supabase/functions/send-push-notification/pushRules.ts` |
 | ModoCaos | real \| timeout \| error_429 \| error_500 \| partial_failure | `supabase/functions/slack-fallback-test/fallbackRules.ts` |
 | SeveridadeSlack | warning \| critical \| breached | `supabase/functions/slack-notify/slackRules.ts` |
@@ -2106,6 +2110,10 @@ _nenhum item encontrado_
   ```
   ok: true; payload: ScimGroupPayload
   ```
+- **podeReenviar(item: { replayed_at?: string | null; replay_success?: boolean | null; })** — `supabase/functions/_shared/slackReplay.ts`
+  ```
+  if (!item.replayed_at) return true; return item.replay_success !== true;
+  ```
 - **createValidationErrorResponse(error: string, details: z.ZodIssue[], corsHeaders: Record<string, string>)** — `supabase/functions/_shared/validation.ts`
   ```
   return new Response( JSON.stringify({ error: { code: 'VALIDATION_ERROR', message: error, details: details.map(issue => ({ field: issue.path.join('.'), message: issue.message, code: issue.code, })), } }), { status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' }, } );
@@ -2142,6 +2150,10 @@ _nenhum item encontrado_
   ```
   valid: boolean; data?: AgentKeyData; error?: string
   ```
+- **ipValido(bruto: unknown)** — `supabase/functions/notify-new-device/deviceRules.ts`
+  ```
+  const texto = String(bruto ?? "").trim(); if (!texto) return null; if (/^(\d{1,3}\.){3}\d{1,3}$/.test(texto)) { return texto.split(".").every((p) => Number(p) <= 255) ? texto : null; } // IPv6 (com ou sem compressao) e IPv4-mapeado // IPv4-mapeado em IPv6 (`::ffff:192.168.0.1`) tem ponto no fim. if (/^[0-9a-fA-F:.]{2,45}$/.test(texto) && texto.includes(":")) { const semIpv4 = texto.replace(/(\d{1,3}\.){3}\d{1,3}$/, ""); return semIpv4.split(":").length >= 2 || semIpv4.startsWith("::") ? texto : …
+  ```
 - **destinatariosValidos(lista: unknown)** — `supabase/functions/process-violation-alert/violationRules.ts`
   ```
   if (!Array.isArray(lista)) return []; const vistos = new Set<string>(); for (const item of lista) { if (typeof item !== "string") continue; const limpo = item.trim(); if (limpo.length === 0) continue; vistos.add(limpo); } return Array.from(vistos);
@@ -2152,7 +2164,11 @@ _nenhum item encontrado_
   ```
 - **applyGroups(supabase: SupabaseClient, ctx: ScimContext, userId: string, idpGroups: string[])** — `supabase/functions/scim-v2/index.ts`
   ```
-  const mappings = await groupMappings(supabase, ctx.companyId); const resolved = resolveRoleFromGroups(idpGroups, mappings, ctx.defaultRole); await supabase.from("user_companies").upsert( { user_id: userId, company_id: ctx.companyId, role: resolved.companyRole ?? resolved.appRole, }, { onConflict: "user_id,company_id" } ); await supabase.from("user_roles").delete().eq("user_id", userId); await supabase.from("user_roles").insert({ user_id: userId, role: resolved.appRole }); return resolved;
+  const mappings = await groupMappings(supabase, ctx.companyId); const resolved = resolveRoleFromGroups(idpGroups, mappings, ctx.defaultRole); await supabase.from("user_companies").upsert( { user_id: userId, company_id: ctx.companyId, role: resolved.companyRole ?? resolved.appRole, }, { onConflict: "user_id,company_id" } ); // `user_roles` e global: apagar tudo e reinserir um papel rebaixava o admin // que o usuario tem em outra empresa a cada troca de grupo no IdP desta. const membros = await mem …
+  ```
+- **valorFiltroSeguro(valor: string, max = 120)** — `supabase/functions/scim-v2/provisionRules.ts`
+  ```
+  const texto = String(valor ?? "").trim(); if (!texto || texto.length > max) return null; if (/[,()*%\\'"\n\r]/.test(texto)) return null; return texto; } /** Limitacao de membros lidos para escopar a listagem por empresa. */ export const TETO_MEMBROS_EMPRESA = 5000; /** Documento de descoberta do SCIM. Nao e o mesmo corpo para os tres recursos. */ export function documentoScim( recurso: "ServiceProviderConfig" | "ResourceTypes" | "Sch
   ```
 - **emailValido(valor: unknown)** — `supabase/functions/send-password-reset/mailRules.ts`
   ```
@@ -2380,6 +2396,13 @@ _nenhum item encontrado_
 | `MAX_ATTEMPTS` | `6` | `supabase/functions/_shared/siemFormat.ts` |
 | `CIRCUIT_BREAKER_FAILURES` | `10` | `supabase/functions/_shared/siemFormat.ts` |
 | `CIRCUIT_BREAKER_PAUSE_MS` | `15` | `supabase/functions/_shared/siemFormat.ts` |
+| `TETO_HEADER` | `150` | `supabase/functions/_shared/slackReplay.ts` |
+| `TETO_BOTAO` | `75` | `supabase/functions/_shared/slackReplay.ts` |
+| `TETO_MRKDWN` | `3000` | `supabase/functions/_shared/slackReplay.ts` |
+| `TETO_TEXTO_TOPO` | `3000` | `supabase/functions/_shared/slackReplay.ts` |
+| `TETO_CAMPOS` | `10` | `supabase/functions/_shared/slackReplay.ts` |
+| `EMOJI_PADRAO` | `":bell:"` | `supabase/functions/_shared/slackReplay.ts` |
+| `COR_PADRAO` | `"#0EA5E9"` | `supabase/functions/_shared/slackReplay.ts` |
 | `ALVO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/admin-remove-user/behavior_test.ts` |
 | `PERIODO_PADRAO_DIAS` | `30` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `PERIODO_MAXIMO_DIAS` | `366` | `supabase/functions/behavior-pattern/patternRules.ts` |
@@ -2406,12 +2429,15 @@ _nenhum item encontrado_
 | `VALIDADE_SESSAO_MS` | `5` | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | `LIMITE_PADRAO` | `100` | `supabase/functions/mcp-query/mcpRules.ts` |
 | `LIMITE_MAXIMO` | `10` | `supabase/functions/mcp-query/mcpRules.ts` |
+| `ASSUNTO_DISPOSITIVO` | `"Novo dispositivo detectado em sua conta"` | `supabase/functions/notify-new-device/deviceRules.ts` |
 | `HST_TREES` | `50` | `supabase/functions/ri[REDACTED]/index.ts` |
 | `HST_DEPTH` | `8` | `supabase/functions/ri[REDACTED]/index.ts` |
 | `ALERT_DELTA_SIGMA` | `2` | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | `ALERT_SCORE_MINIMO` | `51` | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | `DESCRICAO_MAXIMA` | `2000` | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | `JSON_TYPE` | `"application/scim+json"` | `supabase/functions/scim-v2/index.ts` |
+| `PAPEL_MEMBRO_INATIVO` | `"inactive"` | `supabase/functions/scim-v2/provisionRules.ts` |
+| `TETO_MEMBROS_EMPRESA` | `5000` | `supabase/functions/scim-v2/provisionRules.ts` |
 | `TITULO` | `"Redefini\u00e7\u00e3o de Senha"` | `supabase/functions/send-password-reset/mailRules.ts` |
 | `ASSUNTO` | `"Redefini\u00e7\u00e3o de Senha Aprovada"` | `supabase/functions/send-password-reset/mailRules.ts` |
 | `TTL_SECONDS` | `3600` | `supabase/functions/send-push-notification/index.ts` |
@@ -2640,7 +2666,6 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/ri[REDACTED]/index.ts` |
 | 100 | `supabase/functions/ri[REDACTED]/index.ts` |
 | 5000 | `supabase/functions/ri[REDACTED]/index.ts` |
-| 0 | `supabase/functions/scim-v2/index.ts` |
 | 1 | `supabase/functions/scim-v2/index.ts` |
 | 1 | `supabase/functions/send-push-notification/index.ts` |
 | 1 | `supabase/functions/send-scheduled-report/index.ts` |
@@ -2758,6 +2783,7 @@ _nenhum item encontrado_
 | Limite do plano ${limite.plan} atingido (${limite.maxRequests} por janela).  | `src/components/ScreenCapturesCard.tsx` |
 | Falha no lote: ${e.message} | `src/components/admin/SlackDlqCard.tsx` |
 | Falha no reenvio: ${e.message} | `src/components/admin/SlackDlqCard.tsx` |
+| Replay em lote incompleto: ${resumo}, ${data.failed} falharam.${parada} | `src/components/admin/SlackDlqCard.tsx` |
 | E-mail inválido | `src/components/admin/SlackFallbackSettingsCard.tsx` |
 | E-mail já adicionado | `src/components/admin/SlackFallbackSettingsCard.tsx` |
 | Erro ao salvar: ${e.message} | `src/components/admin/SlackFallbackSettingsCard.tsx` |
@@ -2954,8 +2980,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| Revise o conector | `src/hooks/useSIEMPage.ts` |
-| … +269 linhas — lista completa em `context.json` | |
+| … +270 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2997,6 +3022,9 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/delete-user-data/index.ts` |
 | `admin` | `supabase/functions/rate-limit-logs/index.ts` |
 | `companyRole` | `supabase/functions/scim-v2/index.ts` |
+| `inactive` | `supabase/functions/scim-v2/index.ts` |
+| `papel` | `supabase/functions/scim-v2/index.ts` |
+| `PAPEL_MEMBRO_INATIVO` | `supabase/functions/scim-v2/provisionRules.ts` |
 | `admin` | `supabase/functions/send-webhook/index.ts` |
 | `admin` | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | `admin` | `supabase/functions/slack-dlq-replay/index.ts` |
@@ -3529,6 +3557,13 @@ _nenhum item encontrado_
 | `security_violations` cresciam sem limite e a politica cadastrada pelo admin | `supabase/functions/_shared/retention.ts` |
 | apagar nao pode depender de um teste de integracao que ninguem roda. | `supabase/functions/_shared/retention.ts` |
 | RATE LIMIT ALERT SCHEMAS | `supabase/functions/_shared/schemas.ts` |
+| * Limite do Slack para o texto de um `header` block. */ | `supabase/functions/_shared/slackReplay.ts` |
+| * Limite do Slack para `plain_text` de um botao. */ | `supabase/functions/_shared/slackReplay.ts` |
+| * Limite do Slack para um elemento `mrkdwn`. */ | `supabase/functions/_shared/slackReplay.ts` |
+| * Limite do Slack para `text` de topo (usado na notificacao do push). */ | `supabase/functions/_shared/slackReplay.ts` |
+| * Quantos campos viram `section.fields` (limite do Slack e 10). */ | `supabase/functions/_shared/slackReplay.ts` |
+| * Corta respeitando o limite do Slack, com reticencias quando houver corte. */ | `supabase/functions/_shared/slackReplay.ts` |
+| o texto passar do limite do tipo de bloco — e ai a notificacao nunca chega. | `supabase/functions/_shared/slackReplay.ts` |
 | RATE LIMIT ALERT SCHEMAS | `supabase/functions/_shared/validation.ts` |
 | VALIDATION HELPER | `supabase/functions/_shared/validation.ts` |
 | LID tem 14+ digitos: nao pode virar numero de celular. | `supabase/functions/_shared/whatsapp-evolution_test.ts` |
@@ -3599,6 +3634,9 @@ _nenhum item encontrado_
 | no vetor, em vez de zero, que o HST leria como desvio maximo. | `supabase/functions/ri[REDACTED]/index.ts` |
 | * Intervalo minimo entre o score anterior e o atual para alertar. */ | `supabase/functions/ri[REDACTED]/riskRules.ts` |
 | dado minimo nao existe -- melhor nao alertar do que mandar e tomar 400. | `supabase/functions/ri[REDACTED]/riskRules.ts` |
+| apenas o que nenhuma outra empresa ainda concede. | `supabase/functions/scim-v2/index.ts` |
+| * Papel que deve persistir em `user_roles` (tabela global). | `supabase/functions/scim-v2/provisionRules.ts` |
+| nao pode rebaixar o admin que ele tem na empresa B. O papel final e o maior | `supabase/functions/scim-v2/provisionRules.ts` |
 | O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode | `supabase/functions/send-password-reset/index.ts` |
 | * URL de destino aceita apenas por http/https. */ | `supabase/functions/send-password-reset/mailRules.ts` |
 | * Deve encerrar a paginacao de auth.users? */ | `supabase/functions/send-push-notification/pushRules.ts` |
@@ -3612,7 +3650,7 @@ _nenhum item encontrado_
 | O erro deste update NAO pode ser engolido: POST entregue com | `supabase/functions/siem-forwarder/index.ts` |
 | Aplica throttle (~300ms entre envios) para respeitar rate limit do Slack. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | Máximo 50 itens por invocação. | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
-| * Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */ | `supabase/functions/slack-dlq-replay/index.ts` |
+| nada foi entregue. `all_delivered` e o que o painel deve mostrar; | `supabase/functions/slack-dlq-bulk-replay/index.ts` |
 | * Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */ | `supabase/functions/slack-fallback-test/index.ts` |
 | Rate limit: máx 5 testes / 10min por admin (previne abuso e custo Resend) | `supabase/functions/slack-fallback-test/index.ts` |
 | * Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */ | `supabase/functions/slack-notify/index.ts` |

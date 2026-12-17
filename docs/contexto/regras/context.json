@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a1629646f1ef2e8d196b17130317c13bbe0197db",
+  "sha": "e777a7993f9f14a3c0b339f50bb4a488a2a157f6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-17 09:06 UTC",
-  "files_total": 1736,
-  "code_files": 1385,
-  "code_lines": 220950
+  "generated_at": "2026-12-17 09:21 UTC",
+  "files_total": 1742,
+  "code_files": 1391,
+  "code_lines": 222179
  },
  "version": "1.3.2",
- "facts_hash": "ca2e2d426252e444",
+ "facts_hash": "d1a34f33774063c2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 626,
+   ".ts": 632,
    ".tsx": 509,
    ".sql": 196,
    ".mjs": 40,
@@ -31309,7 +31309,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "deno-lint-ignore-file no-explicit-any",
+    "doc": "slack-dlq-bulk-replay Reenvia em lote mensagens pendentes da DLQ para uma integração Slack. Aplica throttle (~300ms entre envios) para respeitar rate limit do Slack. Máximo 50 itens por invocação.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -34821,7 +34821,7 @@
   {
    "module": "src/components",
    "files": 268,
-   "lines": 35969,
+   "lines": 35982,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -36259,8 +36259,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 177,
-   "lines": 28229,
+   "files": 183,
+   "lines": 29445,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36350,6 +36350,7 @@
     "schemas.ts: uuidSchema, emailSchema, dateTimeSchema, ipAddressSchema, agentCollectorSchema, AgentCollectorInput",
     "scim.ts: SCIM_USER_SCHEMA, SCIM_GROUP_SCHEMA, SCIM_LIST_SCHEMA, SCIM_ERROR_SCHEMA, SCIM_PATCH_SCHEMA, AppRole",
     "siemFormat.ts: SiemConnectorType, SiemConnectorLike, SiemEventLike, PreparedRequest, PrepareResult, MAX_ATTEMPTS",
+    "slackReplay.ts: TETO_HEADER, TETO_BOTAO, TETO_MRKDWN, TETO_TEXTO_TOPO, TETO_CAMPOS, STATUS_SEM_RETRY",
     "validation.ts: uuidSchema, emailSchema, dateTimeSchema, ipAddressSchema, agentCollectorSchema, AgentCollectorInput",
     "violationEmail.ts: AlertLocale, ViolationEmailData, resolveLocale, escapeHtml, buildViolationEmail",
     "webPush.ts: VapidJwkPair, base64UrlToBytes, bytesToBase64Url, buildVapidJwkPair, VapidConfig, readVapidConfig",
@@ -36368,8 +36369,7 @@
     "serve.ts: serve",
     "disputeRules.ts: SLA_HOURS, WARNING_H, CRITICAL_H, DEDUP_HOURS, SeveridadeContestacao, severidadeDeSla",
     "retention.ts: RetentionPolicy, cutoffIso, splitPolicies, globalCompanyFilter",
-    "exportRules.ts: RECURSOS_PERMITIDOS, Recurso, COLUNAS_FILTRAVEIS, recursoValido, formatoValido, Filtro",
-    "reportRules.ts: TIPOS_CALCULAVEIS, TipoCalculavel, resolverTipo, foiTraduzido, inicioDoDia, fimDoDia"
+    "exportRules.ts: RECURSOS_PERMITIDOS, Recurso, COLUNAS_FILTRAVEIS, recursoValido, formatoValido, Filtro"
    ],
    "docs": [
     "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
@@ -36427,6 +36427,8 @@
     "supabase/functions/_shared/scim_test.ts",
     "supabase/functions/_shared/siemFormat.ts",
     "supabase/functions/_shared/siemFormat_test.ts",
+    "supabase/functions/_shared/slackReplay.ts",
+    "supabase/functions/_shared/slackReplay_test.ts",
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/_shared/validation_test.ts",
     "supabase/functions/_shared/violationEmail.ts",
@@ -36464,9 +36466,7 @@
     "supabase/functions/delete-user-data/index.ts",
     "supabase/functions/delete-user-data/test_stubs/auth.ts",
     "supabase/functions/delete-user-data/test_stubs/db.ts",
-    "supabase/functions/delete-user-data/test_stubs/rate_limiting.ts",
-    "supabase/functions/delete-user-data/test_stubs/serve.ts",
-    "supabase/functions/delete-user-data/test_stubs/supabase_js.ts"
+    "supabase/functions/delete-user-data/test_stubs/rate_limiting.ts"
    ]
   },
   {
@@ -38053,7 +38053,9 @@
      "src/components/admin/SlackDlqCard.tsx"
     ],
     "update": [
-     "supabase/functions/slack-dlq-bulk-replay/index.ts",
+     "supabase/functions/slack-dlq-bulk-replay/index.ts"
+    ],
+    "ref": [
      "supabase/functions/slack-dlq-replay/index.ts"
     ],
     "insert": [
@@ -38268,6 +38270,7 @@
      "supabase/functions/award-gamification-points/index.ts",
      "supabase/functions/delete-user-data/index.ts",
      "supabase/functions/rate-limit-logs/index.ts",
+     "supabase/functions/scim-v2/index.ts",
      "supabase/functions/send-push-notification/index.ts",
      "supabase/functions/send-scheduled-report/index.ts",
      "supabase/functions/send-webhook/index.ts",
@@ -38282,6 +38285,9 @@
      "supabase/functions/delete-user-data/contract_test.ts"
     ],
     "delete": [
+     "supabase/functions/scim-v2/index.ts"
+    ],
+    "upsert": [
      "supabase/functions/scim-v2/index.ts"
     ]
    },
@@ -42851,6 +42857,16 @@
     "values": "splunk_hec | microsoft_sentinel | syslog_cef | generic_webhook"
    },
    {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "name": "Severidade",
+    "values": "warning | critical | breached"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "name": "STATUS_SEM_RETRY",
+    "values": "400, 403, 404, 410"
+   },
+   {
     "file": "supabase/functions/_shared/violationEmail.ts",
     "name": "AlertLocale",
     "values": "pt-BR | en-US | es"
@@ -42899,6 +42915,11 @@
     "file": "supabase/functions/risk-score-calculator/riskRules.ts",
     "name": "NivelRisco",
     "values": "low | medium | high | critical"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules.ts",
+    "name": "PapelApp",
+    "values": "admin | user"
    },
    {
     "file": "supabase/functions/send-push-notification/pushRules.ts",
@@ -43358,6 +43379,10 @@
    {
     "file": "src/components/admin/SlackDlqCard.tsx",
     "msg": "Falha no reenvio: ${e.message}"
+   },
+   {
+    "file": "src/components/admin/SlackDlqCard.tsx",
+    "msg": "Replay em lote incompleto: ${resumo}, ${data.failed} falharam.${parada}"
    },
    {
     "file": "src/components/admin/SlackFallbackSettingsCard.tsx",
@@ -45370,6 +45395,18 @@
     "value": "companyRole"
    },
    {
+    "file": "supabase/functions/scim-v2/index.ts",
+    "value": "inactive"
+   },
+   {
+    "file": "supabase/functions/scim-v2/index.ts",
+    "value": "papel"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules.ts",
+    "value": "PAPEL_MEMBRO_INATIVO"
+   },
+   {
     "file": "supabase/functions/send-webhook/index.ts",
     "value": "admin"
    },
@@ -46028,6 +46065,34 @@
     "text": "RATE LIMIT ALERT SCHEMAS"
    },
    {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "text": "* Limite do Slack para o texto de um `header` block. */"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "text": "* Limite do Slack para `plain_text` de um botao. */"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "text": "* Limite do Slack para um elemento `mrkdwn`. */"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "text": "* Limite do Slack para `text` de topo (usado na notificacao do push). */"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "text": "* Quantos campos viram `section.fields` (limite do Slack e 10). */"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "text": "* Corta respeitando o limite do Slack, com reticencias quando houver corte. */"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "text": "o texto passar do limite do tipo de bloco — e ai a notificacao nunca chega."
+   },
+   {
     "file": "supabase/functions/_shared/validation.ts",
     "text": "RATE LIMIT ALERT SCHEMAS"
    },
@@ -46308,6 +46373,18 @@
     "text": "dado minimo nao existe -- melhor nao alertar do que mandar e tomar 400."
    },
    {
+    "file": "supabase/functions/scim-v2/index.ts",
+    "text": "apenas o que nenhuma outra empresa ainda concede."
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules.ts",
+    "text": "* Papel que deve persistir em `user_roles` (tabela global)."
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules.ts",
+    "text": "nao pode rebaixar o admin que ele tem na empresa B. O papel final e o maior"
+   },
+   {
     "file": "supabase/functions/send-password-reset/index.ts",
     "text": "O ADR manda log PII-safe (docs/ADR.md): o email do colaborador nao pode"
    },
@@ -46360,8 +46437,8 @@
     "text": "Máximo 50 itens por invocação."
    },
    {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "text": "* Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */"
+    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
+    "text": "nada foi entregue. `all_delivered` e o que o painel deve mostrar;"
    },
    {
     "file": "supabase/functions/slack-fallback-test/index.ts",
@@ -54892,6 +54969,41 @@
     "value": "15"
    },
    {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "name": "TETO_HEADER",
+    "value": "150"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "name": "TETO_BOTAO",
+    "value": "75"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "name": "TETO_MRKDWN",
+    "value": "3000"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "name": "TETO_TEXTO_TOPO",
+    "value": "3000"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "name": "TETO_CAMPOS",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "name": "EMOJI_PADRAO",
+    "value": "\":bell:\""
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "name": "COR_PADRAO",
+    "value": "\"#0EA5E9\""
+   },
+   {
     "file": "supabase/functions/admin-remove-user/behavior_test.ts",
     "name": "ALVO",
     "value": "\"11111111-1111-4111-8111-111111111111\""
@@ -55022,6 +55134,11 @@
     "value": "10"
    },
    {
+    "file": "supabase/functions/notify-new-device/deviceRules.ts",
+    "name": "ASSUNTO_DISPOSITIVO",
+    "value": "\"Novo dispositivo detectado em sua conta\""
+   },
+   {
     "file": "supabase/functions/risk-score-calculator/index.ts",
     "name": "HST_TREES",
     "value": "50"
@@ -55050,6 +55167,16 @@
     "file": "supabase/functions/scim-v2/index.ts",
     "name": "JSON_TYPE",
     "value": "\"application/scim+json\""
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules.ts",
+    "name": "PAPEL_MEMBRO_INATIVO",
+    "value": "\"inactive\""
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules.ts",
+    "name": "TETO_MEMBROS_EMPRESA",
+    "value": "5000"
    },
    {
     "file": "supabase/functions/send-password-reset/mailRules.ts",
@@ -59021,6 +59148,96 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "tipo",
+    "value": "mrkdwn",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "tipo",
+    "value": "mrkdwn",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "tipo",
+    "value": "mrkdwn",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "type",
+    "value": "header",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "type",
+    "value": "plain_text",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "type",
+    "value": "section",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "type",
+    "value": "mrkdwn",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "type",
+    "value": "section",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "type",
+    "value": "actions",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "type",
+    "value": "button",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "type",
+    "value": "plain_text",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "type",
+    "value": "context",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "field": "type",
+    "value": "mrkdwn",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay_test.ts",
+    "field": "type",
+    "value": "header",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/slackReplay_test.ts",
+    "field": "type",
+    "value": "actions",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/violationEmail.ts",
     "field": "type",
     "value": "Tipo",
@@ -59574,8 +59791,62 @@
    },
    {
     "file": "supabase/functions/scim-v2/index.ts",
+    "field": "role",
+    "value": "inactive",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules.ts",
     "field": "type",
     "value": "oauthbearertoken",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules_test.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules_test.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules_test.ts",
+    "field": "role",
+    "value": "inactive",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules_test.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules_test.ts",
+    "field": "role",
+    "value": "user",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules_test.ts",
+    "field": "role",
+    "value": "inactive",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules_test.ts",
+    "field": "role",
+    "value": "user",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules_test.ts",
+    "field": "role",
+    "value": "user",
     "kind": "escreve"
    },
    {
@@ -59685,138 +59956,6 @@
     "field": "status",
     "value": "pending",
     "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "mrkdwn",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "header",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "plain_text",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "section",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "mrkdwn",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "section",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "actions",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "button",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "plain_text",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "context",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    "field": "type",
-    "value": "mrkdwn",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "mrkdwn",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "header",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "plain_text",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "section",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "mrkdwn",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "section",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "actions",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "button",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "plain_text",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "context",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/slack-dlq-replay/index.ts",
-    "field": "type",
-    "value": "mrkdwn",
-    "kind": "escreve"
    },
    {
     "file": "supabase/functions/slack-notify/index.ts",
@@ -60457,6 +60596,12 @@
     "body": "ok: true; payload: ScimGroupPayload"
    },
    {
+    "file": "supabase/functions/_shared/slackReplay.ts",
+    "name": "podeReenviar",
+    "params": "item: { replayed_at?: string | null; replay_success?: boolean | null; }",
+    "body": "if (!item.replayed_at) return true; return item.replay_success !== true;"
+   },
+   {
     "file": "supabase/functions/_shared/validation.ts",
     "name": "createValidationErrorResponse",
     "params": "error: string, details: z.ZodIssue[], corsHeaders: Record<string, string>",
@@ -60511,6 +60656,12 @@
     "body": "valid: boolean; data?: AgentKeyData; error?: string"
    },
    {
+    "file": "supabase/functions/notify-new-device/deviceRules.ts",
+    "name": "ipValido",
+    "params": "bruto: unknown",
+    "body": "const texto = String(bruto ?? \"\").trim(); if (!texto) return null; if (/^(\\d{1,3}\\.){3}\\d{1,3}$/.test(texto)) { return texto.split(\".\").every((p) => Number(p) <= 255) ? texto : null; } // IPv6 (com ou sem compressao) e IPv4-mapeado // IPv4-mapeado em IPv6 (`::ffff:192.168.0.1`) tem ponto no fim. if (/^[0-9a-fA-F:.]{2,45}$/.test(texto) && texto.includes(\":\")) { const semIpv4 = texto.replace(/(\\d{1,3}\\.){3}\\d{1,3}$/, \"\"); return semIpv4.split(\":\").length >= 2 || semIpv4.startsWith(\"::\") ? texto : …"
+   },
+   {
     "file": "supabase/functions/process-violation-alert/violationRules.ts",
     "name": "destinatariosValidos",
     "params": "lista: unknown",
@@ -60526,7 +60677,13 @@
     "file": "supabase/functions/scim-v2/index.ts",
     "name": "applyGroups",
     "params": "supabase: SupabaseClient, ctx: ScimContext, userId: string, idpGroups: string[]",
-    "body": "const mappings = await groupMappings(supabase, ctx.companyId); const resolved = resolveRoleFromGroups(idpGroups, mappings, ctx.defaultRole); await supabase.from(\"user_companies\").upsert( { user_id: userId, company_id: ctx.companyId, role: resolved.companyRole ?? resolved.appRole, }, { onConflict: \"user_id,company_id\" } ); await supabase.from(\"user_roles\").delete().eq(\"user_id\", userId); await supabase.from(\"user_roles\").insert({ user_id: userId, role: resolved.appRole }); return resolved;"
+    "body": "const mappings = await groupMappings(supabase, ctx.companyId); const resolved = resolveRoleFromGroups(idpGroups, mappings, ctx.defaultRole); await supabase.from(\"user_companies\").upsert( { user_id: userId, company_id: ctx.companyId, role: resolved.companyRole ?? resolved.appRole, }, { onConflict: \"user_id,company_id\" } ); // `user_roles` e global: apagar tudo e reinserir um papel rebaixava o admin // que o usuario tem em outra empresa a cada troca de grupo no IdP desta. const membros = await mem …"
+   },
+   {
+    "file": "supabase/functions/scim-v2/provisionRules.ts",
+    "name": "valorFiltroSeguro",
+    "params": "valor: string, max = 120",
+    "body": "const texto = String(valor ?? \"\").trim(); if (!texto || texto.length > max) return null; if (/[,()*%\\\\'\"\\n\\r]/.test(texto)) return null; return texto; } /** Limitacao de membros lidos para escopar a listagem por empresa. */ export const TETO_MEMBROS_EMPRESA = 5000; /** Documento de descoberta do SCIM. Nao e o mesmo corpo para os tres recursos. */ export function documentoScim( recurso: \"ServiceProviderConfig\" | \"ResourceTypes\" | \"Sch"
    },
    {
     "file": "supabase/functions/send-password-reset/mailRules.ts",
@@ -78325,10 +78482,6 @@
    },
    {
     "file": "supabase/functions/scim-v2/index.ts",
-    "limit": "0"
-   },
-   {
-    "file": "supabase/functions/scim-v2/index.ts",
     "limit": "1"
    },
    {
@@ -79072,6 +79225,36 @@
      "work": [
       "escreve:supabase/functions/_shared/scim.ts"
      ],
+     "header": [
+      "compara:supabase/functions/_shared/slackReplay_test.ts",
+      "escreve:supabase/functions/_shared/slackReplay.ts",
+      "escreve:supabase/functions/slack-notify/index.ts"
+     ],
+     "plain_text": [
+      "escreve:supabase/functions/_shared/slackReplay.ts",
+      "escreve:supabase/functions/slack-notify/index.ts"
+     ],
+     "section": [
+      "escreve:supabase/functions/_shared/slackReplay.ts",
+      "escreve:supabase/functions/slack-notify/index.ts"
+     ],
+     "mrkdwn": [
+      "escreve:supabase/functions/_shared/slackReplay.ts",
+      "escreve:supabase/functions/slack-notify/index.ts"
+     ],
+     "actions": [
+      "compara:supabase/functions/_shared/slackReplay_test.ts",
+      "escreve:supabase/functions/_shared/slackReplay.ts",
+      "escreve:supabase/functions/slack-notify/index.ts"
+     ],
+     "button": [
+      "escreve:supabase/functions/_shared/slackReplay.ts",
+      "escreve:supabase/functions/slack-notify/index.ts"
+     ],
+     "context": [
+      "escreve:supabase/functions/_shared/slackReplay.ts",
+      "escreve:supabase/functions/slack-notify/index.ts"
+     ],
      "Tipo": [
       "escreve:supabase/functions/_shared/violationEmail.ts"
      ],
@@ -79118,7 +79301,7 @@
       "escreve:supabase/functions/predict-anomaly/index.ts"
      ],
      "oauthbearertoken": [
-      "escreve:supabase/functions/scim-v2/index.ts"
+      "escreve:supabase/functions/scim-v2/provisionRules.ts"
      ],
      "recovery": [
       "escreve:supabase/functions/send-password-reset/index.ts"
@@ -79128,41 +79311,6 @@
      ],
      "body": [
       "escreve:supabase/functions/send-whatsapp/index.ts"
-     ],
-     "mrkdwn": [
-      "escreve:supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "escreve:supabase/functions/slack-dlq-replay/index.ts",
-      "escreve:supabase/functions/slack-notify/index.ts"
-     ],
-     "header": [
-      "escreve:supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "escreve:supabase/functions/slack-dlq-replay/index.ts",
-      "escreve:supabase/functions/slack-notify/index.ts"
-     ],
-     "plain_text": [
-      "escreve:supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "escreve:supabase/functions/slack-dlq-replay/index.ts",
-      "escreve:supabase/functions/slack-notify/index.ts"
-     ],
-     "section": [
-      "escreve:supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "escreve:supabase/functions/slack-dlq-replay/index.ts",
-      "escreve:supabase/functions/slack-notify/index.ts"
-     ],
-     "actions": [
-      "escreve:supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "escreve:supabase/functions/slack-dlq-replay/index.ts",
-      "escreve:supabase/functions/slack-notify/index.ts"
-     ],
-     "button": [
-      "escreve:supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "escreve:supabase/functions/slack-dlq-replay/index.ts",
-      "escreve:supabase/functions/slack-notify/index.ts"
-     ],
-     "context": [
-      "escreve:supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "escreve:supabase/functions/slack-dlq-replay/index.ts",
-      "escreve:supabase/functions/slack-notify/index.ts"
      ],
      "policy": [
       "escreve:supabase/functions/smart-recommendations/index.ts",
@@ -79749,6 +79897,7 @@
       "compara:supabase/functions/rate-limit-logs/index.ts",
       "escreve:supabase/functions/admin-remove-user/behavior_test.ts",
       "escreve:supabase/functions/delete-user-data/behavior_test.ts",
+      "escreve:supabase/functions/scim-v2/provisionRules_test.ts",
       "filtra:supabase/functions/award-gamification-points/index.ts",
       "filtra:supabase/functions/send-scheduled-report/index.ts",
       "filtra:supabase/functions/send-webhook/index.ts",
@@ -79762,7 +79911,8 @@
       "escreve:src/providers/AuthProvider.tsx",
       "escreve:supabase/functions/admin-remove-user/behavior_test.ts",
       "escreve:supabase/functions/delete-user-data/behavior_test.ts",
-      "escreve:supabase/functions/ocr-screenshot/index.ts"
+      "escreve:supabase/functions/ocr-screenshot/index.ts",
+      "escreve:supabase/functions/scim-v2/provisionRules_test.ts"
      ],
      "Admin": [
       "compara:src/providers/AuthProvider.tsx",
@@ -79774,7 +79924,9 @@
       "compara:supabase/functions/award-gamification-points/index.ts"
      ],
      "inactive": [
-      "escreve:supabase/functions/scim-v2/index.ts"
+      "compara:supabase/functions/scim-v2/index.ts",
+      "escreve:supabase/functions/scim-v2/index.ts",
+      "escreve:supabase/functions/scim-v2/provisionRules_test.ts"
      ]
     },
     "consent_state": {
@@ -79800,6 +79952,9 @@
      ]
     },
     "tipo": {
+     "mrkdwn": [
+      "escreve:supabase/functions/_shared/slackReplay.ts"
+     ],
      "polygon": [
       "compara:supabase/functions/check-geofence/geoRules.ts"
      ],
@@ -79823,11 +79978,13 @@
    "default",
    "denied",
    "granted",
+   "inactive",
    "manager",
    "media",
    "object",
    "owner",
    "p",
+   "papel",
    "permission",
    "super_admin",
    "supervisor",
@@ -82542,6 +82699,7 @@
    "supabase/functions/risk-score-calculator/index.ts",
    "supabase/functions/risk-score-calculator/riskRules.ts",
    "supabase/functions/scim-v2/index.ts",
+   "supabase/functions/scim-v2/provisionRules.ts",
    "supabase/functions/send-password-reset/index.ts",
    "supabase/functions/send-password-reset/mailRules.ts",
    "supabase/functions/send-push-notification/index.ts",
@@ -91263,7 +91421,7 @@
   },
   "src/components/admin/SlackDlqCard.tsx": {
    "path": "src/components/admin/SlackDlqCard.tsx",
-   "lines": 250,
+   "lines": 263,
    "exports": [
     "function SlackDlqCard"
    ],
@@ -91303,7 +91461,8 @@
    ],
    "errors": [
     "Falha no lote: ${e.message}",
-    "Falha no reenvio: ${e.message}"
+    "Falha no reenvio: ${e.message}",
+    "Replay em lote incompleto: ${resumo}, ${data.failed} falharam.${parada}"
    ],
    "side_effects": [
     "invoke("
@@ -116208,6 +116367,176 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/slackReplay.ts": {
+   "path": "supabase/functions/_shared/slackReplay.ts",
+   "lines": 292,
+   "exports": [
+    "const TETO_HEADER",
+    "const TETO_BOTAO",
+    "const TETO_MRKDWN",
+    "const TETO_TEXTO_TOPO",
+    "const TETO_CAMPOS",
+    "const STATUS_SEM_RETRY",
+    "type Severidade",
+    "function emojiDaSeveridade",
+    "function corDaSeveridade",
+    "function escaparMrkdwn",
+    "function cortar",
+    "function textoHeader",
+    "function urlSegura",
+    "function camposDoItem",
+    "interface ItemDlq",
+    "interface OpcoesPayload",
+    "function payloadDoReplay",
+    "function deveAbortarLote",
+    "function statusTransitorio",
+    "function proximaTentativa",
+    "function patchAposTentativa",
+    "function podeReenviar",
+    "function erroResumido",
+    "function erroDeRespostaHttp"
+   ],
+   "enums": [
+    {
+     "name": "Severidade",
+     "values": "warning | critical | breached"
+    },
+    {
+     "name": "STATUS_SEM_RETRY",
+     "values": "400, 403, 404, 410"
+    }
+   ],
+   "params": [
+    {
+     "name": "TETO_HEADER",
+     "value": "150"
+    },
+    {
+     "name": "TETO_BOTAO",
+     "value": "75"
+    },
+    {
+     "name": "TETO_MRKDWN",
+     "value": "3000"
+    },
+    {
+     "name": "TETO_TEXTO_TOPO",
+     "value": "3000"
+    },
+    {
+     "name": "TETO_CAMPOS",
+     "value": "10"
+    },
+    {
+     "name": "EMOJI_PADRAO",
+     "value": "\":bell:\""
+    },
+    {
+     "name": "COR_PADRAO",
+     "value": "\"#0EA5E9\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "mrkdwn",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "mrkdwn",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "mrkdwn",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "header",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "plain_text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "section",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "mrkdwn",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "section",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "actions",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "button",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "plain_text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "context",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "mrkdwn",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Limite do Slack para o texto de um `header` block. */",
+    "* Limite do Slack para `plain_text` de um botao. */",
+    "* Limite do Slack para um elemento `mrkdwn`. */",
+    "* Limite do Slack para `text` de topo (usado na notificacao do push). */",
+    "* Quantos campos viram `section.fields` (limite do Slack e 10). */",
+    "* Corta respeitando o limite do Slack, com reticencias quando houver corte. */",
+    "o texto passar do limite do tipo de bloco — e ai a notificacao nunca chega."
+   ],
+   "doc": "Regras de reenvio da DLQ do Slack, compartilhadas entre `slack-dlq-replay` (um item) e `slack-dlq-bulk-replay` (lote). Por que existe: os dois arquivos montavam o Block Kit e decidiam o resultado cada um do seu jeito, e os dois estavam errados do mesmo modo — mensagem chegava quebrada, o painel dava …",
+   "calc_fns": [
+    {
+     "name": "podeReenviar",
+     "params": "item: { replayed_at?: string | null; replay_success?: boolean | null; }",
+     "body": "if (!item.replayed_at) return true; return item.replay_success !== true;"
+    }
+   ]
+  },
+  "supabase/functions/_shared/slackReplay_test.ts": {
+   "path": "supabase/functions/_shared/slackReplay_test.ts",
+   "lines": 306,
+   "status_values": [
+    {
+     "field": "type",
+     "value": "header",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "actions",
+     "kind": "compara"
+    }
+   ]
+  },
   "supabase/functions/_shared/validation.ts": {
    "path": "supabase/functions/_shared/validation.ts",
    "lines": 275,
@@ -119192,9 +119521,43 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/notify-new-device/deviceRules.ts": {
+   "path": "supabase/functions/notify-new-device/deviceRules.ts",
+   "lines": 165,
+   "exports": [
+    "interface Dispositivo",
+    "const ASSUNTO_DISPOSITIVO",
+    "function escaparHtml",
+    "function campoDispositivo",
+    "function dataLogin",
+    "function formatarDataLogin",
+    "function fingerprint",
+    "function ipValido",
+    "function temDadosSuficientes",
+    "function corpoDoAlerta"
+   ],
+   "params": [
+    {
+     "name": "ASSUNTO_DISPOSITIVO",
+     "value": "\"Novo dispositivo detectado em sua conta\""
+    }
+   ],
+   "doc": "Regras do alerta de \"novo dispositivo\". O corpo do e-mail e montado com dados que o proprio navegador informa (user-agent, navegador, sistema, IP) e vao para a caixa do usuario. Tudo isso entra em HTML: sem escape, um user-agent com marcacao executa script no e-mail de seguranca da vitima.",
+   "calc_fns": [
+    {
+     "name": "ipValido",
+     "params": "bruto: unknown",
+     "body": "const texto = String(bruto ?? \"\").trim(); if (!texto) return null; if (/^(\\d{1,3}\\.){3}\\d{1,3}$/.test(texto)) { return texto.split(\".\").every((p) => Number(p) <= 255) ? texto : null; } // IPv6 (com ou sem compressao) e IPv4-mapeado // IPv4-mapeado em IPv6 (`::ffff:192.168.0.1`) tem ponto no fim. if (/^[0-9a-fA-F:.]{2,45}$/.test(texto) && texto.includes(\":\")) { const semIpv4 = texto.replace(/(\\d{1,3}\\.){3}\\d{1,3}$/, \"\"); return semIpv4.split(\":\").length >= 2 || semIpv4.startsWith(\"::\") ? texto : …"
+    }
+   ]
+  },
+  "supabase/functions/notify-new-device/deviceRules_test.ts": {
+   "path": "supabase/functions/notify-new-device/deviceRules_test.ts",
+   "lines": 133
+  },
   "supabase/functions/notify-new-device/index.ts": {
    "path": "supabase/functions/notify-new-device/index.ts",
-   "lines": 233,
+   "lines": 171,
    "tables": [
     {
      "table": "login_security_events",
@@ -119756,7 +120119,7 @@
   },
   "supabase/functions/scim-v2/index.ts": {
    "path": "supabase/functions/scim-v2/index.ts",
-   "lines": 650,
+   "lines": 746,
    "tables": [
     {
      "table": "scim_tokens",
@@ -119775,16 +120138,16 @@
      "op": "select"
     },
     {
-     "table": "sso_group_role_mappings",
-     "op": "select"
-    },
-    {
      "table": "user_companies",
      "op": "select"
     },
     {
      "table": "user_companies",
      "op": "upsert"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
     },
     {
      "table": "user_roles",
@@ -119795,7 +120158,11 @@
      "op": "insert"
     },
     {
-     "table": "profiles",
+     "table": "user_companies",
+     "op": "select"
+    },
+    {
+     "table": "user_companies",
      "op": "select"
     },
     {
@@ -119805,6 +120172,14 @@
     {
      "table": "profiles",
      "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "user_companies",
+     "op": "upsert"
     },
     {
      "table": "profiles",
@@ -119829,6 +120204,18 @@
     {
      "table": "user_companies",
      "op": "update"
+    },
+    {
+     "table": "user_roles",
+     "op": "delete"
+    },
+    {
+     "table": "user_roles",
+     "op": "upsert"
+    },
+    {
+     "table": "user_roles",
+     "op": "delete"
     },
     {
      "table": "profiles",
@@ -119878,6 +120265,7 @@
      "user_id"
     ],
     "user_roles": [
+     "role",
      "user_id"
     ],
     "profiles": [
@@ -119904,26 +120292,135 @@
      "kind": "escreve"
     },
     {
+     "field": "role",
+     "value": "inactive",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "companyRole",
+    "inactive",
+    "papel"
+   ],
+   "rule_comments": [
+    "apenas o que nenhuma outra empresa ainda concede."
+   ],
+   "calc_fns": [
+    {
+     "name": "applyGroups",
+     "params": "supabase: SupabaseClient, ctx: ScimContext, userId: string, idpGroups: string[]",
+     "body": "const mappings = await groupMappings(supabase, ctx.companyId); const resolved = resolveRoleFromGroups(idpGroups, mappings, ctx.defaultRole); await supabase.from(\"user_companies\").upsert( { user_id: userId, company_id: ctx.companyId, role: resolved.companyRole ?? resolved.appRole, }, { onConflict: \"user_id,company_id\" } ); // `user_roles` e global: apagar tudo e reinserir um papel rebaixava o admin // que o usuario tem em outra empresa a cada troca de grupo no IdP desta. const membros = await mem …"
+    }
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/scim-v2/provisionRules.ts": {
+   "path": "supabase/functions/scim-v2/provisionRules.ts",
+   "lines": 185,
+   "exports": [
+    "type PapelApp",
+    "const PAPEL_MEMBRO_INATIVO",
+    "function normalizarPapel",
+    "interface MembroEmpresa",
+    "function pertenceAEmpresa",
+    "function pertenceAOutraEmpresa",
+    "function papelGlobal",
+    "function mantemAcesso",
+    "function acaoDoVinculo",
+    "function camposPermitidos",
+    "function normalizarPaginacao",
+    "function valorFiltroSeguro",
+    "const TETO_MEMBROS_EMPRESA",
+    "function documentoScim"
+   ],
+   "enums": [
+    {
+     "name": "PapelApp",
+     "values": "admin | user"
+    }
+   ],
+   "params": [
+    {
+     "name": "PAPEL_MEMBRO_INATIVO",
+     "value": "\"inactive\""
+    },
+    {
+     "name": "TETO_MEMBROS_EMPRESA",
+     "value": "5000"
+    }
+   ],
+   "status_values": [
+    {
      "field": "type",
      "value": "oauthbearertoken",
      "kind": "escreve"
     }
    ],
    "role_checks": [
-    "companyRole"
+    "PAPEL_MEMBRO_INATIVO"
    ],
+   "rule_comments": [
+    "* Papel que deve persistir em `user_roles` (tabela global).",
+    "nao pode rebaixar o admin que ele tem na empresa B. O papel final e o maior"
+   ],
+   "doc": "Regras de escopo do provisionamento SCIM. `profiles` nao tem `company_id` e `user_roles` e uma tabela global: a pertinencia de um usuario a uma empresa vive em `user_companies`. Todas as consultas desta edge usam service_role (a RLS nao protege nada), entao o escopo por empresa e responsabilidade ex …",
    "calc_fns": [
     {
-     "name": "applyGroups",
-     "params": "supabase: SupabaseClient, ctx: ScimContext, userId: string, idpGroups: string[]",
-     "body": "const mappings = await groupMappings(supabase, ctx.companyId); const resolved = resolveRoleFromGroups(idpGroups, mappings, ctx.defaultRole); await supabase.from(\"user_companies\").upsert( { user_id: userId, company_id: ctx.companyId, role: resolved.companyRole ?? resolved.appRole, }, { onConflict: \"user_id,company_id\" } ); await supabase.from(\"user_roles\").delete().eq(\"user_id\", userId); await supabase.from(\"user_roles\").insert({ user_id: userId, role: resolved.appRole }); return resolved;"
+     "name": "valorFiltroSeguro",
+     "params": "valor: string, max = 120",
+     "body": "const texto = String(valor ?? \"\").trim(); if (!texto || texto.length > max) return null; if (/[,()*%\\\\'\"\\n\\r]/.test(texto)) return null; return texto; } /** Limitacao de membros lidos para escopar a listagem por empresa. */ export const TETO_MEMBROS_EMPRESA = 5000; /** Documento de descoberta do SCIM. Nao e o mesmo corpo para os tres recursos. */ export function documentoScim( recurso: \"ServiceProviderConfig\" | \"ResourceTypes\" | \"Sch"
     }
    ],
-   "pagination": [
-    "0",
-    "1"
-   ],
    "uses_service_role": true
+  },
+  "supabase/functions/scim-v2/provisionRules_test.ts": {
+   "path": "supabase/functions/scim-v2/provisionRules_test.ts",
+   "lines": 168,
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "inactive",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "user",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "inactive",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "user",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "user",
+     "kind": "escreve"
+    }
+   ]
   },
   "supabase/functions/send-email-notification/index.ts": {
    "path": "supabase/functions/send-email-notification/index.ts",
@@ -120552,7 +121049,7 @@
   },
   "supabase/functions/slack-dlq-bulk-replay/index.ts": {
    "path": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-   "lines": 227,
+   "lines": 206,
    "tables": [
     {
      "table": "slack_integrations",
@@ -120604,71 +121101,15 @@
      "value": "300"
     }
    ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "mrkdwn",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "header",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "plain_text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "section",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "mrkdwn",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "section",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "actions",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "button",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "plain_text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "context",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "mrkdwn",
-     "kind": "escreve"
-    }
-   ],
    "role_checks": [
     "admin"
    ],
    "rule_comments": [
     "Aplica throttle (~300ms entre envios) para respeitar rate limit do Slack.",
-    "Máximo 50 itens por invocação."
+    "Máximo 50 itens por invocação.",
+    "nada foi entregue. `all_delivered` e o que o painel deve mostrar;"
    ],
-   "doc": "deno-lint-ignore-file no-explicit-any",
+   "doc": "slack-dlq-bulk-replay Reenvia em lote mensagens pendentes da DLQ para uma integração Slack. Aplica throttle (~300ms entre envios) para respeitar rate limit do Slack. Máximo 50 itens por invocação.",
    "temporal": [
     "const timeout = setTimeout(() => controller.abort(), 5000);"
    ],
@@ -120676,7 +121117,7 @@
   },
   "supabase/functions/slack-dlq-replay/index.ts": {
    "path": "supabase/functions/slack-dlq-replay/index.ts",
-   "lines": 212,
+   "lines": 166,
    "tables": [
     {
      "table": "slack_notification_dlq",
@@ -120688,7 +121129,7 @@
     },
     {
      "table": "slack_notification_dlq",
-     "op": "update"
+     "op": "ref"
     },
     {
      "table": "edge_function_logs",
@@ -120716,68 +121157,8 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "mrkdwn",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "header",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "plain_text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "section",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "mrkdwn",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "section",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "actions",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "button",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "plain_text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "context",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "mrkdwn",
-     "kind": "escreve"
-    }
-   ],
    "role_checks": [
     "admin"
-   ],
-   "rule_comments": [
-    "* Extrai apenas a primeira linha da mensagem de erro, evitando vazar stack traces. */"
    ],
    "doc": "slack-dlq-replay Reenvia uma mensagem previamente falha da fila slack_notification_dlq. Só pode ser invocada por administradores autenticados. Body: { dlq_id: string, target_integration_id?: string } - Se target_integration_id for informado, tenta enviar para esse webhook. - Caso contrário usa o int …",
    "temporal": [
@@ -122917,10 +123298,47 @@
   }
  },
  "git": {
-  "sha": "a1629646f1ef2e8d196b17130317c13bbe0197db",
+  "sha": "e777a7993f9f14a3c0b339f50bb4a488a2a157f6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "e777a7993",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): reenvio da fila do Slack para de perder mensagem que falhou e de chegar quebrado (#741)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/admin/SlackDlqCard.tsx",
+     "supabase/functions/_shared/slackReplay.ts",
+     "supabase/functions/_shared/slackReplay_test.ts",
+     "supabase/functions/slack-dlq-bulk-replay/index.ts",
+     "supabase/functions/slack-dlq-replay/index.ts"
+    ]
+   },
+   {
+    "sha": "20eac679d",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): SCIM para de listar e alterar usuario de outra empresa e de deixar desligado com acesso (#740)",
+    "files": [
+     "supabase/functions/scim-v2/index.ts",
+     "supabase/functions/scim-v2/provisionRules.ts",
+     "supabase/functions/scim-v2/provisionRules_test.ts"
+    ]
+   },
+   {
+    "sha": "014bf81f8",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(edges): alerta de novo dispositivo para de executar script do navegador e de chegar escrito errado (#739)",
+    "files": [
+     "supabase/functions/notify-new-device/deviceRules.ts",
+     "supabase/functions/notify-new-device/deviceRules_test.ts",
+     "supabase/functions/notify-new-device/index.ts"
+    ]
+   },
    {
     "sha": "a1629646f",
     "date": "2026-12-17",
@@ -123218,36 +123636,6 @@
      "supabase/functions/export-data/exportRules_test.ts",
      "supabase/functions/export-data/index.ts"
     ]
-   },
-   {
-    "sha": "c858e9442",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "test(edges): prova as regras que decidem quem pode assistir a tela de alguem (#715)",
-    "files": [
-     "supabase/functions/live-view-authorize/index.ts",
-     "supabase/functions/live-view-authorize/liveViewAuth.ts",
-     "supabase/functions/live-view-authorize/liveViewAuth_test.ts"
-    ]
-   },
-   {
-    "sha": "410832543",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(ci): ignora saida de inventario e cache de ferramenta, e devolve o verde ao format-ratchet (#711)",
-    "files": [
-     ".prettierignore",
-     "scripts/ci/prettier-baseline.json"
-    ]
-   },
-   {
-    "sha": "fbd2c698e",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(ci): baixa o baseline de lint de 957 para 607 e devolve o verde ao ratchet (#710)",
-    "files": [
-     "scripts/ci/eslint-baseline.json"
-    ]
    }
   ],
   "hot_files": [
@@ -123256,11 +123644,11 @@
     5
    ],
    [
-    "supabase/functions/check-geofence/index.ts",
+    "scripts/ci/eslint-baseline.json",
     2
    ],
    [
-    "scripts/ci/eslint-baseline.json",
+    "supabase/functions/check-geofence/index.ts",
     2
    ],
    [
@@ -123270,6 +123658,50 @@
    [
     "supabase/functions/upload-recording-chunk/index.ts",
     2
+   ],
+   [
+    "src/components/admin/SlackDlqCard.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/slackReplay.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/slackReplay_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/slack-dlq-bulk-replay/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/slack-dlq-replay/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/scim-v2/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/scim-v2/provisionRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/scim-v2/provisionRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/notify-new-device/deviceRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/notify-new-device/deviceRules_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/notify-new-device/index.ts",
+    1
    ],
    [
     "supabase/functions/slack-fallback-test/fallbackRules.ts",
@@ -123285,50 +123717,6 @@
    ],
    [
     "supabase/functions/send-password-reset/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-password-reset/mailRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-password-reset/mailRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/smart-recommendations/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/smart-recommendations/recommendationRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/smart-recommendations/recommendationRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/trend-forecasting/forecastRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/trend-forecasting/forecastRules_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/trend-forecasting/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/behavior-pattern/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/behavior-pattern/patternRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/behavior-pattern/patternRules_test.ts",
     1
    ]
   ]
