@@ -104,7 +104,7 @@ describe("Web Vitals", () => {
 // TYPE SAFETY VERIFICATION
 // ============================================================
 describe("Type Safety: Zero any remaining", () => {
-  const files = ["src/hooks/useServerSentEvents.ts"];
+  const files = ["src/hooks/useRealtime.ts"];
 
   for (const file of files) {
     it(`${file} has no any types`, async () => {
