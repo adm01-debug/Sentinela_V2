@@ -4,9 +4,9 @@
 |---|---|
 | nome | escalate-dispute-sla |
 | status | ACTIVE |
-| versão | 462 |
+| versão | 465 |
 | verify_jwt | sim |
-| entrypoint | file:///app/supabase/functions/escalate-dispute-sla/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a20648e8-3145-4db5-a206-6d221eabd023_465/source/supabase/functions/escalate-dispute-sla/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/escalate-dispute-sla |
 | fonte no repo | `supabase/functions/escalate-dispute-sla/` |
