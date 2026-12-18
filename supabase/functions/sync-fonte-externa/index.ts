@@ -8,6 +8,7 @@ import {
   fonteValida,
   mascararCpf,
   nomeDasVariaveis,
+  nomeDoContato,
   paraTexto,
   type Fonte,
 } from "./syncRules.ts";
@@ -284,17 +285,20 @@ async function sincronizarSingu(origem: Cliente, destino: Cliente): Promise<Resu
   let contatosIgnorados = 0;
   for (const c of contatos) {
     const id = c.id as string | undefined;
-    if (!id || !c.company_id) {
+    const nome = nomeDoContato(c);
+    // Contato sem nome nao tem como aparecer em tela nenhuma. Contato sem
+    // empresa continua valendo: 14.867 dos 25.105 contatos do Singu (59%) sao
+    // pessoas criadas pelo CRM ou por conversa de WhatsApp, sem vinculo de
+    // empresa, e descarta-las apagava quase 60% da base de relacionamento.
+    if (!id || !nome) {
       contatosIgnorados++;
       continue;
     }
-    const nome =
-      (c.full_name as string) || [c.first_name, c.last_name].filter(Boolean).join(" ").trim();
     linhasContato.push({
       fonte: "singu",
       origem_id: id,
-      empresa_origem_id: c.company_id,
-      nome: nome.trim(),
+      empresa_origem_id: (c.company_id as string | null) ?? null,
+      nome,
       sobrenome: c.last_name ?? null,
       cargo: c.role_title ?? null,
       papel: c.role ?? null,
