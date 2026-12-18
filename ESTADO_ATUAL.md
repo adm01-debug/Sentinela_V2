@@ -22,8 +22,10 @@ estruturais**, todos verificados em runtime:
    são alimentados por constantes literais, sem qualquer caminho para dados reais. Alertas e
    atividades caem para nomes inventados ("Carlos Silva", "Ana Costa") sempre que as tabelas
    estão vazias — que é o estado atual.
-3. **O ambiente não nasce do repositório.** Não existe `supabase_migrations.schema_migrations`
-   no banco: as 102 migrations versionadas não são rastreadas. Seis funções declaradas no repo
+3. **O ambiente não nasce do repositório.** ~~Não existe `supabase_migrations.schema_migrations`
+   no banco: as 102 migrations versionadas não são rastreadas.~~ **Desatualizado** — ver item 10 da
+   tabela de pendências (`:996`) e a medição de 18/12/2026: o ledger existe com 183 linhas × 183
+   arquivos, 0 faltando e 0 extra. Seis funções declaradas no repo
    não existem no banco; duas funções vivas não estão em migration nenhuma.
 
 Além disso, **o sistema está dormente**: a última escrita em qualquer tabela de negócio foi em

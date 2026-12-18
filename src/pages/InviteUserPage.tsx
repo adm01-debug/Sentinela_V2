@@ -8,9 +8,10 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, ArrowLeft, CheckCircle2, Loader2, Mail } from "lucide-react";
+import { AlertTriangle, ArrowLeft, CheckCircle2, Mail } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
+import { ButtonLoading } from "@/components/ui";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -141,11 +142,13 @@ export default function InviteUserPage() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Button type="submit" className="gap-2" disabled={inviteUser.isPending}>
                 {inviteUser.isPending ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <ButtonLoading>Enviando...</ButtonLoading>
                 ) : (
-                  <Mail className="h-4 w-4" />
+                  <>
+                    <Mail className="h-4 w-4" />
+                    Enviar convite
+                  </>
                 )}
-                {inviteUser.isPending ? "Enviando..." : "Enviar convite"}
               </Button>
               <Button type="button" variant="outline" className="gap-2" asChild>
                 <Link to={ROUTES.ADMIN_USERS}>

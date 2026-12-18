@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { queryKeys, queryPresets } from '@/lib/queryClient';
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { queryKeys, queryPresets } from "@/lib/queryClient";
 
 // ============================================================
 // TYPES
@@ -37,22 +37,24 @@ export function useRateLimitLogs(filters?: {
     queryKey: [...queryKeys.rateLimiting.logs(), filters],
     queryFn: async () => {
       let query = supabase
-        .from('rate_limit_logs')
-        .select('id, endpoint, identifier, identifier_type, request_count, window_start, created_at')
-        .order('window_start', { ascending: false })
+        .from("rate_limit_logs")
+        .select(
+          "id, endpoint, identifier, identifier_type, request_count, window_start, created_at"
+        )
+        .order("window_start", { ascending: false })
         .limit(500);
 
       if (filters?.endpoint) {
-        query = query.eq('endpoint', filters.endpoint);
+        query = query.eq("endpoint", filters.endpoint);
       }
       if (filters?.identifier) {
-        query = query.ilike('identifier', `%${filters.identifier}%`);
+        query = query.ilike("identifier", `%${filters.identifier}%`);
       }
       if (filters?.startDate) {
-        query = query.gte('window_start', filters.startDate);
+        query = query.gte("window_start", filters.startDate);
       }
       if (filters?.endDate) {
-        query = query.lte('window_start', filters.endDate);
+        query = query.lte("window_start", filters.endDate);
       }
 
       const { data, error } = await query;
@@ -70,28 +72,26 @@ export function useRateLimitStats() {
       // Get logs from last 24 hours
       const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
-      const [{ data: logs, error: logsError }, { data: alerts, error: alertsError }] =
+      const [{ data: logs, error: logsError }, { data: violations, error: violationsError }] =
         await Promise.all([
           supabase
-            .from('rate_limit_logs')
-            .select('endpoint, identifier, identifier_type, request_count')
-            .gte('window_start', since),
-          supabase
-            .from('rate_limit_alerts')
-            .select('ip')
-            .gte('alerted_at', since),
+            .from("rate_limit_logs")
+            .select("endpoint, identifier, identifier_type, request_count")
+            .gte("window_start", since),
+          supabase.from("rate_limit_violations").select("bucket_key").gte("created_at", since),
         ]);
 
       if (logsError) throw logsError;
-      if (alertsError) throw alertsError;
+      if (violationsError) throw violationsError;
 
       const rows = (logs ?? []) as RateLimitLog[];
-      const ipRows = rows.filter((d) => d.identifier_type === 'ip');
+      const ipRows = rows.filter((d) => d.identifier_type === "ip");
 
       const stats: RateLimitStats = {
         total_requests: rows.reduce((sum, d) => sum + (d.request_count ?? 0), 0),
-        // rate_limit_logs não registra bloqueio: a evidência de estouro fica em rate_limit_alerts
-        blocked_requests: alerts?.length ?? 0,
+        // rate_limit_logs não registra bloqueio; quem barra é rateLimitTiered, que grava
+        // cada estouro em rate_limit_violations via log_rate_limit_violation.
+        blocked_requests: violations?.length ?? 0,
         unique_ips: new Set(ipRows.map((d) => d.identifier)).size,
         top_endpoints: [],
         top_ips: [],
@@ -123,12 +123,14 @@ export function useRateLimitStats() {
 
 export interface RateLimitAlert {
   id: string;
-  ip: string;
+  /** `agent:<id>`, `user:<id>`, `company:<id>` ou `ip:<addr>` — ver bucketKey() na edge. */
+  bucket_key: string;
   endpoint: string;
-  request_count: number;
-  threshold: number;
+  plan: string | null;
+  hits: number;
+  limit_max: number;
   window_seconds: number;
-  alerted_at: string;
+  created_at: string;
 }
 
 export function useRateLimitAlerts() {
@@ -136,9 +138,9 @@ export function useRateLimitAlerts() {
     queryKey: queryKeys.rateLimiting.blockedIPs(),
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('rate_limit_alerts')
-        .select('id, ip, endpoint, request_count, threshold, window_seconds, alerted_at')
-        .order('alerted_at', { ascending: false })
+        .from("rate_limit_violations")
+        .select("id, bucket_key, endpoint, plan, hits, limit_max, window_seconds, created_at")
+        .order("created_at", { ascending: false })
         .limit(200);
 
       if (error) throw error;

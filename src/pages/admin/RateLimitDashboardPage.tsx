@@ -619,8 +619,8 @@ export default function RateLimitDashboardPage() {
             Estouros de limite
           </CardTitle>
           <CardDescription>
-            Registros de rate_limit_alerts gravados quando um identificador passou do limite
-            permitido. Cada linha e uma janela que estourou.
+            Registros de rate_limit_violations gravados pelo limitador quando um identificador
+            passou do limite do plano. Cada linha e uma janela que estourou.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -649,7 +649,7 @@ export default function RateLimitDashboardPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>IP</TableHead>
+                  <TableHead>Identificador</TableHead>
                   <TableHead>Endpoint</TableHead>
                   <TableHead>Requisicoes</TableHead>
                   <TableHead className="hidden md:table-cell">Limite</TableHead>
@@ -660,19 +660,17 @@ export default function RateLimitDashboardPage() {
               <TableBody>
                 {alertsQueryAlerts.map((alert) => (
                   <TableRow key={alert.id}>
-                    <TableCell className="font-mono text-xs">{alert.ip}</TableCell>
+                    <TableCell className="font-mono text-xs">{alert.bucket_key}</TableCell>
                     <TableCell className="font-mono text-xs">{alert.endpoint ?? "-"}</TableCell>
                     <TableCell>
-                      <Badge
-                        variant={alert.request_count > alert.threshold ? "destructive" : "outline"}
-                      >
-                        {alert.request_count}
+                      <Badge variant={alert.hits > alert.limit_max ? "destructive" : "outline"}>
+                        {alert.hits}
                       </Badge>
                     </TableCell>
-                    <TableCell className="hidden md:table-cell">{alert.threshold}</TableCell>
+                    <TableCell className="hidden md:table-cell">{alert.limit_max}</TableCell>
                     <TableCell className="hidden md:table-cell">{alert.window_seconds}s</TableCell>
                     <TableCell className="hidden text-xs lg:table-cell">
-                      {formatDateTime(alert.alerted_at)}
+                      {formatDateTime(alert.created_at)}
                     </TableCell>
                   </TableRow>
                 ))}
