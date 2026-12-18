@@ -84,16 +84,23 @@ Regras que valem mesmo assim:
 5. Antes de criar arquivo de migration: confira o maior timestamp em `ls supabase/migrations | tail`
    **e** as PRs abertas que toquem `supabase/migrations/`.
 
-### O ledger não existe — leia isto antes de confiar nas migrations
+### O ledger existe e está em dia — esta seção dizia o contrário
 
-`ESTADO_ATUAL.md:263-264` (§5.3) registra, já verificado contra o banco: a tabela
-`supabase_migrations.schema_migrations` **não existe** em produção; as 102 migrations **não são
-rastreadas**; um `supabase db reset` a partir deste repo produziria um banco **diferente** do de
-produção, nos dois sentidos. Drift medido ali: 6 funções do repo ausentes do banco, 2 funções vivas
-sem migration, 1 tabela declarada e ausente (`entity_versions`, usada 3× no front) e **9 tabelas
-vivas sem migration** — `achievements`, `departments`, `employee_locations`,
-`gamification_leaderboard`, `geo_blocking_settings`, `geo_blocks`, `geofence_events`,
-`geofence_states`, `policy_acknowledgments`.
+**Correção medida em 18/12/2026** (`docs/contexto/supabase/migrations.md`, snapshot de 02:42):
+`supabase_migrations.schema_migrations` **existe** e tem **183 linhas × 183 arquivos** em
+`supabase/migrations/` — 0 faltando, 0 extra. Bate com `AGENTS.md:112` (173×173 em 14/12) e com
+`ESTADO_ATUAL.md:996`. O texto antigo desta seção ("não existe", "as 102 migrations não são
+rastreadas", ecoado de `ESTADO_ATUAL.md:25-26` e `:243`) está **errado** e mandava o agente
+desconfiar das migrations sem motivo.
+
+O que se pode concluir do ledger: **se uma migration está lá, ela rodou**. O que ele _não_ diz:
+mudança feita pelo Dashboard/SQL Editor não aparece ali, então a **estrutura** continua sendo
+confirmada no banco.
+
+O drift antigo registrado em `ESTADO_ATUAL.md:263-264` (6 funções do repo ausentes do banco, 2
+funções vivas sem migration, `entity_versions` declarada e ausente, 9 tabelas vivas sem migration)
+foi medido antes dessa reconciliação; trate aqueles números como históricos e remeça antes de agir
+sobre eles.
 
 Portanto: **o banco ao vivo é a verdade**; o repo é uma aproximação. Confirme estrutura por
 `pg_get_functiondef` / `pg_indexes` / `information_schema`, nunca por leitura de migration.

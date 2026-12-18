@@ -321,3 +321,47 @@ Tres fatos do perimetro que estavam errados na documentacao e foram corrigidos n
 | `AGENTS.md`, `docs/agentes/deploy-infra.md` | "nao ha `vercel.json`"                                   | existe na raiz, so com o `rewrites` de SPA |
 | `docs/agentes/github-ci.md`                 | `allow_auto_merge=false`, `delete_branch_on_merge=false` | os dois sao `true`                         |
 | `docs/agentes/github-ci.md`                 | `allow_merge_commit=true`, `allow_rebase_merge=true`     | os dois sao `false` — so squash            |
+
+## Varredura de objetos orfaos no banco (18/12/2026)
+
+Metodo: cruzamento do snapshot `docs/contexto/supabase` (02:42) com `origin/main` (`src/`,
+`supabase/functions/`, `desktop-agent/src/`, excluindo `types.ts`, que e gerado) e com os corpos das
+80 funcoes, `triggers.md`, `policies.md`, `cron.md`, `views.md` e `webhooks.md`.
+
+**Tabelas: 235 analisadas, 0 orfas de verdade.** As 29 candidatas sao 27 particoes mensais (referidas
+pela tabela pai, nao pelo nome) e as 2 tabelas `_arquivo_*`, citadas por migration.
+
+**Funcoes: 80 analisadas, 9 sem chamador.** Veredito de cada uma:
+
+| funcao                                | situacao                                                                     | veredito                                                                                                                                                      |
+| ------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ip_bypasses_rate_limit`              | orfa — admin marcava "isento de rate limit" e nada acontecia                 | **resolvida**: ligada em `consumeTieredRateLimit` (PR #808)                                                                                                   |
+| `is_ip_whitelisted`                   | orfa                                                                         | **resolvida**: consultada pelo `ipGuard` (PR #795)                                                                                                            |
+| `ensure_single_default_filter`        | orfa **e quebrada**: filtra `NEW.module`, coluna que `saved_filters` nao tem | regra garantida no hook (PR #809); apagar a funcao e decisao do dono                                                                                          |
+| `get_geo_blocking_info`               | sem chamador no front                                                        | reescrita na PR #805; ligar na tela depende da PR entrar                                                                                                      |
+| `cleanup_rate_limit_logs`             | sem cron                                                                     | **nao agendar como esta**: apaga `rate_limit_logs` com mais de 1 h e o painel de rate limit le 24 h (`useRateLimitLogs.ts`). Agendar hoje esvaziaria o painel |
+| `cleanup_old_activity_logs(90)`       | sem cron                                                                     | agendar e delecao de dado em producao — decisao do dono. `activity_logs` tem 0 linhas, entao nao ha urgencia                                                  |
+| `cleanup_expired_webauthn_challenges` | sem cron                                                                     | seguro agendar (desafio expirado nao serve para nada), mas e cron em producao — decisao do dono. `webauthn_challenges` tem 0 linhas                           |
+| `auto_log_activity`                   | funcao de trigger **sem nenhum trigger**                                     | ligar significa auditar tabelas inteiras; e decisao de arquitetura, nao conserto                                                                              |
+| `create_monthly_partition`            | sem chamador                                                                 | ja registrada neste documento: particionamento inerte                                                                                                         |
+
+### Ranking de gamificacao: a migration rodou, os dados nao estao mais la
+
+`20261215140000_restaura_ranking_gamificacao_arquivado.sql` (trabalho de outro agente) **esta no
+ledger**, ou seja, foi aplicada. Mas hoje:
+
+- `employee_points`: 0 linhas vivas, **~7 mortas**.
+- `points_history`: 0 linhas vivas, **~7 mortas**.
+- `_arquivo_gamification_leaderboard` (a origem): vazia.
+- `employees`: 8 linhas vivas, 0 mortas — ou seja, **nao foi cascata de FK**.
+- Nenhuma migration posterior a `20261215140000` apaga essas tabelas.
+
+Existe caminho legitimo de delecao que cobre exatamente essas tabelas: o direito ao esquecimento
+(`src/hooks/useDeleteSubjectData.ts:102` e a edge `delete-user-data`, que apaga `employee_points` e
+`points_history`).
+
+**Veredito: nao re-restaurar.** Reaplicar a migration seria reinserir dado que um pedido de
+apagamento pode ter removido — e, com o arquivo vazio, ela e no-op de qualquer forma. Confirmar qual
+dos dois caminhos apagou exige consulta em producao, que esta indisponivel nesta sessao (MCP do
+Supabase responde `UNAUTHORIZED_NO_AUTH_HEADER` e o endpoint `database/query` da API de gestao
+responde "does not have the necessary privileges"). **NAO VERIFICADO** qual caminho apagou.
