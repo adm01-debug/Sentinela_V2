@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4259fe3d24` · branch `main` · 2026-12-18 08:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ed1de9192` · branch `main` · 2026-12-18 09:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2445,6 +2445,8 @@ _nenhum item encontrado_
 | `STUN` | `"stun:stun.l.google.com:19302"` | `supabase/functions/_shared/iceServers_test.ts` |
 | `CONSENT_WINDOW_MS` | `5` | `supabase/functions/_shared/liveViewSessions.ts` |
 | `MAX_SESSION_MS` | `30` | `supabase/functions/_shared/liveViewSessions.ts` |
+| `MEMO_WHITELIST_MS` | `60` | `supabase/functions/_shared/rateLimitTiered.ts` |
+| `MEMO_WHITELIST_MAX` | `500` | `supabase/functions/_shared/rateLimitTiered.ts` |
 | `SIG_A` | `"a"` | `supabase/functions/_shared/reportVerification_test.ts` |
 | `SIG_B` | `"b"` | `supabase/functions/_shared/reportVerification_test.ts` |
 | `SCIM_USER_SCHEMA` | `"urn:ietf:params:scim:schemas:core:2.0:User"` | `supabase/functions/_shared/scim.ts` |
@@ -3150,7 +3152,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2536 testes em 212 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2542 testes em 213 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3295,6 +3297,7 @@ _nenhum item encontrado_
 | `src/test/mfa-guard.test.tsx` | 5 | MFAGuard · libera o app quando a conta nao tem fator cadastrado · pede o codigo quando existe fator verificado e a sessao esta em aal1 · libera o app quando a sessao ja passou pelo segundo fator … |
 | `src/test/notificacoes-leitura.test.ts` | 5 | sino de notificacoes: leitura persistente · seleciona a coluna read de security_violations · grava a leitura no banco em vez de guardar so em memoria · nao inventa read no mapa da resposta … |
 | `src/test/policy-acknowledgment-insert.test.ts` | 5 | insertAcknowledgment · grava um aceite por politica vigente, vinculado pela policy_id · regrava sem policy_id quando a coluna ainda nao existe no banco · propaga erro que nao seja de coluna ausente … |
+| `src/test/rate-limit-violations-contract.test.tsx` | 5 | rate_limit_violations - contrato com o banco · le a tabela rate_limit_violations com as colunas que existem · propaga erro do banco em vez de devolver lista vazia · useRateLimitStats - fonte dos bloqueios … |
 | `src/test/reset-password-page.test.tsx` | 5 | ResetPasswordPage · mostra link invalido quando nao existe sessao de recovery · mostra erro quando o hash traz link expirado · troca a senha quando existe sessao de recovery … |
 | `src/test/rota-politicas-monitoramento.test.ts` | 5 | rota publica /monitoring-policies · registra a rota publica fora dos guards · a rota publica nao esta dentro do bloco protegido por AuthGuard · a pagina nao importa supabase: precisa abrir sem sessao … |
 | `src/test/violation-rules-page.test.tsx` | 5 | ViolationRulesPage · oferece os tipos aceitos pelo banco e nenhum tipo inexistente · abre o formulario de criacao e so salva com valor preenchido · lista a regra com severidade e permite alternar o status … |
@@ -3328,6 +3331,7 @@ _nenhum item encontrado_
 | `src/test/monitoring-policies-page.test.tsx` | 4 | MonitoringPoliciesPage · mostra estado vazio quando nao ha politica cadastrada · lista as politicas com captura, aplicacao e coleta · mostra loading enquanto carrega |
 | `src/test/permission-guard.test.tsx` | 4 | PermissionGuard · libera quando a permissao configurada esta atribuida · manda para o dashboard quando falta a permissao · as constantes usam o formato modulo.acao do banco |
 | `src/test/policy-acknowledgment-upload.test.tsx` | 4 | PolicyAcknowledgmentDialog - caminho do upload · envia a foto para a pasta do usuario autenticado · grava a URL assinada, e nao a URL publica de um bucket privado · grava o user_id do funcionario, senao o aceite fica anonimo e o gate nunca destrava |
+| `src/test/saved-filters-default.test.tsx` | 4 | useSavedFilters - um unico filtro padrao · salvar como padrao limpa o padrao anterior antes de inserir · salvar sem marcar como padrao nao mexe nos outros filtros · definir padrao limpa so os filtros do proprio usuario e da mesma entidade |
 | `src/test/session-timeout-guard.test.tsx` | 4 | useSecurity - inatividade · avisa faltando 5 min e nao desloga cedo demais · desloga uma unica vez ao expirar (antes chamava signOut duas vezes) · atividade do usuario desfaz o aviso |
 | `src/test/users-management.test.tsx` | 4 | Gestao de usuarios - papeis reais e convite · useUsers mostra o papel de user_roles em vez do  · useInviteUser chama a edge admin-invite-user com o payload do formulario · useInviteUser propaga a mensagem real da edge (nao a generica do SDK) |
 | `src/test/violation-acknowledge.test.tsx` | 4 | ViolationAcknowledgeDialog · registra a ciência chamando a edge acknowledge-violation · avisa o usuário quando a edge recusa o registro · não oferece confirmar quando a ciência já foi registrada |
@@ -3355,7 +3359,6 @@ _nenhum item encontrado_
 | `src/test/internet-access-rules-contract.test.tsx` | 3 | internet_access_rules - contrato com o banco · grava somente colunas que existem na tabela · le a tabela de regras e nao a tabela por colaborador |
 | `src/test/language-switcher.test.tsx` | 3 | LanguageSwitcher · normaliza variante fora do mapa para o idioma suportado · lista os 6 idiomas e troca o idioma do i18n gravando a preferencia |
 | `src/test/lightbox-screenshot.test.tsx` | 3 | ScreenshotDetailPage · abre a captura num lightbox com zoom · descreve a imagem para quem nao ve a foto |
-| `src/test/rate-limit-alerts-contract.test.tsx` | 3 | rate_limit_alerts - contrato com o banco · le a tabela rate_limit_alerts com as colunas que existem · propaga erro do banco em vez de devolver lista vazia |
 | `src/test/report-runs-panel.test.tsx` | 3 | Painel de execucoes do gerador de relatorios · lista as execucoes da tabela reports com status e estatisticas · dispara o gerador cria registro em reports e invoca a edge generate-report |
 | `src/test/roles-crud.test.tsx` | 3 | funcoes e permissoes - cadastro · cria uma funcao nova com nome e descricao · nao oferece excluir para funcao do sistema |
 | `src/test/security-posture-card.test.tsx` | 3 | SecurityPostureCard · mostra a nota e o nivel calculados · lista os controles e aponta os pendentes |
@@ -3675,14 +3678,20 @@ _nenhum item encontrado_
 | updateNode/scoreNode caem em 0.5 quando o indice nao existe: nao pode lancar. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
 | vetor tem que ser identicos (o resultado nao pode oscilar entre chamadas). | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
 | nao pode continuar com score alto indefinidamente. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
+| * Falha aberta (devolve `false`) em erro de RPC, igual ao rate limit em | `supabase/functions/_shared/ipGuard.ts` |
+| `rateLimiting.ts`: indisponibilidade do banco nao pode derrubar a coleta | `supabase/functions/_shared/ipGuard.ts` |
 | A distincao importa: erro de FK ou de permissao TEM de continuar sendo falha, | `supabase/functions/_shared/lgpdPurge_test.ts` |
 | faria a maquina do colaborador abrir a tela para quem nao tem permissao. | `supabase/functions/_shared/liveViewSessions.ts` |
 | do isolate — o limite efetivo era `N x (numero de isolates vivos)`, nao `N`. | `supabase/functions/_shared/rateLimitTiered.ts` |
 | * Regra de falha: se o banco de limite nao responder, **libera** (fail-open) e | `supabase/functions/_shared/rateLimitTiered.ts` |
 | * `true` quando o banco de limite falhou e o request passou sem controle. */ | `supabase/functions/_shared/rateLimitTiered.ts` |
+| * Isencao de rate limit por IP (`whitelisted_ips.bypass_rate_limit`). | `supabase/functions/_shared/rateLimitTiered.ts` |
+| "isento de rate limit" na tela nao tinha efeito nenhum. | `supabase/functions/_shared/rateLimitTiered.ts` |
+| o lado permissivo significaria liberar o limite para qualquer um durante a | `supabase/functions/_shared/rateLimitTiered.ts` |
 | Sem await de proposito: registrar nao pode atrasar a resposta 429. | `supabase/functions/_shared/rateLimitTiered.ts` |
 | Plano fora do CHECK caia em 'free' no banco; a mesma regra vale aqui, senao | `supabase/functions/_shared/rateLimitTiered_test.ts` |
 | Fail-open testado: se o RPC de limite falha, o collector continua. O custo | `supabase/functions/_shared/rateLimitTiered_test.ts` |
+| O admin marcava "isento de rate limit" na tela e nada acontecia: a edge nunca | `supabase/functions/_shared/rateLimitTiered_test.ts` |
 | RATE LIMIT RESPONSE HELPERS | `supabase/functions/_shared/rateLimiting.ts` |
 | Esgotar A nao pode bloquear B. | `supabase/functions/_shared/rateLimiting_test.ts` |
 | Mesmo usuario em endpoints diferentes nao pode dividir o mesmo balde. | `supabase/functions/_shared/rateLimiting_test.ts` |
@@ -3829,10 +3838,4 @@ _nenhum item encontrado_
 | A leitura anterior era `.eq('enabled', true).limit(1)` sem filtro de | `supabase/functions/process-violation-alert/index.ts` |
 | string vazia, porque o alerta nao pode desaparecer so por falta de nome. | `supabase/functions/process-violation-alert/violationRules.ts` |
 | * O canal de e-mail deve disparar para esta severidade? */ | `supabase/functions/process-violation-alert/violationRules.ts` |
-| * `notified_admin` deve refletir "algum canal entregou", nao so o e-mail. | `supabase/functions/process-violation-alert/violationRules.ts` |
-| Violacao sem empresa identificada nao pode vazar para webhook de empresa. | `supabase/functions/process-violation-alert/violationRules.ts` |
-| * rate_limit_logs e somente service_role por RLS (USING (false)), entao o | `supabase/functions/rate-limit-logs/index.ts` |
-| GET passa a ler a query: antes os filtros vinham somente do corpo e um | `supabase/functions/rate-limit-logs/index.ts` |
-| - **Data sem validacao.** `from`/`to` iam direto para `.gte/.lte`; uma data | `supabase/functions/rate-limit-logs/logRules.ts` |
-| * `limit` numerico dentro da faixa; lixo cai no padrao. */ | `supabase/functions/rate-limit-logs/logRules.ts` |
-| … +74 linhas — lista completa em `context.json` | |
+| … +80 linhas — lista completa em `context.json` | |
