@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f42950793c` · branch `main` · 2026-12-18 10:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5566e1d550` · branch `main` · 2026-12-18 10:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -16,6 +16,8 @@
 
 | Tabela | RLS | SELECT | INSERT | UPDATE | DELETE |
 |---|---|---|---|---|---|
+| `_arquivo_gamification_leaderboard` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `_arquivo_productivity_metrics` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `achievements` | enabled | — | — | — | — |
 | `activity_logs` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR user_id = auth.uid() OR ( public.get_user_company_id(user_id) IS NOT | — | — | — |
 | `agent_keys` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
@@ -46,6 +48,12 @@
 | `click_logs_partitioned_2026_10` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `click_logs_partitioned_2026_11` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `click_logs_partitioned_2026_12` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `click_logs_partitioned_2027_01` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `click_logs_partitioned_2027_02` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `click_logs_partitioned_2027_03` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `click_logs_partitioned_2027_04` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `click_logs_partitioned_2027_05` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `click_logs_partitioned_2027_06` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `colaboradores_espelho` | enabled | authenticated: true | — | — | — |
 | `companies` | enabled | public: EXISTS ( SELECT 1 FROM public.user_companies WHERE user_companies.company_id = companies.id AND user_companies.user_id = auth.uid()  | public: has_role(auth.uid(), 'admin'::app_role) | public: EXISTS ( SELECT 1 FROM public.user_companies WHERE user_companies.company_id = companies.id AND user_companies.user_id = auth.uid()  | public: has_role(auth.uid(), 'admin'::app_role) |
 | `company_rate_limit_overrides` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)<br>authenticated: public.user_in_company(auth.uid(), company_id) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) |
@@ -89,7 +97,6 @@
 | `finops_monthly_snapshots` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id) | — | — | — |
 | `focus_settings` | enabled | authenticated: user_in_company(auth.uid(), company_id)<br>authenticated: user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role) | authenticated: user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role) | authenticated: user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role) | authenticated: user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role) |
 | `fonte_sync_runs` | enabled | authenticated: true | — | — | — |
-| `gamification_leaderboard` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR employee_id IN ( SELECT e.id FROM public.employees e WHERE e.company | — | — | — |
 | `geo_blocking_settings` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.user_companies uc WHERE uc.user_id = auth.uid() AND public.has_role(auth.uid(), 'admin'::public | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | — |
 | `geo_blocks` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.user_companies uc WHERE uc.user_id = auth.uid() AND public.has_role(auth.uid(), 'admin'::public | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) |
 | `geofence_events` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.geofences g WHERE g.id = geofence_events.geofence_id AND ( g.company_id IS NULL OR COALESCE(pub | service_role: true | — | — |
@@ -114,6 +121,13 @@
 | `keystroke_logs_partitioned_2026_09` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `keystroke_logs_partitioned_2026_10` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `keystroke_logs_partitioned_2026_11` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `keystroke_logs_partitioned_2026_12` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `keystroke_logs_partitioned_2027_01` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `keystroke_logs_partitioned_2027_02` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `keystroke_logs_partitioned_2027_03` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `keystroke_logs_partitioned_2027_04` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `keystroke_logs_partitioned_2027_05` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `keystroke_logs_partitioned_2027_06` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `live_view_audit` | enabled | authenticated: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin') | authenticated: public.user_in_company(auth.uid(), company_id) | — | — |
 | `live_view_sessions` | enabled | authenticated: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin') | authenticated: requested_by = auth.uid() AND public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin') | authenticated: requested_by = auth.uid() OR public.has_role(auth.uid(), 'admin') | — |
 | `login_security_events` | enabled | public: auth.uid() = user_id | service_role: true | — | — |
@@ -133,6 +147,13 @@
 | `mobile_activity_logs_partitioned_2026_09` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `mobile_activity_logs_partitioned_2026_10` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `mobile_activity_logs_partitioned_2026_11` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `mobile_activity_logs_partitioned_2026_12` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `mobile_activity_logs_partitioned_2027_01` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `mobile_activity_logs_partitioned_2027_02` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `mobile_activity_logs_partitioned_2027_03` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `mobile_activity_logs_partitioned_2027_04` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `mobile_activity_logs_partitioned_2027_05` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `mobile_activity_logs_partitioned_2027_06` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `mobile_devices` | enabled | public: public.has_role(auth.uid(), 'admin')<br>public: public.has_role(auth.uid(), 'admin')<br>authenticated: company_id IS NULL OR COALESCE(public.has_role(auth.uid(), 'admin'), false) OR COALESCE(public.user_in_company(auth.uid(), co | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') |
 | `monitoring_settings` | enabled | public: has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | — |
 | `overtime_requests` | enabled | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
@@ -159,7 +180,13 @@
 | `productivity_logs_partitioned_2026_09` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `productivity_logs_partitioned_2026_10` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `productivity_logs_partitioned_2026_11` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
-| `productivity_metrics` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR employee_id IN ( SELECT e.id FROM public.employees e WHERE e.company | — | — | — |
+| `productivity_logs_partitioned_2026_12` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `productivity_logs_partitioned_2027_01` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `productivity_logs_partitioned_2027_02` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `productivity_logs_partitioned_2027_03` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `productivity_logs_partitioned_2027_04` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `productivity_logs_partitioned_2027_05` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `productivity_logs_partitioned_2027_06` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `produto_tecnicas_espelho` | enabled | authenticated: true | — | — | — |
 | `produtos_espelho` | enabled | authenticated: true | — | — | — |
 | `profiles` | enabled | public: auth.uid() = id<br>authenticated: auth.uid() = id OR ( EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text IN ('admin', | — | public: auth.uid() = id | — |
@@ -180,7 +207,6 @@
 | `role_permissions` | enabled | authenticated: true<br>authenticated: EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'super_admin' )<br>authenticated: true<br>authenticated: has_role(auth.uid(), 'admin') | authenticated: EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'super_admin' )<br>authenticated: has_role(auth.uid(), 'admin') | authenticated: EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'super_admin' )<br>authenticated: has_role(auth.uid(), 'admin') | authenticated: EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'super_admin' )<br>authenticated: has_role(auth.uid(), 'admin') |
 | `roles` | enabled | authenticated: true<br>authenticated: has_role(auth.uid(), 'admin') | authenticated: has_role(auth.uid(), 'admin') | authenticated: has_role(auth.uid(), 'admin') | authenticated: has_role(auth.uid(), 'admin') |
 | `saved_filters` | enabled | authenticated: user_id = auth.uid() OR is_shared = true<br>public: auth.uid() = user_id<br>authenticated: auth.uid() = user_id | authenticated: user_id = auth.uid()<br>public: auth.uid() = user_id<br>authenticated: auth.uid() = user_id | authenticated: user_id = auth.uid()<br>public: auth.uid() = user_id<br>authenticated: auth.uid() = user_id | authenticated: user_id = auth.uid()<br>public: auth.uid() = user_id<br>authenticated: auth.uid() = user_id |
-| `scheduled_report_settings` | enabled | public: public.has_role(auth.uid(), 'admin')<br>public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') |
 | `scheduled_reports` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `scim_tokens` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id) | — | — | — |
 | `screen_captures` | enabled | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
@@ -222,7 +248,6 @@
 | `whatsapp_config` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | — |
 | `whatsapp_message_logs` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin') | — | — |
 | `whatsapp_notification_settings` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | — |
-| `whatsapp_settings` | enabled | authenticated: public.has_role(auth.uid(), 'admin') OR company_id IS NOT DISTINCT FROM public.get_user_company_id(auth.uid())<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `whatsapp_templates` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `whitelisted_ips` | enabled | authenticated: has_role(auth.uid(), 'admin') | authenticated: has_role(auth.uid(), 'admin') | authenticated: has_role(auth.uid(), 'admin') | authenticated: has_role(auth.uid(), 'admin') |
 | `work_schedules` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: company_id IS NULL OR company_id = public.get_user_company_id(auth.uid()) OR public.has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
@@ -386,6 +411,7 @@
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
 - `add_employee_points`
+- `aplicar_plano_aprovado`
 - `assert_company_access`
 - `audit_chain_status`
 - `audit_logs_seal`
@@ -540,8 +566,8 @@ Middleware matcher (Next.js): nenhum
 
 ## Multi-tenancy
 
-- Chave de tenant: **`company_id`** presente em 65 tabela(s): `security_policies`, `security_violations`, `keystroke_logs`, `productivity_logs`, `screen_captures`, `monitoring_settings`, `agent_keys`, `violation_rules`, `click_logs`, `teams`, `employees`, `work_schedules`, `geofences`, `geofence_violations`, `mobile_devices`, `alert_notification_settings`, `webhooks`, `user_companies`, `devices`, `projects`, `dlp_policies`, `dlp_fingerprints`, `dlp_incidents`, `dlp_redaction_log`, `behavioral_baselines`, `user_risk_scores`, `incident_mitre_mapping`, `siem_connectors`, `siem_event_outbox`, `siem_delivery_log`, `edge_function_logs`, `app_categories`, `report_signatures`, `live_view_sessions`, `live_view_audit`, `violation_disputes`, `slack_integrations`, `slack_delivery_events`, `recording_sessions`, `recording_chunks`, `data_retention_policies`, `file_transfers`, `app_config`, `feature_flags`, `rate_limit_settings`, `subscriptions`, `plan_change_requests`, `dsar_requests`, `compliance_evidence`, `sso_identity_providers`, `sso_provider_domains`, `scim_tokens`, `sso_group_role_mappings`, `company_regions`, `company_region_history`, `cost_rates`, `finops_monthly_snapshots`, `company_rate_limit_overrides`, `rate_limit_violations`, `evidence_exports`, `focus_settings`, `benchmark_settings`, `process_mining_settings`, `product_feedback`, `whatsapp_settings`
-- Cobertura: 31% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
+- Chave de tenant: **`company_id`** presente em 64 tabela(s): `security_policies`, `security_violations`, `keystroke_logs`, `productivity_logs`, `screen_captures`, `monitoring_settings`, `agent_keys`, `violation_rules`, `click_logs`, `teams`, `employees`, `work_schedules`, `geofences`, `geofence_violations`, `mobile_devices`, `alert_notification_settings`, `webhooks`, `user_companies`, `devices`, `projects`, `dlp_policies`, `dlp_fingerprints`, `dlp_incidents`, `dlp_redaction_log`, `behavioral_baselines`, `user_risk_scores`, `incident_mitre_mapping`, `siem_connectors`, `siem_event_outbox`, `siem_delivery_log`, `edge_function_logs`, `app_categories`, `report_signatures`, `live_view_sessions`, `live_view_audit`, `violation_disputes`, `slack_integrations`, `slack_delivery_events`, `recording_sessions`, `recording_chunks`, `data_retention_policies`, `file_transfers`, `app_config`, `feature_flags`, `rate_limit_settings`, `subscriptions`, `plan_change_requests`, `dsar_requests`, `compliance_evidence`, `sso_identity_providers`, `sso_provider_domains`, `scim_tokens`, `sso_group_role_mappings`, `company_regions`, `company_region_history`, `cost_rates`, `finops_monthly_snapshots`, `company_rate_limit_overrides`, `rate_limit_violations`, `evidence_exports`, `focus_settings`, `benchmark_settings`, `process_mining_settings`, `product_feedback`
+- Cobertura: 27% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
 
 ## Soft delete (registros 'apagados' continuam na tabela — filtre!)
 
@@ -579,7 +605,6 @@ Middleware matcher (Next.js): nenhum
 | `produtos_espelho` | `ativo` |
 | `achievements` | `is_active` |
 | `geo_blocks` | `is_active` |
-| `whatsapp_settings` | `is_active` |
 
 ## Auditoria (colunas de rastreio)
 
@@ -717,6 +742,8 @@ Middleware matcher (Next.js): nenhum
 | `benchmark_settings` | `updated_at` |
 | `process_mining_settings` | `updated_at` |
 | `product_feedback` | `created_at` |
+| `_arquivo_gamification_leaderboard` | `updated_at` |
+| `_arquivo_productivity_metrics` | `created_at` |
 | `achievements` | `created_at` |
 | `click_logs_partitioned_2025_12` | `created_at` |
 | `click_logs_partitioned_2026_01` | `created_at` |
@@ -731,9 +758,14 @@ Middleware matcher (Next.js): nenhum
 | `click_logs_partitioned_2026_10` | `created_at` |
 | `click_logs_partitioned_2026_11` | `created_at` |
 | `click_logs_partitioned_2026_12` | `created_at` |
+| `click_logs_partitioned_2027_01` | `created_at` |
+| `click_logs_partitioned_2027_02` | `created_at` |
+| `click_logs_partitioned_2027_03` | `created_at` |
+| `click_logs_partitioned_2027_04` | `created_at` |
+| `click_logs_partitioned_2027_05` | `created_at` |
+| `click_logs_partitioned_2027_06` | `created_at` |
 | `departments` | `created_at`, `updated_at` |
 | `employee_locations` | `updated_at` |
-| `gamification_leaderboard` | `updated_at` |
 | `geo_blocking_settings` | `created_at`, `updated_at` |
 | `geo_blocks` | `created_at`, `created_by`, `updated_at` |
 | `geofence_events` | `created_at` |
@@ -749,6 +781,13 @@ Middleware matcher (Next.js): nenhum
 | `keystroke_logs_partitioned_2026_09` | `created_at` |
 | `keystroke_logs_partitioned_2026_10` | `created_at` |
 | `keystroke_logs_partitioned_2026_11` | `created_at` |
+| `keystroke_logs_partitioned_2026_12` | `created_at` |
+| `keystroke_logs_partitioned_2027_01` | `created_at` |
+| `keystroke_logs_partitioned_2027_02` | `created_at` |
+| `keystroke_logs_partitioned_2027_03` | `created_at` |
+| `keystroke_logs_partitioned_2027_04` | `created_at` |
+| `keystroke_logs_partitioned_2027_05` | `created_at` |
+| `keystroke_logs_partitioned_2027_06` | `created_at` |
 | `mobile_activity_logs_partitioned_2025_12` | `created_at` |
 | `mobile_activity_logs_partitioned_2026_01` | `created_at` |
 | `mobile_activity_logs_partitioned_2026_02` | `created_at` |
@@ -761,6 +800,13 @@ Middleware matcher (Next.js): nenhum
 | `mobile_activity_logs_partitioned_2026_09` | `created_at` |
 | `mobile_activity_logs_partitioned_2026_10` | `created_at` |
 | `mobile_activity_logs_partitioned_2026_11` | `created_at` |
+| `mobile_activity_logs_partitioned_2026_12` | `created_at` |
+| `mobile_activity_logs_partitioned_2027_01` | `created_at` |
+| `mobile_activity_logs_partitioned_2027_02` | `created_at` |
+| `mobile_activity_logs_partitioned_2027_03` | `created_at` |
+| `mobile_activity_logs_partitioned_2027_04` | `created_at` |
+| `mobile_activity_logs_partitioned_2027_05` | `created_at` |
+| `mobile_activity_logs_partitioned_2027_06` | `created_at` |
 | `productivity_logs_partitioned_2025_12` | `created_at` |
 | `productivity_logs_partitioned_2026_01` | `created_at` |
 | `productivity_logs_partitioned_2026_02` | `created_at` |
@@ -773,9 +819,13 @@ Middleware matcher (Next.js): nenhum
 | `productivity_logs_partitioned_2026_09` | `created_at` |
 | `productivity_logs_partitioned_2026_10` | `created_at` |
 | `productivity_logs_partitioned_2026_11` | `created_at` |
-| `productivity_metrics` | `created_at` |
-| `scheduled_report_settings` | `created_at`, `created_by`, `updated_at` |
-| `whatsapp_settings` | `created_at`, `updated_at` |
+| `productivity_logs_partitioned_2026_12` | `created_at` |
+| `productivity_logs_partitioned_2027_01` | `created_at` |
+| `productivity_logs_partitioned_2027_02` | `created_at` |
+| `productivity_logs_partitioned_2027_03` | `created_at` |
+| `productivity_logs_partitioned_2027_04` | `created_at` |
+| `productivity_logs_partitioned_2027_05` | `created_at` |
+| `productivity_logs_partitioned_2027_06` | `created_at` |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 
@@ -840,6 +890,20 @@ Middleware matcher (Next.js): nenhum
 | `mobile_activity_logs_partitioned_2026_10` | `longitude` |
 | `mobile_activity_logs_partitioned_2026_11` | `latitude` |
 | `mobile_activity_logs_partitioned_2026_11` | `longitude` |
+| `mobile_activity_logs_partitioned_2026_12` | `latitude` |
+| `mobile_activity_logs_partitioned_2026_12` | `longitude` |
+| `mobile_activity_logs_partitioned_2027_01` | `latitude` |
+| `mobile_activity_logs_partitioned_2027_01` | `longitude` |
+| `mobile_activity_logs_partitioned_2027_02` | `latitude` |
+| `mobile_activity_logs_partitioned_2027_02` | `longitude` |
+| `mobile_activity_logs_partitioned_2027_03` | `latitude` |
+| `mobile_activity_logs_partitioned_2027_03` | `longitude` |
+| `mobile_activity_logs_partitioned_2027_04` | `latitude` |
+| `mobile_activity_logs_partitioned_2027_04` | `longitude` |
+| `mobile_activity_logs_partitioned_2027_05` | `latitude` |
+| `mobile_activity_logs_partitioned_2027_05` | `longitude` |
+| `mobile_activity_logs_partitioned_2027_06` | `latitude` |
+| `mobile_activity_logs_partitioned_2027_06` | `longitude` |
 
 ## Colunas de dinheiro (tipo importa: numeric ✅ / float ❌)
 
@@ -855,4 +919,4 @@ Middleware matcher (Next.js): nenhum
 | `finops_monthly_snapshots` | `total_usd` | `numeric(14,` |
 | `finops_monthly_snapshots` | `cost_per_employee_usd` | `numeric(14,` |
 | `process_mining_settings` | `custo_hora` | `numeric(10,` |
-| `productivity_metrics` | `total_minutes` | `number` |
+| `_arquivo_productivity_metrics` | `total_minutes` | `number` |

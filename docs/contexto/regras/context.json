@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f42950793c3c5629bff78e1fb1f4526582c5b9c8",
+  "sha": "5566e1d5506d11dd3668e65ffc2727dced207412",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-18 10:03 UTC",
-  "files_total": 1848,
-  "code_files": 1486,
-  "code_lines": 239888
+  "generated_at": "2026-12-18 10:47 UTC",
+  "files_total": 1854,
+  "code_files": 1492,
+  "code_lines": 242723
  },
  "version": "1.3.2",
- "facts_hash": "0eecf08da7ded142",
+ "facts_hash": "b358cee3764e3961",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 739,
    ".tsx": 497,
-   ".sql": 196,
+   ".sql": 202,
    ".mjs": 40,
    ".py": 6,
    ".js": 5,
@@ -661,6 +661,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260723152502_582fcaaf-e8e7-4426-ba11-633c8d890c4a.sql"
+     },
+     {
+      "name": "source",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql"
      },
      {
       "name": "assigned_to",
@@ -1080,6 +1087,41 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "content_hash",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ocr_cloud_ms",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ocr_cloud_reason",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ocr_ms",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "original_hash",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "redacted",
       "type": "boolean not null",
       "fk": "",
@@ -1102,13 +1144,6 @@
      },
      {
       "name": "watermark_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "content_hash",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -1744,6 +1779,13 @@
       "fk": "users.id on delete cascade",
       "generated": "",
       "src": "supabase/migrations/20261122140000_unlock_policy_acknowledgment_by_user.sql"
+     },
+     {
+      "name": "policy_id",
+      "type": "uuid references public.security_policies(id) on delete set null",
+      "fk": "security_policies.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql"
      },
      {
       "name": "acknowledged_at",
@@ -3867,6 +3909,34 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql"
+     },
+     {
+      "name": "prev_hash",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "record_hash",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "redacted_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "redaction_reason",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -10623,6 +10693,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261203200000_frameworks_conformidade.sql"
+     },
+     {
+      "name": "check_key",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -12580,7 +12657,7 @@
      },
      {
       "name": "empresa_origem_id",
-      "type": "UUID NOT NULL",
+      "type": "UUID",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql"
@@ -13000,6 +13077,134 @@
     "src": "supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql",
     "comment": "",
     "origin": "migration"
+   },
+   "_arquivo_gamification_leaderboard": {
+    "columns": [
+     {
+      "name": "avatar_url",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "badges",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "level",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "points",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "_arquivo_productivity_metrics": {
+    "columns": [
+     {
+      "name": "active_minutes",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "date",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "idle_minutes",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "productivity_score",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "total_minutes",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
    },
    "achievements": {
     "columns": [
@@ -14268,6 +14473,558 @@
     "comment": "",
     "origin": "types.ts"
    },
+   "click_logs_partitioned_2027_01": {
+    "columns": [
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "click_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "target_element",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "url",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "window_title",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "x_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "y_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "click_logs_partitioned_2027_02": {
+    "columns": [
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "click_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "target_element",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "url",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "window_title",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "x_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "y_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "click_logs_partitioned_2027_03": {
+    "columns": [
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "click_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "target_element",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "url",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "window_title",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "x_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "y_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "click_logs_partitioned_2027_04": {
+    "columns": [
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "click_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "target_element",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "url",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "window_title",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "x_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "y_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "click_logs_partitioned_2027_05": {
+    "columns": [
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "click_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "target_element",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "url",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "window_title",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "x_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "y_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "click_logs_partitioned_2027_06": {
+    "columns": [
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "click_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "target_element",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "url",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "window_title",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "x_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "y_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "departments": {
     "columns": [
      {
@@ -14372,70 +15129,6 @@
      {
       "name": "updated_at",
       "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "src/integrations/supabase/types.ts",
-    "comment": "",
-    "origin": "types.ts"
-   },
-   "gamification_leaderboard": {
-    "columns": [
-     {
-      "name": "avatar_url",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "badges",
-      "type": "Json | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "employee_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "employee_name",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "level",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "points",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "updated_at",
-      "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -15561,6 +16254,503 @@
     "comment": "",
     "origin": "types.ts"
    },
+   "keystroke_logs_partitioned_2026_12": {
+    "columns": [
+     {
+      "name": "active_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "idle_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "keystrokes_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "keystroke_logs_partitioned_2027_01": {
+    "columns": [
+     {
+      "name": "active_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "idle_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "keystrokes_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "keystroke_logs_partitioned_2027_02": {
+    "columns": [
+     {
+      "name": "active_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "idle_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "keystrokes_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "keystroke_logs_partitioned_2027_03": {
+    "columns": [
+     {
+      "name": "active_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "idle_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "keystrokes_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "keystroke_logs_partitioned_2027_04": {
+    "columns": [
+     {
+      "name": "active_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "idle_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "keystrokes_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "keystroke_logs_partitioned_2027_05": {
+    "columns": [
+     {
+      "name": "active_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "idle_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "keystrokes_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "keystroke_logs_partitioned_2027_06": {
+    "columns": [
+     {
+      "name": "active_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "idle_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "keystrokes_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "mobile_activity_logs_partitioned_2025_12": {
     "columns": [
      {
@@ -16581,6 +17771,601 @@
     "comment": "",
     "origin": "types.ts"
    },
+   "mobile_activity_logs_partitioned_2026_12": {
+    "columns": [
+     {
+      "name": "activity_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "duration_seconds",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "latitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "longitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "metadata",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "mobile_activity_logs_partitioned_2027_01": {
+    "columns": [
+     {
+      "name": "activity_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "duration_seconds",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "latitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "longitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "metadata",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "mobile_activity_logs_partitioned_2027_02": {
+    "columns": [
+     {
+      "name": "activity_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "duration_seconds",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "latitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "longitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "metadata",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "mobile_activity_logs_partitioned_2027_03": {
+    "columns": [
+     {
+      "name": "activity_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "duration_seconds",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "latitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "longitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "metadata",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "mobile_activity_logs_partitioned_2027_04": {
+    "columns": [
+     {
+      "name": "activity_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "duration_seconds",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "latitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "longitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "metadata",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "mobile_activity_logs_partitioned_2027_05": {
+    "columns": [
+     {
+      "name": "activity_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "duration_seconds",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "latitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "longitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "metadata",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "mobile_activity_logs_partitioned_2027_06": {
+    "columns": [
+     {
+      "name": "activity_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "duration_seconds",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "latitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "longitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "metadata",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "productivity_logs_partitioned_2025_12": {
     "columns": [
      {
@@ -17433,11 +19218,11 @@
     "comment": "",
     "origin": "types.ts"
    },
-   "productivity_metrics": {
+   "productivity_logs_partitioned_2026_12": {
     "columns": [
      {
-      "name": "active_minutes",
-      "type": "number not null",
+      "name": "apps_used",
+      "type": "Json | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -17450,15 +19235,15 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "date",
-      "type": "string not null",
+      "name": "device",
+      "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "employee_id",
-      "type": "string | null",
+      "name": "employee_name",
+      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -17471,21 +19256,28 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "idle_minutes",
+      "name": "neutral_time_seconds",
       "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "productivity_score",
-      "type": "number | null",
+      "name": "productive_time_seconds",
+      "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "total_minutes",
+      "name": "recorded_date",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "unproductive_time_seconds",
       "type": "number not null",
       "fk": "",
       "generated": "",
@@ -17497,8 +19289,15 @@
     "comment": "",
     "origin": "types.ts"
    },
-   "scheduled_report_settings": {
+   "productivity_logs_partitioned_2027_01": {
     "columns": [
+     {
+      "name": "apps_used",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
      {
       "name": "created_at",
       "type": "string not null",
@@ -17507,15 +19306,15 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "created_by",
+      "name": "device",
       "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "enabled",
-      "type": "boolean not null",
+      "name": "employee_name",
+      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -17528,64 +19327,29 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "include_activity_summary",
-      "type": "boolean not null",
+      "name": "neutral_time_seconds",
+      "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "include_productivity",
-      "type": "boolean not null",
+      "name": "productive_time_seconds",
+      "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "include_violations",
-      "type": "boolean not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "last_sent_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "recipient_emails",
-      "type": "string[] not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "report_type",
+      "name": "recorded_date",
       "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "send_day_of_week",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "send_time",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "updated_at",
-      "type": "string not null",
+      "name": "unproductive_time_seconds",
+      "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -17596,31 +19360,31 @@
     "comment": "",
     "origin": "types.ts"
    },
-   "whatsapp_settings": {
+   "productivity_logs_partitioned_2027_02": {
     "columns": [
      {
-      "name": "access_token",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "business_account_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "company_id",
-      "type": "string | null",
+      "name": "apps_used",
+      "type": "Json | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
       "type": "string not null",
       "fk": "",
       "generated": "",
@@ -17634,29 +19398,313 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "is_active",
-      "type": "boolean not null",
+      "name": "neutral_time_seconds",
+      "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "phone_number_id",
-      "type": "string | null",
+      "name": "productive_time_seconds",
+      "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "updated_at",
+      "name": "recorded_date",
       "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "webhook_verify_token",
+      "name": "unproductive_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "productivity_logs_partitioned_2027_03": {
+    "columns": [
+     {
+      "name": "apps_used",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
       "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "neutral_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "productive_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_date",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "unproductive_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "productivity_logs_partitioned_2027_04": {
+    "columns": [
+     {
+      "name": "apps_used",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "neutral_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "productive_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_date",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "unproductive_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "productivity_logs_partitioned_2027_05": {
+    "columns": [
+     {
+      "name": "apps_used",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "neutral_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "productive_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_date",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "unproductive_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "productivity_logs_partitioned_2027_06": {
+    "columns": [
+     {
+      "name": "apps_used",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "neutral_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "productive_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_date",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "unproductive_time_seconds",
+      "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -22522,6 +24570,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261203233000_ha_failover_rto_rpo.sql"
+   },
+   {
+    "name": "trg_plan_change_requests_aplica_plano",
+    "when": "AFTER UPDATE",
+    "table": "plan_change_requests",
+    "function": "aplicar_plano_aprovado",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql"
+   },
+   {
+    "name": "trg_saved_filters_unico_padrao",
+    "when": "BEFORE INSERT OR UPDATE OF IS_DEFAULT",
+    "table": "saved_filters",
+    "function": "ensure_single_default_filter",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql"
    }
   ],
   "functions": {
@@ -22699,12 +24765,12 @@
    },
    "ensure_single_default_filter": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251219200000_saved_filters.sql",
+    "src": "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql",
     "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN IF NEW.is_default = true THEN UPDATE public.saved_filters SET is_default = false WHERE user_id = NEW.user_id AND module = NEW.module AND id != NEW.id AND is_default = true; END IF; RETURN NEW; END;",
+    "search_path": true,
+    "body": "BEGIN IF NEW.is_default THEN UPDATE public.saved_filters SET is_default = false, updated_at = now() WHERE user_id = NEW.user_id AND entity_type = NEW.entity_type AND id <> NEW.id AND is_default; END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "saved_filters"
@@ -22904,26 +24970,27 @@
     "args": "p_country_code text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "src": "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_settings RECORD; v_is_in_list BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN false; END IF; SELECT EXISTS ( SELECT 1 FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ) INTO v_is_in_list; IF v_settings.mode = 'blocklist' THEN RETURN v_is_in_list; ELSE RETURN NOT v_is_in_list; END IF; END;",
+    "body": "DECLARE v_settings RECORD; v_tem_allowlist BOOLEAN; v_liberado BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN false; END IF; IF EXISTS ( SELECT 1 FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND block_type = 'block' AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ) THEN RETURN true; END IF; IF v_settings.mode = 'blocklist' THEN RETURN false; END IF; SELECT EXISTS ( SELECT 1 FROM geo_blocks WHERE block_type = 'allow' AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ) INTO v_tem_allowlist; IF NOT v_tem_allowlist THEN RETURN false; END IF; SELECT EXISTS ( …",
     "raises": [],
     "tables": [
      "geo_blocking_settings",
      "geo_blocks",
-     "v_is_in_list",
-     "v_settings"
+     "v_liberado",
+     "v_settings",
+     "v_tem_allowlist"
     ]
    },
    "get_geo_blocking_info": {
     "args": "p_country_code text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "src": "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_settings RECORD; v_block RECORD; v_is_blocked BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN jsonb_build_object('enabled', false, 'blocked', false); END IF; SELECT * INTO v_block FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND is_active = true AND (expires_at IS NULL OR expires_at > now()) LIMIT 1; v_is_blocked := is_country_blocked(p_country_code); RETURN jsonb_build_object( 'enabled', true, 'blocked', v_is_blocked, 'mode', v_settings.mode, 'reason', v_block.reason, 'block_vpn', v_settings.block_vpn, 'block_tor', v_settings.block_tor, 'block_proxy', v_settings.block_proxy ); END …",
+    "body": "DECLARE v_settings RECORD; v_block RECORD; v_is_blocked BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN jsonb_build_object('enabled', false, 'blocked', false); END IF; SELECT * INTO v_block FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ORDER BY (block_type = 'block') DESC LIMIT 1; v_is_blocked := is_country_blocked(p_country_code); RETURN jsonb_build_object( 'enabled', true, 'blocked', v_is_blocked, 'mode', v_settings.mode, 'reason', v_block.reason, 'block_vpn', v_settings.block_vpn, 'block_tor', v_settings.block_tor, 'block_ …",
     "raises": [],
     "tables": [
      "geo_blocking_settings",
@@ -23757,16 +25824,19 @@
     ],
     "tables": []
    },
-   "Args": {
+   "aplicar_plano_aprovado": {
     "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.status <> 'approved' OR OLD.status IS NOT DISTINCT FROM 'approved' THEN RETURN NEW; END IF; IF NEW.company_id IS NOT NULL THEN UPDATE public.companies SET plan = NEW.requested_plan, updated_at = now() WHERE id = NEW.company_id; END IF; UPDATE public.subscriptions SET plan = NEW.requested_plan, status = 'active', company_id = COALESCE(NEW.company_id, company_id), current_period_start = now(), current_period_end = now() + INTERVAL '30 days', cancel_at_period_end = false, updated_at = now() WHERE user_id = NEW.user_id; IF NOT FOUND THEN INSERT INTO public.subscriptions (user_id, company_id, plan, status) VALUES (NEW.user_id, NEW.company_id, NEW.requested_plan, 'active'); END IF; RE …",
     "raises": [],
-    "tables": []
+    "tables": [
+     "companies",
+     "subscriptions"
+    ]
    },
    "Returns": {
     "args": "",
@@ -23779,7 +25849,29 @@
     "raises": [],
     "tables": []
    },
-   "record_violation_action": {
+   "Args": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "show_limit": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "show_trgm": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -25842,6 +27934,30 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261216150000_busca_ocr_historico_capturas.sql"
+   },
+   {
+    "name": "policy_acknowledgments_policy_id_idx",
+    "table": "policy_acknowledgments",
+    "columns": "policy_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql"
+   },
+   {
+    "name": "security_violations_source_idx",
+    "table": "security_violations",
+    "columns": "source",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql"
+   },
+   {
+    "name": "subscriptions_user_id_key",
+    "table": "subscriptions",
+    "columns": "user_id",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql"
    }
   ],
   "cron_jobs": [],
@@ -26075,6 +28191,11 @@
    "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql",
    "supabase/migrations/20261215140000_restaura_ranking_gamificacao_arquivado.sql",
    "supabase/migrations/20261216150000_busca_ocr_historico_capturas.sql",
+   "supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql",
+   "supabase/migrations/20261218120000_contato_sem_empresa_no_espelho.sql",
+   "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
+   "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql",
+   "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -30043,8 +32164,8 @@
     "component": "BillingSettingsPage",
     "tables_transitive": [
      "plan_change_requests",
-     "profiles",
      "subscriptions",
+     "user_companies",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -34579,8 +36700,8 @@
   },
   {
    "module": "scripts",
-   "files": 56,
-   "lines": 18122,
+   "files": 57,
+   "lines": 18303,
    "tables": [
     "a",
     "agent_keys",
@@ -34726,6 +36847,7 @@
     "scripts/sql-tests/departamento-normalizado.sql",
     "scripts/sql-tests/dsar-requests.sql",
     "scripts/sql-tests/escopo-logs-volume.sql",
+    "scripts/sql-tests/filtro-padrao-unico.sql",
     "scripts/sql-tests/ocr-placeholder.sql",
     "scripts/sql-tests/retention-fk.sql",
     "scripts/sql-tests/siem-fila.sql",
@@ -35073,7 +37195,7 @@
   {
    "module": "src/hooks",
    "files": 182,
-   "lines": 30455,
+   "lines": 30497,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -35376,7 +37498,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 9410,
+   "lines": 11691,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -35859,7 +37981,7 @@
   {
    "module": "src/test",
    "files": 148,
-   "lines": 24423,
+   "lines": 24425,
    "tables": [
     "application_rules",
     "badges",
@@ -36211,7 +38333,7 @@
   {
    "module": "supabase/functions",
    "files": 307,
-   "lines": 46634,
+   "lines": 46693,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36423,8 +38545,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 183,
-   "lines": 16411,
+   "files": 188,
+   "lines": 16681,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37568,7 +39690,6 @@
    "profiles": {
     "select": [
      "src/hooks/useLiveViewReport.ts",
-     "src/hooks/usePlanChangeRequests.ts",
      "src/hooks/useUsers.ts",
      "src/hooks/useViolationActions.ts",
      "supabase/functions/admin-remove-user/index.ts",
@@ -38160,6 +40281,7 @@
     "select": [
      "src/hooks/useAppCategories.ts",
      "src/hooks/useFeedback.ts",
+     "src/hooks/usePlanChangeRequests.ts",
      "src/hooks/useUsers.ts",
      "src/pages/admin/DLPPoliciesPage.tsx",
      "supabase/functions/admin-remove-user/index.ts",
@@ -38930,7 +41052,6 @@
     "ativo"
    ],
    "profiles": [
-    "company_id",
     "department",
     "email",
     "external_id",
@@ -39103,7 +41224,6 @@
     "resolved_by",
     "screenshot_url",
     "severity",
-    "source",
     "status",
     "violation_type"
    ],
@@ -40464,6 +42584,8 @@
    "x"
   ],
   "tables_only_in_schema": [
+   "_arquivo_gamification_leaderboard",
+   "_arquivo_productivity_metrics",
    "achievements",
    "activity_logs",
    "backup_probes",
@@ -40481,11 +42603,16 @@
    "click_logs_partitioned_2026_10",
    "click_logs_partitioned_2026_11",
    "click_logs_partitioned_2026_12",
+   "click_logs_partitioned_2027_01",
+   "click_logs_partitioned_2027_02",
+   "click_logs_partitioned_2027_03",
+   "click_logs_partitioned_2027_04",
+   "click_logs_partitioned_2027_05",
+   "click_logs_partitioned_2027_06",
    "cost_rates",
    "dr_objectives",
    "employee_locations",
    "evidence_export_items",
-   "gamification_leaderboard",
    "keystroke_logs_partitioned",
    "keystroke_logs_partitioned_2025_12",
    "keystroke_logs_partitioned_2026_01",
@@ -40499,6 +42626,13 @@
    "keystroke_logs_partitioned_2026_09",
    "keystroke_logs_partitioned_2026_10",
    "keystroke_logs_partitioned_2026_11",
+   "keystroke_logs_partitioned_2026_12",
+   "keystroke_logs_partitioned_2027_01",
+   "keystroke_logs_partitioned_2027_02",
+   "keystroke_logs_partitioned_2027_03",
+   "keystroke_logs_partitioned_2027_04",
+   "keystroke_logs_partitioned_2027_05",
+   "keystroke_logs_partitioned_2027_06",
    "mobile_activity_logs_partitioned",
    "mobile_activity_logs_partitioned_2025_12",
    "mobile_activity_logs_partitioned_2026_01",
@@ -40512,6 +42646,13 @@
    "mobile_activity_logs_partitioned_2026_09",
    "mobile_activity_logs_partitioned_2026_10",
    "mobile_activity_logs_partitioned_2026_11",
+   "mobile_activity_logs_partitioned_2026_12",
+   "mobile_activity_logs_partitioned_2027_01",
+   "mobile_activity_logs_partitioned_2027_02",
+   "mobile_activity_logs_partitioned_2027_03",
+   "mobile_activity_logs_partitioned_2027_04",
+   "mobile_activity_logs_partitioned_2027_05",
+   "mobile_activity_logs_partitioned_2027_06",
    "plan_rate_limits",
    "productivity_logs_partitioned",
    "productivity_logs_partitioned_2025_12",
@@ -40526,16 +42667,20 @@
    "productivity_logs_partitioned_2026_09",
    "productivity_logs_partitioned_2026_10",
    "productivity_logs_partitioned_2026_11",
-   "productivity_metrics",
+   "productivity_logs_partitioned_2026_12",
+   "productivity_logs_partitioned_2027_01",
+   "productivity_logs_partitioned_2027_02",
+   "productivity_logs_partitioned_2027_03",
+   "productivity_logs_partitioned_2027_04",
+   "productivity_logs_partitioned_2027_05",
+   "productivity_logs_partitioned_2027_06",
    "rate_limit_alerts",
    "rate_limit_buckets",
-   "scheduled_report_settings",
    "session_recordings",
    "sso_provider_domains",
    "sync_logs",
    "team_members",
-   "whatsapp_notification_settings",
-   "whatsapp_settings"
+   "whatsapp_notification_settings"
   ],
   "columns_unknown": [
    {
@@ -40543,36 +42688,12 @@
     "column": "role"
    },
    {
-    "table": "screen_captures",
-    "column": "ocr_cloud_ms"
-   },
-   {
-    "table": "screen_captures",
-    "column": "ocr_cloud_reason"
-   },
-   {
-    "table": "screen_captures",
-    "column": "ocr_ms"
-   },
-   {
     "table": "slack_notification_dlq",
     "column": "company_id"
    },
    {
-    "table": "security_violations",
-    "column": "source"
-   },
-   {
     "table": "employees",
     "column": "full_name"
-   },
-   {
-    "table": "policy_acknowledgments",
-    "column": "policy_id"
-   },
-   {
-    "table": "profiles",
-    "column": "company_id"
    }
   ]
  },
@@ -43945,6 +46066,10 @@
    },
    {
     "file": "src/hooks/useGeoBlocking.ts",
+    "msg": "Allowlist ativa sem nenhum país liberado: nada está sendo bloqueado. Cadastre os países permitidos."
+   },
+   {
+    "file": "src/hooks/useGeoBlocking.ts",
     "msg": "Erro ao adicionar país"
    },
    {
@@ -45800,6 +47925,10 @@
     "text": "`ingest-file-transfer`; o front apenas lê e reclassifica."
    },
    {
+    "file": "src/hooks/useGeoBlocking.ts",
+    "text": "Allowlist ligada sem nenhuma entrada 'allow' nao protege nada: a regra"
+   },
+   {
     "file": "src/hooks/useGranularPermissions.ts",
     "text": ", permission:permissions(*)\")"
    },
@@ -47150,6 +49279,14 @@
    {
     "file": "supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql",
     "text": "checagem no corpo: `has_role` nao pode ser contornada pelo chamador."
+   },
+   {
+    "file": "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
+    "text": "INTO v_settings FROM geo_blocking_settings LIMIT 1;"
+   },
+   {
+    "file": "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
+    "text": "INTO v_settings FROM geo_blocking_settings LIMIT 1;"
    }
   ],
   "db_constraints": [
@@ -47742,6 +49879,11 @@
     "table": "policy_acknowledgments",
     "column": "user_id",
     "rule": "FK → users.id on delete cascade"
+   },
+   {
+    "table": "policy_acknowledgments",
+    "column": "policy_id",
+    "rule": "FK → security_policies.id on delete set null"
    },
    {
     "table": "policy_acknowledgments",
@@ -52990,11 +55132,6 @@
    },
    {
     "table": "contatos_empresa_espelho",
-    "column": "empresa_origem_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "contatos_empresa_espelho",
     "column": "nome",
     "rule": "obrigatório"
    },
@@ -53464,6 +55601,156 @@
     "rule": "obrigatório"
    },
    {
+    "table": "click_logs_partitioned_2027_01",
+    "column": "click_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_01",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_01",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_01",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_01",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_02",
+    "column": "click_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_02",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_02",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_02",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_02",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_03",
+    "column": "click_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_03",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_03",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_03",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_03",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_04",
+    "column": "click_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_04",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_04",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_04",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_04",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_05",
+    "column": "click_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_05",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_05",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_05",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_05",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_06",
+    "column": "click_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_06",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_06",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_06",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned_2027_06",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
     "table": "departments",
     "column": "id",
     "rule": "obrigatório"
@@ -53501,16 +55788,6 @@
    {
     "table": "employee_locations",
     "column": "updated_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "gamification_leaderboard",
-    "column": "employee_name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "gamification_leaderboard",
-    "column": "id",
     "rule": "obrigatório"
    },
    {
@@ -54064,6 +56341,251 @@
     "rule": "obrigatório"
    },
    {
+    "table": "keystroke_logs_partitioned_2026_12",
+    "column": "active_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2026_12",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2026_12",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2026_12",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2026_12",
+    "column": "idle_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2026_12",
+    "column": "keystrokes_count",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2026_12",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_01",
+    "column": "active_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_01",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_01",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_01",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_01",
+    "column": "idle_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_01",
+    "column": "keystrokes_count",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_01",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_02",
+    "column": "active_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_02",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_02",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_02",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_02",
+    "column": "idle_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_02",
+    "column": "keystrokes_count",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_02",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_03",
+    "column": "active_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_03",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_03",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_03",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_03",
+    "column": "idle_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_03",
+    "column": "keystrokes_count",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_03",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_04",
+    "column": "active_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_04",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_04",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_04",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_04",
+    "column": "idle_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_04",
+    "column": "keystrokes_count",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_04",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_05",
+    "column": "active_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_05",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_05",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_05",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_05",
+    "column": "idle_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_05",
+    "column": "keystrokes_count",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_05",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_06",
+    "column": "active_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_06",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_06",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_06",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_06",
+    "column": "idle_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_06",
+    "column": "keystrokes_count",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned_2027_06",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
     "table": "mobile_activity_logs_partitioned_2025_12",
     "column": "activity_type",
     "rule": "obrigatório"
@@ -54364,6 +56886,181 @@
     "rule": "obrigatório"
    },
    {
+    "table": "mobile_activity_logs_partitioned_2026_12",
+    "column": "activity_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2026_12",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2026_12",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2026_12",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2026_12",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_01",
+    "column": "activity_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_01",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_01",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_01",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_01",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_02",
+    "column": "activity_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_02",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_02",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_02",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_02",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_03",
+    "column": "activity_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_03",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_03",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_03",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_03",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_04",
+    "column": "activity_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_04",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_04",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_04",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_04",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_05",
+    "column": "activity_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_05",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_05",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_05",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_05",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_06",
+    "column": "activity_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_06",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_06",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_06",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned_2027_06",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
     "table": "productivity_logs_partitioned_2025_12",
     "column": "created_at",
     "rule": "obrigatório"
@@ -54784,103 +57481,248 @@
     "rule": "obrigatório"
    },
    {
-    "table": "productivity_metrics",
-    "column": "active_minutes",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "productivity_metrics",
+    "table": "productivity_logs_partitioned_2026_12",
     "column": "created_at",
     "rule": "obrigatório"
    },
    {
-    "table": "productivity_metrics",
-    "column": "date",
+    "table": "productivity_logs_partitioned_2026_12",
+    "column": "employee_name",
     "rule": "obrigatório"
    },
    {
-    "table": "productivity_metrics",
+    "table": "productivity_logs_partitioned_2026_12",
     "column": "id",
     "rule": "obrigatório"
    },
    {
-    "table": "productivity_metrics",
-    "column": "idle_minutes",
+    "table": "productivity_logs_partitioned_2026_12",
+    "column": "neutral_time_seconds",
     "rule": "obrigatório"
    },
    {
-    "table": "productivity_metrics",
-    "column": "total_minutes",
+    "table": "productivity_logs_partitioned_2026_12",
+    "column": "productive_time_seconds",
     "rule": "obrigatório"
    },
    {
-    "table": "scheduled_report_settings",
+    "table": "productivity_logs_partitioned_2026_12",
+    "column": "recorded_date",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2026_12",
+    "column": "unproductive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_01",
     "column": "created_at",
     "rule": "obrigatório"
    },
    {
-    "table": "scheduled_report_settings",
-    "column": "enabled",
+    "table": "productivity_logs_partitioned_2027_01",
+    "column": "employee_name",
     "rule": "obrigatório"
    },
    {
-    "table": "scheduled_report_settings",
+    "table": "productivity_logs_partitioned_2027_01",
     "column": "id",
     "rule": "obrigatório"
    },
    {
-    "table": "scheduled_report_settings",
-    "column": "include_activity_summary",
+    "table": "productivity_logs_partitioned_2027_01",
+    "column": "neutral_time_seconds",
     "rule": "obrigatório"
    },
    {
-    "table": "scheduled_report_settings",
-    "column": "include_productivity",
+    "table": "productivity_logs_partitioned_2027_01",
+    "column": "productive_time_seconds",
     "rule": "obrigatório"
    },
    {
-    "table": "scheduled_report_settings",
-    "column": "include_violations",
+    "table": "productivity_logs_partitioned_2027_01",
+    "column": "recorded_date",
     "rule": "obrigatório"
    },
    {
-    "table": "scheduled_report_settings",
-    "column": "recipient_emails",
+    "table": "productivity_logs_partitioned_2027_01",
+    "column": "unproductive_time_seconds",
     "rule": "obrigatório"
    },
    {
-    "table": "scheduled_report_settings",
-    "column": "report_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "scheduled_report_settings",
-    "column": "send_time",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "scheduled_report_settings",
-    "column": "updated_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "whatsapp_settings",
+    "table": "productivity_logs_partitioned_2027_02",
     "column": "created_at",
     "rule": "obrigatório"
    },
    {
-    "table": "whatsapp_settings",
+    "table": "productivity_logs_partitioned_2027_02",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_02",
     "column": "id",
     "rule": "obrigatório"
    },
    {
-    "table": "whatsapp_settings",
-    "column": "is_active",
+    "table": "productivity_logs_partitioned_2027_02",
+    "column": "neutral_time_seconds",
     "rule": "obrigatório"
    },
    {
-    "table": "whatsapp_settings",
-    "column": "updated_at",
+    "table": "productivity_logs_partitioned_2027_02",
+    "column": "productive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_02",
+    "column": "recorded_date",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_02",
+    "column": "unproductive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_03",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_03",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_03",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_03",
+    "column": "neutral_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_03",
+    "column": "productive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_03",
+    "column": "recorded_date",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_03",
+    "column": "unproductive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_04",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_04",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_04",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_04",
+    "column": "neutral_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_04",
+    "column": "productive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_04",
+    "column": "recorded_date",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_04",
+    "column": "unproductive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_05",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_05",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_05",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_05",
+    "column": "neutral_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_05",
+    "column": "productive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_05",
+    "column": "recorded_date",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_05",
+    "column": "unproductive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_06",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_06",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_06",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_06",
+    "column": "neutral_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_06",
+    "column": "productive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_06",
+    "column": "recorded_date",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned_2027_06",
+    "column": "unproductive_time_seconds",
     "rule": "obrigatório"
    }
   ],
@@ -62548,6 +65390,10 @@
     "line": "const p90Idx = Math.floor(sorted.length * 0.9);"
    },
    {
+    "file": "src/hooks/useGeoBlocking.ts",
+    "line": "// do banco deixa todo mundo passar de proposito, porque bloquear 100% do"
+   },
+   {
     "file": "src/hooks/useSIEMPage.ts",
     "line": "* e `tcp://` eram aceitos no cadastro e o encaminhador descartava 100% dos"
    },
@@ -62618,6 +65464,10 @@
    {
     "file": "supabase/functions/summarize-activity/summaryRules.ts",
     "line": "* das porcentagens dos apps nunca fechava 100%."
+   },
+   {
+    "file": "supabase/functions/sync-fonte-externa/index.ts",
+    "line": "// empresa, e descarta-las apagava quase 60% da base de relacionamento."
    }
   ],
   "tests": [
@@ -78300,6 +81150,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261203233000_ha_failover_rto_rpo.sql"
+   },
+   {
+    "name": "trg_plan_change_requests_aplica_plano",
+    "when": "AFTER UPDATE",
+    "table": "plan_change_requests",
+    "function": "aplicar_plano_aprovado",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql"
+   },
+   {
+    "name": "trg_saved_filters_unico_padrao",
+    "when": "BEFORE INSERT OR UPDATE OF IS_DEFAULT",
+    "table": "saved_filters",
+    "function": "ensure_single_default_filter",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql"
    }
   ],
   "db_functions": {
@@ -78477,12 +81345,12 @@
    },
    "ensure_single_default_filter": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251219200000_saved_filters.sql",
+    "src": "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql",
     "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN IF NEW.is_default = true THEN UPDATE public.saved_filters SET is_default = false WHERE user_id = NEW.user_id AND module = NEW.module AND id != NEW.id AND is_default = true; END IF; RETURN NEW; END;",
+    "search_path": true,
+    "body": "BEGIN IF NEW.is_default THEN UPDATE public.saved_filters SET is_default = false, updated_at = now() WHERE user_id = NEW.user_id AND entity_type = NEW.entity_type AND id <> NEW.id AND is_default; END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "saved_filters"
@@ -78682,26 +81550,27 @@
     "args": "p_country_code text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "src": "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_settings RECORD; v_is_in_list BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN false; END IF; SELECT EXISTS ( SELECT 1 FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ) INTO v_is_in_list; IF v_settings.mode = 'blocklist' THEN RETURN v_is_in_list; ELSE RETURN NOT v_is_in_list; END IF; END;",
+    "body": "DECLARE v_settings RECORD; v_tem_allowlist BOOLEAN; v_liberado BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN false; END IF; IF EXISTS ( SELECT 1 FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND block_type = 'block' AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ) THEN RETURN true; END IF; IF v_settings.mode = 'blocklist' THEN RETURN false; END IF; SELECT EXISTS ( SELECT 1 FROM geo_blocks WHERE block_type = 'allow' AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ) INTO v_tem_allowlist; IF NOT v_tem_allowlist THEN RETURN false; END IF; SELECT EXISTS ( …",
     "raises": [],
     "tables": [
      "geo_blocking_settings",
      "geo_blocks",
-     "v_is_in_list",
-     "v_settings"
+     "v_liberado",
+     "v_settings",
+     "v_tem_allowlist"
     ]
    },
    "get_geo_blocking_info": {
     "args": "p_country_code text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
+    "src": "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_settings RECORD; v_block RECORD; v_is_blocked BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN jsonb_build_object('enabled', false, 'blocked', false); END IF; SELECT * INTO v_block FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND is_active = true AND (expires_at IS NULL OR expires_at > now()) LIMIT 1; v_is_blocked := is_country_blocked(p_country_code); RETURN jsonb_build_object( 'enabled', true, 'blocked', v_is_blocked, 'mode', v_settings.mode, 'reason', v_block.reason, 'block_vpn', v_settings.block_vpn, 'block_tor', v_settings.block_tor, 'block_proxy', v_settings.block_proxy ); END …",
+    "body": "DECLARE v_settings RECORD; v_block RECORD; v_is_blocked BOOLEAN; BEGIN SELECT * INTO v_settings FROM geo_blocking_settings LIMIT 1; IF v_settings IS NULL OR NOT v_settings.enabled THEN RETURN jsonb_build_object('enabled', false, 'blocked', false); END IF; SELECT * INTO v_block FROM geo_blocks WHERE country_code = UPPER(p_country_code) AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ORDER BY (block_type = 'block') DESC LIMIT 1; v_is_blocked := is_country_blocked(p_country_code); RETURN jsonb_build_object( 'enabled', true, 'blocked', v_is_blocked, 'mode', v_settings.mode, 'reason', v_block.reason, 'block_vpn', v_settings.block_vpn, 'block_tor', v_settings.block_tor, 'block_ …",
     "raises": [],
     "tables": [
      "geo_blocking_settings",
@@ -79535,16 +82404,19 @@
     ],
     "tables": []
    },
-   "Args": {
+   "aplicar_plano_aprovado": {
     "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.status <> 'approved' OR OLD.status IS NOT DISTINCT FROM 'approved' THEN RETURN NEW; END IF; IF NEW.company_id IS NOT NULL THEN UPDATE public.companies SET plan = NEW.requested_plan, updated_at = now() WHERE id = NEW.company_id; END IF; UPDATE public.subscriptions SET plan = NEW.requested_plan, status = 'active', company_id = COALESCE(NEW.company_id, company_id), current_period_start = now(), current_period_end = now() + INTERVAL '30 days', cancel_at_period_end = false, updated_at = now() WHERE user_id = NEW.user_id; IF NOT FOUND THEN INSERT INTO public.subscriptions (user_id, company_id, plan, status) VALUES (NEW.user_id, NEW.company_id, NEW.requested_plan, 'active'); END IF; RE …",
     "raises": [],
-    "tables": []
+    "tables": [
+     "companies",
+     "subscriptions"
+    ]
    },
    "Returns": {
     "args": "",
@@ -79557,7 +82429,29 @@
     "raises": [],
     "tables": []
    },
-   "record_violation_action": {
+   "Args": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "show_limit": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "show_trgm": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -79975,6 +82869,10 @@
    {
     "file": "src/hooks/usePlanChangeRequests.ts",
     "limit": "200"
+   },
+   {
+    "file": "src/hooks/usePolicyAckPendings.ts",
+    "limit": "1000"
    },
    {
     "file": "src/hooks/useRateLimitLogs.ts",
@@ -81774,6 +84672,20 @@
    "user_in_company"
   ],
   "matrix": {
+   "_arquivo_gamification_leaderboard": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "_arquivo_productivity_metrics": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "achievements": {
     "rls": "enabled",
     "SELECT": [],
@@ -82109,6 +85021,48 @@
     "DELETE": []
    },
    "click_logs_partitioned_2026_12": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "click_logs_partitioned_2027_01": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "click_logs_partitioned_2027_02": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "click_logs_partitioned_2027_03": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "click_logs_partitioned_2027_04": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "click_logs_partitioned_2027_05": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "click_logs_partitioned_2027_06": {
     "rls": "não encontrado",
     "SELECT": [],
     "INSERT": [],
@@ -82683,15 +85637,6 @@
     "UPDATE": [],
     "DELETE": []
    },
-   "gamification_leaderboard": {
-    "rls": "enabled",
-    "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR employee_id IN ( SELECT e.id FROM public.employees e WHERE e.company"
-    ],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
-   },
    "geo_blocking_settings": {
     "rls": "enabled",
     "SELECT": [
@@ -82949,6 +85894,55 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "keystroke_logs_partitioned_2026_12": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "keystroke_logs_partitioned_2027_01": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "keystroke_logs_partitioned_2027_02": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "keystroke_logs_partitioned_2027_03": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "keystroke_logs_partitioned_2027_04": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "keystroke_logs_partitioned_2027_05": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "keystroke_logs_partitioned_2027_06": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "live_view_audit": {
     "rls": "enabled",
     "SELECT": [
@@ -83131,6 +86125,55 @@
     "DELETE": []
    },
    "mobile_activity_logs_partitioned_2026_11": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "mobile_activity_logs_partitioned_2026_12": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "mobile_activity_logs_partitioned_2027_01": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "mobile_activity_logs_partitioned_2027_02": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "mobile_activity_logs_partitioned_2027_03": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "mobile_activity_logs_partitioned_2027_04": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "mobile_activity_logs_partitioned_2027_05": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "mobile_activity_logs_partitioned_2027_06": {
     "rls": "não encontrado",
     "SELECT": [],
     "INSERT": [],
@@ -83442,11 +86485,51 @@
     "UPDATE": [],
     "DELETE": []
    },
-   "productivity_metrics": {
-    "rls": "enabled",
-    "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR employee_id IN ( SELECT e.id FROM public.employees e WHERE e.company"
-    ],
+   "productivity_logs_partitioned_2026_12": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "productivity_logs_partitioned_2027_01": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "productivity_logs_partitioned_2027_02": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "productivity_logs_partitioned_2027_03": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "productivity_logs_partitioned_2027_04": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "productivity_logs_partitioned_2027_05": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "productivity_logs_partitioned_2027_06": {
+    "rls": "não encontrado",
+    "SELECT": [],
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
@@ -83723,22 +86806,6 @@
      "authenticated: user_id = auth.uid()",
      "public: auth.uid() = user_id",
      "authenticated: auth.uid() = user_id"
-    ]
-   },
-   "scheduled_report_settings": {
-    "rls": "enabled",
-    "SELECT": [
-     "public: public.has_role(auth.uid(), 'admin')",
-     "public: public.has_role(auth.uid(), 'admin')"
-    ],
-    "INSERT": [
-     "public: public.has_role(auth.uid(), 'admin')"
-    ],
-    "UPDATE": [
-     "public: public.has_role(auth.uid(), 'admin')"
-    ],
-    "DELETE": [
-     "public: public.has_role(auth.uid(), 'admin')"
     ]
    },
    "scheduled_reports": {
@@ -84305,22 +87372,6 @@
     ],
     "DELETE": []
    },
-   "whatsapp_settings": {
-    "rls": "enabled",
-    "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR company_id IS NOT DISTINCT FROM public.get_user_company_id(auth.uid())",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ],
-    "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ],
-    "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ],
-    "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ]
-   },
    "whatsapp_templates": {
     "rls": "enabled",
     "SELECT": [
@@ -84545,6 +87596,7 @@
   ],
   "security_definer_fns": [
    "add_employee_points",
+   "aplicar_plano_aprovado",
    "assert_company_access",
    "audit_chain_status",
    "audit_logs_seal",
@@ -87388,11 +90440,10 @@
    "focus_settings",
    "benchmark_settings",
    "process_mining_settings",
-   "product_feedback",
-   "whatsapp_settings"
+   "product_feedback"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.31,
+  "tenant_cov": 0.27,
   "soft_delete": [
    [
     "agent_keys",
@@ -87520,10 +90571,6 @@
    ],
    [
     "geo_blocks",
-    "is_active"
-   ],
-   [
-    "whatsapp_settings",
     "is_active"
    ]
   ],
@@ -88031,6 +91078,12 @@
    "colaboradores_espelho": [],
    "produtos_espelho": [],
    "produto_tecnicas_espelho": [],
+   "_arquivo_gamification_leaderboard": [
+    "updated_at"
+   ],
+   "_arquivo_productivity_metrics": [
+    "created_at"
+   ],
    "achievements": [
     "created_at"
    ],
@@ -88073,14 +91126,29 @@
    "click_logs_partitioned_2026_12": [
     "created_at"
    ],
+   "click_logs_partitioned_2027_01": [
+    "created_at"
+   ],
+   "click_logs_partitioned_2027_02": [
+    "created_at"
+   ],
+   "click_logs_partitioned_2027_03": [
+    "created_at"
+   ],
+   "click_logs_partitioned_2027_04": [
+    "created_at"
+   ],
+   "click_logs_partitioned_2027_05": [
+    "created_at"
+   ],
+   "click_logs_partitioned_2027_06": [
+    "created_at"
+   ],
    "departments": [
     "created_at",
     "updated_at"
    ],
    "employee_locations": [
-    "updated_at"
-   ],
-   "gamification_leaderboard": [
     "updated_at"
    ],
    "geo_blocking_settings": [
@@ -88132,6 +91200,27 @@
    "keystroke_logs_partitioned_2026_11": [
     "created_at"
    ],
+   "keystroke_logs_partitioned_2026_12": [
+    "created_at"
+   ],
+   "keystroke_logs_partitioned_2027_01": [
+    "created_at"
+   ],
+   "keystroke_logs_partitioned_2027_02": [
+    "created_at"
+   ],
+   "keystroke_logs_partitioned_2027_03": [
+    "created_at"
+   ],
+   "keystroke_logs_partitioned_2027_04": [
+    "created_at"
+   ],
+   "keystroke_logs_partitioned_2027_05": [
+    "created_at"
+   ],
+   "keystroke_logs_partitioned_2027_06": [
+    "created_at"
+   ],
    "mobile_activity_logs_partitioned_2025_12": [
     "created_at"
    ],
@@ -88166,6 +91255,27 @@
     "created_at"
    ],
    "mobile_activity_logs_partitioned_2026_11": [
+    "created_at"
+   ],
+   "mobile_activity_logs_partitioned_2026_12": [
+    "created_at"
+   ],
+   "mobile_activity_logs_partitioned_2027_01": [
+    "created_at"
+   ],
+   "mobile_activity_logs_partitioned_2027_02": [
+    "created_at"
+   ],
+   "mobile_activity_logs_partitioned_2027_03": [
+    "created_at"
+   ],
+   "mobile_activity_logs_partitioned_2027_04": [
+    "created_at"
+   ],
+   "mobile_activity_logs_partitioned_2027_05": [
+    "created_at"
+   ],
+   "mobile_activity_logs_partitioned_2027_06": [
     "created_at"
    ],
    "productivity_logs_partitioned_2025_12": [
@@ -88204,17 +91314,26 @@
    "productivity_logs_partitioned_2026_11": [
     "created_at"
    ],
-   "productivity_metrics": [
+   "productivity_logs_partitioned_2026_12": [
     "created_at"
    ],
-   "scheduled_report_settings": [
-    "created_at",
-    "created_by",
-    "updated_at"
+   "productivity_logs_partitioned_2027_01": [
+    "created_at"
    ],
-   "whatsapp_settings": [
-    "created_at",
-    "updated_at"
+   "productivity_logs_partitioned_2027_02": [
+    "created_at"
+   ],
+   "productivity_logs_partitioned_2027_03": [
+    "created_at"
+   ],
+   "productivity_logs_partitioned_2027_04": [
+    "created_at"
+   ],
+   "productivity_logs_partitioned_2027_05": [
+    "created_at"
+   ],
+   "productivity_logs_partitioned_2027_06": [
+    "created_at"
    ]
   },
   "pii": [
@@ -88453,6 +91572,62 @@
    [
     "mobile_activity_logs_partitioned_2026_11",
     "longitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2026_12",
+    "latitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2026_12",
+    "longitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_01",
+    "latitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_01",
+    "longitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_02",
+    "latitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_02",
+    "longitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_03",
+    "latitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_03",
+    "longitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_04",
+    "latitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_04",
+    "longitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_05",
+    "latitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_05",
+    "longitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_06",
+    "latitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned_2027_06",
+    "longitude"
    ]
   ],
   "money_float": [],
@@ -88508,7 +91683,7 @@
     "numeric(10,"
    ],
    [
-    "productivity_metrics",
+    "_arquivo_productivity_metrics",
     "total_minutes",
     "number"
    ]
@@ -88693,42 +91868,12 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `ocr_cloud_ms` usada no código não existe no schema de `screen_captures`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `ocr_cloud_reason` usada no código não existe no schema de `screen_captures`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `ocr_ms` usada no código não existe no schema de `screen_captures`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `company_id` usada no código não existe no schema de `slack_notification_dlq`",
     "where": []
    },
    {
     "kind": "coluna",
-    "msg": "coluna `source` usada no código não existe no schema de `security_violations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `full_name` usada no código não existe no schema de `employees`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `policy_id` usada no código não existe no schema de `policy_acknowledgments`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `company_id` usada no código não existe no schema de `profiles`",
     "where": []
    },
    {
@@ -89225,7 +92370,7 @@
    "`evidence_exports.status` tem valores ['adulterado', 'pendente', 'selado', 'verificado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`fonte_sync_runs.status` tem valores ['em_andamento', 'falha', 'parcial', 'sucesso'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "187/210 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `profiles`, `user_roles`, `security_policies`, `application_rules`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `productivity_logs`, `screen_captures`, `monitoring_settings`, `agent_keys`, `violation_rules` …",
+   "212/235 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `profiles`, `user_roles`, `security_policies`, `application_rules`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `productivity_logs`, `screen_captures`, `monitoring_settings`, `agent_keys`, `violation_rules` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -91981,6 +95126,10 @@
   "scripts/sql-tests/escopo-logs-volume.sql": {
    "path": "scripts/sql-tests/escopo-logs-volume.sql",
    "lines": 350
+  },
+  "scripts/sql-tests/filtro-padrao-unico.sql": {
+   "path": "scripts/sql-tests/filtro-padrao-unico.sql",
+   "lines": 181
   },
   "scripts/sql-tests/ocr-placeholder.sql": {
    "path": "scripts/sql-tests/ocr-placeholder.sql",
@@ -97295,7 +100444,7 @@
   },
   "src/hooks/useComplianceFrameworks.ts": {
    "path": "src/hooks/useComplianceFrameworks.ts",
-   "lines": 645,
+   "lines": 644,
    "exports": [
     "type EvidenceStatus",
     "interface Framework",
@@ -97434,8 +100583,9 @@
     "security_violations": [
      "company_id",
      "id",
-     "source",
-     "status"
+     "policy_name",
+     "status",
+     "violation_type"
     ],
     "user_known_devices": [
      "id"
@@ -99960,7 +103110,7 @@
   },
   "src/hooks/useGeoBlocking.ts": {
    "path": "src/hooks/useGeoBlocking.ts",
-   "lines": 222,
+   "lines": 249,
    "exports": [
     "interface GeoBlock",
     "interface GeoBlockingSettings",
@@ -100006,14 +103156,21 @@
     ]
    },
    "errors": [
+    "Allowlist ativa sem nenhum país liberado: nada está sendo bloqueado. Cadastre os países permitidos.",
     "Erro ao adicionar país",
     "Erro ao atualizar configurações",
     "Erro ao atualizar status",
     "Erro ao remover país",
     "País já está na lista"
    ],
+   "rule_comments": [
+    "Allowlist ligada sem nenhuma entrada 'allow' nao protege nada: a regra"
+   ],
    "hooks": [
     "useGeoBlocking"
+   ],
+   "percents": [
+    "// do banco deixa todo mundo passar de proposito, porque bloquear 100% do"
    ],
    "pagination": [
     "1"
@@ -101858,7 +105015,7 @@
   },
   "src/hooks/usePlanChangeRequests.ts": {
    "path": "src/hooks/usePlanChangeRequests.ts",
-   "lines": 208,
+   "lines": 209,
    "exports": [
     "type PlanKey",
     "type PlanRequestStatus",
@@ -101875,7 +105032,7 @@
      "op": "select"
     },
     {
-     "table": "profiles",
+     "table": "user_companies",
      "op": "select"
     },
     {
@@ -101901,9 +105058,9 @@
      "status",
      "user_id"
     ],
-    "profiles": [
+    "user_companies": [
      "company_id",
-     "id"
+     "user_id"
     ]
    },
    "errors": [
@@ -102016,7 +105173,7 @@
   },
   "src/hooks/usePolicyAckPendings.ts": {
    "path": "src/hooks/usePolicyAckPendings.ts",
-   "lines": 208,
+   "lines": 223,
    "exports": [
     "const POLICY_ACK_PENDING_QUERY_KEY",
     "interface PendingAckPolicy",
@@ -102047,6 +105204,10 @@
     {
      "table": "policy_exemptions",
      "op": "select"
+    },
+    {
+     "table": "policy_acknowledgments",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -102064,6 +105225,7 @@
     "policy_acknowledgments": [
      "acknowledged_at",
      "employee_name",
+     "id",
      "policy_id"
     ],
     "policy_exemptions": [
@@ -102104,6 +105266,9 @@
    ],
    "side_effects": [
     "invoke("
+   ],
+   "pagination": [
+    "1000"
    ]
   },
   "src/hooks/usePolicyAcknowledgments.ts": {
@@ -105517,7 +108682,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9339,
+   "lines": 11620,
    "exports": [
     "type Json",
     "type Database",
@@ -113069,7 +116234,7 @@
   },
   "src/test/plan-change-requests.test.tsx": {
    "path": "src/test/plan-change-requests.test.tsx",
-   "lines": 186,
+   "lines": 188,
    "is_test": true,
    "tests": [
     "usePlanChangeRequests",
@@ -117133,7 +120298,7 @@
   },
   "supabase/functions/_shared/lgpdPurge.ts": {
    "path": "supabase/functions/_shared/lgpdPurge.ts",
-   "lines": 130,
+   "lines": 134,
    "exports": [
     "const TELEMETRIA_POR_NOME",
     "const TELEMETRIA_POR_ID",
@@ -117145,7 +120310,7 @@
   },
   "supabase/functions/_shared/lgpdPurge_test.ts": {
    "path": "supabase/functions/_shared/lgpdPurge_test.ts",
-   "lines": 125,
+   "lines": 126,
    "rule_comments": [
     "A distincao importa: erro de FK ou de permissao TEM de continuar sendo falha,"
    ]
@@ -125654,7 +128819,7 @@
   },
   "supabase/functions/sync-fonte-externa/index.ts": {
    "path": "supabase/functions/sync-fonte-externa/index.ts",
-   "lines": 464,
+   "lines": 468,
    "tables": [
     {
      "table": "fonte_sync_runs",
@@ -125731,15 +128896,19 @@
     "* O erro do `upsert` NAO pode ser engolido: um lote inteiro de 500 linhas cai",
     "(JSONB array), obrigando o Sentinela a reimplementar a regra de negocio"
    ],
+   "percents": [
+    "// empresa, e descarta-las apagava quase 60% da base de relacionamento."
+   ],
    "uses_service_role": true
   },
   "supabase/functions/sync-fonte-externa/syncRules.ts": {
    "path": "supabase/functions/sync-fonte-externa/syncRules.ts",
-   "lines": 56,
+   "lines": 77,
    "exports": [
     "function paraTexto",
     "function mascararCpf",
     "function cpfPlausivel",
+    "function nomeDoContato",
     "const FONTES_VALIDAS",
     "type Fonte",
     "function fonteValida",
@@ -125765,7 +128934,7 @@
   },
   "supabase/functions/sync-fonte-externa/syncRules_test.ts": {
    "path": "supabase/functions/sync-fonte-externa/syncRules_test.ts",
-   "lines": 84
+   "lines": 113
   },
   "supabase/functions/sync-whatsapp-templates/index.ts": {
    "path": "supabase/functions/sync-whatsapp-templates/index.ts",
@@ -127226,13 +130395,102 @@
   "supabase/migrations/20261216150000_busca_ocr_historico_capturas.sql": {
    "path": "supabase/migrations/20261216150000_busca_ocr_historico_capturas.sql",
    "lines": 20
+  },
+  "supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql": {
+   "path": "supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql",
+   "lines": 21
+  },
+  "supabase/migrations/20261218120000_contato_sem_empresa_no_espelho.sql": {
+   "path": "supabase/migrations/20261218120000_contato_sem_empresa_no_espelho.sql",
+   "lines": 13
+  },
+  "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql": {
+   "path": "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
+   "lines": 122,
+   "rule_comments": [
+    "INTO v_settings FROM geo_blocking_settings LIMIT 1;",
+    "INTO v_settings FROM geo_blocking_settings LIMIT 1;"
+   ]
+  },
+  "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql": {
+   "path": "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql",
+   "lines": 72
+  },
+  "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql": {
+   "path": "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql",
+   "lines": 42
   }
  },
  "git": {
-  "sha": "f42950793c3c5629bff78e1fb1f4526582c5b9c8",
+  "sha": "5566e1d5506d11dd3668e65ffc2727dced207412",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "5566e1d55",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(banco): aprovar mudança de plano passa a aplicar o plano (#810)",
+    "files": [
+     "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql"
+    ]
+   },
+   {
+    "sha": "8d852dc32",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(banco): termina a regra de um filtro padrão por entidade (#812)",
+    "files": [
+     "scripts/sql-tests/README.md",
+     "scripts/sql-tests/filtro-padrao-unico.sql",
+     "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql"
+    ]
+   },
+   {
+    "sha": "a6a146ad9",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): geobloqueio respeita block_type e nao bloqueia o mundo (#805)",
+    "files": [
+     "src/hooks/useGeoBlocking.ts",
+     "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql"
+    ]
+   },
+   {
+    "sha": "566a045b3",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix: espelha contato sem empresa e usa first_name como nome (#798)",
+    "files": [
+     "supabase/functions/sync-fonte-externa/index.ts",
+     "supabase/functions/sync-fonte-externa/syncRules.ts",
+     "supabase/functions/sync-fonte-externa/syncRules_test.ts",
+     "supabase/migrations/20261218120000_contato_sem_empresa_no_espelho.sql"
+    ]
+   },
+   {
+    "sha": "9d8ea6797",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(banco): adiciona colunas ausentes e regenera types.ts do schema real (#787)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/schema-drift-baseline.json",
+     "src/hooks/useComplianceFrameworks.ts",
+     "src/hooks/useDisasterRecovery.ts",
+     "src/hooks/useFocusTime.ts",
+     "src/hooks/usePlanChangeRequests.ts",
+     "src/hooks/usePolicyAckPendings.ts",
+     "src/hooks/useRateLimit.ts",
+     "src/integrations/supabase/types.ts",
+     "src/test/plan-change-requests.test.tsx",
+     "src/test/rate-limit-front-consume.test.tsx",
+     "supabase/functions/_shared/lgpdPurge.ts",
+     "supabase/functions/_shared/lgpdPurge_test.ts",
+     "supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql"
+    ]
+   },
    {
     "sha": "f42950793",
     "date": "2026-12-18",
@@ -127589,101 +130847,24 @@
      "src/hooks/__tests__/useAlert.test.tsx",
      "src/hooks/useAlert.ts"
     ]
-   },
-   {
-    "sha": "b5b9f1250",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat: liga a pagina de webhooks nos hooks que estavam orfaos e corrige 3 contratos (#773)",
-    "files": [
-     "scripts/ci/orphan-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/hooks/useWebhooks.ts",
-     "src/pages/WebhooksPage.tsx",
-     "src/services/__tests__/webhookService.test.ts",
-     "src/services/webhookService.ts"
-    ]
-   },
-   {
-    "sha": "9dfaddc1a",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat: reaproveita o sparkline do StatsCard orfao nos cards do dashboard (#772)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/Cards/StatsCard.tsx",
-     "src/components/StatCard.tsx",
-     "src/components/__tests__/StatCard.sparkline.test.tsx",
-     "src/components/charts/Sparkline.tsx",
-     "src/pages/DashboardPage.tsx"
-    ]
-   },
-   {
-    "sha": "3612f67d9",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "test(slack-dlq-bulk-replay): cobre o lote de reenvio da fila do Slack (#771)",
-    "files": [
-     "supabase/functions/slack-dlq-bulk-replay/behavior_test.ts",
-     "supabase/functions/slack-dlq-bulk-replay/index.ts",
-     "supabase/functions/slack-dlq-bulk-replay/test_stubs/cors.ts",
-     "supabase/functions/slack-dlq-bulk-replay/test_stubs/db.ts",
-     "supabase/functions/slack-dlq-bulk-replay/test_stubs/import_map.json",
-     "supabase/functions/slack-dlq-bulk-replay/test_stubs/serve.ts",
-     "supabase/functions/slack-dlq-bulk-replay/test_stubs/supabase_js.ts",
-     "supabase/functions/slack-dlq-bulk-replay/test_stubs/zod.ts"
-    ]
-   },
-   {
-    "sha": "9f064e4b8",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(pending-employee-violations): nao entrega nome de outro colaborador ao agente (#770)",
-    "files": [
-     "supabase/functions/pending-employee-violations/behavior_test.ts",
-     "supabase/functions/pending-employee-violations/index.ts",
-     "supabase/functions/pending-employee-violations/test_stubs/db.ts",
-     "supabase/functions/pending-employee-violations/test_stubs/import_map.json",
-     "supabase/functions/pending-employee-violations/test_stubs/serve.ts",
-     "supabase/functions/pending-employee-violations/test_stubs/supabase_js.ts",
-     "supabase/functions/pending-employee-violations/test_stubs/zod.ts"
-    ]
-   },
-   {
-    "sha": "ef3324224",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(agent-collector): captura acima de 4K nao derruba mais o evento e chave colada volta a autenticar (#769)",
-    "files": [
-     "supabase/functions/agent-collector/behavior_test.ts",
-     "supabase/functions/agent-collector/collectorRules.ts",
-     "supabase/functions/agent-collector/collectorRules_test.ts",
-     "supabase/functions/agent-collector/index.ts",
-     "supabase/functions/agent-collector/test_stubs/db.ts",
-     "supabase/functions/agent-collector/test_stubs/import_map.json",
-     "supabase/functions/agent-collector/test_stubs/serve.ts",
-     "supabase/functions/agent-collector/test_stubs/supabase_js.ts",
-     "supabase/functions/agent-collector/test_stubs/zod.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "scripts/ci/orphan-baseline.json",
-    5
-   ],
    [
     "scripts/ci/eslint-baseline.json",
     4
    ],
    [
-    "scripts/ci/prettier-baseline.json",
+    "scripts/ci/orphan-baseline.json",
     4
    ],
    [
     "deno.lock",
     3
+   ],
+   [
+    "supabase/functions/sync-fonte-externa/index.ts",
+    2
    ],
    [
     "src/components/ui/__tests__/button-loading.test.tsx",
@@ -127695,14 +130876,6 @@
    ],
    [
     "supabase/functions/admin-remove-user/test_stubs/zod.ts",
-    2
-   ],
-   [
-    "supabase/functions/agent-collector/test_stubs/import_map.json",
-    2
-   ],
-   [
-    "supabase/functions/agent-collector/test_stubs/zod.ts",
     2
    ],
    [
@@ -127718,10 +130891,6 @@
     2
    ],
    [
-    "supabase/functions/agent-collector/index.ts",
-    2
-   ],
-   [
     "docs/auditoria/orfaos-src.json",
     2
    ],
@@ -127734,19 +130903,31 @@
     2
    ],
    [
-    "supabase/functions/agent-collector/behavior_test.ts",
+    "scripts/ci/prettier-baseline.json",
     2
    ],
    [
-    "src/hooks/useSkipLinks.tsx",
+    "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql",
     1
    ],
    [
-    "src/hooks/useFontesEspelho.ts",
+    "scripts/sql-tests/README.md",
     1
    ],
    [
-    "src/pages/FontesSincronizacaoPage.tsx",
+    "scripts/sql-tests/filtro-padrao-unico.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql",
+    1
+   ],
+   [
+    "src/hooks/useGeoBlocking.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
     1
    ]
   ]

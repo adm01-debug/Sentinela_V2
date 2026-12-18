@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f42950793c` · branch `main` · 2026-12-18 10:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5566e1d550` · branch `main` · 2026-12-18 10:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -435,6 +435,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ai_analysis_reports` | `generated_by` | FK → users.id |
 | `ai_analysis_reports` | `created_at` | default now() |
 | `policy_acknowledgments` | `user_id` | FK → users.id on delete cascade |
+| `policy_acknowledgments` | `policy_id` | FK → security_policies.id on delete set null |
 | `policy_acknowledgments` | `acknowledged_at` | obrigatório |
 | `policy_acknowledgments` | `employee_name` | obrigatório |
 | `policy_acknowledgments` | `id` | obrigatório |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `message_templates` | `is_default` | default false |
 | `message_templates` | `is_active` | default true |
 | `message_templates` | `created_by` | FK → users.id |
-| `message_templates` | `created_at` | default now() |
-| … +1246 linhas — lista completa em `context.json` | | |
+| … +1387 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -691,6 +691,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_log_company_region_change | AFTER INSERT OR UPDATE | `company_regions` | `log_company_region_change` |  |
 | trg_log_company_region_delete | AFTER DELETE | `company_regions` | `log_company_region_change` |  |
 | trg_dr_fill_metrics | BEFORE INSERT OR UPDATE | `dr_drills` | `dr_fill_metrics` |  |
+| trg_plan_change_requests_aplica_plano | AFTER UPDATE | `plan_change_requests` | `aplicar_plano_aprovado` |  |
+| trg_saved_filters_unico_padrao | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -2293,6 +2295,7 @@ _nenhum item encontrado_
 | `const distance = Math.min(diff * 0.5, maxPull);` | `src/components/ui/PullToRefresh.tsx` |
 | `// STATUS BADGE — 100% semantic tokens` | `src/components/ui/StatusBadge.tsx` |
 | `const p90Idx = Math.floor(sorted.length * 0.9);` | `src/hooks/useDisputeMetrics.ts` |
+| `// do banco deixa todo mundo passar de proposito, porque bloquear 100% do` | `src/hooks/useGeoBlocking.ts` |
 | `* e `tcp://` eram aceitos no cadastro e o encaminhador descartava 100% dos` | `src/hooks/useSIEMPage.ts` |
 | `(e) => e.currentActiveDays > 0 && e.currentActiveDays < Math.max(2, Math.floor(days * 0.4)),` | `src/hooks/useWeeklyProductivityInsights.ts` |
 | `description: `Menos de ${Math.floor(days * 0.4)} dias ativos no período.`,` | `src/hooks/useWeeklyProductivityInsights.ts` |
@@ -2311,6 +2314,7 @@ _nenhum item encontrado_
 | `* A comparacao era `funcionariosComPoucaAtividade > total * 0.2`, usando` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | `// entra no denominador e a soma nunca fecha 100%.` | `supabase/functions/summarize-activity/index.ts` |
 | `* das porcentagens dos apps nunca fechava 100%.` | `supabase/functions/summarize-activity/summaryRules.ts` |
+| `// empresa, e descarta-las apagava quase 60% da base de relacionamento.` | `supabase/functions/sync-fonte-externa/index.ts` |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -2749,6 +2753,7 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useOvertimeRequests.ts` |
 | 20 | `src/hooks/usePlanChangeRequests.ts` |
 | 200 | `src/hooks/usePlanChangeRequests.ts` |
+| 1000 | `src/hooks/usePolicyAckPendings.ts` |
 | 200 | `src/hooks/useRateLimitLogs.ts` |
 | 500 | `src/hooks/useRateLimitLogs.ts` |
 | 100 | `src/hooks/useRealtimeActivity.ts` |
@@ -3037,6 +3042,7 @@ _nenhum item encontrado_
 | Erro ao conceder badge | `src/hooks/useGamification.ts` |
 | Erro ao conceder pontos | `src/hooks/useGamification.ts` |
 | Funcionário já possui este badge | `src/hooks/useGamification.ts` |
+| Allowlist ativa sem nenhum país liberado: nada está sendo bloqueado. Cadastre os países permitidos. | `src/hooks/useGeoBlocking.ts` |
 | Erro ao adicionar país | `src/hooks/useGeoBlocking.ts` |
 | Erro ao atualizar configurações | `src/hooks/useGeoBlocking.ts` |
 | Erro ao atualizar status | `src/hooks/useGeoBlocking.ts` |
@@ -3101,8 +3107,7 @@ _nenhum item encontrado_
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| Revise o conector | `src/hooks/useSIEMPage.ts` |
-| … +296 linhas — lista completa em `context.json` | |
+| … +297 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3598,6 +3603,7 @@ _nenhum item encontrado_
 | tem esse pedido na fila, e reabrir reiniciaria o prazo legal. | `src/hooks/useDsarRequests.ts` |
 | "open" junta os dois status em que o prazo corre: e a fila de trabalho. | `src/hooks/useDsarRequests.ts` |
 | `ingest-file-transfer`; o front apenas lê e reclassifica. | `src/hooks/useFileTransfers.ts` |
+| Allowlist ligada sem nenhuma entrada 'allow' nao protege nada: a regra | `src/hooks/useGeoBlocking.ts` |
 | , permission:permissions(*)") | `src/hooks/useGranularPermissions.ts` |
 | Toggle permission for role | `src/hooks/useGranularPermissions.ts` |
 | Check if current user has permission | `src/hooks/useGranularPermissions.ts` |
@@ -3838,5 +3844,4 @@ _nenhum item encontrado_
 | Somente admin resolve contestacao (policy RLS "Admins can update disputes" | `supabase/functions/notify-dispute-decision/index.ts` |
 | ele mesmo tem depois da validacao; o que importa e nao seguir adiante | `supabase/functions/ocr-screenshot/behavior_test.ts` |
 | 5 MB de binario viram ~6,7 MB de base64; um byte a mais ja deve estourar. | `supabase/functions/ocr-screenshot/behavior_test.ts` |
-| Validation Schemas | `supabase/functions/ocr-screenshot/index.ts` |
-| … +97 linhas — lista completa em `context.json` | |
+| … +100 linhas — lista completa em `context.json` | |

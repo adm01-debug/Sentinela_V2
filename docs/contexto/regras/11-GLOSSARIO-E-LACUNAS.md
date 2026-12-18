@@ -1,12 +1,14 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f42950793c` · branch `main` · 2026-12-18 10:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5566e1d550` · branch `main` · 2026-12-18 10:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
 
 | Termo | Significado / valores | Tamanho | Origem |
 |---|---|---|---|
+| `_arquivo_gamification_leaderboard` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
+| `_arquivo_productivity_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `achievements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `activity_logs` | OBSOLETA: segunda trilha de auditoria criada em 20260102000000, nunca ligada (nenhum CREATE TRIGGER usa auto_log_activity e nenhum consumidor vivo le). A trilha oficial e audit_logs, com triggers em employees/teams/violation_rules/work_schedules/geofences/webhooks/user_roles e tela em AuditLogPage. Mantida apenas com os dados historicos; escrita restrita a service_role. | 11 colunas | migration |
 | `agent_keys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -16,7 +18,7 @@
 | `app_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `application_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `attendance_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
+| `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `backup_probes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `behavioral_baselines` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
@@ -37,12 +39,18 @@
 | `click_logs_partitioned_2026_10` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `click_logs_partitioned_2026_11` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `click_logs_partitioned_2026_12` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
+| `click_logs_partitioned_2027_01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
+| `click_logs_partitioned_2027_02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
+| `click_logs_partitioned_2027_03` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
+| `click_logs_partitioned_2027_04` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
+| `click_logs_partitioned_2027_05` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
+| `click_logs_partitioned_2027_06` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `colaboradores_espelho` | Espelho somente-leitura de colaboradores (Departamento_Pessoal_V3). CPF sempre mascarado. | 17 colunas | migration |
 | `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `company_rate_limit_overrides` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `company_region_history` | Trilha de auditoria de troca de regiao — exigencia de "data residency auditavel". | 7 colunas | migration |
 | `company_regions` | Onde os binarios da empresa ficam. Sem linhas, a empresa usa a regiao padrao (`is_default`). | 9 colunas | migration |
-| `compliance_controls` | Catalogo global de controles por norma. `check_key` liga o controle a medicao automatica do app. | 9 colunas | migration |
+| `compliance_controls` | Catalogo global de controles por norma. `check_key` liga o controle a medicao automatica do app. | 10 colunas | migration |
 | `compliance_evidence` | Situacao de cada controle NA EMPRESA. Escrita pelo admin da propria empresa. | 11 colunas | migration |
 | `compliance_frameworks` | Catalogo global de normas (SOC 2, ISO 27001, LGPD, ...). Sem tenant por desenho. | 11 colunas | migration |
 | `contatos_empresa_espelho` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
@@ -80,7 +88,6 @@
 | `finops_monthly_snapshots` | Fechamento mensal do custo por empresa, para tendencia. O valor ao vivo vem de compute_company_finops. | 14 colunas | migration |
 | `focus_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `fonte_sync_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `gamification_leaderboard` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `geo_blocking_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `geo_blocks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `geofence_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
@@ -105,6 +112,13 @@
 | `keystroke_logs_partitioned_2026_09` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `keystroke_logs_partitioned_2026_10` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `keystroke_logs_partitioned_2026_11` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `keystroke_logs_partitioned_2026_12` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `keystroke_logs_partitioned_2027_01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `keystroke_logs_partitioned_2027_02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `keystroke_logs_partitioned_2027_03` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `keystroke_logs_partitioned_2027_04` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `keystroke_logs_partitioned_2027_05` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `keystroke_logs_partitioned_2027_06` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `live_view_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `live_view_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `login_security_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -124,6 +138,13 @@
 | `mobile_activity_logs_partitioned_2026_09` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `mobile_activity_logs_partitioned_2026_10` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `mobile_activity_logs_partitioned_2026_11` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
+| `mobile_activity_logs_partitioned_2026_12` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
+| `mobile_activity_logs_partitioned_2027_01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
+| `mobile_activity_logs_partitioned_2027_02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
+| `mobile_activity_logs_partitioned_2027_03` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
+| `mobile_activity_logs_partitioned_2027_04` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
+| `mobile_activity_logs_partitioned_2027_05` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
+| `mobile_activity_logs_partitioned_2027_06` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `mobile_devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `monitoring_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `overtime_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -132,7 +153,7 @@
 | `plan_change_requests` | Solicitacoes de mudanca de plano criadas em /settings/billing e triadas pelo admin. | 12 colunas | migration |
 | `plan_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `points_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `policy_acknowledgments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `policy_acknowledgments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `policy_exemptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `process_mining_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `product_feedback` | Feedback de produto enviado pelo usuario (menu da conta). Somente insercao. | 9 colunas | migration |
@@ -150,7 +171,13 @@
 | `productivity_logs_partitioned_2026_09` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `productivity_logs_partitioned_2026_10` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `productivity_logs_partitioned_2026_11` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
-| `productivity_metrics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
+| `productivity_logs_partitioned_2026_12` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `productivity_logs_partitioned_2027_01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `productivity_logs_partitioned_2027_02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `productivity_logs_partitioned_2027_03` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `productivity_logs_partitioned_2027_04` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `productivity_logs_partitioned_2027_05` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
+| `productivity_logs_partitioned_2027_06` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `produto_tecnicas_espelho` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `produtos_espelho` | Espelho somente-leitura do catalogo de produtos (Promo_Gifts_V4), com tecnicas de personalizacao. | 12 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -171,12 +198,11 @@
 | `role_permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `saved_filters` | Armazena filtros de busca salvos por usuário para cada tipo de entidade | 8 colunas | migration |
-| `scheduled_report_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | types.ts |
 | `scheduled_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `scim_tokens` | Token Bearer para o endpoint SCIM 2.0. Apenas o SHA-256 e guardado; o valor cru aparece uma vez. | 11 colunas | migration |
-| `screen_captures` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
+| `screen_captures` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `security_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `security_violations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
+| `security_violations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `sensitive_keywords` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `session_recordings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `settings_audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -213,7 +239,6 @@
 | `whatsapp_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `whatsapp_message_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `whatsapp_notification_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `whatsapp_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `whatsapp_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `whitelisted_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `work_schedules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -282,32 +307,7 @@
 | `ConnectorHealth` (TS) | active \| paused \| failing \| inactive |  | `src/hooks/useSIEMPage.ts` |
 | `SEVERITY_OPTIONS` (TS) | { value: "low", label: "Baixa" }, { value: "medium", label: "Média" }, { value: "high", label: "Alta" }, { value: "critical", label: "Crítica" }, |  | `src/hooks/useSIEMPage.ts` |
 | `RiskLevel` (TS) | low \| medium \| high \| critical |  | `src/hooks/useSecurityPosture.ts` |
-| `ViolationStatus` (TS) | open \| acknowledged \| investigating \| resolved \| dismissed \| escalated |  | `src/hooks/useSecurityViolations.ts` |
-| `SsoProtocol` (TS) | saml \| oidc |  | `src/hooks/useSsoProviders.ts` |
-| `ViolationActionType` (TS) | acknowledge \| investigate \| warn \| escalate \| resolve \| dismiss \| reopen |  | `src/hooks/useViolationActions.ts` |
-| `DisputeCategory` (TS) | false_positive \| misclassified \| context_missing \| policy_unclear \| technical_error \| other |  | `src/hooks/useViolationDisputes.ts` |
-| `DisputeStatus` (TS) | pending \| under_review \| approved \| rejected \| withdrawn |  | `src/hooks/useViolationDisputes.ts` |
-| `RuleType` (TS) | blocked_site \| blocked_keyword \| blocked_app \| blocked_file_extension \| work_hours |  | `src/hooks/useViolationRulesPage.ts` |
-| `RuleSeverity` (TS) | low \| medium \| high \| critical |  | `src/hooks/useViolationRulesPage.ts` |
-| `ViolationSeverity` (TS) | low \| medium \| high \| critical |  | `src/hooks/useViolationsPage.ts` |
-| `ViolationStatus` (TS) | open \| investigating \| resolved \| dismissed |  | `src/hooks/useViolationsPage.ts` |
-| `InsightSeverity` (TS) | positive \| warning \| critical \| info |  | `src/hooks/useWeeklyProductivityInsights.ts` |
-| `WEEKDAYS` (TS) | { value: 1, label: "Segunda", short: "Seg" }, { value: 2, label: "Terça", short: "Ter" }, { value: 3, label: "Quarta", short: "Qua" }, { value: 4, label: "Quinta", short: "Qui" }, { value: 5, label: "Sexta", short: "Sex" }, { value: 6, label: "Sábado", short: "Sáb" }, { value: 0, label: "Domingo", s … |  | `src/hooks/useWorkSchedulesPage.ts` |
-| `SupportedLanguage` (TS) | pt-BR \| en-US \| es \| fr \| de \| it |  | `src/i18n/index.ts` |
-| `RiskLevel` (TS) | low \| medium \| high \| critical |  | `src/lib/uebaLevels.ts` |
-| `FactorType` (TS) | totp \| phone |  | `src/lib/mfa/mfaSimulator.ts` |
-| `FactorStatus` (TS) | unverified \| verified |  | `src/lib/mfa/mfaSimulator.ts` |
-| `MFAErrorCode` (TS) | invalid_code \| expired \| locked \| not_found \| already_verified \| not_verified \| too_many_pending \| sms_cooldown \| invalid_input |  | `src/lib/mfa/mfaSimulator.ts` |
-| `Permission` (TS) | read \| write \| delete \| admin \| * |  | `src/lib/permissions/index.ts` |
-| `Resource` (TS) | employees \| activities \| reports \| alerts \| settings \| users \| geofences \| dlp \| ueba \| audit_logs \| devices \| integrations \| billing |  | `src/lib/permissions/index.ts` |
-| `Role` (TS) | admin \| manager \| analyst \| viewer \| security_officer \| hr |  | `src/lib/permissions/index.ts` |
-| `Period` (TS) | day \| week \| month |  | `src/pages/dashboard/dashboardData.ts` |
-| `TimeGranularity` (TS) | minute \| hour \| day \| week \| month \| quarter \| year |  | `src/types/analytics.types.ts` |
-| `MetricType` (TS) | count \| sum \| average \| min \| max \| percentile \| rate |  | `src/types/analytics.types.ts` |
-| `TrendDirection` (TS) | up \| down \| stable |  | `src/types/analytics.types.ts` |
-| `WidgetType` (TS) | metric_card \| line_chart \| bar_chart \| pie_chart \| area_chart \| heatmap \| table \| list \| map \| gauge \| sparkline \| custom |  | `src/types/analytics.types.ts` |
-| `FilterOperator` (TS) | eq \| neq \| gt \| gte \| lt \| lte \| in \| not_in \| like \| not_like \| between \| is_null \| is_not_null |  | `src/types/analytics.types.ts` |
-| … +151 linhas — lista completa em `context.json` | | | |
+| … +176 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -344,14 +344,8 @@ _nenhum item encontrado_
 | status | valor `confirm` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/PolicyAcknowledgmentDialog.tsx` |
 | status | valor `verify` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MFAPhoneEnroll.tsx` |
 | coluna | coluna `role` usada no código não existe no schema de `reports` |  |
-| coluna | coluna `ocr_cloud_ms` usada no código não existe no schema de `screen_captures` |  |
-| coluna | coluna `ocr_cloud_reason` usada no código não existe no schema de `screen_captures` |  |
-| coluna | coluna `ocr_ms` usada no código não existe no schema de `screen_captures` |  |
 | coluna | coluna `company_id` usada no código não existe no schema de `slack_notification_dlq` |  |
-| coluna | coluna `source` usada no código não existe no schema de `security_violations` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `employees` |  |
-| coluna | coluna `policy_id` usada no código não existe no schema de `policy_acknowledgments` |  |
-| coluna | coluna `company_id` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `dashboard_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
@@ -457,7 +451,7 @@ _nenhum item encontrado_
 - `evidence_exports.status` tem valores ['adulterado', 'pendente', 'selado', 'verificado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `fonte_sync_runs.status` tem valores ['em_andamento', 'falha', 'parcial', 'sucesso'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 187/210 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `profiles`, `user_roles`, `security_policies`, `application_rules`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `productivity_logs`, `screen_captures`, `monitoring_settings`, `agent_keys`, `violation_rules` …
+- 212/235 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `profiles`, `user_roles`, `security_policies`, `application_rules`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `productivity_logs`, `screen_captures`, `monitoring_settings`, `agent_keys`, `violation_rules` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
