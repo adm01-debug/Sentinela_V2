@@ -117,6 +117,8 @@ jobs:
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
           deno-version: v2.9.8
+      - name: Retry de integridade (testes do parser)
+        run: node --test scripts/ci/deno-test-retry.unit.mjs
       - name: Run Contract Tests
         run: |
           # --node-modules-dir=none: o runner nao tem node_modules e o repositorio
@@ -132,7 +134,12 @@ jobs:
           # mapa, `createClient` vem do supabase-js de verdade, a autenticacao
           # falha e todo caso responde 403 — ou seja, a busca bruta sempre
           # deixava 8 casos vermelhos por motivo de infraestrutura.
-          find supabase/functions \( -name "*_test.ts" -o -name "*.test.ts" \) ! -name behavior_test.ts -print0 | xargs -0 -I {} deno test --allow-env --allow-net --allow-read=supabase,src/integrations --node-modules-dir=none {}
+          # deno-test-retry.mjs: o `deno.lock` fixa o sha256 de URLs do `esm.sh`
+          # cujo conteudo nao e imutavel, e o job caia inteiro quando um PoP do
+          # CDN servia outro build ("Integrity check failed for remote
+          # specifier"). O wrapper repete SO essa falha, ate 3x; teste vermelho
+          # de verdade continua saindo na primeira tentativa.
+          find supabase/functions \( -name "*_test.ts" -o -name "*.test.ts" \) ! -name behavior_test.ts -print0 | xargs -0 -I {} node scripts/ci/deno-test-retry.mjs deno test --allow-env --allow-net --allow-read=supabase,src/integrations --node-modules-dir=none {}
 
   # Testes de comportamento das edges (carregam o handler real com as
   # dependencias externas trocadas por stubs via import map). Rodam separados
@@ -153,7 +160,8 @@ jobs:
             echo "== $dir"
             # --no-check: com o import map o type checker enxerga os stubs, nao o
             # supabase-js. A tipagem das edges fica no job deno-typecheck-ratchet.
-            DENO_TEST_IMPORT_MAP=$(basename "$dir") deno test --no-check --allow-env --allow-read=supabase/functions \
+            # Mesmo motivo do job de contratos: repete so a falha de integridade do CDN.
+            DENO_TEST_IMPORT_MAP=$(basename "$dir") node scripts/ci/deno-test-retry.mjs deno test --no-check --allow-env --allow-read=supabase/functions \
               --node-modules-dir=none --import-map="$map" "$dir"/behavior_test.ts
           done
 
