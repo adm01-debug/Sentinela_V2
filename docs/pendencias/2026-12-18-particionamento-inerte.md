@@ -122,3 +122,30 @@ fechadas pelo mantenedor.
 A tela de sincronizacao de fontes **nao tem** contatos da empresa nem tecnicas do produto em `main`:
 a #790 foi fechada e a #786, identica, continua aberta sem merge. Nao e trabalho perdido (o codigo
 esta na #786), mas e funcionalidade nao entregue. Decidir qual mergear e do dono.
+
+## Fechamento da auditoria de descartes
+
+Vetores varridos nesta sessao e veredito de cada um. O indice de contexto
+(`docs/contexto/` na branch `contexto`) foi usado como fonte cruzada: `componentes.json`,
+`edge-functions.json`, `rotas.json` (retrato do codigo em `2205b0d2`, 2026-12-08) e
+`docs/contexto/supabase/` (retrato do banco em 2026-12-18T02:42Z).
+
+| Vetor                                         | Varrido                                          | Veredito                                                                                                          |
+| --------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| PRs fechadas sem merge                        | **50**, arquivo a arquivo via `refs/pull/N/head` | 5 ausencias, todas explicadas; zero trabalho perdido                                                              |
+| Branches remotas                              | todas                                            | cada uma tem PR aberta, fora a `contexto`, que e gerada                                                           |
+| Branches apagadas (eventos do GitHub)         | 6                                                | as 6 tinham PR **mergeada**                                                                                       |
+| Issues                                        | abertas e fechadas                               | **zero** issues ja abertas no repositorio                                                                         |
+| Migrations apagadas no historico              | todo o historico de `supabase/migrations`        | **nenhuma** migration foi apagada                                                                                 |
+| Arquivos apagados no historico                | **701** (PRs #680, #681, #682, #779, #305, #312) | referencias a tabela/RPC/edge extraidas e cruzadas; so sobraram as 3 funcoes de manutencao e o particionamento    |
+| Componentes marcados orfaos pelo indice       | **47**                                           | **0 continuam orfaos**: 35 apagados, 11 ligados por outro agente depois de 2026-12-08, 1 e o duplicado da PR #796 |
+| Edges marcadas orfas pelo indice              | **7**                                            | **0 orfas de verdade**: todas tem chamador no front, em outra edge ou no cron (`sync-fonte-externa` tem 3 jobs)   |
+| Paginas sem rota                              | todas de `src/pages`                             | **nenhuma**; `Settings.tsx` chega na rota via o reexport `SettingsPage.tsx`                                       |
+| Exports de hook sem consumidor                | **97 em 52 arquivos**                            | nenhum e feature inacabada; o gerador passou a enxerga-los na PR #791                                             |
+| Arquivos sombreados por resolucao de extensao | todo `src/`                                      | **1** (`useSkipLinks.tsx`), removido na PR #796                                                                   |
+
+Trabalho parcial que estava de fato inacabado e foi **terminado** nesta sessao: o bloqueio de IP, que
+tinha tabela, UI e funcoes de decisao no banco mas nenhuma edge consultando (PR #795).
+
+Trabalho parcial que **nao da para terminar sem o dono**: este particionamento (DDL em producao) e as
+tres funcoes de manutencao sem agendador.
