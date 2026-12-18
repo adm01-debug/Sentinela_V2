@@ -597,3 +597,49 @@ teste (`src/lib/utils/__tests__/validation.test.ts:4`). `git grep` da regex defe
 **Superficies ja varridas e fechadas:** 105 PRs fechadas sem merge (byte a byte, com os 51 bumps do
 Dependabot conferidos pacote a pacote), 29 branches remotas, e as 6 PRs abertas de outras sessoes
 (auditadas inteiras: nenhuma pela metade).
+
+## O documento canonico nega uma feature que esta LIGADA em producao (18/12/2026, 07:55)
+
+Achado ao fechar a ultima ponta solta desta sessao. **Nao e perda de trabalho — e o oposto: trabalho
+que existe e que o registro diz nao existir**, e o dado e sensivel (LGPD).
+
+`docs/pendencias/_linha-de-base.md` e documento vivo ("Linha de base - estado real", alterado em
+17/12/2026) e e o que todo agente le como verdade. Ele afirma, em **quatro** lugares, que a gravacao
+de tela nao foi religada:
+
+| linha  | o que diz                                                                          |
+| ------ | ---------------------------------------------------------------------------------- |
+| `1050` | "`screenRecorder.ts` continua **nao religado por decisao**"                        |
+| `1115` | lista "religar `screenRecorder` (desenho de consentimento)" como pendencia do dono |
+| `1302` | "Nada de `screenRecorder` foi tocado: a decisao de 10/12/2026 continua valendo"    |
+| `1353` | "`SessionPlayback` ... so tem o que tocar quando a gravacao de tela for religada"  |
+
+**Esta ligada desde 12/12/2026.** Medido na `main` (`4259fe3d24`):
+
+- `desktop-agent/src/config.ts:14` — `RECORDING_ENABLED: process.env.SENTINELA_RECORDING_ENABLED !== "false"`, ou seja **`true` por padrao**.
+- `desktop-agent/src/main.ts:467-478` — dentro de `if (CONFIG.RECORDING_ENABLED)` o agente faz
+  `notifyRecording(await recorder.start())`: **inicia a gravacao de fato**, com
+  `reason: "continuous_monitoring"` e `consentAcknowledged: true` **fixo no codigo**.
+- Entrou pelo commit `8ff254f3c7`, "feat(agente): gravacao continua de tela com retencao de 7 dias
+  (#602)", mergeado em **2026-12-12 11:04**, cujo corpo diz "Decisao de negocio aprovada (opcao B)" —
+  isto e, o dono autorizou **dois dias depois** da decisao de 10/12 que os trechos acima citam.
+
+Os dois trechos datados de 12/12 foram escritos no mesmo dia do merge, por sessoes que nao sabiam, e
+nunca foram corrigidos ate 17/12. O risco concreto: um agente lendo a linha de base conclui que a
+gravacao esta desligada e pode reimplementa-la, ou informar errado ao dono sobre uma feature que grava
+a tela de todo colaborador continuamente.
+
+**Nao corrigi o arquivo, de proposito.** A PR **#787**, de outra sessao, adiciona 33 linhas em
+`docs/pendencias/_linha-de-base.md` (e nao toca em gravacao: zero mencoes). A regra do `AGENTS.md` —
+"PR aberta nos mesmos arquivos: pare e avise o dono; nao trabalhe nela nem abra outra por cima" —
+manda parar. Fica registrado aqui para o dono decidir.
+
+**Dois pontos para o dono, que nao sao de engenharia:**
+
+1. `consentAcknowledged: true` esta fixo no codigo. O aviso ao colaborador e uma notificacao do
+   desktop (`notifyRecording()`) mais o indicador no tray; o comentario em `main.ts:471-473` apoia a
+   base legal no TOS do colaborador. Se a politica exigir aceite registrado por pessoa, isso ainda nao
+   existe — a coluna `consent_acknowledged` guarda o que o agente enviou, nao um aceite do colaborador.
+2. O texto que a **#787** adiciona sobre o `Integrity check failed` recomenda "regravar o `deno.lock`
+   quando o hash novo estiver estavel". **Nunca vai estabilizar**: ha dois bundles em circulacao por
+   runner (ver `docs/agentes/github-ci.md`, item 7). Vale ajustar esse paragrafo antes de mergear a #787.
