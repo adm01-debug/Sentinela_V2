@@ -131,20 +131,35 @@ async function fetchPendingAcks(): Promise<PendingAcksResult> {
   const [policiesRes, employeesRes, acksRes, exemptionsRes] = await Promise.all([
     supabase.from("security_policies").select("id, name").eq("enabled", true).order("name"),
     supabase.from("employees").select("id, name, email").eq("status", "active"),
-    supabase.from("policy_acknowledgments").select("employee_name, acknowledged_at, policy_id"),
+    supabase.from("policy_acknowledgments").select("employee_name, acknowledged_at"),
     supabase.from("policy_exemptions").select("employee_name"),
   ]);
 
   if (policiesRes.error) throw policiesRes.error;
   if (employeesRes.error) throw employeesRes.error;
   if (acksRes.error) throw acksRes.error;
+  // `policy_id` so existe depois da migration 20261217120000. Pedir a coluna
+  // direto quebrava a pagina inteira em bancos sem ela, entao o vinculo por
+  // politica vem de uma segunda leitura que pode falhar sem derrubar o resto.
+  const linksRes = await supabase
+    .from("policy_acknowledgments")
+    .select("id, policy_id")
+    .order("acknowledged_at", { ascending: false })
+    .limit(1000);
+  const policyIdByAckId = new Map<string, string>(
+    linksRes.error
+      ? []
+      : ((linksRes.data ?? []) as Array<{ id: string; policy_id: string | null }>)
+          .filter((row) => row.policy_id)
+          .map((row) => [row.id, row.policy_id as string])
+  );
   // Isencao e opcional: tabela ausente nao pode derrubar o relatorio inteiro.
   const exemptNames = exemptionsRes.error ? [] : (exemptionsRes.data ?? []);
 
   const acks = (acksRes.data ?? []) as Array<{
+    id: string;
     employee_name: string | null;
     acknowledged_at: string | null;
-    policy_id: string | null;
   }>;
 
   return buildPendingAcks({
@@ -155,7 +170,7 @@ async function fetchPendingAcks(): Promise<PendingAcksResult> {
       (row) => (row as { employee_name: string | null }).employee_name ?? ""
     ),
     signatures: acks.map((row) => ({
-      policyId: row.policy_id ?? "",
+      policyId: policyIdByAckId.get(row.id) ?? "",
       employeeName: row.employee_name ?? "",
       acknowledgedAt: row.acknowledged_at ?? "",
     })),
