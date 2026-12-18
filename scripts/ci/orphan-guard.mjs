@@ -157,7 +157,10 @@ function main() {
 
   const baseline = readBaseline(baselinePath);
   const known = new Set(baseline.files);
-  const knownCurrent = new Set(orphans);
+  // Orfao e arquivo que so teste importa sao as duas formas de divida
+  // congelada no baseline; so sai da lista quem passou a ter consumidor de
+  // verdade.
+  const knownCurrent = new Set([...orphans, ...soTeste]);
   const added = orphans.filter((f) => !known.has(f));
   const fixed = baseline.files.filter((f) => !knownCurrent.has(f));
   // So barra o que nasceu agora: o que ja esta no baseline e divida antiga.
