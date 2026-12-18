@@ -6,74 +6,59 @@ que ja foi incorporado a main ou ficou obsoleto.
 
 ## Sessao 2026-12-18 — particionamento mensal abandonado pela metade
 
-Algum agente comecou a migrar as quatro tabelas de maior volume para particionamento
-mensal e parou no meio. A estrutura inteira existe em producao e **nao e usada por
-nada**. O que fechava o ciclo (a edge que criava a particao do mes) foi apagado como
-"edge legada sem chamador" na PR #305.
+Algum agente comecou a migrar as quatro tabelas de maior volume para particionamento mensal e parou
+no meio. A estrutura inteira existe em producao e **nao e usada por nada**. O que fechava o ciclo (a
+edge que criava a particao do mes) foi apagado como "edge legada sem chamador" na PR #305.
+
+### Fonte da verdade usada aqui
+
+Retrato do banco ao vivo em `docs/contexto/supabase/`, na branch gerada `contexto`, snapshot
+`2026-12-18T02:42:05Z` (`manifest.json`), produzido por `scripts/supabase_snapshot/snapshot.py`.
+Tabela por tabela em `tables/public/`, agendador em `cron.md`, volume em `stats.md`. O MCP do
+Supabase respondeu `401` em todas as chamadas desta sessao e o endpoint
+`/v1/projects/{ref}/database/query` da Management API negou privilegio — o snapshot substitui os dois.
 
 ### O que existe em producao
 
-| Objeto                                                                                                                                       | Estado                             | Evidencia                                                                                                             |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 4 tabelas pai: `click_logs_partitioned`, `keystroke_logs_partitioned`, `mobile_activity_logs_partitioned`, `productivity_logs_partitioned`   | vivas, sem escrita                 | `types.ts` na regeneracao `02b138dbc` (2026-11-23) — ver ressalva abaixo                                              |
-| 49 particoes mensais `*_partitioned_AAAA_MM`                                                                                                 | vivas, ultima em 2026_11 / 2026_12 | `types.ts`: `click_logs_partitioned_2026_12` e o mais recente; as outras tres param em `2026_11`                      |
-| 4 views de leitura `all_click_logs`, `all_keystroke_logs`, `all_mobile_activity_logs`, `all_productivity_logs` (UNION legado + particionado) | vivas, sem leitor                  | DDL em `supabase/migrations/`; `git grep "from('all_"` em `src`/`supabase/functions`/`desktop-agent` nao retorna nada |
-| `public.create_monthly_partition(text, date)` SECURITY DEFINER                                                                               | viva, sem chamador e sem agendador | ver abaixo                                                                                                            |
-
-### Ate onde a evidencia alcanca
-
-A existencia desses objetos **em producao** vem de `src/integrations/supabase/types.ts`, que e gerado
-do banco — mas a ultima regeneracao declarada e o commit `02b138dbc` de **2026-11-23**
-("regenera tipos do Supabase a partir do banco real", #260). Depois dela o arquivo so recebeu edicoes
-aditivas feitas a mao, junto da feature de cada PR (por exemplo `8657a7a08`: +38 linhas, zero
-remocoes). Entao types.ts prova que as 4 tabelas, as 49 particoes e as 4 views existiam em
-**2026-11-23**; nao prova que existem hoje. Mesma ressalva vale para `whatsapp_settings`, que
-continua em types.ts embora `20261127100000_consolidar_config_duplicada.sql` (merge #365, 2026-11-26)
-a derrube: a migration e tres dias **posterior** a regeneracao, entao isso e atraso do arquivo, nao
-prova de que o DROP nao foi aplicado.
-
-Quem fecha essa lacuna de uma vez e regenerar types.ts do schema real — exatamente o que a PR #787
-faz, e que depende de decisao do dono por carregar DDL.
+| Objeto                                                                                                                                     | Estado                                            | Evidencia                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 4 tabelas pai: `click_logs_partitioned`, `keystroke_logs_partitioned`, `mobile_activity_logs_partitioned`, `productivity_logs_partitioned` | vivas, `RANGE (recorded_at)`, RLS on, sem escrita | `tables/public/*_partitioned.md`                                                  |
+| **80 particoes** mensais, de `2025_12` ate `2027_06` (20 por tabela)                                                                       | vivas e **vazias**                                | `tables/public/*_partitioned_AAAA_MM.md`; `stats.md`: **0 linhas** em todas as 80 |
+| 4 views de uniao `all_click_logs`, `all_keystroke_logs`, `all_mobile_activity_logs`, `all_productivity_logs`                               | vivas, sem leitor                                 | `views.md`; o pai declara `usada por views: public.all_click_logs`                |
+| `public.create_monthly_partition(text, date)` SECURITY DEFINER                                                                             | viva, sem chamador e sem agendador                | `functions/public/create_monthly_partition__d8b74d8ea628f050.sql`                 |
 
 ### Por que esta inerte — o que foi medido
 
 1. **Ninguem escreve nas tabelas particionadas.** `git grep -E "from\(['\"][a-z_]*_partitioned"` em
    `src`, `supabase/functions` e `desktop-agent` nao retorna nada. A aplicacao continua gravando nas
-   tabelas legadas (`click_logs`, `keystroke_logs`, `productivity_logs`, `mobile_activity_logs`).
-   Nao ha trigger nem view com `INSTEAD OF` redirecionando a escrita.
+   tabelas legadas. Nao ha trigger nem view com `INSTEAD OF` redirecionando a escrita.
 2. **Ninguem le as views de uniao.** Mesma busca para `from('all_...')`: zero ocorrencias.
 3. **Nada chama `create_monthly_partition`.** Zero ocorrencias em `src`, `supabase/functions` e
    `desktop-agent`.
-4. **Nenhum job do agendador de producao chama a funcao.** Medido na execucao de sucesso do
-   workflow `estado-cron.yml` de 2026-12-15 (run 49499750681, job 152386900561): producao tem
-   **12 jobs**, todos apontando para 8 edges existentes no repo. Nenhum deles cita
+4. **Nenhum job do agendador chama a funcao.** `cron.md` do snapshot lista os **12 jobs ativos** de
+   producao: `cleanup-edge-function-logs-daily`, `cleanup-slack-dlq-daily`,
+   `escalate-dispute-sla-every-15min`, `expire-recordings-hourly`, `slack-mttr-monitor-hourly`,
+   `slack-weekly-digest-monday`, `behavioral-baseline-builder-daily`, `siem-forwarder-every-5min`,
+   `data-retention-enforcer-daily` e os tres `sync-*-every-6h`. Nenhum cita
    `create_monthly_partition`, `cleanup_rate_limit_logs` ou `cleanup_expired_webauthn_challenges`.
+   (Mesmo resultado, por caminho independente, na execucao de sucesso do workflow `estado-cron.yml`
+   de 2026-12-15 — run 49499750681, job 152386900561.)
 5. **O chamador original foi apagado.** `supabase/functions/create-monthly-partitions/index.ts` saiu
-   na PR #305 (`af9d004da`, "remove as 38 edges legadas sem chamador"). Na mesma PR saiu
-   `cleanup-rate-limit-logs`, unico chamador de `cleanup_rate_limit_logs`.
+   na PR #305 (`af9d004da`). Na mesma PR saiu `cleanup-rate-limit-logs`, unico chamador de
+   `cleanup_rate_limit_logs`.
 
-Consequencia pratica hoje: **nenhuma**. Como nada escreve nas particionadas, a ausencia de particao
-para dezembro em tres das quatro tabelas nao derruba insert nenhum. O risco e de ressuscitar o
-particionamento sem antes restaurar a automacao: no dia em que a escrita for apontada para la, o
-primeiro insert fora do intervalo falha com `no partition of relation ... found for row`.
+**Nao ha risco imediato.** As particoes cobrem ate 2027-06-30 e estao todas vazias; nada quebra em
+janeiro. O risco e de prazo longo: sem automacao, em julho de 2027 acaba a cobertura, e se ate la a
+escrita tiver sido apontada para as particionadas o primeiro insert fora do intervalo falha com
+`no partition of relation ... found for row`.
 
 ### Funcoes de manutencao na mesma situacao
 
-| Funcao                                  | Chamador original (apagado)             | Estado                                             |
-| --------------------------------------- | --------------------------------------- | -------------------------------------------------- |
-| `cleanup_rate_limit_logs()`             | edge `cleanup-rate-limit-logs` (#305)   | sem chamador e sem job; `rate_limit_logs` sem poda |
-| `create_monthly_partition(text, date)`  | edge `create-monthly-partitions` (#305) | sem chamador e sem job                             |
-| `cleanup_expired_webauthn_challenges()` | nunca teve chamador no repo             | sem chamador e sem job                             |
-
-Sobre `rate_limit_logs`: nenhuma rotina poda essa tabela. O `data-retention-enforcer-daily` nao a
-cobre — as tabelas que ele poda sao `activities`, `activity_logs`, `file_transfers`, `keystroke_logs`,
-`keystrokes`, `recording_sessions`, `recordings`, `screen_captures`, `screenshots`,
-`security_violations` e `violations` (`supabase/functions/_shared/retention.ts`). O unico INSERT na
-tabela e `checkRateLimitDB` (`supabase/functions/_shared/rateLimiting.ts:112`), que tambem **nao tem
-consumidor**: as 20 edges que importam `_shared/rateLimiting.ts` usam o `checkRateLimit` em memoria,
-que nao grava no banco. Quem le e so o painel (`src/hooks/useRateLimitLogs.ts`, janela de 24 h) e a
-edge `rate-limit-logs`. Ou seja, hoje a tabela nao cresce pela aplicacao; o que nao existe e poda
-para o que ja esta la. **NAO VERIFICADO**: quantas linhas a tabela tem (mesmo bloqueio de acesso).
+| Funcao                                  | Chamador original (apagado)             | Estado medido                                                                                     |
+| --------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `cleanup_rate_limit_logs()`             | edge `cleanup-rate-limit-logs` (#305)   | sem chamador e sem job; `rate_limit_logs` tem **0 linhas** (`stats.md`), entao nao ha o que podar |
+| `create_monthly_partition(text, date)`  | edge `create-monthly-partitions` (#305) | sem chamador e sem job                                                                            |
+| `cleanup_expired_webauthn_challenges()` | nunca teve chamador no repo             | sem chamador e sem job                                                                            |
 
 `GRANT EXECUTE ... TO service_role` para as tres esta em
 `supabase/migrations/20261122020000_fix_tenant_rpcs_and_permission_seed.sql` — alguem preparou o
@@ -81,21 +66,18 @@ acesso e o consumidor nunca veio (ou foi embora).
 
 ### Chame o dono — decisao de negocio, nao de engenharia
 
-Os dois caminhos sao DDL destrutivo em producao, o que esta fora do que o agente decide sozinho
-(`AGENTS.md`, "Deixe aberta e chame o dono"):
+Os dois caminhos mexem em DDL de producao, o que esta fora do que o agente decide sozinho
+(`AGENTS.md`, "Deixe aberta e chame o dono"). Com as 80 particoes vazias, nenhum dos dois apaga dado:
 
 - **Terminar**: apontar a escrita dos quatro volumes para as tabelas particionadas, trocar os
-  leitores para as views `all_*`, restaurar a automacao de particao (edge + job no agendador) e
-  criar as particoes em falta. Ganho: consulta e expurgo por periodo muito mais baratos nas quatro
-  tabelas de maior volume. Custo: migracao de dados e janela de escrita.
-- **Encerrar**: dropar as 4 tabelas pai, as 49 particoes, as 4 views e `create_monthly_partition`.
-  Ganho: menos 57 objetos mortos no schema e fim do risco de alguem reativar pela metade. Custo:
-  perder o que ja foi construido; se houver dado dentro das particoes, e deleção de dado.
-
-Antes de qualquer das duas e preciso contar linha das 49 particoes — nao consegui: o MCP do Supabase
-responde `401 UNAUTHORIZED_NO_AUTH_HEADER` em todas as chamadas nesta sessao e o endpoint
-`/v1/projects/{ref}/database/query` da Management API responde que a conta nao tem privilegio.
-**NAO VERIFICADO**: volume de dados dentro das tabelas particionadas.
+  leitores para as views `all_*` e restaurar a automacao de particao (edge + job no agendador).
+  Ganho: consulta e expurgo por periodo mais baratos quando essas tabelas crescerem. Hoje elas estao
+  vazias e as legadas tambem (`click_logs` e `keystroke_logs` com 0 linhas em `stats.md`), entao o
+  ganho e futuro, nao atual.
+- **Encerrar**: dropar as 4 tabelas pai (as 80 particoes caem junto), as 4 views e
+  `create_monthly_partition`. Ganho: menos 85 objetos mortos no schema, fim de 160 policies de RLS
+  que o `lints.md` ja aponta como nao otimizadas, e fim do risco de alguem reativar pela metade.
+  Custo: zero dado perdido; perde-se o trabalho ja construido, que esta preservado no historico.
 
 ### Decisao tomada nesta sessao
 
