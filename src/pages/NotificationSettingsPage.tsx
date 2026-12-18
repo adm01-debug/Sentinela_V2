@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Bell, Save, Loader2 } from "lucide-react";
+import { Bell, Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { ButtonLoading } from "@/components/ui";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BrowserPushCard } from "@/components/settings/BrowserPushCard";
@@ -153,11 +154,13 @@ function CardEmail({ linha }: { linha: LinhaAlerta | null }) {
         </div>
         <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>
           {saveMutation.isPending ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <ButtonLoading>Salvando</ButtonLoading>
           ) : (
-            <Save className="mr-2 h-4 w-4" />
+            <>
+              <Save className="mr-2 h-4 w-4" />
+              Salvar
+            </>
           )}
-          Salvar
         </Button>
       </CardContent>
     </Card>
