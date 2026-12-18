@@ -24,7 +24,7 @@ describe("ButtonLoading", () => {
 
 // As duas telas que ainda montavam <Loader2> na mao dentro do botao passaram a
 // usar os spinners do ui. Trava o resultado: se alguem voltar a mao, o teste
-// quebra. A varredura e textual de proposito — montar InviteUserPage inteira
+// quebra. A varredura e textual de proposito ï¿½ montar InviteUserPage inteira
 // exigiria mock de rede, e o alvo aqui e o padrao de spinner, nao a pagina.
 describe("paginas sem spinner montado a mao no botao", () => {
   const casos = [
@@ -42,7 +42,7 @@ describe("paginas sem spinner montado a mao no botao", () => {
     const { readFileSync } = await import("node:fs");
     const fonte = readFileSync(caminho, "utf8");
     // AgentOnboardingPage usa Loader2 num aviso de "aguardando sinal", que nao
-    // e botao — por isso a checagem e so do padrao antigo dentro de <Button>.
+    // e botao ï¿½ por isso a checagem e so do padrao antigo dentro de <Button>.
     expect(fonte).not.toMatch(/<Button[^>]*>[\s\S]{0,200}<Loader2/);
   });
 });
