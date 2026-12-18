@@ -152,6 +152,18 @@ zero divergencia nas duas direcoes.
   `LOVABLE_API_KEY`, `MAPBOX_PUBLIC_TOKEN`, `FCM_SERVER_KEY`, `TURN_CREDENTIALS`.
   Sem eles os canais correspondentes falham (e-mail de alerta, Slack, OCR de
   screenshot, mapa, push mobile, TURN).
+
+  **Remedido em 18/12/2026.** Medi a lista inteira em `GET /v1/projects/{ref}/secrets`:
+  estao configurados 15 (`DP_*`, `PROMO_GIFTS_*`, `SINGU_*`, `MCP_SECRET`,
+  `SITE_URL`, `SUPABASE_*`) e os 6 acima seguem ausentes. Nenhum deles produz
+  falha silenciosa: cada funcao que os consome ja chama `credencialAusente()`
+  (`_shared/env.ts:45`) e devolve o motivo do canal nao estar configurado —
+  `notify-new-device`, `slack-notify`, `ocr-screenshot`, `get-mapbox-token`,
+  `notify-dispute-decision` e `live-view-agent`. Ou seja, o pendente e
+  **credencial de terceiro** (dominio Resend, workspace Slack, conta Mapbox,
+  projeto Firebase, servidor TURN), nao codigo: so o dono pode contratar/emitir.
+  `get-mapbox-token` fica fora do caminho do app — o front nunca chama essa funcao.
+
 - ~~Anon key legada (JWT) embutida inline nos comandos de `cron.job`~~ **CORRIGIDO
   em 12/12/2026** pela migration `20261212233000_cron_secrets_fora_do_job.sql`.
   Medido no banco antes do fix: os 8 jobs (32..39) tinham de 373 a 410 caracteres
@@ -186,6 +198,27 @@ zero divergencia nas duas direcoes.
   tipos (`catch unknown`, genericos do supabase-js, `new Date(null)` em coluna
   NOT NULL), congelado — nao corrigido.
 - Deploy das migrations/edge por PR futura conforme regra 8 (DDL/deploy).
+
+- **`deno-behavior-tests` / `deno-contract-tests` vermelhos por CDN, nao por codigo
+  (medido em 18/12/2026).** O job do run 50201713156 morreu em 7s com
+  `Integrity check failed for remote specifier` do `deno` (exit 10) comparando
+  `https://esm.sh/tslib@2.8.1/denonext/tslib.mjs`: hash servido
+  `c38da5dd...` contra `ebce3cd5...` gravado no `deno.lock`. Nenhuma edge
+  function foi tocada pela PR — o `esm.sh` passou a servir conteudo diferente para
+  o mesmo specifier. Rerun do mesmo commit (sem mudar uma linha) ja deu verde em
+  runs anteriores, o que confirma a causa externa. Enquanto isso durar, a saida e
+  reexecutar o job; so regravar o `deno.lock` quando o hash novo estiver estavel,
+  senao o lock vira alvo movel.
+
+- **"Supabase Preview" verdo so no papel errado (medido em 18/12/2026).** O check
+  nao e _required_ na `main`. A branch de preview do projeto aponta para outro
+  projeto Supabase (`jgvzactcawukdpyxfcuf`), que nasceu com **16 tabelas** e um
+  ledger de 12 migrations **vazias** (`name` = UUID, sem SQL) de 17/12/2025 —
+  nenhuma das 183 migrations do repo. Produção tem as mesmas 183 versoes com nome
+  real. Ou seja, a preview roda migrations contra um banco vazio e qualquer
+  migration que dependa do schema real vai falhar la, sempre. Para o Sentinela a
+  preview nao valida nada; o estado real e medido por
+  `schema-drift-guard`/`sql-behavior-tests` e pelas consultas diretas.
 
 ## Auxiliares orfaos
 
