@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5566e1d5506d11dd3668e65ffc2727dced207412",
+  "sha": "a6dcabcb91a0206b707b575b9cc4e00e13062414",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-18 10:47 UTC",
+  "generated_at": "2026-12-18 11:01 UTC",
   "files_total": 1854,
   "code_files": 1492,
   "code_lines": 242723
@@ -130422,10 +130422,19 @@
   }
  },
  "git": {
-  "sha": "5566e1d5506d11dd3668e65ffc2727dced207412",
+  "sha": "a6dcabcb91a0206b707b575b9cc4e00e13062414",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "a6dcabcb9",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): corrige 4 passagens que davam a gravacao de tela como desligada (#818)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "5566e1d55",
     "date": "2026-12-18",
@@ -130835,32 +130844,24 @@
      "src/pages/HoursTrackingPage.tsx",
      "src/pages/ProjectsPage.tsx"
     ]
-   },
-   {
-    "sha": "1eec42dae",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix: useAlert cancela os timers dos alertas ao desmontar (#774)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/orphan-baseline.json",
-     "src/hooks/__tests__/useAlert.test.tsx",
-     "src/hooks/useAlert.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/ci/eslint-baseline.json",
-    4
+    3
    ],
    [
     "scripts/ci/orphan-baseline.json",
-    4
+    3
    ],
    [
     "deno.lock",
     3
+   ],
+   [
+    "docs/pendencias/_linha-de-base.md",
+    2
    ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
@@ -130924,10 +130925,6 @@
    ],
    [
     "src/hooks/useGeoBlocking.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
     1
    ]
   ]
