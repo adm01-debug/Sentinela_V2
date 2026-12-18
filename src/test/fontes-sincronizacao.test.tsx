@@ -108,6 +108,13 @@ describe("FontesSincronizacaoPage — contatos e técnicas", () => {
     );
   });
 
+  it("nao consulta contato nem tecnica antes de o usuario abrir o dialogo", () => {
+    renderPage();
+
+    expect(useContatosEmpresa.mock.calls.filter((c) => Boolean(c[0]))).toHaveLength(0);
+    expect(useTecnicasProduto.mock.calls.filter((c) => Boolean(c[0]))).toHaveLength(0);
+  });
+
   it("pede os contatos da empresa pelo origem_id do Singu", () => {
     renderPage();
     fireEvent.click(screen.getByRole("button", { name: /Contatos/i }));
