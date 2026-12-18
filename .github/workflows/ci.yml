@@ -132,7 +132,29 @@ jobs:
           # mapa, `createClient` vem do supabase-js de verdade, a autenticacao
           # falha e todo caso responde 403 — ou seja, a busca bruta sempre
           # deixava 8 casos vermelhos por motivo de infraestrutura.
-          find supabase/functions \( -name "*_test.ts" -o -name "*.test.ts" \) ! -name behavior_test.ts -print0 | xargs -0 -I {} deno test --allow-env --allow-net --allow-read=supabase,src/integrations --node-modules-dir=none {}
+          # `esm.sh` serve variantes diferentes do mesmo arquivo conforme o PoP do
+          # CDN: o `tslib` (dependencia do supabase-js) as vezes chega com hash
+          # diferente do `deno.lock` e derruba o job por inteiro — infraestrutura,
+          # nao codigo. Medido com `curl -sL ... | sha256sum`, o hash do lock
+          # confere com o CDN, entao reescrever o lock nao resolve e so troca uma
+          # falha intermitente por uma permanente. Por isso repetimos apenas a
+          # falha de integridade: teste que falha de verdade continua vermelho na
+          # primeira tentativa, sem mascarar regressao.
+          find supabase/functions \( -name "*_test.ts" -o -name "*.test.ts" \) ! -name behavior_test.ts -print0 \
+            | xargs -0 -I {} bash -c '
+              for tentativa in 1 2 3; do
+                if saida=$(deno test --allow-env --allow-net --allow-read=supabase,src/integrations --node-modules-dir=none "$1" 2>&1); then
+                  printf "%s\n" "$saida"
+                  exit 0
+                fi
+                printf "%s\n" "$saida"
+                if ! printf "%s" "$saida" | grep -q "Integrity check failed for remote specifier"; then
+                  exit 1
+                fi
+                echo "::warning file=$1::hash do CDN divergiu (tentativa $tentativa/3)"
+              done
+              exit 1
+            ' _ {}
 
   # Testes de comportamento das edges (carregam o handler real com as
   # dependencias externas trocadas por stubs via import map). Rodam separados
@@ -153,8 +175,22 @@ jobs:
             echo "== $dir"
             # --no-check: com o import map o type checker enxerga os stubs, nao o
             # supabase-js. A tipagem das edges fica no job deno-typecheck-ratchet.
-            DENO_TEST_IMPORT_MAP=$(basename "$dir") deno test --no-check --allow-env --allow-read=supabase/functions \
-              --node-modules-dir=none --import-map="$map" "$dir"/behavior_test.ts
+            # Mesmo motivo do job de contratos: o hash do `tslib` no CDN varia por
+            # PoP e derrubava a `main` de forma intermitente. Retry so na falha de
+            # integridade; qualquer outra falha continua vermelha de imediato.
+            for tentativa in 1 2 3; do
+              if saida=$(DENO_TEST_IMPORT_MAP=$(basename "$dir") deno test --no-check --allow-env --allow-read=supabase/functions \
+                --node-modules-dir=none --import-map="$map" "$dir"/behavior_test.ts 2>&1); then
+                printf "%s\n" "$saida"
+                break
+              fi
+              printf "%s\n" "$saida"
+              if ! printf "%s" "$saida" | grep -q "Integrity check failed for remote specifier"; then
+                exit 1
+              fi
+              echo "::warning file=$dir::hash do CDN divergiu (tentativa $tentativa/3)"
+              if [ "$tentativa" = 3 ]; then exit 1; fi
+            done
           done
 
   # `deno test` passa com dezenas de erros de tipo no codigo das edges — foi por
