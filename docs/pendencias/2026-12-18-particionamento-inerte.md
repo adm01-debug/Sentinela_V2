@@ -508,3 +508,31 @@ Ele é de 13/12 e ainda descreve `gamification_leaderboard`, `geo_blocks`,
 `achievements` e `gamification_leaderboard` como tendo RLS desabilitada. Nenhuma
 dessas seis afirmações vale mais: outros agentes já fecharam todas. Não corrigi o
 arquivo aqui porque a #787 está aberta nele — fica para quando ela se resolver.
+
+## Teste de completude da propria varredura (18/12/2026)
+
+A descoberta da #713 (fechada sem justificativa, ausente da tabela, recuperada na #816) provou que a
+varredura acima tinha furo. Em vez de confiar nela, testei sua cobertura contra a lista inteira.
+
+**Primeiro erro corrigido: a contagem.** Enumerar `pulls?state=closed` parando em 6 paginas devolve
+**55**; paginando ate o fim sao **798 fechadas, das quais 105 sem merge** (a #2 nao existe mais; o
+"102" do titulo acima era o numero de 17/12, mais 3 fechadas depois). Cruzando as 105 contra esta
+tabela, **64 nao apareciam** — nao as 17 que a lista truncada sugeria.
+
+As 64 foram julgadas uma a uma. **Nenhuma tem trabalho recuperavel.** Metodo: para cada arquivo
+tocado, comparar o blob contra o da `main`; onde divergia, conferir se cada linha adicionada pela PR
+existe hoje na `main`; onde nao existia, ler o codigo dos dois lados. A porcentagem de linha sozinha
+da falso alarme — arquivo que a `main` reescreveu depois diverge sem ter perdido nada.
+
+| grupo                                      | n   | veredito                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------ | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #565 #567 #568 #569 #572                   | 5   | **100% na `main`**. A keyset pagination da #565 (OFFSET profundo derrubava o PostgREST da fonte com 57 mil linhas) esta em `sync-fonte-externa/index.ts:150-183`, identica.                                                                                                                                                                                                                                                       |
+| #454                                       | 1   | Reaplicada pela #460 sobre `main` mais novo; os 14 arquivos conferidos linha a linha. O commit `b30272378` nunca sera ancestral — e como squash com reaplicacao funciona.                                                                                                                                                                                                                                                         |
+| #480 #527 #532 #535 #571                   | 5   | **Superadas por versao superior na `main`.** #480 queria `zip` + upload; a `main` monta nsis/dmg/AppImage/deb/rpm/pkg por SO e arquitetura. #527/#535 checavam ancestralidade com `git merge-base`; a `main` usa `gh api compare`, porque o job nao faz checkout e `git merge-base` nao funcionaria la (`deploy.yml:218-224`).                                                                                                    |
+| #88                                        | 1   | Texto-mestre do dono (secoes 1-8 do `AGENTS.md`). Comparei **regra a regra** contra o `AGENTS.md` da `main`: as 8 secoes estao todas la, condensadas pela reescrita posterior. So 5% das linhas batem porque o texto foi reescrito, nao porque caiu.                                                                                                                                                                              |
+| #194                                       | 1   | Na `main`: o bloco "ate 261121 este job rodava `npx vercel deploy`" esta em `deploy.yml:13` e o passo `npx vercel@latest deploy --prod` nao existe mais.                                                                                                                                                                                                                                                                          |
+| Dependabot (#5…#149, #248, #416-419, #540) | 51  | **Nada perdido, e a prova e o lock, nao o `package.json`.** O `package-lock.json` da `main` resolve versao **igual ou mais nova** que todo alvo pedido: i18next 27.2.12 (pedia 26.3.6/27.2.9), tailwindcss 4.3.5, sonner 2.0.8, date-fns 4.4.0, `@typescript-eslint/parser` 8.75.0, commitlint 21.3.0, vitest 5.1.2, lucide-react 1.91.0, recharts 3.11.3. Os pisos `^` no `package.json` ficaram velhos; a versao instalada nao. |
+
+**Duas excecoes deliberadas, nao perdas:** `eslint` segue em 9.39.5 (a #248 pedia 10.15.0 — e exatamente
+o ERESOLVE contra `eslint-plugin-import` que quebra `npm ci`) e `typescript` em 5.9.3 (a #70 pedia 7.0.2,
+major). Ambas sao decisao de custo/arquitetura: ficam em "Proximos passos", nao em merge silencioso.
