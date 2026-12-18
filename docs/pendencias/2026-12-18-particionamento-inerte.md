@@ -565,3 +565,35 @@ no repo. Bump sem objeto, nao perda.
 
 **Conclusao:** nenhuma das 51 tem conteudo que falte na `main`. As duas excecoes sao decisao de
 custo/arquitetura — ficam em "Proximos passos", nao em merge silencioso.
+
+## Varredura por BRANCH, nao por PR (18/12/2026, 07:45)
+
+Tudo acima varre **PRs**. Branch abandonada que nunca virou PR e invisivel para isso, e a regra do dono
+fala em "todas as BRANCHS". Varrido separado.
+
+`git fetch --prune` + `for-each-ref`: **29 refs remotas, 28 fora da `main`** (a 29a e `contexto`, orfa
+gerada por workflow). Cruzando cada uma contra as 800 PRs do repo (qualquer estado): **toda branch tem
+PR correspondente.** Nenhuma branch invisivel. Superficie fechada.
+
+O cruzamento trouxe 5 PRs fechadas para reconferencia — #777, #778, #788, #789, #790 — e as 5 ja
+estavam nas 105 e nesta auditoria. Duas delas sao regra de negocio e mereciam olhar direto:
+
+**#777 e #788, validacao de CPF na sincronizacao** (dois agentes diferentes, as duas fechadas sem
+merge). A #777 consertava um defeito serio em `src/utils/validation.ts`:
+
+```
+-  if (clean.length !== 11 || /^(\d)+$/.test(clean)) return false;
++  if (clean.length !== 11 || /^(\d)\1{10}$/.test(clean)) return false;
+```
+
+`/^(\d)+$/` casa **qualquer** sequencia de digitos — a intencao era recusar repetidos (111.111.111-11)
+e o efeito era recusar **todo CPF**. Verificado na `main`: o arquivo `src/utils/validation.ts` nao
+existe mais (virou `src/lib/utils/validation.ts`) e **o conserto esta la**, em `validation.ts:37`
+(`/^(\d)\1{10}$/`) e `:55` (`/^(\d)\1{13}$/`), com o defeito antigo documentado em comentario no proprio
+teste (`src/lib/utils/__tests__/validation.test.ts:4`). `git grep` da regex defeituosa em `src/` e
+`supabase/`: **zero ocorrencias** fora desse comentario. O lado edge tambem esta integrado
+(`syncRules.ts:21,33` e `index.ts:361`). Nada perdido.
+
+**Superficies ja varridas e fechadas:** 105 PRs fechadas sem merge (byte a byte, com os 51 bumps do
+Dependabot conferidos pacote a pacote), 29 branches remotas, e as 6 PRs abertas de outras sessoes
+(auditadas inteiras: nenhuma pela metade).
