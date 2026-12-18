@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fde2ba5dcb8268d7de1b695aae8d67391b41e6c2",
+  "sha": "3aaaaa37df058cdf28e2ddd1409538757e6237d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-18 02:00 UTC",
-  "files_total": 1836,
-  "code_files": 1475,
-  "code_lines": 237127
+  "generated_at": "2026-12-18 02:55 UTC",
+  "files_total": 1837,
+  "code_files": 1476,
+  "code_lines": 237158
  },
  "version": "1.3.2",
- "facts_hash": "3f5e842a12637fcb",
+ "facts_hash": "fdc477246e6a40f9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 732,
-   ".tsx": 493,
+   ".tsx": 494,
    ".sql": 196,
    ".mjs": 40,
    ".py": 6,
@@ -29643,7 +29643,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 55
    },
    {
     "path": "/reports/metrics",
@@ -30073,7 +30073,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 59
    },
    {
     "path": "ROUTES.SETTINGS_PROFILE",
@@ -30084,7 +30084,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 58
    },
    {
     "path": "ROUTES.SETTINGS_SECURITY",
@@ -32918,7 +32918,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 256,
+  "components_count": 257,
   "hooks": [
    {
     "name": "useContacts",
@@ -34801,8 +34801,8 @@
   },
   {
    "module": "src/components",
-   "files": 256,
-   "lines": 35529,
+   "files": 257,
+   "lines": 35553,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -35534,7 +35534,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 36921,
+   "lines": 36928,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -63348,6 +63348,18 @@
    {
     "file": "src/components/ui/__tests__/SkipLinks.test.tsx",
     "name": "move o foco para o alvo e libera o tabindex ao sair"
+   },
+   {
+    "file": "src/components/ui/__tests__/button-loading.test.tsx",
+    "name": "ButtonLoading"
+   },
+   {
+    "file": "src/components/ui/__tests__/button-loading.test.tsx",
+    "name": "mostra o texto de processamento junto com o spinner"
+   },
+   {
+    "file": "src/components/ui/__tests__/button-loading.test.tsx",
+    "name": "usa "
    },
    {
     "file": "src/components/ui/__tests__/loading-exports.test.tsx",
@@ -95223,6 +95235,16 @@
     "move o foco para o alvo e libera o tabindex ao sair"
    ]
   },
+  "src/components/ui/__tests__/button-loading.test.tsx": {
+   "path": "src/components/ui/__tests__/button-loading.test.tsx",
+   "lines": 24,
+   "is_test": true,
+   "tests": [
+    "ButtonLoading",
+    "mostra o texto de processamento junto com o spinner",
+    "usa "
+   ]
+  },
   "src/components/ui/__tests__/loading-exports.test.tsx": {
    "path": "src/components/ui/__tests__/loading-exports.test.tsx",
    "lines": 53,
@@ -106527,7 +106549,7 @@
   },
   "src/pages/CustomReportsPage.tsx": {
    "path": "src/pages/CustomReportsPage.tsx",
-   "lines": 78,
+   "lines": 79,
    "exports": [
     "function CustomReportsPage"
    ],
@@ -107000,7 +107022,7 @@
   },
   "src/pages/NotificationSettingsPage.tsx": {
    "path": "src/pages/NotificationSettingsPage.tsx",
-   "lines": 168,
+   "lines": 171,
    "exports": [
     "function NotificationSettingsPage"
    ],
@@ -107148,7 +107170,7 @@
   },
   "src/pages/ProfileSettingsPage.tsx": {
    "path": "src/pages/ProfileSettingsPage.tsx",
-   "lines": 89,
+   "lines": 92,
    "exports": [
     "function ProfileSettingsPage"
    ]
@@ -126701,10 +126723,22 @@
   }
  },
  "git": {
-  "sha": "fde2ba5dcb8268d7de1b695aae8d67391b41e6c2",
+  "sha": "3aaaaa37df058cdf28e2ddd1409538757e6237d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "3aaaaa37d",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat: botoes de salvar usam o ButtonLoading ja exportado pelo ui (#785)",
+    "files": [
+     "src/components/ui/__tests__/button-loading.test.tsx",
+     "src/pages/CustomReportsPage.tsx",
+     "src/pages/NotificationSettingsPage.tsx",
+     "src/pages/ProfileSettingsPage.tsx"
+    ]
+   },
    {
     "sha": "fde2ba5dc",
     "date": "2026-12-17",
@@ -127214,17 +127248,6 @@
      "supabase/functions/data-retention-enforcer/index.ts",
      "supabase/functions/data-retention-enforcer/retentionRules.ts",
      "supabase/functions/data-retention-enforcer/retentionRules_test.ts"
-    ]
-   },
-   {
-    "sha": "61156be87",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): baseline UEBA deixa de perder colaborador com acento, de misturar empresas e de apagar historico bom (#749)",
-    "files": [
-     "supabase/functions/behavioral-baseline-builder/baselineRules.ts",
-     "supabase/functions/behavioral-baseline-builder/baselineRules_test.ts",
-     "supabase/functions/behavioral-baseline-builder/index.ts"
     ]
    }
   ],

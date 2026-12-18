@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fde2ba5dcb` · branch `main` · 2026-12-18 02:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3aaaaa37df` · branch `main` · 2026-12-18 02:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3150,7 +3150,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2517 testes em 208 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2520 testes em 209 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3339,6 +3339,7 @@ _nenhum item encontrado_
 | `src/components/charts/__tests__/ScatterChart.test.tsx` | 3 | BaseScatterChart · renders correctly with data · renders empty state when data is empty |
 | `src/components/skeletons/__tests__/skeletons.test.tsx` | 3 | skeletons de carregamento · ChartSkeleton desenha blocos animados em vez de texto de carregamento · ListSkeleton cresce com o numero de linhas pedido |
 | `src/components/ui/__tests__/SkipLinks.test.tsx` | 3 | SkipLinks · renderiza os alvos com os rotulos traduzidos · move o foco para o alvo e libera o tabindex ao sair |
+| `src/components/ui/__tests__/button-loading.test.tsx` | 3 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  |
 | `src/components/ui/__tests__/state-stubs.test.tsx` | 3 | estados de erro e carregamento · ErrorFallback nao renderiza texto placeholder e traz acao de tentar de novo · LoadingOverlay usa a implementacao real com spinner e mensagem |
 | `src/components/ui/__tests__/toast-a11y.test.tsx` | 3 | toast acessivel · anuncia erro de forma assertiva para leitores de tela · anuncia sucesso de forma educada |
 | `src/hooks/__tests__/useExport.test.ts` | 3 | useExport · exporta CSV com BOM e nome de arquivo · nao carrega script de CDN externo (dado do cliente nao sai do app) |
