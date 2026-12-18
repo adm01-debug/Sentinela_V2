@@ -37,6 +37,24 @@ export function cpfPlausivel(cpf: string | null | undefined): boolean {
   return !/^(\d)\1{10}$/.test(digitos);
 }
 
+/**
+ * Nome de exibicao de um contato da origem.
+ *
+ * `full_name` vem preenchido na maioria dos casos, mas nem sempre: contatos
+ * criados pelo CRM ou por conversa de WhatsApp nascem so com `first_name`. Sem
+ * o fallback para `first_name`, esse contato ficava com nome vazio e era
+ * descartado na gravacao — 14.867 contatos do Singu nunca chegaram ao espelho
+ * por causa disso. Devolve `null` quando nao ha nenhum nome aproveitavel.
+ */
+export function nomeDoContato(contato: Record<string, unknown>): string | null {
+  const texto = (valor: unknown): string =>
+    typeof valor === "string" ? valor.trim() : valor == null ? "" : String(valor).trim();
+  const completo = texto(contato.full_name);
+  if (completo) return completo;
+  const partes = [texto(contato.first_name), texto(contato.last_name)].filter(Boolean).join(" ").trim();
+  return partes || null;
+}
+
 export const FONTES_VALIDAS = ["singu", "departamento_pessoal", "promo_gifts"] as const;
 
 export type Fonte = (typeof FONTES_VALIDAS)[number];
