@@ -81,15 +81,15 @@ function LinhaCarregando({ colunas }: { colunas: number }) {
   );
 }
 
-function ContatosDaEmpresa({ empresa }: { empresa: EmpresaEspelho }) {
-  const contatos = useContatosEmpresa(empresa.origem_id);
+// O hook mora aqui dentro, e nao no componente que devolve o DialogContent:
+// o DialogContent so monta os filhos quando o dialogo abre, entao a consulta
+// sai no clique. Chamando um nivel acima, cada linha da tabela dispararia a
+// propria query ja no carregamento da pagina.
+function ListaContatos({ empresaOrigemId }: { empresaOrigemId: string }) {
+  const contatos = useContatosEmpresa(empresaOrigemId);
 
   return (
-    <DialogContent className="max-w-2xl">
-      <DialogHeader>
-        <DialogTitle>{empresa.razao_social}</DialogTitle>
-        <DialogDescription>Contatos espelhados do Singu. Somente consulta.</DialogDescription>
-      </DialogHeader>
+    <>
       {contatos.isError ? (
         <p className="text-destructive text-sm">Não foi possível carregar os contatos.</p>
       ) : contatos.isLoading ? (
@@ -119,21 +119,27 @@ function ContatosDaEmpresa({ empresa }: { empresa: EmpresaEspelho }) {
           ))}
         </ul>
       )}
+    </>
+  );
+}
+
+function ContatosDaEmpresa({ empresa }: { empresa: EmpresaEspelho }) {
+  return (
+    <DialogContent className="max-w-2xl">
+      <DialogHeader>
+        <DialogTitle>{empresa.razao_social}</DialogTitle>
+        <DialogDescription>Contatos espelhados do Singu. Somente consulta.</DialogDescription>
+      </DialogHeader>
+      <ListaContatos empresaOrigemId={empresa.origem_id} />
     </DialogContent>
   );
 }
 
-function TecnicasDoProduto({ produto }: { produto: ProdutoEspelho }) {
-  const tecnicas = useTecnicasProduto(produto.origem_id);
+function ListaTecnicas({ produtoOrigemId }: { produtoOrigemId: string }) {
+  const tecnicas = useTecnicasProduto(produtoOrigemId);
 
   return (
-    <DialogContent className="max-w-2xl">
-      <DialogHeader>
-        <DialogTitle>{produto.nome}</DialogTitle>
-        <DialogDescription>
-          Técnicas de personalização espelhadas do Promo Gifts. Somente consulta.
-        </DialogDescription>
-      </DialogHeader>
+    <>
       {tecnicas.isError ? (
         <p className="text-destructive text-sm">Não foi possível carregar as técnicas.</p>
       ) : tecnicas.isLoading ? (
@@ -174,6 +180,20 @@ function TecnicasDoProduto({ produto }: { produto: ProdutoEspelho }) {
           </TableBody>
         </Table>
       )}
+    </>
+  );
+}
+
+function TecnicasDoProduto({ produto }: { produto: ProdutoEspelho }) {
+  return (
+    <DialogContent className="max-w-2xl">
+      <DialogHeader>
+        <DialogTitle>{produto.nome}</DialogTitle>
+        <DialogDescription>
+          Técnicas de personalização espelhadas do Promo Gifts. Somente consulta.
+        </DialogDescription>
+      </DialogHeader>
+      <ListaTecnicas produtoOrigemId={produto.origem_id} />
     </DialogContent>
   );
 }

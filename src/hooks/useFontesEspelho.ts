@@ -91,8 +91,7 @@ const fonteKeys = {
     ["fontes-espelho", "contatos", empresaOrigemId ?? "todos"] as const,
   colaboradores: (busca: string) => ["fontes-espelho", "colaboradores", busca] as const,
   produtos: (busca: string) => ["fontes-espelho", "produtos", busca] as const,
-  tecnicas: (produtoOrigemId: string) =>
-    ["fontes-espelho", "tecnicas", produtoOrigemId] as const,
+  tecnicas: (produtoOrigemId: string) => ["fontes-espelho", "tecnicas", produtoOrigemId] as const,
   runs: ["fontes-espelho", "runs"] as const,
 };
 

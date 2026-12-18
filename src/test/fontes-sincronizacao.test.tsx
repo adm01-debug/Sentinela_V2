@@ -31,9 +31,14 @@ const renderPage = () =>
 
 describe("FontesSincronizacaoPage — contatos e técnicas", () => {
   beforeEach(() => {
-    [useEmpresasEspelho, useColaboradoresEspelho, useProdutosEspelho, useFontesSyncRuns, useContatosEmpresa, useTecnicasProduto].forEach(
-      (fn) => fn.mockReset()
-    );
+    [
+      useEmpresasEspelho,
+      useColaboradoresEspelho,
+      useProdutosEspelho,
+      useFontesSyncRuns,
+      useContatosEmpresa,
+      useTecnicasProduto,
+    ].forEach((fn) => fn.mockReset());
 
     useEmpresasEspelho.mockReturnValue(
       ok([
@@ -103,6 +108,13 @@ describe("FontesSincronizacaoPage — contatos e técnicas", () => {
     );
   });
 
+  it("nao consulta contato nem tecnica antes de o usuario abrir o dialogo", () => {
+    renderPage();
+
+    expect(useContatosEmpresa.mock.calls.filter((c) => Boolean(c[0]))).toHaveLength(0);
+    expect(useTecnicasProduto.mock.calls.filter((c) => Boolean(c[0]))).toHaveLength(0);
+  });
+
   it("pede os contatos da empresa pelo origem_id do Singu", () => {
     renderPage();
     fireEvent.click(screen.getByRole("button", { name: /Contatos/i }));
@@ -114,7 +126,7 @@ describe("FontesSincronizacaoPage — contatos e técnicas", () => {
 
   it("pede as tecnicas do produto pelo origem_id do Promo Gifts", () => {
     renderPage();
-    fireEvent.click(screen.getByRole("tab", { name: /Cat\u00e1logo/i }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: /Cat\u00e1logo/i }));
     fireEvent.click(screen.getByRole("button", { name: /T\u00e9cnicas/i }));
 
     expect(useTecnicasProduto).toHaveBeenCalledWith("pg-1");
@@ -133,9 +145,11 @@ describe("FontesSincronizacaoPage — contatos e técnicas", () => {
   it("avisa quando o produto nao tem tecnica sincronizada", () => {
     useTecnicasProduto.mockReturnValue(ok([]));
     renderPage();
-    fireEvent.click(screen.getByRole("tab", { name: /Cat\u00e1logo/i }));
+    fireEvent.mouseDown(screen.getByRole("tab", { name: /Cat\u00e1logo/i }));
     fireEvent.click(screen.getByRole("button", { name: /T\u00e9cnicas/i }));
 
-    expect(screen.getByText(/Nenhuma t\u00e9cnica de personaliza\u00e7\u00e3o/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Nenhuma t\u00e9cnica de personaliza\u00e7\u00e3o/i)
+    ).toBeInTheDocument();
   });
 });
