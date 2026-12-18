@@ -90,6 +90,19 @@ Consequências que custam retrabalho se ignoradas:
    `node-version: 20` no `test` e o job ficou verde no run acima.
 6. ~~`deploy` falhando em `amondnet/vercel-action@v25` (`vercel-token` ausente)~~ — o workflow foi
    reescrito como **auditoria** do deployment da Vercel; não depende de secret Vercel.
+7. ~~`deno-contract-tests`/`deno-behavior-tests` com `Integrity check failed` em
+   `esm.sh/tslib@2.8.1/denonext/tslib.mjs`~~ — a esm.sh republicou o bundle e o hash do `deno.lock`
+   ficou velho; corrigido na #813 (`ebce3cd5…` → `c38da5dd…`). **Não é intermitência de CDN:** o
+   `Actual` do log do CI é byte a byte igual ao que se mede localmente com `DENO_DIR` zerado, então
+   retry não resolve (as 3 tentativas da #806 receberam o mesmo hash). Medir com `curl` dá falso
+   positivo: para URL sem `?target=`, a esm.sh serve bytes diferentes por User-Agent — confira
+   rodando `deno test` com o cache limpo, nunca por `curl`.
+
+**Re-run não pega base nova.** `rerun-failed-jobs` reexecuta o **mesmo commit de merge** já calculado
+(`head_sha` e `run_attempt: 2` apontam para o mesmo SHA): uma correção que acabou de entrar na `main`
+**não** entra no re-run. Para a branch pegar o conserto da base, faça `git merge` da `main` dentro dela
+e empurre — isso cria um head novo e um run novo. Medido em 18/12 na #805, cujo re-run começou 2 min
+depois do merge da #813 e falhou com o hash velho.
 
 **O que ainda pode reprovar sem ser seu erro:** fila do GitHub Actions na `main` (já ficou ~40 min com
 um único job travado), runs de `push` em branch própria que não disparam, e PR de bot que altera
