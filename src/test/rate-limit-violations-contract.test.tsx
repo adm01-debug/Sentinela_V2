@@ -24,7 +24,11 @@ const estouros = [
 const selectMock = vi.fn();
 const orderMock = vi.fn();
 const limitMock = vi.fn();
-const fromMock = vi.fn((_: string) => ({ select: selectMock }));
+// O retorno e declarado largo de proposito: o caso de `useRateLimitStats` troca a
+// implementacao por uma que devolve `{ select: () => ({ gte }) }`, e com o tipo
+// estreito (`{ select: Mock }`) o `mockImplementation` nao compila (TS2345).
+type ConsultaFalsa = { select: (...args: unknown[]) => unknown };
+const fromMock = vi.fn((_: string): ConsultaFalsa => ({ select: selectMock }));
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { from: (t: string) => fromMock(t) },
