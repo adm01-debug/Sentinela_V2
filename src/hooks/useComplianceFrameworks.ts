@@ -97,13 +97,7 @@ interface AuditChainStatus {
 const DAY = 86_400_000;
 const plural = (n: number, s: string, p: string) => `${n} ${n === 1 ? s : p}`;
 
-/**
- * `types.ts` e gerado e nao conhece `compliance_frameworks` / `compliance_controls`
- * / `compliance_evidence` (criadas em 20261203200000), nem `siem_connectors` e
- * `incident_mitre_mapping`. O cast fica isolado aqui.
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = supabase as any;
+const db = supabase;
 
 /* -------------------------------------------------------------------------- */
 /* Checadores                                                                  */
