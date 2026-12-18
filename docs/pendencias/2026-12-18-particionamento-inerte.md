@@ -101,3 +101,42 @@ responde `401 UNAUTHORIZED_NO_AUTH_HEADER` em todas as chamadas nesta sessao e o
 
 Nada foi apagado e nada foi religado. O particionamento fica registrado aqui, inteiro, com a
 evidencia de cada afirmacao, ate o dono escolher terminar ou encerrar.
+
+## Varredura das 50 PRs fechadas sem merge
+
+Teste aplicado a **todas** as 50 PRs fechadas sem merge do repositorio (lista via
+`state=closed` + `merged_at==null`, refs recuperadas por `refs/pull/N/head`, que o GitHub guarda
+mesmo depois de a branch sumir): para cada arquivo adicionado ou alterado pela PR, o arquivo existe
+em `origin/main` hoje?
+
+**Resultado: 5 arquivos ausentes em 50 PRs, todos explicados. Zero trabalho perdido.**
+
+| Arquivo ausente                          | PR   | Por que nao e perda                                                                                                                                           |
+| ---------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `node_modules`                           | #693 | commit acidental de dependencia numa PR de documentacao; nunca deveria estar no repo                                                                          |
+| `src/utils/validation.ts`                | #777 | o arquivo saiu na limpeza #779; a correcao vive em `src/lib/utils/validation.ts:37,55` (`/^(\d)\1{10}$/` e `/^(\d)\1{13}$/`), com 19 asserts no teste         |
+| `src/components/user/UserMenu.tsx`       | #570 | o menu foi consolidado em `Header.tsx`; a funcionalidade esta inteira: item em `Header.tsx:406`, rota em `AppRoutes.tsx:216`, `src/pages/HelpPage.tsx` existe |
+| `src/test/fontes-sincronizacao.test.tsx` | #790 | PR fechada em 2026-12-18; os 3 arquivos sao **byte a byte identicos** aos da #786, que segue aberta (mesmos blobs: `b833338505`, `a0fcf55de4`, `8237703b53`)  |
+
+Casos grandes conferidos arquivo a arquivo, todos presentes em `main`:
+
+- **#475** (custodia da prova, 17 arquivos: 3 migrations, 3 hooks, 3 paginas admin, 3 testes de
+  wiring) — 17/17 existem.
+- **#508** (agente no macOS e Linux, 14 arquivos: entitlements, systemd, postinst, `displayServer`,
+  `permissions` e testes) — 14/14 existem.
+- **#514/#515/#516/#517** (puxar para atualizar, lista desatualizada, ponto pulsante, estado de erro)
+  — todos vivos em `ViolationsPage.tsx`: `PullToRefresh` em `:229`, `isStale` em `:321`,
+  `DotIndicator ... pulse` em `:610`, ramo `isError` em `:202`.
+- **#617** (guarda de empresa nas RPCs) — a migration
+  `20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` esta em `main`. A versao da PR era mais
+  **restrita** e quebraria o caminho de cron: `main` tem a versao corrigida, que deixa
+  `resolve_rate_limit(NULL, ...)` acessivel sem JWT de usuario, com o comentario explicando por que.
+
+As 10 PRs de Dependabot (#415-#422, #457, #465, #467, #549, #627) nao sao trabalho de agente e foram
+fechadas pelo mantenedor.
+
+### Pendencia real que sobrou dessa varredura
+
+A tela de sincronizacao de fontes **nao tem** contatos da empresa nem tecnicas do produto em `main`:
+a #790 foi fechada e a #786, identica, continua aberta sem merge. Nao e trabalho perdido (o codigo
+esta na #786), mas e funcionalidade nao entregue. Decidir qual mergear e do dono.
