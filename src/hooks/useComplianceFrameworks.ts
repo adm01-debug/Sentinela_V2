@@ -273,11 +273,16 @@ const CHECKS: Record<string, () => Promise<CheckResult>> = {
     // contagem e feita no cliente sobre as linha de violacao do tenant visivel.
     const { data, error } = await supabase
       .from("security_violations")
-      .select("id, source, company_id");
+      .select("id, violation_type, policy_name, company_id");
     if (error) return { state: "unknown", detail: "security_violations indisponivel" };
-    const rows = (data ?? []) as Array<{ source: string | null }>;
+    const rows = (data ?? []) as Array<{
+      violation_type: string | null;
+      policy_name: string | null;
+    }>;
+    // `security_violations` nao tem coluna `source`: a origem do evento esta
+    // no `violation_type` gravado pelo agente (ex. "device_blocked").
     const deDispositivo = rows.filter((r) =>
-      (r.source ?? "").toLowerCase().includes("device")
+      `${r.violation_type ?? ""} ${r.policy_name ?? ""}`.toLowerCase().includes("device")
     ).length;
     const { data: known, error: knownError } = await supabase
       .from("user_known_devices")
