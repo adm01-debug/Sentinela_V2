@@ -60,7 +60,7 @@ export function useFocusTime(companyId: string | null, day: string) {
     queryFn: async (): Promise<FocusSummary[]> => {
       const { data, error } = await supabase.rpc("focus_daily_summary", {
         p_day: day,
-        p_company: empresa,
+        p_company: empresa ?? undefined,
       });
       if (error) throw error;
       return (data ?? []) as FocusSummary[];
@@ -121,7 +121,7 @@ export function useFocusBlocks(employee: string | null, companyId: string | null
       const { data, error } = await supabase.rpc("focus_blocks_for_day", {
         p_employee: employee as string,
         p_day: day,
-        p_company: companyId,
+        p_company: companyId ?? undefined,
       });
       if (error) throw error;
       return (data ?? []) as FocusBlock[];

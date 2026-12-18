@@ -33,7 +33,10 @@ export const TELEMETRIA_POR_NOME: readonly string[] = [
   "violation_disputes",
   "mobile_devices",
   "agent_keys",
-  "gamification_leaderboard",
+  // Arquivo do vigia: a tabela viva nunca foi criada e os 7 registros foram
+  // restaurados em employee_points (20261215140000). O arquivo ainda tem dado
+  // pessoal, entao o expurgo precisa alcanca-lo.
+  "_arquivo_gamification_leaderboard",
   "team_members",
   "ai_analysis_reports",
   // Tabelas-pai da camada particionada. O DELETE no pai alcanca as particoes
@@ -60,7 +63,8 @@ export const TELEMETRIA_POR_ID: readonly string[] = [
   "geofence_events",
   "geofence_states",
   "points_history",
-  "productivity_metrics",
+  // Mesmo caso do leaderboard: a viva nunca foi criada e o dado ficou no arquivo.
+  "_arquivo_productivity_metrics",
   "devices",
   "sync_logs",
   "employees",

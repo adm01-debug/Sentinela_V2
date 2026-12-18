@@ -29,7 +29,8 @@ Deno.test("a telemetria que faltava entra toda", () => {
     "user_risk_scores",
     "employee_locations",
     "points_history",
-    "productivity_metrics",
+    "_arquivo_productivity_metrics",
+    "_arquivo_gamification_leaderboard",
     "file_transfers",
   ]) {
     assert(tabelas.includes(t), `faltou ${t}`);
