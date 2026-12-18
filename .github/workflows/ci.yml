@@ -152,6 +152,7 @@ jobs:
                   exit 1
                 fi
                 echo "::warning file=$1::hash do CDN divergiu (tentativa $tentativa/3)"
+                deno cache --reload=https://esm.sh/tslib@2.8.1/denonext/tslib.mjs "$1" >/dev/null 2>&1 || true
               done
               exit 1
             ' _ {}
@@ -189,6 +190,12 @@ jobs:
                 exit 1
               fi
               echo "::warning file=$dir::hash do CDN divergiu (tentativa $tentativa/3)"
+              # Repetir sozinho nao resolve: o `deno` guarda o modulo invalido no
+              # cache e a tentativa seguinte falha na hora, sem baixar de novo
+              # (medido: 3 tentativas em 0,1 s). `--reload` do specifier descarta
+              # so o `tslib` e forca o download.
+              deno cache --reload=https://esm.sh/tslib@2.8.1/denonext/tslib.mjs \
+                "$dir"/behavior_test.ts >/dev/null 2>&1 || true
               if [ "$tentativa" = 3 ]; then exit 1; fi
             done
           done
