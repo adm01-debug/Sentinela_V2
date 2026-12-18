@@ -25,18 +25,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-18 10:45:00 | succeeded | 0.01 | 1 row |
 | 2026-12-18 10:30:00 | succeeded | 0.01 | 1 row |
 | 2026-12-18 10:15:00 | succeeded | 0.01 | 1 row |
-| 2026-12-18 10:00:00 | succeeded | 0.02 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-18 10:35:00 | succeeded | 0.04 | 1 row |
 | 2026-12-18 10:05:00 | succeeded | 0.04 | 1 row |
 | 2026-12-18 09:35:00 | succeeded | 0.02 | 1 row |
-| 2026-12-18 09:05:00 | succeeded | 0.03 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-18 10:32:00 | succeeded | 0.02 | 1 row |
-| 2026-12-18 10:27:00 | succeeded | 0.05 | 1 row |
-| 2026-12-18 10:22:00 | succeeded | 0.01 | 1 row |
+| 2026-12-18 10:57:00 | succeeded | 0.02 | 1 row |
+| 2026-12-18 10:52:00 | succeeded | 0.01 | 1 row |
+| 2026-12-18 10:47:00 | succeeded | 0.01 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily

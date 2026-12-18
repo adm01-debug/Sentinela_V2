@@ -4,9 +4,9 @@
 |---|---|
 | nome | trend-forecasting |
 | status | ACTIVE |
-| versão | 573 |
+| versão | 574 |
 | verify_jwt | sim |
-| entrypoint | file:///app/supabase/functions/trend-forecasting/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_39740263-c5d3-424a-b943-f86f573231c9_574/source/supabase/functions/trend-forecasting/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/trend-forecasting |
 | fonte no repo | `supabase/functions/trend-forecasting/` |
