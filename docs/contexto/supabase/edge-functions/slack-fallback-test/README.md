@@ -4,7 +4,7 @@
 |---|---|
 | nome | slack-fallback-test |
 | status | ACTIVE |
-| versão | 581 |
+| versão | 583 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/slack-fallback-test/index.ts |
 | import_map |  |
