@@ -132,25 +132,7 @@ jobs:
           # mapa, `createClient` vem do supabase-js de verdade, a autenticacao
           # falha e todo caso responde 403 — ou seja, a busca bruta sempre
           # deixava 8 casos vermelhos por motivo de infraestrutura.
-          # Teste avulso que importa o supabase-js de verdade: roda com o import
-          # map da propria funcao para nao depender do CDN. O esm.sh devolve
-          # bytes diferentes do mesmo arquivo conforme o servidor (v135/v136) e
-          # o lock so pode guardar um hash, entao qualquer passo por ele vira
-          # falha intermitente de integridade (tslib@2.8.1/denonext).
-          for extra in $(find supabase/functions -name "*_test.ts" ! -name behavior_test.ts); do
-            map="$(dirname "$extra")/test_stubs/import_map.json"
-            if [ -f "$map" ] && grep -q "esm.sh/@supabase/supabase-js" "$extra"; then
-              echo "== $extra (com import map)"
-              deno test --allow-env --allow-net --allow-read=supabase,src/integrations \
-                --node-modules-dir=none --import-map="$map" "$extra"
-              testes_com_mapa="$testes_com_mapa $extra"
-            fi
-          done
-          find supabase/functions \( -name "*_test.ts" -o -name "*.test.ts" \) ! -name behavior_test.ts -print0 \
-            | while IFS= read -r -d '' f; do
-                case " $testes_com_mapa " in *" $f "*) continue ;; esac
-                deno test --allow-env --allow-net --allow-read=supabase,src/integrations --node-modules-dir=none "$f"
-              done
+          find supabase/functions \( -name "*_test.ts" -o -name "*.test.ts" \) ! -name behavior_test.ts -print0 | xargs -0 -I {} deno test --allow-env --allow-net --allow-read=supabase,src/integrations --node-modules-dir=none {}
 
   # Testes de comportamento das edges (carregam o handler real com as
   # dependencias externas trocadas por stubs via import map). Rodam separados
