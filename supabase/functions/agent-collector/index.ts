@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
+import { ipBloqueado } from "../_shared/ipGuard.ts";
 import { Logger } from "../_shared/logger.ts";
 import {
   validateInput,
@@ -226,12 +227,29 @@ export async function handleRequest(
       }
     }
 
+    // 2b. IP bloqueado pelo painel de seguranca nao passa daqui: `blocked_ips`
+    // existia sem nenhuma edge consultando, entao o bloqueio nao tinha efeito.
+    const ipOrigem = ipDoGateway(req);
+    if (await ipBloqueado(supabase, ipOrigem)) {
+      await logger.log(supabase, {
+        status: 403,
+        method: req.method,
+        agent_key_id: agentKeyId,
+        company_id: companyId,
+        error_message: "IP blocked",
+      });
+      return new Response(
+        JSON.stringify({ error: "IP blocked", code: "IP_BLOCKED" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     // 3. Rate Limiting. O balde e por estacao + tipo de evento + origem: antes
     // era um balde unico por estacao, e teclado + atividade + captura dividiam
     // os mesmos 100 req/60 s, resultando em 429 em rajada e evento perdido.
     const tipoDoEvento = req.headers.get("x-data-type") ?? "";
     const rateLimitResult = await checkRateLimit(
-      identificadorDeCota(agentKeyId as string, tipoDoEvento || "geral", ipDoGateway(req)),
+      identificadorDeCota(agentKeyId as string, tipoDoEvento || "geral", ipOrigem),
       "agent-collector",
       100,
       60
