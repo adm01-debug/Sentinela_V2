@@ -4,9 +4,9 @@
 |---|---|
 | nome | smart-recommendations |
 | status | ACTIVE |
-| versão | 565 |
+| versão | 569 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_58b12671-2252-45b9-9036-4f0b8d9fbd60_565/source/supabase/functions/smart-recommendations/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_58b12671-2252-45b9-9036-4f0b8d9fbd60_569/source/supabase/functions/smart-recommendations/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/smart-recommendations |
 | fonte no repo | `supabase/functions/smart-recommendations/` |
