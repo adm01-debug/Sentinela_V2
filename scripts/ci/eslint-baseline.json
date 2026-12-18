@@ -405,32 +405,16 @@
       "sha256": "aae386e58870e3d771fe9cea9217f1749db7ee4497b1c32dc1bd08d2230830b0"
     },
     {
-      "path": "src/components/ui/micro/AnimatedButton.tsx",
-      "sha256": "6f3590d844490b0fb2aea1ede92273352c2a9c238f0853986f4a2424ff1eda5e"
-    },
-    {
-      "path": "src/components/ui/micro/AnimatedEffects.tsx",
-      "sha256": "0f34c42afbc4415cb0f7182bdf07dc683123b6ea41cdafa5ba71fed74df4d9a0"
-    },
-    {
-      "path": "src/components/ui/micro/Ripple.tsx",
-      "sha256": "94220464fe2e1e409cc23b5b38279c02212a8193c713daaa83d330718588c614"
-    },
-    {
       "path": "src/components/ui/pagination.tsx",
       "sha256": "ac9da1e191c3485524c1e8d8cdbe0b9fa4ea2729c9554f796e2516485c839260"
     },
     {
       "path": "src/components/ui/progress.tsx",
-      "sha256": "47878d1e21f156a275dd0b8bcc184d07c209c38e3bd784bad230bcfc66e3cb70"
+      "sha256": "b476354f9305c0eb27610e4e39dd90405e521a7d1a3caf884071c9c3bfad766d"
     },
     {
       "path": "src/components/ui/PullToRefresh.tsx",
       "sha256": "bb85cef8c5b5cbba721498aac2ab6d1d737cd29372d1211f77b5f112612ce1e9"
-    },
-    {
-      "path": "src/components/ui/Spinner.tsx",
-      "sha256": "0e5727ed85050d3541bb2a8faf4da771fb555d3212ca10d4a697f76126dfb43f"
     },
     {
       "path": "src/components/ui/StatusBadge.tsx",
@@ -3975,104 +3959,6 @@
       "contextHash": "623e94ee863eb0f92cc336d75654fe1c106621a5e837de252d1df4ea33c3ad4c"
     },
     {
-      "file": "src/components/ui/micro/AnimatedButton.tsx",
-      "line": 1,
-      "column": 17,
-      "endLine": 1,
-      "endColumn": 25,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useState' is defined but never used.",
-      "spanHash": "2d15bcb160433286d6e0a1f858bc932a0b63e5715c0b9fe595e6b33cabe088ae",
-      "lineHash": "abe52a508d8934e9015bd5fdd8d0c3671e1efdd2133ecfa03f1ff100345d09a9",
-      "contextHash": "6b09a3bf91290c59d9ec4081fd44faf67b0f1c0312676726fc734e2fe20db42f"
-    },
-    {
-      "file": "src/components/ui/micro/AnimatedButton.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 50,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "336e7802848f462eddd4f1074c30e2f2daef3db860c7c6533260ac2ac573d3c9",
-      "lineHash": "336e7802848f462eddd4f1074c30e2f2daef3db860c7c6533260ac2ac573d3c9",
-      "contextHash": "ec525029b993c878fb4a0105898f5c94238fff930b9846c343d8a3f002927201"
-    },
-    {
-      "file": "src/components/ui/micro/AnimatedEffects.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/lib/utils`",
-      "spanHash": "738a101a46999a5fdfa483b88f2e0d2df4e279a156878d95968a453a6d44e2d7",
-      "lineHash": "738a101a46999a5fdfa483b88f2e0d2df4e279a156878d95968a453a6d44e2d7",
-      "contextHash": "5b0a3690f116d563b011c5a89bd7843cae7d9b238a7dd49c930a0ec85df2bb73"
-    },
-    {
-      "file": "src/components/ui/micro/AnimatedEffects.tsx",
-      "line": 44,
-      "column": 6,
-      "endLine": 44,
-      "endColumn": 23,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'displayValue'. Either include it or remove the dependency array.",
-      "spanHash": "f83bd583c5d9fa518bda689566d9ef3ace30aea1ccf70f0df4d2deceff204400",
-      "lineHash": "9d412a6cbc01675640333d1f83115d0487d291ed7382932aff04f7b12e69e0c5",
-      "contextHash": "c28fa3ef69629b715e6a3bb5b5e64e04060917b173f6fa82b7dc07553f808c88"
-    },
-    {
-      "file": "src/components/ui/micro/AnimatedEffects.tsx",
-      "line": 52,
-      "column": 36,
-      "endLine": 52,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ui/micro/AnimatedEffects.tsx:52:36 50 | export function Shake({ trigger, intensity = 'medium', children, className }: ShakeProps) { 51 | const [isShaking, setIsShaking] = useState(false); > 52 | useEffect(() => { if (trigger) { setIsShaking(true); const timer = setTimeout(() => setIsShaking(false), 500); return () => clearTimeout(timer); } }, [trigger]); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 53 | const intensityStyles = { light: 'animate-[shake_0.5s_ease-in-out]', medium: 'animate-[shake_0.4s_ease-in-out]', strong: 'animate-[shake_0.3s_ease-in-out]' }; 54 | return <div className={cn(isShaking && intensityStyles[intensity], className)}>{children}</div>; 55 | }",
-      "spanHash": "188d4fc30875b1760bd36f7216e618e9b25be1ec2b34ed7086fdeb8fc71b3ab2",
-      "lineHash": "71af3fe28da0db3f16eef8b8c32bad594db366ed219ce7c4e72a8b0657f10ab2",
-      "contextHash": "0e929db63e6b16c3bba10aca531eb4e4211d084e47a2c551b03b899c41baaf44"
-    },
-    {
-      "file": "src/components/ui/micro/Ripple.tsx",
-      "line": 22,
-      "column": 5,
-      "endLine": 22,
-      "endColumn": 86,
-      "severity": 2,
-      "ruleId": "jsx-a11y/click-events-have-key-events",
-      "messageId": null,
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "spanHash": "569c667e57c210027d57e8ff90957809ebe8d828a0108dd240e7047578ab1dd0",
-      "lineHash": "569c667e57c210027d57e8ff90957809ebe8d828a0108dd240e7047578ab1dd0",
-      "contextHash": "0b86761eb4b49b221a8c6292f60162cf30851e125e938141ec732fe929cdfeeb"
-    },
-    {
-      "file": "src/components/ui/micro/Ripple.tsx",
-      "line": 22,
-      "column": 5,
-      "endLine": 22,
-      "endColumn": 86,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-static-element-interactions",
-      "messageId": null,
-      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "spanHash": "569c667e57c210027d57e8ff90957809ebe8d828a0108dd240e7047578ab1dd0",
-      "lineHash": "569c667e57c210027d57e8ff90957809ebe8d828a0108dd240e7047578ab1dd0",
-      "contextHash": "0b86761eb4b49b221a8c6292f60162cf30851e125e938141ec732fe929cdfeeb"
-    },
-    {
       "file": "src/components/ui/pagination.tsx",
       "line": 35,
       "column": 3,
@@ -4113,20 +3999,6 @@
       "spanHash": "29d11df7eeef4c4c8b62dacf28373fa7a6ebfc0385c6b0830855da370a2080b6",
       "lineHash": "29d11df7eeef4c4c8b62dacf28373fa7a6ebfc0385c6b0830855da370a2080b6",
       "contextHash": "f75f72eecc49bad9f86ed5945a76bc578daf946d42a00f71eaad37be1b06ab70"
-    },
-    {
-      "file": "src/components/ui/Spinner.tsx",
-      "line": 2,
-      "column": 1,
-      "endLine": 2,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/utils/cn`",
-      "spanHash": "63685f072d0066059e308fd1e0ae566173a23a7e9a7d5cda4c007465bcf0e9a0",
-      "lineHash": "63685f072d0066059e308fd1e0ae566173a23a7e9a7d5cda4c007465bcf0e9a0",
-      "contextHash": "fc01c5b40a46d9bd21f9c4406311f55bf8661eac59a0a5cf984946f672f8b907"
     },
     {
       "file": "src/components/ui/StatusBadge.tsx",

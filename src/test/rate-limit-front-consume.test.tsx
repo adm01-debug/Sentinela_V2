@@ -97,8 +97,8 @@ describe("useRateLimit.consume", () => {
       p_bucket_key: "user:user-1",
       p_endpoint: "ocr-screenshot",
       p_company_id: "empresa-1",
-      p_max_override: null,
-      p_window_override: null,
+      p_max_override: undefined,
+      p_window_override: undefined,
     });
   });
 
