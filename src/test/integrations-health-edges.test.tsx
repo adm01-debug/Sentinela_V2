@@ -14,7 +14,9 @@ const EMPTY = { data: [], count: 0, error: null };
 
 function tabela() {
   const builder: Record<string, unknown> = {};
-  for (const metodo of ["select", "eq", "in", "gte", "order", "limit"]) {
+  // `not` entrou quando a saude do WhatsApp passou a conferir a presenca da
+  // credencial por contagem com filtro (sem trazer o token ao navegador).
+  for (const metodo of ["select", "eq", "in", "not", "gte", "order", "limit"]) {
     builder[metodo] = () => builder;
   }
   builder.maybeSingle = () => Promise.resolve({ data: null, error: null });
