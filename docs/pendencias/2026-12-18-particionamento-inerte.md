@@ -1,0 +1,78 @@
+# Registro de pendencias — Sentinela_V2
+
+Estrategia: nenhum trabalho parcial de agente de IA e descartado. Item encontrado
+= item verificado, integrado ou registrado com dono. Nada e deletado sem prova de
+que ja foi incorporado a main ou ficou obsoleto.
+
+## Sessao 2026-12-18 — particionamento mensal abandonado pela metade
+
+Algum agente comecou a migrar as quatro tabelas de maior volume para particionamento
+mensal e parou no meio. A estrutura inteira existe em producao e **nao e usada por
+nada**. O que fechava o ciclo (a edge que criava a particao do mes) foi apagado como
+"edge legada sem chamador" na PR #305.
+
+### O que existe em producao
+
+| Objeto                                                                                                                                       | Estado                             | Evidencia                                                                                                             |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 4 tabelas pai: `click_logs_partitioned`, `keystroke_logs_partitioned`, `mobile_activity_logs_partitioned`, `productivity_logs_partitioned`   | vivas, sem escrita                 | `src/integrations/supabase/types.ts` (gerado do banco ao vivo)                                                        |
+| 49 particoes mensais `*_partitioned_AAAA_MM`                                                                                                 | vivas, ultima em 2026_11 / 2026_12 | `types.ts`: `click_logs_partitioned_2026_12` e o mais recente; as outras tres param em `2026_11`                      |
+| 4 views de leitura `all_click_logs`, `all_keystroke_logs`, `all_mobile_activity_logs`, `all_productivity_logs` (UNION legado + particionado) | vivas, sem leitor                  | DDL em `supabase/migrations/`; `git grep "from('all_"` em `src`/`supabase/functions`/`desktop-agent` nao retorna nada |
+| `public.create_monthly_partition(text, date)` SECURITY DEFINER                                                                               | viva, sem chamador e sem agendador | ver abaixo                                                                                                            |
+
+### Por que esta inerte — o que foi medido
+
+1. **Ninguem escreve nas tabelas particionadas.** `git grep -E "from\(['\"][a-z_]*_partitioned"` em
+   `src`, `supabase/functions` e `desktop-agent` nao retorna nada. A aplicacao continua gravando nas
+   tabelas legadas (`click_logs`, `keystroke_logs`, `productivity_logs`, `mobile_activity_logs`).
+   Nao ha trigger nem view com `INSTEAD OF` redirecionando a escrita.
+2. **Ninguem le as views de uniao.** Mesma busca para `from('all_...')`: zero ocorrencias.
+3. **Nada chama `create_monthly_partition`.** Zero ocorrencias em `src`, `supabase/functions` e
+   `desktop-agent`.
+4. **Nenhum job do agendador de producao chama a funcao.** Medido na execucao de sucesso do
+   workflow `estado-cron.yml` de 2026-12-15 (run 49499750681, job 152386900561): producao tem
+   **12 jobs**, todos apontando para 8 edges existentes no repo. Nenhum deles cita
+   `create_monthly_partition`, `cleanup_rate_limit_logs` ou `cleanup_expired_webauthn_challenges`.
+5. **O chamador original foi apagado.** `supabase/functions/create-monthly-partitions/index.ts` saiu
+   na PR #305 (`af9d004da`, "remove as 38 edges legadas sem chamador"). Na mesma PR saiu
+   `cleanup-rate-limit-logs`, unico chamador de `cleanup_rate_limit_logs`.
+
+Consequencia pratica hoje: **nenhuma**. Como nada escreve nas particionadas, a ausencia de particao
+para dezembro em tres das quatro tabelas nao derruba insert nenhum. O risco e de ressuscitar o
+particionamento sem antes restaurar a automacao: no dia em que a escrita for apontada para la, o
+primeiro insert fora do intervalo falha com `no partition of relation ... found for row`.
+
+### Funcoes de manutencao na mesma situacao
+
+| Funcao                                  | Chamador original (apagado)             | Estado                                                    |
+| --------------------------------------- | --------------------------------------- | --------------------------------------------------------- |
+| `cleanup_rate_limit_logs()`             | edge `cleanup-rate-limit-logs` (#305)   | sem chamador e sem job; `rate_limit_logs` cresce sem poda |
+| `create_monthly_partition(text, date)`  | edge `create-monthly-partitions` (#305) | sem chamador e sem job                                    |
+| `cleanup_expired_webauthn_challenges()` | nunca teve chamador no repo             | sem chamador e sem job                                    |
+
+`GRANT EXECUTE ... TO service_role` para as tres esta em
+`supabase/migrations/20261122020000_fix_tenant_rpcs_and_permission_seed.sql` — alguem preparou o
+acesso e o consumidor nunca veio (ou foi embora).
+
+### Chame o dono — decisao de negocio, nao de engenharia
+
+Os dois caminhos sao DDL destrutivo em producao, o que esta fora do que o agente decide sozinho
+(`AGENTS.md`, "Deixe aberta e chame o dono"):
+
+- **Terminar**: apontar a escrita dos quatro volumes para as tabelas particionadas, trocar os
+  leitores para as views `all_*`, restaurar a automacao de particao (edge + job no agendador) e
+  criar as particoes em falta. Ganho: consulta e expurgo por periodo muito mais baratos nas quatro
+  tabelas de maior volume. Custo: migracao de dados e janela de escrita.
+- **Encerrar**: dropar as 4 tabelas pai, as 49 particoes, as 4 views e `create_monthly_partition`.
+  Ganho: menos 57 objetos mortos no schema e fim do risco de alguem reativar pela metade. Custo:
+  perder o que ja foi construido; se houver dado dentro das particoes, e deleção de dado.
+
+Antes de qualquer das duas e preciso contar linha das 49 particoes — nao consegui: o MCP do Supabase
+responde `401 UNAUTHORIZED_NO_AUTH_HEADER` em todas as chamadas nesta sessao e o endpoint
+`/v1/projects/{ref}/database/query` da Management API responde que a conta nao tem privilegio.
+**NAO VERIFICADO**: volume de dados dentro das tabelas particionadas.
+
+### Decisao tomada nesta sessao
+
+Nada foi apagado e nada foi religado. O particionamento fica registrado aqui, inteiro, com a
+evidencia de cada afirmacao, ate o dono escolher terminar ou encerrar.
