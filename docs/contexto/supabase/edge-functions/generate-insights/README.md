@@ -4,9 +4,9 @@
 |---|---|
 | nome | generate-insights |
 | status | ACTIVE |
-| versão | 509 |
+| versão | 510 |
 | verify_jwt | sim |
-| entrypoint | file:///app/supabase/functions/generate-insights/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_37e9eeef-e15e-4876-97bf-6be2839ff360_510/source/supabase/functions/generate-insights/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/generate-insights |
 | fonte no repo | `supabase/functions/generate-insights/` |
