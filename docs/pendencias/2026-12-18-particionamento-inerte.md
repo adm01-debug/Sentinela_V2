@@ -249,3 +249,38 @@ desatualizadas e a correcao fica para o PR que mexer em cada area:
 3. **"os guards liberam por sufixo de e-mail"** — nao ha nenhum `endsWith(` nem comparacao de dominio em
    `src/guards/`, no `AuthProvider` ou em `usePermissions`. `AdminGuard` e `SupervisorGuard`
    (`src/guards/index.tsx:48,87`) decidem por `user_roles`.
+
+## Varredura byte a byte das branches com commit fora da `main`
+
+Feita em 2026-12-18, depois de `git fetch --prune`, sobre **todas** as branches remotas
+(`git rev-list --count origin/main..<branch>`). Dezoito tinham commit fora da `main`; nove sao de
+outro agente (`copilot/*`). Para cada branch fechada sem merge, o criterio nao foi "a PR entrou",
+e sim: aplicar o `prettier` nos dois lados e comparar o conteudo, para separar diferenca real de
+reformatacao.
+
+| Branch (PR)                                                          | Delta que ainda nao esta na `main`                                                                                      | Veredito                                                                                                                                                                                                                                                                                     |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `copilot/fix-validacao-de-cpf-na-sincronizacao-1228` (#777, fechada) | cria `src/utils/validation.ts` (34 linhas) + teste de 48 linhas; mexe em `syncRules.ts` (+3) e `syncRules_test.ts` (+8) | O modulo novo duplica `src/lib/utils/validation.ts`, que ja existe, e **nenhum arquivo o importaria** — por isso a PR tambem alterava `scripts/ci/orphan-baseline.json`. A parte util (`syncRules`) **continua viva na #798**, aberta pelo proprio Copilot, agora com +18/+27. Nada perdido. |
+| `copilot/feat-button-loading-nos-botoes-1227` (#778, fechada)        | so `className="mr-2"` no `<ButtonLoading>` de 3 telas                                                                   | **Pioraria a tela.** `ButtonLoading` (`src/components/ui/LoadingStates.tsx:288`) ja renderiza `inline-flex items-center gap-2` e e filho unico do `<Button>`: `mr-2` adiciona margem so a direita e desalinha o rotulo. A `main` esta correta.                                               |
+| `claude/fix-cpf-plausivel-sincronizacao-261218-0116` (#788, fechada) | 3 linhas de comentario no teste                                                                                         | Entrou na `main` pela #784 (`0869e45bc`).                                                                                                                                                                                                                                                    |
+| `claude/feat-button-loading-botoes-261218-0116` (#789, fechada)      | reordenacao de classes Tailwind em `CustomReportsPage.tsx` e **remocao** de um comentario                               | Apos normalizar o formato, o unico delta e ordem de classe (`p-6 space-y-6` -> `space-y-6 p-6`). O comentario que explica o `ButtonLoading` existe na `main` e **falta** na branch: a `main` e estritamente melhor.                                                                          |
+| `claude/feat-fontes-contatos-tecnicas-261218-0130` (#790, fechada)   | 319 linhas (hook + pagina + teste de 155 linhas)                                                                        | Conteudo identico ao da **#786, que segue aberta** (blob SHA conferido). Decisao do dono, nao perda.                                                                                                                                                                                         |
+| `claude/chore-deno-lock-hashes-esmsh-261218-0210` (#792, fechada)    | 2 linhas do hash do `tslib` no `deno.lock`                                                                              | Substituida pela abordagem de #793 (`zod`) e #794 (retry no CI).                                                                                                                                                                                                                             |
+
+Conclusao: **nenhuma das seis PRs fechadas sem merge descartou trabalho util**. Tres eram duplicata
+de algo ja na `main`, uma vive numa PR aberta, uma pioraria a UI e uma foi substituida por abordagem
+melhor. As branches continuam no remoto — nada foi apagado.
+
+### Duas afirmacoes do `AGENTS.md` que esta varredura derrubou
+
+- `AGENTS.md` diz "**nao ha `vercel.json`** no repo". Ha: `git ls-tree origin/main` lista
+  `vercel.json` na raiz.
+- `AGENTS.md` diz que `delete_branch_on_merge=false`. Esta `true`: a branch da #577 sumiu sozinha ao
+  mergear, sem nenhum `github_delete_branch`.
+
+### Um modulo sem consumidor que a varredura encontrou de passagem
+
+`src/lib/utils/validation.ts` so e importado por `src/lib/utils/__tests__/validation.test.ts`.
+Nenhuma tela usa. A validacao de CPF que roda de verdade e a `cpfPlausivel` da edge
+`sync-fonte-externa`. Ou seja, o repo tem duas implementacoes de validacao de documento e a do
+front nao e chamada por ninguem.
