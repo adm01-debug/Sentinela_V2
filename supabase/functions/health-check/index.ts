@@ -1,154 +1,167 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
-import { checkRateLimit } from '../_shared/rateLimiting.ts';
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { checkRateLimit } from "../_shared/rateLimiting.ts";
+import {
+  estadoDaPlataforma,
+  estadoDoServico,
+  opcoesDoCheck,
+  statusHttpDoEstado,
+  type EstadoServico,
+} from "./healthRules.ts";
+
+/**
+ * Saude da plataforma. E fonte do cartao "System Status" do dashboard
+ * (`useDashboardWidgets.useSystemStatus`) e do monitor externo (publica,
+ * `verify_jwt = false`).
+ *
+ * Correcoes desta versao (detalhe em `healthRules.ts`): o status HTTP passa a
+ * refletir a saude real (503 quando algum servico esta fora, 207 quando
+ * degradado), parametro invalido deixou de derrubar o check com 400 e as duas
+ * verificacoes rodam em paralelo em vez de somar latencia.
+ */
 
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-// Validation Schema for optional query params
-const HealthCheckQuerySchema = z.object({
-  detailed: z.enum(['true', 'false']).transform(v => v === 'true').optional(),
-  include_db: z.enum(['true', 'false']).transform(v => v === 'true').optional(),
-  include_storage: z.enum(['true', 'false']).transform(v => v === 'true').optional(),
-});
-
 interface HealthStatus {
-  status: 'healthy' | 'degraded' | 'unhealthy';
+  status: "healthy" | "degraded" | "unhealthy";
   timestamp: string;
   version: string;
   uptime: number;
   checks?: {
-    database?: { status: string; latency_ms?: number };
-    storage?: { status: string; latency_ms?: number };
+    database?: { status: string; latency_ms?: number; error?: string };
+    storage?: { status: string; latency_ms?: number; error?: string };
     functions?: { status: string };
   };
 }
 
 const startTime = Date.now();
 
+function json(body: unknown, status = 200, extra: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      ...corsHeaders,
+      "Content-Type": "application/json",
+      "Cache-Control": "no-cache, no-store, must-revalidate",
+      ...extra,
+    },
+  });
+}
+
 serve(async (req) => {
-  if (req.method === 'OPTIONS') {
+  if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    // Rate limiting
-    const clientIP = req.headers.get('x-forwarded-for') || 'unknown';
-    const rateLimitResult = await checkRateLimit(clientIP, 'health-check', 60, 60);
-    
+    const clientIP = req.headers.get("x-forwarded-for") || "unknown";
+    const rateLimitResult = await checkRateLimit(clientIP, "health-check", 60, 60);
+
     if (!rateLimitResult.allowed) {
-      return new Response(
-        JSON.stringify({ 
-          status: 'rate_limited',
-          retry_after: rateLimitResult.retryAfter 
-        }),
-        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      return json(
+        { status: "rate_limited", retry_after: rateLimitResult.retryAfter },
+        429,
+        rateLimitResult.retryAfter ? { "Retry-After": String(rateLimitResult.retryAfter) } : {}
       );
     }
 
-    // Parse and validate query params
     const url = new URL(req.url);
-    const params = {
-      detailed: url.searchParams.get('detailed') || undefined,
-      include_db: url.searchParams.get('include_db') || undefined,
-      include_storage: url.searchParams.get('include_storage') || undefined,
-    };
-
-    const validation = HealthCheckQuerySchema.safeParse(params);
-    if (!validation.success) {
-      return new Response(
-        JSON.stringify({ error: 'Invalid query parameters', details: validation.error.flatten() }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const { detailed, include_db, include_storage } = validation.data;
+    const { detailed, includeDb, includeStorage } = opcoesDoCheck(url.searchParams);
 
     const healthStatus: HealthStatus = {
-      status: 'healthy',
+      status: "healthy",
       timestamp: new Date().toISOString(),
-      version: Deno.env.get('FUNCTION_VERSION') || '1.0.0',
+      version: Deno.env.get("FUNCTION_VERSION") || "1.0.0",
       uptime: Math.floor((Date.now() - startTime) / 1000),
     };
 
-    // Detailed checks
-    if (detailed || include_db || include_storage) {
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
+
+    if (includeDb || includeStorage) {
       healthStatus.checks = {};
+      const estados: EstadoServico[] = [];
 
-      const supabaseUrl = Deno.env.get('SUPABASE_URL');
-      const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+      if (!supabase) {
+        healthStatus.checks.database = {
+          status: "unhealthy",
+          error: "supabase_nao_configurado",
+        };
+        estados.push("unhealthy");
+      } else {
+        // Em paralelo: antes eram sequenciais e o tempo total era a soma das
+        // latencias, encostando no timeout do monitor com tudo saudavel.
+        const [db, storage] = await Promise.all([
+          includeDb
+            ? (async () => {
+                const t0 = Date.now();
+                try {
+                  const { error } = await supabase.from("employees").select("id").limit(1);
+                  const latencia = Date.now() - t0;
+                  const estado = estadoDoServico(error, latencia);
+                  return {
+                    status: estado,
+                    latency_ms: latencia,
+                    ...(error ? { error: error.message } : {}),
+                  };
+                } catch (e: unknown) {
+                  return {
+                    status: "unhealthy" as const,
+                    latency_ms: Date.now() - t0,
+                    error: e instanceof Error ? e.message : "erro_desconhecido",
+                  };
+                }
+              })()
+            : null,
+          includeStorage
+            ? (async () => {
+                const t0 = Date.now();
+                try {
+                  const bucket = Deno.env.get("HEALTH_STORAGE_BUCKET") ?? "violation-screenshots";
+                  const { error } = await supabase.storage.from(bucket).list("", { limit: 1 });
+                  const latencia = Date.now() - t0;
+                  const estado = estadoDoServico(error, latencia);
+                  return {
+                    status: estado,
+                    latency_ms: latencia,
+                    ...(error ? { error: error.message } : {}),
+                  };
+                } catch (e: unknown) {
+                  return {
+                    status: "unhealthy" as const,
+                    latency_ms: Date.now() - t0,
+                    error: e instanceof Error ? e.message : "erro_desconhecido",
+                  };
+                }
+              })()
+            : null,
+        ]);
 
-      if (supabaseUrl && supabaseKey) {
-        const supabase = createClient(supabaseUrl, supabaseKey);
-
-        // Database check
-        if (detailed || include_db) {
-          const dbStart = Date.now();
-          try {
-            const { error } = await supabase.from('employees').select('id').limit(1);
-            healthStatus.checks.database = {
-              status: error ? 'unhealthy' : 'healthy',
-              latency_ms: Date.now() - dbStart,
-            };
-            if (error) healthStatus.status = 'degraded';
-          } catch {
-            healthStatus.checks.database = { status: 'unhealthy' };
-            healthStatus.status = 'degraded';
-          }
+        if (db) {
+          healthStatus.checks.database = db;
+          estados.push(db.status as EstadoServico);
         }
-
-        // Storage check
-        if (detailed || include_storage) {
-          const storageStart = Date.now();
-          try {
-            const bucket = Deno.env.get('HEALTH_STORAGE_BUCKET') ?? 'violation-screenshots';
-            const { error } = await supabase.storage.from(bucket).list('', { limit: 1 });
-            healthStatus.checks.storage = {
-              status: error ? 'unhealthy' : 'healthy',
-              latency_ms: Date.now() - storageStart,
-            };
-            if (error) healthStatus.status = 'degraded';
-          } catch {
-            healthStatus.checks.storage = { status: 'unhealthy' };
-            healthStatus.status = 'degraded';
-          }
-        }
-
-        // Functions check
-        if (detailed) {
-          healthStatus.checks.functions = { status: 'healthy' };
+        if (storage) {
+          healthStatus.checks.storage = storage;
+          estados.push(storage.status as EstadoServico);
         }
       }
+
+      healthStatus.status = estadoDaPlataforma(estados);
+      // A edge respondendo ja prova o proprio runtime; o campo existe so para o
+      // painel de detalhe (`detailed`) e era fixo antes porque nao havia nada
+      // melhor para medir aqui.
+      if (detailed) healthStatus.checks.functions = { status: "healthy" };
     }
 
-    const statusCode = healthStatus.status === 'healthy' ? 200 : 
-                       healthStatus.status === 'degraded' ? 200 : 503;
-
-    return new Response(
-      JSON.stringify(healthStatus),
-      { 
-        status: statusCode, 
-        headers: { 
-          ...corsHeaders, 
-          'Content-Type': 'application/json',
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-        } 
-      }
-    );
-
+    return json(healthStatus, statusHttpDoEstado(healthStatus.status));
   } catch (error) {
-    console.error('Health check error:', error);
-    const message = error instanceof Error ? error.message : 'Unknown error';
-    return new Response(
-      JSON.stringify({ 
-        status: 'unhealthy', 
-        error: message,
-        timestamp: new Date().toISOString(),
-      }),
-      { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    console.error("Health check error:", error);
+    const message = error instanceof Error ? error.message : "Unknown error";
+    return json({ status: "unhealthy", error: message, timestamp: new Date().toISOString() }, 503);
   }
 });

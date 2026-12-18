@@ -52,7 +52,7 @@ const PADROES = [
 // `message` de um `catch`. Qualquer outro corpo (objeto literal, template, ou
 // chamada a função fora dessa lista) com `.message`/`.stack` num 5xx é achado.
 // `errorResponse(msg, 5xx)` já é coberto pelos PADROES acima.
-const RESPOSTAS_MANUAIS = /\bnew\s+Response\s*\(|\bjsonResponse\s*\(/gu;
+const RESPOSTAS_MANUAIS = /\bnew\s+Response\s*\(|\b(?:jsonResponse|json)\s*\(/gu;
 
 // Construtores de envelope documentados aceitos como corpo do `jsonResponse`
 // (lista fechada, por nome de função — envelope novo precisa entrar aqui).

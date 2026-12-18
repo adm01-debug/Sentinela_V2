@@ -1,18 +1,33 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
+import { requireUserOrServiceRole } from "../_shared/auth.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
+import {
+  duracaoEmMinutos,
+  escopoAtendido,
+  respostaDoToken,
+  variavelDoEscopo,
+} from "./tokenRules.ts";
+
+/**
+ * Token do Mapbox para o mapa da plataforma.
+ *
+ * Correcoes desta versao (detalhe em `tokenRules.ts`): a validade passa a vir
+ * de `duration_minutes` (antes era 30 min fixos) e `scope=restricted` deixa de
+ * receber o token publico com nome de token de servidor.
+ */
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-// Validation Schema for optional query params
-const TokenRequestSchema = z.object({
-  scope: z.enum(["public", "temporary", "restricted"]).default("public"),
-  duration_minutes: z.number().int().min(5).max(60).default(30),
-});
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -22,96 +37,70 @@ serve(async (req) => {
   try {
     const clientIP = req.headers.get("x-forwarded-for") || "unknown";
     const rateLimitResult = await checkRateLimit(clientIP, "get-mapbox-token", 30, 60);
-
     if (!rateLimitResult.allowed) {
-      return new Response(JSON.stringify({ error: "Rate limit exceeded" }), {
-        status: 429,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return json({ error: "rate_limit_exceeded", retry_after: rateLimitResult.retryAfter }, 429);
     }
 
-    // Verify JWT — reject unauthenticated callers
-    const authHeader = req.headers.get("authorization");
-    if (!authHeader?.startsWith("Bearer ")) {
-      return new Response(JSON.stringify({ error: "Missing or invalid authorization header" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    const jwtToken = authHeader.replace("Bearer ", "");
-    const anonClient = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY") ?? ""
-    );
-    const {
-      data: { user },
-      error: authError,
-    } = await anonClient.auth.getUser(jwtToken);
-    if (authError || !user) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    try {
+      await requireUserOrServiceRole(req);
+    } catch {
+      return json({ error: "Unauthorized" }, 401);
     }
 
-    // Parse query params
     const url = new URL(req.url);
-    const params = {
-      scope: url.searchParams.get("scope") || "public",
-      duration_minutes: parseInt(url.searchParams.get("duration_minutes") || "30"),
-    };
-
-    const validation = TokenRequestSchema.safeParse(params);
-    if (!validation.success) {
-      return new Response(
-        JSON.stringify({ error: "Invalid parameters", details: validation.error.flatten() }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    const escopoPedido = url.searchParams.get("scope");
+    const escopo = escopoAtendido(escopoPedido);
+    if (!escopo) {
+      // `restricted` prometia token de servidor e entregava o publico: agora
+      // recusa com a razao, em vez de mentir sobre a restricao.
+      return json(
+        {
+          error: "escopo_nao_atendido",
+          detail:
+            escopoPedido === "restricted"
+              ? "Token restrito de servidor nao e distribuido por esta edge; use scope=public para o mapa ou scope=temporary."
+              : `Escopo invalido: ${escopoPedido}. Use public ou temporary.`,
+        },
+        400
       );
     }
 
-    const { scope } = validation.data;
-
-    // Get appropriate token based on scope
-    let token: string | undefined;
-
-    switch (scope) {
-      case "public":
-        token = Deno.env.get("MAPBOX_PUBLIC_TOKEN");
-        break;
-      case "temporary":
-        // Generate temporary token using Mapbox Tokens API if secret key available
-        if (Deno.env.get("MAPBOX_SECRET_TOKEN")) {
-          // In production, you would call Mapbox Tokens API to create a temporary token
-          token = Deno.env.get("MAPBOX_PUBLIC_TOKEN");
-        }
-        break;
-      case "restricted":
-        // Only for server-side use
-        token = Deno.env.get("MAPBOX_PUBLIC_TOKEN");
-        break;
-    }
+    const minutos = duracaoEmMinutos(url.searchParams.get("duration_minutes"));
+    const nomeVariavel = variavelDoEscopo(escopo);
+    const token = Deno.env.get(nomeVariavel);
 
     if (!token) {
-      return new Response(JSON.stringify({ error: "Mapbox token not configured" }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      // Antes: `temporary` sem secret caia calado no publico. Quem monitora o
+      // mapa ficava com token publico achando que tinha token temporario.
+      const publico = Deno.env.get("MAPBOX_PUBLIC_TOKEN");
+      if (escopo === "temporary" && publico) {
+        return json({
+          ...respostaDoToken("public", publico, minutos, Date.now()),
+          aviso: `${nomeVariavel} nao configurado; servindo o token publico, que nao expira.`,
+        });
+      }
+      return json(
+        { error: "nao_configurado", detail: `Variavel de ambiente ${nomeVariavel} ausente.` },
+        503
+      );
+    }
+
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (supabaseUrl && supabaseKey) {
+      const supabase = createClient(supabaseUrl, supabaseKey);
+      await supabase.from("edge_function_logs").insert({
+        function_name: "get-mapbox-token",
+        status_code: 200,
+        error_message: null,
+        executed_at: new Date().toISOString(),
       });
     }
 
-    return new Response(
-      JSON.stringify({
-        token,
-        scope,
-        expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
-      }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
+    return json(respostaDoToken(escopo, token, minutos, Date.now()));
   } catch (error) {
-    console.error("Mapbox token error:", error);
+    console.error("get-mapbox-token error:", error);
     const message = error instanceof Error ? error.message : "Unknown error";
-    return new Response(JSON.stringify({ error: message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return json({ error: "internal_error", detail: message }, 500);
   }
 });

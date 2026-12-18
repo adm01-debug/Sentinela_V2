@@ -117,7 +117,12 @@ export function findOrphans(root) {
     for (const dep of deps(test)) consumedByTest.add(dep);
   }
   const orphans = prod.filter((f) => !reachable.has(f) && !consumedByTest.has(f)).sort();
-  return { orphans, prod, entryCount: queue.length };
+  // Arquivo que SO um teste importa nao e usado por ninguem de verdade: nasce
+  // sem tela e fica parecendo trabalho quase pronto para quem olha depois. Fica
+  // numa lista separada para a guarda poder barrar apenas o caso NOVO — o que ja
+  // esta congelado no baseline continua passando, senao a `main` fica vermelha.
+  const soTeste = prod.filter((f) => !reachable.has(f) && consumedByTest.has(f)).sort();
+  return { orphans, soTeste, prod, entryCount: queue.length };
 }
 
 function readBaseline(filePath) {
@@ -131,14 +136,14 @@ function main() {
   const root = process.cwd();
   const baselinePath = path.join(root, DEFAULT_BASELINE);
   const update = process.argv.includes("--update-baseline");
-  const { orphans } = findOrphans(root);
+  const { orphans, soTeste } = findOrphans(root);
 
   if (update) {
     fs.writeFileSync(
       baselinePath,
-      `${JSON.stringify({ schemaVersion: SCHEMA_VERSION, files: orphans }, null, 2)}\n`
+      `${JSON.stringify({ schemaVersion: SCHEMA_VERSION, files: [...orphans, ...soTeste].sort() }, null, 2)}\n`
     );
-    console.log(`orphan-baseline atualizado com ${orphans.length} arquivo(s).`);
+    console.log(`orphan-baseline atualizado com ${orphans.length + soTeste.length} arquivo(s).`);
     return 0;
   }
 
@@ -147,6 +152,8 @@ function main() {
   const knownCurrent = new Set(orphans);
   const added = orphans.filter((f) => !known.has(f));
   const fixed = baseline.files.filter((f) => !knownCurrent.has(f));
+  // So barra o que nasceu agora: o que ja esta no baseline e divida antiga.
+  const soTesteNovos = soTeste.filter((f) => !known.has(f));
 
   if (fixed.length > 0) {
     console.log(
@@ -166,7 +173,25 @@ function main() {
     return 1;
   }
 
-  console.log(`orphan-guard ok (${orphans.length} orfao(s) congelado(s) no baseline).`);
+  if (soTesteNovos.length > 0) {
+    console.error(
+      `\n${soTesteNovos.length} arquivo(s) novo(s) que SO um teste importa — nenhuma tela usa:\n`
+    );
+    for (const file of soTesteNovos.slice(0, MAX_REPORTED)) console.error(`  ${file}`);
+    if (soTesteNovos.length > MAX_REPORTED) {
+      console.error(`  ... e mais ${soTesteNovos.length - MAX_REPORTED}`);
+    }
+    console.error(
+      "\nTeste nao e consumidor: o arquivo nasce sem tela e passa a parecer trabalho\n" +
+        "quase pronto para quem olha depois. Ligue numa tela/hook de verdade, ou apague."
+    );
+    return 1;
+  }
+
+  console.log(
+    `orphan-guard ok (${orphans.length} orfao(s) congelado(s) no baseline, ` +
+      `${soTeste.length} que so teste importa).`
+  );
   return 0;
 }
 

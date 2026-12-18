@@ -16,6 +16,7 @@ import { Badge } from '@/components/ui/badge';
 import { SearchInput } from '@/components/ui/SearchInput';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { TableSkeleton } from '@/components/skeletons';
 import { useChartColors } from '@/hooks/useChartColors';
 
 const statusConfig: Record<string, { label: string; color: string }> = {
@@ -294,7 +295,11 @@ function AttendancePage() {
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRow><TableCell colSpan={8} className="text-center py-8 text-muted-foreground">Carregando...</TableCell></TableRow>
+                <TableRow>
+                  <TableCell colSpan={8} className="p-0">
+                    <TableSkeleton rows={5} cols={8} />
+                  </TableCell>
+                </TableRow>
               ) : filtered.length === 0 ? (
                 <TableRow><TableCell colSpan={8} className="text-center py-8 text-muted-foreground">Nenhum registro encontrado</TableCell></TableRow>
               ) : filtered.slice(0, 100).map((record) => {

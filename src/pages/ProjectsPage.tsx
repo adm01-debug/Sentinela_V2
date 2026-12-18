@@ -43,6 +43,7 @@ import {
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { ListSkeleton } from "@/components/skeletons";
 
 const statusColors: Record<string, string> = {
   active: "bg-success/10 text-success",
@@ -363,7 +364,7 @@ function ProjectsPage() {
           <div className="space-y-3">
             <h2 className="text-lg font-semibold">Projetos ({filteredProjects.length})</h2>
             {isLoading ? (
-              <p className="text-muted-foreground">Carregando...</p>
+              <ListSkeleton rows={4} />
             ) : (
               filteredProjects.map((project) => {
                 const hours = getProjectHours(project.id);

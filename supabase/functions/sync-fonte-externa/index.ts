@@ -4,6 +4,7 @@ import { corsHeaders, handleCors } from "../_shared/cors.ts";
 import { requireCronOrServiceRole } from "../_shared/auth.ts";
 import {
   FONTES_VALIDAS,
+  cpfPlausivel,
   fonteValida,
   mascararCpf,
   nomeDasVariaveis,
@@ -78,7 +79,7 @@ serve(async (req) => {
     .single();
 
   if (erroRun || !run) {
-    return json({ error: "Falha ao abrir o ledger", detalhe: erroRun?.message }, 500);
+    return json({ error: "ledger_open_failed" }, 500);
   }
 
   const { url, key } = envDaFonte(fonte);
@@ -357,7 +358,9 @@ async function sincronizarDepartamentoPessoal(
       origem_id: origemId,
       nome,
       email_corporativo: c.email_corporativo ?? null,
-      cpf_mascarado: mascararCpf(c.cpf as string | undefined),
+      cpf_mascarado: cpfPlausivel(c.cpf as string | undefined)
+        ? mascararCpf(c.cpf as string | undefined)
+        : null,
       cargo: c.cargo_nome ?? null,
       departamento: c.departamento_nome ?? null,
       data_admissao: c.data_admissao ?? null,

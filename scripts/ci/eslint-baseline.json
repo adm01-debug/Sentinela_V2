@@ -86,7 +86,7 @@
     },
     {
       "path": "src/components/Cards/StatsCard.tsx",
-      "sha256": "e8f0812f2b95883f4b411cc45c7949ecdf9642e3036c364deaec469357536f6d"
+      "sha256": "52b20598ae66b52085635719c6590d09ee84083c1d374517b77745c6ca82a7df"
     },
     {
       "path": "src/components/charts/__tests__/AreaChart.test.tsx",
@@ -175,14 +175,6 @@
     {
       "path": "src/components/DashboardSkeleton.tsx",
       "sha256": "5b1491f9529d9bd4b1018d549e7bf41e0f32bfe23b68bb947094df79ddb3cc0b"
-    },
-    {
-      "path": "src/components/data-display/DataTable.tsx",
-      "sha256": "915dc7811be13aef305b0abff3471f5a8c4b734ef4e6544c831d327f596fcd81"
-    },
-    {
-      "path": "src/components/data-display/VirtualList.tsx",
-      "sha256": "7b0b3f31f34c52150e9e92aa378633deaeca6690a20cd2e320c7fe96bb09e0df"
     },
     {
       "path": "src/components/DateRangePicker.tsx",
@@ -369,10 +361,6 @@
       "sha256": "448671c3f2b7e7c2136180195b02a462742f0378d8ad5f6480e75ef24cdbd2f4"
     },
     {
-      "path": "src/components/StatCard.tsx",
-      "sha256": "79fa437be8a387f7042165a49909a846d5477fbd318c8eba5c7f8a6d9db3b2ff"
-    },
-    {
       "path": "src/components/timeline/TeamComparisonCard.tsx",
       "sha256": "62514bd1567d196defd6c8695acc3f0579a73f95a74793191bb129ae207585d0"
     },
@@ -441,10 +429,6 @@
       "sha256": "bb85cef8c5b5cbba721498aac2ab6d1d737cd29372d1211f77b5f112612ce1e9"
     },
     {
-      "path": "src/components/ui/SimpleDataTable.tsx",
-      "sha256": "2a3d5879c3c563e094ceacb7f1368a3d8d982f5f7d36cea38db0323df6f3ff93"
-    },
-    {
       "path": "src/components/ui/Spinner.tsx",
       "sha256": "0e5727ed85050d3541bb2a8faf4da771fb555d3212ca10d4a697f76126dfb43f"
     },
@@ -501,20 +485,8 @@
       "sha256": "071425d0c7d8b8278e30729e1fc0e99816d3fc485919637053043de08ddbfe9c"
     },
     {
-      "path": "src/hooks/google-analytics.ts",
-      "sha256": "e9960d4b218b6ac101643c71e11ba661078fd580c6fc295bbe2802ca56dd4c76"
-    },
-    {
-      "path": "src/hooks/use-mobile.tsx",
-      "sha256": "21eff740f9e5c965c7f0782925a7e8f67ddfcdf0f58b6613550f99c3e1c454e9"
-    },
-    {
       "path": "src/hooks/use-toast.ts",
       "sha256": "0602ac84d95719f2a27075ce60333db73128e09c0b07365dce7f9c77441c9d7c"
-    },
-    {
-      "path": "src/hooks/useAlert.ts",
-      "sha256": "276696d6c9ca0748b932d4d8657846599c778db959d1d9f8bef6c335bb253b95"
     },
     {
       "path": "src/hooks/useAnalytics.ts",
@@ -623,10 +595,6 @@
     {
       "path": "src/hooks/usePasswordResetRequests.ts",
       "sha256": "863d951577e7424cd7f743b6339e7eee7afe960620fb8f83520c58bd0f0ad338"
-    },
-    {
-      "path": "src/hooks/useQueryClient.ts",
-      "sha256": "0189fbf46db3061e7b15a243c0f36a7cb81adbe3c79c07657e6645a93deb7dac"
     },
     {
       "path": "src/hooks/useRiskScores.ts",
@@ -774,7 +742,7 @@
     },
     {
       "path": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "sha256": "5f2f97e6a8821119c4103e8594185e5949b8de9a154e34af9790c44a25c8aa55"
+      "sha256": "148df959f2245f5308a71af64107618ae2464aee66706ef63e01abf89ac2dda2"
     },
     {
       "path": "src/pages/admin/ueba/UEBASettingsPage.tsx",
@@ -810,7 +778,7 @@
     },
     {
       "path": "src/pages/AttendancePage.tsx",
-      "sha256": "e45e111e76d6ff4117a04152b78591f341e57fcb3ef6ff3208600a4bea7dcaec"
+      "sha256": "336097df799d03522c3eea84a48812cb919b061a489cc1f2502b95ff2583d185"
     },
     {
       "path": "src/pages/AuditLogPage.tsx",
@@ -949,10 +917,6 @@
       "sha256": "0909bcaf83966c193e8e1a0964a54abd93cb3995c8c39f907cc2ead628e57ce2"
     },
     {
-      "path": "src/utils/validation.ts",
-      "sha256": "5cf1dd4e73d8739a623364a7359e8cfef741b46fa1eb0fa30e1cc59417366e4c"
-    },
-    {
       "path": "supabase/functions/_shared/logger_test.ts",
       "sha256": "2578d47ee5203bf84c372206fbc5eeb051e6f4d7c7aa5abcecf5e689b5e5b079"
     },
@@ -966,63 +930,23 @@
     },
     {
       "path": "supabase/functions/agent-collector/index.ts",
-      "sha256": "ce17e74e9b89d0f199a5218c47b19026ebaa53cbe8e45ae305dc27a805f18f05"
-    },
-    {
-      "path": "supabase/functions/analyze-activity/index.ts",
-      "sha256": "14c953a8522745fe145b6ad951bc83a24fa9d89a28397c63fe1027af6c699206"
-    },
-    {
-      "path": "supabase/functions/dlp-incident-report/index.ts",
-      "sha256": "3542ab25f50bd0ff8c0b81e682f1e8d3e7f7d90fd19dcf71c3fb774a893ae6f2"
-    },
-    {
-      "path": "supabase/functions/dlp-policy-sync/index.ts",
-      "sha256": "8aaba239d98ffacf2e2c786dc98deebe44a1f3c692c0a081ca93fea107605f2a"
-    },
-    {
-      "path": "supabase/functions/generate-insights/index.ts",
-      "sha256": "fd7a99f14db9d049c4949c1b7b3efdc6060577dcac979bc49f65e83084e1fec3"
-    },
-    {
-      "path": "supabase/functions/mobile-collector/index.ts",
-      "sha256": "a33e1290a7d083f0453e20c2b44637cbe14dfd81caa04ef468a499c8d9640347"
-    },
-    {
-      "path": "supabase/functions/natural-language-query/index.ts",
-      "sha256": "8f005a07f11ec0f373aa0e0f2e24db4d7fc309522fba6cb04764198d7ee79d6b"
+      "sha256": "746bb8e5108ffc11978c09d697ff7ff1b3cb99dd5eaf5508ad59f70ab5ed6a10"
     },
     {
       "path": "supabase/functions/notify-dispute-decision/index.ts",
-      "sha256": "d3954619944e530a1036c81f3b04e13a1df9c51c50da607a3708e60e6a3ce78d"
-    },
-    {
-      "path": "supabase/functions/ocr-screenshot/index.ts",
-      "sha256": "6145c583f3191fd77390f58ea58fe67e821e4c4947289cf79a29bc533074425a"
+      "sha256": "06621ba2cc29f05f77576fcf9190d095fb0e37722a4166607449c62ce17ef2a2"
     },
     {
       "path": "supabase/functions/send-password-reset/index.ts",
-      "sha256": "6d0d615e58fe0f73be399e838c1187a412b603dfe97b09f0f35ba032e33c36a5"
+      "sha256": "317b1b982aa0d8f21dd21f634efe745953a48f61a7484301c723c56cf7a1125a"
     },
     {
       "path": "supabase/functions/send-webhook/index.ts",
-      "sha256": "a04c4750f38b1ab2821b5e51f2ee7a0685e49dfdc1a38be9b5bf4e73917109bb"
-    },
-    {
-      "path": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "sha256": "1df51be4e9aa9b458609319db0f21db2e8b033a01fce4e4fb1f347af511fcf16"
-    },
-    {
-      "path": "supabase/functions/slack-weekly-digest/index.ts",
-      "sha256": "37a9baca1d569a18afce7e2583fdd864f825a1127c859bbd38dba96bcc812f63"
+      "sha256": "d5ccb809f385ab84d79f541f210e13d4e052be412e1fe9d7750a55f5293f9a71"
     },
     {
       "path": "supabase/functions/smart-recommendations/index.ts",
-      "sha256": "fdc0cde97ef91b9ba47349d531bfb81f0ef99f2bb07289535c32c902c2404b3b"
-    },
-    {
-      "path": "supabase/functions/validate-agent-key/index.ts",
-      "sha256": "0ec74f7e2c38f3120726028db0aff441a6f905e3dbed08af57c80d2550473278"
+      "sha256": "ce7e5fd0f7e4b716b8872d467a1fc554ce8011b0717f74e3385bddb83b529646"
     }
   ],
   "issues": [
@@ -1574,20 +1498,6 @@
     },
     {
       "file": "src/components/Cards/StatsCard.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 65,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/components/ui/card`",
-      "spanHash": "fb997e043071aeb38423fa81b54c1a79749f382c1609ceff5b476e0f93dcfac4",
-      "lineHash": "fb997e043071aeb38423fa81b54c1a79749f382c1609ceff5b476e0f93dcfac4",
-      "contextHash": "35f3fdf6f558627e1098654b01644a8fce9b2ab81cbf82af37e6b7d0ebb9793d"
-    },
-    {
-      "file": "src/components/Cards/StatsCard.tsx",
       "line": 6,
       "column": 1,
       "endLine": 6,
@@ -1598,7 +1508,7 @@
       "message": "`react` import should occur before import of `@/components/ui/card`",
       "spanHash": "4e96e4e5b6d88096ea05e668038eb049345909ee114655200d4506ce5dc08b69",
       "lineHash": "4e96e4e5b6d88096ea05e668038eb049345909ee114655200d4506ce5dc08b69",
-      "contextHash": "6bc360fec4d8d62e6d1bc6befb42b916b484b5c33e62895cfbe4443fe95b040a"
+      "contextHash": "949a30f14cf56f83a0e6852b4d8c20b43eb174003a8d83fd550912fe56929a5d"
     },
     {
       "file": "src/components/charts/__tests__/AreaChart.test.tsx",
@@ -2271,34 +2181,6 @@
       "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
       "lineHash": "59bbd3e1d7b00c591a2b09a6490418505f2e67992c7f7628f6e9bb6aed45fd02",
       "contextHash": "e47fbfe5604180275170e6e6c8d94a72434ba101703bd8999e39cb29d796e147"
-    },
-    {
-      "file": "src/components/data-display/DataTable.tsx",
-      "line": 13,
-      "column": 80,
-      "endLine": 13,
-      "endColumn": 117,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-expressions",
-      "messageId": "unusedExpression",
-      "message": "Expected an assignment or function call and instead saw an expression.",
-      "spanHash": "a6080524099bb9034d0f6d4e217b5fe8cbfcfc3d8e6de472536b3f2db8eab200",
-      "lineHash": "ce19d1b48792f75528c6fc8cb2ab0cdee3854b1ad2afe4c28a7f49d99384272e",
-      "contextHash": "5b96977377ebe0d8a51b18a7d14ec8208f81f33f8d7928300ead099b1086d8de"
-    },
-    {
-      "file": "src/components/data-display/VirtualList.tsx",
-      "line": 1,
-      "column": 48,
-      "endLine": 1,
-      "endColumn": 57,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useEffect' is defined but never used.",
-      "spanHash": "b6e70b1b405eb57370e5e306072a25c1eb49b94b04e1246eb388a66216efcc81",
-      "lineHash": "bb55f94ba26d50ba5ec4eac54c54c705209400cb426528e6af761510f5a067c1",
-      "contextHash": "a6b7619fd1f7d099527285942f705a23af3c01941b66fde970b30e50d03e42f7"
     },
     {
       "file": "src/components/DateRangePicker.tsx",
@@ -3869,76 +3751,6 @@
       "contextHash": "21aeac58ccefbb1f87189a41b11b6e63cf77daf9af05be2f78174895a1801ac6"
     },
     {
-      "file": "src/components/StatCard.tsx",
-      "line": 1,
-      "column": 41,
-      "endLine": 1,
-      "endColumn": 50,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'CardTitle' is defined but never used.",
-      "spanHash": "a683178436f997e766dbc7c84c3b653859b31b9c6271c28ebe876910a50d5800",
-      "lineHash": "a84d4824193549cc64e11dcfa87388967d2fa26e66fb82bbe0dde5a007d2679d",
-      "contextHash": "d0a039e413caac6315105a1a8dbf5c7c75bffccc7181933019a73733522cb78f"
-    },
-    {
-      "file": "src/components/StatCard.tsx",
-      "line": 19,
-      "column": 7,
-      "endLine": 19,
-      "endColumn": 17,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/StatCard.tsx:19:7 17 | window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; 18 | if (prefersReduced || target === 0) { > 19 | setCurrent(target); | ^^^^^^^^^^ Avoid calling setState() directly within an effect 20 | return; 21 | } 22 | const start = performance.now();",
-      "spanHash": "0b50eb92149b563f778019d230495018726d69770a072e092d9ee49836b30881",
-      "lineHash": "e4dc2067440296e7f2a626197ce922c1d338704f879041436cd0c3405e4bc5e4",
-      "contextHash": "733a6a85f0ea8558282b168679f94a215e479e78096b25c76c7ac644fe6aba1a"
-    },
-    {
-      "file": "src/components/StatCard.tsx",
-      "line": 2,
-      "column": 1,
-      "endLine": 2,
-      "endColumn": 69,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "40c2696cd7268c091022e24ce89660593fdffc166a5c5533c59b1f152836bc36",
-      "lineHash": "40c2696cd7268c091022e24ce89660593fdffc166a5c5533c59b1f152836bc36",
-      "contextHash": "5b811fd5f7cf6d61abf87ecadb10d9ce230305f5ff15cbbca338d62e58764409"
-    },
-    {
-      "file": "src/components/StatCard.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 64,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ec736307c8225a6fb404bb7a339f22d33642f6f9591b49be87d68b7492b02a87",
-      "lineHash": "ec736307c8225a6fb404bb7a339f22d33642f6f9591b49be87d68b7492b02a87",
-      "contextHash": "60cdb4128d64b517915b097df42786e54972fc5cf8f04008ceca5ec8c3715c4b"
-    },
-    {
-      "file": "src/components/StatCard.tsx",
-      "line": 77,
-      "column": 3,
-      "endLine": 77,
-      "endColumn": 10,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'variant' is assigned a value but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "cb7bf562420b82e97ee182f019c22e010e50b29334c036a8c23b8d7e617ed23c",
-      "lineHash": "b75d0aba57a9df11543822b17264c36af7d68b4f421ae9207473149d979315ff",
-      "contextHash": "b3a6e386ba9e30241cfe13b7dffb170660c348bac0442bd0e13109b86142a31a"
-    },
-    {
       "file": "src/components/timeline/TeamComparisonCard.tsx",
       "line": 3,
       "column": 1,
@@ -4301,20 +4113,6 @@
       "spanHash": "29d11df7eeef4c4c8b62dacf28373fa7a6ebfc0385c6b0830855da370a2080b6",
       "lineHash": "29d11df7eeef4c4c8b62dacf28373fa7a6ebfc0385c6b0830855da370a2080b6",
       "contextHash": "f75f72eecc49bad9f86ed5945a76bc578daf946d42a00f71eaad37be1b06ab70"
-    },
-    {
-      "file": "src/components/ui/SimpleDataTable.tsx",
-      "line": 13,
-      "column": 1,
-      "endLine": 13,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/table`",
-      "spanHash": "d7248d1cefe38d228c3cdd941a771173bee5bce05d5be3f6d279f2b4f9cc4d02",
-      "lineHash": "d7248d1cefe38d228c3cdd941a771173bee5bce05d5be3f6d279f2b4f9cc4d02",
-      "contextHash": "1836410c510637a484b605c5b654f377ca0d45eac032f5363a13f2beeb171c8b"
     },
     {
       "file": "src/components/ui/Spinner.tsx",
@@ -4695,76 +4493,6 @@
       "contextHash": "f5625edd5ef2decd17bdea9e59ad7cabae3d8454e039c1527e400af9e8eca48f"
     },
     {
-      "file": "src/hooks/google-analytics.ts",
-      "line": 2,
-      "column": 28,
-      "endLine": 2,
-      "endColumn": 33,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'event' is defined but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "b8e1f80bd70ae0784c7855a451731b745fddb67749d23f637be9082b75e9575b",
-      "lineHash": "99de71a2661cf4afc12f826133fdea87610259f81df6a30ff7879945ca8af675",
-      "contextHash": "838cea2fcf8f0d40e00870b99fab19c2a959b6898a072b13ce14609797e2ae6c"
-    },
-    {
-      "file": "src/hooks/google-analytics.ts",
-      "line": 2,
-      "column": 43,
-      "endLine": 2,
-      "endColumn": 49,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'params' is defined but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "a20b52fae57cc7a99c9651f1b573950fd211823e3ace3bb9c273c06430f24cd3",
-      "lineHash": "99de71a2661cf4afc12f826133fdea87610259f81df6a30ff7879945ca8af675",
-      "contextHash": "838cea2fcf8f0d40e00870b99fab19c2a959b6898a072b13ce14609797e2ae6c"
-    },
-    {
-      "file": "src/hooks/google-analytics.ts",
-      "line": 3,
-      "column": 31,
-      "endLine": 3,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'path' is defined but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "a0af9f865bf637e6736817f4ce552e4cdf7b8c36ea75bc254c1d1f0af744b5bf",
-      "lineHash": "2625957cf8c1cc91f455722c3fb2e2ec8d07d9c8b3700e55dd54690479e232d1",
-      "contextHash": "6f8e858af43b2c78a4a24a010ae571ee00da909f7164d7cc9a1d08035ce2ccb5"
-    },
-    {
-      "file": "src/hooks/google-analytics.ts",
-      "line": 4,
-      "column": 24,
-      "endLine": 4,
-      "endColumn": 34,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'trackingId' is defined but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "0686f6089f390c1f3d587dd350e5083d6e823308c6ae8d4109e4a79812e8b26b",
-      "lineHash": "ab48bf64e492e90ae5c082ee83042a1d1059c2d4daa81adbf2e5108a874f13ea",
-      "contextHash": "0a38a1aaafd25ee300be48ed930c63cc2dfb78bb9760c8bff74ab0899e1bf4d2"
-    },
-    {
-      "file": "src/hooks/use-mobile.tsx",
-      "line": 14,
-      "column": 5,
-      "endLine": 14,
-      "endColumn": 16,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/use-mobile.tsx:14:5 12 | }; 13 | mql.addEventListener(\"change\", onChange); > 14 | setIsMobile(window.innerWidth < MOBILE_BREAKPOINT); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 15 | return () => mql.removeEventListener(\"change\", onChange); 16 | }, []); 17 |",
-      "spanHash": "d553751b7382079cfa6663c34cacbbf7aef9ed16fb9d58d8be31c23da6a0f27c",
-      "lineHash": "d8bb55786408d9ce58454900702892dd87cfe8de6605b26a1619fe216d3acf04",
-      "contextHash": "b17cc1b7127f7fc8f0478047e019d11a4190e909d97366b4767be84f5fcc5c04"
-    },
-    {
       "file": "src/hooks/use-toast.ts",
       "line": 15,
       "column": 7,
@@ -4777,48 +4505,6 @@
       "spanHash": "5d0a01283d299ba0f9e8d4f60ff3824eb019191e7598752e9e678cfa95c1afb5",
       "lineHash": "beb3ad46ec05ccdb6fe12994823317ce6486216fd4285781f35eb1de36479cc6",
       "contextHash": "1dfb1ef826847b4b1b902b8b157c987b1dd09b8ef810195b5596c88aacce99cc"
-    },
-    {
-      "file": "src/hooks/useAlert.ts",
-      "line": 19,
-      "column": 24,
-      "endLine": 19,
-      "endColumn": 31,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `dismiss` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useAlert.ts:19:24 17 | 18 | if (duration > 0) { > 19 | setTimeout(() => dismiss(id), duration); | ^^^^^^^ `dismiss` accessed before it is declared 20 | } 21 | return id; 22 | }, []); <ROOT>/src/hooks/useAlert.ts:24:3 22 | }, []); 23 | > 24 | const dismiss = useCallback((id: string) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 25 | setAlerts(prev => prev.filter(a => a.id !== id)); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 26 | }, []); | ^^^^^^^^^^ `dismiss` is declared here 27 | 28 | const success = useCallback((msg: string, d?: number) => show(\"success\", msg, d), [show]); 29 | const error = useCallback((msg: string, d?: number) => show(\"error\", msg, d), [show]);",
-      "spanHash": "5880072b27d45f5845c0e12c828fce98f68eb213a635114fc08ef4eeb1a2d431",
-      "lineHash": "1517e0c5f9ff5cd1d028bb7b8eeda6be2de3ec583224f1e1ad1059f4a2d1aa0d",
-      "contextHash": "fd085da113dcff958f0854f94d509c9d5880efdaa208fb1f9f8c45ff0db95a99"
-    },
-    {
-      "file": "src/hooks/useAlert.ts",
-      "line": 22,
-      "column": 6,
-      "endLine": 22,
-      "endColumn": 8,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useCallback has a missing dependency: 'dismiss'. Either include it or remove the dependency array.",
-      "spanHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "lineHash": "27c7e19d1e112eeabf093062e0e24babd319cebac309a618f8cf7a9aa324b972",
-      "contextHash": "b31760540e37fe846524fe2ad44d9917d9d8e139c592b200925250b91a78a17f"
-    },
-    {
-      "file": "src/hooks/useAlert.ts",
-      "line": 24,
-      "column": 31,
-      "endLine": 26,
-      "endColumn": 4,
-      "severity": 2,
-      "ruleId": "react-hooks/preserve-manual-memoization",
-      "messageId": null,
-      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useAlert.ts:24:31 22 | }, []); 23 | > 24 | const dismiss = useCallback((id: string) => { | ^^^^^^^^^^^^^^^^^ > 25 | setAlerts(prev => prev.filter(a => a.id !== id)); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 26 | }, []); | ^^^^ Could not preserve existing memoization 27 | 28 | const success = useCallback((msg: string, d?: number) => show(\"success\", msg, d), [show]); 29 | const error = useCallback((msg: string, d?: number) => show(\"error\", msg, d), [show]);",
-      "spanHash": "48fe7afe755cee95d69095f4af6b2dd8e0a967e68c8831f0e3e7ab321d9699a8",
-      "lineHash": "de42468a2d72780c5b7c881597fb4107b4804d73ab38de25428898d945ea6562",
-      "contextHash": "5763bcabfd527a3c5361b372c48bd12813c45848255708d6a305fa355d50e331"
     },
     {
       "file": "src/hooks/useAnalytics.ts",
@@ -5519,20 +5205,6 @@
       "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "contextHash": "3c4e1471ed494bd008c55275a40e2d970dc75bf429691dc35781145470dcc633"
-    },
-    {
-      "file": "src/hooks/useQueryClient.ts",
-      "line": 1,
-      "column": 10,
-      "endLine": 1,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useState' is defined but never used.",
-      "spanHash": "2d15bcb160433286d6e0a1f858bc932a0b63e5715c0b9fe595e6b33cabe088ae",
-      "lineHash": "93a24e12b2301960dacc9344f56d04ef5b76786861f955a7ef7eb1c41342d3d2",
-      "contextHash": "f62af98010ad80bcd01c4e03d90a8992c2d3813c6a85709ceac5f418414fe87a"
     },
     {
       "file": "src/hooks/useRiskScores.ts",
@@ -6804,13 +6476,27 @@
       "ruleId": "import/order",
       "messageId": null,
       "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "025a417b0c45048192fc2d26b4912344d69067ec0a04875e5506c13abfd47810",
-      "lineHash": "025a417b0c45048192fc2d26b4912344d69067ec0a04875e5506c13abfd47810",
-      "contextHash": "48e8bf39bac0af03f33f27606bf66e8d6c4af8d3bce3d48837b0f878d8d9fe7d"
+      "spanHash": "cf93887dfd27be57023b3493dea02998d02eb1880238d199906534ced34d416a",
+      "lineHash": "cf93887dfd27be57023b3493dea02998d02eb1880238d199906534ced34d416a",
+      "contextHash": "08180ab48f19c54de05aca5072d72241c967dffc2452dbcc2043e245fa3f774a"
     },
     {
       "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 108,
+      "line": 12,
+      "column": 1,
+      "endLine": 21,
+      "endColumn": 19,
+      "severity": 2,
+      "ruleId": "import/order",
+      "messageId": null,
+      "message": "`recharts` import should occur before import of `@/components/ui/card`",
+      "spanHash": "0a9634511c775ff487439e110a7522197bbde29629e60e2a9376870c92ae6157",
+      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "contextHash": "1de85364f61c6c9d070d6ac6669842e71c3d1905149538385b4999a6a1daa8d3"
+    },
+    {
+      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
+      "line": 132,
       "column": 64,
       "endLine": 0,
       "endColumn": 0,
@@ -6820,11 +6506,11 @@
       "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
       "spanHash": null,
       "lineHash": "2965d06017548ca5d8d59230f0a48f460c08eeddfca664441ef9f5c202ee4bdc",
-      "contextHash": "302a7fb7de7bebd1c196a7ec4c1fed2d32bf5aee1c6393ee02f7f9fbf35a49ea"
+      "contextHash": "470e68e5e9582b73206f14319e366a8bb067c366e064484f4f1594ca7a7fb588"
     },
     {
       "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 108,
+      "line": 132,
       "column": 75,
       "endLine": 0,
       "endColumn": 0,
@@ -6834,21 +6520,7 @@
       "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
       "spanHash": null,
       "lineHash": "2965d06017548ca5d8d59230f0a48f460c08eeddfca664441ef9f5c202ee4bdc",
-      "contextHash": "302a7fb7de7bebd1c196a7ec4c1fed2d32bf5aee1c6393ee02f7f9fbf35a49ea"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 107,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/components/ui/card`",
-      "spanHash": "863d66627ff606b1364abca9c9fce6ed4db013833cc1a5701d53331c90233ee5",
-      "lineHash": "863d66627ff606b1364abca9c9fce6ed4db013833cc1a5701d53331c90233ee5",
-      "contextHash": "ae8481d6d98f83f354f4b27456aad1170512074f0c012736150a8dabb7fc5de4"
+      "contextHash": "470e68e5e9582b73206f14319e366a8bb067c366e064484f4f1594ca7a7fb588"
     },
     {
       "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
@@ -6860,9 +6532,9 @@
       "ruleId": "import/order",
       "messageId": null,
       "message": "`sonner` import should occur before import of `@/components/ui/card`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "f98eb759ef1bd09d70f3ce3f8b2f1640bde77bb36ba49f20cbab8792e8db814c"
+      "spanHash": "3604c8182d5dd85cea19cb311b6e43809ec5f81f22f75016577b802f4561cd36",
+      "lineHash": "3604c8182d5dd85cea19cb311b6e43809ec5f81f22f75016577b802f4561cd36",
+      "contextHash": "d75e9aaa88967088d2e5a00a7dabf9e81fa6280f9404b4bf1c609d6ec7679e2e"
     },
     {
       "file": "src/pages/admin/ueba/UEBASettingsPage.tsx",
@@ -7104,14 +6776,14 @@
     },
     {
       "file": "src/pages/AttendancePage.tsx",
-      "line": 94,
+      "line": 95,
       "column": 9,
-      "endLine": 103,
+      "endLine": 104,
       "endColumn": 4,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'stats' object makes the dependencies of useMemo Hook (at line 127) change on every render. To fix this, wrap the initialization of 'stats' in its own useMemo() Hook.",
+      "message": "The 'stats' object makes the dependencies of useMemo Hook (at line 128) change on every render. To fix this, wrap the initialization of 'stats' in its own useMemo() Hook.",
       "spanHash": "d8c5e61bca4556ddf8c2cd56db3c987cd79ecf71ece556a0c15f6a484a26ddcb",
       "lineHash": "1c5f946a1a09bc3faf195f4027f8a430f37fa284f5445d31f0207105584d681d",
       "contextHash": "508e8c9b597cf304cfca1e96e1fd3d214ae0479808f0bd3a98a421f1317fb18d"
@@ -8951,20 +8623,6 @@
       "contextHash": "9083a4508e6ca3ee72195ff746032aae2f1401865c88b3e52193dfd5df36bafe"
     },
     {
-      "file": "src/utils/validation.ts",
-      "line": 4,
-      "column": 30,
-      "endLine": 4,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "no-control-regex",
-      "messageId": "unexpected",
-      "message": "Unexpected control character(s) in regular expression: \\x01.",
-      "spanHash": "d1e7f1a021b61a7475fbee08482e424975269726b5a0902f0f72c996e80d2eca",
-      "lineHash": "b69bc1c95f1710cad70fe6a08e9df95a2d32b9e316951fe1a3e513c8918f583e",
-      "contextHash": "87623fe52609010a8cd8bbb161d12d05463a23a8fa90b6923fa496719b4ebf42"
-    },
-    {
       "file": "supabase/functions/_shared/logger_test.ts",
       "line": 24,
       "column": 23,
@@ -9064,9 +8722,9 @@
     },
     {
       "file": "supabase/functions/agent-collector/index.ts",
-      "line": 247,
+      "line": 282,
       "column": 26,
-      "endLine": 247,
+      "endLine": 282,
       "endColumn": 29,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -9077,206 +8735,10 @@
       "contextHash": "24c50b92bd531d959cb6f1c5605ce2f863c2104d3deb95af36d1da76f26c963c"
     },
     {
-      "file": "supabase/functions/analyze-activity/index.ts",
-      "line": 183,
-      "column": 47,
-      "endLine": 183,
-      "endColumn": 50,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "edf715398ad65f4bdead0bb962e590009dcec8dee78f1a6497febea5f98fe8e8",
-      "contextHash": "ed38548164afa05717f689ff110ab2aee94fd80355838fb2854b5a70e0279208"
-    },
-    {
-      "file": "supabase/functions/analyze-activity/index.ts",
-      "line": 188,
-      "column": 45,
-      "endLine": 188,
-      "endColumn": 48,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "4841fc923da65bedfba66dbc632a9d6235f37e3ee5a3adaa65ad072a6b9f2ae8",
-      "contextHash": "a0d8b2da4f280b052b0a92426867a197618e7badec533f84ada8d7398cc93a27"
-    },
-    {
-      "file": "supabase/functions/dlp-incident-report/index.ts",
-      "line": 45,
-      "column": 36,
-      "endLine": 45,
-      "endColumn": 39,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "f5ca5e8f721ff90c77100dc421cc7de8e9d0152dd588d23b90930143fe2dd715",
-      "contextHash": "904816cc90fd4fe109c7422937a10457e079caaa11bf7f68f87fd7151226c9f4"
-    },
-    {
-      "file": "supabase/functions/dlp-policy-sync/index.ts",
-      "line": 60,
-      "column": 19,
-      "endLine": 60,
-      "endColumn": 22,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "11d726c9231524884f077e367609045f59fb9b72ce851bbaa946d4d33f2ef2a1",
-      "contextHash": "36fdd8c434188d3a78a3aeb7edf243d6a6878aaee222be5fd60dd184905abfd3"
-    },
-    {
-      "file": "supabase/functions/generate-insights/index.ts",
-      "line": 33,
-      "column": 25,
-      "endLine": 33,
-      "endColumn": 28,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "f9d019ec5db474beb0b3c22c6f0700f491c40db18817af986504936c9180a70e",
-      "contextHash": "bf139ee43cd99afb5417d68a61803bacbdb06d14569dcc730ae029449c629566"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 108,
-      "column": 7,
-      "endLine": 108,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "050702a26142e8e41ffa7c0fce18a6a5822f34dcdede50b51e5f1a875672d900",
-      "contextHash": "bc92b773a0b63ea499e6e51c30af0172bc2f864624ce406f567c498e3d37de39"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 116,
-      "column": 5,
-      "endLine": 116,
-      "endColumn": 16,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "a08fe9c7b5c56889bce900216b5d922e1e74e1686be11b7778e75c8452e98349",
-      "contextHash": "2760914e58ff70b9fded041bd7114232207a6cef2ecbd1348197704021485865"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 131,
-      "column": 11,
-      "endLine": 131,
-      "endColumn": 21,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'apiVersion' is assigned a value but never used.",
-      "spanHash": "43fbae3732c3fc06c9d95afa1286e277cbf85e980bfdc08014289beab5fe07e3",
-      "lineHash": "8da5edf84056388c10af87cec16aeff0e642c054eab082ddee1c2da0576a7ccf",
-      "contextHash": "92832a8dfa353b2e45a5deca4337082a3a247e9b02f9ce3872639acff81eee09"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 139,
-      "column": 23,
-      "endLine": 139,
-      "endColumn": 30,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'battery' is assigned a value but never used.",
-      "spanHash": "f3d1701e1d575e1294786989517866986bc97343e07af63e201f46ba0be5806a",
-      "lineHash": "6c5f9fe6de5112d31b5efd7f9ae6fb6cb32bc4c4d5b56eebdcc335b863cd17e9",
-      "contextHash": "bebea149b4da52031bd7b2a1bf29edd2db3abe28d7100b517e8be581b5187f00"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 139,
-      "column": 38,
-      "endLine": 139,
-      "endColumn": 45,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'network' is assigned a value but never used.",
-      "spanHash": "3009be769fb8f956e8413ee9f3e0836e34968bc40457d0a10c549d2edcf00cc1",
-      "lineHash": "6c5f9fe6de5112d31b5efd7f9ae6fb6cb32bc4c4d5b56eebdcc335b863cd17e9",
-      "contextHash": "bebea149b4da52031bd7b2a1bf29edd2db3abe28d7100b517e8be581b5187f00"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 64,
-      "column": 7,
-      "endLine": 64,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "ca59a39b51bebe72c061edfc341cb674ac08ed582389b083c62d318287d22e3d",
-      "contextHash": "8539b1b3eeb2164d3ff6c02e2de26a0946146eeb54de4d9b9ef74b8d3eedbabb"
-    },
-    {
-      "file": "supabase/functions/mobile-collector/index.ts",
-      "line": 98,
-      "column": 7,
-      "endLine": 98,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "fb20fa409f7f123adc360ed0020d5742837645997b61b533d5dc0947251c9f03",
-      "contextHash": "654d8517a55193439848ff9c347f1b63df07c57f6debc21e8a8717d52fe9e6b2"
-    },
-    {
-      "file": "supabase/functions/natural-language-query/index.ts",
-      "line": 16,
-      "column": 29,
-      "endLine": 16,
-      "endColumn": 32,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "7dd549445aa79e6172cf0f27a243c8b54d0a5b988ab7db5638de56052e3f46c5",
-      "contextHash": "bbcdd23c98bd9196313e7736a19d58e6cb2f476032a8fc442164e5bf95a46ef4"
-    },
-    {
       "file": "supabase/functions/notify-dispute-decision/index.ts",
-      "line": 125,
-      "column": 38,
-      "endLine": 125,
-      "endColumn": 41,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "5270a27568643617354ba412f0769575f52d69a94c5819ff7d44fea68c2fa4cb",
-      "contextHash": "08267a7a2d06ac2d18bad9b3123b7ff4269cb5255398d4c5884edee25b968c44"
-    },
-    {
-      "file": "supabase/functions/notify-dispute-decision/index.ts",
-      "line": 175,
+      "line": 201,
       "column": 10,
-      "endLine": 175,
+      "endLine": 201,
       "endColumn": 13,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -9287,94 +8749,10 @@
       "contextHash": "dfb62eb263c602ddced7a4e3f197458e90ca8b4da0c515396deac3e736c879cc"
     },
     {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 157,
-      "column": 7,
-      "endLine": 157,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "031b3496e703ba66545b6633159b1023941463ab59a24b6402186d5e7c574094",
-      "contextHash": "822a3d1b4bdea2755e151d1537d4dc3e3dcc54cd9928fa8442d862afa71afe4f"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 208,
-      "column": 9,
-      "endLine": 208,
-      "endColumn": 20,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "b63719a7443ab93d32d5a7a6c7808055c3f697e8a0a093fef8d4ef1ccd1aeb99",
-      "contextHash": "411b62b858caf49601d743976baa2560e0825e039203a0ccf9ad6fba7a82d1ab"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 231,
-      "column": 7,
-      "endLine": 231,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "bdef1e5d4e0eecf0808c58dafef4f92629b2e9b69b217d8841b0401d08024ff6",
-      "contextHash": "7e758bf839b95a72199c5c35c15b777e1bff7e6a23e529c140ccaa568812b947"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 266,
-      "column": 7,
-      "endLine": 266,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "a39798de89a648196ec59e78ae9b719753c7c2d051ce13294266d3ab1dc5d4ce",
-      "contextHash": "ccf3eda745084314cb9980a769aaec3b97dc3cd52b91a1175ccc26e77a96ef57"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 270,
-      "column": 9,
-      "endLine": 270,
-      "endColumn": 20,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "e37680369405c5b65e3f5f1cda8548417f7d0ece5c2a84a5e74d274f6ab2e5c0",
-      "contextHash": "64cd76adbab7f96d93e391154b960030cf129ece36d7f54a284ecffa0d30be04"
-    },
-    {
-      "file": "supabase/functions/ocr-screenshot/index.ts",
-      "line": 293,
-      "column": 7,
-      "endLine": 293,
-      "endColumn": 18,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "3b549ed051f07d14ca03241c68ed10f3e8647f5d0e18d315e47534f2ba5c1e3b",
-      "lineHash": "593c070bb03a566ebbaeda3a7475cb9da497de4f62aa1bbdc6fd4b5bfbbae7ad",
-      "contextHash": "8601d0921edc67fd4aa23cb6a629556c99892dee2c162ff2e554ae651dccda3b"
-    },
-    {
       "file": "supabase/functions/send-password-reset/index.ts",
-      "line": 16,
+      "line": 23,
       "column": 3,
-      "endLine": 16,
+      "endLine": 23,
       "endColumn": 14,
       "severity": 1,
       "ruleId": "no-console",
@@ -9386,107 +8764,23 @@
     },
     {
       "file": "supabase/functions/send-webhook/index.ts",
-      "line": 13,
-      "column": 7,
-      "endLine": 13,
-      "endColumn": 27,
+      "line": 6,
+      "column": 1,
+      "endLine": 12,
+      "endColumn": 35,
       "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'WebhookPayloadSchema' is assigned a value but never used.",
-      "spanHash": "1fedbd3b080b8b643e3a3101b5717a83c583e6a64a9e4ccf81e5a72cd047b64e",
-      "lineHash": "2dfa35aa5f6030821a6064995b2388dfd8981523c1478b761bd328f2e0092a73",
-      "contextHash": "95e49d1745a0ace6f132895bd41c91d82ef46e76d2492cce5fe01a13b59cdb84"
-    },
-    {
-      "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "line": 106,
-      "column": 13,
-      "endLine": 106,
-      "endColumn": 16,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "7b9c51c07899d7b1c323d34b26c5eb90a66dded4f1164a1adc6a2ff08878a7bd",
-      "contextHash": "90663622955f267a4fd4a03aea5ca3bb8dd26a698abd3de8aa78faf2e38626ae"
-    },
-    {
-      "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "line": 174,
-      "column": 17,
-      "endLine": 174,
-      "endColumn": 20,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "3869298a4657284d7b05d6f4173ed60b4ada61afbce01ea292d93a2b0508b064",
-      "contextHash": "035298ac16d06d681bfd39a5b732ddd530113389d2970390a69d27022acf10ab"
-    },
-    {
-      "file": "supabase/functions/slack-dlq-bulk-replay/index.ts",
-      "line": 33,
-      "column": 29,
-      "endLine": 33,
-      "endColumn": 32,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "ab4d0f9ee3a54103efb99e11fd3fdad8641d7ed2652c2cff1de99332e51ce8db",
-      "contextHash": "8d3249340bb3d6895c5ea161c062f06c177199c303d0e759d285264e35a66787"
-    },
-    {
-      "file": "supabase/functions/slack-weekly-digest/index.ts",
-      "line": 144,
-      "column": 51,
-      "endLine": 144,
-      "endColumn": 54,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "4aec985961214031cb4fd968e43b449b2726e4956d3cef541fe4e1f699f7aa66",
-      "contextHash": "804068a32d3d0a896916cff63719b44ff2e5a81f40e707bd9444e7e9e7a99087"
-    },
-    {
-      "file": "supabase/functions/slack-weekly-digest/index.ts",
-      "line": 41,
-      "column": 21,
-      "endLine": 41,
-      "endColumn": 24,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "74178979d41e52c61ca0f5b358979bff81435f8377509e2b4a36a43030ec5e25",
-      "contextHash": "6f75dc4738d9652e9d44524b191188158836e90a860505669f60b410167e5d9d"
-    },
-    {
-      "file": "supabase/functions/slack-weekly-digest/index.ts",
-      "line": 68,
-      "column": 44,
-      "endLine": 68,
-      "endColumn": 47,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "3e49326543a285c20461963942be094f78705c3a62b0f3a66a721c9ce36a1f5f",
-      "contextHash": "c8570ffec7d0b2a257d8e021ebef880e3fe43d1d55feaa160976fab893efd0f2"
+      "ruleId": "import/order",
+      "messageId": null,
+      "message": "`../_shared/validation.ts` import should occur before import of `./webhookRules.ts`",
+      "spanHash": "7542650a4857c995a71fc0eedbbe556f5d026b007704546fdf7792141a4112e0",
+      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "contextHash": "3b3ad0f885bcf2796dd58c118afb2dfa1ec919890d960af6833606a4ebd4107d"
     },
     {
       "file": "supabase/functions/smart-recommendations/index.ts",
-      "line": 20,
+      "line": 33,
       "column": 28,
-      "endLine": 20,
+      "endLine": 33,
       "endColumn": 31,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -9495,20 +8789,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "c1e7d747192b1cccfd5e8e55a3622236baa9c9c91ac7f60401e4be2052552010",
       "contextHash": "f738f58a1f86711f887cba51830c9364ccb2ea39c563b05845610e5788d28919"
-    },
-    {
-      "file": "supabase/functions/validate-agent-key/index.ts",
-      "line": 108,
-      "column": 19,
-      "endLine": 108,
-      "endColumn": 22,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "b9ef169b83f8df5c1478e0728e53923ed30ad9a5cc689d612eb82400ae6ad76d",
-      "contextHash": "c0ca545de6a53a8c863acea5f17d8358d3f953a0ca7047e2c43260a185f9c31b"
     }
   ]
 }

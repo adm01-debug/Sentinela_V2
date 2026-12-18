@@ -27,7 +27,7 @@ export {
   Table, TableHeader, TableBody, TableFooter, TableHead,
   TableRow, TableCell, TableCaption,
 } from './table';
-export { Progress } from './progress';
+export { Progress, CircularProgress, StepsProgress, SegmentedProgress } from './progress';
 export { Slider } from './slider';
 export { Separator } from './separator';
 export { ScrollArea, ScrollBar } from './scroll-area';
@@ -57,7 +57,6 @@ export { Toggle, toggleVariants } from './toggle';
 export { LoadingSpinner } from './LoadingSpinner';
 
 // Custom components - explicit exports to avoid duplicates
-export { Code } from './Code';
 export { ErrorFallback } from './ErrorFallback';
 export { ImageGallery } from './ImageGallery';
 export { StatCard } from './StatCard';

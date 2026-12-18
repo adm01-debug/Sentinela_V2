@@ -179,7 +179,7 @@ Deno.serve(async (req) => {
             : {}),
         })
         .eq("id", sessionId);
-      if (updErr) return json({ error: "consent_update_failed", detail: updErr.message }, 500);
+      if (updErr) return json({ error: "consent_update_failed" }, 500);
 
       await audit(admin, session!.company_id, sessionId, `consent.${state}`, {
         reason,
@@ -200,7 +200,7 @@ Deno.serve(async (req) => {
         .from("live_view_sessions")
         .update({ status: "active", started_at: session!.started_at ?? now, ended_at: null })
         .eq("id", sessionId);
-      if (updErr) return json({ error: "active_update_failed", detail: updErr.message }, 500);
+      if (updErr) return json({ error: "active_update_failed" }, 500);
 
       await audit(admin, session!.company_id, sessionId, "session.active", { started_at: now });
       return json({ ok: true });
@@ -221,7 +221,7 @@ Deno.serve(async (req) => {
         .from("live_view_sessions")
         .update({ status: "ended", ended_at: now, end_reason: endReason })
         .eq("id", sessionId);
-      if (updErr) return json({ error: "end_update_failed", detail: updErr.message }, 500);
+      if (updErr) return json({ error: "end_update_failed" }, 500);
 
       await audit(admin, session!.company_id, sessionId, "session.ended", { reason: endReason });
       return json({ ok: true, end_reason: endReason });

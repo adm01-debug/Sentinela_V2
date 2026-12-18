@@ -390,6 +390,9 @@ async function _initializeServicesImpl(): Promise<void> {
   screenshotService = new ScreenshotService(dataSender);
   // OCR em nuvem (US-F3-03) precisa da chave do agente para falar com a edge.
   screenshotService.setAgentKey(agentKey);
+  // Intervalo definido pela empresa (`screen_capture.interval_minutes`). 0
+  // significa captura desligada pela politica.
+  screenshotService.setCaptureIntervalSeconds(authResult.config?.screenshotInterval);
   // Epico DLP F2: OCR local antes do upload. Sem o pacote o motor vem null e
   // a captura sobe marcada `dlp_unverified`, sem derrubar o agente.
   if (CONFIG.OCR_ENABLED) {
@@ -398,9 +401,15 @@ async function _initializeServicesImpl(): Promise<void> {
   // A primeira captura so sai depois de `policySync.start()` (abaixo): antes
   // disso o agente nao sabia o modo de privacidade e mandava a tela crua.
 
-  // Keystroke service
-  keystrokeService = new KeystrokeService(dataSender);
-  keystrokeService.start();
+  // Keystroke service. A edge devolve a politica da empresa em `config`; sem
+  // consultar `keystrokeLogging` o agente capturava teclado mesmo com o
+  // monitoramento desligado no painel.
+  if (authResult.config?.keystrokeLogging === true) {
+    keystrokeService = new KeystrokeService(dataSender);
+    keystrokeService.start();
+  } else {
+    log.info("Keystroke monitoring disabled by policy");
+  }
 
   // App tracker
   appTrackerService = new AppTrackerService(dataSender);

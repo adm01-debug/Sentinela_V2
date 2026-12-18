@@ -1,228 +1,234 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
-import { checkRateLimit } from '../_shared/rateLimiting.ts';
-import { validateInput, createValidationErrorResponse, getApiVersion, sendWebhookSchemaV1, sendWebhookSchemaV2 } from '../_shared/validation.ts';
-import { callerTenant, mayActOnCompany, requireUserOrServiceRole } from '../_shared/auth.ts';
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { callerTenant, mayActOnCompany, requireUserOrServiceRole } from "../_shared/auth.ts";
+import { checkRateLimit } from "../_shared/rateLimiting.ts";
+import * as edge from "./webhookRules.ts";
+import {
+  createValidationErrorResponse,
+  getApiVersion,
+  sendWebhookSchemaV1,
+  sendWebhookSchemaV2,
+  validateInput,
+} from "../_shared/validation.ts";
 
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const WebhookPayloadSchema = z.object({
-  webhook_id: z.string().uuid(),
-  event_type: z.string().min(1).max(100),
-  payload: z.record(z.unknown()),
-  retry_count: z.number().int().min(0).max(10).default(0),
-});
+const JSON_HEADERS = { ...corsHeaders, "Content-Type": "application/json" };
 
-serve(async (req) => {
-  if (req.method === 'OPTIONS') {
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
+}
+
+export async function handleRequest(req: Request): Promise<Response> {
+  if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
+  let auth: Awaited<ReturnType<typeof requireUserOrServiceRole>>;
   try {
-    // verify_jwt = true aceita a chave publicavel no gateway; o gate real
-    // acontece aqui (ver _shared/auth.ts).
-    let auth: { user: { id: string } | null; isServiceRole: boolean };
-    try {
-      auth = await requireUserOrServiceRole(req);
-    } catch {
-      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+    auth = await requireUserOrServiceRole(req);
+  } catch {
+    return json({ error: "Unauthorized" }, 401);
+  }
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) {
+    console.error("send-webhook: credenciais do Supabase ausentes");
+    return json({ error: "service_unavailable" }, 500);
+  }
+
+  const supabase = createClient(supabaseUrl, serviceKey);
+
+  // `webhooks` e admin-only na RLS e a edge le a configuracao com
+  // service_role. Sem este gate qualquer funcionario logado dispara o webhook
+  // da empresa com event_type/payload arbitrarios, forjando eventos.
+  if (!auth.isServiceRole && auth.user) {
+    const { data: roles, error: rolesError } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", auth.user.id)
+      .in("role", ["admin"]);
+
+    if (rolesError) {
+      console.error("send-webhook: falha ao consultar papel", rolesError.code ?? "");
+      return json({ error: "role_lookup_failed" }, 500);
     }
-
-    // `webhooks` e admin-only na RLS (20251219145831_...:40-58) e a edge le a
-    // configuracao com service_role. Sem este gate qualquer funcionario logado
-    // dispara o webhook configurado pela empresa com event_type/payload
-    // arbitrarios, forjando eventos nas integracoes (Slack/ERP/proprio sistema).
-    if (!auth.isServiceRole && auth.user) {
-      const adminClient = createClient(
-        Deno.env.get('SUPABASE_URL')!,
-        Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-      );
-      const { data: roles, error: rolesError } = await adminClient
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', auth.user.id)
-        .in('role', ['admin']);
-
-      if (rolesError || !roles || roles.length === 0) {
-        return new Response(JSON.stringify({ error: 'Forbidden' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
-      }
+    if (!roles || roles.length === 0) {
+      return json({ error: "Forbidden" }, 403);
     }
+  }
 
-    const clientIP = req.headers.get('x-forwarded-for') || 'unknown';
-    const rateLimitResult = await checkRateLimit(clientIP, 'send-webhook', 30, 60);
-    if (!rateLimitResult.allowed) {
-      return new Response(
-        JSON.stringify({ error: 'Rate limit exceeded' }),
-        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
+  // Cota por chamador autenticado. O x-forwarded-for cru e forjavel pelo
+  // cliente e todos os chamadores atras do proxy compartilham o mesmo valor.
+  const chaveDeCota = auth.user?.id ? `user:${auth.user.id}` : "service";
+  const limite = await checkRateLimit(chaveDeCota, "send-webhook", 30, 60);
+  if (!limite.allowed) {
+    return json({ error: "Rate limit exceeded" }, 429);
+  }
 
-    const apiVersion = getApiVersion(req);
-    const body = await req.json();
-    
-    // Select schema based on version
-    const schema = apiVersion === 'v2' ? sendWebhookSchemaV2 : sendWebhookSchemaV1;
-    
-    const validationResult = validateInput(schema, body);
-    if (!validationResult.success) {
-      return createValidationErrorResponse(validationResult.error, validationResult.details, corsHeaders);
-    }
+  const apiVersion = getApiVersion(req);
 
-    const { webhook_id, event_type, payload, retry_count = 0 } = validationResult.data;
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: "Invalid JSON body" }, 400);
+  }
 
-    // O schema v1 aceita body sem event_type, mas sem ele o evento nao pode ser
-    // despachado (assinatura e header X-Webhook-Event dependem do valor).
-    if (!event_type) {
-      return new Response(
-        JSON.stringify({ error: 'event_type is required' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
-
-    // Get webhook config from webhooks table
-    const { data: webhook, error: webhookError } = await supabase
-      .from('webhooks')
-      .select('*')
-      .eq('id', webhook_id)
-      .single();
-
-    if (webhookError || !webhook) {
-      return new Response(
-        JSON.stringify({ error: 'Webhook not found' }),
-        { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // Escopo de empresa. O `has_role('admin')` que protege esta edge e GLOBAL
-    // e a configuracao e lida por id com service_role, que ignora RLS: sem esta
-    // checagem o admin da empresa A disparava o webhook cadastrado pela B, com
-    // event_type e payload a escolha dele. `webhooks.company_id` existe desde
-    // a migration 20261125193000.
-    const tenant = await callerTenant(supabase, auth);
-    if (!mayActOnCompany(tenant, webhook.company_id as string | null)) {
-      return new Response(
-        JSON.stringify({ error: 'Webhook not found' }),
-        { status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    if (!webhook.is_active) {
-      return new Response(
-        JSON.stringify({ error: 'Webhook is inactive' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    if (!webhook.events?.includes(event_type)) {
-      return new Response(
-        JSON.stringify({ error: 'Event not subscribed' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // Send webhook
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), (webhook.timeout_seconds || 30) * 1000);
-    const startTime = Date.now();
-
-    try {
-      const headers: Record<string, string> = {
-        'Content-Type': 'application/json',
-        'X-Webhook-Event': event_type,
-        'X-Webhook-Delivery': crypto.randomUUID(),
-      };
-
-      // HMAC signature
-      if (webhook.secret) {
-        const encoder = new TextEncoder();
-        const key = await crypto.subtle.importKey(
-          'raw',
-          encoder.encode(webhook.secret),
-          { name: 'HMAC', hash: 'SHA-256' },
-          false,
-          ['sign']
-        );
-        const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(JSON.stringify(payload)));
-        headers['X-Webhook-Signature'] = btoa(String.fromCharCode(...new Uint8Array(signature)));
-      }
-
-      const response = await fetch(webhook.url, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-      });
-
-      clearTimeout(timeout);
-      const durationMs = Date.now() - startTime;
-      const responseBody = await response.text().catch(() => null);
-
-      // Log to webhook_logs (real table)
-      await supabase.from('webhook_logs').insert({
-        webhook_id,
-        event_type,
-        payload,
-        status: response.ok ? 'success' : 'failed',
-        response_code: response.status,
-        response_body: responseBody,
-        attempt_number: retry_count + 1,
-        duration_ms: durationMs,
-        error_message: response.ok ? null : `HTTP ${response.status}`,
-      });
-
-      // Update webhook last status
-      await supabase.from('webhooks').update({
-        last_status: response.ok ? 'success' : 'failed',
-        last_response_code: response.status,
-        last_triggered_at: new Date().toISOString(),
-      }).eq('id', webhook_id);
-
-      if (!response.ok && retry_count < (webhook.retry_count || 3)) {
-        return new Response(
-          JSON.stringify({ success: false, retry: true, next_retry: retry_count + 1 }),
-          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
-      }
-
-      return new Response(
-        JSON.stringify({ success: response.ok, status: response.status }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    } catch (fetchError) {
-      clearTimeout(timeout);
-      const durationMs = Date.now() - startTime;
-      const errMsg = fetchError instanceof Error ? fetchError.message : 'Fetch failed';
-
-      // Log failure to webhook_logs
-      await supabase.from('webhook_logs').insert({
-        webhook_id,
-        event_type,
-        payload,
-        status: 'error',
-        attempt_number: retry_count + 1,
-        duration_ms: durationMs,
-        error_message: errMsg,
-      });
-
-      throw fetchError;
-    }
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Unknown error';
-    return new Response(
-      JSON.stringify({ error: message }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+  const schema = apiVersion === "v2" ? sendWebhookSchemaV2 : sendWebhookSchemaV1;
+  const validationResult = validateInput(schema, body);
+  if (!validationResult.success) {
+    return createValidationErrorResponse(
+      validationResult.error,
+      validationResult.details,
+      corsHeaders
     );
   }
-});
+
+  const {
+    webhook_id,
+    event_type,
+    payload,
+    retry_count = 0,
+  } = validationResult.data as {
+    webhook_id: string;
+    event_type?: string;
+    payload: Record<string, unknown>;
+    retry_count?: number;
+  };
+
+  // O schema v1 aceita body sem event_type, mas sem ele o evento nao pode ser
+  // despachado (assinatura e header X-Webhook-Event dependem do valor).
+  if (!event_type) {
+    return json({ error: "event_type is required" }, 400);
+  }
+
+  const { data: webhook, error: webhookError } = await supabase
+    .from("webhooks")
+    .select("*")
+    .eq("id", webhook_id)
+    .single();
+
+  // PGRST116 = `.single()` sem linha. Sem separar esse codigo, um id
+  // inexistente virava 500 e escondia o 404 do chamador.
+  if (webhookError && webhookError.code !== "PGRST116") {
+    console.error("send-webhook: falha ao buscar webhook", webhookError.code ?? "");
+    return json({ error: "webhook_lookup_failed" }, 500);
+  }
+  if (!webhook) {
+    return json({ error: "Webhook not found" }, 404);
+  }
+
+  // `has_role('admin')` e GLOBAL e a configuracao e lida por id com
+  // service_role (ignora RLS): sem esta checagem o admin da empresa A dispara
+  // o webhook cadastrado pela B, com event_type e payload a escolha dele.
+  const tenant = await callerTenant(supabase, auth);
+  if (!mayActOnCompany(tenant, webhook.company_id as string | null)) {
+    return json({ error: "Webhook not found" }, 404);
+  }
+
+  if (!webhook.is_active) {
+    return json({ error: "Webhook is inactive" }, 400);
+  }
+
+  if (!edge.eventoAssinado(webhook.events, event_type)) {
+    return json({ error: "Event not subscribed" }, 400);
+  }
+
+  // O url e gravado pelo cliente. Sem esta checagem o servidor (rede interna,
+  // metadata do provedor) e o alvo do pedido: SSRF com service_role.
+  if (!edge.urlDeWebhookValida(webhook.url)) {
+    console.error("send-webhook: url de destino recusada");
+    return json({ error: "webhook_url_not_allowed" }, 400);
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    edge.timeoutSeguro(webhook.timeout_seconds) * 1000
+  );
+  const startTime = Date.now();
+  const corpo = JSON.stringify(payload);
+
+  try {
+    const headers: Record<string, string> = {
+      ...edge.cabecalhosDaConfiguracao(webhook.headers),
+      "Content-Type": "application/json",
+      "X-Webhook-Event": event_type,
+      "X-Webhook-Delivery": crypto.randomUUID(),
+    };
+
+    if (webhook.secret) {
+      headers["X-Webhook-Signature"] = await edge.assinarCorpo(webhook.secret as string, corpo);
+    }
+
+    const response = await fetch(webhook.url as string, {
+      method: "POST",
+      headers,
+      body: corpo,
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeout);
+    const durationMs = Date.now() - startTime;
+    const responseBody = edge.respostaParaLog(await response.text().catch(() => null));
+
+    const { error: erroLog } = await supabase.from("webhook_logs").insert({
+      webhook_id,
+      event_type,
+      payload,
+      status: response.ok ? "success" : "failed",
+      response_code: response.status,
+      response_body: responseBody,
+      attempt_number: retry_count + 1,
+      duration_ms: durationMs,
+      error_message: response.ok ? null : `HTTP ${response.status}`,
+    });
+    if (erroLog) console.error("send-webhook: falha ao gravar log", erroLog.code ?? "");
+
+    const { error: erroAtualizacao } = await supabase
+      .from("webhooks")
+      .update({
+        last_status: response.ok ? "success" : "failed",
+        last_response_code: response.status,
+        last_triggered_at: new Date().toISOString(),
+      })
+      .eq("id", webhook_id);
+    if (erroAtualizacao) {
+      console.error("send-webhook: falha ao atualizar status", erroAtualizacao.code ?? "");
+    }
+
+    // Retry so para 5xx, 408 e 429: repetir um 400 do receptor nao muda o
+    // resultado e so multiplica o trafego.
+    const maximo = Number(webhook.retry_count ?? 3);
+    if (!response.ok && edge.deveTentarDeNovo(response.status, retry_count, maximo)) {
+      return json({ success: false, retry: true, next_retry: retry_count + 1 });
+    }
+
+    return json({ success: response.ok, status: response.status });
+  } catch (fetchError) {
+    clearTimeout(timeout);
+    const durationMs = Date.now() - startTime;
+    const abortado = fetchError instanceof Error && fetchError.name === "AbortError";
+    const errMsg = abortado ? "timeout" : "fetch_failed";
+
+    const { error: erroLog } = await supabase.from("webhook_logs").insert({
+      webhook_id,
+      event_type,
+      payload,
+      status: "error",
+      attempt_number: retry_count + 1,
+      duration_ms: durationMs,
+      error_message: errMsg,
+    });
+    if (erroLog) console.error("send-webhook: falha ao gravar log de erro", erroLog.code ?? "");
+
+    return json({ error: errMsg }, 502);
+  }
+}
+
+serve(handleRequest);

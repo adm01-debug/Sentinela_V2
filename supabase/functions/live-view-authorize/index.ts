@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
       })
       .select()
       .single();
-    if (sErr || !session) return json({ error: 'session_create_failed', detail: sErr?.message }, 500);
+    if (sErr || !session) return json({ error: "session_create_failed" }, 500);
 
     await admin.from('live_view_audit').insert({
       session_id: session.id,
