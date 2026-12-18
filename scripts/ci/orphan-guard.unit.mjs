@@ -26,6 +26,16 @@ test("importSpecifiers pega from e import() dinamico", () => {
   assert.deepEqual(importSpecifiers(text), ["./a", "@/lib/b", "../c", "somente-efeito"]);
 });
 
+test("importSpecifiers ignora import escrito em comentario", () => {
+  const text = [
+    'import a from "./a";',
+    "// Import Toaster from './toaster' directly if needed.",
+    "/* from './bloco' */",
+    'export * from "./toast";',
+  ].join("\n");
+  assert.deepEqual(importSpecifiers(text), ["./a", "./toast"]);
+});
+
 test("resolveSpecifier resolve alias, relativo e barrel index", () => {
   const files = new Set(["src/lib/a.ts", "src/components/Foo/index.tsx", "src/x.tsx"]);
   assert.equal(resolveSpecifier("src/x.tsx", "@/lib/a", files), "src/lib/a.ts");
@@ -104,4 +114,34 @@ test("componente de teste fora de src/test continua sendo orfao", () => {
     "src/components/helpers/test-utils.tsx": "export const helper = 1;",
   });
   assert.deepEqual(findOrphans(root).orphans, ["src/components/helpers/test-utils.tsx"]);
+});
+
+test("arquivo que SO um teste importa e orfao de segunda ordem", () => {
+  const root = makeRepo({
+    "src/main.tsx": "console.log(1);",
+    "src/hooks/useNovo.ts": "export const useNovo = () => 1;",
+    "src/hooks/useNovo.test.ts": 'import { useNovo } from "./useNovo";',
+  });
+  assert.deepEqual(findOrphans(root).orphans, []);
+  assert.deepEqual(findOrphans(root).soTeste, ["src/hooks/useNovo.ts"]);
+});
+
+test("arquivo usado por tela nao entra na lista so-teste", () => {
+  const root = makeRepo({
+    "src/main.tsx": 'import App from "./App";',
+    "src/App.tsx": 'import { useVivo } from "@/hooks/useVivo";',
+    "src/hooks/useVivo.ts": "export const useVivo = () => 1;",
+    "src/hooks/useVivo.test.ts": 'import { useVivo } from "./useVivo";',
+  });
+  assert.deepEqual(findOrphans(root).orphans, []);
+  assert.deepEqual(findOrphans(root).soTeste, []);
+});
+
+test("orfao de verdade nao aparece em so-teste", () => {
+  const root = makeRepo({
+    "src/main.tsx": "console.log(1);",
+    "src/components/Morto.tsx": "export const Morto = 1;",
+  });
+  assert.deepEqual(findOrphans(root).orphans, ["src/components/Morto.tsx"]);
+  assert.deepEqual(findOrphans(root).soTeste, []);
 });
