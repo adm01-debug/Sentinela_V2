@@ -99,9 +99,16 @@ Consequências que custam retrabalho se ignoradas:
      Medido em 18/12 com Deno real e cache zerado dos dois lados: o runner do GitHub recebe
      `2302c597…` (job 154955052022, PR #799) enquanto este sandbox recebe `fa9bffcb…`, que é o que a
      `main` trava. **Travar qualquer um dos dois quebra o outro lado** — foi por isso que a #793
-     (que fixava `2302c597…`) não resolve. Retry dentro do mesmo job também não: mesma máquina, mesmo
-     PoP, mesmos bytes. A saída é **não baixar**: stub local por import map nos `test_stubs/`, que é a
-     abordagem da #807.
+     (que fixava `2302c597…`) não resolve.
+
+     **É por runner, e isso muda o que fazer.** No mesmo dia, com o mesmo lock: `deno-contract-tests`
+     passou na #795 e reprovou na #796; `deno-behavior-tests` passou na #803 e reprovou na #799. Ou
+     seja, parte das máquinas do GitHub recebe `fa9bffcb…` (bate com o lock e passa) e parte recebe
+     `2302c597…`. Consequência prática: **um job vermelho só por esse especificador merece exatamente
+     um re-run** — numa máquina nova ele tem chance real de passar. O que **não** funciona é retry
+     dentro do mesmo job (mesma máquina, mesmo PoP, mesmos bytes): foi o desenho da #806 e da #794.
+     Conserto definitivo é **não baixar** — stub local por import map nos `test_stubs/`, abordagem da
+     #807.
 
    Em ambos os casos, **medir com `curl` dá falso positivo**: para URL sem `?target=` a esm.sh serve
    bytes diferentes por User-Agent. Confira rodando `deno` com o cache limpo, nunca por `curl`.
