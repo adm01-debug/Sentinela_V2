@@ -14,7 +14,6 @@ import {
   Apple,
   Terminal,
 } from 'lucide-react';
-import { ButtonLoading } from '@/components/ui';
 import { supabase } from '@/integrations/supabase/client';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -26,6 +25,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
+import { Spinner } from '@/components/ui/LoadingStates';
 import { cn } from '@/lib/utils';
 
 type Step = 1 | 2 | 3 | 4;
@@ -207,11 +207,8 @@ export default function AgentOnboardingPage() {
             </Alert>
             <div className="flex justify-end">
               <Button onClick={() => createMutation.mutate()} disabled={createMutation.isPending}>
-                {createMutation.isPending ? (
-                  <ButtonLoading>Gerar chave</ButtonLoading>
-                ) : (
-                  'Gerar chave e avançar'
-                )}
+                {createMutation.isPending && <Spinner size="sm" className="mr-2" />}
+                Gerar chave e avançar
               </Button>
             </div>
           </CardContent>
