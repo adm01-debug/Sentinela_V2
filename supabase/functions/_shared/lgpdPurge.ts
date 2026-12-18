@@ -33,7 +33,10 @@ export const TELEMETRIA_POR_NOME: readonly string[] = [
   "violation_disputes",
   "mobile_devices",
   "agent_keys",
-  "gamification_leaderboard",
+  // Arquivo do vigia: a tabela viva nunca foi criada e os 7 registros foram
+  // restaurados em employee_points (20261215140000). O arquivo ainda tem dado
+  // pessoal, entao o expurgo precisa alcanca-lo.
+  "_arquivo_gamification_leaderboard",
   "team_members",
   "ai_analysis_reports",
   // Tabelas-pai da camada particionada. O DELETE no pai alcanca as particoes
@@ -60,7 +63,8 @@ export const TELEMETRIA_POR_ID: readonly string[] = [
   "geofence_events",
   "geofence_states",
   "points_history",
-  "productivity_metrics",
+  // Mesmo caso do leaderboard: a viva nunca foi criada e o dado ficou no arquivo.
+  "_arquivo_productivity_metrics",
   "devices",
   "sync_logs",
   "employees",
@@ -76,18 +80,35 @@ export const TELEMETRIA_POR_ID: readonly string[] = [
  * exclusao precisa sobreviver para provar que a exclusao aconteceu. Vai na
  * resposta da edge para o dono ver o que ficou e com que justificativa.
  */
-export const RETIDAS_POR_LEI: ReadonlyArray<{ table: string; reason: string }> = [
-  { table: "attendance_records", reason: "registro de jornada: guarda legal propria (CLT)" },
-  { table: "time_entries", reason: "registro de ponto: guarda legal propria (CLT)" },
-  { table: "timesheets", reason: "folha de horas: guarda legal propria (CLT)" },
-  { table: "overtime_requests", reason: "hora extra: base de pagamento ja efetuado" },
-  { table: "dsar_requests", reason: "o proprio pedido do titular: prova de que o expurgo ocorreu" },
-  { table: "audit_logs", reason: "trilha append-only: prova do expurgo" },
-  {
-    table: "edge_function_logs",
-    reason: "log operacional/seguranca com retencao propria (data-retention-enforcer)",
-  },
-];
+export const RETIDAS_POR_LEI: ReadonlyArray<{ table: string; reason: string }> =
+  [
+    {
+      table: "attendance_records",
+      reason: "registro de jornada: guarda legal propria (CLT)",
+    },
+    {
+      table: "time_entries",
+      reason: "registro de ponto: guarda legal propria (CLT)",
+    },
+    {
+      table: "timesheets",
+      reason: "folha de horas: guarda legal propria (CLT)",
+    },
+    {
+      table: "overtime_requests",
+      reason: "hora extra: base de pagamento ja efetuado",
+    },
+    {
+      table: "dsar_requests",
+      reason: "o proprio pedido do titular: prova de que o expurgo ocorreu",
+    },
+    { table: "audit_logs", reason: "trilha append-only: prova do expurgo" },
+    {
+      table: "edge_function_logs",
+      reason:
+        "log operacional/seguranca com retencao propria (data-retention-enforcer)",
+    },
+  ];
 
 export interface AlvoDeExpurgo {
   table: string;
@@ -96,7 +117,10 @@ export interface AlvoDeExpurgo {
 }
 
 /** Tabela, coluna e valor de cada expurgo, na ordem em que devem rodar. */
-export function alvosDeExpurgo(employeeName: string, employeeId: string): AlvoDeExpurgo[] {
+export function alvosDeExpurgo(
+  employeeName: string,
+  employeeId: string,
+): AlvoDeExpurgo[] {
   return [
     ...TELEMETRIA_POR_NOME.map((table) => ({
       table,
@@ -119,7 +143,9 @@ export function alvosDeExpurgo(employeeName: string, employeeId: string): AlvoDe
  * uma tabela ausente derrubava a resposta inteira para `success: false` e 500, e
  * o titular ficava sem saber se os dados dele sairam.
  */
-export function tabelaInexistente(mensagem: string | null | undefined): boolean {
+export function tabelaInexistente(
+  mensagem: string | null | undefined,
+): boolean {
   const m = (mensagem ?? "").toLowerCase();
   if (!m) return false;
   if (m.includes("42p01")) return true;
