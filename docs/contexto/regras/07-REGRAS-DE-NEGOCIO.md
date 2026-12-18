@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ed1de9192` · branch `main` · 2026-12-18 09:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b0ff19134` · branch `main` · 2026-12-18 09:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2732,7 +2732,7 @@ _nenhum item encontrado_
 | 12 | `src/hooks/useFinops.ts` |
 | 20 | `src/hooks/useFinops.ts` |
 | 1000 | `src/hooks/useFontesEspelho.ts` |
-| 2000 | `src/hooks/useFontesEspelho.ts` |
+| 200 | `src/hooks/useFontesEspelho.ts` |
 | 50 | `src/hooks/useFontesEspelho.ts` |
 | 500 | `src/hooks/useFontesEspelho.ts` |
 | 20 | `src/hooks/useGamificationPage.ts` |
@@ -3102,7 +3102,7 @@ _nenhum item encontrado_
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
 | Revise o conector | `src/hooks/useSIEMPage.ts` |
-| … +291 linhas — lista completa em `context.json` | |
+| … +296 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3152,7 +3152,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2542 testes em 213 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2551 testes em 214 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3261,11 +3261,13 @@ _nenhum item encontrado_
 | `src/test/ha-failover-wiring.test.ts` | 7 | alta disponibilidade e failover · migration cria as tabelas e o cálculo que o front usa · RPCs do banco são as mesmas que o hook chama · as metas da migration batem com as prometidas no runbook … |
 | `src/test/multiregion-finops-wiring.test.ts` | 7 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
+| `src/components/ui/__tests__/button-loading.test.tsx` | 6 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  · paginas sem spinner montado a mao no botao … |
 | `src/hooks/__tests__/useAlert.test.tsx` | 6 | useAlert · mostra o alerta e o remove sozinho ao fim da duracao · duracao zero mantem o alerta na tela ate ser dispensado · descartar antes do prazo cancela o timer pendente … |
 | `src/hooks/__tests__/useWorker.test.tsx` | 6 | useWorker / useWorkerFn · useWorker libera o loading quando o Worker falha · useWorker entrega o resultado e sai do loading no sucesso · useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha … |
 | `src/pages/__tests__/Employees.test.tsx` | 6 | EmployeesPage · renders correctly · navigates to create page on button click · abre o dialog de edicao quando isEditOpen esta ligado … |
 | `src/services/__tests__/webhookService.test.ts` | 6 | webhookService · testWebhook envia event_type porque a edge recusa sem ele · testWebhook devolve o resultado da entrega · testWebhook troca a mensagem generica pelo motivo que a edge devolveu … |
 | `src/test/browser-push-card.test.tsx` | 6 | BrowserPushCard · avisa quando o navegador nao suporta push e deixa o switch desabilitado · avisa quando a chave VAPID publica nao esta configurada · bloqueia a ativacao quando a permissao esta negada … |
+| `src/test/fontes-sincronizacao.test.tsx` | 6 | FontesSincronizacaoPage — contatos e técnicas · nao consulta contato nem tecnica antes de o usuario abrir o dialogo · pede os contatos da empresa pelo origem_id do Singu · pede as tecnicas do produto pelo origem_id do Promo Gifts … |
 | `src/test/live-view-card.test.tsx` | 6 | LiveViewCard lê a tabela certa · mostra a captura real de screen_captures, não  · resolve caminho de bucket (linha do agente) para URL assinada · URL absoluta (linha antiga) não chama o storage … |
 | `src/test/performance-budget.test.ts` | 6 | performanceBudget · auditPerformanceBudget · returns empty array when DOM is within budget · createRenderTracker … |
 | `src/test/request-dedup.test.ts` | 6 | requestDedup · deduplicates concurrent identical requests · allows new request after previous completes · does not deduplicate different keys … |
@@ -3345,7 +3347,6 @@ _nenhum item encontrado_
 | `src/components/charts/__tests__/ScatterChart.test.tsx` | 3 | BaseScatterChart · renders correctly with data · renders empty state when data is empty |
 | `src/components/skeletons/__tests__/skeletons.test.tsx` | 3 | skeletons de carregamento · ChartSkeleton desenha blocos animados em vez de texto de carregamento · ListSkeleton cresce com o numero de linhas pedido |
 | `src/components/ui/__tests__/SkipLinks.test.tsx` | 3 | SkipLinks · renderiza os alvos com os rotulos traduzidos · move o foco para o alvo e libera o tabindex ao sair |
-| `src/components/ui/__tests__/button-loading.test.tsx` | 3 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  |
 | `src/components/ui/__tests__/state-stubs.test.tsx` | 3 | estados de erro e carregamento · ErrorFallback nao renderiza texto placeholder e traz acao de tentar de novo · LoadingOverlay usa a implementacao real com spinner e mensagem |
 | `src/components/ui/__tests__/toast-a11y.test.tsx` | 3 | toast acessivel · anuncia erro de forma assertiva para leitores de tela · anuncia sucesso de forma educada |
 | `src/hooks/__tests__/useExport.test.ts` | 3 | useExport · exporta CSV com BOM e nome de arquivo · nao carrega script de CDN externo (dado do cliente nao sai do app) |
@@ -3726,20 +3727,30 @@ _nenhum item encontrado_
 | * Nome de exibicao: colapsa espacos e corta no limite da coluna. */ | `supabase/functions/admin-invite-user/inviteRules.ts` |
 | antes de qualquer regra generica de e-mail. | `supabase/functions/admin-invite-user/inviteRules_test.ts` |
 | Subconjunto de `_shared/rateLimiting.ts`. O comportamento da cota (limite, | `supabase/functions/admin-invite-user/test_stubs/rate_limiting.ts` |
+| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/admin-invite-user/test_stubs/zod.ts` |
+| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/admin-invite-user/test_stubs/zod.ts` |
+| validation.error.flatten() no corpo do 400. | `supabase/functions/admin-invite-user/test_stubs/zod.ts` |
 | zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem | `supabase/functions/admin-remove-user/behavior_test.ts` |
 | `deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui. | `supabase/functions/admin-remove-user/behavior_test.ts` |
 | do mesmo NAT dividiam o limite. | `supabase/functions/admin-remove-user/index.ts` |
 | * Limite de remocoes por usuario por minuto. */ | `supabase/functions/admin-remove-user/removeRules.ts` |
+| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/admin-remove-user/test_stubs/zod.ts` |
+| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/admin-remove-user/test_stubs/zod.ts` |
+| validation.error.flatten() no corpo do 400. | `supabase/functions/admin-remove-user/test_stubs/zod.ts` |
 | captura a cada minuto mais teclado e atividade consumia o limite e passava a | `supabase/functions/agent-collector/collectorRules.ts` |
 | na validacao, antes de chegar ao switch. | `supabase/functions/agent-collector/contract_test.ts` |
 | VALIDATION SCHEMAS | `supabase/functions/agent-collector/index.ts` |
 | `limit(1)` em vez de `.single()`: homonimo na mesma empresa devolvia | `supabase/functions/agent-collector/index.ts` |
 | Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/agent-collector/test_stubs/zod.ts` |
 | por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/agent-collector/test_stubs/zod.ts` |
+| validation.error.flatten() no corpo do 400. | `supabase/functions/agent-collector/test_stubs/zod.ts` |
 | * Anomalias que o analista humano precisa ver. Regra explicita, porque o | `supabase/functions/analyze-activity/analysisRules.ts` |
 | mao. Antes `analysis_type: 'anomalies'` (ou 'patterns') devolvia apenas | `supabase/functions/analyze-activity/analysisRules.ts` |
 | zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem | `supabase/functions/analyze-activity/behavior_test.ts` |
 | `deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui. | `supabase/functions/analyze-activity/behavior_test.ts` |
+| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/analyze-activity/test_stubs/zod.ts` |
+| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/analyze-activity/test_stubs/zod.ts` |
+| validation.error.flatten() no corpo do 400. | `supabase/functions/analyze-activity/test_stubs/zod.ts` |
 | consulta aborta com 22P02, derrubando a checagem de permissao inteira. | `supabase/functions/award-gamification-points/gamificationRules_test.ts` |
 | desse bloco, nao o maximo global. | `supabase/functions/behavior-pattern/patternRules.ts` |
 | a regra disparava sozinha (falso positivo de "burnout"). Agora a comparacao | `supabase/functions/behavior-pattern/patternRules.ts` |
@@ -3757,6 +3768,9 @@ _nenhum item encontrado_
 | Jornada de trabalho tem guarda legal propria: NAO deve ser apagada. | `supabase/functions/delete-user-data/behavior_test.ts` |
 | Erro real (permissao, FK) TEM de continuar reprovando: senao o titular recebe | `supabase/functions/delete-user-data/behavior_test.ts` |
 | A validacao acontece somente fora do dry_run. | `supabase/functions/delete-user-data/contract_test.ts` |
+| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/delete-user-data/test_stubs/zod.ts` |
+| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/delete-user-data/test_stubs/zod.ts` |
+| validation.error.flatten() no corpo do 400. | `supabase/functions/delete-user-data/test_stubs/zod.ts` |
 | * Fatias de `TAMANHO_DO_BLOCO` para o INSERT nao estourar o limite da edge. */ | `supabase/functions/dlp-incident-report/incidentRules.ts` |
 | Erro de leitura nao pode devolver politica "aberta" silenciosamente: o | `supabase/functions/dlp-policy-sync/index.ts` |
 | patologicamente longa travava o matcher a cada arquivo, sem limite. | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
@@ -3813,6 +3827,7 @@ _nenhum item encontrado_
 | device_id e UNIQUE: trocar a chave do agente nao pode criar um aparelho novo | `supabase/functions/mobile-collector/mobileRules_test.ts` |
 | Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
 | por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
+| validation.error.flatten() no corpo do 400. | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
 | * Tamanho minimo da palavra para virar termo de busca. */ | `supabase/functions/natural-language-query/queryRules.ts` |
 | utilizavel — o chamador deve devolver lista vazia em vez de buscar tudo. | `supabase/functions/natural-language-query/queryRules.ts` |
 | * `tables` vinha do corpo sem validacao. `tables: ["employees", "qualquer"]` | `supabase/functions/natural-language-query/queryRules.ts` |
@@ -3824,18 +3839,4 @@ _nenhum item encontrado_
 | ele mesmo tem depois da validacao; o que importa e nao seguir adiante | `supabase/functions/ocr-screenshot/behavior_test.ts` |
 | 5 MB de binario viram ~6,7 MB de base64; um byte a mais ja deve estourar. | `supabase/functions/ocr-screenshot/behavior_test.ts` |
 | Validation Schemas | `supabase/functions/ocr-screenshot/index.ts` |
-| base64 ocupa ~4/3 do binario: limite equivalente em caracteres. | `supabase/functions/ocr-screenshot/index.ts` |
-| * `[NO TEXT DETECTED]` e resposta legitima (imagem sem texto) e deve ser | `supabase/functions/ocr-screenshot/ocrRules.ts` |
-| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/ocr-screenshot/test_stubs/zod.ts` |
-| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/ocr-screenshot/test_stubs/zod.ts` |
-| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/pending-employee-violations/test_stubs/zod.ts` |
-| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/pending-employee-violations/test_stubs/zod.ts` |
-| * Limite da tela em 0 < threshold <= 1. Fora disso o chamador nao filtra nada | `supabase/functions/predict-anomaly/anomalyRules.ts` |
-| e tambem em 0.99 (o limite e `>=`). | `supabase/functions/predict-anomaly/anomalyRules_test.ts` |
-| outra empresa com volume absurdo: nao pode influenciar a estatistica | `supabase/functions/predict-anomaly/behavior_test.ts` |
-| select com gte, ordem, limite e o filtro `or` do escopo de empresa. | `supabase/functions/predict-anomaly/test_stubs/db.ts` |
-| `preenche_company_id`. Quando o nome nao pode ser resolvido, o id fica no | `supabase/functions/process-violation-alert/index.ts` |
-| A leitura anterior era `.eq('enabled', true).limit(1)` sem filtro de | `supabase/functions/process-violation-alert/index.ts` |
-| string vazia, porque o alerta nao pode desaparecer so por falta de nome. | `supabase/functions/process-violation-alert/violationRules.ts` |
-| * O canal de e-mail deve disparar para esta severidade? */ | `supabase/functions/process-violation-alert/violationRules.ts` |
-| … +80 linhas — lista completa em `context.json` | |
+| … +97 linhas — lista completa em `context.json` | |

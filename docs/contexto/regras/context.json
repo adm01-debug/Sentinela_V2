@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1ed1de9192be662140249a0f7a1d5a3305594efe",
+  "sha": "4b0ff19134e2b314edaf1aa0696905571a9b7d74",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-18 09:09 UTC",
-  "files_total": 1846,
-  "code_files": 1484,
-  "code_lines": 238200
+  "generated_at": "2026-12-18 09:40 UTC",
+  "files_total": 1849,
+  "code_files": 1487,
+  "code_lines": 239950
  },
  "version": "1.3.2",
- "facts_hash": "b9235eca2532b086",
+ "facts_hash": "040d1ee7b3197c19",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 737,
-   ".tsx": 497,
+   ".ts": 739,
+   ".tsx": 498,
    ".sql": 196,
    ".mjs": 40,
    ".py": 6,
@@ -29137,7 +29137,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -29177,7 +29177,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 21
    },
    {
     "path": "",
@@ -29235,7 +29235,7 @@
      "admin-remove-user"
     ],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 58
    },
    {
     "path": "",
@@ -34584,7 +34584,7 @@
   {
    "module": "scripts",
    "files": 56,
-   "lines": 18046,
+   "lines": 18122,
    "tables": [
     "a",
     "agent_keys",
@@ -34803,7 +34803,7 @@
   {
    "module": "src/components",
    "files": 257,
-   "lines": 35553,
+   "lines": 35578,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -35077,7 +35077,7 @@
   {
    "module": "src/hooks",
    "files": 183,
-   "lines": 30515,
+   "lines": 30517,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -35535,7 +35535,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 36962,
+   "lines": 37122,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -35862,8 +35862,8 @@
   },
   {
    "module": "src/test",
-   "files": 147,
-   "lines": 24267,
+   "files": 148,
+   "lines": 24423,
    "tables": [
     "application_rules",
     "badges",
@@ -35974,6 +35974,7 @@
     "src/test/expanded-validation.test.ts",
     "src/test/feature-flags.test.tsx",
     "src/test/focus-time-wiring.test.ts",
+    "src/test/fontes-sincronizacao.test.tsx",
     "src/test/forensics-custody-wiring.test.ts",
     "src/test/forms.test.tsx",
     "src/test/gamification-award-badge.test.tsx",
@@ -36000,8 +36001,7 @@
     "src/test/mfa-guard.test.tsx",
     "src/test/mfa-simulator.test.ts",
     "src/test/mitre-mapping.test.tsx",
-    "src/test/monitoring-policies-page.test.tsx",
-    "src/test/multiregion-finops-wiring.test.ts"
+    "src/test/monitoring-policies-page.test.tsx"
    ]
   },
   {
@@ -36214,8 +36214,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 305,
-   "lines": 45303,
+   "files": 307,
+   "lines": 46634,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36321,11 +36321,11 @@
     "push_rules.ts: identificadorDeLimite",
     "rate_limiting.ts: resetJanela, debugJanela, checkRateLimitInMemory, checkRateLimit, rateLimitResponse",
     "serve.ts: serve",
+    "zod.ts: Esquema, z",
     "index.ts: handleRequest",
     "removeRules.ts: MAX_REMocoes_POR_MINUTO, PAPEIS_DE_ADMIN, ehAdmin, podeRemover, DecisaoDeEscopo, decisaoDeEscopo",
     "auth.ts: requireUserOrServiceRole, callerCompanyId",
-    "db.ts: Row, Call, state, resetState, createClient, inserts",
-    "push_rules.ts: identificadorDeLimite"
+    "db.ts: Row, Call, state, resetState, createClient, inserts"
    ],
    "docs": [
     "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
@@ -38926,6 +38926,9 @@
     "productive_time_seconds",
     "recorded_date",
     "unproductive_time_seconds"
+   ],
+   "produto_tecnicas_espelho": [
+    "produto_origem_id"
    ],
    "produtos_espelho": [
     "ativo"
@@ -44817,8 +44820,16 @@
     "msg": "Rate limit exceeded"
    },
    {
+    "file": "supabase/functions/admin-invite-user/test_stubs/zod.ts",
+    "msg": "validation"
+   },
+   {
     "file": "supabase/functions/admin-remove-user/test_stubs/auth.ts",
     "msg": "Missing authorization header"
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/test_stubs/zod.ts",
+    "msg": "validation"
    },
    {
     "file": "supabase/functions/agent-collector/index.ts",
@@ -44845,6 +44856,10 @@
     "msg": "Missing authorization header"
    },
    {
+    "file": "supabase/functions/analyze-activity/test_stubs/zod.ts",
+    "msg": "validation"
+   },
+   {
     "file": "supabase/functions/behavioral-baseline-builder/index.ts",
     "msg": "${fonte.tabela}: ${error.message}"
    },
@@ -44863,6 +44878,10 @@
    {
     "file": "supabase/functions/delete-user-data/test_stubs/auth.ts",
     "msg": "Missing authorization header"
+   },
+   {
+    "file": "supabase/functions/delete-user-data/test_stubs/zod.ts",
+    "msg": "validation"
    },
    {
     "file": "supabase/functions/dlp-incident-report/incidentRules.ts",
@@ -44918,6 +44937,10 @@
    },
    {
     "file": "supabase/functions/pending-employee-violations/test_stubs/zod.ts",
+    "msg": "validation"
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/test_stubs/zod.ts",
     "msg": "validation"
    },
    {
@@ -46297,6 +46320,18 @@
     "text": "Subconjunto de `_shared/rateLimiting.ts`. O comportamento da cota (limite,"
    },
    {
+    "file": "supabase/functions/admin-invite-user/test_stubs/zod.ts",
+    "text": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/test_stubs/zod.ts",
+    "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+   },
+   {
+    "file": "supabase/functions/admin-invite-user/test_stubs/zod.ts",
+    "text": "validation.error.flatten() no corpo do 400."
+   },
+   {
     "file": "supabase/functions/admin-remove-user/behavior_test.ts",
     "text": "zod, serve, auth e rate limit) sao trocadas por stubs via import map, sem"
    },
@@ -46311,6 +46346,18 @@
    {
     "file": "supabase/functions/admin-remove-user/removeRules.ts",
     "text": "* Limite de remocoes por usuario por minuto. */"
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/test_stubs/zod.ts",
+    "text": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e"
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/test_stubs/zod.ts",
+    "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+   },
+   {
+    "file": "supabase/functions/admin-remove-user/test_stubs/zod.ts",
+    "text": "validation.error.flatten() no corpo do 400."
    },
    {
     "file": "supabase/functions/agent-collector/collectorRules.ts",
@@ -46337,6 +46384,10 @@
     "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
    },
    {
+    "file": "supabase/functions/agent-collector/test_stubs/zod.ts",
+    "text": "validation.error.flatten() no corpo do 400."
+   },
+   {
     "file": "supabase/functions/analyze-activity/analysisRules.ts",
     "text": "* Anomalias que o analista humano precisa ver. Regra explicita, porque o"
    },
@@ -46351,6 +46402,18 @@
    {
     "file": "supabase/functions/analyze-activity/behavior_test.ts",
     "text": "`deno test` sem --allow-env (a varredura de unitarios) nao pode explodir aqui."
+   },
+   {
+    "file": "supabase/functions/analyze-activity/test_stubs/zod.ts",
+    "text": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e"
+   },
+   {
+    "file": "supabase/functions/analyze-activity/test_stubs/zod.ts",
+    "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+   },
+   {
+    "file": "supabase/functions/analyze-activity/test_stubs/zod.ts",
+    "text": "validation.error.flatten() no corpo do 400."
    },
    {
     "file": "supabase/functions/award-gamification-points/gamificationRules_test.ts",
@@ -46419,6 +46482,18 @@
    {
     "file": "supabase/functions/delete-user-data/contract_test.ts",
     "text": "A validacao acontece somente fora do dry_run."
+   },
+   {
+    "file": "supabase/functions/delete-user-data/test_stubs/zod.ts",
+    "text": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e"
+   },
+   {
+    "file": "supabase/functions/delete-user-data/test_stubs/zod.ts",
+    "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+   },
+   {
+    "file": "supabase/functions/delete-user-data/test_stubs/zod.ts",
+    "text": "validation.error.flatten() no corpo do 400."
    },
    {
     "file": "supabase/functions/dlp-incident-report/incidentRules.ts",
@@ -46645,6 +46720,10 @@
     "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
    },
    {
+    "file": "supabase/functions/mobile-collector/test_stubs/zod.ts",
+    "text": "validation.error.flatten() no corpo do 400."
+   },
+   {
     "file": "supabase/functions/natural-language-query/queryRules.ts",
     "text": "* Tamanho minimo da palavra para virar termo de busca. */"
    },
@@ -46727,6 +46806,18 @@
    {
     "file": "supabase/functions/predict-anomaly/test_stubs/db.ts",
     "text": "select com gte, ordem, limite e o filtro `or` do escopo de empresa."
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/test_stubs/zod.ts",
+    "text": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e"
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/test_stubs/zod.ts",
+    "text": "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+   },
+   {
+    "file": "supabase/functions/predict-anomaly/test_stubs/zod.ts",
+    "text": "validation.error.flatten() no corpo do 400."
    },
    {
     "file": "supabase/functions/process-violation-alert/index.ts",
@@ -63411,6 +63502,18 @@
     "name": "usa "
    },
    {
+    "file": "src/components/ui/__tests__/button-loading.test.tsx",
+    "name": "paginas sem spinner montado a mao no botao"
+   },
+   {
+    "file": "src/components/ui/__tests__/button-loading.test.tsx",
+    "name": "%s importa o spinner do ui (%s)"
+   },
+   {
+    "file": "src/components/ui/__tests__/button-loading.test.tsx",
+    "name": "%s nao usa Loader2 dentro de botao (%s)"
+   },
+   {
     "file": "src/components/ui/__tests__/loading-exports.test.tsx",
     "name": "ui barrel - estados de carregamento e progresso"
    },
@@ -67353,6 +67456,30 @@
    {
     "file": "src/test/focus-time-wiring.test.ts",
     "name": "a tela esta roteada atras do AdminGuard e no menu"
+   },
+   {
+    "file": "src/test/fontes-sincronizacao.test.tsx",
+    "name": "FontesSincronizacaoPage — contatos e técnicas"
+   },
+   {
+    "file": "src/test/fontes-sincronizacao.test.tsx",
+    "name": "nao consulta contato nem tecnica antes de o usuario abrir o dialogo"
+   },
+   {
+    "file": "src/test/fontes-sincronizacao.test.tsx",
+    "name": "pede os contatos da empresa pelo origem_id do Singu"
+   },
+   {
+    "file": "src/test/fontes-sincronizacao.test.tsx",
+    "name": "pede as tecnicas do produto pelo origem_id do Promo Gifts"
+   },
+   {
+    "file": "src/test/fontes-sincronizacao.test.tsx",
+    "name": "avisa quando a empresa nao tem contato sincronizado"
+   },
+   {
+    "file": "src/test/fontes-sincronizacao.test.tsx",
+    "name": "avisa quando o produto nao tem tecnica sincronizada"
    },
    {
     "file": "src/test/forensics-custody-wiring.test.ts",
@@ -79787,7 +79914,7 @@
    },
    {
     "file": "src/hooks/useFontesEspelho.ts",
-    "limit": "2000"
+    "limit": "200"
    },
    {
     "file": "src/hooks/useFontesEspelho.ts",
@@ -91200,7 +91327,7 @@
   },
   "scripts/ci/orphan-guard.mjs": {
    "path": "scripts/ci/orphan-guard.mjs",
-   "lines": 176,
+   "lines": 212,
    "exports": [
     "function resolveSpecifier",
     "function importSpecifiers",
@@ -91228,11 +91355,14 @@
      "value": "50"
     }
    ],
+   "rule_comments": [
+    "numa lista separada para a guarda poder barrar apenas o caso NOVO — o que ja"
+   ],
    "doc": "!/usr/bin/env node"
   },
   "scripts/ci/orphan-guard.unit.mjs": {
    "path": "scripts/ci/orphan-guard.unit.mjs",
-   "lines": 108
+   "lines": 148
   },
   "scripts/ci/render-workflow-docs.mjs": {
    "path": "scripts/ci/render-workflow-docs.mjs",
@@ -95375,12 +95505,15 @@
   },
   "src/components/ui/__tests__/button-loading.test.tsx": {
    "path": "src/components/ui/__tests__/button-loading.test.tsx",
-   "lines": 24,
+   "lines": 49,
    "is_test": true,
    "tests": [
     "ButtonLoading",
     "mostra o texto de processamento junto com o spinner",
-    "usa "
+    "usa ",
+    "paginas sem spinner montado a mao no botao",
+    "%s importa o spinner do ui (%s)",
+    "%s nao usa Loader2 dentro de botao (%s)"
    ]
   },
   "src/components/ui/__tests__/loading-exports.test.tsx": {
@@ -99560,7 +99693,7 @@
   },
   "src/hooks/useFontesEspelho.ts": {
    "path": "src/hooks/useFontesEspelho.ts",
-   "lines": 219,
+   "lines": 221,
    "exports": [
     "type PapelEmpresa",
     "interface EmpresaEspelho",
@@ -99613,6 +99746,9 @@
     ],
     "produtos_espelho": [
      "ativo"
+    ],
+    "produto_tecnicas_espelho": [
+     "produto_origem_id"
     ]
    },
    "enums": [
@@ -99641,7 +99777,7 @@
    ],
    "pagination": [
     "1000",
-    "2000",
+    "200",
     "50",
     "500"
    ]
@@ -106352,7 +106488,7 @@
   },
   "src/pages/AgentOnboardingPage.tsx": {
    "path": "src/pages/AgentOnboardingPage.tsx",
-   "lines": 445,
+   "lines": 446,
    "exports": [
     "function AgentOnboardingPage"
    ],
@@ -106853,7 +106989,7 @@
   },
   "src/pages/FontesSincronizacaoPage.tsx": {
    "path": "src/pages/FontesSincronizacaoPage.tsx",
-   "lines": 433,
+   "lines": 589,
    "exports": [
     "function FontesSincronizacaoPage"
    ],
@@ -107097,7 +107233,7 @@
   },
   "src/pages/InviteUserPage.tsx": {
    "path": "src/pages/InviteUserPage.tsx",
-   "lines": 163,
+   "lines": 166,
    "exports": [
     "function InviteUserPage"
    ],
@@ -112100,6 +112236,19 @@
     "o hook chama as RPCs e nao calcula metrica no cliente",
     "data local em vez de UTC",
     "a tela esta roteada atras do AdminGuard e no menu"
+   ]
+  },
+  "src/test/fontes-sincronizacao.test.tsx": {
+   "path": "src/test/fontes-sincronizacao.test.tsx",
+   "lines": 156,
+   "is_test": true,
+   "tests": [
+    "FontesSincronizacaoPage — contatos e técnicas",
+    "nao consulta contato nem tecnica antes de o usuario abrir o dialogo",
+    "pede os contatos da empresa pelo origem_id do Singu",
+    "pede as tecnicas do produto pelo origem_id do Promo Gifts",
+    "avisa quando a empresa nao tem contato sincronizado",
+    "avisa quando o produto nao tem tecnica sincronizada"
    ]
   },
   "src/test/forensics-custody-wiring.test.ts": {
@@ -118543,8 +118692,20 @@
   },
   "supabase/functions/admin-invite-user/test_stubs/zod.ts": {
    "path": "supabase/functions/admin-invite-user/test_stubs/zod.ts",
-   "lines": 4,
-   "doc": "zod real (mesma versao do import remoto da edge), emulando o modulo remoto via esm.sh para nao depender de node_modules."
+   "lines": 256,
+   "exports": [
+    "class Esquema",
+    "const z"
+   ],
+   "errors": [
+    "validation"
+   ],
+   "rule_comments": [
+    "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem",
+    "validation.error.flatten() no corpo do 400."
+   ],
+   "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
   "supabase/functions/admin-remove-user/behavior_test.ts": {
    "path": "supabase/functions/admin-remove-user/behavior_test.ts",
@@ -118744,8 +118905,20 @@
   },
   "supabase/functions/admin-remove-user/test_stubs/zod.ts": {
    "path": "supabase/functions/admin-remove-user/test_stubs/zod.ts",
-   "lines": 4,
-   "doc": "zod real (mesma versao do import remoto da edge), emulando o modulo remoto via esm.sh para nao depender de node_modules."
+   "lines": 256,
+   "exports": [
+    "class Esquema",
+    "const z"
+   ],
+   "errors": [
+    "validation"
+   ],
+   "rule_comments": [
+    "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem",
+    "validation.error.flatten() no corpo do 400."
+   ],
+   "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
   "supabase/functions/agent-collector/agent-collector_test.ts": {
    "path": "supabase/functions/agent-collector/agent-collector_test.ts",
@@ -119029,6 +119202,14 @@
    "doc": "Banco em memoria que imita a parte do supabase-js usada pela mobile-collector: select/eq/maybeSingle/single, update e insert (com retorno `.select()`), alem dos erros de codigo que o PostgREST devolveria.",
    "uses_service_role": true
   },
+  "supabase/functions/agent-collector/test_stubs/rate_limiting.ts": {
+   "path": "supabase/functions/agent-collector/test_stubs/rate_limiting.ts",
+   "lines": 8,
+   "exports": [
+    "function checkRateLimitInMemory",
+    "function checkRateLimit"
+   ]
+  },
   "supabase/functions/agent-collector/test_stubs/serve.ts": {
    "path": "supabase/functions/agent-collector/test_stubs/serve.ts",
    "lines": 4,
@@ -119043,7 +119224,7 @@
   },
   "supabase/functions/agent-collector/test_stubs/zod.ts": {
    "path": "supabase/functions/agent-collector/test_stubs/zod.ts",
-   "lines": 258,
+   "lines": 256,
    "exports": [
     "class Esquema",
     "const z"
@@ -119053,7 +119234,8 @@
    ],
    "rule_comments": [
     "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
-    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem",
+    "validation.error.flatten() no corpo do 400."
    ],
    "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
@@ -119163,11 +119345,13 @@
   },
   "supabase/functions/analyze-activity/test_stubs/auth.ts": {
    "path": "supabase/functions/analyze-activity/test_stubs/auth.ts",
-   "lines": 26,
+   "lines": 36,
    "exports": [
     "function requireUserOrServiceRole",
     "function callerCompanyScope",
-    "function withCompanyScope"
+    "function withCompanyScope",
+    "function callerCompanyId",
+    "function companyScope"
    ],
    "errors": [
     "Missing authorization header"
@@ -119195,6 +119379,16 @@
    ],
    "doc": "Subconjunto de `send-push-notification/pushRules.ts` usado para a chave da cota. O real importa `../_shared/webPush.ts` (npm), o que puxaria a rede."
   },
+  "supabase/functions/analyze-activity/test_stubs/rate_limiting.ts": {
+   "path": "supabase/functions/analyze-activity/test_stubs/rate_limiting.ts",
+   "lines": 47,
+   "exports": [
+    "function checkRateLimitInMemory",
+    "function checkRateLimit",
+    "function resetRateLimitStore"
+   ],
+   "doc": "Stub de _shared/rateLimiting.ts para os testes offline: mesma semantica do rate limiter em memoria do modulo real (janela fixa por chave), sem tocar a rede nem o banco. Assim o teste de 429 continua medindo comportamento real."
+  },
   "supabase/functions/analyze-activity/test_stubs/serve.ts": {
    "path": "supabase/functions/analyze-activity/test_stubs/serve.ts",
    "lines": 4,
@@ -119209,8 +119403,20 @@
   },
   "supabase/functions/analyze-activity/test_stubs/zod.ts": {
    "path": "supabase/functions/analyze-activity/test_stubs/zod.ts",
-   "lines": 4,
-   "doc": "zod real (mesma versao do import remoto da edge), emulando o modulo remoto via esm.sh para nao depender de node_modules."
+   "lines": 256,
+   "exports": [
+    "class Esquema",
+    "const z"
+   ],
+   "errors": [
+    "validation"
+   ],
+   "rule_comments": [
+    "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem",
+    "validation.error.flatten() no corpo do 400."
+   ],
+   "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
   "supabase/functions/award-gamification-points/gamificationRules.ts": {
    "path": "supabase/functions/award-gamification-points/gamificationRules.ts",
@@ -119922,8 +120128,20 @@
   },
   "supabase/functions/delete-user-data/test_stubs/zod.ts": {
    "path": "supabase/functions/delete-user-data/test_stubs/zod.ts",
-   "lines": 4,
-   "doc": "zod real (mesma versao do import remoto da edge), emulando o modulo remoto via esm.sh para nao depender de node_modules."
+   "lines": 256,
+   "exports": [
+    "class Esquema",
+    "const z"
+   ],
+   "errors": [
+    "validation"
+   ],
+   "rule_comments": [
+    "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem",
+    "validation.error.flatten() no corpo do 400."
+   ],
+   "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
   "supabase/functions/dlp-incident-report/incidentRules.ts": {
    "path": "supabase/functions/dlp-incident-report/incidentRules.ts",
@@ -121697,7 +121915,7 @@
   },
   "supabase/functions/mobile-collector/test_stubs/zod.ts": {
    "path": "supabase/functions/mobile-collector/test_stubs/zod.ts",
-   "lines": 248,
+   "lines": 256,
    "exports": [
     "class Esquema",
     "const z"
@@ -121707,7 +121925,8 @@
    ],
    "rule_comments": [
     "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
-    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem"
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem",
+    "validation.error.flatten() no corpo do 400."
    ],
    "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
@@ -122509,8 +122728,20 @@
   },
   "supabase/functions/predict-anomaly/test_stubs/zod.ts": {
    "path": "supabase/functions/predict-anomaly/test_stubs/zod.ts",
-   "lines": 4,
-   "doc": "zod real (mesma versao do import remoto da edge), emulando o modulo remoto via esm.sh para nao depender de node_modules."
+   "lines": 256,
+   "exports": [
+    "class Esquema",
+    "const z"
+   ],
+   "errors": [
+    "validation"
+   ],
+   "rule_comments": [
+    "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e",
+    "por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem",
+    "validation.error.flatten() no corpo do 400."
+   ],
+   "doc": "Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem o proprio esquema."
   },
   "supabase/functions/process-violation-alert/index.ts": {
    "path": "supabase/functions/process-violation-alert/index.ts",
@@ -127014,10 +127245,79 @@
   }
  },
  "git": {
-  "sha": "1ed1de9192be662140249a0f7a1d5a3305594efe",
+  "sha": "4b0ff19134e2b314edaf1aa0696905571a9b7d74",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "4b0ff1913",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat: liga contatos da empresa e tecnicas do produto na tela de sincronizacao (#786)",
+    "files": [
+     "src/hooks/useFontesEspelho.ts",
+     "src/pages/FontesSincronizacaoPage.tsx",
+     "src/test/fontes-sincronizacao.test.tsx"
+    ]
+   },
+   {
+    "sha": "5e8aa121f",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat: botao de convite e de gerar chave usam o spinner do ui (#800)",
+    "files": [
+     "src/components/ui/__tests__/button-loading.test.tsx",
+     "src/pages/AgentOnboardingPage.tsx",
+     "src/pages/InviteUserPage.tsx"
+    ]
+   },
+   {
+    "sha": "8f8d1328f",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(ci): guarda de orfaos ignora comentario e barra arquivo que so teste importa (#814)",
+    "files": [
+     "scripts/ci/orphan-baseline.json",
+     "scripts/ci/orphan-guard.mjs",
+     "scripts/ci/orphan-guard.unit.mjs"
+    ]
+   },
+   {
+    "sha": "d8429d8c9",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(testes): behavior tests das edges rodam sem CDN (import maps e stubs) (#807)",
+    "files": [
+     "supabase/functions/admin-invite-user/test_stubs/import_map.json",
+     "supabase/functions/admin-invite-user/test_stubs/zod.ts",
+     "supabase/functions/admin-remove-user/test_stubs/import_map.json",
+     "supabase/functions/admin-remove-user/test_stubs/zod.ts",
+     "supabase/functions/agent-collector/test_stubs/import_map.json",
+     "supabase/functions/agent-collector/test_stubs/rate_limiting.ts",
+     "supabase/functions/agent-collector/test_stubs/zod.ts",
+     "supabase/functions/analyze-activity/test_stubs/auth.ts",
+     "supabase/functions/analyze-activity/test_stubs/import_map.json",
+     "supabase/functions/analyze-activity/test_stubs/rate_limiting.ts",
+     "supabase/functions/analyze-activity/test_stubs/zod.ts",
+     "supabase/functions/delete-user-data/test_stubs/import_map.json",
+     "supabase/functions/delete-user-data/test_stubs/zod.ts",
+     "supabase/functions/mobile-collector/test_stubs/import_map.json",
+     "supabase/functions/mobile-collector/test_stubs/zod.ts",
+     "supabase/functions/ocr-screenshot/test_stubs/import_map.json",
+     "supabase/functions/predict-anomaly/test_stubs/zod.ts",
+     "supabase/functions/send-webhook/test_stubs/import_map.json",
+     "supabase/functions/validate-agent-key/test_stubs/import_map.json"
+    ]
+   },
+   {
+    "sha": "f8130d7f2",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(ci): nao trava os dois bundles que a esm.sh serve por runner (#817)",
+    "files": [
+     "deno.lock"
+    ]
+   },
    {
     "sha": "1ed1de919",
     "date": "2026-12-18",
@@ -127393,114 +127693,63 @@
      "supabase/functions/validate-agent-key/test_stubs/supabase_js.ts",
      "supabase/functions/validate-agent-key/test_stubs/zod.ts"
     ]
-   },
-   {
-    "sha": "e5258368d",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat: ocr-screenshot valida origem da imagem, limita tamanho e nao trava com palavra vazia (#767)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/test/credenciais-falham-explicito.test.ts",
-     "supabase/functions/ocr-screenshot/index.ts",
-     "supabase/functions/ocr-screenshot/ocrRules.ts",
-     "supabase/functions/ocr-screenshot/ocrRules_test.ts",
-     "supabase/functions/ocr-screenshot/test_stubs/db.ts",
-     "supabase/functions/ocr-screenshot/test_stubs/import_map.json",
-     "supabase/functions/ocr-screenshot/test_stubs/serve.ts",
-     "supabase/functions/ocr-screenshot/test_stubs/supabase_js.ts",
-     "supabase/functions/ocr-screenshot/test_stubs/zod.ts"
-    ]
-   },
-   {
-    "sha": "b6e62d469",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix: restaura os seis testes herdados que estavam vermelhos na main (#766)",
-    "files": [
-     "src/test/credenciais-falham-explicito.test.ts",
-     "src/test/screen-privacy-wiring.test.ts",
-     "src/test/sessao-ao-vivo-alcancavel.test.tsx",
-     "supabase/functions/predict-anomaly/index.ts",
-     "supabase/functions/send-webhook/contract_test.ts"
-    ]
-   },
-   {
-    "sha": "817a00b1f",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(send-webhook): bloqueia SSRF, respeita cabecalhos e timeout da configuracao (#765)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "supabase/functions/send-webhook/behavior_test.ts",
-     "supabase/functions/send-webhook/index.ts",
-     "supabase/functions/send-webhook/test_stubs/db.ts",
-     "supabase/functions/send-webhook/test_stubs/import_map.json",
-     "supabase/functions/send-webhook/test_stubs/serve.ts",
-     "supabase/functions/send-webhook/test_stubs/supabase_js.ts",
-     "supabase/functions/send-webhook/test_stubs/zod.ts",
-     "supabase/functions/send-webhook/webhookRules.ts",
-     "supabase/functions/send-webhook/webhookRules_test.ts"
-    ]
-   },
-   {
-    "sha": "b527729e7",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(mobile-collector): atividade mobile grava o id do aparelho e falha deixa de ser silenciosa (#764)",
-    "files": [
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/mobile-collector/behavior_test.ts",
-     "supabase/functions/mobile-collector/index.ts",
-     "supabase/functions/mobile-collector/mobileRules.ts",
-     "supabase/functions/mobile-collector/mobileRules_test.ts",
-     "supabase/functions/mobile-collector/test_stubs/db.ts",
-     "supabase/functions/mobile-collector/test_stubs/import_map.json",
-     "supabase/functions/mobile-collector/test_stubs/serve.ts",
-     "supabase/functions/mobile-collector/test_stubs/supabase_js.ts",
-     "supabase/functions/mobile-collector/test_stubs/zod.ts"
-    ]
-   },
-   {
-    "sha": "aa059b060",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(predict-anomaly): deteccao por mediana e MAD, escopo de empresa e erro do banco explicito (#763)",
-    "files": [
-     "supabase/functions/predict-anomaly/anomalyRules.ts",
-     "supabase/functions/predict-anomaly/anomalyRules_test.ts",
-     "supabase/functions/predict-anomaly/behavior_test.ts",
-     "supabase/functions/predict-anomaly/index.ts",
-     "supabase/functions/predict-anomaly/test_stubs/auth.ts",
-     "supabase/functions/predict-anomaly/test_stubs/db.ts",
-     "supabase/functions/predict-anomaly/test_stubs/import_map.json",
-     "supabase/functions/predict-anomaly/test_stubs/serve.ts",
-     "supabase/functions/predict-anomaly/test_stubs/supabase_js.ts",
-     "supabase/functions/predict-anomaly/test_stubs/zod.ts"
-    ]
    }
   ],
   "hot_files": [
    [
+    "scripts/ci/orphan-baseline.json",
+    5
+   ],
+   [
     "scripts/ci/eslint-baseline.json",
-    7
+    5
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    6
-   ],
-   [
-    "scripts/ci/orphan-baseline.json",
     4
    ],
    [
-    "supabase/functions/agent-collector/index.ts",
+    "deno.lock",
+    3
+   ],
+   [
+    "src/components/ui/__tests__/button-loading.test.tsx",
     2
    ],
    [
-    "supabase/functions/mobile-collector/index.ts",
+    "supabase/functions/admin-invite-user/test_stubs/zod.ts",
+    2
+   ],
+   [
+    "supabase/functions/admin-remove-user/test_stubs/zod.ts",
+    2
+   ],
+   [
+    "supabase/functions/agent-collector/test_stubs/import_map.json",
+    2
+   ],
+   [
+    "supabase/functions/agent-collector/test_stubs/zod.ts",
+    2
+   ],
+   [
+    "supabase/functions/analyze-activity/test_stubs/zod.ts",
+    2
+   ],
+   [
+    "supabase/functions/delete-user-data/test_stubs/zod.ts",
+    2
+   ],
+   [
+    "supabase/functions/predict-anomaly/test_stubs/zod.ts",
+    2
+   ],
+   [
+    "supabase/functions/validate-agent-key/test_stubs/import_map.json",
+    2
+   ],
+   [
+    "supabase/functions/agent-collector/index.ts",
     2
    ],
    [
@@ -127516,51 +127765,15 @@
     2
    ],
    [
-    "deno.lock",
-    2
-   ],
-   [
     "supabase/functions/agent-collector/behavior_test.ts",
     2
    ],
    [
-    "supabase/functions/mobile-collector/mobileRules.ts",
-    2
-   ],
-   [
-    "supabase/functions/ocr-screenshot/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/predict-anomaly/test_stubs/zod.ts",
-    2
-   ],
-   [
-    "src/test/credenciais-falham-explicito.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/predict-anomaly/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/rateLimitTiered.ts",
+    "src/hooks/useFontesEspelho.ts",
     1
    ],
    [
-    "supabase/functions/_shared/rateLimitTiered_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/upload-recording-chunk/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ipGuard.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ipGuard_test.ts",
+    "src/pages/FontesSincronizacaoPage.tsx",
     1
    ]
   ]
