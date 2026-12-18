@@ -439,3 +439,69 @@ dos dois deve entrar**:
 
 **Conclusao da varredura: nenhum trabalho de agente de IA se perdeu.** O unico conteudo de PR
 fechada que ainda nao esta na `main` e o da #790, preservado byte a byte na #786, que segue aberta.
+
+## Auditoria das PRs abertas de outros agentes e do perímetro de RLS (18/12/2026)
+
+Varredura feita depois da varredura das 102 PRs fechadas, para responder a uma
+pergunta diferente: **sobrou trabalho pela metade nas PRs que continuam abertas,
+ou buraco de segurança que outro agente deixou aberto?**
+
+Tudo abaixo foi medido no retrato ao vivo do banco em `origin/contexto`
+(`docs/contexto/supabase/manifest.json`, `gerado_em 2026-12-18T02:42:05Z`), não
+lido de migration — o banco é a verdade, o repositório é aproximação.
+
+### 1. As seis PRs abertas de outra sessão
+
+| PR   | o que faz                                         | veredito                                                                            |
+| ---- | ------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| #786 | liga contatos e técnicas na tela de sincronização | completa; é o único conteúdo de PR fechada que não está na `main` (idêntica à #790) |
+| #787 | 2 colunas ausentes + `types.ts` regerado          | completa; carrega DDL de produção                                                   |
+| #798 | espelha contato sem empresa                       | completa; carrega DDL de produção                                                   |
+| #800 | spinner do UI nos botões de convite e de chave    | completa                                                                            |
+| #804 | guarda de órfãos aceita arquivo só de teste       | completa; mexe em `scripts/ci/`                                                     |
+| #807 | teste com `supabase-js` roda com import map       | completa; mexe em `.github/workflows/`; está `behind`                               |
+
+Nenhuma delas tem código morto, mock, hardcode ou TODO. Nenhuma está pela metade.
+As seis esperam decisão do dono, não trabalho de engenharia.
+
+### 2. As três colunas que #787 e #798 dizem faltar — confirmadas
+
+| objeto                                       | afirmação    | medido no banco                                    |
+| -------------------------------------------- | ------------ | -------------------------------------------------- |
+| `policy_acknowledgments.policy_id`           | não existe   | **não existe** (11 colunas, nenhuma é `policy_id`) |
+| `security_violations.source`                 | não existe   | **não existe**                                     |
+| `contatos_empresa_espelho.empresa_origem_id` | é `NOT NULL` | **é `NOT NULL`** (`nullable = não`)                |
+
+Consequência hoje, em produção: outro agente contornou as duas colunas ausentes
+com _fallback_ no front em vez de criá-las. Com isso, o relatório de aceites
+(`AcknowledgmentReportPage`) não consegue dizer quem assinou qual política, e o
+check `device_alerts` de `useComplianceFrameworks` reporta "indisponível". É
+funcionalidade perdida agora, não risco futuro — e as duas PRs a devolvem.
+
+### 3. Nenhuma RPC órfã
+
+As 35 chamadas `.rpc(...)` existentes em `src/` e `supabase/functions/` na `main`
+foram cruzadas com as 80 funções vivas do banco: **as 35 existem**. Nenhuma
+chamada aponta para função que não está lá.
+
+### 4. Nenhum buraco de RLS nas 235 tabelas
+
+Varredura de todas as 235 tabelas do retrato, procurando os três defeitos:
+
+| defeito                                                                | encontrado         |
+| ---------------------------------------------------------------------- | ------------------ |
+| RLS desligada **com** policy escrita (policy inerte, não protege nada) | **0**              |
+| RLS desligada e sem policy nenhuma (tabela aberta)                     | **0**              |
+| RLS ligada com 0 policies (tabela trancada)                            | 31, todas corretas |
+
+As 31 trancadas são 27 partições mensais (herdam a policy da tabela-mãe, por isso
+não têm policy própria), 2 tabelas `_arquivo_*`, mais `cron_secrets` e
+`rate_limit_buckets` — essas duas devem mesmo ficar fechadas, e nenhum código de
+front lê qualquer uma delas.
+
+**Isso significa que `scripts/ci/schema-drift-baseline.json` está desatualizado.**
+Ele é de 13/12 e ainda descreve `gamification_leaderboard`, `geo_blocks`,
+`geofence_events` e `policy_acknowledgments` como tendo policies inertes, e
+`achievements` e `gamification_leaderboard` como tendo RLS desabilitada. Nenhuma
+dessas seis afirmações vale mais: outros agentes já fecharam todas. Não corrigi o
+arquivo aqui porque a #787 está aberta nele — fica para quando ela se resolver.
