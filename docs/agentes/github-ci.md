@@ -31,18 +31,21 @@ Qualquer mudança nos campos abaixo atualiza **esta tabela** no mesmo PR.
 | Campo                       | Estado canônico (medido)                                                                                                                                                                                                                                                                                     |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Branch protection em `main` | **NÃO EXISTE** — a API responde `404 Branch not protected`. Sem required check, sem revisão obrigatória, sem histórico linear. Push direto em `main` é tecnicamente possível: a proibição é regra do dono, não trava técnica                                                                                 |
-| Merge                       | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · **`allow_auto_merge=false`** · **`delete_branch_on_merge=false`** · `allow_update_branch=false`                                                                                                                          |
+| Merge                       | `allow_squash_merge=true` · **`allow_merge_commit=false`** · **`allow_rebase_merge=false`** · **`allow_auto_merge=true`** · **`delete_branch_on_merge=true`** · `allow_update_branch=false` (medido 18/12/2026 — esta tabela dizia o contrario nos quatro)                                                   |
 | Squash                      | `squash_merge_commit_message=COMMIT_MESSAGES` · `squash_merge_commit_title=COMMIT_OR_PR_TITLE`                                                                                                                                                                                                               |
 | Environments                | **3**: `copilot` · `Preview` · `Production` — **nenhum** com protection rule, nenhum com deployment branch policy, `can_admins_bypass=true`, e **nenhum com secret**                                                                                                                                         |
-| Actions                     | `enabled=true` · `allowed_actions=all` · **`sha_pinning_required=true`** (medido em 2026-12-08)                                                                                                                                                                                                                                    |
+| Actions                     | `enabled=true` · `allowed_actions=all` · **`sha_pinning_required=true`** (medido em 2026-12-08)                                                                                                                                                                                                              |
 | Secrets do repo             | **8**: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` (`GET /actions/secrets`, 2026-12-06). Só os dois primeiros são consumidos por workflow (`deploy.yml`); `SNYK_TOKEN` **não** existe |
 | Variables do repo           | **0**                                                                                                                                                                                                                                                                                                        |
 
 Consequências que custam retrabalho se ignoradas:
 
-- **Auto-merge está desligado** (`allow_auto_merge=false`): não existe "marcar auto-merge e sair" neste
-  repo. Merge é chamada explícita. E como `delete_branch_on_merge=false`, **apague a branch você**
-  depois do squash.
+- **Auto-merge está LIGADO** (`allow_auto_merge=true`, medido 18/12/2026): `gh pr merge <n> --squash
+--auto --delete-branch` agenda o merge para quando os checks fecharem. E como
+  `delete_branch_on_merge=true`, o GitHub apaga a branch sozinho — tentar apagar de novo retorna
+  422 "Reference does not exist", não é erro.
+- **Só squash.** `allow_merge_commit=false` e `allow_rebase_merge=false`: merge commit e rebase são
+  recusados pela API, não é escolha de estilo.
 - **Toda `uses:` precisa de SHA completo.** Com `sha_pinning_required=true`, referência por tag
   (`@v7`) não roda: o job morre no `Set up job` em ~2s com
   `all actions must be pinned to a full-length commit SHA`, e o resto do CI fica sem veredito.
