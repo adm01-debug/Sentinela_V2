@@ -90,11 +90,24 @@ Consequências que custam retrabalho se ignoradas:
    `node-version: 20` no `test` e o job ficou verde no run acima.
 6. ~~`deploy` falhando em `amondnet/vercel-action@v25` (`vercel-token` ausente)~~ — o workflow foi
    reescrito como **auditoria** do deployment da Vercel; não depende de secret Vercel.
-7. **`Integrity check failed` da esm.sh — são DUAS causas diferentes, não confunda.**
-   - ~~`tslib@2.8.1/denonext/tslib.mjs`~~ — **lock velho.** A esm.sh republicou o bundle; o CI e este
-     sandbox mediram o **mesmo** hash novo (`c38da5dd…`), então era só corrigir o lock: feito na #813
-     (`ebce3cd5…` → `c38da5dd…`) e os jobs passaram a atravessar esse especificador. Retry é inútil
-     aqui — as 3 tentativas da #806 receberam o mesmo hash.
+7. **`Integrity check failed` da esm.sh — uma causa só, nos DOIS especificadores.**
+
+   **Correção de 18/12 07:15 — a entrada anterior deste item estava errada e custou um merge.** Eu
+   havia registrado que o `tslib` era "lock velho" e que CI e sandbox mediam o mesmo hash novo. Não
+   medem. Os logs do CI do próprio dia mostram o `tslib` alternando, com o mesmo par de hashes:
+
+   | run           | hora  | lock da branch       | `Actual` que o runner serviu |
+   | ------------- | ----- | -------------------- | ---------------------------- |
+   | `50229519696` | 05:05 | `ebce3cd5…` (antigo) | `c38da5dd…`                  |
+   | `50236062573` | 05:56 | `c38da5dd…` (#813)   | `ebce3cd5…`                  |
+   | `50241524914` | 07:10 | `c38da5dd…` (#813)   | `ebce3cd5…`                  |
+
+   Ou seja: **o `tslib` tem a mesma divisão por runner que o `zod`.** Os dois bundles circulam ao
+   mesmo tempo e travar qualquer um quebra o outro lado. A #813 (`ebce3cd5…` → `c38da5dd…`) **não
+   destravou o CI; trocou quais runners falham.** Ela não é regressão (o hash antigo também quebrava,
+   run `50229519696`), mas também não é conserto — e eu a anunciei como conserto.
+
+   - `tslib@2.8.1/denonext/tslib.mjs` — `ebce3cd5…` × `c38da5dd…`, por runner (tabela acima).
    - `zod@3.22.4/denonext/zod.mjs` — **dois bundles em circulação ao mesmo tempo, por localidade.**
      Medido em 18/12 com Deno real e cache zerado dos dois lados: o runner do GitHub recebe
      `2302c597…` (job 154955052022, PR #799) enquanto este sandbox recebe `fa9bffcb…`, que é o que a
