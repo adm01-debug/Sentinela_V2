@@ -1,5 +1,5 @@
 import { assertEquals } from "jsr:@std/assert@1";
-import { ipBloqueado, ipDaRequisicao } from "./ipGuard.ts";
+import { type ClienteRpc, ipBloqueado, ipDaRequisicao } from "./ipGuard.ts";
 
 type Resposta = { data: unknown; error: { message: string } | null };
 
@@ -12,8 +12,7 @@ function clienteFalso(respostas: Record<string, Resposta>) {
         chamadas.push(nome);
         return Promise.resolve(respostas[nome] ?? { data: null, error: { message: "sem stub" } });
       },
-      // deno-lint-ignore no-explicit-any
-    } as any,
+    } satisfies ClienteRpc,
   };
 }
 

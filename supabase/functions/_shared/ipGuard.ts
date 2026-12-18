@@ -1,9 +1,18 @@
-import { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-
 // O painel de seguranca (src/components/BlockedIPsPanel.tsx) grava em
 // `blocked_ips` e o banco ja tem `is_ip_blocked`/`is_ip_whitelisted`, mas
 // nenhuma edge consultava essas funcoes: o admin bloqueava um IP e a coleta
 // continuava aceitando os dados dele. Este modulo e o ponto unico de consulta.
+
+/**
+ * So o que este modulo usa do cliente Supabase: a chamada de RPC. Tipar pelo
+ * uso deixa o teste montar um duble sem precisar do cliente inteiro.
+ */
+export type ClienteRpc = {
+  rpc(
+    nome: string,
+    args?: Record<string, unknown>
+  ): PromiseLike<{ data: unknown; error: { message: string } | null }>;
+};
 
 /** Extrai o IP de origem dos cabecalhos do gateway. */
 export function ipDaRequisicao(req: Request): string | null {
@@ -23,7 +32,7 @@ export function ipDaRequisicao(req: Request): string | null {
  * inteira. A whitelist so e consultada quando o bloqueio da positivo, para
  * manter o caminho feliz em uma unica ida ao banco.
  */
-export async function ipBloqueado(supabase: SupabaseClient, ip: string | null): Promise<boolean> {
+export async function ipBloqueado(supabase: ClienteRpc, ip: string | null): Promise<boolean> {
   if (!ip) return false;
 
   try {
