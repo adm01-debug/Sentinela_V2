@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
+import { ipBloqueado, ipDaRequisicao } from "../_shared/ipGuard.ts";
 import {
   validateInput,
   createValidationErrorResponse,
@@ -120,6 +121,12 @@ export async function handleRequest(req: Request): Promise<Response> {
   }
 
   const authenticatedAgent = authResult.data;
+
+  // IP bloqueado pelo painel de seguranca nao passa daqui: `blocked_ips`
+  // existia sem nenhuma edge consultando, entao o bloqueio nao tinha efeito.
+  if (await ipBloqueado(supabase, ipDaRequisicao(req))) {
+    return json({ error: "IP blocked", code: "IP_BLOCKED" }, 403);
+  }
 
   // ============================================================
   // RATE LIMITING (per agent key, not just IP)
