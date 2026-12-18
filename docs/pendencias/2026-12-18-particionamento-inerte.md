@@ -524,15 +524,44 @@ tocado, comparar o blob contra o da `main`; onde divergia, conferir se cada linh
 existe hoje na `main`; onde nao existia, ler o codigo dos dois lados. A porcentagem de linha sozinha
 da falso alarme — arquivo que a `main` reescreveu depois diverge sem ter perdido nada.
 
-| grupo                                      | n   | veredito                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------------------------------------ | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #565 #567 #568 #569 #572                   | 5   | **100% na `main`**. A keyset pagination da #565 (OFFSET profundo derrubava o PostgREST da fonte com 57 mil linhas) esta em `sync-fonte-externa/index.ts:150-183`, identica.                                                                                                                                                                                                                                                       |
-| #454                                       | 1   | Reaplicada pela #460 sobre `main` mais novo; os 14 arquivos conferidos linha a linha. O commit `b30272378` nunca sera ancestral — e como squash com reaplicacao funciona.                                                                                                                                                                                                                                                         |
-| #480 #527 #532 #535 #571                   | 5   | **Superadas por versao superior na `main`.** #480 queria `zip` + upload; a `main` monta nsis/dmg/AppImage/deb/rpm/pkg por SO e arquitetura. #527/#535 checavam ancestralidade com `git merge-base`; a `main` usa `gh api compare`, porque o job nao faz checkout e `git merge-base` nao funcionaria la (`deploy.yml:218-224`).                                                                                                    |
-| #88                                        | 1   | Texto-mestre do dono (secoes 1-8 do `AGENTS.md`). Comparei **regra a regra** contra o `AGENTS.md` da `main`: as 8 secoes estao todas la, condensadas pela reescrita posterior. So 5% das linhas batem porque o texto foi reescrito, nao porque caiu.                                                                                                                                                                              |
-| #194                                       | 1   | Na `main`: o bloco "ate 261121 este job rodava `npx vercel deploy`" esta em `deploy.yml:13` e o passo `npx vercel@latest deploy --prod` nao existe mais.                                                                                                                                                                                                                                                                          |
-| Dependabot (#5…#149, #248, #416-419, #540) | 51  | **Nada perdido, e a prova e o lock, nao o `package.json`.** O `package-lock.json` da `main` resolve versao **igual ou mais nova** que todo alvo pedido: i18next 27.2.12 (pedia 26.3.6/27.2.9), tailwindcss 4.3.5, sonner 2.0.8, date-fns 4.4.0, `@typescript-eslint/parser` 8.75.0, commitlint 21.3.0, vitest 5.1.2, lucide-react 1.91.0, recharts 3.11.3. Os pisos `^` no `package.json` ficaram velhos; a versao instalada nao. |
+| grupo                                      | n   | veredito                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| #565 #567 #568 #569 #572                   | 5   | **100% na `main`**. A keyset pagination da #565 (OFFSET profundo derrubava o PostgREST da fonte com 57 mil linhas) esta em `sync-fonte-externa/index.ts:150-183`, identica.                                                                                                                                                    |
+| #454                                       | 1   | Reaplicada pela #460 sobre `main` mais novo; os 14 arquivos conferidos linha a linha. O commit `b30272378` nunca sera ancestral — e como squash com reaplicacao funciona.                                                                                                                                                      |
+| #480 #527 #532 #535 #571                   | 5   | **Superadas por versao superior na `main`.** #480 queria `zip` + upload; a `main` monta nsis/dmg/AppImage/deb/rpm/pkg por SO e arquitetura. #527/#535 checavam ancestralidade com `git merge-base`; a `main` usa `gh api compare`, porque o job nao faz checkout e `git merge-base` nao funcionaria la (`deploy.yml:218-224`). |
+| #88                                        | 1   | Texto-mestre do dono (secoes 1-8 do `AGENTS.md`). Comparei **regra a regra** contra o `AGENTS.md` da `main`: as 8 secoes estao todas la, condensadas pela reescrita posterior. So 5% das linhas batem porque o texto foi reescrito, nao porque caiu.                                                                           |
+| #194                                       | 1   | Na `main`: o bloco "ate 261121 este job rodava `npx vercel deploy`" esta em `deploy.yml:13` e o passo `npx vercel@latest deploy --prod` nao existe mais.                                                                                                                                                                       |
+| Dependabot (#5…#149, #248, #416-419, #540) | 51  | **Nada perdido, conferido item a item** (secao logo abaixo). A prova e o `package-lock.json`, nao o `package.json`: os pisos `^` ficaram velhos, a versao instalada nao.                                                                                                                                                       |
 
 **Duas excecoes deliberadas, nao perdas:** `eslint` segue em 9.39.5 (a #248 pedia 10.15.0 — e exatamente
 o ERESOLVE contra `eslint-plugin-import` que quebra `npm ci`) e `typescript` em 5.9.3 (a #70 pedia 7.0.2,
 major). Ambas sao decisao de custo/arquitetura: ficam em "Proximos passos", nao em merge silencioso.
+
+### Dependabot conferido item a item, nao em grupo (18/12/2026, 07:30)
+
+O veredito acima primeiro saiu em grupo, conferindo uns 17 pacotes. Isso e insuficiente: PRs como a
+#82 (grupo `react`, 32 atualizacoes) ou a #80 (grupo `lint`, 4) nomeiam pacotes que aquela amostra nao
+tocava. Refeito extraindo **toda** linha de dependencia adicionada pelas 51 PRs (323 linhas, em
+`package.json` e `desktop-agent/package.json`) e comparando cada pacote com o lock da `main` por
+semver real, nao por string.
+
+| resultado                    | n                        |
+| ---------------------------- | ------------------------ |
+| pacotes distintos conferidos | **185**                  |
+| `main` >= alvo da PR         | **175**                  |
+| `main` atras do alvo         | 9 linhas = **2 pacotes** |
+| ausente do lock              | 1 pacote                 |
+
+Os 2 atrasados sao os dois majors ja conhecidos, e a recusa de ambos e deliberada:
+
+- **`eslint` 9.39.5** (as PRs #13, #21, #23, #61, #80, #94 e #248 pediam de 10.5.0 a 10.15.0) — e
+  exatamente o ERESOLVE contra `eslint-plugin-import` que quebra `npm ci`. Subir sem resolver o peer
+  derruba a instalacao inteira.
+- **`typescript` 5.9.3** (#70 pedia 7.0.2) — major, custo de migracao em 479 hooks.
+
+O ausente e **`autoprefixer`** (#17 pedia 10.5.0): saiu do projeto junto com o `postcss` quando a
+`main` passou para `@tailwindcss/vite` (Tailwind 4.3.5 prefixa internamente). Nao ha `postcss.config`
+no repo. Bump sem objeto, nao perda.
+
+**Conclusao:** nenhuma das 51 tem conteudo que falte na `main`. As duas excecoes sao decisao de
+custo/arquitetura — ficam em "Proximos passos", nao em merge silencioso.
