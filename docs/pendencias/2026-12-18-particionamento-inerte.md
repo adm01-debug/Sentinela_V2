@@ -386,3 +386,56 @@ Todas as 10 PRs fechadas sem merge entre #777 e #802 foram conferidas arquivo a 
 
 `src/utils/validation.ts`, alterado pela #777, nao existe mais: o arquivo virou
 `src/lib/utils/validation.ts`, que na `main` ja tem o regex corrigido (`linhas 37 e 55`).
+
+## Varredura completa das 102 PRs fechadas sem merge (18/12/2026)
+
+A varredura acima cobria so as 10 PRs recentes. Esta cobre **todas as 102** PRs que o repo tem
+fechadas sem merge, desde a #2. O historico estava raso (`git rev-parse --is-shallow-repository`
+respondia `true`, 506 commits): 50 PRs nem tinham `merge-base` com a `main`. Depois de
+`git fetch --unshallow` (15.553 commits) o calculo passou a ser possivel para todas.
+
+Triagem mecanica, em tres passos: (1) comparar o blob de cada arquivo tocado contra o da `main`;
+(2) para o que diferia, tentar `git apply --check -R` do diff contra a `main` — reverter limpo
+significa que a mudanca ja esta la; (3) o que sobrou foi lido por agente, PR a PR, confrontando a
+**intencao** com o codigo atual da `main`.
+
+- **30 PRs** sao bump de dependencia do dependabot: nao sao trabalho de agente e cada uma foi
+  superada por versao mais nova ou recusada de proposito.
+- **26 PRs** de trabalho real foram auditadas uma a uma. **21 estao na `main`**, 4 ficaram
+  obsoletas e 1 era parcial.
+
+As de impacto alto que ja estao na `main`, com a evidencia que fecha cada uma:
+
+| PR   | o que era                                                 | onde esta na `main`                                                                                                                                                                                                                                  |
+| ---- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #617 | guarda de empresa nas RPCs que recebem `company_id`       | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql`, as 14 RPCs com a guarda (`:14` `assert_company_access`, `:79`, `:186`, `:232`, `:253`, `:284`, `:360`, `:414`, `:441`, `:476`, `:506`, `:588`, `:652`, `:699`, `:759`) |
+| #517 | erro com "tentar novamente" em vez de "tudo sob controle" | `src/pages/ViolationsPage.tsx` ja renderiza o estado de erro                                                                                                                                                                                         |
+| #508 | empacotar e iniciar o agente desktop no macOS e no Linux  | presente                                                                                                                                                                                                                                             |
+| #475 | pacote de custodia da prova sobre a trilha imutavel       | presente                                                                                                                                                                                                                                             |
+
+As 4 obsoletas: #556 (equipe Vercel antiga, corrigida pela #563), #550 (snapshot de inventario que
+o `contexto.yml` substituiu), #479 (parametro de `Uint8Array` em arquivo que mudou), #106 (workflow
+descartavel de teste de runner).
+
+### A unica parcial, e por que nao deve ser "terminada"
+
+A **#12** ("hardening de seguranca, 17 pontos, 1.193 arquivos") esta quase toda na `main` — 17 dos
+pontos foram conferidos no codigo atual, de `GuestGuard` em `src/routes/AppRoutes.tsx:175-179` ao
+lockout de 5 tentativas em `desktop-agent/src/main.ts:532-609`. Sobraram dois pontos, e **nenhum
+dos dois deve entrar**:
+
+1. Trocar `await activeWin.default()` por `await activeWin.activeWindow()` em
+   `desktop-agent/src/services/{keystroke.ts:74,appTracker.ts:38,screenRecorder.ts:221,screenshot.ts:190}`
+   **quebraria a coleta**. `desktop-agent/package.json:21` fixa `active-win: ^8.1.0`, e a 8.1.0 e
+   CommonJS (`"main": "./index"`, sem `"type"`, `module.exports = options => …`, `export = activeWindow`
+   no `.d.ts`). Baixei o pacote do registro e rodei `await import('active-win')` nele:
+   `typeof m.default === "function"` e `typeof m.activeWindow === "undefined"`; as chaves do modulo
+   sao `default,getOpenWindows,getOpenWindowsSync,sync`. Ou seja: o codigo da `main` esta certo pela
+   interoperabilidade CommonJS→ESM, e `activeWindow()` so existe da v9 em diante. A #12 foi escrita
+   para outra versao. **Obsoleto, nao perdido.**
+2. O resto e refatoracao de tipo em `src/lib/error-handling/handler.ts` (`any` → `unknown` com uma
+   interface) junto de reformatacao do prettier. E melhoria de qualidade, nao defeito com dano
+   demonstrado, e entraria como churn num arquivo que ninguem pediu para mexer.
+
+**Conclusao da varredura: nenhum trabalho de agente de IA se perdeu.** O unico conteudo de PR
+fechada que ainda nao esta na `main` e o da #790, preservado byte a byte na #786, que segue aberta.
