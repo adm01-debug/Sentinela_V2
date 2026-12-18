@@ -15,10 +15,25 @@ nada**. O que fechava o ciclo (a edge que criava a particao do mes) foi apagado 
 
 | Objeto                                                                                                                                       | Estado                             | Evidencia                                                                                                             |
 | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 4 tabelas pai: `click_logs_partitioned`, `keystroke_logs_partitioned`, `mobile_activity_logs_partitioned`, `productivity_logs_partitioned`   | vivas, sem escrita                 | `src/integrations/supabase/types.ts` (gerado do banco ao vivo)                                                        |
+| 4 tabelas pai: `click_logs_partitioned`, `keystroke_logs_partitioned`, `mobile_activity_logs_partitioned`, `productivity_logs_partitioned`   | vivas, sem escrita                 | `types.ts` na regeneracao `02b138dbc` (2026-11-23) — ver ressalva abaixo                                              |
 | 49 particoes mensais `*_partitioned_AAAA_MM`                                                                                                 | vivas, ultima em 2026_11 / 2026_12 | `types.ts`: `click_logs_partitioned_2026_12` e o mais recente; as outras tres param em `2026_11`                      |
 | 4 views de leitura `all_click_logs`, `all_keystroke_logs`, `all_mobile_activity_logs`, `all_productivity_logs` (UNION legado + particionado) | vivas, sem leitor                  | DDL em `supabase/migrations/`; `git grep "from('all_"` em `src`/`supabase/functions`/`desktop-agent` nao retorna nada |
 | `public.create_monthly_partition(text, date)` SECURITY DEFINER                                                                               | viva, sem chamador e sem agendador | ver abaixo                                                                                                            |
+
+### Ate onde a evidencia alcanca
+
+A existencia desses objetos **em producao** vem de `src/integrations/supabase/types.ts`, que e gerado
+do banco — mas a ultima regeneracao declarada e o commit `02b138dbc` de **2026-11-23**
+("regenera tipos do Supabase a partir do banco real", #260). Depois dela o arquivo so recebeu edicoes
+aditivas feitas a mao, junto da feature de cada PR (por exemplo `8657a7a08`: +38 linhas, zero
+remocoes). Entao types.ts prova que as 4 tabelas, as 49 particoes e as 4 views existiam em
+**2026-11-23**; nao prova que existem hoje. Mesma ressalva vale para `whatsapp_settings`, que
+continua em types.ts embora `20261127100000_consolidar_config_duplicada.sql` (merge #365, 2026-11-26)
+a derrube: a migration e tres dias **posterior** a regeneracao, entao isso e atraso do arquivo, nao
+prova de que o DROP nao foi aplicado.
+
+Quem fecha essa lacuna de uma vez e regenerar types.ts do schema real — exatamente o que a PR #787
+faz, e que depende de decisao do dono por carregar DDL.
 
 ### Por que esta inerte — o que foi medido
 
