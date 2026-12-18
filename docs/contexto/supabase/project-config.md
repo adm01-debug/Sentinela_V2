@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 2 |
 
 ```json
 {
@@ -24,14 +24,6 @@
       "id": "11897b80-cb33-4d40-94a0-3507e2d3d413",
       "is_default": false,
       "name": "copilot/fix-colunas-ausentes-261218",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
-      "git_branch": "copilot/fix-cpf-plausivel-na-sincronizacao-261217",
-      "id": "78aacd5d-7c52-4c0d-a435-38f24cf28e25",
-      "is_default": false,
-      "name": "copilot/fix-cpf-plausivel-na-sincronizacao-261217",
       "persistent": false,
       "status": "MIGRATIONS_FAILED"
     },

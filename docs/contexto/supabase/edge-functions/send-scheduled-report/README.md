@@ -4,7 +4,7 @@
 |---|---|
 | nome | send-scheduled-report |
 | status | ACTIVE |
-| versão | 534 |
+| versão | 536 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/send-scheduled-report/index.ts |
 | import_map |  |

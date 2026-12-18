@@ -4,7 +4,7 @@
 |---|---|
 | nome | admin-invite-user |
 | status | ACTIVE |
-| versão | 343 |
+| versão | 345 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/admin-invite-user/index.ts |
 | import_map |  |
