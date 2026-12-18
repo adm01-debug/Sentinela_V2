@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3814210481` · branch `main` · 2026-12-18 07:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4259fe3d24` · branch `main` · 2026-12-18 08:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3150,7 +3150,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2532 testes em 211 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2536 testes em 212 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3331,6 +3331,7 @@ _nenhum item encontrado_
 | `src/test/session-timeout-guard.test.tsx` | 4 | useSecurity - inatividade · avisa faltando 5 min e nao desloga cedo demais · desloga uma unica vez ao expirar (antes chamava signOut duas vezes) · atividade do usuario desfaz o aviso |
 | `src/test/users-management.test.tsx` | 4 | Gestao de usuarios - papeis reais e convite · useUsers mostra o papel de user_roles em vez do  · useInviteUser chama a edge admin-invite-user com o payload do formulario · useInviteUser propaga a mensagem real da edge (nao a generica do SDK) |
 | `src/test/violation-acknowledge.test.tsx` | 4 | ViolationAcknowledgeDialog · registra a ciência chamando a edge acknowledge-violation · avisa o usuário quando a edge recusa o registro · não oferece confirmar quando a ciência já foi registrada |
+| `src/test/whatsapp-saude-config.test.tsx` | 4 | saude do WhatsApp - tabela de configuracao · le whatsapp_config e nunca whatsapp_notification_settings · nao pede nenhuma coluna de segredo no select do navegador · identifica a instancia da Evolution quando nao ha numero da Meta |
 | `desktop-agent/src/services/rendererAssets.test.ts` | 3 | html carregado pelo main no app empacotado · nenhum codigo do main sobe dois niveis para achar o renderer · todo html citado no main existe em renderer/ ou src/renderer/ |
 | `e2e/forgot-password.spec.ts` | 3 | exibe o formulario de recuperacao de senha · barra o envio com email vazio · rejeita email com formato invalido |
 | `src/components/charts/__tests__/AreaChart.test.tsx` | 3 | BaseAreaChart · renders correctly with data · renders empty state when data is empty |
@@ -3642,7 +3643,6 @@ _nenhum item encontrado_
 | O campo prometia "Buscar por aplicação" e o valor era lido apenas no | `src/pages/ScreenshotsPage.tsx` |
 | * Vermelho no prazo vencido: e o unico estado com consequencia legal. */ | `src/pages/admin/DsarRequestsPage.tsx` |
 | * Ordenada por prazo, nao por data de criacao: o que importa aqui e o que vence | `src/pages/admin/DsarRequestsPage.tsx` |
-| ").limit(1).maybeSingle(), | `src/pages/admin/IntegrationsHealthPage.tsx` |
 | Valor do Select para o limite global: o Radix nao aceita string vazia. | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | A unicidade e por (endpoint, empresa): o limite global e o da empresa A convivem. | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | Recomputar em nova serialização deve gerar mesmo hash (JSON estável no mesmo objeto). | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
@@ -3834,4 +3834,5 @@ _nenhum item encontrado_
 | * rate_limit_logs e somente service_role por RLS (USING (false)), entao o | `supabase/functions/rate-limit-logs/index.ts` |
 | GET passa a ler a query: antes os filtros vinham somente do corpo e um | `supabase/functions/rate-limit-logs/index.ts` |
 | - **Data sem validacao.** `from`/`to` iam direto para `.gte/.lte`; uma data | `supabase/functions/rate-limit-logs/logRules.ts` |
-| … +75 linhas — lista completa em `context.json` | |
+| * `limit` numerico dentro da faixa; lixo cai no padrao. */ | `supabase/functions/rate-limit-logs/logRules.ts` |
+| … +74 linhas — lista completa em `context.json` | |
