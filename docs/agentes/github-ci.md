@@ -90,13 +90,21 @@ Consequências que custam retrabalho se ignoradas:
    `node-version: 20` no `test` e o job ficou verde no run acima.
 6. ~~`deploy` falhando em `amondnet/vercel-action@v25` (`vercel-token` ausente)~~ — o workflow foi
    reescrito como **auditoria** do deployment da Vercel; não depende de secret Vercel.
-7. ~~`deno-contract-tests`/`deno-behavior-tests` com `Integrity check failed` em
-   `esm.sh/tslib@2.8.1/denonext/tslib.mjs`~~ — a esm.sh republicou o bundle e o hash do `deno.lock`
-   ficou velho; corrigido na #813 (`ebce3cd5…` → `c38da5dd…`). **Não é intermitência de CDN:** o
-   `Actual` do log do CI é byte a byte igual ao que se mede localmente com `DENO_DIR` zerado, então
-   retry não resolve (as 3 tentativas da #806 receberam o mesmo hash). Medir com `curl` dá falso
-   positivo: para URL sem `?target=`, a esm.sh serve bytes diferentes por User-Agent — confira
-   rodando `deno test` com o cache limpo, nunca por `curl`.
+7. **`Integrity check failed` da esm.sh — são DUAS causas diferentes, não confunda.**
+   - ~~`tslib@2.8.1/denonext/tslib.mjs`~~ — **lock velho.** A esm.sh republicou o bundle; o CI e este
+     sandbox mediram o **mesmo** hash novo (`c38da5dd…`), então era só corrigir o lock: feito na #813
+     (`ebce3cd5…` → `c38da5dd…`) e os jobs passaram a atravessar esse especificador. Retry é inútil
+     aqui — as 3 tentativas da #806 receberam o mesmo hash.
+   - `zod@3.22.4/denonext/zod.mjs` — **dois bundles em circulação ao mesmo tempo, por localidade.**
+     Medido em 18/12 com Deno real e cache zerado dos dois lados: o runner do GitHub recebe
+     `2302c597…` (job 154955052022, PR #799) enquanto este sandbox recebe `fa9bffcb…`, que é o que a
+     `main` trava. **Travar qualquer um dos dois quebra o outro lado** — foi por isso que a #793
+     (que fixava `2302c597…`) não resolve. Retry dentro do mesmo job também não: mesma máquina, mesmo
+     PoP, mesmos bytes. A saída é **não baixar**: stub local por import map nos `test_stubs/`, que é a
+     abordagem da #807.
+
+   Em ambos os casos, **medir com `curl` dá falso positivo**: para URL sem `?target=` a esm.sh serve
+   bytes diferentes por User-Agent. Confira rodando `deno` com o cache limpo, nunca por `curl`.
 
 **Re-run não pega base nova.** `rerun-failed-jobs` reexecuta o **mesmo commit de merge** já calculado
 (`head_sha` e `run_attempt: 2` apontam para o mesmo SHA): uma correção que acabou de entrar na `main`
