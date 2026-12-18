@@ -23,7 +23,7 @@ Supabase respondeu `401` em todas as chamadas desta sessao e o endpoint
 | Objeto                                                                                                                                     | Estado                                            | Evidencia                                                                         |
 | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | --------------------------------------------------------------------------------- |
 | 4 tabelas pai: `click_logs_partitioned`, `keystroke_logs_partitioned`, `mobile_activity_logs_partitioned`, `productivity_logs_partitioned` | vivas, `RANGE (recorded_at)`, RLS on, sem escrita | `tables/public/*_partitioned.md`                                                  |
-| **80 particoes** mensais, de `2025_12` ate `2027_06` (20 por tabela)                                                                       | vivas e **vazias**                                | `tables/public/*_partitioned_AAAA_MM.md`; `stats.md`: **0 linhas** em todas as 80 |
+| **76 particoes** mensais, de `2025_12` ate `2027_06` (19 por tabela)                                                                       | vivas e **vazias**                                | `tables/public/*_partitioned_AAAA_MM.md`; `stats.md`: **0 linhas** em todas as 76 |
 | 4 views de uniao `all_click_logs`, `all_keystroke_logs`, `all_mobile_activity_logs`, `all_productivity_logs`                               | vivas, sem leitor                                 | `views.md`; o pai declara `usada por views: public.all_click_logs`                |
 | `public.create_monthly_partition(text, date)` SECURITY DEFINER                                                                             | viva, sem chamador e sem agendador                | `functions/public/create_monthly_partition__d8b74d8ea628f050.sql`                 |
 
@@ -67,14 +67,14 @@ acesso e o consumidor nunca veio (ou foi embora).
 ### Chame o dono — decisao de negocio, nao de engenharia
 
 Os dois caminhos mexem em DDL de producao, o que esta fora do que o agente decide sozinho
-(`AGENTS.md`, "Deixe aberta e chame o dono"). Com as 80 particoes vazias, nenhum dos dois apaga dado:
+(`AGENTS.md`, "Deixe aberta e chame o dono"). Com as 76 particoes vazias, nenhum dos dois apaga dado:
 
 - **Terminar**: apontar a escrita dos quatro volumes para as tabelas particionadas, trocar os
   leitores para as views `all_*` e restaurar a automacao de particao (edge + job no agendador).
   Ganho: consulta e expurgo por periodo mais baratos quando essas tabelas crescerem. Hoje elas estao
   vazias e as legadas tambem (`click_logs` e `keystroke_logs` com 0 linhas em `stats.md`), entao o
   ganho e futuro, nao atual.
-- **Encerrar**: dropar as 4 tabelas pai (as 80 particoes caem junto), as 4 views e
+- **Encerrar**: dropar as 4 tabelas pai (as 76 particoes caem junto), as 4 views e
   `create_monthly_partition`. Ganho: menos 85 objetos mortos no schema, fim de 160 policies de RLS
   que o `lints.md` ja aponta como nao otimizadas, e fim do risco de alguem reativar pela metade.
   Custo: zero dado perdido; perde-se o trabalho ja construido, que esta preservado no historico.
@@ -149,3 +149,103 @@ tinha tabela, UI e funcoes de decisao no banco mas nenhuma edge consultando (PR 
 
 Trabalho parcial que **nao da para terminar sem o dono**: este particionamento (DDL em producao) e as
 tres funcoes de manutencao sem agendador.
+
+## Correcao do numero de particoes
+
+Tres contagens diferentes circularam para o mesmo objeto: **80** (minha primeira versao deste
+documento), **49** (comentario na PR #797 dizendo ter medido pela Management API) e **76** (auditoria
+desta sessao). A medida que fecha a questao, refeita sobre o snapshot ao vivo de
+`2026-12-18T02:42:05Z`:
+
+```
+grep -oE 'click_logs_partitioned_[0-9]{4}_[0-9]{2}' stats.md | sort -u   # 19
+```
+
+Os quatro pais tem **exatamente os mesmos 19 meses**, de `2025_12` a `2027_06` — conferido um a um em
+`click_logs`, `keystroke_logs`, `mobile_activity_logs` e `productivity_logs`. Logo: **4 pais + 76
+particoes + 4 views + `create_monthly_partition` = 85 objetos**. O total de 85 ja estava certo; o que
+estava errado era a decomposicao ("80 particoes", "20 por tabela"). A cobertura ate **2027-06-30** nao
+muda, e continua sem risco iminente.
+
+## Varredura de tabelas, funcoes e edges sem referencia
+
+Feita contra `origin/main` (nunca contra o checkout primario, que esta em branch antiga) cruzado com o
+snapshot ao vivo. Nenhum SQL rodado: o MCP do Supabase responde 401 e a Management API nega a query.
+
+| Vetor                                | Varrido | Veredito                                                                                           |
+| ------------------------------------ | ------- | -------------------------------------------------------------------------------------------------- |
+| Edges implantadas sem codigo no repo | **59**  | **0** — nenhum trabalho de outro agente perdido; tambem 0 pastas no repo sem deploy                |
+| Tabelas do `public`                  | **235** | 76 particoes filhas, 153 referenciadas, **6 sem referencia** — todas com 0 linhas                  |
+| Funcoes do `public`                  | **80**  | **14 sem chamador** (nenhum `.rpc()`, trigger, policy RLS, cron ou cadeia funcao→funcao)           |
+| Edges implantadas                    | **59**  | **3 sem chamador** (`get-mapbox-token`, `mcp-query`, `send-slack-notification`)                    |
+| `.from()` para relacao inexistente   | **19**  | **0 reais** — 18 em `scripts/ai-context/gerar.unit.mjs` (fixture) e 1 no cliente do projeto origem |
+
+As 6 tabelas sem referencia, com 0 linhas cada: `achievements`, `employee_locations`,
+`session_recordings`, `sync_logs` (metade de feature) e `_arquivo_gamification_leaderboard`,
+`_arquivo_productivity_metrics` (residuo de rename). Ressalva de leitura: as tres primeiras aparecem
+como _string_ nas listas de expurgo da LGPD (`supabase/functions/_shared/lgpdPurge.ts`), consumidas
+dinamicamente por `delete-user-data/index.ts:137` — so o DELETE do direito ao esquecimento as alcanca.
+
+## Controles de seguranca que nao tem efeito
+
+Cadastro existe, tela existe, funcao de decisao existe no banco — falta so a chamada. Nenhum dos tres
+precisa de DDL para a decisao ser consultada, mas os dois ultimos precisam para ser ligados no lugar
+certo.
+
+- **Geobloqueio**: `src/components/security/GeoBlockingManager.tsx` cadastra pais bloqueado e
+  `src/hooks/useGeoBlocking.ts:81` le `geo_blocking_settings` direto; `is_country_blocked` e
+  `get_geo_blocking_info` (ambas `STABLE SECURITY DEFINER`, com `GRANT`) **nunca sao chamadas por
+  ninguem**. Pendencia real para ligar: a fonte do pais. **NAO VERIFICADO** que Edge Function do
+  Supabase receba `cf-ipcountry` — nao ha documentacao oficial disso, e o exemplo oficial de
+  geolocalizacao do Supabase resolve por IP via API externa lendo `x-forwarded-for`. Amarrar o bloqueio
+  num cabecalho suposto entregaria um controle que talvez nunca dispare. `block_vpn`, `block_tor` e
+  `block_proxy` de `geo_blocking_settings` nao tem nenhuma fonte de deteccao no projeto.
+- **Whitelist de IP nao escapa do rate limit**: `ip_bypasses_rate_limit` existe e nao e consultada por
+  `resolve_rate_limit` nem por `consume_rate_limit`. Ligar exige `CREATE OR REPLACE FUNCTION` — DDL.
+- **Filtro padrao duplicado**: `ensure_single_default_filter` existe sem nenhum trigger preso
+  (`triggers.md`), e a exclusividade e feita a mao no cliente (`src/hooks/useSavedFilters.ts:141`).
+  Duas sessoes simultaneas deixam dois filtros marcados como padrao. Ligar exige `CREATE TRIGGER` — DDL.
+
+## Features pela metade dentro da `main`
+
+Varredura de `origin/main` por marcador de pendencia, botao morto, formulario sem destino, rota
+declarada sem `<Route>`, dado falso em producao e tabela sem writer. Os numeros brutos quase todos
+morreram no criterio "o usuario percebe": 1360 marcadores → **0** (11 eram a palavra portuguesa
+"TODOS"), 16 botoes mortos → **0** (so em teste), 15 formularios → **0** (todos chegam a mutation),
+mock/fake/sample fora de teste → **0**. O que sobrou vem de **tabela sem writer**: 23 tabelas lidas no
+front sem ninguem escrever, das quais 6 viraram defeito visivel.
+
+| O que falta                                                                               | arquivo:linha                                          | O usuario ve                                                    | DDL?    |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------- | ------- |
+| Painel de rate limit le `rate_limit_alerts`; o limitador grava em `rate_limit_violations` | `src/hooks/useRateLimitLogs.ts:80`                     | "0 requisicoes bloqueadas" com o limitador barrando de verdade  | nao     |
+| Aprovar mudanca de plano nao escreve em `subscriptions`                                   | `src/hooks/usePlanChangeRequests.ts:184`               | Admin aprova e `/settings/billing` segue "sem assinatura ativa" | nao     |
+| WhatsApp: config em `whatsapp_config`, paineis leem `whatsapp_notification_settings`      | `src/hooks/useIntegrations.ts:19`                      | "Notificacoes WhatsApp desabilitadas" com o envio funcionando   | nao     |
+| `send-whatsapp` nunca insere em `whatsapp_message_logs`                                   | `supabase/functions/send-whatsapp/index.ts`            | Historico e metricas de entrega sempre vazios                   | nao     |
+| `/admin/keystrokes` sem produtor: o agente so conta teclas                                | `desktop-agent/src/services/keystroke.ts:26`           | Pagina de 311 linhas que nunca tera registro                    | nao     |
+| Matriz de permissoes de `/admin/roles`: `PermissionGuard` so em 2 rotas                   | `src/routes/AppRoutes.tsx:272`                         | Permissao por papel configurada e ignorada pela aplicacao       | nao     |
+| `employee_geofences` so e lida; atribuir funcionario a cerca nao existe                   | `src/hooks/useGeofencingPage.ts:86`                    | Cerca sempre com "0 funcionarios"                               | nao     |
+| Seletor de 6 idiomas, 16 de 371 arquivos usam `useTranslation`                            | `src/i18n/index.ts:12`                                 | Troca para English e ~95% da tela continua em portugues         | nao     |
+| Checklist de onboarding so no `localStorage`                                              | `src/components/onboarding/OnboardingChecklist.tsx:51` | Troca de navegador zera o progresso                             | **sim** |
+| DLP sem extracao de texto de PDF/DOCX                                                     | `src/hooks/useDlpFingerprintsPage.ts:436`              | So aceita .txt/.csv/.md/.json/.log/.xml                         | nao     |
+
+**Ressalva de metodo, vale para a tabela inteira**: a existencia e o RLS dessas tabelas foram
+confirmados pelas **migrations do repositorio**, nao pelo banco ao vivo — o MCP do Supabase devolve
+`UNAUTHORIZED_NO_AUTH_HEADER` e nao ha ledger `schema_migrations`. Antes de aplicar qualquer conserto,
+confirmar por `information_schema`/`pg_get_functiondef`.
+
+## Tres afirmacoes do `AGENTS.md` que a medicao derrubou
+
+O `AGENTS.md` manda corrigir o que divergiu da realidade no mesmo PR do fix. Estas tres estao
+desatualizadas e a correcao fica para o PR que mexer em cada area:
+
+1. **"`get_user_permissions` e stub vazio"** — o `ARRAY[]::text[]` foi substituido por implementacao
+   real em `supabase/migrations/20261122020000_fix_tenant_rpcs_and_permission_seed.sql:50-62`, com seed
+   de `role_permissions` nas linhas 65-74. Continua **inerte** por outro motivo: o unico consumidor,
+   `useCurrentUserPermissions` (`src/hooks/useGranularPermissions.ts:326`), nao e chamado por componente
+   nenhum. **NAO VERIFICADO** no banco ao vivo.
+2. **"os graficos do dashboard sao constantes"** — `src/pages/dashboard/DashboardCharts.tsx` recebe
+   `activity`/`productivity` por prop e `DashboardPage.tsx:63-71` alimenta com `useActivityChart` e
+   `useProductivityChart`, com estados de loading, erro e vazio.
+3. **"os guards liberam por sufixo de e-mail"** — nao ha nenhum `endsWith(` nem comparacao de dominio em
+   `src/guards/`, no `AuthProvider` ou em `usePermissions`. `AdminGuard` e `SupervisorGuard`
+   (`src/guards/index.tsx:48,87`) decidem por `user_roles`.
