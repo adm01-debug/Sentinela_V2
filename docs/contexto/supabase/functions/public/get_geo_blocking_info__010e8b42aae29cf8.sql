@@ -19,6 +19,7 @@ BEGIN
   WHERE country_code = UPPER(p_country_code)
     AND is_active = true
     AND (expires_at IS NULL OR expires_at > now())
+  ORDER BY (block_type = 'block') DESC
   LIMIT 1;
 
   v_is_blocked := is_country_blocked(p_country_code);

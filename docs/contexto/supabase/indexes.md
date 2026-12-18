@@ -411,6 +411,7 @@ Uso e tamanho em `stats.md`.
 | public.points_history | idx_points_history_employee | btree | {employee_id} | não | sim |  |
 | public.points_history | points_history_pkey | btree | {id} | sim | sim |  |
 | public.policy_acknowledgments | policy_acknowledgments_pkey | btree | {id} | sim | sim |  |
+| public.policy_acknowledgments | policy_acknowledgments_policy_id_idx | btree | {policy_id} | não | sim |  |
 | public.policy_acknowledgments | policy_acknowledgments_user_id_acknowledged_at_idx | btree | {user_id,acknowledged_at} | não | sim |  |
 | public.policy_exemptions | policy_exemptions_employee_name_key | btree | {employee_name} | sim | sim |  |
 | public.policy_exemptions | policy_exemptions_pkey | btree | {id} | sim | sim |  |
@@ -567,6 +568,7 @@ Uso e tamanho em `stats.md`.
 | public.security_violations | idx_security_violations_status | btree | {status} | não | sim |  |
 | public.security_violations | idx_violations_status | btree | {status} | não | sim |  |
 | public.security_violations | security_violations_pkey | btree | {id} | sim | sim |  |
+| public.security_violations | security_violations_source_idx | btree | {source} | não | sim |  |
 | public.sensitive_keywords | sensitive_keywords_keyword_key | btree | {} | sim | sim |  |
 | public.sensitive_keywords | sensitive_keywords_pkey | btree | {id} | sim | sim |  |
 | public.session_recordings | idx_session_recordings_employee_date | btree | {employee_name,session_date} | não | sim |  |
@@ -601,6 +603,7 @@ Uso e tamanho em `stats.md`.
 | public.sso_provider_domains | sso_provider_domains_pkey | btree | {domain} | sim | sim |  |
 | public.station_block_logs | station_block_logs_pkey | btree | {id} | sim | sim |  |
 | public.subscriptions | subscriptions_pkey | btree | {id} | sim | sim |  |
+| public.subscriptions | subscriptions_user_id_key | btree | {user_id} | sim | sim |  |
 | public.subscriptions | subscriptions_user_uniq | btree | {user_id} | sim | sim |  |
 | public.sync_logs | sync_logs_employee_idx | btree | {employee_id,synced_at} | não | sim |  |
 | public.sync_logs | sync_logs_pkey | btree | {id} | sim | sim |  |

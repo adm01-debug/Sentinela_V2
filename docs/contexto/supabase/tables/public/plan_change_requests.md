@@ -102,6 +102,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_plan_change_requests_aplica_plano | AFTER | UPDATE | ROW | enabled | public.aplicar_plano_aprovado |
 | trg_plan_change_requests_updated_at | BEFORE | UPDATE | ROW | enabled | public.touch_plan_change_requests_updated_at |
 
 

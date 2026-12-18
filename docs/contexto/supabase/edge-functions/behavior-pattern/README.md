@@ -4,9 +4,9 @@
 |---|---|
 | nome | behavior-pattern |
 | status | ACTIVE |
-| versão | 518 |
+| versão | 522 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_aaeb9f71-7d11-45a6-a57d-19193559fb54_518/source/supabase/functions/behavior-pattern/index.ts |
+| entrypoint | file:///app/supabase/functions/behavior-pattern/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/behavior-pattern |
 | fonte no repo | `supabase/functions/behavior-pattern/` |

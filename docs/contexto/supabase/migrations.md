@@ -187,3 +187,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261215130000 | [anon_sem_escrita_em_tabelas](migrations/20261215130000_anon_sem_escrita_em_tabelas.sql) | 4 |
 | 20261215140000 | [restaura_ranking_gamificacao_arquivado](migrations/20261215140000_restaura_ranking_gamificacao_arquivado.sql) | 1 |
 | 20261216150000 | [busca_ocr_historico_capturas](migrations/20261216150000_busca_ocr_historico_capturas.sql) | 4 |
+| 20261217120000 | [colunas_ausentes_aceite_politica_e_violacoes](migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql) | 4 |
+| 20261218120000 | [contato_sem_empresa_no_espelho](migrations/20261218120000_contato_sem_empresa_no_espelho.sql) | 1 |
+| 20261218150000 | [geobloqueio_respeita_block_type](migrations/20261218150000_geobloqueio_respeita_block_type.sql) | 2 |
+| 20261218160000 | [aprovacao_de_plano_aplica_o_plano](migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql) | 5 |
+| 20261218170000 | [unico_filtro_padrao_por_entidade](migrations/20261218170000_unico_filtro_padrao_por_entidade.sql) | 3 |

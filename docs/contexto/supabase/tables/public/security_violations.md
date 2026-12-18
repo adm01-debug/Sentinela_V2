@@ -44,6 +44,7 @@
 | 25 | `employee_ack_ip` | `text` | sim |  |  |  |
 | 26 | `employee_ack_device` | `text` | sim |  |  |  |
 | 27 | `dispute_status` | `text` | sim |  |  |  |
+| 28 | `source` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -81,6 +82,7 @@
 | idx_security_violations_status | btree | {status} | não | sim |  | `CREATE INDEX idx_security_violations_status ON public.security_violations USING btree (status)` |
 | idx_violations_status | btree | {status} | não | sim |  | `CREATE INDEX idx_violations_status ON public.security_violations USING btree (status)` |
 | security_violations_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX security_violations_pkey ON public.security_violations USING btree (id)` |
+| security_violations_source_idx | btree | {source} | não | sim |  | `CREATE INDEX security_violations_source_idx ON public.security_violations USING btree (source)` |
 
 
 ## Policies (RLS)

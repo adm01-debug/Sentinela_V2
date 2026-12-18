@@ -150,7 +150,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.plan_change_requests](tables/public/plan_change_requests.md) | table | sim | 4 | 12 | não | Solicitacoes de mudanca de plano criadas em /settings/billing e triadas pelo admin. |
 | [public.plan_rate_limits](tables/public/plan_rate_limits.md) | table | sim | 2 | 6 | não |  |
 | [public.points_history](tables/public/points_history.md) | table | sim | 4 | 6 | não |  |
-| [public.policy_acknowledgments](tables/public/policy_acknowledgments.md) | table | sim | 4 | 11 | não |  |
+| [public.policy_acknowledgments](tables/public/policy_acknowledgments.md) | table | sim | 4 | 12 | não |  |
 | [public.policy_exemptions](tables/public/policy_exemptions.md) | table | sim | 5 | 6 | não |  |
 | [public.process_mining_settings](tables/public/process_mining_settings.md) | table | sim | 2 | 4 | não |  |
 | [public.product_feedback](tables/public/product_feedback.md) | table | sim | 3 | 9 | não | Feedback de produto enviado pelo usuario (menu da conta). Somente insercao. |
@@ -199,7 +199,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.scim_tokens](tables/public/scim_tokens.md) | table | sim | 1 | 11 | não | Token Bearer para o endpoint SCIM 2.0. Apenas o SHA-256 e guardado; o valor cru aparece uma vez. |
 | [public.screen_captures](tables/public/screen_captures.md) | table | sim | 4 | 22 | não |  |
 | [public.security_policies](tables/public/security_policies.md) | table | sim | 4 | 8 | não |  |
-| [public.security_violations](tables/public/security_violations.md) | table | sim | 6 | 27 | sim |  |
+| [public.security_violations](tables/public/security_violations.md) | table | sim | 6 | 28 | sim |  |
 | [public.sensitive_keywords](tables/public/sensitive_keywords.md) | table | sim | 2 | 5 | não |  |
 | [public.session_recordings](tables/public/session_recordings.md) | table | sim | 3 | 10 | sim |  |
 | [public.settings_audit_log](tables/public/settings_audit_log.md) | table | sim | 1 | 10 | não |  |

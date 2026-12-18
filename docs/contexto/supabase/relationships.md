@@ -101,6 +101,7 @@
 | public.plan_change_requests | {reviewed_by} | auth.users | {id} | SET NULL | NO ACTION |
 | public.plan_change_requests | {user_id} | auth.users | {id} | CASCADE | NO ACTION |
 | public.points_history | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
+| public.policy_acknowledgments | {policy_id} | public.security_policies | {id} | SET NULL | NO ACTION |
 | public.policy_acknowledgments | {user_id} | auth.users | {id} | CASCADE | NO ACTION |
 | public.policy_exemptions | {exempted_by} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.process_mining_settings | {company_id} | public.companies | {id} | CASCADE | NO ACTION |

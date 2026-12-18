@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 1 |
 
 ```json
 {
@@ -19,22 +19,6 @@
     "walg_enabled": true
   },
   "branches": [
-    {
-      "git_branch": "copilot/fix-colunas-ausentes-261218",
-      "id": "11897b80-cb33-4d40-94a0-3507e2d3d413",
-      "is_default": false,
-      "name": "copilot/fix-colunas-ausentes-261218",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
-      "git_branch": "copilot/fix-sync-contatos-sem-empresa-261218",
-      "id": "8b096b8f-c90d-490a-8d7c-4e30b89e46c8",
-      "is_default": false,
-      "name": "copilot/fix-sync-contatos-sem-empresa-261218",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
     {
       "git_branch": "main",
       "id": "cddd0f0b-cddc-4540-97b5-c4d513bc3d20",

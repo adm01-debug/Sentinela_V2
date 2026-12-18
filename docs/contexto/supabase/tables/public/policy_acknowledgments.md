@@ -27,6 +27,7 @@
 | 9 | `longitude` | `double precision` | sim |  |  |  |
 | 10 | `location_address` | `text` | sim |  |  |  |
 | 11 | `user_id` | `uuid` | sim |  |  |  |
+| 12 | `policy_id` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -34,6 +35,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | policy_acknowledgments_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| policy_acknowledgments_policy_id_fkey | FOREIGN KEY | `FOREIGN KEY (policy_id) REFERENCES security_policies(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | policy_acknowledgments_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 
 
@@ -42,6 +44,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | policy_acknowledgments_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX policy_acknowledgments_pkey ON public.policy_acknowledgments USING btree (id)` |
+| policy_acknowledgments_policy_id_idx | btree | {policy_id} | não | sim |  | `CREATE INDEX policy_acknowledgments_policy_id_idx ON public.policy_acknowledgments USING btree (policy_id)` |
 | policy_acknowledgments_user_id_acknowledged_at_idx | btree | {user_id,acknowledged_at} | não | sim |  | `CREATE INDEX policy_acknowledgments_user_id_acknowledged_at_idx ON public.policy_acknowledgments USING btree (user_id, acknowledged_at DESC)` |
 
 

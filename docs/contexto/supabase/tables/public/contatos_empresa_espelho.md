@@ -20,7 +20,7 @@
 | 2 | `fonte` | `text` | não | `'singu'::text` |  |  |
 | 3 | `origem_id` | `uuid` | não |  |  |  |
 | 4 | `empresa_espelho_id` | `uuid` | sim |  |  |  |
-| 5 | `empresa_origem_id` | `uuid` | não |  |  |  |
+| 5 | `empresa_origem_id` | `uuid` | sim |  |  |  |
 | 6 | `nome` | `text` | não |  |  |  |
 | 7 | `sobrenome` | `text` | sim |  |  |  |
 | 8 | `cargo` | `text` | sim |  |  |  |

@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-18 09:52 UTC
+
+- **colunas** adicionado (2): `public.policy_acknowledgments.policy_id`, `public.security_violations.source`
+- **colunas** alterado (1): `public.contatos_empresa_espelho.empresa_origem_id`
+- **constraints** adicionado (1): `public.policy_acknowledgments.policy_acknowledgments_policy_id_fkey`
+- **edge functions** alterado (59): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report`, `send-slack-notification` … (+19)
+- **functions** adicionado (1): `public.aplicar_plano_aprovado()`
+- **functions** alterado (3): `public.ensure_single_default_filter()`, `public.get_geo_blocking_info(p_country_code text)`, `public.is_country_blocked(p_country_code text)`
+- **indexes** adicionado (3): `public.policy_acknowledgments_policy_id_idx`, `public.security_violations_source_idx`, `public.subscriptions_user_id_key`
+- **migrations** adicionado (5): `20261217120000_colunas_ausentes_aceite_politica_e_violacoes`, `20261218120000_contato_sem_empresa_no_espelho`, `20261218150000_geobloqueio_respeita_block_type`, `20261218160000_aprovacao_de_plano_aplica_o_plano`, `20261218170000_unico_filtro_padrao_por_entidade`
+- **triggers** adicionado (2): `public.plan_change_requests.trg_plan_change_requests_aplica_plano`, `public.saved_filters.trg_saved_filters_unico_padrao`
+
 ## 2026-12-18 09:23 UTC
 
 - **edge functions** alterado (59): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report`, `send-slack-notification` … (+19)

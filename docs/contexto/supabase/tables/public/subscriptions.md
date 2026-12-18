@@ -45,6 +45,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | subscriptions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX subscriptions_pkey ON public.subscriptions USING btree (id)` |
+| subscriptions_user_id_key | btree | {user_id} | sim | sim |  | `CREATE UNIQUE INDEX subscriptions_user_id_key ON public.subscriptions USING btree (user_id)` |
 | subscriptions_user_uniq | btree | {user_id} | sim | sim |  | `CREATE UNIQUE INDEX subscriptions_user_uniq ON public.subscriptions USING btree (user_id)` |
 
 

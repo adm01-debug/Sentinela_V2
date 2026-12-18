@@ -59,6 +59,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_saved_filters_unico_padrao | BEFORE | INSERT OR UPDATE | ROW | enabled | public.ensure_single_default_filter |
 | update_saved_filters_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
