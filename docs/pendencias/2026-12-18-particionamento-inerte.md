@@ -44,11 +44,21 @@ primeiro insert fora do intervalo falha com `no partition of relation ... found 
 
 ### Funcoes de manutencao na mesma situacao
 
-| Funcao                                  | Chamador original (apagado)             | Estado                                                    |
-| --------------------------------------- | --------------------------------------- | --------------------------------------------------------- |
-| `cleanup_rate_limit_logs()`             | edge `cleanup-rate-limit-logs` (#305)   | sem chamador e sem job; `rate_limit_logs` cresce sem poda |
-| `create_monthly_partition(text, date)`  | edge `create-monthly-partitions` (#305) | sem chamador e sem job                                    |
-| `cleanup_expired_webauthn_challenges()` | nunca teve chamador no repo             | sem chamador e sem job                                    |
+| Funcao                                  | Chamador original (apagado)             | Estado                                             |
+| --------------------------------------- | --------------------------------------- | -------------------------------------------------- |
+| `cleanup_rate_limit_logs()`             | edge `cleanup-rate-limit-logs` (#305)   | sem chamador e sem job; `rate_limit_logs` sem poda |
+| `create_monthly_partition(text, date)`  | edge `create-monthly-partitions` (#305) | sem chamador e sem job                             |
+| `cleanup_expired_webauthn_challenges()` | nunca teve chamador no repo             | sem chamador e sem job                             |
+
+Sobre `rate_limit_logs`: nenhuma rotina poda essa tabela. O `data-retention-enforcer-daily` nao a
+cobre — as tabelas que ele poda sao `activities`, `activity_logs`, `file_transfers`, `keystroke_logs`,
+`keystrokes`, `recording_sessions`, `recordings`, `screen_captures`, `screenshots`,
+`security_violations` e `violations` (`supabase/functions/_shared/retention.ts`). O unico INSERT na
+tabela e `checkRateLimitDB` (`supabase/functions/_shared/rateLimiting.ts:112`), que tambem **nao tem
+consumidor**: as 20 edges que importam `_shared/rateLimiting.ts` usam o `checkRateLimit` em memoria,
+que nao grava no banco. Quem le e so o painel (`src/hooks/useRateLimitLogs.ts`, janela de 24 h) e a
+edge `rate-limit-logs`. Ou seja, hoje a tabela nao cresce pela aplicacao; o que nao existe e poda
+para o que ja esta la. **NAO VERIFICADO**: quantas linhas a tabela tem (mesmo bloqueio de acesso).
 
 `GRANT EXECUTE ... TO service_role` para as tres esta em
 `supabase/migrations/20261122020000_fix_tenant_rpcs_and_permission_seed.sql` — alguem preparou o
