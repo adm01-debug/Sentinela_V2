@@ -98,11 +98,20 @@ serve(async (req) => {
 
     // 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de
     // fila offline com 30/min e o enterprise sobe para 300/min sem deploy).
+    // `ipAddress` liga a isencao por whitelist: IP cadastrado em
+    // `whitelisted_ips` com `bypass_rate_limit` passa sem consumir cota.
+    // Mesma precedencia de cabecalhos que o gateway entrega.
+    const ipOrigem =
+      req.headers.get("cf-connecting-ip") ??
+      req.headers.get("x-real-ip") ??
+      (req.headers.get("x-forwarded-for") ?? "").split(",")[0]?.trim() ??
+      null;
     const rateLimit = await consumeTieredRateLimit(supabase, {
       endpoint: "upload-recording-chunk",
       kind: "agent",
       id: agentKeyId,
       companyId,
+      ipAddress: ipOrigem,
       logViolation: true,
     });
     if (!rateLimit.allowed) {
