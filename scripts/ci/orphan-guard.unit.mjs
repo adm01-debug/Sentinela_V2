@@ -26,6 +26,16 @@ test("importSpecifiers pega from e import() dinamico", () => {
   assert.deepEqual(importSpecifiers(text), ["./a", "@/lib/b", "../c", "somente-efeito"]);
 });
 
+test("importSpecifiers ignora import escrito em comentario", () => {
+  const text = [
+    'import a from "./a";',
+    "// Import Toaster from './toaster' directly if needed.",
+    "/* from './bloco' */",
+    'export * from "./toast";',
+  ].join("\n");
+  assert.deepEqual(importSpecifiers(text), ["./a", "./toast"]);
+});
+
 test("resolveSpecifier resolve alias, relativo e barrel index", () => {
   const files = new Set(["src/lib/a.ts", "src/components/Foo/index.tsx", "src/x.tsx"]);
   assert.equal(resolveSpecifier("src/x.tsx", "@/lib/a", files), "src/lib/a.ts");
