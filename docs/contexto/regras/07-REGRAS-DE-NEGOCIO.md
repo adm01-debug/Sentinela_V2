@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3aaaaa37df` · branch `main` · 2026-12-18 02:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0869e45bca` · branch `main` · 2026-12-18 04:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3150,7 +3150,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2520 testes em 209 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2530 testes em 210 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3226,6 +3226,7 @@ _nenhum item encontrado_
 | `src/test/violation-actions.test.tsx` | 11 | historico de acoes da violacao · mapeia cada status do app para a acao registrada · mantem acao e status coerentes nos dois sentidos · toda acao conhecida tem rotulo legivel … |
 | `desktop-agent/src/services/dlp/fingerprintMatcher.scan.test.ts` | 10 | scanForFingerprints · sem fingerprints carregados nao detecta nada · detecta o documento em texto copiado igual · detecta o documento no meio de um texto maior … |
 | `scripts/lib/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
+| `src/lib/utils/__tests__/validation.test.ts` | 10 | isCPF · aceita CPF com digitos verificadores corretos · recusa CPF com digito verificador errado · recusa CPF com todos os digitos iguais … |
 | `src/pages/__tests__/Dashboard.test.tsx` | 10 | DashboardPage · renders stats cards correctly · toggles filters visibility · esconde os widgets desmarcados no personalizador … |
 | `src/test/chart-tooltip.test.tsx` | 10 | ChartTooltipContent · returns null when not active · returns null with empty payload · renders label … |
 | `src/test/process-mining-wiring.test.ts` | 10 | mineracao de processos e ROI · deriva o caminho dos carimbos reais, sem coletar evento novo · expõe quebra de ordem em vez de escondê-la · ROI conta so incidente resolvido … |
