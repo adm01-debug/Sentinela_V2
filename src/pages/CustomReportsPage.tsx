@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { FileText, Plus, Loader2 } from 'lucide-react';
+import { FileText, Plus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, } from '@/components/ui/card';
+import { ButtonLoading } from '@/components/ui';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -67,7 +68,7 @@ export default function CustomReportsPage() {
             <div><Label>Tipo</Label><Select value={type} onValueChange={setType}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="productivity">Produtividade</SelectItem><SelectItem value="risk">Risco</SelectItem><SelectItem value="behavior">Comportamento</SelectItem><SelectItem value="summary">Resumo</SelectItem></SelectContent></Select></div>
             <div><Label>Descrição</Label><Textarea value={description} onChange={e => setDescription(e.target.value)} /></div>
           </div>
-          <DialogFooter><Button variant="outline" onClick={() => setIsOpen(false)}>Cancelar</Button><Button onClick={() => createReport.mutate()} disabled={createReport.isPending}>{createReport.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}Gerar</Button></DialogFooter>
+          <DialogFooter><Button variant="outline" onClick={() => setIsOpen(false)}>Cancelar</Button><Button onClick={() => createReport.mutate()} disabled={createReport.isPending}>{createReport.isPending ? <ButtonLoading>Gerando</ButtonLoading> : "Gerar"}</Button></DialogFooter>
         </DialogContent>
       </Dialog>
     </div>
