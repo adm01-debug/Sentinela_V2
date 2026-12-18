@@ -238,10 +238,10 @@ export async function handleRequest(
         company_id: companyId,
         error_message: "IP blocked",
       });
-      return new Response(
-        JSON.stringify({ error: "IP blocked", code: "IP_BLOCKED" }),
-        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+      return new Response(JSON.stringify({ error: "IP blocked", code: "IP_BLOCKED" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     // 3. Rate Limiting. O balde e por estacao + tipo de evento + origem: antes
