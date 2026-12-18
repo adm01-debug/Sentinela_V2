@@ -643,3 +643,24 @@ manda parar. Fica registrado aqui para o dono decidir.
 2. O texto que a **#787** adiciona sobre o `Integrity check failed` recomenda "regravar o `deno.lock`
    quando o hash novo estiver estavel". **Nunca vai estabilizar**: ha dois bundles em circulacao por
    runner (ver `docs/agentes/github-ci.md`, item 7). Vale ajustar esse paragrafo antes de mergear a #787.
+
+### Quarta superficie: regressao por revert (18/12/2026, 08:00)
+
+As varreduras de PR e de branch nao pegam um caso: trabalho que **entrou** na `main` e foi desfeito
+depois. Varrido o historico da `main` por revert e por pares desativa/religa. Dois pares, os dois
+resolvidos — verificado no retrato ao vivo do banco (`origin/contexto`, `gerado_em 2026-12-18T06:41:20Z`),
+nao por leitura de migration:
+
+- **PolicyGate** — a #225 o desativou ("trancava todo o sistema") e a #239 o religou lendo o proprio
+  aceite. Hoje esta montado em `src/routes/AppRoutes.tsx:205-207`, dentro do `AuthGuard`, e a RPC
+  `my_policy_acknowledgment_status` **existe no banco**, `SECURITY DEFINER`, `search_path=public`,
+  com grant para `authenticated, service_role` (`functions.md:72`). O gate e _fail-open_ por desenho
+  documentado (`PolicyGate.tsx:17-20`): consulta que falha libera o acesso, para um gate de
+  conformidade nunca virar lockout. `policy_acknowledgments` tem 0 linhas — ninguem aceitou ainda,
+  o que nao trava ninguem justamente por causa do fail-open.
+- **Cron do SLA de disputa** — a #269 removeu um gate incompativel com a anon key e a #270 devolveu o
+  gate com segredo proprio. Hoje o job `escalate-dispute-sla-every-15min` (id 32) esta **ativo**, com
+  `x-cron-secret` lido de `cron_secrets` (`cron.md`). Os 12 jobs do banco estao ativos.
+
+Os dois unicos reverts literais do historico sao de dependencia e antigos (`f50b7f515f`, typescript
+5.8.3 por peer do typescript-eslint; `cf1a120be3`, `optimizeDeps`). Nenhuma funcionalidade perdida.
