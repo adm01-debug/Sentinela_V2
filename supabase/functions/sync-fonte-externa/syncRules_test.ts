@@ -83,9 +83,11 @@ Deno.test("nome das variaveis segue o padrao <FONTE>_SUPABASE_URL / _SERVICE_KEY
   });
 });
 
-
 Deno.test("nomeDoContato usa full_name quando ele vem preenchido", () => {
-  assertEquals(nomeDoContato({ full_name: "Fabiana Silveira", first_name: "Fabiana" }), "Fabiana Silveira");
+  assertEquals(
+    nomeDoContato({ full_name: "Fabiana Silveira", first_name: "Fabiana" }),
+    "Fabiana Silveira"
+  );
 });
 
 Deno.test("nomeDoContato cai para first_name: e o caso dos 14.867 sem empresa", () => {

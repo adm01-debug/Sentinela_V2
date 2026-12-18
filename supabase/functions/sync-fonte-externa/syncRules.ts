@@ -51,7 +51,10 @@ export function nomeDoContato(contato: Record<string, unknown>): string | null {
     typeof valor === "string" ? valor.trim() : valor == null ? "" : String(valor).trim();
   const completo = texto(contato.full_name);
   if (completo) return completo;
-  const partes = [texto(contato.first_name), texto(contato.last_name)].filter(Boolean).join(" ").trim();
+  const partes = [texto(contato.first_name), texto(contato.last_name)]
+    .filter(Boolean)
+    .join(" ")
+    .trim();
   return partes || null;
 }
 
