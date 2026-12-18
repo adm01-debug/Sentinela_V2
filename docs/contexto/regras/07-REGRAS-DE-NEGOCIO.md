@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0869e45bca` · branch `main` · 2026-12-18 05:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3814210481` · branch `main` · 2026-12-18 07:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -984,7 +984,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `rejected` | compara, escreve | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/hooks/useDsarRequests.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useWorkSchedulesPage.ts`<br>`supabase/functions/send-push-notification/index.ts` |
 | `status` | `resolved` | compara, escreve | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx`<br>`supabase/functions/send-scheduled-report/scheduledReportRules_test.ts` |
 | `status` | `restore_falhou` | compara | `src/pages/admin/DisasterRecoveryPage.tsx` |
-| `status` | `sent` | compara, escreve | `src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>`supabase/functions/siem-forwarder/index.ts` |
+| `status` | `sent` | compara, escreve | `src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/pages/admin/IntegrationsHealthPage.tsx`<br>`supabase/functions/_shared/whatsappLog.ts`<br>`supabase/functions/siem-forwarder/index.ts` |
 | `status` | `strict_ok` | compara | `src/pages/VerifyReportPage.tsx` |
 | `status` | `string` | compara | `supabase/functions/live-view-agent/agentRules.ts`<br>`supabase/functions/sync-whatsapp-templates/templateRules.ts` |
 | `status` | `success` | compara, escreve | `src/components/admin/SlackFallbackSettingsCard.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`src/components/ui/input.tsx`<br>`src/hooks/useSIEMPage.ts`<br>`src/pages/ScheduledReportsPage.tsx`<br>… +7 |
@@ -1717,7 +1717,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **WhatsAppMessageSchema** (`supabase/functions/send-whatsapp/index.ts`, z.object, encadeia refine):
   ```ts
-  { to: z.string().regex(/^\+?[1-9]\d{1,14}$/, "Invalid phone number format"), template_name: z.string().min(1).max(100).optional(), template_language: z.string().default("pt_BR"), template_params: z.array(z.string()).optional(), message: z.string().min(1).max(4096).optional(), media_url: z.string().url().optional(), media_type: z.enum(["image", "document", "video", "audio"]).optional(), reply_to: z.string().optional(), }
+  { to: z.string().regex(/^\+?[1-9]\d{1,14}$/, "Invalid phone number format"), template_name: z.string().min(1).max(100).optional(), template_language: z.string().default("pt_BR"), template_params: z.array(z.string()).optional(), message: z.string().min(1).max(4096).optional(), media_url: z.string().url().optional(), media_type: z.enum(["image", "document", "video", "audio"]).optional(), reply_to: z.string().optional(), // `whatsapp_message_logs.violation_id` tem FK para `security_violations` e // nunca podia ser preenchida: nenhum campo da requisicao chegava ate o log. violation_id: z.string().uuid().optional(), }
   ```
   - Regras cruzadas (refine): “Either template_name or message is required”
 - **BulkWhatsAppSchema** (`supabase/functions/send-whatsapp/index.ts`, z.object):
@@ -3150,7 +3150,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2530 testes em 210 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2532 testes em 211 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3362,6 +3362,7 @@ _nenhum item encontrado_
 | `src/test/teams-rename.test.tsx` | 3 | TeamsPage - renomear equipe · o menu da equipe oferece Renomear e o submit chama useUpdateTeam com o novo nome · bloqueia o submit quando o nome ja existe em outra equipe |
 | `src/test/violations-bulk-resolve.test.tsx` | 3 | useViolationsPage - resolução em lote · resolve todas as violações selecionadas em uma única chamada · descarta sem preencher resolved_at quando o status é dismissed |
 | `e2e/not-found.spec.ts` | 2 | rota inexistente mostra a pagina 404 · 404 oferece caminho de volta para o dashboard |
+| `src/test/avisos-use-toast-visiveis.test.tsx` | 2 | avisos da fila do useToast · aviso emitido pelo useToast aparece na tela |
 | `src/test/header-help-center.test.tsx` | 2 | Header - central de ajuda alcancavel · o menu do usuario abre a central de ajuda em /help |
 | `e2e/a11y.spec.ts` | 1 | acessibilidade: ${tela.nome} |
 
@@ -3702,6 +3703,7 @@ _nenhum item encontrado_
 | VALIDATION HELPER | `supabase/functions/_shared/validation.ts` |
 | LID tem 14+ digitos: nao pode virar numero de celular. | `supabase/functions/_shared/whatsapp-evolution_test.ts` |
 | Um envelope com key vazia nao pode mascarar o id que vem depois. | `supabase/functions/_shared/whatsapp-evolution_test.ts` |
+| provider, entao falha de log nao pode virar erro de envio para quem chamou. | `supabase/functions/_shared/whatsappLog.ts` |
 | ciencia, entao ela nao pode ser reescrita. | `supabase/functions/acknowledge-violation/ackRules.ts` |
 | // Prova o efeito do handler offline: supabase-js, zod, serve, auth, rate limit e | `supabase/functions/admin-invite-user/behavior_test.ts` |
 | a regra de IP sao trocados por stubs via import map, sem rede e sem credencial. | `supabase/functions/admin-invite-user/behavior_test.ts` |
@@ -3832,5 +3834,4 @@ _nenhum item encontrado_
 | * rate_limit_logs e somente service_role por RLS (USING (false)), entao o | `supabase/functions/rate-limit-logs/index.ts` |
 | GET passa a ler a query: antes os filtros vinham somente do corpo e um | `supabase/functions/rate-limit-logs/index.ts` |
 | - **Data sem validacao.** `from`/`to` iam direto para `.gte/.lte`; uma data | `supabase/functions/rate-limit-logs/logRules.ts` |
-| * `limit` numerico dentro da faixa; lixo cai no padrao. */ | `supabase/functions/rate-limit-logs/logRules.ts` |
-| … +74 linhas — lista completa em `context.json` | |
+| … +75 linhas — lista completa em `context.json` | |

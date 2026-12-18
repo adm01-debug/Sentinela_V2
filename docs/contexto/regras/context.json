@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0869e45bca34b9f76ce2ee7f21d2280195256147",
+  "sha": "381421048150310571a4461d3572962dbed7ddcd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-18 05:57 UTC",
-  "files_total": 1838,
-  "code_files": 1477,
-  "code_lines": 237210
+  "generated_at": "2026-12-18 07:17 UTC",
+  "files_total": 1841,
+  "code_files": 1480,
+  "code_lines": 237505
  },
  "version": "1.3.2",
- "facts_hash": "71957fab03d90466",
+ "facts_hash": "0ba98dd29f34bf41",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 733,
-   ".tsx": 494,
+   ".ts": 735,
+   ".tsx": 495,
    ".sql": 196,
    ".mjs": 40,
    ".py": 6,
@@ -31255,7 +31255,8 @@
      "cron_secrets",
      "rate_limit_logs",
      "user_roles",
-     "whatsapp_config"
+     "whatsapp_config",
+     "whatsapp_message_logs"
     ],
     "env": [
      "EVOLUTION_API_KEY",
@@ -34583,7 +34584,7 @@
   {
    "module": "scripts",
    "files": 56,
-   "lines": 18031,
+   "lines": 18046,
    "tables": [
     "a",
     "agent_keys",
@@ -35731,7 +35732,7 @@
   {
    "module": "src/providers",
    "files": 8,
-   "lines": 650,
+   "lines": 654,
    "tables": [
     "companies",
     "user_roles"
@@ -35862,8 +35863,8 @@
   },
   {
    "module": "src/test",
-   "files": 144,
-   "lines": 23966,
+   "files": 145,
+   "lines": 24009,
    "tables": [
     "application_rules",
     "badges",
@@ -35915,6 +35916,7 @@
     "src/integrations",
     "src/lib",
     "src/pages",
+    "src/providers",
     "src/services",
     "src/stores",
     "src/utils",
@@ -35931,6 +35933,7 @@
     "src/test/app-sidebar-drawer.test.tsx",
     "src/test/audit-trail.test.tsx",
     "src/test/auth.test.ts",
+    "src/test/avisos-use-toast-visiveis.test.tsx",
     "src/test/base-donut-chart.test.tsx",
     "src/test/benchmarking-wiring.test.ts",
     "src/test/breadcrumbs.test.tsx",
@@ -35999,8 +36002,7 @@
     "src/test/mfa-simulator.test.ts",
     "src/test/mitre-mapping.test.tsx",
     "src/test/monitoring-policies-page.test.tsx",
-    "src/test/multiregion-finops-wiring.test.ts",
-    "src/test/notificacoes-leitura.test.ts"
+    "src/test/multiregion-finops-wiring.test.ts"
    ]
   },
   {
@@ -36213,8 +36215,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 301,
-   "lines": 44693,
+   "files": 303,
+   "lines": 44926,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -36281,6 +36283,7 @@
     "webhook_logs",
     "webhooks",
     "whatsapp_config",
+    "whatsapp_message_logs",
     "whatsapp_templates"
    ],
    "exports": [
@@ -36309,6 +36312,7 @@
     "violationEmail.ts: AlertLocale, ViolationEmailData, resolveLocale, escapeHtml, buildViolationEmail",
     "webPush.ts: VapidJwkPair, base64UrlToBytes, bytesToBase64Url, buildVapidJwkPair, VapidConfig, readVapidConfig",
     "whatsapp-evolution.ts: EvolutionConfig, EvolutionEnvelope, toEvJid, extractEvMessageId, buildEvMediaBody",
+    "whatsappLog.ts: ClienteLog, MensagemEnviada, ResultadoEnvio, LinhaLog, tipoDaMensagem, conteudoDaMensagem",
     "ackRules.ts: AcaoDeReconhecimento, nomeDoAgente, filtroDeNome, ChaveDeAgente, ViolacaoParaEscopo, violacaoDoAgente",
     "index.ts: handleRequest",
     "inviteRules.ts: MAX_CONVITES_POR_MINUTO, limiteDeConvites, PAPEIS_CONVIDIAVEIS, PapelConvite, PAPEIS_DE_ADMIN, ehAdmin",
@@ -36322,8 +36326,7 @@
     "auth.ts: requireUserOrServiceRole, callerCompanyId",
     "db.ts: Row, Call, state, resetState, createClient, inserts",
     "push_rules.ts: identificadorDeLimite",
-    "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit",
-    "serve.ts: serve"
+    "rate_limiting.ts: checkRateLimitInMemory, checkRateLimit"
    ],
    "docs": [
     "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
@@ -36391,6 +36394,8 @@
     "supabase/functions/_shared/webPush_test.ts",
     "supabase/functions/_shared/whatsapp-evolution.ts",
     "supabase/functions/_shared/whatsapp-evolution_test.ts",
+    "supabase/functions/_shared/whatsappLog.ts",
+    "supabase/functions/_shared/whatsappLog_test.ts",
     "supabase/functions/acknowledge-violation/ackRules.ts",
     "supabase/functions/acknowledge-violation/ackRules_test.ts",
     "supabase/functions/acknowledge-violation/index.ts",
@@ -36418,9 +36423,7 @@
     "supabase/functions/admin-remove-user/test_stubs/zod.ts",
     "supabase/functions/agent-collector/agent-collector_test.ts",
     "supabase/functions/agent-collector/behavior_test.ts",
-    "supabase/functions/agent-collector/collectorRules.ts",
-    "supabase/functions/agent-collector/collectorRules_test.ts",
-    "supabase/functions/agent-collector/contract_test.ts"
+    "supabase/functions/agent-collector/collectorRules.ts"
    ]
   },
   {
@@ -38382,6 +38385,9 @@
     "select": [
      "src/hooks/useWhatsAppIntegrationPage.ts",
      "src/pages/admin/IntegrationsHealthPage.tsx"
+    ],
+    "insert": [
+     "supabase/functions/_shared/whatsappLog.ts"
     ]
    },
    "whatsapp_notification_settings": {
@@ -41452,7 +41458,7 @@
     "file": "supabase/functions/send-whatsapp/index.ts",
     "name": "WhatsAppMessageSchema",
     "kind": "object",
-    "body": "{ to: z.string().regex(/^\\+?[1-9]\\d{1,14}$/, \"Invalid phone number format\"), template_name: z.string().min(1).max(100).optional(), template_language: z.string().default(\"pt_BR\"), template_params: z.array(z.string()).optional(), message: z.string().min(1).max(4096).optional(), media_url: z.string().url().optional(), media_type: z.enum([\"image\", \"document\", \"video\", \"audio\"]).optional(), reply_to: z.string().optional(), }",
+    "body": "{ to: z.string().regex(/^\\+?[1-9]\\d{1,14}$/, \"Invalid phone number format\"), template_name: z.string().min(1).max(100).optional(), template_language: z.string().default(\"pt_BR\"), template_params: z.array(z.string()).optional(), message: z.string().min(1).max(4096).optional(), media_url: z.string().url().optional(), media_type: z.enum([\"image\", \"document\", \"video\", \"audio\"]).optional(), reply_to: z.string().optional(), // `whatsapp_message_logs.violation_id` tem FK para `security_violations` e // nunca podia ser preenchida: nenhum campo da requisicao chegava ate o log. violation_id: z.string().uuid().optional(), }",
     "refines": [
      "Either template_name or message is required"
     ],
@@ -46211,6 +46217,10 @@
    {
     "file": "supabase/functions/_shared/whatsapp-evolution_test.ts",
     "text": "Um envelope com key vazia nao pode mascarar o id que vem depois."
+   },
+   {
+    "file": "supabase/functions/_shared/whatsappLog.ts",
+    "text": "provider, entao falha de log nao pode virar erro de envio para quem chamou."
    },
    {
     "file": "supabase/functions/acknowledge-violation/ackRules.ts",
@@ -59955,6 +59965,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/whatsappLog.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/admin-invite-user/behavior_test.ts",
     "field": "role",
     "value": "admin",
@@ -64569,6 +64585,14 @@
    {
     "file": "src/test/auth.test.ts",
     "name": "should subscribe to auth changes"
+   },
+   {
+    "file": "src/test/avisos-use-toast-visiveis.test.tsx",
+    "name": "avisos da fila do useToast"
+   },
+   {
+    "file": "src/test/avisos-use-toast-visiveis.test.tsx",
+    "name": "aviso emitido pelo useToast aparece na tela"
    },
    {
     "file": "src/test/base-donut-chart.test.tsx",
@@ -81156,6 +81180,7 @@
       "compara:src/hooks/useWhatsAppIntegrationPage.ts",
       "compara:src/pages/admin/IntegrationsHealthPage.tsx",
       "escreve:src/hooks/useWhatsAppIntegrationPage.ts",
+      "escreve:supabase/functions/_shared/whatsappLog.ts",
       "escreve:supabase/functions/siem-forwarder/index.ts"
      ],
      "dead_letter": [
@@ -90457,7 +90482,7 @@
   },
   "scripts/ai-context/gerar.mjs": {
    "path": "scripts/ai-context/gerar.mjs",
-   "lines": 924,
+   "lines": 939,
    "env": [
     "AI_CONTEXT_DIR",
     "AI_CONTEXT_PUBLICACAO",
@@ -109207,7 +109232,7 @@
   },
   "src/providers/AppProviders.tsx": {
    "path": "src/providers/AppProviders.tsx",
-   "lines": 32,
+   "lines": 36,
    "exports": [
     "const AppProviders"
    ]
@@ -110660,6 +110685,18 @@
     "Session Management",
     "should return null session when not authenticated",
     "should subscribe to auth changes"
+   ]
+  },
+  "src/test/avisos-use-toast-visiveis.test.tsx": {
+   "path": "src/test/avisos-use-toast-visiveis.test.tsx",
+   "lines": 43,
+   "is_test": true,
+   "rule_comments": [
+    "- `useToast` (`@/hooks/use-toast`), usada por 80 — e renderizada apenas por"
+   ],
+   "tests": [
+    "avisos da fila do useToast",
+    "aviso emitido pelo useToast aparece na tela"
    ]
   },
   "src/test/base-donut-chart.test.tsx": {
@@ -118016,6 +118053,41 @@
     "Um envelope com key vazia nao pode mascarar o id que vem depois."
    ]
   },
+  "supabase/functions/_shared/whatsappLog.ts": {
+   "path": "supabase/functions/_shared/whatsappLog.ts",
+   "lines": 99,
+   "exports": [
+    "type ClienteLog",
+    "interface MensagemEnviada",
+    "interface ResultadoEnvio",
+    "interface LinhaLog",
+    "function tipoDaMensagem",
+    "function conteudoDaMensagem",
+    "function linhaDeLog",
+    "function registrarEnvios"
+   ],
+   "tables": [
+    {
+     "table": "whatsapp_message_logs",
+     "op": "insert"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "provider, entao falha de log nao pode virar erro de envio para quem chamou."
+   ],
+   "doc": "Registro dos envios de WhatsApp em `whatsapp_message_logs`. A tabela ja existia com ~480 linhas antigas (ultimo registro em 11/08/2026) e nenhum gravador no codigo: a `send-whatsapp` entregava a mensagem e nao gravava nada, entao o painel mostrava so historico e parecia funcionar. A montagem da linh …"
+  },
+  "supabase/functions/_shared/whatsappLog_test.ts": {
+   "path": "supabase/functions/_shared/whatsappLog_test.ts",
+   "lines": 115
+  },
   "supabase/functions/acknowledge-violation/ackRules.ts": {
    "path": "supabase/functions/acknowledge-violation/ackRules.ts",
    "lines": 122,
@@ -123824,7 +123896,7 @@
   },
   "supabase/functions/send-whatsapp/index.ts": {
    "path": "supabase/functions/send-whatsapp/index.ts",
-   "lines": 364,
+   "lines": 383,
    "tables": [
     {
      "table": "whatsapp_config",
@@ -123875,7 +123947,7 @@
     {
      "name": "WhatsAppMessageSchema",
      "kind": "object",
-     "body": "{ to: z.string().regex(/^\\+?[1-9]\\d{1,14}$/, \"Invalid phone number format\"), template_name: z.string().min(1).max(100).optional(), template_language: z.string().default(\"pt_BR\"), template_params: z.array(z.string()).optional(), message: z.string().min(1).max(4096).optional(), media_url: z.string().url().optional(), media_type: z.enum([\"image\", \"document\", \"video\", \"audio\"]).optional(), reply_to: z.string().optional(), }",
+     "body": "{ to: z.string().regex(/^\\+?[1-9]\\d{1,14}$/, \"Invalid phone number format\"), template_name: z.string().min(1).max(100).optional(), template_language: z.string().default(\"pt_BR\"), template_params: z.array(z.string()).optional(), message: z.string().min(1).max(4096).optional(), media_url: z.string().url().optional(), media_type: z.enum([\"image\", \"document\", \"video\", \"audio\"]).optional(), reply_to: z.string().optional(), // `whatsapp_message_logs.violation_id` tem FK para `security_violations` e // nunca podia ser preenchida: nenhum campo da requisicao chegava ate o log. violation_id: z.string().uuid().optional(), }",
      "refines": [
       "Either template_name or message is required"
      ],
@@ -126781,10 +126853,49 @@
   }
  },
  "git": {
-  "sha": "0869e45bca34b9f76ce2ee7f21d2280195256147",
+  "sha": "381421048150310571a4461d3572962dbed7ddcd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "381421048",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(ui): monta o Toaster da fila do useToast no AppProviders (#815)",
+    "files": [
+     "src/providers/AppProviders.tsx",
+     "src/test/avisos-use-toast-visiveis.test.tsx"
+    ]
+   },
+   {
+    "sha": "8a5af2df8",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(ci): atualiza hash obsoleto do tslib no deno.lock (#813)",
+    "files": [
+     "deno.lock"
+    ]
+   },
+   {
+    "sha": "37c12e30b",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(whatsapp): registra cada envio em whatsapp_message_logs (#801)",
+    "files": [
+     "supabase/functions/_shared/whatsappLog.ts",
+     "supabase/functions/_shared/whatsappLog_test.ts",
+     "supabase/functions/send-whatsapp/index.ts"
+    ]
+   },
+   {
+    "sha": "a9d3aaf52",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(contexto): detecta hook exportado sem consumidor, por export (#791)",
+    "files": [
+     "scripts/ai-context/gerar.mjs"
+    ]
+   },
    {
     "sha": "0869e45bc",
     "date": "2026-12-18",
@@ -127259,67 +127370,28 @@
      "supabase/functions/acknowledge-violation/index.ts",
      "supabase/functions/pending-employee-violations/index.ts"
     ]
-   },
-   {
-    "sha": "c33d953f4",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): health-check deixa de declarar detailed sem usar, quebrando o lint-ratchet (#754)",
-    "files": [
-     "supabase/functions/health-check/index.ts"
-    ]
-   },
-   {
-    "sha": "3b3f11442",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): status HTTP do health-check passa a refletir a saude real e token do Mapbox respeita a duracao pedida (#753)",
-    "files": [
-     "scripts/ci/prettier-baseline.json",
-     "supabase/functions/get-mapbox-token/index.ts",
-     "supabase/functions/get-mapbox-token/tokenRules.ts",
-     "supabase/functions/get-mapbox-token/tokenRules_test.ts",
-     "supabase/functions/health-check/healthRules.ts",
-     "supabase/functions/health-check/healthRules_test.ts",
-     "supabase/functions/health-check/index.ts"
-    ]
-   },
-   {
-    "sha": "4c4912c71",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): replay da DLQ mostra o motivo real da recusa e nao deixa mais o admin da A drenar a fila da B (#752)",
-    "files": [
-     "supabase/functions/slack-dlq-bulk-replay/index.ts",
-     "supabase/functions/slack-dlq-replay/index.ts",
-     "supabase/functions/slack-dlq-replay/replayRules.ts",
-     "supabase/functions/slack-dlq-replay/replayRules_test.ts"
-    ]
-   },
-   {
-    "sha": "bfcbef0a0",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(edges): evento de SIEM que vai para dead letter deixa de sair como sucesso verde (#751)",
-    "files": [
-     "supabase/functions/siem-forwarder/forwardRules.ts",
-     "supabase/functions/siem-forwarder/forwardRules_test.ts",
-     "supabase/functions/siem-forwarder/index.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "scripts/ci/prettier-baseline.json",
-    9
-   ],
    [
     "scripts/ci/eslint-baseline.json",
     8
    ],
    [
+    "scripts/ci/prettier-baseline.json",
+    8
+   ],
+   [
     "scripts/ci/orphan-baseline.json",
     4
+   ],
+   [
+    "src/providers/AppProviders.tsx",
+    2
+   ],
+   [
+    "deno.lock",
+    2
    ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
@@ -127358,10 +127430,6 @@
     2
    ],
    [
-    "supabase/functions/slack-dlq-bulk-replay/index.ts",
-    2
-   ],
-   [
     "supabase/functions/pending-employee-violations/index.ts",
     2
    ],
@@ -127383,10 +127451,6 @@
    ],
    [
     "supabase/functions/award-gamification-points/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/sync-whatsapp-templates/index.ts",
     2
    ]
   ]
