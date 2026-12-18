@@ -23,3 +23,13 @@ export function withCompanyScope<T>(query: T, scope: string | null): T {
   if (!scope) return query;
   return (query as unknown as { or: (filter: string) => T }).or(scope);
 }
+export async function callerCompanyId(
+  _admin: unknown,
+  ctx: { user: { id: string } | null; isServiceRole: boolean }
+): Promise<string | null> {
+  if (ctx.isServiceRole || !ctx.user) return null;
+  return state.companyId;
+}
+export function companyScope(companyId: string | null | undefined): string {
+  return companyId ? `company_id.is.null,company_id.eq.${companyId}` : "company_id.is.null";
+}
