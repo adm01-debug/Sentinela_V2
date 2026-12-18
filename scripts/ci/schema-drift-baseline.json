@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-17",
   "nota": "Objeto que existe no banco (types.ts e gerado dele) e nao tem CREATE em nenhuma migration. Cada entrada precisa de motivo; resolvido = escrever a migration de baseline (DDL + RLS) e remover a entrada daqui.",
   "tabelas": [
     {
@@ -14,10 +14,6 @@
     {
       "name": "employee_locations",
       "reason": "tabela viva sem produtor nem consumidor no repositorio (o produtor de cerca grava geofence_violations)"
-    },
-    {
-      "name": "gamification_leaderboard",
-      "reason": "tabela viva criada fora do repositorio e com RLS desabilitada (docs/agentes/banco.md:106); a policy criada em 20261122030000:24 nunca teve efeito porque nenhuma migration faz ENABLE ROW LEVEL SECURITY nela"
     },
     {
       "name": "geo_blocking_settings",
