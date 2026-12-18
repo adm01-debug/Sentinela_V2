@@ -259,6 +259,21 @@ const HOOK_FILES_BY_NAME = new Map();
 const localHooks = (hooks) => hooks.filter((h) => HOOK_FILES_BY_NAME.has(h));
 
 // ---------- hooks / composables ----------
+// Quem referencia cada nome de hook, por nome e não por arquivo: `usado_por`
+// conta o arquivo inteiro, então um export morto dentro de um arquivo cujos
+// outros exports são usados fica invisível — foi assim que useContatosEmpresa
+// e useTecnicasProduto passaram despercebidos.
+const FILES_BY_HOOK_NAME = new Map();
+for (const [f, d] of FILE) {
+  if (d.teste) continue;
+  for (const n of d.hooks) {
+    if (!FILES_BY_HOOK_NAME.has(n)) FILES_BY_HOOK_NAME.set(n, new Set());
+    FILES_BY_HOOK_NAME.get(n).add(f);
+  }
+}
+const consumidoresDoExport = (nome, arquivo) =>
+  [...(FILES_BY_HOOK_NAME.get(nome) || [])].filter((g) => g !== arquivo);
+
 const hooksOut = secao('hooks', () => {
   const out = [];
   for (const [f, d] of FILE) {
@@ -266,7 +281,7 @@ const hooksOut = secao('hooks', () => {
     const names = d.exports.filter((e) => /^use[A-Z]/.test(e));
     if (!names.length && !d.hook_arquivo) continue;
     for (const n of names) if (!HOOK_FILES_BY_NAME.has(n)) HOOK_FILES_BY_NAME.set(n, f);
-    out.push({ arquivo: f, hooks_exportados: names, linhas: d.linhas, dominio: dominioDe(f), tabelas: d.tabelas, rpcs: d.rpcs, edges: d.edges, hooks_internos: d.hooks.filter((h) => !names.includes(h)), canais_realtime: d.canais_realtime, usado_por: usedBy(f).length, usado_por_arquivos: cap(usedBy(f), 30), coberto_por_testes: 0 });
+    out.push({ arquivo: f, hooks_exportados: names, linhas: d.linhas, dominio: dominioDe(f), tabelas: d.tabelas, rpcs: d.rpcs, edges: d.edges, hooks_internos: d.hooks.filter((h) => !names.includes(h)), canais_realtime: d.canais_realtime, usado_por: usedBy(f).length, usado_por_arquivos: cap(usedBy(f), 30), exports_sem_uso: names.filter((n) => consumidoresDoExport(n, f).length === 0), consumidores_por_export: Object.fromEntries(names.map((n) => [n, cap(consumidoresDoExport(n, f), 10)])), coberto_por_testes: 0 });
   }
   return out.sort((a, b) => a.arquivo.localeCompare(b.arquivo));
 }, []);
