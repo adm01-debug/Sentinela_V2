@@ -365,3 +365,24 @@ apagamento pode ter removido — e, com o arquivo vazio, ela e no-op de qualquer
 dos dois caminhos apagou exige consulta em producao, que esta indisponivel nesta sessao (MCP do
 Supabase responde `UNAUTHORIZED_NO_AUTH_HEADER` e o endpoint `database/query` da API de gestao
 responde "does not have the necessary privileges"). **NAO VERIFICADO** qual caminho apagou.
+
+## Varredura das PRs fechadas sem merge (18/12/2026)
+
+Todas as 10 PRs fechadas sem merge entre #777 e #802 foram conferidas arquivo a arquivo contra
+`origin/main`. Nenhum trabalho de agente ficou de fora: o que nao esta na `main` esta em PR aberta.
+
+| PR   | branch                                         | conteudo         | evidencia                                                                                                                                                                                                             |
+| ---- | ---------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #777 | `copilot/fix-validacao-de-cpf-...-1228`        | na `main`        | `cpfPlausivel` com `/^(\d)\1{10}$/` em `supabase/functions/sync-fonte-externa/syncRules.ts:33-38`; 8 referencias em `syncRules_test.ts` (entrou pela #784)                                                            |
+| #778 | `copilot/feat-button-loading-nos-botoes-1227`  | na `main`        | `ButtonLoading` em `src/pages/CustomReportsPage.tsx`, `NotificationSettingsPage.tsx`, `ProfileSettingsPage.tsx` e no teste `src/components/ui/__tests__/button-loading.test.tsx` (entrou pela #785)                   |
+| #781 | `copilot/chore-baixa-baseline-lint-format-...` | obsoleta         | o baseline da PR **afrouxa** a regra: 256 arquivos / 606 issues contra 236 / 560 na `main`, com o mesmo `eslintConfigSha256`. A `main` ja e mais rigorosa                                                             |
+| #782 | `copilot/chore-veredito-a3-261217`             | na `main`        | `docs/auditoria/orfaos-src.md:287,308` ja traz o veredito A corrigido (entrou pela #780)                                                                                                                              |
+| #783 | `copilot/chore-para-de-cobrar-divida-paga-...` | obsoleta         | mesmo baseline da #781, mesma conclusao                                                                                                                                                                               |
+| #788 | `claude/fix-cpf-plausivel-sincronizacao-...`   | na `main`        | `src/lib/utils/__tests__/validation.test.ts` da `main` e superconjunto: mesmos 8 casos `isCPF`/`isCNPJ` mais dois comentarios explicando o regex antigo                                                               |
+| #789 | `claude/feat-button-loading-botoes-...`        | na `main`        | mesmos 4 arquivos da #778, ja com `ButtonLoading`                                                                                                                                                                     |
+| #790 | `claude/feat-fontes-contatos-tecnicas-...`     | **em PR aberta** | `useFontesEspelho.ts`, `FontesSincronizacaoPage.tsx` e `src/test/fontes-sincronizacao.test.tsx` sao **byte a byte identicos** aos da PR #786, que segue aberta. A funcionalidade nao esta na `main` — depende da #786 |
+| #792 | `claude/chore-deno-lock-hashes-esmsh-...`      | descartada       | fixa hash do `tslib` no `deno.lock` na medicao de uma maquina. Mesmo erro da #802 (fechada por mim pelo mesmo motivo): a divergencia e por PoP do CDN, nao do lock. A correcao certa e a #806                         |
+| #802 | `claude/fix-hash-tslib-deno-lock-...`          | descartada       | fechada por mim, com o motivo no comentario da propria PR                                                                                                                                                             |
+
+`src/utils/validation.ts`, alterado pela #777, nao existe mais: o arquivo virou
+`src/lib/utils/validation.ts`, que na `main` ja tem o regex corrigido (`linhas 37 e 55`).
