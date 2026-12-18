@@ -3,6 +3,8 @@ import {
   allowAll,
   bucketKey,
   consumeTieredRateLimit,
+  ipIsentoDeRateLimit,
+  limparMemoWhitelist,
   normalizePlan,
   tieredHeaders,
   toLimitResult,
@@ -158,4 +160,140 @@ Deno.test("consumeTieredRateLimit manda o balde e a empresa esperados", async ()
   assertEquals(args.p_bucket_key, "user:u1");
   assertEquals(args.p_endpoint, "ocr-screenshot");
   assertEquals(args.p_company_id, "c1");
+});
+
+// --- Isencao por IP (`whitelisted_ips.bypass_rate_limit`) ---------------------
+// O admin marcava "isento de rate limit" na tela e nada acontecia: a edge nunca
+// chamava `ip_bypasses_rate_limit`. Estes casos prendem o comportamento.
+
+Deno.test("ipIsentoDeRateLimit consulta o RPC com o IP e devolve a isencao", async () => {
+  limparMemoWhitelist();
+  let args: Record<string, unknown> = {};
+  const isento = await ipIsentoDeRateLimit(
+    {
+      rpc: (_fn: string, a?: Record<string, unknown>) => {
+        args = a ?? {};
+        return Promise.resolve({ data: true, error: null });
+      },
+    },
+    " 203.0.113.9 "
+  );
+  assertEquals(isento, true);
+  assertEquals(args.p_ip_address, "203.0.113.9");
+});
+
+Deno.test("ipIsentoDeRateLimit sem IP nao vai ao banco", async () => {
+  limparMemoWhitelist();
+  let chamou = false;
+  const rpc = () => {
+    chamou = true;
+    return Promise.resolve({ data: true, error: null });
+  };
+  assertEquals(await ipIsentoDeRateLimit({ rpc }, null), false);
+  assertEquals(await ipIsentoDeRateLimit({ rpc }, "   "), false);
+  assertEquals(chamou, false);
+});
+
+Deno.test("ipIsentoDeRateLimit falha fechada: erro de RPC nao isenta", async () => {
+  limparMemoWhitelist();
+  const isento = await ipIsentoDeRateLimit(
+    { rpc: () => Promise.resolve({ data: null, error: { message: "timeout" } }) },
+    "203.0.113.9"
+  );
+  assertEquals(isento, false);
+});
+
+Deno.test("ipIsentoDeRateLimit guarda no memo por 60 s e expira depois", async () => {
+  limparMemoWhitelist();
+  let idas = 0;
+  const cliente = {
+    rpc: () => {
+      idas += 1;
+      return Promise.resolve({ data: true, error: null });
+    },
+  };
+  const t0 = 1_000_000;
+  assertEquals(await ipIsentoDeRateLimit(cliente, "203.0.113.9", t0), true);
+  assertEquals(await ipIsentoDeRateLimit(cliente, "203.0.113.9", t0 + 59_000), true);
+  assertEquals(idas, 1);
+  assertEquals(await ipIsentoDeRateLimit(cliente, "203.0.113.9", t0 + 61_000), true);
+  assertEquals(idas, 2);
+});
+
+Deno.test("erro de RPC nao entra no memo", async () => {
+  limparMemoWhitelist();
+  let idas = 0;
+  const cliente = {
+    rpc: () => {
+      idas += 1;
+      return Promise.resolve({ data: null, error: { message: "timeout" } });
+    },
+  };
+  await ipIsentoDeRateLimit(cliente, "203.0.113.9", 1_000);
+  await ipIsentoDeRateLimit(cliente, "203.0.113.9", 1_001);
+  assertEquals(idas, 2);
+});
+
+Deno.test("consumeTieredRateLimit com IP isento nao consome balde", async () => {
+  limparMemoWhitelist();
+  const chamadas: string[] = [];
+  const r = await consumeTieredRateLimit(
+    {
+      rpc: (fn: string) => {
+        chamadas.push(fn);
+        if (fn === "ip_bypasses_rate_limit") {
+          return Promise.resolve({ data: true, error: null });
+        }
+        return Promise.resolve({ data: [{ allowed: false, hits: 99 }], error: null });
+      },
+    },
+    {
+      endpoint: "upload-recording-chunk",
+      kind: "agent",
+      id: "a1",
+      ipAddress: "203.0.113.9",
+      logViolation: true,
+    }
+  );
+  assertEquals(r.allowed, true);
+  assertEquals(r.source, "ip_whitelist");
+  assertEquals(chamadas, ["ip_bypasses_rate_limit"]);
+});
+
+Deno.test("consumeTieredRateLimit com IP nao isento segue consumindo normalmente", async () => {
+  limparMemoWhitelist();
+  const chamadas: string[] = [];
+  const r = await consumeTieredRateLimit(
+    {
+      rpc: (fn: string) => {
+        chamadas.push(fn);
+        if (fn === "ip_bypasses_rate_limit") {
+          return Promise.resolve({ data: false, error: null });
+        }
+        return Promise.resolve({
+          data: [{ allowed: true, hits: 1, max_requests: 30, plan: "free" }],
+          error: null,
+        });
+      },
+    },
+    { endpoint: "upload-recording-chunk", kind: "agent", id: "a1", ipAddress: "198.51.100.7" }
+  );
+  assertEquals(r.allowed, true);
+  assertEquals(r.source, "plan");
+  assertEquals(chamadas, ["ip_bypasses_rate_limit", "consume_rate_limit"]);
+});
+
+Deno.test("sem ipAddress o caminho antigo nao ganha ida extra ao banco", async () => {
+  limparMemoWhitelist();
+  const chamadas: string[] = [];
+  await consumeTieredRateLimit(
+    {
+      rpc: (fn: string) => {
+        chamadas.push(fn);
+        return Promise.resolve({ data: [{ allowed: true }], error: null });
+      },
+    },
+    { endpoint: "agent-collector", kind: "agent", id: "a1" }
+  );
+  assertEquals(chamadas, ["consume_rate_limit"]);
 });

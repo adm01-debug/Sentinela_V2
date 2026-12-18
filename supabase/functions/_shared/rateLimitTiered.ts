@@ -118,6 +118,61 @@ export interface ConsumeOptions {
    * barravam hoje registram; o resto nao polui a tabela.
    */
   logViolation?: boolean;
+  /**
+   * IP de origem. Quando informado e presente na whitelist com
+   * `bypass_rate_limit`, o request passa sem consumir balde.
+   */
+  ipAddress?: string | null;
+}
+
+/**
+ * Isencao de rate limit por IP (`whitelisted_ips.bypass_rate_limit`).
+ *
+ * Por que existe: o admin cadastra o IP em `src/hooks/useIPWhitelist.ts`, o
+ * banco ja tinha `ip_bypasses_rate_limit`, e nenhuma edge consultava — marcar
+ * "isento de rate limit" na tela nao tinha efeito nenhum.
+ *
+ * Memo de 60 s por IP para nao dobrar as idas ao banco no caminho quente: o
+ * preco e que remover um IP da whitelist pode levar ate 60 s para valer.
+ */
+const MEMO_WHITELIST_MS = 60_000;
+const MEMO_WHITELIST_MAX = 500;
+const memoWhitelist = new Map<string, { isento: boolean; ate: number }>();
+
+/** Zera o memo. Usado pelos testes e util em caso de rotacao de whitelist. */
+export function limparMemoWhitelist(): void {
+  memoWhitelist.clear();
+}
+
+/**
+ * `true` quando o IP esta isento. **Falha fechada**: erro de RPC devolve
+ * `false` (sem isencao) — ao contrario do fail-open do consumo, aqui errar para
+ * o lado permissivo significaria liberar o limite para qualquer um durante a
+ * instabilidade.
+ */
+export async function ipIsentoDeRateLimit(
+  supabase: RpcCapable,
+  ip: string | null | undefined,
+  agoraMs: number = Date.now()
+): Promise<boolean> {
+  const chave = (ip ?? "").trim();
+  if (!chave) return false;
+
+  const emCache = memoWhitelist.get(chave);
+  if (emCache && emCache.ate > agoraMs) return emCache.isento;
+
+  const { data, error } = await supabase.rpc("ip_bypasses_rate_limit", {
+    p_ip_address: chave,
+  });
+  if (error) {
+    console.error("[rateLimitTiered] ip_bypasses_rate_limit falhou, sem isencao:", error.message);
+    return false;
+  }
+
+  const isento = data === true;
+  if (memoWhitelist.size >= MEMO_WHITELIST_MAX) memoWhitelist.clear();
+  memoWhitelist.set(chave, { isento, ate: agoraMs + MEMO_WHITELIST_MS });
+  return isento;
 }
 
 /**
@@ -130,6 +185,12 @@ export async function consumeTieredRateLimit(
 ): Promise<TieredLimitResult> {
   const endpoint = (opts.endpoint ?? "").trim() || "default";
   const key = bucketKey(opts.kind, opts.id);
+
+  // Isencao por IP antes de tocar no balde: quem esta na whitelist nao consome
+  // cota nem aparece como violacao.
+  if (opts.ipAddress && (await ipIsentoDeRateLimit(supabase, opts.ipAddress))) {
+    return { ...allowAll(), source: "ip_whitelist" };
+  }
 
   const { data, error } = await supabase.rpc("consume_rate_limit", {
     p_bucket_key: key,
