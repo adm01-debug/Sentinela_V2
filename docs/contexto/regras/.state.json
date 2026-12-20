@@ -2,14 +2,14 @@
  "facts_hash": "b358cee3764e3961",
  "sha": "a6dcabcb91a0206b707b575b9cc4e00e13062414",
  "version": "1.3.2",
- "render_hash": "01c49da897cb38c7",
+ "render_hash": "7b7e695001b50073",
  "artifacts": {
-  "07-REGRAS-DE-NEGOCIO.md": "a4996eb71c9c71f7ff0ebf575c04288e1554d8167aeb23c107b389c0dbf9612b",
-  "10-ACESSO-E-SEGURANCA.md": "84fbe9aa53c5b11c3a536891a0dc58075a84947e2d9590a3fab4e9e43910f64d",
-  "11-GLOSSARIO-E-LACUNAS.md": "0b075d1da1448b35008bdd13f267669133a6d769180907ad19e35972ddc1b219",
-  "context.json": "a154269fde2b655adba95d00a4de5199ca0b651b8754cfa1c9373f4b1a2dd942",
-  "manifest.json": "a0de835390381d279c9ee8ddaf6f4fb3da63e8d235efad837da90b3635695a52"
+  "07-REGRAS-DE-NEGOCIO.md": "cd8b0ec158781038cbfc674ce66347569351d036aeaa32a9a317e52fdb16bac0",
+  "10-ACESSO-E-SEGURANCA.md": "fc1db329b412f0812c0855a4bcf5e5b851818b34c82f2d0f5ea6920b9a55b1f5",
+  "11-GLOSSARIO-E-LACUNAS.md": "91d8ec52858ae8d5514f8875247b812bc8049289877364eec1d6e1f0eafce951",
+  "context.json": "1a936f815515c62abc60410721defefb24ebaad8ab4a5c5cc7958f5d9d4b9d71",
+  "manifest.json": "7eab37db9e0237e69ffa8d4f73719ef6f9ce5fcb33c9a369f0785fcefa39ff92"
  },
  "pointers": null,
- "generated_at": "2026-12-20 21:44 UTC"
+ "generated_at": "2026-12-20 22:19 UTC"
 }
