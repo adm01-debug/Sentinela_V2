@@ -25,7 +25,7 @@
       "is_default": true,
       "name": "main",
       "persistent": false,
-      "status": "CREATING_PROJECT"
+      "status": "RUNNING_MIGRATIONS"
     }
   ],
   "custom_hostname": null,
