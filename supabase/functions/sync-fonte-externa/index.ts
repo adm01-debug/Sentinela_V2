@@ -342,15 +342,24 @@ async function sincronizarDepartamentoPessoal(
   origem: Cliente,
   destino: Cliente
 ): Promise<Resultado> {
-  const { data: colaboradores, error } = await origem.from("vw_colaboradores_completo").select("*");
-  if (error) throw new Error(`DP vw_colaboradores_completo: ${error.message}`);
+  // Paginado como as outras fontes: o Supabase corta a resposta em 1.000 linhas
+  // e a view nao tem `deleted_at` para filtrar. Sem isso, a partir do 1.001o
+  // colaborador o resto do DP sumiria do espelho sem nenhum erro. Ordena por
+  // `id` (unico): pela chave nao-unica `nome_completo` o `gt` da pagina seguinte
+  // pularia nomes repetidos na fronteira.
+  const colaboradores = await lerPaginado<Record<string, unknown>>(
+    origem,
+    "vw_colaboradores_completo",
+    "*",
+    "id"
+  );
 
   // A view tem 11 colunas: nao existe telefone, foto nem data de desligamento.
   // Cargo e departamento chegam como cargo_nome e departamento_nome.
   const sincronizadoEm = new Date().toISOString();
   const linhas: Array<Record<string, unknown>> = [];
   let ignorados = 0;
-  for (const c of (colaboradores ?? []) as Array<Record<string, unknown>>) {
+  for (const c of colaboradores) {
     const origemId = c.id as string | undefined;
     const nome = c.nome_completo as string | undefined;
     if (!origemId || !nome) {
@@ -376,7 +385,7 @@ async function sincronizarDepartamentoPessoal(
   const escrita = await gravarEmLotes(destino, "colaboradores_espelho", linhas);
 
   return {
-    lidos: colaboradores?.length ?? 0,
+    lidos: colaboradores.length,
     gravados: escrita.gravados,
     ignorados: ignorados + escrita.ignorados,
     detalhes: { colaboradores: escrita.gravados, lotes_falhos: escrita.lotesFalhos },
