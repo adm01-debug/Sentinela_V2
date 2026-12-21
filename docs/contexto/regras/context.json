@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "75e548a6b0608bf2a9f6bba1b83bac07c1f889e3",
+  "sha": "e23fae281c5462eb7480f46251a31a74a937d6f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-21 11:18 UTC",
-  "files_total": 1856,
+  "generated_at": "2026-12-21 11:44 UTC",
+  "files_total": 1857,
   "code_files": 1493,
   "code_lines": 242780
  },
@@ -130439,10 +130439,28 @@
   }
  },
  "git": {
-  "sha": "75e548a6b0608bf2a9f6bba1b83bac07c1f889e3",
+  "sha": "e23fae281c5462eb7480f46251a31a74a937d6f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "e23fae281",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): mede o particionamento no banco e recomenda encerrar (#836)",
+    "files": [
+     "docs/pendencias/2026-12-21-particionamento-medicao.md"
+    ]
+   },
+   {
+    "sha": "7e28d24ac",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha a pendencia de paridade entre edges deployadas e a main (#835)",
+    "files": [
+     "docs/auditoria/bitrix24-dependencias.md"
+    ]
+   },
    {
     "sha": "75e548a6b",
     "date": "2026-12-21",
@@ -130765,109 +130783,12 @@
      "docs/auditoria/orfaos-src.json",
      "docs/auditoria/orfaos-src.md"
     ]
-   },
-   {
-    "sha": "6fe352b4d",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "chore: remove seis arquivos mortos que duplicavam o debounce (#779)",
-    "files": [
-     ".env.example",
-     ".github/workflows/ci.yml",
-     "deno.lock",
-     "scripts/ci/check-edge-error-exposure.unit.mjs",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/orphan-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/Breadcrumbs.tsx",
-     "src/components/data-display/DataTable.tsx",
-     "src/components/data-display/VirtualList.tsx",
-     "src/components/ui/Code.tsx",
-     "src/components/ui/LoadingOverlay.tsx",
-     "src/components/ui/SimpleDataTable.tsx",
-     "src/components/ui/Spinner.tsx",
-     "src/components/ui/__tests__/loading-exports.test.tsx",
-     "src/components/ui/__tests__/state-stubs.test.tsx",
-     "src/components/ui/index.ts",
-     "src/components/ui/micro/AnimatedButton.tsx",
-     "src/components/ui/micro/AnimatedEffects.tsx",
-     "src/components/ui/micro/Ripple.tsx",
-     "src/components/ui/micro/VisualEffects.tsx",
-     "src/components/ui/progress.tsx",
-     "src/components/ui/progress/CircularProgress.tsx",
-     "src/components/ui/progress/LinearProgress.tsx",
-     "src/components/ui/progress/RadialProgress.tsx",
-     "src/components/ui/progress/SegmentedProgress.tsx",
-     "src/components/ui/progress/StepProgress.tsx",
-     "src/hooks/google-analytics.ts",
-     "src/hooks/use-mobile.tsx",
-     "src/hooks/useFormContext.ts",
-     "src/hooks/useInfiniteQuery.ts",
-     "src/hooks/useMutation.ts",
-     "src/hooks/useQuery.ts",
-     "src/hooks/useQueryClient.ts",
-     "src/hooks/useReducedMotion.ts",
-     "src/hooks/useSearchParams.ts",
-     "src/hooks/useTheme.ts",
-     "src/hooks/useToast.ts",
-     "src/hooks/useTranslation.ts",
-     "src/lib/utils.ts",
-     "src/lib/utils/browser.ts",
-     "src/lib/utils/date.ts",
-     "src/lib/utils/debounce.ts",
-     "src/lib/utils/identity.ts",
-     "src/lib/utils/index.ts",
-     "src/lib/utils/noop.ts",
-     "src/lib/utils/number.ts",
-     "src/lib/utils/once.ts",
-     "src/lib/utils/string.ts",
-     "src/lib/utils/throttle.ts",
-     "src/lib/utils/validation.ts",
-     "src/providers/AnalyticsProvider.tsx",
-     "src/providers/AppProviders.tsx",
-     "src/providers/FeatureFlagsProvider.tsx",
-     "src/providers/QueryProvider.tsx",
-     "src/providers/index.tsx",
-     "src/utils/browser.ts",
-     "src/utils/date.ts",
-     "src/utils/number.ts",
-     "src/utils/string.ts",
-     "src/utils/validation.ts",
-     "supabase/functions/admin-invite-user/test_stubs/zod.ts",
-     "supabase/functions/admin-remove-user/test_stubs/zod.ts",
-     "supabase/functions/agent-collector/behavior_test.ts",
-     "supabase/functions/analyze-activity/index.ts",
-     "supabase/functions/analyze-activity/test_stubs/zod.ts",
-     "supabase/functions/delete-user-data/test_stubs/zod.ts",
-     "supabase/functions/mobile-collector/mobileRules.ts",
-     "supabase/functions/ocr-screenshot/behavior_test.ts",
-     "supabase/functions/ocr-screenshot/index.ts",
-     "supabase/functions/predict-anomaly/test_stubs/zod.ts"
-    ]
-   },
-   {
-    "sha": "45326616f",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat: troca o texto Carregando por skeleton nas telas de tabela (#776)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/skeletons/__tests__/table-skeletons.test.tsx",
-     "src/pages/AttendancePage.tsx",
-     "src/pages/TimesheetsPage.tsx",
-     "src/pages/admin/ueba/UEBADashboardPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/ci/eslint-baseline.json",
-    3
-   ],
-   [
-    "deno.lock",
-    3
+    "docs/auditoria/bitrix24-dependencias.md",
+    2
    ],
    [
     "docs/pendencias/_linha-de-base.md",
@@ -130882,27 +130803,7 @@
     2
    ],
    [
-    "scripts/ci/orphan-baseline.json",
-    2
-   ],
-   [
-    "supabase/functions/admin-invite-user/test_stubs/zod.ts",
-    2
-   ],
-   [
-    "supabase/functions/admin-remove-user/test_stubs/zod.ts",
-    2
-   ],
-   [
-    "supabase/functions/analyze-activity/test_stubs/zod.ts",
-    2
-   ],
-   [
-    "supabase/functions/delete-user-data/test_stubs/zod.ts",
-    2
-   ],
-   [
-    "supabase/functions/predict-anomaly/test_stubs/zod.ts",
+    "deno.lock",
     2
    ],
    [
@@ -130914,15 +130815,7 @@
     2
    ],
    [
-    "src/providers/AppProviders.tsx",
-    2
-   ],
-   [
-    "scripts/ci/prettier-baseline.json",
-    2
-   ],
-   [
-    "docs/auditoria/bitrix24-dependencias.md",
+    "docs/pendencias/2026-12-21-particionamento-medicao.md",
     1
    ],
    [
@@ -130939,6 +130832,38 @@
    ],
    [
     "scripts/sql-tests/filtro-padrao-unico.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql",
+    1
+   ],
+   [
+    "src/hooks/useGeoBlocking.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
+    1
+   ],
+   [
+    "supabase/functions/sync-fonte-externa/syncRules.ts",
+    1
+   ],
+   [
+    "supabase/functions/sync-fonte-externa/syncRules_test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261218120000_contato_sem_empresa_no_espelho.sql",
+    1
+   ],
+   [
+    "scripts/ci/eslint-baseline.json",
+    1
+   ],
+   [
+    "scripts/ci/schema-drift-baseline.json",
     1
    ]
   ]
