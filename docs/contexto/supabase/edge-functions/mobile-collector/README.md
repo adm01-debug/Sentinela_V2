@@ -4,9 +4,9 @@
 |---|---|
 | nome | mobile-collector |
 | status | ACTIVE |
-| versão | 561 |
+| versão | 562 |
 | verify_jwt | sim |
-| entrypoint | file:///app/supabase/functions/mobile-collector/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1563ab55-804d-4c19-800d-c73c95d63d3a_562/source/supabase/functions/mobile-collector/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/mobile-collector |
 | fonte no repo | `supabase/functions/mobile-collector/` |
