@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8cc63a601b442153d9fae3b1e2da1700c84722fa",
+  "sha": "bdaa01eb5b60c9bb0278a9589e2be5975572a806",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-21 16:29 UTC",
+  "generated_at": "2026-12-21 17:03 UTC",
   "files_total": 1859,
   "code_files": 1495,
   "code_lines": 242933
@@ -130452,10 +130452,19 @@
   }
  },
  "git": {
-  "sha": "8cc63a601b442153d9fae3b1e2da1700c84722fa",
+  "sha": "bdaa01eb5b60c9bb0278a9589e2be5975572a806",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "bdaa01eb5",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): linha de base com o estado medido em 21/12/2026 (#841)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "8cc63a601",
     "date": "2026-12-21",
@@ -130787,20 +130796,13 @@
     "files": [
      "deno.lock"
     ]
-   },
-   {
-    "sha": "37c12e30b",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(whatsapp): registra cada envio em whatsapp_message_logs (#801)",
-    "files": [
-     "supabase/functions/_shared/whatsappLog.ts",
-     "supabase/functions/_shared/whatsappLog_test.ts",
-     "supabase/functions/send-whatsapp/index.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/pendencias/_linha-de-base.md",
+    3
+   ],
    [
     "docs/auditoria/bitrix24-dependencias.md",
     3
@@ -130815,10 +130817,6 @@
    ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
-    2
-   ],
-   [
-    "docs/pendencias/_linha-de-base.md",
     2
    ],
    [
