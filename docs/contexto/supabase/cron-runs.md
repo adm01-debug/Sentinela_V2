@@ -25,27 +25,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-21 12:15:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 12:00:00 | succeeded | 0.01 | 1 row |
 | 2026-12-21 11:45:00 | succeeded | 0.03 | 1 row |
-| 2026-12-21 11:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 11:15:00 | succeeded | 0.01 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-21 12:05:00 | succeeded | 0.03 | 1 row |
 | 2026-12-21 11:35:00 | succeeded | 0.02 | 1 row |
 | 2026-12-21 11:05:00 | succeeded | 0.01 | 1 row |
-| 2026-12-21 10:35:00 | succeeded | 0.02 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-21 12:20:00 | succeeded | 0.07 | 1 row |
 | 2026-12-21 11:20:00 | succeeded | 0.02 | 1 row |
 | 2026-12-21 10:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 09:20:00 | succeeded | 0.02 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -68,9 +68,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 11:47:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 11:42:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 11:37:00 | succeeded | 0.01 | 1 row |
+| 2026-12-21 12:22:00 | succeeded | 0.06 | 1 row |
+| 2026-12-21 12:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 12:12:00 | succeeded | 0.06 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
@@ -86,18 +86,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-21 12:17:00 | succeeded | 0.02 | 1 row |
 | 2026-12-21 06:17:00 | succeeded | 0.01 | 1 row |
 | 2026-12-21 00:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-20 18:17:00 | succeeded | 0.02 | 1 row |
 
 
 ## 44 · sync-dp-every-6h
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-21 12:22:00 | succeeded | 0.06 | 1 row |
 | 2026-12-21 06:22:00 | succeeded | 0.12 | 1 row |
 | 2026-12-21 00:22:00 | succeeded | 0.07 | 1 row |
-| 2026-12-20 18:22:00 | succeeded | 0.02 | 1 row |
 
 
 ## 45 · sync-promo-gifts-every-6h
