@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "bdaa01eb5b60c9bb0278a9589e2be5975572a806",
+  "sha": "b4495e250c04adc4fb257c598f84f0a51d7b4b6c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-21 17:03 UTC",
+  "generated_at": "2026-12-21 18:39 UTC",
   "files_total": 1859,
   "code_files": 1495,
   "code_lines": 242933
@@ -130452,10 +130452,21 @@
   }
  },
  "git": {
-  "sha": "bdaa01eb5b60c9bb0278a9589e2be5975572a806",
+  "sha": "b4495e250c04adc4fb257c598f84f0a51d7b4b6c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "b4495e250",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore(deps): fixa prettier em 3.10.3 e regenera o baseline de formatacao (#842)",
+    "files": [
+     "package-lock.json",
+     "package.json",
+     "scripts/ci/prettier-baseline.json"
+    ]
+   },
    {
     "sha": "bdaa01eb5",
     "date": "2026-12-21",
@@ -130787,15 +130798,6 @@
      "src/providers/AppProviders.tsx",
      "src/test/avisos-use-toast-visiveis.test.tsx"
     ]
-   },
-   {
-    "sha": "8a5af2df8",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(ci): atualiza hash obsoleto do tslib no deno.lock (#813)",
-    "files": [
-     "deno.lock"
-    ]
    }
   ],
   "hot_files": [
@@ -130820,8 +130822,16 @@
     2
    ],
    [
-    "deno.lock",
-    2
+    "package-lock.json",
+    1
+   ],
+   [
+    "package.json",
+    1
+   ],
+   [
+    "scripts/ci/prettier-baseline.json",
+    1
    ],
    [
     "docs/AUDITORIA_ENTERPRISE_SENTINELA.md",
@@ -130869,14 +130879,6 @@
    ],
    [
     "scripts/sql-tests/filtro-padrao-unico.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql",
-    1
-   ],
-   [
-    "src/hooks/useGeoBlocking.ts",
     1
    ]
   ]
