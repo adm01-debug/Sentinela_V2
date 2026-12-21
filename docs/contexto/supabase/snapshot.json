@@ -73003,19 +73003,19 @@
   },
   "errors": [
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "server"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "schemas"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "tables"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "columns"
     },
     {
@@ -73027,7 +73027,7 @@
       "section": "indexes"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "views"
     },
     {
@@ -73039,7 +73039,7 @@
       "section": "triggers"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "policies"
     },
     {
@@ -73047,7 +73047,7 @@
       "section": "types"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "extensions"
     },
     {
@@ -73075,35 +73075,35 @@
       "section": "queues"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "migrations"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "storage"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "vault"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "foreign_servers"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "webhooks"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "lints"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "cron_runs"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "table_stats"
     },
     {
@@ -73111,15 +73111,15 @@
       "section": "index_stats"
     },
     {
-      "error": "Management API 502: error code: 502",
+      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
       "section": "db_stats"
     },
     {
-      "error": "HTTP 502 em /projects/jgnmwvzephsozsqmcpzb",
+      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb",
       "section": "api.project"
     },
     {
-      "error": "HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/functions",
+      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/functions",
       "section": "api.edge_functions"
     },
     {
@@ -73127,7 +73127,7 @@
       "section": "api.secrets"
     },
     {
-      "error": "HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/config/auth",
+      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/config/auth",
       "section": "api.auth_config"
     },
     {
@@ -73147,23 +73147,23 @@
       "section": "api.storage_config"
     },
     {
-      "error": "HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/network-restrictions",
+      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/network-restrictions",
       "section": "api.network_restrictions"
     },
     {
-      "error": "HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/ssl-enforcement",
+      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/ssl-enforcement",
       "section": "api.ssl_enforcement"
     },
     {
-      "error": "HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/custom-hostname",
+      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/custom-hostname",
       "section": "api.custom_hostname"
     },
     {
-      "error": "HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/branches",
+      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/branches",
       "section": "api.branches"
     },
     {
-      "error": "HTTP 502 em /projects/jgnmwvzephsozsqmcpzb/database/backups",
+      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/database/backups",
       "section": "api.backups"
     },
     {
