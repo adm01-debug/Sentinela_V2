@@ -60,8 +60,20 @@ somente-leitura para autenticados. Nenhuma dessas fontes é o Bitrix.
 
 ## Pendências que nascem desta auditoria (fora do escopo Bitrix)
 
-1. `MEDICOES-3.md` M067: o Sentinela lê o Departamento Pessoal com chave de administrador e a cópia do Singu
-   precisa de paginação. Isso é integração com sistemas próprios, não Bitrix — tratado em frente separada.
+1. `MEDICOES-3.md` M067 — integração Sentinela ↔ Departamento Pessoal (sistemas próprios, não Bitrix):
+   - **Paginação:** ~~a cópia do Singu precisa de paginação e o DP lê sem paginar~~ **Resolvido em
+     21/12/2026.** O Singu já lia por `lerPaginado` (500 por página); o DP fazia `select("*")` direto em
+     `vw_colaboradores_completo`, que o Supabase corta em 1.000 linhas sem erro (do 1.001º colaborador em
+     diante o espelho ficaria incompleto em silêncio). Corrigido na #837, ordenando por `id` (único — por
+     `nome_completo`, repetido, o `gt` da página seguinte pularia nomes empatados) e travado por
+     `supabase/functions/sync-fonte-externa/contract_test.ts`.
+   - **Chave de administrador → `colaboradores-api` (RB-006):** **bloqueado do lado do DP.** A edge
+     `colaboradores-api` está publicada em `frjbfeamybqsejlvmqbl`, mas responde
+     `HTTP 500 {"erro":"sem_segredo"}`: `DP_COLABORADORES_API_SECRETS` não está configurado no projeto do DP,
+     e o Sentinela também não tem `DP_COLABORADORES_API_SECRET`. Pedido registrado no mural para o chat do DP
+     provisionar um segredo por consumidor. Só depois disso a leitura assinada substitui `DP_SERVICE_KEY`
+     (hoje com acesso total ao banco do DP, não só ao recorte público de nome/e-mail corporativo/cargo/
+     departamento/status).
 2. ~~Não foi comparado o código-fonte deployado nas 59 funções com a `main` byte a byte.~~ **Resolvido em
    21/12/2026:** o `.github/workflows/deploy.yml` publica **todas** as funções de `supabase/functions` a cada
    push na `main`, e a Management API mostra as 59 funções com `updated_at` idêntico (21/12 10:49, o deploy do
