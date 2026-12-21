@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a6dcabcb91` · branch `main` · 2026-12-21 10:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `75e548a6b0` · branch `main` · 2026-12-21 10:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3157,7 +3157,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2551 testes em 214 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2553 testes em 215 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3374,6 +3374,7 @@ _nenhum item encontrado_
 | `e2e/not-found.spec.ts` | 2 | rota inexistente mostra a pagina 404 · 404 oferece caminho de volta para o dashboard |
 | `src/test/avisos-use-toast-visiveis.test.tsx` | 2 | avisos da fila do useToast · aviso emitido pelo useToast aparece na tela |
 | `src/test/header-help-center.test.tsx` | 2 | Header - central de ajuda alcancavel · o menu do usuario abre a central de ajuda em /help |
+| `src/test/sem-bitrix24.test.ts` | 2 | dependência de Bitrix24 · não há referência a Bitrix em src/, supabase/functions ou docs/ |
 | `e2e/a11y.spec.ts` | 1 | acessibilidade: ${tela.nome} |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

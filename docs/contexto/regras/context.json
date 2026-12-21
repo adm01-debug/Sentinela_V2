@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a6dcabcb91a0206b707b575b9cc4e00e13062414",
+  "sha": "75e548a6b0608bf2a9f6bba1b83bac07c1f889e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-21 10:44 UTC",
-  "files_total": 1854,
-  "code_files": 1492,
-  "code_lines": 242723
+  "generated_at": "2026-12-21 10:51 UTC",
+  "files_total": 1856,
+  "code_files": 1493,
+  "code_lines": 242780
  },
  "version": "1.3.2",
- "facts_hash": "b358cee3764e3961",
+ "facts_hash": "01fa549d8403b1f8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 739,
+   ".ts": 740,
    ".tsx": 497,
    ".sql": 202,
    ".mjs": 40,
@@ -37980,8 +37980,8 @@
   },
   {
    "module": "src/test",
-   "files": 148,
-   "lines": 24425,
+   "files": 149,
+   "lines": 24482,
    "tables": [
     "application_rules",
     "badges",
@@ -73962,6 +73962,14 @@
    {
     "file": "src/test/security-score.test.ts",
     "name": "returns Crítico for < 40"
+   },
+   {
+    "file": "src/test/sem-bitrix24.test.ts",
+    "name": "dependência de Bitrix24"
+   },
+   {
+    "file": "src/test/sem-bitrix24.test.ts",
+    "name": "não há referência a Bitrix em src/, supabase/functions ou docs/"
    },
    {
     "file": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
@@ -116896,6 +116904,15 @@
     "returns Crítico for < 40"
    ]
   },
+  "src/test/sem-bitrix24.test.ts": {
+   "path": "src/test/sem-bitrix24.test.ts",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "dependência de Bitrix24",
+    "não há referência a Bitrix em src/, supabase/functions ou docs/"
+   ]
+  },
   "src/test/sessao-ao-vivo-alcancavel.test.tsx": {
    "path": "src/test/sessao-ao-vivo-alcancavel.test.tsx",
    "lines": 295,
@@ -130422,10 +130439,20 @@
   }
  },
  "git": {
-  "sha": "a6dcabcb91a0206b707b575b9cc4e00e13062414",
+  "sha": "75e548a6b0608bf2a9f6bba1b83bac07c1f889e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "75e548a6b",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): registra ausência de dependência de Bitrix24 e adiciona guarda (#834)",
+    "files": [
+     "docs/auditoria/bitrix24-dependencias.md",
+     "src/test/sem-bitrix24.test.ts"
+    ]
+   },
    {
     "sha": "a6dcabcb9",
     "date": "2026-12-18",
@@ -130831,28 +130858,11 @@
      "src/pages/TimesheetsPage.tsx",
      "src/pages/admin/ueba/UEBADashboardPage.tsx"
     ]
-   },
-   {
-    "sha": "e7f619ecc",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat: usa os skeletons orfaos nas telas de horas e projetos (#775)",
-    "files": [
-     "scripts/ci/orphan-baseline.json",
-     "src/components/skeletons/__tests__/skeletons.test.tsx",
-     "src/components/skeletons/index.ts",
-     "src/pages/HoursTrackingPage.tsx",
-     "src/pages/ProjectsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/ci/eslint-baseline.json",
-    3
-   ],
-   [
-    "scripts/ci/orphan-baseline.json",
     3
    ],
    [
@@ -130869,6 +130879,10 @@
    ],
    [
     "src/components/ui/__tests__/button-loading.test.tsx",
+    2
+   ],
+   [
+    "scripts/ci/orphan-baseline.json",
     2
    ],
    [
@@ -130908,6 +130922,14 @@
     2
    ],
    [
+    "docs/auditoria/bitrix24-dependencias.md",
+    1
+   ],
+   [
+    "src/test/sem-bitrix24.test.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql",
     1
    ],
@@ -130917,14 +130939,6 @@
    ],
    [
     "scripts/sql-tests/filtro-padrao-unico.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql",
-    1
-   ],
-   [
-    "src/hooks/useGeoBlocking.ts",
     1
    ]
   ]
