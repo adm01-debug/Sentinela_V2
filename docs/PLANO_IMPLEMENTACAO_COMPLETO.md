@@ -442,6 +442,17 @@ Idiomas atuais: pt-BR, en-US, es-ES
 alguem que parou no meio. A tabela de `MÉTRICAS DE SUCESSO` e as estimativas de horas ficam como
 historico.
 
+### Outros documentos com caixas `- [ ]` (conferidos em 21/12/2026)
+
+| Documento | Veredito |
+| --- | --- |
+| `docs/SECURITY_AUDIT.md` | template generico; recebeu tabela de veredito medido (MFA, RLS 188 habilitacoes, `agent_keys`, retencao, CodeQL/npm audit/Snyk) e a lista de ferramentas falsas (SonarQube/ZAP/Trivy) foi removida |
+| `docs/DEPENDENCY_UPDATES.md` | lista historica; metade ja feita no `main`, secao Mobile App nao existe; aviso inserido |
+| `docs/AUDITORIA_ENTERPRISE_SENTINELA.md` | linha "App Mobile Nativo" marcada como NAO EXISTE (ver `docs/MOBILE_APP.md`); SSO/SAML esclarecido (config do Supabase Auth, sem codigo) |
+| `docs/MOBILE_APP.md` | ja estava correto e honesto (diz que o app nao existe) |
+| `docs/ROADMAP_Q1_2026.md` | story map real, com tabela de bloqueios do dono (Apple Developer, hardware, APT/YUM) |
+| `docs/CODE_REVIEW.md`, `docs/RELEASE_PROCESS.md`, `docs/DISASTER_RECOVERY.md`, `docs/INCIDENT_RESPONSE.md`, `docs/PROMPT_CONTINUACAO_v14.md` | templates/runbooks genericos, nao sao fila de trabalho |
+
 ## ✅ CHECKLIST DE IMPLEMENTAÇÃO
 
 **Nota de governanca (21/12/2026).** O checklist abaixo e **historico**: ele foi escrito em 09/01/2026 e

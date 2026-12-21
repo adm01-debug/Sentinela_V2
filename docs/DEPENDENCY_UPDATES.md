@@ -1,5 +1,24 @@
 # Dependency Update Status
 
+## AVISO — documento historico (conferido em 21/12/2026)
+
+Esta lista nao reflete o `main`. Conferido no `origin/main`:
+
+- **Ja feito**: `sonner ^2.0.8` (lista pedia 2.0.7), `recharts ^3.11.3` (pedia 3.6.0),
+  `@radix-ui/react-navigation-menu ^1.4.1` (pedia 1.2.14), `@radix-ui/react-switch ^1.4.1` (pedia 1.2.6).
+- **Ja feito no CI/CD**: `actions/checkout` e `actions/setup-node` estao em **v7** (a lista pedia 6),
+  `treosh/lighthouse-ci-action` esta em **v13.8.0** (a lista pedia 12).
+- **Nao existe**: a secao "Mobile App" (expo / react-native) — ver `docs/MOBILE_APP.md`; o app mobile nao
+  existe no repositorio.
+- **Desktop agent**: `electron ^28.1.0`, `electron-store ^8.2.0`, `uuid ^9.0.0`, `@types/uuid ^9.0.7` —
+  ainda nas versoes da lista (atualizacao real, mas e major de Electron: decidir antes de pular 28 -> 39).
+- **Quem cuida hoje**: PRs do Dependabot (abertas no repo), nao esta lista.
+
+Os scripts `scripts/update-deps.sh`, `scripts/update-desktop-deps.sh` e `scripts/update-mobile-deps.sh`
+existem, mas o de mobile nao tem sobre o que rodar (nao ha app mobile).
+
+---
+
 ## Pending Updates (from Dependabot)
 
 ### Main App

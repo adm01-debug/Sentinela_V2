@@ -42,18 +42,25 @@ Security audit procedures and checklists.
 - [ ] Code security review
 - [ ] Input validation
 
-## Tools
+## Veredito medido no repositorio (21/12/2026)
 
-- **SonarQube**: Static analysis
-- **Snyk**: Dependency scanning
-- **OWASP ZAP**: Dynamic testing
-- **Trivy**: Container scanning
+O checklist acima e um **template generico** — as caixas nunca foram preenchidas por ninguem e
+nao descrevem o Sentinela. O que o repositorio tem de fato, com a evidencia:
 
-## Reporting
+| Item do checklist            | Estado | Evidencia no `main`                                                                                              |
+| ---------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
+| 2FA                          | existe | `src/guards/MFAGuard.tsx`, montado em `src/routes/AppRoutes.tsx`, teste `src/test/mfa-guard.test.tsx`; ligado por `mfa_required` em `useAppConfig` |
+| RBAC                         | existe | roles no banco + RLS; 188 `ENABLE ROW LEVEL SECURITY` nas migrations                                            |
+| API key security             | existe | tabela `agent_keys` (`src/integrations/supabase/types.ts:159`), tela `useAgentKeysPage`                          |
+| Retencao de dados            | existe | `data_retention_policies` + cron em `20261212210000_gravacao_continua_retencao_7_dias.sql`                      |
+| Vulnerabilidades de deps     | existe | `security.yml` roda `npm audit --audit-level=high` (informativo) + Snyk quando `SNYK_TOKEN` existe + CodeQL      |
+| Revisao OWASP / input        | parcial | validacao em `src/lib/utils/validation.ts` (CPF/CNPJ) e testes de postura em `src/test/security-*.test.*`; nao ha pentest |
+| Firewall / segmentacao / SO  | fora do repo | infraestrutura, nao versionada aqui                                                                         |
 
-All findings documented in security issue tracker with severity ratings.
+## Ferramentas de verdade
 
-## Related Documentation
-
-- Teste de penetracao: documento nunca escrito e nenhum pentest externo foi contratado. O que existe de verificacao automatizada esta descrito em [TESTING.md](./TESTING.md).
-- [COMPLIANCE_GUIDE.md](./COMPLIANCE_GUIDE.md)
+- **GitHub CodeQL** — `.github/workflows/security.yml` (push na main + semanal).
+- **npm audit** — no mesmo workflow, em modo informativo (`|| true`).
+- **Snyk** — so roda se o secret `SNYK_TOKEN` existir.
+- **SonarQube, OWASP ZAP, Trivy** — listados na versao anterior deste doc, **nao existem** em nenhum
+  workflow nem script.
