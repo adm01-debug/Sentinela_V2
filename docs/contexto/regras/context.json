@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e23fae281c5462eb7480f46251a31a74a937d6f3",
+  "sha": "9bff1c7e6fdec86a0c67f3a6e2fe20cc5583efcc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-21 11:44 UTC",
-  "files_total": 1857,
-  "code_files": 1493,
-  "code_lines": 242780
+  "generated_at": "2026-12-21 11:50 UTC",
+  "files_total": 1858,
+  "code_files": 1494,
+  "code_lines": 242829
  },
  "version": "1.3.2",
- "facts_hash": "01fa549d8403b1f8",
+ "facts_hash": "114fe843065c7a67",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 740,
+   ".ts": 741,
    ".tsx": 497,
    ".sql": 202,
    ".mjs": 40,
@@ -33701,8 +33701,7 @@
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "cron_secrets",
-     "fonte_sync_runs",
-     "vw_colaboradores_completo"
+     "fonte_sync_runs"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -33712,8 +33711,7 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "${tabela}: ${error.message}",
-     "DP vw_colaboradores_completo: ${error.message}"
+     "${tabela}: ${error.message}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -38332,8 +38330,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 307,
-   "lines": 46693,
+   "files": 308,
+   "lines": 46742,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38396,7 +38394,6 @@
     "user_risk_scores",
     "user_roles",
     "violation_disputes",
-    "vw_colaboradores_completo",
     "webhook_logs",
     "webhooks",
     "whatsapp_config",
@@ -40429,11 +40426,6 @@
     ],
     "delete": [
      "src/hooks/useViolationRulesPage.ts"
-    ]
-   },
-   "vw_colaboradores_completo": {
-    "select": [
-     "supabase/functions/sync-fonte-externa/index.ts"
     ]
    },
    "webauthn_challenges": {
@@ -42580,7 +42572,6 @@
    "tabela",
    "tools_runtime",
    "tx",
-   "vw_colaboradores_completo",
    "x"
   ],
   "tables_only_in_schema": [
@@ -47171,10 +47162,6 @@
    {
     "file": "supabase/functions/sync-fonte-externa/index.ts",
     "msg": "${tabela}: ${error.message}"
-   },
-   {
-    "file": "supabase/functions/sync-fonte-externa/index.ts",
-    "msg": "DP vw_colaboradores_completo: ${error.message}"
    },
    {
     "file": "supabase/functions/upload-recording-chunk/index.ts",
@@ -91992,13 +91979,6 @@
    },
    {
     "kind": "tabela",
-    "msg": "tabela `vw_colaboradores_completo` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "supabase/functions/sync-fonte-externa/index.ts"
-    ]
-   },
-   {
-    "kind": "tabela",
     "msg": "tabela `x` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ci/check-edge-error-exposure.unit.mjs"
@@ -128834,9 +128814,13 @@
     "${msg}: esperado ${JSON.stringify(esperado)}, veio ${JSON.stringify(actual)}"
    ]
   },
+  "supabase/functions/sync-fonte-externa/contract_test.ts": {
+   "path": "supabase/functions/sync-fonte-externa/contract_test.ts",
+   "lines": 40
+  },
   "supabase/functions/sync-fonte-externa/index.ts": {
    "path": "supabase/functions/sync-fonte-externa/index.ts",
-   "lines": 468,
+   "lines": 477,
    "tables": [
     {
      "table": "fonte_sync_runs",
@@ -128853,10 +128837,6 @@
     {
      "table": "fonte_sync_runs",
      "op": "update"
-    },
-    {
-     "table": "vw_colaboradores_completo",
-     "op": "select"
     }
    ],
    "table_cols": {
@@ -128874,8 +128854,7 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "${tabela}: ${error.message}",
-    "DP vw_colaboradores_completo: ${error.message}"
+    "${tabela}: ${error.message}"
    ],
    "params": [
     {
@@ -130439,10 +130418,20 @@
   }
  },
  "git": {
-  "sha": "e23fae281c5462eb7480f46251a31a74a937d6f3",
+  "sha": "9bff1c7e6fdec86a0c67f3a6e2fe20cc5583efcc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "9bff1c7e6",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(sync): pagina a leitura do Departamento Pessoal no espelho de colaboradores (#837)",
+    "files": [
+     "supabase/functions/sync-fonte-externa/contract_test.ts",
+     "supabase/functions/sync-fonte-externa/index.ts"
+    ]
+   },
    {
     "sha": "e23fae281",
     "date": "2026-12-21",
@@ -130773,29 +130762,19 @@
      "src/pages/NotificationSettingsPage.tsx",
      "src/pages/ProfileSettingsPage.tsx"
     ]
-   },
-   {
-    "sha": "fde2ba5dc",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): traz a correcao do veredito do EmployeeMonitoringWidget (#780)",
-    "files": [
-     "docs/auditoria/orfaos-src.json",
-     "docs/auditoria/orfaos-src.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/functions/sync-fonte-externa/index.ts",
+    3
+   ],
    [
     "docs/auditoria/bitrix24-dependencias.md",
     2
    ],
    [
     "docs/pendencias/_linha-de-base.md",
-    2
-   ],
-   [
-    "supabase/functions/sync-fonte-externa/index.ts",
     2
    ],
    [
@@ -130807,12 +130786,8 @@
     2
    ],
    [
-    "docs/auditoria/orfaos-src.json",
-    2
-   ],
-   [
-    "docs/auditoria/orfaos-src.md",
-    2
+    "supabase/functions/sync-fonte-externa/contract_test.ts",
+    1
    ],
    [
     "docs/pendencias/2026-12-21-particionamento-medicao.md",
@@ -130864,6 +130839,10 @@
    ],
    [
     "scripts/ci/schema-drift-baseline.json",
+    1
+   ],
+   [
+    "src/hooks/useComplianceFrameworks.ts",
     1
    ]
   ]

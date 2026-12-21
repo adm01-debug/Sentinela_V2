@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e23fae281c` · branch `main` · 2026-12-21 11:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9bff1c7e6f` · branch `main` · 2026-12-21 11:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -361,7 +361,6 @@ _nenhum item encontrado_
 | tabela | tabela `tabela` usada no código não existe nas migrations/types do repo | `scripts/inventario/gerar-banco.mjs`<br>`scripts/inventario/gerar-repo.mjs` |
 | tabela | tabela `tools_runtime` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
-| tabela | tabela `vw_colaboradores_completo` usada no código não existe nas migrations/types do repo | `supabase/functions/sync-fonte-externa/index.ts` |
 | tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/ci/check-edge-error-exposure.unit.mjs` |
 | rls | `cron_secrets`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `security_policies`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/usePolicies.ts`<br>`src/hooks/usePolicyAcknowledgments.ts` |
