@@ -62,6 +62,8 @@ somente-leitura para autenticados. Nenhuma dessas fontes é o Bitrix.
 
 1. `MEDICOES-3.md` M067: o Sentinela lê o Departamento Pessoal com chave de administrador e a cópia do Singu
    precisa de paginação. Isso é integração com sistemas próprios, não Bitrix — tratado em frente separada.
-2. Não foi comparado o código-fonte deployado nas 59 funções com a `main` byte a byte (só os slugs foram
-   comparados). Se for necessário provar paridade de deploy, o corpo de cada função pode ser baixado pela
-   Management API.
+2. ~~Não foi comparado o código-fonte deployado nas 59 funções com a `main` byte a byte.~~ **Resolvido em
+   21/12/2026:** o `.github/workflows/deploy.yml` publica **todas** as funções de `supabase/functions` a cada
+   push na `main`, e a Management API mostra as 59 funções com `updated_at` idêntico (21/12 10:49, o deploy do
+   merge `75e548a6b`) — nenhuma função ficou para trás. Paridade de versão garantida pelo pipeline, não por
+   comparação manual de bytes.
