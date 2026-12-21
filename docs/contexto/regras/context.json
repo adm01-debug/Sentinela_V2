@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "43068c931ad1d5d81c3701b1cb088714c23818b8",
+  "sha": "8cc63a601b442153d9fae3b1e2da1700c84722fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-21 16:05 UTC",
+  "generated_at": "2026-12-21 16:29 UTC",
   "files_total": 1859,
   "code_files": 1495,
-  "code_lines": 242920
+  "code_lines": 242933
  },
  "version": "1.3.2",
- "facts_hash": "b4d93bbfbf301558",
+ "facts_hash": "b4ed89f816238fd5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36699,7 +36699,7 @@
   {
    "module": "scripts",
    "files": 57,
-   "lines": 18303,
+   "lines": 18316,
    "tables": [
     "a",
     "agent_keys",
@@ -94477,7 +94477,7 @@
   },
   "scripts/ci/orphan-guard.mjs": {
    "path": "scripts/ci/orphan-guard.mjs",
-   "lines": 212,
+   "lines": 225,
    "exports": [
     "function resolveSpecifier",
     "function importSpecifiers",
@@ -130452,10 +130452,20 @@
   }
  },
  "git": {
-  "sha": "43068c931ad1d5d81c3701b1cb088714c23818b8",
+  "sha": "8cc63a601b442153d9fae3b1e2da1700c84722fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "8cc63a601",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore(ci): orphan-guard separa arquivo apagado de arquivo com consumidor (#819)",
+    "files": [
+     "scripts/ci/orphan-baseline.json",
+     "scripts/ci/orphan-guard.mjs"
+    ]
+   },
    {
     "sha": "43068c931",
     "date": "2026-12-21",
@@ -130788,21 +130798,20 @@
      "supabase/functions/_shared/whatsappLog_test.ts",
      "supabase/functions/send-whatsapp/index.ts"
     ]
-   },
-   {
-    "sha": "a9d3aaf52",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(contexto): detecta hook exportado sem consumidor, por export (#791)",
-    "files": [
-     "scripts/ai-context/gerar.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria/bitrix24-dependencias.md",
     3
+   ],
+   [
+    "scripts/ci/orphan-baseline.json",
+    2
+   ],
+   [
+    "scripts/ci/orphan-guard.mjs",
+    2
    ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
@@ -130870,14 +130879,6 @@
    ],
    [
     "src/hooks/useGeoBlocking.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
-    1
-   ],
-   [
-    "supabase/functions/sync-fonte-externa/syncRules.ts",
     1
    ]
   ]
