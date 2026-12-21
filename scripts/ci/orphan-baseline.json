@@ -20,7 +20,6 @@
     "src/hooks/usePagination.ts",
     "src/hooks/useRealtimeActivity.ts",
     "src/hooks/useSchema.ts",
-    "src/hooks/useSkipLinks.tsx",
     "src/hooks/useSort.ts",
     "src/hooks/useToggle.ts",
     "src/hooks/useWorker.ts",
