@@ -60,6 +60,14 @@ export class Esquema {
             issues: [
               { code: "custom", message: "valor invalido", path: [] as (string | number)[] },
             ],
+            // Mesma forma do ZodError do zod v3: handlers devolvem
+            // validation.error.flatten() no corpo do 400.
+            flatten() {
+              return {
+                formErrors: ["valor invalido"],
+                fieldErrors: {} as Record<string, string[]>,
+              };
+            },
           },
         };
   }

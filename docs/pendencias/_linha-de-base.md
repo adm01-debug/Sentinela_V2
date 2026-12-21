@@ -152,6 +152,18 @@ zero divergencia nas duas direcoes.
   `LOVABLE_API_KEY`, `MAPBOX_PUBLIC_TOKEN`, `FCM_SERVER_KEY`, `TURN_CREDENTIALS`.
   Sem eles os canais correspondentes falham (e-mail de alerta, Slack, OCR de
   screenshot, mapa, push mobile, TURN).
+
+  **Remedido em 18/12/2026.** Medi a lista inteira em `GET /v1/projects/{ref}/secrets`:
+  estao configurados 15 (`DP_*`, `PROMO_GIFTS_*`, `SINGU_*`, `MCP_SECRET`,
+  `SITE_URL`, `SUPABASE_*`) e os 6 acima seguem ausentes. Nenhum deles produz
+  falha silenciosa: cada funcao que os consome ja chama `credencialAusente()`
+  (`_shared/env.ts:45`) e devolve o motivo do canal nao estar configurado —
+  `notify-new-device`, `slack-notify`, `ocr-screenshot`, `get-mapbox-token`,
+  `notify-dispute-decision` e `live-view-agent`. Ou seja, o pendente e
+  **credencial de terceiro** (dominio Resend, workspace Slack, conta Mapbox,
+  projeto Firebase, servidor TURN), nao codigo: so o dono pode contratar/emitir.
+  `get-mapbox-token` fica fora do caminho do app — o front nunca chama essa funcao.
+
 - ~~Anon key legada (JWT) embutida inline nos comandos de `cron.job`~~ **CORRIGIDO
   em 12/12/2026** pela migration `20261212233000_cron_secrets_fora_do_job.sql`.
   Medido no banco antes do fix: os 8 jobs (32..39) tinham de 373 a 410 caracteres
@@ -186,6 +198,27 @@ zero divergencia nas duas direcoes.
   tipos (`catch unknown`, genericos do supabase-js, `new Date(null)` em coluna
   NOT NULL), congelado — nao corrigido.
 - Deploy das migrations/edge por PR futura conforme regra 8 (DDL/deploy).
+
+- **`deno-behavior-tests` / `deno-contract-tests` vermelhos por CDN, nao por codigo
+  (medido em 18/12/2026).** O job do run 50201713156 morreu em 7s com
+  `Integrity check failed for remote specifier` do `deno` (exit 10) comparando
+  `https://esm.sh/tslib@2.8.1/denonext/tslib.mjs`: hash servido
+  `c38da5dd...` contra `ebce3cd5...` gravado no `deno.lock`. Nenhuma edge
+  function foi tocada pela PR — o `esm.sh` passou a servir conteudo diferente para
+  o mesmo specifier. Rerun do mesmo commit (sem mudar uma linha) ja deu verde em
+  runs anteriores, o que confirma a causa externa. Enquanto isso durar, a saida e
+  reexecutar o job; so regravar o `deno.lock` quando o hash novo estiver estavel,
+  senao o lock vira alvo movel.
+
+- **"Supabase Preview" verdo so no papel errado (medido em 18/12/2026).** O check
+  nao e _required_ na `main`. A branch de preview do projeto aponta para outro
+  projeto Supabase (`jgvzactcawukdpyxfcuf`), que nasceu com **16 tabelas** e um
+  ledger de 12 migrations **vazias** (`name` = UUID, sem SQL) de 17/12/2025 —
+  nenhuma das 183 migrations do repo. Produção tem as mesmas 183 versoes com nome
+  real. Ou seja, a preview roda migrations contra um banco vazio e qualquer
+  migration que dependa do schema real vai falhar la, sempre. Para o Sentinela a
+  preview nao valida nada; o estado real e medido por
+  `schema-drift-guard`/`sql-behavior-tests` e pelas consultas diretas.
 
 ## Auxiliares orfaos
 
@@ -934,7 +967,10 @@ admin, nem edge de pedido, nem listener no agente. Diferente do caso do
 fluxo de autorizacao (quem pede, quem consente, como o agente fica sabendo).
 Documentado para nao ser reimplementado as pressas sem esse desenho.
 
-**Decisao (10/12/2026, sob autorizacao do dono): nao religar agora.** Nao e
+**Decisao (10/12/2026, sob autorizacao do dono): nao religar agora.**
+**SUPERADA PELO CODIGO EM 12/12/2026 — ver "Atualizacao 18/12/2026" no fim deste
+arquivo.** O commit `8ff254f3c7` (12/12/2026 11:04) ligou a gravacao continua por
+padrao; o texto abaixo descreve a intencao de 10/12, nao o estado atual. Nao e
 pendencia aberta esperando execucao — e decisao tomada. Gravacao de tela e
 dado sensivel (LGPD); abrir o gatilho sem desenhar antes quem autoriza, como
 o funcionario e avisado e por quanto tempo o trecho fica guardado cria uma
@@ -1051,6 +1087,9 @@ Dois registros deste arquivo estavam incompletos; ambos fechados:
 esquecimento: ver a decisao de 10/12/2026 acima (gravacao de tela exige
 desenho de autorizacao/consentimento/retencao antes do gatilho).
 
+> **INCORRETO a partir de 12/12/2026 11:04** (`8ff254f3c7`, PR #602): o agente
+> passou a instanciar o `ScreenRecorder` no boot. Ver "Atualizacao 18/12/2026".
+
 ## Atualizacao 12/12/2026 - auditoria byte a byte de todas as branches (22)
 
 Regra aplicada: nenhuma branch sai do disco sem estar preservada no GitHub e
@@ -1112,8 +1151,10 @@ Branches geradas por workflow (nao sao trabalho de agente):
 
 Pendencias que continuam dependendo de decisao do dono: rotacao da secret key
 `sb_secret_` e do PAT `sbp_` (nenhum dos dois esta no historico publico; rotacao
-preventiva), secrets Vercel e de canal, e religar `screenRecorder` (desenho de
-consentimento).
+preventiva), secrets Vercel e de canal, e o **desenho de consentimento do
+`screenRecorder`** — que desde 12/12/2026 nao e mais "religar", e sim decidir o
+fluxo de autorizacao de uma gravacao que **ja esta ligada por padrao** em
+producao (ver "Atualizacao 18/12/2026").
 
 ## Atualizacao 12/12/2026 - JWT legacy revogada e crons migrados
 
@@ -1299,8 +1340,10 @@ Lacuna que continua aberta, de proposito: **teste ponta a ponta em maquina real*
 `_shared` e os testes Vitest do protocolo nao cobrem `desktopCapturer`, permissao
 de midia nem ICE real.
 
-Nada de `screenRecorder` foi tocado: a decisao de 10/12/2026 (nao religar gravacao
-de tela sem desenho de autorizacao/retencao) continua valendo.
+Nada de `screenRecorder` foi tocado **nesta PR**. A frase original dizia que a
+decisao de 10/12/2026 "continua valendo"; isso ficou incorreto no mesmo dia, as
+11:04, quando `8ff254f3c7` (PR #602) ligou a gravacao continua por padrao. Ver
+"Atualizacao 18/12/2026".
 
 ## Atualizacao 12/12/2026 (4) - baselines baixados ao codigo
 
@@ -1350,9 +1393,11 @@ O que eram os 54 arquivos exclusivos da #12:
   palavra-chave; a `main` categoriza de verdade em `AppCategoryManager` sobre
   `productivity_categories`) e `get-policies`.
 - **Dependentes de feature desligada**: `SessionPlayback` (player de
-  `session_recordings`, 19 KB) so tem o que tocar quando a gravacao de tela for
-  religada — a decisao de 10/12/2026 continua valendo e o codigo segue em
-  `refs/pull/12/head`, nada foi apagado.
+  `session_recordings`, 19 KB). O rotulo "desligada" esta incorreto desde
+  12/12/2026: `8ff254f3c7` ligou a gravacao por padrao, entao `session_recordings`
+  passa a receber trechos em producao e esse player tem conteudo real a tocar. O
+  codigo segue em `refs/pull/12/head`, nada foi apagado. Ver "Atualizacao
+  18/12/2026".
 - **Workflows**: `cd.yml` e `mobile-build.yml`, substituidos por `deploy.yml` e
   `desktop-build.yml`.
 
@@ -2346,3 +2391,41 @@ esse controle, com risco de divergir dele. Deixar como esta e o correto.
 Nenhuma das 105 e melhoria pendente. O risco real nao esta nos arquivos: esta em
 o **guard nao enxergar** os 43 que so a auditoria ve. Enquanto "teste conta como
 consumidor", um componente novo que nasce so com teste nunca e barrado.
+
+## Atualizacao 18/12/2026 - a gravacao de tela esta LIGADA por padrao (corrige 4 passagens acima)
+
+Quatro passagens deste arquivo afirmavam que a gravacao de tela do agente desktop
+estava desligada "por decisao" de 10/12/2026. **Estao erradas desde 12/12/2026
+11:04.** Corrigidas acima; o registro fica aqui para nao se perder a causa.
+
+Medido em `origin/main` (commit `5566e1d550`):
+
+| Evidencia                           | Conteudo                                                                                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `desktop-agent/src/config.ts:13`    | `RECORDING_ENABLED: process.env.SENTINELA_RECORDING_ENABLED !== "false"` — **true salvo se a variavel for exatamente `"false"`**; ausente = ligado |
+| `desktop-agent/src/main.ts:467`     | `if (CONFIG.RECORDING_ENABLED) {` — sem outro gate                                                                                                 |
+| `desktop-agent/src/main.ts:468-477` | `new ScreenRecorder({ ... reason: "continuous_monitoring", consentAcknowledged: true })` e `notifyRecording(await recorder.start())`               |
+| `8ff254f3c7`                        | `feat(agente): gravacao continua de tela com retencao de 7 dias (#602)`, 12/12/2026 11:04                                                          |
+
+O que isso muda, em termos de negocio:
+
+1. **Nao ha "religar" a fazer.** O gatilho que as passagens antigas davam como
+   inexistente existe desde 12/12: e o proprio boot do agente, que roda como
+   administrador em Windows. O trabalho que falta nao e implementar, e **decidir**.
+2. **`consentAcknowledged: true` esta fixo no codigo** (`main.ts:474`), nao vem de
+   aceite do funcionario. O comentario em `main.ts:473` registra a intencao do
+   autor: o indicador exibido por `notifyRecording()` seria "a ciencia visivel
+   exigida pela politica". Ou seja, o desenho existente e **aviso**, nao
+   **consentimento**: nao ha registro de quem autorizou, nem por quanto tempo,
+   nem quem pode solicitar — que eram exatamente as tres perguntas que a decisao
+   de 10/12/2026 exigia responder antes de qualquer linha de codigo.
+3. **Risco de LGPD em producao, nao em backlog.** Gravacao continua de tela de
+   funcionario e dado sensivel. Enquanto o item 2 nao for decidido pelo dono, o
+   sistema grava em producao sob um consentimento presumido em codigo.
+
+Desligar nao e tarefa de agente: e decisao de produto. O caminho de desligamento
+existe e e uma variavel de ambiente no agente
+(`SENTINELA_RECORDING_ENABLED=false`), nao exige deploy de banco nem de edge.
+
+**Chame o dono.** Enquanto nao houver decisao, nenhuma PR deve tratar a gravacao
+de tela como "feature desligada" — ela nao esta.

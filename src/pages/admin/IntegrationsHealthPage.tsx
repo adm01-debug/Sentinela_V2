@@ -141,8 +141,29 @@ async function loadSlackHealth(): Promise<ChannelHealth> {
 
 async function loadWhatsAppHealth(): Promise<ChannelHealth> {
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const [settings, logs] = await Promise.all([
-    supabase.from("whatsapp_notification_settings").select("*").limit(1).maybeSingle(),
+  // A tela lia `whatsapp_notification_settings`, que nenhum arquivo do repo
+  // grava e esta com 0 linhas. A config que a edge `send-whatsapp` carrega e
+  // `whatsapp_config`, com o mesmo filtro `is_active` que ela usa.
+  // Nenhum `select` aqui pede coluna de token: a presenca da credencial vem de
+  // uma contagem com filtro, para o segredo nao trafegar ate o navegador.
+  const [config, credencialMeta, credencialEvolution, logs] = await Promise.all([
+    supabase
+      .from("whatsapp_config")
+      .select("id, provider, phone_number_id, evolution_api_url, evolution_instance_name")
+      .eq("is_active", true)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    supabase
+      .from("whatsapp_config")
+      .select("id", { count: "exact", head: true })
+      .eq("is_active", true)
+      .not("access_token", "is", null),
+    supabase
+      .from("whatsapp_config")
+      .select("id", { count: "exact", head: true })
+      .eq("is_active", true)
+      .not("evolution_instance_token", "is", null),
     supabase
       .from("whatsapp_message_logs")
       .select("status, created_at, error_message")
@@ -150,8 +171,15 @@ async function loadWhatsAppHealth(): Promise<ChannelHealth> {
       .order("created_at", { ascending: false }),
   ]);
 
-  const enabled = settings.data?.enabled === true;
-  const recipients = settings.data?.recipient_numbers?.length ?? 0;
+  const enabled = config.data != null;
+  const provider = config.data?.provider === "evolution" ? "evolution" : "meta";
+  // A edge lanca "Evolution API not configured" quando falta url ou token, e a
+  // Meta exige access_token + phone_number_id. A tela checa a mesma coisa, para
+  // avisar antes do envio falhar em vez de depois.
+  const temCredencial =
+    provider === "evolution"
+      ? (credencialEvolution.count ?? 0) > 0 && !!config.data?.evolution_api_url
+      : (credencialMeta.count ?? 0) > 0 && !!config.data?.phone_number_id;
   const rows = logs.data ?? [];
   const sent = rows.filter((r) => r.status === "sent" || r.status === "delivered").length;
   const failed = rows.filter((r) => r.status === "failed" || r.status === "error").length;
@@ -162,10 +190,13 @@ async function loadWhatsAppHealth(): Promise<ChannelHealth> {
   let headline = "Mensagens entregues normalmente";
   if (!enabled) {
     level = "off";
-    headline = "Notificações WhatsApp desabilitadas";
-  } else if (recipients === 0) {
+    headline = "Nenhuma configuração de WhatsApp ativa";
+  } else if (!temCredencial) {
     level = "warn";
-    headline = "Nenhum destinatário configurado";
+    headline =
+      provider === "evolution"
+        ? "Evolution sem URL ou token: o envio vai falhar"
+        : "Meta sem access_token ou phone_number_id: o envio vai falhar";
   } else if (failed > 0 && failed >= sent) {
     level = "down";
     headline = `${failed} falha(s) nas últimas 24h`;
@@ -187,7 +218,12 @@ async function loadWhatsAppHealth(): Promise<ChannelHealth> {
         value: enabled ? "Ativado" : "Desativado",
         tone: enabled ? "success" : "default",
       },
-      { label: "Destinatários", value: recipients },
+      { label: "Provider", value: enabled ? provider : "—" },
+      {
+        label: "Credencial",
+        value: temCredencial ? "OK" : "Faltando",
+        tone: temCredencial ? "success" : "danger",
+      },
       { label: "Entregues 24h", value: sent, tone: sent > 0 ? "success" : "default" },
       { label: "Falhas 24h", value: failed, tone: failed > 0 ? "danger" : "default" },
     ],

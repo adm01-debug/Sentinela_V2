@@ -48,3 +48,6 @@ audit_report.pdf
 # Python (scripts de contexto)
 __pycache__/
 *.pyc
+
+# Saida padrao de scripts/ai-context/gerar.mjs (o CI usa --out docs/contexto/codigo)
+inventario/ia/

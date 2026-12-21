@@ -5,6 +5,7 @@ import {
   FONTES_VALIDAS,
   mascararCpf,
   nomeDasVariaveis,
+  nomeDoContato,
   paraTexto,
 } from "./syncRules.ts";
 
@@ -80,4 +81,32 @@ Deno.test("nome das variaveis segue o padrao <FONTE>_SUPABASE_URL / _SERVICE_KEY
     url: "PROMO_GIFTS_SUPABASE_URL",
     key: "PROMO_GIFTS_SERVICE_KEY",
   });
+});
+
+Deno.test("nomeDoContato usa full_name quando ele vem preenchido", () => {
+  assertEquals(
+    nomeDoContato({ full_name: "Fabiana Silveira", first_name: "Fabiana" }),
+    "Fabiana Silveira"
+  );
+});
+
+Deno.test("nomeDoContato cai para first_name: e o caso dos 14.867 sem empresa", () => {
+  // Contatos criados pelo CRM ou por WhatsApp nascem so com first_name.
+  assertEquals(nomeDoContato({ full_name: null, first_name: "Geisa", last_name: null }), "Geisa");
+  assertEquals(nomeDoContato({ first_name: "Geisa" }), "Geisa");
+});
+
+Deno.test("nomeDoContato junta first e last quando nao ha full_name", () => {
+  assertEquals(nomeDoContato({ first_name: "Fabiana", last_name: "Silveira" }), "Fabiana Silveira");
+});
+
+Deno.test("nomeDoContato devolve null quando nao ha nenhum nome", () => {
+  assertEquals(nomeDoContato({}), null);
+  assertEquals(nomeDoContato({ full_name: "   ", first_name: "", last_name: null }), null);
+  assertEquals(nomeDoContato({ full_name: null, first_name: null }), null);
+});
+
+Deno.test("nomeDoContato nao deixa espaco sobrando nem aceita nao-texto", () => {
+  assertEquals(nomeDoContato({ first_name: "  Geisa  ", last_name: "  Silva " }), "Geisa Silva");
+  assertEquals(nomeDoContato({ full_name: "  Fabiana  " }), "Fabiana");
 });

@@ -133,9 +133,9 @@ export function useRateLimit() {
         const { data, error } = await supabase.rpc("consume_rate_limit", {
           p_bucket_key: `user:${userId ?? "anon"}`,
           p_endpoint: endpoint,
-          p_company_id: opts.companyId ?? companyId,
-          p_max_override: null,
-          p_window_override: null,
+          p_company_id: opts.companyId ?? companyId ?? undefined,
+          p_max_override: undefined,
+          p_window_override: undefined,
         });
 
         if (error) {

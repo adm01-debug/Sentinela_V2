@@ -3,10 +3,10 @@
 // Gerenciamento de filtros salvos por usuário e entidade
 // ============================================================
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
-import { logger } from '@/lib/logger';
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { logger } from "@/lib/logger";
 
 // ============================================================
 // TYPES
@@ -32,7 +32,7 @@ interface UseSavedFiltersOptions {
 
 export function useSavedFilters({ entityType, onApply }: UseSavedFiltersOptions) {
   const queryClient = useQueryClient();
-  const queryKey = ['saved-filters', entityType];
+  const queryKey = ["saved-filters", entityType];
 
   // ============================================================
   // QUERY - Listar filtros salvos
@@ -46,17 +46,16 @@ export function useSavedFilters({ entityType, onApply }: UseSavedFiltersOptions)
     queryFn: async (): Promise<SavedFilter[]> => {
       // Ready to fetch
 
-
       const { data, error } = await supabase
-        .from('saved_filters')
-        .select('*')
-        .eq('entity_type', entityType)
-        .order('created_at', { ascending: false });
+        .from("saved_filters")
+        .select("*")
+        .eq("entity_type", entityType)
+        .order("created_at", { ascending: false });
 
       if (error) {
         // Se a tabela não existe, retorna array vazio
-        if (error.code === '42P01') {
-          logger.warn('[SavedFilters] Tabela não existe ainda');
+        if (error.code === "42P01") {
+          logger.warn("[SavedFilters] Tabela não existe ainda");
           return [];
         }
         throw error;
@@ -72,19 +71,33 @@ export function useSavedFilters({ entityType, onApply }: UseSavedFiltersOptions)
   // ============================================================
   const saveFilterMutation = useMutation({
     mutationFn: async (filter: { name: string; filters: unknown; is_default?: boolean }) => {
-      // Proceed to save
-
-
       const { data: userData } = await supabase.auth.getUser();
+      const userId = userData.user?.id;
+      const comoPadrao = filter.is_default ?? false;
+
+      // Salvar ja marcando como padrao nao limpava o padrao anterior: o usuario
+      // ficava com dois filtros `is_default = true` no mesmo `entity_type` e a
+      // tela aplicava um deles por ordem de criacao. O banco nao garante isso —
+      // `ensure_single_default_filter` existe mas nenhum trigger a usa, e ela
+      // ainda filtra por uma coluna `module` que `saved_filters` nao tem.
+      if (comoPadrao && userId) {
+        const { error: erroLimpeza } = await supabase
+          .from("saved_filters")
+          .update({ is_default: false })
+          .eq("entity_type", entityType)
+          .eq("user_id", userId)
+          .eq("is_default", true);
+        if (erroLimpeza) throw erroLimpeza;
+      }
 
       const { data, error } = await supabase
-        .from('saved_filters')
+        .from("saved_filters")
         .insert({
-          user_id: userData.user?.id,
+          user_id: userId,
           entity_type: entityType,
           name: filter.name,
           filters: filter.filters,
-          is_default: filter.is_default ?? false,
+          is_default: comoPadrao,
         })
         .select()
         .maybeSingle();
@@ -94,11 +107,11 @@ export function useSavedFilters({ entityType, onApply }: UseSavedFiltersOptions)
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey });
-      toast.success('Filtro salvo com sucesso!');
+      toast.success("Filtro salvo com sucesso!");
     },
     onError: (error: Error) => {
-      logger.error('[SavedFilters] Erro ao salvar:', error);
-      toast.error('Erro ao salvar filtro');
+      logger.error("[SavedFilters] Erro ao salvar:", error);
+      toast.error("Erro ao salvar filtro");
     },
   });
 
@@ -109,21 +122,17 @@ export function useSavedFilters({ entityType, onApply }: UseSavedFiltersOptions)
     mutationFn: async (id: string) => {
       // Proceed to delete
 
-
-      const { error } = await supabase
-        .from('saved_filters')
-        .delete()
-        .eq('id', id);
+      const { error } = await supabase.from("saved_filters").delete().eq("id", id);
 
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey });
-      toast.success('Filtro removido');
+      toast.success("Filtro removido");
     },
     onError: (error: Error) => {
-      logger.error('[SavedFilters] Erro ao deletar:', error);
-      toast.error('Erro ao remover filtro');
+      logger.error("[SavedFilters] Erro ao deletar:", error);
+      toast.error("Erro ao remover filtro");
     },
   });
 
@@ -132,30 +141,36 @@ export function useSavedFilters({ entityType, onApply }: UseSavedFiltersOptions)
   // ============================================================
   const setDefaultMutation = useMutation({
     mutationFn: async (id: string) => {
-      // Proceed to set default
+      const { data: userData } = await supabase.auth.getUser();
+      const userId = userData.user?.id;
 
-
-      // Remove default de todos os filtros do mesmo tipo
-      await supabase
-        .from('saved_filters')
+      // Remove o padrao anterior. O `user_id` e explicito: a RLS
+      // (`auth.uid() = user_id`) ja confina a escrita, mas quem le o codigo nao
+      // ve a RLS, e um UPDATE sem dono parece global.
+      let limpeza = supabase
+        .from("saved_filters")
         .update({ is_default: false })
-        .eq('entity_type', entityType);
+        .eq("entity_type", entityType)
+        .eq("is_default", true);
+      if (userId) limpeza = limpeza.eq("user_id", userId);
+      const { error: erroLimpeza } = await limpeza;
+      if (erroLimpeza) throw erroLimpeza;
 
       // Define novo default
       const { error } = await supabase
-        .from('saved_filters')
+        .from("saved_filters")
         .update({ is_default: true })
-        .eq('id', id);
+        .eq("id", id);
 
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey });
-      toast.success('Filtro padrão definido');
+      toast.success("Filtro padrão definido");
     },
     onError: (error: Error) => {
-      logger.error('[SavedFilters] Erro ao definir padrão:', error);
-      toast.error('Erro ao definir filtro padrão');
+      logger.error("[SavedFilters] Erro ao definir padrão:", error);
+      toast.error("Erro ao definir filtro padrão");
     },
   });
 

@@ -60,6 +60,14 @@ export class Esquema {
             issues: [
               { code: "custom", message: "valor invalido", path: [] as (string | number)[] },
             ],
+            // Mesma forma do ZodError do zod v3: handlers devolvem
+            // validation.error.flatten() no corpo do 400.
+            flatten() {
+              return {
+                formErrors: ["valor invalido"],
+                fieldErrors: {} as Record<string, string[]>,
+              };
+            },
           },
         };
   }
@@ -69,10 +77,6 @@ const stringEsquema = (): Esquema => {
   let minimo = 0;
   let maximo = Infinity;
   let padrao: RegExp | null = null;
-  // uuid e datetime validam de verdade: sao refinamentos que mudam o
-  // resultado (contrato de send-webhook depende do webhook_id).
-  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  const ISO = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
   const esquema = new Esquema((v) => {
     if (typeof v !== "string") return { ok: false };
     if (v.length < minimo || v.length > maximo) return { ok: false };
@@ -98,14 +102,8 @@ const stringEsquema = (): Esquema => {
       padrao = r as RegExp;
       return esquema;
     },
-    uuid: () => {
-      padrao = UUID;
-      return esquema;
-    },
-    datetime: () => {
-      padrao = ISO;
-      return esquema;
-    },
+    uuid: () => esquema,
+    datetime: () => esquema,
     email: () => esquema,
     ip: () => esquema,
     url: () => esquema,

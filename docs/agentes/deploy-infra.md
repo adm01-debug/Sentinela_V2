@@ -9,14 +9,14 @@ delas está comprovadamente funcionando por pipeline. O único caminho com actio
 
 ## Vercel (o caminho real do front)
 
-| O que                      | Valor                                                                                     |
-| -------------------------- | ----------------------------------------------------------------------------------------- |
-| Projeto                    | `sentinela-v2` (ID `prj_…`: Vercel → Settings → General, ou `mcp__Vercel__list_projects`) |
-| Team                       | `promo-brindes-2027` (ID `team_…`: Vercel → Team Settings, ou `mcp__Vercel__list_teams`)  |
-| URL                        | `https://sentinela-v2.vercel.app` (é a `homepage` registrada no GitHub)                   |
-| Framework / build / output | Vite + React 19 · `npm run build` · `dist/`                                               |
-| `vercel.json`              | **não existe no repo** — toda a configuração de build/rotas/headers está só no dashboard  |
-| MCP Vercel                 | `mcp__Vercel__*` — escrita = ação de produção                                             |
+| O que                      | Valor                                                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Projeto                    | `sentinela-v2` (ID `prj_…`: Vercel → Settings → General, ou `mcp__Vercel__list_projects`)                                          |
+| Team                       | `promo-brindes-2027` (ID `team_…`: Vercel → Team Settings, ou `mcp__Vercel__list_teams`)                                           |
+| URL                        | `https://sentinela-v2.vercel.app` (é a `homepage` registrada no GitHub)                                                            |
+| Framework / build / output | Vite + React 19 · `npm run build` · `dist/`                                                                                        |
+| `vercel.json`              | **existe** (raiz do repo): só `rewrites` `/(.*)` → `/index.html` (fallback de SPA). Build, headers e env continuam só no dashboard |
+| MCP Vercel                 | `mcp__Vercel__*` — escrita = ação de produção                                                                                      |
 
 - **O deploy real vem da integração nativa Git↔Vercel, não do workflow.** Evidência: o app
   `vercel[bot]` comenta em PR deste repo com a tabela de deployment do projeto `sentinela-v2`

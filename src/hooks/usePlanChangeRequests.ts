@@ -77,16 +77,17 @@ export function usePlanChangeRequests() {
   const requestMutation = useMutation({
     mutationFn: async ({ plan, currentPlan, notes }: RequestPlanChangeArgs) => {
       if (!user?.id) throw new Error("Entre na sua conta para solicitar mudanca de plano.");
-      const { data: profile } = await supabase
-        .from("profiles")
+      // `profiles` nao tem `company_id` (o vinculo mora em `user_companies`).
+      const { data: link } = await supabase
+        .from("user_companies")
         .select("company_id")
-        .eq("id", user.id)
+        .eq("user_id", user.id)
         .maybeSingle();
       const { data, error } = await supabase
         .from("plan_change_requests")
         .insert({
           user_id: user.id,
-          company_id: (profile as { company_id?: string | null } | null)?.company_id ?? null,
+          company_id: (link as { company_id?: string | null } | null)?.company_id ?? null,
           requested_plan: plan,
           current_plan: currentPlan,
           notes: notes?.trim() ? notes.trim() : null,

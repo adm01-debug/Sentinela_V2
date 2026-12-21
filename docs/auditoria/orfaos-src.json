@@ -1537,6 +1537,6 @@
   "exports_vivos_nunca_chamados_veredito": {
     "conferidos": 113,
     "A": 3,
-    "obs": "veredito por grupo na tabela de docs/auditoria/orfaos-src.md. A1 (i18n SUPPORTED_LANGUAGES/changeLanguage/getCurrentLanguage) e A2 (useTeams.useUpdateTeam) ligados nesta sessao; A3 (MonitoringNotice.EmployeeMonitoringWidget) ligado por outra sessao na PR #699, commit 4383c6b7 em src/components/PolicyGate.tsx"
+    "obs": "veredito por grupo na tabela de docs/auditoria/orfaos-src.md. A1 (i18n SUPPORTED_LANGUAGES/changeLanguage/getCurrentLanguage) no commit 3f9a9265, A2 (useTeams.useUpdateTeam) no 777eb0b3 e A3 (MonitoringNotice.EmployeeMonitoringWidget) no 4383c6b7 via PR #699"
   }
 }
