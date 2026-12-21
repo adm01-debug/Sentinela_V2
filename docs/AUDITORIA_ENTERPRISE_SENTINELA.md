@@ -82,12 +82,12 @@ O sistema **Sentinela SecurityWatch V2** é uma plataforma robusta de monitorame
 
 ## 4. CHECKLIST AUDITÁVEL (IMPLEMENTADO VS. A IMPLEMENTAR)
 
-- [x] Autenticação SSO/SAML (Implementado via Lovable/Supabase)
+- [x] Autenticação SSO/SAML — configuracao do Supabase Auth (GoTrue); NAO ha codigo de SAML/SSO no repositorio, so o login por senha/OAuth do cliente
 - [x] Monitoramento de Keystrokes (Implementado)
 - [x] Dashboard de Violações (Implementado)
 - [x] Exportação de Relatórios PDF/XLSX (Implementado)
 - [x] Integração Direta com SIEM externo (Implementado: `supabase/functions/siem-forwarder`, formatação em `supabase/functions/_shared/siemFormat.ts`, agendamento em `supabase/migrations/20261202030000_cron_siem_forwarder.sql`)
-- [ ] App Mobile Nativo (A Implementar - Prioridade: Alta)
+- [ ] ~~App Mobile Nativo~~ (NAO EXISTE — decisao registrada em `docs/MOBILE_APP.md`: o `desktop-agent/` cobre captura de tela; nenhuma linha de mobile no repo)
 - [x] Geofencing de IPs e Localização (Implementado)
 
 ---
