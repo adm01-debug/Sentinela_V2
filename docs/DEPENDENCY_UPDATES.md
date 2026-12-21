@@ -22,6 +22,7 @@ existem, mas o de mobile nao tem sobre o que rodar (nao ha app mobile).
 ## Pending Updates (from Dependabot)
 
 ### Main App
+
 - [ ] @vitest/ui: 2.1.9 → 4.0.16
 - [ ] @radix-ui/react-dialog: 1.1.14 → 1.1.15
 - [ ] sonner: 1.7.4 → 2.0.7
@@ -32,6 +33,7 @@ existem, mas o de mobile nao tem sobre o que rodar (nao ha app mobile).
 - [ ] tailwindcss: 3.4.17 → 4.1.18
 
 ### Mobile App
+
 - [ ] @react-native-async-storage/async-storage: 1.24.0 → 2.2.0
 - [ ] expo-secure-store: 13.0.2 → 15.0.8
 - [ ] react-native-safe-area-context: 4.8.2 → 5.6.2
@@ -39,6 +41,7 @@ existem, mas o de mobile nao tem sobre o que rodar (nao ha app mobile).
 - [ ] react-native-screens: 3.29.0 → 4.19.0
 
 ### Desktop Agent
+
 - [ ] node-fetch: 2.7.0 → 3.3.2
 - [ ] electron-store: 8.2.0 → 11.0.2
 - [ ] electron: 28.3.3 → 39.2.7
@@ -46,6 +49,7 @@ existem, mas o de mobile nao tem sobre o que rodar (nao ha app mobile).
 - [ ] uuid: 9.0.1 → 13.0.0
 
 ### CI/CD
+
 - [ ] actions/setup-node: 4 → 6
 - [ ] actions/checkout: 4 → 6
 - [ ] codecov/codecov-action: 4 → 5
