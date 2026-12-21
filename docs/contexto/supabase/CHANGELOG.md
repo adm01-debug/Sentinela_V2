@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 20:02 UTC
+
+- **config: auth_config** adicionado (1): `auth_config`
+- **config: network_restrictions** adicionado (1): `network_restrictions`
+- **config: pooler_config** adicionado (1): `pooler_config`
+- **config: postgres_config** adicionado (1): `postgres_config`
+- **config: postgrest_config** adicionado (1): `postgrest_config`
+- **config: storage_config** adicionado (1): `storage_config`
+- **edge functions** adicionado (59): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report`, `send-slack-notification` … (+19)
+
 ## 2026-12-21 13:20 UTC
 
 - **config: auth_config** removido (1): `auth_config`

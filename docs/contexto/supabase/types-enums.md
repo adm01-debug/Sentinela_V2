@@ -1,7 +1,5 @@
 # Tipos customizados (enums, domains, composites)
 
-> ⚠️ Seção `types` não pôde ser atualizada nesta coleta (ver errors.md); mostrando a versão anterior.
-
 | tipo | kind | valores / definição | usado em |
 |---|---|---|---|
 | public.app_role | enum | {admin,user,Admin,Analyst,Manager,User} | public.sso_group_role_mappings.app_role, public.user_roles.role |

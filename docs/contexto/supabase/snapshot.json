@@ -1,48 +1,1122 @@
 {
   "api": {
-    "auth_config": null,
-    "backups_config": null,
-    "branches": null,
+    "auth_config": {
+      "api_max_request_duration": 10,
+      "audit_log_disable_postgres": true,
+      "custom_oauth_enabled": false,
+      "custom_oauth_max_providers": 32767,
+      "db_max_pool_size": 10,
+      "db_max_pool_size_unit": "connections",
+      "disable_signup": false,
+      "external_anonymous_users_enabled": false,
+      "external_apple_additional_client_ids": null,
+      "external_apple_client_id": null,
+      "external_apple_email_optional": false,
+      "external_apple_enabled": false,
+      "external_apple_secret": "[REDACTED]",
+      "external_azure_client_id": null,
+      "external_azure_email_optional": false,
+      "external_azure_enabled": false,
+      "external_azure_secret": "[REDACTED]",
+      "external_azure_url": null,
+      "external_bitbucket_client_id": null,
+      "external_bitbucket_email_optional": false,
+      "external_bitbucket_enabled": false,
+      "external_bitbucket_secret": "[REDACTED]",
+      "external_discord_client_id": null,
+      "external_discord_email_optional": false,
+      "external_discord_enabled": false,
+      "external_discord_secret": "[REDACTED]",
+      "external_email_enabled": true,
+      "external_email_magic_link_disabled": false,
+      "external_facebook_client_id": null,
+      "external_facebook_email_optional": false,
+      "external_facebook_enabled": false,
+      "external_facebook_secret": "[REDACTED]",
+      "external_figma_client_id": null,
+      "external_figma_email_optional": false,
+      "external_figma_enabled": false,
+      "external_figma_secret": "[REDACTED]",
+      "external_github_client_id": null,
+      "external_github_email_optional": false,
+      "external_github_enabled": false,
+      "external_github_secret": "[REDACTED]",
+      "external_gitlab_client_id": null,
+      "external_gitlab_email_optional": false,
+      "external_gitlab_enabled": false,
+      "external_gitlab_secret": "[REDACTED]",
+      "external_gitlab_url": null,
+      "external_google_additional_client_ids": null,
+      "external_google_client_id": null,
+      "external_google_email_optional": false,
+      "external_google_enabled": false,
+      "external_google_secret": "[REDACTED]",
+      "external_google_skip_nonce_check": null,
+      "external_kakao_client_id": null,
+      "external_kakao_email_optional": false,
+      "external_kakao_enabled": false,
+      "external_kakao_secret": "[REDACTED]",
+      "external_keycloak_client_id": null,
+      "external_keycloak_email_optional": false,
+      "external_keycloak_enabled": false,
+      "external_keycloak_secret": "[REDACTED]",
+      "external_keycloak_url": null,
+      "external_linkedin_oidc_client_id": null,
+      "external_linkedin_oidc_email_optional": false,
+      "external_linkedin_oidc_enabled": false,
+      "external_linkedin_oidc_secret": "[REDACTED]",
+      "external_notion_client_id": null,
+      "external_notion_email_optional": false,
+      "external_notion_enabled": false,
+      "external_notion_secret": "[REDACTED]",
+      "external_phone_enabled": false,
+      "external_slack_client_id": null,
+      "external_slack_email_optional": false,
+      "external_slack_enabled": false,
+      "external_slack_oidc_client_id": null,
+      "external_slack_oidc_email_optional": false,
+      "external_slack_oidc_enabled": false,
+      "external_slack_oidc_secret": "[REDACTED]",
+      "external_slack_secret": "[REDACTED]",
+      "external_spotify_client_id": null,
+      "external_spotify_email_optional": false,
+      "external_spotify_enabled": false,
+      "external_spotify_secret": "[REDACTED]",
+      "external_twitch_client_id": null,
+      "external_twitch_email_optional": false,
+      "external_twitch_enabled": false,
+      "external_twitch_secret": "[REDACTED]",
+      "external_twitter_client_id": null,
+      "external_twitter_email_optional": false,
+      "external_twitter_enabled": false,
+      "external_twitter_secret": "[REDACTED]",
+      "external_web3_ethereum_enabled": false,
+      "external_web3_solana_enabled": false,
+      "external_workos_client_id": null,
+      "external_workos_enabled": false,
+      "external_workos_secret": "[REDACTED]",
+      "external_workos_url": null,
+      "external_x_client_id": null,
+      "external_x_email_optional": false,
+      "external_x_enabled": false,
+      "external_x_secret": "[REDACTED]",
+      "external_zoom_client_id": null,
+      "external_zoom_email_optional": false,
+      "external_zoom_enabled": false,
+      "external_zoom_secret": "[REDACTED]",
+      "hook_after_user_created_enabled": false,
+      "hook_after_user_created_secrets": "[REDACTED]",
+      "hook_after_user_created_uri": null,
+      "hook_before_user_created_enabled": false,
+      "hook_before_user_created_secrets": "[REDACTED]",
+      "hook_before_user_created_uri": null,
+      "hook_custom_access_token_enabled": "[REDACTED]",
+      "hook_custom_access_token_secrets": "[REDACTED]",
+      "hook_custom_access_token_uri": "[REDACTED]",
+      "hook_mfa_verification_attempt_enabled": false,
+      "hook_mfa_verification_attempt_secrets": "[REDACTED]",
+      "hook_mfa_verification_attempt_uri": null,
+      "hook_password_verification_attempt_enabled": "[REDACTED]",
+      "hook_password_verification_attempt_secrets": "[REDACTED]",
+      "hook_password_verification_attempt_uri": "[REDACTED]",
+      "hook_send_email_enabled": false,
+      "hook_send_email_secrets": "[REDACTED]",
+      "hook_send_email_uri": null,
+      "hook_send_sms_enabled": false,
+      "hook_send_sms_secrets": "[REDACTED]",
+      "hook_send_sms_uri": null,
+      "index_worker_ensure_user_search_indexes_exist": true,
+      "jwt_exp": "[REDACTED]",
+      "mailer_allow_unverified_email_sign_ins": false,
+      "mailer_autoconfirm": false,
+      "mailer_notifications_email_changed_enabled": false,
+      "mailer_notifications_identity_linked_enabled": false,
+      "mailer_notifications_identity_unlinked_enabled": false,
+      "mailer_notifications_mfa_factor_enrolled_enabled": false,
+      "mailer_notifications_mfa_factor_unenrolled_enabled": false,
+      "mailer_notifications_password_changed_enabled": "[REDACTED]",
+      "mailer_notifications_phone_changed_enabled": false,
+      "mailer_otp_exp": 3600,
+      "mailer_otp_length": 8,
+      "mailer_secure_email_change_enabled": true,
+      "mailer_subjects_confirmation": "Confirm your email address",
+      "mailer_subjects_custom_contents": {
+        "MAILER_SUBJECTS_CONFIRMATION": false,
+        "MAILER_SUBJECTS_EMAIL_CHANGE": false,
+        "MAILER_SUBJECTS_EMAIL_CHANGED_NOTIFICATION": false,
+        "MAILER_SUBJECTS_IDENTITY_LINKED_NOTIFICATION": false,
+        "MAILER_SUBJECTS_IDENTITY_UNLINKED_NOTIFICATION": false,
+        "MAILER_SUBJECTS_INVITE": false,
+        "MAILER_SUBJECTS_MAGIC_LINK": false,
+        "MAILER_SUBJECTS_MFA_FACTOR_ENROLLED_NOTIFICATION": false,
+        "MAILER_SUBJECTS_MFA_FACTOR_UNENROLLED_NOTIFICATION": false,
+        "MAILER_SUBJECTS_PASSWORD_CHANGED_NOTIFICATION": "[REDACTED]",
+        "MAILER_SUBJECTS_PHONE_CHANGED_NOTIFICATION": false,
+        "MAILER_SUBJECTS_REAUTHENTICATION": false,
+        "MAILER_SUBJECTS_RECOVERY": false
+      },
+      "mailer_subjects_email_change": "Confirm your new email address",
+      "mailer_subjects_email_changed_notification": "Your email address was changed",
+      "mailer_subjects_identity_linked_notification": "A new sign-in method was linked to your account",
+      "mailer_subjects_identity_unlinked_notification": "A sign-in method was removed from your account",
+      "mailer_subjects_invite": "You've been invited",
+      "mailer_subjects_magic_link": "Your sign-in link",
+      "mailer_subjects_mfa_factor_enrolled_notification": "A new verification method was added to your account",
+      "mailer_subjects_mfa_factor_unenrolled_notification": "A verification method was removed from your account",
+      "mailer_subjects_password_changed_notification": "[REDACTED]",
+      "mailer_subjects_phone_changed_notification": "Your phone number was changed",
+      "mailer_subjects_reauthentication": "{{ .Token }} is your verification code",
+      "mailer_subjects_recovery": "Reset your password",
+      "mailer_templates_confirmation_content": "<h2>Confirm your email address</h2>\n\n<p>Follow the link below to confirm this email address and finish signing up.</p>\n<p><a href=\"{{ .ConfirmationURL }}\">Confirm email address</a></p>",
+      "mailer_templates_custom_contents": {
+        "MAILER_TEMPLATES_CONFIRMATION_CONTENT": false,
+        "MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT": false,
+        "MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT": false,
+        "MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT": false,
+        "MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT": false,
+        "MAILER_TEMPLATES_INVITE_CONTENT": false,
+        "MAILER_TEMPLATES_MAGIC_LINK_CONTENT": false,
+        "MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT": false,
+        "MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT": false,
+        "MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT": "[REDACTED]",
+        "MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT": false,
+        "MAILER_TEMPLATES_REAUTHENTICATION_CONTENT": false,
+        "MAILER_TEMPLATES_RECOVERY_CONTENT": false
+      },
+      "mailer_templates_email_change_content": "<h2>Confirm your new email address</h2>\n\n<p>Follow the link below to confirm {{ .NewEmail }} as your new email address.</p>\n<p><a href=\"{{ .ConfirmationURL }}\">Confirm new email address</a></p>\n\n<p>If you didn't request this change, you can safely ignore this email.</p>",
+      "mailer_templates_email_changed_notification_content": "<h2>Your email address was changed</h2>\n\n<p>The email address for your account was changed from {{ .OldEmail }} to {{ .Email }}.</p>\n\n<p>If you didn't make this change, contact support immediately.</p>",
+      "mailer_templates_identity_linked_notification_content": "<h2>A new sign-in method was linked</h2>\n\n<p>Your {{ .Provider }} account was linked as a new sign-in method for {{ .Email }}.</p>\n\n<p>If you didn't make this change, contact support immediately.</p>",
+      "mailer_templates_identity_unlinked_notification_content": "<h2>A sign-in method was removed</h2>\n\n<p>Your {{ .Provider }} account was removed as a sign-in method for {{ .Email }}.</p>\n\n<p>If you didn't make this change, contact support immediately.</p>",
+      "mailer_templates_invite_content": "<h2>You've been invited</h2>\n\n<p>You've been invited to create an account. Follow the link below to accept.</p>\n<p><a href=\"{{ .ConfirmationURL }}\">Accept invitation</a></p>",
+      "mailer_templates_magic_link_content": "<h2>Your sign-in link</h2>\n\n<p>Follow the link below to sign in. This link expires shortly and can only be used once.</p>\n<p><a href=\"{{ .ConfirmationURL }}\">Sign in</a></p>",
+      "mailer_templates_mfa_factor_enrolled_notification_content": "<h2>A new verification method was added</h2>\n\n<p>Sign-in verification method {{ .FactorType }} was added to your account.</p>\n\n<p>If you didn't make this change, contact support immediately.</p>",
+      "mailer_templates_mfa_factor_unenrolled_notification_content": "<h2>A verification method was removed</h2>\n\n<p>Sign-in verification method {{ .FactorType }} was removed from your account.</p>\n\n<p>If you didn't make this change, contact support immediately.</p>",
+      "mailer_templates_password_changed_notification_content": "[REDACTED]",
+      "mailer_templates_phone_changed_notification_content": "<h2>Your phone number was changed</h2>\n\n<p>The phone number for your account was changed from {{ .OldPhone }} to {{ .Phone }}.</p>\n\n<p>If you didn't make this change, contact support immediately.</p>",
+      "mailer_templates_reauthentication_content": "<h2>Your verification code</h2>\n\n<p>Use the code below to verify your identity. It expires shortly.</p>\n\n<p>{{ .Token }}</p>",
+      "mailer_templates_recovery_content": "<h2>Reset your password</h2>\n\n<p>We received a request to reset your password. Follow the link below to choose a new one.</p>\n<p><a href=\"{{ .ConfirmationURL }}\">Reset password</a></p>\n\n<p>If you didn't request this, you can safely ignore this email.</p>",
+      "mfa_allow_low_aal": false,
+      "mfa_max_enrolled_factors": 10,
+      "mfa_phone_enroll_enabled": false,
+      "mfa_phone_max_frequency": 5,
+      "mfa_phone_otp_length": 6,
+      "mfa_phone_template": "Your code is {{ .Code }}",
+      "mfa_phone_verify_enabled": false,
+      "mfa_totp_enroll_enabled": true,
+      "mfa_totp_verify_enabled": true,
+      "mfa_web_authn_enroll_enabled": false,
+      "mfa_web_authn_verify_enabled": false,
+      "nimbus_oauth_client_id": null,
+      "nimbus_oauth_client_secret": "[REDACTED]",
+      "nimbus_oauth_email_optional": null,
+      "oauth_server_allow_dynamic_registration": false,
+      "oauth_server_authorization_path": null,
+      "oauth_server_enabled": false,
+      "passkey_enabled": false,
+      "password_hibp_enabled": "[REDACTED]",
+      "password_min_length": "[REDACTED]",
+      "password_required_characters": "[REDACTED]",
+      "rate_limit_anonymous_users": 30,
+      "rate_limit_email_sent": 2,
+      "rate_limit_otp": 30,
+      "rate_limit_sms_sent": 30,
+      "rate_limit_token_refresh": "[REDACTED]",
+      "rate_limit_verify": 30,
+      "rate_limit_web3": 30,
+      "refresh_token_rotation_enabled": "[REDACTED]",
+      "saml_allow_encrypted_assertions": false,
+      "saml_enabled": false,
+      "saml_external_url": null,
+      "security_captcha_enabled": false,
+      "security_captcha_provider": "hcaptcha",
+      "security_captcha_secret": "[REDACTED]",
+      "security_manual_linking_enabled": false,
+      "security_refresh_token_reuse_interval": "[REDACTED]",
+      "security_sb_forwarded_for_enabled": false,
+      "security_update_password_require_current_password": "[REDACTED]",
+      "security_update_password_require_reauthentication": "[REDACTED]",
+      "sessions_inactivity_timeout": 0,
+      "sessions_single_per_user": false,
+      "sessions_tags": null,
+      "sessions_timebox": 0,
+      "site_url": "https://sentinela-v2-promo-brindes-2027.vercel.app/",
+      "sms_autoconfirm": false,
+      "sms_max_frequency": 5,
+      "sms_messagebird_access_key": null,
+      "sms_messagebird_originator": null,
+      "sms_otp_exp": 60,
+      "sms_otp_length": 6,
+      "sms_provider": "twilio",
+      "sms_template": "Your code is {{ .Code }}",
+      "sms_test_otp": null,
+      "sms_test_otp_valid_until": null,
+      "sms_textlocal_api_key": "[REDACTED]",
+      "sms_textlocal_sender": null,
+      "sms_twilio_account_sid": null,
+      "sms_twilio_auth_token": "[REDACTED]",
+      "sms_twilio_content_sid": null,
+      "sms_twilio_message_service_sid": null,
+      "sms_twilio_verify_account_sid": null,
+      "sms_twilio_verify_auth_token": "[REDACTED]",
+      "sms_twilio_verify_message_service_sid": null,
+      "sms_vonage_api_key": "[REDACTED]",
+      "sms_vonage_api_secret": "[REDACTED]",
+      "sms_vonage_from": null,
+      "smtp_admin_email": null,
+      "smtp_host": null,
+      "smtp_max_frequency": 60,
+      "smtp_pass": "[REDACTED]",
+      "smtp_port": null,
+      "smtp_sender_name": null,
+      "smtp_user": null,
+      "uri_allow_list": "https://sentinela-v2.vercel.app,https://sentinela-v2.vercel.app/**,https://sentinela-v2-*.vercel.app,https://sentinela-v2-*.vercel.app/**,https://sentinela-v2-juca1.vercel.app,https://sentinela-v2-juca1.vercel.app/**,https://sentinela-v2-promo-brindes-2027.vercel.app/,https://sentinela-v2-promo-brindes-2027.vercel.app/**,https://sentinela-*-v2-promo-brindes-2027.vercel.app,https://sentinela-*-v2-promo-brindes-2027.vercel.app/**",
+      "webauthn_rp_display_name": null,
+      "webauthn_rp_id": null,
+      "webauthn_rp_origins": null
+    },
+    "backups_config": {
+      "pitr_enabled": false,
+      "region": "us-east-1",
+      "walg_enabled": true
+    },
+    "branches": [
+      {
+        "git_branch": "copilot/chore-limpezas-agenda-261221-1225",
+        "id": "c1c6bea6-b5f7-4b1e-a142-3588c2beb3dd",
+        "is_default": false,
+        "name": "copilot/chore-limpezas-agenda-261221-1225",
+        "persistent": false,
+        "status": "MIGRATIONS_FAILED"
+      },
+      {
+        "git_branch": "main",
+        "id": "cddd0f0b-cddc-4540-97b5-c4d513bc3d20",
+        "is_default": true,
+        "name": "main",
+        "persistent": false,
+        "status": "FUNCTIONS_DEPLOYED"
+      }
+    ],
     "custom_hostname": null,
-    "edge_functions": [],
+    "edge_functions": [
+      {
+        "created_at": 1795132865124,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f9925d13-9d16-446d-bfbb-8295f2385458_534/source/supabase/functions/acknowledge-violation/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "acknowledge-violation",
+        "slug": "acknowledge-violation",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 534
+      },
+      {
+        "created_at": 1795722271715,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a1e9116e-dd3f-403b-8e14-9bb87e1dffa0_385/source/supabase/functions/admin-invite-user/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "admin-invite-user",
+        "slug": "admin-invite-user",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 385
+      },
+      {
+        "created_at": 1795729068617,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_015aa254-e151-430e-9fbf-89999a936f93_381/source/supabase/functions/admin-remove-user/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "admin-remove-user",
+        "slug": "admin-remove-user",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 381
+      },
+      {
+        "created_at": 1786280334937,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_43c68ef1-e013-4aaa-80c3-8e2e291f911a_530/source/supabase/functions/agent-collector/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "agent-collector",
+        "slug": "agent-collector",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 530
+      },
+      {
+        "created_at": 1786279873445,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_fb38a1b3-656a-4db8-9547-e1d1e006969b_541/source/supabase/functions/analyze-activity/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "analyze-activity",
+        "slug": "analyze-activity",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 541
+      },
+      {
+        "created_at": 1794661381315,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1b3504e2-4595-4e41-b803-55523132337d_536/source/supabase/functions/award-gamification-points/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "award-gamification-points",
+        "slug": "award-gamification-points",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 536
+      },
+      {
+        "created_at": 1794660566485,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_aaeb9f71-7d11-45a6-a57d-19193559fb54_540/source/supabase/functions/behavior-pattern/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "behavior-pattern",
+        "slug": "behavior-pattern",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 540
+      },
+      {
+        "created_at": 1796177255022,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_4786f579-b2d3-4e8f-aaa6-bc9e8124b409_344/source/supabase/functions/behavioral-baseline-builder/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "behavioral-baseline-builder",
+        "slug": "behavioral-baseline-builder",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 344
+      },
+      {
+        "created_at": 1786279836944,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_399a4a5c-7b60-4aae-ad91-02c5ff7733b2_543/source/supabase/functions/check-geofence/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "check-geofence",
+        "slug": "check-geofence",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 543
+      },
+      {
+        "created_at": 1796183192831,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_829edfdb-d261-4ff3-89b9-e2184f5ab606_335/source/supabase/functions/data-retention-enforcer/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "data-retention-enforcer",
+        "slug": "data-retention-enforcer",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 335
+      },
+      {
+        "created_at": 1795739249274,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_776d62af-8e90-4241-a733-3c343b3d0205_377/source/supabase/functions/delete-user-data/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "delete-user-data",
+        "slug": "delete-user-data",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 377
+      },
+      {
+        "created_at": 1795132853777,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_10b2de2d-f951-4358-87e0-ea2ba08ce1cf_537/source/supabase/functions/dlp-incident-report/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "dlp-incident-report",
+        "slug": "dlp-incident-report",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 537
+      },
+      {
+        "created_at": 1795132850964,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_4c9466b0-306a-4b3e-a683-398e2cb967e0_531/source/supabase/functions/dlp-policy-sync/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "dlp-policy-sync",
+        "slug": "dlp-policy-sync",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 531
+      },
+      {
+        "created_at": 1794660568992,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a20648e8-3145-4db5-a206-6d221eabd023_553/source/supabase/functions/escalate-dispute-sla/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "escalate-dispute-sla",
+        "slug": "escalate-dispute-sla",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 553
+      },
+      {
+        "created_at": 1794676377859,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_afc5f4c1-e464-4711-af7c-b9528cfd3b61_547/source/supabase/functions/expire-recordings/index.ts",
+        "import_map": true,
+        "import_map_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_afc5f4c1-e464-4711-af7c-b9528cfd3b61_547/source/supabase/functions/expire-recordings/deno.json",
+        "name": "expire-recordings",
+        "slug": "expire-recordings",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 547
+      },
+      {
+        "created_at": 1794660571152,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_10247fc6-b0fa-4151-b1ca-9c55bfbcdd41_551/source/supabase/functions/export-data/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "export-data",
+        "slug": "export-data",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 551
+      },
+      {
+        "created_at": 1786279905152,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_37e9eeef-e15e-4876-97bf-6be2839ff360_548/source/supabase/functions/generate-insights/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "generate-insights",
+        "slug": "generate-insights",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 548
+      },
+      {
+        "created_at": 1794660573253,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_b4c07214-5b85-47eb-82fe-d96b789f151a_542/source/supabase/functions/generate-report/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "generate-report",
+        "slug": "generate-report",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 542
+      },
+      {
+        "created_at": 1794660575701,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_7e8a8e3d-1d33-49d3-bea6-dca178de78c7_555/source/supabase/functions/get-mapbox-token/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "get-mapbox-token",
+        "slug": "get-mapbox-token",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 555
+      },
+      {
+        "created_at": 1794660544847,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_85a0e981-effa-4486-9bbe-eaa70fe2fd8e_562/source/supabase/functions/health-check/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "health-check",
+        "slug": "health-check",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 562
+      },
+      {
+        "created_at": 1795132856855,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_46de3b52-4db6-49c6-85f0-357269578f5c_555/source/supabase/functions/ingest-file-transfer/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "ingest-file-transfer",
+        "slug": "ingest-file-transfer",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 555
+      },
+      {
+        "created_at": 1797037219329,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_169a1318-ba49-477e-ada5-9eda9d33b2c7_205/source/supabase/functions/live-view-agent/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "live-view-agent",
+        "slug": "live-view-agent",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 205
+      },
+      {
+        "created_at": 1795288761484,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_69fdd60e-ac06-48de-8b35-3da9aae340d2_563/source/supabase/functions/live-view-authorize/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "live-view-authorize",
+        "slug": "live-view-authorize",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 563
+      },
+      {
+        "created_at": 1789143707916,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_d0fe2fee-24e9-40ad-b541-f6162a2a2ce1_517/source/supabase/functions/mcp-query/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "mcp-query",
+        "slug": "mcp-query",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 517
+      },
+      {
+        "created_at": 1794660578236,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1563ab55-804d-4c19-800d-c73c95d63d3a_571/source/supabase/functions/mobile-collector/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "mobile-collector",
+        "slug": "mobile-collector",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 571
+      },
+      {
+        "created_at": 1794673767199,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_ff449d3e-21b7-4f23-8ca3-7e6ee53efbd3_562/source/supabase/functions/natural-language-query/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "natural-language-query",
+        "slug": "natural-language-query",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 562
+      },
+      {
+        "created_at": 1794660580881,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_474afdab-0ba1-43b1-a6a8-90660a86af72_576/source/supabase/functions/notify-dispute-decision/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "notify-dispute-decision",
+        "slug": "notify-dispute-decision",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 576
+      },
+      {
+        "created_at": 1794660582984,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_65e1c856-cd44-4282-8727-29f1f9be9760_564/source/supabase/functions/notify-new-device/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "notify-new-device",
+        "slug": "notify-new-device",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 564
+      },
+      {
+        "created_at": 1794660587273,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3554c303-6294-48f3-8db6-4d4d247799a1_571/source/supabase/functions/ocr-screenshot/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "ocr-screenshot",
+        "slug": "ocr-screenshot",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 571
+      },
+      {
+        "created_at": 1795132862367,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_66a64300-b1c5-484f-86de-590839df684a_566/source/supabase/functions/pending-employee-violations/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "pending-employee-violations",
+        "slug": "pending-employee-violations",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 566
+      },
+      {
+        "created_at": 1794660589446,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_c34a043a-9885-45f2-b2c0-99bcc830b008_570/source/supabase/functions/predict-anomaly/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "predict-anomaly",
+        "slug": "predict-anomaly",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 570
+      },
+      {
+        "created_at": 1786280924544,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_79d26424-9328-4e24-9b89-0ee3c00ce805_578/source/supabase/functions/process-violation-alert/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "process-violation-alert",
+        "slug": "process-violation-alert",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 578
+      },
+      {
+        "created_at": 1795475058791,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_b77526a2-854d-4f6e-a002-f31531342848_484/source/supabase/functions/rate-limit-logs/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "rate-limit-logs",
+        "slug": "rate-limit-logs",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 484
+      },
+      {
+        "created_at": 1794660591643,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1757f31f-f95f-4a1c-805f-31497f8a9024_571/source/supabase/functions/risk-score-calculator/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "risk-score-calculator",
+        "slug": "risk-score-calculator",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 571
+      },
+      {
+        "created_at": 1796394924374,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1f1b2507-fea6-41aa-894e-98e235834af3_301/source/supabase/functions/scim-v2/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "scim-v2",
+        "slug": "scim-v2",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 301
+      },
+      {
+        "created_at": 1786281051622,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_b67e58b3-aa48-40fb-9532-e0d8e23883c0_576/source/supabase/functions/send-email-notification/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "send-email-notification",
+        "slug": "send-email-notification",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 576
+      },
+      {
+        "created_at": 1794660593832,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_20276370-682a-462e-9fd2-d7e28a7d44a2_570/source/supabase/functions/send-password-reset/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "send-password-reset",
+        "slug": "send-password-reset",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 570
+      },
+      {
+        "created_at": 1794660597123,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_34f1c3c2-4360-4fea-87e4-0869659383d8_582/source/supabase/functions/send-push-notification/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "send-push-notification",
+        "slug": "send-push-notification",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 582
+      },
+      {
+        "created_at": 1794660599642,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3fe09dbb-32ff-48f1-9b0e-257c84bb8567_576/source/supabase/functions/send-scheduled-report/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "send-scheduled-report",
+        "slug": "send-scheduled-report",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 576
+      },
+      {
+        "created_at": 1794660601655,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_2b48a36b-83b3-43ce-8e11-89db460fe8eb_583/source/supabase/functions/send-slack-notification/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "send-slack-notification",
+        "slug": "send-slack-notification",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 583
+      },
+      {
+        "created_at": 1786281213503,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f37f7b93-deb0-4441-80e4-28b580e60097_571/source/supabase/functions/send-webhook/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "send-webhook",
+        "slug": "send-webhook",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 571
+      },
+      {
+        "created_at": 1794660604312,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_37a50399-2c36-45aa-8034-df718917b457_582/source/supabase/functions/send-whatsapp/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "send-whatsapp",
+        "slug": "send-whatsapp",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 582
+      },
+      {
+        "created_at": 1796180556416,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_5b992494-a4cd-40e1-bd27-05d9b18accf6_347/source/supabase/functions/siem-forwarder/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "siem-forwarder",
+        "slug": "siem-forwarder",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 347
+      },
+      {
+        "created_at": 1794660606954,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_e0937ba5-a628-4e47-9034-4e67036b611d_590/source/supabase/functions/slack-dlq-bulk-replay/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "slack-dlq-bulk-replay",
+        "slug": "slack-dlq-bulk-replay",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 590
+      },
+      {
+        "created_at": 1794660609522,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_dd7dd8c6-33b9-47eb-89cf-463deaaed336_601/source/supabase/functions/slack-dlq-replay/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "slack-dlq-replay",
+        "slug": "slack-dlq-replay",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 601
+      },
+      {
+        "created_at": 1794660612223,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_fddb7886-3783-47a3-bdae-6141539a0627_599/source/supabase/functions/slack-fallback-test/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "slack-fallback-test",
+        "slug": "slack-fallback-test",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 599
+      },
+      {
+        "created_at": 1794660615089,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_02f080b0-ed54-4562-a8f5-a5a61ba8e379_606/source/supabase/functions/slack-mttr-monitor/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "slack-mttr-monitor",
+        "slug": "slack-mttr-monitor",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 606
+      },
+      {
+        "created_at": 1794660617935,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1bdd7825-2292-4ec8-80ed-dbaec1cf380d_597/source/supabase/functions/slack-notify/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "slack-notify",
+        "slug": "slack-notify",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 597
+      },
+      {
+        "created_at": 1794660620739,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f7f27aae-ae2c-434b-bc1d-1124272d1616_596/source/supabase/functions/slack-weekly-digest/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "slack-weekly-digest",
+        "slug": "slack-weekly-digest",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 596
+      },
+      {
+        "created_at": 1794660622829,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_58b12671-2252-45b9-9036-4f0b8d9fbd60_592/source/supabase/functions/smart-recommendations/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "smart-recommendations",
+        "slug": "smart-recommendations",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 592
+      },
+      {
+        "created_at": 1796997451867,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_8b9dbf34-fc7b-4b05-bad3-be5c83fc81ca_220/source/supabase/functions/sso-provision/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "sso-provision",
+        "slug": "sso-provision",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 220
+      },
+      {
+        "created_at": 1794660625035,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_a34086ec-27be-4ec2-b222-e5566caa5f47_586/source/supabase/functions/summarize-activity/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "summarize-activity",
+        "slug": "summarize-activity",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 586
+      },
+      {
+        "created_at": 1796586832097,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_9ee7467d-37aa-4518-a822-2a831f7cd294_250/source/supabase/functions/sync-fonte-externa/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "sync-fonte-externa",
+        "slug": "sync-fonte-externa",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 250
+      },
+      {
+        "created_at": 1795266708949,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_bef0d77e-6694-4225-ab61-953472271452_585/source/supabase/functions/sync-whatsapp-templates/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "sync-whatsapp-templates",
+        "slug": "sync-whatsapp-templates",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 585
+      },
+      {
+        "created_at": 1794660627208,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_39740263-c5d3-424a-b943-f86f573231c9_588/source/supabase/functions/trend-forecasting/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "trend-forecasting",
+        "slug": "trend-forecasting",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 588
+      },
+      {
+        "created_at": 1795132859750,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_f3ae039d-5e4e-4ba8-b865-6a2cff343f5b_586/source/supabase/functions/upload-recording-chunk/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "upload-recording-chunk",
+        "slug": "upload-recording-chunk",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 586
+      },
+      {
+        "created_at": 1786280423500,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_3e8bfd61-6ebd-4434-afb8-ae08440c4aa2_590/source/supabase/functions/validate-agent-key/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "validate-agent-key",
+        "slug": "validate-agent-key",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": true,
+        "version": 590
+      },
+      {
+        "created_at": 1796218638794,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_87dbd3be-1668-4db3-b942-7b7e6e6b8874_335/source/supabase/functions/verify-report/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "verify-report",
+        "slug": "verify-report",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 335
+      },
+      {
+        "created_at": 1795132890861,
+        "entrypoint_path": "file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_1d22a665-c85d-4e9d-bc3f-7b62831c0167_592/source/supabase/functions/webrtc-ice-config/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "webrtc-ice-config",
+        "slug": "webrtc-ice-config",
+        "status": "ACTIVE",
+        "updated_at": 1797882677519,
+        "verify_jwt": false,
+        "version": 592
+      }
+    ],
     "enabled": true,
-    "network_restrictions": null,
-    "pooler_config": null,
-    "postgres_config": null,
-    "postgrest_config": null,
-    "project": null,
+    "network_restrictions": {
+      "config": {
+        "dbAllowedCidrs": [
+          "0.0.0.0/0"
+        ],
+        "dbAllowedCidrsV6": [
+          "::/0"
+        ]
+      },
+      "entitlement": "allowed",
+      "status": "applied"
+    },
+    "pooler_config": [
+      {
+        "connectionString": "postgresql://postgres.jgnmwvzephsozsqmcpzb:[REDACTED]@aws-0-us-east-1.pooler.supabase.com:6543/postgres",
+        "connection_string": "[REDACTED]",
+        "database_type": "PRIMARY",
+        "db_host": "aws-0-us-east-1.pooler.supabase.com",
+        "db_name": "postgres",
+        "db_port": 6543,
+        "db_user": "postgres.jgnmwvzephsozsqmcpzb",
+        "default_pool_size": null,
+        "identifier": "jgnmwvzephsozsqmcpzb",
+        "is_using_scram_auth": true,
+        "max_client_conn": null,
+        "pool_mode": "transaction"
+      }
+    ],
+    "postgres_config": {},
+    "postgrest_config": {
+      "db_extra_search_path": "public, extensions",
+      "db_pool": null,
+      "db_pool_acquisition_timeout": 10,
+      "db_pool_max_idletime": 30,
+      "db_pool_max_lifetime": 1800,
+      "db_schema": "public,graphql_public",
+      "jwt_secret": "[REDACTED]",
+      "max_rows": 1000
+    },
+    "project": {
+      "created_at": "2026-07-27T13:53:56.805105Z",
+      "id": "jgnmwvzephsozsqmcpzb",
+      "name": "Sentinela_V2",
+      "organization_id": "zimgiqudhczztpjahthh",
+      "region": "us-east-1",
+      "status": "ACTIVE_HEALTHY"
+    },
     "ref": "jgnmwvzephsozsqmcpzb",
-    "secrets_names": null,
-    "ssl_enforcement": null,
-    "storage_config": null,
+    "secrets_names": [
+      "DP_SERVICE_KEY",
+      "DP_SUPABASE_URL",
+      "MCP_SECRET",
+      "PROMO_GIFTS_SERVICE_KEY",
+      "PROMO_GIFTS_SUPABASE_URL",
+      "SINGU_SERVICE_KEY",
+      "SINGU_SUPABASE_URL",
+      "SITE_URL",
+      "SUPABASE_ANON_KEY",
+      "SUPABASE_DB_URL",
+      "SUPABASE_JWKS",
+      "SUPABASE_PUBLISHABLE_KEYS",
+      "SUPABASE_SECRET_KEYS",
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "SUPABASE_URL"
+    ],
+    "ssl_enforcement": {
+      "appliedSuccessfully": true,
+      "currentConfig": {
+        "database": false
+      }
+    },
+    "storage_config": {
+      "capabilities": {
+        "iceberg_catalog": true,
+        "list_v2": true,
+        "object_versioning": true
+      },
+      "external": {
+        "upstreamTarget": "canary"
+      },
+      "features": {
+        "icebergCatalog": {
+          "enabled": true,
+          "maxCatalogs": 2,
+          "maxNamespaces": 10,
+          "maxTables": 10
+        },
+        "imageTransformation": {
+          "enabled": true
+        },
+        "purgeCache": {
+          "enabled": true
+        },
+        "s3Protocol": {
+          "enabled": true
+        },
+        "vectorBuckets": {
+          "enabled": false,
+          "maxBuckets": 10,
+          "maxIndexes": 5
+        }
+      },
+      "fileSizeLimit": 52428800,
+      "migrationVersion": "restore-storage-rls"
+    },
     "url": "https://jgnmwvzephsozsqmcpzb.supabase.co"
   },
-  "carried": [
-    "server",
-    "schemas",
-    "tables",
-    "columns",
-    "constraints",
-    "indexes",
-    "views",
-    "functions",
-    "triggers",
-    "policies",
-    "types",
-    "extensions",
-    "sequences",
-    "grants",
-    "roles",
-    "realtime",
-    "cron",
-    "queues",
-    "migrations",
-    "storage",
-    "vault",
-    "foreign_servers",
-    "webhooks",
-    "lints"
-  ],
+  "carried": [],
   "db": {
     "columns": [
       {
@@ -73001,175 +74075,6 @@
     ],
     "webhooks": []
   },
-  "errors": [
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "server"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "schemas"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "tables"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "columns"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "constraints"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "indexes"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "views"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "functions"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "triggers"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "policies"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "types"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "extensions"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "sequences"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "grants"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "roles"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "realtime"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "cron"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "queues"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "migrations"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "storage"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "vault"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "foreign_servers"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "webhooks"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "lints"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "cron_runs"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "table_stats"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "index_stats"
-    },
-    {
-      "error": "Management API 401: {\"message\":\"Invalid access token\"}",
-      "section": "db_stats"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb",
-      "section": "api.project"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/functions",
-      "section": "api.edge_functions"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/secrets",
-      "section": "api.secrets"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/config/auth",
-      "section": "api.auth_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/postgrest",
-      "section": "api.postgrest_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/config/database/postgres",
-      "section": "api.postgres_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/config/database/pooler",
-      "section": "api.pooler_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/config/storage",
-      "section": "api.storage_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/network-restrictions",
-      "section": "api.network_restrictions"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/ssl-enforcement",
-      "section": "api.ssl_enforcement"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/custom-hostname",
-      "section": "api.custom_hostname"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/branches",
-      "section": "api.branches"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/database/backups",
-      "section": "api.backups"
-    },
-    {
-      "error": "HTTP 401 em /projects/jgnmwvzephsozsqmcpzb/health?services=auth,db,pooler,realtime,rest,storage",
-      "section": "api.health"
-    }
-  ],
+  "errors": [],
   "format_version": 2
 }

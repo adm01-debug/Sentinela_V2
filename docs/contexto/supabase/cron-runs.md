@@ -5,59 +5,105 @@
 
 ## 1 · cleanup-edge-function-logs-daily
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 03:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-20 03:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-19 03:00:00 | succeeded | 0.01 | 1 row |
 
 
 ## 31 · cleanup-slack-dlq-daily
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 03:10:00 | succeeded | 0.02 | 1 row |
+| 2026-12-20 03:10:00 | succeeded | 0.01 | 1 row |
+| 2026-12-19 03:10:00 | succeeded | 0.02 | 1 row |
 
 
 ## 32 · escalate-dispute-sla-every-15min
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 20:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-21 19:45:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 19:30:00 | succeeded | 0.01 | 1 row |
 
 
 ## 33 · expire-recordings-hourly
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 19:35:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 19:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 18:35:00 | succeeded | 0.01 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 19:20:00 | succeeded | 0.01 | 1 row |
+| 2026-12-21 18:20:00 | succeeded | 0.05 | 1 row |
+| 2026-12-21 17:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 09:00:00 | succeeded | 0.00 | 1 row |
 
 
 ## 36 · behavioral-baseline-builder-daily
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 04:12:00 | succeeded | 0.02 | 1 row |
+| 2026-12-20 04:12:00 | succeeded | 0.02 | 1 row |
+| 2026-12-19 04:12:00 | succeeded | 0.02 | 1 row |
 
 
 ## 37 · siem-forwarder-every-5min
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 20:02:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 19:57:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 19:52:00 | succeeded | 0.02 | 1 row |
 
 
 ## 38 · data-retention-enforcer-daily
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 03:40:00 | succeeded | 0.01 | 1 row |
+| 2026-12-20 03:40:00 | succeeded | 0.01 | 1 row |
+| 2026-12-19 03:40:00 | succeeded | 0.02 | 1 row |
 
 
 ## 43 · sync-singu-every-6h
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 18:17:00 | succeeded | 0.01 | 1 row |
+| 2026-12-21 12:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 06:17:00 | succeeded | 0.01 | 1 row |
 
 
 ## 44 · sync-dp-every-6h
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 18:22:00 | succeeded | 0.03 | 1 row |
+| 2026-12-21 12:22:00 | succeeded | 0.06 | 1 row |
+| 2026-12-21 06:22:00 | succeeded | 0.12 | 1 row |
 
 
 ## 45 · sync-promo-gifts-every-6h
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-21 18:27:00 | succeeded | 0.05 | 1 row |
+| 2026-12-21 12:27:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 06:27:00 | succeeded | 0.02 | 1 row |
