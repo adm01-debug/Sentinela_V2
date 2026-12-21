@@ -2429,3 +2429,23 @@ existe e e uma variavel de ambiente no agente
 
 **Chame o dono.** Enquanto nao houver decisao, nenhuma PR deve tratar a gravacao
 de tela como "feature desligada" — ela nao esta.
+
+## Atualizacao 21/12/2026 - estado real da fila e o que aguarda o dono
+
+Medicao feita em `origin/main` `8cc63a601` (21/12/2026). Fonte curta para quem
+retomar: so entra aqui o que foi medido hoje, nao o historico das secoes acima.
+
+| Frente                            | Medido em 21/12/2026                                                                                                                                                                             | Evidencia                                                                                                                        | Situacao                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Particionamento mensal inerte     | 4 tabelas pai + 76 particoes + 4 views + 1 funcao = 85 objetos; todas as particoes com 0 linhas (`n_tup_ins = 0`); 98 policies e 96 grants sem leitor nem consumidor                             | `docs/pendencias/2026-12-21-particionamento-medicao.md`                                                                          | Encerrar (dropar) e DDL: **aguarda o dono**            |
+| `colaboradores-api` (RB-006)      | `HTTP 500 {"erro":"sem_segredo"}`: falta `DP_COLABORADORES_API_SECRETS` no projeto do DP e `DP_COLABORADORES_API_SECRET` no Sentinela                                                            | `docs/auditoria/bitrix24-dependencias.md` (commit `eff97c1f1`, #838)                                                             | Bloqueada do lado do DP; pedido registrado no mural    |
+| PR #839 - limpezas fora da agenda | CI do Sentinela verde em `bbdcd5481` (`sql-behavior-tests` inclui os 5 casos novos); unico check vermelho e o `Supabase Preview` externo                                                         | PR #839                                                                                                                          | DDL: **aguarda o dono**                                |
+| `Supabase Preview` do CI          | Nas #839/#840 falha apontando para `swpzphbdjixkmtbmdduj`, que nao e o projeto do Sentinela (`jgnmwvzephsozsqmcpzb`); na #820 aparece `skipping` com link para o projeto certo                   | `gh pr checks` das PRs #839, #840 e #820                                                                                         | Configuracao do app no painel Supabase (fora do repo)  |
+| Guarda de orfaos                  | #819 mergeada (`8cc63a601`): separa arquivo apagado de arquivo que ganhou consumidor; `src/hooks/useSkipLinks.tsx` saiu do baseline por ter sido apagado na #796, nao por ter ganhado consumidor | `scripts/ci/orphan-guard.mjs`                                                                                                    | Fechada                                                |
+| Fila do Dependabot/bot            | #820, #826, #827 (grupo react, 33 pacotes, sem major), #828, #830, #831 e #832 sao minor/patch; #825 (lint) e #829 (TypeScript 7.1.2) falham; #821-#824 mexem em `.github/workflows`             | `gh pr checks` em 21/12; o log do lint da #825 mostra `@commitlint/*@21.3.0` exigindo Node >= 22.12 contra Node 20 no `lint.yml` | #825 e #829 precisam de decisao; #821-#824 sao Regra 8 |
+| Gravacao continua de tela         | Continua ligada por padrao (`SENTINELA_RECORDING_ENABLED` so desliga com `"false"`); `consentAcknowledged: true` fixo no agente                                                                  | secao de 18/12/2026 neste arquivo; `desktop-agent/src/main.ts:474`                                                               | Decisao de produto/LGPD: **aguarda o dono**            |
+
+As 11 branches antigas de outros agentes continuam no remoto com PR **fechada**: cada uma foi
+conferida por conteudo em 21/12 e tem justificativa verificavel (recuperada em PR posterior,
+consolidada ou fechada por impossibilidade comprovada). Nao sao apagadas por regra: branch alheia e
+somente leitura. Issues abertas: 0.
