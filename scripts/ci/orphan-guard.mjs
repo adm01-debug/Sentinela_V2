@@ -162,13 +162,26 @@ function main() {
   // verdade.
   const knownCurrent = new Set([...orphans, ...soTeste]);
   const added = orphans.filter((f) => !known.has(f));
-  const fixed = baseline.files.filter((f) => !knownCurrent.has(f));
+  // Quem saiu do baseline saiu por dois motivos diferentes. Dizer "agora tem
+  // consumidor" para um arquivo que foi APAGADO manda o leitor procurar um
+  // consumidor que nao existe — aconteceu com src/hooks/useSkipLinks.tsx em
+  // 18/12/2026, depois da #796.
+  const saiuDoBaseline = baseline.files.filter((f) => !knownCurrent.has(f));
+  const fixed = saiuDoBaseline.filter((f) => fs.existsSync(path.join(root, f)));
+  const apagados = saiuDoBaseline.filter((f) => !fs.existsSync(path.join(root, f)));
   // So barra o que nasceu agora: o que ja esta no baseline e divida antiga.
   const soTesteNovos = soTeste.filter((f) => !known.has(f));
 
   if (fixed.length > 0) {
     console.log(
       `${fixed.length} arquivo(s) do baseline agora tem consumidor — rode ` +
+        "`node scripts/ci/orphan-guard.mjs --update-baseline` para encolher a lista."
+    );
+  }
+
+  if (apagados.length > 0) {
+    console.log(
+      `${apagados.length} arquivo(s) do baseline nao existem mais — rode ` +
         "`node scripts/ci/orphan-guard.mjs --update-baseline` para encolher a lista."
     );
   }
