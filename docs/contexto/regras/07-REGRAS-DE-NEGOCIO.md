@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eff97c1f14` · branch `main` · 2026-12-21 13:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43068c931a` · branch `main` · 2026-12-21 14:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3157,7 +3157,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2553 testes em 215 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2558 testes em 216 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3290,6 +3290,7 @@ _nenhum item encontrado_
 | `src/components/__tests__/StatCard.sparkline.test.tsx` | 5 | StatCard — mini grafico de tendencia · desenha o sparkline quando ha serie com mais de um ponto · nao desenha nada com um unico ponto, que nao forma tendencia · segue sem sparkline quando a serie nao e informada … |
 | `src/hooks/__tests__/useActivityTimeline.test.tsx` | 5 | useActivityTimeline · le do settings_audit_log, nao do activity_logs obsoleto · filtra pelo colaborador e por entity_type employees · com data, recorta o dia inteiro no fuso de Sao Paulo … |
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
+| `src/lib/__tests__/webVitals.rating.test.ts` | 5 | webVitals — faixas de nota · LCP: 2500ms e bom, 2501 pede melhoria, 4001 e ruim · FID: 100ms e bom, 101 pede melhoria, 301 e ruim · CLS: 0.05 e bom, 0.2 pede melhoria, 0.3 e ruim … |
 | `src/pages/__tests__/Monitoring.test.tsx` | 5 | MonitoringPage · renders correctly · renders stats · renders employee grid … |
 | `src/services/__tests__/analyticsService.test.ts` | 5 | analyticsService · calcula produtividade a partir dos tempos produtivo e improdutivo · retorna zeros quando não há registros · agrupa top performers por colaborador … |
 | `src/test/app-sidebar-drawer.test.tsx` | 5 | AppSidebar no drawer mobile · sem embedded continua fixed na viewport · embedded nao usa fixed e ocupa a largura do drawer · embedded ignora o colapso do desktop e mostra os rotulos … |

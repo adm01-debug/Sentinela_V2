@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eff97c1f142ce558e9cae5caefffabe1c5c94b8a",
+  "sha": "43068c931ad1d5d81c3701b1cb088714c23818b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-21 13:44 UTC",
-  "files_total": 1858,
-  "code_files": 1494,
-  "code_lines": 242829
+  "generated_at": "2026-12-21 14:22 UTC",
+  "files_total": 1859,
+  "code_files": 1495,
+  "code_lines": 242920
  },
  "version": "1.3.2",
- "facts_hash": "114fe843065c7a67",
+ "facts_hash": "b4d93bbfbf301558",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 741,
+   ".ts": 742,
    ".tsx": 497,
    ".sql": 202,
    ".mjs": 40,
@@ -37547,8 +37547,8 @@
   },
   {
    "module": "src/lib",
-   "files": 37,
-   "lines": 3149,
+   "files": 38,
+   "lines": 3240,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -37627,6 +37627,7 @@
     "src/lib/webVitals.ts",
     "src/lib/__tests__/error-boundary.test.tsx",
     "src/lib/__tests__/securityHeaders.test.ts",
+    "src/lib/__tests__/webVitals.rating.test.ts",
     "src/lib/error-handling/boundary.tsx",
     "src/lib/error-handling/handler.ts",
     "src/lib/error-handling/index.ts",
@@ -66693,6 +66694,26 @@
    {
     "file": "src/lib/__tests__/securityHeaders.test.ts",
     "name": "nao duplica a meta ao ser chamado duas vezes"
+   },
+   {
+    "file": "src/lib/__tests__/webVitals.rating.test.ts",
+    "name": "webVitals — faixas de nota"
+   },
+   {
+    "file": "src/lib/__tests__/webVitals.rating.test.ts",
+    "name": "LCP: 2500ms e bom, 2501 pede melhoria, 4001 e ruim"
+   },
+   {
+    "file": "src/lib/__tests__/webVitals.rating.test.ts",
+    "name": "FID: 100ms e bom, 101 pede melhoria, 301 e ruim"
+   },
+   {
+    "file": "src/lib/__tests__/webVitals.rating.test.ts",
+    "name": "CLS: 0.05 e bom, 0.2 pede melhoria, 0.3 e ruim"
+   },
+   {
+    "file": "src/lib/__tests__/webVitals.rating.test.ts",
+    "name": "FCP e TTFB tambem passam pela classificacao"
    },
    {
     "file": "src/lib/utils/__tests__/validation.test.ts",
@@ -109147,6 +109168,19 @@
     "nao duplica a meta ao ser chamado duas vezes"
    ]
   },
+  "src/lib/__tests__/webVitals.rating.test.ts": {
+   "path": "src/lib/__tests__/webVitals.rating.test.ts",
+   "lines": 91,
+   "is_test": true,
+   "doc": "Core Web Vitals — a nota de cada metrica (good / needs-improvement / poor). Por que existe: `initWebVitals` so loga `Poor LCP` quando a nota sai errada, e o `observability.test.ts` so prova que a funcao nao lanca. Se os limites de `thresholds` mudarem, o card de performance continua verde enquanto a …",
+   "tests": [
+    "webVitals — faixas de nota",
+    "LCP: 2500ms e bom, 2501 pede melhoria, 4001 e ruim",
+    "FID: 100ms e bom, 101 pede melhoria, 301 e ruim",
+    "CLS: 0.05 e bom, 0.2 pede melhoria, 0.3 e ruim",
+    "FCP e TTFB tambem passam pela classificacao"
+   ]
+  },
   "src/lib/error-handling/boundary.tsx": {
    "path": "src/lib/error-handling/boundary.tsx",
    "lines": 59,
@@ -130418,10 +130452,24 @@
   }
  },
  "git": {
-  "sha": "eff97c1f142ce558e9cae5caefffabe1c5c94b8a",
+  "sha": "43068c931ad1d5d81c3701b1cb088714c23818b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "43068c931",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs: veredito medido dos planos e testes de faixa do Web Vitals (#840)",
+    "files": [
+     "docs/AUDITORIA_ENTERPRISE_SENTINELA.md",
+     "docs/DEPENDENCY_UPDATES.md",
+     "docs/INTEGRATIONS.md",
+     "docs/PLANO_IMPLEMENTACAO_COMPLETO.md",
+     "docs/SECURITY_AUDIT.md",
+     "src/lib/__tests__/webVitals.rating.test.ts"
+    ]
+   },
    {
     "sha": "eff97c1f1",
     "date": "2026-12-21",
@@ -130749,16 +130797,6 @@
     "files": [
      "scripts/ai-context/gerar.mjs"
     ]
-   },
-   {
-    "sha": "0869e45bc",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix: usa cpfPlausivel antes de mascarar o CPF na sincronizacao (#784)",
-    "files": [
-     "src/lib/utils/__tests__/validation.test.ts",
-     "supabase/functions/sync-fonte-externa/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -130768,7 +130806,7 @@
    ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
-    3
+    2
    ],
    [
     "docs/pendencias/_linha-de-base.md",
@@ -130777,6 +130815,30 @@
    [
     "deno.lock",
     2
+   ],
+   [
+    "docs/AUDITORIA_ENTERPRISE_SENTINELA.md",
+    1
+   ],
+   [
+    "docs/DEPENDENCY_UPDATES.md",
+    1
+   ],
+   [
+    "docs/INTEGRATIONS.md",
+    1
+   ],
+   [
+    "docs/PLANO_IMPLEMENTACAO_COMPLETO.md",
+    1
+   ],
+   [
+    "docs/SECURITY_AUDIT.md",
+    1
+   ],
+   [
+    "src/lib/__tests__/webVitals.rating.test.ts",
+    1
    ],
    [
     "supabase/functions/sync-fonte-externa/contract_test.ts",
@@ -130816,30 +130878,6 @@
    ],
    [
     "supabase/functions/sync-fonte-externa/syncRules.ts",
-    1
-   ],
-   [
-    "supabase/functions/sync-fonte-externa/syncRules_test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261218120000_contato_sem_empresa_no_espelho.sql",
-    1
-   ],
-   [
-    "scripts/ci/eslint-baseline.json",
-    1
-   ],
-   [
-    "scripts/ci/schema-drift-baseline.json",
-    1
-   ],
-   [
-    "src/hooks/useComplianceFrameworks.ts",
-    1
-   ],
-   [
-    "src/hooks/useDisasterRecovery.ts",
     1
    ]
   ]
