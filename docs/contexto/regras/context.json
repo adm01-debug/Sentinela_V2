@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9bff1c7e6fdec86a0c67f3a6e2fe20cc5583efcc",
+  "sha": "eff97c1f142ce558e9cae5caefffabe1c5c94b8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-21 11:50 UTC",
+  "generated_at": "2026-12-21 12:29 UTC",
   "files_total": 1858,
   "code_files": 1494,
   "code_lines": 242829
@@ -130418,10 +130418,19 @@
   }
  },
  "git": {
-  "sha": "9bff1c7e6fdec86a0c67f3a6e2fe20cc5583efcc",
+  "sha": "eff97c1f142ce558e9cae5caefffabe1c5c94b8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "eff97c1f1",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registra a paginacao do DP e o bloqueio da colaboradores-api na M067 (#838)",
+    "files": [
+     "docs/auditoria/bitrix24-dependencias.md"
+    ]
+   },
    {
     "sha": "9bff1c7e6",
     "date": "2026-12-21",
@@ -130750,35 +130759,19 @@
      "src/lib/utils/__tests__/validation.test.ts",
      "supabase/functions/sync-fonte-externa/index.ts"
     ]
-   },
-   {
-    "sha": "3aaaaa37d",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat: botoes de salvar usam o ButtonLoading ja exportado pelo ui (#785)",
-    "files": [
-     "src/components/ui/__tests__/button-loading.test.tsx",
-     "src/pages/CustomReportsPage.tsx",
-     "src/pages/NotificationSettingsPage.tsx",
-     "src/pages/ProfileSettingsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/auditoria/bitrix24-dependencias.md",
+    3
+   ],
    [
     "supabase/functions/sync-fonte-externa/index.ts",
     3
    ],
    [
-    "docs/auditoria/bitrix24-dependencias.md",
-    2
-   ],
-   [
     "docs/pendencias/_linha-de-base.md",
-    2
-   ],
-   [
-    "src/components/ui/__tests__/button-loading.test.tsx",
     2
    ],
    [
@@ -130843,6 +130836,10 @@
    ],
    [
     "src/hooks/useComplianceFrameworks.ts",
+    1
+   ],
+   [
+    "src/hooks/useDisasterRecovery.ts",
     1
    ]
   ]
