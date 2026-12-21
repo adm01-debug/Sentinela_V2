@@ -82,7 +82,7 @@ O sistema **Sentinela SecurityWatch V2** é uma plataforma robusta de monitorame
 
 ## 4. CHECKLIST AUDITÁVEL (IMPLEMENTADO VS. A IMPLEMENTAR)
 
-- [x] Autenticação SSO/SAML — configuracao do Supabase Auth (GoTrue); NAO ha codigo de SAML/SSO no repositorio, so o login por senha/OAuth do cliente
+- [x] Autenticação SSO/SAML — real: `SsoSettingsPage.tsx`, `useSsoProviders.ts`, `SsoLoginButton.tsx`, edge `sso-provision`, migration `20261203220000_sso_empresarial_saml_oidc_scim.sql`; testes `sso-empresarial-wiring.test.ts` e `sso-login-wiring.test.ts`
 - [x] Monitoramento de Keystrokes (Implementado)
 - [x] Dashboard de Violações (Implementado)
 - [x] Exportação de Relatórios PDF/XLSX (Implementado)
