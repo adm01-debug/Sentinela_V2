@@ -418,7 +418,35 @@ Idiomas atuais: pt-BR, en-US, es-ES
 
 ---
 
+| categoria              | itens    | veredito medido em 21/12/2026 (main `eff97c1f1`)                                                                                                                                                                         |
+| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1 Documentacao (13)    | 13 docs  | **existem**, com outro nome: `docs/README.md` (indice), `docs/architecture.md`, `docs/API.md`, `docs/deployment.md` + `docs/guides/DEPLOYMENT.md`, `docs/DEVELOPMENT.md`, `docs/SECURITY_PRACTICES.md`, `docs/CONTRIBUTING_DETAILED.md`, `CHANGELOG.md` (raiz), `docs/DATABASE.md`, `docs/troubleshooting.md`, `docs/COMPONENTS.md`, `docs/HOOKS.md`, `docs/EDGE_FUNCTIONS.md` |
+| 2 Testes E2E (15)      | 15       | **configurado**: `playwright.config.ts` + `e2e/` com `auth`, `forgot-password`, `a11y`, `not-found`, `verify-report`. Faltam as telas de CRUD (employees, violations, reports, settings, monitoring) e `mobile`/`performance` |
+| 3 Storybook (12)       | 160+     | **nao existe** e nao ha consumidor: o Design System e documentado em `docs/DESIGN_SYSTEM.md` + `docs/COMPONENTS.md`. Adotar Storybook e decisao de ferramenta, nao trabalho interrompido                                                                 |
+| 4 Design System (10)   | 10       | **existe sem a pasta `src/design-system/`**: tokens e variantes em `src/index.css` (variaveis CSS), `tailwind.config.ts` e `src/components/ui/`. Criar uma pasta paralela duplicaria o tema                                                                          |
+| 5 Testes de hooks (127)| 127      | **superado**: a `main` tem 176 arquivos de teste (2489 casos), com `src/hooks/__tests__/` e `src/test/*`; a contagem do plano e de 09/01/2026                                                                                                                          |
+| 6 Charts (13)          | 13       | **existe** `src/components/charts/`: `BaseLineChart`, `BaseBarChart`, `BasePieChart`, `BaseAreaChart`, `BaseRadarChart`, `BaseScatterChart`, `BaseHeatmap`, `BaseDonutChart`, `Sparkline`, `ChartEmptyState`, `ChartTooltip` (recharts). Faltam `Gauge`, `Treemap`, `SankeyDiagram` e `NetworkGraph` |
+| 7 Forms (13)           | 13       | **existe via `react-hook-form` + `src/components/ui/form.tsx`** (`FormField`/`FormItem`/`FormControl`), usado em todas as telas de cadastro                                                                                                                       |
+| 8 Seguranca (10)       | 10       | **existem**: CSP (`src/lib/securityHeaders.ts`), sanitizacao, 2FA (`src/guards/MFAGuard.tsx` montado em `AppRoutes.tsx:200`), audit log (hash chain), refresh de token, rate limit                                                                                    |
+| 9 Performance (10)     | 10       | **existem**: code splitting (`lazy(` em `AppRoutes.tsx`), `src/lib/webVitals.ts` iniciado em `main.tsx:5`, `performanceBudget.ts`, virtualizacao (`AuditLogPage`), `bundle-check` no CI                                                                               |
+| 10 Acessibilidade (10) | 10       | **existem**: `docs/A11Y_AUDIT.md` + `docs/VPAT.md`, `src/components/ui/SkipLinks.tsx` montado em `MainLayout.tsx:7` e skip link tambem no `index.html:46`, ARIA, `prefers-reduced-motion`, `e2e/a11y.spec.ts`                                                                                                                                        |
+| 11 PWA/Mobile (10)     | 10       | **parcial**: `public/sw.js` + `registerAppServiceWorker` em `main.tsx`; push notification existe como edge (`send-push-notification`). Background sync, Share Target, Badge, Periodic Sync **nao existem**                                                            |
+| 12 i18n (13)           | 13       | **6 idiomas ja prontos** (`src/i18n/locales/{pt,en,es,fr,de,it}.json`); o plano pedia 8. `src/locales/` nunca existiu. Pluralizacao/formatacao por locale: ver `docs/I18N.md`                                                                                     |
+| 13 IA (10)             | 10       | existem deteccao de anomalia, process mining e analise (`src/pages/AIAnalysisPage.tsx`); clustering/NLP/assistente virtual sao produto novo, nao trabalho interrompido                                                                                             |
+| 14 Analytics (10)      | 10       | **existem internos**: `errorTracker.ts`, `webVitals.ts`, telemetria de performance; GA4/Mixpanel/A-B continuam ausentes e sao decisao de negocio                                                                                                                |
+| 15 Integracoes (10)    | 10       | **existe o motor generico**: edge `send-webhook` (webhook de saida com assinatura e fila) e `send-slack-notification`. Jira/Notion/Zapier/Teams dedicados nao existem — e `docs/INTEGRATIONS.md` lista esses nomes como se existissem, o que e falso (corrigir esse doc e outra pendencia) |
+| 16 CI/CD (10)          | 10       | **todos existem**: 14 workflows, `performance.yml` (Lighthouse), `Dockerfile`, `docker-compose.yml`, `k8s/`, `helm/`, `terraform/`                                                                                                                                  |
+
+**Veredito:** 0 trabalho de agente perdido neste documento. As tres lacunas que continuam verdadeiras
+(Storybook, PWA avancada e E2E das telas de CRUD) sao escolhas de ferramenta/escopo, nao restos de
+alguem que parou no meio. A tabela de `MÉTRICAS DE SUCESSO` e as estimativas de horas ficam como
+historico.
+
 ## ✅ CHECKLIST DE IMPLEMENTAÇÃO
+
+**Nota de governanca (21/12/2026).** O checklist abaixo e **historico**: ele foi escrito em 09/01/2026 e
+nunca foi marcado, nem pelo autor. Nao use as caixas como fila de trabalho — o veredito medido esta na
+tabela acima e a fonte atual de pendencias reais e `docs/pendencias/_linha-de-base.md`.
 
 ```
 [ ] FASE 1 - FUNDAÇÃO
