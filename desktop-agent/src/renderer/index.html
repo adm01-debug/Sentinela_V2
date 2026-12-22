@@ -137,6 +137,30 @@
     }
     .service-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
     #setup-view, #connected-view { display: none; width: 100%; }
+    #consent-view { display: none; width: 100%; }
+    .consent-terms {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      max-height: 150px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      text-align: left;
+    }
+    .consent-check {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 11px;
+      color: #cbd5e1;
+      text-align: left;
+      margin-top: 10px;
+    }
+    .consent-check input { margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -158,6 +182,22 @@
       </div>
       <button class="btn btn-primary" id="btn-connect">Conectar</button>
       <p class="error" id="error-msg"></p>
+    </div>
+
+    <!-- Consent View: ciencia da gravacao continua de tela (LGPD) -->
+    <div id="consent-view">
+      <p class="subtitle" style="margin-bottom: 8px;">Ciência sobre a gravação de tela</p>
+      <div class="consent-terms" id="consent-terms">Carregando termo…</div>
+      <div class="input-group" style="margin-top: 10px;">
+        <label>Nome de quem está aceitando</label>
+        <input type="text" id="consent-name" placeholder="Digite seu nome completo" />
+      </div>
+      <label class="consent-check">
+        <input type="checkbox" id="consent-accept" />
+        <span>Li e concordo com a gravação contínua da tela desta estação, ciente da retenção de até 7 dias.</span>
+      </label>
+      <button class="btn btn-primary" id="btn-consent" style="margin-top: 10px;">Aceitar e continuar</button>
+      <p class="error" id="consent-error"></p>
     </div>
 
     <!-- Connected View -->
@@ -198,13 +238,51 @@
     const displayKey = document.getElementById('display-key');
     const displayVersion = document.getElementById('display-version');
     const btnClose = document.getElementById('btn-close');
+    const consentView = document.getElementById('consent-view');
+    const consentTerms = document.getElementById('consent-terms');
+    const consentName = document.getElementById('consent-name');
+    const consentAccept = document.getElementById('consent-accept');
+    const btnConsent = document.getElementById('btn-consent');
+    const consentError = document.getElementById('consent-error');
+
+    // Termo de ciencia da gravacao continua de tela (LGPD): o texto exibido vem
+    // do processo principal para que o hash gravado no aceite corresponda
+    // exatamente ao que a pessoa leu.
+    window.sentinelaConsent.terms().then((data) => {
+      consentTerms.textContent = data.terms;
+    });
+
+    btnConsent.addEventListener('click', async () => {
+      consentError.textContent = '';
+      const result = await window.sentinelaConsent.accept({
+        signerName: consentName.value,
+        accepted: consentAccept.checked,
+      });
+      if (result.success) {
+        consentView.style.display = 'none';
+        const status = await window.sentinelaAPI.getStatus();
+        showConnected(status);
+      } else {
+        consentError.textContent = 'Informe seu nome e marque a caixa de aceite';
+      }
+    });
+
+    window.sentinelaConsent.onRequired(() => {
+      setupView.style.display = 'none';
+      connectedView.style.display = 'none';
+      consentView.style.display = 'block';
+    });
 
     btnClose.addEventListener('click', () => window.close());
 
     // Check initial status
     window.sentinelaAPI.getStatus().then(status => {
-      if (status.authenticated) {
+      if (status.authenticated && status.recordingConsent !== false) {
         showConnected(status);
+      } else if (status.authenticated) {
+        connectedView.style.display = 'none';
+        setupView.style.display = 'none';
+        consentView.style.display = 'block';
       } else {
         setupView.style.display = 'block';
       }
