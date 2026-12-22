@@ -26,18 +26,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.alert_notification_settings | anon | SELECT |
 | public.alert_notification_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.alert_notification_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_click_logs | anon | REFERENCES, SELECT, TRIGGER |
-| public.all_click_logs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_click_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_keystroke_logs | anon | REFERENCES, SELECT, TRIGGER |
-| public.all_keystroke_logs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_keystroke_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_mobile_activity_logs | anon | REFERENCES, SELECT, TRIGGER |
-| public.all_mobile_activity_logs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_mobile_activity_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_productivity_logs | anon | REFERENCES, SELECT, TRIGGER |
-| public.all_productivity_logs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.all_productivity_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.app_categories | anon | SELECT |
 | public.app_categories | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.app_categories | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -70,66 +58,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.click_logs | anon | SELECT |
 | public.click_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.click_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned | anon | SELECT |
-| public.click_logs_partitioned | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2025_12 | anon | SELECT |
-| public.click_logs_partitioned_2025_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2025_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_01 | anon | SELECT |
-| public.click_logs_partitioned_2026_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_02 | anon | SELECT |
-| public.click_logs_partitioned_2026_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_03 | anon | SELECT |
-| public.click_logs_partitioned_2026_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_04 | anon | SELECT |
-| public.click_logs_partitioned_2026_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_05 | anon | SELECT |
-| public.click_logs_partitioned_2026_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_06 | anon | SELECT |
-| public.click_logs_partitioned_2026_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_07 | anon | SELECT |
-| public.click_logs_partitioned_2026_07 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_07 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_08 | anon | SELECT |
-| public.click_logs_partitioned_2026_08 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_08 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_09 | anon | SELECT |
-| public.click_logs_partitioned_2026_09 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_09 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_10 | anon | SELECT |
-| public.click_logs_partitioned_2026_10 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_10 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_11 | anon | SELECT |
-| public.click_logs_partitioned_2026_11 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_11 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2026_12 | anon | SELECT |
-| public.click_logs_partitioned_2026_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2026_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2027_01 | anon | SELECT |
-| public.click_logs_partitioned_2027_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2027_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2027_02 | anon | SELECT |
-| public.click_logs_partitioned_2027_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2027_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2027_03 | anon | SELECT |
-| public.click_logs_partitioned_2027_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2027_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2027_04 | anon | SELECT |
-| public.click_logs_partitioned_2027_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2027_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2027_05 | anon | SELECT |
-| public.click_logs_partitioned_2027_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2027_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.click_logs_partitioned_2027_06 | anon | SELECT |
-| public.click_logs_partitioned_2027_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.click_logs_partitioned_2027_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaboradores_espelho | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.colaboradores_espelho | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.companies | anon | SELECT |
@@ -277,66 +205,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.keystroke_logs | anon | SELECT |
 | public.keystroke_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.keystroke_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned | anon | SELECT |
-| public.keystroke_logs_partitioned | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2025_12 | anon | SELECT |
-| public.keystroke_logs_partitioned_2025_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2025_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_01 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_02 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_03 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_04 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_05 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_06 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_07 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_07 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_07 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_08 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_08 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_08 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_09 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_09 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_09 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_10 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_10 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_10 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_11 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_11 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_11 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2026_12 | anon | SELECT |
-| public.keystroke_logs_partitioned_2026_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2026_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2027_01 | anon | SELECT |
-| public.keystroke_logs_partitioned_2027_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2027_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2027_02 | anon | SELECT |
-| public.keystroke_logs_partitioned_2027_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2027_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2027_03 | anon | SELECT |
-| public.keystroke_logs_partitioned_2027_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2027_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2027_04 | anon | SELECT |
-| public.keystroke_logs_partitioned_2027_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2027_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2027_05 | anon | SELECT |
-| public.keystroke_logs_partitioned_2027_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2027_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.keystroke_logs_partitioned_2027_06 | anon | SELECT |
-| public.keystroke_logs_partitioned_2027_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.keystroke_logs_partitioned_2027_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.live_view_audit | anon | SELECT |
 | public.live_view_audit | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.live_view_audit | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -355,66 +223,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.mobile_activity_logs | anon | SELECT |
 | public.mobile_activity_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.mobile_activity_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned | anon | SELECT |
-| public.mobile_activity_logs_partitioned | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2025_12 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2025_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2025_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_01 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_02 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_03 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_04 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_05 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_06 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_07 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_07 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_07 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_08 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_08 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_08 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_09 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_09 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_09 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_10 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_10 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_10 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_11 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_11 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_11 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_12 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2026_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2026_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_01 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2027_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_02 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2027_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_03 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2027_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_04 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2027_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_05 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2027_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_06 | anon | SELECT |
-| public.mobile_activity_logs_partitioned_2027_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.mobile_activity_logs_partitioned_2027_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.mobile_devices | anon | SELECT |
 | public.mobile_devices | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.mobile_devices | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -453,66 +261,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.productivity_logs | anon | SELECT |
 | public.productivity_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.productivity_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned | anon | SELECT |
-| public.productivity_logs_partitioned | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2025_12 | anon | SELECT |
-| public.productivity_logs_partitioned_2025_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2025_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_01 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_02 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_03 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_04 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_05 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_06 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_07 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_07 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_07 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_08 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_08 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_08 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_09 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_09 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_09 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_10 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_10 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_10 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_11 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_11 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_11 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2026_12 | anon | SELECT |
-| public.productivity_logs_partitioned_2026_12 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2026_12 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2027_01 | anon | SELECT |
-| public.productivity_logs_partitioned_2027_01 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2027_01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2027_02 | anon | SELECT |
-| public.productivity_logs_partitioned_2027_02 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2027_02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2027_03 | anon | SELECT |
-| public.productivity_logs_partitioned_2027_03 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2027_03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2027_04 | anon | SELECT |
-| public.productivity_logs_partitioned_2027_04 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2027_04 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2027_05 | anon | SELECT |
-| public.productivity_logs_partitioned_2027_05 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2027_05 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.productivity_logs_partitioned_2027_06 | anon | SELECT |
-| public.productivity_logs_partitioned_2027_06 | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.productivity_logs_partitioned_2027_06 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.produto_tecnicas_espelho | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.produto_tecnicas_espelho | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.produtos_espelho | authenticated | DELETE, INSERT, SELECT, UPDATE |

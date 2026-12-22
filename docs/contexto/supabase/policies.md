@@ -48,32 +48,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.blocked_ips | Admins can view blocked IPs | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.click_logs | click_logs_insert_empresa | INSERT | PERMISSIVE | {authenticated} |  | `(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))` |
 | public.click_logs | click_logs_select_empresa | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))` |  |
-| public.click_logs_partitioned | Admins can insert click logs partitioned | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned | Admins can view click logs partitioned | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2025_12 | Admins can insert click_logs_partitioned_2025_12 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2025_12 | Admins can view click_logs_partitioned_2025_12 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_01 | Admins can insert click_logs_partitioned_2026_01 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2026_01 | Admins can view click_logs_partitioned_2026_01 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_02 | Admins can insert click_logs_partitioned_2026_02 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2026_02 | Admins can view click_logs_partitioned_2026_02 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_03 | Admins can insert click_logs_partitioned_2026_03 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2026_03 | Admins can view click_logs_partitioned_2026_03 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_04 | Admin access click_logs_2026_04 | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_05 | Admin access click_logs_2026_05 | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_06 | Admins can insert click_logs_partitioned_2026_06 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2026_06 | Admins can view click_logs_partitioned_2026_06 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_07 | Admins can insert click_logs_partitioned_2026_07 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2026_07 | Admins can view click_logs_partitioned_2026_07 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_08 | Admins can insert click_logs_partitioned_2026_08 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2026_08 | Admins can view click_logs_partitioned_2026_08 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_09 | Admins can insert click_logs_partitioned_2026_09 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2026_09 | Admins can view click_logs_partitioned_2026_09 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_10 | Admins can insert click_logs_partitioned_2026_10 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2026_10 | Admins can view click_logs_partitioned_2026_10 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_11 | Admins can insert click_logs_partitioned_2026_11 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2026_11 | Admins can view click_logs_partitioned_2026_11 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.click_logs_partitioned_2026_12 | Admins can insert click_logs_partitioned_2026_12 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.click_logs_partitioned_2026_12 | Admins can view click_logs_partitioned_2026_12 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.colaboradores_espelho | colaboradores_espelho_select_auth | SELECT | PERMISSIVE | {authenticated} | `true` |  |
 | public.companies | Admins can delete companies | DELETE | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.companies | Admins can insert companies | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -208,30 +182,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.keystroke_details | Admins can view keystroke details | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.keystroke_logs | keystroke_logs_insert_empresa | INSERT | PERMISSIVE | {authenticated} |  | `(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))` |
 | public.keystroke_logs | keystroke_logs_select_empresa | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))` |  |
-| public.keystroke_logs_partitioned | Admins can insert keystroke logs partitioned | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned | Admins can view keystroke logs partitioned | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2025_12 | Admins can insert keystroke_logs_partitioned_2025_12 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned_2025_12 | Admins can view keystroke_logs_partitioned_2025_12 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_01 | Admins can insert keystroke_logs_partitioned_2026_01 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned_2026_01 | Admins can view keystroke_logs_partitioned_2026_01 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_02 | Admins can insert keystroke_logs_partitioned_2026_02 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned_2026_02 | Admins can view keystroke_logs_partitioned_2026_02 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_03 | Admins can insert keystroke_logs_partitioned_2026_03 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned_2026_03 | Admins can view keystroke_logs_partitioned_2026_03 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_04 | Admin access keystroke_logs_2026_04 | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_05 | Admin access keystroke_logs_2026_05 | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_06 | Admins can insert keystroke_logs_partitioned_2026_06 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned_2026_06 | Admins can view keystroke_logs_partitioned_2026_06 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_07 | Admins can insert keystroke_logs_partitioned_2026_07 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned_2026_07 | Admins can view keystroke_logs_partitioned_2026_07 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_08 | Admins can insert keystroke_logs_partitioned_2026_08 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned_2026_08 | Admins can view keystroke_logs_partitioned_2026_08 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_09 | Admins can insert keystroke_logs_partitioned_2026_09 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned_2026_09 | Admins can view keystroke_logs_partitioned_2026_09 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_10 | Admins can insert keystroke_logs_partitioned_2026_10 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned_2026_10 | Admins can view keystroke_logs_partitioned_2026_10 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.keystroke_logs_partitioned_2026_11 | Admins can insert keystroke_logs_partitioned_2026_11 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.keystroke_logs_partitioned_2026_11 | Admins can view keystroke_logs_partitioned_2026_11 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.live_view_audit | Admins view audit in their company | SELECT | PERMISSIVE | {authenticated} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.live_view_audit | Authenticated in company insert audit | INSERT | PERMISSIVE | {authenticated} |  | `user_in_company(auth.uid(), company_id)` |
 | public.live_view_sessions | Admins create sessions in their company | INSERT | PERMISSIVE | {authenticated} |  | `((requested_by = auth.uid()) AND user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |
@@ -247,30 +197,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.mitre_techniques | Anyone authenticated can view MITRE techniques | SELECT | PERMISSIVE | {authenticated} | `true` |  |
 | public.mobile_activity_logs | Admins can insert mobile activity logs | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.mobile_activity_logs | Admins can view mobile activity logs | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned | Admins can insert mobile activity logs partitioned | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned | Admins can view mobile activity logs partitioned | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2025_12 | Admins can insert mobile_activity_logs_partitioned_2025_12 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned_2025_12 | Admins can view mobile_activity_logs_partitioned_2025_12 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_01 | Admins can insert mobile_activity_logs_partitioned_2026_01 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned_2026_01 | Admins can view mobile_activity_logs_partitioned_2026_01 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_02 | Admins can insert mobile_activity_logs_partitioned_2026_02 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned_2026_02 | Admins can view mobile_activity_logs_partitioned_2026_02 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_03 | Admins can insert mobile_activity_logs_partitioned_2026_03 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned_2026_03 | Admins can view mobile_activity_logs_partitioned_2026_03 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_04 | Admin access mobile_activity_2026_04 | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_05 | Admin access mobile_activity_2026_05 | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_06 | Admins can insert mobile_activity_logs_partitioned_2026_06 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned_2026_06 | Admins can view mobile_activity_logs_partitioned_2026_06 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_07 | Admins can insert mobile_activity_logs_partitioned_2026_07 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned_2026_07 | Admins can view mobile_activity_logs_partitioned_2026_07 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_08 | Admins can insert mobile_activity_logs_partitioned_2026_08 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned_2026_08 | Admins can view mobile_activity_logs_partitioned_2026_08 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_09 | Admins can insert mobile_activity_logs_partitioned_2026_09 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned_2026_09 | Admins can view mobile_activity_logs_partitioned_2026_09 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_10 | Admins can insert mobile_activity_logs_partitioned_2026_10 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned_2026_10 | Admins can view mobile_activity_logs_partitioned_2026_10 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.mobile_activity_logs_partitioned_2026_11 | Admins can insert mobile_activity_logs_partitioned_2026_11 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.mobile_activity_logs_partitioned_2026_11 | Admins can view mobile_activity_logs_partitioned_2026_11 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.mobile_devices | Admins can manage mobile devices | ALL | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.mobile_devices | Admins can view mobile devices | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.mobile_devices | Escopo de empresa | SELECT | RESTRICTIVE | {authenticated} | `((company_id IS NULL) OR COALESCE(has_role(auth.uid(), 'admin'::app_role), false) OR COALESCE(user_in_company(auth.uid(), company_id), false))` |  |
@@ -313,30 +239,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.product_feedback | product_feedback_select_own | SELECT | PERMISSIVE | {authenticated} | `(user_id = auth.uid())` |  |
 | public.productivity_logs | productivity_logs_insert_empresa | INSERT | PERMISSIVE | {authenticated} |  | `(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))` |
 | public.productivity_logs | productivity_logs_select_empresa | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))` |  |
-| public.productivity_logs_partitioned | Admins can insert productivity logs partitioned | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned | Admins can view productivity logs partitioned | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2025_12 | Admins can insert productivity_logs_partitioned_2025_12 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned_2025_12 | Admins can view productivity_logs_partitioned_2025_12 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_01 | Admins can insert productivity_logs_partitioned_2026_01 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned_2026_01 | Admins can view productivity_logs_partitioned_2026_01 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_02 | Admins can insert productivity_logs_partitioned_2026_02 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned_2026_02 | Admins can view productivity_logs_partitioned_2026_02 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_03 | Admins can insert productivity_logs_partitioned_2026_03 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned_2026_03 | Admins can view productivity_logs_partitioned_2026_03 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_04 | Admin access productivity_2026_04 | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_05 | Admin access productivity_2026_05 | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_06 | Admins can insert productivity_logs_partitioned_2026_06 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned_2026_06 | Admins can view productivity_logs_partitioned_2026_06 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_07 | Admins can insert productivity_logs_partitioned_2026_07 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned_2026_07 | Admins can view productivity_logs_partitioned_2026_07 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_08 | Admins can insert productivity_logs_partitioned_2026_08 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned_2026_08 | Admins can view productivity_logs_partitioned_2026_08 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_09 | Admins can insert productivity_logs_partitioned_2026_09 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned_2026_09 | Admins can view productivity_logs_partitioned_2026_09 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_10 | Admins can insert productivity_logs_partitioned_2026_10 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned_2026_10 | Admins can view productivity_logs_partitioned_2026_10 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.productivity_logs_partitioned_2026_11 | Admins can insert productivity_logs_partitioned_2026_11 | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.productivity_logs_partitioned_2026_11 | Admins can view productivity_logs_partitioned_2026_11 | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.produto_tecnicas_espelho | produto_tecnicas_espelho_select_auth | SELECT | PERMISSIVE | {authenticated} | `true` |  |
 | public.produtos_espelho | produtos_espelho_select_auth | SELECT | PERMISSIVE | {authenticated} | `true` |  |
 | public.profiles | Users can update own profile | UPDATE | PERMISSIVE | {public} | `(auth.uid() = id)` |  |

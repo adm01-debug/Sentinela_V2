@@ -10,7 +10,6 @@
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.all_mobile_activity_logs |
 
 
 ## Colunas
