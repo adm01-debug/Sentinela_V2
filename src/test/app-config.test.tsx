@@ -109,7 +109,7 @@ describe("parseIpList", () => {
   it("recusa valor invalido apontando a linha", () => {
     const result = parseIpList("200.10.20.30\nnao-e-ip");
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error).toBe("IP invalido na linha 2: nao-e-ip");
+    if (!result.ok) expect((result as { error: string }).error).toBe("IP invalido na linha 2: nao-e-ip");
   });
 
   it("recusa octeto fora da faixa", () => {
