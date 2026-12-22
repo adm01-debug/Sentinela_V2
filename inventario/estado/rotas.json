@@ -7,7 +7,7 @@
     "rotas_so_dev": 3,
     "telas_com_arquivo": 113,
     "itens_de_menu": 84,
-    "hooks_distintos": 232,
+    "hooks_distintos": 244,
     "problemas": 3
   },
   "urls": [
@@ -1743,8 +1743,12 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 29,
       "hooks": [
+        {
+          "nome": "useActiveEmployees",
+          "arquivo": "src/hooks/useActiveEmployees.ts"
+        },
         {
           "nome": "useActivities",
           "arquivo": "src/hooks/useActivities.ts"
@@ -1781,6 +1785,8 @@
       ],
       "rpcs": [],
       "tabelas": [
+        "employee_status",
+        "employees",
         "keystroke_logs",
         "settings_audit_log"
       ],
@@ -2345,7 +2351,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAdminDsarRequests",
@@ -2553,6 +2559,10 @@
           "arquivo": "src/hooks/useFontesEspelho.ts"
         },
         {
+          "nome": "useContatosEmpresa",
+          "arquivo": "src/hooks/useFontesEspelho.ts"
+        },
+        {
           "nome": "useEmpresasEspelho",
           "arquivo": "src/hooks/useFontesEspelho.ts"
         },
@@ -2562,6 +2572,10 @@
         },
         {
           "nome": "useProdutosEspelho",
+          "arquivo": "src/hooks/useFontesEspelho.ts"
+        },
+        {
+          "nome": "useTecnicasProduto",
           "arquivo": "src/hooks/useFontesEspelho.ts"
         }
       ],
@@ -2668,8 +2682,8 @@
         "slack_integrations",
         "slack_notification_dlq",
         "slack_webhook_mttr",
-        "whatsapp_message_logs",
-        "whatsapp_notification_settings"
+        "whatsapp_config",
+        "whatsapp_message_logs"
       ],
       "imports_quebrados": []
     },
@@ -2918,7 +2932,7 @@
       "rpcs": [],
       "tabelas": [
         "plan_change_requests",
-        "profiles"
+        "user_companies"
       ],
       "imports_quebrados": []
     },
@@ -3034,9 +3048,9 @@
       "tabelas": [
         "companies",
         "company_rate_limit_overrides",
-        "rate_limit_alerts",
         "rate_limit_logs",
-        "rate_limit_settings"
+        "rate_limit_settings",
+        "rate_limit_violations"
       ],
       "imports_quebrados": []
     },
@@ -3400,6 +3414,10 @@
         {
           "nome": "useToast",
           "arquivo": "src/hooks/use-toast.ts"
+        },
+        {
+          "nome": "useUpdateTeam",
+          "arquivo": "src/hooks/useTeams.ts"
         }
       ],
       "buckets": [],
@@ -3491,7 +3509,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -3763,7 +3781,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useAIAnalysisPage",
@@ -3937,7 +3955,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAnalytics",
@@ -4100,7 +4118,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -4238,7 +4256,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 55,
+      "arquivos_lidos": 56,
       "hooks": [
         {
           "nome": "useActivityChart",
@@ -4285,6 +4303,10 @@
           "arquivo": "src/hooks/useLocalStorage.ts"
         },
         {
+          "nome": "useOnlineEmployeesCount",
+          "arquivo": "src/hooks/useActiveEmployees.ts"
+        },
+        {
           "nome": "useProductivityChart",
           "arquivo": "src/hooks/useDashboard.ts"
         },
@@ -4326,6 +4348,7 @@
         "dashboard_layouts",
         "dlp_incidents",
         "dsar_requests",
+        "employee_status",
         "employees",
         "productivity_logs",
         "projects",
@@ -4862,7 +4885,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 6,
       "hooks": [],
       "buckets": [],
       "edges": [],
@@ -4892,7 +4915,7 @@
       "tabelas": [
         "alert_notification_settings",
         "webhooks",
-        "whatsapp_notification_settings"
+        "whatsapp_config"
       ],
       "imports_quebrados": []
     },
@@ -4903,11 +4926,39 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 9,
       "hooks": [
+        {
+          "nome": "useCreateWebhook",
+          "arquivo": "src/hooks/useWebhooks.ts"
+        },
+        {
+          "nome": "useDeleteWebhook",
+          "arquivo": "src/hooks/useWebhooks.ts"
+        },
+        {
+          "nome": "useTestWebhook",
+          "arquivo": "src/hooks/useWebhooks.ts"
+        },
         {
           "nome": "useToast",
           "arquivo": "src/hooks/use-toast.ts"
+        },
+        {
+          "nome": "useToggleWebhook",
+          "arquivo": "src/hooks/useWebhooks.ts"
+        },
+        {
+          "nome": "useUpdateWebhook",
+          "arquivo": "src/hooks/useWebhooks.ts"
+        },
+        {
+          "nome": "useWebhookLogs",
+          "arquivo": "src/hooks/useWebhooks.ts"
+        },
+        {
+          "nome": "useWebhooks",
+          "arquivo": "src/hooks/useWebhooks.ts"
         }
       ],
       "buckets": [],
@@ -5070,7 +5121,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 4,
       "hooks": [
         {
           "nome": "useToast",
@@ -5318,7 +5369,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 45,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAlertSettings",
@@ -5426,8 +5477,8 @@
       "rpcs": [],
       "tabelas": [
         "plan_change_requests",
-        "profiles",
-        "subscriptions"
+        "subscriptions",
+        "user_companies"
       ],
       "imports_quebrados": []
     },
@@ -5451,7 +5502,7 @@
       "tabelas": [
         "alert_notification_settings",
         "webhooks",
-        "whatsapp_notification_settings"
+        "whatsapp_config"
       ],
       "imports_quebrados": []
     },
@@ -5580,7 +5631,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 4,
       "hooks": [
         {
           "nome": "useToast",
@@ -5864,6 +5915,12 @@
       "arquivo": "src/hooks/useAcknowledgmentReport.ts",
       "rotas": [
         "/admin/acknowledgment-report"
+      ]
+    },
+    "useActiveEmployees": {
+      "arquivo": "src/hooks/useActiveEmployees.ts",
+      "rotas": [
+        "/activities"
       ]
     },
     "useActivities": {
@@ -6179,6 +6236,12 @@
         "/admin/compliance-frameworks"
       ]
     },
+    "useContatosEmpresa": {
+      "arquivo": "src/hooks/useFontesEspelho.ts",
+      "rotas": [
+        "/admin/fontes-sincronizacao"
+      ]
+    },
     "useCreateDispute": {
       "arquivo": "src/hooks/useViolationDisputes.ts",
       "rotas": [
@@ -6215,6 +6278,12 @@
       "arquivo": "src/hooks/useViolationComments.ts",
       "rotas": [
         "/violations/:id"
+      ]
+    },
+    "useCreateWebhook": {
+      "arquivo": "src/hooks/useWebhooks.ts",
+      "rotas": [
+        "/integrations/webhooks"
       ]
     },
     "useCreateWhitelistIP": {
@@ -6308,6 +6377,12 @@
       "arquivo": "src/hooks/useViolationComments.ts",
       "rotas": [
         "/violations/:id"
+      ]
+    },
+    "useDeleteWebhook": {
+      "arquivo": "src/hooks/useWebhooks.ts",
+      "rotas": [
+        "/integrations/webhooks"
       ]
     },
     "useDeleteWhitelistIP": {
@@ -6649,6 +6724,12 @@
       "arquivo": "src/hooks/useOcrTelemetria.ts",
       "rotas": [
         "/monitoring"
+      ]
+    },
+    "useOnlineEmployeesCount": {
+      "arquivo": "src/hooks/useActiveEmployees.ts",
+      "rotas": [
+        "/dashboard"
       ]
     },
     "useOvertimeNotifications": {
@@ -7096,6 +7177,18 @@
         "/employees"
       ]
     },
+    "useTecnicasProduto": {
+      "arquivo": "src/hooks/useFontesEspelho.ts",
+      "rotas": [
+        "/admin/fontes-sincronizacao"
+      ]
+    },
+    "useTestWebhook": {
+      "arquivo": "src/hooks/useWebhooks.ts",
+      "rotas": [
+        "/integrations/webhooks"
+      ]
+    },
     "useTheme": {
       "arquivo": "src/providers/ThemeProvider.tsx",
       "rotas": [
@@ -7202,6 +7295,12 @@
         "/admin/message-templates"
       ]
     },
+    "useToggleWebhook": {
+      "arquivo": "src/hooks/useWebhooks.ts",
+      "rotas": [
+        "/integrations/webhooks"
+      ]
+    },
     "useTopApplications": {
       "arquivo": "src/hooks/useDashboard.ts",
       "rotas": [
@@ -7269,6 +7368,12 @@
         "/admin/roles"
       ]
     },
+    "useUpdateTeam": {
+      "arquivo": "src/hooks/useTeams.ts",
+      "rotas": [
+        "/admin/teams"
+      ]
+    },
     "useUpdateViolationComment": {
       "arquivo": "src/hooks/useViolationComments.ts",
       "rotas": [
@@ -7279,6 +7384,12 @@
       "arquivo": "src/hooks/useSecurityViolations.ts",
       "rotas": [
         "/violations/:id"
+      ]
+    },
+    "useUpdateWebhook": {
+      "arquivo": "src/hooks/useWebhooks.ts",
+      "rotas": [
+        "/integrations/webhooks"
       ]
     },
     "useUpdateWhitelistIP": {
@@ -7359,6 +7470,18 @@
       "arquivo": "src/hooks/useWebAuthn.ts",
       "rotas": [
         "/admin/security"
+      ]
+    },
+    "useWebhookLogs": {
+      "arquivo": "src/hooks/useWebhooks.ts",
+      "rotas": [
+        "/integrations/webhooks"
+      ]
+    },
+    "useWebhooks": {
+      "arquivo": "src/hooks/useWebhooks.ts",
+      "rotas": [
+        "/integrations/webhooks"
       ]
     },
     "useWeeklyProductivityInsights": {
