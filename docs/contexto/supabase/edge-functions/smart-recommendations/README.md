@@ -4,7 +4,7 @@
 |---|---|
 | nome | smart-recommendations |
 | status | ACTIVE |
-| versão | 594 |
+| versão | 596 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/smart-recommendations/index.ts |
 | import_map |  |

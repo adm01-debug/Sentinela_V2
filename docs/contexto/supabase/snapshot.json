@@ -299,9 +299,9 @@
         "name": "acknowledge-violation",
         "slug": "acknowledge-violation",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 536
+        "version": 538
       },
       {
         "created_at": 1795722271715,
@@ -311,9 +311,9 @@
         "name": "admin-invite-user",
         "slug": "admin-invite-user",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 387
+        "version": 389
       },
       {
         "created_at": 1795729068617,
@@ -323,9 +323,9 @@
         "name": "admin-remove-user",
         "slug": "admin-remove-user",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 383
+        "version": 385
       },
       {
         "created_at": 1786280334937,
@@ -335,9 +335,9 @@
         "name": "agent-collector",
         "slug": "agent-collector",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 532
+        "version": 534
       },
       {
         "created_at": 1786279873445,
@@ -347,9 +347,9 @@
         "name": "analyze-activity",
         "slug": "analyze-activity",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 543
+        "version": 545
       },
       {
         "created_at": 1794661381315,
@@ -359,9 +359,9 @@
         "name": "award-gamification-points",
         "slug": "award-gamification-points",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 538
+        "version": 540
       },
       {
         "created_at": 1794660566485,
@@ -371,9 +371,9 @@
         "name": "behavior-pattern",
         "slug": "behavior-pattern",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 542
+        "version": 544
       },
       {
         "created_at": 1796177255022,
@@ -383,9 +383,9 @@
         "name": "behavioral-baseline-builder",
         "slug": "behavioral-baseline-builder",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 346
+        "version": 348
       },
       {
         "created_at": 1786279836944,
@@ -395,9 +395,9 @@
         "name": "check-geofence",
         "slug": "check-geofence",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 545
+        "version": 547
       },
       {
         "created_at": 1796183192831,
@@ -407,9 +407,9 @@
         "name": "data-retention-enforcer",
         "slug": "data-retention-enforcer",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 337
+        "version": 339
       },
       {
         "created_at": 1795739249274,
@@ -419,9 +419,9 @@
         "name": "delete-user-data",
         "slug": "delete-user-data",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 379
+        "version": 381
       },
       {
         "created_at": 1795132853777,
@@ -431,9 +431,9 @@
         "name": "dlp-incident-report",
         "slug": "dlp-incident-report",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 539
+        "version": 541
       },
       {
         "created_at": 1795132850964,
@@ -443,9 +443,9 @@
         "name": "dlp-policy-sync",
         "slug": "dlp-policy-sync",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 533
+        "version": 535
       },
       {
         "created_at": 1794660568992,
@@ -455,9 +455,9 @@
         "name": "escalate-dispute-sla",
         "slug": "escalate-dispute-sla",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 555
+        "version": 557
       },
       {
         "created_at": 1794676377859,
@@ -467,9 +467,9 @@
         "name": "expire-recordings",
         "slug": "expire-recordings",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 549
+        "version": 551
       },
       {
         "created_at": 1794660571152,
@@ -479,9 +479,9 @@
         "name": "export-data",
         "slug": "export-data",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 553
+        "version": 555
       },
       {
         "created_at": 1786279905152,
@@ -491,9 +491,9 @@
         "name": "generate-insights",
         "slug": "generate-insights",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 550
+        "version": 552
       },
       {
         "created_at": 1794660573253,
@@ -503,9 +503,9 @@
         "name": "generate-report",
         "slug": "generate-report",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 544
+        "version": 546
       },
       {
         "created_at": 1794660575701,
@@ -515,9 +515,9 @@
         "name": "get-mapbox-token",
         "slug": "get-mapbox-token",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 557
+        "version": 559
       },
       {
         "created_at": 1794660544847,
@@ -527,9 +527,9 @@
         "name": "health-check",
         "slug": "health-check",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 564
+        "version": 566
       },
       {
         "created_at": 1795132856855,
@@ -539,9 +539,9 @@
         "name": "ingest-file-transfer",
         "slug": "ingest-file-transfer",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 557
+        "version": 559
       },
       {
         "created_at": 1797037219329,
@@ -551,9 +551,9 @@
         "name": "live-view-agent",
         "slug": "live-view-agent",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 207
+        "version": 209
       },
       {
         "created_at": 1795288761484,
@@ -563,9 +563,9 @@
         "name": "live-view-authorize",
         "slug": "live-view-authorize",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 565
+        "version": 567
       },
       {
         "created_at": 1789143707916,
@@ -575,9 +575,9 @@
         "name": "mcp-query",
         "slug": "mcp-query",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 519
+        "version": 521
       },
       {
         "created_at": 1794660578236,
@@ -587,9 +587,9 @@
         "name": "mobile-collector",
         "slug": "mobile-collector",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 573
+        "version": 575
       },
       {
         "created_at": 1794673767199,
@@ -599,9 +599,9 @@
         "name": "natural-language-query",
         "slug": "natural-language-query",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 564
+        "version": 566
       },
       {
         "created_at": 1794660580881,
@@ -611,9 +611,9 @@
         "name": "notify-dispute-decision",
         "slug": "notify-dispute-decision",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 578
+        "version": 580
       },
       {
         "created_at": 1794660582984,
@@ -623,9 +623,9 @@
         "name": "notify-new-device",
         "slug": "notify-new-device",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 566
+        "version": 568
       },
       {
         "created_at": 1794660587273,
@@ -635,9 +635,9 @@
         "name": "ocr-screenshot",
         "slug": "ocr-screenshot",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 573
+        "version": 575
       },
       {
         "created_at": 1795132862367,
@@ -647,9 +647,9 @@
         "name": "pending-employee-violations",
         "slug": "pending-employee-violations",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 568
+        "version": 570
       },
       {
         "created_at": 1794660589446,
@@ -659,9 +659,9 @@
         "name": "predict-anomaly",
         "slug": "predict-anomaly",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 572
+        "version": 574
       },
       {
         "created_at": 1786280924544,
@@ -671,9 +671,9 @@
         "name": "process-violation-alert",
         "slug": "process-violation-alert",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 580
+        "version": 582
       },
       {
         "created_at": 1795475058791,
@@ -683,9 +683,9 @@
         "name": "rate-limit-logs",
         "slug": "rate-limit-logs",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 486
+        "version": 488
       },
       {
         "created_at": 1794660591643,
@@ -695,9 +695,9 @@
         "name": "risk-score-calculator",
         "slug": "risk-score-calculator",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 573
+        "version": 575
       },
       {
         "created_at": 1796394924374,
@@ -707,9 +707,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 303
+        "version": 305
       },
       {
         "created_at": 1786281051622,
@@ -719,9 +719,9 @@
         "name": "send-email-notification",
         "slug": "send-email-notification",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 578
+        "version": 580
       },
       {
         "created_at": 1794660593832,
@@ -731,9 +731,9 @@
         "name": "send-password-reset",
         "slug": "send-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 572
+        "version": 574
       },
       {
         "created_at": 1794660597123,
@@ -743,9 +743,9 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 584
+        "version": 586
       },
       {
         "created_at": 1794660599642,
@@ -755,9 +755,9 @@
         "name": "send-scheduled-report",
         "slug": "send-scheduled-report",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 578
+        "version": 580
       },
       {
         "created_at": 1794660601655,
@@ -767,9 +767,9 @@
         "name": "send-slack-notification",
         "slug": "send-slack-notification",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 585
+        "version": 587
       },
       {
         "created_at": 1786281213503,
@@ -779,9 +779,9 @@
         "name": "send-webhook",
         "slug": "send-webhook",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 573
+        "version": 575
       },
       {
         "created_at": 1794660604312,
@@ -791,9 +791,9 @@
         "name": "send-whatsapp",
         "slug": "send-whatsapp",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 584
+        "version": 586
       },
       {
         "created_at": 1796180556416,
@@ -803,9 +803,9 @@
         "name": "siem-forwarder",
         "slug": "siem-forwarder",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 349
+        "version": 351
       },
       {
         "created_at": 1794660606954,
@@ -815,9 +815,9 @@
         "name": "slack-dlq-bulk-replay",
         "slug": "slack-dlq-bulk-replay",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 592
+        "version": 594
       },
       {
         "created_at": 1794660609522,
@@ -827,9 +827,9 @@
         "name": "slack-dlq-replay",
         "slug": "slack-dlq-replay",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 603
+        "version": 605
       },
       {
         "created_at": 1794660612223,
@@ -839,9 +839,9 @@
         "name": "slack-fallback-test",
         "slug": "slack-fallback-test",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 601
+        "version": 603
       },
       {
         "created_at": 1794660615089,
@@ -851,9 +851,9 @@
         "name": "slack-mttr-monitor",
         "slug": "slack-mttr-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 608
+        "version": 610
       },
       {
         "created_at": 1794660617935,
@@ -863,9 +863,9 @@
         "name": "slack-notify",
         "slug": "slack-notify",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 599
+        "version": 601
       },
       {
         "created_at": 1794660620739,
@@ -875,9 +875,9 @@
         "name": "slack-weekly-digest",
         "slug": "slack-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 598
+        "version": 600
       },
       {
         "created_at": 1794660622829,
@@ -887,9 +887,9 @@
         "name": "smart-recommendations",
         "slug": "smart-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 594
+        "version": 596
       },
       {
         "created_at": 1796997451867,
@@ -899,9 +899,9 @@
         "name": "sso-provision",
         "slug": "sso-provision",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 222
+        "version": 224
       },
       {
         "created_at": 1794660625035,
@@ -911,9 +911,9 @@
         "name": "summarize-activity",
         "slug": "summarize-activity",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 588
+        "version": 590
       },
       {
         "created_at": 1796586832097,
@@ -923,9 +923,9 @@
         "name": "sync-fonte-externa",
         "slug": "sync-fonte-externa",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 252
+        "version": 254
       },
       {
         "created_at": 1795266708949,
@@ -935,9 +935,9 @@
         "name": "sync-whatsapp-templates",
         "slug": "sync-whatsapp-templates",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 587
+        "version": 589
       },
       {
         "created_at": 1794660627208,
@@ -947,9 +947,9 @@
         "name": "trend-forecasting",
         "slug": "trend-forecasting",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 590
+        "version": 592
       },
       {
         "created_at": 1795132859750,
@@ -959,9 +959,9 @@
         "name": "upload-recording-chunk",
         "slug": "upload-recording-chunk",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 588
+        "version": 590
       },
       {
         "created_at": 1786280423500,
@@ -971,9 +971,9 @@
         "name": "validate-agent-key",
         "slug": "validate-agent-key",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": true,
-        "version": 592
+        "version": 594
       },
       {
         "created_at": 1796218638794,
@@ -983,9 +983,9 @@
         "name": "verify-report",
         "slug": "verify-report",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 337
+        "version": 339
       },
       {
         "created_at": 1795132890861,
@@ -995,9 +995,9 @@
         "name": "webrtc-ice-config",
         "slug": "webrtc-ice-config",
         "status": "ACTIVE",
-        "updated_at": 1797934547790,
+        "updated_at": 1797936773116,
         "verify_jwt": false,
-        "version": 594
+        "version": 596
       }
     ],
     "enabled": true,
@@ -43889,8 +43889,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/sql-tests/limpezas-fora-da-agenda.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "1:cleanup-edge-function-logs-daily"
           ],
@@ -43953,11 +43958,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql-tests/limpezas-fora-da-agenda.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260723160924_fcd89e01-e870-403c-92ff-9f0d7cebf3a9.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "31:cleanup-slack-dlq-daily"
           ],

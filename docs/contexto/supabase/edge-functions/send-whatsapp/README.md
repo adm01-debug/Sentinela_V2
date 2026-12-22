@@ -4,7 +4,7 @@
 |---|---|
 | nome | send-whatsapp |
 | status | ACTIVE |
-| versão | 584 |
+| versão | 586 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/send-whatsapp/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | webrtc-ice-config |
 | status | ACTIVE |
-| versão | 594 |
+| versão | 596 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/webrtc-ice-config/index.ts |
 | import_map |  |

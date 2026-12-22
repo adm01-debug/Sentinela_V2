@@ -4,7 +4,7 @@
 |---|---|
 | nome | analyze-activity |
 | status | ACTIVE |
-| versão | 543 |
+| versão | 545 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/analyze-activity/index.ts |
 | import_map |  |

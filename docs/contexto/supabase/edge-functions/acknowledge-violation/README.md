@@ -4,7 +4,7 @@
 |---|---|
 | nome | acknowledge-violation |
 | status | ACTIVE |
-| versão | 536 |
+| versão | 538 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/acknowledge-violation/index.ts |
 | import_map |  |

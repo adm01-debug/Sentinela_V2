@@ -4,7 +4,7 @@
 |---|---|
 | nome | dlp-incident-report |
 | status | ACTIVE |
-| versão | 539 |
+| versão | 541 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/dlp-incident-report/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | send-password-reset |
 | status | ACTIVE |
-| versão | 572 |
+| versão | 574 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/send-password-reset/index.ts |
 | import_map |  |
