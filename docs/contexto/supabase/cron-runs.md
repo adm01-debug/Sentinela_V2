@@ -59,9 +59,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-22 18:27:00 | succeeded | 0.03 | 1 row |
+| 2026-12-22 18:22:00 | succeeded | 0.02 | 1 row |
 | 2026-12-22 18:17:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 18:12:00 | succeeded | 0.02 | 1 row |
-| 2026-12-22 18:07:00 | succeeded | 0.01 | 1 row |
 
 
 ## 43 · sync-singu-every-6h
@@ -77,15 +77,15 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-22 18:22:00 | succeeded | 0.02 | 1 row |
 | 2026-12-22 12:22:00 | succeeded | 0.03 | 1 row |
 | 2026-12-22 06:22:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 00:22:00 | succeeded | 0.02 | 1 row |
 
 
 ## 45 · sync-promo-gifts-every-6h
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-22 18:27:00 | succeeded | 0.03 | 1 row |
 | 2026-12-22 12:27:00 | succeeded | 0.08 | 1 row |
 | 2026-12-22 06:27:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 00:27:00 | succeeded | 0.08 | 1 row |
