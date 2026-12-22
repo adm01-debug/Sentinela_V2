@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "fddefbf57d874f993cb8aa028c1430db42fe7134",
+  "sha": "8409677530e919b30c0b229f826b0bfd0327391f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-22 15:18 UTC",
+  "generated_at": "2026-12-22 15:27 UTC",
   "files_total": 1861,
   "code_files": 1497,
   "code_lines": 243124
@@ -130462,10 +130462,20 @@
   }
  },
  "git": {
-  "sha": "fddefbf57d874f993cb8aa028c1430db42fe7134",
+  "sha": "8409677530e919b30c0b229f826b0bfd0327391f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "840967753",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump the lint group across 1 directory with 2 updates (#843)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "fddefbf57",
     "date": "2026-12-22",
@@ -130795,26 +130805,16 @@
      "src/test/rate-limit-alerts-contract.test.tsx",
      "src/test/rate-limit-violations-contract.test.tsx"
     ]
-   },
-   {
-    "sha": "ad5768977",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(filtros): garante um único filtro padrão por entidade (#809)",
-    "files": [
-     "src/hooks/useSavedFilters.ts",
-     "src/test/saved-filters-default.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    4
+    5
    ],
    [
     "package.json",
-    4
+    5
    ],
    [
     "docs/pendencias/_linha-de-base.md",
