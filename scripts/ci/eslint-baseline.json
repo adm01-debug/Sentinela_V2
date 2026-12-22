@@ -26,7 +26,7 @@
     },
     {
       "path": "scripts/ai-context/gerar.mjs",
-      "sha256": "b01344023725c516868adcc54004730e9354910735d25cd61ffc2042658e567f"
+      "sha256": "1b2ef0e194edb05d78505f3289abf4e8ec2fbb02cd19c2abeb9559f5a213f768"
     },
     {
       "path": "scripts/ci/lint-ratchet.unit.mjs",
@@ -290,7 +290,7 @@
     },
     {
       "path": "src/components/recordings/RecordingSessionList.tsx",
-      "sha256": "59d27dccb289657c7efcfdc72696d6b3f3c1290397934164631c9e8a0198e31f"
+      "sha256": "a80a70b8420b5e7d1d6369265a68ea3ff26ee08167f71a59eea876b794171d29"
     },
     {
       "path": "src/components/recordings/RecordingStorageCostCard.tsx",
@@ -541,10 +541,6 @@
       "sha256": "0ed7ed4a4f56011a73df8700c2a7ff2fa03ca971e42cccb11114066837df4294"
     },
     {
-      "path": "src/hooks/useGeoBlocking.ts",
-      "sha256": "da09c1c013e74aee0beb211eb4d33492c8348600a7ee6deb35eb7b4ba5fd981f"
-    },
-    {
       "path": "src/hooks/useGeofenceDashboardStats.ts",
       "sha256": "d2b97afffab48462c1d6038753575b472f2dc6a8a42760ada2928d022f884cc8"
     },
@@ -555,10 +551,6 @@
     {
       "path": "src/hooks/useGlobalShortcuts.ts",
       "sha256": "49cacd420684f77d892c385630aa42f6d46879f01a57f619e2db17d357cfab9a"
-    },
-    {
-      "path": "src/hooks/useIntegrations.ts",
-      "sha256": "1c97ba85b450a1ff6a04df011247a0c0d84a5a2edafdf635fbd8a2282539699c"
     },
     {
       "path": "src/hooks/useIPWhitelist.ts",
@@ -585,10 +577,6 @@
       "sha256": "080c5cbb03468461b7597cc0a8e29f1ad54f77aa48e9123731fab4f536585354"
     },
     {
-      "path": "src/hooks/useSavedFilters.ts",
-      "sha256": "1b0825079cad242992c1348863351751814b79fbf2bc3c984b991c741606a65a"
-    },
-    {
       "path": "src/hooks/useSchema.ts",
       "sha256": "9c7c13a84f56aed08eb5053eb3fda74bb93fa755599042f60dbfb7835fa0963d"
     },
@@ -599,10 +587,6 @@
     {
       "path": "src/hooks/useSecurityScore.ts",
       "sha256": "6aed62a6c4078eb9b715281a4bb5f1df87238e6b1690b48002361228ea169b49"
-    },
-    {
-      "path": "src/hooks/useSkipLinks.tsx",
-      "sha256": "a86f9d4d2722d1ffe036377c9d1772bc712760b4594ff6ba90eff0bc8dad4356"
     },
     {
       "path": "src/hooks/useSubscription.ts",
@@ -737,10 +721,6 @@
       "sha256": "490cf6fa3c3ff5f7bf6ae3af4b7434227c85e527c22fbae79106e299a125542e"
     },
     {
-      "path": "src/pages/AgentOnboardingPage.tsx",
-      "sha256": "c3155783bc184d3357ddacb006235135137d022e95aaa72e2a121380f9b9523c"
-    },
-    {
       "path": "src/pages/AlertDetailPage.tsx",
       "sha256": "8e8e6c965391fd6bbf85d522847729e3ba8c20183e3167628149ae9610135b12"
     },
@@ -858,7 +838,7 @@
     },
     {
       "path": "src/test/supabase-integration.test.ts",
-      "sha256": "ce33eb7fb17c029fe8f97aa7ba51ce710c25c4b3829d98e44295013f81bdef01"
+      "sha256": "70923114e2497041e9d4a3d86823ade103b19cded0ab2767fa3d2ec3437e9157"
     },
     {
       "path": "src/test/utils.test.ts",
@@ -914,7 +894,7 @@
     },
     {
       "path": "supabase/functions/agent-collector/index.ts",
-      "sha256": "746bb8e5108ffc11978c09d697ff7ff1b3cb99dd5eaf5508ad59f70ab5ed6a10"
+      "sha256": "57d081d6fef44013a8b3670967c5a1e73694486a68d89166c59014b9cc753362"
     },
     {
       "path": "supabase/functions/notify-dispute-decision/index.ts",
@@ -1076,9 +1056,9 @@
     },
     {
       "file": "scripts/ai-context/gerar.mjs",
-      "line": 610,
+      "line": 625,
       "column": 129,
-      "endLine": 610,
+      "endLine": 625,
       "endColumn": 130,
       "severity": 2,
       "ruleId": "no-sparse-arrays",
@@ -4911,20 +4891,6 @@
       "contextHash": "ee885d7d20bb8363b577b21a5852f00312dda08ec542f4c20289d07d49eece03"
     },
     {
-      "file": "src/hooks/useGeoBlocking.ts",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "3c4e1471ed494bd008c55275a40e2d970dc75bf429691dc35781145470dcc633"
-    },
-    {
       "file": "src/hooks/useGeofenceDashboardStats.ts",
       "line": 2,
       "column": 1,
@@ -4979,20 +4945,6 @@
       "spanHash": "c0dddfddbefe6cf8d6f9e6b248d70f30058e4c900a1edbe6ca54ef465be8bcc8",
       "lineHash": "6d6549021e6f4a3eea4abf743cbc52e8a4bf336143b8621e337205e0963ae89a",
       "contextHash": "b21ba99e18d814f9bec1385ad87e4c9a23006011c118ad2283065118de259006"
-    },
-    {
-      "file": "src/hooks/useIntegrations.ts",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 33,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "f3c86eddd40a42ae58cc0a16092d9226b13be08b9e4aa365f482e451e7ed576b",
-      "lineHash": "f3c86eddd40a42ae58cc0a16092d9226b13be08b9e4aa365f482e451e7ed576b",
-      "contextHash": "8b2cc1fa5eec164cc82d01021c03b44c6ef24e4c1f2f6a147b28ec04faabb207"
     },
     {
       "file": "src/hooks/useIPWhitelist.ts",
@@ -5091,20 +5043,6 @@
       "spanHash": "a4a1fd47fdc3a8cca8305dc05eb2abdbc7eb06b40d377bda6a73e57c669aee40",
       "lineHash": "b69c660216399d84ce2f42b1f01006d46c300f1a737765669453c2df3c96d359",
       "contextHash": "3d440010efc9b3e5a26dd33ebb290d364d39cff56a6c7c15f95a6ce2b2ee6575"
-    },
-    {
-      "file": "src/hooks/useSavedFilters.ts",
-      "line": 8,
-      "column": 1,
-      "endLine": 8,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "3c4e1471ed494bd008c55275a40e2d970dc75bf429691dc35781145470dcc633"
     },
     {
       "file": "src/hooks/useSchema.ts",
@@ -5231,20 +5169,6 @@
       "spanHash": "3bb924c0afb78654b3047c96e1d78c78853a92feded436c55cb2aec380e674e3",
       "lineHash": "98a6e42bd444bdf23cbcb4142f71ddf8b654cbfad178e8c41f06bd81c2953cbc",
       "contextHash": "d6a1d405f09ba2b20a3bd5980643b25e8252fb08148f9c99e971de1e54cc5042"
-    },
-    {
-      "file": "src/hooks/useSkipLinks.tsx",
-      "line": 24,
-      "column": 9,
-      "endLine": 24,
-      "endColumn": 71,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'allLinks' conditional could make the dependencies of useCallback Hook (at line 56) change on every render. To fix this, wrap the initialization of 'allLinks' in its own useMemo() Hook.",
-      "spanHash": "201ee585175bffff93386d31b75c48b7061096fd972a20ac8233757268bcc0c9",
-      "lineHash": "f22981a69e5363f933d6fb0abce5ba30f47c712a62c9bd84d21005a1eb9426bb",
-      "contextHash": "eff6a2261d385bbf3de4a2bf66b0e70682b76f3bcbd3f1895869373f4d847752"
     },
     {
       "file": "src/hooks/useSubscription.ts",
@@ -6505,20 +6429,6 @@
       "spanHash": "6467f3e409af862ad745d94457458be7f51196426ba17afd511d2d01e61b08a9",
       "lineHash": "6467f3e409af862ad745d94457458be7f51196426ba17afd511d2d01e61b08a9",
       "contextHash": "3dd5660f46dfa8451c16d3c6e59547e6c4e2b6303e154786814b72a542781cc7"
-    },
-    {
-      "file": "src/pages/AgentOnboardingPage.tsx",
-      "line": 14,
-      "column": 1,
-      "endLine": 27,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "aa239a44e5f1e9b79454d5de4afdfb1fe775aa3ece111b77567d813566f5172e",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "412cd3f9a9b3c5cdc7628cba32810e30fd3f5a8b5e3f19c33be2a3840a1f4aa1"
     },
     {
       "file": "src/pages/AlertDetailPage.tsx",
@@ -7866,17 +7776,17 @@
     },
     {
       "file": "src/test/supabase-integration.test.ts",
-      "line": 105,
-      "column": 46,
-      "endLine": 105,
-      "endColumn": 49,
+      "line": 108,
+      "column": 44,
+      "endLine": 108,
+      "endColumn": 47,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
       "messageId": "unexpectedAny",
       "message": "Unexpected any. Specify a different type.",
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "8a3edd166db29197cbb5a5227c2ad8eab6cb08e9c092f7abcb153131d1b7e771",
-      "contextHash": "72a3af435b4b89d51c99cba152af61f19c89a03fd13fb76888bc637f7ea07a65"
+      "lineHash": "40bc46edd57214b20beee9562aae34e03cb511351f9d2219078e4e93cafccab5",
+      "contextHash": "c10cda0b66ea22f5b252df236f9521bc0f7a17894eb466ec2391b57d61041cc3"
     },
     {
       "file": "src/test/supabase-integration.test.ts",
@@ -7908,45 +7818,31 @@
     },
     {
       "file": "src/test/supabase-integration.test.ts",
-      "line": 114,
-      "column": 31,
-      "endLine": 114,
-      "endColumn": 34,
+      "line": 142,
+      "column": 10,
+      "endLine": 142,
+      "endColumn": 13,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
       "messageId": "unexpectedAny",
       "message": "Unexpected any. Specify a different type.",
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "5a32abf1abfa7b98eb06a61c71d1b33f9453f2c258eb1184b5d1d52d1678415b",
-      "contextHash": "030192dfd55eea3a3db0d229c10013f2a95044a392ae752a7c491567b845515d"
+      "lineHash": "954a1cf68b648e6b61733bee270e665d518a56aa0e27a14bdb9d3d35e1d40c50",
+      "contextHash": "336350b8782037f54b747294449ec286bb04a159554093fce9f8203619b3f4b1"
     },
     {
       "file": "src/test/supabase-integration.test.ts",
-      "line": 130,
-      "column": 115,
-      "endLine": 130,
-      "endColumn": 118,
+      "line": 146,
+      "column": 33,
+      "endLine": 146,
+      "endColumn": 36,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
       "messageId": "unexpectedAny",
       "message": "Unexpected any. Specify a different type.",
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "27bcc77d68bdce77442a3fd9d032120b853784a061e05fe419c5d870be856b86",
-      "contextHash": "6fbbf55a3199a0bdec03ee1925269edd9589f6020013f9a5e24a32142b296b5d"
-    },
-    {
-      "file": "src/test/supabase-integration.test.ts",
-      "line": 132,
-      "column": 60,
-      "endLine": 132,
-      "endColumn": 63,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "14cc76fc2f30351299025790a58b8bc37dcb95129fda0b59e5e7a8bf42487605",
-      "contextHash": "b93ae7d28dba8834b4a15620c78118186f1f4f57a739ab272765ab81db2954ce"
+      "lineHash": "e491aa407cb87792a2c20c6c257c4669d663c2d52fb5ffe6e16f176773db0f0c",
+      "contextHash": "8670c841e3e65f7e948b92511c18531abb00c69b0a13d967a2efc2d8ac71da13"
     },
     {
       "file": "src/test/supabase-integration.test.ts",
@@ -7964,59 +7860,45 @@
     },
     {
       "file": "src/test/supabase-integration.test.ts",
-      "line": 56,
+      "line": 76,
       "column": 48,
-      "endLine": 56,
+      "endLine": 76,
       "endColumn": 51,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
       "messageId": "unexpectedAny",
       "message": "Unexpected any. Specify a different type.",
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "3423872747fb5ce3d75eb2a856d2fbdc44b19746422992b149020b696d3b44c8",
-      "contextHash": "6f60ef030a3cb8c69210b2523d25954654860f6a5bfe33560a78e40509468b3d"
+      "lineHash": "d06e8e874e6b3c88c560e529acf135362e79a02f2fae7a6e5e2c02b7fd03ce88",
+      "contextHash": "bf8617aee724a6b338169e5622f5a629e7cfbf3a4cf8cb7481f36f0669464e1d"
     },
     {
       "file": "src/test/supabase-integration.test.ts",
-      "line": 63,
+      "line": 86,
       "column": 48,
-      "endLine": 63,
+      "endLine": 86,
       "endColumn": 51,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
       "messageId": "unexpectedAny",
       "message": "Unexpected any. Specify a different type.",
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "3423872747fb5ce3d75eb2a856d2fbdc44b19746422992b149020b696d3b44c8",
-      "contextHash": "b8dc41e94e6ad2a3645bce43bc5663df0a18dc67d419e59b4f2fc8a40d93e5e2"
+      "lineHash": "d06e8e874e6b3c88c560e529acf135362e79a02f2fae7a6e5e2c02b7fd03ce88",
+      "contextHash": "3f61ffe4e42c1ea956b01cfd27f6b03fcbd114f6a4ad6fe549ddf3317f7373cc"
     },
     {
       "file": "src/test/supabase-integration.test.ts",
-      "line": 69,
+      "line": 95,
       "column": 48,
-      "endLine": 69,
+      "endLine": 95,
       "endColumn": 51,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
       "messageId": "unexpectedAny",
       "message": "Unexpected any. Specify a different type.",
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "3423872747fb5ce3d75eb2a856d2fbdc44b19746422992b149020b696d3b44c8",
-      "contextHash": "c7bf619df6a830776bd594a315049e626d0c7561308ed42af4abead96e6fe1c0"
-    },
-    {
-      "file": "src/test/supabase-integration.test.ts",
-      "line": 79,
-      "column": 44,
-      "endLine": 79,
-      "endColumn": 47,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "3767035a4f42befe60f1b710fce11dfa7ac133a18e6aa204fbdfb2bbf27a4a5c",
-      "contextHash": "561c9185e02d953ce4eaadd1910db717f1373591749b15b3b5a12106ac8def8d"
+      "lineHash": "d06e8e874e6b3c88c560e529acf135362e79a02f2fae7a6e5e2c02b7fd03ce88",
+      "contextHash": "2dbcb7765a22b0b915cc722caf19c71886daac584f1764a72997a8177b59fd79"
     },
     {
       "file": "src/test/utils.test.ts",
@@ -8594,9 +8476,9 @@
     },
     {
       "file": "supabase/functions/agent-collector/index.ts",
-      "line": 282,
+      "line": 300,
       "column": 26,
-      "endLine": 282,
+      "endLine": 300,
       "endColumn": 29,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
