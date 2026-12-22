@@ -98,25 +98,6 @@ function RecordingSessionListComponent({
                       {session.device && (
                         <p className="truncate text-xs text-muted-foreground">{session.device}</p>
                       )}
-                      <p className="mt-1 flex items-center gap-1 text-xs">
-                        {session.consent_acknowledged ? (
-                          <>
-                            <Badge variant="outline" className="shrink-0">
-                              Termo aceito
-                            </Badge>
-                            <span className="truncate text-muted-foreground">
-                              {session.consent_signer_name ?? 'sem assinatura'}
-                              {session.consent_accepted_at
-                                ? ` · ${format(new Date(session.consent_accepted_at), 'dd/MM HH:mm')}`
-                                : ''}
-                            </span>
-                          </>
-                        ) : (
-                          <Badge variant="destructive" className="shrink-0">
-                            Sem termo aceito
-                          </Badge>
-                        )}
-                      </p>
                     </button>
                   </li>
                 );

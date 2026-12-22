@@ -1,3 +1,4 @@
+import { createHash } from "crypto";
 import { describe, expect, it } from "vitest";
 import {
   buildConsent,
@@ -37,12 +38,10 @@ describe("consentimento da gravacao de tela", () => {
   });
 
   it("o hash muda quando o texto do termo muda", () => {
-    expect(termsHash()).toBe(
-      require("crypto")
-        .createHash("sha256")
-        .update(`${RECORDING_CONSENT_VERSION}\n${RECORDING_CONSENT_TERMS}`)
-        .digest("hex"),
-    );
+    const esperado = createHash("sha256")
+      .update(`${RECORDING_CONSENT_VERSION}\n${RECORDING_CONSENT_TERMS}`)
+      .digest("hex");
+    expect(termsHash()).toBe(esperado);
     expect(RECORDING_CONSENT_TERMS).toContain("7 dias");
   });
 });

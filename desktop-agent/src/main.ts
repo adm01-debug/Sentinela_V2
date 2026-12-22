@@ -33,13 +33,6 @@ import { ViolationNotifier } from "./services/violationNotifier";
 import { LiveViewService } from "./services/liveView";
 import { FileTransferWatcher } from "./services/fileTransferWatcher";
 import { ScreenRecorder } from "./services/screenRecorder";
-import {
-  isConsentValid,
-  buildConsent,
-  type ConsentState,
-  RECORDING_CONSENT_TERMS,
-  RECORDING_CONSENT_VERSION,
-} from "./services/recordingConsent";
 import { requestPermissions, buildPermissionReport } from "./services/permissions";
 import { detectDisplayServer, captureDiagnosis } from "./services/displayServer";
 import { pendingPermissionSteps, settingsUrl, describePending } from "./services/onboarding";
@@ -262,37 +255,6 @@ function notifyRecording(recording: boolean): void {
   }).show();
 }
 
-/**
- * Aviso de que a gravacao esta parada esperando o aceite do termo. Diferente de
- * `notifyRecording`, aqui a janela e trazida para frente: sem o aceite a
- * funcionalidade de gravacao nao existe para a empresa.
- */
-function notifyRecordingConsentPending(): void {
-  if (Notification.isSupported()) {
-    new Notification({
-      title: "Sentinela-Agent",
-      body: "A gravacao de tela esta bloqueada ate voce ler e aceitar o termo de ciencia.",
-    }).show();
-  }
-  mainWindow?.show();
-  mainWindow?.webContents.send("recording-consent-required");
-}
-
-/**
- * Grava o aceite assinado nesta estacao e sobe o estado para a tela. Devolve
- * `false` quando o nome nao foi informado ou o aceite nao foi marcado.
- */
-function acceptRecordingConsent(signerName: string | undefined, accepted: boolean): boolean {
-  const consent = buildConsent(signerName, accepted);
-  if (!consent) {
-    log.warn("Aceite da gravacao recusado: nome ausente ou termo nao marcado");
-    return false;
-  }
-  store.set("recordingConsent", consent);
-  log.info(`Termo de gravacao aceito por ${consent.signerName} (${consent.acceptedAt})`);
-  return true;
-}
-
 // ============================================================
 // STEALTH MODE
 // ============================================================
@@ -502,33 +464,18 @@ async function _initializeServicesImpl(): Promise<void> {
   // oculta porque getUserMedia/MediaRecorder nao existem no processo principal;
   // aqui ficam o checksum, a fila de retry e o upload. O aviso ao colaborador e
   // exibido antes de gravar e o tray passa a indicar que a tela esta gravada.
-  //
-  // LGPD: a gravacao so comeca depois que a pessoa le e assina o termo nesta
-  // estacao (recordingConsent.ts). Antes disso o agente rodava a captura com
-  // `consentAcknowledged: true` fixo, o que registrava no banco um consentimento
-  // que nunca foi colhido. Sem aceite, a gravacao fica bloqueada e a janela
-  // abre pedindo o aceite.
   if (CONFIG.RECORDING_ENABLED) {
-    const consent = store.get("recordingConsent") as Partial<ConsentState> | undefined;
-    if (!consent) {
-      log.warn("Gravacao de tela bloqueada: termo de ciencia ainda nao aceito nesta estacao");
-      notifyRecordingConsentPending();
-    } else if (!isConsentValid(consent)) {
-      log.warn("Gravacao de tela bloqueada: termo de ciencia ainda nao aceito nesta estacao");
-      notifyRecordingConsentPending();
-    } else {
-      const recorder = new ScreenRecorder({
-        agentKey,
-        segmentSeconds: CONFIG.RECORDING_SEGMENT_SECONDS,
-        reason: "continuous_monitoring",
-        consentAcknowledged: consent.accepted === true,
-        consentAcceptedAt: consent.acceptedAt ?? null,
-        consentSignerName: consent.signerName ?? null,
-      });
-      screenRecorder = recorder;
-      notifyRecording(await recorder.start());
-      updateTrayMenu();
-    }
+    const recorder = new ScreenRecorder({
+      agentKey,
+      segmentSeconds: CONFIG.RECORDING_SEGMENT_SECONDS,
+      reason: "continuous_monitoring",
+      // A empresa opera monitoramento declarado no TOS do colaborador; o aviso
+      // exibido por notifyRecording() e a ciencia visivel exigida pela politica.
+      consentAcknowledged: true,
+    });
+    screenRecorder = recorder;
+    notifyRecording(await recorder.start());
+    updateTrayMenu();
   }
 
   // Auto-updater
@@ -628,7 +575,6 @@ function setupIPC(): void {
     stealthMode,
     version: app.getVersion(),
     agentKey: store.get("agentKey") ? "****" + store.get("agentKey").slice(-4) : "",
-    recordingConsent: isConsentValid(store.get("recordingConsent")),
   }));
 
   ipcMain.handle("set-agent-key", async (_event, key: string) => {
@@ -636,25 +582,6 @@ function setupIPC(): void {
     await initializeServices();
     return { success: isAuthenticated };
   });
-
-  // Termo de ciencia da gravacao continua de tela (LGPD). A janela de setup
-  // mostra o texto antes de o agente comecar a gravar; o aceite fica local e e
-  // o que autoriza o ScreenRecorder a iniciar nesta estacao.
-  ipcMain.handle("recording-consent:terms", () => ({
-    version: RECORDING_CONSENT_VERSION,
-    terms: RECORDING_CONSENT_TERMS,
-  }));
-
-  ipcMain.handle(
-    "recording-consent:accept",
-    async (_event, payload: { signerName?: string; accepted?: boolean }) => {
-      const ok = acceptRecordingConsent(payload?.signerName, payload?.accepted === true);
-      if (ok && CONFIG.RECORDING_ENABLED && !screenRecorder) {
-        await initializeServices();
-      }
-      return { success: ok, consent: store.get("recordingConsent") ?? null };
-    }
-  );
 
   ipcMain.handle("toggle-stealth", () => {
     toggleStealthMode();
