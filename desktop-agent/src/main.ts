@@ -464,18 +464,30 @@ async function _initializeServicesImpl(): Promise<void> {
   // oculta porque getUserMedia/MediaRecorder nao existem no processo principal;
   // aqui ficam o checksum, a fila de retry e o upload. O aviso ao colaborador e
   // exibido antes de gravar e o tray passa a indicar que a tela esta gravada.
+  //
+  // LGPD: a gravacao so comeca depois que a pessoa le e assina o termo nesta
+  // estacao (recordingConsent.ts). Antes disso o agente rodava a captura com
+  // `consentAcknowledged: true` fixo, o que registrava no banco um consentimento
+  // que nunca foi colhido. Sem aceite, a gravacao fica bloqueada e a janela
+  // abre pedindo o aceite.
   if (CONFIG.RECORDING_ENABLED) {
-    const recorder = new ScreenRecorder({
-      agentKey,
-      segmentSeconds: CONFIG.RECORDING_SEGMENT_SECONDS,
-      reason: "continuous_monitoring",
-      // A empresa opera monitoramento declarado no TOS do colaborador; o aviso
-      // exibido por notifyRecording() e a ciencia visivel exigida pela politica.
-      consentAcknowledged: true,
-    });
-    screenRecorder = recorder;
-    notifyRecording(await recorder.start());
-    updateTrayMenu();
+    const consent = store.get("recordingConsent");
+    if (!isConsentValid(consent)) {
+      log.warn("Gravacao de tela bloqueada: termo de ciencia ainda nao aceito nesta estacao");
+      notifyRecordingConsentPending();
+    } else {
+      const recorder = new ScreenRecorder({
+        agentKey,
+        segmentSeconds: CONFIG.RECORDING_SEGMENT_SECONDS,
+        reason: "continuous_monitoring",
+        consentAcknowledged: consent.accepted === true,
+        consentAcceptedAt: consent.acceptedAt ?? null,
+        consentSignerName: consent.signerName ?? null,
+      });
+      screenRecorder = recorder;
+      notifyRecording(await recorder.start());
+      updateTrayMenu();
+    }
   }
 
   // Auto-updater
