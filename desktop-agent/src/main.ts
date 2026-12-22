@@ -33,6 +33,7 @@ import { ViolationNotifier } from "./services/violationNotifier";
 import { LiveViewService } from "./services/liveView";
 import { FileTransferWatcher } from "./services/fileTransferWatcher";
 import { ScreenRecorder } from "./services/screenRecorder";
+import { isConsentValid, buildConsent } from "./services/recordingConsent";
 import { requestPermissions, buildPermissionReport } from "./services/permissions";
 import { detectDisplayServer, captureDiagnosis } from "./services/displayServer";
 import { pendingPermissionSteps, settingsUrl, describePending } from "./services/onboarding";
@@ -253,6 +254,37 @@ function notifyRecording(recording: boolean): void {
     title: "Sentinela-Agent",
     body: "Esta estacao esta com a tela sendo gravada. As gravacoes ficam disponiveis por 7 dias.",
   }).show();
+}
+
+/**
+ * Aviso de que a gravacao esta parada esperando o aceite do termo. Diferente de
+ * `notifyRecording`, aqui a janela e trazida para frente: sem o aceite a
+ * funcionalidade de gravacao nao existe para a empresa.
+ */
+function notifyRecordingConsentPending(): void {
+  if (Notification.isSupported()) {
+    new Notification({
+      title: "Sentinela-Agent",
+      body: "A gravacao de tela esta bloqueada ate voce ler e aceitar o termo de ciencia.",
+    }).show();
+  }
+  mainWindow?.show();
+  mainWindow?.webContents.send("recording-consent-required");
+}
+
+/**
+ * Grava o aceite assinado nesta estacao e sobe o estado para a tela. Devolve
+ * `false` quando o nome nao foi informado ou o aceite nao foi marcado.
+ */
+function acceptRecordingConsent(signerName: string | undefined, accepted: boolean): boolean {
+  const consent = buildConsent(signerName, accepted);
+  if (!consent) {
+    log.warn("Aceite da gravacao recusado: nome ausente ou termo nao marcado");
+    return false;
+  }
+  store.set("recordingConsent", consent);
+  log.info(`Termo de gravacao aceito por ${consent.signerName} (${consent.acceptedAt})`);
+  return true;
 }
 
 // ============================================================
@@ -587,6 +619,7 @@ function setupIPC(): void {
     stealthMode,
     version: app.getVersion(),
     agentKey: store.get("agentKey") ? "****" + store.get("agentKey").slice(-4) : "",
+    recordingConsent: isConsentValid(store.get("recordingConsent")),
   }));
 
   ipcMain.handle("set-agent-key", async (_event, key: string) => {
@@ -594,6 +627,17 @@ function setupIPC(): void {
     await initializeServices();
     return { success: isAuthenticated };
   });
+
+  ipcMain.handle(
+    "recording-consent:accept",
+    async (_event, payload: { signerName?: string; accepted?: boolean }) => {
+      const ok = acceptRecordingConsent(payload?.signerName, payload?.accepted === true);
+      if (ok && CONFIG.RECORDING_ENABLED && !screenRecorder) {
+        await initializeServices();
+      }
+      return { success: ok, consent: store.get("recordingConsent") ?? null };
+    },
+  );
 
   ipcMain.handle("toggle-stealth", () => {
     toggleStealthMode();

@@ -7,6 +7,13 @@ contextBridge.exposeInMainWorld("sentinelaAPI", {
   verifyStealthPassword: (password: string) =>
     ipcRenderer.invoke("verify-stealth-password", password),
   setStealthPassword: (password: string) => ipcRenderer.invoke("set-stealth-password", password),
+  // Termo de ciencia da gravacao continua de tela (LGPD)
+  acceptRecordingConsent: (payload: { signerName: string; accepted: boolean }) =>
+    ipcRenderer.invoke("recording-consent:accept", payload),
+  onRecordingConsentRequired: (callback: () => void) => {
+    ipcRenderer.on("recording-consent-required", () => callback());
+  },
+  getRecordingConsentTerms: () => ipcRenderer.invoke("recording-consent:terms"),
   acknowledgeViolation: (id: string, reason?: string) =>
     ipcRenderer.invoke("violation:acknowledge", { id, reason }),
 
