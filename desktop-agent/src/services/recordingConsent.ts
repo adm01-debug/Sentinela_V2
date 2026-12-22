@@ -59,7 +59,7 @@ export function isConsentValid(state: Partial<ConsentState> | undefined): boolea
 export function buildConsent(
   signerName: string | undefined,
   accepted: boolean,
-  now: Date = new Date(),
+  now: Date = new Date()
 ): ConsentState | null {
   if (!accepted) return null;
   const name = (signerName ?? "").trim();

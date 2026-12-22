@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 /**
  * Fase 1 — Gravação de sessão e playback histórico.
@@ -11,9 +11,9 @@ import { supabase } from '@/integrations/supabase/client';
  * - Nenhum `any`; todos os contratos tipados explicitamente.
  */
 
-export const RECORDINGS_BUCKET = 'session-recordings';
+export const RECORDINGS_BUCKET = "session-recordings";
 
-export type RecordingStatus = 'recording' | 'completed' | 'failed' | 'expired';
+export type RecordingStatus = "recording" | "completed" | "failed" | "expired";
 
 export interface RecordingSession {
   id: string;
@@ -52,7 +52,7 @@ export interface RecordingChunk {
 
 export interface RecordingFilters {
   employeeName?: string;
-  status?: RecordingStatus | 'all';
+  status?: RecordingStatus | "all";
   startDate?: string;
   endDate?: string;
 }
@@ -62,20 +62,26 @@ export function useRecordingSessions(filters: RecordingFilters = {}) {
   const { employeeName, status, startDate, endDate } = filters;
 
   const query = useQuery({
-    queryKey: ['recording-sessions', employeeName ?? '', status ?? 'all', startDate ?? '', endDate ?? ''],
+    queryKey: [
+      "recording-sessions",
+      employeeName ?? "",
+      status ?? "all",
+      startDate ?? "",
+      endDate ?? "",
+    ],
     queryFn: async (): Promise<RecordingSession[]> => {
       let q = supabase
-        .from('recording_sessions')
+        .from("recording_sessions")
         .select(
-          'id, company_id, employee_id, employee_name, device, started_at, ended_at, duration_seconds, total_bytes, chunk_count, status, reason, consent_acknowledged, consent_accepted_at, consent_signer_name, expires_at, error_summary',
+          "id, company_id, employee_id, employee_name, device, started_at, ended_at, duration_seconds, total_bytes, chunk_count, status, reason, consent_acknowledged, consent_accepted_at, consent_signer_name, expires_at, error_summary"
         )
-        .order('started_at', { ascending: false })
+        .order("started_at", { ascending: false })
         .limit(200);
 
-      if (employeeName) q = q.ilike('employee_name', `%${employeeName}%`);
-      if (status && status !== 'all') q = q.eq('status', status);
-      if (startDate) q = q.gte('started_at', startDate);
-      if (endDate) q = q.lte('started_at', endDate);
+      if (employeeName) q = q.ilike("employee_name", `%${employeeName}%`);
+      if (status && status !== "all") q = q.eq("status", status);
+      if (startDate) q = q.gte("started_at", startDate);
+      if (endDate) q = q.lte("started_at", endDate);
 
       const { data, error } = await q;
       if (error) throw error;
@@ -91,8 +97,8 @@ export function useRecordingSessions(filters: RecordingFilters = {}) {
     const totalBytes = sessions.reduce((sum, s) => sum + Number(s.total_bytes || 0), 0);
     return {
       total: sessions.length,
-      recording: sessions.filter((s) => s.status === 'recording').length,
-      failed: sessions.filter((s) => s.status === 'failed').length,
+      recording: sessions.filter((s) => s.status === "recording").length,
+      failed: sessions.filter((s) => s.status === "failed").length,
       totalSeconds,
       totalBytes,
     };
@@ -116,17 +122,17 @@ export interface PlayableChunk extends RecordingChunk {
 
 export function useRecordingChunks(sessionId: string | null) {
   const query = useQuery({
-    queryKey: ['recording-chunks', sessionId],
+    queryKey: ["recording-chunks", sessionId],
     enabled: !!sessionId,
     staleTime: 4 * 60_000, // abaixo do TTL da URL assinada (10 min)
     queryFn: async (): Promise<PlayableChunk[]> => {
       const { data, error } = await supabase
-        .from('recording_chunks')
+        .from("recording_chunks")
         .select(
-          'id, session_id, sequence, started_at, duration_seconds, storage_path, mime_type, size_bytes, sha256, app_name, window_title',
+          "id, session_id, sequence, started_at, duration_seconds, storage_path, mime_type, size_bytes, sha256, app_name, window_title"
         )
-        .eq('session_id', sessionId!)
-        .order('sequence', { ascending: true });
+        .eq("session_id", sessionId!)
+        .order("sequence", { ascending: true });
 
       if (error) throw error;
 
@@ -169,7 +175,7 @@ export function useRecordingChunks(sessionId: string | null) {
 /** Eventos correlacionados (violações e capturas com OCR) na janela da sessão. */
 export interface RecordingTimelineEvent {
   id: string;
-  kind: 'violation' | 'capture';
+  kind: "violation" | "capture";
   label: string;
   detail: string | null;
   at: string;
@@ -178,7 +184,7 @@ export interface RecordingTimelineEvent {
 
 export function useRecordingTimeline(session: RecordingSession | null) {
   const query = useQuery({
-    queryKey: ['recording-timeline', session?.id],
+    queryKey: ["recording-timeline", session?.id],
     enabled: !!session,
     staleTime: 60_000,
     queryFn: async (): Promise<RecordingTimelineEvent[]> => {
@@ -188,20 +194,20 @@ export function useRecordingTimeline(session: RecordingSession | null) {
 
       const [violations, captures] = await Promise.all([
         supabase
-          .from('security_violations')
-          .select('id, violation_type, description, severity, created_at')
-          .eq('employee_name', session.employee_name)
-          .gte('created_at', from)
-          .lte('created_at', to)
-          .order('created_at', { ascending: true })
+          .from("security_violations")
+          .select("id, violation_type, description, severity, created_at")
+          .eq("employee_name", session.employee_name)
+          .gte("created_at", from)
+          .lte("created_at", to)
+          .order("created_at", { ascending: true })
           .limit(200),
         supabase
-          .from('screen_captures')
-          .select('id, app_name, window_title, extracted_text, captured_at')
-          .eq('employee_name', session.employee_name)
-          .gte('captured_at', from)
-          .lte('captured_at', to)
-          .order('captured_at', { ascending: true })
+          .from("screen_captures")
+          .select("id, app_name, window_title, extracted_text, captured_at")
+          .eq("employee_name", session.employee_name)
+          .gte("captured_at", from)
+          .lte("captured_at", to)
+          .order("captured_at", { ascending: true })
           .limit(200),
       ]);
 
@@ -211,16 +217,16 @@ export function useRecordingTimeline(session: RecordingSession | null) {
       const events: RecordingTimelineEvent[] = [
         ...(violations.data ?? []).map((v) => ({
           id: `violation-${v.id}`,
-          kind: 'violation' as const,
-          label: v.violation_type ?? 'Violação',
+          kind: "violation" as const,
+          label: v.violation_type ?? "Violação",
           detail: v.description ?? null,
           at: v.created_at,
           severity: v.severity ?? null,
         })),
         ...(captures.data ?? []).map((c) => ({
           id: `capture-${c.id}`,
-          kind: 'capture' as const,
-          label: c.app_name || c.window_title || 'Captura de tela',
+          kind: "capture" as const,
+          label: c.app_name || c.window_title || "Captura de tela",
           detail: c.extracted_text ?? null,
           at: c.captured_at,
           severity: null,

@@ -510,7 +510,10 @@ async function _initializeServicesImpl(): Promise<void> {
   // abre pedindo o aceite.
   if (CONFIG.RECORDING_ENABLED) {
     const consent = store.get("recordingConsent") as Partial<ConsentState> | undefined;
-    if (!isConsentValid(consent)) {
+    if (!consent) {
+      log.warn("Gravacao de tela bloqueada: termo de ciencia ainda nao aceito nesta estacao");
+      notifyRecordingConsentPending();
+    } else if (!isConsentValid(consent)) {
       log.warn("Gravacao de tela bloqueada: termo de ciencia ainda nao aceito nesta estacao");
       notifyRecordingConsentPending();
     } else {
@@ -650,7 +653,7 @@ function setupIPC(): void {
         await initializeServices();
       }
       return { success: ok, consent: store.get("recordingConsent") ?? null };
-    },
+    }
   );
 
   ipcMain.handle("toggle-stealth", () => {
