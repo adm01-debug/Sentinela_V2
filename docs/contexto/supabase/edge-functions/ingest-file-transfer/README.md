@@ -4,9 +4,9 @@
 |---|---|
 | nome | ingest-file-transfer |
 | status | ACTIVE |
-| versão | 579 |
+| versão | 580 |
 | verify_jwt | não |
-| entrypoint | file:///app/supabase/functions/ingest-file-transfer/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_46de3b52-4db6-49c6-85f0-357269578f5c_580/source/supabase/functions/ingest-file-transfer/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/ingest-file-transfer |
 | fonte no repo | `supabase/functions/ingest-file-transfer/` |
