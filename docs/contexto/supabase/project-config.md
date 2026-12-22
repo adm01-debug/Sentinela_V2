@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 2 |
 
 ```json
 {
@@ -19,14 +19,6 @@
     "walg_enabled": true
   },
   "branches": [
-    {
-      "git_branch": "copilot/fix-lgpd-consent-gravacao-221222-1630",
-      "id": "ed8dd2fc-b4a5-4830-b9f7-59bf211f3f88",
-      "is_default": false,
-      "name": "copilot/fix-lgpd-consent-gravacao-221222-1630",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
     {
       "git_branch": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
       "id": "30639580-c0c8-4e9e-bfb7-7ab72a3c4330",
