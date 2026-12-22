@@ -2475,6 +2475,7 @@ Ajustes que acompanham a migration, para nao deixar referencia a objeto que nao 
 
 O `src/integrations/supabase/types.ts` ainda lista as particionadas: ele e snapshot do `gen types` e
 precisa ser regerado com o `SUPABASE_ACCESS_TOKEN` do projeto depois que a migration entrar em producao.
+<<<<<<< HEAD
 
 ## Atualizacao 22/12/2026 - os 12 orfaos restantes do baseline tem veredito (nada apagado)
 
@@ -2508,3 +2509,6 @@ que elas nomeiam, ou o recurso inteiro e reduzido ao painel de leitura.
 Decisao: nenhum arquivo dos 12 foi apagado nesta rodada. Apagar exige prova de
 que o conteudo ja existe na `main` ou esta obsoleto, e o guard do CI ja impede
 que novos orfaos entrem — o baseline so pode encolher.
+=======
+
+> > > > > > > 29f531077f (chore(db): encerrar camada de particionamento inerte)
