@@ -285,6 +285,8 @@ export class ScreenRecorder {
             chunk_base64: chunk.base64,
             reason: this.reason,
             consent_acknowledged: this.consentAcknowledged,
+            consent_accepted_at: this.consentAcceptedAt,
+            consent_signer_name: this.consentSignerName,
             device: app.getName(),
             final: isLast,
           }),

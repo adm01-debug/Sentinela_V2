@@ -7,13 +7,6 @@ contextBridge.exposeInMainWorld("sentinelaAPI", {
   verifyStealthPassword: (password: string) =>
     ipcRenderer.invoke("verify-stealth-password", password),
   setStealthPassword: (password: string) => ipcRenderer.invoke("set-stealth-password", password),
-  // Termo de ciencia da gravacao continua de tela (LGPD)
-  acceptRecordingConsent: (payload: { signerName: string; accepted: boolean }) =>
-    ipcRenderer.invoke("recording-consent:accept", payload),
-  onRecordingConsentRequired: (callback: () => void) => {
-    ipcRenderer.on("recording-consent-required", () => callback());
-  },
-  getRecordingConsentTerms: () => ipcRenderer.invoke("recording-consent:terms"),
   acknowledgeViolation: (id: string, reason?: string) =>
     ipcRenderer.invoke("violation:acknowledge", { id, reason }),
 
@@ -58,6 +51,18 @@ contextBridge.exposeInMainWorld("sentinelaAPI", {
     chunk: (payload: unknown) => ipcRenderer.send("recorder:chunk", payload),
     stopped: () => ipcRenderer.send("recorder:stopped"),
     failed: (reason: string) => ipcRenderer.send("recorder:failed", reason),
+  },
+
+  // Termo de ciencia da gravacao continua de tela (LGPD): o texto exibido sai
+  // daqui para a janela, para que o que a pessoa leu seja o mesmo que o hash
+  // gravado no aceite.
+  sentinelaConsent: {
+    accept: (payload: { signerName: string; accepted: boolean }) =>
+      ipcRenderer.invoke("recording-consent:accept", payload),
+    terms: () => ipcRenderer.invoke("recording-consent:terms"),
+    onRequired: (callback: () => void) => {
+      ipcRenderer.on("recording-consent-required", () => callback());
+    },
   },
 
   // Event listeners

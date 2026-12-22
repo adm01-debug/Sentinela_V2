@@ -33,7 +33,12 @@ import { ViolationNotifier } from "./services/violationNotifier";
 import { LiveViewService } from "./services/liveView";
 import { FileTransferWatcher } from "./services/fileTransferWatcher";
 import { ScreenRecorder } from "./services/screenRecorder";
-import { isConsentValid, buildConsent } from "./services/recordingConsent";
+import {
+  isConsentValid,
+  buildConsent,
+  RECORDING_CONSENT_TERMS,
+  RECORDING_CONSENT_VERSION,
+} from "./services/recordingConsent";
 import { requestPermissions, buildPermissionReport } from "./services/permissions";
 import { detectDisplayServer, captureDiagnosis } from "./services/displayServer";
 import { pendingPermissionSteps, settingsUrl, describePending } from "./services/onboarding";
@@ -627,6 +632,14 @@ function setupIPC(): void {
     await initializeServices();
     return { success: isAuthenticated };
   });
+
+  // Termo de ciencia da gravacao continua de tela (LGPD). A janela de setup
+  // mostra o texto antes de o agente comecar a gravar; o aceite fica local e e
+  // o que autoriza o ScreenRecorder a iniciar nesta estacao.
+  ipcMain.handle("recording-consent:terms", () => ({
+    version: RECORDING_CONSENT_VERSION,
+    terms: RECORDING_CONSENT_TERMS,
+  }));
 
   ipcMain.handle(
     "recording-consent:accept",
