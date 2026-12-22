@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a26ec7e80` · branch `main` · 2026-12-22 23:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `edf13c22f8` · branch `main` · 2026-12-22 23:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `message_templates` | `is_default` | default false |
 | `message_templates` | `is_active` | default true |
 | `message_templates` | `created_by` | FK → users.id |
-| … +1387 linhas — lista completa em `context.json` | | |
+| … +1382 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -3158,7 +3158,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2564 testes em 217 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2561 testes em 217 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3191,7 +3191,6 @@ _nenhum item encontrado_
 | `src/test/observability.test.ts` | 23 | Structured Logger · exports logger with all levels · creates scoped logger · logger.info calls console.info … |
 | `src/test/security-posture.test.tsx` | 22 | useTopRiskEmployees · usa o score MAIS RECENTE de cada colaborador, nao o maior do historico · colaborador apagado nao vira nome vazio · sem score no periodo devolve lista vazia e nao consulta employees … |
 | `src/test/violations.test.ts` | 21 | Violations System · Violation Data Model · should support all severity levels · should support all status values … |
-| `src/test/supabase-integration.test.ts` | 20 | Database Table Operations · Table: ${table} · should SELECT from table · should handle empty result … |
 | `src/test/auth.test.ts` | 19 | Authentication System · Login Flow · should call signInWithPassword with correct credentials · should reject login with empty email … |
 | `src/test/dsar-requests.test.tsx` | 19 | prazo legal · conta os dias restantes arredondando para cima · marca vencido com o numero de dias de atraso · pedido fechado nao mostra prazo … |
 | `src/test/header-enhanced.test.tsx` | 19 | Header Enhanced Features · renders the header element · renders search input · renders online status indicator … |
@@ -3200,6 +3199,7 @@ _nenhum item encontrado_
 | `src/test/dlp-redaction-log.test.tsx` | 18 | labelForRedactionAction · traduz as tres acoes gravadas pela edge · mostra o valor cru quando a edge manda acao nova · sinceISO … |
 | `desktop-agent/src/services/ocrCloud.test.ts` | 17 | decidirFallbackNuvem · nao chama a nuvem quando o local deu conta · nao chama a nuvem com OCR desligado por configuracao · manda para a nuvem quando nao ha motor local … |
 | `src/test/screen-capture-privacy.test.ts` | 17 | redactImage · pinta só a região pedida e devolve quantos retângulos aplicou · recorta região que passa dos limites da imagem · ignora região de tamanho zero: nada é pintado e nada vira  … |
+| `src/test/supabase-integration.test.ts` | 17 | Database Table Operations · Table: ${table} · should SELECT from table · should handle empty result … |
 | `src/test/work-schedules-operations.test.tsx` | 17 | Escalas de trabalho - camada de operacoes · converte o formulario para as colunas reais de work_schedules · le as atribuicoes com nome do funcionario e da escala · grava a atribuicao em employee_schedules … |
 | `src/test/compliance-evidencia.test.tsx` | 16 | useCompliance · a trilha imutavel entra como item medido quando a cadeia esta intacta · cadeia adulterada e NAO CONFORME, com o numero de elos · registro redigido pelo titular nao conta como adulteracao … |
 | `src/test/dashboard-dados-reais.test.tsx` | 16 | useDepartmentDistribution · agrupa funcionarios ativos por departamento e nomeia os sem departamento · filtro de departamento nas consultas do dashboard · nao restringe nada quando o filtro e  … |

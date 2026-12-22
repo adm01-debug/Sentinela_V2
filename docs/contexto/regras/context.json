@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3a26ec7e80622df47c16c6cc7a74d436087f24ad",
+  "sha": "edf13c22f8d2a7100432cdde533a7383d0cebc1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-22 23:18 UTC",
-  "files_total": 1864,
-  "code_files": 1500,
-  "code_lines": 243391
+  "generated_at": "2026-12-22 23:35 UTC",
+  "files_total": 1865,
+  "code_files": 1501,
+  "code_lines": 243427
  },
  "version": "1.3.2",
- "facts_hash": "b3e64378dd8b5adc",
+ "facts_hash": "c3279d213359190a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 744,
    ".tsx": 497,
-   ".sql": 205,
+   ".sql": 206,
    ".mjs": 40,
    ".py": 6,
    ".js": 5,
@@ -4537,333 +4537,6 @@
      "UNIQUE(user_id, company_id)"
     ],
     "src": "supabase/migrations/20251220140238_3689b488-96d7-4701-beb4-224a28ac608e.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "keystroke_logs_partitioned": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "employee_name",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "keystrokes_count",
-      "type": "INTEGER NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "active_time_seconds",
-      "type": "INTEGER NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "idle_time_seconds",
-      "type": "INTEGER NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "app_name",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "device",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "recorded_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     }
-    ],
-    "constraints": [
-     "PRIMARY KEY (id, recorded_at)"
-    ],
-    "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "click_logs_partitioned": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "employee_name",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "click_type",
-      "type": "TEXT NOT NULL DEFAULT 'left'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "x_position",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "y_position",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "target_element",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "url",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "window_title",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "app_name",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "device",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "recorded_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     }
-    ],
-    "constraints": [
-     "PRIMARY KEY (id, recorded_at)"
-    ],
-    "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "productivity_logs_partitioned": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "employee_name",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "productive_time_seconds",
-      "type": "INTEGER NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "unproductive_time_seconds",
-      "type": "INTEGER NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "neutral_time_seconds",
-      "type": "INTEGER NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "apps_used",
-      "type": "JSONB DEFAULT '[]'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "device",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "recorded_date",
-      "type": "DATE NOT NULL DEFAULT CURRENT_DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     }
-    ],
-    "constraints": [
-     "PRIMARY KEY (id, recorded_date)"
-    ],
-    "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "mobile_activity_logs_partitioned": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "employee_name",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "activity_type",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "app_name",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "duration_seconds",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "latitude",
-      "type": "NUMERIC",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "longitude",
-      "type": "NUMERIC",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "device_id",
-      "type": "UUID",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "metadata",
-      "type": "JSONB",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "recorded_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql"
-     }
-    ],
-    "constraints": [
-     "PRIMARY KEY (id, recorded_at)"
-    ],
-    "src": "supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -13291,6 +12964,98 @@
     "comment": "",
     "origin": "types.ts"
    },
+   "click_logs_partitioned": {
+    "columns": [
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "click_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "target_element",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "url",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "window_title",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "x_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "y_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "click_logs_partitioned_2025_12": {
     "columns": [
      {
@@ -15416,6 +15181,77 @@
     "comment": "",
     "origin": "types.ts"
    },
+   "keystroke_logs_partitioned": {
+    "columns": [
+     {
+      "name": "active_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "idle_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "keystrokes_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "keystroke_logs_partitioned_2025_12": {
     "columns": [
      {
@@ -16748,6 +16584,91 @@
      {
       "name": "keystrokes_count",
       "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "mobile_activity_logs_partitioned": {
+    "columns": [
+     {
+      "name": "activity_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "app_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "duration_seconds",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "latitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "longitude",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "metadata",
+      "type": "Json | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -18370,6 +18291,77 @@
      {
       "name": "recorded_at",
       "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "productivity_logs_partitioned": {
+    "columns": [
+     {
+      "name": "apps_used",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "device",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "employee_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "neutral_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "productive_time_seconds",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recorded_date",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "unproductive_time_seconds",
+      "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -24834,19 +24826,6 @@
     "raises": [],
     "tables": []
    },
-   "create_monthly_partition": {
-    "args": "p_table_name text, p_partition_date date",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260513140027_a9d5551b-bf99-42f1-bf99-417b2390802d.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_partition_name TEXT; v_start_date DATE; v_end_date DATE; v_sql TEXT; BEGIN v_start_date := date_trunc('month', p_partition_date)::DATE; v_end_date := (v_start_date + INTERVAL '1 month')::DATE; v_partition_name := p_table_name || '_' || to_char(v_start_date, 'YYYY_MM'); IF NOT EXISTS ( SELECT 1 FROM pg_tables WHERE schemaname = 'public' AND tablename = v_partition_name ) THEN v_sql := format( 'CREATE TABLE IF NOT EXISTS public.%I PARTITION OF public.%I FOR VALUES FROM (%L) TO (%L)', v_partition_name, p_table_name, v_start_date, v_end_date ); EXECUTE v_sql; v_sql := format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', v_partition_name); EXECUTE v_sql; RETURN v_partition_name; EN …",
-    "raises": [],
-    "tables": [
-     "pg_tables"
-    ]
-   },
    "cleanup_expired_webauthn_challenges": {
     "args": "",
     "returns": "INTEGER",
@@ -25864,6 +25843,17 @@
     "tables": []
    },
    "Args": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "create_monthly_partition": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -28220,6 +28210,7 @@
    "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql",
    "supabase/migrations/20261221120000_limpezas_automaticas_fora_da_agenda.sql",
    "supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql",
+   "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -38010,7 +38001,7 @@
   {
    "module": "src/test",
    "files": 149,
-   "lines": 24483,
+   "lines": 24500,
    "tables": [
     "application_rules",
     "badges",
@@ -38362,7 +38353,7 @@
   {
    "module": "supabase/functions",
    "files": 308,
-   "lines": 46747,
+   "lines": 46729,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38573,8 +38564,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 190,
-   "lines": 16742,
+   "files": 191,
+   "lines": 16779,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51210,151 +51201,6 @@
     "rule": "UNIQUE(user_id, company_id)"
    },
    {
-    "table": "keystroke_logs_partitioned",
-    "column": "id",
-    "rule": "default gen_random_uuid()"
-   },
-   {
-    "table": "keystroke_logs_partitioned",
-    "column": "employee_name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "keystroke_logs_partitioned",
-    "column": "keystrokes_count",
-    "rule": "default 0"
-   },
-   {
-    "table": "keystroke_logs_partitioned",
-    "column": "active_time_seconds",
-    "rule": "default 0"
-   },
-   {
-    "table": "keystroke_logs_partitioned",
-    "column": "idle_time_seconds",
-    "rule": "default 0"
-   },
-   {
-    "table": "keystroke_logs_partitioned",
-    "column": "recorded_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "keystroke_logs_partitioned",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "keystroke_logs_partitioned",
-    "column": "(tabela)",
-    "rule": "PRIMARY KEY (id, recorded_at)"
-   },
-   {
-    "table": "click_logs_partitioned",
-    "column": "id",
-    "rule": "default gen_random_uuid()"
-   },
-   {
-    "table": "click_logs_partitioned",
-    "column": "employee_name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "click_logs_partitioned",
-    "column": "click_type",
-    "rule": "default 'left'"
-   },
-   {
-    "table": "click_logs_partitioned",
-    "column": "recorded_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "click_logs_partitioned",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "click_logs_partitioned",
-    "column": "(tabela)",
-    "rule": "PRIMARY KEY (id, recorded_at)"
-   },
-   {
-    "table": "productivity_logs_partitioned",
-    "column": "id",
-    "rule": "default gen_random_uuid()"
-   },
-   {
-    "table": "productivity_logs_partitioned",
-    "column": "employee_name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "productivity_logs_partitioned",
-    "column": "productive_time_seconds",
-    "rule": "default 0"
-   },
-   {
-    "table": "productivity_logs_partitioned",
-    "column": "unproductive_time_seconds",
-    "rule": "default 0"
-   },
-   {
-    "table": "productivity_logs_partitioned",
-    "column": "neutral_time_seconds",
-    "rule": "default 0"
-   },
-   {
-    "table": "productivity_logs_partitioned",
-    "column": "apps_used",
-    "rule": "default '[]'::jsonb"
-   },
-   {
-    "table": "productivity_logs_partitioned",
-    "column": "recorded_date",
-    "rule": "default CURRENT_DATE"
-   },
-   {
-    "table": "productivity_logs_partitioned",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "productivity_logs_partitioned",
-    "column": "(tabela)",
-    "rule": "PRIMARY KEY (id, recorded_date)"
-   },
-   {
-    "table": "mobile_activity_logs_partitioned",
-    "column": "id",
-    "rule": "default gen_random_uuid()"
-   },
-   {
-    "table": "mobile_activity_logs_partitioned",
-    "column": "employee_name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "mobile_activity_logs_partitioned",
-    "column": "activity_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "mobile_activity_logs_partitioned",
-    "column": "recorded_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "mobile_activity_logs_partitioned",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "mobile_activity_logs_partitioned",
-    "column": "(tabela)",
-    "rule": "PRIMARY KEY (id, recorded_at)"
-   },
-   {
     "table": "devices",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -55300,6 +55146,31 @@
     "rule": "obrigatório"
    },
    {
+    "table": "click_logs_partitioned",
+    "column": "click_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "click_logs_partitioned",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
     "table": "click_logs_partitioned_2025_12",
     "column": "click_type",
     "rule": "obrigatório"
@@ -55945,6 +55816,41 @@
     "rule": "obrigatório"
    },
    {
+    "table": "keystroke_logs_partitioned",
+    "column": "active_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned",
+    "column": "idle_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned",
+    "column": "keystrokes_count",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "keystroke_logs_partitioned",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
     "table": "keystroke_logs_partitioned_2025_12",
     "column": "active_time_seconds",
     "rule": "obrigatório"
@@ -56606,6 +56512,31 @@
    },
    {
     "table": "keystroke_logs_partitioned_2027_06",
+    "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned",
+    "column": "activity_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "mobile_activity_logs_partitioned",
     "column": "recorded_at",
     "rule": "obrigatório"
    },
@@ -57082,6 +57013,41 @@
    {
     "table": "mobile_activity_logs_partitioned_2027_06",
     "column": "recorded_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned",
+    "column": "employee_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned",
+    "column": "neutral_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned",
+    "column": "productive_time_seconds",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned",
+    "column": "recorded_date",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "productivity_logs_partitioned",
+    "column": "unproductive_time_seconds",
     "rule": "obrigatório"
    },
    {
@@ -74574,18 +74540,6 @@
    },
    {
     "file": "src/test/supabase-integration.test.ts",
-    "name": "Partitioned Table Queries"
-   },
-   {
-    "file": "src/test/supabase-integration.test.ts",
-    "name": "should query ${table}"
-   },
-   {
-    "file": "src/test/supabase-integration.test.ts",
-    "name": "should query keystroke_logs_partitioned_${month}"
-   },
-   {
-    "file": "src/test/supabase-integration.test.ts",
     "name": "Realtime Subscriptions"
    },
    {
@@ -81485,19 +81439,6 @@
     "raises": [],
     "tables": []
    },
-   "create_monthly_partition": {
-    "args": "p_table_name text, p_partition_date date",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260513140027_a9d5551b-bf99-42f1-bf99-417b2390802d.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_partition_name TEXT; v_start_date DATE; v_end_date DATE; v_sql TEXT; BEGIN v_start_date := date_trunc('month', p_partition_date)::DATE; v_end_date := (v_start_date + INTERVAL '1 month')::DATE; v_partition_name := p_table_name || '_' || to_char(v_start_date, 'YYYY_MM'); IF NOT EXISTS ( SELECT 1 FROM pg_tables WHERE schemaname = 'public' AND tablename = v_partition_name ) THEN v_sql := format( 'CREATE TABLE IF NOT EXISTS public.%I PARTITION OF public.%I FOR VALUES FROM (%L) TO (%L)', v_partition_name, p_table_name, v_start_date, v_end_date ); EXECUTE v_sql; v_sql := format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', v_partition_name); EXECUTE v_sql; RETURN v_partition_name; EN …",
-    "raises": [],
-    "tables": [
-     "pg_tables"
-    ]
-   },
    "cleanup_expired_webauthn_challenges": {
     "args": "",
     "returns": "INTEGER",
@@ -82515,6 +82456,17 @@
     "tables": []
    },
    "Args": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "create_monthly_partition": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -87703,7 +87655,6 @@
    "create_audit_log",
    "create_entity_version",
    "create_evidence_export",
-   "create_monthly_partition",
    "create_scim_token",
    "dr_drill_status",
    "dr_fill_metrics",
@@ -90832,18 +90783,6 @@
    "user_companies": [
     "created_at"
    ],
-   "keystroke_logs_partitioned": [
-    "created_at"
-   ],
-   "click_logs_partitioned": [
-    "created_at"
-   ],
-   "productivity_logs_partitioned": [
-    "created_at"
-   ],
-   "mobile_activity_logs_partitioned": [
-    "created_at"
-   ],
    "devices": [
     "created_at",
     "updated_at"
@@ -91172,6 +91111,9 @@
    "achievements": [
     "created_at"
    ],
+   "click_logs_partitioned": [
+    "created_at"
+   ],
    "click_logs_partitioned_2025_12": [
     "created_at"
    ],
@@ -91249,6 +91191,9 @@
     "created_at"
    ],
    "geofence_states": [],
+   "keystroke_logs_partitioned": [
+    "created_at"
+   ],
    "keystroke_logs_partitioned_2025_12": [
     "created_at"
    ],
@@ -91306,6 +91251,9 @@
    "keystroke_logs_partitioned_2027_06": [
     "created_at"
    ],
+   "mobile_activity_logs_partitioned": [
+    "created_at"
+   ],
    "mobile_activity_logs_partitioned_2025_12": [
     "created_at"
    ],
@@ -91361,6 +91309,9 @@
     "created_at"
    ],
    "mobile_activity_logs_partitioned_2027_06": [
+    "created_at"
+   ],
+   "productivity_logs_partitioned": [
     "created_at"
    ],
    "productivity_logs_partitioned_2025_12": [
@@ -91487,14 +91438,6 @@
     "ip_address"
    ],
    [
-    "mobile_activity_logs_partitioned",
-    "latitude"
-   ],
-   [
-    "mobile_activity_logs_partitioned",
-    "longitude"
-   ],
-   [
     "devices",
     "ip_address"
    ],
@@ -91560,6 +91503,14 @@
    ],
    [
     "employee_locations",
+    "longitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned",
+    "latitude"
+   ],
+   [
+    "mobile_activity_logs_partitioned",
     "longitude"
    ],
    [
@@ -117262,7 +117213,7 @@
   },
   "src/test/supabase-integration.test.ts": {
    "path": "src/test/supabase-integration.test.ts",
-   "lines": 160,
+   "lines": 177,
    "is_test": true,
    "storage": [
     "violation-screenshots"
@@ -117272,12 +117223,7 @@
     "test-channel"
    ],
    "rule_comments": [
-    "').order('created_at').limit(10);",
-    "').order('created_at').limit(10);",
-    "').order('created_at').limit(10);",
-    "').order('name').limit(10);",
-    "').order('recorded_at').limit(100);",
-    "').order('recorded_at').limit(10);"
+    "\").order(\"name\").limit(10);"
    ],
    "doc": "SENTINELA - Supabase Integration Patterns Test Tests for all table operations and RLS scenarios @ts-nocheck",
    "tests": [
@@ -117290,9 +117236,6 @@
     "should deny unauthenticated access",
     "should deny cross-company access",
     "should allow own company data",
-    "Partitioned Table Queries",
-    "should query ${table}",
-    "should query keystroke_logs_partitioned_${month}",
     "Realtime Subscriptions",
     "should subscribe to channel",
     "should set up postgres_changes listener",
@@ -117303,8 +117246,7 @@
     "should delete file"
    ],
    "pagination": [
-    "10",
-    "100"
+    "10"
    ]
   },
   "src/test/supervisor-guard.test.tsx": {
@@ -120439,7 +120381,7 @@
   },
   "supabase/functions/_shared/lgpdPurge.ts": {
    "path": "supabase/functions/_shared/lgpdPurge.ts",
-   "lines": 134,
+   "lines": 127,
    "exports": [
     "const TELEMETRIA_POR_NOME",
     "const TELEMETRIA_POR_ID",
@@ -120451,7 +120393,7 @@
   },
   "supabase/functions/_shared/lgpdPurge_test.ts": {
    "path": "supabase/functions/_shared/lgpdPurge_test.ts",
-   "lines": 126,
+   "lines": 121,
    "rule_comments": [
     "A distincao importa: erro de FK ou de permissao TEM de continuar sendo falha,"
    ]
@@ -123271,7 +123213,7 @@
   },
   "supabase/functions/delete-user-data/behavior_test.ts": {
    "path": "supabase/functions/delete-user-data/behavior_test.ts",
-   "lines": 271,
+   "lines": 265,
    "env": [
     "DENO_TEST_IMPORT_MAP"
    ],
@@ -130567,13 +130509,37 @@
   "supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql": {
    "path": "supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql",
    "lines": 21
+  },
+  "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql": {
+   "path": "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql",
+   "lines": 37
   }
  },
  "git": {
-  "sha": "3a26ec7e80622df47c16c6cc7a74d436087f24ad",
+  "sha": "edf13c22f8d2a7100432cdde533a7383d0cebc1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "edf13c22f",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(db): encerrar camada de particionamento inerte (#853)",
+    "files": [
+     "ESTADO_ATUAL.md",
+     "docs/ADR.md",
+     "docs/agentes/banco.md",
+     "docs/pendencias/_linha-de-base.md",
+     "docs/prod-readiness.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/test/supabase-integration.test.ts",
+     "supabase/functions/_shared/lgpdPurge.ts",
+     "supabase/functions/_shared/lgpdPurge_test.ts",
+     "supabase/functions/delete-user-data/behavior_test.ts",
+     "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql"
+    ]
+   },
    {
     "sha": "3a26ec7e8",
     "date": "2026-12-22",
@@ -130895,17 +130861,6 @@
      "src/pages/FontesSincronizacaoPage.tsx",
      "src/test/fontes-sincronizacao.test.tsx"
     ]
-   },
-   {
-    "sha": "5e8aa121f",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat: botao de convite e de gerar chave usam o spinner do ui (#800)",
-    "files": [
-     "src/components/ui/__tests__/button-loading.test.tsx",
-     "src/pages/AgentOnboardingPage.tsx",
-     "src/pages/InviteUserPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -130919,11 +130874,27 @@
    ],
    [
     "docs/pendencias/_linha-de-base.md",
-    4
+    5
    ],
    [
     "docs/auditoria/bitrix24-dependencias.md",
     3
+   ],
+   [
+    "scripts/ci/eslint-baseline.json",
+    2
+   ],
+   [
+    "scripts/ci/prettier-baseline.json",
+    2
+   ],
+   [
+    "supabase/functions/_shared/lgpdPurge.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/lgpdPurge_test.ts",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -130946,47 +130917,31 @@
     2
    ],
    [
-    "desktop-agent/src/main.ts",
+    "ESTADO_ATUAL.md",
     1
    ],
    [
-    "desktop-agent/src/preload.ts",
+    "docs/ADR.md",
     1
    ],
    [
-    "desktop-agent/src/renderer/index.html",
+    "docs/agentes/banco.md",
     1
    ],
    [
-    "desktop-agent/src/services/recordingConsent.test.ts",
+    "docs/prod-readiness.md",
     1
    ],
    [
-    "desktop-agent/src/services/recordingConsent.ts",
+    "src/test/supabase-integration.test.ts",
     1
    ],
    [
-    "desktop-agent/src/services/screenRecorder.ts",
+    "supabase/functions/delete-user-data/behavior_test.ts",
     1
    ],
    [
-    "src/components/recordings/RecordingSessionList.tsx",
-    1
-   ],
-   [
-    "src/hooks/useRecordingSessions.ts",
-    1
-   ],
-   [
-    "supabase/functions/upload-recording-chunk/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql",
-    1
-   ],
-   [
-    "src/hooks/useAppConfigPage.ts",
+    "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a26ec7e80` · branch `main` · 2026-12-22 23:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `edf13c22f8` · branch `main` · 2026-12-22 23:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -25,7 +25,7 @@
 | `benchmark_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `blocked_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `click_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `click_logs_partitioned` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `click_logs_partitioned` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `click_logs_partitioned_2025_12` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `click_logs_partitioned_2026_01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `click_logs_partitioned_2026_02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
@@ -99,7 +99,7 @@
 | `internet_access_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `keystroke_details` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `keystroke_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `keystroke_logs_partitioned` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `keystroke_logs_partitioned` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `keystroke_logs_partitioned_2025_12` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `keystroke_logs_partitioned_2026_01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `keystroke_logs_partitioned_2026_02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
@@ -125,7 +125,7 @@
 | `message_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `mitre_techniques` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `mobile_activity_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `mobile_activity_logs_partitioned` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `mobile_activity_logs_partitioned` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `mobile_activity_logs_partitioned_2025_12` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `mobile_activity_logs_partitioned_2026_01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `mobile_activity_logs_partitioned_2026_02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
@@ -158,7 +158,7 @@
 | `process_mining_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `product_feedback` | Feedback de produto enviado pelo usuario (menu da conta). Somente insercao. | 9 colunas | migration |
 | `productivity_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `productivity_logs_partitioned` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `productivity_logs_partitioned` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `productivity_logs_partitioned_2025_12` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `productivity_logs_partitioned_2026_01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `productivity_logs_partitioned_2026_02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |

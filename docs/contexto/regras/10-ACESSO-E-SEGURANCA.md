@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a26ec7e80` · branch `main` · 2026-12-22 23:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `edf13c22f8` · branch `main` · 2026-12-22 23:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -433,7 +433,6 @@
 - `create_audit_log`
 - `create_entity_version`
 - `create_evidence_export`
-- `create_monthly_partition`
 - `create_scim_token`
 - `dr_drill_status`
 - `dr_fill_metrics`
@@ -655,10 +654,6 @@ Middleware matcher (Next.js): nenhum
 | `violation_actions` | `created_at` |
 | `companies` | `created_at`, `updated_at` |
 | `user_companies` | `created_at` |
-| `keystroke_logs_partitioned` | `created_at` |
-| `click_logs_partitioned` | `created_at` |
-| `productivity_logs_partitioned` | `created_at` |
-| `mobile_activity_logs_partitioned` | `created_at` |
 | `devices` | `created_at`, `updated_at` |
 | `user_known_devices` | `created_at` |
 | `login_security_events` | `created_at` |
@@ -745,6 +740,7 @@ Middleware matcher (Next.js): nenhum
 | `_arquivo_gamification_leaderboard` | `updated_at` |
 | `_arquivo_productivity_metrics` | `created_at` |
 | `achievements` | `created_at` |
+| `click_logs_partitioned` | `created_at` |
 | `click_logs_partitioned_2025_12` | `created_at` |
 | `click_logs_partitioned_2026_01` | `created_at` |
 | `click_logs_partitioned_2026_02` | `created_at` |
@@ -769,6 +765,7 @@ Middleware matcher (Next.js): nenhum
 | `geo_blocking_settings` | `created_at`, `updated_at` |
 | `geo_blocks` | `created_at`, `created_by`, `updated_at` |
 | `geofence_events` | `created_at` |
+| `keystroke_logs_partitioned` | `created_at` |
 | `keystroke_logs_partitioned_2025_12` | `created_at` |
 | `keystroke_logs_partitioned_2026_01` | `created_at` |
 | `keystroke_logs_partitioned_2026_02` | `created_at` |
@@ -788,6 +785,7 @@ Middleware matcher (Next.js): nenhum
 | `keystroke_logs_partitioned_2027_04` | `created_at` |
 | `keystroke_logs_partitioned_2027_05` | `created_at` |
 | `keystroke_logs_partitioned_2027_06` | `created_at` |
+| `mobile_activity_logs_partitioned` | `created_at` |
 | `mobile_activity_logs_partitioned_2025_12` | `created_at` |
 | `mobile_activity_logs_partitioned_2026_01` | `created_at` |
 | `mobile_activity_logs_partitioned_2026_02` | `created_at` |
@@ -807,6 +805,7 @@ Middleware matcher (Next.js): nenhum
 | `mobile_activity_logs_partitioned_2027_04` | `created_at` |
 | `mobile_activity_logs_partitioned_2027_05` | `created_at` |
 | `mobile_activity_logs_partitioned_2027_06` | `created_at` |
+| `productivity_logs_partitioned` | `created_at` |
 | `productivity_logs_partitioned_2025_12` | `created_at` |
 | `productivity_logs_partitioned_2026_01` | `created_at` |
 | `productivity_logs_partitioned_2026_02` | `created_at` |
@@ -847,8 +846,6 @@ Middleware matcher (Next.js): nenhum
 | `mobile_activity_logs` | `longitude` |
 | `blocked_ips` | `ip_address` |
 | `audit_logs` | `ip_address` |
-| `mobile_activity_logs_partitioned` | `latitude` |
-| `mobile_activity_logs_partitioned` | `longitude` |
 | `devices` | `ip_address` |
 | `user_known_devices` | `ip_address` |
 | `login_security_events` | `ip_address` |
@@ -866,6 +863,8 @@ Middleware matcher (Next.js): nenhum
 | `colaboradores_espelho` | `celular` |
 | `employee_locations` | `latitude` |
 | `employee_locations` | `longitude` |
+| `mobile_activity_logs_partitioned` | `latitude` |
+| `mobile_activity_logs_partitioned` | `longitude` |
 | `mobile_activity_logs_partitioned_2025_12` | `latitude` |
 | `mobile_activity_logs_partitioned_2025_12` | `longitude` |
 | `mobile_activity_logs_partitioned_2026_01` | `latitude` |
