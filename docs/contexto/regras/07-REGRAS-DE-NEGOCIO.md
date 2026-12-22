@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c70b5a1542` · branch `main` · 2026-12-22 20:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a26ec7e80` · branch `main` · 2026-12-22 20:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1728,7 +1728,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **ChunkSchema** (`supabase/functions/upload-recording-chunk/index.ts`, z.object):
   ```ts
-  { session_id: z.string().uuid().optional(), employee_name: z.string().min(1).max(200).optional(), device: z.string().max(200).optional(), reason: z.string().max(500).optional(), consent_acknowledged: z.boolean().optional(), sequence: z.number().int().min(0).max(100000), started_at: z.string().datetime(), duration_seconds: z.number().int().min(1).max(600).default(60), mime_type: z.string().max(100).default("video/webm"), app_name: z.string().max(200).optional(), window_title: z.string().max(500).optional(), sha256: z .string() .regex(/^[a-f0-9]{64}$/i) .optional(), /** Conteúdo binário do trecho em base64. */ chunk_base64: z.string().min(1), /** Marca o encerramento da sessão após gravar este trecho. */ final: z.boolean().optional(), }
+  { session_id: z.string().uuid().optional(), employee_name: z.string().min(1).max(200).optional(), device: z.string().max(200).optional(), reason: z.string().max(500).optional(), consent_acknowledged: z.boolean().optional(), /** Prova do aceite do termo de gravacao assinado na estacao (LGPD). */ consent_accepted_at: z.string().datetime().optional(), consent_signer_name: z.string().min(1).max(200).optional(), sequence: z.number().int().min(0).max(100000), started_at: z.string().datetime(), duration_seconds: z.number().int().min(1).max(600).default(60), mime_type: z.string().max(100).default("video/webm"), app_name: z.string().max(200).optional(), window_title: z.string().max(500).optional(), sha256: z .string() .regex(/^[a-f0-9]{64}$/i) .optional(), /** Conteúdo binário do trecho em base64. …
   ```
 - **ValidateKeySchema** (`supabase/functions/validate-agent-key/index.ts`, z.object):
   ```ts
@@ -2338,6 +2338,7 @@ _nenhum item encontrado_
 | `METRICS_INTERVAL_MS` | `5` | `desktop-agent/src/services/liveViewProtocol.ts` |
 | `RECONNECT_DELAY_MS` | `8` | `desktop-agent/src/services/liveViewProtocol.ts` |
 | `POOL_SIZE` | `2` | `desktop-agent/src/services/ocrTesseract.ts` |
+| `RECORDING_CONSENT_VERSION` | `"2026-12-continuous-recording"` | `desktop-agent/src/services/recordingConsent.ts` |
 | `RECORDING_WINDOW_FILE` | `"recording-capture.html"` | `desktop-agent/src/services/screenRecorder.ts` |
 | `POLL_INTERVAL_MS` | `20` | `desktop-agent/src/services/violationNotifier.ts` |
 | `OVERLAY_TIMEOUT_MS` | `5` | `desktop-agent/src/services/violationNotifier.ts` |
@@ -3157,7 +3158,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2558 testes em 216 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2564 testes em 217 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3266,6 +3267,7 @@ _nenhum item encontrado_
 | `src/test/ha-failover-wiring.test.ts` | 7 | alta disponibilidade e failover · migration cria as tabelas e o cálculo que o front usa · RPCs do banco são as mesmas que o hook chama · as metas da migration batem com as prometidas no runbook … |
 | `src/test/multiregion-finops-wiring.test.ts` | 7 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
+| `desktop-agent/src/services/recordingConsent.test.ts` | 6 | consentimento da gravacao de tela · aceita quando o nome foi informado e a caixa marcada · nao grava aceite sem caixa marcada · nao grava aceite sem nome utilizavel … |
 | `src/components/ui/__tests__/button-loading.test.tsx` | 6 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  · paginas sem spinner montado a mao no botao … |
 | `src/hooks/__tests__/useAlert.test.tsx` | 6 | useAlert · mostra o alerta e o remove sozinho ao fim da duracao · duracao zero mantem o alerta na tela ate ser dispensado · descartar antes do prazo cancela o timer pendente … |
 | `src/hooks/__tests__/useWorker.test.tsx` | 6 | useWorker / useWorkerFn · useWorker libera o loading quando o Worker falha · useWorker entrega o resultado e sai do loading no sucesso · useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha … |
@@ -3394,6 +3396,7 @@ _nenhum item encontrado_
 | Chamada | Arquivo |
 |---|---|
 | `notifyRecording` | `desktop-agent/src/main.ts` |
+| `notifyRecordingConsentPending` | `desktop-agent/src/main.ts` |
 | `invoke(` | `desktop-agent/src/preload.ts` |
 | `enqueue(` | `desktop-agent/src/services/fileTransferWatcher.ts` |
 | `notifyState` | `desktop-agent/src/services/liveView.ts` |
@@ -3568,6 +3571,7 @@ _nenhum item encontrado_
 | * Texto unico para o log quando ainda falta permissao. */ | `desktop-agent/src/services/onboarding.ts` |
 | * Windows e Linux nao pedem permissao para capturar tela: o agente so precisa | `desktop-agent/src/services/permissions.ts` |
 | `interactive: true` como padrao; `false` exige permissao previa do usuario. | `desktop-agent/src/services/portalScreenshot.ts` |
+| * Regra de negocio (LGPD art. 7, I / art. 8): a gravacao so pode comecar | `desktop-agent/src/services/recordingConsent.ts` |
 | inicio: a sessao nao pode nascer expirada. | `desktop-agent/src/services/screenRecorder.ts` |
 | 4xx de validacao nao se resolve com retry; so reagenda erros transitorios | `desktop-agent/src/services/screenRecorder.ts` |
 | overlay window; user must acknowledge to close. | `desktop-agent/src/services/violationNotifier.ts` |
@@ -3845,5 +3849,4 @@ _nenhum item encontrado_
 | * Ordena por score e corta no limite, mantendo ordem estavel no empate. */ | `supabase/functions/natural-language-query/queryRules.ts` |
 | Somente admin resolve contestacao (policy RLS "Admins can update disputes" | `supabase/functions/notify-dispute-decision/index.ts` |
 | ele mesmo tem depois da validacao; o que importa e nao seguir adiante | `supabase/functions/ocr-screenshot/behavior_test.ts` |
-| 5 MB de binario viram ~6,7 MB de base64; um byte a mais ja deve estourar. | `supabase/functions/ocr-screenshot/behavior_test.ts` |
-| … +100 linhas — lista completa em `context.json` | |
+| … +101 linhas — lista completa em `context.json` | |

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c70b5a1542` · branch `main` · 2026-12-22 20:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a26ec7e80` · branch `main` · 2026-12-22 20:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -190,7 +190,7 @@
 | `rate_limit_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `rate_limit_violations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `recording_chunks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `recording_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
+| `recording_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `report_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `report_signatures` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
