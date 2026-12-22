@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 20:26 UTC
+
+- **colunas** adicionado (2): `public.recording_sessions.consent_accepted_at`, `public.recording_sessions.consent_signer_name`
+- **edge functions** alterado (59): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report`, `send-slack-notification` … (+19)
+- **indexes** adicionado (1): `public.recording_sessions_sem_aceite_idx`
+- **migrations** adicionado (1): `20261222190000_prova_do_aceite_de_gravacao`
+
 ## 2026-12-22 18:29 UTC
 
 - **edge functions** alterado (59): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report`, `send-slack-notification` … (+19)

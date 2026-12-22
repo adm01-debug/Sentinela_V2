@@ -526,6 +526,7 @@ Uso e tamanho em `stats.md`.
 | public.recording_sessions | idx_recording_sessions_status | btree | {status} | não | sim | `(status = 'recording'::text)` |
 | public.recording_sessions | recording_sessions_company_started_idx | btree | {company_id,started_at} | não | sim |  |
 | public.recording_sessions | recording_sessions_pkey | btree | {id} | sim | sim |  |
+| public.recording_sessions | recording_sessions_sem_aceite_idx | btree | {started_at} | não | sim | `(consent_acknowledged = false)` |
 | public.recording_sessions | recording_sessions_status_expires_idx | btree | {status,expires_at} | não | sim |  |
 | public.report_logs | report_logs_pkey | btree | {id} | sim | sim |  |
 | public.report_logs | report_logs_report_idx | btree | {report_id,executed_at} | não | sim |  |

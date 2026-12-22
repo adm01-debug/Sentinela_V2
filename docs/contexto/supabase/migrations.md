@@ -193,3 +193,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261218160000 | [aprovacao_de_plano_aplica_o_plano](migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql) | 5 |
 | 20261218170000 | [unico_filtro_padrao_por_entidade](migrations/20261218170000_unico_filtro_padrao_por_entidade.sql) | 3 |
 | 20261221120000 | [limpezas_automaticas_fora_da_agenda](migrations/20261221120000_limpezas_automaticas_fora_da_agenda.sql) | 1 |
+| 20261222190000 | [prova_do_aceite_de_gravacao](migrations/20261222190000_prova_do_aceite_de_gravacao.sql) | 4 |

@@ -35,6 +35,8 @@
 | 17 | `error_summary` | `text` | sim |  |  |  |
 | 18 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 19 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 20 | `consent_accepted_at` | `timestamp with time zone` | sim |  |  | Instante em que o colaborador aceitou o termo de gravacao nesta estacao. |
+| 21 | `consent_signer_name` | `text` | sim |  |  | Nome digitado por quem aceitou o termo de gravacao nesta estacao. |
 
 
 ## Constraints
@@ -67,6 +69,7 @@
 | idx_recording_sessions_status | btree | {status} | não | sim | `(status = 'recording'::text)` | `CREATE INDEX idx_recording_sessions_status ON public.recording_sessions USING btree (status) WHERE (status = 'recording'::text)` |
 | recording_sessions_company_started_idx | btree | {company_id,started_at} | não | sim |  | `CREATE INDEX recording_sessions_company_started_idx ON public.recording_sessions USING btree (company_id, started_at DESC)` |
 | recording_sessions_pkey | btree | {id} | sim | sim |  | `CREATE UNIQUE INDEX recording_sessions_pkey ON public.recording_sessions USING btree (id)` |
+| recording_sessions_sem_aceite_idx | btree | {started_at} | não | sim | `(consent_acknowledged = false)` | `CREATE INDEX recording_sessions_sem_aceite_idx ON public.recording_sessions USING btree (started_at DESC) WHERE (consent_acknowledged = false)` |
 | recording_sessions_status_expires_idx | btree | {status,expires_at} | não | sim |  | `CREATE INDEX recording_sessions_status_expires_idx ON public.recording_sessions USING btree (status, expires_at)` |
 
 

@@ -34,9 +34,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-22 20:20:00 | succeeded | 0.01 | 1 row |
 | 2026-12-22 19:20:00 | succeeded | 0.01 | 1 row |
 | 2026-12-22 18:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 17:20:00 | succeeded | 0.02 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -59,9 +59,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-22 20:22:00 | succeeded | 0.02 | 1 row |
+| 2026-12-22 20:17:00 | succeeded | 0.01 | 1 row |
 | 2026-12-22 20:12:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 20:07:00 | succeeded | 0.02 | 1 row |
-| 2026-12-22 20:02:00 | succeeded | 0.02 | 1 row |
 
 
 ## 43 · sync-singu-every-6h

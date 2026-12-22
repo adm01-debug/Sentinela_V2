@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 2 |
 
 ```json
 {
@@ -19,14 +19,6 @@
     "walg_enabled": true
   },
   "branches": [
-    {
-      "git_branch": "copilot/chore-supabase-preview-diagnostico-221222-2010",
-      "id": "228c1399-1901-43bd-9451-861cd85bf811",
-      "is_default": false,
-      "name": "copilot/chore-supabase-preview-diagnostico-221222-2010",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
     {
       "git_branch": "copilot/fix-lgpd-consent-gravacao-221222-1630",
       "id": "ed8dd2fc-b4a5-4830-b9f7-59bf211f3f88",

@@ -4,9 +4,9 @@
 |---|---|
 | nome | pending-employee-violations |
 | status | ACTIVE |
-| versão | 587 |
+| versão | 589 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_66a64300-b1c5-484f-86de-590839df684a_587/source/supabase/functions/pending-employee-violations/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_66a64300-b1c5-484f-86de-590839df684a_589/source/supabase/functions/pending-employee-violations/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/pending-employee-violations |
 | fonte no repo | `supabase/functions/pending-employee-violations/` |
