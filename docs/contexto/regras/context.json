@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8409677530e919b30c0b229f826b0bfd0327391f",
+  "sha": "bf4bc3fd28719c1b5860072a887bb2fa2847dc4c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-22 15:27 UTC",
+  "generated_at": "2026-12-22 15:41 UTC",
   "files_total": 1861,
   "code_files": 1497,
   "code_lines": 243124
  },
  "version": "1.3.2",
- "facts_hash": "e2c05e1867b17e02",
+ "facts_hash": "73890cb1f07ff76e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -17,7 +17,7 @@
   ],
   "deps": {
    "@radix-ui/react-dialog": {
-    "version": "^1.0.5",
+    "version": "^1.3.6",
     "role": "Radix UI / shadcn",
     "in": "package.json"
    },
@@ -27,7 +27,7 @@
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "^5.106.1",
+    "version": "^5.108.8",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -52,7 +52,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.84.0",
+    "version": "^1.94.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -67,7 +67,7 @@
     "in": "package.json"
    },
    "react-router-dom": {
-    "version": "^7.18.5",
+    "version": "^7.18.8",
     "role": "Roteamento (React Router)",
     "in": "package.json"
    },
@@ -130462,10 +130462,20 @@
   }
  },
  "git": {
-  "sha": "8409677530e919b30c0b229f826b0bfd0327391f",
+  "sha": "bf4bc3fd28719c1b5860072a887bb2fa2847dc4c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "bf4bc3fd2",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(deps): bump radix, lucide, sentry react e utilitarios (#827 #831) (#845)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "840967753",
     "date": "2026-12-22",
@@ -130793,28 +130803,16 @@
      "supabase/functions/agent-collector/index.ts",
      "supabase/functions/mobile-collector/index.ts"
     ]
-   },
-   {
-    "sha": "9efb81451",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): painel de rate limit le a tabela que o limitador grava (#799)",
-    "files": [
-     "src/hooks/useRateLimitLogs.ts",
-     "src/pages/admin/RateLimitDashboardPage.tsx",
-     "src/test/rate-limit-alerts-contract.test.tsx",
-     "src/test/rate-limit-violations-contract.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    5
+    6
    ],
    [
     "package.json",
-    5
+    6
    ],
    [
     "docs/pendencias/_linha-de-base.md",
