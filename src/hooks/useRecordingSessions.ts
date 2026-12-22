@@ -29,6 +29,9 @@ export interface RecordingSession {
   status: RecordingStatus;
   reason: string | null;
   consent_acknowledged: boolean;
+  /** Prova do aceite do termo de gravacao (LGPD). */
+  consent_accepted_at: string | null;
+  consent_signer_name: string | null;
   expires_at: string | null;
   error_summary: string | null;
 }
@@ -64,7 +67,7 @@ export function useRecordingSessions(filters: RecordingFilters = {}) {
       let q = supabase
         .from('recording_sessions')
         .select(
-          'id, company_id, employee_id, employee_name, device, started_at, ended_at, duration_seconds, total_bytes, chunk_count, status, reason, consent_acknowledged, expires_at, error_summary',
+          'id, company_id, employee_id, employee_name, device, started_at, ended_at, duration_seconds, total_bytes, chunk_count, status, reason, consent_acknowledged, consent_accepted_at, consent_signer_name, expires_at, error_summary',
         )
         .order('started_at', { ascending: false })
         .limit(200);

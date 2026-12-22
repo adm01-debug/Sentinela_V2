@@ -303,7 +303,13 @@
       
       if (result.success) {
         const status = await window.sentinelaAPI.getStatus();
-        showConnected(status);
+        if (status.recordingConsent === false) {
+          setupView.style.display = 'none';
+          connectedView.style.display = 'none';
+          consentView.style.display = 'block';
+        } else {
+          showConnected(status);
+        }
       } else {
         errorMsg.textContent = 'Chave inválida ou inativa';
         btnConnect.disabled = false;
@@ -315,10 +321,12 @@
       errorMsg.textContent = error;
       setupView.style.display = 'block';
       connectedView.style.display = 'none';
+      consentView.style.display = 'none';
     });
 
     function showConnected(status) {
       setupView.style.display = 'none';
+      consentView.style.display = 'none';
       connectedView.style.display = 'block';
       displayKey.textContent = status.agentKey || '****';
       displayVersion.textContent = status.version || '1.0.0';
