@@ -79,7 +79,7 @@
     "react-hook-form": "^7.89.0",
     "react-i18next": "^18.0.1",
     "react-organizational-chart": "^2.2.1",
-    "react-resizable-panels": "^4.12.2",
+    "react-resizable-panels": "^4.27.5",
     "react-router-dom": "^7.18.8",
     "recharts": "^3.11.3",
     "sonner": "^2.0.8",
