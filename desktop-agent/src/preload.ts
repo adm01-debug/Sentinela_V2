@@ -53,6 +53,18 @@ contextBridge.exposeInMainWorld("sentinelaAPI", {
     failed: (reason: string) => ipcRenderer.send("recorder:failed", reason),
   },
 
+  // Termo de ciencia da gravacao continua de tela (LGPD): o texto exibido sai
+  // daqui para a janela, para que o que a pessoa leu seja o mesmo que o hash
+  // gravado no aceite.
+  sentinelaConsent: {
+    accept: (payload: { signerName: string; accepted: boolean }) =>
+      ipcRenderer.invoke("recording-consent:accept", payload),
+    terms: () => ipcRenderer.invoke("recording-consent:terms"),
+    onRequired: (callback: () => void) => {
+      ipcRenderer.on("recording-consent-required", () => callback());
+    },
+  },
+
   // Event listeners
   onAuthSuccess: (callback: (data: unknown) => void) => {
     ipcRenderer.on("auth-success", (_event, data) => callback(data));

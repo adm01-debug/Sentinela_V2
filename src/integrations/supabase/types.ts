@@ -8208,6 +8208,8 @@ export type Database = {
           chunk_count: number;
           company_id: string | null;
           consent_acknowledged: boolean;
+          consent_accepted_at: string | null;
+          consent_signer_name: string | null;
           created_at: string;
           device: string | null;
           device_id: string | null;
@@ -8230,6 +8232,8 @@ export type Database = {
           chunk_count?: number;
           company_id?: string | null;
           consent_acknowledged?: boolean;
+          consent_accepted_at?: string | null;
+          consent_signer_name?: string | null;
           created_at?: string;
           device?: string | null;
           device_id?: string | null;
@@ -8251,6 +8255,8 @@ export type Database = {
           chunk_count?: number;
           company_id?: string | null;
           consent_acknowledged?: boolean;
+          consent_accepted_at?: string | null;
+          consent_signer_name?: string | null;
           created_at?: string;
           device?: string | null;
           device_id?: string | null;
