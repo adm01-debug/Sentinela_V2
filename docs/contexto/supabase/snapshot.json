@@ -289,6 +289,14 @@
         "status": "MIGRATIONS_FAILED"
       },
       {
+        "git_branch": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
+        "id": "30639580-c0c8-4e9e-bfb7-7ab72a3c4330",
+        "is_default": false,
+        "name": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
+        "persistent": false,
+        "status": "MIGRATIONS_FAILED"
+      },
+      {
         "git_branch": "main",
         "id": "cddd0f0b-cddc-4540-97b5-c4d513bc3d20",
         "is_default": true,
