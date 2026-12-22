@@ -36,6 +36,7 @@ import { ScreenRecorder } from "./services/screenRecorder";
 import {
   isConsentValid,
   buildConsent,
+  type ConsentState,
   RECORDING_CONSENT_TERMS,
   RECORDING_CONSENT_VERSION,
 } from "./services/recordingConsent";
@@ -508,7 +509,7 @@ async function _initializeServicesImpl(): Promise<void> {
   // que nunca foi colhido. Sem aceite, a gravacao fica bloqueada e a janela
   // abre pedindo o aceite.
   if (CONFIG.RECORDING_ENABLED) {
-    const consent = store.get("recordingConsent");
+    const consent = store.get("recordingConsent") as Partial<ConsentState> | undefined;
     if (!isConsentValid(consent)) {
       log.warn("Gravacao de tela bloqueada: termo de ciencia ainda nao aceito nesta estacao");
       notifyRecordingConsentPending();
