@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0761fcb3cf1e78d400b05b6c7f98c3c07b34435a",
+  "sha": "fddefbf57d874f993cb8aa028c1430db42fe7134",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-22 14:44 UTC",
+  "generated_at": "2026-12-22 15:18 UTC",
   "files_total": 1861,
   "code_files": 1497,
   "code_lines": 243124
@@ -130462,10 +130462,21 @@
   }
  },
  "git": {
-  "sha": "0761fcb3cf1e78d400b05b6c7f98c3c07b34435a",
+  "sha": "fddefbf57d874f993cb8aa028c1430db42fe7134",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "fddefbf57",
+    "date": "2026-12-22",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#833)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json"
+    ]
+   },
    {
     "sha": "0761fcb3c",
     "date": "2026-12-22",
@@ -130794,15 +130805,6 @@
      "src/hooks/useSavedFilters.ts",
      "src/test/saved-filters-default.test.tsx"
     ]
-   },
-   {
-    "sha": "da56299bd",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore: ignora a saída padrão do gerador de contexto (#811)",
-    "files": [
-     ".gitignore"
-    ]
    }
   ],
   "hot_files": [
@@ -130839,6 +130841,18 @@
     2
    ],
    [
+    "inventario/estado/banco.json",
+    1
+   ],
+   [
+    "inventario/estado/edges.json",
+    1
+   ],
+   [
+    "inventario/estado/rotas.json",
+    1
+   ],
+   [
     "scripts/sql-tests/limpezas-fora-da-agenda.sql",
     1
    ],
@@ -130872,18 +130886,6 @@
    ],
    [
     "src/lib/__tests__/webVitals.rating.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/sync-fonte-externa/contract_test.ts",
-    1
-   ],
-   [
-    "docs/pendencias/2026-12-21-particionamento-medicao.md",
-    1
-   ],
-   [
-    "src/test/sem-bitrix24.test.ts",
     1
    ]
   ]
