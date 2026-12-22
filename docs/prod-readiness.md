@@ -10,20 +10,19 @@
 
 ## 1. Qualidade (build/typecheck/lint/tests) — rodado local na `main` `a0276a8ec`
 
-| Gate                 | Comando do CI                           | Resultado       | Evidência                                                          |
-| -------------------- | --------------------------------------- | --------------- | ------------------------------------------------------------------ |
-| Typecheck (ratchet)  | `node scripts/ci/typecheck-ratchet.mjs` | **OK** exit 0   | baseline=0, atual=0, novas=0                                       |
-| Lint (ratchet)       | `node scripts/ci/lint-ratchet.mjs`      | **VER ABAIXO**  | baseline=957, atual=957, 350 já pagas; 1 nova (`AnalyticsPage.tsx`) |
-| Formatação (ratchet) | `node scripts/ci/format-ratchet.mjs`    | **VER ABAIXO**  | baseline=1243, atual=728, 522 já pagas; 7 novos                     |
-| Testes               | `npm test` (vitest run)                 | **OK** exit 0   | 2524 passed / 182 arquivos, medido em 17/12 na `main` |
-| Build                | `npm run build` (vite)                  | **OK** exit 0   | verde local na `main`                                              |
+| Gate                 | Comando do CI                           | Resultado      | Evidência                                                           |
+| -------------------- | --------------------------------------- | -------------- | ------------------------------------------------------------------- |
+| Typecheck (ratchet)  | `node scripts/ci/typecheck-ratchet.mjs` | **OK** exit 0  | baseline=0, atual=0, novas=0                                        |
+| Lint (ratchet)       | `node scripts/ci/lint-ratchet.mjs`      | **VER ABAIXO** | baseline=957, atual=957, 350 já pagas; 1 nova (`AnalyticsPage.tsx`) |
+| Formatação (ratchet) | `node scripts/ci/format-ratchet.mjs`    | **VER ABAIXO** | baseline=1243, atual=728, 522 já pagas; 7 novos                     |
+| Testes               | `npm test` (vitest run)                 | **OK** exit 0  | 2524 passed / 182 arquivos, medido em 17/12 na `main`               |
+| Build                | `npm run build` (vite)                  | **OK** exit 0  | verde local na `main`                                               |
 
 **Pendências conhecidas dos ratchets (17/12/2026, herdadas na `main`, não introduzidas por esta medição):**
 
 - `lint-ratchet`: 1 ocorrência nova, `src/pages/AnalyticsPage.tsx:4:1` (`import/order` — `lucide-react` depois de `@/components/PageTransition`). Veio dos PRs #672/#677. Correção é mover o import; o baseline **não** deve ser baixado sem decisão explícita.
 - `format-ratchet`: 7 arquivos novos fora do padrão — 2 são caches de ferramenta (`.impeccable/hook.cache.json`, `.pytest_cache/README.md`), 3 são artefatos gerados (`inventario/estado/*.json`) e 2 são docs longos que já estavam fora do padrão antes (`_linha-de-base.md`, `AUDITORIA_FUNCIONALIDADES.md`).
 - Os dois avisos de "dívida já paga" (350 no lint, 522 no format) indicam baseline **acima** do código: o registro ainda cobra dívida que já foi quitada. Baixar o baseline é o passo correto, mas altera o registro do CI — por isso está sinalizado e não foi feito.
-
 
 **Confirmação CI na `main` `a0276a8ec`** (via `gh run list`): `Lint` success, `CodeQL` success, `CI` em execução. `Deploy` e `Performance` aparecem como **failure** por `DEPLOYMENT_PAUSED` na Vercel (ver §3).
 
@@ -139,7 +138,7 @@ _shared, acknowledge-violation, agent-collector, analyze-activity, archive-data,
 
 ## ANEXO 2 — Tabelas (create table nas migrations)
 
-agent_keys, ai_analysis_reports, alert_notification_settings, app_categories, application_rules, attendance_records, behavioral_baselines, blocked_ips, click_logs, click_logs_partitioned, companies, data_retention_policies, devices, dlp_classifiers, dlp_fingerprints, dlp_incidents, dlp_policies, dlp_redaction_log, employee_devices, employee_geofences, employee_schedules, employee_status, employees, file_transfers, geofence_violations, geofences, incident_mitre_mapping, internet_access_settings, keystroke_details, keystroke_logs, keystroke_logs_partitioned, live_view_audit, live_view_sessions, login_security_events, message_templates, mitre_techniques, mobile_activity_logs, mobile_activity_logs_partitioned, mobile_devices, monitoring_settings, overtime_requests, password_reset_requests, policy_exemptions, productivity_logs, productivity_logs_partitioned, profiles, projects, query_telemetry, rate_limit_logs, recording_chunks, recording_sessions, report_signatures, risk_score_factors, scheduled_report_settings, screen_captures, security_policies, security_violations, session_recordings, settings_audit_log, siem_connectors, siem_delivery_log, siem_event_outbox, slack_delivery_events, slack_integrations, slack_notification_dlq, station_block_logs, tasks, team_members, teams, time_entries, timesheets, user_companies, user_known_devices, user_risk_scores, user_roles, violation_disputes, violation_rules, webauthn_challenges, webauthn_credentials, webhook_logs, webhooks, whatsapp_message_logs, whatsapp_notification_settings, work_schedules.
+agent_keys, ai_analysis_reports, alert_notification_settings, app_categories, application_rules, attendance_records, behavioral_baselines, blocked_ips, click_logs, companies, data_retention_policies, devices, dlp_classifiers, dlp_fingerprints, dlp_incidents, dlp_policies, dlp_redaction_log, employee_devices, employee_geofences, employee_schedules, employee_status, employees, file_transfers, geofence_violations, geofences, incident_mitre_mapping, internet_access_settings, keystroke_details, keystroke_logs, live_view_audit, live_view_sessions, login_security_events, message_templates, mitre_techniques, mobile_activity_logs, mobile_devices, monitoring_settings, overtime_requests, password_reset_requests, policy_exemptions, productivity_logs, profiles, projects, query_telemetry, rate_limit_logs, recording_chunks, recording_sessions, report_signatures, risk_score_factors, scheduled_report_settings, screen_captures, security_policies, security_violations, session_recordings, settings_audit_log, siem_connectors, siem_delivery_log, siem_event_outbox, slack_delivery_events, slack_integrations, slack_notification_dlq, station_block_logs, tasks, team_members, teams, time_entries, timesheets, user_companies, user_known_devices, user_risk_scores, user_roles, violation_disputes, violation_rules, webauthn_challenges, webauthn_credentials, webhook_logs, webhooks, whatsapp_message_logs, whatsapp_notification_settings, work_schedules.
 
 ## ANEXO 7 - Estado do Deploy Vercel (2026-11-14, main pos-#138/#139/#140)
 

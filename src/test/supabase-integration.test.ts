@@ -3,8 +3,8 @@
  * Tests for all table operations and RLS scenarios
  * @ts-nocheck
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { supabase } from '@/integrations/supabase/client';
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { supabase } from "@/integrations/supabase/client";
 
 const mockFrom = vi.mocked(supabase.from);
 
@@ -38,122 +38,139 @@ beforeEach(() => vi.clearAllMocks());
 
 // Test ALL major tables in the schema
 const tables = [
-  'employees', 'devices', 'companies', 'teams', 'badges', 'employee_badges',
-  'employee_points', 'geofences', 'employee_geofences', 'geofence_violations',
-  'keystroke_logs', 'click_logs', 'mobile_devices', 'mobile_activity_logs',
-  'work_schedules', 'employee_schedules', 'internet_access_settings',
-  'application_rules', 'message_templates', 'agent_keys', 'blocked_ips',
-  'geo_blocks', 'geo_blocking_settings', 'monitoring_settings',
-  'alert_notification_settings', 'login_security_events', 'ai_analysis_reports',
-  'employee_devices',
+  "employees",
+  "devices",
+  "companies",
+  "teams",
+  "badges",
+  "employee_badges",
+  "employee_points",
+  "geofences",
+  "employee_geofences",
+  "geofence_violations",
+  "keystroke_logs",
+  "click_logs",
+  "mobile_devices",
+  "mobile_activity_logs",
+  "work_schedules",
+  "employee_schedules",
+  "internet_access_settings",
+  "application_rules",
+  "message_templates",
+  "agent_keys",
+  "blocked_ips",
+  "geo_blocks",
+  "geo_blocking_settings",
+  "monitoring_settings",
+  "alert_notification_settings",
+  "login_security_events",
+  "ai_analysis_reports",
+  "employee_devices",
 ];
 
-describe('Database Table Operations', () => {
-  tables.forEach(table => {
+describe("Database Table Operations", () => {
+  tables.forEach((table) => {
     describe(`Table: ${table}`, () => {
-      it('should SELECT from table', async () => {
-        setupMockQuery([{ id: '1' }]);
-        const result = await (supabase.from as any)(table).select('*').order('created_at').limit(10);
+      it("should SELECT from table", async () => {
+        setupMockQuery([{ id: "1" }]);
+        const result = await (supabase.from as any)(table)
+          .select("*")
+          .order("created_at")
+          .limit(10);
         expect(result.error).toBeNull();
         expect(mockFrom).toHaveBeenCalledWith(table);
       });
 
-      it('should handle empty result', async () => {
+      it("should handle empty result", async () => {
         setupMockQuery([]);
-        const result = await (supabase.from as any)(table).select('*').order('created_at').limit(10);
+        const result = await (supabase.from as any)(table)
+          .select("*")
+          .order("created_at")
+          .limit(10);
         expect(result.data).toEqual([]);
       });
 
-      it('should handle database error', async () => {
+      it("should handle database error", async () => {
         setupMockQuery(null, { message: `Permission denied on ${table}` });
-        const result = await (supabase.from as any)(table).select('*').order('created_at').limit(10);
+        const result = await (supabase.from as any)(table)
+          .select("*")
+          .order("created_at")
+          .limit(10);
         expect(result.error).toBeTruthy();
       });
     });
   });
 });
 
-describe('RLS Policy Scenarios', () => {
-  it('should deny unauthenticated access', async () => {
-    setupMockQuery(null, { message: 'new row violates row-level security policy', code: '42501' });
-    const result = await (supabase.from as any)('employees').select('*').order('name').limit(10);
-    expect(result.error?.message).toContain('row-level security');
+describe("RLS Policy Scenarios", () => {
+  it("should deny unauthenticated access", async () => {
+    setupMockQuery(null, { message: "new row violates row-level security policy", code: "42501" });
+    const result = await (supabase.from as any)("employees").select("*").order("name").limit(10);
+    expect(result.error?.message).toContain("row-level security");
   });
 
-  it('should deny cross-company access', async () => {
-    setupMockQuery(null, { message: 'new row violates row-level security policy' });
+  it("should deny cross-company access", async () => {
+    setupMockQuery(null, { message: "new row violates row-level security policy" });
     // The mock returns error through the chain
     expect(mockFrom).toBeDefined();
   });
 
-  it('should allow own company data', async () => {
-    setupMockQuery([{ id: '1', company_id: 'my-company' }]);
+  it("should allow own company data", async () => {
+    setupMockQuery([{ id: "1", company_id: "my-company" }]);
     // Verifies mock setup accepts company-scoped queries
     expect(mockFrom).toBeDefined();
   });
 });
 
-describe('Partitioned Table Queries', () => {
-  const partitionedTables = [
-    'keystroke_logs_partitioned', 'click_logs_partitioned',
-    'mobile_activity_logs_partitioned',
-  ];
+// A camada particionada (`*_partitioned`) foi encerrada em 22/12/2026
+// (migration 20261222210000): 0 linha inserida em nenhuma das 76 particoes.
 
-  partitionedTables.forEach(table => {
-    it(`should query ${table}`, async () => {
-      setupMockQuery([{ id: '1', recorded_at: '2026-03-15' }]);
-      const result = await (supabase.from as any)(table).select('*').order('recorded_at').limit(100);
-      expect(result.data).toHaveLength(1);
-    });
-  });
-
-  // Monthly partitions
-  ['2025_12', '2026_01', '2026_02', '2026_03', '2026_04', '2026_05'].forEach(month => {
-    it(`should query keystroke_logs_partitioned_${month}`, async () => {
-      setupMockQuery([]);
-      await (supabase.from as any)(`keystroke_logs_partitioned_${month}`).select('*').order('recorded_at').limit(10);
-      expect(mockFrom).toHaveBeenCalledWith(`keystroke_logs_partitioned_${month}`);
-    });
-  });
-});
-
-describe('Realtime Subscriptions', () => {
-  it('should subscribe to channel', () => {
-    const channel = supabase.channel('test-channel');
+describe("Realtime Subscriptions", () => {
+  it("should subscribe to channel", () => {
+    const channel = supabase.channel("test-channel");
     expect(channel.on).toBeDefined();
     expect(channel.subscribe).toBeDefined();
   });
 
-  it('should set up postgres_changes listener', () => {
+  it("should set up postgres_changes listener", () => {
     const mockOn = vi.fn().mockReturnThis();
     const mockSubscribe = vi.fn().mockReturnThis();
-    vi.mocked(supabase.channel).mockReturnValue({ on: mockOn, subscribe: mockSubscribe, unsubscribe: vi.fn() } as any);
-    
-    supabase.channel('employees').on('postgres_changes' as any, { event: '*', schema: 'public', table: 'employees' }, vi.fn()).subscribe();
+    vi.mocked(supabase.channel).mockReturnValue({
+      on: mockOn,
+      subscribe: mockSubscribe,
+      unsubscribe: vi.fn(),
+    } as any);
+
+    supabase
+      .channel("employees")
+      .on("postgres_changes" as any, { event: "*", schema: "public", table: "employees" }, vi.fn())
+      .subscribe();
     expect(mockOn).toHaveBeenCalled();
     expect(mockSubscribe).toHaveBeenCalled();
   });
 });
 
-describe('Storage Operations', () => {
-  it('should upload file', async () => {
-    const { data, error } = await supabase.storage.from('violation-screenshots').upload('test.png', new Blob());
+describe("Storage Operations", () => {
+  it("should upload file", async () => {
+    const { data, error } = await supabase.storage
+      .from("violation-screenshots")
+      .upload("test.png", new Blob());
     expect(error).toBeNull();
-    expect(data?.path).toBe('test.png');
+    expect(data?.path).toBe("test.png");
   });
 
-  it('should get public URL', () => {
-    const { data } = supabase.storage.from('violation-screenshots').getPublicUrl('test.png');
-    expect(data.publicUrl).toContain('test.png');
+  it("should get public URL", () => {
+    const { data } = supabase.storage.from("violation-screenshots").getPublicUrl("test.png");
+    expect(data.publicUrl).toContain("test.png");
   });
 
-  it('should list files', async () => {
-    const { error } = await supabase.storage.from('violation-screenshots').list();
+  it("should list files", async () => {
+    const { error } = await supabase.storage.from("violation-screenshots").list();
     expect(error).toBeNull();
   });
 
-  it('should delete file', async () => {
-    const { error } = await supabase.storage.from('violation-screenshots').remove(['test.png']);
+  it("should delete file", async () => {
+    const { error } = await supabase.storage.from("violation-screenshots").remove(["test.png"]);
     expect(error).toBeNull();
   });
 });

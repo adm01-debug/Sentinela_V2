@@ -39,13 +39,6 @@ export const TELEMETRIA_POR_NOME: readonly string[] = [
   "_arquivo_gamification_leaderboard",
   "team_members",
   "ai_analysis_reports",
-  // Tabelas-pai da camada particionada. O DELETE no pai alcanca as particoes
-  // mensais, entao as 44 particoes NAO entram (mesmo efeito, 44 statements a
-  // mais). Camada vazia ou inexistente nao casa linha nenhuma.
-  "keystroke_logs_partitioned",
-  "click_logs_partitioned",
-  "mobile_activity_logs_partitioned",
-  "productivity_logs_partitioned",
 ];
 
 /** Telemetria do titular escopada por `employee_id`. `employees` fica por ultimo. */

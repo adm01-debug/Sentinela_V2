@@ -110,8 +110,10 @@ pela guarda `schema-drift-guard` (`.github/workflows/ci.yml`): **tabela ou view 
 `types.ts` gerado sem `CREATE TABLE`/`CREATE VIEW` em nenhuma migration quebra o build**. Resolver um
 item = escrever a migration de baseline (DDL + RLS) e apagar a entrada da lista. A guarda não vê o banco
 — ela cruza `types.ts` (snapshot do vivo) com `supabase/migrations/`, então objeto criado no banco
-depois do último `gen types` não aparece. As partições mensais (`x_partitioned_AAAA_MM`) são criadas em
-tempo de execução por `create_monthly_partition` e não contam como drift.
+depois do último `gen types` não aparece. As partições mensais (`x_partitioned_AAAA_MM`) foram
+**encerradas em 22/12/2026** (migration `20261222210000`): não existem mais tabelas `*_partitioned`,
+partições, views `all_*` nem a função `create_monthly_partition`. Se o `types.ts` ainda as listar, é
+snapshot anterior — rode `gen types`.
 
 Dois itens dessa lista foram encontrados durante o port da guarda e ainda estão abertos:
 `gamification_leaderboard` e `policy_acknowledgments` têm policy em migration mas **nenhum
@@ -137,7 +139,8 @@ Lacunas já medidas — não são hipótese:
   `policy_acknowledgments` (7), `geofence_events` (3) e `geo_blocks` (2) têm policy em migration e
   nenhum `ENABLE ROW LEVEL SECURITY`, então qualquer chave com GRANT — inclusive anon — lia e gravava.
 - `MIGRATION_PLAN_FOR_CLAUDE_WEB.md:30-32`: `audit_logs` com RLS habilitado e **zero policies** →
-  acesso totalmente bloqueado. `:35-37`: partição `click_logs_partitioned_2026_12` sem policy.
+  acesso totalmente bloqueado. `:35-37`: partição `click_logs_partitioned_2026_12` sem policy — a
+  partição não existe mais (ver `20261222210000`).
   `:43-56`: INSERT policy faltando em `file_transfers`, `dlp_redaction_log`, `siem_delivery_log`,
   `siem_event_outbox`.
 - As 4 tabelas de coleta — `keystroke_logs`, `click_logs`, `productivity_logs`, `screen_captures` —

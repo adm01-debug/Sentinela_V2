@@ -187,17 +187,11 @@ test("nao toca em jornada de trabalho, e diz na resposta que retiveu", async () 
   assertEquals(retidas.length >= 5, true);
 });
 
-// Sem isto, uma tabela ausente (o repo nao rastreia migrations, e a camada
-// particionada pode nao existir) derrubava a resposta inteira para 500 e o
+// Sem isto, uma tabela ausente (o repo nao rastreia migrations, e uma tabela
+// arquivada pode nao existir) derrubava a resposta inteira para 500 e o
 // titular ficava sem saber se os dados dele sairam.
 test("tabela que nao existe neste projeto nao reprova o expurgo", async () => {
-  resetState(seed(), [
-    "keystroke_logs_partitioned",
-    "click_logs_partitioned",
-    "mobile_activity_logs_partitioned",
-    "productivity_logs_partitioned",
-    "agent_keys",
-  ]);
+  resetState(seed(), ["agent_keys", "_arquivo_gamification_leaderboard"]);
   const response = await call({ employee_id: EMPLOYEE_ID, confirm_name: "Maria Souza" });
   assertEquals(response.status, 200);
   const body = await response.json();
@@ -208,7 +202,7 @@ test("tabela que nao existe neste projeto nao reprova o expurgo", async () => {
     .filter((r) => r.skipped)
     .map((r) => r.table);
   assertEquals(puladas.includes("agent_keys"), true);
-  assertEquals(puladas.includes("productivity_logs_partitioned"), true);
+  assertEquals(puladas.includes("_arquivo_gamification_leaderboard"), true);
 
   // O que existe continua sendo apagado.
   assertEquals(state.tables.productivity_logs.length, 1);
