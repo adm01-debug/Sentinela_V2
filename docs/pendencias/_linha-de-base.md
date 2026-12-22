@@ -2450,3 +2450,28 @@ As 11 branches antigas de outros agentes continuam no remoto com PR **fechada**:
 conferida por conteudo em 21/12 e tem justificativa verificavel (recuperada em PR posterior,
 consolidada ou fechada por impossibilidade comprovada). Nao sao apagadas por regra: branch alheia e
 somente leitura. Issues abertas: 0.
+
+## Atualizacao 22/12/2026 — particionamento inerte encerrado
+
+O dono autorizou o encerramento recomendado em `2026-12-21-particionamento-medicao.md`. Migration
+`20261222210000_encerrar_particionamento_inertes.sql` derruba, em uma transacao e de forma idempotente:
+4 tabelas-pai (`click_logs_partitioned`, `keystroke_logs_partitioned`,
+`mobile_activity_logs_partitioned`, `productivity_logs_partitioned`), as 76 particoes mensais
+(`CASCADE`), as 4 views de uniao `All_*` e `create_monthly_partition(text, date)` — 85 objetos.
+
+Medicao que sustenta a decisao (API de consulta da Management API, 22/12): `n_live_tup = 0` nas 4
+tabelas-pai, 0 view com dependencia normal para as `all_*` fora delas mesmas, nenhum job em
+`cron.job` (13 jobs ativos, todos de edge function) chamando a funcao.
+
+Ajustes que acompanham a migration, para nao deixar referencia a objeto que nao existe mais:
+
+| Arquivo                                                              | Mudanca                                                                  |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `supabase/functions/_shared/lgpdPurge.ts`                            | 4 tabelas `*_partitioned` saem da lista de expurgo                       |
+| `supabase/functions/delete-user-data/behavior_test.ts`               | teste de tabela ausente passa a usar `_arquivo_gamification_leaderboard` |
+| `src/test/supabase-integration.test.ts`                              | bloco "Partitioned Table Queries" removido                               |
+| `docs/ADR.md`                                                        | ADR-008 marcado como superado, com nota                                  |
+| `docs/agentes/banco.md`, `ESTADO_ATUAL.md`, `docs/prod-readiness.md` | contagens e referencias atualizadas                                      |
+
+O `src/integrations/supabase/types.ts` ainda lista as particionadas: ele e snapshot do `gen types` e
+precisa ser regerado com o `SUPABASE_ACCESS_TOKEN` do projeto depois que a migration entrar em producao.

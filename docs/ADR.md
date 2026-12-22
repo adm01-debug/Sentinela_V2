@@ -4,8 +4,8 @@
 > envelheceu. **ADR-002** fala em "Lovable Cloud" — o backend hoje e Supabase no projeto
 > `jgnmwvzephsozsqmcpzb`, com **59 edge functions** e **173 migrations**. **ADR-001** cita React 18; o
 > `package.json` esta em **React `^19.3.1`**. **ADR-007** (RLS em 100% das tabelas) esta **confirmado**: 208
-> tabelas em `public`, zero sem RLS. **ADR-008** (partitioning) continua valido, com uma pendencia conhecida nos
-> jobs de `create_monthly_partition`. Nao ha ADR de deploy: para isso leia `docs/agents/deploy-infra.md` (a
+> tabelas em `public`, zero sem RLS. **ADR-008** (partitioning) foi **encerrado em 22/12/2026**: a camada
+> particionada nunca recebeu uma linha e foi removida pela migration `20261222210000` (ver a nota no proprio ADR-008). Nao ha ADR de deploy: para isso leia `docs/agents/deploy-infra.md` (a
 > Vercel esta pausada) e, para o estado medido, `docs/prod-readiness.md` e `ESTADO_ATUAL.md`.
 
 ## ADR-001: React + TypeScript + Vite como stack frontend
@@ -66,8 +66,17 @@
 
 ## ADR-008: Partitioning para tabelas de alto volume
 
-**Data:** 2024-09  
-**Status:** Aceito  
-**Contexto:** keystroke_logs e click_logs crescendo > 10M rows/mês.  
-**Decisão:** Range partitioning por mês com `create_monthly_partition()`.  
+**Data:** 2024-09
+**Status:** **Superado em 22/12/2026** (era "Aceito")
+**Contexto:** keystroke_logs e click_logs crescendo > 10M rows/mês.
+**Decisão:** Range partitioning por mês com `create_monthly_partition()`.
 **Consequência:** Queries rápidas em dados recentes, cleanup automatizado.
+
+> **Nota de superacao (22/12/2026).** A premissa nunca se confirmou: as 76 particoes mensais
+> (`2025-12` a `2027-07`), as 4 tabelas-pai, as 4 views de uniao e a funcao
+> `create_monthly_partition` foram medidas em producao com **0 linha inserida** e **0 leitor** no codigo,
+> e nenhum job do `pg_cron` chamava a funcao. A camada foi removida pela migration
+> `20261222210000_encerrar_particionamento_inertes.sql`. A escrita e a leitura continuam nas tabelas
+> originais (`click_logs`, `keystroke_logs`, `mobile_activity_logs`, `productivity_logs`). O desenho
+> inteiro continua no historico do git e deve ser refeito **junto** com a automacao de criacao de
+> particao quando houver volume que justifique.

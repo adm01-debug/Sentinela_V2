@@ -71,17 +71,12 @@ Deno.test("nenhuma tabela repetida", () => {
   assertEquals(new Set(tabelas).size, tabelas.length);
 });
 
-// O DELETE no pai particionado ja alcanca as particoes; listar as 44 mensais
-// seria o mesmo efeito com 44 statements a mais.
-Deno.test("nenhuma particao mensal na lista, so as tabelas-pai", () => {
+// A camada particionada foi encerrada (migration 20261222210000): nenhuma
+// tabela `*_partitioned` pode voltar para a lista de expurgo.
+Deno.test("nenhuma tabela particionada na lista de expurgo", () => {
   for (const t of tabelas) assertEquals(/_20\d{2}_\d{2}$/.test(t), false, t);
-  for (const t of [
-    "keystroke_logs_partitioned",
-    "click_logs_partitioned",
-    "mobile_activity_logs_partitioned",
-    "productivity_logs_partitioned",
-  ]) {
-    assert(tabelas.includes(t), `faltou o pai ${t}`);
+  for (const t of tabelas) {
+    assert(!t.endsWith("_partitioned"), `tabela particionada ainda na lista: ${t}`);
   }
 });
 
