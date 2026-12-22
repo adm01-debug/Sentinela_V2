@@ -9,9 +9,7 @@ import {
 } from "./recordingConsent";
 
 describe("consentimento da gravacao de tela", () => {
-  const aceito = buildConsent("Maria Souza", true) as NonNullable<
-    ReturnType<typeof buildConsent>
-  >;
+  const aceito = buildConsent("Maria Souza", true) as NonNullable<ReturnType<typeof buildConsent>>;
 
   it("aceita quando o nome foi informado e a caixa marcada", () => {
     expect(aceito).not.toBeNull();
