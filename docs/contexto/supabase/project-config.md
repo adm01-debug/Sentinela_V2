@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 2 |
+| branches | 1 |
 
 ```json
 {
@@ -19,14 +19,6 @@
     "walg_enabled": true
   },
   "branches": [
-    {
-      "git_branch": "copilot/chore-limpezas-agenda-261221-1225",
-      "id": "c1c6bea6-b5f7-4b1e-a142-3588c2beb3dd",
-      "is_default": false,
-      "name": "copilot/chore-limpezas-agenda-261221-1225",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
     {
       "git_branch": "main",
       "id": "cddd0f0b-cddc-4540-97b5-c4d513bc3d20",
