@@ -1,14 +1,14 @@
-import { memo } from "react";
-import { Video } from "lucide-react";
-import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { EmptyState } from "@/components/EmptyState";
-import { cn } from "@/lib/utils";
-import type { RecordingSession, RecordingStatus } from "@/hooks/useRecordingSessions";
+import { memo } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { EmptyState } from '@/components/EmptyState';
+import { Video } from 'lucide-react';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+import { cn } from '@/lib/utils';
+import type { RecordingSession, RecordingStatus } from '@/hooks/useRecordingSessions';
 
 interface RecordingSessionListProps {
   sessions: RecordingSession[];
@@ -19,23 +19,21 @@ interface RecordingSessionListProps {
 }
 
 const statusLabel: Record<RecordingStatus, string> = {
-  recording: "Gravando",
-  completed: "Concluída",
-  failed: "Falhou",
-  expired: "Expirada",
+  recording: 'Gravando',
+  completed: 'Concluída',
+  failed: 'Falhou',
+  expired: 'Expirada',
 };
 
-function statusVariant(
-  status: RecordingStatus
-): "default" | "secondary" | "destructive" | "outline" {
-  if (status === "recording") return "default";
-  if (status === "failed") return "destructive";
-  if (status === "expired") return "outline";
-  return "secondary";
+function statusVariant(status: RecordingStatus): 'default' | 'secondary' | 'destructive' | 'outline' {
+  if (status === 'recording') return 'default';
+  if (status === 'failed') return 'destructive';
+  if (status === 'expired') return 'outline';
+  return 'secondary';
 }
 
 function formatDuration(seconds: number): string {
-  if (!seconds) return "—";
+  if (!seconds) return '—';
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
   return m > 0 ? `${m}min ${s}s` : `${s}s`;
@@ -49,7 +47,7 @@ function RecordingSessionListComponent({
   className,
 }: RecordingSessionListProps) {
   return (
-    <Card className={cn("flex flex-col", className)}>
+    <Card className={cn('flex flex-col', className)}>
       <CardHeader>
         <CardTitle className="text-base">Sessões gravadas</CardTitle>
       </CardHeader>
@@ -76,33 +74,29 @@ function RecordingSessionListComponent({
                     <button
                       type="button"
                       onClick={() => onSelect(session)}
-                      aria-current={isActive ? "true" : undefined}
+                      aria-current={isActive ? 'true' : undefined}
                       className={cn(
-                        "focus-visible:ring-ring w-full rounded-lg border p-3 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                        'w-full rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                         isActive
-                          ? "border-primary bg-primary/5"
-                          : "border-border/60 hover:bg-muted/60"
+                          ? 'border-primary bg-primary/5'
+                          : 'border-border/60 hover:bg-muted/60',
                       )}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="truncate text-sm font-medium">
-                          {session.employee_name}
-                        </span>
+                        <span className="truncate text-sm font-medium">{session.employee_name}</span>
                         <Badge variant={statusVariant(session.status)} className="shrink-0">
                           {statusLabel[session.status]}
                         </Badge>
                       </div>
-                      <p className="text-muted-foreground mt-1 text-xs">
-                        {format(new Date(session.started_at), "dd/MM/yyyy 'às' HH:mm", {
-                          locale: ptBR,
-                        })}
-                        {" · "}
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {format(new Date(session.started_at), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
+                        {' · '}
                         {formatDuration(session.duration_seconds)}
-                        {" · "}
-                        {session.chunk_count} trecho{session.chunk_count === 1 ? "" : "s"}
+                        {' · '}
+                        {session.chunk_count} trecho{session.chunk_count === 1 ? '' : 's'}
                       </p>
                       {session.device && (
-                        <p className="text-muted-foreground truncate text-xs">{session.device}</p>
+                        <p className="truncate text-xs text-muted-foreground">{session.device}</p>
                       )}
                       <p className="mt-1 flex items-center gap-1 text-xs">
                         {session.consent_acknowledged ? (
@@ -110,11 +104,11 @@ function RecordingSessionListComponent({
                             <Badge variant="outline" className="shrink-0">
                               Termo aceito
                             </Badge>
-                            <span className="text-muted-foreground truncate">
-                              {session.consent_signer_name ?? "sem assinatura"}
+                            <span className="truncate text-muted-foreground">
+                              {session.consent_signer_name ?? 'sem assinatura'}
                               {session.consent_accepted_at
-                                ? ` · ${format(new Date(session.consent_accepted_at), "dd/MM HH:mm")}`
-                                : ""}
+                                ? ` · ${format(new Date(session.consent_accepted_at), 'dd/MM HH:mm')}`
+                                : ''}
                             </span>
                           </>
                         ) : (

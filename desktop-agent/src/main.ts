@@ -510,10 +510,7 @@ async function _initializeServicesImpl(): Promise<void> {
   // abre pedindo o aceite.
   if (CONFIG.RECORDING_ENABLED) {
     const consent = store.get("recordingConsent") as Partial<ConsentState> | undefined;
-    if (!consent) {
-      log.warn("Gravacao de tela bloqueada: termo de ciencia ainda nao aceito nesta estacao");
-      notifyRecordingConsentPending();
-    } else if (!isConsentValid(consent)) {
+    if (!consent || !isConsentValid(consent)) {
       log.warn("Gravacao de tela bloqueada: termo de ciencia ainda nao aceito nesta estacao");
       notifyRecordingConsentPending();
     } else {
