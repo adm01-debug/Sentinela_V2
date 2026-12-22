@@ -89,7 +89,7 @@ describe("parseConditions", () => {
   it("recusa JSON invalido", () => {
     const parsed = parseConditions("{plano:}");
     expect(parsed.ok).toBe(false);
-    if (!parsed.ok) expect(parsed.error).toContain("JSON invalido");
+    if (!parsed.ok) expect((parsed as { error: string }).error).toContain("JSON invalido");
   });
 
   it("recusa valores que nao sao objeto", () => {
