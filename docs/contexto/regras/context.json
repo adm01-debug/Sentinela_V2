@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1193c1acb2dba9357c58485065d92d5b65784288",
+  "sha": "0761fcb3cf1e78d400b05b6c7f98c3c07b34435a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-22 12:04 UTC",
+  "generated_at": "2026-12-22 13:17 UTC",
   "files_total": 1861,
   "code_files": 1497,
   "code_lines": 243124
@@ -130462,10 +130462,20 @@
   }
  },
  "git": {
-  "sha": "1193c1acb2dba9357c58485065d92d5b65784288",
+  "sha": "0761fcb3cf1e78d400b05b6c7f98c3c07b34435a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "0761fcb3c",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump react-resizable-panels from 4.27.3 to 4.27.5 (#830)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "1193c1acb",
     "date": "2026-12-22",
@@ -130793,30 +130803,16 @@
     "files": [
      ".gitignore"
     ]
-   },
-   {
-    "sha": "b1f39a206",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): varredura exaustiva de trabalho descartado — 5 superficies (#797)",
-    "files": [
-     "AGENTS.md",
-     "ESTADO_ATUAL.md",
-     "docs/agentes/banco.md",
-     "docs/agentes/deploy-infra.md",
-     "docs/agentes/github-ci.md",
-     "docs/pendencias/2026-12-18-particionamento-inerte.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    3
+    4
    ],
    [
     "package.json",
-    3
+    4
    ],
    [
     "docs/pendencias/_linha-de-base.md",
