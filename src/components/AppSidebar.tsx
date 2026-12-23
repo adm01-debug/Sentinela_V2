@@ -24,6 +24,7 @@ import {
   Clock,
   Route,
   Network,
+  MessageSquareHeart,
   RefreshCw,
   Download,
   Key,
@@ -217,6 +218,11 @@ const navSections: NavSection[] = [
       { icon: BarChart3, labelKey: "Benchmarking Setorial", path: "/admin/benchmarking" },
       { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
       { icon: Network, labelKey: "Mineracao de Integracoes", path: "/admin/integration-mining" },
+      {
+        icon: MessageSquareHeart,
+        labelKey: "Sentimento das Comunicacoes",
+        path: "/admin/sentiment",
+      },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,
