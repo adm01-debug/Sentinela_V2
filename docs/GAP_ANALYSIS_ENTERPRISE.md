@@ -33,7 +33,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 - ✅ Suporte CEF/LEEF/Syslog — mesma tela/edge.
 - ✅ Playbooks SOAR (Cortex XSOAR, Phantom, Tines) — **entregue em PR #859**: `_shared/responsePlaybook.ts` decide a resposta a partir da severidade da violação (`app_config.features.auto_suspend_severities`, `high`/`critical` por padrão), das isenções vigentes (`policy_exemptions.expires_at`) e do vínculo do funcionário com a empresa; `auto_suspend` bloqueia o acesso na hora (`employees.status = 'suspended'`) e tudo vai para `settings_audit_log` com o ator do sistema. Os testes (`responsePlaybook_test.ts`, 9 casos) cobrem isenção vigente, isenção expirada, funcionário de outra empresa e severidade abaixo do gatilho. A regra só reduz acesso — nunca aumenta.
 - ⬜ STIX/TAXII para compartilhamento de threat intelligence.
-- ⬜ Integração com EDR/XDR (CrowdStrike, SentinelOne, Defender).
+- ✅ Integração com EDR/XDR (CrowdStrike, SentinelOne, Defender). Consoles em `edr_consoles` (credencial cifrada, fora do SELECT de `authenticated`), detecções em `edr_deteccoes` correlacionadas por host com `security_violations` (severidade sobe quando a máquina já violou política), ações pedidas ao console em `edr_acoes` com autor e motivo, edge `edr-sync` (importar/acionar/testar, SSRF barrado, circuit breaker) e tela `EdrConsolesPage`. Dado de endpoint não carrega nome de colaborador.
 
 ## 4. Forensics & Investigação Avançada
 
@@ -94,8 +94,8 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 | **P0**     | Integration mining (Slack/Teams/Jira/O365)                                              | O produto mede atividade por janela; sem conector de colaboração, a leitura de "quem trabalha com quem" fica cega justamente no escritório híbrido. |
 | **P0**     | Timeline forense unificada + case management                                            | Entregues: timeline (PR #858) e caso com dono/prazo/desfecho (PR #860). O jurídico acompanha e encerra, não só consulta.                            |
 | **P1**     | Detecção preditiva de insider threat                                                    | O risco de saída já é previsto (PR #857); falta somar o descontentamento declarado para separar "vai sair" de "vai atacar".                         |
-| **P1**     | Playbooks SOAR                                                                          | Entregue na PR #859: o evento do SIEM dispara a resposta automática (suspender acesso, auditar). Falta isolar host e notificar por canal externo.   |
-| **P2**     | STIX/TAXII + integração EDR/XDR                                                         | Necessário para RFP corporativo que exige compartilhamento de threat intel.                                                                         |
+| **P1**     | Playbooks SOAR                                                                          | Os SIEM connectors já entregam o evento; falta a ação automática (bloquear, isolar, notificar).                                                     |
+| **P2**     | STIX/TAXII + integração EDR/XDR                                                         | Necessário para RFP corporativo que exige compartilhamento de threat intel. EDR/XDR entregue (PR feat-edr-xdr); STIX/TAXII em PR própria.           |
 | **P2**     | Citrix/VDI/RDP/terminal server                                                          | Bloqueador de venda em clientes com área de trabalho virtualizada.                                                                                  |
 | **P3**     | CMEK/BYOK, air-gapped/Helm, white-label MSP, exports E01/AFF4, PAM, sentiment, coaching | Mercados específicos (governo, defesa, MSP, perícia judicial).                                                                                      |
 

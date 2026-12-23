@@ -89,6 +89,9 @@ verify_jwt = true
 verify_jwt = true
 [functions.send-webhook]
 verify_jwt = true
+
+[functions.edr-sync]
+verify_jwt = true
 [functions.send-whatsapp]
 verify_jwt = false
 [functions.siem-forwarder]

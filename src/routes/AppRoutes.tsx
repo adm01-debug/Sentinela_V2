@@ -89,6 +89,7 @@ const ProcessMiningPage = lazy(() => import("@/pages/admin/ProcessMiningPage"));
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
 const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
 const SIEMPage = lazy(() => import("@/pages/admin/SIEMPage"));
+const EdrConsolesPage = lazy(() => import("@/pages/admin/EdrConsolesPage"));
 const MitreMappingPage = lazy(() => import("@/pages/admin/MitreMappingPage"));
 const DlpFingerprintsPage = lazy(() => import("@/pages/admin/DlpFingerprintsPage"));
 const FeatureFlagsPage = lazy(() => import("@/pages/admin/FeatureFlagsPage"));
@@ -528,6 +529,14 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <SIEMPage />
+              </AdminGuard>
+            }
+          />
+          <Route
+            path="/admin/edr"
+            element={
+              <AdminGuard>
+                <EdrConsolesPage />
               </AdminGuard>
             }
           />
