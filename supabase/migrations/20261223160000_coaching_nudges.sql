@@ -75,9 +75,11 @@ CREATE POLICY coaching_nudges_resolver
   TO authenticated
   USING (
     public.user_in_company(auth.uid(), company_id)
-    AND (
-      public.has_role(auth.uid(), 'admin'::public.app_role)
-      OR public.has_role(auth.uid(), 'Manager'::public.app_role)
+    AND EXISTS (
+      SELECT 1
+      FROM public.user_roles ur
+      WHERE ur.user_id = auth.uid()
+        AND lower(ur.role::text) IN ('admin', 'manager')
     )
   )
   WITH CHECK (public.user_in_company(auth.uid(), company_id));
