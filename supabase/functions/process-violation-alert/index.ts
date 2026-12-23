@@ -3,7 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
 import { companyScope, requireServiceRole } from "../_shared/auth.ts";
-import { decideResponse, isencaoVigente } from "../_shared/responsePlaybook.ts";
+import { decideResponse, isencaoVigente, type PlaybookSeverity } from "../_shared/responsePlaybook.ts";
 import { buildViolationEmail, resolveLocale } from "../_shared/violationEmail.ts";
 import {
   destinatariosValidos,
@@ -188,7 +188,10 @@ async function aplicarPlaybook(
       severity: entrada.severity,
       exemption: isencao,
       employeeId: vinculo,
-      settings: { autoSuspend: config.autoSuspend, severities: config.severities ?? undefined },
+      settings: {
+        autoSuspend: config.autoSuspend,
+        severities: (config.severities ?? undefined) as PlaybookSeverity[] | undefined,
+      },
     });
 
     if (decisao.action === "below_threshold") {
@@ -197,9 +200,9 @@ async function aplicarPlaybook(
 
     let suspenso = false;
     if (decisao.suspend && vinculo) {
-      const { error } = await supabase
+      const { error } = await withCompanyScope(supabase, entrada.empresaId ?? null)
         .from("employees")
-        .update({ status: "suspended" })
+        .update({ status: "suspended" } as never)
         .eq("id", vinculo);
       if (error) {
         console.error("playbook suspend error:", error.message);
@@ -216,17 +219,19 @@ async function aplicarPlaybook(
     // inclusive as que decidiram nao agir (isencao, pedido de confirmacao).
     // `user_id` e NOT NULL sem default: quem age aqui e o sistema, e o
     // `company_id` e o que a RLS da trilha usa para separar as empresas.
-    const { error: trilhaError } = await supabase.from("settings_audit_log").insert({
-      user_id: SYSTEM_ACTOR_ID,
-      user_email: "playbook@sentinela",
-      action: `playbook_${decisao.action}`,
-      entity_type: "security_violations",
-      entity_id: entrada.violationId,
-      ...(entrada.empresaId ? { company_id: entrada.empresaId } : {}),
-      entity_name: nomes[0] ?? "sem nome",
-      old_value: null,
-      new_value: { severity: entrada.severity, suspended: suspenso },
-    });
+    const { error: trilhaError } = await withCompanyScope(supabase, entrada.empresaId ?? null)
+      .from("settings_audit_log")
+      .insert({
+        user_id: SYSTEM_ACTOR_ID,
+        user_email: "playbook@sentinela",
+        action: `playbook_${decisao.action}`,
+        entity_type: "security_violations",
+        entity_id: entrada.violationId,
+        ...(entrada.empresaId ? { company_id: entrada.empresaId } : {}),
+        entity_name: nomes[0] ?? "sem nome",
+        old_value: null,
+        new_value: { severity: entrada.severity, suspended: suspenso },
+      } as never);
     if (trilhaError) console.error("playbook audit error:", trilhaError.message);
 
     return { action: decisao.action, reason: decisao.reason, suspended: suspenso };
