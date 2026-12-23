@@ -124,7 +124,29 @@ export type Database = {
           id: string;
           ip_address: unknown;
           metadata: Json | null;
-          user_agent: string | null;
+          threat_intel_resumo: {
+        Args: { _ate?: string; _company_id: string; _de?: string };
+        Returns: {
+          com_host: number;
+          com_ip: number;
+          sem_observavel: number;
+          violacoes: number;
+        }[];
+      };
+      threat_intel_violacoes: {
+        Args: { _ate?: string; _company_id: string; _de?: string };
+        Returns: {
+          created_at: string;
+          description: string | null;
+          device: string | null;
+          id: string;
+          ip_address: string | null;
+          policy_name: string | null;
+          severity: string | null;
+          violation_type: string;
+        }[];
+      };
+      user_agent: string | null;
           user_id: string | null;
         };
         ComputedFields: never;
@@ -9800,6 +9822,48 @@ export type Database = {
             columns: ["parent_team_id"];
             isOneToOne: false;
             referencedRelation: "teams";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      threat_intel_settings: {
+        Row: {
+          atualizado_em: string;
+          atualizado_por: string | null;
+          collection_alias: string | null;
+          collection_descricao: string | null;
+          collection_id: string;
+          compartilhamento_ativo: boolean;
+          company_id: string;
+          dias_padrao: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          atualizado_em?: string;
+          atualizado_por?: string | null;
+          collection_alias?: string | null;
+          collection_descricao?: string | null;
+          collection_id: string;
+          compartilhamento_ativo?: boolean;
+          company_id: string;
+          dias_padrao?: number;
+        };
+        Update: {
+          atualizado_em?: string;
+          atualizado_por?: string | null;
+          collection_alias?: string | null;
+          collection_descricao?: string | null;
+          collection_id?: string;
+          compartilhamento_ativo?: boolean;
+          company_id?: string;
+          dias_padrao?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "threat_intel_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: true;
+            referencedRelation: "companies";
             referencedColumns: ["id"];
           },
         ];
