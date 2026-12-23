@@ -183,6 +183,9 @@ export function useCollaborationConnectors(companyId: string | null) {
 /**
  * Liga/desliga um conector. O token da ferramenta nunca vem para a tela: aqui
  * so se registra o NOME do secret que a edge usa.
+ *
+ * O upsert e por (company_id, provider) porque `label` e anulavel: `ON CONFLICT`
+ * em coluna NULL nunca conflita, e cada gravacao criaria uma linha nova.
  */
 export function useSaveConnector() {
   const qc = useQueryClient();
@@ -194,17 +197,32 @@ export function useSaveConnector() {
       enabled: boolean;
       label?: string | null;
     }) => {
-      const { error } = await supabase.from("collaboration_connectors").upsert(
-        {
-          company_id: input.company_id,
-          provider: input.provider,
-          label: input.label ?? null,
-          secret_ref: input.secret_ref.trim() || null,
-          enabled: input.enabled,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "company_id,provider,label" }
-      );
+      const secretRef = input.secret_ref.trim() || null;
+      const { data: atual, error: erroLeitura } = await supabase
+        .from("collaboration_connectors")
+        .select("id")
+        .eq("company_id", input.company_id)
+        .eq("provider", input.provider)
+        .limit(1)
+        .maybeSingle();
+      if (erroLeitura) throw erroLeitura;
+
+      if (atual?.id) {
+        const { error } = await supabase
+          .from("collaboration_connectors")
+          .update({ secret_ref: secretRef, enabled: input.enabled })
+          .eq("id", atual.id);
+        if (error) throw error;
+        return;
+      }
+
+      const { error } = await supabase.from("collaboration_connectors").insert({
+        company_id: input.company_id,
+        provider: input.provider,
+        label: input.label ?? null,
+        secret_ref: secretRef,
+        enabled: input.enabled,
+      });
       if (error) throw error;
     },
     onSuccess: () => {

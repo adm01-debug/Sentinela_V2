@@ -234,7 +234,7 @@ export default function IntegrationMiningPage() {
               {redeQuery.isError ? (
                 <ErrorEmptyState
                   title="Não foi possível ler a rede"
-                  description="A consulta de colaboração falhou. Tente novamente."
+                  errorMessage="A consulta de colaboração falhou. Tente novamente."
                   onRetry={() => void redeQuery.refetch()}
                 />
               ) : rede.length === 0 ? (
@@ -297,7 +297,7 @@ export default function IntegrationMiningPage() {
               {pessoasQuery.isError ? (
                 <ErrorEmptyState
                   title="Não foi possível ler os perfis"
-                  description="A consulta de colaboração falhou. Tente novamente."
+                  errorMessage="A consulta de colaboração falhou. Tente novamente."
                   onRetry={() => void pessoasQuery.refetch()}
                 />
               ) : isolados.length === 0 ? (
