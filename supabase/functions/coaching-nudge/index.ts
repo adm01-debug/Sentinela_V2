@@ -10,7 +10,7 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { requireUserOrServiceRole } from "../_shared/auth.ts";
+import { callerCompanyId, requireUserOrServiceRole } from "../_shared/auth.ts";
 import { assessBurnout } from "../_shared/burnout.ts";
 import { montarNudges, type CoachingContexto } from "../_shared/coaching.ts";
 
@@ -39,24 +39,25 @@ serve(async (req) => {
 
   try {
     const auth = await requireUserOrServiceRole(req);
-    if (!auth.ok) {
-      return new Response(JSON.stringify({ error: auth.error }), {
-        status: auth.status,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
 
+    const admin = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+      { auth: { persistSession: false } }
+    );
+
+    // Usuario logado so enxerga a propria empresa; service_role (cron/backoffice)
+    // pode pedir qualquer uma e, sem company_id, varre todas.
+    const escopo = await callerCompanyId(admin, auth);
     const corpo = (await req.json().catch(() => ({}))) as Corpo;
-    const companyId = corpo.company_id ?? auth.companyId;
-    if (!companyId) {
+    const companyId = corpo.company_id ?? escopo;
+    if (!escopo && !companyId) {
       return new Response(JSON.stringify({ error: "company_id obrigatorio" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    // Servico (service_role) pode varrer a empresa inteira; usuario logado so
-    // o proprio escopo, nunca outra empresa.
-    if (auth.companyId && auth.companyId !== companyId) {
+    if (escopo && companyId && escopo !== companyId) {
       return new Response(JSON.stringify({ error: "empresa fora do escopo do chamador" }), {
         status: 403,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -67,12 +68,6 @@ serve(async (req) => {
     const ate = new Date();
     const de = new Date();
     de.setDate(de.getDate() - (dias - 1));
-
-    const admin = createClient(
-      Deno.env.get("SUPABASE_URL") ?? "",
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
-      { auth: { persistSession: false } },
-    );
 
     // Quem avaliar: o pedido pontual, ou todos os colaboradores ativos.
     let alvoIds: string[] = [];
@@ -132,7 +127,7 @@ serve(async (req) => {
           day: d.day,
           activeHours: d.activeHours,
           productivity: d.productivity,
-        })),
+        }))
       );
 
       const ctx: CoachingContexto = {
@@ -161,7 +156,7 @@ serve(async (req) => {
             ja_enviado_at: new Date().toISOString(),
             resolvido_at: null,
           },
-          { onConflict: "company_id,employee_id,nudge_id" },
+          { onConflict: "company_id,employee_id,nudge_id" }
         );
         if (error) throw error;
         gerados += 1;
@@ -181,7 +176,7 @@ serve(async (req) => {
           .update({ resolvido_at: new Date().toISOString() })
           .in(
             "id",
-            paraFechar.map((r) => r.id as string),
+            paraFechar.map((r) => r.id as string)
           );
         if (error) throw error;
         resolvidos += paraFechar.length;
@@ -195,7 +190,7 @@ serve(async (req) => {
         nudges_encerrados: resolvidos,
         periodo: { de: diaLocal(de), ate: diaLocal(ate), dias },
       }),
-      { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (erro) {
     const mensagem = erro instanceof Error ? erro.message : "erro inesperado";

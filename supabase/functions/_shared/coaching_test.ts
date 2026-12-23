@@ -34,7 +34,7 @@ Deno.test("foco baixo em 3 dias seguidos acende nudge de foco", () => {
 
 Deno.test("dois dias sem foco ainda nao acende o sinal", () => {
   const n = montarNudges({ ...base, focoHoras: [0, 0, 2], diasPeriodo: 3 }).find(
-    (x) => x.id === "foco",
+    (x) => x.id === "foco"
   );
   assertEquals(n, undefined);
 });
@@ -57,5 +57,8 @@ Deno.test("ordena do mais urgente para o menos urgente", () => {
     focoHoras: [0, 0, 0],
     diasPeriodo: 3,
   });
-  assertEquals(ns.map((n) => n.id), ["pausa", "conversa", "foco"]);
+  assertEquals(
+    ns.map((n) => n.id),
+    ["pausa", "conversa", "foco"]
+  );
 });

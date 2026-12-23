@@ -63,8 +63,8 @@ function CartaoNudge({
         </div>
       </CardHeader>
       <CardContent className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">Proximo passo: </span>
+        <p className="text-muted-foreground text-sm">
+          <span className="text-foreground font-medium">Proximo passo: </span>
           {nudge.acao}
         </p>
         <Button
@@ -127,7 +127,7 @@ export default function CoachingNudgesPage() {
             <CardDescription>Pausa</CardDescription>
             <CardTitle className="text-2xl">{resumo.pausa}</CardTitle>
           </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
+          <CardContent className="text-muted-foreground text-xs">
             Ritmo de trabalho fora do saudavel
           </CardContent>
         </Card>
@@ -136,7 +136,7 @@ export default function CoachingNudgesPage() {
             <CardDescription>Foco</CardDescription>
             <CardTitle className="text-2xl">{resumo.foco}</CardTitle>
           </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
+          <CardContent className="text-muted-foreground text-xs">
             Blocos de trabalho profundo sumiram
           </CardContent>
         </Card>
@@ -145,7 +145,7 @@ export default function CoachingNudgesPage() {
             <CardDescription>Conversa</CardDescription>
             <CardTitle className="text-2xl">{resumo.conversa}</CardTitle>
           </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
+          <CardContent className="text-muted-foreground text-xs">
             Risco de saida alto ou 1:1 atrasado
           </CardContent>
         </Card>
@@ -179,7 +179,7 @@ export default function CoachingNudgesPage() {
               onRetry={() => void nudges.refetch()}
             />
           ) : nudges.isLoading ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">Carregando nudges...</p>
+            <p className="text-muted-foreground py-6 text-center text-sm">Carregando nudges...</p>
           ) : lista.length === 0 ? (
             <EmptyState
               title="Nada para empurrar agora"
@@ -212,7 +212,7 @@ export default function CoachingNudgesPage() {
                 Cada nudge vem de um sinal que o sistema ja mede — nao ha caixa-preta.
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-2 text-sm text-muted-foreground">
+            <CardContent className="text-muted-foreground space-y-2 text-sm">
               <p>
                 <strong className="text-foreground">Pausa</strong> — burnout moderado (prioridade
                 60) ou alto (100), a partir de jornada longa, fim de semana e queda de
