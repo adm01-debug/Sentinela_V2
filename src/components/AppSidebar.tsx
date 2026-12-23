@@ -23,6 +23,7 @@ import {
   MapPin,
   Clock,
   Route,
+  Network,
   RefreshCw,
   Download,
   Key,
@@ -215,6 +216,7 @@ const navSections: NavSection[] = [
       { icon: Fingerprint, labelKey: "Analise de Comportamento (UEBA)", path: "/admin/ueba" },
       { icon: BarChart3, labelKey: "Benchmarking Setorial", path: "/admin/benchmarking" },
       { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
+      { icon: Network, labelKey: "Mineracao de Integracoes", path: "/admin/integration-mining" },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,
