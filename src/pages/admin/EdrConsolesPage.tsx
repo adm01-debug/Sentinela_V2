@@ -7,18 +7,44 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EmptyState, ErrorEmptyState } from "@/components/EmptyStates";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { ENDPOINT_PADRAO, FORNECEDOR_LABEL, type EdrAcao, type EdrFornecedor, useEdrConsole } from "@/hooks/useEdrConsole";
+import {
+  ENDPOINT_PADRAO,
+  FORNECEDOR_LABEL,
+  type EdrAcao,
+  type EdrFornecedor,
+  useEdrConsole,
+} from "@/hooks/useEdrConsole";
 
 const SEVERIDADE_COR: Record<string, string> = {
   low: "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200",
@@ -32,12 +58,14 @@ function severidadeLabel(s: string): string {
 }
 
 function acaoLabel(a: string): string {
-  return {
-    isolar_host: "Isolar host",
-    liberar_host: "Liberar host",
-    coletar_triagem: "Coletar triagem",
-    varrer_host: "Varrer host",
-  }[a] ?? a;
+  return (
+    {
+      isolar_host: "Isolar host",
+      liberar_host: "Liberar host",
+      coletar_triagem: "Coletar triagem",
+      varrer_host: "Varrer host",
+    }[a] ?? a
+  );
 }
 
 export default function EdrConsolesPage() {
@@ -51,7 +79,9 @@ export default function EdrConsolesPage() {
   const [credencial, setCredencial] = useState("");
   const [permiteIsolamento, setPermiteIsolamento] = useState(false);
   const [dias, setDias] = useState(7);
-  const [alvoAcao, setAlvoAcao] = useState<{ id: string; hostname: string; acao: EdrAcao } | null>(null);
+  const [alvoAcao, setAlvoAcao] = useState<{ id: string; hostname: string; acao: EdrAcao } | null>(
+    null
+  );
   const [motivoAcao, setMotivoAcao] = useState("");
 
   const empresaQuery = useQuery({
@@ -65,7 +95,8 @@ export default function EdrConsolesPage() {
   });
 
   const companyId = empresaQuery.data ?? null;
-  const { consoles, deteccoes, acoes, carregando, erro, salvarConsole, importar, testar, acionar } = useEdrConsole(companyId);
+  const { consoles, deteccoes, acoes, carregando, erro, salvarConsole, importar, testar, acionar } =
+    useEdrConsole(companyId);
 
   const resumo = useMemo(() => {
     const correlacionadas = deteccoes.filter((d) => d.correlacionada).length;
@@ -97,7 +128,7 @@ export default function EdrConsolesPage() {
         permite_isolamento: permiteIsolamento,
         dias_retroativos: dias,
       },
-      { onSuccess: () => setDialogoAberto(false) },
+      { onSuccess: () => setDialogoAberto(false) }
     );
   }
 
@@ -173,8 +204,9 @@ export default function EdrConsolesPage() {
         <ShieldCheck className="h-4 w-4" />
         <AlertTitle>Por que correlacionar importa</AlertTitle>
         <AlertDescription>
-          Uma deteccao isolada e barulho. A mesma maquina que ja violou politica e apareceu num alerta de endpoint e um caso: a
-          severidade sobe automaticamente e entra na fila do time de seguranca.
+          Uma deteccao isolada e barulho. A mesma maquina que ja violou politica e apareceu num
+          alerta de endpoint e um caso: a severidade sobe automaticamente e entra na fila do time de
+          seguranca.
         </AlertDescription>
       </Alert>
 
@@ -213,23 +245,28 @@ export default function EdrConsolesPage() {
                       <TableRow key={c.id}>
                         <TableCell>
                           <div className="font-medium">{c.nome}</div>
-                          <div className="text-xs text-muted-foreground">{c.endpoint}</div>
+                          <div className="text-muted-foreground text-xs">{c.endpoint}</div>
                         </TableCell>
                         <TableCell>{FORNECEDOR_LABEL[c.fornecedor]}</TableCell>
                         <TableCell>
                           {c.ultimo_erro ? (
                             <div className="space-y-1">
                               <Badge variant="destructive">{c.falhas_consecutivas} falha(s)</Badge>
-                              <div className="max-w-[220px] truncate text-xs text-muted-foreground">{c.ultimo_erro}</div>
+                              <div className="text-muted-foreground max-w-[220px] truncate text-xs">
+                                {c.ultimo_erro}
+                              </div>
                             </div>
                           ) : c.ultimo_sucesso_em ? (
-                            <Badge variant="secondary">ok em {format(new Date(c.ultimo_sucesso_em), "dd/MM HH:mm")}</Badge>
+                            <Badge variant="secondary">
+                              ok em {format(new Date(c.ultimo_sucesso_em), "dd/MM HH:mm")}
+                            </Badge>
                           ) : (
                             <Badge variant="outline">nunca sincronizado</Badge>
                           )}
                           {c.pausado_ate && new Date(c.pausado_ate) > new Date() && (
                             <div className="mt-1 flex items-center gap-1 text-xs text-amber-600">
-                              <AlertTriangle className="h-3 w-3" /> pausado ate {format(new Date(c.pausado_ate), "HH:mm")}
+                              <AlertTriangle className="h-3 w-3" /> pausado ate{" "}
+                              {format(new Date(c.pausado_ate), "HH:mm")}
                             </div>
                           )}
                         </TableCell>
@@ -239,14 +276,23 @@ export default function EdrConsolesPage() {
                               <Lock className="h-3 w-3" /> permitido
                             </span>
                           ) : (
-                            <span className="text-sm text-muted-foreground">nao permitido</span>
+                            <span className="text-muted-foreground text-sm">nao permitido</span>
                           )}
                         </TableCell>
                         <TableCell className="space-x-2 text-right">
-                          <Button size="sm" variant="outline" onClick={() => testar.mutate(c.id)} disabled={testar.isPending}>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => testar.mutate(c.id)}
+                            disabled={testar.isPending}
+                          >
                             Testar
                           </Button>
-                          <Button size="sm" onClick={() => importar.mutate(c.id)} disabled={importar.isPending}>
+                          <Button
+                            size="sm"
+                            onClick={() => importar.mutate(c.id)}
+                            disabled={importar.isPending}
+                          >
                             <Download className="mr-1 h-3 w-3" />
                             Importar
                           </Button>
@@ -283,21 +329,31 @@ export default function EdrConsolesPage() {
                   </TableHeader>
                   <TableBody>
                     {deteccoes.map((d) => {
-                      const consoleDoFornecedor = consoles.find((c) => c.fornecedor === d.fornecedor);
+                      const consoleDoFornecedor = consoles.find(
+                        (c) => c.fornecedor === d.fornecedor
+                      );
                       return (
                         <TableRow key={d.id}>
-                          <TableCell className="whitespace-nowrap text-sm">
+                          <TableCell className="text-sm whitespace-nowrap">
                             {format(new Date(d.ocorrida_em), "dd/MM HH:mm")}
                           </TableCell>
                           <TableCell className="font-mono text-sm">{d.hostname}</TableCell>
                           <TableCell>
                             <div className="max-w-[280px] truncate">{d.titulo}</div>
-                            {d.tecnica_mitre && <div className="text-xs text-muted-foreground">MITRE {d.tecnica_mitre}</div>}
+                            {d.tecnica_mitre && (
+                              <div className="text-muted-foreground text-xs">
+                                MITRE {d.tecnica_mitre}
+                              </div>
+                            )}
                           </TableCell>
                           <TableCell>
-                            <Badge className={SEVERIDADE_COR[d.severidade_caso] ?? ""}>{severidadeLabel(d.severidade_caso)}</Badge>
+                            <Badge className={SEVERIDADE_COR[d.severidade_caso] ?? ""}>
+                              {severidadeLabel(d.severidade_caso)}
+                            </Badge>
                             {d.severidade_caso !== d.severidade && (
-                              <div className="text-xs text-muted-foreground">base {severidadeLabel(d.severidade)}</div>
+                              <div className="text-muted-foreground text-xs">
+                                base {severidadeLabel(d.severidade)}
+                              </div>
                             )}
                           </TableCell>
                           <TableCell>
@@ -307,7 +363,7 @@ export default function EdrConsolesPage() {
                                 {d.violacao_ids.length} violacao(oes) por {d.motivo_correlacao}
                               </Badge>
                             ) : (
-                              <span className="text-xs text-muted-foreground">sem vinculo</span>
+                              <span className="text-muted-foreground text-xs">sem vinculo</span>
                             )}
                           </TableCell>
                           <TableCell className="text-right">
@@ -323,13 +379,17 @@ export default function EdrConsolesPage() {
                                 }
                                 onClick={() => {
                                   setMotivoAcao("");
-                                  setAlvoAcao({ id: consoleDoFornecedor.id, hostname: d.hostname, acao: "isolar_host" });
+                                  setAlvoAcao({
+                                    id: consoleDoFornecedor.id,
+                                    hostname: d.hostname,
+                                    acao: "isolar_host",
+                                  });
                                 }}
                               >
                                 Isolar
                               </Button>
                             ) : (
-                              <span className="text-xs text-muted-foreground">console ausente</span>
+                              <span className="text-muted-foreground text-xs">console ausente</span>
                             )}
                           </TableCell>
                         </TableRow>
@@ -365,16 +425,26 @@ export default function EdrConsolesPage() {
                   <TableBody>
                     {acoes.map((a) => (
                       <TableRow key={a.id}>
-                        <TableCell className="whitespace-nowrap text-sm">{format(new Date(a.solicitada_em), "dd/MM HH:mm")}</TableCell>
+                        <TableCell className="text-sm whitespace-nowrap">
+                          {format(new Date(a.solicitada_em), "dd/MM HH:mm")}
+                        </TableCell>
                         <TableCell>{acaoLabel(a.acao)}</TableCell>
                         <TableCell className="font-mono text-sm">{a.hostname}</TableCell>
                         <TableCell>
-                          <Badge variant={a.status === "falhou" || a.status === "recusada" ? "destructive" : "secondary"}>
+                          <Badge
+                            variant={
+                              a.status === "falhou" || a.status === "recusada"
+                                ? "destructive"
+                                : "secondary"
+                            }
+                          >
                             {a.status}
                           </Badge>
-                          {a.erro && <div className="text-xs text-muted-foreground">{a.erro}</div>}
+                          {a.erro && <div className="text-muted-foreground text-xs">{a.erro}</div>}
                         </TableCell>
-                        <TableCell className="max-w-[240px] truncate text-sm text-muted-foreground">{a.motivo ?? "—"}</TableCell>
+                        <TableCell className="text-muted-foreground max-w-[240px] truncate text-sm">
+                          {a.motivo ?? "—"}
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -390,7 +460,8 @@ export default function EdrConsolesPage() {
           <DialogHeader>
             <DialogTitle>{editandoId ? "Editar console" : "Conectar console"}</DialogTitle>
             <DialogDescription>
-              A credencial fica cifrada e nunca volta para a tela. No campo de token, deixe vazio ao editar para manter a atual.
+              A credencial fica cifrada e nunca volta para a tela. No campo de token, deixe vazio ao
+              editar para manter a atual.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
@@ -418,12 +489,23 @@ export default function EdrConsolesPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="edr-nome">Nome</Label>
-              <Input id="edr-nome" value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Falcon producao" />
+              <Input
+                id="edr-nome"
+                value={nome}
+                onChange={(e) => setNome(e.target.value)}
+                placeholder="Falcon producao"
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="edr-endpoint">Endpoint</Label>
-              <Input id="edr-endpoint" value={endpoint} onChange={(e) => setEndpoint(e.target.value)} />
-              <p className="text-xs text-muted-foreground">Somente HTTPS. Enderecos internos sao recusados.</p>
+              <Input
+                id="edr-endpoint"
+                value={endpoint}
+                onChange={(e) => setEndpoint(e.target.value)}
+              />
+              <p className="text-muted-foreground text-xs">
+                Somente HTTPS. Enderecos internos sao recusados.
+              </p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="edr-token">Token de API</Label>
@@ -449,7 +531,7 @@ export default function EdrConsolesPage() {
             <div className="flex items-center justify-between rounded-md border p-3">
               <div>
                 <div className="text-sm font-medium">Permitir isolamento de host</div>
-                <div className="text-xs text-muted-foreground">
+                <div className="text-muted-foreground text-xs">
                   Sem isto o Sentinela nao pede contencao ao console, mesmo em deteccao critica.
                 </div>
               </div>
@@ -472,8 +554,8 @@ export default function EdrConsolesPage() {
           <DialogHeader>
             <DialogTitle>Isolar host</DialogTitle>
             <DialogDescription>
-              Isto corta a rede de <span className="font-mono">{alvoAcao?.hostname}</span> e derruba o trabalho de quem estiver
-              usando a maquina. A acao fica registrada com seu nome.
+              Isto corta a rede de <span className="font-mono">{alvoAcao?.hostname}</span> e derruba
+              o trabalho de quem estiver usando a maquina. A acao fica registrada com seu nome.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
@@ -495,8 +577,13 @@ export default function EdrConsolesPage() {
               onClick={() => {
                 if (!alvoAcao) return;
                 acionar.mutate(
-                  { consoleId: alvoAcao.id, acao: alvoAcao.acao, hostname: alvoAcao.hostname, motivo: motivoAcao },
-                  { onSuccess: () => setAlvoAcao(null) },
+                  {
+                    consoleId: alvoAcao.id,
+                    acao: alvoAcao.acao,
+                    hostname: alvoAcao.hostname,
+                    motivo: motivoAcao,
+                  },
+                  { onSuccess: () => setAlvoAcao(null) }
                 );
               }}
             >

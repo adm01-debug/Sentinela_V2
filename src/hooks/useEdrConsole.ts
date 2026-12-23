@@ -76,7 +76,7 @@ export function useEdrConsole(companyId: string | null) {
       const { data, error } = await supabase
         .from("edr_consoles")
         .select(
-          "id, company_id, fornecedor, nome, endpoint, config, permite_isolamento, ativo, pausado_ate, falhas_consecutivas, ultimo_sucesso_em, ultimo_erro, ultimo_erro_em, dias_retroativos",
+          "id, company_id, fornecedor, nome, endpoint, config, permite_isolamento, ativo, pausado_ate, falhas_consecutivas, ultimo_sucesso_em, ultimo_erro, ultimo_erro_em, dias_retroativos"
         )
         .eq("company_id", companyId!)
         .order("nome");
@@ -92,7 +92,7 @@ export function useEdrConsole(companyId: string | null) {
       const { data, error } = await supabase
         .from("edr_deteccoes")
         .select(
-          "id, fornecedor, hostname, host_id, severidade, severidade_caso, titulo, tecnica_mitre, ip_origem, ocorrida_em, correlacionada, violacao_ids, motivo_correlacao",
+          "id, fornecedor, hostname, host_id, severidade, severidade_caso, titulo, tecnica_mitre, ip_origem, ocorrida_em, correlacionada, violacao_ids, motivo_correlacao"
         )
         .eq("company_id", companyId!)
         .order("ocorrida_em", { ascending: false })
@@ -168,11 +168,13 @@ export function useEdrConsole(companyId: string | null) {
       void queryClient.invalidateQueries({ queryKey: ["edr-consoles", companyId] });
       toast({ title: "Console salvo" });
     },
-    onError: (e: Error) => toast({ title: "Falha ao salvar", description: e.message, variant: "destructive" }),
+    onError: (e: Error) =>
+      toast({ title: "Falha ao salvar", description: e.message, variant: "destructive" }),
   });
 
   const importar = useMutation({
-    mutationFn: async (consoleId: string) => chamarEdge({ modo: "importar", console_id: consoleId }),
+    mutationFn: async (consoleId: string) =>
+      chamarEdge({ modo: "importar", console_id: consoleId }),
     onSuccess: (data) => {
       void queryClient.invalidateQueries({ queryKey: ["edr-deteccoes", companyId] });
       void queryClient.invalidateQueries({ queryKey: ["edr-consoles", companyId] });
@@ -181,7 +183,8 @@ export function useEdrConsole(companyId: string | null) {
         description: `${Number(data.gravadas ?? 0)} deteccao(oes), ${Number(data.correlacionadas ?? 0)} correlacionada(s) com violacao.`,
       });
     },
-    onError: (e: Error) => toast({ title: "Falha na importacao", description: e.message, variant: "destructive" }),
+    onError: (e: Error) =>
+      toast({ title: "Falha na importacao", description: e.message, variant: "destructive" }),
   });
 
   const testar = useMutation({
@@ -190,7 +193,8 @@ export function useEdrConsole(companyId: string | null) {
       void queryClient.invalidateQueries({ queryKey: ["edr-consoles", companyId] });
       toast({ title: "Conexao respondendo" });
     },
-    onError: (e: Error) => toast({ title: "Console nao respondeu", description: e.message, variant: "destructive" }),
+    onError: (e: Error) =>
+      toast({ title: "Console nao respondeu", description: e.message, variant: "destructive" }),
   });
 
   const acionar = useMutation({
@@ -213,7 +217,8 @@ export function useEdrConsole(companyId: string | null) {
       void queryClient.invalidateQueries({ queryKey: ["edr-acoes", companyId] });
       toast({ title: "Acao enviada ao console" });
     },
-    onError: (e: Error) => toast({ title: "Console recusou a acao", description: e.message, variant: "destructive" }),
+    onError: (e: Error) =>
+      toast({ title: "Console recusou a acao", description: e.message, variant: "destructive" }),
   });
 
   return {
