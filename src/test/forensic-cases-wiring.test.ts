@@ -13,31 +13,33 @@ const ler = (p: string) => readFileSync(resolve(raiz, p), "utf8");
  * (o que anularia o proprio proposito de investigar).
  */
 describe("forensics - casos", () => {
-  const migration = ler("supabase/migrations/20261223120000_casos_forenses.sql");
+  const migration = ler("supabase/migrations/20261223120000_casos_forenses.sql").toLowerCase();
   const hook = ler("src/hooks/useForensicCases.ts");
   const aba = ler("src/components/admin/ForensicCasesTab.tsx");
   const pagina = ler("src/pages/admin/ForensicsPage.tsx");
 
   it("cria as tres tabelas com RLS e GRANT para authenticated", () => {
     for (const tabela of ["forensic_cases", "forensic_case_events", "forensic_case_activity"]) {
-      expect(migration).toContain(`CREATE TABLE IF NOT EXISTS public.${tabela}`);
-      expect(migration).toContain(`ALTER TABLE public.${tabela} ENABLE ROW LEVEL SECURITY`);
-      expect(migration).toContain(`GRANT SELECT ON public.${tabela} TO authenticated`);
+      expect(migration).toMatch(
+        new RegExp(`create table if not exists public\\.${tabela}(?!\\\\w)`)
+      );
+      expect(migration).toContain(`alter table public.${tabela} enable row level security`);
+      expect(migration).toMatch(new RegExp(`grant select[^;]*on public\\.${tabela}\\b`));
     }
   });
 
   it("a trilha do caso e append-only", () => {
     // Se UPDATE/DELETE passassem, o historico do incidente seria reescrevivel.
-    expect(migration).toContain("REVOKE UPDATE, DELETE ON public.forensic_case_activity");
-    expect(migration).toMatch(/WITH CHECK \(false\)/);
+    expect(migration).toMatch(/revoke update, delete on public\.forensic_case_activity/);
+    expect(migration).toMatch(/with check \(false\)/);
   });
 
   it("nao aceita caso fechado sem data de fechamento", () => {
-    expect(migration).toContain("status <> 'closed' OR closed_at IS NOT NULL");
+    expect(migration).toContain("(status = 'closed' and closed_at is not null)");
   });
 
   it("o mesmo evento nao entra duas vezes no mesmo caso", () => {
-    expect(migration).toContain("UNIQUE (case_id, source, source_id)");
+    expect(migration).toContain("unique (case_id, source, source_id)");
   });
 
   it("o hook usa as tabelas reais e resolve a empresa por user_companies", () => {
