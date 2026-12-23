@@ -95,6 +95,8 @@ verify_jwt = false
 verify_jwt = false
 [functions.sso-provision]
 verify_jwt = true
+[functions.stix-taxii]
+verify_jwt = true
 [functions.slack-dlq-bulk-replay]
 verify_jwt = true
 [functions.slack-dlq-replay]
