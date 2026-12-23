@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, act, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import {
@@ -16,6 +17,7 @@ import {
   type FeatureFlag,
 } from "@/hooks/useFeatureFlagsPage";
 import { supabase } from "@/integrations/supabase/client";
+import FeatureFlagsPage from "@/pages/admin/FeatureFlagsPage";
 
 const { toastMock } = vi.hoisted(() => ({ toastMock: vi.fn() }));
 
@@ -175,6 +177,38 @@ describe("summarizeFlags", () => {
       enabled: 1,
       disabled: 1,
     });
+  });
+});
+
+describe("FeatureFlagsPage — aviso de flag sem consumidor", () => {
+  let flagRows: unknown[] = [];
+
+  beforeEach(() => {
+    flagRows = [];
+    vi.mocked(supabase.auth.getUser).mockResolvedValue({
+      data: { user: { id: "admin-1" } },
+      error: null,
+    } as never);
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: "company-1", error: null } as never);
+    vi.mocked(supabase.from).mockImplementation((() => {
+      const { builder } = makeBuilder({ data: flagRows, error: null });
+      return builder;
+    }) as never);
+  });
+
+  it("avisa que nenhuma tela le as flags quando existem flags cadastradas", async () => {
+    flagRows = [flag({ name: "new_dashboard" }), flag({ name: "mobile_app" })];
+    render(<FeatureFlagsPage />, { wrapper });
+    expect(
+      await screen.findByText("Nenhum ponto do app lê estas flags")
+    ).toBeInTheDocument();
+  });
+
+  it("nao avisa quando nao ha flag cadastrada", async () => {
+    flagRows = [];
+    render(<FeatureFlagsPage />, { wrapper });
+    await screen.findByText("Nenhuma flag cadastrada");
+    expect(screen.queryByText("Nenhum ponto do app lê estas flags")).not.toBeInTheDocument();
   });
 });
 
