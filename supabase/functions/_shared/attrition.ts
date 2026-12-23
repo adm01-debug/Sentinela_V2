@@ -54,7 +54,11 @@ export function diasDesde(ultimaAtividade: string | null, agora = Date.now()): n
   const data = new Date(ultimaAtividade);
   if (!Number.isFinite(data.getTime())) return null;
   const diaAtual = new Date(agora);
-  const meiaNoiteAtual = Date.UTC(diaAtual.getUTCFullYear(), diaAtual.getUTCMonth(), diaAtual.getUTCDate());
+  const meiaNoiteAtual = Date.UTC(
+    diaAtual.getUTCFullYear(),
+    diaAtual.getUTCMonth(),
+    diaAtual.getUTCDate()
+  );
   const meiaNoiteUltima = Date.UTC(data.getUTCFullYear(), data.getUTCMonth(), data.getUTCDate());
   const dias = Math.round((meiaNoiteAtual - meiaNoiteUltima) / (24 * 60 * 60 * 1000));
   return dias < 0 ? 0 : dias;
@@ -67,7 +71,8 @@ export function mesesDeCasa(admissao: string | null, agora = Date.now()): number
   if (!Number.isFinite(data.getTime())) return null;
   const hoje = new Date(agora);
   const meses =
-    (hoje.getUTCFullYear() - data.getUTCFullYear()) * 12 + (hoje.getUTCMonth() - data.getUTCMonth());
+    (hoje.getUTCFullYear() - data.getUTCFullYear()) * 12 +
+    (hoje.getUTCMonth() - data.getUTCMonth());
   if (hoje.getUTCDate() < data.getUTCDate()) return Math.max(0, meses - 1);
   return Math.max(0, meses);
 }
@@ -82,9 +87,9 @@ function metades(valores: readonly number[]): { primeira: number | null; segunda
 
 const RESUMO_POR_NIVEL: Record<AttritionLevel, string> = {
   low: "Sem sinal de saida nos dados do periodo.",
-  moderate: "Sinais iniciais de desengajamento: vale uma conversa antes que vire pedido de demissao.",
-  high:
-    "Risco alto de saida: engajamento, sobrecarga e afastamento apontam todos para o mesmo lado - trate como prioridade de retencao.",
+  moderate:
+    "Sinais iniciais de desengajamento: vale uma conversa antes que vire pedido de demissao.",
+  high: "Risco alto de saida: engajamento, sobrecarga e afastamento apontam todos para o mesmo lado - trate como prioridade de retencao.",
 };
 
 /**
@@ -140,7 +145,10 @@ export function assessAttritionRisk(sinais: AttritionSignals): AttritionAssessme
     });
   }
 
-  const score = Math.min(100, encontrados.reduce((soma, s) => soma + s.weight, 0));
+  const score = Math.min(
+    100,
+    encontrados.reduce((soma, s) => soma + s.weight, 0)
+  );
   const level: AttritionLevel = score >= 60 ? "high" : score >= 30 ? "moderate" : "low";
 
   return { level, score, signals: encontrados, summary: RESUMO_POR_NIVEL[level] };

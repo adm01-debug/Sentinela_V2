@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
 import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
 import { assessBurnout } from "../_shared/burnout.ts";
@@ -103,15 +103,17 @@ serve(async (req) => {
         JSON.stringify({
           patterns: [],
           burnout: assessBurnout([]),
-          attrition: riskFrom(assessAttritionRisk({
-            productivityFirstHalf: null,
-            productivityLastHalf: null,
-            productivityDeltaPct: null,
-            daysSinceLastActivity: null,
-            tenureMonths: mesesDeCasa(admissao),
-            longDays: 0,
-            weekendDays: 0,
-          })),
+          attrition: riskFrom(
+            assessAttritionRisk({
+              productivityFirstHalf: null,
+              productivityLastHalf: null,
+              productivityDeltaPct: null,
+              daysSinceLastActivity: null,
+              tenureMonths: mesesDeCasa(admissao),
+              longDays: 0,
+              weekendDays: 0,
+            })
+          ),
           message: "No activities found for analysis",
         }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -315,8 +317,7 @@ function riskFrom(avaliacao: AttritionAssessment) {
 
 /** Data de admissao do colaborador, pelo nome. Sem ficha, `null`. */
 async function buscarAdmissao(
-  // deno-lint-ignore no-explicit-any
-  supabase: any,
+  supabase: SupabaseClient,
   employeeName: string,
   scope: string | null
 ): Promise<string | null> {
@@ -335,8 +336,7 @@ async function buscarAdmissao(
  * quando o historico nao foi gravado.
  */
 async function gravarSnapshot(
-  // deno-lint-ignore no-explicit-any
-  supabase: any,
+  supabase: SupabaseClient,
   input: {
     companyId: string | null;
     employeeName: string;

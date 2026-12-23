@@ -49,12 +49,10 @@ Deno.test("sobrecarga, afastamento e ciclo de renovacao somam com a queda", () =
   });
   assertEquals(r.score, 100);
   assertEquals(r.level, "high");
-  assertEquals(r.signals.map((s) => s.id), [
-    "engagement_drop",
-    "overload",
-    "absence",
-    "tenure_cycle",
-  ]);
+  assertEquals(
+    r.signals.map((s) => s.id),
+    ["engagement_drop", "overload", "absence", "tenure_cycle"]
+  );
 });
 
 Deno.test("afastamento de 4 dias ainda nao conta", () => {
@@ -101,5 +99,8 @@ Deno.test("queda real na serie acende o sinal", () => {
     admissao: "2024-01-10",
     agora: AGORA,
   });
-  assertEquals(avaliacao.signals.some((s) => s.id === "engagement_drop"), true);
+  assertEquals(
+    avaliacao.signals.some((s) => s.id === "engagement_drop"),
+    true
+  );
 });
