@@ -3084,6 +3084,218 @@ export type Database = {
           },
         ];
       };
+      edr_acoes: {
+        Row: {
+          acao: string;
+          company_id: string;
+          console_id: string | null;
+          erro: string | null;
+          fornecedor: string;
+          host_id: string | null;
+          hostname: string;
+          id: string;
+          motivo: string | null;
+          respondida_em: string | null;
+          solicitada_em: string;
+          solicitada_por: string | null;
+          status: string;
+        };
+        Insert: {
+          acao: string;
+          company_id: string;
+          console_id?: string | null;
+          erro?: string | null;
+          fornecedor: string;
+          host_id?: string | null;
+          hostname: string;
+          id?: string;
+          motivo?: string | null;
+          respondida_em?: string | null;
+          solicitada_em?: string;
+          solicitada_por?: string | null;
+          status?: string;
+        };
+        Update: {
+          acao?: string;
+          company_id?: string;
+          console_id?: string | null;
+          erro?: string | null;
+          fornecedor?: string;
+          host_id?: string | null;
+          hostname?: string;
+          id?: string;
+          motivo?: string | null;
+          respondida_em?: string | null;
+          solicitada_em?: string;
+          solicitada_por?: string | null;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "edr_acoes_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "edr_acoes_console_id_fkey";
+            columns: ["console_id"];
+            isOneToOne: false;
+            referencedRelation: "edr_consoles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      edr_consoles: {
+        Row: {
+          ativo: boolean;
+          atualizado_em: string;
+          company_id: string;
+          config: Json;
+          criado_em: string;
+          criado_por: string | null;
+          dias_retroativos: number;
+          endpoint: string;
+          falhas_consecutivas: number;
+          fornecedor: string;
+          id: string;
+          nome: string;
+          pausado_ate: string | null;
+          permite_isolamento: boolean;
+          ultimo_erro: string | null;
+          ultimo_erro_em: string | null;
+          ultimo_sucesso_em: string | null;
+        };
+        Insert: {
+          ativo?: boolean;
+          atualizado_em?: string;
+          company_id: string;
+          config?: Json;
+          criado_em?: string;
+          criado_por?: string | null;
+          dias_retroativos?: number;
+          endpoint: string;
+          falhas_consecutivas?: number;
+          fornecedor: string;
+          id?: string;
+          nome: string;
+          pausado_ate?: string | null;
+          permite_isolamento?: boolean;
+          ultimo_erro?: string | null;
+          ultimo_erro_em?: string | null;
+          ultimo_sucesso_em?: string | null;
+        };
+        Update: {
+          ativo?: boolean;
+          atualizado_em?: string;
+          company_id?: string;
+          config?: Json;
+          criado_em?: string;
+          criado_por?: string | null;
+          dias_retroativos?: number;
+          endpoint?: string;
+          falhas_consecutivas?: number;
+          fornecedor?: string;
+          id?: string;
+          nome?: string;
+          pausado_ate?: string | null;
+          permite_isolamento?: boolean;
+          ultimo_erro?: string | null;
+          ultimo_erro_em?: string | null;
+          ultimo_sucesso_em?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "edr_consoles_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      edr_deteccoes: {
+        Row: {
+          bruto: Json;
+          company_id: string;
+          console_id: string | null;
+          correlacionada: boolean;
+          fornecedor: string;
+          host_id: string | null;
+          hostname: string;
+          id: string;
+          id_externo: string;
+          importada_em: string;
+          ip_destino: string | null;
+          ip_origem: string | null;
+          motivo_correlacao: string | null;
+          ocorrida_em: string;
+          severidade: string;
+          severidade_caso: string;
+          tecnica_mitre: string | null;
+          titulo: string;
+          violacao_ids: string[];
+        };
+        Insert: {
+          bruto?: Json;
+          company_id: string;
+          console_id?: string | null;
+          correlacionada?: boolean;
+          fornecedor: string;
+          host_id?: string | null;
+          hostname: string;
+          id?: string;
+          id_externo: string;
+          importada_em?: string;
+          ip_destino?: string | null;
+          ip_origem?: string | null;
+          motivo_correlacao?: string | null;
+          ocorrida_em: string;
+          severidade: string;
+          severidade_caso: string;
+          tecnica_mitre?: string | null;
+          titulo: string;
+          violacao_ids?: string[];
+        };
+        Update: {
+          bruto?: Json;
+          company_id?: string;
+          console_id?: string | null;
+          correlacionada?: boolean;
+          fornecedor?: string;
+          host_id?: string | null;
+          hostname?: string;
+          id?: string;
+          id_externo?: string;
+          importada_em?: string;
+          ip_destino?: string | null;
+          ip_origem?: string | null;
+          motivo_correlacao?: string | null;
+          ocorrida_em?: string;
+          severidade?: string;
+          severidade_caso?: string;
+          tecnica_mitre?: string | null;
+          titulo?: string;
+          violacao_ids?: string[];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "edr_deteccoes_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "edr_deteccoes_console_id_fkey";
+            columns: ["console_id"];
+            isOneToOne: false;
+            referencedRelation: "edr_consoles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       employee_devices: {
         Row: {
           agent_key_id: string | null;
@@ -11253,6 +11465,24 @@ export type Database = {
           rpo_minutes: number;
           rto_minutes: number;
           service: string;
+        }[];
+      };
+      edr_resumo: {
+        Args: { p_company_id: string; p_desde: string };
+        Returns: {
+          total: number;
+          criticas: number;
+          correlacionadas: number;
+          hosts: number;
+        }[];
+      };
+      edr_violacoes_correlacionaveis: {
+        Args: { p_company_id: string; p_de: string; p_ate: string };
+        Returns: {
+          id: string;
+          device: string | null;
+          ip_address: string | null;
+          created_at: string;
         }[];
       };
       evidence_manifest_for: { Args: { p_export_id: string }; Returns: string };
