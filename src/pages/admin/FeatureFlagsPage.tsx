@@ -1,6 +1,7 @@
 import {
   AlertTriangle,
   Flag,
+  Info,
   Loader2,
   Pencil,
   Plus,
@@ -164,6 +165,19 @@ export default function FeatureFlagsPage() {
             </div>
           </CardHeader>
           <CardContent className="p-0">
+            {page.flags.length > 0 && (
+              <div className="border-b p-4">
+                <Alert>
+                  <Info className="h-4 w-4" />
+                  <AlertTitle>Nenhum ponto do app lê estas flags</AlertTitle>
+                  <AlertDescription>
+                    O app carrega as flags, mas nenhuma tela consulta o valor: ligar ou desligar
+                    aqui não muda o que o usuário vê. Só as flags que algum componente precisa vão
+                    ter efeito real.
+                  </AlertDescription>
+                </Alert>
+              </div>
+            )}
             {page.visibleFlags.length === 0 ? (
               <div className="p-6">
                 <EmptyState
