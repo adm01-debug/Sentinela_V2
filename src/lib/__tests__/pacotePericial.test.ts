@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
+import { webcrypto } from "node:crypto";
 import { inflateSync } from "node:zlib";
+
+// jsdom nao expoe crypto.subtle; o navegador real expoe. Mesmo padrao do
+// src/test/lgpd-flow.test.ts.
+if (!globalThis.crypto?.subtle) {
+  Object.defineProperty(globalThis, "crypto", { value: webcrypto, configurable: true });
+}
+
 import {
   calcularDigestDoConjunto,
   crc32,

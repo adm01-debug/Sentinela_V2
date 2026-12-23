@@ -296,5 +296,5 @@ export function gerarZip(arquivos: { nome: string; conteudo: string }[]): Blob {
   dv.setUint32(16, offset, true);
   partes.push(fim);
 
-  return new Blob([concatenar(partes)], { type: "application/zip" });
+  return new Blob([concatenar(partes) as BlobPart], { type: "application/zip" });
 }
