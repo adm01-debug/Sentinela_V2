@@ -87,6 +87,7 @@ const ScreenCapturePrivacyPage = lazy(() => import("@/pages/admin/ScreenCaptureP
 const BenchmarkingPage = lazy(() => import("@/pages/admin/BenchmarkingPage"));
 const ProcessMiningPage = lazy(() => import("@/pages/admin/ProcessMiningPage"));
 const IntegrationMiningPage = lazy(() => import("@/pages/admin/IntegrationMiningPage"));
+const SentimentPage = lazy(() => import("@/pages/admin/SentimentPage"));
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
 const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
 const SIEMPage = lazy(() => import("@/pages/admin/SIEMPage"));
@@ -510,6 +511,17 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <IntegrationMiningPage />
+              </AdminGuard>
+            }
+          />
+          {/* Sentimento: as RPCs collaboration_sentiment* sao SECURITY DEFINER
+              filtradas por p_company_id, e so `authenticated` executa (anon
+              revogado). Nao ha texto de conversa: le metadado estruturado. */}
+          <Route
+            path={ROUTES.ADMIN_SENTIMENT}
+            element={
+              <AdminGuard>
+                <SentimentPage />
               </AdminGuard>
             }
           />
