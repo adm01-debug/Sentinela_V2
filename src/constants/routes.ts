@@ -73,6 +73,7 @@ export const ROUTES = {
   ADMIN_SSO: "/admin/sso",
   ADMIN_BENCHMARKING: "/admin/benchmarking",
   ADMIN_PROCESS_MINING: "/admin/process-mining",
+  ADMIN_COACHING: "/admin/coaching",
   ADMIN_FONTES_SINCRONIZACAO: "/admin/fontes-sincronizacao",
 
   // Organization routes
@@ -130,6 +131,7 @@ export const ADMIN_ROUTES = [
   ROUTES.ADMIN_FORENSICS,
   ROUTES.ADMIN_BENCHMARKING,
   ROUTES.ADMIN_PROCESS_MINING,
+  ROUTES.ADMIN_COACHING,
 ] as const;
 
 export const SETTINGS_ROUTES = [

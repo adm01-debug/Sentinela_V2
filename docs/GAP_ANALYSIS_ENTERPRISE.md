@@ -68,7 +68,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 - ✅ Benchmarking entre equipes/departamentos — `/admin/benchmarking` (tela + wiring test).
 - ✅ Burnout detection — `supabase/functions/_shared/burnout.ts` (`assessBurnout`) soma três sinais: jornada ≥10h em ≥50% dos dias (40), trabalho em fim de semana (25) e queda de produtividade ≥10% entre as metades do período (35). Nível `high ≥60` / `moderate ≥30`, devolvido pela edge `behavior-pattern` e exibido no `BurnoutCard` dentro do `BehaviorPatternsPanel`. Testes: `burnout_test.ts` (7 casos) e `BehaviorPatternsPanel.test.tsx`.
 - ✅ Focus time analytics (blocos de trabalho profundo) — `FocusTimePage` + `focus-time-wiring.test.ts`.
-- ⬜ Coaching automatizado com nudges contextuais.
+- ✅ Coaching automatizado com nudges contextuais — `supabase/functions/_shared/coaching.ts` (`montarNudges`) le os tres sinais que o produto ja mede: burnout (pausa), quebra de foco (foco) e risco de saida / 1:1 atrasado (conversa). A edge `coaching-nudge` grava em `coaching_nudges` (RLS por empresa) sem repetir o mesmo empurrao, e `/admin/coaching` (`CoachingNudgesPage`) mostra com prioridade, filtra por estado e permite marcar como tratado. Testes: `coaching_test.ts` (9 casos) e `coaching-nudges-wiring.test.ts` (8 casos).
 - ⬜ Integration mining (Slack, Teams, Jira, Salesforce, O365) — nenhuma referência a esses conectores.
 - ✅ ROI calculator por aplicação/licença — `ProcessMiningPage` + `useFinops`.
 

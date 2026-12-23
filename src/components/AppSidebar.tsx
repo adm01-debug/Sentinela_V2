@@ -46,6 +46,7 @@ import {
   FileSymlink,
   Lock,
   Gauge,
+  HeartPulse,
   Keyboard,
   Crosshair,
   FileKey,
@@ -215,6 +216,7 @@ const navSections: NavSection[] = [
       { icon: Fingerprint, labelKey: "Analise de Comportamento (UEBA)", path: "/admin/ueba" },
       { icon: BarChart3, labelKey: "Benchmarking Setorial", path: "/admin/benchmarking" },
       { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
+      { icon: HeartPulse, labelKey: "Coaching e Nudges", path: "/admin/coaching" },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,
