@@ -82,8 +82,11 @@ function pesoTomDeclarado(tom: string | null | undefined): number {
  * dominar a media (um evento com 5 reacoes negativas nao deve zerar o mes).
  */
 export function pontuarEvento(sinais: SinaisDeTom): number | null {
+  // Reacao que nao esta em nenhuma das listas (ex.: "eyes") nao carrega tom:
+  // contar a sua presenca como sinal faria um evento sem informacao virar
+  // "neutro". O que conta e o PESO, nao a quantidade.
   const temSinal =
-    (sinais.reacoes?.length ?? 0) > 0 ||
+    pesoReacao(sinais.reacoes) !== 0 ||
     pesoTomDeclarado(sinais.tom_declarado) !== 0 ||
     sinais.prazo_estourado === true ||
     sinais.bloqueio === true ||
