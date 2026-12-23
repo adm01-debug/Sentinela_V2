@@ -166,14 +166,17 @@ CREATE POLICY "collaboration_settings_admin" ON public.collaboration_settings
     AND public.has_role(auth.uid(), 'admin'::app_role)
   );
 
+-- O Supabase aplica DEFAULT PRIVILEGES que concedem ALL em toda tabela nova
+-- para anon/authenticated/service_role. Por isso o GRANT abaixo NAO basta para
+-- limitar escrita: e preciso REVOGAR antes e reconceder so o necessario.
+REVOKE ALL ON public.collaboration_connectors FROM anon, authenticated;
+REVOKE ALL ON public.collaboration_events     FROM anon, authenticated;
+REVOKE ALL ON public.collaboration_settings   FROM anon, authenticated;
+
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.collaboration_connectors TO authenticated;
+-- Evento e escrita apenas por service_role (edge do conector). Usuario le.
 GRANT SELECT ON public.collaboration_events TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.collaboration_settings TO authenticated;
-
--- `anon` nunca le evento de colaboracao.
-REVOKE ALL ON public.collaboration_events FROM anon;
-REVOKE ALL ON public.collaboration_connectors FROM anon;
-REVOKE ALL ON public.collaboration_settings FROM anon;
 
 -- ---------------------------------------------------------------------------
 -- 6) Settings com fallback: chamada sem linha devolve o padrao.
