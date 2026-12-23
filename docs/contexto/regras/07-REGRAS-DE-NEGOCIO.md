@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `edf13c22f8` · branch `main` · 2026-12-23 00:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35780190a0` · branch `main` · 2026-12-23 00:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1087,6 +1087,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | DSAR_TYPES | { value: "access", label: "Acesso aos meus dados", artigo: "art. 18, II" }, { value: "portability", label: "Portabilidade", artigo: "art. 18, V" }, { value: "erasure", label: "Eliminação dos meus dados", artigo: "art. 18, VI" }, { value: "rectification", label: "Correção de dados", artigo: "art. 18, … | `src/hooks/useDsarRequests.ts` |
 | PeriodoPontos | 7 \| 30 \| all | `src/hooks/useEmployeeGamification.ts` |
 | SituacaoAtribuicao | vigente \| futura \| encerrada \| substituida | `src/hooks/useEmployeeSchedules.ts` |
+| SEVERIDADES_VIOLACAO | "critical", "high", "medium", "low" | `src/hooks/useEmployeeViolations.ts` |
 | ExportFormat | csv \| excel \| pdf \| json | `src/hooks/useExport.ts` |
 | FeedbackCategory | geral \| bug \| sugestao \| elogio | `src/hooks/useFeedback.ts` |
 | TransferVerdict | allowed \| blocked \| flagged | `src/hooks/useFileTransfers.ts` |
@@ -3158,7 +3159,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2561 testes em 217 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2567 testes em 218 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3270,6 +3271,7 @@ _nenhum item encontrado_
 | `desktop-agent/src/services/recordingConsent.test.ts` | 6 | consentimento da gravacao de tela · aceita quando o nome foi informado e a caixa marcada · nao grava aceite sem caixa marcada · nao grava aceite sem nome utilizavel … |
 | `src/components/ui/__tests__/button-loading.test.tsx` | 6 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  · paginas sem spinner montado a mao no botao … |
 | `src/hooks/__tests__/useAlert.test.tsx` | 6 | useAlert · mostra o alerta e o remove sozinho ao fim da duracao · duracao zero mantem o alerta na tela ate ser dispensado · descartar antes do prazo cancela o timer pendente … |
+| `src/hooks/__tests__/useEmployeeViolations.test.tsx` | 6 | useEmployeeViolations · filtra security_violations pelo nome do colaborador · não consulta enquanto o nome do colaborador não chegou · propaga o erro da RLS em vez de fingir lista vazia … |
 | `src/hooks/__tests__/useWorker.test.tsx` | 6 | useWorker / useWorkerFn · useWorker libera o loading quando o Worker falha · useWorker entrega o resultado e sai do loading no sucesso · useWorkerFn rejeita em vez de pendurar a Promise quando o Worker falha … |
 | `src/pages/__tests__/Employees.test.tsx` | 6 | EmployeesPage · renders correctly · navigates to create page on button click · abre o dialog de edicao quando isEditOpen esta ligado … |
 | `src/services/__tests__/webhookService.test.ts` | 6 | webhookService · testWebhook envia event_type porque a edge recusa sem ele · testWebhook devolve o resultado da entrega · testWebhook troca a mensagem generica pelo motivo que a edge devolveu … |

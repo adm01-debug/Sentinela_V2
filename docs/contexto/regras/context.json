@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "edf13c22f8d2a7100432cdde533a7383d0cebc1d",
+  "sha": "35780190a0b7405dfa728753b65ddc701a3465b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-23 00:34 UTC",
-  "files_total": 1865,
-  "code_files": 1501,
-  "code_lines": 243427
+  "generated_at": "2026-12-23 00:51 UTC",
+  "files_total": 1868,
+  "code_files": 1504,
+  "code_lines": 243731
  },
  "version": "1.3.2",
- "facts_hash": "c3279d213359190a",
+ "facts_hash": "81d085d159cf2ee0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 744,
-   ".tsx": 497,
+   ".ts": 745,
+   ".tsx": 499,
    ".sql": 206,
    ".mjs": 40,
    ".py": 6,
@@ -32091,7 +32091,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 122
+    "deps_count": 124
    },
    {
     "path": "ROUTES.HELP",
@@ -35055,7 +35055,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 257,
+  "components_count": 258,
   "hooks": [
    {
     "name": "useContacts",
@@ -35424,6 +35424,10 @@
    {
     "name": "useRemoveEmployeeSchedule",
     "file": "src/hooks/useEmployeeSchedules.ts"
+   },
+   {
+    "name": "useEmployeeViolations",
+    "file": "src/hooks/useEmployeeViolations.ts"
    },
    {
     "name": "useEmployees",
@@ -36939,8 +36943,8 @@
   },
   {
    "module": "src/components",
-   "files": 257,
-   "lines": 35597,
+   "files": 258,
+   "lines": 35738,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -37213,8 +37217,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 182,
-   "lines": 30500,
+   "files": 184,
+   "lines": 30655,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37474,6 +37478,7 @@
     "src/hooks/useEmployeeDetailPage.ts",
     "src/hooks/useEmployeeGamification.ts",
     "src/hooks/useEmployeeSchedules.ts",
+    "src/hooks/useEmployeeViolations.ts",
     "src/hooks/useEmployees.ts",
     "src/hooks/useEmployeesPage.ts",
     "src/hooks/useEvidenceExports.ts",
@@ -37492,8 +37497,7 @@
     "src/hooks/useGeofenceDashboardStats.ts",
     "src/hooks/useGeofenceEvents.ts",
     "src/hooks/useGeofenceOccupancy.ts",
-    "src/hooks/useGeofencePositionCheck.ts",
-    "src/hooks/useGeofenceViolations.ts"
+    "src/hooks/useGeofencePositionCheck.ts"
    ]
   },
   {
@@ -37673,7 +37677,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 37122,
+   "lines": 37130,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -39992,6 +39996,7 @@
      "src/hooks/useDashboard.ts",
      "src/hooks/useDeviceStats.ts",
      "src/hooks/useEmployeeDetailPage.ts",
+     "src/hooks/useEmployeeViolations.ts",
      "src/hooks/useMitreMappingPage.ts",
      "src/hooks/useProductivityComparison.ts",
      "src/hooks/useRecordingSessions.ts",
@@ -44136,6 +44141,11 @@
     "file": "src/hooks/useEmployeeSchedules.ts",
     "name": "SituacaoAtribuicao",
     "values": "vigente | futura | encerrada | substituida"
+   },
+   {
+    "file": "src/hooks/useEmployeeViolations.ts",
+    "name": "SEVERIDADES_VIOLACAO",
+    "values": "\"critical\", \"high\", \"medium\", \"low\""
    },
    {
     "file": "src/hooks/useExport.ts",
@@ -66553,6 +66563,30 @@
    {
     "file": "src/hooks/__tests__/useDebounce.test.ts",
     "name": "cancelar o timer anterior evita propagar valor intermediario"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmployeeViolations.test.tsx",
+    "name": "useEmployeeViolations"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmployeeViolations.test.tsx",
+    "name": "filtra security_violations pelo nome do colaborador"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmployeeViolations.test.tsx",
+    "name": "não consulta enquanto o nome do colaborador não chegou"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmployeeViolations.test.tsx",
+    "name": "propaga o erro da RLS em vez de fingir lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmployeeViolations.test.tsx",
+    "name": "countBySeverity"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmployeeViolations.test.tsx",
+    "name": "conta por severidade e ignora valor desconhecido"
    },
    {
     "file": "src/hooks/__tests__/useExport.test.ts",
@@ -97266,6 +97300,13 @@
     }
    ]
   },
+  "src/components/employees/EmployeeViolationsTab.tsx": {
+   "path": "src/components/employees/EmployeeViolationsTab.tsx",
+   "lines": 141,
+   "exports": [
+    "function EmployeeViolationsTab"
+   ]
+  },
   "src/components/employees/index.ts": {
    "path": "src/components/employees/index.ts",
    "lines": 6
@@ -102433,6 +102474,44 @@
     "useEmployeeSchedules",
     "useAssignEmployeeSchedule",
     "useRemoveEmployeeSchedule"
+   ]
+  },
+  "src/hooks/useEmployeeViolations.ts": {
+   "path": "src/hooks/useEmployeeViolations.ts",
+   "lines": 55,
+   "exports": [
+    "interface EmployeeViolation",
+    "const SEVERIDADES_VIOLACAO",
+    "type SeverityKey",
+    "function countBySeverity",
+    "function useEmployeeViolations"
+   ],
+   "tables": [
+    {
+     "table": "security_violations",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "security_violations": [
+     "created_at",
+     "description",
+     "employee_name",
+     "id",
+     "policy_name",
+     "severity",
+     "status",
+     "violation_type"
+    ]
+   },
+   "enums": [
+    {
+     "name": "SEVERIDADES_VIOLACAO",
+     "values": "\"critical\", \"high\", \"medium\", \"low\""
+    }
+   ],
+   "hooks": [
+    "useEmployeeViolations"
    ]
   },
   "src/hooks/useEmployees.ts": {
@@ -108627,6 +108706,19 @@
     "cancelar o timer anterior evita propagar valor intermediario"
    ]
   },
+  "src/hooks/__tests__/useEmployeeViolations.test.tsx": {
+   "path": "src/hooks/__tests__/useEmployeeViolations.test.tsx",
+   "lines": 100,
+   "is_test": true,
+   "tests": [
+    "useEmployeeViolations",
+    "filtra security_violations pelo nome do colaborador",
+    "não consulta enquanto o nome do colaborador não chegou",
+    "propaga o erro da RLS em vez de fingir lista vazia",
+    "countBySeverity",
+    "conta por severidade e ignora valor desconhecido"
+   ]
+  },
   "src/hooks/__tests__/useExport.test.ts": {
    "path": "src/hooks/__tests__/useExport.test.ts",
    "lines": 43,
@@ -110192,7 +110284,7 @@
   },
   "src/pages/EmployeeDetailPage.tsx": {
    "path": "src/pages/EmployeeDetailPage.tsx",
-   "lines": 321,
+   "lines": 329,
    "exports": [
     "function EmployeeDetailPage"
    ],
@@ -130516,10 +130608,31 @@
   }
  },
  "git": {
-  "sha": "edf13c22f8d2a7100432cdde533a7383d0cebc1d",
+  "sha": "35780190a0b7405dfa728753b65ddc701a3465b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "35780190a",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(colaborador): aba de infracoes de seguranca no detalhe do colaborador (#854)",
+    "files": [
+     "src/components/employees/EmployeeViolationsTab.tsx",
+     "src/hooks/__tests__/useEmployeeViolations.test.tsx",
+     "src/hooks/useEmployeeViolations.ts",
+     "src/pages/EmployeeDetailPage.tsx"
+    ]
+   },
+   {
+    "sha": "5b4dce311",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): veredito dos 12 orfaos restantes do baseline (#855)",
+    "files": [
+     "docs/pendencias/_linha-de-base.md"
+    ]
+   },
    {
     "sha": "edf13c22f",
     "date": "2026-12-22",
@@ -130841,26 +130954,6 @@
      "supabase/functions/_shared/lgpdPurge_test.ts",
      "supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql"
     ]
-   },
-   {
-    "sha": "f42950793",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore(hooks): remove o useSkipLinks duplicado que ficava sombreado (#796)",
-    "files": [
-     "src/hooks/useSkipLinks.tsx"
-    ]
-   },
-   {
-    "sha": "4b0ff1913",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat: liga contatos da empresa e tecnicas do produto na tela de sincronizacao (#786)",
-    "files": [
-     "src/hooks/useFontesEspelho.ts",
-     "src/pages/FontesSincronizacaoPage.tsx",
-     "src/test/fontes-sincronizacao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -130874,7 +130967,7 @@
    ],
    [
     "docs/pendencias/_linha-de-base.md",
-    5
+    6
    ],
    [
     "docs/auditoria/bitrix24-dependencias.md",
@@ -130917,6 +131010,22 @@
     2
    ],
    [
+    "src/components/employees/EmployeeViolationsTab.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useEmployeeViolations.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useEmployeeViolations.ts",
+    1
+   ],
+   [
+    "src/pages/EmployeeDetailPage.tsx",
+    1
+   ],
+   [
     "ESTADO_ATUAL.md",
     1
    ],
@@ -130926,22 +131035,6 @@
    ],
    [
     "docs/agentes/banco.md",
-    1
-   ],
-   [
-    "docs/prod-readiness.md",
-    1
-   ],
-   [
-    "src/test/supabase-integration.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/delete-user-data/behavior_test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql",
     1
    ]
   ]

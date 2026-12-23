@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `edf13c22f8` · branch `main` · 2026-12-23 00:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35780190a0` · branch `main` · 2026-12-23 00:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -283,6 +283,7 @@
 | `DSAR_TYPES` (TS) | { value: "access", label: "Acesso aos meus dados", artigo: "art. 18, II" }, { value: "portability", label: "Portabilidade", artigo: "art. 18, V" }, { value: "erasure", label: "Eliminação dos meus dados", artigo: "art. 18, VI" }, { value: "rectification", label: "Correção de dados", artigo: "art. 18, … |  | `src/hooks/useDsarRequests.ts` |
 | `PeriodoPontos` (TS) | 7 \| 30 \| all |  | `src/hooks/useEmployeeGamification.ts` |
 | `SituacaoAtribuicao` (TS) | vigente \| futura \| encerrada \| substituida |  | `src/hooks/useEmployeeSchedules.ts` |
+| `SEVERIDADES_VIOLACAO` (TS) | "critical", "high", "medium", "low" |  | `src/hooks/useEmployeeViolations.ts` |
 | `ExportFormat` (TS) | csv \| excel \| pdf \| json |  | `src/hooks/useExport.ts` |
 | `FeedbackCategory` (TS) | geral \| bug \| sugestao \| elogio |  | `src/hooks/useFeedback.ts` |
 | `TransferVerdict` (TS) | allowed \| blocked \| flagged |  | `src/hooks/useFileTransfers.ts` |
@@ -306,8 +307,7 @@
 | `SiemOutboxStatus` (TS) | pending \| sent \| failed \| dead_letter |  | `src/hooks/useSIEMPage.ts` |
 | `ConnectorHealth` (TS) | active \| paused \| failing \| inactive |  | `src/hooks/useSIEMPage.ts` |
 | `SEVERITY_OPTIONS` (TS) | { value: "low", label: "Baixa" }, { value: "medium", label: "Média" }, { value: "high", label: "Alta" }, { value: "critical", label: "Crítica" }, |  | `src/hooks/useSIEMPage.ts` |
-| `RiskLevel` (TS) | low \| medium \| high \| critical |  | `src/hooks/useSecurityPosture.ts` |
-| … +176 linhas — lista completa em `context.json` | | | |
+| … +177 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
