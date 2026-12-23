@@ -1,8 +1,14 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
 import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
 import { assessBurnout } from "../_shared/burnout.ts";
+import {
+  assessAttritionRisk,
+  attritionSignalsFromSeries,
+  mesesDeCasa,
+  type AttritionAssessment,
+} from "../_shared/attrition.ts";
 import {
   compararSemanas,
   diaDaSemanaLocal,
@@ -77,6 +83,10 @@ serve(async (req) => {
     const analysisPeriod = periodo.dias;
     const since = inicioDaJanela(analysisPeriod);
 
+    // Risco de saida depende do tempo de casa; sem a ficha do colaborador ele
+    // sai so com os sinais de comportamento.
+    const admissao = employeeName ? await buscarAdmissao(supabase, employeeName, scope) : null;
+
     // Fetch activities
     let query = supabase.from("keystroke_logs").select("*").gte("recorded_at", since);
     if (employeeName) query = query.eq("employee_name", employeeName);
@@ -93,6 +103,17 @@ serve(async (req) => {
         JSON.stringify({
           patterns: [],
           burnout: assessBurnout([]),
+          attrition: riskFrom(
+            assessAttritionRisk({
+              productivityFirstHalf: null,
+              productivityLastHalf: null,
+              productivityDeltaPct: null,
+              daysSinceLastActivity: null,
+              tenureMonths: mesesDeCasa(admissao),
+              longDays: 0,
+              weekendDays: 0,
+            })
+          ),
           message: "No activities found for analysis",
         }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -223,16 +244,48 @@ serve(async (req) => {
       });
     }
 
+    const burnout = assessBurnout(
+      dailyAverages.map((d) => ({
+        day: d.day,
+        activeHours: d.activeHours,
+        productivity: d.avg,
+      }))
+    );
+
+    const ultimaAtividade = activities.reduce<string | null>((ultimo, a) => {
+      const ts = a.recorded_at ?? a.created_at;
+      if (!ts) return ultimo;
+      return !ultimo || ts > ultimo ? ts : ultimo;
+    }, null);
+
+    const { avaliacao: attrition } = attritionSignalsFromSeries({
+      productividadePorDia: dailyAverages.map((d) => d.avg),
+      longDays: burnout.longDays,
+      weekendDays: burnout.weekendDays,
+      ultimaAtividade,
+      admissao,
+    });
+
+    const risk = riskFrom(attrition);
+    // Grava sempre que ha colaborador identificado e empresa no escopo: sem
+    // historico, a analise de hoje nao conversa com a de ontem.
+    if (employeeName && scope) {
+      await gravarSnapshot(supabase, {
+        companyId: scope.startsWith("company_id.eq.") ? scope.slice("company_id.eq.".length) : null,
+        employeeName,
+        level: attrition.level,
+        score: attrition.score,
+        signals: attrition.signals,
+        analysisPeriod,
+        activitiesAnalyzed: activities.length,
+      });
+    }
+
     return new Response(
       JSON.stringify({
         patterns,
-        burnout: assessBurnout(
-          dailyAverages.map((d) => ({
-            day: d.day,
-            activeHours: d.activeHours,
-            productivity: d.avg,
-          }))
-        ),
+        burnout,
+        attrition: risk,
         metadata: {
           employeeName,
           analysisPeriod,
@@ -251,3 +304,67 @@ serve(async (req) => {
     });
   }
 });
+
+/** Resposta de risco que vai para a tela (espelha o tipo do hook). */
+function riskFrom(avaliacao: AttritionAssessment) {
+  return {
+    level: avaliacao.level,
+    score: avaliacao.score,
+    signals: avaliacao.signals,
+    summary: avaliacao.summary,
+  };
+}
+
+/** Data de admissao do colaborador, pelo nome. Sem ficha, `null`. */
+async function buscarAdmissao(
+  supabase: SupabaseClient,
+  employeeName: string,
+  scope: string | null
+): Promise<string | null> {
+  const { data } = await withCompanyScope(
+    supabase.from("employees").select("hire_date").eq("name", employeeName).limit(1),
+    scope
+  );
+  const linha = (data ?? [])[0] as { hire_date?: string | null } | undefined;
+  return linha?.hire_date ?? null;
+}
+
+/**
+ * Grava a avaliacao em `attrition_risk_snapshots`.
+ *
+ * Falha de escrita nao pode derrubar a analise: o painel mostra o risco mesmo
+ * quando o historico nao foi gravado.
+ */
+async function gravarSnapshot(
+  supabase: SupabaseClient,
+  input: {
+    companyId: string | null;
+    employeeName: string;
+    level: string;
+    score: number;
+    signals: unknown;
+    analysisPeriod: number;
+    activitiesAnalyzed: number;
+  }
+): Promise<void> {
+  if (!input.companyId) return;
+
+  const { data: funcionario } = await supabase
+    .from("employees")
+    .select("id")
+    .eq("name", input.employeeName)
+    .limit(1);
+  const employeeId = (funcionario ?? [])[0]?.id as string | undefined;
+  if (!employeeId) return;
+
+  await supabase.from("attrition_risk_snapshots").insert({
+    company_id: input.companyId,
+    employee_id: employeeId,
+    employee_name: input.employeeName,
+    level: input.level,
+    score: input.score,
+    signals: input.signals,
+    analysis_period_days: input.analysisPeriod,
+    activities_analyzed: input.activitiesAnalyzed,
+  });
+}
