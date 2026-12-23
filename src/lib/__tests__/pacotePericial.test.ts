@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
 import { webcrypto } from "node:crypto";
 import { inflateSync } from "node:zlib";
+import { describe, expect, it } from "vitest";
 
 // jsdom nao expoe crypto.subtle; o navegador real expoe. Mesmo padrao do
 // src/test/lgpd-flow.test.ts.
