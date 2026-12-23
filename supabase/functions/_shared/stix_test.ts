@@ -35,11 +35,19 @@ Deno.test("ip valido vira ipv4-addr e e normalizado", () => {
 
 Deno.test("ip que nao identifica ativo e recusado", () => {
   // Publicar 127.0.0.1 como IOC faz todo consumidor casar com tudo.
-  for (const ruim of ["127.0.0.1", "0.0.0.0", "255.255.255.255", "169.254.1.1", "999.1.1.1", "abc", "", null]) {
+  for (const ruim of [
+    "127.0.0.1",
+    "0.0.0.0",
+    "255.255.255.255",
+    "169.254.1.1",
+    "999.1.1.1",
+    "abc",
+    "",
+    null,
+  ]) {
     assertEquals(observavelDeIp(ruim), null, `deveria recusar ${ruim}`);
   }
 });
-
 
 Deno.test("host com tld publico vira domain-name, nome de maquina vira hostname", () => {
   assertEquals(observavelDeHost("exemplo.com")?.tipo, "domain-name");

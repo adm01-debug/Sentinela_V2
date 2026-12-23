@@ -91,7 +91,9 @@ serve(async (req: Request) => {
 
     const { data: config } = await admin
       .from("threat_intel_settings")
-      .select("company_id, collection_alias, collection_descricao, dias_padrao, compartilhamento_ativo, atualizado_em")
+      .select(
+        "company_id, collection_alias, collection_descricao, dias_padrao, compartilhamento_ativo, atualizado_em"
+      )
       .eq("company_id", companyId)
       .maybeSingle();
 
@@ -116,7 +118,13 @@ serve(async (req: Request) => {
     }
 
     if (!config?.compartilhamento_ativo) {
-      return erroTaxii(403, "Forbidden", "compartilhamento desativado pelo admin", agora, corsHeaders);
+      return erroTaxii(
+        403,
+        "Forbidden",
+        "compartilhamento desativado pelo admin",
+        agora,
+        corsHeaders
+      );
     }
 
     const janela = janelaDe(url.searchParams, config?.dias_padrao ?? 30, agora);
@@ -189,4 +197,3 @@ function json(corpo: unknown, agora: Date, headers: Record<string, string>): Res
     },
   });
 }
-

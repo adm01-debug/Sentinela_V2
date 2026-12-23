@@ -42,7 +42,8 @@ export interface IndicadorStix {
 }
 
 const IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
-const HOSTNAME = /^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)*$/;
+const HOSTNAME =
+  /^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)*$/;
 
 /**
  * Um campo virou observavel? So o que o consumidor consegue correlacionar.
@@ -232,7 +233,6 @@ export function montarBundle(violacoes: ViolacaoParaStix[], agora: string): Bund
 
 /** Quantas violacoes ficaram fora por nao terem observavel — o operador precisa saber. */
 export function semObservavel(violacoes: ViolacaoParaStix[]): number {
-  return violacoes.filter(
-    (v) => !observavelDeIp(v.ip_address) && !observavelDeHost(v.device)
-  ).length;
+  return violacoes.filter((v) => !observavelDeIp(v.ip_address) && !observavelDeHost(v.device))
+    .length;
 }

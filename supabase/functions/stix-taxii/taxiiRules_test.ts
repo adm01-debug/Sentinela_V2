@@ -20,9 +20,18 @@ Deno.test("parse de rota em todas as formas", () => {
   assertEquals(rotaTaxii("/stix-taxii/"), { tipo: "raiz" });
   assertEquals(rotaTaxii("/stix-taxii/collections"), { tipo: "collections" });
   const id = collectionDe(EMPRESA);
-  assertEquals(rotaTaxii(`/stix-taxii/collections/${id}`), { tipo: "collection", collectionId: id });
-  assertEquals(rotaTaxii(`/stix-taxii/collections/${id}/objects`), { tipo: "objects", collectionId: id });
-  assertEquals(rotaTaxii(`/stix-taxii/collections/${id}/manifest`), { tipo: "manifest", collectionId: id });
+  assertEquals(rotaTaxii(`/stix-taxii/collections/${id}`), {
+    tipo: "collection",
+    collectionId: id,
+  });
+  assertEquals(rotaTaxii(`/stix-taxii/collections/${id}/objects`), {
+    tipo: "objects",
+    collectionId: id,
+  });
+  assertEquals(rotaTaxii(`/stix-taxii/collections/${id}/manifest`), {
+    tipo: "manifest",
+    collectionId: id,
+  });
   assertEquals(rotaTaxii(`/stix-taxii/collections/${id}/objects/indicator--abc`), {
     tipo: "objeto",
     collectionId: id,
@@ -34,7 +43,9 @@ Deno.test("rota invalida nao cai em objects por acidente", () => {
   // Um id de collection invalido nao pode virar "liste tudo".
   assertEquals(rotaTaxii("/stix-taxii/collections/xx/objects"), { tipo: "desconhecida" });
   assertEquals(rotaTaxii("/stix-taxii/collections"), { tipo: "collections" });
-  assertEquals(rotaTaxii(`/stix-taxii/collections/${collectionDe(EMPRESA)}/outra`), { tipo: "desconhecida" });
+  assertEquals(rotaTaxii(`/stix-taxii/collections/${collectionDe(EMPRESA)}/outra`), {
+    tipo: "desconhecida",
+  });
   assertEquals(rotaTaxii("/nada"), { tipo: "desconhecida" });
 });
 

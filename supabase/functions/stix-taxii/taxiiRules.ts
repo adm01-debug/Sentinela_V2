@@ -89,10 +89,7 @@ export function janelaDe(
   return { de: new Date(agora.getTime() - dias * 86_400_000).toISOString(), ate };
 }
 
-export function cabecalhosTaxii(
-  agora: Date,
-  base: Record<string, string>
-): Record<string, string> {
+export function cabecalhosTaxii(agora: Date, base: Record<string, string>): Record<string, string> {
   return {
     ...base,
     "X-TAXII-Date": agora.toISOString(),
