@@ -332,10 +332,12 @@ AS $fn$
     FROM por_pessoa pp
     GROUP BY pp.nome
   ),
+  -- pares contados direto do evento, sem o limiar min_eventos_por_par: o
+  -- "com quem eu falei" nao depende de ter falado muito com a pessoa.
   rede AS (
-    SELECT pessoa_a AS nome, pessoa_b AS par FROM public.collaboration_network(p_company_id, p_de, p_ate)
-    UNION ALL
-    SELECT pessoa_b, pessoa_a FROM public.collaboration_network(p_company_id, p_de, p_ate)
+    SELECT DISTINCT n.nome, m.nome AS par
+    FROM nomes n
+    JOIN nomes m ON m.id = n.id AND m.nome <> n.nome
   ),
   pares AS (
     SELECT nome, COUNT(DISTINCT par)::integer AS pares FROM rede GROUP BY nome
@@ -373,15 +375,20 @@ DECLARE
   v_total integer := 0;
   v_apagadas integer;
   r record;
+  v_dias integer;
 BEGIN
   FOR r IN
-    SELECT c.id AS company_id, public.collaboration_settings_for(c.id) AS cfg
+    SELECT c.id AS company_id
     FROM public.companies c
     WHERE p_company_id IS NULL OR c.id = p_company_id
   LOOP
+    -- funcao RETURNS TABLE nao expoe campo via (registro).campo: le escalar.
+    SELECT s.retention_days INTO v_dias
+    FROM public.collaboration_settings_for(r.company_id) AS s;
+
     DELETE FROM public.collaboration_events e
     WHERE e.company_id = r.company_id
-      AND e.occurred_at < now() - make_interval(days => (r.cfg).retention_days);
+      AND e.occurred_at < now() - make_interval(days => COALESCE(v_dias, 180));
     GET DIAGNOSTICS v_apagadas = ROW_COUNT;
     v_total := v_total + v_apagadas;
   END LOOP;
