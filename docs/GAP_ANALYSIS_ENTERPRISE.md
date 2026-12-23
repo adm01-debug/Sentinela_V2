@@ -23,7 +23,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 - ✅ Baseline comportamental por usuário — cron `behavioral-baseline-builder-daily` + tabela `behavioral_baselines`.
 - ✅ Risk scoring dinâmico — edge `risk-score-calculator`; o score é consumido no dashboard.
-- ⬜ Detecção preditiva de insider threat (funcionário em saída, descontentamento) — não há modelo nem sinal de "intenção de saída".
+- 🟡 Detecção preditiva de insider threat — **risco de saída entregue** (PR #857): `_shared/attrition.ts` pontua queda de engajamento ≥15% (45), sobrecarga (25), afastamento ≥5 dias (20) e ciclo de renovação ≥12 meses (10), com `high ≥60` / `moderate ≥30`; `behavior-pattern` devolve `attrition` e grava `attrition_risk_snapshots` (RLS por empresa), e o `BehaviorPatternsPanel` mostra o card. **Falta** o sinal de descontentamento declarado (pesquisa/eNPS) e a correlação com DLP.
 - ⬜ Sentiment analysis em comunicações — não há coluna nem edge de sentimento.
 - ✅ Kill chain mapping (MITRE ATT&CK Insider Threat Matrix) — `mitre_techniques` (5 linhas) + `incident_mitre_mapping`, tela `/admin/ueba`.
 
@@ -37,7 +37,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 ## 4. Forensics & Investigação Avançada
 
-- ⬜ Timeline forense unificada multi-fonte.
+- ⬜ Timeline forense unificada multi-fonte — **entregue em PR #858**: `useForensicTimeline` funde `settings_audit_log`, `security_violations`, `dlp_incidents`, `screen_captures` e `user_sessions` em ordem cronológica; a aba "Forense" do detalhe do colaborador (`ForensicTimelineTab`) filtra por fonte e avisa quando alguma fonte nega acesso. *Case management colaborativo* segue aberto.
 - ✅ Chain of custody com hash criptográfico e verificação de integridade — `ForensicsPage` + `useEvidenceExports` (`createExport`, `verifyExport`, `downloadManifest`), RPC `verify_evidence_export`, migration `20261203240000_forensics_chain_of_custody.sql`; status `adulterado` quando o hash não fecha.
 - ⬜ Export forense em formato padrão (E01, AFF4) — o pacote sai como manifesto + JSON.
 - ⬜ Case management colaborativo.
@@ -92,8 +92,8 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 | Prioridade | Gap remanescente                                                                        | Justificativa                                                                                                                                       |
 | ---------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **P0**     | Integration mining (Slack/Teams/Jira/O365)                                              | O produto mede atividade por janela; sem conector de colaboração, a leitura de "quem trabalha com quem" fica cega justamente no escritório híbrido. |
-| **P0**     | Timeline forense unificada + case management                                            | Chain of custody já existe isolada; sem timeline e caso, o RH/jurídico não monta a história do incidente em uma tela.                               |
-| **P1**     | Detecção preditiva de insider threat                                                    | É o que diferencia "monitoramento" de "detecção"; hoje o risk score é reativo.                                                                      |
+| **P0**     | Timeline forense unificada + case management                                            | A timeline entrou (PR #858); falta o **caso** — agrupar eventos, dono, prazo e conclusão — para o jurídico acompanhar, não só consultar.            |
+| **P1**     | Detecção preditiva de insider threat                                                    | O risco de saída já é previsto (PR #857); falta somar o descontentamento declarado para separar "vai sair" de "vai atacar".                         |
 | **P1**     | Playbooks SOAR                                                                          | Os SIEM connectors já entregam o evento; falta a ação automática (bloquear, isolar, notificar).                                                     |
 | **P2**     | STIX/TAXII + integração EDR/XDR                                                         | Necessário para RFP corporativo que exige compartilhamento de threat intel.                                                                         |
 | **P2**     | Citrix/VDI/RDP/terminal server                                                          | Bloqueador de venda em clientes com área de trabalho virtualizada.                                                                                  |
