@@ -2482,17 +2482,17 @@ Medido apos o fechamento do particionamento (ver secao anterior). Os 35 arquivos
 congelados em `scripts/ci/orphan-baseline.json` caíram para 12 porque os demais
 ganharam consumidor em PRs anteriores ou estao cobertos por teste.
 
-| Arquivo | Verificacao nesta rodada | Veredito |
-| --- | --- | --- |
-| `src/hooks/useEmployeeDetailPage.ts` | consultas de `settings_audit_log` e `security_violations`; a auditoria ja e servida por `useActivityTimeline` e as violacoes por `useEmployeeViolations` (aba nova na ficha do colaborador) | duplicata — nao ligar de novo |
-| `src/hooks/useWorker.ts`, `useWorkerFn.ts` | `grep 'new Worker'` no `src/`: so os proprios hooks; nao existe `src/workers/` | scaffolding sem tarefa |
-| `src/hooks/useAccessControl.ts` | `PermissionsProvider` + `usePermissions` estao montados em `AuthDependentProviders.tsx:30` | duplicata |
-| `src/lib/feature-flags/exports.ts` | segundo barrel do mesmo diretorio; os 14 arquivos que usam flags importam `@/lib/feature-flags` ou `provider` | duplicata de barrel |
-| `src/lib/permissions/exports.ts` | idem (barrel paralelo a `index.ts`) | duplicata de barrel |
-| `src/lib/circuitBreaker.ts`, `requestDedup.ts` | zero chamadas a API externa no `src/`: as edges falam com Supabase e a deduplicacao ja vem do react-query (`staleTime`) | nao existe ponto para plugar |
-| `src/components/Cards/StatsCard.tsx` | `Sparkline` (que ele usa) ja e consumido por `SecurityPostureCard` | duplicata de UI |
-| `src/components/dashboard/DashboardSkeleton.tsx` | so ele mesmo se importa | duplicata |
-| `src/components/employees/index.ts` + `usePagination/useSort/useFilter/useList/useToggle/useCounter/useSchema` | todos cobertos por `src/test/hooks-core.test.ts`; nenhuma tela os pede | scaffolding [QA-HOOKS-*] |
+| Arquivo                                                                                                        | Verificacao nesta rodada                                                                                                                                                                    | Veredito                      |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `src/hooks/useEmployeeDetailPage.ts`                                                                           | consultas de `settings_audit_log` e `security_violations`; a auditoria ja e servida por `useActivityTimeline` e as violacoes por `useEmployeeViolations` (aba nova na ficha do colaborador) | duplicata — nao ligar de novo |
+| `src/hooks/useWorker.ts`, `useWorkerFn.ts`                                                                     | `grep 'new Worker'` no `src/`: so os proprios hooks; nao existe `src/workers/`                                                                                                              | scaffolding sem tarefa        |
+| `src/hooks/useAccessControl.ts`                                                                                | `PermissionsProvider` + `usePermissions` estao montados em `AuthDependentProviders.tsx:30`                                                                                                  | duplicata                     |
+| `src/lib/feature-flags/exports.ts`                                                                             | segundo barrel do mesmo diretorio; os 14 arquivos que usam flags importam `@/lib/feature-flags` ou `provider`                                                                               | duplicata de barrel           |
+| `src/lib/permissions/exports.ts`                                                                               | idem (barrel paralelo a `index.ts`)                                                                                                                                                         | duplicata de barrel           |
+| `src/lib/circuitBreaker.ts`, `requestDedup.ts`                                                                 | zero chamadas a API externa no `src/`: as edges falam com Supabase e a deduplicacao ja vem do react-query (`staleTime`)                                                                     | nao existe ponto para plugar  |
+| `src/components/Cards/StatsCard.tsx`                                                                           | `Sparkline` (que ele usa) ja e consumido por `SecurityPostureCard`                                                                                                                          | duplicata de UI               |
+| `src/components/dashboard/DashboardSkeleton.tsx`                                                               | so ele mesmo se importa                                                                                                                                                                     | duplicata                     |
+| `src/components/employees/index.ts` + `usePagination/useSort/useFilter/useList/useToggle/useCounter/useSchema` | todos cobertos por `src/test/hooks-core.test.ts`; nenhuma tela os pede                                                                                                                      | scaffolding [QA-HOOKS-*]      |
 
 Nenhum dos 12 e funcionalidade esperando tela: os 7 hooks genericos e os 2 de
 worker nasceram como scaffolding `[QA-HOOKS-*]` (mesma conclusao da triagem de
