@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "35780190a0b7405dfa728753b65ddc701a3465b4",
+  "sha": "000f7933ad7008dfe261b1fcde7d341fa8f2c3d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-23 00:51 UTC",
+  "generated_at": "2026-12-23 01:18 UTC",
   "files_total": 1868,
   "code_files": 1504,
-  "code_lines": 243731
+  "code_lines": 243790
  },
  "version": "1.3.2",
- "facts_hash": "81d085d159cf2ee0",
+ "facts_hash": "88e841e81dd93a6c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -37677,7 +37677,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 37130,
+   "lines": 37144,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38005,7 +38005,7 @@
   {
    "module": "src/test",
    "files": 149,
-   "lines": 24500,
+   "lines": 24545,
    "tables": [
     "application_rules",
     "badges",
@@ -70295,6 +70295,18 @@
    {
     "file": "src/test/feature-flags.test.tsx",
     "name": "conta ativas e desligadas"
+   },
+   {
+    "file": "src/test/feature-flags.test.tsx",
+    "name": "FeatureFlagsPage — aviso de flag sem consumidor"
+   },
+   {
+    "file": "src/test/feature-flags.test.tsx",
+    "name": "avisa que nenhuma tela le as flags quando existem flags cadastradas"
+   },
+   {
+    "file": "src/test/feature-flags.test.tsx",
+    "name": "nao avisa quando nao ha flag cadastrada"
    },
    {
     "file": "src/test/feature-flags.test.tsx",
@@ -111995,7 +112007,7 @@
   },
   "src/pages/admin/FeatureFlagsPage.tsx": {
    "path": "src/pages/admin/FeatureFlagsPage.tsx",
-   "lines": 358,
+   "lines": 372,
    "exports": [
     "function FeatureFlagsPage"
    ],
@@ -115504,7 +115516,7 @@
   },
   "src/test/feature-flags.test.tsx": {
    "path": "src/test/feature-flags.test.tsx",
-   "lines": 334,
+   "lines": 379,
    "is_test": true,
    "tests": [
     "normalizeFlagName",
@@ -115533,6 +115545,9 @@
     "sem termo devolve tudo",
     "summarizeFlags",
     "conta ativas e desligadas",
+    "FeatureFlagsPage — aviso de flag sem consumidor",
+    "avisa que nenhuma tela le as flags quando existem flags cadastradas",
+    "nao avisa quando nao ha flag cadastrada",
     "isEnabledFlag",
     "responde pelo nome normalizado",
     "useFeatureFlagsPage",
@@ -130608,10 +130623,20 @@
   }
  },
  "git": {
-  "sha": "35780190a0b7405dfa728753b65ddc701a3465b4",
+  "sha": "000f7933ad7008dfe261b1fcde7d341fa8f2c3d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "000f7933a",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(flags): avisar na tela que nenhuma flag tem consumidor (#856)",
+    "files": [
+     "src/pages/admin/FeatureFlagsPage.tsx",
+     "src/test/feature-flags.test.tsx"
+    ]
+   },
    {
     "sha": "35780190a",
     "date": "2026-12-22",
@@ -130931,29 +130956,6 @@
      "supabase/functions/sync-fonte-externa/syncRules_test.ts",
      "supabase/migrations/20261218120000_contato_sem_empresa_no_espelho.sql"
     ]
-   },
-   {
-    "sha": "9d8ea6797",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(banco): adiciona colunas ausentes e regenera types.ts do schema real (#787)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/schema-drift-baseline.json",
-     "src/hooks/useComplianceFrameworks.ts",
-     "src/hooks/useDisasterRecovery.ts",
-     "src/hooks/useFocusTime.ts",
-     "src/hooks/usePlanChangeRequests.ts",
-     "src/hooks/usePolicyAckPendings.ts",
-     "src/hooks/useRateLimit.ts",
-     "src/integrations/supabase/types.ts",
-     "src/test/plan-change-requests.test.tsx",
-     "src/test/rate-limit-front-consume.test.tsx",
-     "supabase/functions/_shared/lgpdPurge.ts",
-     "supabase/functions/_shared/lgpdPurge_test.ts",
-     "supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -130967,30 +130969,18 @@
    ],
    [
     "docs/pendencias/_linha-de-base.md",
-    6
+    5
    ],
    [
     "docs/auditoria/bitrix24-dependencias.md",
     3
    ],
    [
-    "scripts/ci/eslint-baseline.json",
+    "src/test/feature-flags.test.tsx",
     2
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    2
-   ],
-   [
-    "supabase/functions/_shared/lgpdPurge.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/lgpdPurge_test.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -131008,6 +130998,10 @@
    [
     "supabase/functions/sync-fonte-externa/index.ts",
     2
+   ],
+   [
+    "src/pages/admin/FeatureFlagsPage.tsx",
+    1
    ],
    [
     "src/components/employees/EmployeeViolationsTab.tsx",
@@ -131035,6 +131029,14 @@
    ],
    [
     "docs/agentes/banco.md",
+    1
+   ],
+   [
+    "docs/prod-readiness.md",
+    1
+   ],
+   [
+    "scripts/ci/eslint-baseline.json",
     1
    ]
   ]
