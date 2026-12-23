@@ -51,6 +51,8 @@ verify_jwt = false
 verify_jwt = false
 [functions.ingest-collaboration-event]
 verify_jwt = false
+[functions.coaching-nudge]
+verify_jwt = true
 [functions.live-view-agent]
 verify_jwt = false
 [functions.live-view-authorize]

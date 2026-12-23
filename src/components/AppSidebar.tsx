@@ -47,6 +47,7 @@ import {
   FileSymlink,
   Lock,
   Gauge,
+  HeartPulse,
   Keyboard,
   Crosshair,
   FileKey,
@@ -217,6 +218,7 @@ const navSections: NavSection[] = [
       { icon: BarChart3, labelKey: "Benchmarking Setorial", path: "/admin/benchmarking" },
       { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
       { icon: Network, labelKey: "Mineracao de Integracoes", path: "/admin/integration-mining" },
+      { icon: HeartPulse, labelKey: "Coaching e Nudges", path: "/admin/coaching" },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,
