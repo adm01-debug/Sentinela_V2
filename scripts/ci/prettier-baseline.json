@@ -361,7 +361,6 @@
     "src/hooks/useAuth.ts",
     "src/hooks/useAuthPage.ts",
     "src/hooks/useBehavioralBaseline.ts",
-    "src/hooks/useBehaviorPatterns.ts",
     "src/hooks/useBlockedIPs.ts",
     "src/hooks/useBulkActions.ts",
     "src/hooks/useCalendar.ts",
