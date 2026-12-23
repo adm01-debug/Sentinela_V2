@@ -85,7 +85,39 @@ AS $$
   ORDER BY v.created_at, v.id;
 $$;
 
--- 3) Contagem do que o consumidor vai receber ----------------------------
+-- 3) Um IP identifica ativo? ---------------------------------------------
+-- Espelha `observavelDeIp` do TS. Fica como funcao IMMUTABLE para que a
+-- contagem e a listagem usem a MESMA definicao: quando eram duas copias, a
+-- contagem prometia 3 indicadores e o bundle entregava 2.
+CREATE OR REPLACE FUNCTION public.ip_vira_indicador(p_ip TEXT)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+IMMUTABLE
+SET search_path = public
+AS $$
+DECLARE
+  partes TEXT[];
+  a INT;
+  b INT;
+BEGIN
+  IF p_ip IS NULL OR btrim(p_ip) = '' THEN RETURN false; END IF;
+  IF p_ip !~ '^([0-9]{1,3}\.){3}[0-9]{1,3}$' THEN RETURN false; END IF;
+  partes := string_to_array(btrim(p_ip), '.');
+  BEGIN
+    a := partes[1]::int; b := partes[2]::int;
+    IF partes[1]::int > 255 OR partes[2]::int > 255
+       OR partes[3]::int > 255 OR partes[4]::int > 255 THEN RETURN false; END IF;
+  EXCEPTION WHEN others THEN
+    RETURN false;
+  END;
+  -- Nao identificam ativo: publica-los faz todo consumidor casar com tudo.
+  IF a = 0 OR a = 127 OR a = 255 THEN RETURN false; END IF;
+  IF a = 169 AND b = 254 THEN RETURN false; END IF;
+  RETURN true;
+END;
+$$;
+
+-- 4) Contagem do que o consumidor vai receber ----------------------------
 -- O operador precisa ver "12 violacoes, 8 com indicador, 4 sem observavel"
 -- antes de habilitar. Exportar 4 de 12 em silencio e pior que nao exportar.
 CREATE OR REPLACE FUNCTION public.threat_intel_resumo(
@@ -105,10 +137,10 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
   SELECT COUNT(*)::BIGINT,
-         COUNT(*) FILTER (WHERE v.ip_address ~ '^[0-9]{1,3}(\.[0-9]{1,3}){3}$')::BIGINT,
+         COUNT(*) FILTER (WHERE public.ip_vira_indicador(v.ip_address))::BIGINT,
          COUNT(*) FILTER (WHERE v.device IS NOT NULL AND btrim(v.device) <> '')::BIGINT,
          COUNT(*) FILTER (
-           WHERE (v.ip_address IS NULL OR v.ip_address !~ '^[0-9]{1,3}(\.[0-9]{1,3}){3}$')
+           WHERE NOT public.ip_vira_indicador(v.ip_address)
              AND (v.device IS NULL OR btrim(v.device) = '')
          )::BIGINT
   FROM public.security_violations v
@@ -117,9 +149,11 @@ AS $$
     AND v.created_at < p_ate;
 $$;
 
--- 4) Guarda de acesso ----------------------------------------------------
+-- 5) Guarda de acesso ----------------------------------------------------
 -- O Postgres concede EXECUTE a PUBLIC em toda funcao nova e `anon` herda de
 -- PUBLIC; revogar so de `anon` nao basta.
+REVOKE ALL ON FUNCTION public.ip_vira_indicador(TEXT) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.ip_vira_indicador(TEXT) TO authenticated, service_role;
 REVOKE ALL ON FUNCTION public.threat_intel_violacoes(UUID, TIMESTAMPTZ, TIMESTAMPTZ) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.threat_intel_resumo(UUID, TIMESTAMPTZ, TIMESTAMPTZ) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.threat_intel_violacoes(UUID, TIMESTAMPTZ, TIMESTAMPTZ) TO authenticated, service_role;
