@@ -29,6 +29,7 @@ import {
   CASE_STATUS_LABEL,
   useCreateForensicCase,
   useForensicCases,
+  type ForensicCase,
   type ForensicCaseFilters,
   type ForensicCaseSeverity,
   type ForensicCaseStatus,
