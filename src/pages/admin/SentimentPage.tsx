@@ -73,17 +73,20 @@ function LinhaPessoa({ pessoa }: { pessoa: SentimentoPessoa }) {
       <TableCell className="tabular-nums">{formatarNota(pessoa.media)}</TableCell>
       <TableCell>
         {pessoa.tom ? (
-          <Badge variant={tom === "critico" ? "destructive" : "secondary"} className={TOM_CLASSE[tom]}>
+          <Badge
+            variant={tom === "critico" ? "destructive" : "secondary"}
+            className={TOM_CLASSE[tom]}
+          >
             {TOM_LABEL[tom]}
           </Badge>
         ) : (
           <span className="text-muted-foreground">—</span>
         )}
       </TableCell>
-      <TableCell className="tabular-nums text-muted-foreground">
+      <TableCell className="text-muted-foreground tabular-nums">
         {pessoa.eventos}/{pessoa.eventos_periodo}
       </TableCell>
-      <TableCell className="tabular-nums text-muted-foreground">
+      <TableCell className="text-muted-foreground tabular-nums">
         {pessoa.cobertura === null ? "—" : `${Math.round(pessoa.cobertura * 100)}%`}
       </TableCell>
       <TableCell>
@@ -97,7 +100,7 @@ function LinhaPessoa({ pessoa }: { pessoa: SentimentoPessoa }) {
           </span>
         )}
       </TableCell>
-      <TableCell className="tabular-nums text-muted-foreground">
+      <TableCell className="text-muted-foreground tabular-nums">
         {formatarNota(pessoa.pior_evento)}
       </TableCell>
     </TableRow>
@@ -152,7 +155,7 @@ export default function SentimentPage() {
             ))}
           </SelectContent>
         </Select>
-        <span className="text-xs text-muted-foreground">
+        <span className="text-muted-foreground text-xs">
           {formatarDia(janela.de)} a {formatarDia(janela.ate)}
         </span>
       </div>
@@ -169,7 +172,7 @@ export default function SentimentPage() {
         />
       ) : carregando ? (
         <Card>
-          <CardContent className="py-10 text-center text-muted-foreground">
+          <CardContent className="text-muted-foreground py-10 text-center">
             Carregando sentimento…
           </CardContent>
         </Card>
@@ -191,7 +194,7 @@ export default function SentimentPage() {
             <Card className="border-destructive/50 bg-destructive/5">
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <AlertTriangle className="h-4 w-4 text-destructive" />
+                  <AlertTriangle className="text-destructive h-4 w-4" />
                   Atencao: {resumo.criticas} colaborador(es) com tom critico
                 </CardTitle>
                 <CardDescription>
@@ -278,13 +281,17 @@ export default function SentimentPage() {
                             key={d.dia}
                             className="flex items-center gap-3 rounded-md border px-3 py-2 text-sm"
                           >
-                            <span className="w-20 shrink-0 tabular-nums text-muted-foreground">
+                            <span className="text-muted-foreground w-20 shrink-0 tabular-nums">
                               {formatarDia(d.dia)}
                             </span>
                             <span
                               className={cn(
                                 "w-16 shrink-0 font-semibold tabular-nums",
-                                pior ? TOM_CLASSE.critico : tenso ? TOM_CLASSE.tensionado : undefined
+                                pior
+                                  ? TOM_CLASSE.critico
+                                  : tenso
+                                    ? TOM_CLASSE.tensionado
+                                    : undefined
                               )}
                             >
                               {formatarNota(d.media)}
@@ -333,21 +340,22 @@ export default function SentimentPage() {
                     </span>
                   </p>
                   <p className="flex items-start gap-2">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                    <Info className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       <strong>Peso dos sinais:</strong> bloqueio -3, prazo estourado -2, tom
-                      declarado +-3, cada reacao +-2, conversa com mais de 8 idas e voltas -1. A nota
-                      de um evento e limitada a -10..+10 para um caso isolado nao dominar o periodo.
+                      declarado +-3, cada reacao +-2, conversa com mais de 8 idas e voltas -1. A
+                      nota de um evento e limitada a -10..+10 para um caso isolado nao dominar o
+                      periodo.
                     </span>
                   </p>
                   <p className="flex items-start gap-2">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                    <Info className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                       <strong>Retencao:</strong> evento vencido pela politica de retencao da empresa
                       nao entra em nenhuma media.
                     </span>
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-muted-foreground text-xs">
                     Este numero orienta uma conversa; nao mede desempenho nem serve de base para
                     avaliacao formal.
                   </p>

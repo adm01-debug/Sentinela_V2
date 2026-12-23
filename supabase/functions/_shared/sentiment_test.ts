@@ -1,10 +1,5 @@
 import { assertEquals } from "jsr:@std/assert";
-import {
-  pontuarEvento,
-  resumir,
-  sinaisDoEvento,
-  tomDaNota,
-} from "./sentiment.ts";
+import { pontuarEvento, resumir, sinaisDoEvento, tomDaNota } from "./sentiment.ts";
 
 Deno.test("evento sem nenhum sinal devolve null, nao neutro", () => {
   assertEquals(pontuarEvento({}), null);
@@ -84,10 +79,13 @@ Deno.test("resumir sem nenhuma nota devolve null", () => {
 Deno.test("sinaisDoEvento tolera metadado livre e tipo errado", () => {
   assertEquals(sinaisDoEvento(null), {});
   assertEquals(sinaisDoEvento("texto"), {});
-  assertEquals(
-    sinaisDoEvento({ reacoes: ["+1", 5, null], interacoes: "muitas", bloqueio: true }),
-    { reacoes: ["+1"], tom_declarado: null, prazo_estourado: null, bloqueio: true, interacoes: null },
-  );
+  assertEquals(sinaisDoEvento({ reacoes: ["+1", 5, null], interacoes: "muitas", bloqueio: true }), {
+    reacoes: ["+1"],
+    tom_declarado: null,
+    prazo_estourado: null,
+    bloqueio: true,
+    interacoes: null,
+  });
 });
 
 Deno.test("metadado com texto de conversa nao vira sentimento", () => {

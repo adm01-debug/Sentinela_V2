@@ -31,16 +31,47 @@ export interface SinaisDeTom {
 }
 
 const POSITIVAS = new Set([
-  "1", "+1", "thumbsup", "like", "heart", "clap", "done", "approved", "check", "ok",
+  "1",
+  "+1",
+  "thumbsup",
+  "like",
+  "heart",
+  "clap",
+  "done",
+  "approved",
+  "check",
+  "ok",
 ]);
 const NEGATIVAS = new Set([
-  "-1", "thumbsdown", "dislike", "angry", "confused", "x", "failed", "rejected", "blocked",
+  "-1",
+  "thumbsdown",
+  "dislike",
+  "angry",
+  "confused",
+  "x",
+  "failed",
+  "rejected",
+  "blocked",
 ]);
 const POSITIVAS_TEXTO = new Set([
-  "positivo", "bom", "otimo", "ótimo", "satisfeito", "happy", "positive", "good",
+  "positivo",
+  "bom",
+  "otimo",
+  "ótimo",
+  "satisfeito",
+  "happy",
+  "positive",
+  "good",
 ]);
 const NEGATIVAS_TEXTO = new Set([
-  "negativo", "ruim", "insatisfeito", "frustrado", "angry", "negative", "bad", "tenso",
+  "negativo",
+  "ruim",
+  "insatisfeito",
+  "frustrado",
+  "angry",
+  "negative",
+  "bad",
+  "tenso",
 ]);
 
 /** Peso de cada sinal na nota. Positivo soma, negativo subtrai. */
@@ -163,8 +194,7 @@ export function sinaisDoEvento(metadata: unknown): SinaisDeTom {
     tom_declarado: typeof m.tom_declarado === "string" ? m.tom_declarado : null,
     prazo_estourado: typeof m.prazo_estourado === "boolean" ? m.prazo_estourado : null,
     bloqueio: typeof m.bloqueio === "boolean" ? m.bloqueio : null,
-    interacoes: typeof m.interacoes === "number" && Number.isFinite(m.interacoes)
-      ? m.interacoes
-      : null,
+    interacoes:
+      typeof m.interacoes === "number" && Number.isFinite(m.interacoes) ? m.interacoes : null,
   };
 }
