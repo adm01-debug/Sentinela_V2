@@ -1,0 +1,139 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { renderHook, waitFor } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { useForensicTimeline } from "@/hooks/useForensicTimeline";
+import { supabase } from "@/integrations/supabase/client";
+
+type Resposta = { data: unknown; error: unknown };
+const respostas: Record<string, Resposta> = {};
+
+function builder(tabela: string) {
+  const resposta = () => respostas[tabela] ?? { data: [], error: null };
+  const b: Record<string, unknown> = {};
+  for (const m of ["select", "eq", "order", "limit", "gte", "lte", "in"]) {
+    b[m] = vi.fn(() => b);
+  }
+  b.maybeSingle = vi.fn(() => Promise.resolve(resposta()));
+  b.then = (ok: (v: unknown) => unknown, err?: (e: unknown) => unknown) =>
+    Promise.resolve(resposta()).then(ok, err);
+  return b;
+}
+
+const wrapper = ({ children }: { children: ReactNode }) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+};
+
+beforeEach(() => {
+  for (const k of Object.keys(respostas)) delete respostas[k];
+  vi.restoreAllMocks();
+  vi.spyOn(supabase, "from").mockImplementation(((tabela: string) => builder(tabela)) as never);
+});
+
+describe("useForensicTimeline", () => {
+  it("junta as cinco fontes em ordem cronologica decrescente", async () => {
+    respostas.settings_audit_log = {
+      data: [
+        {
+          id: "a1",
+          created_at: "2026-12-20T09:00:00Z",
+          action: "UPDATE",
+          entity_type: "employees",
+          user_email: "rh@empresa.com",
+          entity_name: "Ana",
+        },
+      ],
+      error: null,
+    };
+    respostas.security_violations = {
+      data: [
+        {
+          id: "v1",
+          created_at: "2026-12-21T10:00:00Z",
+          policy_name: "Uso de pendrive",
+          violation_type: "usb",
+          severity: "high",
+          description: "Copia para dispositivo removivel",
+        },
+      ],
+      error: null,
+    };
+    respostas.dlp_incidents = {
+      data: [
+        {
+          id: "d1",
+          detected_at: "2026-12-22T11:00:00Z",
+          classifier_code: "CPF",
+          action_taken: "block",
+          severity: "critical",
+          match_summary: "3 ocorrencias",
+        },
+      ],
+      error: null,
+    };
+    respostas.screen_captures = {
+      data: [
+        {
+          id: "c1",
+          captured_at: "2026-12-19T08:00:00Z",
+          app_name: "Excel",
+          window_title: null,
+          redacted: true,
+        },
+      ],
+      error: null,
+    };
+    respostas.employees = { data: { user_id: "u1" }, error: null };
+    respostas.user_sessions = {
+      data: [
+        {
+          id: "s1",
+          device: "Notebook",
+          browser: "Edge",
+          ip_address: "10.0.0.5",
+          last_activity: "2026-12-22T13:00:00Z",
+        },
+      ],
+      error: null,
+    };
+
+    const { result } = renderHook(() => useForensicTimeline("emp-1", "Ana"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const eventos = result.current.data!.eventos;
+    expect(eventos.map((e) => e.fonte)).toEqual(["sessoes", "dlp", "infracoes", "acoes", "capturas"]);
+    expect(eventos[1].severidade).toBe("critical");
+    expect(eventos[3].detalhe).toBe("rh@empresa.com");
+  });
+
+  it("mostra falha de fonte em vez de fingir timeline vazia", async () => {
+    respostas.settings_audit_log = { data: null, error: { message: "permission denied" } };
+    respostas.security_violations = { data: null, error: { message: "permission denied" } };
+    respostas.dlp_incidents = { data: null, error: { message: "permission denied" } };
+    respostas.screen_captures = { data: null, error: { message: "permission denied" } };
+    respostas.employees = { data: null, error: null };
+
+    const { result } = renderHook(() => useForensicTimeline("emp-1", "Ana"), { wrapper });
+
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect((result.current.error as Error).message).toBe("permission denied");
+  });
+
+  it("sem nome do colaborador consulta so a trilha de cadastro", async () => {
+    const spy = vi.spyOn(supabase, "from");
+    const { result } = renderHook(() => useForensicTimeline("emp-1", undefined), { wrapper });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy).toHaveBeenCalledWith("settings_audit_log");
+  });
+
+  it("nao consulta sem id do colaborador", () => {
+    const spy = vi.spyOn(supabase, "from");
+    const { result } = renderHook(() => useForensicTimeline(undefined, "Ana"), { wrapper });
+
+    expect(result.current.fetchStatus).toBe("idle");
+    expect(spy).not.toHaveBeenCalled();
+  });
+});

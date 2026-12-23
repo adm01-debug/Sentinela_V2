@@ -12,6 +12,7 @@ import { TeamComparisonCard } from "@/components/timeline/TeamComparisonCard";
 import { EmployeeStatsPanel } from "@/components/employees/EmployeeStatsPanel";
 import { EntityVersionsPanel } from "@/components/versions/EntityVersionsPanel";
 import { EmployeeViolationsTab } from "@/components/employees/EmployeeViolationsTab";
+import { ForensicTimelineTab } from "@/components/employees/ForensicTimelineTab";
 import { useDailyJourney } from "@/hooks/useDailyJourney";
 import { useEmployeeSchedule } from "@/hooks/useWorkSchedules";
 import { formatWorkDays } from "@/hooks/useWorkSchedulesPage";
@@ -114,8 +115,9 @@ export default function EmployeeDetailPage() {
       </div>
 
       <Tabs defaultValue="timeline" className="w-full">
-        <TabsList className="grid w-full max-w-[900px] grid-cols-5">
+        <TabsList className="grid w-full max-w-[1080px] grid-cols-6">
           <TabsTrigger value="timeline">Timeline</TabsTrigger>
+          <TabsTrigger value="forense">Forense</TabsTrigger>
           <TabsTrigger value="journey">Jornada</TabsTrigger>
           <TabsTrigger value="stats">Estatísticas</TabsTrigger>
           <TabsTrigger value="violations">Infrações</TabsTrigger>
@@ -123,6 +125,9 @@ export default function EmployeeDetailPage() {
         </TabsList>
         <TabsContent value="timeline" className="mt-6">
           <ActivityTimeline employeeId={id!} />
+        </TabsContent>
+        <TabsContent value="forense" className="mt-6">
+          <ForensicTimelineTab employeeId={id!} employeeName={displayName} />
         </TabsContent>
         <TabsContent value="journey" className="mt-6 space-y-4">
           <div className="bg-card flex flex-wrap items-end gap-3 rounded-lg border p-4">
