@@ -30,15 +30,15 @@ ALTER TABLE public.threat_intel_settings ENABLE ROW LEVEL SECURITY;
 -- So admin da propria empresa le e escreve.
 DROP POLICY IF EXISTS threat_intel_settings_select ON public.threat_intel_settings;
 CREATE POLICY threat_intel_settings_select ON public.threat_intel_settings
-  FOR SELECT USING (public.user_in_company(company_id) AND public.has_role(auth.uid(), 'admin'::app_role));
+  FOR SELECT USING (public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role));
 
 DROP POLICY IF EXISTS threat_intel_settings_upsert ON public.threat_intel_settings;
 CREATE POLICY threat_intel_settings_upsert ON public.threat_intel_settings
-  FOR INSERT WITH CHECK (public.user_in_company(company_id) AND public.has_role(auth.uid(), 'admin'::app_role));
+  FOR INSERT WITH CHECK (public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role));
 
 DROP POLICY IF EXISTS threat_intel_settings_update ON public.threat_intel_settings;
 CREATE POLICY threat_intel_settings_update ON public.threat_intel_settings
-  FOR UPDATE USING (public.user_in_company(company_id) AND public.has_role(auth.uid(), 'admin'::app_role));
+  FOR UPDATE USING (public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role));
 
 GRANT SELECT, INSERT, UPDATE ON public.threat_intel_settings TO authenticated;
 
