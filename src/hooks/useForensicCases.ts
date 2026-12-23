@@ -66,12 +66,22 @@ export interface ForensicCaseFilters {
 }
 
 export type CreateForensicCaseInput = Pick<ForensicCase, "title"> &
-  Partial<Pick<ForensicCase, "summary" | "severity" | "employee_name" | "owner_user_id" | "due_at">> & {
-    event?: { source: string; source_id: string; occurred_at?: string | null; label?: string | null };
+  Partial<
+    Pick<ForensicCase, "summary" | "severity" | "employee_name" | "owner_user_id" | "due_at">
+  > & {
+    event?: {
+      source: string;
+      source_id: string;
+      occurred_at?: string | null;
+      label?: string | null;
+    };
   };
 
 export type UpdateForensicCaseInput = { id: string } & Partial<
-  Pick<ForensicCase, "title" | "summary" | "severity" | "status" | "owner_user_id" | "due_at" | "resolution">
+  Pick<
+    ForensicCase,
+    "title" | "summary" | "severity" | "status" | "owner_user_id" | "due_at" | "resolution"
+  >
 >;
 
 export const CASE_STATUS_LABEL: Record<ForensicCaseStatus, string> = {
@@ -137,11 +147,10 @@ export function useForensicCases(filters: ForensicCaseFilters = {}) {
         .limit(200);
 
       if (filters.status && filters.status !== "all") query = query.eq("status", filters.status);
-      if (filters.onlyMine) query = query.eq("owner_user_id", user?.id ?? "00000000-0000-0000-0000-000000000000");
+      if (filters.onlyMine)
+        query = query.eq("owner_user_id", user?.id ?? "00000000-0000-0000-0000-000000000000");
       if (filters.overdueOnly) {
-        query = query
-          .lt("due_at", new Date().toISOString())
-          .neq("status", "closed");
+        query = query.lt("due_at", new Date().toISOString()).neq("status", "closed");
       }
 
       const { data, error } = await query;

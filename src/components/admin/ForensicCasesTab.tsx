@@ -34,19 +34,30 @@ import {
   type ForensicCaseStatus,
 } from "@/hooks/useForensicCases";
 
-const TOM_STATUS: Record<ForensicCaseStatus, "default" | "secondary" | "destructive" | "outline"> = {
-  open: "outline",
-  investigating: "default",
-  pending_action: "secondary",
-  closed: "secondary",
-};
+const TOM_STATUS: Record<ForensicCaseStatus, "default" | "secondary" | "destructive" | "outline"> =
+  {
+    open: "outline",
+    investigating: "default",
+    pending_action: "secondary",
+    closed: "secondary",
+  };
 
-const TOM_SEVERIDADE: Record<ForensicCaseSeverity, "default" | "secondary" | "destructive" | "outline"> = {
+const TOM_SEVERIDADE: Record<
+  ForensicCaseSeverity,
+  "default" | "secondary" | "destructive" | "outline"
+> = {
   critical: "destructive",
   high: "destructive",
   medium: "default",
   low: "outline",
 };
+
+/** Prazo vencido sem conclusao: o caso esta atrasado. */
+function estaAtrasado(caso: ForensicCase, agora: number): boolean {
+  return (
+    caso.status !== "closed" && caso.due_at !== null && new Date(caso.due_at).getTime() < agora
+  );
+}
 
 function dataCurta(iso: string | null): string {
   if (!iso) return "—";
@@ -61,6 +72,7 @@ function dataCurta(iso: string | null): string {
 export function ForensicCasesTab() {
   const [filtros, setFiltros] = useState<ForensicCaseFilters>({ status: "all" });
   const consulta = useForensicCases(filtros);
+  const [agora] = useState(() => Date.now());
   const cases = consulta.data ?? [];
   const { isLoading, error } = consulta;
   const criar = useCreateForensicCase();
@@ -83,9 +95,10 @@ export function ForensicCasesTab() {
       employee_name: form.employee_name.trim() || null,
       severity: form.severity,
       due_at: form.due_at ? new Date(form.due_at).toISOString() : null,
-      event: form.source && form.sourceId.trim()
-        ? { source: form.source, source_id: form.sourceId.trim() }
-        : undefined,
+      event:
+        form.source && form.sourceId.trim()
+          ? { source: form.source, source_id: form.sourceId.trim() }
+          : undefined,
     });
     setForm({
       title: "",
@@ -104,8 +117,8 @@ export function ForensicCasesTab() {
         <CardHeader>
           <CardTitle>Abrir caso</CardTitle>
           <CardDescription>
-            O caso e o que o juridico acompanha: um incidente pode juntar varias infracoes de
-            fontes diferentes. Sem caso, cada evento fica solto.
+            O caso e o que o juridico acompanha: um incidente pode juntar varias infracoes de fontes
+            diferentes. Sem caso, cada evento fica solto.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
@@ -207,12 +220,16 @@ export function ForensicCasesTab() {
         <CardHeader className="flex flex-row items-start justify-between gap-4">
           <div>
             <CardTitle>Casos</CardTitle>
-            <CardDescription>Prazo vencido e caso sem dono sao o que trava a resposta.</CardDescription>
+            <CardDescription>
+              Prazo vencido e caso sem dono sao o que trava a resposta.
+            </CardDescription>
           </div>
           <div className="flex flex-wrap gap-2">
             <Select
               value={filtros.status ?? "all"}
-              onValueChange={(v) => setFiltros({ ...filtros, status: v as ForensicCaseFilters["status"] })}
+              onValueChange={(v) =>
+                setFiltros({ ...filtros, status: v as ForensicCaseFilters["status"] })
+              }
             >
               <SelectTrigger className="w-44">
                 <SelectValue />
@@ -252,7 +269,8 @@ export function ForensicCasesTab() {
             </div>
           ) : error ? (
             <p className="text-destructive text-sm">
-              Nao foi possivel carregar os casos: {error instanceof Error ? error.message : String(error)}
+              Nao foi possivel carregar os casos:{" "}
+              {error instanceof Error ? error.message : String(error)}
             </p>
           ) : cases.length === 0 ? (
             <EmptyState
@@ -274,16 +292,15 @@ export function ForensicCasesTab() {
               </TableHeader>
               <TableBody>
                 {cases.map((caso) => {
-                  const atrasado =
-                    caso.status !== "closed" &&
-                    caso.due_at !== null &&
-                    new Date(caso.due_at).getTime() < Date.now();
+                  const atrasado = estaAtrasado(caso, agora);
                   return (
                     <TableRow key={caso.id}>
                       <TableCell>
                         <div className="font-medium">{caso.title}</div>
                         {caso.summary && (
-                          <div className="text-muted-foreground line-clamp-1 text-xs">{caso.summary}</div>
+                          <div className="text-muted-foreground line-clamp-1 text-xs">
+                            {caso.summary}
+                          </div>
                         )}
                       </TableCell>
                       <TableCell className="text-sm">{caso.employee_name ?? "—"}</TableCell>
@@ -291,7 +308,9 @@ export function ForensicCasesTab() {
                         <Badge variant={TOM_SEVERIDADE[caso.severity]}>{caso.severity}</Badge>
                       </TableCell>
                       <TableCell>
-                        <Badge variant={TOM_STATUS[caso.status]}>{CASE_STATUS_LABEL[caso.status]}</Badge>
+                        <Badge variant={TOM_STATUS[caso.status]}>
+                          {CASE_STATUS_LABEL[caso.status]}
+                        </Badge>
                         {!caso.owner_user_id && caso.status !== "closed" && (
                           <div className="text-muted-foreground mt-1 text-xs">sem dono</div>
                         )}

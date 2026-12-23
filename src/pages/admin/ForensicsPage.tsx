@@ -139,7 +139,6 @@ function CustodiaTab() {
 
   return (
     <div className="space-y-6">
-
       {adulterados > 0 && (
         <div className="border-destructive/40 bg-destructive/5 flex items-start gap-2 rounded-md border p-3 text-sm">
           <AlertTriangle className="text-destructive mt-0.5 h-4 w-4" />
