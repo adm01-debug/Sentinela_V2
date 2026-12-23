@@ -124,29 +124,7 @@ export type Database = {
           id: string;
           ip_address: unknown;
           metadata: Json | null;
-          threat_intel_resumo: {
-        Args: { _ate?: string; _company_id: string; _de?: string };
-        Returns: {
-          com_host: number;
-          com_ip: number;
-          sem_observavel: number;
-          violacoes: number;
-        }[];
-      };
-      threat_intel_violacoes: {
-        Args: { _ate?: string; _company_id: string; _de?: string };
-        Returns: {
-          created_at: string;
-          description: string | null;
-          device: string | null;
-          id: string;
-          ip_address: string | null;
-          policy_name: string | null;
-          severity: string | null;
-          violation_type: string;
-        }[];
-      };
-      user_agent: string | null;
+          user_agent: string | null;
           user_id: string | null;
         };
         ComputedFields: never;
@@ -11506,6 +11484,28 @@ export type Database = {
       snapshot_company_finops: {
         Args: { _company_id: string; _period_start?: string };
         Returns: string;
+      };
+      threat_intel_resumo: {
+        Args: { p_ate: string; p_company_id: string; p_de: string };
+        Returns: {
+          com_host: number;
+          com_ip: number;
+          sem_observavel: number;
+          violacoes: number;
+        }[];
+      };
+      threat_intel_violacoes: {
+        Args: { p_ate: string; p_company_id: string; p_de: string };
+        Returns: {
+          created_at: string;
+          description: string | null;
+          device: string | null;
+          id: string;
+          ip_address: string | null;
+          policy_name: string | null;
+          severity: string | null;
+          violation_type: string;
+        }[];
       };
       user_in_company: {
         Args: { _company_id: string; _user_id: string };
