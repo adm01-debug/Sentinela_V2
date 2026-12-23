@@ -38,7 +38,6 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 ## 4. Forensics & Investigação Avançada
 
 - ✅ Timeline forense unificada multi-fonte — **entregue em PR #858**: `useForensicTimeline` funde `settings_audit_log`, `security_violations`, `dlp_incidents`, `screen_captures` e `user_sessions` em ordem cronológica; a aba "Forense" do detalhe do colaborador (`ForensicTimelineTab`) filtra por fonte e avisa quando alguma fonte nega acesso. O _case management colaborativo_ segue na linha própria abaixo.
->>>>>>> 3d399791e (docs(gaps): marcar SOAR e case management como entregues)
 - ✅ Chain of custody com hash criptográfico e verificação de integridade — `ForensicsPage` + `useEvidenceExports` (`createExport`, `verifyExport`, `downloadManifest`), RPC `verify_evidence_export`, migration `20261203240000_forensics_chain_of_custody.sql`; status `adulterado` quando o hash não fecha.
 - ⬜ Export forense em formato padrão (E01, AFF4) — o pacote sai como manifesto + JSON.
 - ✅ Case management colaborativo — **entregue em PR #860**: `forensic_cases` (título, severidade, dono, prazo, desfecho), `forensic_case_events` (vínculo polimórfico com `unique` por caso) e `forensic_case_activity` (trilha append-only gravada por trigger); aba **Casos** em `/admin/forensics` com filtro de atrasados e de casos sem dono; RLS por empresa, com o dono do caso podendo trabalhar o caso.
