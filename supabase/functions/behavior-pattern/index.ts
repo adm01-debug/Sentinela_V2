@@ -1,11 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
-import {
-  callerCompanyId,
-  callerCompanyScope,
-  withCompanyScope,
-} from "../_shared/auth.ts";
+import { callerCompanyId, callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
 import { assessBurnout } from "../_shared/burnout.ts";
 import {
   assessAttritionRisk,
