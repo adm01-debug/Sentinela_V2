@@ -2,7 +2,12 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { checkRateLimit } from "../_shared/rateLimiting.ts";
-import { companyScope, requireServiceRole } from "../_shared/auth.ts";
+import { companyScope, requireServiceRole, withCompanyScope } from "../_shared/auth.ts";
+import {
+  decideResponse,
+  isencaoVigente,
+  type PlaybookSeverity,
+} from "../_shared/responsePlaybook.ts";
 import { buildViolationEmail, resolveLocale } from "../_shared/violationEmail.ts";
 import {
   destinatariosValidos,
@@ -56,6 +61,14 @@ const ViolationAlertSchema = z
 type ClienteDeConsulta = { from: ReturnType<typeof createClient>["from"] };
 
 /**
+ * Autor da trilha quando quem age e o sistema. `settings_audit_log.user_id` e
+ * NOT NULL sem default, e a entrada precisa apontar para um usuario real da
+ * plataforma; o e-mail do registro (`playbook@sentinela`) deixa claro que a
+ * acao nao partiu de pessoa.
+ */
+const SYSTEM_ACTOR_ID = "00000000-0000-0000-0000-000000000000";
+
+/**
  * Nome de exibicao do funcionario. Prefere o que veio no payload (o chamador
  * pode mandar um rotulo melhor que o nome cadastrado), cai para `employees.name`
  * e, em ultimo caso, devolve o proprio id para nao perder o alerta.
@@ -91,6 +104,156 @@ async function empresaDoFuncionario(
     .maybeSingle();
   const empresa = (data as unknown as { company_id?: string | null } | null)?.company_id;
   return typeof empresa === "string" ? empresa : null;
+}
+
+/** Configuracao do playbook da empresa: `app_config.features`. */
+async function configDoPlaybook(
+  supabase: ClienteDeConsulta,
+  escopo: string | null,
+  empresaId: string | null
+): Promise<{ autoSuspend: boolean; severities: string[] | null }> {
+  if (!empresaId) return { autoSuspend: false, severities: null };
+  const { data } = await withCompanyScope(supabase, escopo)
+    .from("app_config")
+    .select("features")
+    .eq("company_id", empresaId)
+    .maybeSingle();
+  const features = (data as unknown as { features?: Record<string, unknown> | null } | null)
+    ?.features;
+  const severidades = Array.isArray(features?.auto_suspend_severities)
+    ? (features?.auto_suspend_severities as unknown[]).filter(
+        (v): v is string => typeof v === "string"
+      )
+    : null;
+  return { autoSuspend: features?.auto_suspend === true, severities: severidades };
+}
+
+/** Isencao de politica do colaborador, lida pelo nome. */
+async function isencaoDoFuncionario(
+  supabase: ClienteDeConsulta,
+  escopo: string | null,
+  nome: string
+): Promise<{ expires_at: string | null } | null> {
+  const { data } = await withCompanyScope(supabase, escopo)
+    .from("policy_exemptions")
+    .select("expires_at")
+    .eq("employee_name", nome)
+    .maybeSingle();
+  return (data as unknown as { expires_at: string | null } | null) ?? null;
+}
+
+/** Vinculo do colaborador em `employees`, necessario para suspender. */
+async function vinculoDoFuncionario(
+  supabase: ClienteDeConsulta,
+  escopo: string | null,
+  nome: string
+): Promise<string | null> {
+  const { data } = await withCompanyScope(supabase, escopo)
+    .from("employees")
+    .select("id")
+    .eq("name", nome)
+    .maybeSingle();
+  const id = (data as unknown as { id?: string | null } | null)?.id;
+  return typeof id === "string" ? id : null;
+}
+
+/**
+ * Aplica o playbook de resposta e deixa rastro na trilha oficial.
+ *
+ * A isencao e procurada pelo nome exibido e pelo nome cadastrado porque o
+ * chamador pode ter mandado um rotulo diferente do cadastro. Suspensao e
+ * irreversivel pela API do produto, por isso depende de `features.auto_suspend`.
+ */
+async function aplicarPlaybook(
+  supabase: ClienteDeConsulta,
+  escopo: string | null,
+  entrada: {
+    nomes: (string | null | undefined)[];
+    severity: string;
+    empresaId: string | null;
+    violationId: string;
+  }
+): Promise<{ action: string; reason: string; suspended: boolean }> {
+  const nomes = entrada.nomes.filter(
+    (n): n is string => typeof n === "string" && n.trim().length > 0
+  );
+
+  try {
+    const config = await configDoPlaybook(supabase, escopo, entrada.empresaId);
+
+    let isencao: { expires_at: string | null } | null = null;
+    for (const nome of nomes) {
+      isencao = await isencaoDoFuncionario(supabase, escopo, nome);
+      if (isencaoVigente(isencao)) break;
+    }
+
+    let vinculo: string | null = null;
+    if (isencaoVigente(isencao) || config.autoSuspend) {
+      for (const nome of nomes) {
+        vinculo = await vinculoDoFuncionario(supabase, escopo, nome);
+        if (vinculo) break;
+      }
+    }
+
+    const decisao = decideResponse({
+      severity: entrada.severity,
+      exemption: isencao,
+      employeeId: vinculo,
+      settings: {
+        autoSuspend: config.autoSuspend,
+        severities: (config.severities ?? undefined) as PlaybookSeverity[] | undefined,
+      },
+    });
+
+    if (decisao.action === "below_threshold") {
+      return { action: decisao.action, reason: decisao.reason, suspended: false };
+    }
+
+    let suspenso = false;
+    if (decisao.suspend && vinculo) {
+      const { error } = await withCompanyScope(supabase, escopo)
+        .from("employees")
+        .update({ status: "suspended" } as never)
+        .eq("id", vinculo);
+      if (error) {
+        console.error("playbook suspend error:", error.message);
+        return {
+          action: "not_linked",
+          reason: `Suspensao automatica falhou: ${error.message}`,
+          suspended: false,
+        };
+      }
+      suspenso = true;
+    }
+
+    // Trilha oficial: toda decisao do playbook vira registro auditavel,
+    // inclusive as que decidiram nao agir (isencao, pedido de confirmacao).
+    // `user_id` e NOT NULL sem default: quem age aqui e o sistema.
+    // `company_id` e o que a RLS da trilha usa para separar as empresas.
+    const { error: trilhaError } = await withCompanyScope(supabase, escopo)
+      .from("settings_audit_log")
+      .insert({
+        user_id: SYSTEM_ACTOR_ID,
+        user_email: "playbook@sentinela",
+        action: `playbook_${decisao.action}`,
+        entity_type: "security_violations",
+        entity_id: entrada.violationId,
+        company_id: entrada.empresaId,
+        entity_name: nomes[0] ?? "sem nome",
+        old_value: null,
+        new_value: { severity: entrada.severity, suspended: suspenso },
+      } as never);
+    if (trilhaError) console.error("playbook audit error:", trilhaError.message);
+
+    return { action: decisao.action, reason: decisao.reason, suspended: suspenso };
+  } catch (e) {
+    console.error("playbook error:", e);
+    return {
+      action: "below_threshold",
+      reason: "Playbook nao pode ser avaliado.",
+      suspended: false,
+    };
+  }
 }
 
 serve(async (req) => {
@@ -159,6 +322,9 @@ serve(async (req) => {
     // lugar e o `company_id` tem de vir explicito -- senao a violacao nasce com
     // company_id NULL e a policy RESTRICTIVE a deixa visivel para outra empresa.
     const empresaResolvida = company_id ?? (await empresaDoFuncionario(supabase, employee_id));
+    // Escopo de tenant das consultas novas do playbook. A edge roda com
+    // service_role (ignora RLS), entao toda leitura/escrita precisa do filtro.
+    const escopoDeEmpresa = empresaResolvida ? companyScope(empresaResolvida) : null;
 
     // Insert into security_violations (real table)
     const { data: violation, error: violationError } = await supabase
@@ -307,11 +473,22 @@ serve(async (req) => {
       if (marcaError) console.error("notified_admin update error:", marcaError.message);
     }
 
+    // Playbook SOAR: o alerta ja foi entregue; agora o produto responde.
+    // Ver `_shared/responsePlaybook.ts` -- so reduz acesso, respeita isencao
+    // vigente e exige `features.auto_suspend` para suspender de fato.
+    const playbook = await aplicarPlaybook(supabase, escopoDeEmpresa, {
+      nomes: [employee_name, violation.employee_name as string | null],
+      severity,
+      empresaId: empresaResolvida ?? null,
+      violationId: violation.id as string,
+    });
+
     return new Response(
       JSON.stringify({
         success: true,
         violation_id: violation.id,
         notifications_sent: notificationsSent,
+        playbook,
       }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
