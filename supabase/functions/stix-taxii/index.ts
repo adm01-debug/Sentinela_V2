@@ -45,21 +45,18 @@ serve(async (req: Request) => {
   const agoraIso = agora.toISOString();
 
   try {
-    const ctx = await verifyAuth(req);
-    if (!ctx.user && !ctx.isServiceRole) {
-      return erroTaxii(401, "Unauthorized", "credential necessario", agora, corsHeaders);
-    }
+    const user = await verifyAuth(req);
 
     const admin = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
 
-    // service_role enxerga tudo; usuario precisa dizer de qual empresa.
+    // A empresa do chamador manda. `company_id` na query so serve para
+    // service_role (consumidor server-to-server), que nao tem empresa propria.
     const url = new URL(req.url);
-    const companyId =
-      (await callerCompanyId(admin, { user: ctx.user, isServiceRole: ctx.isServiceRole })) ??
-      url.searchParams.get("company_id");
+    const daSessao = await callerCompanyId(admin, { user, isServiceRole: false });
+    const companyId = daSessao ?? url.searchParams.get("company_id");
 
     const rota = rotaTaxii(url.pathname);
 
@@ -88,7 +85,7 @@ serve(async (req: Request) => {
 
     // A collection da empresa e derivada do company_id; pedir a collection de
     // outra empresa tem que falhar, nao devolver vazio.
-    if (rota.collectionId && rota.collectionId !== collectionDe(companyId)) {
+    if ("collectionId" in rota && rota.collectionId !== collectionDe(companyId)) {
       return erroTaxii(404, "Not Found", "collection inexistente", agora, corsHeaders);
     }
 
