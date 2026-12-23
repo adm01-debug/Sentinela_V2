@@ -422,13 +422,26 @@ BEGIN
     RAISE EXCEPTION 'tabelas sem policy de RLS: %', v_falta;
   END IF;
 
-  -- evento de colaboracao nao pode ser escrito por usuario comum
-  IF has_table_privilege('authenticated', 'public.collaboration_events', 'INSERT') THEN
-    RAISE EXCEPTION 'authenticated nao pode inserir em collaboration_events';
+  -- evento de colaboracao nao pode ser escrito por usuario comum.
+  -- Conferido no catalogo (information_schema), onde o privilegio efetivo
+  -- por role aparece independente do role da sessao que esta aplicando.
+  IF EXISTS (
+    SELECT 1 FROM information_schema.role_table_grants g
+    WHERE g.table_schema = 'public' AND g.table_name = 'collaboration_events'
+      AND g.grantee = 'authenticated'
+      AND g.privilege_type IN ('INSERT', 'UPDATE', 'DELETE')
+  ) THEN
+    RAISE EXCEPTION 'authenticated nao pode escrever em collaboration_events';
   END IF;
 
-  IF has_table_privilege('anon', 'public.collaboration_events', 'SELECT') THEN
-    RAISE EXCEPTION 'anon nao pode ler collaboration_events';
+  IF EXISTS (
+    SELECT 1 FROM information_schema.role_table_grants g
+    WHERE g.table_schema = 'public' AND g.table_name IN (
+      'collaboration_events', 'collaboration_connectors', 'collaboration_settings'
+    )
+      AND g.grantee = 'anon'
+  ) THEN
+    RAISE EXCEPTION 'anon nao pode ter privilegio nas tabelas de colaboracao';
   END IF;
 END
 $$;
