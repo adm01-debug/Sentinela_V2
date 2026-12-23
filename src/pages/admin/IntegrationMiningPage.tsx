@@ -407,7 +407,9 @@ export default function IntegrationMiningPage() {
                           <Switch
                             checked={c.enabled}
                             aria-label={`Ativar ${PROVIDER_LABEL[c.provider] ?? c.provider}`}
-                            onCheckedChange={(v) => void alternarConector(c.provider, c.secret_ref, v)}
+                            onCheckedChange={(v) =>
+                              void alternarConector(c.provider, c.secret_ref, v)
+                            }
                           />
                         </TableCell>
                       </TableRow>
