@@ -60,8 +60,12 @@ describe("mineracao de integracoes", () => {
     expect(migration).toContain("public.has_role(auth.uid(), 'admin'");
     // DEFAULT PRIVILEGES do Supabase concede ALL em toda tabela nova para
     // anon/authenticated; sem revogar antes, o authenticated escreve.
-    expect(migration).toMatch(/REVOKE ALL ON public\.collaboration_events\s+FROM anon, authenticated/);
-    expect(migration).toMatch(/REVOKE ALL ON public\.collaboration_connectors\s+FROM anon, authenticated/);
+    expect(migration).toMatch(
+      /REVOKE ALL ON public\.collaboration_events\s+FROM anon, authenticated/
+    );
+    expect(migration).toMatch(
+      /REVOKE ALL ON public\.collaboration_connectors\s+FROM anon, authenticated/
+    );
     expect(migration).toContain("ENABLE ROW LEVEL SECURITY");
     expect(migration).not.toContain("FOR SELECT\n  USING (true)");
   });
