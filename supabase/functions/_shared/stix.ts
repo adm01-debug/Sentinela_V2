@@ -146,7 +146,10 @@ export function indicadorDaViolacao(
   const indicador: ObjetoSstix = {
     type: "indicator",
     spec_version: STIX_VERSAO,
-    id: idStixEstavel("indicator", `${v.id}|${padrao}`),
+    // O id depende so do observavel, nao da violacao: se cada violacao do mesmo
+    // IP gerasse um indicator diferente, o SIEM nunca deduplicaria e o mesmo
+    // ativo apareceria 50 vezes. `created` fica no primeiro avistamento.
+    id: idStixEstavel("indicator", padrao),
     created: criado,
     modified: criado,
     name: nome,
@@ -161,8 +164,8 @@ export function indicadorDaViolacao(
     labels: ["sentinela", v.violation_type].filter(Boolean),
     confidence: nivelStix(v.severity),
     created_by_ref: idStixEstavel("identity", "sentinela"),
-    // Referencia opaca: permite deduplicar no consumidor sem expor o nome.
-    x_sentinela_violation_id: v.id,
+    // Referencias opacas: permitem ao consumidor deduplicar sem expor o nome.
+    x_sentinela_violation_ids: [v.id],
     x_sentinela_source: v.source ?? null,
     x_sentinela_exported_at: agora,
   };
@@ -201,9 +204,23 @@ export function montarBundle(violacoes: ViolacaoParaStix[], agora: string): Bund
     const par = indicadorDaViolacao(v, agora);
     if (!par) continue;
     porId.set(par.referencia.id, par.referencia);
-    // Violacoes identicas (mesmo IP, mesma policy) colapsam no mesmo id: o
-    // STIX trata como o mesmo indicador, e o consumidor deixaria de deduplicar.
-    if (!porId.has(par.indicador.id)) porId.set(par.indicador.id, par.indicador);
+    // Violacoes do mesmo observavel colapsam no mesmo indicator: acumulamos as
+    // referencias e mantemos o avistamento mais antigo, senao o consumidor
+    // recebe 50 IOCs do mesmo IP e o painel dele perde utilidade.
+    const existente = porId.get(par.indicador.id);
+    if (!existente) {
+      porId.set(par.indicador.id, par.indicador);
+    } else {
+      const ids = existente.x_sentinela_violation_ids as string[];
+      const novo = par.indicador.x_sentinela_violation_ids as string[];
+      existente.x_sentinela_violation_ids = [...new Set([...ids, ...novo])].sort();
+      if (par.indicador.created < existente.created) existente.created = par.indicador.created;
+      existente.modified = agora;
+      existente.confidence = Math.max(
+        Number(existente.confidence),
+        Number(par.indicador.confidence)
+      );
+    }
   }
   const objects = [...porId.values()].sort((a, b) => a.id.localeCompare(b.id));
   return {
