@@ -39,8 +39,8 @@ describe("mineracao de integracoes", () => {
   it("tempo de call e somado por aresta, nao por participante", () => {
     // Uma call de tres pessoas nao pode virar tres calls: a duracao entra uma
     // vez por evento.
-    expect(migration).toContain("MAX(e.duration_min)");
-    expect(migration).not.toContain("SUM(e.duration_min) AS minutos");
+    expect(migration).toContain("COALESCE(e.duration_min, 0) AS minutos");
+    expect(migration).not.toContain("SUM(COALESCE(e.duration_min");
   });
 
   it("RPCs leem o limiar da configuracao da empresa", () => {
@@ -51,7 +51,7 @@ describe("mineracao de integracoes", () => {
 
   it("purga respeita a retencao configurada", () => {
     expect(migration).toContain("CREATE OR REPLACE FUNCTION public.collaboration_purge");
-    expect(migration).toContain("make_interval(days => v_dias)");
+    expect(migration).toContain("make_interval(days => COALESCE(v_dias, 180))");
     expect(migration).toContain("SELECT s.retention_days INTO v_dias");
   });
 
@@ -60,11 +60,9 @@ describe("mineracao de integracoes", () => {
     expect(migration).toContain("public.has_role(auth.uid(), 'admin'");
     // DEFAULT PRIVILEGES do Supabase concede ALL em toda tabela nova para
     // anon/authenticated; sem revogar antes, o authenticated escreve.
-    expect(migration).toContain("REVOKE ALL ON public.collaboration_events FROM anon, authenticated");
-    expect(migration).toContain(
-      "REVOKE ALL ON public.collaboration_connectors FROM anon, authenticated"
-    );
-    expect(migration).toContain("enable row level security");
+    expect(migration).toMatch(/REVOKE ALL ON public\.collaboration_events\s+FROM anon, authenticated/);
+    expect(migration).toMatch(/REVOKE ALL ON public\.collaboration_connectors\s+FROM anon, authenticated/);
+    expect(migration).toContain("ENABLE ROW LEVEL SECURITY");
     expect(migration).not.toContain("FOR SELECT\n  USING (true)");
   });
 
