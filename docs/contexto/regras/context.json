@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "000f7933ad7008dfe261b1fcde7d341fa8f2c3d8",
+  "sha": "c04958b328aaf7b4d24d45ee247917d2961f69cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-23 11:16 UTC",
-  "files_total": 1868,
-  "code_files": 1504,
-  "code_lines": 243790
+  "generated_at": "2026-12-23 11:45 UTC",
+  "files_total": 1871,
+  "code_files": 1507,
+  "code_lines": 244304
  },
  "version": "1.3.2",
- "facts_hash": "88e841e81dd93a6c",
+ "facts_hash": "cb01690cef50b7a7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 745,
-   ".tsx": 499,
+   ".ts": 746,
+   ".tsx": 501,
    ".sql": 206,
    ".mjs": 40,
    ".py": 6,
@@ -32069,6 +32069,7 @@
     "tables_transitive": [
      "attendance_records",
      "click_logs",
+     "dlp_incidents",
      "employee_devices",
      "employee_schedules",
      "employees",
@@ -32082,6 +32083,7 @@
      "station_block_logs",
      "time_entries",
      "user_roles",
+     "user_sessions",
      "violation_disputes",
      "violation_rules",
      "work_schedules"
@@ -32091,7 +32093,7 @@
      "notify-dispute-decision"
     ],
     "rpc_transitive": [],
-    "deps_count": 124
+    "deps_count": 127
    },
    {
     "path": "ROUTES.HELP",
@@ -35055,7 +35057,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 258,
+  "components_count": 259,
   "hooks": [
    {
     "name": "useContacts",
@@ -35532,6 +35534,10 @@
    {
     "name": "useFontesSyncRuns",
     "file": "src/hooks/useFontesEspelho.ts"
+   },
+   {
+    "name": "useForensicTimeline",
+    "file": "src/hooks/useForensicTimeline.ts"
    },
    {
     "name": "useForm",
@@ -36943,8 +36949,8 @@
   },
   {
    "module": "src/components",
-   "files": 258,
-   "lines": 35738,
+   "files": 259,
+   "lines": 35894,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -37217,8 +37223,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 184,
-   "lines": 30655,
+   "files": 186,
+   "lines": 31008,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37490,14 +37496,14 @@
     "src/hooks/useFinops.ts",
     "src/hooks/useFocusTime.ts",
     "src/hooks/useFontesEspelho.ts",
+    "src/hooks/useForensicTimeline.ts",
     "src/hooks/useForm.ts",
     "src/hooks/useGamification.ts",
     "src/hooks/useGamificationPage.ts",
     "src/hooks/useGeoBlocking.ts",
     "src/hooks/useGeofenceDashboardStats.ts",
     "src/hooks/useGeofenceEvents.ts",
-    "src/hooks/useGeofenceOccupancy.ts",
-    "src/hooks/useGeofencePositionCheck.ts"
+    "src/hooks/useGeofenceOccupancy.ts"
    ]
   },
   {
@@ -37677,7 +37683,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 37144,
+   "lines": 37149,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -39041,6 +39047,7 @@
    },
    "dlp_incidents": {
     "select": [
+     "src/hooks/useForensicTimeline.ts",
      "src/hooks/useMitreMappingPage.ts",
      "src/hooks/useSecurityPosture.ts",
      "src/pages/admin/DLPIncidentsPage.tsx",
@@ -39204,6 +39211,7 @@
      "src/hooks/useDashboard.ts",
      "src/hooks/useEmployeeDetailPage.ts",
      "src/hooks/useEmployeeGamification.ts",
+     "src/hooks/useForensicTimeline.ts",
      "src/hooks/useGeofenceEvents.ts",
      "src/hooks/useGeofencePositionCheck.ts",
      "src/hooks/useKeystrokeDetailsPage.ts",
@@ -39948,6 +39956,7 @@
      "src/components/ScreenCapturesCard.tsx",
      "src/components/violations/ViolationTimelineDialog.tsx",
      "src/hooks/useDailyJourney.ts",
+     "src/hooks/useForensicTimeline.ts",
      "src/hooks/useOcrTelemetria.ts",
      "src/hooks/useRecordingSessions.ts",
      "src/hooks/useScreenshots.ts",
@@ -39997,6 +40006,7 @@
      "src/hooks/useDeviceStats.ts",
      "src/hooks/useEmployeeDetailPage.ts",
      "src/hooks/useEmployeeViolations.ts",
+     "src/hooks/useForensicTimeline.ts",
      "src/hooks/useMitreMappingPage.ts",
      "src/hooks/useProductivityComparison.ts",
      "src/hooks/useRecordingSessions.ts",
@@ -40058,6 +40068,7 @@
      "src/hooks/useAuditLog.ts",
      "src/hooks/useCompliance.ts",
      "src/hooks/useEmployeeDetailPage.ts",
+     "src/hooks/useForensicTimeline.ts",
      "src/hooks/useRealtimeActivity.ts",
      "src/hooks/useSecurityScore.ts",
      "src/pages/AuditLogPage.tsx"
@@ -40389,6 +40400,7 @@
    },
    "user_sessions": {
     "select": [
+     "src/hooks/useForensicTimeline.ts",
      "src/hooks/useSessionManager.ts"
     ],
     "update": [
@@ -40857,7 +40869,8 @@
     "name",
     "position",
     "status",
-    "team_id"
+    "team_id",
+    "user_id"
    ],
    "empresas_espelho": [
     "ativo"
@@ -41215,6 +41228,7 @@
     "ocr_cloud_ms",
     "ocr_cloud_reason",
     "ocr_ms",
+    "redacted",
     "window_title"
    ],
    "security_policies": [
@@ -41259,6 +41273,7 @@
     "action",
     "created_at",
     "entity_id",
+    "entity_name",
     "entity_type",
     "id",
     "user_email",
@@ -41431,6 +41446,8 @@
     "browser",
     "device",
     "id",
+    "ip_address",
+    "last_activity",
     "user_id"
    ],
    "violation_actions": [
@@ -42714,6 +42731,10 @@
    {
     "table": "employees",
     "column": "full_name"
+   },
+   {
+    "table": "employees",
+    "column": "user_id"
    }
   ]
  },
@@ -44176,6 +44197,11 @@
     "file": "src/hooks/useFontesEspelho.ts",
     "name": "PapelEmpresa",
     "values": "cliente | fornecedor | transportadora"
+   },
+   {
+    "file": "src/hooks/useForensicTimeline.ts",
+    "name": "ForensicSource",
+    "values": "acoes | infracoes | dlp | capturas | sessoes"
    },
    {
     "file": "src/hooks/useLiveViewSession.ts",
@@ -46078,6 +46104,10 @@
     "msg": "Selecione a empresa antes de fechar o mes."
    },
    {
+    "file": "src/hooks/useForensicTimeline.ts",
+    "msg": "Colaborador sem id"
+   },
+   {
     "file": "src/hooks/useGamification.ts",
     "msg": "Erro ao conceder badge"
    },
@@ -47948,6 +47978,10 @@
    {
     "file": "src/hooks/useFileTransfers.ts",
     "text": "`ingest-file-transfer`; o front apenas lê e reclassifica."
+   },
+   {
+    "file": "src/hooks/useForensicTimeline.ts",
+    "text": "`last_activity`). A RLS de cada tabela continua valendo: fonte sem permissao"
    },
    {
     "file": "src/hooks/useGeoBlocking.ts",
@@ -66599,6 +66633,26 @@
    {
     "file": "src/hooks/__tests__/useExport.test.ts",
     "name": "nao carrega script de CDN externo (dado do cliente nao sai do app)"
+   },
+   {
+    "file": "src/hooks/__tests__/useForensicTimeline.test.tsx",
+    "name": "useForensicTimeline"
+   },
+   {
+    "file": "src/hooks/__tests__/useForensicTimeline.test.tsx",
+    "name": "junta as cinco fontes em ordem cronologica decrescente"
+   },
+   {
+    "file": "src/hooks/__tests__/useForensicTimeline.test.tsx",
+    "name": "devolve as falhas das fontes quando todas negam acesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useForensicTimeline.test.tsx",
+    "name": "sem nome do colaborador consulta so a trilha de cadastro"
+   },
+   {
+    "file": "src/hooks/__tests__/useForensicTimeline.test.tsx",
+    "name": "nao consulta sem id do colaborador"
    },
    {
     "file": "src/hooks/__tests__/useForm.test.ts",
@@ -91959,6 +92013,11 @@
     "where": []
    },
    {
+    "kind": "coluna",
+    "msg": "coluna `user_id` usada no código não existe no schema de `employees`",
+    "where": []
+   },
+   {
     "kind": "tabela",
     "msg": "tabela `a` usada no código não existe nas migrations/types do repo",
     "where": [
@@ -97317,6 +97376,13 @@
    "lines": 141,
    "exports": [
     "function EmployeeViolationsTab"
+   ]
+  },
+  "src/components/employees/ForensicTimelineTab.tsx": {
+   "path": "src/components/employees/ForensicTimelineTab.tsx",
+   "lines": 156,
+   "exports": [
+    "function ForensicTimelineTab"
    ]
   },
   "src/components/employees/index.ts": {
@@ -103087,6 +103153,106 @@
     "500"
    ]
   },
+  "src/hooks/useForensicTimeline.ts": {
+   "path": "src/hooks/useForensicTimeline.ts",
+   "lines": 205,
+   "exports": [
+    "type ForensicSource",
+    "interface ForensicEvent",
+    "interface ForensicTimeline",
+    "function useForensicTimeline"
+   ],
+   "tables": [
+    {
+     "table": "settings_audit_log",
+     "op": "select"
+    },
+    {
+     "table": "security_violations",
+     "op": "select"
+    },
+    {
+     "table": "dlp_incidents",
+     "op": "select"
+    },
+    {
+     "table": "screen_captures",
+     "op": "select"
+    },
+    {
+     "table": "employees",
+     "op": "select"
+    },
+    {
+     "table": "user_sessions",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "settings_audit_log": [
+     "action",
+     "created_at",
+     "entity_id",
+     "entity_name",
+     "entity_type",
+     "id",
+     "user_email"
+    ],
+    "security_violations": [
+     "created_at",
+     "description",
+     "employee_name",
+     "id",
+     "policy_name",
+     "severity",
+     "violation_type"
+    ],
+    "dlp_incidents": [
+     "action_taken",
+     "classifier_code",
+     "detected_at",
+     "employee_name",
+     "id",
+     "match_summary",
+     "severity"
+    ],
+    "screen_captures": [
+     "app_name",
+     "captured_at",
+     "employee_name",
+     "id",
+     "redacted",
+     "window_title"
+    ],
+    "employees": [
+     "name",
+     "user_id"
+    ],
+    "user_sessions": [
+     "browser",
+     "device",
+     "id",
+     "ip_address",
+     "last_activity",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "Colaborador sem id"
+   ],
+   "enums": [
+    {
+     "name": "ForensicSource",
+     "values": "acoes | infracoes | dlp | capturas | sessoes"
+    }
+   ],
+   "rule_comments": [
+    "`last_activity`). A RLS de cada tabela continua valendo: fonte sem permissao"
+   ],
+   "hooks": [
+    "useForensicTimeline"
+   ]
+  },
   "src/hooks/useForm.ts": {
    "path": "src/hooks/useForm.ts",
    "lines": 7,
@@ -108741,6 +108907,18 @@
     "nao carrega script de CDN externo (dado do cliente nao sai do app)"
    ]
   },
+  "src/hooks/__tests__/useForensicTimeline.test.tsx": {
+   "path": "src/hooks/__tests__/useForensicTimeline.test.tsx",
+   "lines": 148,
+   "is_test": true,
+   "tests": [
+    "useForensicTimeline",
+    "junta as cinco fontes em ordem cronologica decrescente",
+    "devolve as falhas das fontes quando todas negam acesso",
+    "sem nome do colaborador consulta so a trilha de cadastro",
+    "nao consulta sem id do colaborador"
+   ]
+  },
   "src/hooks/__tests__/useForm.test.ts": {
    "path": "src/hooks/__tests__/useForm.test.ts",
    "lines": 37,
@@ -110296,7 +110474,7 @@
   },
   "src/pages/EmployeeDetailPage.tsx": {
    "path": "src/pages/EmployeeDetailPage.tsx",
-   "lines": 329,
+   "lines": 334,
    "exports": [
     "function EmployeeDetailPage"
    ],
@@ -130623,10 +130801,23 @@
   }
  },
  "git": {
-  "sha": "000f7933ad7008dfe261b1fcde7d341fa8f2c3d8",
+  "sha": "c04958b328aaf7b4d24d45ee247917d2961f69cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "c04958b32",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "feat(colaborador): timeline forense unificada no detalhe do colaborador (#858)",
+    "files": [
+     "docs/GAP_ANALYSIS_ENTERPRISE.md",
+     "src/components/employees/ForensicTimelineTab.tsx",
+     "src/hooks/__tests__/useForensicTimeline.test.tsx",
+     "src/hooks/useForensicTimeline.ts",
+     "src/pages/EmployeeDetailPage.tsx"
+    ]
+   },
    {
     "sha": "000f7933a",
     "date": "2026-12-22",
@@ -130944,18 +131135,6 @@
      "src/hooks/useGeoBlocking.ts",
      "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql"
     ]
-   },
-   {
-    "sha": "566a045b3",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix: espelha contato sem empresa e usa first_name como nome (#798)",
-    "files": [
-     "supabase/functions/sync-fonte-externa/index.ts",
-     "supabase/functions/sync-fonte-externa/syncRules.ts",
-     "supabase/functions/sync-fonte-externa/syncRules_test.ts",
-     "supabase/migrations/20261218120000_contato_sem_empresa_no_espelho.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -130974,6 +131153,10 @@
    [
     "docs/auditoria/bitrix24-dependencias.md",
     3
+   ],
+   [
+    "src/pages/EmployeeDetailPage.tsx",
+    2
    ],
    [
     "src/test/feature-flags.test.tsx",
@@ -130996,8 +131179,20 @@
     2
    ],
    [
-    "supabase/functions/sync-fonte-externa/index.ts",
-    2
+    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    1
+   ],
+   [
+    "src/components/employees/ForensicTimelineTab.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useForensicTimeline.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useForensicTimeline.ts",
+    1
    ],
    [
     "src/pages/admin/FeatureFlagsPage.tsx",
@@ -131016,27 +131211,11 @@
     1
    ],
    [
-    "src/pages/EmployeeDetailPage.tsx",
-    1
-   ],
-   [
     "ESTADO_ATUAL.md",
     1
    ],
    [
     "docs/ADR.md",
-    1
-   ],
-   [
-    "docs/agentes/banco.md",
-    1
-   ],
-   [
-    "docs/prod-readiness.md",
-    1
-   ],
-   [
-    "scripts/ci/eslint-baseline.json",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `000f7933ad` · branch `main` · 2026-12-23 11:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c04958b328` · branch `main` · 2026-12-23 11:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -290,6 +290,7 @@
 | `TransferSensitivity` (TS) | unclassified \| public \| internal \| confidential \| restricted |  | `src/hooks/useFileTransfers.ts` |
 | `TRANSFER_CHANNELS` (TS) | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', |  | `src/hooks/useFileTransfers.ts` |
 | `PapelEmpresa` (TS) | cliente \| fornecedor \| transportadora |  | `src/hooks/useFontesEspelho.ts` |
+| `ForensicSource` (TS) | acoes \| infracoes \| dlp \| capturas \| sessoes |  | `src/hooks/useForensicTimeline.ts` |
 | `LiveViewStatus` (TS) | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error |  | `src/hooks/useLiveViewSession.ts` |
 | `ConsentState` (TS) | pending \| granted \| denied \| not_required \| timeout |  | `src/hooks/useLiveViewSession.ts` |
 | `IncidentType` (TS) | dlp_incident \| security_violation |  | `src/hooks/useMitreMappingPage.ts` |
@@ -306,8 +307,7 @@
 | `SiemEventType` (TS) | security_violation \| dlp_incident \| ueba_anomaly \| auth_event \| policy_change |  | `src/hooks/useSIEMPage.ts` |
 | `SiemOutboxStatus` (TS) | pending \| sent \| failed \| dead_letter |  | `src/hooks/useSIEMPage.ts` |
 | `ConnectorHealth` (TS) | active \| paused \| failing \| inactive |  | `src/hooks/useSIEMPage.ts` |
-| `SEVERITY_OPTIONS` (TS) | { value: "low", label: "Baixa" }, { value: "medium", label: "Média" }, { value: "high", label: "Alta" }, { value: "critical", label: "Crítica" }, |  | `src/hooks/useSIEMPage.ts` |
-| … +177 linhas — lista completa em `context.json` | | | |
+| … +178 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -346,6 +346,7 @@ _nenhum item encontrado_
 | coluna | coluna `role` usada no código não existe no schema de `reports` |  |
 | coluna | coluna `company_id` usada no código não existe no schema de `slack_notification_dlq` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `employees` |  |
+| coluna | coluna `user_id` usada no código não existe no schema de `employees` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `dashboard_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `000f7933ad` · branch `main` · 2026-12-23 11:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c04958b328` · branch `main` · 2026-12-23 11:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1094,6 +1094,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TransferSensitivity | unclassified \| public \| internal \| confidential \| restricted | `src/hooks/useFileTransfers.ts` |
 | TRANSFER_CHANNELS | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', | `src/hooks/useFileTransfers.ts` |
 | PapelEmpresa | cliente \| fornecedor \| transportadora | `src/hooks/useFontesEspelho.ts` |
+| ForensicSource | acoes \| infracoes \| dlp \| capturas \| sessoes | `src/hooks/useForensicTimeline.ts` |
 | LiveViewStatus | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error | `src/hooks/useLiveViewSession.ts` |
 | ConsentState | pending \| granted \| denied \| not_required \| timeout | `src/hooks/useLiveViewSession.ts` |
 | IncidentType | dlp_incident \| security_violation | `src/hooks/useMitreMappingPage.ts` |
@@ -3041,6 +3042,7 @@ _nenhum item encontrado_
 | Nao foi possivel salvar a regiao | `src/hooks/useFinops.ts` |
 | Selecione a empresa antes de definir a regiao. | `src/hooks/useFinops.ts` |
 | Selecione a empresa antes de fechar o mes. | `src/hooks/useFinops.ts` |
+| Colaborador sem id | `src/hooks/useForensicTimeline.ts` |
 | Erro ao conceder badge | `src/hooks/useGamification.ts` |
 | Erro ao conceder pontos | `src/hooks/useGamification.ts` |
 | Funcionário já possui este badge | `src/hooks/useGamification.ts` |
@@ -3108,8 +3110,7 @@ _nenhum item encontrado_
 | Erro ao gerar | `src/hooks/useReportsPage.ts` |
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
-| Erro ao salvar conector | `src/hooks/useSIEMPage.ts` |
-| … +296 linhas — lista completa em `context.json` | |
+| … +297 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3159,7 +3160,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2570 testes em 218 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2575 testes em 219 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3293,6 +3294,7 @@ _nenhum item encontrado_
 | `src/components/__tests__/AnomalyDetectionPanel.test.tsx` | 5 | AnomalyDetectionPanel · analisa ao abrir e mostra o estado vazio · lista a anomalia com severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/StatCard.sparkline.test.tsx` | 5 | StatCard — mini grafico de tendencia · desenha o sparkline quando ha serie com mais de um ponto · nao desenha nada com um unico ponto, que nao forma tendencia · segue sem sparkline quando a serie nao e informada … |
 | `src/hooks/__tests__/useActivityTimeline.test.tsx` | 5 | useActivityTimeline · le do settings_audit_log, nao do activity_logs obsoleto · filtra pelo colaborador e por entity_type employees · com data, recorta o dia inteiro no fuso de Sao Paulo … |
+| `src/hooks/__tests__/useForensicTimeline.test.tsx` | 5 | useForensicTimeline · junta as cinco fontes em ordem cronologica decrescente · devolve as falhas das fontes quando todas negam acesso · sem nome do colaborador consulta so a trilha de cadastro … |
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
 | `src/lib/__tests__/webVitals.rating.test.ts` | 5 | webVitals — faixas de nota · LCP: 2500ms e bom, 2501 pede melhoria, 4001 e ruim · FID: 100ms e bom, 101 pede melhoria, 301 e ruim · CLS: 0.05 e bom, 0.2 pede melhoria, 0.3 e ruim … |
 | `src/pages/__tests__/Monitoring.test.tsx` | 5 | MonitoringPage · renders correctly · renders stats · renders employee grid … |
@@ -3611,6 +3613,7 @@ _nenhum item encontrado_
 | tem esse pedido na fila, e reabrir reiniciaria o prazo legal. | `src/hooks/useDsarRequests.ts` |
 | "open" junta os dois status em que o prazo corre: e a fila de trabalho. | `src/hooks/useDsarRequests.ts` |
 | `ingest-file-transfer`; o front apenas lê e reclassifica. | `src/hooks/useFileTransfers.ts` |
+| `last_activity`). A RLS de cada tabela continua valendo: fonte sem permissao | `src/hooks/useForensicTimeline.ts` |
 | Allowlist ligada sem nenhuma entrada 'allow' nao protege nada: a regra | `src/hooks/useGeoBlocking.ts` |
 | , permission:permissions(*)") | `src/hooks/useGranularPermissions.ts` |
 | Toggle permission for role | `src/hooks/useGranularPermissions.ts` |
@@ -3850,5 +3853,4 @@ _nenhum item encontrado_
 | com 1 termo nao pode empatar com quem casa os 5 termos. | `supabase/functions/natural-language-query/queryRules.ts` |
 | * Ordena por score e corta no limite, mantendo ordem estavel no empate. */ | `supabase/functions/natural-language-query/queryRules.ts` |
 | Somente admin resolve contestacao (policy RLS "Admins can update disputes" | `supabase/functions/notify-dispute-decision/index.ts` |
-| ele mesmo tem depois da validacao; o que importa e nao seguir adiante | `supabase/functions/ocr-screenshot/behavior_test.ts` |
-| … +101 linhas — lista completa em `context.json` | |
+| … +102 linhas — lista completa em `context.json` | |
