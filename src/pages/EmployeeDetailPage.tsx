@@ -11,6 +11,7 @@ import { ViolationDetailDialog } from "@/components/violations/ViolationDetailDi
 import { TeamComparisonCard } from "@/components/timeline/TeamComparisonCard";
 import { EmployeeStatsPanel } from "@/components/employees/EmployeeStatsPanel";
 import { EntityVersionsPanel } from "@/components/versions/EntityVersionsPanel";
+import { EmployeeViolationsTab } from "@/components/employees/EmployeeViolationsTab";
 import { useDailyJourney } from "@/hooks/useDailyJourney";
 import { useEmployeeSchedule } from "@/hooks/useWorkSchedules";
 import { formatWorkDays } from "@/hooks/useWorkSchedulesPage";
@@ -113,10 +114,11 @@ export default function EmployeeDetailPage() {
       </div>
 
       <Tabs defaultValue="timeline" className="w-full">
-        <TabsList className="grid w-full max-w-[720px] grid-cols-4">
+        <TabsList className="grid w-full max-w-[900px] grid-cols-5">
           <TabsTrigger value="timeline">Timeline</TabsTrigger>
           <TabsTrigger value="journey">Jornada</TabsTrigger>
           <TabsTrigger value="stats">Estatísticas</TabsTrigger>
+          <TabsTrigger value="violations">Infrações</TabsTrigger>
           <TabsTrigger value="versions">Histórico</TabsTrigger>
         </TabsList>
         <TabsContent value="timeline" className="mt-6">
@@ -281,6 +283,12 @@ export default function EmployeeDetailPage() {
               .join("/")}`}
             isLoading={statsLoading}
             isError={statsError}
+          />
+        </TabsContent>
+        <TabsContent value="violations" className="mt-6">
+          <EmployeeViolationsTab
+            employeeName={displayName}
+            onOpenViolation={(vid) => setViolationId(vid)}
           />
         </TabsContent>
         <TabsContent value="versions" className="mt-6">
