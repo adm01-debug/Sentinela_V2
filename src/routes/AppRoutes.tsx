@@ -98,6 +98,7 @@ const DsarRequestsPage = lazy(() => import("@/pages/admin/DsarRequestsPage"));
 const FinopsPage = lazy(() => import("@/pages/admin/FinopsPage"));
 const DisasterRecoveryPage = lazy(() => import("@/pages/admin/DisasterRecoveryPage"));
 const ForensicsPage = lazy(() => import("@/pages/admin/ForensicsPage"));
+const ThreatIntelPage = lazy(() => import("@/pages/admin/ThreatIntelPage"));
 const FocusTimePage = lazy(() => import("@/pages/admin/FocusTimePage"));
 const MessageTemplatesPage = lazy(() => import("@/pages/admin/MessageTemplatesPage"));
 const RateLimitDashboardPage = lazy(() => import("@/pages/admin/RateLimitDashboardPage"));
@@ -462,6 +463,14 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <ForensicsPage />
+              </AdminGuard>
+            }
+          />
+          <Route
+            path={ROUTES.ADMIN_THREAT_INTEL}
+            element={
+              <AdminGuard>
+                <ThreatIntelPage />
               </AdminGuard>
             }
           />

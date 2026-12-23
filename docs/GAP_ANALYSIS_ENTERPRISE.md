@@ -31,8 +31,8 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 - ✅ Conectores nativos (Splunk, QRadar, Sentinel, Chronicle, Elastic) — edge `siem-forwarder` + tabelas `siem_connectors` e `siem_delivery_log`; tela `/admin/siem`.
 - ✅ Suporte CEF/LEEF/Syslog — mesma tela/edge.
-- ✅ Playbooks SOAR (Cortex XSOAR, Phantom, Tines) — **entregue em PR #859**: `_shared/responsePlaybook.ts` decide a resposta a partir da severidade da violação (`app_config.features.auto_suspend_severities`, `high`/`critical` por padrão), das isenções vigentes (`policy_exemptions.expires_at`) e do vínculo do funcionário com a empresa; `auto_suspend` bloqueia o acesso na hora (`employees.status = 'suspended'`) e tudo vai para `settings_audit_log` com o ator do sistema. Os testes (`responsePlaybook_test.ts`, 9 casos) cobrem isenção vigente, isenção expirada, funcionário de outra empresa e severidade abaixo do gatilho. A regra só reduz acesso — nunca aumenta.
-- ⬜ STIX/TAXII para compartilhamento de threat intelligence.
+- ⬜ Playbooks SOAR (Cortex XSOAR, Phantom, Tines) — nenhuma referência no código.
+- ✅ STIX/TAXII para compartilhamento de threat intelligence. Somente **publicação** (`stix-taxii`, TAXII 2.1, collection por empresa em `/collections/<id>/objects/`), desligada por padrão; ingestão de indicador de terceiro fica fora de escopo de propósito (exigiria dono e expiração). Violação vira Indicator só quando há IP válido ou hostname de máquina; IP sem observável (`127.0.0.1`, link-local) é contado à parte em `sem_observavel` em vez de virar IOC que casa com tudo. O `employee_name` nunca é selecionado pela RPC `threat_intel_violacoes`. Violações do mesmo ativo geram **um** indicador com `x_sentinela_violation_ids`, senão o SIEM recebe o mesmo IP repetido.
 - ⬜ Integração com EDR/XDR (CrowdStrike, SentinelOne, Defender).
 
 ## 4. Forensics & Investigação Avançada

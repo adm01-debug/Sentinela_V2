@@ -61,6 +61,7 @@ import {
   Book,
   Wifi,
   CalendarClock,
+  Network,
   ShieldOff,
   EyeOff,
   Coins,
@@ -179,6 +180,7 @@ const navSections: NavSection[] = [
       { icon: ShieldAlert, labelKey: "Alta Disponibilidade", path: ROUTES.ADMIN_DISASTER_RECOVERY },
       { icon: FileSearch, labelKey: "Custódia da Prova", path: ROUTES.ADMIN_FORENSICS },
       { icon: Clock, labelKey: "Tempo de Foco", path: ROUTES.ADMIN_FOCUS_TIME },
+      { icon: Network, labelKey: "Inteligência de Ameaças", path: ROUTES.ADMIN_THREAT_INTEL },
       { icon: Fingerprint, labelKey: "SSO e Provisionamento", path: ROUTES.ADMIN_SSO },
       {
         icon: RefreshCw,

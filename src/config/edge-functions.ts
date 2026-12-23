@@ -74,6 +74,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "slack-weekly-digest", group: "Slack", label: "Resumo semanal" },
   { name: "smart-recommendations", group: "Analise", label: "Recomendacoes" },
   { name: "sso-provision", group: "Integracoes", label: "Login SSO empresarial" },
+  { name: "stix-taxii", group: "Integracoes", label: "Indicadores STIX/TAXII" },
   { name: "summarize-activity", group: "Analise", label: "Resumo de atividade" },
   { name: "sync-whatsapp-templates", group: "Comunicacao", label: "Sincronizacao de templates" },
   { name: "sync-fonte-externa", group: "Integracoes", label: "Sincronizacao entre sistemas" },
