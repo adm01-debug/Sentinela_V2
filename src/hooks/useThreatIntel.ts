@@ -80,7 +80,10 @@ export function useThreatIntel() {
 
   const config = useQuery({
     queryKey: ["threat-intel-settings"],
-    queryFn: async (): Promise<{ companyId: string | null; settings: ThreatIntelSettings | null }> => {
+    queryFn: async (): Promise<{
+      companyId: string | null;
+      settings: ThreatIntelSettings | null;
+    }> => {
       const companyId = await empresaDoUsuario();
       if (!companyId) return { companyId: null, settings: null };
       const { data, error } = await supabase

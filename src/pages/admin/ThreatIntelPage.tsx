@@ -236,7 +236,12 @@ export default function ThreatIntelPage() {
               <div className="space-y-2">
                 <Label htmlFor="taxii-url">URL da collection</Label>
                 <div className="flex gap-2">
-                  <Input id="taxii-url" readOnly value={urlCollection ?? ""} className="font-mono text-xs" />
+                  <Input
+                    id="taxii-url"
+                    readOnly
+                    value={urlCollection ?? ""}
+                    className="font-mono text-xs"
+                  />
                   <Button variant="outline" onClick={copiar} disabled={!urlCollection}>
                     {copiado ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   </Button>
@@ -258,7 +263,11 @@ export default function ThreatIntelPage() {
                     value={dias}
                     onChange={(e) => setDias(e.target.value)}
                   />
-                  <Button variant="outline" onClick={aplicarDias} disabled={!dias || salvar.isPending}>
+                  <Button
+                    variant="outline"
+                    onClick={aplicarDias}
+                    disabled={!dias || salvar.isPending}
+                  >
                     <RefreshCw className="mr-1 h-4 w-4" /> Aplicar
                   </Button>
                 </div>
@@ -278,9 +287,10 @@ export default function ThreatIntelPage() {
             </CardHeader>
             <CardContent className="text-muted-foreground space-y-2 text-sm">
               <p>
-                Cada violação com IP válido ou máquina identificada vira um <strong>Indicator</strong>{" "}
-                STIX 2.1. Violações do mesmo ativo viram <strong>um</strong> indicador só, com a
-                lista de violações anexada — sem isso o SIEM receberia o mesmo IP dezenas de vezes.
+                Cada violação com IP válido ou máquina identificada vira um{" "}
+                <strong>Indicator</strong> STIX 2.1. Violações do mesmo ativo viram{" "}
+                <strong>um</strong> indicador só, com a lista de violações anexada — sem isso o SIEM
+                receberia o mesmo IP dezenas de vezes.
               </p>
               <p>
                 A severidade interna vira a nota de confiança da matriz STIX: baixa 25, média 50,
@@ -300,8 +310,8 @@ export default function ThreatIntelPage() {
             <CardContent className="text-muted-foreground space-y-2 text-sm">
               <p>
                 <strong>IP que não identifica ativo</strong> — <code>127.0.0.1</code>,{" "}
-                <code>0.0.0.0</code>, rede interna de link-local. Publicar isso como ameaça faz
-                todo consumidor casar com tudo e não serve para nada.
+                <code>0.0.0.0</code>, rede interna de link-local. Publicar isso como ameaça faz todo
+                consumidor casar com tudo e não serve para nada.
               </p>
               <p>
                 <strong>Ingestão de fora</strong> — o Sentinela só publica. Aceitar indicador de

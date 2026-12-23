@@ -61,6 +61,7 @@ import {
   Book,
   Wifi,
   CalendarClock,
+  Network,
   ShieldOff,
   EyeOff,
   Coins,
