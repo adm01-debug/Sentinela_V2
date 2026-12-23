@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
-import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
+import { callerCompanyId, callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
 import { assessBurnout } from "../_shared/burnout.ts";
 import {
   assessAttritionRisk,
@@ -69,6 +69,7 @@ serve(async (req) => {
     );
     // service_role ignora RLS: sem este escopo as analises leem logs de todas as empresas
     const scope = await callerCompanyScope(supabase, auth);
+    const empresaDoChamador = await callerCompanyId(supabase, auth);
 
     const corpo = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const employeeNameBody = corpo.employeeName;
@@ -267,17 +268,19 @@ serve(async (req) => {
     });
 
     const risk = riskFrom(attrition);
-    // Grava sempre que ha colaborador identificado e empresa no escopo: sem
-    // historico, a analise de hoje nao conversa com a de ontem.
-    if (employeeName && scope) {
+    // Grava sempre que ha colaborador identificado e empresa conhecida: sem
+    // historico, a analise de hoje nao conversa com a de ontem. Chamador
+    // interno (service_role) nao tem empresa para carimbar o snapshot.
+    if (employeeName && empresaDoChamador) {
       await gravarSnapshot(supabase, {
-        companyId: scope.startsWith("company_id.eq.") ? scope.slice("company_id.eq.".length) : null,
+        companyId: empresaDoChamador,
         employeeName,
         level: attrition.level,
         score: attrition.score,
         signals: attrition.signals,
         analysisPeriod,
         activitiesAnalyzed: activities.length,
+        scope,
       });
     }
 
@@ -333,38 +336,40 @@ async function buscarAdmissao(
  * Grava a avaliacao em `attrition_risk_snapshots`.
  *
  * Falha de escrita nao pode derrubar a analise: o painel mostra o risco mesmo
- * quando o historico nao foi gravado.
+ * quando o historico nao foi gravado. As duas consultas passam pelo
+ * `withCompanyScope`, como todas as consultas de service_role desta edge.
  */
 async function gravarSnapshot(
   supabase: SupabaseClient,
   input: {
-    companyId: string | null;
+    companyId: string;
     employeeName: string;
     level: string;
     score: number;
     signals: unknown;
     analysisPeriod: number;
     activitiesAnalyzed: number;
+    scope: string | null;
   }
 ): Promise<void> {
-  if (!input.companyId) return;
-
-  const { data: funcionario } = await supabase
-    .from("employees")
-    .select("id")
-    .eq("name", input.employeeName)
-    .limit(1);
+  const { data: funcionario } = await withCompanyScope(
+    supabase.from("employees").select("id").eq("name", input.employeeName).limit(1),
+    input.scope
+  );
   const employeeId = (funcionario ?? [])[0]?.id as string | undefined;
   if (!employeeId) return;
 
-  await supabase.from("attrition_risk_snapshots").insert({
-    company_id: input.companyId,
-    employee_id: employeeId,
-    employee_name: input.employeeName,
-    level: input.level,
-    score: input.score,
-    signals: input.signals,
-    analysis_period_days: input.analysisPeriod,
-    activities_analyzed: input.activitiesAnalyzed,
-  });
+  await withCompanyScope(
+    supabase.from("attrition_risk_snapshots").insert({
+      company_id: input.companyId,
+      employee_id: employeeId,
+      employee_name: input.employeeName,
+      level: input.level,
+      score: input.score,
+      signals: input.signals,
+      analysis_period_days: input.analysisPeriod,
+      activities_analyzed: input.activitiesAnalyzed,
+    }),
+    input.scope
+  );
 }
