@@ -271,8 +271,7 @@ serve(async (req) => {
         })
         .select("id")
         .single();
-      if (erroRegistro || !registro)
-        return json({ error: "falha_registrar_acao", detalhe: erroRegistro?.message }, 500);
+      if (erroRegistro || !registro) return json({ error: "falha_registrar_acao" }, 500);
 
       const alvo = pedido.host_id ?? pedido.hostname;
       const caminho = caminhoAcao(console_.fornecedor, acao, alvo);
@@ -387,7 +386,7 @@ serve(async (req) => {
             ultimo_erro_em: new Date().toISOString(),
           })
           .eq("id", console_.id);
-        return json({ error: "falha_gravar_deteccoes", detalhe: error.message, gravadas }, 500);
+        return json({ error: "falha_gravar_deteccoes", gravadas }, 500);
       }
       gravadas += lote.length;
     }
