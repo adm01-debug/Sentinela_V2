@@ -3,9 +3,13 @@ import { format } from "date-fns";
 import { AlertTriangle, Activity, FileWarning, ScanEye, ShieldAlert, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/Skeleton";
+import { Skeleton } from "@/components/Skeleton";
 import { EmptyState } from "@/components/EmptyState";
-import { useForensicTimeline, type ForensicEvent, type ForensicSource } from "@/hooks/useForensicTimeline";
+import {
+  useForensicTimeline,
+  type ForensicEvent,
+  type ForensicSource,
+} from "@/hooks/useForensicTimeline";
 
 const FONTES: { key: ForensicSource; label: string; icon: typeof Activity }[] = [
   { key: "acoes", label: "Cadastro", icon: Activity },
@@ -59,7 +63,10 @@ export function ForensicTimelineTab({
   employeeId: string;
   employeeName?: string | null;
 }) {
-  const { data, isLoading, isError, error } = useForensicTimeline(employeeId, employeeName ?? undefined);
+  const { data, isLoading, isError, error } = useForensicTimeline(
+    employeeId,
+    employeeName ?? undefined
+  );
   const [filtro, setFiltro] = useState<ForensicSource | "todas">("todas");
 
   const eventos = useMemo(() => {
@@ -92,12 +99,22 @@ export function ForensicTimelineTab({
         ))}
       </div>
 
+      {(data?.falhas.length ?? 0) > 0 && (
+        <div className="border-destructive/40 bg-destructive/5 flex items-start gap-2 rounded-md border p-3 text-sm">
+          <AlertTriangle className="text-destructive mt-0.5 h-4 w-4 shrink-0" />
+          <span>
+            {data!.falhas.length} fonte(s) não responderam ({data!.falhas[0]}). A linha do tempo
+            abaixo está incompleta — o histórico é só das fontes que abriram.
+          </span>
+        </div>
+      )}
+
       {semNome && (
-        <div className="flex items-start gap-2 rounded-md border bg-muted/40 p-3 text-sm">
+        <div className="bg-muted/40 flex items-start gap-2 rounded-md border p-3 text-sm">
           <XCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
-            Este colaborador não tem nome no cadastro, e as fontes de segurança
-            (<code className="text-xs">security_violations</code>,{" "}
+            Este colaborador não tem nome no cadastro, e as fontes de segurança (
+            <code className="text-xs">security_violations</code>,{" "}
             <code className="text-xs">dlp_incidents</code>,{" "}
             <code className="text-xs">screen_captures</code>) se ligam ao evento pelo nome. Só as
             ações de cadastro aparecem aqui até o nome ser preenchido.

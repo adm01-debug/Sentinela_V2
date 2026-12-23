@@ -14,12 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
  * `last_activity`). A RLS de cada tabela continua valendo: fonte sem permissao
  * volta erro e aparece como aviso, nunca como "sem eventos".
  */
-export type ForensicSource =
-  | "acoes"
-  | "infracoes"
-  | "dlp"
-  | "capturas"
-  | "sessoes";
+export type ForensicSource = "acoes" | "infracoes" | "dlp" | "capturas" | "sessoes";
 
 export interface ForensicEvent {
   id: string;
@@ -32,6 +27,8 @@ export interface ForensicEvent {
 
 export interface ForensicTimeline {
   eventos: ForensicEvent[];
+  /** Motivo de cada fonte que nao respondeu, na ordem das fontes consultadas. */
+  falhas: string[];
   filtros: { colaborador: string | null };
 }
 
@@ -172,7 +169,7 @@ async function sessoes(employeeName: string, janela: number): Promise<Fonte> {
 export function useForensicTimeline(
   employeeId: string | undefined,
   employeeName: string | undefined,
-  janela = 50,
+  janela = 50
 ) {
   return useQuery({
     queryKey: ["forensic-timeline", employeeId, employeeName, janela],
@@ -185,14 +182,12 @@ export function useForensicTimeline(
           infracoes(employeeName, janela),
           dlp(employeeName, janela),
           capturas(employeeName, janela),
-          sessoes(employeeName, janela),
+          sessoes(employeeName, janela)
         );
       }
 
       const fontes = await Promise.all(consultas);
-      const falhas = fontes
-        .map((f) => f.erro)
-        .filter((e): e is string => !!e);
+      const falhas = fontes.map((f) => f.erro).filter((e): e is string => !!e);
 
       if (falhas.length === fontes.length) {
         throw new Error(falhas[0] ?? "Nenhuma fonte da timeline respondeu");
@@ -200,6 +195,7 @@ export function useForensicTimeline(
 
       return {
         eventos: fontes.flatMap((f) => f.eventos).sort(ordenar),
+        falhas,
         filtros: { colaborador: employeeName ?? null },
       };
     },

@@ -102,12 +102,18 @@ describe("useForensicTimeline", () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     const eventos = result.current.data!.eventos;
-    expect(eventos.map((e) => e.fonte)).toEqual(["sessoes", "dlp", "infracoes", "acoes", "capturas"]);
+    expect(eventos.map((e) => e.fonte)).toEqual([
+      "sessoes",
+      "dlp",
+      "infracoes",
+      "acoes",
+      "capturas",
+    ]);
     expect(eventos[1].severidade).toBe("critical");
     expect(eventos[3].detalhe).toBe("rh@empresa.com");
   });
 
-  it("mostra falha de fonte em vez de fingir timeline vazia", async () => {
+  it("devolve as falhas das fontes quando todas negam acesso", async () => {
     respostas.settings_audit_log = { data: null, error: { message: "permission denied" } };
     respostas.security_violations = { data: null, error: { message: "permission denied" } };
     respostas.dlp_incidents = { data: null, error: { message: "permission denied" } };
@@ -116,8 +122,10 @@ describe("useForensicTimeline", () => {
 
     const { result } = renderHook(() => useForensicTimeline("emp-1", "Ana"), { wrapper });
 
-    await waitFor(() => expect(result.current.isError).toBe(true));
-    expect((result.current.error as Error).message).toBe("permission denied");
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data!.eventos).toEqual([]);
+    expect(result.current.data!.falhas).toHaveLength(4);
+    expect(result.current.data!.falhas[0]).toBe("permission denied");
   });
 
   it("sem nome do colaborador consulta so a trilha de cadastro", async () => {
