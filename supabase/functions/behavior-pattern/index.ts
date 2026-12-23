@@ -3,7 +3,12 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
 import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
 import { assessBurnout } from "../_shared/burnout.ts";
-import { attritionSignalsFromSeries, mesesDeCasa } from "../_shared/attrition.ts";
+import {
+  assessAttritionRisk,
+  attritionSignalsFromSeries,
+  mesesDeCasa,
+  type AttritionAssessment,
+} from "../_shared/attrition.ts";
 import {
   compararSemanas,
   diaDaSemanaLocal,
@@ -299,7 +304,7 @@ serve(async (req) => {
 });
 
 /** Resposta de risco que vai para a tela (espelha o tipo do hook). */
-function riskFrom(avaliacao: ReturnType<typeof assessAttritionRisk>) {
+function riskFrom(avaliacao: AttritionAssessment) {
   return {
     level: avaliacao.level,
     score: avaliacao.score,
@@ -310,7 +315,8 @@ function riskFrom(avaliacao: ReturnType<typeof assessAttritionRisk>) {
 
 /** Data de admissao do colaborador, pelo nome. Sem ficha, `null`. */
 async function buscarAdmissao(
-  supabase: ReturnType<typeof createClient>,
+  // deno-lint-ignore no-explicit-any
+  supabase: any,
   employeeName: string,
   scope: string | null
 ): Promise<string | null> {
@@ -329,7 +335,8 @@ async function buscarAdmissao(
  * quando o historico nao foi gravado.
  */
 async function gravarSnapshot(
-  supabase: ReturnType<typeof createClient>,
+  // deno-lint-ignore no-explicit-any
+  supabase: any,
   input: {
     companyId: string | null;
     employeeName: string;
