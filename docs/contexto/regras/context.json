@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c04958b328aaf7b4d24d45ee247917d2961f69cd",
+  "sha": "96a5d79b9307aa8b7a5923e614b90a35c7da5b95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-23 18:51 UTC",
+  "generated_at": "2026-12-23 19:20 UTC",
   "files_total": 1871,
   "code_files": 1507,
   "code_lines": 244304
@@ -130801,10 +130801,19 @@
   }
  },
  "git": {
-  "sha": "c04958b328aaf7b4d24d45ee247917d2961f69cd",
+  "sha": "96a5d79b9307aa8b7a5923e614b90a35c7da5b95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "96a5d79b9",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore(docs): marca timeline forense como entregue (merge da #858) (#862)",
+    "files": [
+     "docs/GAP_ANALYSIS_ENTERPRISE.md"
+    ]
+   },
    {
     "sha": "c04958b32",
     "date": "2026-12-23",
@@ -131125,16 +131134,6 @@
      "scripts/sql-tests/filtro-padrao-unico.sql",
      "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql"
     ]
-   },
-   {
-    "sha": "a6a146ad9",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): geobloqueio respeita block_type e nao bloqueia o mundo (#805)",
-    "files": [
-     "src/hooks/useGeoBlocking.ts",
-     "supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -131153,6 +131152,10 @@
    [
     "docs/auditoria/bitrix24-dependencias.md",
     3
+   ],
+   [
+    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    2
    ],
    [
     "src/pages/EmployeeDetailPage.tsx",
@@ -131177,10 +131180,6 @@
    [
     "scripts/sql-tests/README.md",
     2
-   ],
-   [
-    "docs/GAP_ANALYSIS_ENTERPRISE.md",
-    1
    ],
    [
     "src/components/employees/ForensicTimelineTab.tsx",
