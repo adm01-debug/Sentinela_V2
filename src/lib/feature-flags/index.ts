@@ -4,14 +4,18 @@ import { supabase } from "@/integrations/supabase/client";
  * Defaults das flags historicas. Sao apenas o valor inicial enquanto o banco nao
  * responde - qualquer flag criada em /admin/feature-flags vale pelo nome que tem
  * na tabela, mesmo que nao esteja listada aqui.
+ *
+ * As chaves vao em snake_case porque e assim que `normalizeFlagName` (a mesma
+ * regra do painel) as indexa. Com camelCase o lookup nunca casava e toda flag
+ * caia no default `false` do `?? false`.
  */
 const defaultFlags = {
-  newDashboard: true,
-  darkMode: true,
-  exportPDF: true,
-  realTimeUpdates: true,
-  advancedReports: false,
-  mobileApp: false,
+  new_dashboard: true,
+  dark_mode: true,
+  export_pdf: true,
+  real_time_updates: true,
+  advanced_reports: false,
+  mobile_app: false,
 } as const;
 
 export type FeatureFlagName = string;
