@@ -29,6 +29,9 @@ type FeatureFlagMap = Record<FeatureFlagName, boolean>;
  */
 export const normalizeFlagName = (input: string): string =>
   input
+    // camelCase -> snake_case ANTES de minusculizar: sem isso `new_dashboard` e
+    // `newDashboard` viravam chaves diferentes e a flag camelCase nunca casava.
+    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
