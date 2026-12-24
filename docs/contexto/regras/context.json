@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "35d51c8fbeca94406954b78a641563964dc22c8e",
+  "sha": "07943336d63ff8f5145c167c5018015eae567f70",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-24 00:47 UTC",
-  "files_total": 1871,
-  "code_files": 1507,
-  "code_lines": 244304
+  "generated_at": "2026-12-24 01:32 UTC",
+  "files_total": 1872,
+  "code_files": 1508,
+  "code_lines": 244377
  },
  "version": "1.3.2",
- "facts_hash": "cb01690cef50b7a7",
+ "facts_hash": "aac7f5f8c15f2c22",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 746,
+   ".ts": 747,
    ".tsx": 501,
    ".sql": 206,
    ".mjs": 40,
@@ -38362,8 +38362,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 308,
-   "lines": 46729,
+   "files": 309,
+   "lines": 46802,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38455,7 +38455,7 @@
     "scim.ts: SCIM_USER_SCHEMA, SCIM_GROUP_SCHEMA, SCIM_LIST_SCHEMA, SCIM_ERROR_SCHEMA, SCIM_PATCH_SCHEMA, AppRole",
     "siemFormat.ts: SiemConnectorType, SiemConnectorLike, SiemEventLike, PreparedRequest, PrepareResult, MAX_ATTEMPTS",
     "slackReplay.ts: TETO_HEADER, TETO_BOTAO, TETO_MRKDWN, TETO_TEXTO_TOPO, TETO_CAMPOS, STATUS_SEM_RETRY",
-    "validation.ts: uuidSchema, emailSchema, dateTimeSchema, ipAddressSchema, agentCollectorSchema, AgentCollectorInput",
+    "validation.ts: internalErrorResponse, uuidSchema, emailSchema, dateTimeSchema, ipAddressSchema, agentCollectorSchema",
     "violationEmail.ts: AlertLocale, ViolationEmailData, resolveLocale, escapeHtml, buildViolationEmail",
     "webPush.ts: VapidJwkPair, base64UrlToBytes, bytesToBase64Url, buildVapidJwkPair, VapidConfig, readVapidConfig",
     "whatsapp-evolution.ts: EvolutionConfig, EvolutionEnvelope, toEvJid, extractEvMessageId, buildEvMediaBody",
@@ -38535,6 +38535,7 @@
     "supabase/functions/_shared/slackReplay.ts",
     "supabase/functions/_shared/slackReplay_test.ts",
     "supabase/functions/_shared/validation.ts",
+    "supabase/functions/_shared/validation_internalError_test.ts",
     "supabase/functions/_shared/validation_test.ts",
     "supabase/functions/_shared/violationEmail.ts",
     "supabase/functions/_shared/violationEmail_test.ts",
@@ -38568,8 +38569,7 @@
     "supabase/functions/admin-remove-user/test_stubs/rate_limiting.ts",
     "supabase/functions/admin-remove-user/test_stubs/serve.ts",
     "supabase/functions/admin-remove-user/test_stubs/supabase_js.ts",
-    "supabase/functions/admin-remove-user/test_stubs/zod.ts",
-    "supabase/functions/agent-collector/agent-collector_test.ts"
+    "supabase/functions/admin-remove-user/test_stubs/zod.ts"
    ]
   },
   {
@@ -46972,6 +46972,14 @@
     "msg": "rede fora"
    },
    {
+    "file": "supabase/functions/_shared/validation_internalError_test.ts",
+    "msg": "content-type"
+   },
+   {
+    "file": "supabase/functions/_shared/validation_internalError_test.ts",
+    "msg": "vazou nome de tabela"
+   },
+   {
     "file": "supabase/functions/_shared/validation_test.ts",
     "msg": "esperava falha"
    },
@@ -48430,6 +48438,14 @@
    {
     "file": "supabase/functions/_shared/slackReplay.ts",
     "text": "o texto passar do limite do tipo de bloco — e ai a notificacao nunca chega."
+   },
+   {
+    "file": "supabase/functions/_shared/validation.ts",
+    "text": "caminho correto (`Use internalErrorResponse(err, req) de _shared/validation.ts"
+   },
+   {
+    "file": "supabase/functions/_shared/validation.ts",
+    "text": "permissao). Isso vazava."
    },
    {
     "file": "supabase/functions/_shared/validation.ts",
@@ -121561,8 +121577,9 @@
   },
   "supabase/functions/_shared/validation.ts": {
    "path": "supabase/functions/_shared/validation.ts",
-   "lines": 314,
+   "lines": 348,
    "exports": [
+    "function internalErrorResponse",
     "const uuidSchema",
     "const emailSchema",
     "const dateTimeSchema",
@@ -121744,6 +121761,8 @@
     }
    ],
    "rule_comments": [
+    "caminho correto (`Use internalErrorResponse(err, req) de _shared/validation.ts",
+    "permissao). Isso vazava.",
     "RATE LIMIT ALERT SCHEMAS",
     "VALIDATION HELPER"
    ],
@@ -121758,6 +121777,14 @@
     "notify_channels",
     "sendPush",
     "sendWhatsAppSchema"
+   ]
+  },
+  "supabase/functions/_shared/validation_internalError_test.ts": {
+   "path": "supabase/functions/_shared/validation_internalError_test.ts",
+   "lines": 40,
+   "errors": [
+    "content-type",
+    "vazou nome de tabela"
    ]
   },
   "supabase/functions/_shared/validation_test.ts": {
@@ -124620,7 +124647,7 @@
   },
   "supabase/functions/get-mapbox-token/index.ts": {
    "path": "supabase/functions/get-mapbox-token/index.ts",
-   "lines": 107,
+   "lines": 106,
    "tables": [
     {
      "table": "edge_function_logs",
@@ -130801,10 +130828,21 @@
   }
  },
  "git": {
-  "sha": "35d51c8fbeca94406954b78a641563964dc22c8e",
+  "sha": "07943336d63ff8f5145c167c5018015eae567f70",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "07943336d",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(edge): cria o internalErrorResponse que a guarda ja mandava usar (#869)",
+    "files": [
+     "supabase/functions/_shared/validation.ts",
+     "supabase/functions/_shared/validation_internalError_test.ts",
+     "supabase/functions/get-mapbox-token/index.ts"
+    ]
+   },
    {
     "sha": "35d51c8fb",
     "date": "2026-12-23",
@@ -131123,15 +131161,6 @@
     "files": [
      "docs/pendencias/_linha-de-base.md"
     ]
-   },
-   {
-    "sha": "5566e1d55",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(banco): aprovar mudança de plano passa a aplicar o plano (#810)",
-    "files": [
-     "supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -131176,6 +131205,18 @@
     2
    ],
    [
+    "supabase/functions/_shared/validation.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/validation_internalError_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/get-mapbox-token/index.ts",
+    1
+   ],
+   [
     ".github/workflows/deploy.yml",
     1
    ],
@@ -131201,18 +131242,6 @@
    ],
    [
     "src/hooks/__tests__/useEmployeeViolations.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useEmployeeViolations.ts",
-    1
-   ],
-   [
-    "ESTADO_ATUAL.md",
-    1
-   ],
-   [
-    "docs/ADR.md",
     1
    ]
   ]

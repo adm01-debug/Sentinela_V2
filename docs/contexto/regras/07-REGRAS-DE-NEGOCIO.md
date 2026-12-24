@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35d51c8fbe` · branch `main` · 2026-12-24 00:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07943336d6` · branch `main` · 2026-12-24 01:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3110,7 +3110,7 @@ _nenhum item encontrado_
 | Erro ao gerar | `src/hooks/useReportsPage.ts` |
 | Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
 | Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
-| … +297 linhas — lista completa em `context.json` | |
+| … +299 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3726,6 +3726,8 @@ _nenhum item encontrado_
 | * Quantos campos viram `section.fields` (limite do Slack e 10). */ | `supabase/functions/_shared/slackReplay.ts` |
 | * Corta respeitando o limite do Slack, com reticencias quando houver corte. */ | `supabase/functions/_shared/slackReplay.ts` |
 | o texto passar do limite do tipo de bloco — e ai a notificacao nunca chega. | `supabase/functions/_shared/slackReplay.ts` |
+| caminho correto (`Use internalErrorResponse(err, req) de _shared/validation.ts | `supabase/functions/_shared/validation.ts` |
+| permissao). Isso vazava. | `supabase/functions/_shared/validation.ts` |
 | RATE LIMIT ALERT SCHEMAS | `supabase/functions/_shared/validation.ts` |
 | VALIDATION HELPER | `supabase/functions/_shared/validation.ts` |
 | LID tem 14+ digitos: nao pode virar numero de celular. | `supabase/functions/_shared/whatsapp-evolution_test.ts` |
@@ -3851,6 +3853,4 @@ _nenhum item encontrado_
 | * `maxResults` vinha do corpo sem validacao: `"abc"` virava `NaN` e | `supabase/functions/natural-language-query/queryRules.ts` |
 | `.limit(NaN)` derrubava a consulta; `0` devolvia nada sem explicar; `1e9` | `supabase/functions/natural-language-query/queryRules.ts` |
 | com 1 termo nao pode empatar com quem casa os 5 termos. | `supabase/functions/natural-language-query/queryRules.ts` |
-| * Ordena por score e corta no limite, mantendo ordem estavel no empate. */ | `supabase/functions/natural-language-query/queryRules.ts` |
-| Somente admin resolve contestacao (policy RLS "Admins can update disputes" | `supabase/functions/notify-dispute-decision/index.ts` |
-| … +102 linhas — lista completa em `context.json` | |
+| … +104 linhas — lista completa em `context.json` | |
