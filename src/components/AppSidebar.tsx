@@ -26,6 +26,7 @@ import {
   HeartPulse,
   Network,
   RefreshCw,
+  Boxes,
   Download,
   Key,
   Webhook,
@@ -226,6 +227,7 @@ const navSections: NavSection[] = [
         path: "/admin/sentiment",
       },
       { icon: ShieldAlert, labelKey: "Inteligencia de Ameacas", path: ROUTES.ADMIN_THREAT_INTEL },
+      { icon: Boxes, labelKey: "Integracao EDR/XDR", path: "/admin/edr" },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,

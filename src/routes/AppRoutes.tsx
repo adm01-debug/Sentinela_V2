@@ -128,6 +128,7 @@ const DisputeEscalationAuditPage = lazy(() => import("@/pages/admin/DisputeEscal
 const IntegrationsHealthPage = lazy(() => import("@/pages/admin/IntegrationsHealthPage"));
 const SessionRecordingsPage = lazy(() => import("@/pages/admin/SessionRecordingsPage"));
 const FileTransfersPage = lazy(() => import("@/pages/admin/FileTransfersPage"));
+const EdrConsolesPage = lazy(() => import("@/pages/admin/EdrConsolesPage"));
 const ThreatIntelPage = lazy(() => import("@/pages/admin/ThreatIntelPage"));
 const SentimentPage = lazy(() => import("@/pages/admin/SentimentPage"));
 
@@ -544,6 +545,16 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <ThreatIntelPage />
+              </AdminGuard>
+            }
+          />
+          {/* edr_consoles/_deteccoes/_acoes: leitura por user_in_company (RLS),
+              escrita admin da empresa; edr_resumo agrega por periodo. */}
+          <Route
+            path="/admin/edr"
+            element={
+              <AdminGuard>
+                <EdrConsolesPage />
               </AdminGuard>
             }
           />
