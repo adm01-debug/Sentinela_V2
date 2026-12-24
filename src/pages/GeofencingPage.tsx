@@ -274,15 +274,21 @@ export default function GeofencingPage() {
 
         <TabsContent value="map">
           <GeofenceOccupancyMap
-            areas={geofences.map((geofence) => ({
-              id: geofence.id,
-              name: geofence.name,
-              color: geofence.color,
-              latitude: geofence.center_lat,
-              longitude: geofence.center_lng,
-              radiusMeters: geofence.radius,
-              coordinates: geofence.geometry?.coordinates?.[0] ?? geofence.coordinates,
-            }))}
+            areas={geofences.map((geofence) => {
+              const nested = geofence.geometry?.coordinates?.[0];
+              const flat = Array.isArray(geofence.coordinates)
+                ? (geofence.coordinates as number[][])
+                : undefined;
+              return {
+                id: geofence.id,
+                name: geofence.name,
+                color: geofence.color,
+                latitude: geofence.center_lat,
+                longitude: geofence.center_lng,
+                radiusMeters: geofence.radius,
+                coordinates: Array.isArray(nested) ? nested : flat,
+              };
+            })}
           />
         </TabsContent>
 
@@ -409,19 +415,8 @@ export default function GeofencingPage() {
                         <CheckCircle2 className="h-3 w-3" />
                         {formData.coordinates.length} pontos validados
                       </div>
-                      <PolygonPreview
-                        coordinates={formData.coordinates}
-                        radius={formData.type === "circle" ? formData.radius : undefined}
-                        latitude={formData.center_lat}
-                        longitude={formData.center_lng}
-                      />
+                      <PolygonPreview coordinates={formData.coordinates} />
                     </div>
-                  ) : formData.type === "circle" ? (
-                    <PolygonPreview
-                      radius={formData.radius}
-                      latitude={formData.center_lat}
-                      longitude={formData.center_lng}
-                    />
                   ) : (
                     <div className="text-muted-foreground flex items-center gap-1">
                       <AlertCircle className="h-3 w-3" />

@@ -108,7 +108,7 @@ export function circleToRing(
   const latitudeRadians = (latitude * Math.PI) / 180;
   const deltaLatitude = (radiusMeters / EARTH_RADIUS_METERS) * (180 / Math.PI);
   const deltaLongitude =
-    ((radiusMeters / EARTH_RADIUS_METERS) / Math.max(Math.cos(latitudeRadians), 1e-6)) *
+    (radiusMeters / EARTH_RADIUS_METERS / Math.max(Math.cos(latitudeRadians), 1e-6)) *
     (180 / Math.PI);
 
   for (let step = 0; step < segments; step += 1) {
@@ -137,7 +137,9 @@ export function areaRing(area: OsmMapArea): number[][] {
   return circleToRing(area.latitude, area.longitude, radius);
 }
 
-/** Zoom que caberia todos os marcadores na viewport logica. */export function fitZoom(markers: OsmMapMarker[]) {
+/** Zoom que caberia todos os marcadores na viewport logica. */ export function fitZoom(
+  markers: OsmMapMarker[]
+) {
   const valid = markers.filter((marker) => isValidCoordinate(marker.latitude, marker.longitude));
   if (valid.length < 2) return 13;
 
@@ -190,17 +192,18 @@ export function OsmMap({
     [renderedAreas]
   );
 
-  const [zoom, setZoom] = useState(() =>
-    zoomProp ??
-    fitZoom([
-      ...validMarkers,
-      ...areaPoints.map((point, index) => ({
-        id: `area-point-${index}`,
-        latitude: point.latitude,
-        longitude: point.longitude,
-        label: "",
-      })),
-    ])
+  const [zoom, setZoom] = useState(
+    () =>
+      zoomProp ??
+      fitZoom([
+        ...validMarkers,
+        ...areaPoints.map((point, index) => ({
+          id: `area-point-${index}`,
+          latitude: point.latitude,
+          longitude: point.longitude,
+          label: "",
+        })),
+      ])
   );
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const dragRef = useRef<{ startX: number; startY: number; panX: number; panY: number } | null>(
