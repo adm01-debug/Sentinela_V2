@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "94b2e928e256a539ad45ce7d2d09b961ee89414b",
+  "sha": "ae3aae5521c9d2e7cac5466be7effeed3f80b988",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-24 14:59 UTC",
-  "files_total": 2439,
+  "generated_at": "2026-12-24 15:35 UTC",
+  "files_total": 2440,
   "code_files": 1789,
   "code_lines": 262485
  },
@@ -132774,10 +132774,21 @@
   }
  },
  "git": {
-  "sha": "94b2e928e256a539ad45ce7d2d09b961ee89414b",
+  "sha": "ae3aae5521c9d2e7cac5466be7effeed3f80b988",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "ae3aae552",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "chore(ci): encolhe os baselines de lint e de orfaos (#878)",
+    "files": [
+     "docs/auditoria/orfaos-decisoes-2026-12-24.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/orphan-baseline.json"
+    ]
+   },
    {
     "sha": "94b2e928e",
     "date": "2026-12-24",
@@ -133673,15 +133684,6 @@
      "package.json",
      "scripts/ci/prettier-baseline.json"
     ]
-   },
-   {
-    "sha": "bdaa01eb5",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): linha de base com o estado medido em 21/12/2026 (#841)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
    }
   ],
   "hot_files": [
@@ -133698,16 +133700,20 @@
     5
    ],
    [
-    "docs/pendencias/_linha-de-base.md",
-    4
-   ],
-   [
     "src/components/map/OsmMap.tsx",
     3
    ],
    [
     "docs/GAP_ANALYSIS_ENTERPRISE.md",
     3
+   ],
+   [
+    "docs/pendencias/_linha-de-base.md",
+    3
+   ],
+   [
+    "scripts/ci/eslint-baseline.json",
+    2
    ],
    [
     ".prettierignore",
@@ -133738,6 +133744,14 @@
     2
    ],
    [
+    "docs/auditoria/orfaos-decisoes-2026-12-24.md",
+    1
+   ],
+   [
+    "scripts/ci/orphan-baseline.json",
+    1
+   ],
+   [
     "docs/auditoria/prs-bloqueadas-ddl.md",
     1
    ],
@@ -133751,18 +133765,6 @@
    ],
    [
     "src/lib/feature-flags/index.ts",
-    1
-   ],
-   [
-    "src/lib/feature-flags/provider.tsx",
-    1
-   ],
-   [
-    "src/lib/feature-flags/runtime.test.ts",
-    1
-   ],
-   [
-    "src/pages/__tests__/Monitoring.test.tsx",
     1
    ]
   ]
