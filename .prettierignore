@@ -23,4 +23,4 @@ helm/templates/
 
 # Indice de contexto gerado por maquina (docs/contexto/*.json, ~9 MB). Reformatar
 # saida de gerador so cria ruido no diff e infla o baseline do format-ratchet.
-docs/contexto/**/*.json
+docs/contexto/
