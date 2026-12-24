@@ -100,7 +100,6 @@ serve(async (req) => {
     return json(respostaDoToken(escopo, token, minutos, Date.now()));
   } catch (error) {
     console.error("get-mapbox-token error:", error);
-    const message = error instanceof Error ? error.message : "Unknown error";
-    return json({ error: "internal_error", detail: message }, 500);
+    return json({ error: "internal_error" }, 500);
   }
 });

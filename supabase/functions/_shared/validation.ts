@@ -4,6 +4,40 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 // COMMON SCHEMAS
 // ============================================================
 
+import { corsHeaders } from "./cors.ts";
+
+/**
+ * Resposta 5xx sem detalhe interno.
+ *
+ * A guarda `scripts/ci/check-edge-error-exposure.mjs` cita esta funcao como o
+ * caminho correto (`Use internalErrorResponse(err, req) de _shared/validation.ts
+ * nos catch de 5xx`) e os testes dela a exercitam, mas ela nunca existiu aqui —
+ * o que empurrava qualquer edge nova para montar o 500 a mao e, na duvida,
+ * devolver `error.message` (texto do Postgres: coluna, funcao, timeout,
+ * permissao). Isso vazava.
+ *
+ * O cliente recebe so o codigo saneado; o detalhe vai para o log do operador.
+ */
+export function internalErrorResponse(
+  err: unknown,
+  req?: Request,
+  codigo = "internal_error",
+): Response {
+  console.error("[edge] erro interno:", err instanceof Error ? err.message : String(err));
+  const codigoSeguro = /^[a-z0-9_]{1,80}$/.test(codigo) ? codigo : "internal_error";
+  const origem = req?.headers.get("origin");
+  const headers: Record<string, string> = {
+    ...corsHeaders,
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+  };
+  if (origem) headers["Vary"] = "Origin";
+  return new Response(JSON.stringify({ error: codigoSeguro }), {
+    status: 500,
+    headers,
+  });
+}
+
 export const uuidSchema = z.string().uuid();
 export const emailSchema = z.string().email();
 export const dateTimeSchema = z.string().datetime();
