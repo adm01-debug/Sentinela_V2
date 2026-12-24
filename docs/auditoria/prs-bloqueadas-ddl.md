@@ -19,11 +19,11 @@ Tres migrations aparecem repetidas em branches diferentes. Os arquivos sao **byt
 byte identicos** (SHA-256 conferido), entao a ordem de merge nao importa e o segundo
 aplicar nao faz efeito:
 
-| Migration                                   | Aparece em     | SHA-256 (prefixo) |
-| ------------------------------------------- | -------------- | ----------------- |
-| `20261223140000_integration_mining.sql`     | #861, #864, #865 | `cbe25d25...`     |
-| `20261223180000_sentimento_colaboracao.sql` | #864, #865     | `83775c82...`     |
-| `20261222220000_risco_de_saida_snapshots.sql` | #857, #859   | `dea1f46b...`     |
+| Migration                                     | Aparece em       | SHA-256 (prefixo) |
+| --------------------------------------------- | ---------------- | ----------------- |
+| `20261223140000_integration_mining.sql`       | #861, #864, #865 | `cbe25d25...`     |
+| `20261223180000_sentimento_colaboracao.sql`   | #864, #865       | `83775c82...`     |
+| `20261222220000_risco_de_saida_snapshots.sql` | #857, #859       | `dea1f46b...`     |
 
 Todas usam `IF NOT EXISTS` / `drop policy if exists`, portanto idempotentes.
 
@@ -80,7 +80,7 @@ tabelas expurgadas quando o titular pede exclusao de dados.
 Essa remocao so faz sentido **depois** que a migration
 `20261222210000_encerrar_particionamento_inertes.sql` da mesma branch rodar, porque
 e ela que apaga essas tabelas com `DROP TABLE ... CASCADE`. A documentacao de
-medicao (`docs/pendencias/2026-12-21-participacao-medicao.md`) mostra `n_tup_ins =
+medicao (`docs/pendencias/2026-12-21-particionamento-medicao.md`) mostra `n_tup_ins =
 0` nas 76 particoes e conclui que nada contem dado, **mas essa medicao e de
 21/12/2026 e nao foi reconferida desde entao**.
 
