@@ -219,6 +219,7 @@ const navSections: NavSection[] = [
       { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
       { icon: Network, labelKey: "Mineracao de Integracoes", path: "/admin/integration-mining" },
       { icon: HeartPulse, labelKey: "Coaching e Nudges", path: "/admin/coaching" },
+      { icon: ShieldAlert, labelKey: "Inteligencia de Ameacas", path: ROUTES.ADMIN_THREAT_INTEL },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,
