@@ -87,7 +87,6 @@ const ScreenCapturePrivacyPage = lazy(() => import("@/pages/admin/ScreenCaptureP
 const BenchmarkingPage = lazy(() => import("@/pages/admin/BenchmarkingPage"));
 const ProcessMiningPage = lazy(() => import("@/pages/admin/ProcessMiningPage"));
 const IntegrationMiningPage = lazy(() => import("@/pages/admin/IntegrationMiningPage"));
-const CoachingNudgesPage = lazy(() => import("@/pages/admin/CoachingNudgesPage"));
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
 const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
 const SIEMPage = lazy(() => import("@/pages/admin/SIEMPage"));
@@ -511,13 +510,6 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <IntegrationMiningPage />
-          {/* coaching_nudges tem RLS por empresa (user_in_company); marcar como
-              tratado exige admin/manager, por isso a rota fica sob AdminGuard. */}
-          <Route
-            path={ROUTES.ADMIN_COACHING}
-            element={
-              <AdminGuard>
-                <CoachingNudgesPage />
               </AdminGuard>
             }
           />

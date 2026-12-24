@@ -70,8 +70,6 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 - ✅ Focus time analytics (blocos de trabalho profundo) — `FocusTimePage` + `focus-time-wiring.test.ts`.
 - ⬜ Coaching automatizado com nudges contextuais.
 - ✅ Integration mining — `IntegrationMiningPage` + `useIntegrationMining` + `collaboration_*` + `integration-mining-wiring.test.ts`. Guarda a aresta (quem falou com quem, quantos canais, quanto tempo) e nunca o conteúdo: `participants` é nome normalizado, `subject_hash` é hash. Escrita de evento é só por `service_role`; a tela registra apenas o NOME do secret do conector.
-- ✅ Coaching automatizado com nudges contextuais — `supabase/functions/_shared/coaching.ts` (`montarNudges`) le os tres sinais que o produto ja mede: burnout (pausa), quebra de foco (foco) e risco de saida / 1:1 atrasado (conversa). A edge `coaching-nudge` grava em `coaching_nudges` (RLS por empresa) sem repetir o mesmo empurrao, e `/admin/coaching` (`CoachingNudgesPage`) mostra com prioridade, filtra por estado e permite marcar como tratado. Testes: `coaching_test.ts` (9 casos) e `coaching-nudges-wiring.test.ts` (8 casos).
-- ⬜ Integration mining (Slack, Teams, Jira, Salesforce, O365) — nenhuma referência a esses conectores.
 - ✅ ROI calculator por aplicação/licença — `ProcessMiningPage` + `useFinops`.
 
 ## 8. Plataforma & Operações Enterprise
