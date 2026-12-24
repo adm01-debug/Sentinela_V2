@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2108a2859741a913bb22c60052fa25a127925788",
+  "sha": "68a9cd4b910da64499ff3e2857f279185162f070",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-24 13:01 UTC",
-  "files_total": 2437,
-  "code_files": 1788,
-  "code_lines": 262291
+  "generated_at": "2026-12-24 13:28 UTC",
+  "files_total": 2438,
+  "code_files": 1789,
+  "code_lines": 262485
  },
  "version": "1.3.2",
- "facts_hash": "de2b42b6dcd45349",
+ "facts_hash": "7d708a1dbc6c703f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 751,
+   ".ts": 752,
    ".tsx": 504,
    ".sql": 478,
    ".mjs": 41,
@@ -31936,6 +31936,7 @@
     "tables_transitive": [
      "click_logs",
      "employees",
+     "feature_flags",
      "keystroke_logs",
      "productivity_logs",
      "screen_captures",
@@ -31948,7 +31949,7 @@
      "consume_rate_limit",
      "get_user_company_id"
     ],
-    "deps_count": 40
+    "deps_count": 42
    },
    {
     "path": "/organization/chart",
@@ -37242,7 +37243,7 @@
   {
    "module": "src/components",
    "files": 263,
-   "lines": 36521,
+   "lines": 36547,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -37870,8 +37871,8 @@
   },
   {
    "module": "src/lib",
-   "files": 40,
-   "lines": 3338,
+   "files": 41,
+   "lines": 3459,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -37895,7 +37896,7 @@
     "boundary.tsx: ErrorBoundary",
     "handler.ts: AppError, handleError, isNetworkError, isAuthError, createError",
     "xlsx.ts: XlsxSheet, exportToXlsx, exportSimpleXlsx",
-    "index.ts: initFeatureFlags, isFeatureEnabled, getFeatureFlags, setFeatureFlag, subscribeFeatureFlags",
+    "index.ts: FeatureFlagName, normalizeFlagName, initFeatureFlags, isFeatureEnabled, getFeatureFlags, setFeatureFlag",
     "provider.tsx: FeatureFlagsProvider, useFeatureFlags, useFeature",
     "tileProvider.ts: TileSource, TileSourceOptions, resolveTileSource",
     "mfaSimulator.ts: FactorType, FactorStatus, SimFactor, SimulatorConfig, DEFAULT_CONFIG, MFAErrorCode",
@@ -37959,6 +37960,7 @@
     "src/lib/feature-flags/exports.ts",
     "src/lib/feature-flags/index.ts",
     "src/lib/feature-flags/provider.tsx",
+    "src/lib/feature-flags/runtime.test.ts",
     "src/lib/map/tileProvider.test.ts",
     "src/lib/map/tileProvider.ts",
     "src/lib/mfa/mfaSimulator.ts",
@@ -37978,7 +37980,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 37172,
+   "lines": 37195,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38306,7 +38308,7 @@
   {
    "module": "src/test",
    "files": 149,
-   "lines": 24550,
+   "lines": 24574,
    "tables": [
     "application_rules",
     "badges",
@@ -42662,6 +42664,10 @@
    {
     "file": "scripts/regras_negocio/generate.py",
     "count": 2
+   },
+   {
+    "file": "src/components/LiveViewCard.tsx",
+    "count": 1
    },
    {
     "file": "src/hooks/useBulkActions.ts",
@@ -48456,6 +48462,18 @@
    {
     "file": "src/lib/schemas.ts",
     "text": "INTERNET ACCESS RULE"
+   },
+   {
+    "file": "src/lib/feature-flags/index.ts",
+    "text": "* Defaults das flags historicas. Sao apenas o valor inicial enquanto o banco nao"
+   },
+   {
+    "file": "src/lib/feature-flags/index.ts",
+    "text": "regra do painel) as indexa. Com camelCase o lookup nunca casava e toda flag"
+   },
+   {
+    "file": "src/lib/feature-flags/index.ts",
+    "text": "* O painel grava o nome normalizado; sem a mesma regra aqui, uma flag chamada"
    },
    {
     "file": "src/lib/mfa/mfaSimulator.ts",
@@ -67310,6 +67328,34 @@
    {
     "file": "src/lib/__tests__/webVitals.rating.test.ts",
     "name": "FCP e TTFB tambem passam pela classificacao"
+   },
+   {
+    "file": "src/lib/feature-flags/runtime.test.ts",
+    "name": "runtime de feature flags"
+   },
+   {
+    "file": "src/lib/feature-flags/runtime.test.ts",
+    "name": "aceita flag criada no painel com nome fora das 6 chaves conhecidas"
+   },
+   {
+    "file": "src/lib/feature-flags/runtime.test.ts",
+    "name": "normaliza o nome igual ao painel: "
+   },
+   {
+    "file": "src/lib/feature-flags/runtime.test.ts",
+    "name": "flag desconhecida fica desligada (nao vaza true por engano)"
+   },
+   {
+    "file": "src/lib/feature-flags/runtime.test.ts",
+    "name": "erro de leitura mantem os defaults em vez de zerar tudo"
+   },
+   {
+    "file": "src/lib/feature-flags/runtime.test.ts",
+    "name": "reset volta ao estado inicial"
+   },
+   {
+    "file": "src/lib/feature-flags/runtime.test.ts",
+    "name": "notifica os assinantes quando uma flag muda"
    },
    {
     "file": "src/lib/map/tileProvider.test.ts",
@@ -92866,6 +92912,13 @@
    },
    {
     "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/components/LiveViewCard.tsx"
+    ]
+   },
+   {
+    "kind": "dinâmico",
     "msg": "7 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/useBulkActions.ts"
@@ -97634,7 +97687,7 @@
   },
   "src/components/LiveViewCard.tsx": {
    "path": "src/components/LiveViewCard.tsx",
-   "lines": 259,
+   "lines": 285,
    "exports": [
     "const LiveViewCard"
    ],
@@ -97659,6 +97712,7 @@
      "window_title"
     ]
    },
+   "dyn_from": 1,
    "channels": [
     "live-view-updates"
    ],
@@ -111409,17 +111463,21 @@
   },
   "src/lib/feature-flags/exports.ts": {
    "path": "src/lib/feature-flags/exports.ts",
-   "lines": 3
+   "lines": 15,
+   "doc": "Barrel publico do modulo de flags. Mantenha em sincronia com ./index: antes `subscribeFeatureFlags` e `normalizeFlagName` ficavam de fora, entao quem importava daqui nao conseguia reagir a mudanca de flag."
   },
   "src/lib/feature-flags/index.ts": {
    "path": "src/lib/feature-flags/index.ts",
-   "lines": 56,
+   "lines": 96,
    "exports": [
+    "type FeatureFlagName",
+    "const normalizeFlagName",
     "const initFeatureFlags",
     "const isFeatureEnabled",
     "const getFeatureFlags",
     "const setFeatureFlag",
-    "const subscribeFeatureFlags"
+    "const subscribeFeatureFlags",
+    "const resetFeatureFlags"
    ],
    "tables": [
     {
@@ -111433,6 +111491,11 @@
      "name"
     ]
    },
+   "rule_comments": [
+    "* Defaults das flags historicas. Sao apenas o valor inicial enquanto o banco nao",
+    "regra do painel) as indexa. Com camelCase o lookup nunca casava e toda flag",
+    "* O painel grava o nome normalizado; sem a mesma regra aqui, uma flag chamada"
+   ],
    "temporal": [
     "new Promise<never>((_, reject) => setTimeout(() => reject(new Error(\"timeout\")), 5000)),"
    ],
@@ -111442,7 +111505,7 @@
   },
   "src/lib/feature-flags/provider.tsx": {
    "path": "src/lib/feature-flags/provider.tsx",
-   "lines": 50,
+   "lines": 49,
    "exports": [
     "const FeatureFlagsProvider",
     "const useFeatureFlags",
@@ -111454,6 +111517,20 @@
    "hooks": [
     "useFeatureFlags",
     "useFeature"
+   ]
+  },
+  "src/lib/feature-flags/runtime.test.ts": {
+   "path": "src/lib/feature-flags/runtime.test.ts",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "runtime de feature flags",
+    "aceita flag criada no painel com nome fora das 6 chaves conhecidas",
+    "normaliza o nome igual ao painel: ",
+    "flag desconhecida fica desligada (nao vaza true por engano)",
+    "erro de leitura mantem os defaults em vez de zerar tudo",
+    "reset volta ao estado inicial",
+    "notifica os assinantes quando uma flag muda"
    ]
   },
   "src/lib/map/tileProvider.test.ts": {
@@ -113620,7 +113697,7 @@
   },
   "src/pages/__tests__/Monitoring.test.tsx": {
    "path": "src/pages/__tests__/Monitoring.test.tsx",
-   "lines": 114,
+   "lines": 137,
    "is_test": true,
    "tests": [
     "MonitoringPage",
@@ -117479,7 +117556,7 @@
   },
   "src/test/expanded-validation.test.ts": {
    "path": "src/test/expanded-validation.test.ts",
-   "lines": 510,
+   "lines": 520,
    "is_test": true,
    "role_checks": [
     "activities",
@@ -118227,7 +118304,7 @@
   },
   "src/test/live-view-card.test.tsx": {
    "path": "src/test/live-view-card.test.tsx",
-   "lines": 113,
+   "lines": 127,
    "is_test": true,
    "tests": [
     "LiveViewCard lê a tabela certa",
@@ -132697,10 +132774,27 @@
   }
  },
  "git": {
-  "sha": "2108a2859741a913bb22c60052fa25a127925788",
+  "sha": "68a9cd4b910da64499ff3e2857f279185162f070",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "68a9cd4b9",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(flags): runtime aceita qualquer flag e normaliza camelCase (#876)",
+    "files": [
+     "scripts/ci/prettier-baseline.json",
+     "src/components/LiveViewCard.tsx",
+     "src/lib/feature-flags/exports.ts",
+     "src/lib/feature-flags/index.ts",
+     "src/lib/feature-flags/provider.tsx",
+     "src/lib/feature-flags/runtime.test.ts",
+     "src/pages/__tests__/Monitoring.test.tsx",
+     "src/test/expanded-validation.test.ts",
+     "src/test/live-view-card.test.tsx"
+    ]
+   },
    {
     "sha": "2108a2859",
     "date": "2026-12-24",
@@ -133589,20 +133683,6 @@
      "scripts/ci/orphan-baseline.json",
      "scripts/ci/orphan-guard.mjs"
     ]
-   },
-   {
-    "sha": "43068c931",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs: veredito medido dos planos e testes de faixa do Web Vitals (#840)",
-    "files": [
-     "docs/AUDITORIA_ENTERPRISE_SENTINELA.md",
-     "docs/DEPENDENCY_UPDATES.md",
-     "docs/INTEGRATIONS.md",
-     "docs/PLANO_IMPLEMENTACAO_COMPLETO.md",
-     "docs/SECURITY_AUDIT.md",
-     "src/lib/__tests__/webVitals.rating.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -133616,7 +133696,7 @@
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    4
+    5
    ],
    [
     "docs/pendencias/_linha-de-base.md",
@@ -133659,31 +133739,31 @@
     2
    ],
    [
-    "docs/contexto/00-INDEX.md",
+    "src/components/LiveViewCard.tsx",
     1
    ],
    [
-    "docs/contexto/codigo/INDEX.md",
+    "src/lib/feature-flags/exports.ts",
     1
    ],
    [
-    "docs/contexto/codigo/banco.json",
+    "src/lib/feature-flags/index.ts",
     1
    ],
    [
-    "docs/contexto/codigo/baseline.json",
+    "src/lib/feature-flags/provider.tsx",
     1
    ],
    [
-    "docs/contexto/codigo/componentes.json",
+    "src/lib/feature-flags/runtime.test.ts",
     1
    ],
    [
-    "docs/contexto/codigo/convencoes.json",
+    "src/pages/__tests__/Monitoring.test.tsx",
     1
    ],
    [
-    "docs/contexto/codigo/edge-functions.json",
+    "src/test/expanded-validation.test.ts",
     1
    ]
   ]

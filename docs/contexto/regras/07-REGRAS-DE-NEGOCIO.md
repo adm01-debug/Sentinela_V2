@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2108a28597` · branch `main` · 2026-12-24 13:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `68a9cd4b91` · branch `main` · 2026-12-24 13:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3169,7 +3169,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2598 testes em 222 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2605 testes em 223 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3271,6 +3271,7 @@ _nenhum item encontrado_
 | `src/components/security/__tests__/painel-seguranca.test.tsx` | 7 | aba de alertas de seguranca · oferece marcar como lido quando a acao esta disponivel · nao mostra a acao em alerta ja lido · dispara onMarkAsRead com o id do alerta … |
 | `src/components/ui/__tests__/loading-exports.test.tsx` | 7 | ui barrel - estados de carregamento e progresso · Spinner e exportado pelo barril do ui · PageLoading renderiza o esqueleto de pagina · InlineLoading renderiza o texto informado … |
 | `src/hooks/__tests__/usePagination.test.ts` | 7 | usePagination · fatia a primeira pagina e calcula totais · nextPage e prevPage respeitam os limites · ultima pagina pode ter menos itens … |
+| `src/lib/feature-flags/runtime.test.ts` | 7 | runtime de feature flags · aceita flag criada no painel com nome fora das 6 chaves conhecidas · normaliza o nome igual ao painel:  · flag desconhecida fica desligada (nao vaza true por engano) … |
 | `src/lib/map/tileProvider.test.ts` | 7 | resolveTileSource · sem token cai no OSM, que nao cobra nem precisa de credencial · sem argumento nenhum tambem cai no OSM · token vazio ou so espaco nao gera URL quebrada … |
 | `src/pages/__tests__/Violations.test.tsx` | 7 | ViolationsPage · renders correctly · renders charts · opens resolve dialog on button click … |
 | `src/test/ai-analysis-page.test.tsx` | 7 | useAIAnalysisPage · filtra a lista pelo nome do funcionário, não pelo id · envia employee_name e o tipo aceito pela analyze-activity · grava o resultado para a análise aparecer na lista … |
@@ -3661,6 +3662,9 @@ _nenhum item encontrado_
 | A mensagem util vem no corpo da resposta (ex.: "Apenas admin pode | `src/hooks/useUsers.ts` |
 | * Centralized Zod validation schemas for all major forms. | `src/lib/schemas.ts` |
 | INTERNET ACCESS RULE | `src/lib/schemas.ts` |
+| * Defaults das flags historicas. Sao apenas o valor inicial enquanto o banco nao | `src/lib/feature-flags/index.ts` |
+| regra do painel) as indexa. Com camelCase o lookup nunca casava e toda flag | `src/lib/feature-flags/index.ts` |
+| * O painel grava o nome normalizado; sem a mesma regra aqui, uma flag chamada | `src/lib/feature-flags/index.ts` |
 | (enroll → verify → unenroll) com timers, rate-limit e falhas. | `src/lib/mfa/mfaSimulator.ts` |
 | * Deterministic OTP the caller must submit to succeed. */ | `src/lib/mfa/mfaSimulator.ts` |
 | ') \|\| perms.includes(permission); | `src/lib/permissions/index.ts` |
@@ -3863,7 +3867,4 @@ _nenhum item encontrado_
 | device_id e UNIQUE: trocar a chave do agente nao pode criar um aparelho novo | `supabase/functions/mobile-collector/mobileRules_test.ts` |
 | Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
 | por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
-| validation.error.flatten() no corpo do 400. | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
-| * Tamanho minimo da palavra para virar termo de busca. */ | `supabase/functions/natural-language-query/queryRules.ts` |
-| utilizavel — o chamador deve devolver lista vazia em vez de buscar tudo. | `supabase/functions/natural-language-query/queryRules.ts` |
-| … +108 linhas — lista completa em `context.json` | |
+| … +111 linhas — lista completa em `context.json` | |
