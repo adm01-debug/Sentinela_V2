@@ -128,6 +128,7 @@ const DisputeEscalationAuditPage = lazy(() => import("@/pages/admin/DisputeEscal
 const IntegrationsHealthPage = lazy(() => import("@/pages/admin/IntegrationsHealthPage"));
 const SessionRecordingsPage = lazy(() => import("@/pages/admin/SessionRecordingsPage"));
 const FileTransfersPage = lazy(() => import("@/pages/admin/FileTransfersPage"));
+const SentimentPage = lazy(() => import("@/pages/admin/SentimentPage"));
 
 // ============================================================
 // ROUTE GUARDS
@@ -521,6 +522,17 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <CoachingNudgesPage />
+              </AdminGuard>
+            }
+          />
+          {/* Sentimento: as RPCs collaboration_sentiment* sao SECURITY DEFINER
+              filtradas por p_company_id, e so `authenticated` executa (anon
+              revogado). Nao ha texto de conversa: le metadado estruturado. */}
+          <Route
+            path={ROUTES.ADMIN_SENTIMENT}
+            element={
+              <AdminGuard>
+                <SentimentPage />
               </AdminGuard>
             }
           />
