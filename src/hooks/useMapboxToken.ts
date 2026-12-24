@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { queryKeys } from "@/lib/queryClient";
+import { circuitBreakers } from "@/lib/circuitBreaker";
 
 /** Corpo de sucesso do `get-mapbox-token` (ver `supabase/functions/get-mapbox-token/tokenRules.ts`). */
 export interface MapboxTokenResponse {
@@ -12,16 +13,6 @@ export interface MapboxTokenResponse {
   expira_em: "temporario" | "nao_expira";
   aviso?: string;
 }
-
-/**
- * Estado do mapa quando o token nao foi configurado no projeto.
- *
- * A edge responde 503 `nao_configurado` quando `MAPBOX_PUBLIC_TOKEN` nao existe.
- * Isso nao e falha do app: o mapa cai no motor de tiles OSM, que nao precisa de
- * token. O hook traduz o 503 nesse estado em vez de propagar um erro que
- * derrubaria a tela inteira.
- */
-const NAO_CONFIGURADO = "nao_configurado";
 
 export interface MapboxTokenState {
   /** Token pronto para uso, ou `null` quando o projeto ainda nao tem Mapbox. */
@@ -35,52 +26,13 @@ export interface MapboxTokenState {
 }
 
 /**
- * Token do Mapbox para o mapa da plataforma.
+ * Codigo de erro do `get-mapbox-token` quando `MAPBOX_PUBLIC_TOKEN` nao existe.
  *
- * O token nunca fica no bundle: `get-mapbox-token` e a unica fonte e ela exige
- * sessao autenticada. Enquanto nao houver `MAPBOX_PUBLIC_TOKEN` no projeto, o
- * hook devolve `token: null` sem erro — o mapa usa o motor OSM.
+ * Ausencia de configuracao nao e falha do app: o mapa cai no motor de tiles OSM,
+ * que nao precisa de token. O hook traduz esse 503 em `naoConfigurado` em vez de
+ * propagar um erro que derrubaria a tela.
  */
-export function useMapboxToken(enabled = true) {
-  const query = useQuery<MapboxTokenResponse | null>({
-    queryKey: queryKeys.mapbox.token(),
-    enabled,
-    // O token publico do Mapbox nao expira; pedir outro a cada navegacao so
-    // gastaria rate limit da edge.
-    staleTime: (query1) => query1?.state.data?.duration_minutes,
-    retry: false,
-    queryFn: async () => {
-      const { data, error } = await supabase.functions.invoke("get-mapbox-token", {
-        body: { scope: "public" },
-      });
-
-      if (error) {
-        // 503 `nao_configurado` e ausencia de configuracao, nao quebra.
-        const body = (await extrairCorpo(error)) as { error?: string } | null;
-        if (body?.error === NAO_CONFIGURADO) return null;
-        throw new Error(body?.error ?? error.message);
-      }
-
-      const resposta = data as MapboxTokenResponse | { error?: string } | null;
-      if (resposta && "token" in resposta && resposta.token) {
-        return resposta;
-      }
-      return null;
-    },
-  });
-
-  const naoConfigurado =
-    query.isFetched && !query.isError && (query.data ?? null) === null;
-  const error = query.error instanceof Error ? query.error : null;
-
-  return {
-    token: query.data?.token ?? null,
-    naoConfigurado,
-    aviso: query.data?.aviso ?? null,
-    isLoading: query.isLoading,
-    error,
-  } satisfies MapboxTokenState;
-}
+const NAO_CONFIGURADO = "nao_configurado";
 
 /** O corpo do erro vem no `context` do FunctionsHttpError; le so se existir. */
 async function extrairCorpo(error: unknown): Promise<unknown> {
@@ -91,4 +43,47 @@ async function extrairCorpo(error: unknown): Promise<unknown> {
   } catch {
     return null;
   }
+}
+
+async function pedirToken(): Promise<MapboxTokenResponse | null> {
+  const { data, error } = await supabase.functions.invoke("get-mapbox-token", {
+    body: { scope: "public" },
+  });
+
+  if (error) {
+    const corpo = (await extrairCorpo(error)) as { error?: string } | null;
+    if (corpo?.error === NAO_CONFIGURADO) return null;
+    throw new Error(corpo?.error ?? error.message);
+  }
+
+  const resposta = data as MapboxTokenResponse | { error?: string } | null;
+  if (resposta && "token" in resposta && resposta.token) return resposta;
+  return null;
+}
+
+/**
+ * Token do Mapbox para o mapa da plataforma.
+ *
+ * O token nunca entra no bundle: `get-mapbox-token` e a unica fonte e ela exige
+ * sessao autenticada. Enquanto nao houver `MAPBOX_PUBLIC_TOKEN` no projeto, o
+ * hook devolve `token: null` com `naoConfigurado: true`, sem erro.
+ */
+export function useMapboxToken(enabled = true): MapboxTokenState {
+  const query = useQuery<MapboxTokenResponse | null>({
+    queryKey: queryKeys.mapbox.token(),
+    enabled,
+    // O token publico do Mapbox nao expira; pedir outro a cada navegacao so
+    // gastaria rate limit da edge.
+    staleTime: 30 * 60_000,
+    retry: false,
+    queryFn: () => circuitBreakers.mapbox.execute(pedirToken),
+  });
+
+  return {
+    token: query.data?.token ?? null,
+    naoConfigurado: query.isFetched && !query.isError && (query.data ?? null) === null,
+    aviso: query.data?.aviso ?? null,
+    isLoading: query.isLoading,
+    error: query.error instanceof Error ? query.error : null,
+  };
 }
