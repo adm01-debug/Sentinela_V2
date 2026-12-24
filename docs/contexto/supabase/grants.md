@@ -134,6 +134,14 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.edge_function_logs | anon | SELECT |
 | public.edge_function_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.edge_function_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.edr_acoes | anon | SELECT |
+| public.edr_acoes | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.edr_acoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.edr_consoles | authenticated | DELETE, INSERT, UPDATE |
+| public.edr_consoles | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.edr_deteccoes | anon | SELECT |
+| public.edr_deteccoes | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.edr_deteccoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.employee_badges | anon | SELECT |
 | public.employee_badges | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.employee_badges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -184,6 +192,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.focus_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.fonte_sync_runs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.fonte_sync_runs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.forensic_case_activity | authenticated | INSERT, SELECT |
+| public.forensic_case_activity | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.forensic_case_events | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.forensic_case_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.forensic_cases | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.forensic_cases | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.geo_blocking_settings | anon | SELECT |
 | public.geo_blocking_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.geo_blocking_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -486,7 +500,24 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 ## Colunas (grants parciais)
 
-_nenhum_
+| coluna | role | privilégios |
+|---|---|---|
+| public.edr_consoles.ativo | authenticated | SELECT |
+| public.edr_consoles.atualizado_em | authenticated | SELECT |
+| public.edr_consoles.company_id | authenticated | SELECT |
+| public.edr_consoles.config | authenticated | SELECT |
+| public.edr_consoles.criado_em | authenticated | SELECT |
+| public.edr_consoles.dias_retroativos | authenticated | SELECT |
+| public.edr_consoles.endpoint | authenticated | SELECT |
+| public.edr_consoles.falhas_consecutivas | authenticated | SELECT |
+| public.edr_consoles.fornecedor | authenticated | SELECT |
+| public.edr_consoles.id | authenticated | SELECT |
+| public.edr_consoles.nome | authenticated | SELECT |
+| public.edr_consoles.pausado_ate | authenticated | SELECT |
+| public.edr_consoles.permite_isolamento | authenticated | SELECT |
+| public.edr_consoles.ultimo_erro | authenticated | SELECT |
+| public.edr_consoles.ultimo_erro_em | authenticated | SELECT |
+| public.edr_consoles.ultimo_sucesso_em | authenticated | SELECT |
 
 
 ## Sequences (roles da API)

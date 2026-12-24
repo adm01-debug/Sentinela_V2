@@ -64,12 +64,18 @@
 | public.dlp_policies | dlp_policies_company_id_fkey | {company_id} | CASCADE |
 | public.dlp_redaction_log | dlp_redaction_log_company_id_fkey | {company_id} | SET NULL |
 | public.dsar_requests | dsar_requests_company_id_fkey | {company_id} | SET NULL |
+| public.edr_acoes | edr_acoes_company_id_fkey | {company_id} | CASCADE |
+| public.edr_consoles | edr_consoles_company_id_fkey | {company_id} | CASCADE |
+| public.edr_deteccoes | edr_deteccoes_company_id_fkey | {company_id} | CASCADE |
 | public.employees | employees_company_id_fkey | {company_id} | CASCADE |
 | public.evidence_exports | evidence_exports_company_id_fkey | {company_id} | SET NULL |
 | public.feature_flags | feature_flags_company_id_fkey | {company_id} | CASCADE |
 | public.file_transfers | file_transfers_company_id_fkey | {company_id} | CASCADE |
 | public.finops_monthly_snapshots | finops_monthly_snapshots_company_id_fkey | {company_id} | CASCADE |
 | public.focus_settings | focus_settings_company_id_fkey | {company_id} | CASCADE |
+| public.forensic_case_activity | forensic_case_activity_company_id_fkey | {company_id} | CASCADE |
+| public.forensic_case_events | forensic_case_events_company_id_fkey | {company_id} | CASCADE |
+| public.forensic_cases | forensic_cases_company_id_fkey | {company_id} | CASCADE |
 | public.geofence_violations | geofence_violations_company_id_fkey | {company_id} | CASCADE |
 | public.geofences | geofences_company_id_fkey | {company_id} | CASCADE |
 | public.incident_mitre_mapping | incident_mitre_mapping_company_id_fkey | {company_id} | CASCADE |

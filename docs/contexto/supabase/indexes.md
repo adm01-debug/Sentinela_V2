@@ -130,6 +130,16 @@ Uso e tamanho em `stats.md`.
 | public.edge_function_logs | idx_edge_function_logs_created | btree | {created_at} | não | sim |  |
 | public.edge_function_logs | idx_edge_function_logs_function | btree | {function_name} | não | sim |  |
 | public.edge_function_logs | idx_edge_logs_function_created | btree | {function_name,created_at} | não | sim |  |
+| public.edr_acoes | edr_acoes_pkey | btree | {id} | sim | sim |  |
+| public.edr_acoes | idx_edr_acoes_empresa | btree | {company_id,solicitada_em} | não | sim |  |
+| public.edr_consoles | edr_consoles_empresa_fornecedor_unico | btree | {company_id,fornecedor,nome} | sim | sim |  |
+| public.edr_consoles | edr_consoles_pkey | btree | {id} | sim | sim |  |
+| public.edr_consoles | idx_edr_consoles_empresa | btree | {company_id} | não | sim | `(ativo = true)` |
+| public.edr_deteccoes | edr_deteccoes_pkey | btree | {id} | sim | sim |  |
+| public.edr_deteccoes | edr_deteccoes_unica_por_console | btree | {company_id,fornecedor,id_externo} | sim | sim |  |
+| public.edr_deteccoes | idx_edr_deteccoes_caso | btree | {company_id,severidade_caso} | não | sim | `(correlacionada = true)` |
+| public.edr_deteccoes | idx_edr_deteccoes_empresa_data | btree | {company_id,ocorrida_em} | não | sim |  |
+| public.edr_deteccoes | idx_edr_deteccoes_host | btree | {company_id,hostname} | não | sim |  |
 | public.employee_badges | employee_badges_employee_id_badge_id_key | btree | {employee_id,badge_id} | sim | sim |  |
 | public.employee_badges | employee_badges_pkey | btree | {id} | sim | sim |  |
 | public.employee_badges | idx_employee_badges_employee | btree | {employee_id} | não | sim |  |
@@ -183,6 +193,16 @@ Uso e tamanho em `stats.md`.
 | public.focus_settings | focus_settings_pkey | btree | {company_id} | sim | sim |  |
 | public.fonte_sync_runs | fonte_sync_runs_fonte_idx | btree | {fonte,entidade,iniciado_em} | não | sim |  |
 | public.fonte_sync_runs | fonte_sync_runs_pkey | btree | {id} | sim | sim |  |
+| public.forensic_case_activity | forensic_case_activity_caso_idx | btree | {case_id,created_at} | não | sim |  |
+| public.forensic_case_activity | forensic_case_activity_pkey | btree | {id} | sim | sim |  |
+| public.forensic_case_events | forensic_case_events_case_id_source_source_id_key | btree | {case_id,source,source_id} | sim | sim |  |
+| public.forensic_case_events | forensic_case_events_caso_idx | btree | {case_id} | não | sim |  |
+| public.forensic_case_events | forensic_case_events_fonte_idx | btree | {company_id,source,source_id} | não | sim |  |
+| public.forensic_case_events | forensic_case_events_pkey | btree | {id} | sim | sim |  |
+| public.forensic_cases | forensic_cases_atrasados_idx | btree | {company_id,due_at} | não | sim | `((status <> 'closed'::text) AND (due_at IS NOT NULL))` |
+| public.forensic_cases | forensic_cases_dono_idx | btree | {owner_user_id,status} | não | sim | `(owner_user_id IS NOT NULL)` |
+| public.forensic_cases | forensic_cases_empresa_status_idx | btree | {company_id,status,created_at} | não | sim |  |
+| public.forensic_cases | forensic_cases_pkey | btree | {id} | sim | sim |  |
 | public.geo_blocking_settings | geo_blocking_settings_pkey | btree | {id} | sim | sim |  |
 | public.geo_blocks | geo_blocks_country_code_region_key | btree | {country_code,region} | sim | sim |  |
 | public.geo_blocks | geo_blocks_pkey | btree | {id} | sim | sim |  |

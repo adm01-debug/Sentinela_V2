@@ -52,6 +52,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dr_objectives](tables/public/dr_objectives.md) | table | sim | 2 | 9 | não |  |
 | [public.dsar_requests](tables/public/dsar_requests.md) | table | sim | 4 | 16 | não | Pedidos do titular dos dados (LGPD art. 18). due_at nasce com o prazo legal de 15 dias; a triagem e do admin em /admin/dsar. |
 | [public.edge_function_logs](tables/public/edge_function_logs.md) | table | sim | 1 | 12 | não |  |
+| [public.edr_acoes](tables/public/edr_acoes.md) | table | sim | 1 | 13 | não |  |
+| [public.edr_consoles](tables/public/edr_consoles.md) | table | sim | 4 | 18 | não |  |
+| [public.edr_deteccoes](tables/public/edr_deteccoes.md) | table | sim | 1 | 19 | não |  |
 | [public.employee_badges](tables/public/employee_badges.md) | table | sim | 4 | 6 | não |  |
 | [public.employee_devices](tables/public/employee_devices.md) | table | sim | 4 | 7 | não |  |
 | [public.employee_geofences](tables/public/employee_geofences.md) | table | sim | 2 | 5 | não |  |
@@ -70,6 +73,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.finops_monthly_snapshots](tables/public/finops_monthly_snapshots.md) | table | sim | 1 | 14 | não | Fechamento mensal do custo por empresa, para tendencia. O valor ao vivo vem de compute_company_finops. |
 | [public.focus_settings](tables/public/focus_settings.md) | table | sim | 2 | 5 | não |  |
 | [public.fonte_sync_runs](tables/public/fonte_sync_runs.md) | table | sim | 1 | 12 | não |  |
+| [public.forensic_case_activity](tables/public/forensic_case_activity.md) | table | sim | 2 | 7 | não | Trilha append-only do caso forense: quem abriu, atribuiu, mudou prazo, fechou. |
+| [public.forensic_case_events](tables/public/forensic_case_events.md) | table | sim | 3 | 9 | não | Evento vinculado a um caso forense. `source_id` e texto porque as fontes tem chaves de tipos diferentes. |
+| [public.forensic_cases](tables/public/forensic_cases.md) | table | sim | 4 | 15 | não | Caso forense: agrupa eventos de origens diferentes num incidente com dono, prazo e conclusao. |
 | [public.geo_blocking_settings](tables/public/geo_blocking_settings.md) | table | sim | 5 | 9 | não |  |
 | [public.geo_blocks](tables/public/geo_blocks.md) | table | sim | 7 | 11 | não |  |
 | [public.geofence_events](tables/public/geofence_events.md) | table | sim | 4 | 8 | não |  |

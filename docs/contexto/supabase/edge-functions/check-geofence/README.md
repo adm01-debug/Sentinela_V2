@@ -4,9 +4,9 @@
 |---|---|
 | nome | check-geofence |
 | status | ACTIVE |
-| versão | 607 |
+| versão | 611 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_399a4a5c-7b60-4aae-ad91-02c5ff7733b2_607/source/supabase/functions/check-geofence/index.ts |
+| entrypoint | file:///app/supabase/functions/check-geofence/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/check-geofence |
 | fonte no repo | `supabase/functions/check-geofence/` |

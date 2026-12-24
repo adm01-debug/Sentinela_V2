@@ -56,6 +56,11 @@
 | public.dsar_requests | {requested_by} | auth.users | {id} | SET NULL | NO ACTION |
 | public.edge_function_logs | {agent_key_id} | public.agent_keys | {id} | NO ACTION | NO ACTION |
 | public.edge_function_logs | {employee_id} | public.employees | {id} | NO ACTION | NO ACTION |
+| public.edr_acoes | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.edr_acoes | {console_id} | public.edr_consoles | {id} | SET NULL | NO ACTION |
+| public.edr_consoles | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.edr_deteccoes | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.edr_deteccoes | {console_id} | public.edr_consoles | {id} | SET NULL | NO ACTION |
 | public.employee_badges | {badge_id} | public.badges | {id} | CASCADE | NO ACTION |
 | public.employee_badges | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
 | public.employee_devices | {agent_key_id} | public.agent_keys | {id} | SET NULL | NO ACTION |
@@ -83,6 +88,16 @@
 | public.file_transfers | {violation_id} | public.security_violations | {id} | SET NULL | NO ACTION |
 | public.finops_monthly_snapshots | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.focus_settings | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.forensic_case_activity | {case_id} | public.forensic_cases | {id} | CASCADE | NO ACTION |
+| public.forensic_case_activity | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.forensic_case_activity | {user_id} | auth.users | {id} | SET NULL | NO ACTION |
+| public.forensic_case_events | {added_by} | auth.users | {id} | SET NULL | NO ACTION |
+| public.forensic_case_events | {case_id} | public.forensic_cases | {id} | CASCADE | NO ACTION |
+| public.forensic_case_events | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.forensic_cases | {closed_by} | auth.users | {id} | SET NULL | NO ACTION |
+| public.forensic_cases | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.forensic_cases | {created_by} | auth.users | {id} | SET NULL | NO ACTION |
+| public.forensic_cases | {owner_user_id} | auth.users | {id} | SET NULL | NO ACTION |
 | public.geo_blocks | {created_by} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.geofence_violations | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.geofence_violations | {nearest_geofence_id} | public.geofences | {id} | NO ACTION | NO ACTION |

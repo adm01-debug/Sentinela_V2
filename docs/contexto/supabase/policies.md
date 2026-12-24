@@ -110,6 +110,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.dsar_requests | Users create own dsar requests | INSERT | PERMISSIVE | {authenticated} |  | `((requested_by = auth.uid()) AND (status = 'pending'::text) AND (handled_by IS NULL) AND (handled_at IS NULL))` |
 | public.dsar_requests | Users view own dsar requests | SELECT | PERMISSIVE | {authenticated} | `((requested_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.edge_function_logs | Admins can view their company logs | SELECT | PERMISSIVE | {public} | `((company_id IN ( SELECT user_companies.company_id    FROM user_companies   WHERE (user_companies.user_id = auth.uid()))) OR (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role)))))` |  |
+| public.edr_acoes | edr_acoes_select | SELECT | PERMISSIVE | {public} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.edr_consoles | edr_consoles_delete | DELETE | PERMISSIVE | {public} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.edr_consoles | edr_consoles_insert | INSERT | PERMISSIVE | {public} |  | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |
+| public.edr_consoles | edr_consoles_select | SELECT | PERMISSIVE | {public} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.edr_consoles | edr_consoles_update | UPDATE | PERMISSIVE | {public} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.edr_deteccoes | edr_deteccoes_select | SELECT | PERMISSIVE | {public} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.employee_badges | Admins can manage employee badges | ALL | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.employee_badges | Admins can view employee badges | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.employee_badges | employee_badges_select_company | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) OR (employee_id IN ( SELECT e.id    FROM employees e   WHERE (e.company_id = get_user_company_id(auth.uid())))))` |  |
@@ -156,6 +162,15 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.focus_settings | focus_settings_admin_write | ALL | PERMISSIVE | {authenticated} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |
 | public.focus_settings | focus_settings_read | SELECT | PERMISSIVE | {authenticated} | `user_in_company(auth.uid(), company_id)` |  |
 | public.fonte_sync_runs | fonte_sync_runs_select_auth | SELECT | PERMISSIVE | {authenticated} | `true` |  |
+| public.forensic_case_activity | forensic_case_activity_insert | INSERT | PERMISSIVE | {authenticated} |  | `false` |
+| public.forensic_case_activity | forensic_case_activity_select | SELECT | PERMISSIVE | {authenticated} | `user_in_company(auth.uid(), company_id)` |  |
+| public.forensic_case_events | forensic_case_events_delete | DELETE | PERMISSIVE | {authenticated} | `(user_in_company(auth.uid(), company_id) AND (has_role(auth.uid(), 'admin'::app_role) OR (EXISTS ( SELECT 1    FROM forensic_cases c   WHERE ((c.id = forensic_case_events.case_id) AND (c.owner_user_id = auth.uid()))))))` |  |
+| public.forensic_case_events | forensic_case_events_insert | INSERT | PERMISSIVE | {authenticated} |  | `(user_in_company(auth.uid(), company_id) AND (EXISTS ( SELECT 1    FROM forensic_cases c   WHERE ((c.id = forensic_case_events.case_id) AND (c.company_id = forensic_case_events.company_id)))))` |
+| public.forensic_case_events | forensic_case_events_select | SELECT | PERMISSIVE | {authenticated} | `user_in_company(auth.uid(), company_id)` |  |
+| public.forensic_cases | forensic_cases_delete | DELETE | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id))` |  |
+| public.forensic_cases | forensic_cases_insert | INSERT | PERMISSIVE | {authenticated} |  | `(has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id))` |
+| public.forensic_cases | forensic_cases_select | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) AND user_in_company(auth.uid(), company_id))` |  |
+| public.forensic_cases | forensic_cases_update | UPDATE | PERMISSIVE | {authenticated} | `(user_in_company(auth.uid(), company_id) AND (has_role(auth.uid(), 'admin'::app_role) OR (owner_user_id = auth.uid())))` | `(user_in_company(auth.uid(), company_id) AND (has_role(auth.uid(), 'admin'::app_role) OR (owner_user_id = auth.uid())))` |
 | public.geo_blocking_settings | Admins can manage geo settings | ALL | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.geo_blocking_settings | Admins can view geo settings | SELECT | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.geo_blocking_settings | geo_blocking_settings_insert_admin | INSERT | PERMISSIVE | {authenticated} |  | `has_role(auth.uid(), 'admin'::app_role)` |

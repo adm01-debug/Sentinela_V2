@@ -196,7 +196,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261222190000 | [prova_do_aceite_de_gravacao](migrations/20261222190000_prova_do_aceite_de_gravacao.sql) | 4 |
 | 20261222210000 | [encerrar_particionamento_inertes](migrations/20261222210000_encerrar_particionamento_inertes.sql) | 11 |
 | 20261222220000 | [risco_de_saida_snapshots](migrations/20261222220000_risco_de_saida_snapshots.sql) | 8 |
+| 20261223120000 | [casos_forenses](migrations/20261223120000_casos_forenses.sql) | 52 |
 | 20261223140000 | [integration_mining](migrations/20261223140000_integration_mining.sql) | 40 |
 | 20261223160000 | [coaching_nudges](migrations/20261223160000_coaching_nudges.sql) | 14 |
 | 20261223180000 | [sentimento_colaboracao](migrations/20261223180000_sentimento_colaboracao.sql) | 12 |
 | 20261223190000 | [stix_taxii_compartilhamento](migrations/20261223190000_stix_taxii_compartilhamento.sql) | 19 |
+| 20261223193000 | [edr_xdr_console_de_endpoint](migrations/20261223193000_edr_xdr_console_de_endpoint.sql) | 35 |
