@@ -116,12 +116,12 @@ describe('Feature Flags', () => {
 
   it('default flags include expected features', () => {
     const flags = mod.getFeatureFlags();
-    expect(flags).toHaveProperty('newDashboard');
-    expect(flags).toHaveProperty('darkMode');
-    expect(flags).toHaveProperty('exportPDF');
-    expect(flags).toHaveProperty('realTimeUpdates');
     // getFeatureFlags() devolve as chaves ja normalizadas (snake_case), que e o
     // indice usado pelo lookup. isFeatureEnabled() aceita as duas grafias.
+    expect(flags).toHaveProperty('new_dashboard');
+    expect(flags).toHaveProperty('dark_mode');
+    expect(flags).toHaveProperty('export_pdf');
+    expect(flags).toHaveProperty('real_time_updates');
     expect(flags).toHaveProperty('advanced_reports');
     expect(flags).toHaveProperty('mobile_app');
   });
