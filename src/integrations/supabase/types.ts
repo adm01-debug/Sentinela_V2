@@ -9946,6 +9946,48 @@ export type Database = {
           },
         ];
       };
+      threat_intel_settings: {
+        Row: {
+          atualizado_em: string;
+          atualizado_por: string | null;
+          collection_alias: string | null;
+          collection_descricao: string | null;
+          collection_id: string;
+          compartilhamento_ativo: boolean;
+          company_id: string;
+          dias_padrao: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          atualizado_em?: string;
+          atualizado_por?: string | null;
+          collection_alias?: string | null;
+          collection_descricao?: string | null;
+          collection_id: string;
+          compartilhamento_ativo?: boolean;
+          company_id: string;
+          dias_padrao?: number;
+        };
+        Update: {
+          atualizado_em?: string;
+          atualizado_por?: string | null;
+          collection_alias?: string | null;
+          collection_descricao?: string | null;
+          collection_id?: string;
+          compartilhamento_ativo?: boolean;
+          company_id?: string;
+          dias_padrao?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "threat_intel_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: true;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       time_entries: {
         Row: {
           break_minutes: number | null;
@@ -11624,6 +11666,28 @@ export type Database = {
       snapshot_company_finops: {
         Args: { _company_id: string; _period_start?: string };
         Returns: string;
+      };
+      threat_intel_resumo: {
+        Args: { p_ate: string; p_company_id: string; p_de: string };
+        Returns: {
+          com_host: number;
+          com_ip: number;
+          sem_observavel: number;
+          violacoes: number;
+        }[];
+      };
+      threat_intel_violacoes: {
+        Args: { p_ate: string; p_company_id: string; p_de: string };
+        Returns: {
+          created_at: string;
+          description: string | null;
+          device: string | null;
+          id: string;
+          ip_address: string | null;
+          policy_name: string | null;
+          severity: string | null;
+          violation_type: string;
+        }[];
       };
       user_in_company: {
         Args: { _company_id: string; _user_id: string };
