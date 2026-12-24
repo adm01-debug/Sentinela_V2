@@ -1,8 +1,14 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
 import { callerCompanyId, callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
 import { assessBurnout } from "../_shared/burnout.ts";
+import {
+  assessAttritionRisk,
+  attritionSignalsFromSeries,
+  mesesDeCasa,
+  type AttritionAssessment,
+} from "../_shared/attrition.ts";
 import {
   compararSemanas,
   diaDaSemanaLocal,
@@ -78,6 +84,10 @@ serve(async (req) => {
     const analysisPeriod = periodo.dias;
     const since = inicioDaJanela(analysisPeriod);
 
+    // Risco de saida depende do tempo de casa; sem a ficha do colaborador ele
+    // sai so com os sinais de comportamento.
+    const admissao = employeeName ? await buscarAdmissao(supabase, employeeName, scope) : null;
+
     // Fetch activities
     let query = supabase.from("keystroke_logs").select("*").gte("recorded_at", since);
     if (employeeName) query = query.eq("employee_name", employeeName);
@@ -94,6 +104,17 @@ serve(async (req) => {
         JSON.stringify({
           patterns: [],
           burnout: assessBurnout([]),
+          attrition: riskFrom(
+            assessAttritionRisk({
+              productivityFirstHalf: null,
+              productivityLastHalf: null,
+              productivityDeltaPct: null,
+              daysSinceLastActivity: null,
+              tenureMonths: mesesDeCasa(admissao),
+              longDays: 0,
+              weekendDays: 0,
+            })
+          ),
           message: "No activities found for analysis",
         }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -224,8 +245,6 @@ serve(async (req) => {
       });
     }
 
-<<<<<<< HEAD
-=======
     const burnout = assessBurnout(
       dailyAverages.map((d) => ({
         day: d.day,
@@ -265,17 +284,11 @@ serve(async (req) => {
       });
     }
 
->>>>>>> 02c24bf1d0 (fix(edge): escopar as consultas novas do behavior-pattern)
     return new Response(
       JSON.stringify({
         patterns,
-        burnout: assessBurnout(
-          dailyAverages.map((d) => ({
-            day: d.day,
-            activeHours: d.activeHours,
-            productivity: d.avg,
-          }))
-        ),
+        burnout,
+        attrition: risk,
         metadata: {
           employeeName,
           analysisPeriod,
@@ -294,8 +307,6 @@ serve(async (req) => {
     });
   }
 });
-<<<<<<< HEAD
-=======
 
 /** Resposta de risco que vai para a tela (espelha o tipo do hook). */
 function riskFrom(avaliacao: AttritionAssessment) {
@@ -362,4 +373,3 @@ async function gravarSnapshot(
     input.scope
   );
 }
->>>>>>> 02c24bf1d0 (fix(edge): escopar as consultas novas do behavior-pattern)
