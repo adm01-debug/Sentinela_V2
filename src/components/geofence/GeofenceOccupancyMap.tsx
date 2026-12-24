@@ -17,6 +17,8 @@ interface AreaOption {
   radiusMeters?: number | null;
   /** Cerca do tipo poligono: anel GeoJSON [lng, lat]. */
   coordinates?: number[][] | null;
+  /** Formato alternativo aceito pela API de geofences (array plano). */
+  flatCoordinates?: number[][] | null;
 }
 
 interface GeofenceOccupancyMapProps {

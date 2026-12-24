@@ -274,21 +274,15 @@ export default function GeofencingPage() {
 
         <TabsContent value="map">
           <GeofenceOccupancyMap
-            areas={geofences.map((geofence) => {
-              const nested = geofence.geometry?.coordinates?.[0];
-              const flat = Array.isArray(geofence.coordinates)
-                ? (geofence.coordinates as number[][])
-                : undefined;
-              return {
-                id: geofence.id,
-                name: geofence.name,
-                color: geofence.color,
-                latitude: geofence.center_lat,
-                longitude: geofence.center_lng,
-                radiusMeters: geofence.radius,
-                coordinates: Array.isArray(nested) ? nested : flat,
-              };
-            })}
+            areas={geofences.map((geofence) => ({
+              id: geofence.id,
+              name: geofence.name,
+              color: geofence.color,
+              latitude: geofence.center_lat,
+              longitude: geofence.center_lng,
+              radiusMeters: geofence.radius,
+              coordinates: (geofence.geometry?.coordinates?.[0] ?? null) as number[][] | null,
+            }))}
           />
         </TabsContent>
 
