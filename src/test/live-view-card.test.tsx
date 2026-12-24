@@ -52,7 +52,7 @@ const renderCard = () =>
   render(
     <FeatureFlagsProvider>
       <LiveViewCard />
-    </FeatureFlagsProvider>,
+    </FeatureFlagsProvider>
   );
 
 beforeEach(() => {

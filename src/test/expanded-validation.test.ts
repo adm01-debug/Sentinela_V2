@@ -120,8 +120,10 @@ describe('Feature Flags', () => {
     expect(flags).toHaveProperty('darkMode');
     expect(flags).toHaveProperty('exportPDF');
     expect(flags).toHaveProperty('realTimeUpdates');
-    expect(flags).toHaveProperty('advancedReports');
-    expect(flags).toHaveProperty('mobileApp');
+    // getFeatureFlags() devolve as chaves ja normalizadas (snake_case), que e o
+    // indice usado pelo lookup. isFeatureEnabled() aceita as duas grafias.
+    expect(flags).toHaveProperty('advanced_reports');
+    expect(flags).toHaveProperty('mobile_app');
   });
 
   it('newDashboard is enabled by default', () => {
