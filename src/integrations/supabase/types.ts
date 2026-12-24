@@ -9946,48 +9946,6 @@ export type Database = {
           },
         ];
       };
-      threat_intel_settings: {
-        Row: {
-          atualizado_em: string;
-          atualizado_por: string | null;
-          collection_alias: string | null;
-          collection_descricao: string | null;
-          collection_id: string;
-          compartilhamento_ativo: boolean;
-          company_id: string;
-          dias_padrao: number;
-        };
-        ComputedFields: never;
-        Insert: {
-          atualizado_em?: string;
-          atualizado_por?: string | null;
-          collection_alias?: string | null;
-          collection_descricao?: string | null;
-          collection_id: string;
-          compartilhamento_ativo?: boolean;
-          company_id: string;
-          dias_padrao?: number;
-        };
-        Update: {
-          atualizado_em?: string;
-          atualizado_por?: string | null;
-          collection_alias?: string | null;
-          collection_descricao?: string | null;
-          collection_id?: string;
-          compartilhamento_ativo?: boolean;
-          company_id?: string;
-          dias_padrao?: number;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "threat_intel_settings_company_id_fkey";
-            columns: ["company_id"];
-            isOneToOne: true;
-            referencedRelation: "companies";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
       time_entries: {
         Row: {
           break_minutes: number | null;
