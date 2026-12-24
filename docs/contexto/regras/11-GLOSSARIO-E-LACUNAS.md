@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ae3aae5521` · branch `main` · 2026-12-24 15:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8a27670b4` · branch `main` · 2026-12-24 16:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -18,6 +18,7 @@
 | `app_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `application_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `attendance_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `attrition_risk_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `backup_probes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -271,6 +272,7 @@
 | `AUDIT_QUERY_KEY` (TS) | "audit-trail" |  | `src/hooks/useAuditTrail.ts` |
 | `AUDIT_ACTIONS` (TS) | "create", "update", "delete", "view", "export" |  | `src/hooks/useAuditTrail.ts` |
 | `BurnoutLevel` (TS) | low \| moderate \| high |  | `src/hooks/useBehaviorPatterns.ts` |
+| `AttritionLevel` (TS) | low \| moderate \| high |  | `src/hooks/useBehaviorPatterns.ts` |
 | `BulkActionType` (TS) | delete \| archive \| restore \| update \| export \| duplicate \| assign \| tag \| status |  | `src/hooks/useBulkActions.ts` |
 | `ColorBlindMode` (TS) | none \| protanopia \| deuteranopia \| tritanopia \| achromatopsia |  | `src/hooks/useColorBlindMode.tsx` |
 | `CommandSearchResultType` (TS) | employee \| violation \| activity |  | `src/hooks/useCommandSearch.ts` |
@@ -305,9 +307,7 @@
 | `RETENTION_DATA_TYPES` (TS) | "recordings", "screenshots", "keystrokes", "activity_logs", "violations", "file_transfers", |  | `src/hooks/useRetentionPoliciesPage.ts` |
 | `SiemConnectorType` (TS) | splunk_hec \| microsoft_sentinel \| syslog_cef \| generic_webhook |  | `src/hooks/useSIEMPage.ts` |
 | `SiemEventType` (TS) | security_violation \| dlp_incident \| ueba_anomaly \| auth_event \| policy_change |  | `src/hooks/useSIEMPage.ts` |
-| `SiemOutboxStatus` (TS) | pending \| sent \| failed \| dead_letter |  | `src/hooks/useSIEMPage.ts` |
-| `ConnectorHealth` (TS) | active \| paused \| failing \| inactive |  | `src/hooks/useSIEMPage.ts` |
-| … +178 linhas — lista completa em `context.json` | | | |
+| … +182 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -452,7 +452,7 @@ _nenhum item encontrado_
 - `subscriptions.status` tem valores ['active', 'cancelled', 'inactive', 'past_due', 'trialing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 212/235 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
+- 213/236 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

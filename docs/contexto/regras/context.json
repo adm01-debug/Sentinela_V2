@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ae3aae5521c9d2e7cac5466be7effeed3f80b988",
+  "sha": "c8a27670b4cfd8feedd3ec439dd1cb08684a8299",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-24 15:35 UTC",
-  "files_total": 2440,
-  "code_files": 1789,
-  "code_lines": 262485
+  "generated_at": "2026-12-24 16:04 UTC",
+  "files_total": 2446,
+  "code_files": 1795,
+  "code_lines": 263475
  },
  "version": "1.3.2",
- "facts_hash": "7d708a1dbc6c703f",
+ "facts_hash": "b351ff5cbe48549a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,9 +269,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 752,
-   ".tsx": 504,
-   ".sql": 478,
+   ".ts": 756,
+   ".tsx": 505,
+   ".sql": 479,
    ".mjs": 41,
    ".py": 6,
    ".js": 5,
@@ -12765,6 +12765,84 @@
     "comment": "",
     "origin": "migration"
    },
+   "attrition_risk_snapshots": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "UUID NOT NULL REFERENCES public.companies(id) ON DELETE CASCADE",
+      "fk": "companies.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+     },
+     {
+      "name": "employee_id",
+      "type": "UUID NOT NULL REFERENCES public.employees(id) ON DELETE CASCADE",
+      "fk": "employees.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+     },
+     {
+      "name": "employee_name",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+     },
+     {
+      "name": "level",
+      "type": "TEXT NOT NULL CHECK (level IN ('low', 'moderate', 'high'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+     },
+     {
+      "name": "score",
+      "type": "INTEGER NOT NULL CHECK (score >= 0 AND score <= 100)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+     },
+     {
+      "name": "signals",
+      "type": "JSONB NOT NULL DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+     },
+     {
+      "name": "analysis_period_days",
+      "type": "INTEGER NOT NULL DEFAULT 30",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+     },
+     {
+      "name": "activities_analyzed",
+      "type": "INTEGER NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+     },
+     {
+      "name": "computed_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_arquivo_gamification_leaderboard": {
     "columns": [
      {
@@ -23962,6 +24040,16 @@
     "using": "public.user_in_company(auth.uid(), company_id)",
     "check": "",
     "src": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
+   },
+   {
+    "name": "Users can view attrition snapshots of their company",
+    "table": "attrition_risk_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
    }
   ],
   "triggers": [
@@ -27986,6 +28074,22 @@
     "unique": false,
     "where": "where consent_acknowledged = false",
     "src": "supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql"
+   },
+   {
+    "name": "idx_attrition_risk_snapshots_employee",
+    "table": "attrition_risk_snapshots",
+    "columns": "employee_id, computed_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+   },
+   {
+    "name": "idx_attrition_risk_snapshots_company",
+    "table": "attrition_risk_snapshots",
+    "columns": "company_id, computed_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
    }
   ],
   "cron_jobs": [],
@@ -28418,6 +28522,7 @@
    "supabase/migrations/20261221120000_limpezas_automaticas_fora_da_agenda.sql",
    "supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql",
    "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql",
+   "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -28589,7 +28694,8 @@
    "contatos_empresa_espelho": "enabled",
    "colaboradores_espelho": "enabled",
    "produtos_espelho": "enabled",
-   "produto_tecnicas_espelho": "enabled"
+   "produto_tecnicas_espelho": "enabled",
+   "attrition_risk_snapshots": "enabled"
   },
   "grants": [
    {
@@ -31247,6 +31353,22 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "attrition_risk_snapshots",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "attrition_risk_snapshots",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
    }
   ],
   "raises": [
@@ -31749,7 +31871,7 @@
      "generate-insights"
     ],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "/alerts/:id",
@@ -32637,7 +32759,9 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "attrition_risk_snapshots",
      "cron_secrets",
+     "employees",
      "keystroke_logs"
     ],
     "env": [
@@ -33303,8 +33427,10 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "alert_notification_settings",
+     "app_config",
      "cron_secrets",
      "employees",
+     "policy_exemptions",
      "rate_limit_logs",
      "security_violations",
      "settings_audit_log",
@@ -35266,7 +35392,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 263,
+  "components_count": 264,
   "hooks": [
    {
     "name": "useContacts",
@@ -37242,8 +37368,8 @@
   },
   {
    "module": "src/components",
-   "files": 263,
-   "lines": 36547,
+   "files": 264,
+   "lines": 36652,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -37274,6 +37400,7 @@
     "AppSidebar.tsx: AppSidebar",
     "ApplicationBreakdown.tsx: ApplicationBreakdown",
     "ApplicationRuleRow.tsx: ApplicationRuleRow",
+    "AttritionRiskCard.tsx: AttritionRiskCardProps, AttritionRiskCard",
     "BehaviorPatternsPanel.tsx: BehaviorPatternsPanelProps, BehaviorPatternsPanel",
     "BlockedIPsPanel.tsx: BlockedIPsPanel",
     "BurnoutCard.tsx: BurnoutCardProps, BurnoutCard",
@@ -37299,8 +37426,7 @@
     "MFAVerify.tsx: MFAVerify",
     "MobileDevicesMap.tsx: MobileDevicesMapDevice, MobileDevicesMap",
     "MonitoringNotice.tsx: MonitoringNotice, EmployeeMonitoringWidget",
-    "NetworkStatusBanner.tsx: NetworkStatusBanner",
-    "OcrTelemetriaCard.tsx: OcrTelemetriaCard"
+    "NetworkStatusBanner.tsx: NetworkStatusBanner"
    ],
    "docs": [
     "LanguageSwitcher.tsx: Troca o idioma da interface. `src/i18n/index.ts` ja carregava os 6 bundles de `src/i18n/locales/` e expunha `SUPPORTED_LANGUAGES`, `changeLanguage` e `getCurrentLanguage`, mas nenhum componente chamava: o app ficava preso no idioma inicial (`pt-BR`, ou o que estivesse em `localStorage`), sem como tr …",
@@ -37363,6 +37489,7 @@
     "src/components/AppSidebar.tsx",
     "src/components/ApplicationBreakdown.tsx",
     "src/components/ApplicationRuleRow.tsx",
+    "src/components/AttritionRiskCard.tsx",
     "src/components/BehaviorPatternsPanel.tsx",
     "src/components/BlockedIPsPanel.tsx",
     "src/components/BurnoutCard.tsx",
@@ -37428,8 +37555,7 @@
     "src/components/admin/SlackUptimeHistoryCard.tsx",
     "src/components/admin/SlackWebhookMttrCard.tsx",
     "src/components/admin/telemetry/TelemetryCharts.tsx",
-    "src/components/analytics/ProductivityComparison.tsx",
-    "src/components/audit/AuditTrailPanel.tsx"
+    "src/components/analytics/ProductivityComparison.tsx"
    ]
   },
   {
@@ -37517,7 +37643,7 @@
   {
    "module": "src/hooks",
    "files": 187,
-   "lines": 31140,
+   "lines": 31172,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37671,7 +37797,7 @@
     "useAuditTrail.ts: AUDIT_TRAIL_LIMIT, AuditEntry, AUDIT_QUERY_KEY, AUDIT_ACTIONS, actionLabel, entityLabel",
     "useAuth.ts: useUpdateProfile, useChangePassword, useAuth",
     "useAuthPage.ts: useAuthPage",
-    "useBehaviorPatterns.ts: BehaviorPattern, BurnoutLevel, BurnoutSignal, BurnoutAssessment, UseBehaviorPatternsOptions, useBehaviorPatterns",
+    "useBehaviorPatterns.ts: BehaviorPattern, BurnoutLevel, BurnoutSignal, BurnoutAssessment, AttritionLevel, AttritionRiskSignal",
     "useBehavioralBaseline.ts: Baseline, useBehavioralBaseline",
     "useBenchmarking.ts: BenchmarkSetor, BenchmarkPonto, BenchmarkSettings, diaLocal, janelaPadrao, useBenchmarkSettings",
     "useBlockedIPs.ts: BlockedIP, BlockIPInput, useBlockedIPs, useBlockIP, useUnblockIP",
@@ -38659,13 +38785,15 @@
   },
   {
    "module": "supabase/functions",
-   "files": 309,
-   "lines": 46802,
+   "files": 313,
+   "lines": 47613,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
     "alert_notification_settings",
+    "app_config",
     "attendance_records",
+    "attrition_risk_snapshots",
     "audit_logs",
     "behavioral_baselines",
     "click_logs",
@@ -38694,6 +38822,7 @@
     "mobile_devices",
     "monitoring_settings",
     "points_history",
+    "policy_exemptions",
     "productivity_logs",
     "profiles",
     "push_subscriptions",
@@ -38731,6 +38860,7 @@
    ],
    "exports": [
     "agentEvents.ts: USB_PREFIX, PRINTSCREEN_PREFIX, Severity, AgentViolation, violationFromActiveWindow, KeystrokeEvent",
+    "attrition.ts: AttritionSignals, AttritionLevel, AttritionSignal, AttritionAssessment, diasDesde, mesesDeCasa",
     "auth.ts: verifyAuth, requireUserOrServiceRole, requireServiceRole, requireCronOrServiceRole, companyScope, callerCompanyId",
     "behavioralFeatures.ts: BEHAVIORAL_FEATURES, BehavioralFeature, NIGHT_START_HOUR, NIGHT_END_HOUR, KeystrokeRow, ClickRow",
     "burnout.ts: BurnoutDay, BurnoutSignal, BurnoutLevel, BurnoutAssessment, assessBurnout",
@@ -38747,6 +38877,7 @@
     "rateLimiting.ts: checkRateLimitInMemory, checkRateLimit, checkRateLimitDB, rateLimitResponse, addRateLimitHeaders, RATE_LIMITS",
     "reportAccess.ts: canAccessReport",
     "reportVerification.ts: REPORT_ID_RE, SIGNATURE_RE, VerificationInput, ParsedInput, parseVerificationInput, SignatureRow",
+    "responsePlaybook.ts: PlaybookSeverity, PlaybookAction, PlaybookSettings, PlaybookInput, PlaybookDecision, isencaoVigente",
     "retention.ts: RetentionDataType, RetentionPolicyRow, PurgeTarget, PURGE_TARGETS, ENFORCED_TYPES, PlannedPurge",
     "schemas.ts: uuidSchema, emailSchema, dateTimeSchema, ipAddressSchema, agentCollectorSchema, AgentCollectorInput",
     "scim.ts: SCIM_USER_SCHEMA, SCIM_GROUP_SCHEMA, SCIM_LIST_SCHEMA, SCIM_ERROR_SCHEMA, SCIM_PATCH_SCHEMA, AppRole",
@@ -38767,17 +38898,15 @@
     "serve.ts: serve",
     "zod.ts: Esquema, z",
     "index.ts: handleRequest",
-    "removeRules.ts: MAX_REMocoes_POR_MINUTO, PAPEIS_DE_ADMIN, ehAdmin, podeRemover, DecisaoDeEscopo, decisaoDeEscopo",
-    "auth.ts: requireUserOrServiceRole, callerCompanyId",
-    "db.ts: Row, Call, state, resetState, createClient, inserts"
+    "removeRules.ts: MAX_REMocoes_POR_MINUTO, PAPEIS_DE_ADMIN, ehAdmin, podeRemover, DecisaoDeEscopo, decisaoDeEscopo"
    ],
    "docs": [
+    "attrition.ts: ---------------------------------------------------------------- attrition \"Risco de saida\" nao e um modelo de ML: e a leitura de sinais que o produto ja mede por colaborador - queda de engajamento (produtividade), sobrecarga (horas e fim de semana), afastamento recente da tela e tempo de casa em ci …",
     "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
     "halfSpaceTrees.ts: Half-Space Trees (HST) — streaming variant of Isolation Forest. Anomaly score in [0,1]: higher = more anomalous. No external dependencies; works in Deno edge runtime. Reference: Tan, Ting, Liu (2011) \"Fast Anomaly Detection for Streaming Data\"",
     "iceServers.ts: Lista de ICE servers entregue ao browser pelo live view. O `RTCPeerConnection` ignora em silencio um servidor sem `urls`, entao entrada malformada em TURN_CREDENTIALS vira \"live view nao conecta\" sem nenhum erro visivel. Aqui a entrada e normalizada e o descarte e reportado.",
     "ipGuard.ts: O painel de seguranca (src/components/BlockedIPsPanel.tsx) grava em `blocked_ips` e o banco ja tem `is_ip_blocked`/`is_ip_whitelisted`, mas nenhuma edge consultava essas funcoes: o admin bloqueava um IP e a coleta continuava aceitando os dados dele. Este modulo e o ponto unico de consulta.",
-    "liveViewSessions.ts: Regras de sessao do Live View compartilhadas entre o lado-agente (`live-view-agent`) e os testes. O contrato (`docs/agent/live-view.md`) exige que o agente ignore `offer` de sessao expirada, de outro agente/empresa ou ja encerrada, e que a sessao nunca passe de 30 min. Sem isso um `offer` forjado nu …",
-    "rateLimiting.ts: ============================================================ RATE LIMITING MODULE Shared rate limiting utilities for Edge Functions ============================================================"
+    "liveViewSessions.ts: Regras de sessao do Live View compartilhadas entre o lado-agente (`live-view-agent`) e os testes. O contrato (`docs/agent/live-view.md`) exige que o agente ignore `offer` de sessao expirada, de outro agente/empresa ou ja encerrada, e que a sessao nunca passe de 30 min. Sem isso um `offer` forjado nu …"
    ],
    "deps": [
     "https:",
@@ -38789,6 +38918,8 @@
    "file_list": [
     "supabase/functions/_shared/agentEvents.ts",
     "supabase/functions/_shared/agentEvents_test.ts",
+    "supabase/functions/_shared/attrition.ts",
+    "supabase/functions/_shared/attrition_test.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/auth_test.ts",
     "supabase/functions/_shared/behavioralFeatures.ts",
@@ -38821,6 +38952,8 @@
     "supabase/functions/_shared/reportAccess_test.ts",
     "supabase/functions/_shared/reportVerification.ts",
     "supabase/functions/_shared/reportVerification_test.ts",
+    "supabase/functions/_shared/responsePlaybook.ts",
+    "supabase/functions/_shared/responsePlaybook_test.ts",
     "supabase/functions/_shared/retention.ts",
     "supabase/functions/_shared/retention_test.ts",
     "supabase/functions/_shared/schemas.ts",
@@ -38862,17 +38995,13 @@
     "supabase/functions/admin-remove-user/removeRules_test.ts",
     "supabase/functions/admin-remove-user/test_stubs/auth.ts",
     "supabase/functions/admin-remove-user/test_stubs/db.ts",
-    "supabase/functions/admin-remove-user/test_stubs/push_rules.ts",
-    "supabase/functions/admin-remove-user/test_stubs/rate_limiting.ts",
-    "supabase/functions/admin-remove-user/test_stubs/serve.ts",
-    "supabase/functions/admin-remove-user/test_stubs/supabase_js.ts",
-    "supabase/functions/admin-remove-user/test_stubs/zod.ts"
+    "supabase/functions/admin-remove-user/test_stubs/push_rules.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 191,
-   "lines": 16779,
+   "files": 192,
+   "lines": 16821,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39058,7 +39187,8 @@
    "app_config": {
     "select": [
      "src/hooks/useAppConfig.ts",
-     "src/hooks/useAppConfigPage.ts"
+     "src/hooks/useAppConfigPage.ts",
+     "supabase/functions/process-violation-alert/index.ts"
     ],
     "upsert": [
      "src/hooks/useAppConfig.ts"
@@ -39096,6 +39226,11 @@
     ],
     "upsert": [
      "supabase/functions/agent-collector/index.ts"
+    ]
+   },
+   "attrition_risk_snapshots": {
+    "insert": [
+     "supabase/functions/behavior-pattern/index.ts"
     ]
    },
    "audit_logs": {
@@ -39528,6 +39663,7 @@
      "src/test/employees.test.ts",
      "supabase/functions/agent-collector/index.ts",
      "supabase/functions/award-gamification-points/index.ts",
+     "supabase/functions/behavior-pattern/index.ts",
      "supabase/functions/behavioral-baseline-builder/index.ts",
      "supabase/functions/check-geofence/index.ts",
      "supabase/functions/delete-user-data/index.ts",
@@ -39546,7 +39682,8 @@
      "src/hooks/useEmployeeDetailPage.ts",
      "src/hooks/useTeams.ts",
      "src/services/employeeService.ts",
-     "src/test/employees.test.ts"
+     "src/test/employees.test.ts",
+     "supabase/functions/process-violation-alert/index.ts"
     ],
     "insert": [
      "src/services/employeeService.ts",
@@ -39964,7 +40101,8 @@
    "policy_exemptions": {
     "select": [
      "src/hooks/usePolicyAckPendings.ts",
-     "src/hooks/usePolicyExemptionsPage.ts"
+     "src/hooks/usePolicyExemptionsPage.ts",
+     "supabase/functions/process-violation-alert/index.ts"
     ],
     "insert": [
      "src/hooks/usePolicyExemptionsPage.ts"
@@ -40910,6 +41048,8 @@
     "id"
    ],
    "app_config": [
+    "company_id",
+    "features",
     "id"
    ],
    "application_rules": [
@@ -41162,6 +41302,7 @@
     "department",
     "email",
     "full_name",
+    "hire_date",
     "id",
     "name",
     "position",
@@ -42752,6 +42893,7 @@
     "user_risk_scores",
     "file_transfers",
     "sync_logs",
+    "attrition_risk_snapshots",
     "work_schedules",
     "geofences",
     "webhooks",
@@ -42833,7 +42975,8 @@
     "attendance_records",
     "user_risk_scores",
     "file_transfers",
-    "sync_logs"
+    "sync_logs",
+    "attrition_risk_snapshots"
    ],
    "teams": [
     "team_members"
@@ -44408,6 +44551,11 @@
     "values": "low | moderate | high"
    },
    {
+    "file": "src/hooks/useBehaviorPatterns.ts",
+    "name": "AttritionLevel",
+    "values": "low | moderate | high"
+   },
+   {
     "file": "src/hooks/useBulkActions.ts",
     "name": "BulkActionType",
     "values": "delete | archive | restore | update | export | duplicate | assign | tag | status"
@@ -45223,6 +45371,11 @@
     "values": "low | medium | high | critical"
    },
    {
+    "file": "supabase/functions/_shared/attrition.ts",
+    "name": "AttritionLevel",
+    "values": "low | moderate | high"
+   },
+   {
     "file": "supabase/functions/_shared/behavioralFeatures.ts",
     "name": "BEHAVIORAL_FEATURES",
     "values": "\"daily_keystrokes\", \"daily_clicks\", \"daily_apps_used\", \"weekend_activity_ratio\", \"night_activity_ratio\", \"clipboard_dlp_matches_per_day\", \"screenshot_violations_per_day\", \"work_hours_start\", \"work_hours_end\","
@@ -45246,6 +45399,11 @@
     "file": "supabase/functions/_shared/rateLimitTiered.ts",
     "name": "Plan",
     "values": "free | starter | professional | enterprise"
+   },
+   {
+    "file": "supabase/functions/_shared/responsePlaybook.ts",
+    "name": "PlaybookSeverity",
+    "values": "low | medium | high | critical"
    },
    {
     "file": "supabase/functions/_shared/retention.ts",
@@ -48636,6 +48794,10 @@
     "text": "* `login` grava `actual_start` apenas na PRIMEIRA vez do dia: o agente reinicia"
    },
    {
+    "file": "supabase/functions/_shared/attrition.ts",
+    "text": "renovacao - 12 meses ou mais de casa (10). Cada sinal entra no maximo uma"
+   },
+   {
     "file": "supabase/functions/_shared/auth.ts",
     "text": "* A service_role nao pode ser reconhecida so por comparacao com"
    },
@@ -48758,6 +48920,14 @@
    {
     "file": "supabase/functions/_shared/reportVerification.ts",
     "text": "* A verificacao passa a ser feita por uma edge publica que responde APENAS o"
+   },
+   {
+    "file": "supabase/functions/_shared/responsePlaybook.ts",
+    "text": "Nenhuma delas abre permissao, entao um erro de severidade causa atrito,"
+   },
+   {
+    "file": "supabase/functions/_shared/responsePlaybook.ts",
+    "text": "* Isencao vale se nao tem prazo ou se o prazo ainda nao passou. */"
    },
    {
     "file": "supabase/functions/_shared/retention.ts",
@@ -48982,6 +49152,10 @@
    {
     "file": "supabase/functions/award-gamification-points/gamificationRules_test.ts",
     "text": "consulta aborta com 22P02, derrubando a checagem de permissao inteira."
+   },
+   {
+    "file": "supabase/functions/behavior-pattern/index.ts",
+    "text": "* Falha de escrita nao pode derrubar a analise: o painel mostra o risco mesmo"
    },
    {
     "file": "supabase/functions/behavior-pattern/patternRules.ts",
@@ -55560,6 +55734,51 @@
     "rule": "CONSTRAINT produto_tecnicas_espelho_origem_uk UNIQUE (fonte, origem_id)"
    },
    {
+    "table": "attrition_risk_snapshots",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "attrition_risk_snapshots",
+    "column": "company_id",
+    "rule": "obrigatório; FK → companies.id ON DELETE CASCADE"
+   },
+   {
+    "table": "attrition_risk_snapshots",
+    "column": "employee_id",
+    "rule": "obrigatório; FK → employees.id ON DELETE CASCADE"
+   },
+   {
+    "table": "attrition_risk_snapshots",
+    "column": "level",
+    "rule": "obrigatório; CHECK level IN ('low', 'moderate', 'high')"
+   },
+   {
+    "table": "attrition_risk_snapshots",
+    "column": "score",
+    "rule": "obrigatório; CHECK score >= 0 AND score <= 100"
+   },
+   {
+    "table": "attrition_risk_snapshots",
+    "column": "signals",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "attrition_risk_snapshots",
+    "column": "analysis_period_days",
+    "rule": "default 30"
+   },
+   {
+    "table": "attrition_risk_snapshots",
+    "column": "activities_analyzed",
+    "rule": "default 0"
+   },
+   {
+    "table": "attrition_risk_snapshots",
+    "column": "computed_at",
+    "rule": "default now()"
+   },
+   {
     "table": "achievements",
     "column": "id",
     "rule": "obrigatório"
@@ -58780,6 +58999,16 @@
     "file": "src/utils/agenteAoVivo.ts",
     "name": "AGENTE_ONLINE_MS",
     "value": "60"
+   },
+   {
+    "file": "supabase/functions/_shared/attrition.ts",
+    "name": "AFASTAMENTO_DIAS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/_shared/attrition.ts",
+    "name": "CICLO_RENOVACAO_MESES",
+    "value": "12"
    },
    {
     "file": "supabase/functions/_shared/behavioralFeatures.ts",
@@ -64098,6 +64327,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/process-violation-alert/index.ts",
+    "field": "status",
+    "value": "suspended",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/process-violation-alert/violationRules.ts",
     "field": "tipo",
     "value": "politica_nao_informada",
@@ -65702,6 +65937,10 @@
     "line": "GATEWAY_TIMEOUT: 504,"
    },
    {
+    "file": "supabase/functions/_shared/attrition.ts",
+    "line": "const dias = Math.round((meiaNoiteAtual - meiaNoiteUltima) / (24 * 60 * 60 * 1000));"
+   },
+   {
     "file": "supabase/functions/_shared/rateLimiting.ts",
     "line": "REPORT: { maxRequests: 5, windowMs: 60 * 60 * 1000 },"
    },
@@ -65890,6 +66129,10 @@
    {
     "file": "src/utils/pdf/pdfHelpers.ts",
     "line": "doc.circle(centerX, centerY, radius * 0.5, 'F');"
+   },
+   {
+    "file": "supabase/functions/_shared/attrition.ts",
+    "line": "* Pesos: queda de engajamento >= 15% (45), sobrecarga - jornada longa ou fim"
    },
    {
     "file": "supabase/functions/_shared/siemFormat.ts",
@@ -66680,6 +66923,14 @@
    {
     "file": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
     "name": "nao mostra o card quando o risco e baixo"
+   },
+   {
+    "file": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+    "name": "mostra o risco de saída quando o backend aponta sinal"
+   },
+   {
+    "file": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+    "name": "não mostra o card de risco quando o nível é baixo"
    },
    {
     "file": "src/components/__tests__/StatCard.sparkline.test.tsx",
@@ -81230,6 +81481,16 @@
     "using": "public.user_in_company(auth.uid(), company_id)",
     "check": "",
     "src": "supabase/migrations/20261215120000_override_rate_limit_na_tela.sql"
+   },
+   {
+    "name": "Users can view attrition snapshots of their company",
+    "table": "attrition_risk_snapshots",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
    }
   ],
   "db_triggers": [
@@ -83675,6 +83936,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/behavior-pattern/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/health-check/index.ts",
     "limit": "1"
    },
@@ -85093,6 +85358,9 @@
       "compara:supabase/functions/live-view-agent/agentRules.ts",
       "compara:supabase/functions/sync-whatsapp-templates/templateRules.ts"
      ],
+     "suspended": [
+      "escreve:supabase/functions/process-violation-alert/index.ts"
+     ],
      "failure": [
       "escreve:supabase/functions/siem-forwarder/index.ts"
      ],
@@ -85504,6 +85772,15 @@
     "DELETE": [
      "authenticated: public.has_role(auth.uid(), 'admin')"
     ]
+   },
+   "attrition_risk_snapshots": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: user_in_company(auth.uid(), company_id)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "audit_logs": {
     "rls": "enabled",
@@ -88314,7 +88591,8 @@
    "supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql",
    "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql",
    "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
-   "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql"
+   "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql",
+   "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
   ],
   "security_definer_fns": [
    "add_employee_points",
@@ -91066,6 +91344,22 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "attrition_risk_snapshots",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "attrition_risk_snapshots",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
    }
   ],
   "guards": [
@@ -91161,10 +91455,11 @@
    "cost_rates",
    "finops_monthly_snapshots",
    "company_rate_limit_overrides",
-   "rate_limit_violations"
+   "rate_limit_violations",
+   "attrition_risk_snapshots"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.27,
+  "tenant_cov": 0.28,
   "soft_delete": [
    [
     "agent_keys",
@@ -91787,6 +92082,7 @@
    "colaboradores_espelho": [],
    "produtos_espelho": [],
    "produto_tecnicas_espelho": [],
+   "attrition_risk_snapshots": [],
    "_arquivo_gamification_leaderboard": [
     "updated_at"
    ],
@@ -93096,7 +93392,7 @@
    "`subscriptions.status` tem valores ['active', 'cancelled', 'inactive', 'past_due', 'trialing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "212/235 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
+   "213/236 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -97476,9 +97772,17 @@
     }
    ]
   },
+  "src/components/AttritionRiskCard.tsx": {
+   "path": "src/components/AttritionRiskCard.tsx",
+   "lines": 52,
+   "exports": [
+    "interface AttritionRiskCardProps",
+    "const AttritionRiskCard"
+   ]
+  },
   "src/components/BehaviorPatternsPanel.tsx": {
    "path": "src/components/BehaviorPatternsPanel.tsx",
-   "lines": 131,
+   "lines": 134,
    "exports": [
     "interface BehaviorPatternsPanelProps",
     "const BehaviorPatternsPanel"
@@ -98244,7 +98548,7 @@
   },
   "src/components/__tests__/BehaviorPatternsPanel.test.tsx": {
    "path": "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
-   "lines": 139,
+   "lines": 189,
    "is_test": true,
    "tests": [
     "BehaviorPatternsPanel",
@@ -98254,7 +98558,9 @@
     "mostra o erro e permite tentar de novo",
     "BehaviorPatternsPanel - burnout",
     "mostra o card de burnout com os sinais quando o risco nao e baixo",
-    "nao mostra o card quando o risco e baixo"
+    "nao mostra o card quando o risco e baixo",
+    "mostra o risco de saída quando o backend aponta sinal",
+    "não mostra o card de risco quando o nível é baixo"
    ]
   },
   "src/components/__tests__/StatCard.sparkline.test.tsx": {
@@ -102053,12 +102359,15 @@
   },
   "src/hooks/useBehaviorPatterns.ts": {
    "path": "src/hooks/useBehaviorPatterns.ts",
-   "lines": 74,
+   "lines": 106,
    "exports": [
     "interface BehaviorPattern",
     "type BurnoutLevel",
     "interface BurnoutSignal",
     "interface BurnoutAssessment",
+    "type AttritionLevel",
+    "interface AttritionRiskSignal",
+    "interface AttritionRiskAssessment",
     "interface UseBehaviorPatternsOptions",
     "function useBehaviorPatterns"
    ],
@@ -102068,6 +102377,10 @@
    "enums": [
     {
      "name": "BurnoutLevel",
+     "values": "low | moderate | high"
+    },
+    {
+     "name": "AttritionLevel",
      "values": "low | moderate | high"
     }
    ],
@@ -122299,6 +122612,50 @@
     }
    ]
   },
+  "supabase/functions/_shared/attrition.ts": {
+   "path": "supabase/functions/_shared/attrition.ts",
+   "lines": 184,
+   "exports": [
+    "interface AttritionSignals",
+    "type AttritionLevel",
+    "interface AttritionSignal",
+    "interface AttritionAssessment",
+    "function diasDesde",
+    "function mesesDeCasa",
+    "function assessAttritionRisk",
+    "function attritionSignalsFromSeries"
+   ],
+   "enums": [
+    {
+     "name": "AttritionLevel",
+     "values": "low | moderate | high"
+    }
+   ],
+   "params": [
+    {
+     "name": "AFASTAMENTO_DIAS",
+     "value": "5"
+    },
+    {
+     "name": "CICLO_RENOVACAO_MESES",
+     "value": "12"
+    }
+   ],
+   "rule_comments": [
+    "renovacao - 12 meses ou mais de casa (10). Cada sinal entra no maximo uma"
+   ],
+   "doc": "---------------------------------------------------------------- attrition \"Risco de saida\" nao e um modelo de ML: e a leitura de sinais que o produto ja mede por colaborador - queda de engajamento (produtividade), sobrecarga (horas e fim de semana), afastamento recente da tela e tempo de casa em ci …",
+   "temporal": [
+    "const dias = Math.round((meiaNoiteAtual - meiaNoiteUltima) / (24 * 60 * 60 * 1000));"
+   ],
+   "percents": [
+    "* Pesos: queda de engajamento >= 15% (45), sobrecarga - jornada longa ou fim"
+   ]
+  },
+  "supabase/functions/_shared/attrition_test.ts": {
+   "path": "supabase/functions/_shared/attrition_test.ts",
+   "lines": 107
+  },
   "supabase/functions/_shared/auth.ts": {
    "path": "supabase/functions/_shared/auth.ts",
    "lines": 280,
@@ -122932,6 +123289,34 @@
      "value": "\"b\""
     }
    ]
+  },
+  "supabase/functions/_shared/responsePlaybook.ts": {
+   "path": "supabase/functions/_shared/responsePlaybook.ts",
+   "lines": 129,
+   "exports": [
+    "type PlaybookSeverity",
+    "type PlaybookAction",
+    "interface PlaybookSettings",
+    "interface PlaybookInput",
+    "interface PlaybookDecision",
+    "function isencaoVigente",
+    "function decideResponse"
+   ],
+   "enums": [
+    {
+     "name": "PlaybookSeverity",
+     "values": "low | medium | high | critical"
+    }
+   ],
+   "rule_comments": [
+    "Nenhuma delas abre permissao, entao um erro de severidade causa atrito,",
+    "* Isencao vale se nao tem prazo ou se o prazo ainda nao passou. */"
+   ],
+   "doc": "------------------------------------------------------- response playbooks \"Playbook SOAR\" aqui e a resposta automatica a uma violacao de severidade alta: em vez de so apagar o alerta no e-mail do gestor, o produto age. O desenho e deliberadamente conservador, porque toda acao daqui mexe em acesso d …"
+  },
+  "supabase/functions/_shared/responsePlaybook_test.ts": {
+   "path": "supabase/functions/_shared/responsePlaybook_test.ts",
+   "lines": 92
   },
   "supabase/functions/_shared/retention.ts": {
    "path": "supabase/functions/_shared/retention.ts",
@@ -125041,16 +125426,33 @@
   },
   "supabase/functions/behavior-pattern/index.ts": {
    "path": "supabase/functions/behavior-pattern/index.ts",
-   "lines": 254,
+   "lines": 376,
    "tables": [
     {
      "table": "keystroke_logs",
      "op": "select"
+    },
+    {
+     "table": "employees",
+     "op": "select"
+    },
+    {
+     "table": "employees",
+     "op": "select"
+    },
+    {
+     "table": "attrition_risk_snapshots",
+     "op": "insert"
     }
    ],
    "table_cols": {
     "keystroke_logs": [
      "recorded_at"
+    ],
+    "employees": [
+     "hire_date",
+     "id",
+     "name"
     ]
    },
    "env": [
@@ -125083,6 +125485,12 @@
      "value": "deviation",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "* Falha de escrita nao pode derrubar a analise: o painel mostra o risco mesmo"
+   ],
+   "pagination": [
+    "1"
    ],
    "uses_service_role": true
   },
@@ -128235,7 +128643,7 @@
   },
   "supabase/functions/process-violation-alert/index.ts": {
    "path": "supabase/functions/process-violation-alert/index.ts",
-   "lines": 327,
+   "lines": 504,
    "tables": [
     {
      "table": "employees",
@@ -128244,6 +128652,26 @@
     {
      "table": "employees",
      "op": "select"
+    },
+    {
+     "table": "app_config",
+     "op": "select"
+    },
+    {
+     "table": "policy_exemptions",
+     "op": "select"
+    },
+    {
+     "table": "employees",
+     "op": "select"
+    },
+    {
+     "table": "employees",
+     "op": "update"
+    },
+    {
+     "table": "settings_audit_log",
+     "op": "insert"
     },
     {
      "table": "security_violations",
@@ -128271,6 +128699,14 @@
      "company_id",
      "id",
      "name"
+    ],
+    "app_config": [
+     "company_id",
+     "features"
+    ],
+    "policy_exemptions": [
+     "employee_name",
+     "expires_at"
     ],
     "alert_notification_settings": [
      "enabled",
@@ -128305,6 +128741,13 @@
      "chain": [
       "refine"
      ]
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "suspended",
+     "kind": "escreve"
     }
    ],
    "rule_comments": [
@@ -132771,13 +133214,39 @@
   "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql": {
    "path": "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql",
    "lines": 37
+  },
+  "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql": {
+   "path": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql",
+   "lines": 42,
+   "uses_service_role": true
   }
  },
  "git": {
-  "sha": "ae3aae5521c9d2e7cac5466be7effeed3f80b988",
+  "sha": "c8a27670b4cfd8feedd3ec439dd1cb08684a8299",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "c8a27670b",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): playbook SOAR responde a violacao de severidade alta (#859)",
+    "files": [
+     "docs/GAP_ANALYSIS_ENTERPRISE.md",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/AttritionRiskCard.tsx",
+     "src/components/BehaviorPatternsPanel.tsx",
+     "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+     "src/hooks/useBehaviorPatterns.ts",
+     "supabase/functions/_shared/attrition.ts",
+     "supabase/functions/_shared/attrition_test.ts",
+     "supabase/functions/_shared/responsePlaybook.ts",
+     "supabase/functions/_shared/responsePlaybook_test.ts",
+     "supabase/functions/behavior-pattern/index.ts",
+     "supabase/functions/process-violation-alert/index.ts",
+     "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+    ]
+   },
    {
     "sha": "ae3aae552",
     "date": "2026-12-24",
@@ -133673,38 +134142,27 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "b4495e250",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore(deps): fixa prettier em 3.10.3 e regenera o baseline de formatacao (#842)",
-    "files": [
-     "package-lock.json",
-     "package.json",
-     "scripts/ci/prettier-baseline.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    7
+    6
    ],
    [
     "package.json",
-    7
+    6
    ],
    [
     "scripts/ci/prettier-baseline.json",
     5
    ],
    [
-    "src/components/map/OsmMap.tsx",
-    3
+    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    4
    ],
    [
-    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    "src/components/map/OsmMap.tsx",
     3
    ],
    [
@@ -133744,27 +134202,27 @@
     2
    ],
    [
-    "docs/auditoria/orfaos-decisoes-2026-12-24.md",
+    "src/components/AttritionRiskCard.tsx",
     1
    ],
    [
-    "scripts/ci/orphan-baseline.json",
+    "src/components/BehaviorPatternsPanel.tsx",
     1
    ],
    [
-    "docs/auditoria/prs-bloqueadas-ddl.md",
+    "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
     1
    ],
    [
-    "src/components/LiveViewCard.tsx",
+    "src/hooks/useBehaviorPatterns.ts",
     1
    ],
    [
-    "src/lib/feature-flags/exports.ts",
+    "supabase/functions/_shared/attrition.ts",
     1
    ],
    [
-    "src/lib/feature-flags/index.ts",
+    "supabase/functions/_shared/attrition_test.ts",
     1
    ]
   ]

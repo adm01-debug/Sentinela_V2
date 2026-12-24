@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ae3aae5521` · branch `main` · 2026-12-24 15:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8a27670b4` · branch `main` · 2026-12-24 16:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `push_subscriptions` | Users can insert own push subscriptions | INSERT | authenticated | permissive |  | `user_id = auth.uid() OR user_id IS NULL` |
 | `push_subscriptions` | Users can update own push subscriptions | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `push_subscriptions` | Users can delete own push subscriptions | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
-| … +124 linhas — lista completa em `context.json` | | | | | | |
+| … +125 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `behavioral_baselines` | `sample_size` | default 0 |
 | `behavioral_baselines` | `period_days` | default 30 |
 | `behavioral_baselines` | `insufficient_data` | default false |
-| … +1382 linhas — lista completa em `context.json` | | |
+| … +1391 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -990,6 +990,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `strict_ok` | compara | `src/pages/VerifyReportPage.tsx` |
 | `status` | `string` | compara | `supabase/functions/live-view-agent/agentRules.ts`<br>`supabase/functions/sync-whatsapp-templates/templateRules.ts` |
 | `status` | `success` | compara, escreve | `src/components/admin/SlackFallbackSettingsCard.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`src/components/ui/input.tsx`<br>`src/hooks/useSIEMPage.ts`<br>`src/pages/ScheduledReportsPage.tsx`<br>… +7 |
+| `status` | `suspended` | escreve | `supabase/functions/process-violation-alert/index.ts` |
 | `status` | `trialing` | compara | `src/hooks/useSubscription.ts` |
 | `status` | `under_review` | compara | `src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useDisputeMetrics.ts`<br>`supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | `status` | `unhealthy` | escreve | `supabase/functions/health-check/index.ts` |
@@ -1075,6 +1076,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AUDIT_QUERY_KEY | "audit-trail" | `src/hooks/useAuditTrail.ts` |
 | AUDIT_ACTIONS | "create", "update", "delete", "view", "export" | `src/hooks/useAuditTrail.ts` |
 | BurnoutLevel | low \| moderate \| high | `src/hooks/useBehaviorPatterns.ts` |
+| AttritionLevel | low \| moderate \| high | `src/hooks/useBehaviorPatterns.ts` |
 | BulkActionType | delete \| archive \| restore \| update \| export \| duplicate \| assign \| tag \| status | `src/hooks/useBulkActions.ts` |
 | ColorBlindMode | none \| protanopia \| deuteranopia \| tritanopia \| achromatopsia | `src/hooks/useColorBlindMode.tsx` |
 | CommandSearchResultType | employee \| violation \| activity | `src/hooks/useCommandSearch.ts` |
@@ -1238,11 +1240,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | WebhookStatus | active \| paused \| failed \| disabled | `src/types/webhook.ts` |
 | DeliveryStatus | pending \| success \| failed \| retrying | `src/types/webhook.ts` |
 | Severity | low \| medium \| high \| critical | `supabase/functions/_shared/agentEvents.ts` |
+| AttritionLevel | low \| moderate \| high | `supabase/functions/_shared/attrition.ts` |
 | BEHAVIORAL_FEATURES | "daily_keystrokes", "daily_clicks", "daily_apps_used", "weekend_activity_ratio", "night_activity_ratio", "clipboard_dlp_matches_per_day", "screenshot_violations_per_day", "work_hours_start", "work_hours_end", | `supabase/functions/_shared/behavioralFeatures.ts` |
 | BurnoutLevel | low \| moderate \| high | `supabase/functions/_shared/burnout.ts` |
 | DlpSeverity | low \| medium \| high \| critical | `supabase/functions/_shared/dlpAlert.ts` |
 | END_REASONS | "user_stopped", "viewer_stopped", "os_stopped", "max_duration", "agent_shutdown", "error", | `supabase/functions/_shared/liveViewSessions.ts` |
 | Plan | free \| starter \| professional \| enterprise | `supabase/functions/_shared/rateLimitTiered.ts` |
+| PlaybookSeverity | low \| medium \| high \| critical | `supabase/functions/_shared/responsePlaybook.ts` |
 | RetentionDataType | recordings \| screenshots \| keystrokes \| activity_logs \| violations \| file_transfers | `supabase/functions/_shared/retention.ts` |
 | AppRole | admin \| user \| Admin \| Analyst \| Manager \| User | `supabase/functions/_shared/scim.ts` |
 | SCIM_USER_ATTRIBUTES | "userName", "name.givenName", "name.familyName", "displayName", "emails", "active", "externalId", "department", "groups", | `supabase/functions/_shared/scim.ts` |
@@ -2305,6 +2309,7 @@ _nenhum item encontrado_
 | `transition={{ delay: 0.5 + index * 0.1 }}` | `src/pages/Auth.tsx` |
 | `// null quando nao ha base de comparacao - melhor nao mostrar do que mostrar +100% de nada.` | `src/pages/ViolationsPage.tsx` |
 | `doc.circle(centerX, centerY, radius * 0.5, 'F');` | `src/utils/pdf/pdfHelpers.ts` |
+| `* Pesos: queda de engajamento >= 15% (45), sobrecarga - jornada longa ou fim` | `supabase/functions/_shared/attrition.ts` |
 | `* linha e a tela segue mostrando 100% de entrega) e escapava `=`, que no` | `supabase/functions/_shared/siemFormat.ts` |
 | `// campos a mais, o coletor recusava a linha e o painel seguia mostrando 100%` | `supabase/functions/_shared/siemFormat_test.ts` |
 | `* negativo produzia produtividade acima de 100% ou `NaN`.` | `supabase/functions/generate-insights/insightRules.ts` |
@@ -2452,6 +2457,8 @@ _nenhum item encontrado_
 | `DAY_MS` | `86` | `src/services/analyticsService.ts` |
 | `MAX_RECENT` | `5` | `src/stores/commandStore.ts` |
 | `AGENTE_ONLINE_MS` | `60` | `src/utils/agenteAoVivo.ts` |
+| `AFASTAMENTO_DIAS` | `5` | `supabase/functions/_shared/attrition.ts` |
+| `CICLO_RENOVACAO_MESES` | `12` | `supabase/functions/_shared/attrition.ts` |
 | `NIGHT_START_HOUR` | `22` | `supabase/functions/_shared/behavioralFeatures.ts` |
 | `NIGHT_END_HOUR` | `6` | `supabase/functions/_shared/behavioralFeatures.ts` |
 | `BURNOUT_LONG_DAY_HOURS` | `10` | `supabase/functions/_shared/burnout.ts` |
@@ -2683,6 +2690,7 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/providers/TenantThemeProvider.tsx` |
 | `setTimeout(() => { set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })); }, 5000);` | `src/stores/uiStore.ts` |
 | `GATEWAY_TIMEOUT: 504,` | `src/types/api.types.ts` |
+| `const dias = Math.round((meiaNoiteAtual - meiaNoiteUltima) / (24 * 60 * 60 * 1000));` | `supabase/functions/_shared/attrition.ts` |
 | `REPORT: { maxRequests: 5, windowMs: 60 * 60 * 1000 },` | `supabase/functions/_shared/rateLimiting.ts` |
 | `assertEquals(RATE_LIMITS.REPORT.windowMs, 60 * 60 * 1000);` | `supabase/functions/_shared/rateLimiting_test.ts` |
 | `export const CIRCUIT_BREAKER_PAUSE_MS = 15 * 60 * 1000;` | `supabase/functions/_shared/siemFormat.ts` |
@@ -2793,6 +2801,7 @@ _nenhum item encontrado_
 | 1 | `src/providers/AuthProvider.tsx` |
 | 100 | `src/services/webhookService.ts` |
 | 1 | `supabase/functions/agent-collector/index.ts` |
+| 1 | `supabase/functions/behavior-pattern/index.ts` |
 | 1 | `supabase/functions/health-check/index.ts` |
 | 200 | `supabase/functions/ingest-file-transfer/index.ts` |
 | 1 | `supabase/functions/live-view-agent/index.ts` |
@@ -3169,7 +3178,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2605 testes em 223 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2607 testes em 223 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3245,6 +3254,7 @@ _nenhum item encontrado_
 | `src/test/violation-actions.test.tsx` | 11 | historico de acoes da violacao · mapeia cada status do app para a acao registrada · mantem acao e status coerentes nos dois sentidos · toda acao conhecida tem rotulo legivel … |
 | `desktop-agent/src/services/dlp/fingerprintMatcher.scan.test.ts` | 10 | scanForFingerprints · sem fingerprints carregados nao detecta nada · detecta o documento em texto copiado igual · detecta o documento no meio de um texto maior … |
 | `scripts/lib/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
+| `src/components/__tests__/BehaviorPatternsPanel.test.tsx` | 10 | BehaviorPatternsPanel · analisa ao abrir e mostra o estado vazio · repassa o nome do funcionário para o filtro do backend · lista o padrão com tipo, confiança, frequência e recomendações … |
 | `src/lib/utils/__tests__/validation.test.ts` | 10 | isCPF · aceita CPF com digitos verificadores corretos · recusa CPF com digito verificador errado · recusa CPF com todos os digitos iguais … |
 | `src/pages/__tests__/Dashboard.test.tsx` | 10 | DashboardPage · renders stats cards correctly · toggles filters visibility · esconde os widgets desmarcados no personalizador … |
 | `src/test/chart-tooltip.test.tsx` | 10 | ChartTooltipContent · returns null when not active · returns null with empty payload · renders label … |
@@ -3257,7 +3267,6 @@ _nenhum item encontrado_
 | `src/test/plan-change-requests.test.tsx` | 9 | usePlanChangeRequests · expõe o pedido pendente do usuário · grava o pedido com empresa, plano atual e status padrão do banco · não duplica pedido pendente: 23505 vira aviso, não erro … |
 | `src/test/policy-gate.test.tsx` | 9 | PolicyGate · libera quando o aceite de hoje existe · mostra o aviso continuo de monitoramento para quem nao e isento · nao mostra o aviso de monitoramento para usuario isento … |
 | `src/test/rate-limit-front-consume.test.tsx` | 9 | toRateLimitState · le a linha devolvida por consume_rate_limit (TABLE vem como array) · linha vazia nao bloqueia: sem controle, libera degradado · liberado() nunca bloqueia … |
-| `src/components/__tests__/BehaviorPatternsPanel.test.tsx` | 8 | BehaviorPatternsPanel · analisa ao abrir e mostra o estado vazio · repassa o nome do funcionário para o filtro do backend · lista o padrão com tipo, confiança, frequência e recomendações … |
 | `src/components/geofence/GeofenceMapEditor.test.tsx` | 8 | GeofenceMapEditor · sem vertices avisa que nada foi marcado e nao deixa desfazer · conta os vertices e avisa que faltam para fechar · com 3 vertices informa perimetro fechado … |
 | `src/components/map/OsmMap.areas.test.ts` | 8 | circleToRing · gera um anel fechado em volta do centro com o raio pedido · respeita a quantidade de segmentos pedida · areaRing … |
 | `src/hooks/__tests__/useActivityHeatmap.test.tsx` | 8 | summarizeAuditRows · agrega por dia da semana e hora no fuso de Sao Paulo · joga o evento para o dia anterior quando passa da meia-noite em UTC · descarta data invalida em vez de gravar celula no dia 0 … |
@@ -3705,6 +3714,7 @@ _nenhum item encontrado_
 | Single source of truth for data validation. | `src/validators/schemas.ts` |
 | APPLICATION RULE | `src/validators/schemas.ts` |
 | * `login` grava `actual_start` apenas na PRIMEIRA vez do dia: o agente reinicia | `supabase/functions/_shared/agentEvents.ts` |
+| renovacao - 12 meses ou mais de casa (10). Cada sinal entra no maximo uma | `supabase/functions/_shared/attrition.ts` |
 | * A service_role nao pode ser reconhecida so por comparacao com | `supabase/functions/_shared/auth.ts` |
 | proposito: nada menos que a credencial de servidor deve alcancar funcoes | `supabase/functions/_shared/auth.ts` |
 | publicavel embutida no bundle do front nao pode servir de credencial. | `supabase/functions/_shared/auth.ts` |
@@ -3736,6 +3746,8 @@ _nenhum item encontrado_
 | Mesmo usuario em endpoints diferentes nao pode dividir o mesmo balde. | `supabase/functions/_shared/rateLimiting_test.ts` |
 | status dele. A regra abaixo espelha a policy da tabela: admin gerencia todos, | `supabase/functions/_shared/reportAccess.ts` |
 | * A verificacao passa a ser feita por uma edge publica que responde APENAS o | `supabase/functions/_shared/reportVerification.ts` |
+| Nenhuma delas abre permissao, entao um erro de severidade causa atrito, | `supabase/functions/_shared/responsePlaybook.ts` |
+| * Isencao vale se nao tem prazo ou se o prazo ainda nao passou. */ | `supabase/functions/_shared/responsePlaybook.ts` |
 | `file_transfers`), mas apenas dois tinham efeito em producao — | `supabase/functions/_shared/retention.ts` |
 | `security_violations` cresciam sem limite e a politica cadastrada pelo admin | `supabase/functions/_shared/retention.ts` |
 | apagar nao pode depender de um teste de integracao que ninguem roda. | `supabase/functions/_shared/retention.ts` |
@@ -3792,6 +3804,7 @@ _nenhum item encontrado_
 | por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/analyze-activity/test_stubs/zod.ts` |
 | validation.error.flatten() no corpo do 400. | `supabase/functions/analyze-activity/test_stubs/zod.ts` |
 | consulta aborta com 22P02, derrubando a checagem de permissao inteira. | `supabase/functions/award-gamification-points/gamificationRules_test.ts` |
+| * Falha de escrita nao pode derrubar a analise: o painel mostra o risco mesmo | `supabase/functions/behavior-pattern/index.ts` |
 | desse bloco, nao o maximo global. | `supabase/functions/behavior-pattern/patternRules.ts` |
 | a regra disparava sozinha (falso positivo de "burnout"). Agora a comparacao | `supabase/functions/behavior-pattern/patternRules.ts` |
 | * Mantem apenas as linhas cujo `employee_name` e do colaborador. */ | `supabase/functions/behavioral-baseline-builder/baselineRules.ts` |
@@ -3863,8 +3876,4 @@ _nenhum item encontrado_
 | // Import map troca serve, supabase-js e zod por stubs; a cota e a validacao | `supabase/functions/mobile-collector/behavior_test.ts` |
 | de `_shared/rateLimiting` e `_shared/validation` rodam de verdade. | `supabase/functions/mobile-collector/behavior_test.ts` |
 | Contrato em `_shared/validation.ts`: mesma validacao usada pelo contract_test. | `supabase/functions/mobile-collector/index.ts` |
-| AGENT KEY AUTHENTICATION (REQUIRED) | `supabase/functions/mobile-collector/index.ts` |
-| device_id e UNIQUE: trocar a chave do agente nao pode criar um aparelho novo | `supabase/functions/mobile-collector/mobileRules_test.ts` |
-| Stub minimo de zod@v3.22.4: cobre o subconjunto usado por mobile-collector e | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
-| por `_shared/validation.ts`. Refinamentos que nao mudam o resultado devolvem | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
-| … +111 linhas — lista completa em `context.json` | |
+| … +115 linhas — lista completa em `context.json` | |
