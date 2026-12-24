@@ -24,6 +24,8 @@ import {
 import { EmptyState } from "@/components/EmptyState";
 import { useEvidenceExports, type EvidenceExport } from "@/hooks/useEvidenceExports";
 import { useToast } from "@/hooks/use-toast";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ForensicCasesTab } from "@/components/admin/ForensicCasesTab";
 
 const TOM_BADGE: Record<
   EvidenceExport["status"],
@@ -52,7 +54,7 @@ function hashCurto(hash: string | null): string {
  * recalcula o manifesto contra as linhas de hoje, entao o selo "verificado"
  * so aparece depois de uma checagem real.
  */
-export default function ForensicsPage() {
+function CustodiaTab() {
   const { toast } = useToast();
   const { exports, isLoading, error, createExport, verifyExport, downloadManifest } =
     useEvidenceExports();
@@ -126,7 +128,7 @@ export default function ForensicsPage() {
       await downloadManifest(item);
     } catch (e) {
       toast({
-        title: "Falha ao baixar o pacote",
+        title: "Falha ao baixar o manifesto",
         description: e instanceof Error ? e.message : String(e),
         variant: "destructive",
       });
@@ -136,18 +138,7 @@ export default function ForensicsPage() {
   const adulterados = exports.filter((e) => e.status === "adulterado").length;
 
   return (
-    <div className="space-y-6 p-6">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <FileSearch className="h-6 w-6" />
-          Custodia da Prova
-        </h1>
-        <p className="text-muted-foreground text-sm">
-          Envelope auditavel sobre a trilha imutavel. O hash e calculado pelo banco a partir dos
-          registros reais — quem recebe o pacote consegue reconferir sem acesso ao sistema.
-        </p>
-      </div>
-
+    <div className="space-y-6">
       {adulterados > 0 && (
         <div className="border-destructive/40 bg-destructive/5 flex items-start gap-2 rounded-md border p-3 text-sm">
           <AlertTriangle className="text-destructive mt-0.5 h-4 w-4" />
@@ -317,6 +308,42 @@ export default function ForensicsPage() {
           )}
         </CardContent>
       </Card>
+    </div>
+  );
+}
+
+/**
+ * Investigacao forense em duas frentes: o pacote de custodia prova que a trilha
+ * nao foi alterada; o caso diz quem tratou o incidente e como terminou. As duas
+ * abas usam a mesma trilha imutavel por baixo.
+ */
+export default function ForensicsPage() {
+  return (
+    <div className="space-y-6 p-6">
+      <div>
+        <h1 className="flex items-center gap-2 text-2xl font-semibold">
+          <FileSearch className="h-6 w-6" />
+          Investigacao Forense
+        </h1>
+        <p className="text-muted-foreground text-sm">
+          Envelope auditavel sobre a trilha imutavel e o caso que agrupa os eventos de um incidente
+          sob um responsavel e um prazo. O hash e calculado pelo banco a partir dos registros reais
+          — quem recebe o pacote consegue reconferir sem acesso ao sistema.
+        </p>
+      </div>
+
+      <Tabs defaultValue="custodia" className="space-y-4">
+        <TabsList>
+          <TabsTrigger value="custodia">Custodia</TabsTrigger>
+          <TabsTrigger value="casos">Casos</TabsTrigger>
+        </TabsList>
+        <TabsContent value="custodia">
+          <CustodiaTab />
+        </TabsContent>
+        <TabsContent value="casos">
+          <ForensicCasesTab />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
