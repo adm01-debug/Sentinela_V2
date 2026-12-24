@@ -10,6 +10,10 @@ import { describe, expect, it } from "vitest";
 const ROOTS = ["src", "supabase/functions", "docs"];
 const EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".json", ".sql", ".md"];
 const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", "coverage"]);
+// docs/contexto/ e um snapshot gerado (indice para agentes de IA): descreve o
+// estado do repo numa data, inclusive o que ainda citava Bitrix. Nao e codigo
+// que roda nem dependencia viva — o conteudo e historico por definicao.
+const SKIP_DIRS_ROOTED = new Set(["docs/contexto"]);
 const IGNORED_FILES = new Set([
   // Estes dois arquivos citam o Bitrix de propósito: a auditoria documenta a
   // substituição e a própria guarda precisa nomear o que proíbe.
@@ -45,6 +49,7 @@ describe("dependência de Bitrix24", () => {
       for (const file of walk(root)) {
         const rel = file.replace(/\\/g, "/");
         if (IGNORED_FILES.has(rel)) continue;
+        if ([...SKIP_DIRS_ROOTED].some((d) => rel.startsWith(`${d}/`))) continue;
         const lines = readFileSync(file, "utf8").split("\n");
         lines.forEach((line, index) => {
           if (PATTERN.test(line)) violations.push(`${rel}:${index + 1}: ${line.trim()}`);
