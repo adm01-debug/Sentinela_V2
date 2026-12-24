@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { MapPin, Users } from "lucide-react";
-import { OsmMap, type OsmMapMarker } from "@/components/map/OsmMap";
+import { OsmMap, type OsmMapArea, type OsmMapMarker } from "@/components/map/OsmMap";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,6 +11,12 @@ interface AreaOption {
   id: string;
   name: string;
   color?: string;
+  /** Cerca do tipo circulo: centro + raio em metros. */
+  latitude?: number | null;
+  longitude?: number | null;
+  radiusMeters?: number | null;
+  /** Cerca do tipo poligono: anel GeoJSON [lng, lat]. */
+  coordinates?: number[][] | null;
 }
 
 interface GeofenceOccupancyMapProps {
@@ -71,6 +77,35 @@ export function GeofenceOccupancyMap({ areas }: GeofenceOccupancyMapProps) {
 
   const selected = markers.find((marker) => marker.id === selectedId);
 
+  const mapAreas = useMemo<OsmMapArea[]>(() => {
+    const mapped: OsmMapArea[] = [];
+    areas.forEach((area) => {
+      if (area.coordinates && area.coordinates.length >= 3) {
+        mapped.push({
+          id: area.id,
+          kind: "polygon",
+          coordinates: area.coordinates,
+          color: area.color,
+        });
+        return;
+      }
+      const latitude = Number(area.latitude);
+      const longitude = Number(area.longitude);
+      const radiusMeters = Number(area.radiusMeters);
+      if (Number.isFinite(latitude) && Number.isFinite(longitude) && radiusMeters > 0) {
+        mapped.push({
+          id: area.id,
+          kind: "circle",
+          latitude,
+          longitude,
+          radiusMeters,
+          color: area.color,
+        });
+      }
+    });
+    return mapped;
+  }, [areas]);
+
   return (
     <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
       <Card>
@@ -99,6 +134,7 @@ export function GeofenceOccupancyMap({ areas }: GeofenceOccupancyMapProps) {
             <>
               <OsmMap
                 markers={markers}
+                areas={mapAreas}
                 selectedId={selectedId}
                 onMarkerClick={(id) => setSelectedId((current) => (current === id ? null : id))}
                 ariaLabel="Mapa do time dentro das areas monitoradas"
