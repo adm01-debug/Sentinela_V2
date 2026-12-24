@@ -55,7 +55,7 @@ async function resolverUrl(bruto: string): Promise<string> {
   return data?.signedUrl ?? "";
 }
 
-export const LiveViewCard = memo(() => {
+const LiveViewCardBase = () => {
   // Flag realTimeUpdates liga/desliga a assinatura do canal. Antes ela nao tinha
   // consumidor nenhum: o painel gravava no banco e a tela ignorava.
   const { enabled: realTimeUpdates } = useFeature("realTimeUpdates");
@@ -281,4 +281,8 @@ export const LiveViewCard = memo(() => {
       </Dialog>
     </>
   );
-});
+};
+
+LiveViewCardBase.displayName = "LiveViewCard";
+
+export const LiveViewCard = memo(LiveViewCardBase);
