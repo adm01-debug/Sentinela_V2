@@ -1837,6 +1837,204 @@ export type Database = {
         };
         Relationships: [];
       };
+      collaboration_connectors: {
+        Row: {
+          company_id: string;
+          created_at: string;
+          enabled: boolean;
+          id: string;
+          label: string | null;
+          last_sync_at: string | null;
+          provider: string;
+          secret_ref: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_id: string;
+          created_at?: string;
+          enabled?: boolean;
+          id?: string;
+          label?: string | null;
+          last_sync_at?: string | null;
+          provider: string;
+          secret_ref?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          company_id?: string;
+          created_at?: string;
+          enabled?: boolean;
+          id?: string;
+          label?: string | null;
+          last_sync_at?: string | null;
+          provider?: string;
+          secret_ref?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "collaboration_connectors_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      collaboration_events: {
+        Row: {
+          channel_kind: string;
+          channel_ref: string | null;
+          company_id: string;
+          connector_id: string | null;
+          created_at: string;
+          duration_min: number | null;
+          external_id: string | null;
+          id: string;
+          metadata: Json;
+          occurred_at: string;
+          participants: string[];
+          provider: string;
+          subject_hash: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          channel_kind?: string;
+          channel_ref?: string | null;
+          company_id: string;
+          connector_id?: string | null;
+          created_at?: string;
+          duration_min?: number | null;
+          external_id?: string | null;
+          id?: string;
+          metadata?: Json;
+          occurred_at: string;
+          participants: string[];
+          provider: string;
+          subject_hash?: string | null;
+        };
+        Update: {
+          channel_kind?: string;
+          channel_ref?: string | null;
+          company_id?: string;
+          connector_id?: string | null;
+          created_at?: string;
+          duration_min?: number | null;
+          external_id?: string | null;
+          id?: string;
+          metadata?: Json;
+          occurred_at?: string;
+          participants?: string[];
+          provider?: string;
+          subject_hash?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "collaboration_events_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "collaboration_events_connector_id_fkey";
+            columns: ["connector_id"];
+            isOneToOne: false;
+            referencedRelation: "collaboration_connectors";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      collaboration_settings: {
+        Row: {
+          company_id: string;
+          fora_do_expediente: boolean;
+          min_eventos_por_par: number;
+          retention_days: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_id: string;
+          fora_do_expediente?: boolean;
+          min_eventos_por_par?: number;
+          retention_days?: number;
+          updated_at?: string;
+        };
+        Update: {
+          company_id?: string;
+          fora_do_expediente?: boolean;
+          min_eventos_por_par?: number;
+          retention_days?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "collaboration_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: true;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      coaching_nudges: {
+        Row: {
+          acao: string;
+          company_id: string;
+          created_at: string;
+          employee_id: string;
+          id: string;
+          ja_enviado_at: string | null;
+          mensagem: string;
+          nudge_id: string;
+          prioridade: number;
+          resolvido_at: string | null;
+          titulo: string;
+          tom: string;
+          updated_at: string;
+        };
+        Insert: {
+          acao: string;
+          company_id: string;
+          created_at?: string;
+          employee_id: string;
+          id?: string;
+          ja_enviado_at?: string | null;
+          mensagem: string;
+          nudge_id: string;
+          prioridade?: number;
+          resolvido_at?: string | null;
+          titulo: string;
+          tom: string;
+          updated_at?: string;
+        };
+        Update: {
+          acao?: string;
+          company_id?: string;
+          created_at?: string;
+          employee_id?: string;
+          id?: string;
+          ja_enviado_at?: string | null;
+          mensagem?: string;
+          nudge_id?: string;
+          prioridade?: number;
+          resolvido_at?: string | null;
+          titulo?: string;
+          tom?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "coaching_nudges_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       companies: {
         Row: {
           created_at: string;
@@ -11127,6 +11325,70 @@ export type Database = {
       };
     };
     Functions: {
+      collaboration_network: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          canais: number;
+          eventos: number;
+          minutos: number;
+          pessoa_a: string;
+          pessoa_b: string;
+          provedores: string[];
+          ultima_interacao: string;
+        }[];
+      };
+      collaboration_people: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          eventos: number;
+          minutos: number;
+          minutos_fora_expediente: number;
+          pares: number;
+          pct_fora_expediente: number;
+          pessoa: string;
+          primeira: string;
+          provedores: string[];
+          ultima: string;
+        }[];
+      };
+      collaboration_purge: {
+        Args: { p_company_id?: string };
+        Returns: {
+          apagados: number;
+        }[];
+      };
+      collaboration_sentiment: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          cobertura: number;
+          confiavel: boolean;
+          eventos: number;
+          eventos_periodo: number;
+          media: number;
+          melhor_evento: number;
+          pessoa: string;
+          pior_evento: number;
+          tom: string;
+        }[];
+      };
+      collaboration_sentiment_daily: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          criticos: number;
+          dia: string;
+          eventos: number;
+          media: number;
+          tensos: number;
+        }[];
+      };
+      collaboration_settings_for: {
+        Args: { _company_id: string };
+        Returns: {
+          fora_do_expediente: boolean;
+          min_eventos_por_par: number;
+          retention_days: number;
+        }[];
+      };
       assert_company_access: { Args: { p_company_id: string }; Returns: string };
       audit_chain_status: {
         Args: Record<PropertyKey, never>;

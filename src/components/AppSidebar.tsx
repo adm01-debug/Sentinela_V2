@@ -23,11 +23,14 @@ import {
   MapPin,
   Clock,
   Route,
+  HeartPulse,
+  Network,
   RefreshCw,
   Download,
   Key,
   Webhook,
   MessageSquare,
+  MessageSquareHeart,
   Brain,
   FolderKanban,
   Timer,
@@ -61,7 +64,6 @@ import {
   Book,
   Wifi,
   CalendarClock,
-  Network,
   ShieldOff,
   EyeOff,
   Coins,
@@ -180,7 +182,6 @@ const navSections: NavSection[] = [
       { icon: ShieldAlert, labelKey: "Alta Disponibilidade", path: ROUTES.ADMIN_DISASTER_RECOVERY },
       { icon: FileSearch, labelKey: "Custódia da Prova", path: ROUTES.ADMIN_FORENSICS },
       { icon: Clock, labelKey: "Tempo de Foco", path: ROUTES.ADMIN_FOCUS_TIME },
-      { icon: Network, labelKey: "Inteligência de Ameaças", path: ROUTES.ADMIN_THREAT_INTEL },
       { icon: Fingerprint, labelKey: "SSO e Provisionamento", path: ROUTES.ADMIN_SSO },
       {
         icon: RefreshCw,
@@ -217,6 +218,17 @@ const navSections: NavSection[] = [
       { icon: Fingerprint, labelKey: "Analise de Comportamento (UEBA)", path: "/admin/ueba" },
       { icon: BarChart3, labelKey: "Benchmarking Setorial", path: "/admin/benchmarking" },
       { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
+      { icon: Network, labelKey: "Mineracao de Integracoes", path: "/admin/integration-mining" },
+      { icon: HeartPulse, labelKey: "Coaching e Nudges", path: "/admin/coaching" },
+<<<<<<< HEAD
+      {
+        icon: MessageSquareHeart,
+        labelKey: "Sentimento das Comunicacoes",
+        path: "/admin/sentiment",
+      },
+=======
+      { icon: ShieldAlert, labelKey: "Inteligencia de Ameacas", path: ROUTES.ADMIN_THREAT_INTEL },
+>>>>>>> origin/copilot/feat-stix-taxii-231223-1830
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,

@@ -73,8 +73,14 @@ export const ROUTES = {
   ADMIN_SSO: "/admin/sso",
   ADMIN_BENCHMARKING: "/admin/benchmarking",
   ADMIN_PROCESS_MINING: "/admin/process-mining",
-  ADMIN_FONTES_SINCRONIZACAO: "/admin/fontes-sincronizacao",
+  ADMIN_INTEGRATION_MINING: "/admin/integration-mining",
+<<<<<<< HEAD
+  ADMIN_SENTIMENT: "/admin/sentiment",
+=======
   ADMIN_THREAT_INTEL: "/admin/threat-intel",
+>>>>>>> origin/copilot/feat-stix-taxii-231223-1830
+  ADMIN_COACHING: "/admin/coaching",
+  ADMIN_FONTES_SINCRONIZACAO: "/admin/fontes-sincronizacao",
 
   // Organization routes
   TEAMS: "/admin/teams",
@@ -131,7 +137,12 @@ export const ADMIN_ROUTES = [
   ROUTES.ADMIN_FORENSICS,
   ROUTES.ADMIN_BENCHMARKING,
   ROUTES.ADMIN_PROCESS_MINING,
+  ROUTES.ADMIN_INTEGRATION_MINING,
+<<<<<<< HEAD
+  ROUTES.ADMIN_SENTIMENT,
+=======
   ROUTES.ADMIN_THREAT_INTEL,
+>>>>>>> origin/copilot/feat-stix-taxii-231223-1830
 ] as const;
 
 export const SETTINGS_ROUTES = [

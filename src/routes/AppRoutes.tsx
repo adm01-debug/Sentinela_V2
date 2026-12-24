@@ -86,6 +86,8 @@ const SsoSettingsPage = lazy(() => import("@/pages/admin/SsoSettingsPage"));
 const ScreenCapturePrivacyPage = lazy(() => import("@/pages/admin/ScreenCapturePrivacyPage"));
 const BenchmarkingPage = lazy(() => import("@/pages/admin/BenchmarkingPage"));
 const ProcessMiningPage = lazy(() => import("@/pages/admin/ProcessMiningPage"));
+const IntegrationMiningPage = lazy(() => import("@/pages/admin/IntegrationMiningPage"));
+const CoachingNudgesPage = lazy(() => import("@/pages/admin/CoachingNudgesPage"));
 const PolicyExemptionsPage = lazy(() => import("@/pages/admin/PolicyExemptionsPage"));
 const KeystrokeDetailsPage = lazy(() => import("@/pages/admin/KeystrokeDetailsPage"));
 const SIEMPage = lazy(() => import("@/pages/admin/SIEMPage"));
@@ -98,7 +100,6 @@ const DsarRequestsPage = lazy(() => import("@/pages/admin/DsarRequestsPage"));
 const FinopsPage = lazy(() => import("@/pages/admin/FinopsPage"));
 const DisasterRecoveryPage = lazy(() => import("@/pages/admin/DisasterRecoveryPage"));
 const ForensicsPage = lazy(() => import("@/pages/admin/ForensicsPage"));
-const ThreatIntelPage = lazy(() => import("@/pages/admin/ThreatIntelPage"));
 const FocusTimePage = lazy(() => import("@/pages/admin/FocusTimePage"));
 const MessageTemplatesPage = lazy(() => import("@/pages/admin/MessageTemplatesPage"));
 const RateLimitDashboardPage = lazy(() => import("@/pages/admin/RateLimitDashboardPage"));
@@ -127,6 +128,11 @@ const DisputeEscalationAuditPage = lazy(() => import("@/pages/admin/DisputeEscal
 const IntegrationsHealthPage = lazy(() => import("@/pages/admin/IntegrationsHealthPage"));
 const SessionRecordingsPage = lazy(() => import("@/pages/admin/SessionRecordingsPage"));
 const FileTransfersPage = lazy(() => import("@/pages/admin/FileTransfersPage"));
+<<<<<<< HEAD
+const SentimentPage = lazy(() => import("@/pages/admin/SentimentPage"));
+=======
+const ThreatIntelPage = lazy(() => import("@/pages/admin/ThreatIntelPage"));
+>>>>>>> origin/copilot/feat-stix-taxii-231223-1830
 
 // ============================================================
 // ROUTE GUARDS
@@ -467,14 +473,6 @@ export const AppRoutes = () => (
             }
           />
           <Route
-            path={ROUTES.ADMIN_THREAT_INTEL}
-            element={
-              <AdminGuard>
-                <ThreatIntelPage />
-              </AdminGuard>
-            }
-          />
-          <Route
             path={ROUTES.ADMIN_FOCUS_TIME}
             element={
               <AdminGuard>
@@ -507,6 +505,48 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <ProcessMiningPage />
+              </AdminGuard>
+            }
+          />
+          {/* collaboration_events/_connectors/_settings: leitura por
+              user_in_company (RLS), escrita admin da empresa; as RPCs
+              collaboration_* filtram por p_company_id. */}
+          <Route
+            path={ROUTES.ADMIN_INTEGRATION_MINING}
+            element={
+              <AdminGuard>
+                <IntegrationMiningPage />
+              </AdminGuard>
+            }
+          />
+          {/* coaching_nudges tem RLS por empresa (user_in_company); marcar como
+              tratado exige admin/manager, por isso a rota fica sob AdminGuard. */}
+          <Route
+            path={ROUTES.ADMIN_COACHING}
+            element={
+              <AdminGuard>
+                <CoachingNudgesPage />
+              </AdminGuard>
+            }
+          />
+<<<<<<< HEAD
+          {/* Sentimento: as RPCs collaboration_sentiment* sao SECURITY DEFINER
+              filtradas por p_company_id, e so `authenticated` executa (anon
+              revogado). Nao ha texto de conversa: le metadado estruturado. */}
+          <Route
+            path={ROUTES.ADMIN_SENTIMENT}
+            element={
+              <AdminGuard>
+                <SentimentPage />
+=======
+          {/* threat_intel_settings guarda o alias/descricao da collection TAXII
+              por empresa; leitura por user_in_company (RLS), escrita admin. */}
+          <Route
+            path={ROUTES.ADMIN_THREAT_INTEL}
+            element={
+              <AdminGuard>
+                <ThreatIntelPage />
+>>>>>>> origin/copilot/feat-stix-taxii-231223-1830
               </AdminGuard>
             }
           />

@@ -40,6 +40,11 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "get-mapbox-token", group: "Mapa", label: "Token do Mapbox" },
   { name: "health-check", group: "Infraestrutura", label: "Verificacao de saude" },
   { name: "ingest-file-transfer", group: "Coleta do agente", label: "Transferencia de arquivo" },
+  {
+    name: "ingest-collaboration-event",
+    group: "Integracoes",
+    label: "Evento de colaboracao",
+  },
   { name: "live-view-agent", group: "Monitoramento", label: "Sessao ao vivo (agente)" },
   { name: "live-view-authorize", group: "Monitoramento", label: "Sessao ao vivo" },
   { name: "mcp-query", group: "Infraestrutura", label: "Consulta MCP" },
@@ -74,7 +79,6 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "slack-weekly-digest", group: "Slack", label: "Resumo semanal" },
   { name: "smart-recommendations", group: "Analise", label: "Recomendacoes" },
   { name: "sso-provision", group: "Integracoes", label: "Login SSO empresarial" },
-  { name: "stix-taxii", group: "Integracoes", label: "Indicadores STIX/TAXII" },
   { name: "summarize-activity", group: "Analise", label: "Resumo de atividade" },
   { name: "sync-whatsapp-templates", group: "Comunicacao", label: "Sincronizacao de templates" },
   { name: "sync-fonte-externa", group: "Integracoes", label: "Sincronizacao entre sistemas" },
@@ -83,6 +87,12 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "validate-agent-key", group: "Coleta do agente", label: "Validar chave do agente" },
   { name: "verify-report", group: "Relatorios", label: "Verificacao publica de relatorio" },
   { name: "webrtc-ice-config", group: "Monitoramento", label: "Configuracao WebRTC" },
+  {
+    name: "coaching-nudge",
+    group: "Pessoas",
+    label: "Coaching e nudges",
+  },
+  { name: "stix-taxii", group: "Integracoes", label: "Indicadores STIX/TAXII" },
 ];
 
 export const EDGE_FUNCTION_NAMES = EDGE_FUNCTIONS.map((fn) => fn.name);

@@ -21,6 +21,9 @@ verify_jwt = true
 verify_jwt = false
 [functions.check-geofence]
 verify_jwt = true
+[functions.coaching-nudge]
+verify_jwt = true
+
 [functions.data-retention-enforcer]
 verify_jwt = false
 [functions.delete-user-data]
@@ -48,6 +51,8 @@ verify_jwt = false
 [functions.verify-report]
 verify_jwt = false
 [functions.ingest-file-transfer]
+verify_jwt = false
+[functions.ingest-collaboration-event]
 verify_jwt = false
 [functions.live-view-agent]
 verify_jwt = false

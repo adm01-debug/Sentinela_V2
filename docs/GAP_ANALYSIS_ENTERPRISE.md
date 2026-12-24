@@ -31,8 +31,8 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 - ✅ Conectores nativos (Splunk, QRadar, Sentinel, Chronicle, Elastic) — edge `siem-forwarder` + tabelas `siem_connectors` e `siem_delivery_log`; tela `/admin/siem`.
 - ✅ Suporte CEF/LEEF/Syslog — mesma tela/edge.
-- ⬜ Playbooks SOAR (Cortex XSOAR, Phantom, Tines) — nenhuma referência no código.
-- ✅ STIX/TAXII para compartilhamento de threat intelligence. Somente **publicação** (`stix-taxii`, TAXII 2.1, collection por empresa em `/collections/<id>/objects/`), desligada por padrão; ingestão de indicador de terceiro fica fora de escopo de propósito (exigiria dono e expiração). Violação vira Indicator só quando há IP válido ou hostname de máquina; IP sem observável (`127.0.0.1`, link-local) é contado à parte em `sem_observavel` em vez de virar IOC que casa com tudo. O `employee_name` nunca é selecionado pela RPC `threat_intel_violacoes`. Violações do mesmo ativo geram **um** indicador com `x_sentinela_violation_ids`, senão o SIEM recebe o mesmo IP repetido.
+- ✅ Playbooks SOAR (Cortex XSOAR, Phantom, Tines) — **entregue em PR #859**: `_shared/responsePlaybook.ts` decide a resposta a partir da severidade da violação (`app_config.features.auto_suspend_severities`, `high`/`critical` por padrão), das isenções vigentes (`policy_exemptions.expires_at`) e do vínculo do funcionário com a empresa; `auto_suspend` bloqueia o acesso na hora (`employees.status = 'suspended'`) e tudo vai para `settings_audit_log` com o ator do sistema. Os testes (`responsePlaybook_test.ts`, 9 casos) cobrem isenção vigente, isenção expirada, funcionário de outra empresa e severidade abaixo do gatilho. A regra só reduz acesso — nunca aumenta.
+- ⬜ STIX/TAXII para compartilhamento de threat intelligence.
 - ⬜ Integração com EDR/XDR (CrowdStrike, SentinelOne, Defender).
 
 ## 4. Forensics & Investigação Avançada
@@ -69,7 +69,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 - ✅ Burnout detection — `supabase/functions/_shared/burnout.ts` (`assessBurnout`) soma três sinais: jornada ≥10h em ≥50% dos dias (40), trabalho em fim de semana (25) e queda de produtividade ≥10% entre as metades do período (35). Nível `high ≥60` / `moderate ≥30`, devolvido pela edge `behavior-pattern` e exibido no `BurnoutCard` dentro do `BehaviorPatternsPanel`. Testes: `burnout_test.ts` (7 casos) e `BehaviorPatternsPanel.test.tsx`.
 - ✅ Focus time analytics (blocos de trabalho profundo) — `FocusTimePage` + `focus-time-wiring.test.ts`.
 - ⬜ Coaching automatizado com nudges contextuais.
-- ⬜ Integration mining (Slack, Teams, Jira, Salesforce, O365) — nenhuma referência a esses conectores.
+- ✅ Integration mining — `IntegrationMiningPage` + `useIntegrationMining` + `collaboration_*` + `integration-mining-wiring.test.ts`. Guarda a aresta (quem falou com quem, quantos canais, quanto tempo) e nunca o conteúdo: `participants` é nome normalizado, `subject_hash` é hash. Escrita de evento é só por `service_role`; a tela registra apenas o NOME do secret do conector.
 - ✅ ROI calculator por aplicação/licença — `ProcessMiningPage` + `useFinops`.
 
 ## 8. Plataforma & Operações Enterprise
@@ -91,7 +91,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 | Prioridade | Gap remanescente                                                                        | Justificativa                                                                                                                                       |
 | ---------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **P0**     | Integration mining (Slack/Teams/Jira/O365)                                              | O produto mede atividade por janela; sem conector de colaboração, a leitura de "quem trabalha com quem" fica cega justamente no escritório híbrido. |
+| **P0** ✅  | Integration mining (Slack/Teams/Jira/O365)                                              | O produto mede atividade por janela; sem conector de colaboração, a leitura de "quem trabalha com quem" fica cega justamente no escritório híbrido. |
 | **P0**     | Timeline forense unificada + case management                                            | Entregues: timeline (PR #858) e caso com dono/prazo/desfecho (PR #860). O jurídico acompanha e encerra, não só consulta.                            |
 | **P1**     | Detecção preditiva de insider threat                                                    | O risco de saída já é previsto (PR #857); falta somar o descontentamento declarado para separar "vai sair" de "vai atacar".                         |
 | **P1**     | Playbooks SOAR                                                                          | Entregue na PR #859: o evento do SIEM dispara a resposta automática (suspender acesso, auditar). Falta isolar host e notificar por canal externo.   |
