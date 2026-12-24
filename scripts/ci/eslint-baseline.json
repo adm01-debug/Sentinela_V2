@@ -230,7 +230,7 @@
     },
     {
       "path": "src/components/LiveViewCard.tsx",
-      "sha256": "dce67b918a0b53703e446f5b610151ed5702e8887d60f082f8e5ff648646d607"
+      "sha256": "b2a7ce43d46e05e8ef3042096af59032d735c4f39eff93f160a6dc6cbfa87942"
     },
     {
       "path": "src/components/MFAEnroll.tsx",
@@ -546,7 +546,7 @@
     },
     {
       "path": "src/hooks/useGeofencingPage.ts",
-      "sha256": "901391e20d38107d473210b37eeb0afdb53d22a9b8cce8d1da123d82eea63b13"
+      "sha256": "6284499ba29ed9576526c283e38625ba80e22edafcf2f369693bfb4934d5af61"
     },
     {
       "path": "src/hooks/useGlobalShortcuts.ts",
@@ -643,10 +643,6 @@
     {
       "path": "src/pages/__tests__/Geofencing.test.tsx",
       "sha256": "1374416c0a655ff024cd37231ad53ce4bfac3e6bf22caa52b12e86d85e8eecbb"
-    },
-    {
-      "path": "src/pages/__tests__/Monitoring.test.tsx",
-      "sha256": "b6ac633a8c1c28201153307aa569ccc80c167e5827295b8862993ce798db9ea1"
     },
     {
       "path": "src/pages/__tests__/Reports.test.tsx",
@@ -815,10 +811,6 @@
     {
       "path": "src/test/employees.test.ts",
       "sha256": "a5a6c446343dcd625d21d96593a978f1ecfbc9a15d233b20b72f34312f3bdb70"
-    },
-    {
-      "path": "src/test/expanded-validation.test.ts",
-      "sha256": "7905dfbc16ab4b68f58bb53e6c0233a956d4642e0eba6567bbac3747233e6ba3"
     },
     {
       "path": "src/test/gap-audit.test.ts",
@@ -2554,9 +2546,9 @@
     },
     {
       "file": "src/components/LiveViewCard.tsx",
-      "line": 105,
+      "line": 114,
       "column": 6,
-      "endLine": 105,
+      "endLine": 114,
       "endColumn": 24,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -2565,62 +2557,6 @@
       "spanHash": "07d7e674962db7bace31cd7427181286413d9a2ae65226a99658ab5e7c7f5aef",
       "lineHash": "c78de9a7b134f6ae14916a1eea14e3196287a8cce9310a021f6e2b15bdb80825",
       "contextHash": "f14c4c769fb2bcf7c08517fbe1d570f4d9f0a4117f20876de3a8f904a2606dcf"
-    },
-    {
-      "file": "src/components/LiveViewCard.tsx",
-      "line": 54,
-      "column": 29,
-      "endLine": 258,
-      "endColumn": 3,
-      "severity": 2,
-      "ruleId": "react/display-name",
-      "messageId": "noDisplayName",
-      "message": "Component definition is missing display name",
-      "spanHash": "c3a299d7a7bf3aa81be51e565a9805328489f8ca1e13a7bd1db8831704b4d040",
-      "lineHash": "fada9f66a6210cdde7fbaf286e3615ea19c83b9fa92adbe26846786666f2c6b8",
-      "contextHash": "25f6ac69266f4aa762d4f915b98c1d9d9ba85b49421a0399a58abf43240f99a2"
-    },
-    {
-      "file": "src/components/LiveViewCard.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 75,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "0c139435df6891b73f1c9b1c2de8c0eb06c72d281a901f7e3d420318217f61a7",
-      "lineHash": "0c139435df6891b73f1c9b1c2de8c0eb06c72d281a901f7e3d420318217f61a7",
-      "contextHash": "9b15758704ac0c86028e599b6bbaeb74cb709d044baa3c1a9bfebea2c41078de"
-    },
-    {
-      "file": "src/components/LiveViewCard.tsx",
-      "line": 8,
-      "column": 1,
-      "endLine": 8,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "be96db7c4ee593e3e399897afd915f03d14cc5d1a6391cdae1cb5f75f72233d6"
-    },
-    {
-      "file": "src/components/LiveViewCard.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/card`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "781ba9ed256dc067c47858a88c74f94808db727af1eceeddd2d2e89b19a37093"
     },
     {
       "file": "src/components/MFAEnroll.tsx",
@@ -4916,7 +4852,7 @@
       "message": "Unexpected any. Specify a different type.",
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "d3802b090d684b56a6ea5538238786a20d4008ec721d58674f011bd42053f270",
-      "contextHash": "a7d0f8ebc23c4d644a5760779ce55479c5cbab6e7ad2eea48279f957597913ac"
+      "contextHash": "f0440766ad6ee4d86b338c0a5a48413f61123f4e6c9d82a24142306fe38a4b2b"
     },
     {
       "file": "src/hooks/useGlobalShortcuts.ts",
@@ -5631,48 +5567,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "954a1cf68b648e6b61733bee270e665d518a56aa0e27a14bdb9d3d35e1d40c50",
       "contextHash": "be9f1942e71367ba8ac987f4118a922e21d77780041e935687e46e0eb6a02084"
-    },
-    {
-      "file": "src/pages/__tests__/Monitoring.test.tsx",
-      "line": 57,
-      "column": 39,
-      "endLine": 57,
-      "endColumn": 42,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "f8cfe7c47210b8d6b7aa86155e318638e7c4c62c6d9d0e1c5b7541cb3673c4ea",
-      "contextHash": "6eacdc5a0047f821c58c10cafb12f238b14390125f419b9fc142edaec85b0f1e"
-    },
-    {
-      "file": "src/pages/__tests__/Monitoring.test.tsx",
-      "line": 58,
-      "column": 28,
-      "endLine": 58,
-      "endColumn": 31,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "efb5edf330c54e8c4e19346d4aa295a3684335b873b15b3a18218d14724d163c",
-      "contextHash": "2f565afb184462472f13989013d66a33183b90d9df3dcebcc8d28bc3edbf09e8"
-    },
-    {
-      "file": "src/pages/__tests__/Monitoring.test.tsx",
-      "line": 61,
-      "column": 28,
-      "endLine": 61,
-      "endColumn": 31,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "e4fedb86002c7a597cb28da9585b883a467711e7d530f575b19d0a64d0ef62ec",
-      "contextHash": "0845ebf1c69c37a0aecb85713756f94f6a48b1d5f3bac9ec4ba95004a932dd61"
     },
     {
       "file": "src/pages/__tests__/Reports.test.tsx",
@@ -7535,104 +7429,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "bc4e385fbf25a5d9c669f6a9016192a48c108694f82cc8f4ebdc111cb477bf0d",
       "contextHash": "e84b305d7ed61416eae1eee838bc22d1d7887de949fe638a8e5b0cf40e68fd41"
-    },
-    {
-      "file": "src/test/expanded-validation.test.ts",
-      "line": 177,
-      "column": 55,
-      "endLine": 177,
-      "endColumn": 58,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "0d69b9c963bb1c2f02b61dfab54f612ca3868f741c4fd514f39c58b179023c7a",
-      "contextHash": "5362a1035a2c75295b8225dbee273febd19bb1d3cd58e0910008c68e355cc31c"
-    },
-    {
-      "file": "src/test/expanded-validation.test.ts",
-      "line": 178,
-      "column": 55,
-      "endLine": 178,
-      "endColumn": 58,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "35f5dac4986da5d6aef58d5ef694620ab29fe12bb8efcf701934c74b1ecbd770",
-      "contextHash": "2d81dd4fee45b3cf39ca2876d984adb77ec63de9fe5eaa8194c3509c2db33baf"
-    },
-    {
-      "file": "src/test/expanded-validation.test.ts",
-      "line": 179,
-      "column": 55,
-      "endLine": 179,
-      "endColumn": 58,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "1641c7366d2d4e64befe64ffdac92250f1a6fd8e508fc170c61d7f90f02101b8",
-      "contextHash": "42612d2ef4b6b973979ed28ebcf96484ccb3d173dd4dcd5b51041250d386e282"
-    },
-    {
-      "file": "src/test/expanded-validation.test.ts",
-      "line": 180,
-      "column": 55,
-      "endLine": 180,
-      "endColumn": 58,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "ceaa2aa7373e1be2cc7a8630dc38ad8b94ebb5ddb27aaa6ba22d88de7d87cc0c",
-      "contextHash": "aa2f75349a0501195d2d83f84bb41e68fa1dbde4b9b31422d4215ddc724a2ed0"
-    },
-    {
-      "file": "src/test/expanded-validation.test.ts",
-      "line": 294,
-      "column": 12,
-      "endLine": 294,
-      "endColumn": 24,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "dbf4e28b4b113aaa85ed153caf9ef43e838d93f99aff269be9a5b53932551c99",
-      "lineHash": "bbf6a2c9799ee6117ffa00a955b4a22424ff5734c31df3be489d6aed585053da",
-      "contextHash": "2d8f3f5ceea1f8a032f66957af8094efd1f3d295761edd336003a73b273e2b8c"
-    },
-    {
-      "file": "src/test/expanded-validation.test.ts",
-      "line": 299,
-      "column": 12,
-      "endLine": 299,
-      "endColumn": 25,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "925d6c50d09a224b32709455a50047be599cfd630a9123d9dd6321a3b1e1f534",
-      "lineHash": "2cc82a8ccd88a55cb8a452bde067edd75dc559ec157b8f38d02edb29f883c4cd",
-      "contextHash": "3314243bea47b2252e8a91eb17f852833f88cb1a3dbcddbee9b422e8a4d1434c"
-    },
-    {
-      "file": "src/test/expanded-validation.test.ts",
-      "line": 310,
-      "column": 12,
-      "endLine": 310,
-      "endColumn": 24,
-      "severity": 1,
-      "ruleId": "no-console",
-      "messageId": "limited",
-      "message": "Unexpected console statement. Only these console methods are allowed: warn, error.",
-      "spanHash": "dbf4e28b4b113aaa85ed153caf9ef43e838d93f99aff269be9a5b53932551c99",
-      "lineHash": "02c59054349fb3bc22ca3032882fb325dee5a0a6efc72f96f065c65fd1f5058a",
-      "contextHash": "649ab88c0630448c98a36ea798c45bd6635b79ff50e9e4e7a381c19f97aba179"
     },
     {
       "file": "src/test/gap-audit.test.ts",

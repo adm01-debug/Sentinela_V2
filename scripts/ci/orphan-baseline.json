@@ -26,7 +26,6 @@
     "src/hooks/useWorkerFn.ts",
     "src/integrations/index.ts",
     "src/layouts/index.ts",
-    "src/lib/circuitBreaker.ts",
     "src/lib/feature-flags/exports.ts",
     "src/lib/index.ts",
     "src/lib/mfa/mfaSimulator.ts",
