@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2d4566487d` · branch `main` · 2026-12-24 10:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e692c460e6` · branch `main` · 2026-12-24 11:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -851,7 +851,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `plain_text` | escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `policy` | escreve | `supabase/functions/smart-recommendations/index.ts`<br>`supabase/functions/smart-recommendations/recommendationRules_test.ts` |
 | `type` | `policy_acknowledgment` | escreve | `src/hooks/usePolicyAckPendings.ts`<br>`src/hooks/usePolicyAcknowledgments.ts` |
-| `type` | `polygon` | compara, escreve | `src/hooks/useGeofencingPage.ts` |
+| `type` | `polygon` | compara, escreve | `src/hooks/useGeofencingPage.ts`<br>`src/pages/GeofencingPage.tsx` |
 | `type` | `positive` | escreve | `src/hooks/useAIAnalysisPage.ts` |
 | `type` | `previous_period` | escreve | `src/types/analytics.types.ts` |
 | `type` | `private` | compara | `supabase/functions/_shared/webPush_test.ts` |
@@ -2372,6 +2372,7 @@ _nenhum item encontrado_
 | `MAX_ZOOM` | `18` | `src/components/map/OsmMap.tsx` |
 | `EARTH_RADIUS_METERS` | `6378137` | `src/components/map/OsmMap.tsx` |
 | `CIRCLE_SEGMENTS` | `64` | `src/components/map/OsmMap.tsx` |
+| `CLICK_TOLERANCE_PX` | `4` | `src/components/map/OsmMap.tsx` |
 | `RESEND_COOLDOWN_SECONDS` | `30` | `src/components/security/MFAPhoneEnroll.tsx` |
 | `PHONE_MAX_LEN` | `16` | `src/components/security/MFAPhoneEnroll.tsx` |
 | `CODE_LEN` | `6` | `src/components/security/MFAPhoneEnroll.tsx` |
@@ -3168,7 +3169,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2590 testes em 221 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2598 testes em 222 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3257,6 +3258,7 @@ _nenhum item encontrado_
 | `src/test/policy-gate.test.tsx` | 9 | PolicyGate · libera quando o aceite de hoje existe · mostra o aviso continuo de monitoramento para quem nao e isento · nao mostra o aviso de monitoramento para usuario isento … |
 | `src/test/rate-limit-front-consume.test.tsx` | 9 | toRateLimitState · le a linha devolvida por consume_rate_limit (TABLE vem como array) · linha vazia nao bloqueia: sem controle, libera degradado · liberado() nunca bloqueia … |
 | `src/components/__tests__/BehaviorPatternsPanel.test.tsx` | 8 | BehaviorPatternsPanel · analisa ao abrir e mostra o estado vazio · repassa o nome do funcionário para o filtro do backend · lista o padrão com tipo, confiança, frequência e recomendações … |
+| `src/components/geofence/GeofenceMapEditor.test.tsx` | 8 | GeofenceMapEditor · sem vertices avisa que nada foi marcado e nao deixa desfazer · conta os vertices e avisa que faltam para fechar · com 3 vertices informa perimetro fechado … |
 | `src/components/map/OsmMap.areas.test.ts` | 8 | circleToRing · gera um anel fechado em volta do centro com o raio pedido · respeita a quantidade de segmentos pedida · areaRing … |
 | `src/hooks/__tests__/useActivityHeatmap.test.tsx` | 8 | summarizeAuditRows · agrega por dia da semana e hora no fuso de Sao Paulo · joga o evento para o dia anterior quando passa da meia-noite em UTC · descarta data invalida em vez de gravar celula no dia 0 … |
 | `src/pages/__tests__/Analytics.test.tsx` | 8 | AnalyticsPage · renders correctly · renders chart · changes period when select is used … |
