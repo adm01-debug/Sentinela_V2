@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8a27670b4` · branch `main` · 2026-12-24 17:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce01a60674` · branch `main` · 2026-12-24 19:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -47,6 +47,9 @@
 | `click_logs_partitioned_2027_05` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `click_logs_partitioned_2027_06` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `colaboradores_espelho` | Espelho somente-leitura de colaboradores (Departamento_Pessoal_V3). CPF sempre mascarado. | 17 colunas | migration |
+| `collaboration_connectors` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `collaboration_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `collaboration_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `company_rate_limit_overrides` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `company_region_history` | Trilha de auditoria de troca de regiao — exigencia de "data residency auditavel". | 7 colunas | migration |
@@ -293,6 +296,7 @@
 | `TRANSFER_CHANNELS` (TS) | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', |  | `src/hooks/useFileTransfers.ts` |
 | `PapelEmpresa` (TS) | cliente \| fornecedor \| transportadora |  | `src/hooks/useFontesEspelho.ts` |
 | `ForensicSource` (TS) | acoes \| infracoes \| dlp \| capturas \| sessoes |  | `src/hooks/useForensicTimeline.ts` |
+| `CollaborationProvider` (TS) | slack \| teams \| jira \| salesforce \| o365 |  | `src/hooks/useIntegrationMining.ts` |
 | `LiveViewStatus` (TS) | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error |  | `src/hooks/useLiveViewSession.ts` |
 | `ConsentState` (TS) | pending \| granted \| denied \| not_required \| timeout |  | `src/hooks/useLiveViewSession.ts` |
 | `IncidentType` (TS) | dlp_incident \| security_violation |  | `src/hooks/useMitreMappingPage.ts` |
@@ -303,11 +307,7 @@
 | `RealtimeEntity` (TS) | employees \| teams \| security_violations \| attendance_records |  | `src/hooks/useRealtime.ts` |
 | `SensitiveAction` (TS) | change_password \| change_email \| configure_mfa \| disable_mfa \| admin_action \| delete_account \| update_security_settings |  | `src/hooks/useReauthentication.ts` |
 | `RecordingStatus` (TS) | recording \| completed \| failed \| expired |  | `src/hooks/useRecordingSessions.ts` |
-| `RetentionSource` (TS) | empresa \| global \| padrao \| sem-padrao |  | `src/hooks/useRetentionPoliciesPage.ts` |
-| `RETENTION_DATA_TYPES` (TS) | "recordings", "screenshots", "keystrokes", "activity_logs", "violations", "file_transfers", |  | `src/hooks/useRetentionPoliciesPage.ts` |
-| `SiemConnectorType` (TS) | splunk_hec \| microsoft_sentinel \| syslog_cef \| generic_webhook |  | `src/hooks/useSIEMPage.ts` |
-| `SiemEventType` (TS) | security_violation \| dlp_incident \| ueba_anomaly \| auth_event \| policy_change |  | `src/hooks/useSIEMPage.ts` |
-| … +182 linhas — lista completa em `context.json` | | | |
+| … +186 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -452,7 +452,7 @@ _nenhum item encontrado_
 - `subscriptions.status` tem valores ['active', 'cancelled', 'inactive', 'past_due', 'trialing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 213/236 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
+- 216/239 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

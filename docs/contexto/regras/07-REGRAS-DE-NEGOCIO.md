@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8a27670b4` · branch `main` · 2026-12-24 17:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce01a60674` · branch `main` · 2026-12-24 19:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `push_subscriptions` | Users can insert own push subscriptions | INSERT | authenticated | permissive |  | `user_id = auth.uid() OR user_id IS NULL` |
 | `push_subscriptions` | Users can update own push subscriptions | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `push_subscriptions` | Users can delete own push subscriptions | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
-| … +125 linhas — lista completa em `context.json` | | | | | | |
+| … +130 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `behavioral_baselines` | `sample_size` | default 0 |
 | `behavioral_baselines` | `period_days` | default 30 |
 | `behavioral_baselines` | `insufficient_data` | default false |
-| … +1391 linhas — lista completa em `context.json` | | |
+| … +1414 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -693,6 +693,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_dr_fill_metrics | BEFORE INSERT OR UPDATE | `dr_drills` | `dr_fill_metrics` |  |
 | trg_plan_change_requests_aplica_plano | AFTER UPDATE | `plan_change_requests` | `aplicar_plano_aprovado` |  |
 | trg_saved_filters_unico_padrao | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` |  |
+| collaboration_connectors_touch | BEFORE UPDATE | `collaboration_connectors` | `collaboration_touch` |  |
+| collaboration_settings_touch | BEFORE UPDATE | `collaboration_settings` | `collaboration_touch` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1097,6 +1099,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TRANSFER_CHANNELS | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', | `src/hooks/useFileTransfers.ts` |
 | PapelEmpresa | cliente \| fornecedor \| transportadora | `src/hooks/useFontesEspelho.ts` |
 | ForensicSource | acoes \| infracoes \| dlp \| capturas \| sessoes | `src/hooks/useForensicTimeline.ts` |
+| CollaborationProvider | slack \| teams \| jira \| salesforce \| o365 | `src/hooks/useIntegrationMining.ts` |
 | LiveViewStatus | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error | `src/hooks/useLiveViewSession.ts` |
 | ConsentState | pending \| granted \| denied \| not_required \| timeout | `src/hooks/useLiveViewSession.ts` |
 | IncidentType | dlp_incident \| security_violation | `src/hooks/useMitreMappingPage.ts` |
@@ -1696,6 +1699,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { employee_id: z.string().uuid(), confirm_name: z.string().min(1).optional(), dry_run: z.boolean().optional(), }
   ```
+- **EventSchema** (`supabase/functions/ingest-collaboration-event/index.ts`, z.object):
+  ```ts
+  { provider: z.enum(PROVIDERS), channel_kind: z.enum(CHANNEL_KINDS).default("message"), channel_ref: z.string().trim().max(200).optional(), participants: z .array(z.string().trim().min(1).max(200)) .min(1, "participants precisa ter ao menos uma pessoa") .max(200), subject_hash: z .string() .regex(/^[a-f0-9]{64}$/i, "subject_hash deve ser SHA-256 hexadecimal") .optional(), occurred_at: z.string().datetime(), duration_min: z .number() .int() .min(0) .max(24 * 60) .optional(), external_id: z.string().trim().max(300).optional(), metadata: z.record(z.unknown()).optional(), }
+  ```
+- **BodySchema** (`supabase/functions/ingest-collaboration-event/index.ts`, z.object):
+  ```ts
+  { events: z.array(EventSchema).min(1).max(100), }
+  ```
 - **TransferSchema** (`supabase/functions/ingest-file-transfer/index.ts`, z.object):
   ```ts
   { file_name: z.string().trim().min(1).max(400), file_extension: z.string().trim().max(20).optional(), file_size_bytes: z.number().int().min(0).max(1_099_511_627_776).default(0), file_hash: z .string() .regex(/^[a-f0-9]{64}$/i, "file_hash deve ser SHA-256 hexadecimal") .optional(), source_path: z.string().max(1000).optional(), destination_path: z.string().max(1000).optional(), channel: z.enum(CHANNELS), direction: z.enum(["in", "out"]).default("out"), application: z.string().max(200).optional(), process_name: z.string().max(200).optional(), destination_domain: z.string().max(255).optional(), removable_device_label: z.string().max(200).optional(), removable_device_serial: z.string().max(200).optional(), sensitivity: z .enum(["unclassified", "public", "internal", "confidential", "restricted"] …
@@ -1798,6 +1809,8 @@ _nenhum item encontrado_
 | `ft-day` | type=date, max=diaLocal() | `src/pages/admin/FocusTimePage.tsx` |
 | `fx-from` | type=number, min=1 | `src/pages/admin/ForensicsPage.tsx` |
 | `fx-to` | type=number, min=1 | `src/pages/admin/ForensicsPage.tsx` |
+| `retencao` | type=number, min=7, max=3650 | `src/pages/admin/IntegrationMiningPage.tsx` |
+| `minPar` | min, type=number, min=1, max=1000, min | `src/pages/admin/IntegrationMiningPage.tsx` |
 | `keystroke-from` | type=date | `src/pages/admin/KeystrokeDetailsPage.tsx` |
 | `keystroke-to` | type=date | `src/pages/admin/KeystrokeDetailsPage.tsx` |
 | `from` | type=date | `src/pages/admin/LiveViewReportPage.tsx` |
@@ -2191,6 +2204,10 @@ _nenhum item encontrado_
   ```
   return new Date(agoraMs + duracaoEmMinutos(minutos) * 60_000).toISOString();
   ```
+- **validarEvento(payload: unknown, proibidos: string[])** — `supabase/functions/ingest-collaboration-event/collaborationEventRules.ts`
+  ```
+  const alvo = new Set(proibidos.map((c) => c.toLowerCase())); const pilha: { valor: unknown; caminho: string }[] = [{ valor: payload, caminho: "" }]; const vistos = new Set<unknown>(); while (pilha.length > 0) { const { valor, caminho } = pilha.pop()!; if (valor === null || typeof valor !== "object") continue; if (vistos.has(valor)) continue; vistos.add(valor); for (const [chave, filho] of Object.entries(valor as Record<string, unknown>)) { const aqui = caminho ? `${caminho}.${chave}` : chave; if …
+  ```
 - **podeReativar(status: unknown, endedAt: string | null | undefined)** — `supabase/functions/live-view-agent/agentRules.ts`
   ```
   pode: boolean; motivo?: "sessao_encerrada"
@@ -2308,6 +2325,8 @@ _nenhum item encontrado_
 | `? durations.sort((a, b) => a - b)[Math.floor(durations.length * 0.95)] \|\| 0` | `src/lib/apiMonitor.ts` |
 | `transition={{ delay: 0.5 + index * 0.1 }}` | `src/pages/Auth.tsx` |
 | `// null quando nao ha base de comparacao - melhor nao mostrar do que mostrar +100% de nada.` | `src/pages/ViolationsPage.tsx` |
+| `Nenhum colaborador acima de 30% de interação fora do expediente.` | `src/pages/admin/IntegrationMiningPage.tsx` |
+| `aparece quem passa de 30% do tempo fora do expediente.` | `src/pages/admin/IntegrationMiningPage.tsx` |
 | `doc.circle(centerX, centerY, radius * 0.5, 'F');` | `src/utils/pdf/pdfHelpers.ts` |
 | `* Pesos: queda de engajamento >= 15% (45), sobrecarga - jornada longa ou fim` | `supabase/functions/_shared/attrition.ts` |
 | `* linha e a tela segue mostrando 100% de entrega) e escapava `=`, que no` | `supabase/functions/_shared/siemFormat.ts` |
@@ -2766,6 +2785,7 @@ _nenhum item encontrado_
 | 500 | `src/hooks/useGeofenceOccupancy.ts` |
 | 500 | `src/hooks/useGeofencePositionCheck.ts` |
 | 50 | `src/hooks/useGeofencingPage.ts` |
+| 1 | `src/hooks/useIntegrationMining.ts` |
 | 10 | `src/hooks/useIntegrations.ts` |
 | 50 | `src/hooks/useIntegrations.ts` |
 | 1000 | `src/hooks/useLiveViewReport.ts` |
@@ -3128,7 +3148,7 @@ _nenhum item encontrado_
 | Selecione o funcionario | `src/hooks/usePolicyExemptionsPage.ts` |
 | Erro ao atualizar limite | `src/hooks/useRateLimitDashboardPage.ts` |
 | Erro ao criar limite | `src/hooks/useRateLimitDashboardPage.ts` |
-| … +307 linhas — lista completa em `context.json` | |
+| … +308 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3178,7 +3198,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2607 testes em 223 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2617 testes em 224 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3258,6 +3278,7 @@ _nenhum item encontrado_
 | `src/lib/utils/__tests__/validation.test.ts` | 10 | isCPF · aceita CPF com digitos verificadores corretos · recusa CPF com digito verificador errado · recusa CPF com todos os digitos iguais … |
 | `src/pages/__tests__/Dashboard.test.tsx` | 10 | DashboardPage · renders stats cards correctly · toggles filters visibility · esconde os widgets desmarcados no personalizador … |
 | `src/test/chart-tooltip.test.tsx` | 10 | ChartTooltipContent · returns null when not active · returns null with empty payload · renders label … |
+| `src/test/integration-mining-wiring.test.ts` | 10 | mineracao de integracoes · guarda a aresta entre pessoas, nunca o conteudo da mensagem · o token da ferramenta nunca entra na tabela · webhook reentregue nao duplica a aresta … |
 | `src/test/process-mining-wiring.test.ts` | 10 | mineracao de processos e ROI · deriva o caminho dos carimbos reais, sem coletar evento novo · expõe quebra de ordem em vez de escondê-la · ROI conta so incidente resolvido … |
 | `src/test/resolve-display-urls.test.ts` | 10 | resolveDisplayUrls · URL absoluta passa direto, sem chamar o storage · caminho de bucket ganha URL assinada, em UMA chamada para N caminhos · mistura absoluta e caminho na mesma lista, cada uma resolvida do jeito certo … |
 | `src/test/benchmarking-wiring.test.ts` | 9 | benchmarking normalizado entre setores · normaliza por jornada e nao por segundos absolutos · o indice compara com a media da empresa · setor vem de team_members -> teams, com bucket para quem nao tem equipe … |

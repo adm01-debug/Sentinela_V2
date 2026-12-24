@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c8a27670b4cfd8feedd3ec439dd1cb08684a8299",
+  "sha": "ce01a606743c260d7c42b4d8b04618ab9ee2a997",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-24 17:50 UTC",
-  "files_total": 2446,
-  "code_files": 1795,
-  "code_lines": 263475
+  "generated_at": "2026-12-24 19:07 UTC",
+  "files_total": 2453,
+  "code_files": 1802,
+  "code_lines": 265334
  },
  "version": "1.3.2",
- "facts_hash": "b351ff5cbe48549a",
+ "facts_hash": "fd9372c8e8b49acb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,9 +269,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 756,
-   ".tsx": 505,
-   ".sql": 479,
+   ".ts": 761,
+   ".tsx": 506,
+   ".sql": 480,
    ".mjs": 41,
    ".py": 6,
    ".js": 5,
@@ -294,6 +294,7 @@
     "health-check",
     "verify-report",
     "ingest-file-transfer",
+    "ingest-collaboration-event",
     "live-view-agent",
     "live-view-authorize",
     "pending-employee-violations",
@@ -12843,6 +12844,223 @@
     "comment": "",
     "origin": "migration"
    },
+   "collaboration_connectors": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "uuid NOT NULL REFERENCES public.companies(id) ON DELETE CASCADE",
+      "fk": "companies.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "provider",
+      "type": "text NOT NULL CHECK (provider IN ('slack', 'teams', 'jira', 'salesforce', 'o365'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "label",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "secret_ref",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "enabled",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "last_sync_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     }
+    ],
+    "constraints": [
+     "UNIQUE (company_id, provider, label)"
+    ],
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "collaboration_events": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "uuid NOT NULL REFERENCES public.companies(id) ON DELETE CASCADE",
+      "fk": "companies.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "connector_id",
+      "type": "uuid REFERENCES public.collaboration_connectors(id) ON DELETE SET NULL",
+      "fk": "collaboration_connectors.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "provider",
+      "type": "text NOT NULL CHECK (provider IN ('slack', 'teams', 'jira', 'salesforce', 'o365'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "channel_kind",
+      "type": "text NOT NULL DEFAULT 'message' CHECK (channel_kind IN ('message', 'call', 'meeting', 'issue', 'comment', 'email'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "channel_ref",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "participants",
+      "type": "text[] NOT NULL DEFAULT '{}'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "subject_hash",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "occurred_at",
+      "type": "timestamptz NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "duration_min",
+      "type": "integer CHECK (duration_min IS NULL OR duration_min >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "external_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "metadata",
+      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     }
+    ],
+    "constraints": [
+     "CHECK (cardinality(participants) > 0)"
+    ],
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "collaboration_settings": {
+    "columns": [
+     {
+      "name": "company_id",
+      "type": "uuid PRIMARY KEY REFERENCES public.companies(id) ON DELETE CASCADE",
+      "fk": "companies.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "retention_days",
+      "type": "integer NOT NULL DEFAULT 180 CHECK (retention_days BETWEEN 7 AND 3650)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "fora_do_expediente",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "min_eventos_por_par",
+      "type": "integer NOT NULL DEFAULT 3 CHECK (min_eventos_por_par BETWEEN 1 AND 1000)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223140000_integration_mining.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_arquivo_gamification_leaderboard": {
     "columns": [
      {
@@ -24050,6 +24268,56 @@
     "using": "user_in_company(auth.uid(), company_id)",
     "check": "",
     "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+   },
+   {
+    "name": "collaboration_connectors_select",
+    "table": "collaboration_connectors",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_connectors_admin",
+    "table": "collaboration_connectors",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_events_select",
+    "table": "collaboration_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_settings_select",
+    "table": "collaboration_settings",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_settings_admin",
+    "table": "collaboration_settings",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
    }
   ],
   "triggers": [
@@ -24682,6 +24950,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql"
+   },
+   {
+    "name": "collaboration_connectors_touch",
+    "when": "BEFORE UPDATE",
+    "table": "collaboration_connectors",
+    "function": "collaboration_touch",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_settings_touch",
+    "when": "BEFORE UPDATE",
+    "table": "collaboration_settings",
+    "function": "collaboration_touch",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
    }
   ],
   "functions": {
@@ -25919,7 +26205,87 @@
      "subscriptions"
     ]
    },
-   "Returns": {
+   "collaboration_touch": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END",
+    "raises": [],
+    "tables": []
+   },
+   "collaboration_settings_for": {
+    "args": "_company_id uuid",
+    "returns": "TABLE (retention_days integer, fora_do_expediente boolean, min_eventos_por_par integer)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE(s.retention_days, 180), COALESCE(s.fora_do_expediente, true), COALESCE(s.min_eventos_por_par, 3) FROM (SELECT 1) AS x LEFT JOIN public.collaboration_settings s ON s.company_id = _company_id",
+    "raises": [],
+    "tables": [
+     "collaboration_settings"
+    ]
+   },
+   "collaboration_network": {
+    "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 29",
+    "returns": "TABLE (\n  pessoa_a         text,\n  pessoa_b         text,\n  eventos          integer,\n  canais           integer,\n  provedores       text[],\n  minutos          integer,\n  ultima_interacao timestamptz\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH cfg AS ( SELECT * FROM public.collaboration_settings_for(p_company_id) ), ev AS ( SELECT e.id, e.provider, e.channel_ref, e.participants, e.occurred_at, COALESCE(e.duration_min, 0) AS minutos FROM public.collaboration_events e, cfg c WHERE e.company_id = p_company_id AND e.occurred_at::date BETWEEN p_de AND p_ate AND e.occurred_at >= now() - make_interval(days => c.retention_days) ), nomes AS ( SELECT DISTINCT ev.id, lower(trim(p.nome)) AS nome FROM ev CROSS JOIN LATERAL unnest(ev.participants) AS p(nome) WHERE trim(p.nome) <> '' ), pares AS ( SELECT a.nome AS pessoa_a, b.nome AS pessoa_b, ev.id, ev.provider, ev.channel_ref, ev.minutos, ev.occurred_at FROM ev JOIN nomes a ON a.id = ev.i …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "cfg",
+     "collaboration_events",
+     "collaboration_settings_for",
+     "ev",
+     "nomes",
+     "pares"
+    ]
+   },
+   "collaboration_people": {
+    "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 29",
+    "returns": "TABLE (\n  pessoa              text,\n  eventos             integer,\n  pares               integer,\n  provedores          text[],\n  minutos             integer,\n  minutos_fora_expediente integer,\n  pct_fora_expediente numeric,\n  primeira            timestamptz,\n  ultima              timestamptz\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH cfg AS ( SELECT * FROM public.collaboration_settings_for(p_company_id) ), ev AS ( SELECT e.id, e.provider, e.participants, e.occurred_at, COALESCE(e.duration_min, 0) AS minutos, c.fora_do_expediente FROM public.collaboration_events e, cfg c WHERE e.company_id = p_company_id AND e.occurred_at::date BETWEEN p_de AND p_ate AND e.occurred_at >= now() - make_interval(days => c.retention_days) ), nomes AS ( SELECT DISTINCT ev.id, lower(trim(p.nome)) AS nome FROM ev CROSS JOIN LATERAL unnest(ev.participants) AS p(nome) WHERE trim(p.nome) <> '' ), por_pessoa AS ( SELECT DISTINCT n.nome, ev.id, ev.provider, ev.minutos, ev.occurred_at, NOT ( extract(isodow FROM ev.occurred_at AT TIME ZONE 'Americ …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "agregado",
+     "collaboration_events",
+     "collaboration_settings_for",
+     "ev",
+     "nomes",
+     "pares",
+     "por_pessoa",
+     "rede"
+    ]
+   },
+   "collaboration_purge": {
+    "args": "p_company_id uuid DEFAULT NULL",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_total integer := 0; v_apagadas integer; r record; v_dias integer; BEGIN FOR r IN SELECT c.id AS company_id FROM public.companies c WHERE p_company_id IS NULL OR c.id = p_company_id LOOP SELECT s.retention_days INTO v_dias FROM public.collaboration_settings_for(r.company_id) AS s; DELETE FROM public.collaboration_events e WHERE e.company_id = r.company_id AND e.occurred_at < now() - make_interval(days => COALESCE(v_dias, 180)); GET DIAGNOSTICS v_apagadas = ROW_COUNT; v_total := v_total + v_apagadas; END LOOP; RETURN v_total; END",
+    "raises": [],
+    "tables": [
+     "collaboration_events",
+     "collaboration_settings_for",
+     "companies",
+     "v_dias"
+    ]
+   },
+   "Args": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -25930,7 +26296,7 @@
     "raises": [],
     "tables": []
    },
-   "Args": {
+   "Returns": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -28090,6 +28456,30 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+   },
+   {
+    "name": "collaboration_events_dedupe",
+    "table": "collaboration_events",
+    "columns": "company_id, provider, external_id",
+    "unique": true,
+    "where": "WHERE external_id IS NOT NULL",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_events_company_time",
+    "table": "collaboration_events",
+    "columns": "company_id, occurred_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_events_participants",
+    "table": "collaboration_events",
+    "columns": "participants",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
    }
   ],
   "cron_jobs": [],
@@ -28523,6 +28913,7 @@
    "supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql",
    "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql",
    "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql",
+   "supabase/migrations/20261223140000_integration_mining.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -28695,7 +29086,10 @@
    "colaboradores_espelho": "enabled",
    "produtos_espelho": "enabled",
    "produto_tecnicas_espelho": "enabled",
-   "attrition_risk_snapshots": "enabled"
+   "attrition_risk_snapshots": "enabled",
+   "collaboration_connectors": "enabled",
+   "collaboration_events": "enabled",
+   "collaboration_settings": "enabled"
   },
   "grants": [
    {
@@ -31369,6 +31763,86 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "collaboration_connectors",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "collaboration_events",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "collaboration_settings",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "collaboration_connectors",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "collaboration_events",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "collaboration_settings",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "collaboration_settings_for",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "collaboration_network",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "collaboration_people",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "collaboration_purge",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
    }
   ],
   "raises": [
@@ -31553,7 +32027,8 @@
    "column:screen_captures.redaction_classifiers": "Codigos dos classificadores DLP que geraram redacao nesta captura (ex.: pii_cpf, secret_aws_key).",
    "column:screen_captures.redaction_regions": "Quantidade de retangulos mascarados na imagem.",
    "column:screen_captures.watermark_id": "Identificador unico embutido na marca d'agua da imagem (rastreio de vazamento).",
-   "column:screen_captures.content_hash": "SHA-256 do conteudo apos redacao, para deduplicacao e prova de integridade."
+   "column:screen_captures.content_hash": "SHA-256 do conteudo apos redacao, para deduplicacao e prova de integridade.",
+   "column:collaboration_connectors.secret_ref": "Nome do secret (Vault/edge env). O token em si nunca e gravado nesta tabela."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -33125,6 +33600,31 @@
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
+   },
+   {
+    "name": "ingest-collaboration-event",
+    "file": "supabase/functions/ingest-collaboration-event/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "collaboration_connectors",
+     "collaboration_events",
+     "edge_function_logs",
+     "rate_limit_logs"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
    },
    {
     "name": "ingest-file-transfer",
@@ -35054,6 +35554,13 @@
     "file": "src/routes/AppRoutes.tsx"
    },
    {
+    "path": "ROUTES.ADMIN_INTEGRATION_MINING",
+    "component": "AdminGuard",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/AppRoutes.tsx"
+   },
+   {
     "path": "ROUTES.ADMIN_PROCESS_MINING",
     "component": "AdminGuard",
     "guard": "",
@@ -36013,6 +36520,34 @@
    {
     "name": "useCheckIPWhitelist",
     "file": "src/hooks/useIPWhitelist.ts"
+   },
+   {
+    "name": "useCollaborationNetwork",
+    "file": "src/hooks/useIntegrationMining.ts"
+   },
+   {
+    "name": "useCollaborationPeople",
+    "file": "src/hooks/useIntegrationMining.ts"
+   },
+   {
+    "name": "useCollaborationSettings",
+    "file": "src/hooks/useIntegrationMining.ts"
+   },
+   {
+    "name": "useSaveCollaborationSettings",
+    "file": "src/hooks/useIntegrationMining.ts"
+   },
+   {
+    "name": "useCollaborationConnectors",
+    "file": "src/hooks/useIntegrationMining.ts"
+   },
+   {
+    "name": "useSaveConnector",
+    "file": "src/hooks/useIntegrationMining.ts"
+   },
+   {
+    "name": "useEmpresaDoUsuario",
+    "file": "src/hooks/useIntegrationMining.ts"
    },
    {
     "name": "useIntegrations",
@@ -37369,7 +37904,7 @@
   {
    "module": "src/components",
    "files": 264,
-   "lines": 36652,
+   "lines": 36654,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -37561,7 +38096,7 @@
   {
    "module": "src/config",
    "files": 1,
-   "lines": 92,
+   "lines": 97,
    "tables": [],
    "exports": [
     "edge-functions.ts: EdgeFunctionEntry, EDGE_FUNCTIONS, EDGE_FUNCTION_NAMES, edgeFunctionsByGroup"
@@ -37578,7 +38113,7 @@
   {
    "module": "src/constants",
    "files": 3,
-   "lines": 241,
+   "lines": 243,
    "tables": [],
    "exports": [
     "index.ts: APP_NAME, APP_VERSION, PAGINATION, DATE_FORMATS, STATUS_COLORS, SEVERITY_COLORS",
@@ -37642,8 +38177,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 187,
-   "lines": 31172,
+   "files": 188,
+   "lines": 31442,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37658,6 +38193,8 @@
     "blocked_ips",
     "click_logs",
     "colaboradores_espelho",
+    "collaboration_connectors",
+    "collaboration_settings",
     "companies",
     "company_rate_limit_overrides",
     "company_region_history",
@@ -37946,7 +38483,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 11697,
+   "lines": 11879,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -38105,8 +38642,8 @@
   },
   {
    "module": "src/pages",
-   "files": 138,
-   "lines": 37195,
+   "files": 139,
+   "lines": 37657,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38344,7 +38881,7 @@
   {
    "module": "src/routes",
    "files": 1,
-   "lines": 759,
+   "lines": 771,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AppRoutes"
@@ -38433,8 +38970,8 @@
   },
   {
    "module": "src/test",
-   "files": 149,
-   "lines": 24574,
+   "files": 150,
+   "lines": 24667,
    "tables": [
     "application_rules",
     "badges",
@@ -38561,6 +39098,7 @@
     "src/test/hooks-core.test.ts",
     "src/test/i18n.test.ts",
     "src/test/improvements-verification.test.ts",
+    "src/test/integration-mining-wiring.test.ts",
     "src/test/integrations-health-edges.test.tsx",
     "src/test/internet-access-rules-contract.test.tsx",
     "src/test/keyboard-shortcuts-dialog.test.tsx",
@@ -38571,8 +39109,7 @@
     "src/test/live-view-card.test.tsx",
     "src/test/mfa-guard.test.tsx",
     "src/test/mfa-simulator.test.ts",
-    "src/test/mitre-mapping.test.tsx",
-    "src/test/monitoring-policies-page.test.tsx"
+    "src/test/mitre-mapping.test.tsx"
    ]
   },
   {
@@ -38785,8 +39322,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 313,
-   "lines": 47613,
+   "files": 316,
+   "lines": 47986,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38797,6 +39334,8 @@
     "audit_logs",
     "behavioral_baselines",
     "click_logs",
+    "collaboration_connectors",
+    "collaboration_events",
     "companies",
     "cron_secrets",
     "data_retention_policies",
@@ -39000,8 +39539,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 192,
-   "lines": 16821,
+   "files": 193,
+   "lines": 17279,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39295,6 +39834,32 @@
    "colaboradores_espelho": {
     "select": [
      "src/hooks/useFontesEspelho.ts"
+    ]
+   },
+   "collaboration_connectors": {
+    "select": [
+     "src/hooks/useIntegrationMining.ts",
+     "supabase/functions/ingest-collaboration-event/index.ts"
+    ],
+    "update": [
+     "src/hooks/useIntegrationMining.ts",
+     "supabase/functions/ingest-collaboration-event/index.ts"
+    ],
+    "insert": [
+     "src/hooks/useIntegrationMining.ts"
+    ]
+   },
+   "collaboration_events": {
+    "select": [
+     "supabase/functions/ingest-collaboration-event/index.ts"
+    ],
+    "upsert": [
+     "supabase/functions/ingest-collaboration-event/index.ts"
+    ]
+   },
+   "collaboration_settings": {
+    "upsert": [
+     "src/hooks/useIntegrationMining.ts"
     ]
    },
    "companies": {
@@ -40751,6 +41316,7 @@
     "select": [
      "src/hooks/useAppCategories.ts",
      "src/hooks/useFeedback.ts",
+     "src/hooks/useIntegrationMining.ts",
      "src/hooks/usePlanChangeRequests.ts",
      "src/hooks/useUsers.ts",
      "src/pages/admin/DLPPoliciesPage.tsx",
@@ -41109,6 +41675,18 @@
     "target_element",
     "url",
     "window_title"
+   ],
+   "collaboration_connectors": [
+    "company_id",
+    "enabled",
+    "id",
+    "label",
+    "last_sync_at",
+    "provider",
+    "secret_ref"
+   ],
+   "collaboration_events": [
+    "id"
    ],
    "companies": [
     "id",
@@ -42210,6 +42788,7 @@
     "supabase/functions/generate-report/index.ts",
     "supabase/functions/get-mapbox-token/index.ts",
     "supabase/functions/health-check/index.ts",
+    "supabase/functions/ingest-collaboration-event/index.ts",
     "supabase/functions/ingest-file-transfer/index.ts",
     "supabase/functions/live-view-agent/index.ts",
     "supabase/functions/live-view-authorize/index.ts",
@@ -42275,6 +42854,7 @@
     "supabase/functions/generate-report/index.ts",
     "supabase/functions/get-mapbox-token/index.ts",
     "supabase/functions/health-check/index.ts",
+    "supabase/functions/ingest-collaboration-event/index.ts",
     "supabase/functions/ingest-file-transfer/index.ts",
     "supabase/functions/live-view-agent/index.ts",
     "supabase/functions/live-view-authorize/index.ts",
@@ -42404,6 +42984,18 @@
    ],
    "check_rate_limit": [
     "supabase/functions/slack-fallback-test/index.ts"
+   ],
+   "collaboration_network": [
+    "src/hooks/useIntegrationMining.ts",
+    "src/test/integration-mining-wiring.test.ts"
+   ],
+   "collaboration_people": [
+    "src/hooks/useIntegrationMining.ts",
+    "src/test/integration-mining-wiring.test.ts"
+   ],
+   "collaboration_settings_for": [
+    "src/hooks/useIntegrationMining.ts",
+    "src/test/integration-mining-wiring.test.ts"
    ],
    "consume_rate_limit": [
     "src/hooks/useRateLimit.ts",
@@ -42934,7 +43526,10 @@
     "cost_rates",
     "finops_monthly_snapshots",
     "company_rate_limit_overrides",
-    "rate_limit_violations"
+    "rate_limit_violations",
+    "collaboration_connectors",
+    "collaboration_events",
+    "collaboration_settings"
    ],
    "users": [
     "policy_acknowledgments",
@@ -44005,6 +44600,22 @@
     "chain": []
    },
    {
+    "file": "supabase/functions/ingest-collaboration-event/index.ts",
+    "name": "EventSchema",
+    "kind": "object",
+    "body": "{ provider: z.enum(PROVIDERS), channel_kind: z.enum(CHANNEL_KINDS).default(\"message\"), channel_ref: z.string().trim().max(200).optional(), participants: z .array(z.string().trim().min(1).max(200)) .min(1, \"participants precisa ter ao menos uma pessoa\") .max(200), subject_hash: z .string() .regex(/^[a-f0-9]{64}$/i, \"subject_hash deve ser SHA-256 hexadecimal\") .optional(), occurred_at: z.string().datetime(), duration_min: z .number() .int() .min(0) .max(24 * 60) .optional(), external_id: z.string().trim().max(300).optional(), metadata: z.record(z.unknown()).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/ingest-collaboration-event/index.ts",
+    "name": "BodySchema",
+    "kind": "object",
+    "body": "{ events: z.array(EventSchema).min(1).max(100), }",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/ingest-file-transfer/index.ts",
     "name": "TransferSchema",
     "kind": "object",
@@ -44349,6 +44960,16 @@
     "rules": "type=number, min=1"
    },
    {
+    "file": "src/pages/admin/IntegrationMiningPage.tsx",
+    "field": "retencao",
+    "rules": "type=number, min=7, max=3650"
+   },
+   {
+    "file": "src/pages/admin/IntegrationMiningPage.tsx",
+    "field": "minPar",
+    "rules": "min, type=number, min=1, max=1000, min"
+   },
+   {
     "file": "src/pages/admin/KeystrokeDetailsPage.tsx",
     "field": "keystroke-from",
     "rules": "type=date"
@@ -44654,6 +45275,11 @@
     "file": "src/hooks/useForensicTimeline.ts",
     "name": "ForensicSource",
     "values": "acoes | infracoes | dlp | capturas | sessoes"
+   },
+   {
+    "file": "src/hooks/useIntegrationMining.ts",
+    "name": "CollaborationProvider",
+    "values": "slack | teams | jira | salesforce | o365"
    },
    {
     "file": "src/hooks/useLiveViewSession.ts",
@@ -47580,6 +48206,10 @@
    {
     "file": "supabase/functions/expire-recordings/index.ts",
     "msg": "Falha ao encerrar sessões órfãs: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/ingest-collaboration-event/collaborationEventRules_test.ts",
+    "msg": "${msg}: esperado ${JSON.stringify(esperado)}, veio ${JSON.stringify(actual)}"
    },
    {
     "file": "supabase/functions/ingest-file-transfer/dlpTransferRules_test.ts",
@@ -55776,6 +56406,121 @@
    {
     "table": "attrition_risk_snapshots",
     "column": "computed_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "collaboration_connectors",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "collaboration_connectors",
+    "column": "company_id",
+    "rule": "obrigatório; FK → companies.id ON DELETE CASCADE"
+   },
+   {
+    "table": "collaboration_connectors",
+    "column": "provider",
+    "rule": "obrigatório; CHECK provider IN ('slack', 'teams', 'jira', 'salesforce', 'o365')"
+   },
+   {
+    "table": "collaboration_connectors",
+    "column": "enabled",
+    "rule": "default true"
+   },
+   {
+    "table": "collaboration_connectors",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "collaboration_connectors",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "collaboration_connectors",
+    "column": "(tabela)",
+    "rule": "UNIQUE (company_id, provider, label)"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "company_id",
+    "rule": "obrigatório; FK → companies.id ON DELETE CASCADE"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "connector_id",
+    "rule": "FK → collaboration_connectors.id ON DELETE SET NULL"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "provider",
+    "rule": "obrigatório; CHECK provider IN ('slack', 'teams', 'jira', 'salesforce', 'o365')"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "channel_kind",
+    "rule": "default 'message'; CHECK channel_kind IN ('message', 'call', 'meeting', 'issue', 'comment', 'email')"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "participants",
+    "rule": "default '{}'"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "occurred_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "duration_min",
+    "rule": "CHECK duration_min IS NULL OR duration_min >= 0"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "metadata",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "collaboration_events",
+    "column": "(tabela)",
+    "rule": "CHECK (cardinality(participants) > 0)"
+   },
+   {
+    "table": "collaboration_settings",
+    "column": "company_id",
+    "rule": "PK; FK → companies.id ON DELETE CASCADE"
+   },
+   {
+    "table": "collaboration_settings",
+    "column": "retention_days",
+    "rule": "default 180; CHECK retention_days BETWEEN 7 AND 3650"
+   },
+   {
+    "table": "collaboration_settings",
+    "column": "fora_do_expediente",
+    "rule": "default true"
+   },
+   {
+    "table": "collaboration_settings",
+    "column": "min_eventos_por_par",
+    "rule": "default 3; CHECK min_eventos_por_par BETWEEN 1 AND 1000"
+   },
+   {
+    "table": "collaboration_settings",
+    "column": "updated_at",
     "rule": "default now()"
    },
    {
@@ -65499,6 +66244,12 @@
     "body": "return new Date(agoraMs + duracaoEmMinutos(minutos) * 60_000).toISOString();"
    },
    {
+    "file": "supabase/functions/ingest-collaboration-event/collaborationEventRules.ts",
+    "name": "validarEvento",
+    "params": "payload: unknown, proibidos: string[]",
+    "body": "const alvo = new Set(proibidos.map((c) => c.toLowerCase())); const pilha: { valor: unknown; caminho: string }[] = [{ valor: payload, caminho: \"\" }]; const vistos = new Set<unknown>(); while (pilha.length > 0) { const { valor, caminho } = pilha.pop()!; if (valor === null || typeof valor !== \"object\") continue; if (vistos.has(valor)) continue; vistos.add(valor); for (const [chave, filho] of Object.entries(valor as Record<string, unknown>)) { const aqui = caminho ? `${caminho}.${chave}` : chave; if …"
+   },
+   {
     "file": "supabase/functions/live-view-agent/agentRules.ts",
     "name": "podeReativar",
     "params": "status: unknown, endedAt: string | null | undefined",
@@ -66125,6 +66876,14 @@
    {
     "file": "src/pages/ViolationsPage.tsx",
     "line": "// null quando nao ha base de comparacao - melhor nao mostrar do que mostrar +100% de nada."
+   },
+   {
+    "file": "src/pages/admin/IntegrationMiningPage.tsx",
+    "line": "Nenhum colaborador acima de 30% de interação fora do expediente."
+   },
+   {
+    "file": "src/pages/admin/IntegrationMiningPage.tsx",
+    "line": "aparece quem passa de 30% do tempo fora do expediente."
    },
    {
     "file": "src/utils/pdf/pdfHelpers.ts",
@@ -72471,6 +73230,46 @@
    {
     "file": "src/test/improvements-verification.test.ts",
     "name": "useEmployeeStats counts unique active days"
+   },
+   {
+    "file": "src/test/integration-mining-wiring.test.ts",
+    "name": "mineracao de integracoes"
+   },
+   {
+    "file": "src/test/integration-mining-wiring.test.ts",
+    "name": "guarda a aresta entre pessoas, nunca o conteudo da mensagem"
+   },
+   {
+    "file": "src/test/integration-mining-wiring.test.ts",
+    "name": "o token da ferramenta nunca entra na tabela"
+   },
+   {
+    "file": "src/test/integration-mining-wiring.test.ts",
+    "name": "webhook reentregue nao duplica a aresta"
+   },
+   {
+    "file": "src/test/integration-mining-wiring.test.ts",
+    "name": "tempo de call e somado por aresta, nao por participante"
+   },
+   {
+    "file": "src/test/integration-mining-wiring.test.ts",
+    "name": "RPCs leem o limiar da configuracao da empresa"
+   },
+   {
+    "file": "src/test/integration-mining-wiring.test.ts",
+    "name": "purga respeita a retencao configurada"
+   },
+   {
+    "file": "src/test/integration-mining-wiring.test.ts",
+    "name": "RLS: leitura por empresa e escrita so admin"
+   },
+   {
+    "file": "src/test/integration-mining-wiring.test.ts",
+    "name": "a tela usa as RPCs e os tipos gerados existem"
+   },
+   {
+    "file": "src/test/integration-mining-wiring.test.ts",
+    "name": "a pagina esta roteada, no menu e protegida por AdminGuard"
    },
    {
     "file": "src/test/integrations-health-edges.test.tsx",
@@ -81491,6 +82290,56 @@
     "using": "user_in_company(auth.uid(), company_id)",
     "check": "",
     "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+   },
+   {
+    "name": "collaboration_connectors_select",
+    "table": "collaboration_connectors",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_connectors_admin",
+    "table": "collaboration_connectors",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_events_select",
+    "table": "collaboration_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_settings_select",
+    "table": "collaboration_settings",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_settings_admin",
+    "table": "collaboration_settings",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
    }
   ],
   "db_triggers": [
@@ -82123,6 +82972,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql"
+   },
+   {
+    "name": "collaboration_connectors_touch",
+    "when": "BEFORE UPDATE",
+    "table": "collaboration_connectors",
+    "function": "collaboration_touch",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "name": "collaboration_settings_touch",
+    "when": "BEFORE UPDATE",
+    "table": "collaboration_settings",
+    "function": "collaboration_touch",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
    }
   ],
   "db_functions": {
@@ -83360,7 +84227,87 @@
      "subscriptions"
     ]
    },
-   "Returns": {
+   "collaboration_touch": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END",
+    "raises": [],
+    "tables": []
+   },
+   "collaboration_settings_for": {
+    "args": "_company_id uuid",
+    "returns": "TABLE (retention_days integer, fora_do_expediente boolean, min_eventos_por_par integer)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE(s.retention_days, 180), COALESCE(s.fora_do_expediente, true), COALESCE(s.min_eventos_por_par, 3) FROM (SELECT 1) AS x LEFT JOIN public.collaboration_settings s ON s.company_id = _company_id",
+    "raises": [],
+    "tables": [
+     "collaboration_settings"
+    ]
+   },
+   "collaboration_network": {
+    "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 29",
+    "returns": "TABLE (\n  pessoa_a         text,\n  pessoa_b         text,\n  eventos          integer,\n  canais           integer,\n  provedores       text[],\n  minutos          integer,\n  ultima_interacao timestamptz\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH cfg AS ( SELECT * FROM public.collaboration_settings_for(p_company_id) ), ev AS ( SELECT e.id, e.provider, e.channel_ref, e.participants, e.occurred_at, COALESCE(e.duration_min, 0) AS minutos FROM public.collaboration_events e, cfg c WHERE e.company_id = p_company_id AND e.occurred_at::date BETWEEN p_de AND p_ate AND e.occurred_at >= now() - make_interval(days => c.retention_days) ), nomes AS ( SELECT DISTINCT ev.id, lower(trim(p.nome)) AS nome FROM ev CROSS JOIN LATERAL unnest(ev.participants) AS p(nome) WHERE trim(p.nome) <> '' ), pares AS ( SELECT a.nome AS pessoa_a, b.nome AS pessoa_b, ev.id, ev.provider, ev.channel_ref, ev.minutos, ev.occurred_at FROM ev JOIN nomes a ON a.id = ev.i …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "cfg",
+     "collaboration_events",
+     "collaboration_settings_for",
+     "ev",
+     "nomes",
+     "pares"
+    ]
+   },
+   "collaboration_people": {
+    "args": "p_company_id uuid, p_de date DEFAULT (CURRENT_DATE - 29",
+    "returns": "TABLE (\n  pessoa              text,\n  eventos             integer,\n  pares               integer,\n  provedores          text[],\n  minutos             integer,\n  minutos_fora_expediente integer,\n  pct_fora_expediente numeric,\n  primeira            timestamptz,\n  ultima              timestamptz\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH cfg AS ( SELECT * FROM public.collaboration_settings_for(p_company_id) ), ev AS ( SELECT e.id, e.provider, e.participants, e.occurred_at, COALESCE(e.duration_min, 0) AS minutos, c.fora_do_expediente FROM public.collaboration_events e, cfg c WHERE e.company_id = p_company_id AND e.occurred_at::date BETWEEN p_de AND p_ate AND e.occurred_at >= now() - make_interval(days => c.retention_days) ), nomes AS ( SELECT DISTINCT ev.id, lower(trim(p.nome)) AS nome FROM ev CROSS JOIN LATERAL unnest(ev.participants) AS p(nome) WHERE trim(p.nome) <> '' ), por_pessoa AS ( SELECT DISTINCT n.nome, ev.id, ev.provider, ev.minutos, ev.occurred_at, NOT ( extract(isodow FROM ev.occurred_at AT TIME ZONE 'Americ …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "agregado",
+     "collaboration_events",
+     "collaboration_settings_for",
+     "ev",
+     "nomes",
+     "pares",
+     "por_pessoa",
+     "rede"
+    ]
+   },
+   "collaboration_purge": {
+    "args": "p_company_id uuid DEFAULT NULL",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_total integer := 0; v_apagadas integer; r record; v_dias integer; BEGIN FOR r IN SELECT c.id AS company_id FROM public.companies c WHERE p_company_id IS NULL OR c.id = p_company_id LOOP SELECT s.retention_days INTO v_dias FROM public.collaboration_settings_for(r.company_id) AS s; DELETE FROM public.collaboration_events e WHERE e.company_id = r.company_id AND e.occurred_at < now() - make_interval(days => COALESCE(v_dias, 180)); GET DIAGNOSTICS v_apagadas = ROW_COUNT; v_total := v_total + v_apagadas; END LOOP; RETURN v_total; END",
+    "raises": [],
+    "tables": [
+     "collaboration_events",
+     "collaboration_settings_for",
+     "companies",
+     "v_dias"
+    ]
+   },
+   "Args": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -83371,7 +84318,7 @@
     "raises": [],
     "tables": []
    },
-   "Args": {
+   "Returns": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -83794,6 +84741,10 @@
    {
     "file": "src/hooks/useGeofencingPage.ts",
     "limit": "50"
+   },
+   {
+    "file": "src/hooks/useIntegrationMining.ts",
+    "limit": "1"
    },
    {
     "file": "src/hooks/useIntegrations.ts",
@@ -86047,6 +86998,47 @@
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
+   },
+   "collaboration_connectors": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.user_in_company(auth.uid(), company_id)",
+     "authenticated: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "INSERT": [
+     "authenticated: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "UPDATE": [
+     "authenticated: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "DELETE": [
+     "authenticated: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ]
+   },
+   "collaboration_events": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.user_in_company(auth.uid(), company_id)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "collaboration_settings": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.user_in_company(auth.uid(), company_id)",
+     "authenticated: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "INSERT": [
+     "authenticated: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "UPDATE": [
+     "authenticated: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "DELETE": [
+     "authenticated: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ]
    },
    "companies": {
     "rls": "enabled",
@@ -88481,6 +89473,7 @@
    "supabase/functions/generate-report/index.ts",
    "supabase/functions/get-mapbox-token/index.ts",
    "supabase/functions/health-check/index.ts",
+   "supabase/functions/ingest-collaboration-event/index.ts",
    "supabase/functions/ingest-file-transfer/index.ts",
    "supabase/functions/live-view-agent/index.ts",
    "supabase/functions/live-view-authorize/index.ts",
@@ -88592,7 +89585,8 @@
    "supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql",
    "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
    "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql",
-   "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+   "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql",
+   "supabase/migrations/20261223140000_integration_mining.sql"
   ],
   "security_definer_fns": [
    "add_employee_points",
@@ -88612,6 +89606,10 @@
    "cleanup_old_edge_function_logs",
    "cleanup_rate_limit_logs",
    "cleanup_slack_dlq_old_items",
+   "collaboration_network",
+   "collaboration_people",
+   "collaboration_purge",
+   "collaboration_settings_for",
    "company_plan",
    "compute_company_finops",
    "consume_rate_limit",
@@ -88677,6 +89675,7 @@
    "health-check",
    "verify-report",
    "ingest-file-transfer",
+   "ingest-collaboration-event",
    "live-view-agent",
    "live-view-authorize",
    "pending-employee-violations",
@@ -91360,6 +92359,86 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "collaboration_connectors",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "collaboration_events",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "collaboration_settings",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "collaboration_connectors",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "collaboration_events",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "collaboration_settings",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "collaboration_settings_for",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "collaboration_network",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "collaboration_people",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "collaboration_purge",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261223140000_integration_mining.sql"
    }
   ],
   "guards": [
@@ -91456,7 +92535,10 @@
    "finops_monthly_snapshots",
    "company_rate_limit_overrides",
    "rate_limit_violations",
-   "attrition_risk_snapshots"
+   "attrition_risk_snapshots",
+   "collaboration_connectors",
+   "collaboration_events",
+   "collaboration_settings"
   ],
   "tenant_missing": [],
   "tenant_cov": 0.28,
@@ -92083,6 +93165,16 @@
    "produtos_espelho": [],
    "produto_tecnicas_espelho": [],
    "attrition_risk_snapshots": [],
+   "collaboration_connectors": [
+    "created_at",
+    "updated_at"
+   ],
+   "collaboration_events": [
+    "created_at"
+   ],
+   "collaboration_settings": [
+    "updated_at"
+   ],
    "_arquivo_gamification_leaderboard": [
     "updated_at"
    ],
@@ -93392,7 +94484,7 @@
    "`subscriptions.status` tem valores ['active', 'cancelled', 'inactive', 'past_due', 'trialing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "213/236 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
+   "216/239 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -97739,7 +98831,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 500,
+   "lines": 502,
    "exports": [
     "const AppSidebar"
    ],
@@ -101240,7 +102332,7 @@
   },
   "src/config/edge-functions.ts": {
    "path": "src/config/edge-functions.ts",
-   "lines": 92,
+   "lines": 97,
    "exports": [
     "interface EdgeFunctionEntry",
     "const EDGE_FUNCTIONS",
@@ -101292,7 +102384,7 @@
   },
   "src/constants/routes.ts": {
    "path": "src/constants/routes.ts",
-   "lines": 144,
+   "lines": 146,
    "exports": [
     "const ROUTES",
     "const generateRoute",
@@ -106179,6 +107271,94 @@
     "useUpdateWhitelistIP",
     "useDeleteWhitelistIP",
     "useCheckIPWhitelist"
+   ]
+  },
+  "src/hooks/useIntegrationMining.ts": {
+   "path": "src/hooks/useIntegrationMining.ts",
+   "lines": 270,
+   "exports": [
+    "type CollaborationProvider",
+    "interface ColaboracaoPar",
+    "interface ColaboracaoPessoa",
+    "interface CollaborationSettings",
+    "interface CollaborationConnector",
+    "const PROVIDER_LABEL",
+    "const PROVIDERS",
+    "function diaLocal",
+    "function janelaPadrao",
+    "function useCollaborationNetwork",
+    "function useCollaborationPeople",
+    "function useCollaborationSettings",
+    "function useSaveCollaborationSettings",
+    "function useCollaborationConnectors",
+    "function useSaveConnector",
+    "function useEmpresaDoUsuario",
+    "function grauDeColaboracao",
+    "function formatarMinutos"
+   ],
+   "tables": [
+    {
+     "table": "collaboration_settings",
+     "op": "upsert"
+    },
+    {
+     "table": "collaboration_connectors",
+     "op": "select"
+    },
+    {
+     "table": "collaboration_connectors",
+     "op": "select"
+    },
+    {
+     "table": "collaboration_connectors",
+     "op": "update"
+    },
+    {
+     "table": "collaboration_connectors",
+     "op": "insert"
+    },
+    {
+     "table": "user_companies",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "collaboration_connectors": [
+     "company_id",
+     "enabled",
+     "id",
+     "label",
+     "last_sync_at",
+     "provider",
+     "secret_ref"
+    ],
+    "user_companies": [
+     "company_id",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "collaboration_network",
+    "collaboration_people",
+    "collaboration_settings_for"
+   ],
+   "enums": [
+    {
+     "name": "CollaborationProvider",
+     "values": "slack | teams | jira | salesforce | o365"
+    }
+   ],
+   "hooks": [
+    "useCollaborationNetwork",
+    "useCollaborationPeople",
+    "useCollaborationSettings",
+    "useSaveCollaborationSettings",
+    "useCollaborationConnectors",
+    "useSaveConnector",
+    "useEmpresaDoUsuario"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/hooks/useIntegrations.ts": {
@@ -111247,7 +112427,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 11626,
+   "lines": 11808,
    "exports": [
     "type Json",
     "type Database",
@@ -114616,6 +115796,27 @@
     "setTimeout(finish, 6000);"
    ]
   },
+  "src/pages/admin/IntegrationMiningPage.tsx": {
+   "path": "src/pages/admin/IntegrationMiningPage.tsx",
+   "lines": 462,
+   "exports": [
+    "function IntegrationMiningPage"
+   ],
+   "html_constraints": [
+    {
+     "field": "retencao",
+     "rules": "type=number, min=7, max=3650"
+    },
+    {
+     "field": "minPar",
+     "rules": "min, type=number, min=1, max=1000, min"
+    }
+   ],
+   "percents": [
+    "Nenhum colaborador acima de 30% de interação fora do expediente.",
+    "aparece quem passa de 30% do tempo fora do expediente."
+   ]
+  },
   "src/pages/admin/IntegrationsHealthPage.tsx": {
    "path": "src/pages/admin/IntegrationsHealthPage.tsx",
    "lines": 599,
@@ -115394,7 +116595,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 759,
+   "lines": 771,
    "exports": [
     "const AppRoutes"
    ],
@@ -115938,6 +117139,12 @@
     },
     {
      "path": "ROUTES.ADMIN_PROCESS_MINING",
+     "component": "AdminGuard",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "ROUTES.ADMIN_INTEGRATION_MINING",
      "component": "AdminGuard",
      "guard": "",
      "roles": []
@@ -118490,6 +119697,31 @@
     "useEmployeeStats queries geofence_violations",
     "useEmployeeStats calculates productivity from active/idle time",
     "useEmployeeStats counts unique active days"
+   ]
+  },
+  "src/test/integration-mining-wiring.test.ts": {
+   "path": "src/test/integration-mining-wiring.test.ts",
+   "lines": 93,
+   "is_test": true,
+   "rpc": [
+    "collaboration_network",
+    "collaboration_people",
+    "collaboration_settings_for"
+   ],
+   "rule_comments": [
+    "Uma call de tres pessoas nao pode virar tres calls: a duracao entra uma"
+   ],
+   "tests": [
+    "mineracao de integracoes",
+    "guarda a aresta entre pessoas, nunca o conteudo da mensagem",
+    "o token da ferramenta nunca entra na tabela",
+    "webhook reentregue nao duplica a aresta",
+    "tempo de call e somado por aresta, nao por participante",
+    "RPCs leem o limiar da configuracao da empresa",
+    "purga respeita a retencao configurada",
+    "RLS: leitura por empresa e escrita so admin",
+    "a tela usa as RPCs e os tipos gerados existem",
+    "a pagina esta roteada, no menu e protegida por AdminGuard"
    ]
   },
   "src/test/integrations-health-edges.test.tsx": {
@@ -127180,6 +128412,80 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/ingest-collaboration-event/collaborationEventRules.ts": {
+   "path": "supabase/functions/ingest-collaboration-event/collaborationEventRules.ts",
+   "lines": 45,
+   "exports": [
+    "function normalizarParticipantes",
+    "function validarEvento"
+   ],
+   "doc": "Regras puras da entrada de colaboracao. Ficam fora do `index.ts` para o teste de comportamento exercitar a mesma funcao que roda em producao.",
+   "calc_fns": [
+    {
+     "name": "validarEvento",
+     "params": "payload: unknown, proibidos: string[]",
+     "body": "const alvo = new Set(proibidos.map((c) => c.toLowerCase())); const pilha: { valor: unknown; caminho: string }[] = [{ valor: payload, caminho: \"\" }]; const vistos = new Set<unknown>(); while (pilha.length > 0) { const { valor, caminho } = pilha.pop()!; if (valor === null || typeof valor !== \"object\") continue; if (vistos.has(valor)) continue; vistos.add(valor); for (const [chave, filho] of Object.entries(valor as Record<string, unknown>)) { const aqui = caminho ? `${caminho}.${chave}` : chave; if …"
+    }
+   ]
+  },
+  "supabase/functions/ingest-collaboration-event/collaborationEventRules_test.ts": {
+   "path": "supabase/functions/ingest-collaboration-event/collaborationEventRules_test.ts",
+   "lines": 65,
+   "errors": [
+    "${msg}: esperado ${JSON.stringify(esperado)}, veio ${JSON.stringify(actual)}"
+   ]
+  },
+  "supabase/functions/ingest-collaboration-event/index.ts": {
+   "path": "supabase/functions/ingest-collaboration-event/index.ts",
+   "lines": 263,
+   "tables": [
+    {
+     "table": "collaboration_connectors",
+     "op": "select"
+    },
+    {
+     "table": "collaboration_events",
+     "op": "select,upsert"
+    },
+    {
+     "table": "collaboration_connectors",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "collaboration_connectors": [
+     "company_id",
+     "enabled",
+     "id",
+     "provider",
+     "secret_ref"
+    ],
+    "collaboration_events": [
+     "id"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "zod": [
+    {
+     "name": "EventSchema",
+     "kind": "object",
+     "body": "{ provider: z.enum(PROVIDERS), channel_kind: z.enum(CHANNEL_KINDS).default(\"message\"), channel_ref: z.string().trim().max(200).optional(), participants: z .array(z.string().trim().min(1).max(200)) .min(1, \"participants precisa ter ao menos uma pessoa\") .max(200), subject_hash: z .string() .regex(/^[a-f0-9]{64}$/i, \"subject_hash deve ser SHA-256 hexadecimal\") .optional(), occurred_at: z.string().datetime(), duration_min: z .number() .int() .min(0) .max(24 * 60) .optional(), external_id: z.string().trim().max(300).optional(), metadata: z.record(z.unknown()).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "BodySchema",
+     "kind": "object",
+     "body": "{ events: z.array(EventSchema).min(1).max(100), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/ingest-file-transfer/dlpTransferRules.ts": {
    "path": "supabase/functions/ingest-file-transfer/dlpTransferRules.ts",
    "lines": 142,
@@ -133219,13 +134525,41 @@
    "path": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql",
    "lines": 42,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261223140000_integration_mining.sql": {
+   "path": "supabase/migrations/20261223140000_integration_mining.sql",
+   "lines": 458,
+   "uses_service_role": true
   }
  },
  "git": {
-  "sha": "c8a27670b4cfd8feedd3ec439dd1cb08684a8299",
+  "sha": "ce01a606743c260d7c42b4d8b04618ab9ee2a997",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "ce01a6067",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): mineracao de integracoes sem ler conteudo (#861)",
+    "files": [
+     "docs/GAP_ANALYSIS_ENTERPRISE.md",
+     "scripts/ci/edge-gate-baseline.json",
+     "src/components/AppSidebar.tsx",
+     "src/config/edge-functions.ts",
+     "src/constants/routes.ts",
+     "src/hooks/useIntegrationMining.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/admin/IntegrationMiningPage.tsx",
+     "src/routes/AppRoutes.tsx",
+     "src/test/integration-mining-wiring.test.ts",
+     "supabase/config.toml",
+     "supabase/functions/ingest-collaboration-event/collaborationEventRules.ts",
+     "supabase/functions/ingest-collaboration-event/collaborationEventRules_test.ts",
+     "supabase/functions/ingest-collaboration-event/index.ts",
+     "supabase/migrations/20261223140000_integration_mining.sql"
+    ]
+   },
    {
     "sha": "c8a27670b",
     "date": "2026-12-24",
@@ -134132,34 +135466,24 @@
      "scripts/sql-tests/limpezas-fora-da-agenda.sql",
      "supabase/migrations/20261221120000_limpezas_automaticas_fora_da_agenda.sql"
     ]
-   },
-   {
-    "sha": "ac6ed5e9c",
-    "date": "2026-12-21",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump the test group with 2 updates (#826)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "package-lock.json",
-    6
-   ],
-   [
-    "package.json",
-    6
+    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    5
    ],
    [
     "scripts/ci/prettier-baseline.json",
     5
    ],
    [
-    "docs/GAP_ANALYSIS_ENTERPRISE.md",
-    4
+    "package-lock.json",
+    5
+   ],
+   [
+    "package.json",
+    5
    ],
    [
     "src/components/map/OsmMap.tsx",
@@ -134168,6 +135492,10 @@
    [
     "docs/pendencias/_linha-de-base.md",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "scripts/ci/eslint-baseline.json",
@@ -134202,27 +135530,23 @@
     2
    ],
    [
-    "src/components/AttritionRiskCard.tsx",
+    "scripts/ci/edge-gate-baseline.json",
     1
    ],
    [
-    "src/components/BehaviorPatternsPanel.tsx",
+    "src/components/AppSidebar.tsx",
     1
    ],
    [
-    "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
+    "src/config/edge-functions.ts",
     1
    ],
    [
-    "src/hooks/useBehaviorPatterns.ts",
+    "src/constants/routes.ts",
     1
    ],
    [
-    "supabase/functions/_shared/attrition.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/attrition_test.ts",
+    "src/hooks/useIntegrationMining.ts",
     1
    ]
   ]
