@@ -14,6 +14,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { CAPTURES_BUCKET, isAbsoluteUrl } from '@/hooks/useScreenshots';
+import { useFeature } from '@/lib/feature-flags/provider';
 
 /**
  * Lia a tabela `session_recordings` — e nenhuma edge function, nenhum código
@@ -52,6 +53,9 @@ async function resolverUrl(bruto: string): Promise<string> {
 }
 
 export const LiveViewCard = memo(() => {
+  // Flag realTimeUpdates liga/desliga a assinatura do canal. Antes ela nao tinha
+  // consumidor nenhum: o painel gravava no banco e a tela ignorava.
+  const { enabled: realTimeUpdates } = useFeature('realTimeUpdates');
   const [employees, setEmployees] = useState<string[]>([]);
   const [selectedEmployee, setSelectedEmployee] = useState<string>('');
   const [latestScreenshot, setLatestScreenshot] = useState<CapturaExibida | null>(null);
@@ -106,6 +110,7 @@ export const LiveViewCard = memo(() => {
 
   // Subscribe to real-time updates
   useEffect(() => {
+    if (!realTimeUpdates) return;
     if (!selectedEmployee) return;
 
     const channel = supabase
@@ -132,7 +137,7 @@ export const LiveViewCard = memo(() => {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [selectedEmployee]);
+  }, [selectedEmployee, realTimeUpdates]);
 
   const timeSinceUpdate = latestScreenshot
     ? Math.round((Date.now() - new Date(latestScreenshot.captured_at).getTime()) / 1000)
