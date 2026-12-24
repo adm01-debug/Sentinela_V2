@@ -11315,6 +11315,30 @@ export type Database = {
           apagados: number;
         }[];
       };
+      collaboration_sentiment: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          cobertura: number;
+          confiavel: boolean;
+          eventos: number;
+          eventos_periodo: number;
+          media: number;
+          melhor_evento: number;
+          pessoa: string;
+          pior_evento: number;
+          tom: string;
+        }[];
+      };
+      collaboration_sentiment_daily: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          criticos: number;
+          dia: string;
+          eventos: number;
+          media: number;
+          tensos: number;
+        }[];
+      };
       collaboration_settings_for: {
         Args: { _company_id: string };
         Returns: {

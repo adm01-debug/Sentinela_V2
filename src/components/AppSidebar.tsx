@@ -30,6 +30,7 @@ import {
   Key,
   Webhook,
   MessageSquare,
+  MessageSquareHeart,
   Brain,
   FolderKanban,
   Timer,
@@ -219,6 +220,11 @@ const navSections: NavSection[] = [
       { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
       { icon: Network, labelKey: "Mineracao de Integracoes", path: "/admin/integration-mining" },
       { icon: HeartPulse, labelKey: "Coaching e Nudges", path: "/admin/coaching" },
+      {
+        icon: MessageSquareHeart,
+        labelKey: "Sentimento das Comunicacoes",
+        path: "/admin/sentiment",
+      },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,
