@@ -93,6 +93,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
     label: "Coaching e nudges",
   },
   { name: "stix-taxii", group: "Integracoes", label: "Indicadores STIX/TAXII" },
+  { name: "edr-sync", group: "Integracoes", label: "Consoles EDR/XDR" },
 ];
 
 export const EDGE_FUNCTION_NAMES = EDGE_FUNCTIONS.map((fn) => fn.name);

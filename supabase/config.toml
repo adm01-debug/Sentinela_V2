@@ -102,6 +102,8 @@ verify_jwt = false
 verify_jwt = true
 [functions.stix-taxii]
 verify_jwt = true
+[functions.edr-sync]
+verify_jwt = true
 [functions.slack-dlq-bulk-replay]
 verify_jwt = true
 [functions.slack-dlq-replay]
