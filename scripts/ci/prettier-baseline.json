@@ -386,7 +386,6 @@
     "src/hooks/useGamification.ts",
     "src/hooks/useGeofenceDashboardStats.ts",
     "src/hooks/useGeofenceViolations.ts",
-    "src/hooks/useGeofencingPage.ts",
     "src/hooks/useGlobalShortcuts.ts",
     "src/hooks/useInternetAccessPage.ts",
     "src/hooks/useIPWhitelist.ts",
