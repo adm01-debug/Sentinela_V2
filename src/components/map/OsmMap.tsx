@@ -49,6 +49,8 @@ interface OsmMapProps {
   ariaLabel?: string;
   tileUrl?: string;
   areas?: OsmMapArea[];
+  /** Clique/toque no mapa, com a coordenada geografica do ponto tocado. */
+  onMapClick?: (latitude: number, longitude: number) => void;
 }
 
 const TONE_CLASS: Record<NonNullable<OsmMapMarker["tone"]>, string> = {
@@ -169,6 +171,7 @@ export function OsmMap({
   ariaLabel = "Mapa",
   tileUrl = DEFAULT_TILE_URL,
   areas,
+  onMapClick,
 }: OsmMapProps) {
   const validMarkers = useMemo(
     () => markers.filter((marker) => isValidCoordinate(marker.latitude, marker.longitude)),
@@ -288,7 +291,9 @@ export function OsmMap({
     dragRef.current = null;
   };
 
-  if (validMarkers.length === 0) {
+  // Uma cerca sem ninguem dentro tem de aparecer: o vazio e "nada a mostrar",
+  // nao "nada para desenhar".
+  if (validMarkers.length === 0 && !hasAreas) {
     return (
       <div
         className={cn(
