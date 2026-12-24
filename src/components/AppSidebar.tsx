@@ -26,6 +26,7 @@ import {
   HeartPulse,
   Network,
   RefreshCw,
+  Boxes,
   Download,
   Key,
   Webhook,
@@ -225,6 +226,7 @@ const navSections: NavSection[] = [
         labelKey: "Sentimento das Comunicacoes",
         path: "/admin/sentiment",
       },
+      { icon: Boxes, labelKey: "Integracao EDR/XDR", path: "/admin/edr" },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,
