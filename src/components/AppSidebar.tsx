@@ -23,6 +23,7 @@ import {
   MapPin,
   Clock,
   Route,
+  HeartPulse,
   Network,
   RefreshCw,
   Download,
