@@ -1,0 +1,866 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "git": {
+  "commit": "2205b0d22802a3092e25807e1dee3ac9a16c1159",
+  "branch": "main",
+  "data_commit": "2026-12-08T11:04:47-03:00",
+  "remote": "https://github.com/adm01-debug/Sentinela_V2",
+  "ultimos_commits": [
+   {
+    "sha": "2205b0d22",
+    "data": "2026-12-08",
+    "assunto": "fix(db): normaliza departamento dos funcionarios"
+   },
+   {
+    "sha": "2405314cb",
+    "data": "2026-12-08",
+    "assunto": "chore(ci): fixa todas as actions em SHA completo (destrava o CI do repo) (#552)"
+   },
+   {
+    "sha": "dc0f25a79",
+    "data": "2026-12-06",
+    "assunto": "fix(sync): destravar o deploy e corrigir o espelho das 3 fontes (#547)"
+   },
+   {
+    "sha": "b1e900ce4",
+    "data": "2026-12-06",
+    "assunto": "feat(sync): espelhar Singu, Departamento Pessoal e Promo Gifts (#546)"
+   },
+   {
+    "sha": "0b37bc873",
+    "data": "2026-12-06",
+    "assunto": "test(hooks): cobrir useDebounce, useLocalStorage, useForm e usePagination (#545)"
+   },
+   {
+    "sha": "231aeb790",
+    "data": "2026-12-06",
+    "assunto": "feat(desktop): empacotar e inicializar o agente no macOS e no Linux (#534)"
+   },
+   {
+    "sha": "c60e8714a",
+    "data": "2026-12-06",
+    "assunto": "docs: troubleshooting do agente macOS/Linux (Gatekeeper, AppImage, deb) (#544)"
+   },
+   {
+    "sha": "800360d20",
+    "data": "2026-12-06",
+    "assunto": "feat(seguranca): aviso de inatividade e auto-logout da sessao ligados (#543)"
+   },
+   {
+    "sha": "6bebfeab9",
+    "data": "2026-12-06",
+    "assunto": "fix: ligar feature flags do banco, detalhe de funcionario, screenshot, violacao e live view (#542)"
+   },
+   {
+    "sha": "3bfa8323b",
+    "data": "2026-12-06",
+    "assunto": "chore(ci): atualizar supabase/setup-cli para v3 e action-gh-release para v3 (#538)"
+   },
+   {
+    "sha": "e779cbc7d",
+    "data": "2026-12-06",
+    "assunto": "feat(desktop): gerar e publicar o instalador de cada sistema no CI (#533)"
+   },
+   {
+    "sha": "6cfecdeea",
+    "data": "2026-12-06",
+    "assunto": "feat(dlp): OCR em nuvem quando o local não lê a captura (#536)"
+   },
+   {
+    "sha": "cfa1c1dbc",
+    "data": "2026-12-05",
+    "assunto": "docs(agentes): alinhar refs de projeto e estado do build do agente (#539)"
+   },
+   {
+    "sha": "90b010815",
+    "data": "2026-12-05",
+    "assunto": "chore(deps): atualizacao semanal com Prettier 3.10.2 e baseline do ratchet (#541)"
+   },
+   {
+    "sha": "bf42d32f5",
+    "data": "2026-12-05",
+    "assunto": "feat(telemetria): OCR do agente chega ao banco e aparece no monitoramento (#537)"
+   },
+   {
+    "sha": "cfad25d6e",
+    "data": "2026-12-05",
+    "assunto": "feat(feedback): ligar o formulario de feedback no menu da conta (#528)"
+   },
+   {
+    "sha": "3d184aa2e",
+    "data": "2026-12-05",
+    "assunto": "feat: trilha de auditoria oficial, painel de seguranca e busca padronizada (#531)"
+   },
+   {
+    "sha": "819b4aa9b",
+    "data": "2026-12-05",
+    "assunto": "fix(ui): expor os componentes de carregamento no barril do ui (#529)"
+   },
+   {
+    "sha": "6b1911b39",
+    "data": "2026-12-05",
+    "assunto": "chore(filters): remover mock morto do useSavedFilters (#530)"
+   },
+   {
+    "sha": "9260aff7f",
+    "data": "2026-12-05",
+    "assunto": "feat(admin): registrar em audit_logs quem foi removido da conta (#526)"
+   },
+   {
+    "sha": "f44c0d29e",
+    "data": "2026-12-05",
+    "assunto": "feat(users): exportar a lista de usuarios em CSV (#522)"
+   },
+   {
+    "sha": "fd7d04fb7",
+    "data": "2026-12-05",
+    "assunto": "fix(security): tirar dominio de terceiro da CSP (#523)"
+   },
+   {
+    "sha": "e6689fea6",
+    "data": "2026-12-05",
+    "assunto": "fix(ui): trocar stubs de erro e carregamento por componentes reais (#525)"
+   },
+   {
+    "sha": "e1f1992d5",
+    "data": "2026-12-05",
+    "assunto": "fix(app): mostrar erro amigavel no boundary global em vez de detalhe tecnico (#524)"
+   },
+   {
+    "sha": "f5c5bcf77",
+    "data": "2026-12-05",
+    "assunto": "feat(screenshots): trilha de navegacao na tela de detalhe da captura (#519)"
+   }
+  ],
+  "arquivos_mudados_7d": 450,
+  "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 56
+   },
+   {
+    "pasta": "src/pages/admin",
+    "mudancas": 44
+   },
+   {
+    "pasta": "src/routes/AppRoutes.tsx",
+    "mudancas": 44
+   },
+   {
+    "pasta": "desktop-agent/src/services",
+    "mudancas": 36
+   },
+   {
+    "pasta": "src/pages/__tests__",
+    "mudancas": 34
+   },
+   {
+    "pasta": "src/components/AppSidebar.tsx",
+    "mudancas": 33
+   },
+   {
+    "pasta": "docs/pendencias/_linha-de-base.md",
+    "mudancas": 29
+   },
+   {
+    "pasta": "scripts/ci/eslint-baseline.json",
+    "mudancas": 28
+   },
+   {
+    "pasta": "src/i18n/locales",
+    "mudancas": 27
+   },
+   {
+    "pasta": "package-lock.json",
+    "mudancas": 25
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 25
+   },
+   {
+    "pasta": ".github/workflows/deploy.yml",
+    "mudancas": 24
+   },
+   {
+    "pasta": "scripts/ci/prettier-baseline.json",
+    "mudancas": 24
+   },
+   {
+    "pasta": ".github/workflows/ci.yml",
+    "mudancas": 23
+   },
+   {
+    "pasta": "package.json",
+    "mudancas": 21
+   }
+  ],
+  "arquivos_mais_mudados_90d": [
+   {
+    "arquivo": "src/routes/AppRoutes.tsx",
+    "mudancas": 44
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 35
+   },
+   {
+    "arquivo": "src/components/AppSidebar.tsx",
+    "mudancas": 33
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 32
+   },
+   {
+    "arquivo": "docs/pendencias/_linha-de-base.md",
+    "mudancas": 29
+   },
+   {
+    "arquivo": "scripts/ci/eslint-baseline.json",
+    "mudancas": 28
+   },
+   {
+    "arquivo": ".github/workflows/deploy.yml",
+    "mudancas": 24
+   },
+   {
+    "arquivo": "scripts/ci/prettier-baseline.json",
+    "mudancas": 24
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 23
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "src/constants/routes.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/desktop-build.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "desktop-agent/src/main.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/prod-readiness.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/lint.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/release.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/update-deps.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/ci/deno-check-baseline.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/_shared/auth.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/delete-user-data/index.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/config/edge-functions.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/__tests__/Dashboard.test.tsx",
+    "mudancas": 7
+   }
+  ],
+  "autores_30d": [
+   {
+    "autor": "adm01-debug",
+    "commits": 412
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 20
+   },
+   {
+    "autor": "github-actions[bot]",
+    "commits": 6
+   }
+  ]
+ },
+ "contagens": {
+  "arquivos_total": 2143,
+  "arquivos_codigo": 1613,
+  "linhas_codigo": 207127,
+  "rotas": 79,
+  "rotas_http_backend": 12,
+  "vistas_por_id": 0,
+  "itens_menu": 0,
+  "modulos": 68,
+  "componentes": 485,
+  "hooks": 548,
+  "edge_functions": 57,
+  "tabelas": 213,
+  "migrations": 166,
+  "cron_jobs": 5,
+  "testes": 193,
+  "workflows": 14,
+  "scripts": 50,
+  "docs_md": 179
+ },
+ "por_pasta": {
+  "benchmarks/api-performance.ts": {
+   "arquivos": 1,
+   "linhas": 2
+  },
+  "benchmarks/bundle-size.ts": {
+   "arquivos": 1,
+   "linhas": 2
+  },
+  "benchmarks/render-performance.ts": {
+   "arquivos": 1,
+   "linhas": 2
+  },
+  "commitlint.config.cjs": {
+   "arquivos": 1,
+   "linhas": 13
+  },
+  "desktop-agent/electron.vite.config.ts": {
+   "arquivos": 1,
+   "linhas": 49
+  },
+  "desktop-agent/src": {
+   "arquivos": 37,
+   "linhas": 5066
+  },
+  "desktop-agent/vitest.config.ts": {
+   "arquivos": 1,
+   "linhas": 14
+  },
+  "docs/source": {
+   "arquivos": 1,
+   "linhas": 11
+  },
+  "e2e/a11y.spec.ts": {
+   "arquivos": 1,
+   "linhas": 58
+  },
+  "e2e/auth.spec.ts": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "e2e/forgot-password.spec.ts": {
+   "arquivos": 1,
+   "linhas": 32
+  },
+  "e2e/not-found.spec.ts": {
+   "arquivos": 1,
+   "linhas": 17
+  },
+  "e2e/verify-report.spec.ts": {
+   "arquivos": 1,
+   "linhas": 41
+  },
+  "eslint.config.js": {
+   "arquivos": 1,
+   "linhas": 76
+  },
+  "lint-staged.config.cjs": {
+   "arquivos": 1,
+   "linhas": 6
+  },
+  "playwright.config.ts": {
+   "arquivos": 1,
+   "linhas": 36
+  },
+  "public/push-sw.js": {
+   "arquivos": 1,
+   "linhas": 49
+  },
+  "public/sw-enhanced.js": {
+   "arquivos": 1,
+   "linhas": 128
+  },
+  "public/sw.js": {
+   "arquivos": 1,
+   "linhas": 11
+  },
+  "release.config.js": {
+   "arquivos": 1,
+   "linhas": 11
+  },
+  "scripts/ai-context": {
+   "arquivos": 3,
+   "linhas": 1458
+  },
+  "scripts/ci": {
+   "arquivos": 23,
+   "linhas": 5994
+  },
+  "scripts/generate-audit-pdf.js": {
+   "arquivos": 1,
+   "linhas": 21
+  },
+  "scripts/generate-vapid-keys.ts": {
+   "arquivos": 1,
+   "linhas": 37
+  },
+  "scripts/inventario": {
+   "arquivos": 2,
+   "linhas": 165
+  },
+  "scripts/lib": {
+   "arquivos": 2,
+   "linhas": 231
+  },
+  "seed/generate_time_entries.cjs": {
+   "arquivos": 1,
+   "linhas": 65
+  },
+  "src/App.tsx": {
+   "arquivos": 1,
+   "linhas": 19
+  },
+  "src/components": {
+   "arquivos": 389,
+   "linhas": 45041
+  },
+  "src/config": {
+   "arquivos": 1,
+   "linhas": 90
+  },
+  "src/constants": {
+   "arquivos": 7,
+   "linhas": 294
+  },
+  "src/data": {
+   "arquivos": 4,
+   "linhas": 100
+  },
+  "src/guards": {
+   "arquivos": 2,
+   "linhas": 164
+  },
+  "src/helpers": {
+   "arquivos": 2,
+   "linhas": 24
+  },
+  "src/hooks": {
+   "arquivos": 512,
+   "linhas": 41068
+  },
+  "src/i18n": {
+   "arquivos": 1,
+   "linhas": 49
+  },
+  "src/integrations": {
+   "arquivos": 4,
+   "linhas": 9353
+  },
+  "src/layouts": {
+   "arquivos": 2,
+   "linhas": 112
+  },
+  "src/lib": {
+   "arquivos": 44,
+   "linhas": 3237
+  },
+  "src/main.tsx": {
+   "arquivos": 1,
+   "linhas": 28
+  },
+  "src/pages": {
+   "arquivos": 136,
+   "linhas": 35664
+  },
+  "src/providers": {
+   "arquivos": 10,
+   "linhas": 606
+  },
+  "src/routes": {
+   "arquivos": 1,
+   "linhas": 749
+  },
+  "src/services": {
+   "arquivos": 7,
+   "linhas": 586
+  },
+  "src/stores": {
+   "arquivos": 34,
+   "linhas": 2547
+  },
+  "src/test": {
+   "arquivos": 127,
+   "linhas": 22081
+  },
+  "src/types": {
+   "arquivos": 57,
+   "linhas": 5747
+  },
+  "src/utils": {
+   "arquivos": 65,
+   "linhas": 5464
+  },
+  "src/validators": {
+   "arquivos": 1,
+   "linhas": 180
+  },
+  "supabase/functions": {
+   "arquivos": 115,
+   "linhas": 20186
+  },
+  "vite.config.ts": {
+   "arquivos": 1,
+   "linhas": 97
+  }
+ },
+ "maiores_arquivos": [
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "linhas": 9282
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linhas": 924
+  },
+  {
+   "arquivo": "src/pages/ViolationsPage.tsx",
+   "linhas": 857
+  },
+  {
+   "arquivo": "src/pages/ProjectsPage.tsx",
+   "linhas": 751
+  },
+  {
+   "arquivo": "src/routes/AppRoutes.tsx",
+   "linhas": 749
+  },
+  {
+   "arquivo": "src/components/ui/sidebar.tsx",
+   "linhas": 733
+  },
+  {
+   "arquivo": "src/pages/admin/SsoSettingsPage.tsx",
+   "linhas": 714
+  },
+  {
+   "arquivo": "src/pages/admin/SIEMPage.tsx",
+   "linhas": 708
+  },
+  {
+   "arquivo": "src/pages/admin/MobileMonitoringPage.tsx",
+   "linhas": 684
+  },
+  {
+   "arquivo": "scripts/ci/lint-ratchet.mjs",
+   "linhas": 661
+  },
+  {
+   "arquivo": "src/pages/admin/DisputeEscalationAuditPage.tsx",
+   "linhas": 654
+  },
+  {
+   "arquivo": "supabase/functions/scim-v2/index.ts",
+   "linhas": 650
+  },
+  {
+   "arquivo": "src/hooks/useComplianceFrameworks.ts",
+   "linhas": 645
+  },
+  {
+   "arquivo": "src/components/ScreenCapturesCard.tsx",
+   "linhas": 621
+  },
+  {
+   "arquivo": "src/pages/admin/MitreMappingPage.tsx",
+   "linhas": 614
+  },
+  {
+   "arquivo": "desktop-agent/src/main.ts",
+   "linhas": 610
+  },
+  {
+   "arquivo": "src/hooks/useSIEMPage.ts",
+   "linhas": 604
+  },
+  {
+   "arquivo": "src/pages/admin/RateLimitDashboardPage.tsx",
+   "linhas": 601
+  },
+  {
+   "arquivo": "src/hooks/useMitreMappingPage.ts",
+   "linhas": 586
+  },
+  {
+   "arquivo": "src/components/security/IPWhitelistManager.tsx",
+   "linhas": 582
+  },
+  {
+   "arquivo": "src/utils/violationsPdf.ts",
+   "linhas": 572
+  },
+  {
+   "arquivo": "src/pages/admin/IntegrationsHealthPage.tsx",
+   "linhas": 563
+  },
+  {
+   "arquivo": "scripts/ci/deno-check-ratchet.mjs",
+   "linhas": 562
+  },
+  {
+   "arquivo": "src/pages/Auth.tsx",
+   "linhas": 561
+  },
+  {
+   "arquivo": "src/pages/WorkSchedulesPage.tsx",
+   "linhas": 541
+  }
+ ],
+ "qualidade": {
+  "any": 156,
+  "console_log": 86,
+  "ts_ignore": 0,
+  "eslint_disable": 1,
+  "todos": 8,
+  "arquivos_acima_500_linhas": 32
+ },
+ "todos": [
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linha": 188,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(line); if (m) todos.push({ linha: ln, tipo: m[1], text"
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linha": 222,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(l); return m ? { linha: i + 1, tipo: m[1], texto: m[2]"
+  },
+  {
+   "arquivo": "src/providers/AuthProvider.tsx",
+   "linha": 127,
+   "tipo": "TODO",
+   "texto": "admin era rebaixado para 'user' na UI (AdminGuard -> /dashboard)."
+  },
+  {
+   "arquivo": "src/test/gap-audit.test.ts",
+   "linha": 100,
+   "tipo": "TODO",
+   "texto": "stubs\", async () => {"
+  },
+  {
+   "arquivo": "src/test/gap-audit.test.ts",
+   "linha": 103,
+   "tipo": "TODO",
+   "texto": "\");"
+  },
+  {
+   "arquivo": "src/test/improvements-verification.test.ts",
+   "linha": 664,
+   "tipo": "TODO",
+   "texto": "\");"
+  },
+  {
+   "arquivo": "supabase/functions/_shared/behavioralFeatures.ts",
+   "linha": 173,
+   "tipo": "TODO",
+   "texto": "evento"
+  },
+  {
+   "arquivo": "supabase/functions/agent-collector/index.ts",
+   "linha": 460,
+   "tipo": "TODO",
+   "texto": "tipo de"
+  }
+ ],
+ "alertas": {
+  "rotas_sem_arquivo": [],
+  "componentes_ambiguos": [],
+  "menu_sem_destino": [],
+  "edges_orfas": [
+   "agent-collector",
+   "mcp-query",
+   "mobile-collector",
+   "notify-dispute-decision",
+   "rate-limit-logs",
+   "sync-fonte-externa",
+   "validate-agent-key"
+  ],
+  "edges_chamadas_sem_pasta": [
+   "_gate"
+  ],
+  "tabelas_sem_rls": [],
+  "tabelas_usadas_sem_definicao": [
+   "carriers",
+   "contacts",
+   "product_print_positions",
+   "suppliers",
+   "v_products_complete",
+   "vw_colaboradores_completo"
+  ],
+  "tabelas_com_drift_migration_vs_types": [
+   "audit_logs",
+   "badges",
+   "click_logs",
+   "employee_points",
+   "geofence_violations",
+   "keystroke_logs",
+   "mobile_devices",
+   "monitoring_settings",
+   "points_history",
+   "policy_acknowledgments",
+   "productivity_logs",
+   "role_permissions",
+   "saved_filters",
+   "screen_captures",
+   "user_roles",
+   "webhooks"
+  ],
+  "rpcs_sem_definicao": [],
+  "componentes_orfaos": [
+   "src/components/Cards.tsx",
+   "src/components/Cards/StatsCard.tsx",
+   "src/components/dashboard/DashboardSkeleton.tsx",
+   "src/components/dashboard/heatmaps.tsx",
+   "src/components/dashboard/NotificationsWidget.tsx",
+   "src/components/dashboard/QuickTasksWidget.tsx",
+   "src/components/dashboard/RecentActivityWidget.tsx",
+   "src/components/dashboard/SystemStatusWidget.tsx",
+   "src/components/dashboard/UpcomingEventsWidget.tsx",
+   "src/components/DashboardSkeleton.tsx",
+   "src/components/data-display/DataCalendar.tsx",
+   "src/components/data-display/DataKanban.tsx",
+   "src/components/data-display/DataTimeline.tsx",
+   "src/components/data-display/DataTree.tsx",
+   "src/components/forms/index.tsx",
+   "src/components/LoadingState.tsx",
+   "src/components/NavLink.tsx",
+   "src/components/security/SecurityAuditLog.tsx",
+   "src/components/SuspenseWrapper.tsx",
+   "src/components/ui/a11y-button.tsx",
+   "src/components/ui/a11y-input.tsx",
+   "src/components/ui/Cards.tsx",
+   "src/components/ui/Combobox.tsx",
+   "src/components/ui/data-display.tsx",
+   "src/components/ui/Dropdown.tsx",
+   "src/components/ui/FormItem.tsx",
+   "src/components/ui/FormMessage.tsx",
+   "src/components/ui/GridList.tsx",
+   "src/components/ui/IconBadge.tsx",
+   "src/components/ui/InfiniteScrollList.tsx",
+   "src/components/ui/InfoCard.tsx",
+   "src/components/ui/loading.tsx",
+   "src/components/ui/MetricTrend.tsx",
+   "src/components/ui/Modal.tsx",
+   "src/components/ui/Overlay.tsx",
+   "src/components/ui/PageContainer.tsx",
+   "src/components/ui/Radio.tsx",
+   "src/components/ui/responsive.tsx",
+   "src/components/ui/Spinner.tsx",
+   "src/components/ui/Text.tsx",
+   "src/components/ui/TimePicker.tsx",
+   "src/components/ui/toaster.tsx",
+   "src/components/ui/TreeView.tsx",
+   "src/components/ui/VirtualizedList.tsx",
+   "src/components/user/UserMenu.tsx",
+   "src/hooks/useSkipLinks.tsx",
+   "src/providers/index.tsx"
+  ],
+  "componentes_com_nome_duplicado": [
+   "AnalyticsProvider",
+   "AppProviders",
+   "AvatarGroup",
+   "Breadcrumb",
+   "BreadcrumbItem",
+   "Breadcrumbs",
+   "Card",
+   "CardContent",
+   "CardDescription",
+   "CardHeader",
+   "CardTitle",
+   "ChartLegend",
+   "ChartTooltipContent",
+   "CircularProgress",
+   "Column",
+   "ConnectionStatus",
+   "DashboardSkeleton",
+   "EmptyState",
+   "FeatureFlagsProvider",
+   "FormItem",
+   "FormMessage",
+   "InfoCard",
+   "KanbanCard",
+   "KanbanColumn",
+   "LoadingOverlay",
+   "MonitoringPoliciesPage",
+   "PageHeader",
+   "PageLoading",
+   "PasswordStrengthMeter",
+   "QueryProvider",
+   "RadioGroup",
+   "RadioGroupItem",
+   "SearchInput",
+   "SectionHeader",
+   "SecurityPostureCard",
+   "SecurityScore",
+   "Skeleton",
+   "SkeletonCard",
+   "Sparkline",
+   "Spinner",
+   "StatCard",
+   "StatsCard",
+   "ThemeProvider",
+   "Toaster",
+   "TreeNode",
+   "UserAvatar",
+   "VirtualList"
+  ],
+  "scripts_orfaos": [
+   "scripts/generate-vapid-keys.ts",
+   "scripts/release.sh",
+   "scripts/sql-tests/departamento-normalizado.sql"
+  ],
+  "env_usadas_nao_declaradas": [
+   "DEV",
+   "MODE",
+   "PROD",
+   "TZ",
+   "VITE_API_URL",
+   "VITE_SENTRY_DSN",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_SUPABASE_URL",
+   "VITE_VAPID_PUBLIC_KEY"
+  ],
+  "ciclos_de_import": 3,
+  "possiveis_segredos_no_codigo": [
+   "scripts/ai-context/cenarios.mjs:102"
+  ]
+ },
+ "erros_do_gerador": []
+}
