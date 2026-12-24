@@ -268,19 +268,30 @@ serve(async (req) => {
     });
 
     const risk = riskFrom(attrition);
+<<<<<<< HEAD
     // Grava sempre que ha colaborador identificado e empresa conhecida: sem
     // historico, a analise de hoje nao conversa com a de ontem. Chamador
     // interno (service_role) nao tem empresa para carimbar o snapshot.
     if (employeeName && empresaDoChamador) {
       await gravarSnapshot(supabase, {
         companyId: empresaDoChamador,
+=======
+    // Grava sempre que ha colaborador identificado e empresa no escopo: sem
+    // historico, a analise de hoje nao conversa com a de ontem.
+    if (employeeName && scope) {
+      await gravarSnapshot(supabase, {
+        companyId: scope.startsWith("company_id.eq.") ? scope.slice("company_id.eq.".length) : null,
+>>>>>>> 3af568930 (feat(rh): risco de saida por colaborador no painel de padroes)
         employeeName,
         level: attrition.level,
         score: attrition.score,
         signals: attrition.signals,
         analysisPeriod,
         activitiesAnalyzed: activities.length,
+<<<<<<< HEAD
         scope,
+=======
+>>>>>>> 3af568930 (feat(rh): risco de saida por colaborador no painel de padroes)
       });
     }
 
@@ -336,19 +347,28 @@ async function buscarAdmissao(
  * Grava a avaliacao em `attrition_risk_snapshots`.
  *
  * Falha de escrita nao pode derrubar a analise: o painel mostra o risco mesmo
+<<<<<<< HEAD
  * quando o historico nao foi gravado. As duas consultas passam pelo
  * `withCompanyScope`, como todas as consultas de service_role desta edge.
+=======
+ * quando o historico nao foi gravado.
+>>>>>>> 3af568930 (feat(rh): risco de saida por colaborador no painel de padroes)
  */
 async function gravarSnapshot(
   supabase: SupabaseClient,
   input: {
+<<<<<<< HEAD
     companyId: string;
+=======
+    companyId: string | null;
+>>>>>>> 3af568930 (feat(rh): risco de saida por colaborador no painel de padroes)
     employeeName: string;
     level: string;
     score: number;
     signals: unknown;
     analysisPeriod: number;
     activitiesAnalyzed: number;
+<<<<<<< HEAD
     scope: string | null;
   }
 ): Promise<void> {
@@ -372,4 +392,28 @@ async function gravarSnapshot(
     }),
     input.scope
   );
+=======
+  }
+): Promise<void> {
+  if (!input.companyId) return;
+
+  const { data: funcionario } = await supabase
+    .from("employees")
+    .select("id")
+    .eq("name", input.employeeName)
+    .limit(1);
+  const employeeId = (funcionario ?? [])[0]?.id as string | undefined;
+  if (!employeeId) return;
+
+  await supabase.from("attrition_risk_snapshots").insert({
+    company_id: input.companyId,
+    employee_id: employeeId,
+    employee_name: input.employeeName,
+    level: input.level,
+    score: input.score,
+    signals: input.signals,
+    analysis_period_days: input.analysisPeriod,
+    activities_analyzed: input.activitiesAnalyzed,
+  });
+>>>>>>> 3af568930 (feat(rh): risco de saida por colaborador no painel de padroes)
 }
