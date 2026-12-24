@@ -26,6 +26,7 @@ import {
   HeartPulse,
   Network,
   RefreshCw,
+  Boxes,
   Download,
   Key,
   Webhook,
@@ -219,6 +220,7 @@ const navSections: NavSection[] = [
       { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
       { icon: Network, labelKey: "Mineracao de Integracoes", path: "/admin/integration-mining" },
       { icon: HeartPulse, labelKey: "Coaching e Nudges", path: "/admin/coaching" },
+      { icon: Boxes, labelKey: "Integracao EDR/XDR", path: "/admin/edr" },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,

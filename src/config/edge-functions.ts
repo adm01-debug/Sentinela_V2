@@ -92,6 +92,7 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
     group: "Pessoas",
     label: "Coaching e nudges",
   },
+  { name: "edr-sync", group: "Integracoes", label: "Consoles EDR/XDR" },
 ];
 
 export const EDGE_FUNCTION_NAMES = EDGE_FUNCTIONS.map((fn) => fn.name);
