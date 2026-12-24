@@ -2039,10 +2039,6 @@ export type Database = {
         Row: {
           created_at: string;
           id: string;
-      companies: {
-        Row: {
-          created_at: string;
-          id: string;
           is_active: boolean;
           logo_url: string | null;
           max_employees: number | null;
