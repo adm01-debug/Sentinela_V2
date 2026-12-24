@@ -4,7 +4,7 @@
 |---|---|
 | nome | dlp-policy-sync |
 | status | ACTIVE |
-| versão | 571 |
+| versão | 573 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/dlp-policy-sync/index.ts |
 | import_map |  |

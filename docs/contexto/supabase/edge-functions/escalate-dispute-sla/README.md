@@ -4,7 +4,7 @@
 |---|---|
 | nome | escalate-dispute-sla |
 | status | ACTIVE |
-| versão | 593 |
+| versão | 595 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/escalate-dispute-sla/index.ts |
 | import_map |  |
