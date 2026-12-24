@@ -1,6 +1,11 @@
 import { useMemo, useState } from "react";
 import { MapPin, Users } from "lucide-react";
-import { OsmMap, type OsmMapArea, type OsmMapMarker } from "@/components/map/OsmMap";
+import {
+  MAPBOX_ATTRIBUTION,
+  OsmMap,
+  type OsmMapArea,
+  type OsmMapMarker,
+} from "@/components/map/OsmMap";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -142,6 +147,7 @@ export function GeofenceOccupancyMap({ areas }: GeofenceOccupancyMapProps) {
                 markers={markers}
                 areas={mapAreas}
                 tileUrl={tileSource.tileUrl}
+                attribution={tileSource.usingMapbox ? MAPBOX_ATTRIBUTION : undefined}
                 selectedId={selectedId}
                 onMarkerClick={(id) => setSelectedId((current) => (current === id ? null : id))}
                 ariaLabel="Mapa do time dentro das areas monitoradas"
