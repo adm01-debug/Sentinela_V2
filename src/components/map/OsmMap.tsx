@@ -65,10 +65,8 @@ interface OsmMapProps {
   ariaLabel?: string;
   tileUrl?: string;
   areas?: OsmMapArea[];
-<<<<<<< HEAD
   /** Credito da fonte; padrao OpenStreetMap. */
   attribution?: OsmMapAttribution;
-=======
   /** Clique/toque no mapa, com a coordenada geografica do ponto tocado. */
   onMapClick?: (latitude: number, longitude: number) => void;
   /**
@@ -80,7 +78,6 @@ interface OsmMapProps {
   center?: { latitude: number; longitude: number };
   /** `true` desenha o mapa mesmo sem marcador e sem area (modo desenho). */
   forceRender?: boolean;
->>>>>>> 09aff26ef (feat(geofence): editor de desenho do poligono no mapa)
 }
 
 const TONE_CLASS: Record<NonNullable<OsmMapMarker["tone"]>, string> = {
@@ -201,13 +198,10 @@ export function OsmMap({
   ariaLabel = "Mapa",
   tileUrl = DEFAULT_TILE_URL,
   areas,
-<<<<<<< HEAD
   attribution = OSM_ATTRIBUTION,
-=======
   onMapClick,
   center: centerProp,
   forceRender = false,
->>>>>>> 09aff26ef (feat(geofence): editor de desenho do poligono no mapa)
 }: OsmMapProps) {
   const validMarkers = useMemo(
     () => markers.filter((marker) => isValidCoordinate(marker.latitude, marker.longitude)),
