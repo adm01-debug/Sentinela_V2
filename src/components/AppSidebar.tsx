@@ -225,6 +225,7 @@ const navSections: NavSection[] = [
         labelKey: "Sentimento das Comunicacoes",
         path: "/admin/sentiment",
       },
+      { icon: ShieldAlert, labelKey: "Inteligencia de Ameacas", path: ROUTES.ADMIN_THREAT_INTEL },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,
