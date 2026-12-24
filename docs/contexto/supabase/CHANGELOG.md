@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 22:50 UTC
+
+- **edge functions** alterado (62): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification` … (+22)
+- **functions** alterado (6): `public.get_user_company_id(_user_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.ip_vira_indicador(p_ip text)`, `public.threat_intel_resumo(p_company_id uuid, p_de timestamp with time zone, p_ate timestamp with time zone)`, `public.threat_intel_violacoes(p_company_id uuid, p_de timestamp with time zone, p_ate timestamp with time zone)`, `public.user_in_company(_user_id uuid, _company_id uuid)`
+
 ## 2026-12-24 21:02 UTC
 
 - **colunas** adicionado (8): `public.threat_intel_settings.atualizado_em`, `public.threat_intel_settings.atualizado_por`, `public.threat_intel_settings.collection_alias`, `public.threat_intel_settings.collection_descricao`, `public.threat_intel_settings.collection_id`, `public.threat_intel_settings.company_id`, `public.threat_intel_settings.compartilhamento_ativo`, `public.threat_intel_settings.dias_padrao`
