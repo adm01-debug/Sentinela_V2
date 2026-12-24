@@ -2510,4 +2510,5 @@ Decisao: nenhum arquivo dos 12 foi apagado nesta rodada. Apagar exige prova de
 que o conteudo ja existe na `main` ou esta obsoleto, e o guard do CI ja impede
 que novos orfaos entrem — o baseline so pode encolher.
 =======
->>>>>>> 29f531077f (chore(db): encerrar camada de particionamento inerte)
+
+> > > > > > > 29f531077f (chore(db): encerrar camada de particionamento inerte)
