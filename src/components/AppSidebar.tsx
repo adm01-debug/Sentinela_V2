@@ -25,6 +25,7 @@ import {
   Route,
   Network,
   RefreshCw,
+  Boxes,
   Download,
   Key,
   Webhook,
@@ -217,6 +218,7 @@ const navSections: NavSection[] = [
       { icon: BarChart3, labelKey: "Benchmarking Setorial", path: "/admin/benchmarking" },
       { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
       { icon: Network, labelKey: "Mineracao de Integracoes", path: "/admin/integration-mining" },
+      { icon: Boxes, labelKey: "Integracao EDR/XDR", path: "/admin/edr" },
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,
