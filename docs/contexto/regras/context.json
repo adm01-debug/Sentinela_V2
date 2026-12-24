@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "68a9cd4b910da64499ff3e2857f279185162f070",
+  "sha": "94b2e928e256a539ad45ce7d2d09b961ee89414b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-24 14:07 UTC",
-  "files_total": 2438,
+  "generated_at": "2026-12-24 14:36 UTC",
+  "files_total": 2439,
   "code_files": 1789,
   "code_lines": 262485
  },
@@ -132774,10 +132774,19 @@
   }
  },
  "git": {
-  "sha": "68a9cd4b910da64499ff3e2857f279185162f070",
+  "sha": "94b2e928e256a539ad45ce7d2d09b961ee89414b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "94b2e928e",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): parecer tecnico das PRs bloqueadas por DDL (#877)",
+    "files": [
+     "docs/auditoria/prs-bloqueadas-ddl.md"
+    ]
+   },
    {
     "sha": "68a9cd4b9",
     "date": "2026-12-24",
@@ -133673,16 +133682,6 @@
     "files": [
      "docs/pendencias/_linha-de-base.md"
     ]
-   },
-   {
-    "sha": "8cc63a601",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore(ci): orphan-guard separa arquivo apagado de arquivo com consumidor (#819)",
-    "files": [
-     "scripts/ci/orphan-baseline.json",
-     "scripts/ci/orphan-guard.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -133739,6 +133738,10 @@
     2
    ],
    [
+    "docs/auditoria/prs-bloqueadas-ddl.md",
+    1
+   ],
+   [
     "src/components/LiveViewCard.tsx",
     1
    ],
@@ -133760,10 +133763,6 @@
    ],
    [
     "src/pages/__tests__/Monitoring.test.tsx",
-    1
-   ],
-   [
-    "src/test/expanded-validation.test.ts",
     1
    ]
   ]
