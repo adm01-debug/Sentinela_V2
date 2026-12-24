@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "command": "prettier --list-different --ignore-unknown .",
   "prettierVersion": "3.10.3",
-  "configSha256": "550df01a59b09ac31052131bf5e8830dbfe48df712b5026535f268afca3f2ad0",
+  "configSha256": "0817d4c1b31b37727b636170c84d72ffc2085d06b5b6011c91f92814c20fa5a5",
   "files": [
     ".github/ISSUE_TEMPLATE/bug_report.md",
     ".github/ISSUE_TEMPLATE/feature_request.md",
