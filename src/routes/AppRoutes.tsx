@@ -128,6 +128,7 @@ const DisputeEscalationAuditPage = lazy(() => import("@/pages/admin/DisputeEscal
 const IntegrationsHealthPage = lazy(() => import("@/pages/admin/IntegrationsHealthPage"));
 const SessionRecordingsPage = lazy(() => import("@/pages/admin/SessionRecordingsPage"));
 const FileTransfersPage = lazy(() => import("@/pages/admin/FileTransfersPage"));
+const ThreatIntelPage = lazy(() => import("@/pages/admin/ThreatIntelPage"));
 
 // ============================================================
 // ROUTE GUARDS
@@ -521,6 +522,16 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <CoachingNudgesPage />
+              </AdminGuard>
+            }
+          />
+          {/* threat_intel_settings guarda o alias/descricao da collection TAXII
+              por empresa; leitura por user_in_company (RLS), escrita admin. */}
+          <Route
+            path={ROUTES.ADMIN_THREAT_INTEL}
+            element={
+              <AdminGuard>
+                <ThreatIntelPage />
               </AdminGuard>
             }
           />
