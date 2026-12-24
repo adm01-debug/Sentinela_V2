@@ -1,0 +1,14 @@
+{{ .Chart.Name }} {{ .Chart.Version }} instalado como "{{ .Release.Name }}" no namespace "{{ .Release.Namespace }}".
+
+{{- if .Values.ingress.enabled }}
+Acesse:
+{{- range .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ .host }}
+{{- end }}
+{{- else }}
+Acesse pelo service:
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "sentinela.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }}
+{{- end }}
+
+Modo air-gapped: use --set image.repository=<registry-interno>/sentinela/web --set image.tag=<tag-mirror>
+e instale a partir do .tgz local (helm package) sem baixar dependências da internet.
