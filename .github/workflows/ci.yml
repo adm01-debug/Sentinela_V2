@@ -385,3 +385,21 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # O chart em helm/ existia com Chart.yaml e _helpers.tpl mas sem nenhum
+  # template de recurso: `helm install` nao criava workload algum e nada
+  # acusava, porque nao havia verificacao. Este job falha se o chart deixar de
+  # renderizar Deployment/Service ou se o `helm lint` quebrar. Sem `npm ci`:
+  # node puro + helm instalado pelo proprio runner.
+  helm-chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Instalar helm
+        uses: azure/setup-helm@bf6a7d304bc2fdb57e0331155b7ebf2c504acf0a # v4.3.7
+        with:
+          version: v3.16.3
+      - name: Lint e render do chart
+        run: node scripts/ci/check-helm-chart.mjs

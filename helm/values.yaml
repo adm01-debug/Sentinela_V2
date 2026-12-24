@@ -1,15 +1,42 @@
+# Sentinela — valores do chart. Todos os campos abaixo sao necessarios para o
+# `helm install` produzir um workload de verdade (o chart existia com Chart.yaml
+# e helpers, mas sem nenhum template de recurso).
+
 replicaCount: 3
+
 image:
   repository: sentinela/web
   tag: latest
   pullPolicy: IfNotPresent
+
+# Air-gapped / on-premises: registry interno + imagePullSecret.
+#   --set image.repository=registry.local/sentinela/web
+#   --set imagePullSecrets[0].name=regcred
+imagePullSecrets: []
+
 service:
   type: LoadBalancer
   port: 80
+  targetPort: 80
+
 ingress:
   enabled: true
+  className: ""
+  annotations: {}
   hosts:
     - host: sentinela.app
+  tls: []
+
+# Variaveis publicas consumidas no build do bundle (VITE_*). Nao coloque segredo
+# aqui: vai para o bundle do navegador. Segredos vao em `existingSecret`.
+config:
+  VITE_SUPABASE_URL: ""
+  VITE_SUPABASE_PUBLISHABLE_KEY: ""
+
+# Nome de um Secret ja existente no cluster com as chaves sensiveis.
+existingSecret: ""
+existingSecretKeys: []
+
 resources:
   limits:
     cpu: 500m
@@ -17,7 +44,35 @@ resources:
   requests:
     cpu: 250m
     memory: 256Mi
+
 autoscaling:
   enabled: true
   minReplicas: 2
   maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+# A imagem serve o build estatico por nginx; `/` responde 200.
+probes:
+  path: /
+  initialDelaySeconds: 5
+  periodSeconds: 15
+
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
