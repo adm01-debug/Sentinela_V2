@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce01a60674` · branch `main` · 2026-12-24 19:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59015ed7a4` · branch `main` · 2026-12-24 21:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `push_subscriptions` | Users can insert own push subscriptions | INSERT | authenticated | permissive |  | `user_id = auth.uid() OR user_id IS NULL` |
 | `push_subscriptions` | Users can update own push subscriptions | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `push_subscriptions` | Users can delete own push subscriptions | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
-| … +130 linhas — lista completa em `context.json` | | | | | | |
+| … +132 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `behavioral_baselines` | `sample_size` | default 0 |
 | `behavioral_baselines` | `period_days` | default 30 |
 | `behavioral_baselines` | `insufficient_data` | default false |
-| … +1414 linhas — lista completa em `context.json` | | |
+| … +1426 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -695,6 +695,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_saved_filters_unico_padrao | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` |  |
 | collaboration_connectors_touch | BEFORE UPDATE | `collaboration_connectors` | `collaboration_touch` |  |
 | collaboration_settings_touch | BEFORE UPDATE | `collaboration_settings` | `collaboration_touch` |  |
+| coaching_nudges_touch | BEFORE UPDATE | `coaching_nudges` | `coaching_nudges_touch` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -918,7 +919,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `TIMED_OUT` | compara | `src/hooks/useViolationsRealtime.ts` |
 | `status` | `absent` | compara | `src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx` |
 | `status` | `acknowledged` | escreve | `src/pages/ViolationDetailPage.tsx` |
-| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useActiveEmployees.ts`<br>`src/hooks/useBulkActions.ts`<br>`src/hooks/useDashboard.ts`<br>… +20 |
+| `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useActiveEmployees.ts`<br>`src/hooks/useBulkActions.ts`<br>`src/hooks/useDashboard.ts`<br>… +21 |
 | `status` | `adulterado` | compara | `src/pages/admin/ForensicsPage.tsx` |
 | `status` | `all` | compara, escreve | `src/components/ViolationsDrilldownDialog.tsx`<br>`src/hooks/useDevicesPage.ts`<br>`src/hooks/usePlanChangeRequests.ts`<br>`src/hooks/useRecordingSessions.ts`<br>`src/utils/violationsPdf.ts` |
 | `status` | `allowed` | compara, escreve | `src/components/ApplicationRuleRow.tsx`<br>`src/data/settingsData.ts`<br>`src/hooks/useSettings.ts`<br>`src/pages/Settings.tsx` |
@@ -1080,6 +1081,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | BurnoutLevel | low \| moderate \| high | `src/hooks/useBehaviorPatterns.ts` |
 | AttritionLevel | low \| moderate \| high | `src/hooks/useBehaviorPatterns.ts` |
 | BulkActionType | delete \| archive \| restore \| update \| export \| duplicate \| assign \| tag \| status | `src/hooks/useBulkActions.ts` |
+| NudgeTom | pausa \| foco \| conversa | `src/hooks/useCoachingNudges.ts` |
+| SentimentoTom | positivo \| neutro \| tensionado \| critico | `src/hooks/useCollaborationSentiment.ts` |
 | ColorBlindMode | none \| protanopia \| deuteranopia \| tritanopia \| achromatopsia | `src/hooks/useColorBlindMode.tsx` |
 | CommandSearchResultType | employee \| violation \| activity | `src/hooks/useCommandSearch.ts` |
 | ComplianceStatus | compliant \| non-compliant \| partial | `src/hooks/useCompliance.ts` |
@@ -1246,6 +1249,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AttritionLevel | low \| moderate \| high | `supabase/functions/_shared/attrition.ts` |
 | BEHAVIORAL_FEATURES | "daily_keystrokes", "daily_clicks", "daily_apps_used", "weekend_activity_ratio", "night_activity_ratio", "clipboard_dlp_matches_per_day", "screenshot_violations_per_day", "work_hours_start", "work_hours_end", | `supabase/functions/_shared/behavioralFeatures.ts` |
 | BurnoutLevel | low \| moderate \| high | `supabase/functions/_shared/burnout.ts` |
+| NudgeTom | pausa \| foco \| conversa | `supabase/functions/_shared/coaching.ts` |
 | DlpSeverity | low \| medium \| high \| critical | `supabase/functions/_shared/dlpAlert.ts` |
 | END_REASONS | "user_stopped", "viewer_stopped", "os_stopped", "max_duration", "agent_shutdown", "error", | `supabase/functions/_shared/liveViewSessions.ts` |
 | Plan | free \| starter \| professional \| enterprise | `supabase/functions/_shared/rateLimitTiered.ts` |
@@ -1254,6 +1258,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AppRole | admin \| user \| Admin \| Analyst \| Manager \| User | `supabase/functions/_shared/scim.ts` |
 | SCIM_USER_ATTRIBUTES | "userName", "name.givenName", "name.familyName", "displayName", "emails", "active", "externalId", "department", "groups", | `supabase/functions/_shared/scim.ts` |
 | SCIM_GROUP_ATTRIBUTES | "displayName", "members", "externalId" | `supabase/functions/_shared/scim.ts` |
+| SentimentoTom | positivo \| neutro \| tensionado \| critico | `supabase/functions/_shared/sentiment.ts` |
 | SiemConnectorType | splunk_hec \| microsoft_sentinel \| syslog_cef \| generic_webhook | `supabase/functions/_shared/siemFormat.ts` |
 | Severidade | warning \| critical \| breached | `supabase/functions/_shared/slackReplay.ts` |
 | STATUS_SEM_RETRY | 400, 403, 404, 410 | `supabase/functions/_shared/slackReplay.ts` |
@@ -2152,6 +2157,10 @@ _nenhum item encontrado_
   ```
   ok: true; payload: ScimGroupPayload
   ```
+- **sinaisDoEvento(metadata: unknown)** — `supabase/functions/_shared/sentiment.ts`
+  ```
+  if (!metadata || typeof metadata !== "object") return {}; const m = metadata as Record<string, unknown>; const reacoes = Array.isArray(m.reacoes) ? m.reacoes.filter((r): r is string => typeof r === "string") : undefined; return { reacoes, tom_declarado: typeof m.tom_declarado === "string" ? m.tom_declarado : null, prazo_estourado: typeof m.prazo_estourado === "boolean" ? m.prazo_estourado : null, bloqueio: typeof m.bloqueio === "boolean" ? m.bloqueio : null, interacoes: typeof m.interacoes === " …
+  ```
 - **podeReenviar(item: { replayed_at?: string | null; replay_success?: boolean | null; })** — `supabase/functions/_shared/slackReplay.ts`
   ```
   if (!item.replayed_at) return true; return item.replay_success !== true;
@@ -2327,8 +2336,11 @@ _nenhum item encontrado_
 | `// null quando nao ha base de comparacao - melhor nao mostrar do que mostrar +100% de nada.` | `src/pages/ViolationsPage.tsx` |
 | `Nenhum colaborador acima de 30% de interação fora do expediente.` | `src/pages/admin/IntegrationMiningPage.tsx` |
 | `aparece quem passa de 30% do tempo fora do expediente.` | `src/pages/admin/IntegrationMiningPage.tsx` |
+| `periodo carregavam tom; abaixo de 50% a leitura aparece como nao confiavel.` | `src/pages/admin/SentimentPage.tsx` |
 | `doc.circle(centerX, centerY, radius * 0.5, 'F');` | `src/utils/pdf/pdfHelpers.ts` |
 | `* Pesos: queda de engajamento >= 15% (45), sobrecarga - jornada longa ou fim` | `supabase/functions/_shared/attrition.ts` |
+| `* reacao em 10% dos eventos, a media descreve esses 10%, nao a equipe. A tela` | `supabase/functions/_shared/sentiment.ts` |
+| `// 20 eventos, 2 com sinal: a media descreve 10% da equipe, nao a equipe.` | `supabase/functions/_shared/sentiment_test.ts` |
 | `* linha e a tela segue mostrando 100% de entrega) e escapava `=`, que no` | `supabase/functions/_shared/siemFormat.ts` |
 | `// campos a mais, o coletor recusava a linha e o painel seguia mostrando 100%` | `supabase/functions/_shared/siemFormat_test.ts` |
 | `* negativo produzia produtividade acima de 100% ou `NaN`.` | `supabase/functions/generate-insights/insightRules.ts` |
@@ -2483,6 +2495,10 @@ _nenhum item encontrado_
 | `BURNOUT_LONG_DAY_HOURS` | `10` | `supabase/functions/_shared/burnout.ts` |
 | `BURNOUT_LONG_DAY_SHARE` | `0.5` | `supabase/functions/_shared/burnout.ts` |
 | `BURNOUT_PRODUCTIVITY_DROP` | `10` | `supabase/functions/_shared/burnout.ts` |
+| `FOCO_MINIMO_HORAS` | `1` | `supabase/functions/_shared/coaching.ts` |
+| `FOCO_QUEBRA_DIAS` | `3` | `supabase/functions/_shared/coaching.ts` |
+| `RISCO_SAIDA_ALTO` | `60` | `supabase/functions/_shared/coaching.ts` |
+| `UM_A_UM_ATRASADO` | `30` | `supabase/functions/_shared/coaching.ts` |
 | `DLP_ALERT_MIN_SEVERITY` | `"high"` | `supabase/functions/_shared/dlpAlert.ts` |
 | `STUN` | `"stun:stun.l.google.com:19302"` | `supabase/functions/_shared/iceServers_test.ts` |
 | `CONSENT_WINDOW_MS` | `5` | `supabase/functions/_shared/liveViewSessions.ts` |
@@ -2496,6 +2512,12 @@ _nenhum item encontrado_
 | `SCIM_LIST_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:ListResponse"` | `supabase/functions/_shared/scim.ts` |
 | `SCIM_ERROR_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:Error"` | `supabase/functions/_shared/scim.ts` |
 | `SCIM_PATCH_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:PatchOp"` | `supabase/functions/_shared/scim.ts` |
+| `PESO_REACAO` | `2` | `supabase/functions/_shared/sentiment.ts` |
+| `PESO_TOM` | `3` | `supabase/functions/_shared/sentiment.ts` |
+| `PESO_PRAZO` | `2` | `supabase/functions/_shared/sentiment.ts` |
+| `PESO_BLOQUEIO` | `3` | `supabase/functions/_shared/sentiment.ts` |
+| `LIMITE_INTERACOES_LONGAS` | `8` | `supabase/functions/_shared/sentiment.ts` |
+| `PESO_CONVERSA_LONGA` | `1` | `supabase/functions/_shared/sentiment.ts` |
 | `MAX_ATTEMPTS` | `6` | `supabase/functions/_shared/siemFormat.ts` |
 | `CIRCUIT_BREAKER_FAILURES` | `10` | `supabase/functions/_shared/siemFormat.ts` |
 | `CIRCUIT_BREAKER_PAUSE_MS` | `15` | `supabase/functions/_shared/siemFormat.ts` |
@@ -2526,6 +2548,7 @@ _nenhum item encontrado_
 | `ROW_LIMIT` | `10000` | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | `RAIO_TERRA_METROS` | `6371000` | `supabase/functions/check-geofence/geoRules.ts` |
 | `TOLERANCIA_METROS` | `0.01` | `supabase/functions/check-geofence/geoRules.ts` |
+| `JANELA_PADRAO_DIAS` | `14` | `supabase/functions/coaching-nudge/index.ts` |
 | `MAX_ROWS_PER_TARGET` | `5000` | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
 | `MAX_LOTE` | `500` | `supabase/functions/dlp-incident-report/incidentRules.ts` |
 | `TAMANHO_DO_BLOCO` | `200` | `supabase/functions/dlp-incident-report/incidentRules.ts` |
@@ -2765,6 +2788,7 @@ _nenhum item encontrado_
 | 100 | `src/hooks/useAlerts.ts` |
 | 1 | `src/hooks/useAppConfigPage.ts` |
 | 100 | `src/hooks/useAuditLog.ts` |
+| 200 | `src/hooks/useCoachingNudges.ts` |
 | 500 | `src/hooks/useDLPRedactionLogPage.ts` |
 | 200 | `src/hooks/useDailyJourney.ts` |
 | 1 | `src/hooks/useDashboardWidgets.ts` |
@@ -2822,6 +2846,8 @@ _nenhum item encontrado_
 | 100 | `src/services/webhookService.ts` |
 | 1 | `supabase/functions/agent-collector/index.ts` |
 | 1 | `supabase/functions/behavior-pattern/index.ts` |
+| 500 | `supabase/functions/coaching-nudge/index.ts` |
+| 5000 | `supabase/functions/coaching-nudge/index.ts` |
 | 1 | `supabase/functions/health-check/index.ts` |
 | 200 | `supabase/functions/ingest-file-transfer/index.ts` |
 | 1 | `supabase/functions/live-view-agent/index.ts` |
@@ -3038,6 +3064,7 @@ _nenhum item encontrado_
 | Erro ao duplicar itens | `src/hooks/useBulkActions.ts` |
 | Erro ao remover itens | `src/hooks/useBulkActions.ts` |
 | Erro ao restaurar itens | `src/hooks/useBulkActions.ts` |
+| Nao foi possivel atualizar: ${e.message} | `src/hooks/useCoachingNudges.ts` |
 | Marcar como  | `src/hooks/useComplianceFrameworks.ts` |
 | Nao foi possivel registrar a evidencia | `src/hooks/useComplianceFrameworks.ts` |
 | Nao foi possivel remover | `src/hooks/useComplianceFrameworks.ts` |
@@ -3147,8 +3174,7 @@ _nenhum item encontrado_
 | Erro ao excluir | `src/hooks/usePolicyAcknowledgments.ts` |
 | Selecione o funcionario | `src/hooks/usePolicyExemptionsPage.ts` |
 | Erro ao atualizar limite | `src/hooks/useRateLimitDashboardPage.ts` |
-| Erro ao criar limite | `src/hooks/useRateLimitDashboardPage.ts` |
-| … +308 linhas — lista completa em `context.json` | |
+| … +309 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3198,7 +3224,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2617 testes em 224 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2644 testes em 226 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3237,6 +3263,7 @@ _nenhum item encontrado_
 | `desktop-agent/src/services/portalScreenshot.test.ts` | 18 | comandoPortal · so monta comando no Wayland · chama o metodo certo do portal no Wayland · passa parent_window vazio e interactive=true … |
 | `src/test/charts.test.tsx` | 18 | Chart Library · ChartEmptyState · renders default empty state · renders custom messages … |
 | `src/test/dlp-redaction-log.test.tsx` | 18 | labelForRedactionAction · traduz as tres acoes gravadas pela edge · mostra o valor cru quando a edge manda acao nova · sinceISO … |
+| `src/test/sentiment-wiring.test.ts` | 18 | sentimento de colaboracao - banco · a funcao de pontuacao devolve NULL sem sinal, nunca 0 · prende a nota de um evento em -10..10 · RPC por pessoa expoe cobertura e confiabilidade … |
 | `desktop-agent/src/services/ocrCloud.test.ts` | 17 | decidirFallbackNuvem · nao chama a nuvem quando o local deu conta · nao chama a nuvem com OCR desligado por configuracao · manda para a nuvem quando nao ha motor local … |
 | `src/test/screen-capture-privacy.test.ts` | 17 | redactImage · pinta só a região pedida e devolve quantos retângulos aplicou · recorta região que passa dos limites da imagem · ignora região de tamanho zero: nada é pintado e nada vira  … |
 | `src/test/supabase-integration.test.ts` | 17 | Database Table Operations · Table: ${table} · should SELECT from table · should handle empty result … |
@@ -3282,6 +3309,7 @@ _nenhum item encontrado_
 | `src/test/process-mining-wiring.test.ts` | 10 | mineracao de processos e ROI · deriva o caminho dos carimbos reais, sem coletar evento novo · expõe quebra de ordem em vez de escondê-la · ROI conta so incidente resolvido … |
 | `src/test/resolve-display-urls.test.ts` | 10 | resolveDisplayUrls · URL absoluta passa direto, sem chamar o storage · caminho de bucket ganha URL assinada, em UMA chamada para N caminhos · mistura absoluta e caminho na mesma lista, cada uma resolvida do jeito certo … |
 | `src/test/benchmarking-wiring.test.ts` | 9 | benchmarking normalizado entre setores · normaliza por jornada e nao por segundos absolutos · o indice compara com a media da empresa · setor vem de team_members -> teams, com bucket para quem nao tem equipe … |
+| `src/test/coaching-nudges-wiring.test.ts` | 9 | coaching e nudges · a tabela nasce com RLS e sem acesso anonimo · o unico por empresa/colaborador/nudge impede repetir o mesmo empurrao · as regras puras cobrem os tres tons … |
 | `src/test/employee-stats-panel.test.tsx` | 9 | EmployeeStatsPanel · exibe as seis metricas reais em vez do texto  · distingue zero medido de ausencia de coleta · nao mostra o aviso de ausencia de coleta quando ha atividade … |
 | `src/test/focus-time-wiring.test.ts` | 9 | focus time - derivado da atividade ja coletada · deriva de keystroke_logs, nao cria coleta nova · isola por empresa e recusa quem nao pertence · usa os limiares configurados por empresa com default … |
 | `src/test/forensics-custody-wiring.test.ts` | 9 | forensics - pacote de custodia da prova · cria as tabelas do pacote com RLS e GRANT · exige admin nas RPCs que criam e verificam o pacote · o hash cobre a ordem e o recorte, nao so as linhas … |
@@ -3717,6 +3745,7 @@ _nenhum item encontrado_
 | * Ordenada por prazo, nao por data de criacao: o que importa aqui e o que vence | `src/pages/admin/DsarRequestsPage.tsx` |
 | Valor do Select para o limite global: o Radix nao aceita string vazia. | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | A unicidade e por (endpoint, empresa): o limite global e o da empresa A convivem. | `src/pages/admin/RateLimitDashboardPage.tsx` |
+| O tom vem do metadado estruturado (reacao, tom declarado, prazo, bloqueio). | `src/pages/admin/SentimentPage.tsx` |
 | Recomputar em nova serialização deve gerar mesmo hash (JSON estável no mesmo objeto). | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
 | Simular validação como o portal /verify-report faria: | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
 | `order('role').limit(1)` mantem 1 linha quando o usuario acumula mais de | `src/providers/AuthProvider.tsx` |
@@ -3773,6 +3802,11 @@ _nenhum item encontrado_
 | `security_violations` cresciam sem limite e a politica cadastrada pelo admin | `supabase/functions/_shared/retention.ts` |
 | apagar nao pode depender de um teste de integracao que ninguem roda. | `supabase/functions/_shared/retention.ts` |
 | RATE LIMIT ALERT SCHEMAS | `supabase/functions/_shared/schemas.ts` |
+| metadado: reacao, tom declarado pelo proprio usuario, prazo estourado, | `supabase/functions/_shared/sentiment.ts` |
+| * Regra de honestidade: sinal ausente NAO vira `neutro`. Devolvemos `null`. | `supabase/functions/_shared/sentiment.ts` |
+| * Prazo estourado no item vinculado (issue/comment). */ | `supabase/functions/_shared/sentiment.ts` |
+| dominar a media (um evento com 5 reacoes negativas nao deve zerar o mes). | `supabase/functions/_shared/sentiment.ts` |
+| 4 eventos no periodo, so 2 tem sinal: cobertura 0.5 -> confiavel no limite. | `supabase/functions/_shared/sentiment_test.ts` |
 | * Limite do Slack para o texto de um `header` block. */ | `supabase/functions/_shared/slackReplay.ts` |
 | * Limite do Slack para `plain_text` de um botao. */ | `supabase/functions/_shared/slackReplay.ts` |
 | * Limite do Slack para um elemento `mrkdwn`. */ | `supabase/functions/_shared/slackReplay.ts` |
@@ -3833,6 +3867,7 @@ _nenhum item encontrado_
 | Fonte ilegivel nao pode virar "sem atividade": pular o colaborador | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | estava no limite. | `supabase/functions/check-geofence/geoRules.ts` |
 | * Regra que faltava: a distancia de uma violacao de cerca OBRIGATORIA e medida | `supabase/functions/check-geofence/geoRules.ts` |
+| // Regra de nao repetir: o nudge e upsert por (company_id, employee_id, | `supabase/functions/coaching-nudge/index.ts` |
 | * Antes desta funcao, dos seis `data_type` aceitos pela tabela apenas dois | `supabase/functions/data-retention-enforcer/index.ts` |
 | e `security_violations` cresciam sem limite, e a politica que o admin | `supabase/functions/data-retention-enforcer/index.ts` |
 | Seleciona os ids antes de apagar: `delete().select('id')` sem limite | `supabase/functions/data-retention-enforcer/index.ts` |
@@ -3890,11 +3925,4 @@ _nenhum item encontrado_
 | * O teto so entra em SELECT/WITH e so quando o SQL ainda nao tem LIMIT. */ | `supabase/functions/mcp-query/mcpRules.ts` |
 | FROM t LIMIT 5"), false); | `supabase/functions/mcp-query/mcpRules_test.ts` |
 | from t limit 5"), false); | `supabase/functions/mcp-query/mcpRules_test.ts` |
-| FROM t", -5), `SELECT * FROM t LIMIT ${LIMITE_PADRAO}`); | `supabase/functions/mcp-query/mcpRules_test.ts` |
-| FROM t", 1e9), `SELECT * FROM t LIMIT ${LIMITE_MAXIMO}`); | `supabase/functions/mcp-query/mcpRules_test.ts` |
-| FROM t", 7), "SELECT * FROM t LIMIT 7"); | `supabase/functions/mcp-query/mcpRules_test.ts` |
-| FROM t LIMIT 5", 100), "SELECT * FROM t LIMIT 5"); | `supabase/functions/mcp-query/mcpRules_test.ts` |
-| // Import map troca serve, supabase-js e zod por stubs; a cota e a validacao | `supabase/functions/mobile-collector/behavior_test.ts` |
-| de `_shared/rateLimiting` e `_shared/validation` rodam de verdade. | `supabase/functions/mobile-collector/behavior_test.ts` |
-| Contrato em `_shared/validation.ts`: mesma validacao usada pelo contract_test. | `supabase/functions/mobile-collector/index.ts` |
-| … +115 linhas — lista completa em `context.json` | |
+| … +122 linhas — lista completa em `context.json` | |

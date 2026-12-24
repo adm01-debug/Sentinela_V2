@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce01a60674` · branch `main` · 2026-12-24 19:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59015ed7a4` · branch `main` · 2026-12-24 21:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -46,6 +46,7 @@
 | `click_logs_partitioned_2027_04` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `click_logs_partitioned_2027_05` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `click_logs_partitioned_2027_06` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
+| `coaching_nudges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `colaboradores_espelho` | Espelho somente-leitura de colaboradores (Departamento_Pessoal_V3). CPF sempre mascarado. | 17 colunas | migration |
 | `collaboration_connectors` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `collaboration_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -277,6 +278,8 @@
 | `BurnoutLevel` (TS) | low \| moderate \| high |  | `src/hooks/useBehaviorPatterns.ts` |
 | `AttritionLevel` (TS) | low \| moderate \| high |  | `src/hooks/useBehaviorPatterns.ts` |
 | `BulkActionType` (TS) | delete \| archive \| restore \| update \| export \| duplicate \| assign \| tag \| status |  | `src/hooks/useBulkActions.ts` |
+| `NudgeTom` (TS) | pausa \| foco \| conversa |  | `src/hooks/useCoachingNudges.ts` |
+| `SentimentoTom` (TS) | positivo \| neutro \| tensionado \| critico |  | `src/hooks/useCollaborationSentiment.ts` |
 | `ColorBlindMode` (TS) | none \| protanopia \| deuteranopia \| tritanopia \| achromatopsia |  | `src/hooks/useColorBlindMode.tsx` |
 | `CommandSearchResultType` (TS) | employee \| violation \| activity |  | `src/hooks/useCommandSearch.ts` |
 | `ComplianceStatus` (TS) | compliant \| non-compliant \| partial |  | `src/hooks/useCompliance.ts` |
@@ -304,10 +307,7 @@
 | `PlanRequestStatus` (TS) | pending \| contacted \| approved \| rejected \| cancelled |  | `src/hooks/usePlanChangeRequests.ts` |
 | `POLICY_ACK_PENDING_QUERY_KEY` (TS) | "policy-acknowledgments", "pending" |  | `src/hooks/usePolicyAckPendings.ts` |
 | `ExemptionState` (TS) | active \| expired |  | `src/hooks/usePolicyExemptionsPage.ts` |
-| `RealtimeEntity` (TS) | employees \| teams \| security_violations \| attendance_records |  | `src/hooks/useRealtime.ts` |
-| `SensitiveAction` (TS) | change_password \| change_email \| configure_mfa \| disable_mfa \| admin_action \| delete_account \| update_security_settings |  | `src/hooks/useReauthentication.ts` |
-| `RecordingStatus` (TS) | recording \| completed \| failed \| expired |  | `src/hooks/useRecordingSessions.ts` |
-| … +186 linhas — lista completa em `context.json` | | | |
+| … +191 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -347,6 +347,7 @@ _nenhum item encontrado_
 | coluna | coluna `company_id` usada no código não existe no schema de `slack_notification_dlq` |  |
 | coluna | coluna `full_name` usada no código não existe no schema de `employees` |  |
 | coluna | coluna `user_id` usada no código não existe no schema de `employees` |  |
+| coluna | coluna `company_id` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `dashboard_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
@@ -354,6 +355,7 @@ _nenhum item encontrado_
 | tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `fixture_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `ghost_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
+| tabela | tabela `keystrokes` usada no código não existe nas migrations/types do repo | `supabase/functions/coaching-nudge/index.ts` |
 | tabela | tabela `payments` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `runtime_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
@@ -452,7 +454,7 @@ _nenhum item encontrado_
 - `subscriptions.status` tem valores ['active', 'cancelled', 'inactive', 'past_due', 'trialing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 216/239 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
+- 217/240 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
