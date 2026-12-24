@@ -1,13 +1,13 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e692c460e6` · branch `main` · 2026-12-24 11:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2108a28597` · branch `main` · 2026-12-24 13:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
 `Admin`, `Analyst`, `Manager`, `User`, `admin`, `default`, `denied`, `granted`, `inactive`, `manager`, `media`, `object`, `owner`, `p`, `papel`, `permission`, `super_admin`, `supervisor`, `user`, `viewer`
 
-- Tabelas de perfil/permissão: `user_roles`, `team_members`, `role_permissions`, `permissions`, `roles`, `sso_group_role_mappings`
+- Tabelas de perfil/permissão: `permissions`, `user_roles`, `team_members`, `role_permissions`, `roles`, `sso_group_role_mappings`
 - Colunas de perfil: `user_roles.role` (TEXT NOT NULL DEFAULT 'user'), `team_members.role` (TEXT DEFAULT 'member'), `user_companies.role` (TEXT DEFAULT 'member'), `contatos_empresa_espelho.papel` (TEXT)
 - Claims do JWT usados em políticas/funções: `email`
 - Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `get_user_company_id`, `has_role`, `is_company_admin`, `user_in_company`
@@ -254,8 +254,37 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 157 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 186 arquivo(s)
 
+- `docs/contexto/supabase/functions/public/assert_company_access__1e3a0e24ae48d77c.sql`
+- `docs/contexto/supabase/functions/public/verify_audit_chain__d0f9956e7f092a47.sql`
+- `docs/contexto/supabase/migrations/20251220135659_8e8993a0-f57f-4df1-a68e-17b56ca74359.sql`
+- `docs/contexto/supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql`
+- `docs/contexto/supabase/migrations/20261123220000_cron_secrets_auth_jobs.sql`
+- `docs/contexto/supabase/migrations/20261125193000_company_id_tabelas_sem_tenant.sql`
+- `docs/contexto/supabase/migrations/20261125200000_trigger_company_id_automatico.sql`
+- `docs/contexto/supabase/migrations/20261126120000_habilitar_rls_policies_inertes.sql`
+- `docs/contexto/supabase/migrations/20261126223000_slack_integrations_escopo_empresa.sql`
+- `docs/contexto/supabase/migrations/20261127090000_auditoria_integridade_e_user_roles.sql`
+- `docs/contexto/supabase/migrations/20261127120000_fechar_gamificacao_e_ack_por_empresa.sql`
+- `docs/contexto/supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql`
+- `docs/contexto/supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql`
+- `docs/contexto/supabase/migrations/20261202090000_alert_settings_por_empresa.sql`
+- `docs/contexto/supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql`
+- `docs/contexto/supabase/migrations/20261203200000_frameworks_conformidade.sql`
+- `docs/contexto/supabase/migrations/20261203220000_sso_empresarial_saml_oidc_scim.sql`
+- `docs/contexto/supabase/migrations/20261203223000_multiregion_finops.sql`
+- `docs/contexto/supabase/migrations/20261203230000_rate_limiting_tiered.sql`
+- `docs/contexto/supabase/migrations/20261203233000_ha_failover_rto_rpo.sql`
+- `docs/contexto/supabase/migrations/20261203244000_sso_provider_domains_rls.sql`
+- `docs/contexto/supabase/migrations/20261203245000_revoga_truncate_api.sql`
+- `docs/contexto/supabase/migrations/20261206250000_product_feedback.sql`
+- `docs/contexto/supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql`
+- `docs/contexto/supabase/migrations/20261207040000_vincular_espelhos_em_lote.sql`
+- `docs/contexto/supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql`
+- `docs/contexto/supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql`
+- `docs/contexto/supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql`
+- `docs/contexto/supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql`
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
 - `scripts/ci/checar-cron.mjs`
@@ -377,36 +406,7 @@
 - `supabase/migrations/20260723160924_fcd89e01-e870-403c-92ff-9f0d7cebf3a9.sql`
 - `supabase/migrations/20260723160947_83cf0f89-8c08-4de0-83bf-4f7ecb93822d.sql`
 - `supabase/migrations/20260723163151_d5664571-6e3c-453b-ab34-f1b962a0a4c7.sql`
-- `supabase/migrations/20260726184830_8a459918-1927-47b7-866b-cdbd49f527f4.sql`
-- `supabase/migrations/20260727100104_75405616-073a-4813-a2f6-4cc22b1cfdd6.sql`
-- `supabase/migrations/20261121103305_revoke_public_execute_permission_rpcs.sql`
-- `supabase/migrations/20261121120001_harden_whatsapp_rls.sql`
-- `supabase/migrations/20261121170000_revoke_exec_sql_and_anon_rpc_hardening.sql`
-- `supabase/migrations/20261121200000_create_missing_edge_tables.sql`
-- `supabase/migrations/20261122010000_harden_open_write_policies.sql`
-- `supabase/migrations/20261122020000_fix_tenant_rpcs_and_permission_seed.sql`
-- `supabase/migrations/20261122023000_storage_backups_bucket.sql`
-- `supabase/migrations/20261123220000_cron_secrets_auth_jobs.sql`
-- `supabase/migrations/20261125193000_company_id_tabelas_sem_tenant.sql`
-- `supabase/migrations/20261125200000_trigger_company_id_automatico.sql`
-- `supabase/migrations/20261126120000_habilitar_rls_policies_inertes.sql`
-- `supabase/migrations/20261126223000_slack_integrations_escopo_empresa.sql`
-- `supabase/migrations/20261127090000_auditoria_integridade_e_user_roles.sql`
-- `supabase/migrations/20261127120000_fechar_gamificacao_e_ack_por_empresa.sql`
-- `supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql`
-- `supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql`
-- `supabase/migrations/20261202090000_alert_settings_por_empresa.sql`
-- `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql`
-- `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql`
-- `supabase/migrations/20261203200000_frameworks_conformidade.sql`
-- `supabase/migrations/20261203210000_privacidade_capturas_marca_dagua.sql`
-- `supabase/migrations/20261203220000_sso_empresarial_saml_oidc_scim.sql`
-- `supabase/migrations/20261203223000_multiregion_finops.sql`
-- `supabase/migrations/20261203230000_rate_limiting_tiered.sql`
-- `supabase/migrations/20261203233000_ha_failover_rto_rpo.sql`
-- `supabase/migrations/20261203244000_sso_provider_domains_rls.sql`
-- `supabase/migrations/20261203245000_revoga_truncate_api.sql`
-- … +7 (lista completa em `context.json`)
+- … +36 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -565,7 +565,7 @@ Middleware matcher (Next.js): nenhum
 
 ## Multi-tenancy
 
-- Chave de tenant: **`company_id`** presente em 64 tabela(s): `security_policies`, `security_violations`, `keystroke_logs`, `productivity_logs`, `screen_captures`, `monitoring_settings`, `agent_keys`, `violation_rules`, `click_logs`, `teams`, `employees`, `work_schedules`, `geofences`, `geofence_violations`, `mobile_devices`, `alert_notification_settings`, `webhooks`, `user_companies`, `devices`, `projects`, `dlp_policies`, `dlp_fingerprints`, `dlp_incidents`, `dlp_redaction_log`, `behavioral_baselines`, `user_risk_scores`, `incident_mitre_mapping`, `siem_connectors`, `siem_event_outbox`, `siem_delivery_log`, `edge_function_logs`, `app_categories`, `report_signatures`, `live_view_sessions`, `live_view_audit`, `violation_disputes`, `slack_integrations`, `slack_delivery_events`, `recording_sessions`, `recording_chunks`, `data_retention_policies`, `file_transfers`, `app_config`, `feature_flags`, `rate_limit_settings`, `subscriptions`, `plan_change_requests`, `dsar_requests`, `compliance_evidence`, `sso_identity_providers`, `sso_provider_domains`, `scim_tokens`, `sso_group_role_mappings`, `company_regions`, `company_region_history`, `cost_rates`, `finops_monthly_snapshots`, `company_rate_limit_overrides`, `rate_limit_violations`, `evidence_exports`, `focus_settings`, `benchmark_settings`, `process_mining_settings`, `product_feedback`
+- Chave de tenant: **`company_id`** presente em 64 tabela(s): `security_policies`, `security_violations`, `keystroke_logs`, `agent_keys`, `click_logs`, `screen_captures`, `teams`, `employees`, `work_schedules`, `geofences`, `alert_notification_settings`, `webhooks`, `devices`, `projects`, `behavioral_baselines`, `plan_change_requests`, `dsar_requests`, `sso_identity_providers`, `evidence_exports`, `focus_settings`, `benchmark_settings`, `process_mining_settings`, `product_feedback`, `recording_sessions`, `productivity_logs`, `monitoring_settings`, `violation_rules`, `geofence_violations`, `mobile_devices`, `user_companies`, `dlp_policies`, `dlp_fingerprints`, `dlp_incidents`, `dlp_redaction_log`, `user_risk_scores`, `incident_mitre_mapping`, `siem_connectors`, `siem_event_outbox`, `siem_delivery_log`, `edge_function_logs`, `app_categories`, `report_signatures`, `live_view_sessions`, `live_view_audit`, `violation_disputes`, `slack_integrations`, `slack_delivery_events`, `recording_chunks`, `data_retention_policies`, `file_transfers`, `app_config`, `feature_flags`, `rate_limit_settings`, `subscriptions`, `compliance_evidence`, `sso_provider_domains`, `scim_tokens`, `sso_group_role_mappings`, `company_regions`, `company_region_history`, `cost_rates`, `finops_monthly_snapshots`, `company_rate_limit_overrides`, `rate_limit_violations`
 - Cobertura: 27% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
 
 ## Soft delete (registros 'apagados' continuam na tabela — filtre!)
@@ -573,9 +573,7 @@ Middleware matcher (Next.js): nenhum
 | Tabela | Coluna |
 |---|---|
 | `agent_keys` | `is_active` |
-| `violation_rules` | `is_active` |
 | `geofences` | `is_active` |
-| `mobile_devices` | `is_active` |
 | `blocked_ips` | `is_active` |
 | `webhooks` | `is_active` |
 | `message_templates` | `is_active` |
@@ -584,20 +582,22 @@ Middleware matcher (Next.js): nenhum
 | `devices` | `is_active` |
 | `whitelisted_ips` | `is_active` |
 | `dlp_classifiers` | `is_active` |
+| `whatsapp_config` | `is_active` |
+| `compliance_frameworks` | `is_active` |
+| `sso_identity_providers` | `is_active` |
+| `data_regions` | `is_active` |
+| `dr_objectives` | `is_active` |
+| `violation_rules` | `is_active` |
+| `mobile_devices` | `is_active` |
 | `dlp_policies` | `is_active` |
 | `dlp_fingerprints` | `is_active` |
 | `siem_connectors` | `is_active` |
 | `slack_integrations` | `is_active` |
 | `data_retention_policies` | `is_active` |
-| `whatsapp_config` | `is_active` |
 | `internet_access_rules` | `is_active` |
 | `scheduled_reports` | `is_active` |
 | `sensitive_keywords` | `is_active` |
 | `rate_limit_settings` | `is_active` |
-| `compliance_frameworks` | `is_active` |
-| `sso_identity_providers` | `is_active` |
-| `data_regions` | `is_active` |
-| `dr_objectives` | `is_active` |
 | `empresas_espelho` | `ativo` |
 | `contatos_empresa_espelho` | `ativo` |
 | `colaboradores_espelho` | `ativo` |
@@ -609,76 +609,91 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Colunas |
 |---|---|
-| `profiles` | `created_at`, `updated_at` |
-| `user_roles` | `created_at` |
 | `security_policies` | `created_at`, `updated_at` |
-| `application_rules` | `created_at`, `updated_at` |
 | `security_violations` | `created_at` |
 | `settings_audit_log` | `created_at` |
 | `keystroke_logs` | `created_at` |
-| `productivity_logs` | `created_at` |
-| `screen_captures` | `created_at` |
-| `monitoring_settings` | `created_at`, `updated_at` |
 | `agent_keys` | `created_at`, `created_by` |
-| `violation_rules` | `created_at`, `created_by`, `updated_at` |
 | `click_logs` | `created_at` |
-| `keystroke_details` | `created_at` |
-| `internet_access_settings` | `created_at`, `updated_at`, `updated_by` |
-| `ai_analysis_reports` | `created_at` |
 | `policy_exemptions` | `created_at` |
 | `session_recordings` | `created_at` |
+| `screen_captures` | `created_at` |
 | `teams` | `created_at`, `created_by`, `updated_at` |
 | `employees` | `created_at`, `created_by`, `updated_at` |
 | `work_schedules` | `created_at`, `created_by`, `updated_at` |
-| `employee_schedules` | `created_at` |
-| `overtime_requests` | `created_at` |
 | `geofences` | `created_at`, `created_by`, `updated_at` |
-| `geofence_violations` | `created_at` |
-| `mobile_devices` | `created_at`, `updated_at` |
-| `mobile_activity_logs` | `created_at` |
 | `alert_notification_settings` | `created_at`, `created_by`, `updated_at` |
 | `rate_limit_logs` | `created_at` |
 | `blocked_ips` | `created_at` |
 | `webhooks` | `created_at`, `created_by`, `updated_at` |
-| `webhook_logs` | `created_at` |
 | `whatsapp_notification_settings` | `created_at`, `created_by`, `updated_at` |
-| `whatsapp_message_logs` | `created_at` |
 | `message_templates` | `created_at`, `created_by`, `updated_at` |
-| `role_permissions` | `created_at` |
 | `audit_logs` | `created_at` |
 | `saved_filters` | `created_at`, `updated_at` |
 | `badges` | `created_at`, `updated_at` |
-| `employee_points` | `created_at`, `updated_at` |
-| `points_history` | `created_at` |
 | `violation_comments` | `created_at`, `updated_at` |
-| `violation_actions` | `created_at` |
 | `companies` | `created_at`, `updated_at` |
-| `user_companies` | `created_at` |
 | `devices` | `created_at`, `updated_at` |
 | `user_known_devices` | `created_at` |
-| `login_security_events` | `created_at` |
 | `webauthn_credentials` | `created_at` |
-| `webauthn_challenges` | `created_at` |
 | `permissions` | `created_at` |
-| `roles` | `created_at`, `updated_at` |
 | `whitelisted_ips` | `created_at`, `created_by` |
 | `password_reset_requests` | `created_at` |
 | `activity_logs` | `created_at` |
 | `dashboard_layouts` | `created_at`, `updated_at` |
 | `projects` | `created_at`, `created_by`, `updated_at` |
+| `query_telemetry` | `created_at` |
+| `error_reports` | `created_at` |
+| `dlp_classifiers` | `created_at`, `updated_at` |
+| `behavioral_baselines` | `created_at`, `updated_at` |
+| `whatsapp_config` | `created_at`, `updated_at` |
+| `cron_secrets` | `created_at` |
+| `plan_change_requests` | `created_at`, `updated_at` |
+| `dsar_requests` | `created_at`, `updated_at` |
+| `compliance_frameworks` | `created_at`, `updated_at` |
+| `sso_identity_providers` | `created_at`, `created_by`, `updated_at` |
+| `data_regions` | `created_at` |
+| `plan_rate_limits` | `created_at`, `updated_at` |
+| `dr_objectives` | `created_at`, `updated_at` |
+| `evidence_exports` | `created_at`, `created_by` |
+| `focus_settings` | `created_at`, `updated_at` |
+| `benchmark_settings` | `updated_at` |
+| `process_mining_settings` | `updated_at` |
+| `product_feedback` | `created_at` |
+| `recording_sessions` | `created_at`, `updated_at` |
+| `profiles` | `created_at`, `updated_at` |
+| `user_roles` | `created_at` |
+| `application_rules` | `created_at`, `updated_at` |
+| `productivity_logs` | `created_at` |
+| `monitoring_settings` | `created_at`, `updated_at` |
+| `violation_rules` | `created_at`, `created_by`, `updated_at` |
+| `keystroke_details` | `created_at` |
+| `internet_access_settings` | `created_at`, `updated_at`, `updated_by` |
+| `ai_analysis_reports` | `created_at` |
+| `employee_schedules` | `created_at` |
+| `overtime_requests` | `created_at` |
+| `geofence_violations` | `created_at` |
+| `mobile_devices` | `created_at`, `updated_at` |
+| `mobile_activity_logs` | `created_at` |
+| `webhook_logs` | `created_at` |
+| `whatsapp_message_logs` | `created_at` |
+| `role_permissions` | `created_at` |
+| `employee_points` | `created_at`, `updated_at` |
+| `points_history` | `created_at` |
+| `violation_actions` | `created_at` |
+| `user_companies` | `created_at` |
+| `login_security_events` | `created_at` |
+| `webauthn_challenges` | `created_at` |
+| `roles` | `created_at`, `updated_at` |
 | `tasks` | `created_at`, `created_by`, `updated_at` |
 | `time_entries` | `created_at`, `created_by`, `updated_at` |
 | `employee_status` | `updated_at` |
 | `timesheets` | `created_at`, `updated_at` |
 | `attendance_records` | `created_at`, `updated_at` |
-| `query_telemetry` | `created_at` |
-| `error_reports` | `created_at` |
-| `dlp_classifiers` | `created_at`, `updated_at` |
 | `dlp_policies` | `created_at`, `created_by`, `updated_at` |
 | `dlp_fingerprints` | `created_at`, `created_by` |
 | `dlp_incidents` | `created_at` |
 | `dlp_redaction_log` | `created_at` |
-| `behavioral_baselines` | `created_at`, `updated_at` |
 | `user_risk_scores` | `created_at` |
 | `risk_score_factors` | `created_at`, `updated_at` |
 | `mitre_techniques` | `created_at` |
@@ -693,12 +708,10 @@ Middleware matcher (Next.js): nenhum
 | `slack_integrations` | `created_at`, `created_by`, `updated_at` |
 | `slack_notification_dlq` | `created_at` |
 | `slack_delivery_events` | `created_at` |
-| `recording_sessions` | `created_at`, `updated_at` |
 | `recording_chunks` | `created_at` |
 | `data_retention_policies` | `created_at`, `updated_at`, `updated_by` |
 | `file_transfers` | `created_at`, `updated_at` |
 | `whatsapp_templates` | `created_at`, `updated_at` |
-| `whatsapp_config` | `created_at`, `updated_at` |
 | `internet_access_rules` | `created_at`, `created_by`, `updated_at` |
 | `push_subscriptions` | `created_at`, `updated_at` |
 | `reports` | `created_at`, `updated_at` |
@@ -711,32 +724,19 @@ Middleware matcher (Next.js): nenhum
 | `feature_flags` | `created_at`, `updated_at` |
 | `rate_limit_settings` | `created_at`, `updated_at` |
 | `subscriptions` | `created_at`, `updated_at` |
-| `cron_secrets` | `created_at` |
-| `plan_change_requests` | `created_at`, `updated_at` |
-| `dsar_requests` | `created_at`, `updated_at` |
-| `compliance_frameworks` | `created_at`, `updated_at` |
 | `compliance_controls` | `created_at` |
 | `compliance_evidence` | `created_at`, `updated_at` |
-| `sso_identity_providers` | `created_at`, `created_by`, `updated_at` |
 | `sso_provider_domains` | `created_at` |
 | `scim_tokens` | `created_at`, `created_by` |
 | `sso_group_role_mappings` | `created_at` |
-| `data_regions` | `created_at` |
 | `company_regions` | `created_at`, `created_by`, `updated_at` |
 | `cost_rates` | `created_at` |
-| `plan_rate_limits` | `created_at`, `updated_at` |
 | `company_rate_limit_overrides` | `created_at`, `updated_at` |
 | `rate_limit_buckets` | `created_at` |
 | `rate_limit_violations` | `created_at` |
-| `dr_objectives` | `created_at`, `updated_at` |
 | `dr_drills` | `created_at` |
 | `backup_probes` | `created_at` |
-| `evidence_exports` | `created_at`, `created_by` |
 | `evidence_export_items` | `created_at` |
-| `focus_settings` | `created_at`, `updated_at` |
-| `benchmark_settings` | `updated_at` |
-| `process_mining_settings` | `updated_at` |
-| `product_feedback` | `created_at` |
 | `_arquivo_gamification_leaderboard` | `updated_at` |
 | `_arquivo_productivity_metrics` | `created_at` |
 | `achievements` | `created_at` |
@@ -830,7 +830,6 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Coluna |
 |---|---|
-| `profiles` | `email` |
 | `security_violations` | `ip_address` |
 | `policy_acknowledgments` | `ip_address` |
 | `policy_acknowledgments` | `latitude` |
@@ -840,18 +839,19 @@ Middleware matcher (Next.js): nenhum
 | `geofences` | `latitude` |
 | `geofences` | `longitude` |
 | `geofences` | `address` |
-| `geofence_violations` | `latitude` |
-| `geofence_violations` | `longitude` |
-| `mobile_activity_logs` | `latitude` |
-| `mobile_activity_logs` | `longitude` |
 | `blocked_ips` | `ip_address` |
 | `audit_logs` | `ip_address` |
 | `devices` | `ip_address` |
 | `user_known_devices` | `ip_address` |
-| `login_security_events` | `ip_address` |
 | `whitelisted_ips` | `ip_address` |
 | `password_reset_requests` | `ip_address` |
 | `activity_logs` | `ip_address` |
+| `profiles` | `email` |
+| `geofence_violations` | `latitude` |
+| `geofence_violations` | `longitude` |
+| `mobile_activity_logs` | `latitude` |
+| `mobile_activity_logs` | `longitude` |
+| `login_security_events` | `ip_address` |
 | `user_sessions` | `ip_address` |
 | `empresas_espelho` | `cnpj` |
 | `empresas_espelho` | `email` |
@@ -908,14 +908,14 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Coluna | Tipo |
 |---|---|---|
+| `process_mining_settings` | `custo_hora` | `numeric(10,` |
+| `recording_sessions` | `total_bytes` | `BIGINT` |
 | `employee_points` | `total_points` | `INTEGER` |
 | `employee_status` | `total_today_minutes` | `NUMERIC` |
 | `timesheets` | `total_hours` | `NUMERIC` |
 | `attendance_records` | `total_worked_minutes` | `INTEGER` |
 | `dlp_policies` | `custom_pattern` | `TEXT` |
 | `dlp_fingerprints` | `total_chunks` | `INTEGER` |
-| `recording_sessions` | `total_bytes` | `BIGINT` |
 | `finops_monthly_snapshots` | `total_usd` | `numeric(14,` |
 | `finops_monthly_snapshots` | `cost_per_employee_usd` | `numeric(14,` |
-| `process_mining_settings` | `custo_hora` | `numeric(10,` |
 | `_arquivo_productivity_metrics` | `total_minutes` | `number` |

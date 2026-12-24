@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e692c460e6` · branch `main` · 2026-12-24 11:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2108a28597` · branch `main` · 2026-12-24 13:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -317,17 +317,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 
 | Tabela | Coluna | Regra |
 |---|---|---|
-| `profiles` | `id` | PK; FK → users.id ON DELETE CASCADE |
-| `profiles` | `email` | obrigatório |
-| `profiles` | `created_at` | default now() |
-| `profiles` | `updated_at` | default now() |
-| `profiles` | `provisioned_by` | obrigatório |
-| `user_roles` | `id` | PK; default gen_random_uuid() |
-| `user_roles` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
-| `user_roles` | `role` | default 'user' |
-| `user_roles` | `created_at` | default now() |
-| `user_roles` | `team_scope` | default '{}' |
-| `user_roles` | `(tabela)` | UNIQUE (user_id, role) |
 | `security_policies` | `id` | PK; default gen_random_uuid() |
 | `security_policies` | `name` | obrigatório |
 | `security_policies` | `description` | obrigatório |
@@ -336,12 +325,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `security_policies` | `created_at` | default now() |
 | `security_policies` | `updated_at` | default now() |
 | `security_policies` | `company_id` | FK → companies.id ON DELETE CASCADE |
-| `application_rules` | `id` | PK; default gen_random_uuid() |
-| `application_rules` | `name` | obrigatório |
-| `application_rules` | `category` | obrigatório; CHECK category IN ('productivity', 'communication', 'entertainment', 'development', 'other') |
-| `application_rules` | `status` | default 'monitored'; CHECK status IN ('allowed', 'blocked', 'monitored') |
-| `application_rules` | `created_at` | default now() |
-| `application_rules` | `updated_at` | default now() |
 | `security_violations` | `id` | PK; default gen_random_uuid() |
 | `security_violations` | `employee_name` | obrigatório |
 | `security_violations` | `policy_name` | obrigatório |
@@ -367,30 +350,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `keystroke_logs` | `idle_time_seconds` | default 0 |
 | `keystroke_logs` | `recorded_at` | default now() |
 | `keystroke_logs` | `created_at` | default now() |
-| `productivity_logs` | `id` | PK; default gen_random_uuid() |
-| `productivity_logs` | `employee_name` | obrigatório |
-| `productivity_logs` | `productive_time_seconds` | default 0 |
-| `productivity_logs` | `unproductive_time_seconds` | default 0 |
-| `productivity_logs` | `neutral_time_seconds` | default 0 |
-| `productivity_logs` | `apps_used` | default '[]'::jsonb |
-| `productivity_logs` | `recorded_date` | default CURRENT_DATE |
-| `productivity_logs` | `created_at` | default now() |
-| `screen_captures` | `id` | PK; default gen_random_uuid() |
-| `screen_captures` | `employee_name` | obrigatório |
-| `screen_captures` | `capture_url` | obrigatório |
-| `screen_captures` | `captured_at` | default now() |
-| `screen_captures` | `created_at` | default now() |
-| `screen_captures` | `privacy_mode` | default 'off' |
-| `screen_captures` | `dlp_unverified` | default true |
-| `screen_captures` | `redacted` | obrigatório |
-| `screen_captures` | `redaction_classifiers` | obrigatório |
-| `screen_captures` | `redaction_regions` | obrigatório |
-| `monitoring_settings` | `id` | PK; default gen_random_uuid() |
-| `monitoring_settings` | `setting_key` | obrigatório; único |
-| `monitoring_settings` | `setting_value` | default '{}'::jsonb |
-| `monitoring_settings` | `updated_at` | default now() |
-| `monitoring_settings` | `created_at` | default now() |
-| `monitoring_settings` | `company_id` | FK → companies.id ON DELETE CASCADE |
 | `agent_keys` | `id` | PK; default gen_random_uuid() |
 | `agent_keys` | `key_name` | obrigatório |
 | `agent_keys` | `agent_key` | único; default encode(gen_random_bytes(32) |
@@ -398,44 +357,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `agent_keys` | `created_at` | default now() |
 | `agent_keys` | `created_by` | FK → users.id |
 | `agent_keys` | `company_id` | FK → companies.id ON DELETE CASCADE |
-| `violation_rules` | `id` | PK; default gen_random_uuid() |
-| `violation_rules` | `rule_type` | obrigatório |
-| `violation_rules` | `rule_value` | obrigatório |
-| `violation_rules` | `severity` | default 'medium'; CHECK severity IN ('low', 'medium', 'high', 'critical') |
-| `violation_rules` | `is_active` | default true |
-| `violation_rules` | `notify_employee` | default true |
-| `violation_rules` | `notify_admin` | default true |
-| `violation_rules` | `created_at` | default now() |
-| `violation_rules` | `updated_at` | default now() |
-| `violation_rules` | `created_by` | FK → users.id |
-| `violation_rules` | `company_id` | FK → companies.id ON DELETE CASCADE |
 | `click_logs` | `id` | PK; default gen_random_uuid() |
 | `click_logs` | `employee_name` | obrigatório |
 | `click_logs` | `click_type` | default 'left' |
 | `click_logs` | `recorded_at` | default now() |
 | `click_logs` | `created_at` | default now() |
-| `keystroke_details` | `id` | PK; default gen_random_uuid() |
-| `keystroke_details` | `employee_name` | obrigatório |
-| `keystroke_details` | `key_pressed` | obrigatório |
-| `keystroke_details` | `is_sensitive` | default false |
-| `keystroke_details` | `recorded_at` | default now() |
-| `keystroke_details` | `created_at` | default now() |
-| `internet_access_settings` | `id` | PK; default gen_random_uuid() |
-| `internet_access_settings` | `employee_name` | obrigatório; único |
-| `internet_access_settings` | `access_level` | default 'full'; CHECK access_level IN ('restricted', 'partial', 'full') |
-| `internet_access_settings` | `allowed_sites` | default '{}' |
-| `internet_access_settings` | `blocked_sites` | default '{}' |
-| `internet_access_settings` | `allowed_categories` | default '{}' |
-| `internet_access_settings` | `blocked_categories` | default '{}' |
-| `internet_access_settings` | `updated_by` | FK → users.id |
-| `internet_access_settings` | `created_at` | default now() |
-| `internet_access_settings` | `updated_at` | default now() |
-| `ai_analysis_reports` | `id` | PK; default gen_random_uuid() |
-| `ai_analysis_reports` | `report_type` | obrigatório |
-| `ai_analysis_reports` | `generated_by` | FK → users.id |
-| `ai_analysis_reports` | `created_at` | default now() |
-| `policy_acknowledgments` | `user_id` | FK → users.id on delete cascade |
 | `policy_acknowledgments` | `policy_id` | FK → security_policies.id on delete set null |
+| `policy_acknowledgments` | `user_id` | FK → users.id on delete cascade |
 | `policy_acknowledgments` | `acknowledged_at` | obrigatório |
 | `policy_acknowledgments` | `employee_name` | obrigatório |
 | `policy_acknowledgments` | `id` | obrigatório |
@@ -450,6 +378,16 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `session_recordings` | `events` | default '[]'::jsonb |
 | `session_recordings` | `recorded_at` | default now() |
 | `session_recordings` | `created_at` | default now() |
+| `screen_captures` | `id` | PK; default gen_random_uuid() |
+| `screen_captures` | `employee_name` | obrigatório |
+| `screen_captures` | `capture_url` | obrigatório |
+| `screen_captures` | `captured_at` | default now() |
+| `screen_captures` | `created_at` | default now() |
+| `screen_captures` | `privacy_mode` | default 'off' |
+| `screen_captures` | `dlp_unverified` | default true |
+| `screen_captures` | `redacted` | obrigatório |
+| `screen_captures` | `redaction_classifiers` | obrigatório |
+| `screen_captures` | `redaction_regions` | obrigatório |
 | `teams` | `id` | PK; default gen_random_uuid() |
 | `teams` | `name` | obrigatório |
 | `teams` | `leader_id` | FK → users.id |
@@ -458,12 +396,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `teams` | `updated_at` | default now() |
 | `teams` | `created_by` | FK → users.id |
 | `teams` | `company_id` | FK → companies.id ON DELETE CASCADE |
-| `team_members` | `id` | PK; default gen_random_uuid() |
-| `team_members` | `team_id` | obrigatório; FK → teams.id ON DELETE CASCADE |
-| `team_members` | `employee_name` | obrigatório |
-| `team_members` | `role` | default 'member' |
-| `team_members` | `joined_at` | default now() |
-| `team_members` | `(tabela)` | UNIQUE(team_id, employee_name) |
 | `employees` | `id` | PK; default gen_random_uuid() |
 | `employees` | `name` | obrigatório |
 | `employees` | `team_id` | FK → teams.id ON DELETE SET NULL |
@@ -472,14 +404,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `employees` | `updated_at` | default now() |
 | `employees` | `created_by` | FK → users.id |
 | `employees` | `company_id` | FK → companies.id ON DELETE CASCADE |
-| `employee_devices` | `id` | PK; default gen_random_uuid() |
-| `employee_devices` | `employee_id` | obrigatório; FK → employees.id ON DELETE CASCADE |
-| `employee_devices` | `device_name` | obrigatório |
-| `employee_devices` | `device_type` | default 'desktop' |
-| `employee_devices` | `agent_key_id` | FK → agent_keys.id ON DELETE SET NULL |
-| `employee_devices` | `is_primary` | default false |
-| `employee_devices` | `assigned_at` | default now() |
-| `employee_devices` | `(tabela)` | UNIQUE(employee_id, device_name) |
 | `work_schedules` | `id` | PK; default gen_random_uuid() |
 | `work_schedules` | `name` | obrigatório |
 | `work_schedules` | `work_days` | default '{1 |
@@ -491,23 +415,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `work_schedules` | `created_at` | default now() |
 | `work_schedules` | `updated_at` | default now() |
 | `work_schedules` | `company_id` | FK → companies.id ON DELETE CASCADE |
-| `employee_schedules` | `id` | PK; default gen_random_uuid() |
-| `employee_schedules` | `employee_id` | obrigatório; FK → employees.id ON DELETE CASCADE |
-| `employee_schedules` | `schedule_id` | obrigatório; FK → work_schedules.id ON DELETE CASCADE |
-| `employee_schedules` | `effective_from` | default CURRENT_DATE |
-| `employee_schedules` | `created_at` | default now() |
-| `employee_schedules` | `(tabela)` | UNIQUE(employee_id, schedule_id, effective_from) |
-| `overtime_requests` | `id` | PK; default gen_random_uuid() |
-| `overtime_requests` | `employee_id` | obrigatório; FK → employees.id ON DELETE CASCADE |
-| `overtime_requests` | `requested_date` | obrigatório |
-| `overtime_requests` | `start_time` | obrigatório |
-| `overtime_requests` | `end_time` | obrigatório |
-| `overtime_requests` | `status` | default 'pending' |
-| `overtime_requests` | `created_at` | default now() |
-| `station_block_logs` | `id` | PK; default gen_random_uuid() |
-| `station_block_logs` | `employee_name` | obrigatório |
-| `station_block_logs` | `block_type` | obrigatório |
-| `station_block_logs` | `blocked_at` | default now() |
 | `geofences` | `id` | PK; default gen_random_uuid() |
 | `geofences` | `name` | obrigatório |
 | `geofences` | `latitude` | obrigatório |
@@ -519,34 +426,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `geofences` | `created_by` | FK → users.id |
 | `geofences` | `company_id` | FK → companies.id ON DELETE CASCADE |
 | `geofences` | `type` | default 'circle'; CHECK type IN ('circle', 'polygon') |
-| `employee_geofences` | `id` | PK; default gen_random_uuid() |
-| `employee_geofences` | `employee_id` | obrigatório; FK → employees.id ON DELETE CASCADE |
-| `employee_geofences` | `geofence_id` | obrigatório; FK → geofences.id ON DELETE CASCADE |
-| `employee_geofences` | `assigned_at` | default now() |
-| `employee_geofences` | `assigned_by` | FK → users.id |
-| `employee_geofences` | `(tabela)` | UNIQUE(employee_id, geofence_id) |
-| `geofence_violations` | `id` | PK; default gen_random_uuid() |
-| `geofence_violations` | `employee_name` | obrigatório |
-| `geofence_violations` | `latitude` | obrigatório |
-| `geofence_violations` | `longitude` | obrigatório |
-| `geofence_violations` | `nearest_geofence_id` | FK → geofences.id |
-| `geofence_violations` | `action_taken` | default 'alert' |
-| `geofence_violations` | `created_at` | default now() |
-| `geofence_violations` | `company_id` | FK → companies.id ON DELETE CASCADE |
-| `mobile_devices` | `id` | PK; default gen_random_uuid() |
-| `mobile_devices` | `employee_name` | obrigatório |
-| `mobile_devices` | `device_id` | obrigatório; único |
-| `mobile_devices` | `os_type` | obrigatório |
-| `mobile_devices` | `is_active` | default true |
-| `mobile_devices` | `created_at` | default now() |
-| `mobile_devices` | `updated_at` | default now() |
-| `mobile_devices` | `company_id` | FK → companies.id ON DELETE CASCADE |
-| `mobile_activity_logs` | `id` | PK; default gen_random_uuid() |
-| `mobile_activity_logs` | `device_id` | FK → mobile_devices.id ON DELETE CASCADE |
-| `mobile_activity_logs` | `employee_name` | obrigatório |
-| `mobile_activity_logs` | `activity_type` | obrigatório |
-| `mobile_activity_logs` | `recorded_at` | default now() |
-| `mobile_activity_logs` | `created_at` | default now() |
 | `alert_notification_settings` | `id` | PK; default gen_random_uuid() |
 | `alert_notification_settings` | `setting_type` | default 'violation_alerts' |
 | `alert_notification_settings` | `recipient_emails` | default '{}' |
@@ -584,13 +463,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webhooks` | `updated_at` | default now() |
 | `webhooks` | `created_by` | FK → users.id |
 | `webhooks` | `company_id` | FK → companies.id ON DELETE CASCADE |
-| `webhook_logs` | `id` | PK; default gen_random_uuid() |
-| `webhook_logs` | `webhook_id` | obrigatório; FK → webhooks.id ON DELETE CASCADE |
-| `webhook_logs` | `event_type` | obrigatório |
-| `webhook_logs` | `payload` | obrigatório |
-| `webhook_logs` | `attempt_number` | default 1 |
-| `webhook_logs` | `status` | default 'pending' |
-| `webhook_logs` | `created_at` | default now() |
 | `whatsapp_notification_settings` | `id` | PK; default gen_random_uuid() |
 | `whatsapp_notification_settings` | `enabled` | default false |
 | `whatsapp_notification_settings` | `recipient_numbers` | default '{}' |
@@ -601,13 +473,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `whatsapp_notification_settings` | `created_by` | FK → users.id |
 | `whatsapp_notification_settings` | `created_at` | default now() |
 | `whatsapp_notification_settings` | `updated_at` | default now() |
-| `whatsapp_message_logs` | `id` | PK; default gen_random_uuid() |
-| `whatsapp_message_logs` | `recipient_number` | obrigatório |
-| `whatsapp_message_logs` | `message_type` | default 'alert' |
-| `whatsapp_message_logs` | `message_content` | obrigatório |
-| `whatsapp_message_logs` | `status` | default 'pending' |
-| `whatsapp_message_logs` | `violation_id` | FK → security_violations.id |
-| `whatsapp_message_logs` | `created_at` | default now() |
 | `message_templates` | `id` | PK; default gen_random_uuid() |
 | `message_templates` | `name` | obrigatório |
 | `message_templates` | `template_type` | default 'violation_alert' |
@@ -617,6 +482,141 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `message_templates` | `is_default` | default false |
 | `message_templates` | `is_active` | default true |
 | `message_templates` | `created_by` | FK → users.id |
+| `message_templates` | `created_at` | default now() |
+| `message_templates` | `updated_at` | default now() |
+| `audit_logs` | `id` | PK; default gen_random_uuid() |
+| `audit_logs` | `user_id` | FK → users.id |
+| `audit_logs` | `action` | obrigatório |
+| `audit_logs` | `entity_type` | obrigatório |
+| `audit_logs` | `severity` | default 'info' |
+| `audit_logs` | `created_at` | default now() |
+| `saved_filters` | `id` | PK; default gen_random_uuid() |
+| `saved_filters` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `saved_filters` | `entity_type` | obrigatório |
+| `saved_filters` | `name` | obrigatório |
+| `saved_filters` | `filters` | default '{}'::jsonb |
+| `saved_filters` | `is_default` | default false |
+| `saved_filters` | `created_at` | default now() |
+| `saved_filters` | `updated_at` | default now() |
+| `badges` | `id` | PK; default gen_random_uuid() |
+| `badges` | `name` | obrigatório |
+| `badges` | `category` | default 'achievement' |
+| `badges` | `points_required` | default 0 |
+| `badges` | `is_active` | default true |
+| `badges` | `created_at` | default now() |
+| `badges` | `updated_at` | default now() |
+| `violation_comments` | `id` | PK; default gen_random_uuid() |
+| `violation_comments` | `violation_id` | obrigatório; FK → security_violations.id ON DELETE CASCADE |
+| `violation_comments` | `user_id` | obrigatório; FK → users.id |
+| `violation_comments` | `content` | obrigatório |
+| `violation_comments` | `comment_type` | default 'note' |
+| `violation_comments` | `is_internal` | default false |
+| `violation_comments` | `is_edited` | default false |
+| `violation_comments` | `attachments` | default '[]' |
+| `violation_comments` | `created_at` | default now() |
+| `violation_comments` | `updated_at` | default now() |
+| `companies` | `id` | PK; default gen_random_uuid() |
+| `companies` | `name` | obrigatório |
+| `companies` | `slug` | obrigatório; único |
+| `companies` | `settings` | default '{}'::jsonb |
+| `companies` | `created_at` | default now() |
+| `companies` | `updated_at` | default now() |
+| `companies` | `is_active` | default true |
+| `companies` | `max_employees` | default 100 |
+| `companies` | `plan` | default 'free' |
+| `devices` | `id` | PK; default gen_random_uuid() |
+| `devices` | `name` | obrigatório |
+| `devices` | `device_type` | default 'desktop' |
+| `devices` | `employee_id` | FK → employees.id ON DELETE SET NULL |
+| `devices` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `devices` | `is_active` | default true |
+| `devices` | `first_seen` | default now() |
+| `devices` | `created_at` | default now() |
+| `devices` | `updated_at` | default now() |
+| `user_known_devices` | `id` | PK; default gen_random_uuid() |
+| `user_known_devices` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `user_known_devices` | `device_fingerprint` | obrigatório |
+| `user_known_devices` | `first_seen_at` | default now() |
+| `user_known_devices` | `last_seen_at` | default now() |
+| `user_known_devices` | `is_trusted` | default false |
+| `user_known_devices` | `created_at` | default now() |
+| `webauthn_credentials` | `id` | PK; default gen_random_uuid() |
+| `webauthn_credentials` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `webauthn_credentials` | `credential_id` | obrigatório; único |
+| `webauthn_credentials` | `public_key` | obrigatório |
+| `webauthn_credentials` | `counter` | default 0 |
+| `webauthn_credentials` | `created_at` | default now() |
+| `permissions` | `id` | PK; default gen_random_uuid() |
+| `permissions` | `name` | obrigatório; único |
+| `permissions` | `module` | obrigatório |
+| `permissions` | `action` | obrigatório |
+| `permissions` | `created_at` | default now() |
+| `permissions` | `(tabela)` | UNIQUE(module, action) |
+| `whitelisted_ips` | `id` | PK; default gen_random_uuid() |
+| `whitelisted_ips` | `ip_address` | obrigatório |
+| `whitelisted_ips` | `created_by` | FK → users.id |
+| `whitelisted_ips` | `created_at` | default now() |
+| `whitelisted_ips` | `is_active` | default true |
+| `whitelisted_ips` | `bypass_rate_limit` | default true |
+| `whitelisted_ips` | `bypass_auth` | default false |
+| `whitelisted_ips` | `allowed_endpoints` | default ARRAY[]::TEXT[] |
+| `whitelisted_ips` | `(tabela)` | UNIQUE(ip_address) |
+| `password_reset_requests` | `id` | PK; default gen_random_uuid() |
+| `password_reset_requests` | `user_email` | obrigatório |
+| `password_reset_requests` | `status` | default 'pending'; CHECK status IN ('pending', 'approved', 'rejected') |
+| `password_reset_requests` | `requested_at` | default now() |
+| `password_reset_requests` | `created_at` | default now() |
+| `activity_logs` | `id` | PK; default gen_random_uuid() |
+| `activity_logs` | `entity_type` | obrigatório |
+| `activity_logs` | `entity_id` | obrigatório |
+| `activity_logs` | `activity_type` | obrigatório; CHECK activity_type IN ( 'create', 'update', 'delete', 'restore', 'archive', 'view', 'export', 'import', 'share', 'comment', 'assign', 'status_change', 'custom' ) |
+| `activity_logs` | `description` | obrigatório |
+| `activity_logs` | `user_id` | FK → users.id |
+| `activity_logs` | `created_at` | default NOW() |
+| `dashboard_layouts` | `id` | PK; default gen_random_uuid() |
+| `dashboard_layouts` | `user_id` | obrigatório |
+| `dashboard_layouts` | `widgets` | default '[]'::jsonb |
+| `dashboard_layouts` | `created_at` | default now() |
+| `dashboard_layouts` | `updated_at` | default now() |
+| `projects` | `id` | PK; default gen_random_uuid() |
+| `projects` | `company_id` | FK → companies.id |
+| `projects` | `name` | obrigatório |
+| `projects` | `color` | default '#3B82F6' |
+| `projects` | `status` | default 'active' |
+| `projects` | `created_at` | default now() |
+| `projects` | `updated_at` | default now() |
+| `query_telemetry` | `id` | PK; default gen_random_uuid() |
+| `query_telemetry` | `operation` | default 'select' |
+| `query_telemetry` | `duration_ms` | default 0 |
+| `query_telemetry` | `severity` | default 'slow' |
+| `query_telemetry` | `created_at` | default now() |
+| `error_reports` | `id` | PK; default gen_random_uuid() |
+| `error_reports` | `message` | obrigatório |
+| `error_reports` | `severity` | default 'medium' |
+| `error_reports` | `occurred_at` | default now() |
+| `error_reports` | `created_at` | default now() |
+| `dlp_classifiers` | `id` | PK; default gen_random_uuid() |
+| `dlp_classifiers` | `code` | obrigatório; único |
+| `dlp_classifiers` | `name` | obrigatório |
+| `dlp_classifiers` | `category` | default 'pii' |
+| `dlp_classifiers` | `pattern` | obrigatório |
+| `dlp_classifiers` | `default_severity` | default 'medium'; CHECK default_severity IN ('low','medium','high','critical') |
+| `dlp_classifiers` | `default_action` | default 'alert'; CHECK default_action IN ('alert','redact','block') |
+| `dlp_classifiers` | `is_builtin` | default true |
+| `dlp_classifiers` | `is_active` | default true |
+| `dlp_classifiers` | `created_at` | default now() |
+| `dlp_classifiers` | `updated_at` | default now() |
+| `behavioral_baselines` | `id` | PK; default gen_random_uuid() |
+| `behavioral_baselines` | `employee_id` | obrigatório; FK → employees.id ON DELETE CASCADE |
+| `behavioral_baselines` | `company_id` | FK → companies.id ON DELETE CASCADE |
+| `behavioral_baselines` | `feature_name` | obrigatório |
+| `behavioral_baselines` | `mean` | default 0 |
+| `behavioral_baselines` | `std_dev` | default 0 |
+| `behavioral_baselines` | `min_value` | default 0 |
+| `behavioral_baselines` | `max_value` | default 0 |
+| `behavioral_baselines` | `sample_size` | default 0 |
+| `behavioral_baselines` | `period_days` | default 30 |
+| `behavioral_baselines` | `insufficient_data` | default false |
 | … +1382 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
@@ -731,18 +731,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
 |---|---|---|---|
-| `application_rules` | `status` | `allowed`, `blocked`, `monitored` | `monitored` |
 | `security_violations` | `status` | `dismissed`, `investigating`, `open`, `resolved` | `open` |
 | `security_violations` | `dispute_status` | `approved`, `pending`, `rejected`, `under_review`, `withdrawn` |  |
 | `employees` | `status` | **livre (sem enum/CHECK)** | `active` |
-| `overtime_requests` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `webhooks` | `last_status` | **livre (sem enum/CHECK)** |  |
+| `password_reset_requests` | `status` | `approved`, `pending`, `rejected` | `pending` |
+| `projects` | `status` | **livre (sem enum/CHECK)** | `active` |
+| `plan_change_requests` | `status` | `approved`, `cancelled`, `contacted`, `pending`, `rejected` | `pending` |
+| `dsar_requests` | `status` | `cancelled`, `fulfilled`, `in_progress`, `pending`, `rejected` | `pending` |
+| `evidence_exports` | `status` | `adulterado`, `pendente`, `selado`, `verificado` | `pendente` |
+| `fonte_sync_runs` | `status` | `em_andamento`, `falha`, `parcial`, `sucesso` | `em_andamento` |
+| `recording_sessions` | `status` | `completed`, `expired`, `failed`, `recording` | `recording` |
+| `application_rules` | `status` | `allowed`, `blocked`, `monitored` | `monitored` |
+| `overtime_requests` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `webhook_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `whatsapp_message_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `violation_actions` | `previous_status` | **livre (sem enum/CHECK)** |  |
 | `violation_actions` | `new_status` | **livre (sem enum/CHECK)** |  |
-| `password_reset_requests` | `status` | `approved`, `pending`, `rejected` | `pending` |
-| `projects` | `status` | **livre (sem enum/CHECK)** | `active` |
 | `tasks` | `status` | **livre (sem enum/CHECK)** | `todo` |
 | `time_entries` | `status` | **livre (sem enum/CHECK)** | `active` |
 | `employee_status` | `status` | **livre (sem enum/CHECK)** | `offline` |
@@ -755,17 +760,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `live_view_sessions` | `consent_state` | `denied`, `granted`, `not_required`, `pending`, `timeout` | `pending` |
 | `violation_disputes` | `status` | `approved`, `pending`, `rejected`, `under_review`, `withdrawn` | `pending` |
 | `slack_notification_dlq` | `last_status` | **livre (sem enum/CHECK)** |  |
-| `recording_sessions` | `status` | `completed`, `expired`, `failed`, `recording` | `recording` |
 | `whatsapp_templates` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `reports` | `status` | `completed`, `failed`, `generating`, `pending` | `pending` |
 | `report_logs` | `status` | **livre (sem enum/CHECK)** | `success` |
 | `sync_logs` | `status` | **livre (sem enum/CHECK)** | `success` |
 | `subscriptions` | `status` | `active`, `cancelled`, `inactive`, `past_due`, `trialing` | `active` |
-| `plan_change_requests` | `status` | `approved`, `cancelled`, `contacted`, `pending`, `rejected` | `pending` |
-| `dsar_requests` | `status` | `cancelled`, `fulfilled`, `in_progress`, `pending`, `rejected` | `pending` |
 | `compliance_evidence` | `status` | `met`, `not_applicable`, `not_met`, `pending` | `pending` |
-| `evidence_exports` | `status` | `adulterado`, `pendente`, `selado`, `verificado` | `pendente` |
-| `fonte_sync_runs` | `status` | `em_andamento`, `falha`, `parcial`, `sucesso` | `em_andamento` |
 | `colaboradores_espelho` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1822,6 +1822,7 @@ _nenhum item encontrado_
 
 | View | SELECT |
 |---|---|
+| `activities` | `SELECT id, user_id AS employee_id, activity_type, description, entity_type, entity_id, created_at, NULL::numeric AS productivity_score FROM public.activity_logs` |
 | `all_keystroke_logs` | `SELECT id, employee_name, keystrokes_count, active_time_seconds, idle_time_seconds, app_name, device, recorded_at, created_at FROM public.keystroke_logs UNION ALL SELECT id, employee_name, keystrokes_count, active_time_seconds, idle_time_seconds, app_name, device, recorded_at, created_at FROM public …` |
 | `all_click_logs` | `SELECT id, employee_name, click_type, x_position, y_position, target_element, url, window_title, app_name, device, recorded_at, created_at FROM public.click_logs UNION ALL SELECT id, employee_name, click_type, x_position, y_position, target_element, url, window_title, app_name, device, recorded_at, …` |
 | `all_productivity_logs` | `SELECT id, employee_name, productive_time_seconds, unproductive_time_seconds, neutral_time_seconds, apps_used, device, recorded_date, created_at FROM public.productivity_logs UNION ALL SELECT id, employee_name, productive_time_seconds, unproductive_time_seconds, neutral_time_seconds, apps_used, devi …` |
@@ -1829,7 +1830,6 @@ _nenhum item encontrado_
 | `recent_activities` | `SELECT al.*, u.email as user_email, u.raw_user_meta_data->>'full_name' as user_name FROM activity_logs al LEFT JOIN auth.users u ON al.user_id = u.id ORDER BY al.created_at DESC LIMIT 100` |
 | `default_filters` | `SELECT DISTINCT ON (user_id, entity_type) id, user_id, entity_type, name, filters FROM saved_filters WHERE is_default = true ORDER BY user_id, entity_type, created_at DESC` |
 | `latest_versions` | `SELECT DISTINCT ON (entity_type, entity_id) id, entity_type, entity_id, version_number, data, changed_by, changed_at, change_summary FROM public.entity_versions ORDER BY entity_type, entity_id, version_number DESC` |
-| `activities` | `SELECT id, user_id AS employee_id, activity_type, description, entity_type, entity_id, created_at, NULL::numeric AS productivity_score FROM public.activity_logs` |
 | `violations` | `SELECT id, employee_name, policy_name, violation_type, severity, description, device, ip_address, read, created_at, screenshot_url, location, notified_employee, notified_admin, status, assigned_to, resolved_at, resolved_by, company_id, resolution_notes, employee_notified_at, employee_acknowledged_at …` |
 | `slack_webhook_mttr` | `WITH recoveries AS ( SELECT d.integration_id, i.name AS integration_name, d.created_at AS pause_time, ( SELECT MIN(r.replayed_at) FROM public.slack_notification_dlq r WHERE r.integration_id = d.integration_id AND r.replay_success = true AND r.replayed_at > d.created_at ) AS recovered_at FROM public. …` |
 
@@ -2821,6 +2821,14 @@ _nenhum item encontrado_
 |---|---|
 | captura Wayland falhou: ${resultado.motivo} | `desktop-agent/src/services/screenshot.ts` |
 | jpeg-js indisponivel: captura bloqueada pela politica privacy-first | `desktop-agent/src/services/screenshot.ts` |
+| ,   message_content TEXT NOT NULL,   status TEXT NOT NULL DEFAULT  | `docs/contexto/supabase/migrations/20251219152952_3b94a55b-9574-438e-9036-5d69b26dc555.sql` |
+| ,   channel TEXT NOT NULL DEFAULT  | `docs/contexto/supabase/migrations/20251219164525_17c9c0cb-6cae-4330-9063-4fcb168fa676.sql` |
+|  CHECK (action IN ( | `docs/contexto/supabase/migrations/20260421004523_85140258-4755-48bc-924e-60d5ba90477c.sql` |
+|  CHECK (default_action IN ( | `docs/contexto/supabase/migrations/20260421004523_85140258-4755-48bc-924e-60d5ba90477c.sql` |
+| , 100, 60),   ( | `docs/contexto/supabase/migrations/20261203230000_rate_limiting_tiered.sql` |
+| , 1000, 60),    ( | `docs/contexto/supabase/migrations/20261203230000_rate_limiting_tiered.sql` |
+| , 200, 60),   ( | `docs/contexto/supabase/migrations/20261203230000_rate_limiting_tiered.sql` |
+| , 400, 60),   ( | `docs/contexto/supabase/migrations/20261203230000_rate_limiting_tiered.sql` |
 | par P-256 inesperado: nao gerou chave nao comprimida com escalar privado | `scripts/generate-vapid-keys.ts` |
 | ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
 | Argumento desconhecido: ${argv[i]} | `scripts/ci/check-bundle-secrets.mjs` |
@@ -3111,15 +3119,7 @@ _nenhum item encontrado_
 | Selecione o funcionario | `src/hooks/usePolicyExemptionsPage.ts` |
 | Erro ao atualizar limite | `src/hooks/useRateLimitDashboardPage.ts` |
 | Erro ao criar limite | `src/hooks/useRateLimitDashboardPage.ts` |
-| Erro ao remover limite | `src/hooks/useRateLimitDashboardPage.ts` |
-| Erro ao remover override | `src/hooks/useRateLimitDashboardPage.ts` |
-| Erro ao salvar override | `src/hooks/useRateLimitDashboardPage.ts` |
-| Resposta vazia do rate-limit-logs | `src/hooks/useRateLimitDashboardPage.ts` |
-| Usuário não autenticado | `src/hooks/useReauthentication.ts` |
-| Erro ao gerar | `src/hooks/useReportsPage.ts` |
-| Erro ao atualizar conector | `src/hooks/useSIEMPage.ts` |
-| Erro ao remover conector | `src/hooks/useSIEMPage.ts` |
-| … +299 linhas — lista completa em `context.json` | |
+| … +307 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
