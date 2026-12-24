@@ -75,6 +75,7 @@ export const ROUTES = {
   ADMIN_PROCESS_MINING: "/admin/process-mining",
   ADMIN_INTEGRATION_MINING: "/admin/integration-mining",
   ADMIN_SENTIMENT: "/admin/sentiment",
+  ADMIN_THREAT_INTEL: "/admin/threat-intel",
   ADMIN_COACHING: "/admin/coaching",
   ADMIN_FONTES_SINCRONIZACAO: "/admin/fontes-sincronizacao",
 
@@ -135,6 +136,7 @@ export const ADMIN_ROUTES = [
   ROUTES.ADMIN_PROCESS_MINING,
   ROUTES.ADMIN_INTEGRATION_MINING,
   ROUTES.ADMIN_SENTIMENT,
+  ROUTES.ADMIN_THREAT_INTEL,
 ] as const;
 
 export const SETTINGS_ROUTES = [
