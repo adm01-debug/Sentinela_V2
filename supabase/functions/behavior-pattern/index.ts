@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireUserOrServiceRole } from "../_shared/auth.ts";
-import { callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
+import { callerCompanyId, callerCompanyScope, withCompanyScope } from "../_shared/auth.ts";
 import { assessBurnout } from "../_shared/burnout.ts";
 import {
   compararSemanas,
@@ -63,6 +63,7 @@ serve(async (req) => {
     );
     // service_role ignora RLS: sem este escopo as analises leem logs de todas as empresas
     const scope = await callerCompanyScope(supabase, auth);
+    const empresaDoChamador = await callerCompanyId(supabase, auth);
 
     const corpo = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     const employeeNameBody = corpo.employeeName;
@@ -223,6 +224,48 @@ serve(async (req) => {
       });
     }
 
+<<<<<<< HEAD
+=======
+    const burnout = assessBurnout(
+      dailyAverages.map((d) => ({
+        day: d.day,
+        activeHours: d.activeHours,
+        productivity: d.avg,
+      }))
+    );
+
+    const ultimaAtividade = activities.reduce<string | null>((ultimo, a) => {
+      const ts = a.recorded_at ?? a.created_at;
+      if (!ts) return ultimo;
+      return !ultimo || ts > ultimo ? ts : ultimo;
+    }, null);
+
+    const { avaliacao: attrition } = attritionSignalsFromSeries({
+      productividadePorDia: dailyAverages.map((d) => d.avg),
+      longDays: burnout.longDays,
+      weekendDays: burnout.weekendDays,
+      ultimaAtividade,
+      admissao,
+    });
+
+    const risk = riskFrom(attrition);
+    // Grava sempre que ha colaborador identificado e empresa conhecida: sem
+    // historico, a analise de hoje nao conversa com a de ontem. Chamador
+    // interno (service_role) nao tem empresa para carimbar o snapshot.
+    if (employeeName && empresaDoChamador) {
+      await gravarSnapshot(supabase, {
+        companyId: empresaDoChamador,
+        employeeName,
+        level: attrition.level,
+        score: attrition.score,
+        signals: attrition.signals,
+        analysisPeriod,
+        activitiesAnalyzed: activities.length,
+        scope,
+      });
+    }
+
+>>>>>>> 02c24bf1d0 (fix(edge): escopar as consultas novas do behavior-pattern)
     return new Response(
       JSON.stringify({
         patterns,
@@ -251,3 +294,72 @@ serve(async (req) => {
     });
   }
 });
+<<<<<<< HEAD
+=======
+
+/** Resposta de risco que vai para a tela (espelha o tipo do hook). */
+function riskFrom(avaliacao: AttritionAssessment) {
+  return {
+    level: avaliacao.level,
+    score: avaliacao.score,
+    signals: avaliacao.signals,
+    summary: avaliacao.summary,
+  };
+}
+
+/** Data de admissao do colaborador, pelo nome. Sem ficha, `null`. */
+async function buscarAdmissao(
+  supabase: SupabaseClient,
+  employeeName: string,
+  scope: string | null
+): Promise<string | null> {
+  const { data } = await withCompanyScope(
+    supabase.from("employees").select("hire_date").eq("name", employeeName).limit(1),
+    scope
+  );
+  const linha = (data ?? [])[0] as { hire_date?: string | null } | undefined;
+  return linha?.hire_date ?? null;
+}
+
+/**
+ * Grava a avaliacao em `attrition_risk_snapshots`.
+ *
+ * Falha de escrita nao pode derrubar a analise: o painel mostra o risco mesmo
+ * quando o historico nao foi gravado. As duas consultas passam pelo
+ * `withCompanyScope`, como todas as consultas de service_role desta edge.
+ */
+async function gravarSnapshot(
+  supabase: SupabaseClient,
+  input: {
+    companyId: string;
+    employeeName: string;
+    level: string;
+    score: number;
+    signals: unknown;
+    analysisPeriod: number;
+    activitiesAnalyzed: number;
+    scope: string | null;
+  }
+): Promise<void> {
+  const { data: funcionario } = await withCompanyScope(
+    supabase.from("employees").select("id").eq("name", input.employeeName).limit(1),
+    input.scope
+  );
+  const employeeId = (funcionario ?? [])[0]?.id as string | undefined;
+  if (!employeeId) return;
+
+  await withCompanyScope(
+    supabase.from("attrition_risk_snapshots").insert({
+      company_id: input.companyId,
+      employee_id: employeeId,
+      employee_name: input.employeeName,
+      level: input.level,
+      score: input.score,
+      signals: input.signals,
+      analysis_period_days: input.analysisPeriod,
+      activities_analyzed: input.activitiesAnalyzed,
+    }),
+    input.scope
+  );
+}
+>>>>>>> 02c24bf1d0 (fix(edge): escopar as consultas novas do behavior-pattern)
