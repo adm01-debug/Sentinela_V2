@@ -11669,8 +11669,6 @@ export type Database = {
       };
       evidence_manifest_for: { Args: { p_export_id: string }; Returns: string };
       exec_sql: { Args: { query: string }; Returns: Json[] };
-      evidence_manifest_for: { Args: { p_export_id: string }; Returns: string };
-      exec_sql: { Args: { query: string }; Returns: Json[] };
       fn_vincular_contatos_espelho: {
         Args: { p_fonte: string };
         Returns: number;
