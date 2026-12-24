@@ -183,10 +183,10 @@ describe("Permissions System", () => {
         "users",
       ] as const;
       resources.forEach((resource) => {
-        expect(mod.hasPermission("admin", resource as any, "read")).toBe(true);
-        expect(mod.hasPermission("admin", resource as any, "write")).toBe(true);
-        expect(mod.hasPermission("admin", resource as any, "delete")).toBe(true);
-        expect(mod.hasPermission("admin", resource as any, "admin")).toBe(true);
+        expect(mod.hasPermission("admin", resource, "read")).toBe(true);
+        expect(mod.hasPermission("admin", resource, "write")).toBe(true);
+        expect(mod.hasPermission("admin", resource, "delete")).toBe(true);
+        expect(mod.hasPermission("admin", resource, "admin")).toBe(true);
       });
     });
   });
@@ -300,12 +300,14 @@ describe("Logger", () => {
 
   it("info logs with [INFO] prefix", () => {
     logger.info("test info");
-    expect(console.info).toHaveBeenCalledWith("[INFO] test info", undefined);
+    // eslint-disable-next-line no-console -- spy typing on console needs the global
+    expect(vi.mocked(console.info)).toHaveBeenCalledWith("[INFO] test info", undefined);
   });
 
   it("debug logs with [DEBUG] prefix", () => {
     logger.debug("test debug");
-    expect(console.debug).toHaveBeenCalledWith("[DEBUG] test debug", undefined);
+    // eslint-disable-next-line no-console -- spy typing on console needs the global
+    expect(vi.mocked(console.debug)).toHaveBeenCalledWith("[DEBUG] test debug", undefined);
   });
 
   it("passes metadata to error", () => {
@@ -316,7 +318,8 @@ describe("Logger", () => {
 
   it("passes metadata to info", () => {
     logger.info("ok", { count: 5 });
-    expect(console.info).toHaveBeenCalledWith("[INFO] ok", { count: 5 });
+    // eslint-disable-next-line no-console -- spy typing on console needs the global
+    expect(vi.mocked(console.info)).toHaveBeenCalledWith("[INFO] ok", { count: 5 });
   });
 });
 
