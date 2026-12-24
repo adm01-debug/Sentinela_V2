@@ -74,6 +74,7 @@ export const ROUTES = {
   ADMIN_BENCHMARKING: "/admin/benchmarking",
   ADMIN_PROCESS_MINING: "/admin/process-mining",
   ADMIN_INTEGRATION_MINING: "/admin/integration-mining",
+  ADMIN_THREAT_INTEL: "/admin/threat-intel",
   ADMIN_FONTES_SINCRONIZACAO: "/admin/fontes-sincronizacao",
 
   // Organization routes
