@@ -44,6 +44,7 @@
 | public.alert_notification_settings | alert_notification_settings_company_id_fkey | {company_id} | CASCADE |
 | public.app_categories | app_categories_company_id_fkey | {company_id} | CASCADE |
 | public.app_config | app_config_company_id_fkey | {company_id} | CASCADE |
+| public.attrition_risk_snapshots | attrition_risk_snapshots_company_id_fkey | {company_id} | CASCADE |
 | public.behavioral_baselines | behavioral_baselines_company_id_fkey | {company_id} | CASCADE |
 | public.benchmark_settings | benchmark_settings_company_id_fkey | {company_id} | CASCADE |
 | public.click_logs | click_logs_company_id_fkey | {company_id} | CASCADE |

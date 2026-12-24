@@ -31,6 +31,9 @@ Uso e tamanho em `stats.md`.
 | public.attendance_records | attendance_records_pkey | btree | {id} | sim | sim |  |
 | public.attendance_records | idx_attendance_employee_date | btree | {employee_id,date} | não | sim |  |
 | public.attendance_records | idx_attendance_records_date | btree | {date} | não | sim |  |
+| public.attrition_risk_snapshots | attrition_risk_snapshots_pkey | btree | {id} | sim | sim |  |
+| public.attrition_risk_snapshots | idx_attrition_risk_snapshots_company | btree | {company_id,computed_at} | não | sim |  |
+| public.attrition_risk_snapshots | idx_attrition_risk_snapshots_employee | btree | {employee_id,computed_at} | não | sim |  |
 | public.audit_logs | audit_logs_chain_seq_uniq | btree | {chain_seq} | sim | sim | `(chain_seq IS NOT NULL)` |
 | public.audit_logs | audit_logs_pkey | btree | {id} | sim | sim |  |
 | public.audit_logs | idx_audit_logs_action | btree | {action} | não | sim |  |

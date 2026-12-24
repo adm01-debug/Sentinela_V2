@@ -15,6 +15,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.app_config](tables/public/app_config.md) | table | sim | 2 | 15 | não |  |
 | [public.application_rules](tables/public/application_rules.md) | table | sim | 4 | 6 | não |  |
 | [public.attendance_records](tables/public/attendance_records.md) | table | sim | 4 | 15 | não |  |
+| [public.attrition_risk_snapshots](tables/public/attrition_risk_snapshots.md) | table | sim | 1 | 10 | não |  |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 23 | não |  |
 | [public.backup_probes](tables/public/backup_probes.md) | table | sim | 2 | 8 | não |  |
 | [public.badges](tables/public/badges.md) | table | sim | 2 | 9 | não |  |

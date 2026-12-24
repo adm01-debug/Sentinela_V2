@@ -14,6 +14,8 @@
 | public.app_config | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.app_config | {updated_by} | auth.users | {id} | SET NULL | NO ACTION |
 | public.attendance_records | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
+| public.attrition_risk_snapshots | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.attrition_risk_snapshots | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
 | public.audit_logs | {user_id} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.behavioral_baselines | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.behavioral_baselines | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |

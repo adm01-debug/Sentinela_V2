@@ -37,6 +37,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.attendance_records | anon | SELECT |
 | public.attendance_records | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.attendance_records | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.attrition_risk_snapshots | anon | SELECT |
+| public.attrition_risk_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.attrition_risk_snapshots | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs | anon | SELECT |
 | public.audit_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.audit_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -31,6 +31,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.attendance_records | Admins can insert attendance | INSERT | PERMISSIVE | {authenticated} |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.attendance_records | Admins can update attendance | UPDATE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.attendance_records | View attendance in own company | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) OR (EXISTS ( SELECT 1    FROM employees e   WHERE ((e.id = attendance_records.employee_id) AND (e.company_id = get_user_company_id(auth.uid()))))))` |  |
+| public.attrition_risk_snapshots | Users can view attrition snapshots of their company | SELECT | PERMISSIVE | {authenticated} | `user_in_company(auth.uid(), company_id)` |  |
 | public.audit_logs | Admins can view audit logs | SELECT | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.audit_logs | Service role full access on audit_logs | ALL | PERMISSIVE | {service_role} | `true` | `true` |
 | public.audit_logs | Service role inserts audit logs | INSERT | PERMISSIVE | {service_role} |  | `true` |

@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 15:52 UTC
+
+- **colunas** adicionado (10): `public.attrition_risk_snapshots.activities_analyzed`, `public.attrition_risk_snapshots.analysis_period_days`, `public.attrition_risk_snapshots.company_id`, `public.attrition_risk_snapshots.computed_at`, `public.attrition_risk_snapshots.employee_id`, `public.attrition_risk_snapshots.employee_name`, `public.attrition_risk_snapshots.id`, `public.attrition_risk_snapshots.level`, `public.attrition_risk_snapshots.score`, `public.attrition_risk_snapshots.signals`
+- **constraints** adicionado (5): `public.attrition_risk_snapshots.attrition_risk_snapshots_company_id_fkey`, `public.attrition_risk_snapshots.attrition_risk_snapshots_employee_id_fkey`, `public.attrition_risk_snapshots.attrition_risk_snapshots_level_check`, `public.attrition_risk_snapshots.attrition_risk_snapshots_pkey`, `public.attrition_risk_snapshots.attrition_risk_snapshots_score_check`
+- **edge functions** alterado (59): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report`, `send-slack-notification` … (+19)
+- **functions** alterado (1): `public.user_in_company(_user_id uuid, _company_id uuid)`
+- **grants** adicionado (3): `public.attrition_risk_snapshots:anon`, `public.attrition_risk_snapshots:authenticated`, `public.attrition_risk_snapshots:service_role`
+- **indexes** adicionado (3): `public.attrition_risk_snapshots_pkey`, `public.idx_attrition_risk_snapshots_company`, `public.idx_attrition_risk_snapshots_employee`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.attrition_risk_snapshots.Users can view attrition snapshots of their company`
+- **migrations** adicionado (1): `20261222220000_risco_de_saida_snapshots`
+- **policies (RLS)** adicionado (1): `public.attrition_risk_snapshots.Users can view attrition snapshots of their company`
+- **tabelas** adicionado (1): `public.attrition_risk_snapshots`
+
 ## 2026-12-24 15:21 UTC
 
 - **edge functions** alterado (59): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report`, `send-slack-notification` … (+19)
