@@ -220,15 +220,12 @@ const navSections: NavSection[] = [
       { icon: Route, labelKey: "Mineracao de Processos", path: "/admin/process-mining" },
       { icon: Network, labelKey: "Mineracao de Integracoes", path: "/admin/integration-mining" },
       { icon: HeartPulse, labelKey: "Coaching e Nudges", path: "/admin/coaching" },
-<<<<<<< HEAD
       {
         icon: MessageSquareHeart,
         labelKey: "Sentimento das Comunicacoes",
         path: "/admin/sentiment",
       },
-=======
       { icon: ShieldAlert, labelKey: "Inteligencia de Ameacas", path: ROUTES.ADMIN_THREAT_INTEL },
->>>>>>> origin/copilot/feat-stix-taxii-231223-1830
       { icon: Zap, labelKey: "Edge Functions", path: "/admin/edge-functions" },
       {
         icon: MessageSquare,

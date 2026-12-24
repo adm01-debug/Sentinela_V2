@@ -128,11 +128,8 @@ const DisputeEscalationAuditPage = lazy(() => import("@/pages/admin/DisputeEscal
 const IntegrationsHealthPage = lazy(() => import("@/pages/admin/IntegrationsHealthPage"));
 const SessionRecordingsPage = lazy(() => import("@/pages/admin/SessionRecordingsPage"));
 const FileTransfersPage = lazy(() => import("@/pages/admin/FileTransfersPage"));
-<<<<<<< HEAD
-const SentimentPage = lazy(() => import("@/pages/admin/SentimentPage"));
-=======
 const ThreatIntelPage = lazy(() => import("@/pages/admin/ThreatIntelPage"));
->>>>>>> origin/copilot/feat-stix-taxii-231223-1830
+const SentimentPage = lazy(() => import("@/pages/admin/SentimentPage"));
 
 // ============================================================
 // ROUTE GUARDS
@@ -529,7 +526,6 @@ export const AppRoutes = () => (
               </AdminGuard>
             }
           />
-<<<<<<< HEAD
           {/* Sentimento: as RPCs collaboration_sentiment* sao SECURITY DEFINER
               filtradas por p_company_id, e so `authenticated` executa (anon
               revogado). Nao ha texto de conversa: le metadado estruturado. */}
@@ -538,7 +534,9 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <SentimentPage />
-=======
+              </AdminGuard>
+            }
+          />
           {/* threat_intel_settings guarda o alias/descricao da collection TAXII
               por empresa; leitura por user_in_company (RLS), escrita admin. */}
           <Route
@@ -546,7 +544,6 @@ export const AppRoutes = () => (
             element={
               <AdminGuard>
                 <ThreatIntelPage />
->>>>>>> origin/copilot/feat-stix-taxii-231223-1830
               </AdminGuard>
             }
           />
