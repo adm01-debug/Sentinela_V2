@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3230d5a991fa253dee4881e42902dc0aa2f6fd72",
+  "sha": "26c946c72e66edccfe4cae442e2ea9a85bd50308",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-24 05:03 UTC",
-  "files_total": 1881,
-  "code_files": 1509,
-  "code_lines": 244457
+  "generated_at": "2026-12-24 05:37 UTC",
+  "files_total": 1883,
+  "code_files": 1511,
+  "code_lines": 244784
  },
  "version": "1.3.2",
- "facts_hash": "8d038f0dda892974",
+ "facts_hash": "1460fc0c3d6b47f9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,8 +269,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 747,
-   ".tsx": 501,
+   ".ts": 748,
+   ".tsx": 502,
    ".sql": 206,
    ".mjs": 41,
    ".py": 6,
@@ -31357,7 +31357,7 @@
      "check-geofence"
     ],
     "rpc_transitive": [],
-    "deps_count": 56
+    "deps_count": 57
    },
    {
     "path": "",
@@ -35057,7 +35057,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 259,
+  "components_count": 261,
   "hooks": [
    {
     "name": "useContacts",
@@ -36950,8 +36950,8 @@
   },
   {
    "module": "src/components",
-   "files": 259,
-   "lines": 35894,
+   "files": 261,
+   "lines": 36218,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -37684,7 +37684,7 @@
   {
    "module": "src/pages",
    "files": 138,
-   "lines": 37149,
+   "lines": 37152,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -47897,6 +47897,10 @@
     "text": "* Por que existe: os dois subsistemas gravavam e exibiam apenas em"
    },
    {
+    "file": "src/components/geofence/PolygonPreview.tsx",
+    "text": "ocupacao vai desenhar depois — antes o formulario exibia apenas JSON."
+   },
+   {
     "file": "src/components/geofence/PolygonUpload.tsx",
     "text": "Basic coordinate validation"
    },
@@ -57969,6 +57973,21 @@
     "value": "50"
    },
    {
+    "file": "src/components/geofence/PolygonPreview.tsx",
+    "name": "WIDTH",
+    "value": "320"
+   },
+   {
+    "file": "src/components/geofence/PolygonPreview.tsx",
+    "name": "HEIGHT",
+    "value": "120"
+   },
+   {
+    "file": "src/components/geofence/PolygonPreview.tsx",
+    "name": "PADDING",
+    "value": "10"
+   },
+   {
     "file": "src/components/map/OsmMap.tsx",
     "name": "TILE_SIZE",
     "value": "256"
@@ -57992,6 +58011,16 @@
     "file": "src/components/map/OsmMap.tsx",
     "name": "MAX_ZOOM",
     "value": "18"
+   },
+   {
+    "file": "src/components/map/OsmMap.tsx",
+    "name": "EARTH_RADIUS_METERS",
+    "value": "6378137"
+   },
+   {
+    "file": "src/components/map/OsmMap.tsx",
+    "name": "CIRCLE_SEGMENTS",
+    "value": "64"
    },
    {
     "file": "src/components/security/MFAPhoneEnroll.tsx",
@@ -66346,6 +66375,38 @@
    {
     "file": "src/components/charts/__tests__/ScatterChart.test.tsx",
     "name": "renders empty state when data is empty"
+   },
+   {
+    "file": "src/components/map/OsmMap.areas.test.ts",
+    "name": "circleToRing"
+   },
+   {
+    "file": "src/components/map/OsmMap.areas.test.ts",
+    "name": "gera um anel fechado em volta do centro com o raio pedido"
+   },
+   {
+    "file": "src/components/map/OsmMap.areas.test.ts",
+    "name": "respeita a quantidade de segmentos pedida"
+   },
+   {
+    "file": "src/components/map/OsmMap.areas.test.ts",
+    "name": "areaRing"
+   },
+   {
+    "file": "src/components/map/OsmMap.areas.test.ts",
+    "name": "devolve o anel do poligono filtrando pontos invalidos"
+   },
+   {
+    "file": "src/components/map/OsmMap.areas.test.ts",
+    "name": "rejeita poligono com menos de 3 vertices validos"
+   },
+   {
+    "file": "src/components/map/OsmMap.areas.test.ts",
+    "name": "devolve anel vazio para circulo sem raio"
+   },
+   {
+    "file": "src/components/map/OsmMap.areas.test.ts",
+    "name": "converte circulo valido em anel"
    },
    {
     "file": "src/components/security/__tests__/painel-seguranca.test.tsx",
@@ -97495,7 +97556,7 @@
   },
   "src/components/geofence/GeofenceOccupancyMap.tsx": {
    "path": "src/components/geofence/GeofenceOccupancyMap.tsx",
-   "lines": 161,
+   "lines": 199,
    "exports": [
     "function GeofenceOccupancyMap"
    ]
@@ -97508,6 +97569,30 @@
    ],
    "errors": [
     ">\n              {error}\n            </span>\n          )}\n        </div>\n\n        <div aria-live="
+   ]
+  },
+  "src/components/geofence/PolygonPreview.tsx": {
+   "path": "src/components/geofence/PolygonPreview.tsx",
+   "lines": 87,
+   "exports": [
+    "function PolygonPreview"
+   ],
+   "params": [
+    {
+     "name": "WIDTH",
+     "value": "320"
+    },
+    {
+     "name": "HEIGHT",
+     "value": "120"
+    },
+    {
+     "name": "PADDING",
+     "value": "10"
+    }
+   ],
+   "rule_comments": [
+    "ocupacao vai desenhar depois — antes o formulario exibia apenas JSON."
    ]
   },
   "src/components/geofence/PolygonUpload.tsx": {
@@ -97636,15 +97721,35 @@
    "path": "src/components/layout/index.ts",
    "lines": 4
   },
+  "src/components/map/OsmMap.areas.test.ts": {
+   "path": "src/components/map/OsmMap.areas.test.ts",
+   "lines": 70,
+   "is_test": true,
+   "rule_comments": [
+    "o deslocamento maximo deve ficar perto de 500m em graus (~0.0045 graus de latitude)"
+   ],
+   "tests": [
+    "circleToRing",
+    "gera um anel fechado em volta do centro com o raio pedido",
+    "respeita a quantidade de segmentos pedida",
+    "areaRing",
+    "devolve o anel do poligono filtrando pontos invalidos",
+    "rejeita poligono com menos de 3 vertices validos",
+    "devolve anel vazio para circulo sem raio",
+    "converte circulo valido em anel"
+   ]
+  },
   "src/components/map/OsmMap.tsx": {
    "path": "src/components/map/OsmMap.tsx",
-   "lines": 302,
+   "lines": 431,
    "exports": [
     "interface OsmMapMarker",
+    "type OsmMapArea",
     "function isValidCoordinate",
     "function projectToWorld",
     "function unprojectFromWorld",
-    "function fitZoom",
+    "function circleToRing",
+    "function areaRing",
     "function OsmMap"
    ],
    "params": [
@@ -97667,6 +97772,14 @@
     {
      "name": "MAX_ZOOM",
      "value": "18"
+    },
+    {
+     "name": "EARTH_RADIUS_METERS",
+     "value": "6378137"
+    },
+    {
+     "name": "CIRCLE_SEGMENTS",
+     "value": "64"
     }
    ],
    "percents": [
@@ -110589,7 +110702,7 @@
   },
   "src/pages/GeofencingPage.tsx": {
    "path": "src/pages/GeofencingPage.tsx",
-   "lines": 472,
+   "lines": 475,
    "exports": [
     "function GeofencingPage"
    ],
@@ -130834,10 +130947,23 @@
   }
  },
  "git": {
-  "sha": "3230d5a991fa253dee4881e42902dc0aa2f6fd72",
+  "sha": "26c946c72e66edccfe4cae442e2ea9a85bd50308",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "26c946c72",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(mapa): desenha as cercas de geofence no mapa e mostra previa ao criar (#871)",
+    "files": [
+     "src/components/geofence/GeofenceOccupancyMap.tsx",
+     "src/components/geofence/PolygonPreview.tsx",
+     "src/components/map/OsmMap.areas.test.ts",
+     "src/components/map/OsmMap.tsx",
+     "src/pages/GeofencingPage.tsx"
+    ]
+   },
    {
     "sha": "3230d5a99",
     "date": "2026-12-23",
@@ -131170,16 +131296,6 @@
     "files": [
      "docs/auditoria/bitrix24-dependencias.md"
     ]
-   },
-   {
-    "sha": "75e548a6b",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): registra ausência de dependência de Bitrix24 e adiciona guarda (#834)",
-    "files": [
-     "docs/auditoria/bitrix24-dependencias.md",
-     "src/test/sem-bitrix24.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -131204,10 +131320,6 @@
     3
    ],
    [
-    "docs/auditoria/bitrix24-dependencias.md",
-    3
-   ],
-   [
     "src/pages/EmployeeDetailPage.tsx",
     2
    ],
@@ -131222,6 +131334,30 @@
    [
     ".github/workflows/security.yml",
     2
+   ],
+   [
+    "docs/auditoria/bitrix24-dependencias.md",
+    2
+   ],
+   [
+    "src/components/geofence/GeofenceOccupancyMap.tsx",
+    1
+   ],
+   [
+    "src/components/geofence/PolygonPreview.tsx",
+    1
+   ],
+   [
+    "src/components/map/OsmMap.areas.test.ts",
+    1
+   ],
+   [
+    "src/components/map/OsmMap.tsx",
+    1
+   ],
+   [
+    "src/pages/GeofencingPage.tsx",
+    1
    ],
    [
     ".github/workflows/ci.yml",
@@ -131241,26 +131377,6 @@
    ],
    [
     "helm/templates/configmap.yaml",
-    1
-   ],
-   [
-    "helm/templates/deployment.yaml",
-    1
-   ],
-   [
-    "helm/templates/hpa.yaml",
-    1
-   ],
-   [
-    "helm/templates/ingress.yaml",
-    1
-   ],
-   [
-    "helm/templates/pdb.yaml",
-    1
-   ],
-   [
-    "helm/templates/service.yaml",
     1
    ]
   ]

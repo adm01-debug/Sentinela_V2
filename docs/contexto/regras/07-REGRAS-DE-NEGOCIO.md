@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3230d5a991` · branch `main` · 2026-12-24 05:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26c946c72e` · branch `main` · 2026-12-24 05:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2362,11 +2362,16 @@ _nenhum item encontrado_
 | `ALL` | `"all"` | `src/components/analytics/ProductivityComparison.tsx` |
 | `SEM_EQUIPE` | `"sem-equipe"` | `src/components/employees/EmployeeFormDialog.tsx` |
 | `VIRTUALIZATION_THRESHOLD` | `50` | `src/components/employees/EmployeeTable.tsx` |
+| `WIDTH` | `320` | `src/components/geofence/PolygonPreview.tsx` |
+| `HEIGHT` | `120` | `src/components/geofence/PolygonPreview.tsx` |
+| `PADDING` | `10` | `src/components/geofence/PolygonPreview.tsx` |
 | `TILE_SIZE` | `256` | `src/components/map/OsmMap.tsx` |
 | `VIEW_WIDTH` | `640` | `src/components/map/OsmMap.tsx` |
 | `VIEW_HEIGHT` | `360` | `src/components/map/OsmMap.tsx` |
 | `MIN_ZOOM` | `3` | `src/components/map/OsmMap.tsx` |
 | `MAX_ZOOM` | `18` | `src/components/map/OsmMap.tsx` |
+| `EARTH_RADIUS_METERS` | `6378137` | `src/components/map/OsmMap.tsx` |
+| `CIRCLE_SEGMENTS` | `64` | `src/components/map/OsmMap.tsx` |
 | `RESEND_COOLDOWN_SECONDS` | `30` | `src/components/security/MFAPhoneEnroll.tsx` |
 | `PHONE_MAX_LEN` | `16` | `src/components/security/MFAPhoneEnroll.tsx` |
 | `CODE_LEN` | `6` | `src/components/security/MFAPhoneEnroll.tsx` |
@@ -3160,7 +3165,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2575 testes em 219 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2583 testes em 220 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3249,6 +3254,7 @@ _nenhum item encontrado_
 | `src/test/policy-gate.test.tsx` | 9 | PolicyGate · libera quando o aceite de hoje existe · mostra o aviso continuo de monitoramento para quem nao e isento · nao mostra o aviso de monitoramento para usuario isento … |
 | `src/test/rate-limit-front-consume.test.tsx` | 9 | toRateLimitState · le a linha devolvida por consume_rate_limit (TABLE vem como array) · linha vazia nao bloqueia: sem controle, libera degradado · liberado() nunca bloqueia … |
 | `src/components/__tests__/BehaviorPatternsPanel.test.tsx` | 8 | BehaviorPatternsPanel · analisa ao abrir e mostra o estado vazio · repassa o nome do funcionário para o filtro do backend · lista o padrão com tipo, confiança, frequência e recomendações … |
+| `src/components/map/OsmMap.areas.test.ts` | 8 | circleToRing · gera um anel fechado em volta do centro com o raio pedido · respeita a quantidade de segmentos pedida · areaRing … |
 | `src/hooks/__tests__/useActivityHeatmap.test.tsx` | 8 | summarizeAuditRows · agrega por dia da semana e hora no fuso de Sao Paulo · joga o evento para o dia anterior quando passa da meia-noite em UTC · descarta data invalida em vez de gravar celula no dia 0 … |
 | `src/pages/__tests__/Analytics.test.tsx` | 8 | AnalyticsPage · renders correctly · renders chart · changes period when select is used … |
 | `src/test/api-monitor.test.ts` | 8 | apiMonitor · records a query metric · flags slow queries · tracks async operations … |
@@ -3590,6 +3596,7 @@ _nenhum item encontrado_
 | Deterministic, rule-based insights generated from current KPIs. | `src/components/dashboard/AIInsights.tsx` |
 | titular (LGPD art. 18) com prazo legal correndo. Antes o widget so existia | `src/components/dashboard/DashboardOperationalWidgets.tsx` |
 | * Por que existe: os dois subsistemas gravavam e exibiam apenas em | `src/components/dashboard/SecurityPostureCard.tsx` |
+| ocupacao vai desenhar depois — antes o formulario exibia apenas JSON. | `src/components/geofence/PolygonPreview.tsx` |
 | Basic coordinate validation | `src/components/geofence/PolygonUpload.tsx` |
 | Closure validation | `src/components/geofence/PolygonUpload.tsx` |
 | * Offset (em segundos desde o início) para o qual o player deve saltar. */ | `src/components/recordings/RecordingPlayer.tsx` |
@@ -3852,5 +3859,4 @@ _nenhum item encontrado_
 | * `tables` vinha do corpo sem validacao. `tables: ["employees", "qualquer"]` | `supabase/functions/natural-language-query/queryRules.ts` |
 | * `maxResults` vinha do corpo sem validacao: `"abc"` virava `NaN` e | `supabase/functions/natural-language-query/queryRules.ts` |
 | `.limit(NaN)` derrubava a consulta; `0` devolvia nada sem explicar; `1e9` | `supabase/functions/natural-language-query/queryRules.ts` |
-| com 1 termo nao pode empatar com quem casa os 5 termos. | `supabase/functions/natural-language-query/queryRules.ts` |
-| … +104 linhas — lista completa em `context.json` | |
+| … +105 linhas — lista completa em `context.json` | |
