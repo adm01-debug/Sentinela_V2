@@ -55,7 +55,6 @@ import { GeofenceOccupancyMap } from "@/components/geofence/GeofenceOccupancyMap
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { PolygonUpload } from "@/components/geofence/PolygonUpload";
-import { GeofenceMapEditor } from "@/components/geofence/GeofenceMapEditor";
 import { PolygonPreview } from "@/components/geofence/PolygonPreview";
 
 // Parse numeric input tolerando vazio / NaN — evita gravar NaN no state
@@ -90,13 +89,6 @@ export default function GeofencingPage() {
     handleCloseDialog,
     handleSubmit,
     handleDelete,
-    isDrawing,
-    setIsDrawing,
-    drawnPoints,
-    handleMapClick,
-    handleRemoveLastPoint,
-    handleClearPoints,
-    mapCenter,
   } = useGeofencingPage();
 
   if (isLoading) {
@@ -427,18 +419,6 @@ export default function GeofencingPage() {
                   )}
                 </div>
               </div>
-            )}
-
-            {formData.type === "polygon" && (
-              <GeofenceMapEditor
-                points={drawnPoints}
-                isDrawing={isDrawing}
-                onMapClick={handleMapClick}
-                onRemoveLast={handleRemoveLastPoint}
-                onClear={handleClearPoints}
-                onToggleDrawing={() => setIsDrawing((current) => !current)}
-                center={mapCenter}
-              />
             )}
 
             <PolygonUpload
