@@ -65,8 +65,22 @@ interface OsmMapProps {
   ariaLabel?: string;
   tileUrl?: string;
   areas?: OsmMapArea[];
+<<<<<<< HEAD
   /** Credito da fonte; padrao OpenStreetMap. */
   attribution?: OsmMapAttribution;
+=======
+  /** Clique/toque no mapa, com a coordenada geografica do ponto tocado. */
+  onMapClick?: (latitude: number, longitude: number) => void;
+  /**
+   * Centro do mapa quando nao ha marcador nem area para enquadrar.
+   *
+   * Sem isso o mapa de uma cerca nova (zero vertices) caia no "nada a mostrar"
+   * e nao havia como marcar o primeiro vertice.
+   */
+  center?: { latitude: number; longitude: number };
+  /** `true` desenha o mapa mesmo sem marcador e sem area (modo desenho). */
+  forceRender?: boolean;
+>>>>>>> 09aff26ef (feat(geofence): editor de desenho do poligono no mapa)
 }
 
 const TONE_CLASS: Record<NonNullable<OsmMapMarker["tone"]>, string> = {
@@ -187,7 +201,13 @@ export function OsmMap({
   ariaLabel = "Mapa",
   tileUrl = DEFAULT_TILE_URL,
   areas,
+<<<<<<< HEAD
   attribution = OSM_ATTRIBUTION,
+=======
+  onMapClick,
+  center: centerProp,
+  forceRender = false,
+>>>>>>> 09aff26ef (feat(geofence): editor de desenho do poligono no mapa)
 }: OsmMapProps) {
   const validMarkers = useMemo(
     () => markers.filter((marker) => isValidCoordinate(marker.latitude, marker.longitude)),
@@ -230,7 +250,10 @@ export function OsmMap({
   );
 
   const center = useMemo(() => {
-    if (validMarkers.length === 0 && !hasAreas) return { latitude: -23.5505, longitude: -46.6333 };
+    if (validMarkers.length === 0 && !hasAreas) {
+      // Uma cerca nova comeca onde o formulario diz, nao em Sao Paulo fixo.
+      return centerProp ?? { latitude: -23.5505, longitude: -46.6333 };
+    }
     const points = [
       ...validMarkers.map((marker) => ({ latitude: marker.latitude, longitude: marker.longitude })),
       ...areaPoints,
@@ -238,7 +261,7 @@ export function OsmMap({
     const latitude = points.reduce((sum, point) => sum + point.latitude, 0) / points.length;
     const longitude = points.reduce((sum, point) => sum + point.longitude, 0) / points.length;
     return { latitude, longitude };
-  }, [validMarkers, areaPoints, hasAreas]);
+  }, [validMarkers, areaPoints, hasAreas, centerProp]);
 
   const layout = useMemo(() => {
     const centerWorld = projectToWorld(center.latitude, center.longitude, zoom);
@@ -303,11 +326,41 @@ export function OsmMap({
     setPan({ x: nextX, y: nextY });
   };
 
+  /**
+   * Diferenca em pixels entre apertar e soltar que ainda conta como clique.
+   * Abaixo disso o usuario quis marcar um ponto; acima, arrastou o mapa.
+   */
+  const CLICK_TOLERANCE_PX = 4;
+
   const endDrag = () => {
     dragRef.current = null;
   };
 
-  if (validMarkers.length === 0) {
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    endDrag();
+    if (!drag || !onMapClick) return;
+    const moved = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+    if (moved > CLICK_TOLERANCE_PX) return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    // Mesma projecao do `layout`: o canto superior esquerdo em pixels e
+    // `origin` do mundo, entao o ponto tocado vira mundo e depois coordenada.
+    const centerWorld = projectToWorld(center.latitude, center.longitude, zoom);
+    const originX = centerWorld.x - VIEW_WIDTH / 2 - pan.x;
+    const originY = centerWorld.y - VIEW_HEIGHT / 2 - pan.y;
+    const worldX = originX + ((event.clientX - rect.left) / rect.width) * VIEW_WIDTH;
+    const worldY = originY + ((event.clientY - rect.top) / rect.height) * VIEW_HEIGHT;
+    const point = unprojectFromWorld(worldX, worldY, zoom);
+    if (!isValidCoordinate(point.latitude, point.longitude)) return;
+    onMapClick(point.latitude, point.longitude);
+  };
+
+  // Uma cerca sem ninguem dentro tem de aparecer: o vazio e "nada a mostrar",
+  // nao "nada para desenhar".
+  if (validMarkers.length === 0 && !hasAreas && !forceRender && !centerProp) {
     return (
       <div
         className={cn(
@@ -328,6 +381,7 @@ export function OsmMap({
     <div
       className={cn(
         "bg-muted relative aspect-video w-full touch-none overflow-hidden rounded-lg border",
+        onMapClick && "cursor-crosshair",
         className
       )}
       role="application"
@@ -335,7 +389,7 @@ export function OsmMap({
       data-testid="osm-map"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
-      onPointerUp={endDrag}
+      onPointerUp={handlePointerUp}
       onPointerLeave={endDrag}
     >
       {layout.tiles.map((tile) => (
