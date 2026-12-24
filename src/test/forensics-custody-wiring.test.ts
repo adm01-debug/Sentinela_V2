@@ -83,4 +83,16 @@ describe("forensics - pacote de custodia da prova", () => {
     expect(rotas).toContain("ROUTES.ADMIN_FORENSICS");
     expect(sidebar).toContain("ROUTES.ADMIN_FORENSICS");
   });
+
+  it("o download entrega pacote pericial (zip), nao arquivo de texto solto", () => {
+    // O export precisa ser um material que o perito reabra e reconfira sem
+    // depender do Sentinela. Texto solto nao carrega integridade.
+    expect(hook).toContain('from "@/lib/pacotePericial"');
+    expect(hook).toContain("montarPacotePericial(");
+    expect(hook).toContain("gerarZip(arquivos)");
+    expect(hook).toContain("nomeDoPacote(item.id, agora)");
+    expect(hook).not.toContain('"text/plain;charset=utf-8"');
+    // O manifesto e recalculado na hora; nunca sai o gravado.
+    expect(hook).toContain('rpc("evidence_manifest_for"');
+  });
 });

@@ -126,7 +126,7 @@ export default function ForensicsPage() {
       await downloadManifest(item);
     } catch (e) {
       toast({
-        title: "Falha ao baixar o manifesto",
+        title: "Falha ao baixar o pacote",
         description: e instanceof Error ? e.message : String(e),
         variant: "destructive",
       });

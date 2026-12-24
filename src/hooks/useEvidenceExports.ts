@@ -1,5 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  gerarZip,
+  montarContainer,
+  montarPacotePericial,
+  nomeDoPacote,
+} from "@/lib/pacotePericial";
 
 export interface EvidenceExport {
   id: string;
@@ -106,18 +112,45 @@ export function useEvidenceExports() {
       p_export_id: item.id,
     });
     if (error) throw error;
-    const texto = [
-      `# Pacote de custodia: ${item.title}`,
-      `# Motivo: ${item.reason}`,
-      `# Intervalo: ${item.scope_from_seq}..${item.scope_to_seq} (${item.item_count} registros)`,
-      `# Manifest hash: ${item.manifest_hash}`,
-      String(data ?? ""),
-    ].join("\n");
-    const blob = new Blob([texto], { type: "text/plain;charset=utf-8" });
+    const agora = new Date();
+    const manifestoTexto = String(data ?? "");
+
+    // Pacote pericial (AFF4-Lite num ZIP): container + manifesto + evidencias +
+    // manifest.json com o SHA-256 de cada arquivo. E01 nao se aplica — o
+    // export e recorte logico, nao imagem de disco.
+    const container = montarContainer({
+      exportId: item.id,
+      titulo: item.title,
+      motivo: item.reason,
+      de: item.scope_from_seq,
+      ate: item.scope_to_seq,
+      registros: item.item_count,
+      manifestHash: item.manifest_hash,
+      agora,
+    });
+    const { arquivos } = await montarPacotePericial({
+      container,
+      manifestoTexto,
+      evidencias: JSON.stringify(
+        {
+          export_id: item.id,
+          first_record_hash: item.first_record_hash,
+          last_record_hash: item.last_record_hash,
+          manifest_hash: item.manifest_hash,
+          status: item.status,
+          manifest: manifestoTexto,
+        },
+        null,
+        2
+      ),
+      agora,
+    });
+
+    const blob = gerarZip(arquivos);
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `custodia-${item.id.slice(0, 8)}.txt`;
+    a.download = nomeDoPacote(item.id, agora);
     a.click();
     URL.revokeObjectURL(url);
   };
