@@ -1,8 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { LiveViewCard } from "@/components/LiveViewCard";
-import { FeatureFlagsProvider } from "@/lib/feature-flags/provider";
-import { resetFeatureFlags, setFeatureFlag } from "@/lib/feature-flags";
 
 /**
  * O cartão lia `session_recordings` — e nenhuma edge function, nenhum código
@@ -47,19 +45,7 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
-// O cartao le a flag `realTimeUpdates`; sem o provider ele nao monta.
-const renderCard = () =>
-  render(
-    <FeatureFlagsProvider>
-      <LiveViewCard />
-    </FeatureFlagsProvider>
-  );
-
 beforeEach(() => {
-  // O canal so assina com a flag ligada; o mock do supabase nao devolve
-  // `feature_flags`, entao o estado inicial (defaults) e o que vale aqui.
-  resetFeatureFlags();
-  setFeatureFlag("realTimeUpdates", true);
   linhas = [];
   canalCallback = null;
   createSignedUrl.mockReset();
@@ -80,7 +66,7 @@ const captura = (over: Record<string, unknown> = {}) => ({
 describe("LiveViewCard lê a tabela certa", () => {
   it("mostra a captura real de screen_captures, não 'nenhuma captura disponível'", async () => {
     linhas = [captura()];
-    renderCard();
+    render(<LiveViewCard />);
 
     await waitFor(() =>
       expect(screen.queryByText("Nenhuma captura disponível")).not.toBeInTheDocument()
@@ -90,7 +76,7 @@ describe("LiveViewCard lê a tabela certa", () => {
 
   it("resolve caminho de bucket (linha do agente) para URL assinada", async () => {
     linhas = [captura({ capture_url: "maria/chave-1/1733184000000.jpg" })];
-    renderCard();
+    render(<LiveViewCard />);
 
     await waitFor(() => expect(createSignedUrl).toHaveBeenCalled());
     const img = (await screen.findByAltText("Live screenshot")) as HTMLImageElement;
@@ -99,7 +85,7 @@ describe("LiveViewCard lê a tabela certa", () => {
 
   it("URL absoluta (linha antiga) não chama o storage", async () => {
     linhas = [captura({ capture_url: "https://exemplo.test/foto.jpg" })];
-    renderCard();
+    render(<LiveViewCard />);
 
     const img = (await screen.findByAltText("Live screenshot")) as HTMLImageElement;
     expect(img.src).toBe("https://exemplo.test/foto.jpg");
@@ -108,7 +94,7 @@ describe("LiveViewCard lê a tabela certa", () => {
 
   it("assina a atualização em tempo real na tabela screen_captures, não session_recordings", async () => {
     linhas = [captura()];
-    renderCard();
+    render(<LiveViewCard />);
     await screen.findByAltText("Live screenshot");
 
     expect(canalCallback).toBeTruthy();
@@ -120,7 +106,7 @@ describe("LiveViewCard lê a tabela certa", () => {
 
   it("sem captura nenhuma, continua dizendo 'nenhuma captura disponível' (não um erro)", async () => {
     linhas = [];
-    renderCard();
+    render(<LiveViewCard />);
     expect(await screen.findByText("Selecione um funcionário para visualizar")).toBeInTheDocument();
   });
 });

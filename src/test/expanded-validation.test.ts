@@ -116,12 +116,12 @@ describe('Feature Flags', () => {
 
   it('default flags include expected features', () => {
     const flags = mod.getFeatureFlags();
-    expect(flags).toHaveProperty('new_dashboard');
-    expect(flags).toHaveProperty('dark_mode');
-    expect(flags).toHaveProperty('export_pdf');
-    expect(flags).toHaveProperty('real_time_updates');
-    expect(flags).toHaveProperty('advanced_reports');
-    expect(flags).toHaveProperty('mobile_app');
+    expect(flags).toHaveProperty('newDashboard');
+    expect(flags).toHaveProperty('darkMode');
+    expect(flags).toHaveProperty('exportPDF');
+    expect(flags).toHaveProperty('realTimeUpdates');
+    expect(flags).toHaveProperty('advancedReports');
+    expect(flags).toHaveProperty('mobileApp');
   });
 
   it('newDashboard is enabled by default', () => {
@@ -291,13 +291,11 @@ describe('Logger', () => {
 
   it('info logs with [INFO] prefix', () => {
     logger.info('test info');
-    // eslint-disable-next-line no-console -- asserting on the console spy
     expect(console.info).toHaveBeenCalledWith('[INFO] test info', undefined);
   });
 
   it('debug logs with [DEBUG] prefix', () => {
     logger.debug('test debug');
-    // eslint-disable-next-line no-console -- asserting on the console spy
     expect(console.debug).toHaveBeenCalledWith('[DEBUG] test debug', undefined);
   });
 
@@ -309,7 +307,6 @@ describe('Logger', () => {
 
   it('passes metadata to info', () => {
     logger.info('ok', { count: 5 });
-    // eslint-disable-next-line no-console -- asserting on the console spy
     expect(console.info).toHaveBeenCalledWith('[INFO] ok', { count: 5 });
   });
 });
