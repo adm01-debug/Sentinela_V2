@@ -181,10 +181,10 @@ describe("Permissions System", () => {
         "users",
       ] as const;
       resources.forEach((resource) => {
-        expect(mod.hasPermission("admin", resource as any, "read")).toBe(true);
-        expect(mod.hasPermission("admin", resource as any, "write")).toBe(true);
-        expect(mod.hasPermission("admin", resource as any, "delete")).toBe(true);
-        expect(mod.hasPermission("admin", resource as any, "admin")).toBe(true);
+        expect(mod.hasPermission("admin", resource, "read")).toBe(true);
+        expect(mod.hasPermission("admin", resource, "write")).toBe(true);
+        expect(mod.hasPermission("admin", resource, "delete")).toBe(true);
+        expect(mod.hasPermission("admin", resource, "admin")).toBe(true);
       });
     });
   });
