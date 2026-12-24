@@ -87,6 +87,11 @@ export const EDGE_FUNCTIONS: EdgeFunctionEntry[] = [
   { name: "validate-agent-key", group: "Coleta do agente", label: "Validar chave do agente" },
   { name: "verify-report", group: "Relatorios", label: "Verificacao publica de relatorio" },
   { name: "webrtc-ice-config", group: "Monitoramento", label: "Configuracao WebRTC" },
+  {
+    name: "coaching-nudge",
+    group: "Pessoas",
+    label: "Coaching e nudges",
+  },
 ];
 
 export const EDGE_FUNCTION_NAMES = EDGE_FUNCTIONS.map((fn) => fn.name);

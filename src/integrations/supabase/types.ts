@@ -1979,6 +1979,66 @@ export type Database = {
           },
         ];
       };
+      coaching_nudges: {
+        Row: {
+          acao: string;
+          company_id: string;
+          created_at: string;
+          employee_id: string;
+          id: string;
+          ja_enviado_at: string | null;
+          mensagem: string;
+          nudge_id: string;
+          prioridade: number;
+          resolvido_at: string | null;
+          titulo: string;
+          tom: string;
+          updated_at: string;
+        };
+        Insert: {
+          acao: string;
+          company_id: string;
+          created_at?: string;
+          employee_id: string;
+          id?: string;
+          ja_enviado_at?: string | null;
+          mensagem: string;
+          nudge_id: string;
+          prioridade?: number;
+          resolvido_at?: string | null;
+          titulo: string;
+          tom: string;
+          updated_at?: string;
+        };
+        Update: {
+          acao?: string;
+          company_id?: string;
+          created_at?: string;
+          employee_id?: string;
+          id?: string;
+          ja_enviado_at?: string | null;
+          mensagem?: string;
+          nudge_id?: string;
+          prioridade?: number;
+          resolvido_at?: string | null;
+          titulo?: string;
+          tom?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "coaching_nudges_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      companies: {
+        Row: {
+          created_at: string;
+          id: string;
       companies: {
         Row: {
           created_at: string;
