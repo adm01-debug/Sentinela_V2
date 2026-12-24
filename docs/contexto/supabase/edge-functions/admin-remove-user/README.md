@@ -4,7 +4,7 @@
 |---|---|
 | nome | admin-remove-user |
 | status | ACTIVE |
-| versão | 440 |
+| versão | 443 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/admin-remove-user/index.ts |
 | import_map |  |

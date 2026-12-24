@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 21:02 UTC
+
+- **colunas** adicionado (8): `public.threat_intel_settings.atualizado_em`, `public.threat_intel_settings.atualizado_por`, `public.threat_intel_settings.collection_alias`, `public.threat_intel_settings.collection_descricao`, `public.threat_intel_settings.collection_id`, `public.threat_intel_settings.company_id`, `public.threat_intel_settings.compartilhamento_ativo`, `public.threat_intel_settings.dias_padrao`
+- **constraints** adicionado (3): `public.threat_intel_settings.threat_intel_settings_company_id_fkey`, `public.threat_intel_settings.threat_intel_settings_dias_padrao_check`, `public.threat_intel_settings.threat_intel_settings_pkey`
+- **edge functions** adicionado (1): `stix-taxii`
+- **edge functions** alterado (61): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `coaching-nudge`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification` … (+21)
+- **functions** adicionado (6): `public.collaboration_event_score(_metadata jsonb)`, `public.collaboration_sentiment(p_company_id uuid, p_de date, p_ate date)`, `public.collaboration_sentiment_daily(p_company_id uuid, p_de date, p_ate date)`, `public.ip_vira_indicador(p_ip text)`, `public.threat_intel_resumo(p_company_id uuid, p_de timestamp with time zone, p_ate timestamp with time zone)`, `public.threat_intel_violacoes(p_company_id uuid, p_de timestamp with time zone, p_ate timestamp with time zone)`
+- **functions** alterado (3): `public.coaching_nudges_touch()`, `public.collaboration_settings_for(_company_id uuid)`, `public.user_in_company(_user_id uuid, _company_id uuid)`
+- **grants** adicionado (3): `public.threat_intel_settings:anon`, `public.threat_intel_settings:authenticated`, `public.threat_intel_settings:service_role`
+- **indexes** adicionado (1): `public.threat_intel_settings_pkey`
+- **lints** adicionado (3): `policy_auth_fn_not_wrapped:public.threat_intel_settings.threat_intel_settings_select`, `policy_auth_fn_not_wrapped:public.threat_intel_settings.threat_intel_settings_update`, `policy_auth_fn_not_wrapped:public.threat_intel_settings.threat_intel_settings_upsert`
+- **migrations** adicionado (2): `20261223180000_sentimento_colaboracao`, `20261223190000_stix_taxii_compartilhamento`
+- **policies (RLS)** adicionado (3): `public.threat_intel_settings.threat_intel_settings_select`, `public.threat_intel_settings.threat_intel_settings_update`, `public.threat_intel_settings.threat_intel_settings_upsert`
+- **tabelas** adicionado (1): `public.threat_intel_settings`
+
 ## 2026-12-24 18:39 UTC
 
 - **colunas** adicionado (13): `public.coaching_nudges.acao`, `public.coaching_nudges.company_id`, `public.coaching_nudges.created_at`, `public.coaching_nudges.employee_id`, `public.coaching_nudges.id`, `public.coaching_nudges.ja_enviado_at`, `public.coaching_nudges.mensagem`, `public.coaching_nudges.nudge_id`, `public.coaching_nudges.prioridade`, `public.coaching_nudges.resolvido_at`, `public.coaching_nudges.titulo`, `public.coaching_nudges.tom`, `public.coaching_nudges.updated_at`

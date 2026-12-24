@@ -4,7 +4,7 @@
 |---|---|
 | nome | siem-forwarder |
 | status | ACTIVE |
-| versão | 407 |
+| versão | 410 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/siem-forwarder/index.ts |
 | import_map |  |

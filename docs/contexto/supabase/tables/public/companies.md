@@ -99,6 +99,7 @@
 | public.sso_provider_domains | sso_provider_domains_company_id_fkey | {company_id} | CASCADE |
 | public.subscriptions | subscriptions_company_id_fkey | {company_id} | CASCADE |
 | public.teams | teams_company_id_fkey | {company_id} | CASCADE |
+| public.threat_intel_settings | threat_intel_settings_company_id_fkey | {company_id} | CASCADE |
 | public.user_companies | user_companies_company_id_fkey | {company_id} | CASCADE |
 | public.user_risk_scores | user_risk_scores_company_id_fkey | {company_id} | CASCADE |
 | public.violation_disputes | violation_disputes_company_id_fkey | {company_id} | CASCADE |

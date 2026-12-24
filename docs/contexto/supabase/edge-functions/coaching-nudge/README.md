@@ -4,7 +4,7 @@
 |---|---|
 | nome | coaching-nudge |
 | status | ACTIVE |
-| versão | 1 |
+| versão | 4 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/coaching-nudge/index.ts |
 | import_map |  |

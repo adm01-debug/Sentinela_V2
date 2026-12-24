@@ -143,6 +143,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tasks](tables/public/tasks.md) | table | sim | 4 | 13 | não |  |
 | [public.team_members](tables/public/team_members.md) | table | sim | 4 | 5 | não |  |
 | [public.teams](tables/public/teams.md) | table | sim | 5 | 10 | não |  |
+| [public.threat_intel_settings](tables/public/threat_intel_settings.md) | table | sim | 3 | 8 | não | Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin. |
 | [public.time_entries](tables/public/time_entries.md) | table | sim | 4 | 14 | não |  |
 | [public.timesheets](tables/public/timesheets.md) | table | sim | 4 | 15 | não |  |
 | [public.user_companies](tables/public/user_companies.md) | table | sim | 3 | 5 | não |  |

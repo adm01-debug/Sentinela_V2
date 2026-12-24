@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 2 |
 
 ```json
 {
@@ -19,14 +19,6 @@
     "walg_enabled": true
   },
   "branches": [
-    {
-      "git_branch": "copilot/feat-risco-de-saida-colaborador-231222-0020",
-      "id": "e7d22d63-c548-4b53-98e3-aaf122627808",
-      "is_default": false,
-      "name": "copilot/feat-risco-de-saida-colaborador-231222-0020",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
     {
       "git_branch": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
       "id": "30639580-c0c8-4e9e-bfb7-7ab72a3c4330",

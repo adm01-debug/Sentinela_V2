@@ -390,6 +390,7 @@ Uso e tamanho em `stats.md`.
 | public.team_members | team_members_team_id_employee_name_key | btree | {team_id,employee_name} | sim | sim |  |
 | public.teams | idx_teams_company_id | btree | {company_id} | não | sim |  |
 | public.teams | teams_pkey | btree | {id} | sim | sim |  |
+| public.threat_intel_settings | threat_intel_settings_pkey | btree | {company_id} | sim | sim |  |
 | public.time_entries | idx_time_entries_clock_in | btree | {clock_in} | não | sim |  |
 | public.time_entries | idx_time_entries_employee | btree | {employee_id} | não | sim |  |
 | public.time_entries | idx_time_entries_employee_clock_in | btree | {employee_id,clock_in} | não | sim |  |

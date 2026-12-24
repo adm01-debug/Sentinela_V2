@@ -340,6 +340,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.teams | Admins can update teams | UPDATE | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.teams | Admins can view teams | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.teams | Users can view own company teams | SELECT | PERMISSIVE | {authenticated} | `((company_id IS NULL) OR (company_id = get_user_company_id(auth.uid())) OR has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.threat_intel_settings | threat_intel_settings_select | SELECT | PERMISSIVE | {public} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.threat_intel_settings | threat_intel_settings_update | UPDATE | PERMISSIVE | {public} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.threat_intel_settings | threat_intel_settings_upsert | INSERT | PERMISSIVE | {public} |  | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |
 | public.time_entries | Admins can delete time_entries | DELETE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.time_entries | Admins can insert time_entries | INSERT | PERMISSIVE | {authenticated} |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.time_entries | Admins can update time_entries | UPDATE | PERMISSIVE | {authenticated} | `has_role(auth.uid(), 'admin'::app_role)` |  |

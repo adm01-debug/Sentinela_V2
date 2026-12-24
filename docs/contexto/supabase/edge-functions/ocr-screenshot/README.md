@@ -4,7 +4,7 @@
 |---|---|
 | nome | ocr-screenshot |
 | status | ACTIVE |
-| versão | 631 |
+| versão | 634 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/ocr-screenshot/index.ts |
 | import_map |  |

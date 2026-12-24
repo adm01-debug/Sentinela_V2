@@ -392,6 +392,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.teams | anon | SELECT |
 | public.teams | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.teams | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.threat_intel_settings | anon | SELECT |
+| public.threat_intel_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.threat_intel_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.time_entries | anon | SELECT |
 | public.time_entries | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.time_entries | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

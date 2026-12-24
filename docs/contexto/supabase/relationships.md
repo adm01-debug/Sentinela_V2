@@ -164,6 +164,7 @@
 | public.teams | {created_by} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.teams | {leader_id} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.teams | {parent_team_id} | public.teams | {id} | NO ACTION | NO ACTION |
+| public.threat_intel_settings | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.time_entries | {employee_id} | public.employees | {id} | CASCADE | NO ACTION |
 | public.time_entries | {project_id} | public.projects | {id} | NO ACTION | NO ACTION |
 | public.time_entries | {task_id} | public.tasks | {id} | NO ACTION | NO ACTION |

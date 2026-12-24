@@ -4,7 +4,7 @@
 |---|---|
 | nome | sync-whatsapp-templates |
 | status | ACTIVE |
-| versão | 645 |
+| versão | 648 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/sync-whatsapp-templates/index.ts |
 | import_map |  |

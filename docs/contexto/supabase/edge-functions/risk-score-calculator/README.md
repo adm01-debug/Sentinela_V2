@@ -4,7 +4,7 @@
 |---|---|
 | nome | risk-score-calculator |
 | status | ACTIVE |
-| versão | 631 |
+| versão | 634 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/risk-score-calculator/index.ts |
 | import_map |  |

@@ -281,14 +281,6 @@
     },
     "branches": [
       {
-        "git_branch": "copilot/feat-risco-de-saida-colaborador-231222-0020",
-        "id": "e7d22d63-c548-4b53-98e3-aaf122627808",
-        "is_default": false,
-        "name": "copilot/feat-risco-de-saida-colaborador-231222-0020",
-        "persistent": false,
-        "status": "MIGRATIONS_FAILED"
-      },
-      {
         "git_branch": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
         "id": "30639580-c0c8-4e9e-bfb7-7ab72a3c4330",
         "is_default": false,
@@ -315,9 +307,9 @@
         "name": "acknowledge-violation",
         "slug": "acknowledge-violation",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 593
+        "version": 596
       },
       {
         "created_at": 1795722271715,
@@ -327,9 +319,9 @@
         "name": "admin-invite-user",
         "slug": "admin-invite-user",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 445
+        "version": 448
       },
       {
         "created_at": 1795729068617,
@@ -339,9 +331,9 @@
         "name": "admin-remove-user",
         "slug": "admin-remove-user",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 440
+        "version": 443
       },
       {
         "created_at": 1786280334937,
@@ -351,9 +343,9 @@
         "name": "agent-collector",
         "slug": "agent-collector",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 590
+        "version": 593
       },
       {
         "created_at": 1786279873445,
@@ -363,9 +355,9 @@
         "name": "analyze-activity",
         "slug": "analyze-activity",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 601
+        "version": 604
       },
       {
         "created_at": 1794661381315,
@@ -375,9 +367,9 @@
         "name": "award-gamification-points",
         "slug": "award-gamification-points",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 595
+        "version": 598
       },
       {
         "created_at": 1794660566485,
@@ -387,9 +379,9 @@
         "name": "behavior-pattern",
         "slug": "behavior-pattern",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 600
+        "version": 603
       },
       {
         "created_at": 1796177255022,
@@ -399,9 +391,9 @@
         "name": "behavioral-baseline-builder",
         "slug": "behavioral-baseline-builder",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 403
+        "version": 406
       },
       {
         "created_at": 1786279836944,
@@ -411,21 +403,21 @@
         "name": "check-geofence",
         "slug": "check-geofence",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 603
+        "version": 606
       },
       {
         "created_at": 1798136768468,
         "entrypoint_path": "file:///app/supabase/functions/coaching-nudge/index.ts",
-        "import_map": null,
+        "import_map": false,
         "import_map_path": null,
         "name": "coaching-nudge",
         "slug": "coaching-nudge",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 1
+        "version": 4
       },
       {
         "created_at": 1796183192831,
@@ -435,9 +427,9 @@
         "name": "data-retention-enforcer",
         "slug": "data-retention-enforcer",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 394
+        "version": 397
       },
       {
         "created_at": 1795739249274,
@@ -447,9 +439,9 @@
         "name": "delete-user-data",
         "slug": "delete-user-data",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 437
+        "version": 440
       },
       {
         "created_at": 1795132853777,
@@ -459,9 +451,9 @@
         "name": "dlp-incident-report",
         "slug": "dlp-incident-report",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 597
+        "version": 600
       },
       {
         "created_at": 1795132850964,
@@ -471,9 +463,9 @@
         "name": "dlp-policy-sync",
         "slug": "dlp-policy-sync",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 591
+        "version": 594
       },
       {
         "created_at": 1794660568992,
@@ -483,9 +475,9 @@
         "name": "escalate-dispute-sla",
         "slug": "escalate-dispute-sla",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 613
+        "version": 616
       },
       {
         "created_at": 1794676377859,
@@ -495,9 +487,9 @@
         "name": "expire-recordings",
         "slug": "expire-recordings",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 607
+        "version": 610
       },
       {
         "created_at": 1794660571152,
@@ -507,9 +499,9 @@
         "name": "export-data",
         "slug": "export-data",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 611
+        "version": 614
       },
       {
         "created_at": 1786279905152,
@@ -519,9 +511,9 @@
         "name": "generate-insights",
         "slug": "generate-insights",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 608
+        "version": 611
       },
       {
         "created_at": 1794660573253,
@@ -531,9 +523,9 @@
         "name": "generate-report",
         "slug": "generate-report",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 602
+        "version": 605
       },
       {
         "created_at": 1794660575701,
@@ -543,9 +535,9 @@
         "name": "get-mapbox-token",
         "slug": "get-mapbox-token",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 615
+        "version": 618
       },
       {
         "created_at": 1794660544847,
@@ -555,9 +547,9 @@
         "name": "health-check",
         "slug": "health-check",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 622
+        "version": 625
       },
       {
         "created_at": 1798130660130,
@@ -567,9 +559,9 @@
         "name": "ingest-collaboration-event",
         "slug": "ingest-collaboration-event",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 3
+        "version": 6
       },
       {
         "created_at": 1795132856855,
@@ -579,9 +571,9 @@
         "name": "ingest-file-transfer",
         "slug": "ingest-file-transfer",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 614
+        "version": 617
       },
       {
         "created_at": 1797037219329,
@@ -591,9 +583,9 @@
         "name": "live-view-agent",
         "slug": "live-view-agent",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 265
+        "version": 268
       },
       {
         "created_at": 1795288761484,
@@ -603,9 +595,9 @@
         "name": "live-view-authorize",
         "slug": "live-view-authorize",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 623
+        "version": 626
       },
       {
         "created_at": 1789143707916,
@@ -615,9 +607,9 @@
         "name": "mcp-query",
         "slug": "mcp-query",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 577
+        "version": 580
       },
       {
         "created_at": 1794660578236,
@@ -627,9 +619,9 @@
         "name": "mobile-collector",
         "slug": "mobile-collector",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 631
+        "version": 634
       },
       {
         "created_at": 1794673767199,
@@ -639,9 +631,9 @@
         "name": "natural-language-query",
         "slug": "natural-language-query",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 622
+        "version": 625
       },
       {
         "created_at": 1794660580881,
@@ -651,9 +643,9 @@
         "name": "notify-dispute-decision",
         "slug": "notify-dispute-decision",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 636
+        "version": 639
       },
       {
         "created_at": 1794660582984,
@@ -663,9 +655,9 @@
         "name": "notify-new-device",
         "slug": "notify-new-device",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 624
+        "version": 627
       },
       {
         "created_at": 1794660587273,
@@ -675,9 +667,9 @@
         "name": "ocr-screenshot",
         "slug": "ocr-screenshot",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 631
+        "version": 634
       },
       {
         "created_at": 1795132862367,
@@ -687,9 +679,9 @@
         "name": "pending-employee-violations",
         "slug": "pending-employee-violations",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 625
+        "version": 628
       },
       {
         "created_at": 1794660589446,
@@ -699,9 +691,9 @@
         "name": "predict-anomaly",
         "slug": "predict-anomaly",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 630
+        "version": 633
       },
       {
         "created_at": 1786280924544,
@@ -711,9 +703,9 @@
         "name": "process-violation-alert",
         "slug": "process-violation-alert",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 638
+        "version": 641
       },
       {
         "created_at": 1795475058791,
@@ -723,9 +715,9 @@
         "name": "rate-limit-logs",
         "slug": "rate-limit-logs",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 544
+        "version": 547
       },
       {
         "created_at": 1794660591643,
@@ -735,9 +727,9 @@
         "name": "risk-score-calculator",
         "slug": "risk-score-calculator",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 631
+        "version": 634
       },
       {
         "created_at": 1796394924374,
@@ -747,9 +739,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 360
+        "version": 363
       },
       {
         "created_at": 1786281051622,
@@ -759,9 +751,9 @@
         "name": "send-email-notification",
         "slug": "send-email-notification",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 636
+        "version": 639
       },
       {
         "created_at": 1794660593832,
@@ -771,9 +763,9 @@
         "name": "send-password-reset",
         "slug": "send-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 630
+        "version": 633
       },
       {
         "created_at": 1794660597123,
@@ -783,9 +775,9 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 642
+        "version": 645
       },
       {
         "created_at": 1794660599642,
@@ -795,9 +787,9 @@
         "name": "send-scheduled-report",
         "slug": "send-scheduled-report",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 636
+        "version": 639
       },
       {
         "created_at": 1794660601655,
@@ -807,9 +799,9 @@
         "name": "send-slack-notification",
         "slug": "send-slack-notification",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 643
+        "version": 646
       },
       {
         "created_at": 1786281213503,
@@ -819,9 +811,9 @@
         "name": "send-webhook",
         "slug": "send-webhook",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 631
+        "version": 634
       },
       {
         "created_at": 1794660604312,
@@ -831,9 +823,9 @@
         "name": "send-whatsapp",
         "slug": "send-whatsapp",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 642
+        "version": 645
       },
       {
         "created_at": 1796180556416,
@@ -843,9 +835,9 @@
         "name": "siem-forwarder",
         "slug": "siem-forwarder",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 407
+        "version": 410
       },
       {
         "created_at": 1794660606954,
@@ -855,9 +847,9 @@
         "name": "slack-dlq-bulk-replay",
         "slug": "slack-dlq-bulk-replay",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 650
+        "version": 653
       },
       {
         "created_at": 1794660609522,
@@ -867,9 +859,9 @@
         "name": "slack-dlq-replay",
         "slug": "slack-dlq-replay",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 661
+        "version": 664
       },
       {
         "created_at": 1794660612223,
@@ -879,9 +871,9 @@
         "name": "slack-fallback-test",
         "slug": "slack-fallback-test",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 659
+        "version": 662
       },
       {
         "created_at": 1794660615089,
@@ -891,9 +883,9 @@
         "name": "slack-mttr-monitor",
         "slug": "slack-mttr-monitor",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 666
+        "version": 669
       },
       {
         "created_at": 1794660617935,
@@ -903,9 +895,9 @@
         "name": "slack-notify",
         "slug": "slack-notify",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 657
+        "version": 660
       },
       {
         "created_at": 1794660620739,
@@ -915,9 +907,9 @@
         "name": "slack-weekly-digest",
         "slug": "slack-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 656
+        "version": 659
       },
       {
         "created_at": 1794660622829,
@@ -927,9 +919,9 @@
         "name": "smart-recommendations",
         "slug": "smart-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 652
+        "version": 655
       },
       {
         "created_at": 1796997451867,
@@ -939,9 +931,21 @@
         "name": "sso-provision",
         "slug": "sso-provision",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 280
+        "version": 283
+      },
+      {
+        "created_at": 1798145976598,
+        "entrypoint_path": "file:///app/supabase/functions/stix-taxii/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "stix-taxii",
+        "slug": "stix-taxii",
+        "status": "ACTIVE",
+        "updated_at": 1798146016966,
+        "verify_jwt": true,
+        "version": 1
       },
       {
         "created_at": 1794660625035,
@@ -951,9 +955,9 @@
         "name": "summarize-activity",
         "slug": "summarize-activity",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 646
+        "version": 649
       },
       {
         "created_at": 1796586832097,
@@ -963,9 +967,9 @@
         "name": "sync-fonte-externa",
         "slug": "sync-fonte-externa",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 310
+        "version": 313
       },
       {
         "created_at": 1795266708949,
@@ -975,9 +979,9 @@
         "name": "sync-whatsapp-templates",
         "slug": "sync-whatsapp-templates",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 645
+        "version": 648
       },
       {
         "created_at": 1794660627208,
@@ -987,9 +991,9 @@
         "name": "trend-forecasting",
         "slug": "trend-forecasting",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 648
+        "version": 651
       },
       {
         "created_at": 1795132859750,
@@ -999,9 +1003,9 @@
         "name": "upload-recording-chunk",
         "slug": "upload-recording-chunk",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 646
+        "version": 649
       },
       {
         "created_at": 1786280423500,
@@ -1011,9 +1015,9 @@
         "name": "validate-agent-key",
         "slug": "validate-agent-key",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": true,
-        "version": 650
+        "version": 653
       },
       {
         "created_at": 1796218638794,
@@ -1023,9 +1027,9 @@
         "name": "verify-report",
         "slug": "verify-report",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 395
+        "version": 398
       },
       {
         "created_at": 1795132890861,
@@ -1035,9 +1039,9 @@
         "name": "webrtc-ice-config",
         "slug": "webrtc-ice-config",
         "status": "ACTIVE",
-        "updated_at": 1798136778336,
+        "updated_at": 1798146016966,
         "verify_jwt": false,
-        "version": 651
+        "version": 654
       }
     ],
     "enabled": true,
@@ -20705,6 +20709,110 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "collection_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'Sentinela'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "collection_alias",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'Violacoes de compliance convertidas em indicadores STIX 2.1.'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "collection_descricao",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "30",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dias_padrao",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "compartilhamento_ativo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_por",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -30928,6 +31036,51 @@
         "validated": true
       },
       {
+        "columns": "{company_id}",
+        "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+        "name": "threat_intel_settings_company_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": "{id}",
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": "{dias_padrao}",
+        "deferrable": false,
+        "definition": "CHECK (dias_padrao >= 1 AND dias_padrao <= 365)",
+        "name": "threat_intel_settings_dias_padrao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": "{company_id}",
+        "deferrable": false,
+        "definition": "PRIMARY KEY (company_id)",
+        "name": "threat_intel_settings_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
         "columns": "{employee_id}",
         "deferrable": false,
         "definition": "FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE",
@@ -32695,8 +32848,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261223160000_coaching_nudges.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -32723,6 +32881,44 @@
         "security_definer": false,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "_metadata jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.collaboration_sentiment",
+            "public.collaboration_sentiment_daily"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Sentimento de um evento a partir de metadado estruturado. NULL quando nao ha sinal: ausencia nao e neutralidade.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "dbaf570cdc7c04f2",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "collaboration_event_score",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_company_id uuid, p_de date, p_ate date",
@@ -32825,6 +33021,76 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_company_id uuid, p_de date, p_ate date",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useCollaborationSentiment.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "37041fe227f73525",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "collaboration_sentiment",
+        "owner": "postgres",
+        "returns": "TABLE(pessoa text, media numeric, tom text, eventos integer, eventos_periodo integer, cobertura numeric, confiavel boolean, pior_evento integer, melhor_evento integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid, p_de date, p_ate date",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useCollaborationSentiment.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b3ceb73c6e595078",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "collaboration_sentiment_daily",
+        "owner": "postgres",
+        "returns": "TABLE(dia date, media numeric, eventos integer, tensos integer, criticos integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "_company_id uuid",
         "callers": {
           "code": [
@@ -32835,14 +33101,20 @@
             {
               "file": "supabase/migrations/20261223140000_integration_mining.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.collaboration_network",
             "public.collaboration_people",
-            "public.collaboration_purge"
+            "public.collaboration_purge",
+            "public.collaboration_sentiment",
+            "public.collaboration_sentiment_daily"
           ],
           "triggers": [],
           "views": []
@@ -34094,6 +34366,38 @@
         "volatility": "stable"
       },
       {
+        "args": "p_ip text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.threat_intel_resumo"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "08cc3ff1f8911742",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ip_vira_indicador",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "_company_id uuid",
         "callers": {
           "code": [
@@ -35082,6 +35386,66 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_company_id uuid, p_de timestamp with time zone, p_ate timestamp with time zone",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4af6245a3f5d7cbb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "threat_intel_resumo",
+        "owner": "postgres",
+        "returns": "TABLE(violacoes bigint, com_ip bigint, com_host bigint, sem_observavel bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid, p_de timestamp with time zone, p_ate timestamp with time zone",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "0095eded27212b65",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "threat_intel_violacoes",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, policy_name text, violation_type text, severity text, description text, device text, ip_address text, source text, created_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -35606,7 +35970,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 32,
+          "code_total_files": 33,
           "cron": [],
           "db": [
             "public.assert_company_access",
@@ -38311,6 +38675,24 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "teams"
+        },
+        {
+          "grantee": "anon",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "threat_intel_settings"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "threat_intel_settings"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "threat_intel_settings"
         },
         {
           "grantee": "anon",
@@ -43470,6 +43852,18 @@
         "table": "teams"
       },
       {
+        "columns": "{company_id}",
+        "definition": "CREATE UNIQUE INDEX threat_intel_settings_pkey ON public.threat_intel_settings USING btree (company_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "threat_intel_settings_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "threat_intel_settings"
+      },
+      {
         "columns": "{clock_in}",
         "definition": "CREATE INDEX idx_time_entries_clock_in ON public.time_entries USING btree (clock_in)",
         "is_primary": false,
@@ -46450,6 +46844,24 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.threat_intel_settings.threat_intel_settings_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.threat_intel_settings.threat_intel_settings_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.threat_intel_settings.threat_intel_settings_upsert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.time_entries.Admins can delete time_entries",
         "severity": "BAIXA"
       },
@@ -48122,6 +48534,18 @@
         "statements": 14,
         "statements_sha": "88d883fafbdd1744",
         "version": "20261223160000"
+      },
+      {
+        "name": "sentimento_colaboracao",
+        "statements": 12,
+        "statements_sha": "59b2309570a46824",
+        "version": "20261223180000"
+      },
+      {
+        "name": "stix_taxii_compartilhamento",
+        "statements": 19,
+        "statements_sha": "48fa89668cd0f0ab",
+        "version": "20261223190000"
       }
     ],
     "policies": [
@@ -51476,6 +51900,36 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "threat_intel_settings_select",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "using": "(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "threat_intel_settings_update",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "using": "(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "threat_intel_settings_upsert",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "schema": "public",
+        "table": "threat_intel_settings",
+        "using": null,
+        "with_check": "(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))"
+      },
+      {
         "cmd": "DELETE",
         "name": "Admins can delete time_entries",
         "permissive": "PERMISSIVE",
@@ -54824,6 +55278,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "teams",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "threat_intel_settings",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
