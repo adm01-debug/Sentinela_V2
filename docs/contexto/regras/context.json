@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "59015ed7a42354d6b88fb8a87b7bff5954141c49",
+  "sha": "dd14096ab3ba4cb93edf52067dc2b52ec7fce2d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-24 21:41 UTC",
-  "files_total": 2466,
-  "code_files": 1815,
-  "code_lines": 267462
+  "generated_at": "2026-12-24 23:17 UTC",
+  "files_total": 2477,
+  "code_files": 1826,
+  "code_lines": 269621
  },
  "version": "1.3.2",
- "facts_hash": "af69586916028426",
+ "facts_hash": "11f1105b165d0c2f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,9 +269,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 770,
-   ".tsx": 508,
-   ".sql": 482,
+   ".ts": 779,
+   ".tsx": 509,
+   ".sql": 483,
    ".mjs": 41,
    ".py": 6,
    ".js": 5,
@@ -13162,6 +13162,70 @@
     "comment": "",
     "origin": "migration"
    },
+   "threat_intel_settings": {
+    "columns": [
+     {
+      "name": "company_id",
+      "type": "UUID PRIMARY KEY REFERENCES public.companies(id) ON DELETE CASCADE",
+      "fk": "companies.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+     },
+     {
+      "name": "collection_id",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+     },
+     {
+      "name": "collection_alias",
+      "type": "TEXT NOT NULL DEFAULT 'Sentinela'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+     },
+     {
+      "name": "collection_descricao",
+      "type": "TEXT NOT NULL DEFAULT 'Violacoes de compliance convertidas em indicadores STIX 2.1.'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+     },
+     {
+      "name": "dias_padrao",
+      "type": "INTEGER NOT NULL DEFAULT 30 CHECK (dias_padrao BETWEEN 1 AND 365)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+     },
+     {
+      "name": "compartilhamento_ativo",
+      "type": "BOOLEAN NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+     },
+     {
+      "name": "atualizado_em",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+     },
+     {
+      "name": "atualizado_por",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
+    "comment": "Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin.",
+    "origin": "migration"
+   },
    "_arquivo_gamification_leaderboard": {
     "columns": [
      {
@@ -24439,6 +24503,36 @@
     "using": "public.user_in_company(auth.uid(), company_id) AND EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND lower(ur.role::text) IN ('admin', 'manager') )",
     "check": "public.user_in_company(auth.uid(), company_id)",
     "src": "supabase/migrations/20261223160000_coaching_nudges.sql"
+   },
+   {
+    "name": "threat_intel_settings_select",
+    "table": "threat_intel_settings",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "name": "threat_intel_settings_upsert",
+    "table": "threat_intel_settings",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "name": "threat_intel_settings_update",
+    "table": "threat_intel_settings",
+    "cmd": "UPDATE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
    }
   ],
   "triggers": [
@@ -26469,6 +26563,43 @@
      "collaboration_events",
      "collaboration_settings_for",
      "ev"
+    ]
+   },
+   "threat_intel_violacoes": {
+    "args": "p_company_id UUID, p_de TIMESTAMPTZ, p_ate TIMESTAMPTZ",
+    "returns": "TABLE (\n  id UUID,\n  policy_name TEXT,\n  violation_type TEXT,\n  severity TEXT,\n  description TEXT,\n  device TEXT,\n  ip_address TEXT,\n  source TEXT,\n  created_at TIMESTAMPTZ\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT v.id, v.policy_name, v.violation_type, v.severity, v.description, v.device, v.ip_address, v.source, v.created_at FROM public.security_violations v WHERE v.company_id = p_company_id AND v.created_at >= p_de AND v.created_at < p_ate ORDER BY v.created_at, v.id;",
+    "raises": [],
+    "tables": [
+     "security_violations"
+    ]
+   },
+   "ip_vira_indicador": {
+    "args": "p_ip TEXT",
+    "returns": "BOOLEAN",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE partes TEXT[]; a INT; b INT; BEGIN IF p_ip IS NULL OR btrim(p_ip) = '' THEN RETURN false; END IF; IF p_ip !~ '^([0-9]{1,3}\\.){3}[0-9]{1,3}$' THEN RETURN false; END IF; partes := string_to_array(btrim(p_ip), '.'); BEGIN a := partes[1]::int; b := partes[2]::int; IF partes[1]::int > 255 OR partes[2]::int > 255 OR partes[3]::int > 255 OR partes[4]::int > 255 THEN RETURN false; END IF; EXCEPTION WHEN others THEN RETURN false; END; IF a = 0 OR a = 127 OR a = 255 THEN RETURN false; END IF; IF a = 169 AND b = 254 THEN RETURN false; END IF; RETURN true; END;",
+    "raises": [],
+    "tables": []
+   },
+   "threat_intel_resumo": {
+    "args": "p_company_id UUID, p_de TIMESTAMPTZ, p_ate TIMESTAMPTZ",
+    "returns": "TABLE (\n  violacoes BIGINT,\n  com_ip BIGINT,\n  com_host BIGINT,\n  sem_observavel BIGINT\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COUNT(*)::BIGINT, COUNT(*) FILTER (WHERE public.ip_vira_indicador(v.ip_address))::BIGINT, COUNT(*) FILTER (WHERE v.device IS NOT NULL AND btrim(v.device) <> '')::BIGINT, COUNT(*) FILTER ( WHERE NOT public.ip_vira_indicador(v.ip_address) AND (v.device IS NULL OR btrim(v.device) = '') )::BIGINT FROM public.security_violations v WHERE v.company_id = p_company_id AND v.created_at >= p_de AND v.created_at < p_ate;",
+    "raises": [],
+    "tables": [
+     "security_violations"
     ]
    },
    "Args": {
@@ -29118,6 +29249,7 @@
    "supabase/migrations/20261223140000_integration_mining.sql",
    "supabase/migrations/20261223160000_coaching_nudges.sql",
    "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
+   "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -29294,7 +29426,8 @@
    "collaboration_connectors": "enabled",
    "collaboration_events": "enabled",
    "collaboration_settings": "enabled",
-   "coaching_nudges": "enabled"
+   "coaching_nudges": "enabled",
+   "threat_intel_settings": "enabled"
   },
   "grants": [
    {
@@ -32136,6 +32269,62 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261223180000_sentimento_colaboracao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "threat_intel_settings",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ip_vira_indicador",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ip_vira_indicador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "threat_intel_violacoes",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "threat_intel_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "threat_intel_violacoes",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "threat_intel_resumo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
    }
   ],
   "raises": [
@@ -32321,7 +32510,8 @@
    "column:screen_captures.redaction_regions": "Quantidade de retangulos mascarados na imagem.",
    "column:screen_captures.watermark_id": "Identificador unico embutido na marca d'agua da imagem (rastreio de vazamento).",
    "column:screen_captures.content_hash": "SHA-256 do conteudo apos redacao, para deduplicacao e prova de integridade.",
-   "column:collaboration_connectors.secret_ref": "Nome do secret (Vault/edge env). O token em si nunca e gravado nesta tabela."
+   "column:collaboration_connectors.secret_ref": "Nome do secret (Vault/edge env). O token em si nunca e gravado nesta tabela.",
+   "table:threat_intel_settings": "Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -34841,6 +35031,29 @@
     "idempotency": false
    },
    {
+    "name": "stix-taxii",
+    "file": "supabase/functions/stix-taxii/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "cron_secrets",
+     "threat_intel_settings"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "summarize-activity",
     "file": "supabase/functions/summarize-activity/index.ts",
     "methods": [
@@ -35916,6 +36129,13 @@
    {
     "path": "ROUTES.ADMIN_TEAMS",
     "component": "PermissionGuard",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/AppRoutes.tsx"
+   },
+   {
+    "path": "ROUTES.ADMIN_THREAT_INTEL",
+    "component": "AdminGuard",
     "guard": "",
     "roles": [],
     "file": "src/routes/AppRoutes.tsx"
@@ -37486,6 +37706,10 @@
     "file": "src/hooks/useTeams.ts"
    },
    {
+    "name": "useThreatIntel",
+    "file": "src/hooks/useThreatIntel.ts"
+   },
+   {
     "name": "useToggle",
     "file": "src/hooks/useToggle.ts"
    },
@@ -38256,7 +38480,7 @@
   {
    "module": "src/components",
    "files": 264,
-   "lines": 36662,
+   "lines": 36663,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -38448,7 +38672,7 @@
   {
    "module": "src/config",
    "files": 1,
-   "lines": 102,
+   "lines": 103,
    "tables": [],
    "exports": [
     "edge-functions.ts: EdgeFunctionEntry, EDGE_FUNCTIONS, EDGE_FUNCTION_NAMES, edgeFunctionsByGroup"
@@ -38465,7 +38689,7 @@
   {
    "module": "src/constants",
    "files": 3,
-   "lines": 246,
+   "lines": 248,
    "tables": [],
    "exports": [
     "index.ts: APP_NAME, APP_VERSION, PAGINATION, DATE_FORMATS, STATUS_COLORS, SEVERITY_COLORS",
@@ -38529,8 +38753,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 190,
-   "lines": 31666,
+   "files": 191,
+   "lines": 31864,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38642,6 +38866,7 @@
     "subscriptions",
     "tasks",
     "teams",
+    "threat_intel_settings",
     "time_entries",
     "user_companies",
     "user_known_devices",
@@ -38836,7 +39061,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 11959,
+   "lines": 12023,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -38887,8 +39112,8 @@
   },
   {
    "module": "src/lib",
-   "files": 41,
-   "lines": 3459,
+   "files": 43,
+   "lines": 3982,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -38899,6 +39124,7 @@
     "circuitBreaker.ts: circuitBreakers",
     "errorTracker.ts: errorTracker, initErrorTracking, captureError",
     "logger.ts: logger",
+    "pacotePericial.ts: AFF4_LITE_VERSAO, ArquivoDoPacote, ContainerPericial, EntradaManifesto, ManifestoPericial, sha256Hex",
     "performanceBudget.ts: createRenderTracker, auditPerformanceBudget, initPerformanceMonitoring",
     "queryClient.ts: CACHE_TIMES, REFETCH_INTERVALS, queryKeys, queryClient, queryPresets, invalidateRelated",
     "requestDedup.ts: dedup, withDedup, clearDedup, requestDedup",
@@ -38939,6 +39165,8 @@
     "@tanstack/react-query",
     "@testing-library/react",
     "clsx",
+    "node:crypto",
+    "node:zlib",
     "react",
     "sonner",
     "tailwind-merge",
@@ -38955,6 +39183,7 @@
     "src/lib/errorTracker.ts",
     "src/lib/index.ts",
     "src/lib/logger.ts",
+    "src/lib/pacotePericial.ts",
     "src/lib/performanceBudget.ts",
     "src/lib/queryClient.ts",
     "src/lib/requestDedup.ts",
@@ -38967,6 +39196,7 @@
     "src/lib/utils.ts",
     "src/lib/webVitals.ts",
     "src/lib/__tests__/error-boundary.test.tsx",
+    "src/lib/__tests__/pacotePericial.test.ts",
     "src/lib/__tests__/securityHeaders.test.ts",
     "src/lib/__tests__/webVitals.rating.test.ts",
     "src/lib/error-handling/boundary.tsx",
@@ -38995,8 +39225,8 @@
   },
   {
    "module": "src/pages",
-   "files": 141,
-   "lines": 38264,
+   "files": 142,
+   "lines": 38591,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -39234,7 +39464,7 @@
   {
    "module": "src/routes",
    "files": 1,
-   "lines": 794,
+   "lines": 805,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AppRoutes"
@@ -39323,8 +39553,8 @@
   },
   {
    "module": "src/test",
-   "files": 152,
-   "lines": 24850,
+   "files": 153,
+   "lines": 24935,
    "tables": [
     "application_rules",
     "badges",
@@ -39675,8 +39905,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 321,
-   "lines": 48663,
+   "files": 326,
+   "lines": 49443,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -39742,6 +39972,7 @@
     "slack_webhook_mttr",
     "sso_group_role_mappings",
     "sso_identity_providers",
+    "threat_intel_settings",
     "user_companies",
     "user_risk_scores",
     "user_roles",
@@ -39779,6 +40010,7 @@
     "sentiment.ts: SentimentoTom, SinaisDeTom, pontuarEvento, tomDaNota, ResumoSentimento, resumir",
     "siemFormat.ts: SiemConnectorType, SiemConnectorLike, SiemEventLike, PreparedRequest, PrepareResult, MAX_ATTEMPTS",
     "slackReplay.ts: TETO_HEADER, TETO_BOTAO, TETO_MRKDWN, TETO_TEXTO_TOPO, TETO_CAMPOS, STATUS_SEM_RETRY",
+    "stix.ts: STIX_VERSAO, ViolacaoParaStix, IndicadorStix, observavelDeIp, observavelDeHost, padraoStix",
     "validation.ts: internalErrorResponse, uuidSchema, emailSchema, dateTimeSchema, ipAddressSchema, agentCollectorSchema",
     "violationEmail.ts: AlertLocale, ViolationEmailData, resolveLocale, escapeHtml, buildViolationEmail",
     "webPush.ts: VapidJwkPair, base64UrlToBytes, bytesToBase64Url, buildVapidJwkPair, VapidConfig, readVapidConfig",
@@ -39791,8 +40023,7 @@
     "db.ts: Row, Call, state, resetState, createClient, inserts",
     "push_rules.ts: identificadorDeLimite",
     "rate_limiting.ts: resetJanela, debugJanela, checkRateLimitInMemory, checkRateLimit, rateLimitResponse",
-    "serve.ts: serve",
-    "zod.ts: Esquema, z"
+    "serve.ts: serve"
    ],
    "docs": [
     "attrition.ts: ---------------------------------------------------------------- attrition \"Risco de saida\" nao e um modelo de ML: e a leitura de sinais que o produto ja mede por colaborador - queda de engajamento (produtividade), sobrecarga (horas e fim de semana), afastamento recente da tela e tempo de casa em ci …",
@@ -39862,6 +40093,8 @@
     "supabase/functions/_shared/siemFormat_test.ts",
     "supabase/functions/_shared/slackReplay.ts",
     "supabase/functions/_shared/slackReplay_test.ts",
+    "supabase/functions/_shared/stix.ts",
+    "supabase/functions/_shared/stix_test.ts",
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/_shared/validation_internalError_test.ts",
     "supabase/functions/_shared/validation_test.ts",
@@ -39887,15 +40120,13 @@
     "supabase/functions/admin-invite-user/test_stubs/serve.ts",
     "supabase/functions/admin-invite-user/test_stubs/supabase_js.ts",
     "supabase/functions/admin-invite-user/test_stubs/zod.ts",
-    "supabase/functions/admin-remove-user/behavior_test.ts",
-    "supabase/functions/admin-remove-user/index.ts",
-    "supabase/functions/admin-remove-user/removeRules.ts"
+    "supabase/functions/admin-remove-user/behavior_test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 195,
-   "lines": 17597,
+   "files": 196,
+   "lines": 17764,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41650,6 +41881,15 @@
      "src/hooks/useTeams.ts"
     ]
    },
+   "threat_intel_settings": {
+    "select": [
+     "src/hooks/useThreatIntel.ts",
+     "supabase/functions/stix-taxii/index.ts"
+    ],
+    "upsert": [
+     "src/hooks/useThreatIntel.ts"
+    ]
+   },
    "time_entries": {
     "select": [
      "src/hooks/useDailyJourney.ts",
@@ -42811,6 +43051,14 @@
     "id",
     "name"
    ],
+   "threat_intel_settings": [
+    "atualizado_em",
+    "collection_alias",
+    "collection_descricao",
+    "company_id",
+    "compartilhamento_ativo",
+    "dias_padrao"
+   ],
    "time_entries": [
     "break_minutes",
     "clock_in",
@@ -43208,6 +43456,7 @@
     "supabase/functions/slack-weekly-digest/index.ts",
     "supabase/functions/smart-recommendations/index.ts",
     "supabase/functions/sso-provision/index.ts",
+    "supabase/functions/stix-taxii/index.ts",
     "supabase/functions/summarize-activity/index.ts",
     "supabase/functions/sync-fonte-externa/index.ts",
     "supabase/functions/sync-whatsapp-templates/index.ts",
@@ -43276,6 +43525,7 @@
     "supabase/functions/slack-weekly-digest/index.ts",
     "supabase/functions/smart-recommendations/index.ts",
     "supabase/functions/sso-provision/index.ts",
+    "supabase/functions/stix-taxii/index.ts",
     "supabase/functions/summarize-activity/index.ts",
     "supabase/functions/sync-fonte-externa/index.ts",
     "supabase/functions/sync-whatsapp-templates/index.ts",
@@ -43333,6 +43583,7 @@
     "src/hooks/useCompliance.ts",
     "src/hooks/useComplianceFrameworks.ts",
     "src/hooks/useDashboardWidgets.ts",
+    "src/hooks/useThreatIntel.ts",
     "src/integrations/supabase/client.ts",
     "src/pages/DataExportPage.tsx",
     "src/pages/admin/IntegrationsHealthPage.tsx",
@@ -43446,6 +43697,7 @@
     "src/hooks/useAppConfigPage.ts",
     "src/hooks/useFeatureFlagsPage.ts",
     "src/hooks/useRateLimit.ts",
+    "src/hooks/useThreatIntel.ts",
     "src/providers/TenantThemeProvider.tsx",
     "supabase/functions/_shared/auth.ts"
    ],
@@ -43527,6 +43779,12 @@
    ],
    "snapshot_company_finops": [
     "src/hooks/useFinops.ts"
+   ],
+   "threat_intel_resumo": [
+    "src/hooks/useThreatIntel.ts"
+   ],
+   "threat_intel_violacoes": [
+    "supabase/functions/stix-taxii/index.ts"
    ],
    "tools_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -43929,7 +44187,8 @@
     "collaboration_connectors",
     "collaboration_events",
     "collaboration_settings",
-    "coaching_nudges"
+    "coaching_nudges",
+    "threat_intel_settings"
    ],
    "users": [
     "policy_acknowledgments",
@@ -45453,6 +45712,16 @@
     "file": "src/pages/admin/ScreenCapturePrivacyPage.tsx",
     "field": "interval",
     "rules": "type=number, min=1, max=60"
+   },
+   {
+    "file": "src/pages/admin/ThreatIntelPage.tsx",
+    "field": "taxii-url",
+    "rules": "readOnly"
+   },
+   {
+    "file": "src/pages/admin/ThreatIntelPage.tsx",
+    "field": "janela",
+    "rules": "type=number, min=1, max=365"
    },
    {
     "file": "src/pages/dev/VerifyReportSimulatorPage.tsx",
@@ -48057,6 +48326,10 @@
     "msg": "Erro ao remover membro"
    },
    {
+    "file": "src/hooks/useThreatIntel.ts",
+    "msg": "Usuário sem empresa vinculada"
+   },
+   {
     "file": "src/hooks/useUsers.ts",
     "msg": "Usuario nao encontrado"
    },
@@ -48414,7 +48687,7 @@
    },
    {
     "file": "src/pages/admin/ForensicsPage.tsx",
-    "msg": "Falha ao baixar o manifesto"
+    "msg": "Falha ao baixar o pacote"
    },
    {
     "file": "src/pages/admin/ForensicsPage.tsx",
@@ -48455,6 +48728,18 @@
    {
     "file": "src/pages/admin/SIEMPage.tsx",
     "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/pages/admin/ThreatIntelPage.tsx",
+    "msg": "Falha ao salvar"
+   },
+   {
+    "file": "src/pages/admin/ThreatIntelPage.tsx",
+    "msg": "Janela inválida"
+   },
+   {
+    "file": "src/pages/admin/ThreatIntelPage.tsx",
+    "msg": "Não foi possível copiar"
    },
    {
     "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
@@ -49669,6 +49954,14 @@
     "text": "* Regra de segurança: o token SCIM é devolvido pelo RPC `create_scim_token` uma"
    },
    {
+    "file": "src/hooks/useThreatIntel.ts",
+    "text": "* A collection e funcao determinista da empresa (mesma regra da edge em"
+   },
+   {
+    "file": "src/hooks/useThreatIntel.ts",
+    "text": "`taxiiRules.ts`). Duplicado aqui porque a edge roda no Deno e nao pode"
+   },
+   {
     "file": "src/hooks/useUsers.ts",
     "text": "A mensagem util vem no corpo da resposta (ex.: \"Apenas admin pode"
    },
@@ -50055,6 +50348,10 @@
    {
     "file": "supabase/functions/_shared/slackReplay.ts",
     "text": "o texto passar do limite do tipo de bloco — e ai a notificacao nunca chega."
+   },
+   {
+    "file": "supabase/functions/_shared/stix.ts",
+    "text": "* Regra de privacidade que vale para todo o arquivo: **nada de dado pessoal"
    },
    {
     "file": "supabase/functions/_shared/validation.ts",
@@ -50899,6 +51196,10 @@
    {
     "file": "supabase/functions/smart-recommendations/recommendationRules.ts",
     "text": "* `slice(0, limit)` recebia o valor cru do corpo: `NaN` devolvia lista vazia"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "text": "Um id de collection invalido nao pode virar \"liste tudo\"."
    },
    {
     "file": "supabase/functions/sync-fonte-externa/index.ts",
@@ -57041,6 +57342,41 @@
     "rule": "UNIQUE (company_id, employee_id, nudge_id)"
    },
    {
+    "table": "threat_intel_settings",
+    "column": "company_id",
+    "rule": "PK; FK → companies.id ON DELETE CASCADE"
+   },
+   {
+    "table": "threat_intel_settings",
+    "column": "collection_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "threat_intel_settings",
+    "column": "collection_alias",
+    "rule": "default 'Sentinela'"
+   },
+   {
+    "table": "threat_intel_settings",
+    "column": "collection_descricao",
+    "rule": "default 'Violacoes"
+   },
+   {
+    "table": "threat_intel_settings",
+    "column": "dias_padrao",
+    "rule": "default 30; CHECK dias_padrao BETWEEN 1 AND 365"
+   },
+   {
+    "table": "threat_intel_settings",
+    "column": "compartilhamento_ativo",
+    "rule": "default false"
+   },
+   {
+    "table": "threat_intel_settings",
+    "column": "atualizado_em",
+    "rule": "default now()"
+   },
+   {
     "table": "achievements",
     "column": "id",
     "rule": "obrigatório"
@@ -60213,6 +60549,11 @@
     "value": "200"
    },
    {
+    "file": "src/lib/pacotePericial.ts",
+    "name": "AFF4_LITE_VERSAO",
+    "value": "\"aff4-lite/1.0\""
+   },
+   {
     "file": "src/lib/serviceWorker.ts",
     "name": "APP_SERVICE_WORKER",
     "value": "\"/sw-enhanced.js\""
@@ -60461,6 +60802,16 @@
     "file": "supabase/functions/_shared/slackReplay.ts",
     "name": "COR_PADRAO",
     "value": "\"#0EA5E9\""
+   },
+   {
+    "file": "supabase/functions/_shared/stix.ts",
+    "name": "STIX_VERSAO",
+    "value": "\"2.1\""
+   },
+   {
+    "file": "supabase/functions/_shared/stix_test.ts",
+    "name": "AGORA",
+    "value": "\"2026-12-23T12:00:00.000Z\""
    },
    {
     "file": "supabase/functions/admin-invite-user/inviteRules.ts",
@@ -61026,6 +61377,21 @@
     "file": "supabase/functions/smart-recommendations/recommendationRules.ts",
     "name": "AMOSTRA_MINIMA_ATIVIDADES",
     "value": "50"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "name": "MEDIA_TAXII",
+    "value": "\"application/stix+json;version=2.1\""
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "name": "TAXII_VERSAO",
+    "value": "\"2.1\""
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "name": "EMPRESA",
+    "value": "\"aaaaaaaa-0000-0000-0000-000000000001\""
    },
    {
     "file": "supabase/functions/sync-fonte-externa/index.ts",
@@ -64918,6 +65284,84 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/stix.ts",
+    "field": "tipo",
+    "value": "ipv4-addr",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/stix.ts",
+    "field": "tipo",
+    "value": "ipv4-addr",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/stix.ts",
+    "field": "type",
+    "value": "indicator",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/stix.ts",
+    "field": "type",
+    "value": "identity",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/stix.ts",
+    "field": "type",
+    "value": "bundle",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/stix.ts",
+    "field": "type",
+    "value": "bundle",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/stix.ts",
+    "field": "tipo",
+    "value": "ipv4-addr",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/stix.ts",
+    "field": "tipo",
+    "value": "ipv4-addr",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/stix_test.ts",
+    "field": "tipo",
+    "value": "ipv4-addr",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/stix_test.ts",
+    "field": "tipo",
+    "value": "hostname",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/stix_test.ts",
+    "field": "tipo",
+    "value": "ipv4-addr",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/stix_test.ts",
+    "field": "type",
+    "value": "indicator",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/stix_test.ts",
+    "field": "type",
+    "value": "identity",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/violationEmail.ts",
     "field": "type",
     "value": "Tipo",
@@ -66208,6 +66652,216 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/stix-taxii/index.ts",
+    "field": "tipo",
+    "value": "raiz",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/index.ts",
+    "field": "tipo",
+    "value": "collections",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/index.ts",
+    "field": "tipo",
+    "value": "collection",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/index.ts",
+    "field": "tipo",
+    "value": "collection",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/index.ts",
+    "field": "tipo",
+    "value": "objeto",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/index.ts",
+    "field": "tipo",
+    "value": "manifest",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "raiz",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "collections",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "collection",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "objects",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "objeto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "manifest",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "desconhecida",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "desconhecida",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "raiz",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "desconhecida",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "collections",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "desconhecida",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "collection",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "manifest",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "desconhecida",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "objects",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "objeto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "field": "tipo",
+    "value": "desconhecida",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "raiz",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "raiz",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "collections",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "collection",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "objects",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "manifest",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "objeto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "desconhecida",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "collections",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "desconhecida",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+    "field": "tipo",
+    "value": "desconhecida",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/sync-fonte-externa/index.ts",
     "field": "status",
     "value": "em_andamento",
@@ -66570,6 +67224,18 @@
     "body": "const [startH, startM] = start.split(\":\").map(Number); const [endH, endM] = end.split(\":\").map(Number); let totalMinutes = endH * 60 + endM - (startH * 60 + startM); if (breakStart && breakEnd) { const [breakStartH, breakStartM] = breakStart.split(\":\").map(Number); const [breakEndH, breakEndM] = breakEnd.split(\":\").map(Number); const breakMinutes = breakEndH * 60 + breakEndM - (breakStartH * 60 + breakStartM); totalMinutes -= breakMinutes; } return totalMinutes / 60;"
    },
    {
+    "file": "src/lib/pacotePericial.ts",
+    "name": "calcularDigestDoConjunto",
+    "params": "arquivos: { nome: string; sha256: string }[]",
+    "body": "return sha256Hex(serializarDigest(arquivos));"
+   },
+   {
+    "file": "src/lib/pacotePericial.ts",
+    "name": "gerarZip",
+    "params": "arquivos: { nome: string; conteudo: string }[]",
+    "body": "const enc = new TextEncoder(); const partes: Uint8Array[] = []; const entradas: { nome: Uint8Array; crc: number; tamanho: number; offset: number }[] = []; let offset = 0; for (const a of arquivos) { const nome = enc.encode(a.nome); const dados = enc.encode(a.conteudo); const crc = crc32(dados); const local = cabecalhoLocal(nome, dados, crc); partes.push(local, dados); entradas.push({ nome, crc, tamanho: dados.length, offset }); offset += local.length + dados.length; } const dir = diretorioCentra …"
+   },
+   {
     "file": "src/lib/securityHeaders.ts",
     "name": "applySecurityHeaders",
     "params": "",
@@ -66634,6 +67300,12 @@
     "name": "aplicar",
     "params": "id: string, status: \"in_progress\" | \"fulfilled\" | \"rejected\"",
     "body": "await review({ id, status, notes: notas, evidenceRef: evidencia }); setEmEdicao(null); setNotas(\"\"); setEvidencia(\"\");"
+   },
+   {
+    "file": "src/pages/admin/ThreatIntelPage.tsx",
+    "name": "aplicarDias",
+    "params": "",
+    "body": "const n = Number(dias); if (!Number.isFinite(n) || n < 1 || n > 365) { toast({ title: \"Janela inválida\", description: \"Escolha entre 1 e 365 dias.\", variant: \"destructive\", }); return; } try { await salvar.mutateAsync({ dias_padrao: Math.round(n) }); setDias(\"\"); toast({ title: \"Janela atualizada\", description: `Padrão de ${Math.round(n)} dias.` }); } catch (e) { toast({ title: \"Falha ao salvar\", description: e instanceof Error ? e.message : String(e), variant: \"destructive\", }); }"
    },
    {
     "file": "src/pages/dev/ChartSimulationPage.tsx",
@@ -66960,6 +67632,24 @@
     "body": "if (provider.protocol !== \"saml\") { return { error: \"protocol_not_supported\", detail: \"O Supabase Auth deste projeto aceita apenas SAML. Provedor OIDC precisa ser configurado no IdP externo.\", }; } const xml = (provider.idp_metadata_xml ?? \"\").trim(); const url = (provider.idp_metadata_url ?? \"\").trim(); if (!xml && !url) { return { error: \"missing_metadata\", detail: \"Informe o XML de metadados ou a URL de metadados do IdP.\", }; } if (normalizarDominios(provider.domains).length === 0) { return { …"
    },
    {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "name": "rotaTaxii",
+    "params": "pathname: string",
+    "body": "const partes = pathname.split(\"/\").filter(Boolean); const i = partes.indexOf(\"stix-taxii\"); if (i < 0) return { tipo: \"desconhecida\" }; const resto = partes.slice(i + 1); if (resto.length === 0) return { tipo: \"raiz\" }; if (resto[0] !== \"collections\") return { tipo: \"desconhecida\" }; if (resto.length === 1) return { tipo: \"collections\" }; const collectionId = resto[1]; if (!idColecaoValido(collectionId)) return { tipo: \"desconhecida\" }; if (resto.length === 2) return { tipo: \"collection\", collec …"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "name": "cabecalhosTaxii",
+    "params": "agora: Date, base: Record<string, string>",
+    "body": "return { ...base, \"X-TAXII-Date\": agora.toISOString(), \"X-TAXII-Version\": TAXII_VERSAO, \"X-TAXII-Spec-Version\": TAXII_VERSAO, };"
+   },
+   {
+    "file": "supabase/functions/stix-taxii/taxiiRules.ts",
+    "name": "erroTaxii",
+    "params": "status: number, titulo: string, descricao: string, agora: Date, headers: Record<string, string>",
+    "body": "return new Response( JSON.stringify({ title: titulo, description: descricao, http_status: String(status) }), { status, headers: { ...cabecalhosTaxii(agora, headers), \"Content-Type\": \"application/taxii+json;version=2.1\", }, } );"
+   },
+   {
     "file": "supabase/functions/sync-fonte-externa/syncRules.ts",
     "name": "fonteValida",
     "params": "valor: unknown",
@@ -67254,6 +67944,10 @@
    {
     "file": "src/pages/admin/SsoSettingsPage.tsx",
     "line": "setTimeout(() => setCopiado(null), 2000);"
+   },
+   {
+    "file": "src/pages/admin/ThreatIntelPage.tsx",
+    "line": "setTimeout(() => setCopiado(false), 2000);"
    },
    {
     "file": "src/providers/AuthProvider.tsx",
@@ -68902,6 +69596,66 @@
    {
     "file": "src/lib/__tests__/error-boundary.test.tsx",
     "name": "reexport de ui/error-boundary aponta para o mesmo componente"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "pacote pericial - hash"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "sha256Hex bate com o vetor conhecido "
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "serializarDigest ordena por nome, para o perito recalcular"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "digest do conjunto muda se qualquer arquivo mudar"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "pacote pericial - container"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "declara no proprio pacote por que nao e E01"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "pacote pericial - montagem"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "lista os 3 arquivos de conteudo mais o manifest.json"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "o hash do manifesto confere com o conteudo de fato gerado"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "nome do pacote tem data e id curto e extensao aff4.zip"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "pacote pericial - ZIP"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "crc32 bate com o vetor conhecido de "
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "o ZIP gerado abre e devolve o conteudo original"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "o ZIP do pacote pericial abre com os 4 arquivos"
+   },
+   {
+    "file": "src/lib/__tests__/pacotePericial.test.ts",
+    "name": "inflate nao e necessario: o zip e stored (sem compressao)"
    },
    {
     "file": "src/lib/__tests__/securityHeaders.test.ts",
@@ -72694,6 +73448,10 @@
    {
     "file": "src/test/forensics-custody-wiring.test.ts",
     "name": "a tela esta roteada atras do AdminGuard e no menu"
+   },
+   {
+    "file": "src/test/forensics-custody-wiring.test.ts",
+    "name": "o download entrega pacote pericial (zip), nao arquivo de texto solto"
    },
    {
     "file": "src/test/forms.test.tsx",
@@ -77378,6 +78136,34 @@
    {
     "file": "src/test/telemetry.test.ts",
     "name": "6.08 - null table e null rpc usa "
+   },
+   {
+    "file": "src/test/threat-intel-wiring.test.ts",
+    "name": "threat intel — fiacao"
+   },
+   {
+    "file": "src/test/threat-intel-wiring.test.ts",
+    "name": "a tela existe, tem rota, guarda de admin e item de menu"
+   },
+   {
+    "file": "src/test/threat-intel-wiring.test.ts",
+    "name": "a collection da tela e identica a collection servida pela edge"
+   },
+   {
+    "file": "src/test/threat-intel-wiring.test.ts",
+    "name": "a leitura no banco nao devolve nome de pessoa em nenhum ponto"
+   },
+   {
+    "file": "src/test/threat-intel-wiring.test.ts",
+    "name": "compartilhamento nasce desligado"
+   },
+   {
+    "file": "src/test/threat-intel-wiring.test.ts",
+    "name": "as funcoes do banco sao SECURITY DEFINER com search_path e nao expostas a anon"
+   },
+   {
+    "file": "src/test/threat-intel-wiring.test.ts",
+    "name": "a tela consome os tipos declarados no cliente"
    },
    {
     "file": "src/test/useCountUp.test.ts",
@@ -83064,6 +83850,36 @@
     "using": "public.user_in_company(auth.uid(), company_id) AND EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND lower(ur.role::text) IN ('admin', 'manager') )",
     "check": "public.user_in_company(auth.uid(), company_id)",
     "src": "supabase/migrations/20261223160000_coaching_nudges.sql"
+   },
+   {
+    "name": "threat_intel_settings_select",
+    "table": "threat_intel_settings",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "name": "threat_intel_settings_upsert",
+    "table": "threat_intel_settings",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "name": "threat_intel_settings_update",
+    "table": "threat_intel_settings",
+    "cmd": "UPDATE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
    }
   ],
   "db_triggers": [
@@ -85096,6 +85912,43 @@
      "ev"
     ]
    },
+   "threat_intel_violacoes": {
+    "args": "p_company_id UUID, p_de TIMESTAMPTZ, p_ate TIMESTAMPTZ",
+    "returns": "TABLE (\n  id UUID,\n  policy_name TEXT,\n  violation_type TEXT,\n  severity TEXT,\n  description TEXT,\n  device TEXT,\n  ip_address TEXT,\n  source TEXT,\n  created_at TIMESTAMPTZ\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT v.id, v.policy_name, v.violation_type, v.severity, v.description, v.device, v.ip_address, v.source, v.created_at FROM public.security_violations v WHERE v.company_id = p_company_id AND v.created_at >= p_de AND v.created_at < p_ate ORDER BY v.created_at, v.id;",
+    "raises": [],
+    "tables": [
+     "security_violations"
+    ]
+   },
+   "ip_vira_indicador": {
+    "args": "p_ip TEXT",
+    "returns": "BOOLEAN",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE partes TEXT[]; a INT; b INT; BEGIN IF p_ip IS NULL OR btrim(p_ip) = '' THEN RETURN false; END IF; IF p_ip !~ '^([0-9]{1,3}\\.){3}[0-9]{1,3}$' THEN RETURN false; END IF; partes := string_to_array(btrim(p_ip), '.'); BEGIN a := partes[1]::int; b := partes[2]::int; IF partes[1]::int > 255 OR partes[2]::int > 255 OR partes[3]::int > 255 OR partes[4]::int > 255 THEN RETURN false; END IF; EXCEPTION WHEN others THEN RETURN false; END; IF a = 0 OR a = 127 OR a = 255 THEN RETURN false; END IF; IF a = 169 AND b = 254 THEN RETURN false; END IF; RETURN true; END;",
+    "raises": [],
+    "tables": []
+   },
+   "threat_intel_resumo": {
+    "args": "p_company_id UUID, p_de TIMESTAMPTZ, p_ate TIMESTAMPTZ",
+    "returns": "TABLE (\n  violacoes BIGINT,\n  com_ip BIGINT,\n  com_host BIGINT,\n  sem_observavel BIGINT\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COUNT(*)::BIGINT, COUNT(*) FILTER (WHERE public.ip_vira_indicador(v.ip_address))::BIGINT, COUNT(*) FILTER (WHERE v.device IS NOT NULL AND btrim(v.device) <> '')::BIGINT, COUNT(*) FILTER ( WHERE NOT public.ip_vira_indicador(v.ip_address) AND (v.device IS NULL OR btrim(v.device) = '') )::BIGINT FROM public.security_violations v WHERE v.company_id = p_company_id AND v.created_at >= p_de AND v.created_at < p_ate;",
+    "raises": [],
+    "tables": [
+     "security_violations"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -86516,6 +87369,17 @@
       "escreve:supabase/functions/_shared/slackReplay.ts",
       "escreve:supabase/functions/slack-notify/index.ts"
      ],
+     "indicator": [
+      "compara:supabase/functions/_shared/stix_test.ts",
+      "escreve:supabase/functions/_shared/stix.ts"
+     ],
+     "identity": [
+      "compara:supabase/functions/_shared/stix_test.ts",
+      "escreve:supabase/functions/_shared/stix.ts"
+     ],
+     "bundle": [
+      "escreve:supabase/functions/_shared/stix.ts"
+     ],
      "Tipo": [
       "escreve:supabase/functions/_shared/violationEmail.ts"
      ],
@@ -87224,6 +88088,14 @@
      "mrkdwn": [
       "escreve:supabase/functions/_shared/slackReplay.ts"
      ],
+     "ipv4-addr": [
+      "compara:supabase/functions/_shared/stix.ts",
+      "escreve:supabase/functions/_shared/stix.ts",
+      "escreve:supabase/functions/_shared/stix_test.ts"
+     ],
+     "hostname": [
+      "escreve:supabase/functions/_shared/stix_test.ts"
+     ],
      "eq": [
       "compara:supabase/functions/agent-collector/test_stubs/db.ts",
       "compara:supabase/functions/mobile-collector/test_stubs/db.ts",
@@ -87310,6 +88182,39 @@
      ],
      "monthly": [
       "compara:supabase/functions/send-scheduled-report/scheduledReportRules.ts"
+     ],
+     "raiz": [
+      "compara:supabase/functions/stix-taxii/index.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules_test.ts"
+     ],
+     "collections": [
+      "compara:supabase/functions/stix-taxii/index.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules_test.ts"
+     ],
+     "collection": [
+      "compara:supabase/functions/stix-taxii/index.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules_test.ts"
+     ],
+     "objeto": [
+      "compara:supabase/functions/stix-taxii/index.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules_test.ts"
+     ],
+     "manifest": [
+      "compara:supabase/functions/stix-taxii/index.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules_test.ts"
+     ],
+     "objects": [
+      "escreve:supabase/functions/stix-taxii/taxiiRules.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules_test.ts"
+     ],
+     "desconhecida": [
+      "escreve:supabase/functions/stix-taxii/taxiiRules.ts",
+      "escreve:supabase/functions/stix-taxii/taxiiRules_test.ts"
      ]
     },
     "estado": {
@@ -89888,6 +90793,19 @@
      "public: has_role(auth.uid(), 'admin'::app_role)"
     ]
    },
+   "threat_intel_settings": {
+    "rls": "enabled",
+    "SELECT": [
+     "public: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "INSERT": [
+     "public: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "UPDATE": [
+     "public: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "DELETE": []
+   },
    "time_entries": {
     "rls": "enabled",
     "SELECT": [
@@ -90255,6 +91173,7 @@
    "src/hooks/useUsers.ts",
    "src/test/escopo-service-role.test.ts",
    "src/test/sentiment-wiring.test.ts",
+   "src/test/threat-intel-wiring.test.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/auth_test.ts",
    "supabase/functions/_shared/reportAccess.ts",
@@ -90335,6 +91254,7 @@
    "supabase/functions/slack-weekly-digest/index.ts",
    "supabase/functions/smart-recommendations/index.ts",
    "supabase/functions/sso-provision/index.ts",
+   "supabase/functions/stix-taxii/index.ts",
    "supabase/functions/summarize-activity/index.ts",
    "supabase/functions/sync-fonte-externa/index.ts",
    "supabase/functions/sync-whatsapp-templates/index.ts",
@@ -90403,7 +91323,8 @@
    "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql",
    "supabase/migrations/20261223140000_integration_mining.sql",
    "supabase/migrations/20261223160000_coaching_nudges.sql",
-   "supabase/migrations/20261223180000_sentimento_colaboracao.sql"
+   "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
+   "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
   ],
   "security_definer_fns": [
    "add_employee_points",
@@ -90480,6 +91401,8 @@
    "snapshot_company_finops",
    "sso_sync_provider_domains",
    "sync_violation_dispute_status",
+   "threat_intel_resumo",
+   "threat_intel_violacoes",
    "user_in_company",
    "verify_audit_chain",
    "verify_evidence_export"
@@ -93346,6 +94269,62 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261223180000_sentimento_colaboracao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "threat_intel_settings",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ip_vira_indicador",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ip_vira_indicador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "threat_intel_violacoes",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "threat_intel_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "threat_intel_violacoes",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "threat_intel_resumo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
    }
   ],
   "guards": [
@@ -93446,7 +94425,8 @@
    "collaboration_connectors",
    "collaboration_events",
    "collaboration_settings",
-   "coaching_nudges"
+   "coaching_nudges",
+   "threat_intel_settings"
   ],
   "tenant_missing": [],
   "tenant_cov": 0.29,
@@ -94086,6 +95066,9 @@
    "coaching_nudges": [
     "created_at",
     "updated_at"
+   ],
+   "threat_intel_settings": [
+    "atualizado_em"
    ],
    "_arquivo_gamification_leaderboard": [
     "updated_at"
@@ -95408,7 +96391,7 @@
    "`subscriptions.status` tem valores ['active', 'cancelled', 'inactive', 'past_due', 'trialing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "217/240 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
+   "217/241 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -99755,7 +100738,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 510,
+   "lines": 511,
    "exports": [
     "const AppSidebar"
    ],
@@ -103256,7 +104239,7 @@
   },
   "src/config/edge-functions.ts": {
    "path": "src/config/edge-functions.ts",
-   "lines": 102,
+   "lines": 103,
    "exports": [
     "interface EdgeFunctionEntry",
     "const EDGE_FUNCTIONS",
@@ -103308,7 +104291,7 @@
   },
   "src/constants/routes.ts": {
    "path": "src/constants/routes.ts",
-   "lines": 149,
+   "lines": 151,
    "exports": [
     "const ROUTES",
     "const generateRoute",
@@ -106951,7 +107934,7 @@
   },
   "src/hooks/useEvidenceExports.ts": {
    "path": "src/hooks/useEvidenceExports.ts",
-   "lines": 134,
+   "lines": 167,
    "exports": [
     "interface EvidenceExport",
     "interface EvidenceVerification",
@@ -112251,6 +113234,51 @@
     "useRemoveTeamMember"
    ]
   },
+  "src/hooks/useThreatIntel.ts": {
+   "path": "src/hooks/useThreatIntel.ts",
+   "lines": 165,
+   "exports": [
+    "interface ThreatIntelSettings",
+    "interface ThreatIntelResumo",
+    "function collectionDaEmpresa",
+    "function normalizarResumo",
+    "function comIndicador",
+    "function urlDaCollection",
+    "function useThreatIntel"
+   ],
+   "tables": [
+    {
+     "table": "threat_intel_settings",
+     "op": "select"
+    },
+    {
+     "table": "threat_intel_settings",
+     "op": "upsert"
+    }
+   ],
+   "table_cols": {
+    "threat_intel_settings": [
+     "company_id"
+    ]
+   },
+   "rpc": [
+    "get_user_company_id",
+    "threat_intel_resumo"
+   ],
+   "env": [
+    "VITE_SUPABASE_URL"
+   ],
+   "errors": [
+    "Usuário sem empresa vinculada"
+   ],
+   "rule_comments": [
+    "* A collection e funcao determinista da empresa (mesma regra da edge em",
+    "`taxiiRules.ts`). Duplicado aqui porque a edge roda no Deno e nao pode"
+   ],
+   "hooks": [
+    "useThreatIntel"
+   ]
+  },
   "src/hooks/useToggle.ts": {
    "path": "src/hooks/useToggle.ts",
    "lines": 16,
@@ -113433,7 +114461,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 11888,
+   "lines": 11952,
    "exports": [
     "type Json",
     "type Database",
@@ -113572,6 +114600,43 @@
     "const logger"
    ],
    "doc": "Structured Logger — centralized logging with levels, context, and structured output. Replaces ad-hoc console.log calls with a consistent, filterable logging system."
+  },
+  "src/lib/pacotePericial.ts": {
+   "path": "src/lib/pacotePericial.ts",
+   "lines": 301,
+   "exports": [
+    "const AFF4_LITE_VERSAO",
+    "interface ArquivoDoPacote",
+    "interface ContainerPericial",
+    "interface EntradaManifesto",
+    "interface ManifestoPericial",
+    "function sha256Hex",
+    "function serializarDigest",
+    "function calcularDigestDoConjunto",
+    "function montarContainer",
+    "function montarPacotePericial",
+    "function nomeDoPacote",
+    "function crc32",
+    "function gerarZip"
+   ],
+   "params": [
+    {
+     "name": "AFF4_LITE_VERSAO",
+     "value": "\"aff4-lite/1.0\""
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "calcularDigestDoConjunto",
+     "params": "arquivos: { nome: string; sha256: string }[]",
+     "body": "return sha256Hex(serializarDigest(arquivos));"
+    },
+    {
+     "name": "gerarZip",
+     "params": "arquivos: { nome: string; conteudo: string }[]",
+     "body": "const enc = new TextEncoder(); const partes: Uint8Array[] = []; const entradas: { nome: Uint8Array; crc: number; tamanho: number; offset: number }[] = []; let offset = 0; for (const a of arquivos) { const nome = enc.encode(a.nome); const dados = enc.encode(a.conteudo); const crc = crc32(dados); const local = cabecalhoLocal(nome, dados, crc); partes.push(local, dados); entradas.push({ nome, crc, tamanho: dados.length, offset }); offset += local.length + dados.length; } const dir = diretorioCentra …"
+    }
+   ]
   },
   "src/lib/performanceBudget.ts": {
    "path": "src/lib/performanceBudget.ts",
@@ -113898,6 +114963,28 @@
     "mostra mensagem em portugues e nao vaza detalhe tecnico ao usuario",
     "reporta o erro mesmo com DEV=false (producao)",
     "reexport de ui/error-boundary aponta para o mesmo componente"
+   ]
+  },
+  "src/lib/__tests__/pacotePericial.test.ts": {
+   "path": "src/lib/__tests__/pacotePericial.test.ts",
+   "lines": 222,
+   "is_test": true,
+   "tests": [
+    "pacote pericial - hash",
+    "sha256Hex bate com o vetor conhecido ",
+    "serializarDigest ordena por nome, para o perito recalcular",
+    "digest do conjunto muda se qualquer arquivo mudar",
+    "pacote pericial - container",
+    "declara no proprio pacote por que nao e E01",
+    "pacote pericial - montagem",
+    "lista os 3 arquivos de conteudo mais o manifest.json",
+    "o hash do manifesto confere com o conteudo de fato gerado",
+    "nome do pacote tem data e id curto e extensao aff4.zip",
+    "pacote pericial - ZIP",
+    "crc32 bate com o vetor conhecido de ",
+    "o ZIP gerado abre e devolve o conteudo original",
+    "o ZIP do pacote pericial abre com os 4 arquivos",
+    "inflate nao e necessario: o zip e stored (sem compressao)"
    ]
   },
   "src/lib/__tests__/securityHeaders.test.ts": {
@@ -116721,7 +117808,7 @@
    ],
    "errors": [
     "${r.missing} registro(s) do pacote nao conferem com a trilha.",
-    "Falha ao baixar o manifesto",
+    "Falha ao baixar o pacote",
     "Falha na verificacao",
     "Intervalo invalido",
     "Nao foi possivel criar o pacote"
@@ -117309,6 +118396,38 @@
     "function TelemetryTable"
    ]
   },
+  "src/pages/admin/ThreatIntelPage.tsx": {
+   "path": "src/pages/admin/ThreatIntelPage.tsx",
+   "lines": 327,
+   "exports": [
+    "function ThreatIntelPage"
+   ],
+   "errors": [
+    "Falha ao salvar",
+    "Janela inválida",
+    "Não foi possível copiar"
+   ],
+   "html_constraints": [
+    {
+     "field": "taxii-url",
+     "rules": "readOnly"
+    },
+    {
+     "field": "janela",
+     "rules": "type=number, min=1, max=365"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicarDias",
+     "params": "",
+     "body": "const n = Number(dias); if (!Number.isFinite(n) || n < 1 || n > 365) { toast({ title: \"Janela inválida\", description: \"Escolha entre 1 e 365 dias.\", variant: \"destructive\", }); return; } try { await salvar.mutateAsync({ dias_padrao: Math.round(n) }); setDias(\"\"); toast({ title: \"Janela atualizada\", description: `Padrão de ${Math.round(n)} dias.` }); } catch (e) { toast({ title: \"Falha ao salvar\", description: e instanceof Error ? e.message : String(e), variant: \"destructive\", }); }"
+    }
+   ],
+   "temporal": [
+    "setTimeout(() => setCopiado(false), 2000);"
+   ]
+  },
   "src/pages/admin/ViolationRulesPage.tsx": {
    "path": "src/pages/admin/ViolationRulesPage.tsx",
    "lines": 465,
@@ -117621,7 +118740,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 794,
+   "lines": 805,
    "exports": [
     "const AppRoutes"
    ],
@@ -118183,6 +119302,12 @@
     },
     {
      "path": "ROUTES.ADMIN_SENTIMENT",
+     "component": "AdminGuard",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "ROUTES.ADMIN_THREAT_INTEL",
      "component": "AdminGuard",
      "guard": "",
      "roles": []
@@ -120306,7 +121431,7 @@
   },
   "src/test/forensics-custody-wiring.test.ts": {
    "path": "src/test/forensics-custody-wiring.test.ts",
-   "lines": 87,
+   "lines": 99,
    "is_test": true,
    "tests": [
     "forensics - pacote de custodia da prova",
@@ -120317,7 +121442,8 @@
     "recusa pacote vazio e intervalo invertido",
     "as tabelas e RPCs estao declaradas nos tipos",
     "o hook chama as RPCs reais e nao desenha status no cliente",
-    "a tela esta roteada atras do AdminGuard e no menu"
+    "a tela esta roteada atras do AdminGuard e no menu",
+    "o download entrega pacote pericial (zip), nao arquivo de texto solto"
    ]
   },
   "src/test/forms.test.tsx": {
@@ -122322,6 +123448,43 @@
    "path": "src/test/test-utils.tsx",
    "lines": 32,
    "is_test": true
+  },
+  "src/test/threat-intel-wiring.test.ts": {
+   "path": "src/test/threat-intel-wiring.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EDGE",
+     "value": "\"supabase/functions/stix-taxii/index.ts\""
+    },
+    {
+     "name": "REGRAS_EDGE",
+     "value": "\"supabase/functions/stix-taxii/taxiiRules.ts\""
+    },
+    {
+     "name": "ROTAS",
+     "value": "\"src/constants/routes.ts\""
+    },
+    {
+     "name": "SIDEBAR",
+     "value": "\"src/components/AppSidebar.tsx\""
+    },
+    {
+     "name": "TIPOS",
+     "value": "\"src/integrations/supabase/types.ts\""
+    }
+   ],
+   "tests": [
+    "threat intel — fiacao",
+    "a tela existe, tem rota, guarda de admin e item de menu",
+    "a collection da tela e identica a collection servida pela edge",
+    "a leitura no banco nao devolve nome de pessoa em nenhum ponto",
+    "compartilhamento nasce desligado",
+    "as funcoes do banco sao SECURITY DEFINER com search_path e nao expostas a anon",
+    "a tela consome os tipos declarados no cliente"
+   ],
+   "uses_service_role": true
   },
   "src/test/useCountUp.test.ts": {
    "path": "src/test/useCountUp.test.ts",
@@ -126331,6 +127494,113 @@
     {
      "field": "type",
      "value": "actions",
+     "kind": "compara"
+    }
+   ]
+  },
+  "supabase/functions/_shared/stix.ts": {
+   "path": "supabase/functions/_shared/stix.ts",
+   "lines": 239,
+   "exports": [
+    "const STIX_VERSAO",
+    "interface ViolacaoParaStix",
+    "interface IndicadorStix",
+    "function observavelDeIp",
+    "function observavelDeHost",
+    "function padraoStix",
+    "interface ObjetoSstix",
+    "function idStixEstavel",
+    "function nivelStix",
+    "function indicadorDaViolacao",
+    "interface BundleStix",
+    "function montarBundle",
+    "function semObservavel"
+   ],
+   "params": [
+    {
+     "name": "STIX_VERSAO",
+     "value": "\"2.1\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "ipv4-addr",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "ipv4-addr",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "indicator",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "identity",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "bundle",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "bundle",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "ipv4-addr",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ipv4-addr",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Regra de privacidade que vale para todo o arquivo: **nada de dado pessoal"
+   ]
+  },
+  "supabase/functions/_shared/stix_test.ts": {
+   "path": "supabase/functions/_shared/stix_test.ts",
+   "lines": 141,
+   "params": [
+    {
+     "name": "AGORA",
+     "value": "\"2026-12-23T12:00:00.000Z\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "ipv4-addr",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "hostname",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "ipv4-addr",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "indicator",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "identity",
      "kind": "compara"
     }
    ]
@@ -134124,6 +135394,272 @@
    "path": "supabase/functions/sso-provision/ssoRules_test.ts",
    "lines": 123
   },
+  "supabase/functions/stix-taxii/index.ts": {
+   "path": "supabase/functions/stix-taxii/index.ts",
+   "lines": 200,
+   "tables": [
+    {
+     "table": "threat_intel_settings",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "threat_intel_settings": [
+     "atualizado_em",
+     "collection_alias",
+     "collection_descricao",
+     "company_id",
+     "compartilhamento_ativo",
+     "dias_padrao"
+    ]
+   },
+   "rpc": [
+    "threat_intel_violacoes"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "raiz",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "collections",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "collection",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "collection",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "objeto",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "manifest",
+     "kind": "compara"
+    }
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/stix-taxii/taxiiRules.ts": {
+   "path": "supabase/functions/stix-taxii/taxiiRules.ts",
+   "lines": 120,
+   "exports": [
+    "const MEDIA_TAXII",
+    "const TAXII_VERSAO",
+    "type RotaTaxii",
+    "function collectionDe",
+    "function idColecaoValido",
+    "function rotaTaxii",
+    "interface Janela",
+    "function janelaDe",
+    "function cabecalhosTaxii",
+    "function erroTaxii"
+   ],
+   "params": [
+    {
+     "name": "MEDIA_TAXII",
+     "value": "\"application/stix+json;version=2.1\""
+    },
+    {
+     "name": "TAXII_VERSAO",
+     "value": "\"2.1\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "raiz",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "collections",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "collection",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "objects",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "objeto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "manifest",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconhecida",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconhecida",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "raiz",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconhecida",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "collections",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconhecida",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "collection",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "manifest",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconhecida",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "objects",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "objeto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconhecida",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Regras puras do TAXII 2.1 — o parse de rota e de janela fica aqui para ser testado sem subir Supabase.",
+   "calc_fns": [
+    {
+     "name": "rotaTaxii",
+     "params": "pathname: string",
+     "body": "const partes = pathname.split(\"/\").filter(Boolean); const i = partes.indexOf(\"stix-taxii\"); if (i < 0) return { tipo: \"desconhecida\" }; const resto = partes.slice(i + 1); if (resto.length === 0) return { tipo: \"raiz\" }; if (resto[0] !== \"collections\") return { tipo: \"desconhecida\" }; if (resto.length === 1) return { tipo: \"collections\" }; const collectionId = resto[1]; if (!idColecaoValido(collectionId)) return { tipo: \"desconhecida\" }; if (resto.length === 2) return { tipo: \"collection\", collec …"
+    },
+    {
+     "name": "cabecalhosTaxii",
+     "params": "agora: Date, base: Record<string, string>",
+     "body": "return { ...base, \"X-TAXII-Date\": agora.toISOString(), \"X-TAXII-Version\": TAXII_VERSAO, \"X-TAXII-Spec-Version\": TAXII_VERSAO, };"
+    },
+    {
+     "name": "erroTaxii",
+     "params": "status: number, titulo: string, descricao: string, agora: Date, headers: Record<string, string>",
+     "body": "return new Response( JSON.stringify({ title: titulo, description: descricao, http_status: String(status) }), { status, headers: { ...cabecalhosTaxii(agora, headers), \"Content-Type\": \"application/taxii+json;version=2.1\", }, } );"
+    }
+   ]
+  },
+  "supabase/functions/stix-taxii/taxiiRules_test.ts": {
+   "path": "supabase/functions/stix-taxii/taxiiRules_test.ts",
+   "lines": 80,
+   "params": [
+    {
+     "name": "EMPRESA",
+     "value": "\"aaaaaaaa-0000-0000-0000-000000000001\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "raiz",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "raiz",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "collections",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "collection",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "objects",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "manifest",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "objeto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconhecida",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "collections",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconhecida",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconhecida",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "Um id de collection invalido nao pode virar \"liste tudo\"."
+   ]
+  },
   "supabase/functions/summarize-activity/index.ts": {
    "path": "supabase/functions/summarize-activity/index.ts",
    "lines": 222,
@@ -135814,13 +137350,54 @@
    "path": "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
    "lines": 232,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql": {
+   "path": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
+   "lines": 167,
+   "uses_service_role": true
   }
  },
  "git": {
-  "sha": "59015ed7a42354d6b88fb8a87b7bff5954141c49",
+  "sha": "dd14096ab3ba4cb93edf52067dc2b52ec7fce2d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "dd14096ab",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "chore: reconciliar pacote pericial com a main (#865)",
+    "files": [
+     "src/hooks/useEvidenceExports.ts",
+     "src/lib/__tests__/pacotePericial.test.ts",
+     "src/lib/pacotePericial.ts",
+     "src/pages/admin/ForensicsPage.tsx",
+     "src/test/forensics-custody-wiring.test.ts"
+    ]
+   },
+   {
+    "sha": "b62839346",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(ameaças): compartilhamento STIX/TAXII dos indicadores de violação (#866)",
+    "files": [
+     "src/components/AppSidebar.tsx",
+     "src/config/edge-functions.ts",
+     "src/constants/routes.ts",
+     "src/hooks/useThreatIntel.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/admin/ThreatIntelPage.tsx",
+     "src/routes/AppRoutes.tsx",
+     "src/test/threat-intel-wiring.test.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/stix.ts",
+     "supabase/functions/_shared/stix_test.ts",
+     "supabase/functions/stix-taxii/index.ts",
+     "supabase/functions/stix-taxii/taxiiRules.ts",
+     "supabase/functions/stix-taxii/taxiiRules_test.ts",
+     "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+    ]
+   },
    {
     "sha": "59015ed7a",
     "date": "2026-12-24",
@@ -136748,30 +138325,13 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "fddefbf57",
-    "date": "2026-12-22",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#833)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/rotas.json"
-    ]
-   },
-   {
-    "sha": "0761fcb3c",
-    "date": "2026-12-22",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump react-resizable-panels from 4.27.3 to 4.27.5 (#830)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/integrations/supabase/types.ts",
+    5
+   ],
    [
     "docs/GAP_ANALYSIS_ENTERPRISE.md",
     5
@@ -136781,27 +138341,23 @@
     5
    ],
    [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
-    "package-lock.json",
-    4
-   ],
-   [
-    "package.json",
-    4
-   ],
-   [
     "src/components/AppSidebar.tsx",
-    3
+    4
    ],
    [
     "src/constants/routes.ts",
-    3
+    4
    ],
    [
     "src/routes/AppRoutes.tsx",
+    4
+   ],
+   [
+    "src/config/edge-functions.ts",
+    3
+   ],
+   [
+    "supabase/config.toml",
     3
    ],
    [
@@ -136813,12 +138369,12 @@
     3
    ],
    [
-    "src/config/edge-functions.ts",
-    2
+    "package-lock.json",
+    3
    ],
    [
-    "supabase/config.toml",
-    2
+    "package.json",
+    3
    ],
    [
     "scripts/ci/eslint-baseline.json",

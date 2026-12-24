@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59015ed7a4` · branch `main` · 2026-12-24 21:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd14096ab3` · branch `main` · 2026-12-24 23:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -226,6 +226,7 @@
 | `tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `team_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `teams` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `threat_intel_settings` | Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin. | 8 colunas | migration |
 | `time_entries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `timesheets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `user_companies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -306,8 +307,7 @@
 | `PlanKey` (TS) | free \| starter \| professional \| enterprise |  | `src/hooks/usePlanChangeRequests.ts` |
 | `PlanRequestStatus` (TS) | pending \| contacted \| approved \| rejected \| cancelled |  | `src/hooks/usePlanChangeRequests.ts` |
 | `POLICY_ACK_PENDING_QUERY_KEY` (TS) | "policy-acknowledgments", "pending" |  | `src/hooks/usePolicyAckPendings.ts` |
-| `ExemptionState` (TS) | active \| expired |  | `src/hooks/usePolicyExemptionsPage.ts` |
-| … +191 linhas — lista completa em `context.json` | | | |
+| … +192 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -454,7 +454,7 @@ _nenhum item encontrado_
 - `subscriptions.status` tem valores ['active', 'cancelled', 'inactive', 'past_due', 'trialing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 217/240 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
+- 217/241 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

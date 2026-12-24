@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59015ed7a4` · branch `main` · 2026-12-24 21:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd14096ab3` · branch `main` · 2026-12-24 23:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `push_subscriptions` | Users can insert own push subscriptions | INSERT | authenticated | permissive |  | `user_id = auth.uid() OR user_id IS NULL` |
 | `push_subscriptions` | Users can update own push subscriptions | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `push_subscriptions` | Users can delete own push subscriptions | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
-| … +132 linhas — lista completa em `context.json` | | | | | | |
+| … +135 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `behavioral_baselines` | `sample_size` | default 0 |
 | `behavioral_baselines` | `period_days` | default 30 |
 | `behavioral_baselines` | `insufficient_data` | default false |
-| … +1426 linhas — lista completa em `context.json` | | |
+| … +1433 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -808,6 +808,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `body` | escreve | `supabase/functions/send-whatsapp/index.ts` |
 | `type` | `boolean` | escreve | `desktop-agent/src/main.ts` |
 | `type` | `broadcast` | escreve | `src/hooks/useLiveViewSession.ts` |
+| `type` | `bundle` | escreve | `supabase/functions/_shared/stix.ts` |
 | `type` | `button` | escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `candidate-pair` | compara | `src/hooks/useLiveViewSession.ts` |
 | `type` | `card` | escreve | `src/types/billing.ts` |
@@ -831,9 +832,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `entry` | escreve | `src/types/geofence.types.ts` |
 | `type` | `error` | escreve | `src/types/async.types.ts` |
 | `type` | `header` | compara, escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/_shared/slackReplay_test.ts`<br>`supabase/functions/slack-notify/index.ts` |
+| `type` | `identity` | compara, escreve | `supabase/functions/_shared/stix.ts`<br>`supabase/functions/_shared/stix_test.ts` |
 | `type` | `image` | escreve | `src/types/attachment.ts` |
 | `type` | `image_url` | escreve | `supabase/functions/ocr-screenshot/index.ts` |
 | `type` | `inbound-rtp` | compara | `src/hooks/useLiveViewSession.ts` |
+| `type` | `indicator` | compara, escreve | `supabase/functions/_shared/stix.ts`<br>`supabase/functions/_shared/stix_test.ts` |
 | `type` | `info` | escreve | `src/components/dashboard/NotificationsWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts`<br>`src/hooks/useNotifications.ts` |
 | `type` | `keystroke` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `largest-contentful-paint` | escreve | `src/lib/performanceBudget.ts` |
@@ -1026,18 +1029,27 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `all` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `anomalies` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `attendance` | compara | `supabase/functions/send-scheduled-report/index.ts` |
+| `tipo` | `collection` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
+| `tipo` | `collections` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `daily` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
+| `tipo` | `desconhecida` | escreve | `supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `eq` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>… +2 |
 | `tipo` | `gte` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
+| `tipo` | `hostname` | escreve | `supabase/functions/_shared/stix_test.ts` |
 | `tipo` | `in` | compara, escreve | `supabase/functions/agent-collector/test_stubs/db.ts`<br>`supabase/functions/mobile-collector/test_stubs/db.ts`<br>`supabase/functions/ocr-screenshot/test_stubs/db.ts`<br>`supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/send-webhook/test_stubs/db.ts`<br>… +2 |
+| `tipo` | `ipv4-addr` | compara, escreve | `supabase/functions/_shared/stix.ts`<br>`supabase/functions/_shared/stix_test.ts` |
 | `tipo` | `is` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/slack-dlq-bulk-replay/test_stubs/db.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
+| `tipo` | `manifest` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `monthly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
+| `tipo` | `objects` | escreve | `supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
+| `tipo` | `objeto` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `patterns` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
 | `tipo` | `politica_nao_informada` | escreve | `supabase/functions/process-violation-alert/violationRules.ts` |
 | `tipo` | `polygon` | compara | `supabase/functions/check-geofence/geoRules.ts` |
 | `tipo` | `productivity` | compara | `supabase/functions/analyze-activity/analysisRules.ts`<br>`supabase/functions/send-scheduled-report/index.ts` |
+| `tipo` | `raiz` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `regex` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
 | `tipo` | `string` | compara | `supabase/functions/generate-report/reportRules.ts` |
 | `tipo` | `summary` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
@@ -1832,6 +1844,8 @@ _nenhum item encontrado_
 | `retention-days` | type=number, min=1, max=3650 | `src/pages/admin/RetentionPoliciesPage.tsx` |
 | `siem-timeout` | type=number, min=1000, max=60000, step=500 | `src/pages/admin/SIEMPage.tsx` |
 | `interval` | type=number, min=1, max=60 | `src/pages/admin/ScreenCapturePrivacyPage.tsx` |
+| `taxii-url` | readOnly | `src/pages/admin/ThreatIntelPage.tsx` |
+| `janela` | type=number, min=1, max=365 | `src/pages/admin/ThreatIntelPage.tsx` |
 | `perCat` | type=number, min=5, max=500 | `src/pages/dev/VerifyReportSimulatorPage.tsx` |
 
 ## G. Fórmulas e derivações (como valores são calculados)
@@ -2041,6 +2055,14 @@ _nenhum item encontrado_
   ```
   const [startH, startM] = start.split(":").map(Number); const [endH, endM] = end.split(":").map(Number); let totalMinutes = endH * 60 + endM - (startH * 60 + startM); if (breakStart && breakEnd) { const [breakStartH, breakStartM] = breakStart.split(":").map(Number); const [breakEndH, breakEndM] = breakEnd.split(":").map(Number); const breakMinutes = breakEndH * 60 + breakEndM - (breakStartH * 60 + breakStartM); totalMinutes -= breakMinutes; } return totalMinutes / 60;
   ```
+- **calcularDigestDoConjunto(arquivos: { nome: string; sha256: string }[])** — `src/lib/pacotePericial.ts`
+  ```
+  return sha256Hex(serializarDigest(arquivos));
+  ```
+- **gerarZip(arquivos: { nome: string; conteudo: string }[])** — `src/lib/pacotePericial.ts`
+  ```
+  const enc = new TextEncoder(); const partes: Uint8Array[] = []; const entradas: { nome: Uint8Array; crc: number; tamanho: number; offset: number }[] = []; let offset = 0; for (const a of arquivos) { const nome = enc.encode(a.nome); const dados = enc.encode(a.conteudo); const crc = crc32(dados); const local = cabecalhoLocal(nome, dados, crc); partes.push(local, dados); entradas.push({ nome, crc, tamanho: dados.length, offset }); offset += local.length + dados.length; } const dir = diretorioCentra …
+  ```
 - **applySecurityHeaders()** — `src/lib/securityHeaders.ts`
   ```
   const head = document.head; const metas: Record<string, string> = { // Prevent MIME-type sniffing "X-Content-Type-Options": "nosniff", // Referrer policy - only send origin on cross-origin "Referrer-Policy": "strict-origin-when-cross-origin", // Permissions policy - restrict powerful features "Permissions-Policy": "camera=(), microphone=(), geolocation=(self), payment=(), usb=()", }; for (const [name, content] of Object.entries(metas)) { if (!head.querySelector(`meta[http-equiv="${name}"]`)) { c …
@@ -2084,6 +2106,10 @@ _nenhum item encontrado_
 - **aplicar(id: string, status: "in_progress" | "fulfilled" | "rejected")** — `src/pages/admin/DsarRequestsPage.tsx`
   ```
   await review({ id, status, notes: notas, evidenceRef: evidencia }); setEmEdicao(null); setNotas(""); setEvidencia("");
+  ```
+- **aplicarDias()** — `src/pages/admin/ThreatIntelPage.tsx`
+  ```
+  const n = Number(dias); if (!Number.isFinite(n) || n < 1 || n > 365) { toast({ title: "Janela inválida", description: "Escolha entre 1 e 365 dias.", variant: "destructive", }); return; } try { await salvar.mutateAsync({ dias_padrao: Math.round(n) }); setDias(""); toast({ title: "Janela atualizada", description: `Padrão de ${Math.round(n)} dias.` }); } catch (e) { toast({ title: "Falha ao salvar", description: e instanceof Error ? e.message : String(e), variant: "destructive", }); }
   ```
 - **generateViolations(seed: number, count: number)** — `src/pages/dev/ChartSimulationPage.tsx`
   ```
@@ -2301,6 +2327,18 @@ _nenhum item encontrado_
   ```
   if (provider.protocol !== "saml") { return { error: "protocol_not_supported", detail: "O Supabase Auth deste projeto aceita apenas SAML. Provedor OIDC precisa ser configurado no IdP externo.", }; } const xml = (provider.idp_metadata_xml ?? "").trim(); const url = (provider.idp_metadata_url ?? "").trim(); if (!xml && !url) { return { error: "missing_metadata", detail: "Informe o XML de metadados ou a URL de metadados do IdP.", }; } if (normalizarDominios(provider.domains).length === 0) { return { …
   ```
+- **rotaTaxii(pathname: string)** — `supabase/functions/stix-taxii/taxiiRules.ts`
+  ```
+  const partes = pathname.split("/").filter(Boolean); const i = partes.indexOf("stix-taxii"); if (i < 0) return { tipo: "desconhecida" }; const resto = partes.slice(i + 1); if (resto.length === 0) return { tipo: "raiz" }; if (resto[0] !== "collections") return { tipo: "desconhecida" }; if (resto.length === 1) return { tipo: "collections" }; const collectionId = resto[1]; if (!idColecaoValido(collectionId)) return { tipo: "desconhecida" }; if (resto.length === 2) return { tipo: "collection", collec …
+  ```
+- **cabecalhosTaxii(agora: Date, base: Record<string, string>)** — `supabase/functions/stix-taxii/taxiiRules.ts`
+  ```
+  return { ...base, "X-TAXII-Date": agora.toISOString(), "X-TAXII-Version": TAXII_VERSAO, "X-TAXII-Spec-Version": TAXII_VERSAO, };
+  ```
+- **erroTaxii(status: number, titulo: string, descricao: string, agora: Date, headers: Record<string, string>)** — `supabase/functions/stix-taxii/taxiiRules.ts`
+  ```
+  return new Response( JSON.stringify({ title: titulo, description: descricao, http_status: String(status) }), { status, headers: { ...cabecalhosTaxii(agora, headers), "Content-Type": "application/taxii+json;version=2.1", }, } );
+  ```
 - **fonteValida(valor: unknown)** — `supabase/functions/sync-fonte-externa/syncRules.ts`
   ```
   return typeof valor === "string" && (FONTES_VALIDAS as readonly string[]).includes(valor);
@@ -2478,6 +2516,7 @@ _nenhum item encontrado_
 | `SLOW_THRESHOLD_MS` | `3000` | `src/lib/apiMonitor.ts` |
 | `VERY_SLOW_THRESHOLD_MS` | `8000` | `src/lib/apiMonitor.ts` |
 | `MAX_HISTORY` | `200` | `src/lib/apiMonitor.ts` |
+| `AFF4_LITE_VERSAO` | `"aff4-lite/1.0"` | `src/lib/pacotePericial.ts` |
 | `APP_SERVICE_WORKER` | `"/sw-enhanced.js"` | `src/lib/serviceWorker.ts` |
 | `MAPBOX_TILESET` | `"mapbox/streets-v12"` | `src/lib/map/tileProvider.ts` |
 | `MAPBOX_TILE_SIZE` | `512` | `src/lib/map/tileProvider.ts` |
@@ -2528,6 +2567,8 @@ _nenhum item encontrado_
 | `TETO_CAMPOS` | `10` | `supabase/functions/_shared/slackReplay.ts` |
 | `EMOJI_PADRAO` | `":bell:"` | `supabase/functions/_shared/slackReplay.ts` |
 | `COR_PADRAO` | `"#0EA5E9"` | `supabase/functions/_shared/slackReplay.ts` |
+| `STIX_VERSAO` | `"2.1"` | `supabase/functions/_shared/stix.ts` |
+| `AGORA` | `"2026-12-23T12:00:00.000Z"` | `supabase/functions/_shared/stix_test.ts` |
 | `MAX_CONVITES_POR_MINUTO` | `5` | `supabase/functions/admin-invite-user/inviteRules.ts` |
 | `ALVO` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/admin-remove-user/behavior_test.ts` |
 | `CHAVE` | `"chave-coletor-123456"` | `supabase/functions/agent-collector/behavior_test.ts` |
@@ -2641,6 +2682,9 @@ _nenhum item encontrado_
 | `LIMIAR_ATIVIDADE_MINIMA` | `10` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | `FRACAO_SEM_COBERTURA` | `0.2` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
 | `AMOSTRA_MINIMA_ATIVIDADES` | `50` | `supabase/functions/smart-recommendations/recommendationRules.ts` |
+| `MEDIA_TAXII` | `"application/stix+json;version=2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
+| `TAXII_VERSAO` | `"2.1"` | `supabase/functions/stix-taxii/taxiiRules.ts` |
+| `EMPRESA` | `"aaaaaaaa-0000-0000-0000-000000000001"` | `supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `PAGINA_FONTE` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
 | `LOTE_ESCRITA` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
 | `TEMPLATES_POR_PAGINA` | `100` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
@@ -2728,6 +2772,7 @@ _nenhum item encontrado_
 | `setTimeout(finish, 6000);` | `src/pages/admin/IceDiagnosticsPage.tsx` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/IntegrationsHealthPage.tsx` |
 | `setTimeout(() => setCopiado(null), 2000);` | `src/pages/admin/SsoSettingsPage.tsx` |
+| `setTimeout(() => setCopiado(false), 2000);` | `src/pages/admin/ThreatIntelPage.tsx` |
 | `setTimeout(() => { if (!queryDone) { logger.warn(`[AuthProvider] Role check timed out for ${mapped.id}; releasing UI`); } if (mountedRef.current) setIsRoleLoadi …` | `src/providers/AuthProvider.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/providers/TenantThemeProvider.tsx` |
 | `setTimeout(() => { set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })); }, 5000);` | `src/stores/uiStore.ts` |
@@ -3174,7 +3219,7 @@ _nenhum item encontrado_
 | Erro ao excluir | `src/hooks/usePolicyAcknowledgments.ts` |
 | Selecione o funcionario | `src/hooks/usePolicyExemptionsPage.ts` |
 | Erro ao atualizar limite | `src/hooks/useRateLimitDashboardPage.ts` |
-| … +309 linhas — lista completa em `context.json` | |
+| … +313 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3224,7 +3269,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2644 testes em 226 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2667 testes em 228 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3273,6 +3318,7 @@ _nenhum item encontrado_
 | `src/test/escopo-service-role.test.ts` | 16 | ri[REDACTED] não cruza empresa · usa o resultado de requireUserOrServiceRole em vez de descartá-lo · resolve a empresa do chamador · as quatro leituras de telemetria passam pelo filtro de empresa … |
 | `src/test/session-devices.test.tsx` | 16 | describeDevice · identifica Chrome no Windows · identifica Edge antes de Chrome · identifica iPhone com Safari … |
 | `src/test/stats-card.test.tsx` | 16 | StatsCard Component · renders title correctly · renders numeric value · renders string value … |
+| `src/lib/__tests__/pacotePericial.test.ts` | 15 | pacote pericial - hash · sha256Hex bate com o vetor conhecido  · serializarDigest ordena por nome, para o perito recalcular · digest do conjunto muda se qualquer arquivo mudar … |
 | `src/test/forms.test.tsx` | 15 | Form Components · FormInput · renders with label and required indicator · shows error state … |
 | `src/test/lgpd-flow.test.ts` | 15 | LGPD — assinatura de contestação · gera hash SHA-256 determinístico para o mesmo payload · não colide entre categorias diferentes · preserva integridade com unicode (êã 中文) … |
 | `src/test/security-score.test.ts` | 15 | calculateSecurityScore · returns 100 when all conditions are perfect · returns 0 for mfa when not enrolled · calculates device score proportionally … |
@@ -3305,6 +3351,7 @@ _nenhum item encontrado_
 | `src/lib/utils/__tests__/validation.test.ts` | 10 | isCPF · aceita CPF com digitos verificadores corretos · recusa CPF com digito verificador errado · recusa CPF com todos os digitos iguais … |
 | `src/pages/__tests__/Dashboard.test.tsx` | 10 | DashboardPage · renders stats cards correctly · toggles filters visibility · esconde os widgets desmarcados no personalizador … |
 | `src/test/chart-tooltip.test.tsx` | 10 | ChartTooltipContent · returns null when not active · returns null with empty payload · renders label … |
+| `src/test/forensics-custody-wiring.test.ts` | 10 | forensics - pacote de custodia da prova · cria as tabelas do pacote com RLS e GRANT · exige admin nas RPCs que criam e verificam o pacote · o hash cobre a ordem e o recorte, nao so as linhas … |
 | `src/test/integration-mining-wiring.test.ts` | 10 | mineracao de integracoes · guarda a aresta entre pessoas, nunca o conteudo da mensagem · o token da ferramenta nunca entra na tabela · webhook reentregue nao duplica a aresta … |
 | `src/test/process-mining-wiring.test.ts` | 10 | mineracao de processos e ROI · deriva o caminho dos carimbos reais, sem coletar evento novo · expõe quebra de ordem em vez de escondê-la · ROI conta so incidente resolvido … |
 | `src/test/resolve-display-urls.test.ts` | 10 | resolveDisplayUrls · URL absoluta passa direto, sem chamar o storage · caminho de bucket ganha URL assinada, em UMA chamada para N caminhos · mistura absoluta e caminho na mesma lista, cada uma resolvida do jeito certo … |
@@ -3312,7 +3359,6 @@ _nenhum item encontrado_
 | `src/test/coaching-nudges-wiring.test.ts` | 9 | coaching e nudges · a tabela nasce com RLS e sem acesso anonimo · o unico por empresa/colaborador/nudge impede repetir o mesmo empurrao · as regras puras cobrem os tres tons … |
 | `src/test/employee-stats-panel.test.tsx` | 9 | EmployeeStatsPanel · exibe as seis metricas reais em vez do texto  · distingue zero medido de ausencia de coleta · nao mostra o aviso de ausencia de coleta quando ha atividade … |
 | `src/test/focus-time-wiring.test.ts` | 9 | focus time - derivado da atividade ja coletada · deriva de keystroke_logs, nao cria coleta nova · isola por empresa e recusa quem nao pertence · usa os limiares configurados por empresa com default … |
-| `src/test/forensics-custody-wiring.test.ts` | 9 | forensics - pacote de custodia da prova · cria as tabelas do pacote com RLS e GRANT · exige admin nas RPCs que criam e verificam o pacote · o hash cobre a ordem e o recorte, nao so as linhas … |
 | `src/test/plan-change-requests.test.tsx` | 9 | usePlanChangeRequests · expõe o pedido pendente do usuário · grava o pedido com empresa, plano atual e status padrão do banco · não duplica pedido pendente: 23505 vira aviso, não erro … |
 | `src/test/policy-gate.test.tsx` | 9 | PolicyGate · libera quando o aceite de hoje existe · mostra o aviso continuo de monitoramento para quem nao e isento · nao mostra o aviso de monitoramento para usuario isento … |
 | `src/test/rate-limit-front-consume.test.tsx` | 9 | toRateLimitState · le a linha devolvida por consume_rate_limit (TABLE vem como array) · linha vazia nao bloqueia: sem controle, libera degradado · liberado() nunca bloqueia … |
@@ -3339,6 +3385,7 @@ _nenhum item encontrado_
 | `src/test/geofences.test.tsx` | 7 | GeofencePositionCheck · mostra o estado inicial e os campos preenchidos · exibe o resultado com áreas dentro e fora e o total de violações · informa quando nenhuma cerca foi avaliada … |
 | `src/test/ha-failover-wiring.test.ts` | 7 | alta disponibilidade e failover · migration cria as tabelas e o cálculo que o front usa · RPCs do banco são as mesmas que o hook chama · as metas da migration batem com as prometidas no runbook … |
 | `src/test/multiregion-finops-wiring.test.ts` | 7 | residência de dados e FinOps · migration cria as tabelas que o front consulta · RPCs do banco são as mesmas que o hook chama · RLS exige admin da empresa nas tabelas de custo e região … |
+| `src/test/threat-intel-wiring.test.ts` | 7 | threat intel — fiacao · a tela existe, tem rota, guarda de admin e item de menu · a collection da tela e identica a collection servida pela edge · a leitura no banco nao devolve nome de pessoa em nenhum ponto … |
 | `desktop-agent/src/services/ocrTesseract.test.ts` | 6 | toOcrWords · converte x0/y0/x1/y1 do Tesseract para x/y/width/height · arredonda coordenadas fracionarias · devolve lista vazia para entrada vazia … |
 | `desktop-agent/src/services/recordingConsent.test.ts` | 6 | consentimento da gravacao de tela · aceita quando o nome foi informado e a caixa marcada · nao grava aceite sem caixa marcada · nao grava aceite sem nome utilizavel … |
 | `src/components/ui/__tests__/button-loading.test.tsx` | 6 | ButtonLoading · mostra o texto de processamento junto com o spinner · usa  · paginas sem spinner montado a mao no botao … |
@@ -3717,6 +3764,8 @@ _nenhum item encontrado_
 | Antes: `.select('*').limit(1)` sem filtro nenhum — devolvia uma linha | `src/hooks/useSettings.ts` |
 | O tabindex sintetico nao pode sobreviver ao foco: sem isto o alvo | `src/hooks/useSkipLinks.ts` |
 | * Regra de segurança: o token SCIM é devolvido pelo RPC `create_scim_token` uma | `src/hooks/useSsoProviders.ts` |
+| * A collection e funcao determinista da empresa (mesma regra da edge em | `src/hooks/useThreatIntel.ts` |
+| `taxiiRules.ts`). Duplicado aqui porque a edge roda no Deno e nao pode | `src/hooks/useThreatIntel.ts` |
 | A mensagem util vem no corpo da resposta (ex.: "Apenas admin pode | `src/hooks/useUsers.ts` |
 | * Centralized Zod validation schemas for all major forms. | `src/lib/schemas.ts` |
 | INTERNET ACCESS RULE | `src/lib/schemas.ts` |
@@ -3814,6 +3863,7 @@ _nenhum item encontrado_
 | * Quantos campos viram `section.fields` (limite do Slack e 10). */ | `supabase/functions/_shared/slackReplay.ts` |
 | * Corta respeitando o limite do Slack, com reticencias quando houver corte. */ | `supabase/functions/_shared/slackReplay.ts` |
 | o texto passar do limite do tipo de bloco — e ai a notificacao nunca chega. | `supabase/functions/_shared/slackReplay.ts` |
+| * Regra de privacidade que vale para todo o arquivo: **nada de dado pessoal | `supabase/functions/_shared/stix.ts` |
 | caminho correto (`Use internalErrorResponse(err, req) de _shared/validation.ts | `supabase/functions/_shared/validation.ts` |
 | permissao). Isso vazava. | `supabase/functions/_shared/validation.ts` |
 | RATE LIMIT ALERT SCHEMAS | `supabase/functions/_shared/validation.ts` |
@@ -3922,7 +3972,4 @@ _nenhum item encontrado_
 | * A service_role ignora RLS, entao `limit` arbitrario e uma varredura | `supabase/functions/mcp-query/mcpRules.ts` |
 | * Normaliza o `limit` vindo do JSON. | `supabase/functions/mcp-query/mcpRules.ts` |
 | `""` em 100, mas deixa passar `-5` (vira `LIMIT -5` no SQL, erro de sintaxe) | `supabase/functions/mcp-query/mcpRules.ts` |
-| * O teto so entra em SELECT/WITH e so quando o SQL ainda nao tem LIMIT. */ | `supabase/functions/mcp-query/mcpRules.ts` |
-| FROM t LIMIT 5"), false); | `supabase/functions/mcp-query/mcpRules_test.ts` |
-| from t limit 5"), false); | `supabase/functions/mcp-query/mcpRules_test.ts` |
-| … +122 linhas — lista completa em `context.json` | |
+| … +126 linhas — lista completa em `context.json` | |
