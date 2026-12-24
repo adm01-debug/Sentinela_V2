@@ -48,6 +48,7 @@
 | public.behavioral_baselines | behavioral_baselines_company_id_fkey | {company_id} | CASCADE |
 | public.benchmark_settings | benchmark_settings_company_id_fkey | {company_id} | CASCADE |
 | public.click_logs | click_logs_company_id_fkey | {company_id} | CASCADE |
+| public.coaching_nudges | coaching_nudges_company_id_fkey | {company_id} | CASCADE |
 | public.collaboration_connectors | collaboration_connectors_company_id_fkey | {company_id} | CASCADE |
 | public.collaboration_events | collaboration_events_company_id_fkey | {company_id} | CASCADE |
 | public.collaboration_settings | collaboration_settings_company_id_fkey | {company_id} | CASCADE |

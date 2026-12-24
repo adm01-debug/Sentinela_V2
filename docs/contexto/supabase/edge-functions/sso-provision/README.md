@@ -4,7 +4,7 @@
 |---|---|
 | nome | sso-provision |
 | status | ACTIVE |
-| versão | 278 |
+| versão | 280 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/sso-provision/index.ts |
 | import_map |  |

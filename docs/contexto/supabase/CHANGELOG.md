@@ -2,6 +2,22 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 18:39 UTC
+
+- **colunas** adicionado (13): `public.coaching_nudges.acao`, `public.coaching_nudges.company_id`, `public.coaching_nudges.created_at`, `public.coaching_nudges.employee_id`, `public.coaching_nudges.id`, `public.coaching_nudges.ja_enviado_at`, `public.coaching_nudges.mensagem`, `public.coaching_nudges.nudge_id`, `public.coaching_nudges.prioridade`, `public.coaching_nudges.resolvido_at`, `public.coaching_nudges.titulo`, `public.coaching_nudges.tom`, `public.coaching_nudges.updated_at`
+- **constraints** adicionado (5): `public.coaching_nudges.coaching_nudges_company_id_employee_id_nudge_id_key`, `public.coaching_nudges.coaching_nudges_company_id_fkey`, `public.coaching_nudges.coaching_nudges_nudge_id_check`, `public.coaching_nudges.coaching_nudges_pkey`, `public.coaching_nudges.coaching_nudges_tom_check`
+- **edge functions** adicionado (1): `coaching-nudge`
+- **edge functions** alterado (60): `acknowledge-violation`, `admin-invite-user`, `admin-remove-user`, `agent-collector`, `analyze-activity`, `award-gamification-points`, `behavior-pattern`, `behavioral-baseline-builder`, `check-geofence`, `data-retention-enforcer`, `delete-user-data`, `dlp-incident-report`, `dlp-policy-sync`, `escalate-dispute-sla`, `expire-recordings`, `export-data`, `generate-insights`, `generate-report`, `get-mapbox-token`, `health-check`, `ingest-collaboration-event`, `ingest-file-transfer`, `live-view-agent`, `live-view-authorize`, `mcp-query`, `mobile-collector`, `natural-language-query`, `notify-dispute-decision`, `notify-new-device`, `ocr-screenshot`, `pending-employee-violations`, `predict-anomaly`, `process-violation-alert`, `rate-limit-logs`, `risk-score-calculator`, `scim-v2`, `send-email-notification`, `send-password-reset`, `send-push-notification`, `send-scheduled-report` … (+20)
+- **functions** adicionado (1): `public.coaching_nudges_touch()`
+- **functions** alterado (6): `public.collaboration_network(p_company_id uuid, p_de date, p_ate date)`, `public.collaboration_people(p_company_id uuid, p_de date, p_ate date)`, `public.collaboration_settings_for(_company_id uuid)`, `public.collaboration_touch()`, `public.has_role(_user_id uuid, _role app_role)`, `public.user_in_company(_user_id uuid, _company_id uuid)`
+- **grants** adicionado (2): `public.coaching_nudges:authenticated`, `public.coaching_nudges:service_role`
+- **indexes** adicionado (4): `public.coaching_nudges_company_abertos_idx`, `public.coaching_nudges_company_id_employee_id_nudge_id_key`, `public.coaching_nudges_employee_idx`, `public.coaching_nudges_pkey`
+- **lints** adicionado (2): `policy_auth_fn_not_wrapped:public.coaching_nudges.coaching_nudges_leitura_da_empresa`, `policy_auth_fn_not_wrapped:public.coaching_nudges.coaching_nudges_resolver`
+- **migrations** adicionado (1): `20261223160000_coaching_nudges`
+- **policies (RLS)** adicionado (2): `public.coaching_nudges.coaching_nudges_leitura_da_empresa`, `public.coaching_nudges.coaching_nudges_resolver`
+- **tabelas** adicionado (1): `public.coaching_nudges`
+- **triggers** adicionado (1): `public.coaching_nudges.coaching_nudges_touch`
+
 ## 2026-12-24 16:53 UTC
 
 - **colunas** adicionado (27): `public.collaboration_connectors.company_id`, `public.collaboration_connectors.created_at`, `public.collaboration_connectors.enabled`, `public.collaboration_connectors.id`, `public.collaboration_connectors.label`, `public.collaboration_connectors.last_sync_at`, `public.collaboration_connectors.provider`, `public.collaboration_connectors.secret_ref`, `public.collaboration_connectors.updated_at`, `public.collaboration_events.channel_kind`, `public.collaboration_events.channel_ref`, `public.collaboration_events.company_id`, `public.collaboration_events.connector_id`, `public.collaboration_events.created_at`, `public.collaboration_events.duration_min`, `public.collaboration_events.external_id`, `public.collaboration_events.id`, `public.collaboration_events.metadata`, `public.collaboration_events.occurred_at`, `public.collaboration_events.participants`, `public.collaboration_events.provider`, `public.collaboration_events.subject_hash`, `public.collaboration_settings.company_id`, `public.collaboration_settings.fora_do_expediente`, `public.collaboration_settings.min_eventos_por_par`, `public.collaboration_settings.retention_days`, `public.collaboration_settings.updated_at`

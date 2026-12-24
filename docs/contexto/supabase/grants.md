@@ -61,6 +61,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.click_logs | anon | SELECT |
 | public.click_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.click_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.coaching_nudges | authenticated | SELECT, UPDATE |
+| public.coaching_nudges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaboradores_espelho | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.colaboradores_espelho | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.collaboration_connectors | authenticated | DELETE, INSERT, SELECT, UPDATE |

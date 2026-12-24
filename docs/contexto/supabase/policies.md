@@ -49,6 +49,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.blocked_ips | Admins can view blocked IPs | SELECT | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.click_logs | click_logs_insert_empresa | INSERT | PERMISSIVE | {authenticated} |  | `(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))` |
 | public.click_logs | click_logs_select_empresa | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))` |  |
+| public.coaching_nudges | coaching_nudges_leitura_da_empresa | SELECT | PERMISSIVE | {authenticated} | `user_in_company(auth.uid(), company_id)` |  |
+| public.coaching_nudges | coaching_nudges_resolver | UPDATE | PERMISSIVE | {authenticated} | `(user_in_company(auth.uid(), company_id) AND (EXISTS ( SELECT 1    FROM user_roles ur   WHERE ((ur.user_id = auth.uid()) AND (lower((ur.role)::text) = ANY (ARRAY['admin'::text, 'manager'::text]))))))` | `user_in_company(auth.uid(), company_id)` |
 | public.colaboradores_espelho | colaboradores_espelho_select_auth | SELECT | PERMISSIVE | {authenticated} | `true` |  |
 | public.collaboration_connectors | collaboration_connectors_admin | ALL | PERMISSIVE | {authenticated} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |
 | public.collaboration_connectors | collaboration_connectors_select | SELECT | PERMISSIVE | {authenticated} | `user_in_company(auth.uid(), company_id)` |  |

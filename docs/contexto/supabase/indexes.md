@@ -56,6 +56,10 @@ Uso e tamanho em `stats.md`.
 | public.click_logs | idx_click_logs_employee | btree | {employee_name} | não | sim |  |
 | public.click_logs | idx_click_logs_empresa_data | btree | {company_id,recorded_at} | não | sim |  |
 | public.click_logs | idx_click_logs_recorded | btree | {recorded_at} | não | sim |  |
+| public.coaching_nudges | coaching_nudges_company_abertos_idx | btree | {company_id,prioridade} | não | sim | `(resolvido_at IS NULL)` |
+| public.coaching_nudges | coaching_nudges_company_id_employee_id_nudge_id_key | btree | {company_id,employee_id,nudge_id} | sim | sim |  |
+| public.coaching_nudges | coaching_nudges_employee_idx | btree | {employee_id} | não | sim |  |
+| public.coaching_nudges | coaching_nudges_pkey | btree | {id} | sim | sim |  |
 | public.colaboradores_espelho | colaboradores_espelho_nome_idx | btree | {nome} | não | sim |  |
 | public.colaboradores_espelho | colaboradores_espelho_origem_uk | btree | {fonte,origem_id} | sim | sim |  |
 | public.colaboradores_espelho | colaboradores_espelho_pkey | btree | {id} | sim | sim |  |

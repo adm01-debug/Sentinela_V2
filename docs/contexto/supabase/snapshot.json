@@ -315,9 +315,9 @@
         "name": "acknowledge-violation",
         "slug": "acknowledge-violation",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 591
+        "version": 593
       },
       {
         "created_at": 1795722271715,
@@ -327,9 +327,9 @@
         "name": "admin-invite-user",
         "slug": "admin-invite-user",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 443
+        "version": 445
       },
       {
         "created_at": 1795729068617,
@@ -339,9 +339,9 @@
         "name": "admin-remove-user",
         "slug": "admin-remove-user",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 438
+        "version": 440
       },
       {
         "created_at": 1786280334937,
@@ -351,9 +351,9 @@
         "name": "agent-collector",
         "slug": "agent-collector",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 588
+        "version": 590
       },
       {
         "created_at": 1786279873445,
@@ -363,9 +363,9 @@
         "name": "analyze-activity",
         "slug": "analyze-activity",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 599
+        "version": 601
       },
       {
         "created_at": 1794661381315,
@@ -375,9 +375,9 @@
         "name": "award-gamification-points",
         "slug": "award-gamification-points",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 593
+        "version": 595
       },
       {
         "created_at": 1794660566485,
@@ -387,9 +387,9 @@
         "name": "behavior-pattern",
         "slug": "behavior-pattern",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 598
+        "version": 600
       },
       {
         "created_at": 1796177255022,
@@ -399,9 +399,9 @@
         "name": "behavioral-baseline-builder",
         "slug": "behavioral-baseline-builder",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 401
+        "version": 403
       },
       {
         "created_at": 1786279836944,
@@ -411,9 +411,21 @@
         "name": "check-geofence",
         "slug": "check-geofence",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 601
+        "version": 603
+      },
+      {
+        "created_at": 1798136768468,
+        "entrypoint_path": "file:///app/supabase/functions/coaching-nudge/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "coaching-nudge",
+        "slug": "coaching-nudge",
+        "status": "ACTIVE",
+        "updated_at": 1798136778336,
+        "verify_jwt": true,
+        "version": 1
       },
       {
         "created_at": 1796183192831,
@@ -423,9 +435,9 @@
         "name": "data-retention-enforcer",
         "slug": "data-retention-enforcer",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 392
+        "version": 394
       },
       {
         "created_at": 1795739249274,
@@ -435,9 +447,9 @@
         "name": "delete-user-data",
         "slug": "delete-user-data",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 435
+        "version": 437
       },
       {
         "created_at": 1795132853777,
@@ -447,9 +459,9 @@
         "name": "dlp-incident-report",
         "slug": "dlp-incident-report",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 595
+        "version": 597
       },
       {
         "created_at": 1795132850964,
@@ -459,9 +471,9 @@
         "name": "dlp-policy-sync",
         "slug": "dlp-policy-sync",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 589
+        "version": 591
       },
       {
         "created_at": 1794660568992,
@@ -471,9 +483,9 @@
         "name": "escalate-dispute-sla",
         "slug": "escalate-dispute-sla",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 611
+        "version": 613
       },
       {
         "created_at": 1794676377859,
@@ -483,9 +495,9 @@
         "name": "expire-recordings",
         "slug": "expire-recordings",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 605
+        "version": 607
       },
       {
         "created_at": 1794660571152,
@@ -495,9 +507,9 @@
         "name": "export-data",
         "slug": "export-data",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 609
+        "version": 611
       },
       {
         "created_at": 1786279905152,
@@ -507,9 +519,9 @@
         "name": "generate-insights",
         "slug": "generate-insights",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 606
+        "version": 608
       },
       {
         "created_at": 1794660573253,
@@ -519,9 +531,9 @@
         "name": "generate-report",
         "slug": "generate-report",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 600
+        "version": 602
       },
       {
         "created_at": 1794660575701,
@@ -531,9 +543,9 @@
         "name": "get-mapbox-token",
         "slug": "get-mapbox-token",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 613
+        "version": 615
       },
       {
         "created_at": 1794660544847,
@@ -543,21 +555,21 @@
         "name": "health-check",
         "slug": "health-check",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 620
+        "version": 622
       },
       {
         "created_at": 1798130660130,
         "entrypoint_path": "file:///app/supabase/functions/ingest-collaboration-event/index.ts",
-        "import_map": null,
+        "import_map": false,
         "import_map_path": null,
         "name": "ingest-collaboration-event",
         "slug": "ingest-collaboration-event",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 1
+        "version": 3
       },
       {
         "created_at": 1795132856855,
@@ -567,9 +579,9 @@
         "name": "ingest-file-transfer",
         "slug": "ingest-file-transfer",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 612
+        "version": 614
       },
       {
         "created_at": 1797037219329,
@@ -579,9 +591,9 @@
         "name": "live-view-agent",
         "slug": "live-view-agent",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 263
+        "version": 265
       },
       {
         "created_at": 1795288761484,
@@ -591,9 +603,9 @@
         "name": "live-view-authorize",
         "slug": "live-view-authorize",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 621
+        "version": 623
       },
       {
         "created_at": 1789143707916,
@@ -603,9 +615,9 @@
         "name": "mcp-query",
         "slug": "mcp-query",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 575
+        "version": 577
       },
       {
         "created_at": 1794660578236,
@@ -615,9 +627,9 @@
         "name": "mobile-collector",
         "slug": "mobile-collector",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 629
+        "version": 631
       },
       {
         "created_at": 1794673767199,
@@ -627,9 +639,9 @@
         "name": "natural-language-query",
         "slug": "natural-language-query",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 620
+        "version": 622
       },
       {
         "created_at": 1794660580881,
@@ -639,9 +651,9 @@
         "name": "notify-dispute-decision",
         "slug": "notify-dispute-decision",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 634
+        "version": 636
       },
       {
         "created_at": 1794660582984,
@@ -651,9 +663,9 @@
         "name": "notify-new-device",
         "slug": "notify-new-device",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 622
+        "version": 624
       },
       {
         "created_at": 1794660587273,
@@ -663,9 +675,9 @@
         "name": "ocr-screenshot",
         "slug": "ocr-screenshot",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 629
+        "version": 631
       },
       {
         "created_at": 1795132862367,
@@ -675,9 +687,9 @@
         "name": "pending-employee-violations",
         "slug": "pending-employee-violations",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 623
+        "version": 625
       },
       {
         "created_at": 1794660589446,
@@ -687,9 +699,9 @@
         "name": "predict-anomaly",
         "slug": "predict-anomaly",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 628
+        "version": 630
       },
       {
         "created_at": 1786280924544,
@@ -699,9 +711,9 @@
         "name": "process-violation-alert",
         "slug": "process-violation-alert",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 636
+        "version": 638
       },
       {
         "created_at": 1795475058791,
@@ -711,9 +723,9 @@
         "name": "rate-limit-logs",
         "slug": "rate-limit-logs",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 542
+        "version": 544
       },
       {
         "created_at": 1794660591643,
@@ -723,9 +735,9 @@
         "name": "risk-score-calculator",
         "slug": "risk-score-calculator",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 629
+        "version": 631
       },
       {
         "created_at": 1796394924374,
@@ -735,9 +747,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 358
+        "version": 360
       },
       {
         "created_at": 1786281051622,
@@ -747,9 +759,9 @@
         "name": "send-email-notification",
         "slug": "send-email-notification",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 634
+        "version": 636
       },
       {
         "created_at": 1794660593832,
@@ -759,9 +771,9 @@
         "name": "send-password-reset",
         "slug": "send-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 628
+        "version": 630
       },
       {
         "created_at": 1794660597123,
@@ -771,9 +783,9 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 640
+        "version": 642
       },
       {
         "created_at": 1794660599642,
@@ -783,9 +795,9 @@
         "name": "send-scheduled-report",
         "slug": "send-scheduled-report",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 634
+        "version": 636
       },
       {
         "created_at": 1794660601655,
@@ -795,9 +807,9 @@
         "name": "send-slack-notification",
         "slug": "send-slack-notification",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 641
+        "version": 643
       },
       {
         "created_at": 1786281213503,
@@ -807,9 +819,9 @@
         "name": "send-webhook",
         "slug": "send-webhook",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 629
+        "version": 631
       },
       {
         "created_at": 1794660604312,
@@ -819,9 +831,9 @@
         "name": "send-whatsapp",
         "slug": "send-whatsapp",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 640
+        "version": 642
       },
       {
         "created_at": 1796180556416,
@@ -831,9 +843,9 @@
         "name": "siem-forwarder",
         "slug": "siem-forwarder",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 405
+        "version": 407
       },
       {
         "created_at": 1794660606954,
@@ -843,9 +855,9 @@
         "name": "slack-dlq-bulk-replay",
         "slug": "slack-dlq-bulk-replay",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 648
+        "version": 650
       },
       {
         "created_at": 1794660609522,
@@ -855,9 +867,9 @@
         "name": "slack-dlq-replay",
         "slug": "slack-dlq-replay",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 659
+        "version": 661
       },
       {
         "created_at": 1794660612223,
@@ -867,9 +879,9 @@
         "name": "slack-fallback-test",
         "slug": "slack-fallback-test",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 657
+        "version": 659
       },
       {
         "created_at": 1794660615089,
@@ -879,9 +891,9 @@
         "name": "slack-mttr-monitor",
         "slug": "slack-mttr-monitor",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 664
+        "version": 666
       },
       {
         "created_at": 1794660617935,
@@ -891,9 +903,9 @@
         "name": "slack-notify",
         "slug": "slack-notify",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 655
+        "version": 657
       },
       {
         "created_at": 1794660620739,
@@ -903,9 +915,9 @@
         "name": "slack-weekly-digest",
         "slug": "slack-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 654
+        "version": 656
       },
       {
         "created_at": 1794660622829,
@@ -915,9 +927,9 @@
         "name": "smart-recommendations",
         "slug": "smart-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 650
+        "version": 652
       },
       {
         "created_at": 1796997451867,
@@ -927,9 +939,9 @@
         "name": "sso-provision",
         "slug": "sso-provision",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 278
+        "version": 280
       },
       {
         "created_at": 1794660625035,
@@ -939,9 +951,9 @@
         "name": "summarize-activity",
         "slug": "summarize-activity",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 644
+        "version": 646
       },
       {
         "created_at": 1796586832097,
@@ -951,9 +963,9 @@
         "name": "sync-fonte-externa",
         "slug": "sync-fonte-externa",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 308
+        "version": 310
       },
       {
         "created_at": 1795266708949,
@@ -963,9 +975,9 @@
         "name": "sync-whatsapp-templates",
         "slug": "sync-whatsapp-templates",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 643
+        "version": 645
       },
       {
         "created_at": 1794660627208,
@@ -975,9 +987,9 @@
         "name": "trend-forecasting",
         "slug": "trend-forecasting",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 646
+        "version": 648
       },
       {
         "created_at": 1795132859750,
@@ -987,9 +999,9 @@
         "name": "upload-recording-chunk",
         "slug": "upload-recording-chunk",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 644
+        "version": 646
       },
       {
         "created_at": 1786280423500,
@@ -999,9 +1011,9 @@
         "name": "validate-agent-key",
         "slug": "validate-agent-key",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": true,
-        "version": 648
+        "version": 650
       },
       {
         "created_at": 1796218638794,
@@ -1011,9 +1023,9 @@
         "name": "verify-report",
         "slug": "verify-report",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 393
+        "version": 395
       },
       {
         "created_at": 1795132890861,
@@ -1023,9 +1035,9 @@
         "name": "webrtc-ice-config",
         "slug": "webrtc-ice-config",
         "status": "ACTIVE",
-        "updated_at": 1798130698327,
+        "updated_at": 1798136778336,
         "verify_jwt": false,
-        "version": 649
+        "version": 651
       }
     ],
     "enabled": true,
@@ -3959,6 +3971,175 @@
         "schema": "public",
         "table": "click_logs",
         "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "employee_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nudge_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tom",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "titulo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mensagem",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "acao",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prioridade",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ja_enviado_at",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolvido_at",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -24642,6 +24823,81 @@
         "validated": true
       },
       {
+        "columns": "{company_id,employee_id,nudge_id}",
+        "deferrable": false,
+        "definition": "UNIQUE (company_id, employee_id, nudge_id)",
+        "name": "coaching_nudges_company_id_employee_id_nudge_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": "{company_id}",
+        "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+        "name": "coaching_nudges_company_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": "{id}",
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": "{nudge_id}",
+        "deferrable": false,
+        "definition": "CHECK (nudge_id = ANY (ARRAY['pausa'::text, 'foco'::text, 'conversa'::text]))",
+        "name": "coaching_nudges_nudge_id_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": "{id}",
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "coaching_nudges_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": "{tom}",
+        "deferrable": false,
+        "definition": "CHECK (tom = ANY (ARRAY['pausa'::text, 'foco'::text, 'conversa'::text]))",
+        "name": "coaching_nudges_tom_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "coaching_nudges",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
         "columns": "{fonte,origem_id}",
         "deferrable": false,
         "definition": "UNIQUE (fonte, origem_id)",
@@ -32437,10 +32693,47 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_company_id uuid, p_de date, p_ate date",
+        "args": "",
         "callers": {
           "code": [],
           "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.coaching_nudges.coaching_nudges_touch"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "85f1236a62ccc303",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "coaching_nudges_touch",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_company_id uuid, p_de date, p_ate date",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useIntegrationMining.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -32469,8 +32762,13 @@
       {
         "args": "p_company_id uuid, p_de date, p_ate date",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useIntegrationMining.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -32529,8 +32827,17 @@
       {
         "args": "_company_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useIntegrationMining.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223140000_integration_mining.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.collaboration_network",
@@ -32563,8 +32870,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261223140000_integration_mining.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -33708,7 +34020,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 95,
+          "code_total_files": 96,
           "cron": [],
           "db": [
             "public.audit_chain_status",
@@ -35294,7 +35606,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 31,
+          "code_total_files": 32,
           "cron": [],
           "db": [
             "public.assert_company_access",
@@ -36013,6 +36325,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "click_logs"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT, UPDATE",
+          "schema": "public",
+          "table": "coaching_nudges"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "coaching_nudges"
         },
         {
           "grantee": "authenticated",
@@ -39136,6 +39460,54 @@
         "predicate": null,
         "schema": "public",
         "table": "click_logs"
+      },
+      {
+        "columns": "{company_id,prioridade}",
+        "definition": "CREATE INDEX coaching_nudges_company_abertos_idx ON public.coaching_nudges USING btree (company_id, prioridade DESC) WHERE (resolvido_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "coaching_nudges_company_abertos_idx",
+        "predicate": "(resolvido_at IS NULL)",
+        "schema": "public",
+        "table": "coaching_nudges"
+      },
+      {
+        "columns": "{company_id,employee_id,nudge_id}",
+        "definition": "CREATE UNIQUE INDEX coaching_nudges_company_id_employee_id_nudge_id_key ON public.coaching_nudges USING btree (company_id, employee_id, nudge_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "coaching_nudges_company_id_employee_id_nudge_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "coaching_nudges"
+      },
+      {
+        "columns": "{employee_id}",
+        "definition": "CREATE INDEX coaching_nudges_employee_idx ON public.coaching_nudges USING btree (employee_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "coaching_nudges_employee_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "coaching_nudges"
+      },
+      {
+        "columns": "{id}",
+        "definition": "CREATE UNIQUE INDEX coaching_nudges_pkey ON public.coaching_nudges USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "coaching_nudges_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "coaching_nudges"
       },
       {
         "columns": "{nome}",
@@ -44548,6 +44920,18 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.coaching_nudges.coaching_nudges_leitura_da_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.coaching_nudges.coaching_nudges_resolver",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.collaboration_connectors.collaboration_connectors_admin",
         "severity": "BAIXA"
       },
@@ -47732,6 +48116,12 @@
         "statements": 40,
         "statements_sha": "0ae8eada74802588",
         "version": "20261223140000"
+      },
+      {
+        "name": "coaching_nudges",
+        "statements": 14,
+        "statements_sha": "88d883fafbdd1744",
+        "version": "20261223160000"
       }
     ],
     "policies": [
@@ -48174,6 +48564,26 @@
         "table": "click_logs",
         "using": "(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))",
         "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "coaching_nudges_leitura_da_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "schema": "public",
+        "table": "coaching_nudges",
+        "using": "user_in_company(auth.uid(), company_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "coaching_nudges_resolver",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "schema": "public",
+        "table": "coaching_nudges",
+        "using": "(user_in_company(auth.uid(), company_id) AND (EXISTS ( SELECT 1\n   FROM user_roles ur\n  WHERE ((ur.user_id = auth.uid()) AND (lower((ur.role)::text) = ANY (ARRAY['admin'::text, 'manager'::text]))))))",
+        "with_check": "user_in_company(auth.uid(), company_id)"
       },
       {
         "cmd": "SELECT",
@@ -52624,6 +53034,21 @@
         "schema": "public"
       },
       {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "coaching_nudges",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Espelho somente-leitura de colaboradores (Departamento_Pessoal_V3). CPF sempre mascarado.",
         "from_extension": false,
         "is_partition": false,
@@ -54833,6 +55258,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "click_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER coaching_nudges_touch BEFORE UPDATE ON coaching_nudges FOR EACH ROW EXECUTE FUNCTION coaching_nudges_touch()",
+        "events": "UPDATE",
+        "function": "public.coaching_nudges_touch",
+        "level": "ROW",
+        "name": "coaching_nudges_touch",
+        "schema": "public",
+        "status": "enabled",
+        "table": "coaching_nudges",
         "timing": "BEFORE"
       },
       {

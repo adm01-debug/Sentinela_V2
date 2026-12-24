@@ -23,6 +23,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.benchmark_settings](tables/public/benchmark_settings.md) | table | sim | 2 | 4 | não |  |
 | [public.blocked_ips](tables/public/blocked_ips.md) | table | sim | 4 | 10 | sim |  |
 | [public.click_logs](tables/public/click_logs.md) | table | sim | 2 | 13 | sim |  |
+| [public.coaching_nudges](tables/public/coaching_nudges.md) | table | sim | 2 | 13 | não |  |
 | [public.colaboradores_espelho](tables/public/colaboradores_espelho.md) | table | sim | 1 | 17 | não | Espelho somente-leitura de colaboradores (Departamento_Pessoal_V3). CPF sempre mascarado. |
 | [public.collaboration_connectors](tables/public/collaboration_connectors.md) | table | sim | 2 | 9 | não |  |
 | [public.collaboration_events](tables/public/collaboration_events.md) | table | sim | 1 | 13 | não |  |

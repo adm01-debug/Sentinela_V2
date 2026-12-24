@@ -25,18 +25,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 16:45:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 16:30:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 16:15:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 18:30:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 18:15:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 18:00:00 | succeeded | 0.01 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 18:20:00 | succeeded | 0.06 | 1 row |
+| 2026-12-24 17:20:00 | succeeded | 0.01 | 1 row |
 | 2026-12-24 16:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 15:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 14:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -59,33 +59,33 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 16:52:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 16:47:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 16:42:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 18:37:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 18:32:00 | succeeded | 0.04 | 1 row |
+| 2026-12-24 18:27:00 | succeeded | 0.03 | 1 row |
 
 
 ## 43 · sync-singu-every-6h
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 18:17:00 | succeeded | 0.01 | 1 row |
 | 2026-12-24 12:17:00 | succeeded | 0.02 | 1 row |
 | 2026-12-24 06:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 00:17:00 | succeeded | 0.01 | 1 row |
 
 
 ## 44 · sync-dp-every-6h
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 18:22:00 | succeeded | 0.09 | 1 row |
 | 2026-12-24 12:22:00 | succeeded | 0.17 | 1 row |
 | 2026-12-24 06:22:00 | succeeded | 0.09 | 1 row |
-| 2026-12-24 00:22:00 | succeeded | 0.08 | 1 row |
 
 
 ## 45 · sync-promo-gifts-every-6h
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 18:27:00 | succeeded | 0.03 | 1 row |
 | 2026-12-24 12:27:00 | succeeded | 0.03 | 1 row |
 | 2026-12-24 06:27:00 | succeeded | 0.07 | 1 row |
-| 2026-12-24 00:27:00 | succeeded | 0.03 | 1 row |

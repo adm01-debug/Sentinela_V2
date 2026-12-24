@@ -197,3 +197,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261222210000 | [encerrar_particionamento_inertes](migrations/20261222210000_encerrar_particionamento_inertes.sql) | 11 |
 | 20261222220000 | [risco_de_saida_snapshots](migrations/20261222220000_risco_de_saida_snapshots.sql) | 8 |
 | 20261223140000 | [integration_mining](migrations/20261223140000_integration_mining.sql) | 40 |
+| 20261223160000 | [coaching_nudges](migrations/20261223160000_coaching_nudges.sql) | 14 |
