@@ -75,7 +75,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 ## 8. Plataforma & Operações Enterprise
 
 - ✅ Multi-region / data residency (EU, US, BR, APAC) — `data_regions` + `resolve_storage_region` + `/admin/finops`.
-- ⬜ Air-gapped / on-premises (Kubernetes Helm) — não há chart.
+- ✅ Air-gapped / on-premises (Kubernetes Helm) — `helm/` tinha `Chart.yaml`, `_helpers.tpl` e `values.yaml` mas **nenhum template de recurso**: `helm install` não criava workload algum. Foram criados `deployment.yaml`, `service.yaml`, `ingress.yaml`, `configmap.yaml`, `hpa.yaml`, `pdb.yaml` e `NOTES.txt`, mais `helm/README.md` com o procedimento air-gapped (`helm package` + `docker save` + registry interno) e `scripts/ci/check-helm-chart.mjs` no job `helm-chart` do CI. Validado com `helm lint`, `helm template` (6 recursos) e `kubeconform` (6/6 válidos no schema Kubernetes).
 - ✅ HA com RTO/RPO documentados — `DisasterRecoveryPage` + migration `20261203233000_ha_failover_rto_rpo.sql`.
 - ✅ SCIM 2.0 (Okta, Azure AD, Workday) — edge `scim-v2` + `scim_tokens`; `SsoSettingsPage`.
 - ✅ SAML 2.0 + OIDC com IdP-initiated SSO — `SsoSettingsPage` (9 referências SAML) + `feat-sso-empresarial`.
