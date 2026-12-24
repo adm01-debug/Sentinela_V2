@@ -4,9 +4,9 @@
 |---|---|
 | nome | sync-whatsapp-templates |
 | status | ACTIVE |
-| versão | 638 |
+| versão | 640 |
 | verify_jwt | sim |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_bef0d77e-6694-4225-ab61-953472271452_638/source/supabase/functions/sync-whatsapp-templates/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_bef0d77e-6694-4225-ab61-953472271452_640/source/supabase/functions/sync-whatsapp-templates/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/sync-whatsapp-templates |
 | fonte no repo | `supabase/functions/sync-whatsapp-templates/` |
