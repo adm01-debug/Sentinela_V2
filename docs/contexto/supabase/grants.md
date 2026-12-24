@@ -63,6 +63,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.click_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaboradores_espelho | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.colaboradores_espelho | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.collaboration_connectors | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.collaboration_connectors | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.collaboration_events | authenticated | SELECT |
+| public.collaboration_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.collaboration_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.collaboration_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.companies | anon | SELECT |
 | public.companies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.companies | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

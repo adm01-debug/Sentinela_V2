@@ -4,7 +4,7 @@
 |---|---|
 | nome | pending-employee-violations |
 | status | ACTIVE |
-| versão | 621 |
+| versão | 623 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/pending-employee-violations/index.ts |
 | import_map |  |

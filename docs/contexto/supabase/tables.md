@@ -24,6 +24,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.blocked_ips](tables/public/blocked_ips.md) | table | sim | 4 | 10 | sim |  |
 | [public.click_logs](tables/public/click_logs.md) | table | sim | 2 | 13 | sim |  |
 | [public.colaboradores_espelho](tables/public/colaboradores_espelho.md) | table | sim | 1 | 17 | não | Espelho somente-leitura de colaboradores (Departamento_Pessoal_V3). CPF sempre mascarado. |
+| [public.collaboration_connectors](tables/public/collaboration_connectors.md) | table | sim | 2 | 9 | não |  |
+| [public.collaboration_events](tables/public/collaboration_events.md) | table | sim | 1 | 13 | não |  |
+| [public.collaboration_settings](tables/public/collaboration_settings.md) | table | sim | 2 | 5 | não |  |
 | [public.companies](tables/public/companies.md) | table | sim | 4 | 10 | não |  |
 | [public.company_rate_limit_overrides](tables/public/company_rate_limit_overrides.md) | table | sim | 2 | 7 | não |  |
 | [public.company_region_history](tables/public/company_region_history.md) | table | sim | 1 | 7 | não | Trilha de auditoria de troca de regiao — exigencia de "data residency auditavel". |

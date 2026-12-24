@@ -315,9 +315,9 @@
         "name": "acknowledge-violation",
         "slug": "acknowledge-violation",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 589
+        "version": 591
       },
       {
         "created_at": 1795722271715,
@@ -327,9 +327,9 @@
         "name": "admin-invite-user",
         "slug": "admin-invite-user",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 441
+        "version": 443
       },
       {
         "created_at": 1795729068617,
@@ -339,9 +339,9 @@
         "name": "admin-remove-user",
         "slug": "admin-remove-user",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 436
+        "version": 438
       },
       {
         "created_at": 1786280334937,
@@ -351,9 +351,9 @@
         "name": "agent-collector",
         "slug": "agent-collector",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 586
+        "version": 588
       },
       {
         "created_at": 1786279873445,
@@ -363,9 +363,9 @@
         "name": "analyze-activity",
         "slug": "analyze-activity",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 597
+        "version": 599
       },
       {
         "created_at": 1794661381315,
@@ -375,9 +375,9 @@
         "name": "award-gamification-points",
         "slug": "award-gamification-points",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 591
+        "version": 593
       },
       {
         "created_at": 1794660566485,
@@ -387,9 +387,9 @@
         "name": "behavior-pattern",
         "slug": "behavior-pattern",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 596
+        "version": 598
       },
       {
         "created_at": 1796177255022,
@@ -399,9 +399,9 @@
         "name": "behavioral-baseline-builder",
         "slug": "behavioral-baseline-builder",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 399
+        "version": 401
       },
       {
         "created_at": 1786279836944,
@@ -411,9 +411,9 @@
         "name": "check-geofence",
         "slug": "check-geofence",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 599
+        "version": 601
       },
       {
         "created_at": 1796183192831,
@@ -423,9 +423,9 @@
         "name": "data-retention-enforcer",
         "slug": "data-retention-enforcer",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 390
+        "version": 392
       },
       {
         "created_at": 1795739249274,
@@ -435,9 +435,9 @@
         "name": "delete-user-data",
         "slug": "delete-user-data",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 433
+        "version": 435
       },
       {
         "created_at": 1795132853777,
@@ -447,9 +447,9 @@
         "name": "dlp-incident-report",
         "slug": "dlp-incident-report",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 593
+        "version": 595
       },
       {
         "created_at": 1795132850964,
@@ -459,9 +459,9 @@
         "name": "dlp-policy-sync",
         "slug": "dlp-policy-sync",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 587
+        "version": 589
       },
       {
         "created_at": 1794660568992,
@@ -471,9 +471,9 @@
         "name": "escalate-dispute-sla",
         "slug": "escalate-dispute-sla",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 609
+        "version": 611
       },
       {
         "created_at": 1794676377859,
@@ -483,9 +483,9 @@
         "name": "expire-recordings",
         "slug": "expire-recordings",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 603
+        "version": 605
       },
       {
         "created_at": 1794660571152,
@@ -495,9 +495,9 @@
         "name": "export-data",
         "slug": "export-data",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 607
+        "version": 609
       },
       {
         "created_at": 1786279905152,
@@ -507,9 +507,9 @@
         "name": "generate-insights",
         "slug": "generate-insights",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 604
+        "version": 606
       },
       {
         "created_at": 1794660573253,
@@ -519,9 +519,9 @@
         "name": "generate-report",
         "slug": "generate-report",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 598
+        "version": 600
       },
       {
         "created_at": 1794660575701,
@@ -531,9 +531,9 @@
         "name": "get-mapbox-token",
         "slug": "get-mapbox-token",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 611
+        "version": 613
       },
       {
         "created_at": 1794660544847,
@@ -543,9 +543,21 @@
         "name": "health-check",
         "slug": "health-check",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 618
+        "version": 620
+      },
+      {
+        "created_at": 1798130660130,
+        "entrypoint_path": "file:///app/supabase/functions/ingest-collaboration-event/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "ingest-collaboration-event",
+        "slug": "ingest-collaboration-event",
+        "status": "ACTIVE",
+        "updated_at": 1798130698327,
+        "verify_jwt": false,
+        "version": 1
       },
       {
         "created_at": 1795132856855,
@@ -555,9 +567,9 @@
         "name": "ingest-file-transfer",
         "slug": "ingest-file-transfer",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 610
+        "version": 612
       },
       {
         "created_at": 1797037219329,
@@ -567,9 +579,9 @@
         "name": "live-view-agent",
         "slug": "live-view-agent",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 261
+        "version": 263
       },
       {
         "created_at": 1795288761484,
@@ -579,9 +591,9 @@
         "name": "live-view-authorize",
         "slug": "live-view-authorize",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 619
+        "version": 621
       },
       {
         "created_at": 1789143707916,
@@ -591,9 +603,9 @@
         "name": "mcp-query",
         "slug": "mcp-query",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 573
+        "version": 575
       },
       {
         "created_at": 1794660578236,
@@ -603,9 +615,9 @@
         "name": "mobile-collector",
         "slug": "mobile-collector",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 627
+        "version": 629
       },
       {
         "created_at": 1794673767199,
@@ -615,9 +627,9 @@
         "name": "natural-language-query",
         "slug": "natural-language-query",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 618
+        "version": 620
       },
       {
         "created_at": 1794660580881,
@@ -627,9 +639,9 @@
         "name": "notify-dispute-decision",
         "slug": "notify-dispute-decision",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 632
+        "version": 634
       },
       {
         "created_at": 1794660582984,
@@ -639,9 +651,9 @@
         "name": "notify-new-device",
         "slug": "notify-new-device",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 620
+        "version": 622
       },
       {
         "created_at": 1794660587273,
@@ -651,9 +663,9 @@
         "name": "ocr-screenshot",
         "slug": "ocr-screenshot",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 627
+        "version": 629
       },
       {
         "created_at": 1795132862367,
@@ -663,9 +675,9 @@
         "name": "pending-employee-violations",
         "slug": "pending-employee-violations",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 621
+        "version": 623
       },
       {
         "created_at": 1794660589446,
@@ -675,9 +687,9 @@
         "name": "predict-anomaly",
         "slug": "predict-anomaly",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 626
+        "version": 628
       },
       {
         "created_at": 1786280924544,
@@ -687,9 +699,9 @@
         "name": "process-violation-alert",
         "slug": "process-violation-alert",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 634
+        "version": 636
       },
       {
         "created_at": 1795475058791,
@@ -699,9 +711,9 @@
         "name": "rate-limit-logs",
         "slug": "rate-limit-logs",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 540
+        "version": 542
       },
       {
         "created_at": 1794660591643,
@@ -711,9 +723,9 @@
         "name": "risk-score-calculator",
         "slug": "risk-score-calculator",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 627
+        "version": 629
       },
       {
         "created_at": 1796394924374,
@@ -723,9 +735,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 356
+        "version": 358
       },
       {
         "created_at": 1786281051622,
@@ -735,9 +747,9 @@
         "name": "send-email-notification",
         "slug": "send-email-notification",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 632
+        "version": 634
       },
       {
         "created_at": 1794660593832,
@@ -747,9 +759,9 @@
         "name": "send-password-reset",
         "slug": "send-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 626
+        "version": 628
       },
       {
         "created_at": 1794660597123,
@@ -759,9 +771,9 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 638
+        "version": 640
       },
       {
         "created_at": 1794660599642,
@@ -771,9 +783,9 @@
         "name": "send-scheduled-report",
         "slug": "send-scheduled-report",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 632
+        "version": 634
       },
       {
         "created_at": 1794660601655,
@@ -783,9 +795,9 @@
         "name": "send-slack-notification",
         "slug": "send-slack-notification",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 639
+        "version": 641
       },
       {
         "created_at": 1786281213503,
@@ -795,9 +807,9 @@
         "name": "send-webhook",
         "slug": "send-webhook",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 627
+        "version": 629
       },
       {
         "created_at": 1794660604312,
@@ -807,9 +819,9 @@
         "name": "send-whatsapp",
         "slug": "send-whatsapp",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 638
+        "version": 640
       },
       {
         "created_at": 1796180556416,
@@ -819,9 +831,9 @@
         "name": "siem-forwarder",
         "slug": "siem-forwarder",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 403
+        "version": 405
       },
       {
         "created_at": 1794660606954,
@@ -831,9 +843,9 @@
         "name": "slack-dlq-bulk-replay",
         "slug": "slack-dlq-bulk-replay",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 646
+        "version": 648
       },
       {
         "created_at": 1794660609522,
@@ -843,9 +855,9 @@
         "name": "slack-dlq-replay",
         "slug": "slack-dlq-replay",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 657
+        "version": 659
       },
       {
         "created_at": 1794660612223,
@@ -855,9 +867,9 @@
         "name": "slack-fallback-test",
         "slug": "slack-fallback-test",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 655
+        "version": 657
       },
       {
         "created_at": 1794660615089,
@@ -867,9 +879,9 @@
         "name": "slack-mttr-monitor",
         "slug": "slack-mttr-monitor",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 662
+        "version": 664
       },
       {
         "created_at": 1794660617935,
@@ -879,9 +891,9 @@
         "name": "slack-notify",
         "slug": "slack-notify",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 653
+        "version": 655
       },
       {
         "created_at": 1794660620739,
@@ -891,9 +903,9 @@
         "name": "slack-weekly-digest",
         "slug": "slack-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 652
+        "version": 654
       },
       {
         "created_at": 1794660622829,
@@ -903,9 +915,9 @@
         "name": "smart-recommendations",
         "slug": "smart-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 648
+        "version": 650
       },
       {
         "created_at": 1796997451867,
@@ -915,9 +927,9 @@
         "name": "sso-provision",
         "slug": "sso-provision",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 276
+        "version": 278
       },
       {
         "created_at": 1794660625035,
@@ -927,9 +939,9 @@
         "name": "summarize-activity",
         "slug": "summarize-activity",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 642
+        "version": 644
       },
       {
         "created_at": 1796586832097,
@@ -939,9 +951,9 @@
         "name": "sync-fonte-externa",
         "slug": "sync-fonte-externa",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 306
+        "version": 308
       },
       {
         "created_at": 1795266708949,
@@ -951,9 +963,9 @@
         "name": "sync-whatsapp-templates",
         "slug": "sync-whatsapp-templates",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 641
+        "version": 643
       },
       {
         "created_at": 1794660627208,
@@ -963,9 +975,9 @@
         "name": "trend-forecasting",
         "slug": "trend-forecasting",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 644
+        "version": 646
       },
       {
         "created_at": 1795132859750,
@@ -975,9 +987,9 @@
         "name": "upload-recording-chunk",
         "slug": "upload-recording-chunk",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 642
+        "version": 644
       },
       {
         "created_at": 1786280423500,
@@ -987,9 +999,9 @@
         "name": "validate-agent-key",
         "slug": "validate-agent-key",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": true,
-        "version": 646
+        "version": 648
       },
       {
         "created_at": 1796218638794,
@@ -999,9 +1011,9 @@
         "name": "verify-report",
         "slug": "verify-report",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 391
+        "version": 393
       },
       {
         "created_at": 1795132890861,
@@ -1011,9 +1023,9 @@
         "name": "webrtc-ice-config",
         "slug": "webrtc-ice-config",
         "status": "ACTIVE",
-        "updated_at": 1798126779461,
+        "updated_at": 1798130698327,
         "verify_jwt": false,
-        "version": 647
+        "version": 649
       }
     ],
     "enabled": true,
@@ -4168,6 +4180,357 @@
         "schema": "public",
         "table": "colaboradores_espelho",
         "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "label",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "text"
+      },
+      {
+        "comment": "Nome do secret (Vault/edge env). O token em si nunca e gravado nesta tabela.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "secret_ref",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "enabled",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_sync_at",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "connector_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'message'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel_kind",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel_ref",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "participants",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "subject_hash",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "occurred_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "duration_min",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "external_id",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "metadata",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "collaboration_settings",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "180",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "retention_days",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "collaboration_settings",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fora_do_expediente",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "collaboration_settings",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "3",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "min_eventos_por_par",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "collaboration_settings",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "collaboration_settings",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -24309,6 +24672,231 @@
         "validated": true
       },
       {
+        "columns": "{company_id}",
+        "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+        "name": "collaboration_connectors_company_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": "{id}",
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": "{company_id,provider,label}",
+        "deferrable": false,
+        "definition": "UNIQUE (company_id, provider, label)",
+        "name": "collaboration_connectors_company_id_provider_label_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": "{id}",
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "collaboration_connectors_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": "{provider}",
+        "deferrable": false,
+        "definition": "CHECK (provider = ANY (ARRAY['slack'::text, 'teams'::text, 'jira'::text, 'salesforce'::text, 'o365'::text]))",
+        "name": "collaboration_connectors_provider_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": "{channel_kind}",
+        "deferrable": false,
+        "definition": "CHECK (channel_kind = ANY (ARRAY['message'::text, 'call'::text, 'meeting'::text, 'issue'::text, 'comment'::text, 'email'::text]))",
+        "name": "collaboration_events_channel_kind_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": "{company_id}",
+        "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+        "name": "collaboration_events_company_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": "{id}",
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": "{connector_id}",
+        "deferrable": false,
+        "definition": "FOREIGN KEY (connector_id) REFERENCES collaboration_connectors(id) ON DELETE SET NULL",
+        "name": "collaboration_events_connector_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": "{id}",
+        "ref_schema": "public",
+        "ref_table": "collaboration_connectors",
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": "{duration_min}",
+        "deferrable": false,
+        "definition": "CHECK (duration_min IS NULL OR duration_min >= 0)",
+        "name": "collaboration_events_duration_min_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": "{participants}",
+        "deferrable": false,
+        "definition": "CHECK (cardinality(participants) > 0)",
+        "name": "collaboration_events_participants_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": "{id}",
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "collaboration_events_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": "{provider}",
+        "deferrable": false,
+        "definition": "CHECK (provider = ANY (ARRAY['slack'::text, 'teams'::text, 'jira'::text, 'salesforce'::text, 'o365'::text]))",
+        "name": "collaboration_events_provider_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": "{company_id}",
+        "deferrable": false,
+        "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+        "name": "collaboration_settings_company_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": "{id}",
+        "ref_schema": "public",
+        "ref_table": "companies",
+        "schema": "public",
+        "table": "collaboration_settings",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": "{min_eventos_por_par}",
+        "deferrable": false,
+        "definition": "CHECK (min_eventos_por_par >= 1 AND min_eventos_por_par <= 1000)",
+        "name": "collaboration_settings_min_eventos_por_par_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_settings",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": "{company_id}",
+        "deferrable": false,
+        "definition": "PRIMARY KEY (company_id)",
+        "name": "collaboration_settings_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_settings",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": "{retention_days}",
+        "deferrable": false,
+        "definition": "CHECK (retention_days >= 7 AND retention_days <= 3650)",
+        "name": "collaboration_settings_retention_days_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": "{}",
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "collaboration_settings",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
         "columns": "{id}",
         "deferrable": false,
         "definition": "PRIMARY KEY (id)",
@@ -31849,6 +32437,163 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_company_id uuid, p_de date, p_ate date",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b8de443796f3152b",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "collaboration_network",
+        "owner": "postgres",
+        "returns": "TABLE(pessoa_a text, pessoa_b text, eventos integer, canais integer, provedores text[], minutos integer, ultima_interacao timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid, p_de date, p_ate date",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "ce10bc735b2ebbd2",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "collaboration_people",
+        "owner": "postgres",
+        "returns": "TABLE(pessoa text, eventos integer, pares integer, provedores text[], minutos integer, minutos_fora_expediente integer, pct_fora_expediente numeric, primeira timestamp with time zone, ultima timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "cfcdc3da7b3fe29f",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "collaboration_purge",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_company_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.collaboration_network",
+            "public.collaboration_people",
+            "public.collaboration_purge"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "364b27c7557f6fef",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "collaboration_settings_for",
+        "owner": "postgres",
+        "returns": "TABLE(retention_days integer, fora_do_expediente boolean, min_eventos_por_par integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.collaboration_connectors.collaboration_connectors_touch",
+            "public.collaboration_settings.collaboration_settings_touch"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "27ab7daace42fa0b",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "collaboration_touch",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_company_id uuid",
         "callers": {
           "code": [
@@ -35282,6 +36027,42 @@
           "table": "colaboradores_espelho"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "collaboration_connectors"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "collaboration_connectors"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "collaboration_events"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "collaboration_events"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "collaboration_settings"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "collaboration_settings"
+        },
+        {
           "grantee": "anon",
           "privileges": "SELECT",
           "schema": "public",
@@ -38391,6 +39172,90 @@
         "predicate": null,
         "schema": "public",
         "table": "colaboradores_espelho"
+      },
+      {
+        "columns": "{company_id,provider,label}",
+        "definition": "CREATE UNIQUE INDEX collaboration_connectors_company_id_provider_label_key ON public.collaboration_connectors USING btree (company_id, provider, label)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "collaboration_connectors_company_id_provider_label_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "collaboration_connectors"
+      },
+      {
+        "columns": "{id}",
+        "definition": "CREATE UNIQUE INDEX collaboration_connectors_pkey ON public.collaboration_connectors USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "collaboration_connectors_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "collaboration_connectors"
+      },
+      {
+        "columns": "{company_id,occurred_at}",
+        "definition": "CREATE INDEX collaboration_events_company_time ON public.collaboration_events USING btree (company_id, occurred_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "collaboration_events_company_time",
+        "predicate": null,
+        "schema": "public",
+        "table": "collaboration_events"
+      },
+      {
+        "columns": "{company_id,provider,external_id}",
+        "definition": "CREATE UNIQUE INDEX collaboration_events_dedupe ON public.collaboration_events USING btree (company_id, provider, external_id) WHERE (external_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "collaboration_events_dedupe",
+        "predicate": "(external_id IS NOT NULL)",
+        "schema": "public",
+        "table": "collaboration_events"
+      },
+      {
+        "columns": "{participants}",
+        "definition": "CREATE INDEX collaboration_events_participants ON public.collaboration_events USING gin (participants)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "gin",
+        "name": "collaboration_events_participants",
+        "predicate": null,
+        "schema": "public",
+        "table": "collaboration_events"
+      },
+      {
+        "columns": "{id}",
+        "definition": "CREATE UNIQUE INDEX collaboration_events_pkey ON public.collaboration_events USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "collaboration_events_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "collaboration_events"
+      },
+      {
+        "columns": "{company_id}",
+        "definition": "CREATE UNIQUE INDEX collaboration_settings_pkey ON public.collaboration_settings USING btree (company_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "collaboration_settings_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "collaboration_settings"
       },
       {
         "columns": "{id}",
@@ -43064,6 +43929,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas {connector_id}: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.collaboration_events.collaboration_events_connector_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas {company_id}: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.company_region_history.company_region_history_company_id_fkey",
         "severity": "BAIXA"
@@ -43672,6 +44543,36 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.click_logs.click_logs_select_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.collaboration_connectors.collaboration_connectors_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.collaboration_connectors.collaboration_connectors_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.collaboration_events.collaboration_events_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.collaboration_settings.collaboration_settings_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.collaboration_settings.collaboration_settings_select",
         "severity": "BAIXA"
       },
       {
@@ -45693,6 +46594,30 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.collaboration_network(p_company_id uuid, p_de date, p_ate date)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.collaboration_people(p_company_id uuid, p_de date, p_ate date)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.collaboration_purge(p_company_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.collaboration_settings_for(_company_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.resolve_sso_provider(_email text)",
         "severity": "INFO"
       }
@@ -46801,6 +47726,12 @@
         "statements": 8,
         "statements_sha": "bd200b5c73560f95",
         "version": "20261222220000"
+      },
+      {
+        "name": "integration_mining",
+        "statements": 40,
+        "statements_sha": "0ae8eada74802588",
+        "version": "20261223140000"
       }
     ],
     "policies": [
@@ -47252,6 +48183,56 @@
         "schema": "public",
         "table": "colaboradores_espelho",
         "using": "true",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "collaboration_connectors_admin",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "using": "(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": "(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "collaboration_connectors_select",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "schema": "public",
+        "table": "collaboration_connectors",
+        "using": "user_in_company(auth.uid(), company_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "collaboration_events_select",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "schema": "public",
+        "table": "collaboration_events",
+        "using": "user_in_company(auth.uid(), company_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "collaboration_settings_admin",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "schema": "public",
+        "table": "collaboration_settings",
+        "using": "(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": "(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "collaboration_settings_select",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "schema": "public",
+        "table": "collaboration_settings",
+        "using": "user_in_company(auth.uid(), company_id)",
         "with_check": null
       },
       {
@@ -51662,6 +52643,51 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "collaboration_connectors",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "collaboration_events",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "collaboration_settings",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "companies",
         "owner": "postgres",
         "parent": null,
@@ -53807,6 +54833,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "click_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER collaboration_connectors_touch BEFORE UPDATE ON collaboration_connectors FOR EACH ROW EXECUTE FUNCTION collaboration_touch()",
+        "events": "UPDATE",
+        "function": "public.collaboration_touch",
+        "level": "ROW",
+        "name": "collaboration_connectors_touch",
+        "schema": "public",
+        "status": "enabled",
+        "table": "collaboration_connectors",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER collaboration_settings_touch BEFORE UPDATE ON collaboration_settings FOR EACH ROW EXECUTE FUNCTION collaboration_touch()",
+        "events": "UPDATE",
+        "function": "public.collaboration_touch",
+        "level": "ROW",
+        "name": "collaboration_settings_touch",
+        "schema": "public",
+        "status": "enabled",
+        "table": "collaboration_settings",
         "timing": "BEFORE"
       },
       {

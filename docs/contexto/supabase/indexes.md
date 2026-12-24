@@ -59,6 +59,13 @@ Uso e tamanho em `stats.md`.
 | public.colaboradores_espelho | colaboradores_espelho_nome_idx | btree | {nome} | não | sim |  |
 | public.colaboradores_espelho | colaboradores_espelho_origem_uk | btree | {fonte,origem_id} | sim | sim |  |
 | public.colaboradores_espelho | colaboradores_espelho_pkey | btree | {id} | sim | sim |  |
+| public.collaboration_connectors | collaboration_connectors_company_id_provider_label_key | btree | {company_id,provider,label} | sim | sim |  |
+| public.collaboration_connectors | collaboration_connectors_pkey | btree | {id} | sim | sim |  |
+| public.collaboration_events | collaboration_events_company_time | btree | {company_id,occurred_at} | não | sim |  |
+| public.collaboration_events | collaboration_events_dedupe | btree | {company_id,provider,external_id} | sim | sim | `(external_id IS NOT NULL)` |
+| public.collaboration_events | collaboration_events_participants | gin | {participants} | não | sim |  |
+| public.collaboration_events | collaboration_events_pkey | btree | {id} | sim | sim |  |
+| public.collaboration_settings | collaboration_settings_pkey | btree | {company_id} | sim | sim |  |
 | public.companies | companies_pkey | btree | {id} | sim | sim |  |
 | public.companies | companies_slug_key | btree | {slug} | sim | sim |  |
 | public.company_rate_limit_overrides | company_rate_limit_overrides_pkey | btree | {company_id,endpoint} | sim | sim |  |

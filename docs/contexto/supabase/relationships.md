@@ -22,6 +22,10 @@
 | public.benchmark_settings | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.blocked_ips | {blocked_by} | auth.users | {id} | NO ACTION | NO ACTION |
 | public.click_logs | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.collaboration_connectors | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.collaboration_events | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
+| public.collaboration_events | {connector_id} | public.collaboration_connectors | {id} | SET NULL | NO ACTION |
+| public.collaboration_settings | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.company_rate_limit_overrides | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.company_region_history | {company_id} | public.companies | {id} | CASCADE | NO ACTION |
 | public.company_regions | {company_id} | public.companies | {id} | CASCADE | NO ACTION |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | mcp-query |
 | status | ACTIVE |
-| versão | 573 |
+| versão | 575 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/mcp-query/index.ts |
 | import_map |  |

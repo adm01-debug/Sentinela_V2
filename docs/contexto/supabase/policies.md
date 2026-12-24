@@ -50,6 +50,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.click_logs | click_logs_insert_empresa | INSERT | PERMISSIVE | {authenticated} |  | `(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))` |
 | public.click_logs | click_logs_select_empresa | SELECT | PERMISSIVE | {authenticated} | `(has_role(auth.uid(), 'admin'::app_role) AND ((company_id IS NULL) OR user_in_company(auth.uid(), company_id)))` |  |
 | public.colaboradores_espelho | colaboradores_espelho_select_auth | SELECT | PERMISSIVE | {authenticated} | `true` |  |
+| public.collaboration_connectors | collaboration_connectors_admin | ALL | PERMISSIVE | {authenticated} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |
+| public.collaboration_connectors | collaboration_connectors_select | SELECT | PERMISSIVE | {authenticated} | `user_in_company(auth.uid(), company_id)` |  |
+| public.collaboration_events | collaboration_events_select | SELECT | PERMISSIVE | {authenticated} | `user_in_company(auth.uid(), company_id)` |  |
+| public.collaboration_settings | collaboration_settings_admin | ALL | PERMISSIVE | {authenticated} | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` | `(user_in_company(auth.uid(), company_id) AND has_role(auth.uid(), 'admin'::app_role))` |
+| public.collaboration_settings | collaboration_settings_select | SELECT | PERMISSIVE | {authenticated} | `user_in_company(auth.uid(), company_id)` |  |
 | public.companies | Admins can delete companies | DELETE | PERMISSIVE | {public} | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.companies | Admins can insert companies | INSERT | PERMISSIVE | {public} |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.companies | Company owners can update | UPDATE | PERMISSIVE | {public} | `(EXISTS ( SELECT 1    FROM user_companies   WHERE ((user_companies.company_id = companies.id) AND (user_companies.user_id = auth.uid()) AND (user_companies.role = 'owner'::text))))` |  |

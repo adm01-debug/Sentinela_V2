@@ -4,7 +4,7 @@
 |---|---|
 | nome | process-violation-alert |
 | status | ACTIVE |
-| versão | 634 |
+| versão | 636 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/process-violation-alert/index.ts |
 | import_map |  |

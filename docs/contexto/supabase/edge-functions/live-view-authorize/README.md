@@ -4,7 +4,7 @@
 |---|---|
 | nome | live-view-authorize |
 | status | ACTIVE |
-| versão | 619 |
+| versão | 621 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/live-view-authorize/index.ts |
 | import_map |  |

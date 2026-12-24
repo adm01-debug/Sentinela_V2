@@ -4,7 +4,7 @@
 |---|---|
 | nome | send-push-notification |
 | status | ACTIVE |
-| versão | 638 |
+| versão | 640 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/send-push-notification/index.ts |
 | import_map |  |

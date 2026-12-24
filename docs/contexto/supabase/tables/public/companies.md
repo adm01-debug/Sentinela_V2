@@ -48,6 +48,9 @@
 | public.behavioral_baselines | behavioral_baselines_company_id_fkey | {company_id} | CASCADE |
 | public.benchmark_settings | benchmark_settings_company_id_fkey | {company_id} | CASCADE |
 | public.click_logs | click_logs_company_id_fkey | {company_id} | CASCADE |
+| public.collaboration_connectors | collaboration_connectors_company_id_fkey | {company_id} | CASCADE |
+| public.collaboration_events | collaboration_events_company_id_fkey | {company_id} | CASCADE |
+| public.collaboration_settings | collaboration_settings_company_id_fkey | {company_id} | CASCADE |
 | public.company_rate_limit_overrides | company_rate_limit_overrides_company_id_fkey | {company_id} | CASCADE |
 | public.company_region_history | company_region_history_company_id_fkey | {company_id} | CASCADE |
 | public.company_regions | company_regions_company_id_fkey | {company_id} | CASCADE |
