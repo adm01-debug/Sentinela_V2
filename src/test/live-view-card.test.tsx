@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { LiveViewCard } from "@/components/LiveViewCard";
-import { FeatureFlagsProvider } from "@/lib/feature-flags";
+import { FeatureFlagsProvider } from "@/lib/feature-flags/provider";
+import { resetFeatureFlags, setFeatureFlag } from "@/lib/feature-flags";
 
 /**
  * O cartão lia `session_recordings` — e nenhuma edge function, nenhum código
@@ -55,6 +56,10 @@ const renderCard = () =>
   );
 
 beforeEach(() => {
+  // O canal so assina com a flag ligada; o mock do supabase nao devolve
+  // `feature_flags`, entao o estado inicial (defaults) e o que vale aqui.
+  resetFeatureFlags();
+  setFeatureFlag("realTimeUpdates", true);
   linhas = [];
   canalCallback = null;
   createSignedUrl.mockReset();
