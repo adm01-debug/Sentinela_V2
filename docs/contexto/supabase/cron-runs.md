@@ -25,18 +25,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 13:15:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 13:00:00 | succeeded | 0.01 | 1 row |
 | 2026-12-24 12:45:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 12:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 12:15:00 | succeeded | 0.02 | 1 row |
 
 
 ## 34 · slack-mttr-monitor-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 13:20:00 | succeeded | 0.02 | 1 row |
 | 2026-12-24 12:20:00 | succeeded | 0.05 | 1 row |
 | 2026-12-24 11:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 10:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 35 · slack-weekly-digest-monday
@@ -59,9 +59,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 12:52:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 12:47:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 12:42:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 13:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 13:12:00 | succeeded | 0.06 | 1 row |
+| 2026-12-24 13:07:00 | succeeded | 0.04 | 1 row |
 
 
 ## 43 · sync-singu-every-6h
