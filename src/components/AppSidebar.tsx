@@ -25,6 +25,7 @@ import {
   Route,
   Network,
   RefreshCw,
+  Boxes,
   Download,
   Key,
   Webhook,
