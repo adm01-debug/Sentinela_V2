@@ -47,7 +47,7 @@ export function GeofenceMapEditor({
     () =>
       points.map((point, index) => ({
         id: `vertex-${index}`,
-        name: `Vértice ${index + 1}`,
+        label: `Vértice ${index + 1}`,
         latitude: point.lat,
         longitude: point.lng,
         tone: "default",
@@ -58,7 +58,7 @@ export function GeofenceMapEditor({
   const areas = useMemo<OsmMapArea[]>(() => {
     const ring = toRing(points);
     if (ring.length < 4) return [];
-    return [{ id: "desenho", kind: "polygon", ring, color: "#2563eb" }];
+    return [{ id: "desenho", kind: "polygon", coordinates: ring, color: "#2563eb" }];
   }, [points]);
 
   const canClose = points.length >= 3;
