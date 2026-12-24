@@ -1,0 +1,15 @@
+{
+ "facts_hash": "62d1a0a14cb00d70",
+ "sha": "13fc58aafb6df67429fdb64eb9e81c8de7ffbbf0",
+ "version": "1.3.2",
+ "render_hash": "f7e4b9b751f48997",
+ "artifacts": {
+  "07-REGRAS-DE-NEGOCIO.md": "bd68d40096eb7ec38b51223e41e7a3a86b8b52e6d0e6f444b61868267d6cdfc8",
+  "10-ACESSO-E-SEGURANCA.md": "5f4fded56599352cc6a25c0b21c904abd320f21c181962452d69aa595eadbe38",
+  "11-GLOSSARIO-E-LACUNAS.md": "a304f94c0fa42d91cc6447f1b94a3b0843eaf97af12ec236c21de29bfd50f134",
+  "context.json": "b1966e6082f0ab4eb3a7f14e0a102ccf6ee59f51ff64fc9bbdf29561823e30b8",
+  "manifest.json": "8ea4a81a38a511f66d5c5d2eedae87bb079070ae3ec62b71e16593b4860ec704"
+ },
+ "pointers": null,
+ "generated_at": "2026-12-24 07:50 UTC"
+}
