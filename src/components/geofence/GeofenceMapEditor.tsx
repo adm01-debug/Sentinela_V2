@@ -112,7 +112,9 @@ export function GeofenceMapEditor({
         markers={markers}
         areas={areas}
         onMapClick={isDrawing ? onMapClick : undefined}
-        zoom={center ? 13 : undefined}
+        center={center ? { latitude: center.lat, longitude: center.lng } : undefined}
+        forceRender
+        zoom={13}
         ariaLabel="Desenho do polígono da geofence"
       />
     </div>

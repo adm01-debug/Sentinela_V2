@@ -51,6 +51,15 @@ interface OsmMapProps {
   areas?: OsmMapArea[];
   /** Clique/toque no mapa, com a coordenada geografica do ponto tocado. */
   onMapClick?: (latitude: number, longitude: number) => void;
+  /**
+   * Centro do mapa quando nao ha marcador nem area para enquadrar.
+   *
+   * Sem isso o mapa de uma cerca nova (zero vertices) caia no "nada a mostrar"
+   * e nao havia como marcar o primeiro vertice.
+   */
+  center?: { latitude: number; longitude: number };
+  /** `true` desenha o mapa mesmo sem marcador e sem area (modo desenho). */
+  forceRender?: boolean;
 }
 
 const TONE_CLASS: Record<NonNullable<OsmMapMarker["tone"]>, string> = {
@@ -172,6 +181,8 @@ export function OsmMap({
   tileUrl = DEFAULT_TILE_URL,
   areas,
   onMapClick,
+  center: centerProp,
+  forceRender = false,
 }: OsmMapProps) {
   const validMarkers = useMemo(
     () => markers.filter((marker) => isValidCoordinate(marker.latitude, marker.longitude)),
@@ -214,7 +225,10 @@ export function OsmMap({
   );
 
   const center = useMemo(() => {
-    if (validMarkers.length === 0 && !hasAreas) return { latitude: -23.5505, longitude: -46.6333 };
+    if (validMarkers.length === 0 && !hasAreas) {
+      // Uma cerca nova comeca onde o formulario diz, nao em Sao Paulo fixo.
+      return centerProp ?? { latitude: -23.5505, longitude: -46.6333 };
+    }
     const points = [
       ...validMarkers.map((marker) => ({ latitude: marker.latitude, longitude: marker.longitude })),
       ...areaPoints,
@@ -222,7 +236,7 @@ export function OsmMap({
     const latitude = points.reduce((sum, point) => sum + point.latitude, 0) / points.length;
     const longitude = points.reduce((sum, point) => sum + point.longitude, 0) / points.length;
     return { latitude, longitude };
-  }, [validMarkers, areaPoints, hasAreas]);
+  }, [validMarkers, areaPoints, hasAreas, centerProp]);
 
   const layout = useMemo(() => {
     const centerWorld = projectToWorld(center.latitude, center.longitude, zoom);
@@ -321,7 +335,7 @@ export function OsmMap({
 
   // Uma cerca sem ninguem dentro tem de aparecer: o vazio e "nada a mostrar",
   // nao "nada para desenhar".
-  if (validMarkers.length === 0 && !hasAreas) {
+  if (validMarkers.length === 0 && !hasAreas && !forceRender && !centerProp) {
     return (
       <div
         className={cn(
