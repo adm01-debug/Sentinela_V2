@@ -23,10 +23,7 @@ if (!existsSync(join(chartDir, "Chart.yaml"))) {
   if (!/^version:\s*\S+/m.test(chart)) falhar("Chart.yaml sem `version`");
 }
 
-const obrigatorios = [
-  "templates/deployment.yaml",
-  "templates/service.yaml",
-];
+const obrigatorios = ["templates/deployment.yaml", "templates/service.yaml"];
 for (const t of obrigatorios) {
   if (!existsSync(join(chartDir, t))) falhar(`template obrigatorio ausente: helm/${t}`);
 }
@@ -43,7 +40,11 @@ if (helmOk) {
   try {
     execFileSync("helm", ["lint", chartDir], { stdio: "pipe" });
   } catch (e) {
-    falhar(`helm lint falhou: ${String(e.stdout || e.message).trim().slice(0, 400)}`);
+    falhar(
+      `helm lint falhou: ${String(e.stdout || e.message)
+        .trim()
+        .slice(0, 400)}`
+    );
   }
 
   let render = "";
@@ -53,7 +54,11 @@ if (helmOk) {
       stdio: "pipe",
     });
   } catch (e) {
-    falhar(`helm template falhou: ${String(e.stderr || e.message).trim().slice(0, 400)}`);
+    falhar(
+      `helm template falhou: ${String(e.stderr || e.message)
+        .trim()
+        .slice(0, 400)}`
+    );
   }
 
   const esperados = ["Deployment", "Service", "ConfigMap", "HorizontalPodAutoscaler"];

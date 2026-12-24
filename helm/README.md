@@ -5,14 +5,14 @@ ambiente **air-gapped** (sem acesso à internet).
 
 ## O que o chart cria
 
-| Template | Recurso |
-|---|---|
-| `deployment.yaml` | Deployment da imagem web (nginx + bundle estatico) |
-| `service.yaml` | Service na porta configurada |
-| `ingress.yaml` | Ingress (quando `ingress.enabled`) |
-| `configmap.yaml` | Variaveis publicas do bundle (`config`) |
-| `hpa.yaml` | HorizontalPodAutoscaler (quando `autoscaling.enabled`) |
-| `pdb.yaml` | PodDisruptionBudget (quando `podDisruptionBudget.enabled`) |
+| Template          | Recurso                                                    |
+| ----------------- | ---------------------------------------------------------- |
+| `deployment.yaml` | Deployment da imagem web (nginx + bundle estatico)         |
+| `service.yaml`    | Service na porta configurada                               |
+| `ingress.yaml`    | Ingress (quando `ingress.enabled`)                         |
+| `configmap.yaml`  | Variaveis publicas do bundle (`config`)                    |
+| `hpa.yaml`        | HorizontalPodAutoscaler (quando `autoscaling.enabled`)     |
+| `pdb.yaml`        | PodDisruptionBudget (quando `podDisruptionBudget.enabled`) |
 
 Segredos **nao** entram no chart. Crie um Secret e aponte `existingSecret`:
 
