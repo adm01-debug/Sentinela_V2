@@ -1,11 +1,18 @@
 import { useMemo, useState } from "react";
 import { MapPin, Users } from "lucide-react";
-import { OsmMap, type OsmMapArea, type OsmMapMarker } from "@/components/map/OsmMap";
+import {
+  MAPBOX_ATTRIBUTION,
+  OsmMap,
+  type OsmMapArea,
+  type OsmMapMarker,
+} from "@/components/map/OsmMap";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGeofenceEvents } from "@/hooks/useGeofenceEvents";
 import { useGeofenceOccupancy } from "@/hooks/useGeofenceOccupancy";
+import { useMapboxToken } from "@/hooks/useMapboxToken";
+import { resolveTileSource } from "@/lib/map/tileProvider";
 
 interface AreaOption {
   id: string;
@@ -40,6 +47,8 @@ function formatMoment(value: string | null) {
 export function GeofenceOccupancyMap({ areas }: GeofenceOccupancyMapProps) {
   const { inside } = useGeofenceEvents();
   const { data, isLoading, error } = useGeofenceOccupancy();
+  const { token: mapboxToken } = useMapboxToken();
+  const tileSource = useMemo(() => resolveTileSource({ mapboxToken }), [mapboxToken]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const markers = useMemo<OsmMapMarker[]>(() => {
@@ -137,6 +146,8 @@ export function GeofenceOccupancyMap({ areas }: GeofenceOccupancyMapProps) {
               <OsmMap
                 markers={markers}
                 areas={mapAreas}
+                tileUrl={tileSource.tileUrl}
+                attribution={tileSource.usingMapbox ? MAPBOX_ATTRIBUTION : undefined}
                 selectedId={selectedId}
                 onMarkerClick={(id) => setSelectedId((current) => (current === id ? null : id))}
                 ariaLabel="Mapa do time dentro das areas monitoradas"

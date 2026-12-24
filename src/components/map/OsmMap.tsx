@@ -12,6 +12,22 @@ const PAN_LIMIT = VIEW_WIDTH;
 
 const DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const OSM_COPYRIGHT_URL = "https://www.openstreetmap.org/copyright";
+export const OSM_ATTRIBUTION = { label: "OpenStreetMap", href: OSM_COPYRIGHT_URL } as const;
+export const MAPBOX_ATTRIBUTION = {
+  label: "Mapbox · OpenStreetMap",
+  href: "https://www.mapbox.com/about/maps/",
+} as const;
+
+/**
+ * Credito da fonte de tiles.
+ *
+ * O Mapbox exige o credito dele visivel quando os tiles sao dele; manter
+ * "OpenStreetMap" fixo com tiles Mapbox seria violacao de licenca.
+ */
+export interface OsmMapAttribution {
+  label: string;
+  href: string;
+}
 
 export interface OsmMapMarker {
   id: string;
@@ -49,6 +65,8 @@ interface OsmMapProps {
   ariaLabel?: string;
   tileUrl?: string;
   areas?: OsmMapArea[];
+  /** Credito da fonte; padrao OpenStreetMap. */
+  attribution?: OsmMapAttribution;
 }
 
 const TONE_CLASS: Record<NonNullable<OsmMapMarker["tone"]>, string> = {
@@ -169,6 +187,7 @@ export function OsmMap({
   ariaLabel = "Mapa",
   tileUrl = DEFAULT_TILE_URL,
   areas,
+  attribution = OSM_ATTRIBUTION,
 }: OsmMapProps) {
   const validMarkers = useMemo(
     () => markers.filter((marker) => isValidCoordinate(marker.latitude, marker.longitude)),
@@ -416,12 +435,13 @@ export function OsmMap({
       </div>
 
       <a
-        href={OSM_COPYRIGHT_URL}
+        href={attribution.href}
         target="_blank"
         rel="noreferrer"
+        data-testid="osm-map-attribution"
         className="bg-background/80 text-muted-foreground absolute right-1 bottom-1 rounded px-1 text-[10px] hover:underline"
       >
-        OpenStreetMap
+        {attribution.label}
       </a>
     </div>
   );
