@@ -22,6 +22,24 @@ export interface OsmMapMarker {
   tone?: "default" | "online" | "offline" | "activity";
 }
 
+/** Area desenhada sobre o mapa: circulo (raio em metros) ou poligono (anel GeoJSON). */
+export type OsmMapArea =
+  | {
+      id: string;
+      kind: "circle";
+      latitude: number;
+      longitude: number;
+      radiusMeters: number;
+      color?: string;
+    }
+  | {
+      id: string;
+      kind: "polygon";
+      /** Anel externo em [longitude, latitude] — mesmo formato do GeoJSON `coordinates[0]`. */
+      coordinates: number[][];
+      color?: string;
+    };
+
 interface OsmMapProps {
   markers: OsmMapMarker[];
   selectedId?: string | null;
@@ -30,6 +48,7 @@ interface OsmMapProps {
   className?: string;
   ariaLabel?: string;
   tileUrl?: string;
+  areas?: OsmMapArea[];
 }
 
 const TONE_CLASS: Record<NonNullable<OsmMapMarker["tone"]>, string> = {
