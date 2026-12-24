@@ -1,4 +1,7 @@
 import { memo, useState, useEffect } from "react";
+import { Monitor, RefreshCw, Maximize2, User, Clock } from "lucide-react";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,10 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Monitor, RefreshCw, Maximize2, User, Clock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { CAPTURES_BUCKET, isAbsoluteUrl } from "@/hooks/useScreenshots";
 import { useFeature } from "@/lib/feature-flags/provider";
