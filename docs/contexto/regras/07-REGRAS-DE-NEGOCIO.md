@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `13fc58aafb` · branch `main` · 2026-12-24 07:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2d4566487d` · branch `main` · 2026-12-24 08:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2414,6 +2414,7 @@ _nenhum item encontrado_
 | `REMOVED_AREA` | `"Área removida"` | `src/hooks/useGeofenceEvents.ts` |
 | `MAX_EVENTS` | `500` | `src/hooks/useGeofenceOccupancy.ts` |
 | `SENSITIVE_MASK` | `"•••"` | `src/hooks/useKeystrokeDetailsPage.ts` |
+| `NAO_CONFIGURADO` | `"nao_configurado"` | `src/hooks/useMapboxToken.ts` |
 | `INCIDENT_LIMIT` | `200` | `src/hooks/useMitreMappingPage.ts` |
 | `NOTES_MAX_LENGTH` | `280` | `src/hooks/useMitreMappingPage.ts` |
 | `OCR_P95_TARGET_MS` | `800` | `src/hooks/useOcrTelemetria.ts` |
@@ -2441,6 +2442,8 @@ _nenhum item encontrado_
 | `VERY_SLOW_THRESHOLD_MS` | `8000` | `src/lib/apiMonitor.ts` |
 | `MAX_HISTORY` | `200` | `src/lib/apiMonitor.ts` |
 | `APP_SERVICE_WORKER` | `"/sw-enhanced.js"` | `src/lib/serviceWorker.ts` |
+| `MAPBOX_TILESET` | `"mapbox/streets-v12"` | `src/lib/map/tileProvider.ts` |
+| `MAPBOX_TILE_SIZE` | `512` | `src/lib/map/tileProvider.ts` |
 | `CHART_SERIES_LABEL` | `'Produtividade'` | `src/pages/AnalyticsPage.tsx` |
 | `ALL` | `"__all__"` | `src/pages/admin/KeystrokeDetailsPage.tsx` |
 | `GLOBAL_SCOPE` | `"__global__"` | `src/pages/admin/RateLimitDashboardPage.tsx` |
@@ -3165,7 +3168,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2583 testes em 220 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2590 testes em 221 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3266,6 +3269,7 @@ _nenhum item encontrado_
 | `src/components/security/__tests__/painel-seguranca.test.tsx` | 7 | aba de alertas de seguranca · oferece marcar como lido quando a acao esta disponivel · nao mostra a acao em alerta ja lido · dispara onMarkAsRead com o id do alerta … |
 | `src/components/ui/__tests__/loading-exports.test.tsx` | 7 | ui barrel - estados de carregamento e progresso · Spinner e exportado pelo barril do ui · PageLoading renderiza o esqueleto de pagina · InlineLoading renderiza o texto informado … |
 | `src/hooks/__tests__/usePagination.test.ts` | 7 | usePagination · fatia a primeira pagina e calcula totais · nextPage e prevPage respeitam os limites · ultima pagina pode ter menos itens … |
+| `src/lib/map/tileProvider.test.ts` | 7 | resolveTileSource · sem token cai no OSM, que nao cobra nem precisa de credencial · sem argumento nenhum tambem cai no OSM · token vazio ou so espaco nao gera URL quebrada … |
 | `src/pages/__tests__/Violations.test.tsx` | 7 | ViolationsPage · renders correctly · renders charts · opens resolve dialog on button click … |
 | `src/test/ai-analysis-page.test.tsx` | 7 | useAIAnalysisPage · filtra a lista pelo nome do funcionário, não pelo id · envia employee_name e o tipo aceito pela analyze-activity · grava o resultado para a análise aparecer na lista … |
 | `src/test/ai-insights.test.tsx` | 7 | SmartRecommendationsPage · lista as recomendações da edge com prioridade, ações e base analisada · mostra estado vazio quando a edge não retorna recomendações · mostra erro quando a edge falha … |
@@ -3444,6 +3448,7 @@ _nenhum item encontrado_
 | `notify` | `src/hooks/useDeviceDetection.ts` |
 | `notifyError` | `src/hooks/useDeviceDetection.ts` |
 | `invoke(` | `src/hooks/useGamificationPage.ts` |
+| `invoke(` | `src/hooks/useMapboxToken.ts` |
 | `invoke(` | `src/hooks/useMobileDevices.ts` |
 | `invoke(` | `src/hooks/usePasswordResetRequests.ts` |
 | `invoke(` | `src/hooks/usePolicyAckPendings.ts` |
@@ -3626,6 +3631,9 @@ _nenhum item encontrado_
 | Toggle permission for role | `src/hooks/useGranularPermissions.ts` |
 | Check if current user has permission | `src/hooks/useGranularPermissions.ts` |
 | linha da empresa e a global (20261202090000), e a lista deve mostrar | `src/hooks/useIntegrations.ts` |
+| * Validade da RESPOSTA: quando o cliente deve pedir outro token. */ | `src/hooks/useMapboxToken.ts` |
+| O token publico do Mapbox nao expira; pedir outro a cada navegacao so | `src/hooks/useMapboxToken.ts` |
+| gastaria rate limit da edge. | `src/hooks/useMapboxToken.ts` |
 | Isencao e opcional: tabela ausente nao pode derrubar o relatorio inteiro. | `src/hooks/usePolicyAckPendings.ts` |
 | * `true` quando o banco de limite falhou e a chamada passou sem controle. */ | `src/hooks/useRateLimit.ts` |
 | * Consome uma unidade do balde. Fail-open: se o banco de limite não responder, | `src/hooks/useRateLimit.ts` |
@@ -3856,7 +3864,4 @@ _nenhum item encontrado_
 | validation.error.flatten() no corpo do 400. | `supabase/functions/mobile-collector/test_stubs/zod.ts` |
 | * Tamanho minimo da palavra para virar termo de busca. */ | `supabase/functions/natural-language-query/queryRules.ts` |
 | utilizavel — o chamador deve devolver lista vazia em vez de buscar tudo. | `supabase/functions/natural-language-query/queryRules.ts` |
-| * `tables` vinha do corpo sem validacao. `tables: ["employees", "qualquer"]` | `supabase/functions/natural-language-query/queryRules.ts` |
-| * `maxResults` vinha do corpo sem validacao: `"abc"` virava `NaN` e | `supabase/functions/natural-language-query/queryRules.ts` |
-| `.limit(NaN)` derrubava a consulta; `0` devolvia nada sem explicar; `1e9` | `supabase/functions/natural-language-query/queryRules.ts` |
-| … +105 linhas — lista completa em `context.json` | |
+| … +108 linhas — lista completa em `context.json` | |

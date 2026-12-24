@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "13fc58aafb6df67429fdb64eb9e81c8de7ffbbf0",
+  "sha": "2d4566487d2b1f90f8f95917fd79e806d0f510e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-24 07:50 UTC",
-  "files_total": 1885,
-  "code_files": 1512,
-  "code_lines": 244804
+  "generated_at": "2026-12-24 08:53 UTC",
+  "files_total": 1888,
+  "code_files": 1515,
+  "code_lines": 245023
  },
  "version": "1.3.2",
- "facts_hash": "62d1a0a14cb00d70",
+ "facts_hash": "3270ae4d0b78362a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 748,
+   ".ts": 751,
    ".tsx": 502,
    ".sql": 207,
    ".mjs": 41,
@@ -31354,10 +31354,11 @@
      "geofences"
     ],
     "invokes_transitive": [
-     "check-geofence"
+     "check-geofence",
+     "get-mapbox-token"
     ],
     "rpc_transitive": [],
-    "deps_count": 57
+    "deps_count": 61
    },
    {
     "path": "",
@@ -35736,6 +35737,10 @@
     "file": "src/hooks/useMFAPhone.ts"
    },
    {
+    "name": "useMapboxToken",
+    "file": "src/hooks/useMapboxToken.ts"
+   },
+   {
     "name": "useMediaQuery",
     "file": "src/hooks/useMediaQuery.ts"
    },
@@ -36952,7 +36957,7 @@
   {
    "module": "src/components",
    "files": 261,
-   "lines": 36218,
+   "lines": 36249,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -37225,8 +37230,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 186,
-   "lines": 31008,
+   "files": 187,
+   "lines": 31098,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -37580,8 +37585,8 @@
   },
   {
    "module": "src/lib",
-   "files": 38,
-   "lines": 3240,
+   "files": 40,
+   "lines": 3338,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -37607,6 +37612,7 @@
     "xlsx.ts: XlsxSheet, exportToXlsx, exportSimpleXlsx",
     "index.ts: initFeatureFlags, isFeatureEnabled, getFeatureFlags, setFeatureFlag, subscribeFeatureFlags",
     "provider.tsx: FeatureFlagsProvider, useFeatureFlags, useFeature",
+    "tileProvider.ts: TileSource, TileSourceOptions, resolveTileSource",
     "mfaSimulator.ts: FactorType, FactorStatus, SimFactor, SimulatorConfig, DEFAULT_CONFIG, MFAErrorCode",
     "index.ts: Permission, Resource, Role, hasPermission, getPermissions",
     "provider.tsx: PermissionsProvider, usePermissions, useCan",
@@ -37668,6 +37674,8 @@
     "src/lib/feature-flags/exports.ts",
     "src/lib/feature-flags/index.ts",
     "src/lib/feature-flags/provider.tsx",
+    "src/lib/map/tileProvider.test.ts",
+    "src/lib/map/tileProvider.ts",
     "src/lib/mfa/mfaSimulator.ts",
     "src/lib/permissions/exports.ts",
     "src/lib/permissions/index.ts",
@@ -42171,6 +42179,9 @@
     "src/hooks/useReportsPage.ts",
     "src/pages/CustomReportsPage.tsx",
     "src/test/edge-functions.test.ts"
+   ],
+   "get-mapbox-token": [
+    "src/hooks/useMapboxToken.ts"
    ],
    "ghost-edge": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -48016,6 +48027,18 @@
    {
     "file": "src/hooks/useIntegrations.ts",
     "text": "linha da empresa e a global (20261202090000), e a lista deve mostrar"
+   },
+   {
+    "file": "src/hooks/useMapboxToken.ts",
+    "text": "* Validade da RESPOSTA: quando o cliente deve pedir outro token. */"
+   },
+   {
+    "file": "src/hooks/useMapboxToken.ts",
+    "text": "O token publico do Mapbox nao expira; pedir outro a cada navegacao so"
+   },
+   {
+    "file": "src/hooks/useMapboxToken.ts",
+    "text": "gastaria rate limit da edge."
    },
    {
     "file": "src/hooks/usePolicyAckPendings.ts",
@@ -58234,6 +58257,11 @@
     "value": "\"•••\""
    },
    {
+    "file": "src/hooks/useMapboxToken.ts",
+    "name": "NAO_CONFIGURADO",
+    "value": "\"nao_configurado\""
+   },
+   {
     "file": "src/hooks/useMitreMappingPage.ts",
     "name": "INCIDENT_LIMIT",
     "value": "200"
@@ -58367,6 +58395,16 @@
     "file": "src/lib/serviceWorker.ts",
     "name": "APP_SERVICE_WORKER",
     "value": "\"/sw-enhanced.js\""
+   },
+   {
+    "file": "src/lib/map/tileProvider.ts",
+    "name": "MAPBOX_TILESET",
+    "value": "\"mapbox/streets-v12\""
+   },
+   {
+    "file": "src/lib/map/tileProvider.ts",
+    "name": "MAPBOX_TILE_SIZE",
+    "value": "512"
    },
    {
     "file": "src/pages/AnalyticsPage.tsx",
@@ -66912,6 +66950,34 @@
    {
     "file": "src/lib/__tests__/webVitals.rating.test.ts",
     "name": "FCP e TTFB tambem passam pela classificacao"
+   },
+   {
+    "file": "src/lib/map/tileProvider.test.ts",
+    "name": "resolveTileSource"
+   },
+   {
+    "file": "src/lib/map/tileProvider.test.ts",
+    "name": "sem token cai no OSM, que nao cobra nem precisa de credencial"
+   },
+   {
+    "file": "src/lib/map/tileProvider.test.ts",
+    "name": "sem argumento nenhum tambem cai no OSM"
+   },
+   {
+    "file": "src/lib/map/tileProvider.test.ts",
+    "name": "token vazio ou so espaco nao gera URL quebrada"
+   },
+   {
+    "file": "src/lib/map/tileProvider.test.ts",
+    "name": "com token usa o Mapbox mantendo o formato {z}/{x}/{y} do OsmMap"
+   },
+   {
+    "file": "src/lib/map/tileProvider.test.ts",
+    "name": "token com caractere especial vai codificado, nao cru na query"
+   },
+   {
+    "file": "src/lib/map/tileProvider.test.ts",
+    "name": "token com espaco em volta e aparado antes de entrar na URL"
    },
    {
     "file": "src/lib/utils/__tests__/validation.test.ts",
@@ -76071,6 +76137,10 @@
    },
    {
     "file": "src/hooks/useGamificationPage.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useMapboxToken.ts",
     "call": "invoke("
    },
    {
@@ -97561,7 +97631,7 @@
   },
   "src/components/geofence/GeofenceOccupancyMap.tsx": {
    "path": "src/components/geofence/GeofenceOccupancyMap.tsx",
-   "lines": 199,
+   "lines": 210,
    "exports": [
     "function GeofenceOccupancyMap"
    ]
@@ -97746,8 +97816,11 @@
   },
   "src/components/map/OsmMap.tsx": {
    "path": "src/components/map/OsmMap.tsx",
-   "lines": 431,
+   "lines": 451,
    "exports": [
+    "const OSM_ATTRIBUTION",
+    "const MAPBOX_ATTRIBUTION",
+    "interface OsmMapAttribution",
     "interface OsmMapMarker",
     "type OsmMapArea",
     "function isValidCoordinate",
@@ -104615,6 +104688,35 @@
     "useMFAPhone"
    ]
   },
+  "src/hooks/useMapboxToken.ts": {
+   "path": "src/hooks/useMapboxToken.ts",
+   "lines": 90,
+   "exports": [
+    "interface MapboxTokenResponse",
+    "interface MapboxTokenState",
+    "function useMapboxToken"
+   ],
+   "invokes": [
+    "get-mapbox-token"
+   ],
+   "params": [
+    {
+     "name": "NAO_CONFIGURADO",
+     "value": "\"nao_configurado\""
+    }
+   ],
+   "rule_comments": [
+    "* Validade da RESPOSTA: quando o cliente deve pedir outro token. */",
+    "O token publico do Mapbox nao expira; pedir outro a cada navegacao so",
+    "gastaria rate limit da edge."
+   ],
+   "hooks": [
+    "useMapboxToken"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/hooks/useMediaQuery.ts": {
    "path": "src/hooks/useMediaQuery.ts",
    "lines": 19,
@@ -109749,6 +109851,40 @@
     "useFeatureFlags",
     "useFeature"
    ]
+  },
+  "src/lib/map/tileProvider.test.ts": {
+   "path": "src/lib/map/tileProvider.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "resolveTileSource",
+    "sem token cai no OSM, que nao cobra nem precisa de credencial",
+    "sem argumento nenhum tambem cai no OSM",
+    "token vazio ou so espaco nao gera URL quebrada",
+    "com token usa o Mapbox mantendo o formato {z}/{x}/{y} do OsmMap",
+    "token com caractere especial vai codificado, nao cru na query",
+    "token com espaco em volta e aparado antes de entrar na URL"
+   ]
+  },
+  "src/lib/map/tileProvider.ts": {
+   "path": "src/lib/map/tileProvider.ts",
+   "lines": 53,
+   "exports": [
+    "interface TileSource",
+    "interface TileSourceOptions",
+    "function resolveTileSource"
+   ],
+   "params": [
+    {
+     "name": "MAPBOX_TILESET",
+     "value": "\"mapbox/streets-v12\""
+    },
+    {
+     "name": "MAPBOX_TILE_SIZE",
+     "value": "512"
+    }
+   ],
+   "doc": "Fonte de tiles do mapa. O `OsmMap` desenha com qualquer servidor de tiles raster. Enquanto o projeto nao tem `MAPBOX_PUBLIC_TOKEN`, a fonte e o OSM, que e aberto e nao cobra. Com o token configurado, o mapa passa a usar o Mapbox sem nenhuma mudanca no componente: este modulo devolve a URL no mesmo f …"
   },
   "src/lib/mfa/mfaSimulator.ts": {
    "path": "src/lib/mfa/mfaSimulator.ts",
@@ -130952,10 +131088,23 @@
   }
  },
  "git": {
-  "sha": "13fc58aafb6df67429fdb64eb9e81c8de7ffbbf0",
+  "sha": "2d4566487d2b1f90f8f95917fd79e806d0f510e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "2d4566487",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(mapa): liga a infraestrutura Mapbox orfa num consumidor real (#873)",
+    "files": [
+     "src/components/geofence/GeofenceOccupancyMap.tsx",
+     "src/components/map/OsmMap.tsx",
+     "src/hooks/useMapboxToken.ts",
+     "src/lib/map/tileProvider.test.ts",
+     "src/lib/map/tileProvider.ts"
+    ]
+   },
    {
     "sha": "13fc58aaf",
     "date": "2026-12-24",
@@ -131293,15 +131442,6 @@
      "supabase/functions/sync-fonte-externa/contract_test.ts",
      "supabase/functions/sync-fonte-externa/index.ts"
     ]
-   },
-   {
-    "sha": "e23fae281",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): mede o particionamento no banco e recomenda encerrar (#836)",
-    "files": [
-     "docs/pendencias/2026-12-21-particionamento-medicao.md"
-    ]
    }
   ],
   "hot_files": [
@@ -131326,6 +131466,14 @@
     3
    ],
    [
+    "src/components/geofence/GeofenceOccupancyMap.tsx",
+    2
+   ],
+   [
+    "src/components/map/OsmMap.tsx",
+    2
+   ],
+   [
     "src/pages/EmployeeDetailPage.tsx",
     2
    ],
@@ -131342,15 +131490,23 @@
     2
    ],
    [
+    "src/hooks/useMapboxToken.ts",
+    1
+   ],
+   [
+    "src/lib/map/tileProvider.test.ts",
+    1
+   ],
+   [
+    "src/lib/map/tileProvider.ts",
+    1
+   ],
+   [
     "docs/resgate-bd-docker/133b9d452b36.sql",
     1
    ],
    [
     "docs/resgate-bd-docker/README.md",
-    1
-   ],
-   [
-    "src/components/geofence/GeofenceOccupancyMap.tsx",
     1
    ],
    [
@@ -131362,27 +131518,11 @@
     1
    ],
    [
-    "src/components/map/OsmMap.tsx",
-    1
-   ],
-   [
     "src/pages/GeofencingPage.tsx",
     1
    ],
    [
     ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    ".prettierignore",
-    1
-   ],
-   [
-    "helm/README.md",
-    1
-   ],
-   [
-    "helm/templates/NOTES.txt",
     1
    ]
   ]
