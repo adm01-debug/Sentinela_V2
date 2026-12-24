@@ -15,6 +15,7 @@ const baseState = {
   isLoading: false,
   error: null as Error | null,
   burnout: null,
+  attrition: null,
   analyzePatterns: vi.fn(),
   getPatternsByType: vi.fn(),
 };
@@ -134,5 +135,54 @@ describe("BehaviorPatternsPanel - burnout", () => {
     render(<BehaviorPatternsPanel />);
 
     expect(screen.queryByTestId("burnout-card")).not.toBeInTheDocument();
+  });
+  it("mostra o risco de saída quando o backend aponta sinal", () => {
+    mockHook.mockReturnValue({
+      ...baseState,
+      attrition: {
+        level: "high",
+        score: 70,
+        summary: "Risco alto de saída.",
+        signals: [
+          {
+            id: "engagement_drop",
+            label: "Queda de engajamento",
+            detail: "Produtividade caiu 22,0% entre a primeira e a segunda metade do período.",
+            weight: 45,
+          },
+          {
+            id: "absence",
+            label: "Afastamento da tela",
+            detail: "7 dias sem nenhuma atividade registrada.",
+            weight: 20,
+          },
+        ],
+      },
+    } as ReturnType<typeof useBehaviorPatterns>);
+
+    render(<BehaviorPatternsPanel employeeName="Maria Souza" />);
+
+    const card = screen.getByTestId("attrition-risk-card");
+    expect(card).toHaveAttribute("data-level", "high");
+    expect(screen.getByText("Risco de saída: Alto")).toBeInTheDocument();
+    expect(screen.getByText("70/100")).toBeInTheDocument();
+    expect(screen.getByText(/Queda de engajamento:/)).toBeInTheDocument();
+    expect(screen.getByText(/7 dias sem nenhuma atividade registrada/)).toBeInTheDocument();
+  });
+
+  it("não mostra o card de risco quando o nível é baixo", () => {
+    mockHook.mockReturnValue({
+      ...baseState,
+      attrition: {
+        level: "low",
+        score: 0,
+        summary: "Sem sinal de saída.",
+        signals: [],
+      },
+    } as ReturnType<typeof useBehaviorPatterns>);
+
+    render(<BehaviorPatternsPanel />);
+
+    expect(screen.queryByTestId("attrition-risk-card")).not.toBeInTheDocument();
   });
 });
