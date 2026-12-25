@@ -33,7 +33,9 @@ export class RouteErrorBoundary extends Component<Props, State> {
   }
 
   handleRetry = () => {
-    queryClient.clear();
+    // Limpa so o que ninguem esta usando: o menu e o topo continuam na tela e
+    // nao podem perder os dados que exibem.
+    queryClient.removeQueries({ type: 'inactive' });
     this.setState({ hasError: false, error: null, errorInfo: null });
   };
 
