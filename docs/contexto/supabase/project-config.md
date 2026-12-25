@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 2 |
+| branches | 3 |
 
 ```json
 {
@@ -19,6 +19,14 @@
     "walg_enabled": true
   },
   "branches": [
+    {
+      "git_branch": "claude/chore-pausa-expurgos-261225",
+      "id": "594ca42c-0053-4703-864b-0dfdfb6a717d",
+      "is_default": false,
+      "name": "claude/chore-pausa-expurgos-261225",
+      "persistent": false,
+      "status": "MIGRATIONS_FAILED"
+    },
     {
       "git_branch": "copilot/infra-deploy-nao-aplica-branch-221222-1840",
       "id": "30639580-c0c8-4e9e-bfb7-7ab72a3c4330",
