@@ -614,7 +614,7 @@
     },
     {
       "path": "src/pages/__tests__/Employees.test.tsx",
-      "sha256": "c4c904c55768531877bce3949ffbd128da33d44cd79a576479afbb8ec89c22d1"
+      "sha256": "23c6e9bc6312f01ca51fbb9ce49f6062883eb1e684b21495d5151828916d6d6a"
     },
     {
       "path": "src/pages/__tests__/Geofencing.test.tsx",
@@ -731,10 +731,6 @@
     {
       "path": "src/pages/dev/VerifyReportSimulatorPage.tsx",
       "sha256": "b085aa08697c7591370e45bc317bf7c2fae25f68b2541c14cda89be3d4bc11b4"
-    },
-    {
-      "path": "src/pages/EmployeesPage.tsx",
-      "sha256": "b4005f4f5f76c7cb26748243d5c65f7d35cb936b29fe99a6259ff4d5f03a57a0"
     },
     {
       "path": "src/pages/GeofenceViolationsPage.tsx",
@@ -6397,48 +6393,6 @@
       "spanHash": "9606ae0318582b8b41c12fdfc13b6216411ad36c89ba29264e9ff8161a5f907f",
       "lineHash": "9606ae0318582b8b41c12fdfc13b6216411ad36c89ba29264e9ff8161a5f907f",
       "contextHash": "29ed0a8d456837a7f69e6c4d120c0e33fcd387a85656713be19deaf740e81ded"
-    },
-    {
-      "file": "src/pages/EmployeesPage.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 10,
-      "endColumn": 37,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/hooks/useEmployeesPage`",
-      "spanHash": "e3b5e6f14d9291d2a831cd2181a5b29387dc05a754766da3e02eea0eca193fdd",
-      "lineHash": "e3b5e6f14d9291d2a831cd2181a5b29387dc05a754766da3e02eea0eca193fdd",
-      "contextHash": "51f93fb064b9dbb97f883c345b2aeb3f8a6658e2d96cb09af359086d8758596c"
-    },
-    {
-      "file": "src/pages/EmployeesPage.tsx",
-      "line": 103,
-      "column": 6,
-      "endLine": 103,
-      "endColumn": 17,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useMemo has a missing dependency: 'STATUS_LABELS'. Either include it or remove the dependency array.",
-      "spanHash": "73e55234f5a780d8012b280393c9b752271ceea9179f6900d30a25082901fe0f",
-      "lineHash": "8cc12076dd266eee2655d7127c20cba7e988745698f4918fe68b42d42234d146",
-      "contextHash": "b5c1b7f5ca66e9f33759248cf6d338d0ba6fac17dad737d2f40eebf6ed9b630f"
-    },
-    {
-      "file": "src/pages/EmployeesPage.tsx",
-      "line": 11,
-      "column": 1,
-      "endLine": 11,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react-router-dom` import should occur before import of `@/hooks/useEmployeesPage`",
-      "spanHash": "7d51bbacee6187e218310fe8dd35b8426e216419fab7a94027f809aaa2f26911",
-      "lineHash": "7d51bbacee6187e218310fe8dd35b8426e216419fab7a94027f809aaa2f26911",
-      "contextHash": "1e92c4160ac5b7320cec74977a3f919a2cb71eeba55d7d1040c56a84cd0086ea"
     },
     {
       "file": "src/pages/GeofenceViolationsPage.tsx",

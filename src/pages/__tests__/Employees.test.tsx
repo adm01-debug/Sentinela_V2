@@ -136,15 +136,18 @@ describe('EmployeesPage', () => {
     );
   };
 
-  it('renders correctly', () => {
+  it('renders correctly', async () => {
     renderEmployees();
     expect(screen.getByText('employees.title')).toBeInTheDocument();
     expect(screen.getByText('employees.addEmployee')).toBeInTheDocument();
     expect(screen.getByTestId('stats-cards')).toBeInTheDocument();
-    expect(screen.getByTestId('bar-chart')).toBeInTheDocument();
-    expect(screen.getByTestId('pie-chart')).toBeInTheDocument();
     expect(screen.getByTestId('employee-filters')).toBeInTheDocument();
     expect(screen.getByTestId('employee-table')).toBeInTheDocument();
+    // Os graficos comecam recolhidos para a lista aparecer na primeira tela (E070).
+    expect(screen.queryByTestId('bar-chart')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /graficos/i }));
+    expect(await screen.findByTestId('bar-chart')).toBeInTheDocument();
+    expect(screen.getByTestId('pie-chart')).toBeInTheDocument();
   });
 
   it('navigates to create page on button click', () => {
