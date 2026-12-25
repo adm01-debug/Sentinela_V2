@@ -55,11 +55,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { useViolationsPage, type ViolationStatus } from "@/hooks/useViolationsPage";
 import { PullToRefresh } from "@/components/ui/PullToRefresh";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { DataError } from "@/components/ui/DataState";
 import { TrendIndicator } from "@/components/ui/TrendIndicators";
 import { RichTextEditor } from "@/components/ui/RichTextEditor";
@@ -373,147 +369,153 @@ export default function ViolationsPage() {
             </CollapsibleTrigger>
           </div>
           <CollapsibleContent className="mt-3">
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium">Tendência (7 dias)</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="h-[180px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={dailyTrend} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
-                      <defs>
-                        <linearGradient id="violationGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor={colors.destructive} stopOpacity={0.3} />
-                          <stop offset="95%" stopColor={colors.destructive} stopOpacity={0} />
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                      <XAxis
-                        dataKey="date"
-                        tick={{ fill: colors.muted, fontSize: 11 }}
-                        stroke={colors.border}
-                      />
-                      <YAxis
-                        tick={{ fill: colors.muted, fontSize: 11 }}
-                        stroke={colors.border}
-                        allowDecimals={false}
-                      />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "hsl(var(--card))",
-                          border: "1px solid hsl(var(--border))",
-                          borderRadius: "8px",
-                        }}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="count"
-                        name="Violações"
-                        stroke={colors.destructive}
-                        fill="url(#violationGrad)"
-                        strokeWidth={2}
-                      />
-                    </AreaChart>
-                  </ResponsiveContainer>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium">Por Severidade</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="h-[180px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={severityChartData}
-                      margin={{ top: 5, right: 10, left: -20, bottom: 0 }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                      <XAxis
-                        dataKey="name"
-                        tick={{ fill: colors.muted, fontSize: 11 }}
-                        stroke={colors.border}
-                      />
-                      <YAxis
-                        tick={{ fill: colors.muted, fontSize: 11 }}
-                        stroke={colors.border}
-                        allowDecimals={false}
-                      />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "hsl(var(--card))",
-                          border: "1px solid hsl(var(--border))",
-                          borderRadius: "8px",
-                        }}
-                      />
-                      <Bar dataKey="value" name="Violações" radius={[4, 4, 0, 0]}>
-                        {severityChartData.map((d, i) => (
-                          <Cell key={i} fill={d.color} />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium">Por Status</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="h-[150px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={statusChartData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={35}
-                        outerRadius={55}
-                        paddingAngle={3}
-                        dataKey="value"
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Tendência (7 dias)</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-[180px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart
+                        data={dailyTrend}
+                        margin={{ top: 5, right: 10, left: -20, bottom: 0 }}
                       >
-                        {statusChartData.map((d, i) => (
-                          <Cell key={i} fill={d.color} />
-                        ))}
-                      </Pie>
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "hsl(var(--card))",
-                          border: "1px solid hsl(var(--border))",
-                          borderRadius: "8px",
-                        }}
-                      />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-                <div className="flex justify-center gap-3">
-                  {statusChartData.map((d) => (
-                    <div key={d.name} className="flex items-center gap-1.5 text-xs">
-                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: d.color }} />
-                      <span className="text-muted-foreground">{d.name}</span>
-                      <span className="font-medium">{d.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+                        <defs>
+                          <linearGradient id="violationGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor={colors.destructive} stopOpacity={0.3} />
+                            <stop offset="95%" stopColor={colors.destructive} stopOpacity={0} />
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
+                        <XAxis
+                          dataKey="date"
+                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          stroke={colors.border}
+                        />
+                        <YAxis
+                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          stroke={colors.border}
+                          allowDecimals={false}
+                        />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: "hsl(var(--card))",
+                            border: "1px solid hsl(var(--border))",
+                            borderRadius: "8px",
+                          }}
+                        />
+                        <Area
+                          type="monotone"
+                          dataKey="count"
+                          name="Violações"
+                          stroke={colors.destructive}
+                          fill="url(#violationGrad)"
+                          strokeWidth={2}
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
 
-            <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-medium">Por Funcionario</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="h-[180px]">
-                  <ViolationsByEmployeeChart violations={allViolations} />
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Por Severidade</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-[180px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        data={severityChartData}
+                        margin={{ top: 5, right: 10, left: -20, bottom: 0 }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
+                        <XAxis
+                          dataKey="name"
+                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          stroke={colors.border}
+                        />
+                        <YAxis
+                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          stroke={colors.border}
+                          allowDecimals={false}
+                        />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: "hsl(var(--card))",
+                            border: "1px solid hsl(var(--border))",
+                            borderRadius: "8px",
+                          }}
+                        />
+                        <Bar dataKey="value" name="Violações" radius={[4, 4, 0, 0]}>
+                          {severityChartData.map((d, i) => (
+                            <Cell key={i} fill={d.color} />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Por Status</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-[150px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={statusChartData}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={35}
+                          outerRadius={55}
+                          paddingAngle={3}
+                          dataKey="value"
+                        >
+                          {statusChartData.map((d, i) => (
+                            <Cell key={i} fill={d.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: "hsl(var(--card))",
+                            border: "1px solid hsl(var(--border))",
+                            borderRadius: "8px",
+                          }}
+                        />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="flex justify-center gap-3">
+                    {statusChartData.map((d) => (
+                      <div key={d.name} className="flex items-center gap-1.5 text-xs">
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: d.color }}
+                        />
+                        <span className="text-muted-foreground">{d.name}</span>
+                        <span className="font-medium">{d.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Por Funcionario</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-[180px]">
+                    <ViolationsByEmployeeChart violations={allViolations} />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </CollapsibleContent>
         </Collapsible>
 
@@ -612,7 +614,10 @@ export default function ViolationsPage() {
             </div>
             <div className="divide-y">
               {violations.map((violation) => (
-                <div key={violation.id} className="flex items-center justify-between px-4 py-2 transition-colors hover:bg-muted/40">
+                <div
+                  key={violation.id}
+                  className="hover:bg-muted/40 flex items-center justify-between px-4 py-2 transition-colors"
+                >
                   <div className="flex flex-1 items-center gap-4">
                     <Checkbox
                       checked={isViolationSelected(violation.id)}
