@@ -46,9 +46,9 @@ const ENDERECO_COM_QUERY = /((?:https?:\/\/|\/)[^\s"'?#]*)[?#][^\s"']*/g;
 const ARQUIVO_NO_STORAGE =
   /(\/storage\/v1\/(?:render\/image|object)\/(?:(?:public|sign|authenticated|upload\/sign)\/)?[^/\s"'?#]+\/)[^\s"'?#]+/g;
 /** Texto visível copiado pela trilha de clique e pelos spans de interação. */
-const ATRIBUTO_DE_ELEMENTO = /\[(aria-label|title|alt|name)="[^"]*"\]/g;
+const ATRIBUTO_DE_ELEMENTO = /\[(aria-label|title|alt|name)="[\s\S]*?"\]/g;
 /** `Failing row contains (...)` do Postgres traz a linha inteira do cadastro. */
-const LINHA_DO_POSTGRES = /(Failing row contains )\(.*\)/g;
+const LINHA_DO_POSTGRES = /(Failing row contains )\([\s\S]*\)/g;
 /** Campo cujo valor é segredo, tenha o formato que tiver. */
 const CHAVE_DE_SEGREDO = /token|secret|senha|password|authorization|api[-_]?key|cookie/i;
 
@@ -76,7 +76,7 @@ export function mascararValor(valor: unknown, profundidade = 0): unknown {
   const saida: Record<string, unknown> = {};
   for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) {
     saida[chave] =
-      CHAVE_DE_SEGREDO.test(chave) && typeof item === "string"
+      CHAVE_DE_SEGREDO.test(chave) && item != null
         ? "[segredo]"
         : mascararValor(item, profundidade + 1);
   }
@@ -93,8 +93,8 @@ export function semQueryString(url: string): string {
   return corte === -1 ? url : url.slice(0, corte);
 }
 
-/** Atributos de span que carregam só a query string, o fragmento ou dado do usuário além do id. */
-const ATRIBUTOS_DESCARTADOS = /(^|\.)(query|fragment)$|^user\.(?!id$)/;
+/** Atributos de span com query, fragmento, Referer ou dado do usuário além do id. */
+const ATRIBUTOS_DESCARTADOS = /(^|\.)(query|fragment|referer)$|^user\.(?!id$)/;
 /** Atributos de span que carregam um endereço. */
 const ATRIBUTOS_DE_ENDERECO = /(^|\.)(url|full|target|route|path|name|description)$|url/i;
 
@@ -196,6 +196,13 @@ export function limparEvento(evento: ErrorEvent): ErrorEvent {
       if (quadro.filename) quadro.filename = limparTexto(quadro.filename);
       if (quadro.abs_path) quadro.abs_path = limparTexto(quadro.abs_path);
     }
+  }
+  // Objeto lançado como erro (ex.: resposta do banco) vem inteiro em
+  // `__serialized__`, com a linha do cadastro junto: só código e mensagem saem.
+  const serializado = evento.extra?.__serialized__;
+  if (evento.extra && serializado !== undefined) {
+    const { code, message } = Object(serializado) as { code?: unknown; message?: unknown };
+    evento.extra.__serialized__ = { code, message };
   }
   if (evento.extra) evento.extra = mascararValor(evento.extra) as typeof evento.extra;
   if (evento.contexts) evento.contexts = mascararValor(evento.contexts) as typeof evento.contexts;
