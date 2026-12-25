@@ -162,7 +162,10 @@ zero divergencia nas duas direcoes.
   `notify-dispute-decision` e `live-view-agent`. Ou seja, o pendente e
   **credencial de terceiro** (dominio Resend, workspace Slack, conta Mapbox,
   projeto Firebase, servidor TURN), nao codigo: so o dono pode contratar/emitir.
-  `get-mapbox-token` fica fora do caminho do app — o front nunca chama essa funcao.
+  `get-mapbox-token` **saiu desta lista em 24/12/2026**: o mapa de geofence
+  (`GeofencingPage.tsx:284` → `GeofenceOccupancyMap.tsx:50`) já chama a função, e
+  sem o token o mapa cai no OSM funcionando (`src/lib/map/tileProvider.ts:35`).
+  Falta a credencial, não o código.
 
 - ~~Anon key legada (JWT) embutida inline nos comandos de `cron.job`~~ **CORRIGIDO
   em 12/12/2026** pela migration `20261212233000_cron_secrets_fora_do_job.sql`.
@@ -1418,6 +1421,15 @@ nao e lacuna: a `SessionRecordingsPage` ja tem player proprio (`RecordingPlayer.
 | token Vercel scope juca1          | obsoleto    | `deploy.yml:3-20` - producao sai da integracao Vercel <-> GitHub; o job so verifica o deployment do commit                                |
 | workflow Deploy (Sicoob)          | obsoleto    | arquivo nao existe no repo; runs orfas de branch deletada                                                                                 |
 | `MAPBOX_PUBLIC_TOKEN` em producao | sem impacto | nenhuma tela renderiza mapa: `useMapbox`/`useMapboxToken` sem chamador, `mapbox-gl` fora do `package.json`                                |
+
+> **Corrigido em 24/12/2026.** A linha acima deixou de valer: `useMapboxToken`
+> tem consumidor (`src/components/geofence/GeofenceOccupancyMap.tsx:50`, montado
+> por `GeofencingPage.tsx:284`), `resolveTileSource` escolhe Mapbox quando há
+> token e **cai no OSM quando não há** (`src/lib/map/tileProvider.ts:35`), e a CSP
+> já libera `api.mapbox.com` (`src/lib/securityHeaders.ts:44`). Ou seja, sem a
+> variável o mapa funciona com tiles do OSM; com a variável, passa a usar Mapbox
+> sem mudar código. O que falta é só a credencial (`MAPBOX_PUBLIC_TOKEN`), não
+> integração.
 
 ## Atualizacao 13/12/2026 (7) - replay das migrations zerado (#614/#615)
 
