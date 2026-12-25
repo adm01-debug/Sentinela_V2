@@ -750,7 +750,7 @@
     },
     {
       "path": "src/pages/ViolationsPage.tsx",
-      "sha256": "93c60d4ae08790b41397cde2e9f379687f0f194a835a3389991d52d404420c9c"
+      "sha256": "5778c0f156d5a9a635c5912a1d743a2ab412e56ed3718c26f39277e4d8bcbc88"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -6626,9 +6626,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 669,
+      "line": 696,
       "column": 21,
-      "endLine": 669,
+      "endLine": 696,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6640,9 +6640,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 673,
+      "line": 700,
       "column": 21,
-      "endLine": 673,
+      "endLine": 700,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6654,9 +6654,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 679,
+      "line": 706,
       "column": 21,
-      "endLine": 679,
+      "endLine": 706,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6668,9 +6668,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 688,
+      "line": 715,
       "column": 21,
-      "endLine": 688,
+      "endLine": 715,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6682,9 +6682,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 695,
+      "line": 722,
       "column": 21,
-      "endLine": 695,
+      "endLine": 722,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6696,9 +6696,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 703,
+      "line": 730,
       "column": 21,
-      "endLine": 703,
+      "endLine": 730,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6710,9 +6710,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 708,
+      "line": 735,
       "column": 23,
-      "endLine": 708,
+      "endLine": 735,
       "endColumn": 72,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
