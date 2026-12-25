@@ -446,40 +446,38 @@ function AttendancePage() {
             </Card>
           </div>
         </CollapsibleContent>
-      </Collapsible>
-
-      {/* Filters */}
-      <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
         <div className="flex flex-wrap items-center gap-2">
-          <SearchInput
-            placeholder="Buscar funcionário..."
-            value={search}
-            onChange={setSearch}
-            className="max-w-md flex-1"
-          />
-          <Select value={dateRange} onValueChange={setDateRange}>
-            <SelectTrigger className="h-9 w-36">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="week">Última Semana</SelectItem>
-              <SelectItem value="month">Este Mês</SelectItem>
-              <SelectItem value="30days">30 Dias</SelectItem>
-            </SelectContent>
-          </Select>
-          <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="h-9 w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Todos Status</SelectItem>
-              {Object.entries(statusConfig).map(([key, cfg]) => (
-                <SelectItem key={key} value={key}>
-                  {cfg.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <div className="flex flex-wrap gap-4">
+            <SearchInput
+              placeholder="Buscar funcionário..."
+              value={search}
+              onChange={setSearch}
+              className="max-w-md flex-1"
+            />
+            <Select value={dateRange} onValueChange={setDateRange}>
+              <SelectTrigger className="h-9 w-36">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="week">Última Semana</SelectItem>
+                <SelectItem value="month">Este Mês</SelectItem>
+                <SelectItem value="30days">30 Dias</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="h-9 w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todos Status</SelectItem>
+                {Object.entries(statusConfig).map(([key, cfg]) => (
+                  <SelectItem key={key} value={key}>
+                    {cfg.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
           <CollapsibleTrigger asChild>
             <Button variant="outline" className="h-9">
               <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
