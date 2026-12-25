@@ -38,7 +38,6 @@ function PageLayoutComponent({
   title,
   subtitle,
   actions,
-  breadcrumbs = true,
   className,
   contentClassName,
   loading = false,
