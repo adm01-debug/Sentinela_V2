@@ -29,13 +29,14 @@ Nenhum dos três defeitos — espaço vazio, quebra, elemento fora de proporçã
 | Número único       | `text-3xl` + `tabular-nums` | 28 / 34         | 700                              | −0,01em  | só quando a tela tem **um** número principal (nota, saldo)             |
 
 - **Por que 22 e não 24 no título:** já é o tamanho de 105 dos 113 títulos de página medidos e está dentro da faixa 20–24. Mudar não traria ganho.
-- **Por que o corpo sobe de 13 para 14:** hoje `--text-sm` vale 0,8125rem (13 px). É uma linha em `src/index.css` e alcança as 835 ocorrências de `text-sm`.
+- **Por que o corpo sobe de 13 para 14:** hoje `--text-sm` vale 0,8125rem (13 px). É uma linha em `src/index.css` e alcança as 865 ocorrências de `text-sm`.
 - **Por que `text-base` sobe de 14 para 16:** sem isso, corpo e título de card ficariam do mesmo tamanho. É também o mínimo do campo no celular.
 - `text-xl` (21 usos) sai: fica entre 18 e 22 sem função própria. Vira `text-lg`.
 - `text-4xl` (36) e `text-5xl` (48) só em vitrine. Tela de trabalho para em 28.
 - Nada abaixo de 12 px, nem em eixo de gráfico. PDF gerado fica fora desta regra.
 - Tamanho não cresce com a largura da tela: sem `md:text-3xl` em tela de trabalho.
 - Peso: 400, 500, 600 e 700. `font-black` não existe no padrão.
+- Altura de linha dos títulos de 16 e 18 px: 1,5 e 1,44, acima da faixa de 1,1 a 1,3 pedida. É exceção consciente: o mesmo tamanho de letra também serve a texto corrido e a campo no celular.
 - Linha de leitura entre 50 e 75 caracteres (`max-w-prose` em texto corrido).
 
 ### A3. Trabalho × vitrine
@@ -81,7 +82,7 @@ Grade de 4 px. Escala: **4 · 8 · 12 · 16 · 24 · 32 · 48 · 64** (classes `
 | `border`       | 1 px, `--border` | divisória e card               |
 | `border-input` | 1 px, `--input`  | campo e botão de contorno      |
 
-Camadas (z-index): `z-sticky` 30 · `z-nav` 40 · `z-dropdown` 50 (reservado) · `z-modal` 60 · `z-popover` 70 (menu, lista de escolha e calendário, para abrirem por cima da janela) · `z-toast` 80 · `z-tooltip` 90. Substituem `z-10/20/30/40/50/[100]/[9999]`.
+Camadas (z-index): `z-sticky` 30 · `z-nav` 40 · `z-dropdown` 50 (reservado) · `z-modal` 60 · `z-popover` 70 (menu, lista de escolha e calendário, para abrirem por cima da janela) · `z-toast` 80 · `z-tooltip` 90. Substituem `z-30/40/50/[100]/[9999]`; `z-10` fica só para uso local e `z-20` vira `z-10`.
 
 ### A7. Controles
 
@@ -189,18 +190,18 @@ Aplicação sem trocar classe nas telas: o Tailwind 4 lê `--text-color-*` antes
 
 ### B3. Correções de par (mesma regra que o âmbar já segue: texto escuro sobre cor clara)
 
-| Token                               | De            | Para          | Contraste                 |
-| ----------------------------------- | ------------- | ------------- | ------------------------- |
-| `--success-foreground` (claro)      | `0 0% 100%`   | `152 69% 7%`  | 3,21 → 5,43               |
-| `--info-foreground` (claro)         | `0 0% 100%`   | `199 89% 10%` | 2,85 → 5,79               |
-| `--destructive-foreground` (escuro) | `220 14% 93%` | `222 22% 8%`  | 3,43 → 4,61               |
-| `--input` (claro)                   | `220 13% 87%` | `220 13% 55%` | 1,37 → 3,60 no card       |
-| `--input` (escuro)                  | `222 16% 18%` | `222 12% 42%` | 1,23 → 3,03 no card       |
-| `--sidebar-muted` (claro)           | `220 15% 40%` | `220 15% 57%` | 2,88 → 4,55 no item ativo |
-| `--sidebar-muted` (escuro)          | `220 12% 45%` | `220 12% 55%` | 3,78 → 4,62 no item ativo |
-| `--sidebar-primary` (claro)         | `243 75% 65%` | `243 75% 73%` | 3,34 → 4,68 no item ativo |
-| `--sidebar-primary` (escuro)        | `243 75% 68%` | `243 75% 70%` | 4,18 → 4,61 no item ativo |
-| `--sidebar-group-label` (escuro)    | `220 12% 50%` | `220 12% 55%` | 4,50 → 5,40               |
+| Token                               | De            | Para          | Contraste                    |
+| ----------------------------------- | ------------- | ------------- | ---------------------------- |
+| `--success-foreground` (claro)      | `0 0% 100%`   | `152 69% 7%`  | 3,21 → 5,43                  |
+| `--info-foreground` (claro)         | `0 0% 100%`   | `199 89% 10%` | 2,85 → 5,79                  |
+| `--destructive-foreground` (escuro) | `220 14% 93%` | `222 22% 8%`  | 3,43 → 4,61                  |
+| `--input` (claro)                   | `220 13% 87%` | `220 13% 55%` | 1,37 → 3,60 no card          |
+| `--input` (escuro)                  | `222 16% 18%` | `222 12% 42%` | 1,23 → 3,03 no card          |
+| `--sidebar-muted` (claro)           | `220 15% 40%` | `220 15% 57%` | 2,88 → 5,30 no fundo do menu |
+| `--sidebar-muted` (escuro)          | `220 12% 45%` | `220 12% 55%` | 3,78 → 5,40 no fundo do menu |
+| `--sidebar-primary` (claro)         | `243 75% 65%` | `243 75% 73%` | 3,34 → 4,68 no item ativo    |
+| `--sidebar-primary` (escuro)        | `243 75% 68%` | `243 75% 70%` | 4,18 → 4,61 no item ativo    |
+| `--sidebar-group-label` (escuro)    | `220 12% 50%` | `220 12% 55%` | 4,50 → 5,40                  |
 
 ### B4. Significado das cores
 
@@ -246,14 +247,14 @@ Contagem de 23/12, no commit `c04958b3`; a `main` de 24/12 soma cerca de 4% a ma
 
 ### C2. Cor
 
-| Valor atual                      | Usos | Vira                     |
-| -------------------------------- | ---: | ------------------------ |
-| green-_, emerald-_ (paleta crua) |   89 | `success`                |
-| `red-*`                          |   53 | `destructive`            |
-| amber-_, yellow-_, orange-*      |   98 | `warning`                |
-| blue-_, sky-_                    |   30 | `info`                   |
-| `purple-*`                       |   16 | `accent`                 |
-| gray-_, slate-_                  |    8 | muted / muted-foreground |
+| Valor atual                          | Usos | Vira                     |
+| ------------------------------------ | ---: | ------------------------ |
+| `green-*`, `emerald-*` (paleta crua) |   89 | `success`                |
+| `red-*`                              |   53 | `destructive`            |
+| `amber-*`, `yellow-*`, `orange-*`    |   98 | `warning`                |
+| `blue-*`, `sky-*`                    |   30 | `info`                   |
+| `purple-*`                           |   16 | `accent`                 |
+| `gray-*`, `slate-*`                  |    8 | muted / muted-foreground |
 
 ### C3. Espaço e altura
 
