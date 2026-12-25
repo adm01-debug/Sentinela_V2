@@ -98,11 +98,11 @@ function EmployeeTableComponent({
         width: "250px",
         render: (employee) => (
           <div className="flex items-center gap-3">
-            <Avatar className="h-8 w-8">
+            <Avatar className="h-7 w-7">
               <AvatarImage src={employee.avatar_url || undefined} />
               <AvatarFallback className="text-xs">{getInitials(employee.name)}</AvatarFallback>
             </Avatar>
-            <div className="min-w-0">
+            <div className="min-w-0 leading-4">
               <Link
                 to={`/employees/${employee.id}`}
                 className="hover:text-primary truncate font-medium hover:underline"
@@ -124,7 +124,7 @@ function EmployeeTableComponent({
         header: t("employees.email"),
         width: "200px",
         render: (employee) => (
-          <div className="min-w-0 space-y-0.5">
+          <div className="min-w-0 space-y-0.5 leading-4">
             {employee.email && (
               <p className="flex items-center gap-1 truncate text-sm">
                 <Mail className="text-muted-foreground h-3 w-3 flex-shrink-0" />
@@ -362,7 +362,7 @@ function EmployeeTableComponent({
         <VirtualizedTable
           data={employees}
           columns={columns}
-          rowHeight={64}
+          rowHeight={40}
           containerHeight={500}
           keyExtractor={(employee) => employee.id}
           emptyMessage={t("employees.noEmployees")}
@@ -382,7 +382,7 @@ function EmployeeTableComponent({
               {columns.map((column) => (
                 <TableHead
                   key={column.key}
-                  className={cn("h-12", column.className)}
+                  className={cn("h-10", column.className)}
                   style={{ width: column.width || "auto" }}
                 >
                   {column.header}
@@ -392,11 +392,11 @@ function EmployeeTableComponent({
           </TableHeader>
           <TableBody>
             {employees.map((employee, index) => (
-              <TableRow key={employee.id} className="h-16">
+              <TableRow key={employee.id} className="h-10">
                 {columns.map((column) => (
                   <TableCell
                     key={column.key}
-                    className={cn(column.className)}
+                    className={cn("py-1", column.className)}
                     style={{ width: column.width || "auto" }}
                   >
                     {column.render(employee, index)}
