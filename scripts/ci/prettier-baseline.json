@@ -443,7 +443,6 @@
     "src/pages/__tests__/AuditLog.test.tsx",
     "src/pages/__tests__/Auth.test.tsx",
     "src/pages/__tests__/Dashboard.test.tsx",
-    "src/pages/__tests__/Devices.test.tsx",
     "src/pages/__tests__/Employees.test.tsx",
     "src/pages/__tests__/Geofencing.test.tsx",
     "src/pages/ActivityDetailPage.tsx",
