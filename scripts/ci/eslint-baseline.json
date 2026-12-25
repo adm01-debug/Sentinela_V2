@@ -638,7 +638,7 @@
     },
     {
       "path": "src/pages/__tests__/ForgotPassword.test.tsx",
-      "sha256": "4efa508376c42a5009c524f86b7ae75cb3c03339ce2bd2dbb8290fd2108b1b90"
+      "sha256": "16276aa7ecc1d5523a6e6efb5ce9ba9894c9a2db40379bb99a208cf1bcd25048"
     },
     {
       "path": "src/pages/__tests__/Geofencing.test.tsx",
@@ -5542,17 +5542,17 @@
     },
     {
       "file": "src/pages/__tests__/ForgotPassword.test.tsx",
-      "line": 62,
-      "column": 10,
-      "endLine": 62,
-      "endColumn": 13,
+      "line": 58,
+      "column": 99,
+      "endLine": 58,
+      "endColumn": 102,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
       "messageId": "unexpectedAny",
       "message": "Unexpected any. Specify a different type.",
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "954a1cf68b648e6b61733bee270e665d518a56aa0e27a14bdb9d3d35e1d40c50",
-      "contextHash": "e17b34214ec6cea2a178ccb7fafd113894932f089a34484977a4a9c155895d79"
+      "lineHash": "53a658f07d6177167392785176658c7594cb98a55ec50bde0f6f88d69b5f31c9",
+      "contextHash": "a3329404d55e7aac5606c440762734cff7ca0772715a011fabad806125f6205b"
     },
     {
       "file": "src/pages/__tests__/Geofencing.test.tsx",
