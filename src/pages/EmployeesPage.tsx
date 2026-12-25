@@ -102,6 +102,8 @@ export const EmployeesPage = () => {
       name: STATUS_LABELS[name] ?? name,
       value,
     }));
+    // STATUS_LABELS e um mapa literal: recriado a cada render, mas com os mesmos valores.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [employees]);
 
   const PIE_COLORS = [
