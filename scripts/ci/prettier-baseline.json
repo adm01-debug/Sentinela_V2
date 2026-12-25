@@ -469,7 +469,6 @@
     "src/pages/AnalyticsPage.tsx",
     "src/pages/AnalyticsProductivityPage.tsx",
     "src/pages/AnalyticsTrendsPage.tsx",
-    "src/pages/AttendancePage.tsx",
     "src/pages/AuditLogPage.tsx",
     "src/pages/CustomReportsPage.tsx",
     "src/pages/dashboard/DashboardCards.tsx",

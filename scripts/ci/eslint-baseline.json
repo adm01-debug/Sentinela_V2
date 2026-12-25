@@ -701,10 +701,6 @@
       "sha256": "dcb8a8e2746d32b1fa35006b90e8f94d3442c0f93847b9aef6102efdce0b03ab"
     },
     {
-      "path": "src/pages/AttendancePage.tsx",
-      "sha256": "336097df799d03522c3eea84a48812cb919b061a489cc1f2502b95ff2583d185"
-    },
-    {
       "path": "src/pages/AuditLogPage.tsx",
       "sha256": "9ad6823dcdb707d16224c2a696bb2924eb463a256fe078ce2b01cc9c9c6a524d"
     },
@@ -746,7 +742,7 @@
     },
     {
       "path": "src/pages/ViolationsPage.tsx",
-      "sha256": "5778c0f156d5a9a635c5912a1d743a2ab412e56ed3718c26f39277e4d8bcbc88"
+      "sha256": "744c24135c565a702f0cb4ebac77c115b8aeb0699f9f18317a82952224a3aedf"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -6243,20 +6239,6 @@
       "contextHash": "39655e15d3e307bfba179ad91c26fb3f36123b409021181bb63b5bfa411fb895"
     },
     {
-      "file": "src/pages/AttendancePage.tsx",
-      "line": 95,
-      "column": 9,
-      "endLine": 104,
-      "endColumn": 4,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'stats' object makes the dependencies of useMemo Hook (at line 128) change on every render. To fix this, wrap the initialization of 'stats' in its own useMemo() Hook.",
-      "spanHash": "d8c5e61bca4556ddf8c2cd56db3c987cd79ecf71ece556a0c15f6a484a26ddcb",
-      "lineHash": "1c5f946a1a09bc3faf195f4027f8a430f37fa284f5445d31f0207105584d681d",
-      "contextHash": "508e8c9b597cf304cfca1e96e1fd3d214ae0479808f0bd3a98a421f1317fb18d"
-    },
-    {
       "file": "src/pages/AuditLogPage.tsx",
       "line": 89,
       "column": 26,
@@ -6608,9 +6590,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 696,
+      "line": 705,
       "column": 21,
-      "endLine": 696,
+      "endLine": 705,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6622,9 +6604,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 700,
+      "line": 709,
       "column": 21,
-      "endLine": 700,
+      "endLine": 709,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6633,20 +6615,6 @@
       "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
       "lineHash": "f29147e008eb728e888fc9cd3c46b6ae2aea5d0e8da819e286ccb63e530a7f2e",
       "contextHash": "bcecdf33dcf55bea1488912dc819db1c10d4fe2f2610eb330a03c8171289d7ac"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 706,
-      "column": 21,
-      "endLine": 706,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "5c1fe95ceccf70ebc5d620668c67bd3dc3dffe99d03e3a6f64c1a554d1ec84bb",
-      "contextHash": "16b2f77047a8a4744da4ae932248f102a7c164a6d9a119bf537340d8e6eb939d"
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
@@ -6659,14 +6627,28 @@
       "messageId": null,
       "message": "A form label must be associated with a control.",
       "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
+      "lineHash": "5c1fe95ceccf70ebc5d620668c67bd3dc3dffe99d03e3a6f64c1a554d1ec84bb",
+      "contextHash": "16b2f77047a8a4744da4ae932248f102a7c164a6d9a119bf537340d8e6eb939d"
+    },
+    {
+      "file": "src/pages/ViolationsPage.tsx",
+      "line": 724,
+      "column": 21,
+      "endLine": 724,
+      "endColumn": 70,
+      "severity": 2,
+      "ruleId": "jsx-a11y/label-has-associated-control",
+      "messageId": null,
+      "message": "A form label must be associated with a control.",
+      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
       "lineHash": "fe7f6bb354289ef1ad80fd50e967163140419048d6f0559a49b5d8e86a955f29",
       "contextHash": "73df05749b2a906100914e09662d006524bcb5f4b77ba3fddfc93239e091932d"
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 722,
+      "line": 731,
       "column": 21,
-      "endLine": 722,
+      "endLine": 731,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6678,9 +6660,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 730,
+      "line": 739,
       "column": 21,
-      "endLine": 730,
+      "endLine": 739,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6692,9 +6674,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 735,
+      "line": 744,
       "column": 23,
-      "endLine": 735,
+      "endLine": 744,
       "endColumn": 72,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
