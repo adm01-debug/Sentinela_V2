@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0ce81108c9785606916e012d3d2647cdcc162c03",
+  "sha": "a85d36ab36035e66bb6db075a80b475d2280df23",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-25 01:24 UTC",
+  "generated_at": "2026-12-25 01:49 UTC",
   "files_total": 2490,
   "code_files": 1839,
   "code_lines": 273414
@@ -140364,10 +140364,19 @@
   }
  },
  "git": {
-  "sha": "0ce81108c9785606916e012d3d2647cdcc162c03",
+  "sha": "a85d36ab36035e66bb6db075a80b475d2280df23",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "a85d36ab3",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "docs(gap): P3 registra o que ja foi entregue (AFF4-Lite, sentimento, coaching) (#880)",
+    "files": [
+     "docs/GAP_ANALYSIS_ENTERPRISE.md"
+    ]
+   },
    {
     "sha": "0ce81108c",
     "date": "2026-12-24",
@@ -141337,19 +141346,13 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "a72d3be22",
-    "date": "2026-12-22",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump github/codeql-action/init from 4.39.6 to 4.39.7 (#823)",
-    "files": [
-     ".github/workflows/security-scan.yml",
-     ".github/workflows/security.yml"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    6
+   ],
    [
     "src/integrations/supabase/types.ts",
     6
@@ -141364,10 +141367,6 @@
    ],
    [
     "src/routes/AppRoutes.tsx",
-    5
-   ],
-   [
-    "docs/GAP_ANALYSIS_ENTERPRISE.md",
     5
    ],
    [
@@ -141419,15 +141418,15 @@
     2
    ],
    [
-    ".github/workflows/security-scan.yml",
-    2
-   ],
-   [
-    ".github/workflows/security.yml",
-    2
-   ],
-   [
     "src/hooks/useEdrConsole.ts",
+    1
+   ],
+   [
+    "src/pages/admin/EdrConsolesPage.tsx",
+    1
+   ],
+   [
+    "src/test/edr-wiring.test.ts",
     1
    ]
   ]
