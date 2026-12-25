@@ -136,7 +136,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E072 — Trazer a lista de violações para a primeira tela (A/M)
 - [ ] E073 — Ocupar a coluna vazia da violação e subir as ações com um só botão principal (A/M)
 - [ ] E074 — Subir a tabela de Atividades, recolher gráficos e mostrar data e funcionário (A/M)
-- [ ] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
+- [x] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
 - [ ] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
 - [ ] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
 - [ ] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
@@ -1286,7 +1286,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'pt-4 text-center|text-xl|mt-8' src/pages/MonitoringPage.tsx` deve dar 0 (hoje 9); `grep -c '<CollapsibleTrigger' src/pages/MonitoringPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 o primeiro cartão de funcionário começa em y ≤ 360 (hoje cerca de 913); o botão Gráficos abre e fecha o painel do leitor e os dois gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E049
-- Status: [ ]
+- Status: [x]
 
 ### E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos
 
