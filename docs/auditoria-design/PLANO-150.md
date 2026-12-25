@@ -139,7 +139,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
 - [ ] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
 - [ ] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
-- [ ] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
+- [x] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
 - [ ] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
 - [ ] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
 - [ ] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
@@ -1328,7 +1328,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'p-4 text-center' src/pages/AttendancePage.tsx` deve dar 0 (hoje 6); `grep -c '<CollapsibleTrigger' src/pages/AttendancePage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 8 linhas inteiras; nenhum número sai do cartão; o botão Gráficos abre e fecha os três gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
 
 ### E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado
 
