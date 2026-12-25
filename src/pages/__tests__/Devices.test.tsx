@@ -88,10 +88,14 @@ describe('DevicesPage', () => {
     expect(screen.getByText('Work Laptop')).toBeInTheDocument();
   });
 
-  it('renders stats and charts', () => {
+  it('renders stats and reveals charts from the Graficos button', () => {
     renderDevices();
     expect(screen.getByText('Total')).toBeInTheDocument();
-    // We can have multiple pie charts, so getAllByTestId
+    // Os graficos comecam recolhidos para caber mais dispositivos na primeira tela (E076).
+    expect(screen.queryByTestId('pie-chart')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /gr.a?ficos/i }));
+
     const pieCharts = screen.getAllByTestId('pie-chart');
     expect(pieCharts.length).toBeGreaterThan(0);
     expect(screen.getByTestId('bar-chart')).toBeInTheDocument();

@@ -331,40 +331,42 @@ export default function DevicesPage() {
       </Collapsible>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-2">
-        <SearchInput
-          value={filters.search}
-          onChange={(value) => handleFilterChange("search", value)}
-          placeholder="Buscar por nome ou IP..."
-          className="min-w-[200px] flex-1"
-        />
-        <Select value={filters.type} onValueChange={(v) => handleFilterChange("type", v)}>
-          <SelectTrigger className="h-9 w-[140px]">
-            <SelectValue placeholder="Tipo" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Todos</SelectItem>
-            <SelectItem value="desktop">Desktop</SelectItem>
-            <SelectItem value="mobile">Mobile</SelectItem>
-            <SelectItem value="tablet">Tablet</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select value={filters.status} onValueChange={(v) => handleFilterChange("status", v)}>
-          <SelectTrigger className="h-9 w-[140px]">
-            <SelectValue placeholder="Status" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Todos</SelectItem>
-            <SelectItem value="active">Ativos</SelectItem>
-            <SelectItem value="inactive">Inativos</SelectItem>
-          </SelectContent>
-        </Select>
-        <CollapsibleTrigger asChild>
-          <Button variant="outline" className="h-9">
-            <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
-          </Button>
-        </CollapsibleTrigger>
-      </div>
+      <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
+        <div className="flex flex-wrap items-center gap-2">
+          <SearchInput
+            value={filters.search}
+            onChange={(value) => handleFilterChange("search", value)}
+            placeholder="Buscar por nome ou IP..."
+            className="min-w-[200px] flex-1"
+          />
+          <Select value={filters.type} onValueChange={(v) => handleFilterChange("type", v)}>
+            <SelectTrigger className="h-9 w-[140px]">
+              <SelectValue placeholder="Tipo" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos</SelectItem>
+              <SelectItem value="desktop">Desktop</SelectItem>
+              <SelectItem value="mobile">Mobile</SelectItem>
+              <SelectItem value="tablet">Tablet</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={filters.status} onValueChange={(v) => handleFilterChange("status", v)}>
+            <SelectTrigger className="h-9 w-[140px]">
+              <SelectValue placeholder="Status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos</SelectItem>
+              <SelectItem value="active">Ativos</SelectItem>
+              <SelectItem value="inactive">Inativos</SelectItem>
+            </SelectContent>
+          </Select>
+          <CollapsibleTrigger asChild>
+            <Button variant="outline" className="h-9">
+              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
+            </Button>
+          </CollapsibleTrigger>
+        </div>
+      </Collapsible>
 
       {/* Devices Table */}
       {devices.length === 0 ? (
@@ -407,7 +409,6 @@ export default function DevicesPage() {
                         <User className="h-3 w-3" />
                         {(device as { employee?: { name: string } }).employee?.name}
                       </span>
-                      )}
                     </div>
                   </div>
                 </div>
