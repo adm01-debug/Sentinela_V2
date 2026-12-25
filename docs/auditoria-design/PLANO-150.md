@@ -1,8 +1,8 @@
 # Plano de 150 etapas de refinamento de design — Sentinela V2
 
-**Total: 150 etapas** escolhidas entre 561 achados com evidência. Cada etapa é uma mudança pequena, com PR própria. Nada muda de lugar, de fluxo ou de identidade: só tamanho, espaço, cor, texto, estado e acabamento. A coluna "Depende de" diz o que precisa entrar antes.
+**Total: 150 etapas** escolhidas entre 578 achados com evidência. Cada etapa é uma mudança pequena, com PR própria. Nada muda de lugar, de fluxo ou de identidade: só tamanho, espaço, cor, texto, estado e acabamento. A coluna "Depende de" diz o que precisa entrar antes.
 
-Tipos: Correção 85 · Padronização 30 · Ajuste 35. Impacto: alto 119 · médio 30 · baixo 1. Esforço: pequeno 75 · médio 72 · grande 3.
+Tipos: Correção 85 · Padronização 30 · Ajuste 35. Impacto: alto 119 · médio 30 · baixo 1. Esforço: pequeno 74 · médio 73 · grande 3.
 
 Base medida: commit `c04958b3`, o mesmo que estava em produção em 23/12/2026. Os tokens citados estão em [PADRAO-ALVO.md](PADRAO-ALVO.md) e as medições em [AUDITORIA.md](AUDITORIA.md). Os comandos de aceite rodam da raiz do repositório; "hoje" é o valor na base medida.
 
@@ -10,41 +10,41 @@ Critério de escolha: impacto para quem usa × peso da tarefa na rotina ÷ esfor
 
 ## Índice por onda
 
-| Onda | Etapas | Quantidade |
-|---|---|---|
-| 1 Quebras | E001 a E037 | 37 |
-| 2 Fundação | E038 a E045 | 8 |
-| 3 Fontes e proporções globais | E046 a E048 | 3 |
-| 4 Componentes base | E049 a E066 | 18 |
-| 5 Telas das tarefas frequentes | E067 a E088 | 22 |
-| 6 Demais telas | E089 a E097 | 9 |
-| 7 Estados e retorno | E098 a E119 | 22 |
-| 8 Navegação e acessibilidade | E120 a E131 | 12 |
-| 9 Responsivo, textos e formatos | E132 a E145 | 14 |
-| 10 Blindagem | E146 a E150 | 5 |
-| **Total** | | **150** |
+| Onda                            | Etapas      | Quantidade |
+| ------------------------------- | ----------- | ---------- |
+| 1 Quebras                       | E001 a E037 | 37         |
+| 2 Fundação                      | E038 a E045 | 8          |
+| 3 Fontes e proporções globais   | E046 a E048 | 3          |
+| 4 Componentes base              | E049 a E066 | 18         |
+| 5 Telas das tarefas frequentes  | E067 a E088 | 22         |
+| 6 Demais telas                  | E089 a E097 | 9          |
+| 7 Estados e retorno             | E098 a E119 | 22         |
+| 8 Navegação e acessibilidade    | E120 a E131 | 12         |
+| 9 Responsivo, textos e formatos | E132 a E145 | 14         |
+| 10 Blindagem                    | E146 a E150 | 5          |
+| **Total**                       |             | **150**    |
 
 ## As 15 primeiras, se só der para fazer 15
 
 Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as dependências.
 
-| # | Etapa | O que a pessoa percebe |
-|---|---|---|
-| 1 | E001 — Corrigir o campo que apaga o que se digita e mostrar os valores atuais em Tempo de Foco | O cadastro de funcionário e o "Esqueci a senha" voltam a aceitar o que você digita. "Bloco mínimo", "Pausa que quebra" e "Limite" mostram o valor em uso, e passar pelo campo da pausa não zera mais a regra. |
-| 2 | E003 — Consertar a tela de Configurações que quebra enquanto carrega | Configurações mostra o desenho de carregamento e abre, em vez de uma mensagem de erro. |
-| 3 | E036 — Impedir que um clique no crachá do dispositivo o desvincule sem confirmação | Você clica no computador da pessoa para ver detalhes e, sem perceber, tira o dispositivo dela. |
-| 4 | E002 — Encostar os botões do topo na borda direita | Notificações e menu do usuário ficam no canto direito, onde todo mundo procura. |
-| 5 | E120 — Manter o botão do menu no topo em todas as telas do celular | Dá para abrir o menu e bater o ponto a partir de qualquer tela, sem voltar ao Dashboard. |
-| 6 | E098 — Manter o menu na tela quando uma página quebra | Se uma tela falhar, o menu continua no lugar e você segue trabalhando nas outras. |
-| 7 | E038 — Subir o corpo do texto para 14 px e o título de card para 16 px | O texto fica mais fácil de ler o dia todo, e o título do cartão se distingue do conteúdo. |
-| 8 | E039 — Criar tons de leitura para verde, âmbar, azul, vermelho e índigo | "Online", "Pendente" e avisos coloridos ficam legíveis nos dois temas, sem mudar a cor da marca. |
-| 9 | E040 — Clarear textos apagados e o item ativo do menu lateral | O menu, usado em toda tela, fica legível e com o item atual bem marcado. |
-| 10 | E051 — Compactar as tabelas, prender o cabeçalho e alinhar os números à direita | Cabem mais linhas na tela, o nome das colunas continua visível ao rolar e os números ficam um embaixo do outro, fáceis de comparar. |
-| 11 | E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos | A pessoa abre a tela e já vê os funcionários. Os gráficos ficam a um clique. |
-| 12 | E071 — Mostrar 8 alertas na primeira tela e recolher os gráficos | Quem entra para reconhecer alertas precisa rolar já no terceiro item. |
-| 13 | E072 — Trazer a lista de violações para a primeira tela | A tela existe para tratar violações, e a primeira só aparece depois de rolar. Os dois ícones parecidos não dizem qual abre o quê. |
-| 14 | E108 — Avisar quando o Dashboard não consegue carregar números, alertas e aplicativos | Uma falha de conexão deixa de parecer "está tudo bem": a tela avisa e oferece tentar de novo. |
-| 15 | E133 — Traduzir filtros, selo, botão e data da lista de Alertas | O gestor lê "Reconhecer" no botão, "Pendentes" no filtro e a data como 23/12/2026 14:05. |
+| #   | Etapa                                                                                          | O que a pessoa percebe                                                                                                                                                                                        |
+| --- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | E001 — Corrigir o campo que apaga o que se digita e mostrar os valores atuais em Tempo de Foco | O cadastro de funcionário e o "Esqueci a senha" voltam a aceitar o que você digita. "Bloco mínimo", "Pausa que quebra" e "Limite" mostram o valor em uso, e passar pelo campo da pausa não zera mais a regra. |
+| 2   | E003 — Consertar a tela de Configurações que quebra enquanto carrega                           | Configurações mostra o desenho de carregamento e abre, em vez de uma mensagem de erro.                                                                                                                        |
+| 3   | E036 — Impedir que um clique no crachá do dispositivo o desvincule sem confirmação             | Clicar no computador da pessoa não muda mais nada; para desvincular há um botão próprio, que pergunta antes.                                                                                                  |
+| 4   | E002 — Encostar os botões do topo na borda direita                                             | Notificações e menu do usuário ficam no canto direito, onde todo mundo procura.                                                                                                                               |
+| 5   | E120 — Manter o botão do menu no topo em todas as telas do celular                             | Dá para abrir o menu e bater o ponto a partir de qualquer tela, sem voltar ao Dashboard.                                                                                                                      |
+| 6   | E098 — Manter o menu na tela quando uma página quebra                                          | Se uma tela falhar, o menu continua no lugar e você segue trabalhando nas outras.                                                                                                                             |
+| 7   | E038 — Subir o corpo do texto para 14 px e o título de card para 16 px                         | O texto fica mais fácil de ler o dia todo, e o título do cartão se distingue do conteúdo.                                                                                                                     |
+| 8   | E039 — Criar tons de leitura para verde, âmbar, azul, vermelho e índigo                        | "Online", "Pendente" e avisos coloridos ficam legíveis nos dois temas, sem mudar a cor da marca.                                                                                                              |
+| 9   | E040 — Clarear textos apagados e o item ativo do menu lateral                                  | O menu, usado em toda tela, fica legível e com o item atual bem marcado.                                                                                                                                      |
+| 10  | E051 — Compactar as tabelas, prender o cabeçalho e alinhar os números à direita                | Cabem mais linhas na tela, o nome das colunas continua visível ao rolar e os números ficam um embaixo do outro, fáceis de comparar.                                                                           |
+| 11  | E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos                          | A pessoa abre a tela e já vê os funcionários. Os gráficos ficam a um clique.                                                                                                                                  |
+| 12  | E071 — Mostrar 8 alertas na primeira tela e recolher os gráficos                               | Quem entra para reconhecer alertas vê 8 de uma vez. Os gráficos ficam a um clique.                                                                                                                            |
+| 13  | E072 — Trazer a lista de violações para a primeira tela                                        | Quem entra para tratar violações já vê a lista ao abrir. Os gráficos ficam a um clique.                                                                                                                       |
+| 14  | E108 — Avisar quando o Dashboard não consegue carregar números, alertas e aplicativos          | Uma falha de conexão deixa de parecer "está tudo bem": a tela avisa e oferece tentar de novo.                                                                                                                 |
+| 15  | E133 — Traduzir filtros, selo, botão e data da lista de Alertas                                | O gestor lê "Reconhecer" no botão, "Pendentes" no filtro e a data como 23/12/2026 14:05.                                                                                                                      |
 
 ## Lista rápida
 
@@ -154,7 +154,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 **Onda 6 — Demais telas**
 
 - [ ] E089 — Subir a lista de políticas DLP para mostrar 8 sem rolar (A/P)
-- [ ] E090 — Usar o mesmo cabeçalho e a mesma margem nas 13 telas de segurança (A/M)
+- [ ] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
 - [ ] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
 - [ ] E092 — Usar o mesmo cabeçalho e a mesma margem nas telas de análise e relatório (M/M)
 - [ ] E093 — Compactar Transferências de Arquivos para a tabela aparecer (A/M)
@@ -184,8 +184,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
 - [ ] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
 - [ ] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
-- [ ] E117 — Pedir confirmação com o nome do item antes de excluir cadastros (A/M)
-- [ ] E118 — Confirmar a remoção de escala e dizer o nome em cada exclusão (A/P)
+- [ ] E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos (A/M)
+- [ ] E118 — Avisar quando Coaching, Sentimento, EDR e Mineração não carregam (A/M)
 - [ ] E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas (A/G)
 
 **Onda 8 — Navegação e acessibilidade**
@@ -209,16 +209,16 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E133 — Traduzir filtros, selo, botão e data da lista de Alertas (A/P)
 - [ ] E134 — Mostrar severidade, status e tipo das violações em português (A/M)
 - [ ] E135 — Mostrar status, plano, papel, permissão e tipo em português nas demais telas (A/M)
-- [ ] E136 — Pôr acentos nas telas de Violações, Regras, Políticas, DLP e Perícia (A/M)
+- [ ] E136 — Pôr acentos nas telas de Violações, Regras, Políticas, DLP, Perícia, EDR, Coaching e Sentimento (A/M)
 - [ ] E137 — Pôr acentos nas telas de LGPD, normas, retenção e ciência das políticas (A/M)
 - [ ] E138 — Pôr acentos em Ajuda, Papéis, conta, painel, métricas e relatórios (A/M)
 - [ ] E139 — Usar letra de 16 px nos campos no celular (M/P)
 - [ ] E140 — Afastar a barra do celular da faixa do iPhone e aumentar a letra dos atalhos (M/P)
-- [ ] E141 — Colocar os cartões de número em duas colunas no celular em 16 telas (M/M)
+- [ ] E141 — Colocar os cartões de número em duas colunas no celular em 20 telas (M/M)
 - [ ] E142 — Dar área de toque de 44 px a botões, campos, abas e menu no celular (M/M)
 - [ ] E143 — Pôr acentos nas telas de configuração, limites, modelos e integrações (A/M)
 - [ ] E144 — Usar um só nome para cada coisa: Funcionário, Violação, Papel, Pontuação (M/M)
-- [ ] E145 — Usar vírgula nos decimais e dia/mês/ano nas datas em telas e PDFs (A/M)
+- [ ] E145 — Usar vírgula nos decimais e dia/mês/ano nas datas, sem errar o prazo do caso forense (A/M)
 
 **Onda 10 — Blindagem**
 
@@ -278,7 +278,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Tipo: Correção
 - Problema: A barra de abas não rola: em 375 px os rótulos se sobrepõem na ficha do funcionário (6 abas de 57 px) e a barra passa 32 px da tela em WhatsApp, 148 em SSO, 155 em Auditoria e 247 em Geofencing.
 - Usuário percebe: No celular dá para ler e tocar todas as abas; basta deslizar a barra para o lado, sem mexer no resto da tela.
-- Evidência: `src/components/ui/tabs.tsx:15` · `src/pages/EmployeeDetailPage.tsx:118` · `src/pages/Settings.tsx:87` · `src/pages/GeofencingPage.tsx:131` · `src/pages/AuditLogPage.tsx:130` (18 barras de abas em 18 arquivos; 6 telas com defeito no celular)
+- Evidência: `src/components/ui/tabs.tsx:15` · `src/pages/EmployeeDetailPage.tsx:118` · `src/pages/Settings.tsx:87` · `src/pages/GeofencingPage.tsx:140` · `src/pages/AuditLogPage.tsx:130` (18 barras de abas em 18 arquivos; 6 telas com defeito no celular)
 - Mudança: TabsList: "inline-flex h-10 items-center justify-center" → "inline-flex h-10 max-w-full items-center justify-start overflow-x-auto [scrollbar-width:none]"; TabsTrigger: + shrink-0. EmployeeDetailPage e Settings: tirar o className com grid-cols-6 e grid-cols-5. WhatsApp, SSO, Auditoria e Geofencing se resolvem só pelo componente.
 - Arquivos: `src/components/ui/tabs.tsx`, `src/pages/EmployeeDetailPage.tsx`, `src/pages/Settings.tsx`
 - Aceite: `rg -n 'overflow-x-auto' src/components/ui/tabs.tsx | wc -l` → >=1 (hoje 0); `rg -n 'TabsList className="grid w-full max-w-(\[1080px\]|2xl) grid-cols-' src/pages | wc -l` → 0 (hoje 2). Em 375 px, em /employees/:id, /settings, /integrations/whatsapp, /admin/sso, /admin/audit e /geofencing, nenhum rótulo encosta no vizinho, a página não desliza para o lado e a última aba é alcançada rolando só a barra. Em 1366 as barras em grade de janelas e painéis (2, 3 e 9 colunas) mantêm a largura.
@@ -459,7 +459,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 7 gráficos, a caixa que abre ao passar o mouse é sempre branca e o texto principal herda a cor do tema, com contraste perto de 1,2 para 1 no tema escuro.
-- Usuário percebe: No tema escuro, a pessoa passa o mouse no gráfico e vê uma caixa branca com texto quase invisível.
+- Usuário percebe: No tema escuro, a caixa que aparece ao passar o mouse no gráfico fica escura e legível, igual à dos outros.
 - Evidência: `src/components/ApplicationBreakdown.tsx:21` · `src/pages/AnalyticsTrendsPage.tsx:65` · `src/pages/TrendForecastPage.tsx:167` · `src/pages/admin/EdgeFunctionDashboard.tsx:126` · `src/pages/admin/FinopsPage.tsx:376` · NÃO VERIFICADO VISUALMENTE (7 caixas em 6 arquivos)
 - Mudança: De `<Tooltip />` sem estilo → `<Tooltip content={<ChartTooltipContent … />} />`, importado de `@/components/charts/ChartTooltip` (já existe e não precisa mudar). Uso de aplicativos: `valueFormatter` com `%`. Previsão de tendência: `labelFormatter` com "Data: dd/MM/aaaa". Funções do servidor (2 gráficos): `labelFormatter` com "dd/MM HH:mm", porque hoje sai a data crua, e `valueFormatter` com " ms", porque os dois mostram duração. Custos: `valueFormatter` com `usd`. Análise de aplicativos: dar `name="Uso"` à barra, para não aparecer "value". Não mexer nas cores das séries nem no tamanho dos eixos.
 - Arquivos: `src/components/ApplicationBreakdown.tsx`, `src/pages/AnalyticsTrendsPage.tsx`, `src/pages/TrendForecastPage.tsx`, `src/pages/AnalyticsApplicationsPage.tsx`, `src/pages/admin/EdgeFunctionDashboard.tsx`, `src/pages/admin/FinopsPage.tsx`
@@ -473,7 +473,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 3 telas a legenda do gráfico não quebra linha e sai do cartão, e o gráfico Por Funcionário tem 250px de altura dentro de uma caixa de 180px, invadindo os filtros.
-- Usuário percebe: A legenda de um gráfico aparece por cima do cartão ao lado, e as barras cobrem o filtro que fica logo abaixo.
+- Usuário percebe: Legendas e barras ficam dentro do próprio cartão, sem cobrir o cartão ao lado nem o filtro de baixo.
 - Evidência: `src/pages/ViolationsPage.tsx:479` · `src/pages/ViolationsPage.tsx:496` · `src/components/ViolationsByEmployeeChart.tsx:52` · `src/pages/GamificationPage.tsx:218` · `src/pages/EmployeesPage.tsx:175` (3 legendas em 3 telas e 1 gráfico com 2 alturas fixas)
 - Mudança: Legendas: de `flex justify-center gap-3` (ou `gap-4`) → `flex flex-wrap justify-center gap-x-3 gap-y-1`, com `whitespace-nowrap` em cada item. Gráfico Por Funcionário: de `height={250}` → `height="100%"`; aviso de vazio de `h-[250px]` → `h-full text-center`; margem de `right: 30, left: 80` → `right: 10, left: 0`; eixo dos nomes de `width={75}` → `width={90}`, com nome cortado por reticências; `allowDecimals={false}` no eixo dos números; no máximo 6 nomes em vez de 10, para caber em 180px.
 - Arquivos: `src/pages/ViolationsPage.tsx`, `src/pages/GamificationPage.tsx`, `src/pages/EmployeesPage.tsx`, `src/components/ViolationsByEmployeeChart.tsx`
@@ -487,7 +487,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: As 3 caixas que montam cada linha da lista de violações não têm limite de largura, e a descrição longa empurra os botões para fora do cartão.
-- Usuário percebe: Quando a descrição é comprida, ou no celular, a pessoa não vê os botões para tratar a violação.
+- Usuário percebe: Os botões para tratar a violação ficam sempre à vista, mesmo com descrição longa ou no celular.
 - Evidência: `src/pages/ViolationsPage.tsx:598` · `src/pages/ViolationsPage.tsx:599` · `src/pages/ViolationsPage.tsx:620` · `src/pages/ViolationsPage.tsx:630` (3 caixas em 1 linha que se repete em toda a lista)
 - Mudança: Linha: de `flex items-center justify-between p-4` → `flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between`. Bloco do texto: de `flex flex-1 items-center gap-4` → `flex min-w-0 flex-1 items-center gap-4`, também com `min-w-0` na caixa que guarda a descrição. Descrição: manter `truncate` e pôr o texto inteiro no `title`. Botões: de `ml-4 flex gap-2` → `flex shrink-0 justify-end gap-2 sm:ml-4`.
 - Arquivos: `src/pages/ViolationsPage.tsx`
@@ -501,7 +501,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 375px, 8 telas mantêm título, botões ou filtros na mesma linha, e 6 delas passam da largura da tela em 2 a 240px.
-- Usuário percebe: No celular, o título fica espremido e parte dos botões e filtros some do lado direito da tela.
+- Usuário percebe: No celular, o título ocupa a linha inteira e todos os botões e filtros aparecem na tela.
 - Evidência: `src/pages/ViolationsPage.tsx:231` · `src/pages/admin/DisputeEscalationAuditPage.tsx:310` · `src/pages/AdminTelemetriaPage.tsx:136` · `src/pages/WebhooksPage.tsx:232` · `src/pages/ActivityTimelinePage.tsx:48` (8 telas; sobra medida em 375px: telemetria 240, linha do tempo 212, escalações 107, folhas de ponto 78, webhooks 66, normas 2)
 - Mudança: Topo de Violações, Folhas de ponto, Projetos, Telemetria e Linha do tempo: de `flex items-center justify-between` → `flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`; grupos de botões → `flex flex-wrap gap-2`. Escalações: botões de `flex gap-2` → `flex flex-wrap gap-2`. Normas: grupo com `flex-wrap` e campo de `w-[220px]` → `w-full sm:w-[220px]`. Webhooks: linha do cartão → `flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`; botões → `flex flex-wrap items-center gap-2 sm:shrink-0 sm:flex-nowrap`. Linha do tempo: filtros empilhados, com `w-full sm:w-[200px]` no campo e `w-full sm:w-[220px]` na data; item da lista com `min-w-0 flex-1 break-words` no texto e `shrink-0` nos ícones. Números da Telemetria: ícone acima do número no celular, `min-w-0`, e valor com `truncate tabular-nums` e `title`.
 - Arquivos: `src/pages/ViolationsPage.tsx`, `src/pages/admin/DisputeEscalationAuditPage.tsx`, `src/pages/admin/ComplianceFrameworksPage.tsx`, `src/pages/TimesheetsPage.tsx`, `src/pages/ProjectsPage.tsx`, `src/pages/AdminTelemetriaPage.tsx`, `src/pages/admin/TelemetryComponents.tsx`, `src/pages/WebhooksPage.tsx`, `src/pages/ActivityTimelinePage.tsx`
@@ -515,7 +515,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: A barra de abas quebra em várias linhas, mas a altura continua presa em 40px, e as linhas extras são desenhadas sobre o conteúdo (9 linhas em 375px no teste com 18 normas).
-- Usuário percebe: As abas das normas aparecem por cima dos textos, e não dá para ler nem tocar direito.
+- Usuário percebe: Dá para ler e tocar as abas das normas sem que elas passem por cima do texto.
 - Evidência: `src/pages/admin/ComplianceFrameworksPage.tsx:222` · `src/pages/admin/ComplianceFrameworksPage.tsx:224` (1 barra de abas em 1 tela)
 - Mudança: Barra: de `flex-wrap` → `flex h-auto w-full justify-start gap-1 overflow-x-auto sm:flex-wrap`. No celular as abas rolam para o lado em uma linha; em telas maiores quebram linha e a barra cresce junto. Cada aba: `shrink-0` e nome completo da norma no `title`.
 - Arquivos: `src/pages/admin/ComplianceFrameworksPage.tsx`
@@ -529,7 +529,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 375px a linha do dispositivo passa 80px da tela com dados comuns, e chega a 989px com nomes longos, porque nenhum texto tem limite.
-- Usuário percebe: No celular, a pessoa não consegue tocar no menu de três pontos do dispositivo.
+- Usuário percebe: No celular, o menu de três pontos do dispositivo fica na tela e responde ao toque.
 - Evidência: `src/pages/DevicesPage.tsx:366` · `src/pages/DevicesPage.tsx:368` · `src/pages/DevicesPage.tsx:374` · `src/pages/DevicesPage.tsx:379` · `src/pages/DevicesPage.tsx:392` (1 modelo de linha, repetido em toda a lista; também passa 254px em 1366px com nome longo)
 - Mudança: Linha: acrescentar `gap-4`. Bloco da esquerda: `flex min-w-0 flex-1 items-center gap-4`, com ícone e selo em `shrink-0`. Nome: de `font-medium` → `min-w-0 truncate font-medium`, com `title`. Dados (sistema, IP, pessoa): `flex flex-wrap gap-x-4 gap-y-1`, cada um com `min-w-0 truncate` e `title`. Bloco da direita: `flex shrink-0 items-center gap-2 sm:gap-4`. No celular, a última conexão desce para a linha dos dados (`sm:hidden` embaixo, `hidden sm:inline` à direita) e a versão some da linha (`hidden sm:inline-flex`), pois já aparece em Detalhes.
 - Arquivos: `src/pages/DevicesPage.tsx`
@@ -543,7 +543,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: A área de rolagem padrão deixa o conteúdo crescer além da largura do cartão, e as 2 listas de Sessões gravadas perdem a borda direita e o selo da situação.
-- Usuário percebe: Na lista de sessões gravadas, o lado direito aparece cortado e não dá para ler a situação de cada sessão.
+- Usuário percebe: Na lista de sessões gravadas, a borda e a situação de cada sessão aparecem inteiras.
 - Evidência: `src/components/ui/scroll-area.tsx:11` · `src/components/recordings/RecordingSessionList.tsx:68` · `src/components/recordings/RecordingEventTimeline.tsx:64` · `src/pages/admin/SessionRecordingsPage.tsx:144` (1 componente base, 2 listas afetadas nesta tela, 19 usos no sistema)
 - Mudança: Componente base: de `h-full w-full rounded-[inherit]` → `h-full w-full rounded-[inherit] [&>div]:!block`, para o conteúdo respeitar a largura e o texto longo cortar com reticências. Grade da tela: de `grid gap-6 lg:grid-cols-3` → `grid grid-cols-1 gap-4 lg:grid-cols-3`.
 - Arquivos: `src/components/ui/scroll-area.tsx`, `src/pages/admin/SessionRecordingsPage.tsx`
@@ -557,7 +557,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 375px cada dia tem cerca de 34px de largura e o nome da situação, em letra de 10px, passa por cima dos dias vizinhos.
-- Usuário percebe: No celular, as palavras Ausente, Atrasado e Presente se misturam e não dá para saber de qual dia são.
+- Usuário percebe: No celular, cada dia do calendário mostra o próprio ícone de presença, sem misturar com o do lado.
 - Evidência: `src/pages/CalendarPage.tsx:177` · `src/pages/CalendarPage.tsx:189` · `src/pages/CalendarPage.tsx:41` (1 modelo de dia, repetido em todos os dias com registro)
 - Mudança: No celular: um ícone de `h-3.5 w-3.5`, centralizado, em `sm:hidden`, com o nome da situação e a quantidade em `sr-only` e no `title` do dia. Ícones: Presente `CheckCircle`, Ausente `XCircle`, Atrasado `Clock`, Parcial e Saída antecipada `AlertTriangle`, Feriado `Info`. A partir de 640px: de `block text-center text-[10px] leading-tight` → `hidden truncate text-center text-xs sm:block`. Dia: acrescentar `min-w-0 overflow-hidden`. Incluir "Saída antecipada" na lista de nomes, porque hoje aparece `early_departure`.
 - Arquivos: `src/pages/CalendarPage.tsx`
@@ -571,7 +571,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 375px, um nome longo faz os cartões passarem 381px da tela no Ponto e 397px em Projetos, porque 3 grades não têm limite de largura.
-- Usuário percebe: Um único nome comprido faz todos os cartões saírem da tela do celular.
+- Usuário percebe: Um nome comprido quebra linha dentro do cartão, e os outros cartões continuam na tela do celular.
 - Evidência: `src/pages/TimeClockPage.tsx:87` · `src/pages/TimeClockPage.tsx:344` · `src/pages/ProjectsPage.tsx:362` (3 grades em 2 telas)
 - Mudança: Ponto (2 grades, a de espera e a da lista): de `grid gap-3 sm:grid-cols-2 lg:grid-cols-3` → `grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3`. Projetos: de `grid gap-6 lg:grid-cols-3` → `grid grid-cols-1 gap-4 lg:grid-cols-3`. Nomes que já cortam com `truncate`: pôr o nome completo no `title`. Bloco da direita do cartão do Ponto: `shrink-0`.
 - Arquivos: `src/pages/TimeClockPage.tsx`, `src/pages/ProjectsPage.tsx`
@@ -585,7 +585,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: O código liga o aviso de carregando e nunca o desliga (0 pontos de desligamento), então a tabela de resultados não aparece nunca.
-- Usuário percebe: A pessoa abre Métricas e vê a área de resultado carregando para sempre, mesmo com os dados prontos.
+- Usuário percebe: Ao abrir Métricas, o resultado aparece assim que os dados chegam.
 - Evidência: `src/hooks/useMetrics.ts:14` · `src/hooks/useMetrics.ts:36` · `src/pages/CustomMetricsPage.tsx:268` (1 ponto liga, 0 desliga; 1 tela afetada)
 - Mudança: Envolver o cálculo em `try { … } finally { setIsLoading(false); }`. Se não houver nenhum indicador configurado, limpar os resultados e não ligar o carregando. A tela não muda: a tabela e a frase "Nenhum indicador calculado ainda." já existem.
 - Arquivos: `src/hooks/useMetrics.ts`
@@ -599,7 +599,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: O texto do relatório usa cinza-escuro fixo e tem contraste de 1,69 para 1 no fundo escuro; o campo de notas da violação usa a mesma regra (2 lugares).
-- Usuário percebe: No tema escuro, a pessoa abre o relatório e não consegue ler o conteúdo.
+- Usuário percebe: No tema escuro dá para ler o conteúdo do relatório e as notas de resolução.
 - Evidência: `src/pages/ReportDetailPage.tsx:88` · `src/components/ui/RichTextEditor.tsx:238` · `src/pages/ViolationsPage.tsx:761` (2 lugares: 1 tela de relatório e 1 campo de texto, usado ao resolver violação)
 - Mudança: Relatório: de `prose max-w-none` → `prose prose-sm dark:prose-invert break-words` (sem `max-w-none`, a linha para em cerca de 65 letras). Campo de notas: de `prose prose-sm max-w-none …` → `prose prose-sm dark:prose-invert max-w-none …`.
 - Arquivos: `src/pages/ReportDetailPage.tsx`, `src/components/ui/RichTextEditor.tsx`
@@ -613,7 +613,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 375px, um nome longo faz Tendência e Ranking passarem 307px da tela, porque as 3 grades da página não têm limite de largura.
-- Usuário percebe: No celular, o gráfico e o ranking saem da tela quando o nome de alguém é comprido.
+- Usuário percebe: No celular, o gráfico e o ranking ficam dentro da tela, qualquer que seja o tamanho do nome.
 - Evidência: `src/pages/AnalyticsProductivityPage.tsx:226` · `src/pages/AnalyticsProductivityPage.tsx:238` · `src/pages/AnalyticsProductivityPage.tsx:250` · `src/components/productivity/WeeklyRankingCard.tsx:75` (3 grades em 1 tela)
 - Mudança: As 3 grades: acrescentar `grid-cols-1` e usar `gap-4` (de `grid gap-6 md:grid-cols-2` → `grid grid-cols-1 gap-4 md:grid-cols-2`). Ranking: nome completo no `title` e porcentagem com `shrink-0 tabular-nums`. Top Produtivos: caixa do nome de `flex-1` → `min-w-0 flex-1` e nome com `truncate` e `title`.
 - Arquivos: `src/pages/AnalyticsProductivityPage.tsx`, `src/components/productivity/WeeklyRankingCard.tsx`
@@ -627,7 +627,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 375px, os cartões passam da tela em 203px no envio de eventos de segurança, 137px em Custos e 87px em Integrações e Escalações, porque 11 grades não têm limite de largura.
-- Usuário percebe: No celular, tabelas, gráficos e botões ficam cortados do lado direito e não há como chegar neles.
+- Usuário percebe: No celular, tabelas, gráficos e botões cabem na tela ou rolam dentro do próprio cartão.
 - Evidência: `src/pages/admin/SIEMPage.tsx:430` · `src/pages/admin/IntegrationsHealthPage.tsx:583` · `src/pages/admin/FinopsPage.tsx:369` · `src/pages/admin/DisputeEscalationAuditPage.tsx:565` · `src/pages/FontesSincronizacaoPage.tsx:272` (11 grades em 5 telas, 1 cabeçalho de cartão, 1 gráfico e 1 texto de erro)
 - Mudança: As 11 grades: acrescentar `grid-cols-1` (de `grid gap-6 lg:grid-cols-2` → `grid grid-cols-1 gap-4 lg:grid-cols-2`); assim a tabela rola dentro do cartão. Tempo de recuperação do Slack: cabeçalho → `flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between` e botões → `flex flex-wrap gap-2 sm:shrink-0`. Aviso por e-mail: botões do rodapé com `flex-wrap` e e-mail longo com `max-w-full truncate`. Saúde das integrações: título do cartão com `min-w-0` e selo com `shrink-0`. Custos: gráfico de `h-64` → `aspect-auto h-64 w-full min-w-0` e a caixa ao lado com `min-w-0`. Sincronização: erro com `break-words line-clamp-2` e texto inteiro no `title`.
 - Arquivos: `src/pages/admin/SIEMPage.tsx`, `src/pages/admin/IntegrationsHealthPage.tsx`, `src/pages/admin/FinopsPage.tsx`, `src/pages/admin/DisputeEscalationAuditPage.tsx`, `src/pages/FontesSincronizacaoPage.tsx`, `src/components/admin/SlackWebhookMttrCard.tsx`, `src/components/admin/SlackFallbackSettingsCard.tsx`
@@ -641,7 +641,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Cada linha do histórico tem altura fixa de 80px, mas em 375px os selos quebram em até 3 linhas e o texto invade o registro de baixo.
-- Usuário percebe: No celular, um registro aparece por cima do outro e não dá para ler o histórico.
+- Usuário percebe: No celular, cada registro do histórico ocupa o próprio espaço e pode ser lido inteiro.
 - Evidência: `src/pages/AuditLogPage.tsx:92` · `src/pages/AuditLogPage.tsx:179` · `src/pages/AuditLogPage.tsx:185` · `src/pages/AuditLogPage.tsx:188` (1 modelo de linha, repetido em todos os registros)
 - Mudança: Primeira linha: de `flex items-center gap-2 flex-wrap` → `flex min-w-0 items-center gap-2`, sem quebra. Selo do tipo: `min-w-0`, com o texto em um `span` com `truncate` e o nome inteiro no `title`. Selo da origem: `shrink-0` e letra de 12px (tirar `text-[10px]`). Endereço IP: no celular vai para a segunda linha, antes do detalhe (`hidden sm:inline` em cima, `sm:hidden` embaixo). Detalhe: manter `truncate` e pôr o texto inteiro no `title`. A altura de 80px não muda.
 - Arquivos: `src/pages/AuditLogPage.tsx`
@@ -655,7 +655,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 375px, um texto longo faz os cartões passarem 377px da tela em Segurança e 180px em Detalhe de digitação, porque 3 grades não têm limite de largura.
-- Usuário percebe: No celular, os botões de ligar e desligar de Segurança ficam fora da tela e a pessoa não consegue usá-los.
+- Usuário percebe: No celular, os botões de ligar e desligar de Segurança ficam na tela e podem ser usados.
 - Evidência: `src/pages/admin/KeystrokeDetailsPage.tsx:183` · `src/components/security/UnifiedSecurityPanel.tsx:294` (3 grades em 2 arquivos (2 em Detalhe de digitação, 1 em Segurança))
 - Mudança: De `grid gap-4 sm:grid-cols-2 lg:grid-cols-4` → `grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4` (2 vezes) e de `grid gap-4 md:grid-cols-2` → `grid grid-cols-1 gap-4 md:grid-cols-2`. Textos já cortados com `truncate` (lista de aplicativos e origem do acesso): pôr o texto inteiro no `title`.
 - Arquivos: `src/pages/admin/KeystrokeDetailsPage.tsx`, `src/components/security/UnifiedSecurityPanel.tsx`
@@ -669,7 +669,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 9 textos da tela Chaves de API aparece um código no lugar da letra com acento, como em "autentica\u00e7\u00e3o".
-- Usuário percebe: A pessoa lê "funcion\u00e1rio" em vez de "funcionário" e pensa que o sistema está com defeito.
+- Usuário percebe: A pessoa lê "funcionário" no lugar de "funcion\u00e1rio".
 - Evidência: `src/pages/ApiKeysPage.tsx:154` · `src/pages/ApiKeysPage.tsx:183` · `src/pages/ApiKeysPage.tsx:266` · `src/pages/ApiKeysPage.tsx:303` · `src/pages/ApiKeysPage.tsx:368` (14 linhas com código; em 9 delas o código aparece na tela)
 - Mudança: Escrever a letra de verdade em todas as 14 linhas: de `autentica\u00e7\u00e3o` → `autenticação`, de `Funcion\u00e1rio` → `Funcionário`, de `\u00daltima` → `Última`, e assim por diante. Nas outras 5 linhas (219, 221, 431, 433 e 435) o código já vira letra na tela; trocar também, para não voltar o erro ao copiar. Não mudar nenhuma outra palavra.
 - Arquivos: `src/pages/ApiKeysPage.tsx`
@@ -683,7 +683,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 375px, o selo e os 2 botões ocupam quase toda a linha e sobra espaço para só 1 letra do nome da chave.
-- Usuário percebe: No celular, a pessoa vê uma lista de chaves sem nome e não sabe qual está abrindo.
+- Usuário percebe: No celular, a lista mostra o nome de cada chave.
 - Evidência: `src/pages/ApiKeysPage.tsx:213` · `src/pages/ApiKeysPage.tsx:217` · `src/pages/ApiKeysPage.tsx:227` (1 modelo de linha, repetido em todas as chaves)
 - Mudança: Linha: de `flex items-center justify-between gap-3 p-4` → `flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between`. Selo e botões: de `flex shrink-0 items-center gap-2` → `flex flex-wrap items-center gap-2 sm:shrink-0 sm:flex-nowrap`. Nome da chave e linha de baixo: texto inteiro no `title`.
 - Arquivos: `src/pages/ApiKeysPage.tsx`
@@ -697,7 +697,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Três botões da tela Equipes usam 2 textos (common.create e common.saving) que não existem em nenhum dos 6 arquivos de idioma.
-- Usuário percebe: O botão de criar equipe mostra "common.create" em vez de "Criar". Ao salvar ou excluir aparece "common.saving".
+- Usuário percebe: Os botões dizem "Criar", "Salvando..." e "Excluindo...", em vez de "common.create" e "common.saving".
 - Evidência: `src/pages/TeamsPage.tsx:282` · `src/pages/TeamsPage.tsx:323` · `src/pages/TeamsPage.tsx:344` · NÃO VERIFICADO VISUALMENTE (4 chamadas em 3 botões; 6 de 6 arquivos de idioma sem as duas chaves)
 - Mudança: Nos 6 arquivos de idioma, dentro de "common": acrescentar "create" (pt "Criar"), "saving" (pt "Salvando...") e "deleting" (pt "Excluindo..."), cada um traduzido. Em TeamsPage linha 344: common.saving → common.deleting, porque a ação ali é excluir.
 - Arquivos: `src/pages/TeamsPage.tsx`, `src/i18n/locales/pt.json`, `src/i18n/locales/en.json`, `src/i18n/locales/es.json`, `src/i18n/locales/fr.json`, `src/i18n/locales/de.json`, `src/i18n/locales/it.json`
@@ -711,7 +711,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Acima de 50 funcionários a lista usa colunas fixas que somam 1140 px em cerca de 1072 px úteis a 1366, então nome, e-mail, departamento e equipe se sobrepõem e Ações sai da tela.
-- Usuário percebe: Com a equipe completa não dá para ler os nomes, e os botões de editar e excluir ficam cortados.
+- Usuário percebe: Com a equipe completa dá para ler os nomes, e os botões de editar e excluir aparecem inteiros.
 - Evidência: `src/components/VirtualizedTable.tsx:70` · `src/components/VirtualizedTable.tsx:95` · `src/components/employees/EmployeeTable.tsx:80` · `src/components/employees/EmployeeTable.tsx:90` · `src/components/employees/EmployeeTable.tsx:217` (7 colunas: 250+200+150+120+100+200+120 = 1140 px)
 - Mudança: VirtualizedTable: célula "px-4 py-2 flex items-center" → "px-3 py-1 flex items-center min-w-0 overflow-hidden"; cabeçalho "px-4 py-2" → "px-3 py-1 min-w-0" e pr-2 na linha do cabeçalho, para compensar a barra de rolagem de 8 px; caixa externa ganha bg-card overflow-x-auto e uma caixa interna min-w-[1060px] que envolve cabeçalho e lista. EmployeeTable: coluna Nome sem largura fixa, para ocupar a sobra; e-mail 190, departamento 140, equipe 116, status 96, dispositivos 190, Ações 128; nome, e-mail, departamento e equipe com block, truncate e title com o texto inteiro.
 - Arquivos: `src/components/VirtualizedTable.tsx`, `src/components/employees/EmployeeTable.tsx`
@@ -725,7 +725,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: O crachá do dispositivo parece informação, mas 1 clique desfaz o vínculo na hora, sem confirmação, e a dica diz "Excluir", que é outra ação.
-- Usuário percebe: Você clica no computador da pessoa para ver detalhes e, sem perceber, tira o dispositivo dela.
+- Usuário percebe: Clicar no computador da pessoa não muda mais nada; para desvincular há um botão próprio, que pergunta antes.
 - Evidência: `src/components/employees/EmployeeTable.tsx:183` · `src/components/employees/EmployeeTable.tsx:186` · `src/components/employees/EmployeeTable.tsx:190` (1 ação de gravação presa ao crachá; 0 janelas de confirmação no arquivo)
 - Mudança: Crachá: tirar onClick e cursor-pointer; a dica passa a mostrar só o nome completo do dispositivo. Dentro do crachá, botão com ícone X (área de 24 px, aria-label "Desvincular <dispositivo>", com stopPropagation) que abre AlertDialog: título "Desvincular dispositivo?", texto com o nome do dispositivo e do funcionário, botões "Cancelar" e "Desvincular" (bg-destructive text-destructive-foreground). onUnassignDevice só é chamado no botão "Desvincular".
 - Arquivos: `src/components/employees/EmployeeTable.tsx`
@@ -739,7 +739,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 1 Quebras
 - Tipo: Correção
 - Problema: Em 3 telas de gráfico, 12 eixos sem tamanho definido saem com letra de 16 px e cortam nomes, datas e números, e o mapa anual de cerca de 802 px é cortado num card de 525 px com "Dez" sobre "Jan".
-- Usuário percebe: Nomes de categoria, meses e valores aparecem pela metade, e o mapa do ano mostra cada dia deslocado em um.
+- Usuário percebe: Categorias, meses e valores aparecem inteiros, e o mapa do ano mostra cada dia no lugar certo.
 - Evidência: `src/pages/admin/DisputeMetricsPage.tsx:197` · `src/pages/admin/DisputeMetricsPage.tsx:216` · `src/pages/AnalyticsTrendsPage.tsx:63` · `src/components/dashboard/heatmaps.tsx:216` · `src/pages/ActivitiesPage.tsx:79` (12 eixos em 3 telas; 4 leituras de data com fuso errado no mapa)
 - Mudança: Eixos das 3 telas: sem tick → tick={{ fill: colors.muted, fontSize: 12 }}; legendas com fontSize 12; Tendências e Uso de aplicações passam a chamar useChartColors(). Contestações: YAxis de categoria width 140 → 160; margem direita 24; XAxis de data com tickFormatter dd/MM e minTickGap 24. Tendências: margin right 32, YAxis width 56 com número compacto em pt-BR, grade com stroke={colors.border}. Uso de aplicações: mesmo YAxis. Mapa anual: new Date("AAAA-MM-DD") → new Date(`${data}T00:00:00`) nos 4 pontos, pois hoje a data é lida em UTC e cai no dia anterior; omitir o rótulo do mês com menos de 3 semanas; bloco com xl:col-span-2 em Atividades; rolagem abre no mês atual.
 - Arquivos: `src/pages/admin/DisputeMetricsPage.tsx`, `src/pages/AnalyticsTrendsPage.tsx`, `src/pages/AnalyticsApplicationsPage.tsx`, `src/components/dashboard/heatmaps.tsx`, `src/pages/ActivitiesPage.tsx`
@@ -771,7 +771,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Problema: No tema claro, o texto verde tem contraste 3,21:1, o âmbar 2,14:1 e o azul 2,85:1 no card, e o vermelho cai a 4,31:1 no escuro, todos abaixo do mínimo de 4,5:1.
 - Usuário percebe: "Online", "Pendente" e avisos coloridos ficam legíveis nos dois temas, sem mudar a cor da marca.
 - Evidência: `src/index.css:45` · `src/index.css:49` · `src/index.css:53` · `src/index.css:41` · `src/index.css:1253` (734 usos de texto nessas 5 cores; 4 cores de texto nos avisos flutuantes)
-- Mudança: Declarar em :root e .dark os 5 tons --success-text, --warning-text, --info-text, --destructive-text e --primary-text com os valores da tabela B2 do padrão. Em @theme: --text-color-success, warning, info, destructive e primary: hsl(var(--*-text)). Nenhuma classe muda nas telas, porque o Tailwind 4 lê --text-color-* antes de --color-* nas classes text-*. Nos avisos flutuantes (linhas 1253 a 1271): hsl(var(--success)) → hsl(var(--success-text)), e o mesmo nas outras 3 cores.
+- Mudança: Declarar em :root e .dark os 5 tons --success-text, --warning-text, --info-text, --destructive-text e --primary-text com os valores da tabela B2 do padrão. Em @theme: --text-color-success, warning, info, destructive e primary: hsl(var(--_-text)). Nenhuma classe muda nas telas, porque o Tailwind 4 lê --text-color-_ antes de --color-* nas classes text-*. Nos avisos flutuantes (linhas 1253 a 1271): hsl(var(--success)) → hsl(var(--success-text)), e o mesmo nas outras 3 cores.
 - Arquivos: `src/index.css`
 - Aceite: `grep -cE -e '--text-color-(success|warning|info|destructive|primary):' src/index.css` deve dar 5 (hoje 0); `grep -cE -e '--normal-text: hsl\(var\(--(success|destructive|warning|info)\)\)' src/index.css` deve dar 0 (hoje 4). Na tela: os 5 tons medem 4,5:1 ou mais sobre o fundo da página, sobre o card e sobre a própria cor a 10% dentro do card, nos dois temas; botões, bordas e gráficos mantêm a cor atual.
 - Impacto: A · Esforço: P · Risco: B
@@ -784,7 +784,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Tipo: Correção
 - Problema: No menu, o e-mail e os ícones apagados têm contraste 2,88:1 no claro e 3,78:1 no escuro, e o item ativo 3,34:1 e 4,18:1, abaixo do mínimo de 4,5:1.
 - Usuário percebe: O menu, usado em toda tela, fica legível e com o item atual bem marcado.
-- Evidência: `src/index.css:745` · `src/index.css:739` · `src/index.css:911` · `src/components/AppSidebar.tsx:420` · `src/components/AppSidebar.tsx:473` (5 valores de cor e 4 degradês no menu)
+- Evidência: `src/index.css:745` · `src/index.css:739` · `src/index.css:911` · `src/components/AppSidebar.tsx:433` · `src/components/AppSidebar.tsx:486` (5 valores de cor e 4 degradês no menu)
 - Mudança: --sidebar-muted 220 15% 40% → 220 15% 57% (escuro 220 12% 45% → 220 12% 55%); --sidebar-primary 243 75% 65% → 243 75% 73% (escuro 243 75% 68% → 243 75% 70%); --sidebar-group-label escuro 220 12% 50% → 220 12% 55%. Em AppSidebar, nos 4 degradês do logo e das iniciais: from-[hsl(var(--sidebar-primary))] → from-primary, para o branco não perder contraste sobre o roxo mais claro.
 - Arquivos: `src/index.css`, `src/components/AppSidebar.tsx`
 - Aceite: `grep -cE -e '--sidebar-muted: 220 (15% 40|12% 45)%|--sidebar-primary: 243 75% (65|68)%|--sidebar-group-label: 220 12% 50%' src/index.css` deve dar 0 (hoje 5); `grep -cF 'from-[hsl(var(--sidebar-primary))]' src/components/AppSidebar.tsx` deve dar 0 (hoje 4). Na tela: no menu, nos dois temas, item ativo, e-mail e nomes de grupo medem 4,5:1 ou mais; o axe não acusa contraste em #main-nav.
@@ -811,7 +811,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 2 Fundação
 - Tipo: Padronização
 - Problema: Os 8 gráficos base e a função de cores trazem 41 cores fixas em ordens diferentes: a 1ª série é índigo na linha e vermelha na barra, e no escuro o índigo cai a 2,82:1 (mínimo 3:1).
-- Usuário percebe: A mesma informação troca de cor quando se muda o tipo de gráfico, e o vermelho sugere problema onde não há.
+- Usuário percebe: A mesma informação tem a mesma cor em qualquer gráfico, e o vermelho só aparece onde há problema.
 - Evidência: `src/components/charts/BaseBarChart.tsx:41` · `src/components/charts/BaseLineChart.tsx:38` · `src/components/charts/BaseHeatmap.tsx:33` · `src/hooks/useChartColors.ts:18` · `src/components/charts/BaseDonutChart.tsx:39` (41 cores fixas em 9 arquivos; 8 arquivos com paleta própria)
 - Mudança: Criar em :root --chart-1 a --chart-6 apontando para --primary, --info, --success, --warning, --accent e --muted-foreground; o tema escuro acompanha sozinho. useChartColors() passa a devolver series com as 6 cores resolvidas; reserva #6366f1 → currentColor. Apagar DEFAULT_COLORS dos 7 gráficos. Em barra, pizza e rosca, colors = DEFAULT_COLORS → usar (colors ?? chartColors.series) dentro do componente, pois a função de cores não pode ser chamada no valor padrão. Mapa de calor: cor final padrão → colors.primary. Vermelho só para crítico.
 - Arquivos: `src/index.css`, `src/hooks/useChartColors.ts`, `src/components/charts/BaseLineChart.tsx`, `src/components/charts/BaseAreaChart.tsx`, `src/components/charts/BaseBarChart.tsx`, `src/components/charts/BasePieChart.tsx`, `src/components/charts/BaseDonutChart.tsx`, `src/components/charts/BaseRadarChart.tsx`, `src/components/charts/BaseScatterChart.tsx`, `src/components/charts/BaseHeatmap.tsx`, `src/test/base-donut-chart.test.tsx`
@@ -853,7 +853,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 2 Fundação
 - Tipo: Padronização
 - Problema: Há 27 usos de camada com 6 números soltos, 18 deles iguais a 50, enquanto as 7 variáveis de camada já criadas no CSS têm 0 usos.
-- Usuário percebe: Um aviso ou lista pode abrir atrás de outro elemento, porque todos disputam a mesma camada.
+- Usuário percebe: Avisos, listas e janelas abrem sempre por cima do que está atrás.
 - Evidência: `src/index.css:831` · `src/components/ui/toast.tsx:17` · `src/components/ui/SkipLinks.tsx:29` · `src/components/ui/select.tsx:69` · `src/components/layout/BottomNav.tsx:32` · NÃO VERIFICADO VISUALMENTE (27 usos: 18 de 50, 3 de 100, 2 de 20, 2 de 40, 1 de 30 e 1 de 9999)
 - Mudança: Apagar --z-* de :root e declarar em @theme --z-index-sticky 30, nav 40, dropdown 50, modal 60, popover 70, toast 80 e tooltip 90 (viram z-sticky, z-nav etc.). Cabeçalho z-30 → z-sticky; menu lateral, barra do celular, botão de voltar ao topo e convites fixos → z-nav; Dialog, AlertDialog, Sheet, carregamento de tela cheia e apresentação → z-modal; Popover, Select e DropdownMenu → z-popover; toast e avisos de rede ou sem conexão → z-toast; dica e atalho de pular → z-tooltip; calendários z-20 e botões do Lightbox → z-10.
 - Arquivos: `src/index.css`, `src/components/ui/tooltip.tsx`, `src/components/ui/LoadingStates.tsx`, `src/components/ui/SkipLinks.tsx`, `src/components/ui/dropdown-menu.tsx`, `src/components/ui/toast.tsx`, `src/components/ui/dialog.tsx`, `src/components/ui/alert-dialog.tsx`, `src/components/ui/calendar.tsx`, `src/components/ui/sheet.tsx`, `src/components/ui/popover.tsx`, `src/components/ui/Lightbox.tsx`, `src/components/ui/select.tsx`, `src/components/ui/DatePicker.tsx`, `src/components/AppSidebar.tsx`, `src/components/ServiceWorkerUpdateNotice.tsx`, `src/components/NetworkStatusBanner.tsx`, `src/components/Header.tsx`, `src/components/layout/BottomNav.tsx`, `src/components/PWAInstallPrompt.tsx`, `src/components/ScrollToTopButton.tsx`, `src/components/dashboard/PresentationMode.tsx`, `src/components/MonitoringNotice.tsx`
@@ -870,7 +870,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Tipo: Padronização
 - Problema: Há 91 tamanhos de letra avulsos, 85 deles entre 8 e 11 px, e 21 usos de text-xl, um tamanho sem função na escala.
 - Usuário percebe: Etiquetas, datas e rótulos pequenos demais em dezenas de telas passam a ser lidos.
-- Evidência: `src/components/dashboard/SecurityPostureCard.tsx:213` · `src/components/AppSidebar.tsx:480` · `src/components/Header.tsx:329` · `src/pages/VerifyReportPage.tsx:196` · `src/pages/AnalyticsProductivityPage.tsx:279` (91 tamanhos avulsos e 21 text-xl)
+- Evidência: `src/components/dashboard/SecurityPostureCard.tsx:213` · `src/components/AppSidebar.tsx:493` · `src/components/Header.tsx:329` · `src/pages/VerifyReportPage.tsx:196` · `src/pages/AnalyticsProductivityPage.tsx:279` (91 tamanhos avulsos e 21 text-xl)
 - Mudança: text-[8px], text-[10px] e text-[11px] → text-xs; text-[13px] e text-[0.8rem] → text-sm; text-[15px] → text-base; text-[6rem] do selo de verificação → text-5xl; text-xl → text-lg, e na página 404 → text-2xl. Contador do sino no topo: h-4 w-4 → h-5 min-w-5, para o número de 12 px caber. Jornada do dia: rótulo a cada 2 horas, para não encostar. Os 120 e 160 px da página 404 ficam.
 - Arquivos: `src/components/**/*.tsx`, `src/pages/**/*.tsx`
 - Aceite: `grep -rnoP 'text-\[(8|10|11|13|15)px\]|text-\[(0\.8|6)rem\]' src --include=*.tsx --exclude=*.test.tsx --exclude=BottomNav.tsx | wc -l` deve dar 0 (hoje 91); `grep -rnoP '(?<![\w-])text-xl(?![\w-])' src --include=*.tsx --exclude=*.test.tsx | wc -l` deve dar 0 (hoje 21). Na tela: nenhum texto dessas telas mede menos de 12 px; a 1366 px os nomes do menu e os selos cabem em uma linha; na ficha do funcionário as horas não se encostam.
@@ -973,7 +973,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Evidência: `src/components/ui/card.tsx:27` · `src/components/ui/card.tsx:59` · `src/components/ui/card.tsx:96` · `src/pages/admin/FileTransfersPage.tsx:187` · `src/pages/admin/AcknowledgmentReportPage.tsx:383` (572 usos de Card: 397 começam com título, 170 com conteúdo e 5 com outro elemento; nenhum usa a prop padding)
 - Mudança: card.tsx: remover as 4 opções de padding com [&>*…]. CardHeader: p-6 → p-4 pb-3; CardContent: p-6 pt-0 → p-4; CardFooter: p-6 pt-0 → p-4 pt-0. CardHeader e CardContent recebem data-card-part, e CardContent ganha [[data-card-part]+&]:pt-0 para não somar folga depois do título. Nos 35 conteúdos com pt-6, tirar o pt-6: a classe hoje é ignorada e passaria a valer, deixando 24 px em cima. CardContent com p-0 passa a encostar a tabela na borda, como foi escrito.
 - Arquivos: `src/components/ui/card.tsx`, `src/pages/**/*.tsx`, `src/components/**/*.tsx`
-- Aceite: Folga por posição: `rg -n '\[&>\*' src/components/ui/card.tsx | wc -l` → 0 (hoje 3); pt-6 que passaria a valer: `rg -n '<CardContent className="[^"]*\bpt-6\b' src -g '*.tsx' | wc -l` → 0 (hoje 35). Em /admin/file-transfers os cartões de indicador e o de filtros têm 16 px nos 4 lados (hoje 6 px embaixo).
+- Aceite: Folga por posição: `rg -n '\[&>\*' src/components/ui/card.tsx | wc -l` → 0 (hoje 3); pt-6 que passaria a valer: `rg -n '<CardContent className="[^"]*\bpt-6\b' src -g '*.tsx' | wc -l` → 0 (hoje 38). Em /admin/file-transfers os cartões de indicador e o de filtros têm 16 px nos 4 lados (hoje 6 px embaixo).
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E049
 - Status: [ ]
@@ -982,12 +982,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 4 Componentes base
 - Tipo: Padronização
-- Problema: O botão tem 8 tamanhos declarados e mesmo assim 93 botões trazem a altura escrita à mão, com 7 valores de 24 a 48 px.
+- Problema: O botão tem 8 tamanhos declarados e mesmo assim 96 botões trazem a altura escrita à mão, com 7 valores de 24 a 48 px.
 - Usuário percebe: Botões lado a lado ficam da mesma altura, e os de 24 px deixam de ser difíceis de acertar.
-- Evidência: `src/components/ui/button.tsx:35` · `src/components/ui/button.tsx:38` · `src/pages/EmployeesPage.tsx:131` · `src/pages/WebhooksPage.tsx:268` · `src/pages/ApiKeysPage.tsx:342` (93 alturas à mão: 31 de 32 px, 26 de 36, 15 de 28, 10 de 24, 5 de 44, 5 de 48 e 1 de 40)
+- Evidência: `src/components/ui/button.tsx:35` · `src/components/ui/button.tsx:38` · `src/pages/EmployeesPage.tsx:131` · `src/pages/WebhooksPage.tsx:268` · `src/pages/ApiKeysPage.tsx:342` (96 alturas à mão: 31 de 32 px, 26 de 36, 18 de 28, 10 de 24, 5 de 44, 5 de 48 e 1 de 40)
 - Mudança: button.tsx: xs h-7 rounded px-2 → h-8 rounded-md px-2; sm fica h-9; default fica h-10; icon fica 40 px; icon-sm fica 32 px; apagar lg, xl e icon-lg (só NotificationSettings usa lg → default). Nos usos, trocar a classe pelo tamanho: h-6, h-7 e h-8 → size="xs", ou size="icon-sm" quando só tem ícone; h-9 → size="sm"; h-10, h-11 e h-12 → tamanho padrão ou size="icon"; remover o w-* que acompanha.
-- Arquivos: `src/components/ui/button.tsx`, `src/components/security/NotificationSettings.tsx`, `src/components/**/*.tsx`, `src/pages/**/*.tsx`
-- Aceite: Tamanhos fora do padrão: `rg -n 'h-7 rounded px-2|h-11 rounded-md px-8|h-12 rounded-lg px-10|"icon-lg"' src/components/ui/button.tsx | wc -l` → 0 (hoje 4); Alturas à mão em Button: `rg -l '<Button' src -g '*.tsx' -g '!*.test.tsx' | xargs perl -0777 -ne 'print "x\n" while /<Button\b(?:(?!\/>|<\/Button>)[^<])*?className=(?:"|\{cn\(\s*[\x27"])[^"]*?(?<![\w:-])h-(6|7|8|9|10|11|12)(?![\w.])/gs' | wc -l` → 0 (hoje 93). Em /employees, "Baixar Excel" e "Adicionar Funcionário" têm a mesma altura, 36 px (hoje 40 e 36).
+- Arquivos: `src/components/ui/button.tsx`, `src/components/security/NotificationSettings.tsx`, `src/components/**/*.tsx`, `src/pages/**/*.tsx`, `src/components/geofence/GeofenceMapEditor.tsx`
+- Aceite: Tamanhos fora do padrão: `rg -n 'h-7 rounded px-2|h-11 rounded-md px-8|h-12 rounded-lg px-10|"icon-lg"' src/components/ui/button.tsx | wc -l` → 0 (hoje 4); Alturas à mão em Button: `rg -l '<Button' src -g '*.tsx' -g '!*.test.tsx' | xargs perl -0777 -ne 'print "x\n" while /<Button\b(?:(?!\/>|<\/Button>)[^<])*?className=(?:"|\{cn\(\s*[\x27"])[^"]*?(?<![\w:-])h-(6|7|8|9|10|11|12)(?![\w.])/gs' | wc -l` → 0 (hoje 96). Em /employees, "Baixar Excel" e "Adicionar Funcionário" têm a mesma altura, 36 px (hoje 40 e 36).
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
 - Status: [ ]
@@ -1094,12 +1094,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 4 Componentes base
 - Tipo: Ajuste
-- Problema: O botão já separa ícone e texto em 8 px, mas 211 ícones levam mais uma margem própria, e o vão vai a 12 ou 16 px.
+- Problema: O botão já separa ícone e texto em 8 px, mas 220 ícones levam mais uma margem própria, e o vão vai a 12 ou 16 px.
 - Usuário percebe: Ícone e texto ficam juntos em todos os botões; hoje cada botão tem um espaço diferente.
-- Evidência: `src/components/ui/button.tsx:9` · `src/components/ui/button.tsx:98` · `src/components/ui/button.tsx:103` · `src/components/exports/XlsxExportButton.tsx:41` · `src/components/security/ChangePasswordForm.tsx:219` (211 ícones com margem dentro de Button, em 107 arquivos, e 3 margens no próprio button.tsx)
+- Evidência: `src/components/ui/button.tsx:9` · `src/components/ui/button.tsx:98` · `src/components/ui/button.tsx:103` · `src/components/exports/XlsxExportButton.tsx:41` · `src/components/security/ChangePasswordForm.tsx:219` (220 ícones com margem dentro de Button, em 107 arquivos, e 3 margens no próprio button.tsx)
 - Mudança: Em ícone dentro de <Button>, mr-1, mr-1.5, mr-2, ml-1 e ml-2 → remover, inclusive quando a classe é condicional (SmartRecommendationsPage, TrendForecastPage, CustomReportsPage, AIAnalysisPage) ou o ícone vem depois do texto. button.tsx: tirar ml-2 do texto em carregamento, mr-1 do leftIcon e ml-1 do rightIcon. EmptyStates.tsx: tirar mr-2 dos 2 ícones de ação.
 - Arquivos: `src/components/ui/button.tsx`, `src/components/EmptyStates.tsx`, `src/components/**/*.tsx`, `src/pages/**/*.tsx`
-- Aceite: Ícones com margem em botão: `rg -l '<Button' src -g '*.tsx' -g '!*.test.tsx' | xargs perl -0777 -ne 'while(/<Button\b.*?<\/Button>/gs){$b=$&;print "x\n" while $b=~/<(?!Button|Badge|span)[A-Z]\w+[^<>]*?(?<![\w:-])m[rl]-[\d.]+/gs}' | wc -l` → 0 (hoje 211); Margens no próprio botão: `rg -n '"m[lr]-[12] |"ml-2"' src/components/ui/button.tsx | wc -l` → 0 (hoje 3). Em /admin/siem, "Atualizar" e "Novo conector" têm 8 px entre ícone e texto (hoje 16).
+- Aceite: Ícones com margem em botão: `rg -l '<Button' src -g '*.tsx' -g '!*.test.tsx' | xargs perl -0777 -ne 'while(/<Button\b.*?<\/Button>/gs){$b=$&;print "x\n" while $b=~/<(?!Button|Badge|span)[A-Z]\w+[^<>]*?(?<![\w:-])m[rl]-[\d.]+/gs}' | wc -l` → 0 (hoje 220); Margens no próprio botão: `rg -n '"m[lr]-[12] |"ml-2"' src/components/ui/button.tsx | wc -l` → 0 (hoje 3). Em /admin/siem, "Atualizar" e "Novo conector" têm 8 px entre ícone e texto (hoje 16).
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
 - Status: [ ]
@@ -1108,12 +1108,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 4 Componentes base
 - Tipo: Padronização
-- Problema: Há 4 avisos de lista vazia diferentes: 17 arquivos usam os 2 mais antigos, um deles com brilho e degradê, e o que deve ficar põe o ícone num círculo de 80 px ou num desenho de 176 px.
+- Problema: Há 4 avisos de lista vazia diferentes: 19 arquivos usam os 2 mais antigos, um deles com brilho e degradê, e o que deve ficar põe o ícone num círculo de 80 px ou num desenho de 176 px.
 - Usuário percebe: Telas sem dados orientam sempre do mesmo jeito, sem um desenho grande tomando o espaço.
-- Evidência: `src/components/EmptyStates.tsx:195` · `src/components/EmptyStates.tsx:178` · `src/components/EmptyState.tsx:37` · `src/components/ui/EmptyState.tsx:6` · `src/components/ui/DataState.tsx:45` · NÃO VERIFICADO VISUALMENTE (15 arquivos importam EmptyState.tsx e 2 importam ui/EmptyState.tsx; em DataState.tsx só DataError é usado)
+- Evidência: `src/components/EmptyStates.tsx:195` · `src/components/EmptyStates.tsx:178` · `src/components/EmptyState.tsx:37` · `src/components/ui/EmptyState.tsx:6` · `src/components/ui/DataState.tsx:45` · NÃO VERIFICADO VISUALMENTE (17 arquivos importam EmptyState.tsx e 2 importam ui/EmptyState.tsx; em DataState.tsx só DataError é usado)
 - Mudança: Fica EmptyStates.tsx, com ícone h-6 num círculo h-12 w-12 em todos os tamanhos, título text-base font-semibold, frase text-sm e ação; tirar o desenho do tamanho lg e ajustar o teste que o espera. Trocar os 17 imports; as props icon, title e description são as mesmas em EmptyState.tsx; nos 2 de ui/EmptyState.tsx, icon={<X className="…"/>} → icon={X}. Apagar EmptyState.tsx e ui/EmptyState.tsx, e tirar DataEmpty, DataLoading e DataState, sem uso, de ui/DataState.tsx (DataError fica). ChartEmptyState segue só para gráfico.
 - Arquivos: `src/components/EmptyStates.tsx`, `src/components/EmptyState.tsx`, `src/components/ui/EmptyState.tsx`, `src/components/ui/DataState.tsx`, `src/test/empty-states.test.tsx`, `src/components/**/*.tsx`, `src/pages/**/*.tsx`
-- Aceite: Imports antigos: `rg -n "from ['\"]@/components/(EmptyState|ui/EmptyState)['\"]" src -g '*.tsx' -g '!*.test.tsx' | wc -l` → 0 (hoje 17); Ícones grandes: `rg -n 'h-20 w-20|h-28 w-28|viewBox="0 0 200 140"' src/components/EmptyStates.tsx | wc -l` → 0 (hoje 3); Versões sem uso: `rg -n 'export const Data(Empty|State|Loading)' src/components/ui/DataState.tsx | wc -l` → 0 (hoje 3). Em Dispositivos e Violações sem dados, o ícone mede no máximo 48 px e o título 16 px.
+- Aceite: Imports antigos: `rg -n "from ['\"]@/components/(EmptyState|ui/EmptyState)['\"]" src -g '*.tsx' -g '!*.test.tsx' | wc -l` → 0 (hoje 19); Ícones grandes: `rg -n 'h-20 w-20|h-28 w-28|viewBox="0 0 200 140"' src/components/EmptyStates.tsx | wc -l` → 0 (hoje 3); Versões sem uso: `rg -n 'export const Data(Empty|State|Loading)' src/components/ui/DataState.tsx | wc -l` → 0 (hoje 3). Em Dispositivos e Violações sem dados, o ícone mede no máximo 48 px e o título 16 px.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
 - Status: [ ]
@@ -1122,12 +1122,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 4 Componentes base
 - Tipo: Padronização
-- Problema: Fora do login e do 404, 101 cantos usam medidas que o padrão não tem (2, 4, 16 e 20 px) e 136 cartões e linhas de lista usam 12 px, a medida das janelas, em vez de 10 px.
+- Problema: Fora do login e do 404, 101 cantos usam medidas que o padrão não tem (2, 4, 16 e 20 px) e 138 cartões e linhas de lista usam 12 px, a medida das janelas, em vez de 10 px.
 - Usuário percebe: Os quadros têm o mesmo canto em todas as telas; hoje uns são quase retos e outros bem redondos.
-- Evidência: `src/pages/Settings.tsx:111` · `src/components/dashboard/chart/ChartWrapper.tsx:25` · `src/components/WelcomeBanner.tsx:32` · `src/components/EmptyState.tsx:37` · `src/components/ui/chart.tsx:186` (101 fora da escala: rounded solto, rounded-xl, rounded-2xl e rounded-[2px]; 136 linhas com borda e rounded-lg)
+- Evidência: `src/pages/Settings.tsx:111` · `src/components/dashboard/chart/ChartWrapper.tsx:25` · `src/components/WelcomeBanner.tsx:32` · `src/components/EmptyState.tsx:37` · `src/components/ui/chart.tsx:186` (101 fora da escala: rounded solto, rounded-xl, rounded-2xl e rounded-[2px]; 138 linhas com borda e rounded-lg)
 - Mudança: rounded-xl e rounded-2xl em cartão → rounded-md; em janela, painel e logo da abertura → rounded-lg; rounded-t-xl → rounded-t-lg; rounded sem sufixo e rounded-[2px] → rounded-sm. rounded-lg com borda em cartão, linha de lista e aviso → rounded-md; janelas, menus e painéis soltos ficam em rounded-lg. Login (Auth) e 404 não mudam.
 - Arquivos: `src/components/**/*.tsx`, `src/pages/**/*.tsx`
-- Aceite: Medidas fora da escala: `grep -rohP '(?<![\w-])rounded(-t)?-(xl|2xl|\[2px\])(?![\w-])|(?<![\w-])rounded(?=[ "\x27\x60])' src --include=*.tsx --exclude=Auth.tsx --exclude=NotFoundPage.tsx --exclude=*.test.tsx | wc -l` → 0 (hoje 101); Cartão e lista com canto de janela: `grep -rnP '(?<![\w-])rounded-lg(?![\w-])' src/pages src/components --include=*.tsx --exclude=*.test.tsx | grep -P '\bborder\b' | grep -vE 'fixed|absolute|bg-popover|shadow-lg|ui/(dialog|alert-dialog|popover|chart|sheet|toast)' | wc -l` → 0 (hoje 136). Em /settings, o quadro de Dispositivos e as linhas dentro dele têm cantos de 10 px (hoje 16 e 12).
+- Aceite: Medidas fora da escala: `grep -rohP '(?<![\w-])rounded(-t)?-(xl|2xl|\[2px\])(?![\w-])|(?<![\w-])rounded(?=[ "\x27\x60])' src --include=*.tsx --exclude=Auth.tsx --exclude=NotFoundPage.tsx --exclude=*.test.tsx | wc -l` → 0 (hoje 101); Cartão e lista com canto de janela: `grep -rnP '(?<![\w-])rounded-lg(?![\w-])' src/pages src/components --include=*.tsx --exclude=*.test.tsx | grep -P '\bborder\b' | grep -vE 'fixed|absolute|bg-popover|shadow-lg|ui/(dialog|alert-dialog|popover|chart|sheet|toast)' | wc -l` → 0 (hoje 138). Em /settings, o quadro de Dispositivos e as linhas dentro dele têm cantos de 10 px (hoje 16 e 12).
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
 - Status: [ ]
@@ -1150,12 +1150,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 4 Componentes base
 - Tipo: Padronização
-- Problema: Restam 109 cores fixas em 27 arquivos, mais 7 linhas com código de cor escrito à mão e um gráfico com 5 cores que não querem dizer nada; no tema escuro várias perdem contraste.
+- Problema: Restam 118 cores fixas em 29 arquivos, mais 7 linhas com código de cor escrito à mão e um gráfico com 5 cores que não querem dizer nada; no tema escuro várias perdem contraste.
 - Usuário percebe: Verde, amarelo, vermelho e azul passam a ser os mesmos em todas as telas e a ler bem nos dois temas.
-- Evidência: `src/pages/AIAnalysisPage.tsx:26` · `src/components/ui/TrendIndicators.tsx:209` · `src/pages/admin/EdgeFunctionDashboard.tsx:127` · `src/lib/uebaLevels.ts:40` · `src/components/ViolationsByEmployeeChart.tsx:19` (109 classes em 27 arquivos, 7 linhas com código de cor e 5 cores no gráfico por funcionário)
+- Evidência: `src/pages/AIAnalysisPage.tsx:26` · `src/components/ui/TrendIndicators.tsx:209` · `src/pages/admin/EdgeFunctionDashboard.tsx:127` · `src/lib/uebaLevels.ts:40` · `src/components/ViolationsByEmployeeChart.tsx:19` (118 classes em 29 arquivos, 7 linhas com código de cor e 5 cores no gráfico por funcionário)
 - Mudança: green e emerald → success; amber, yellow e orange → warning; red → destructive; blue e sky → info; purple → accent; gray → muted; fundo em /10, borda em /20 a /40, sem o par dark: que sobra. Badge com bg-orange-500 → variant="warning". Nível de risco: alto → warning, médio → info, e a linha de corte e o gráfico de risco seguem as mesmas cores. Códigos: #8884d8 → colors.primary; #82ca9d e o verde de tendência → colors.info e success; #ef4444 → destructive; #f97316 → colors.warning; #94a3b8 e #9ca3af → hsl(var(--muted-foreground)). Gráfico de violações por funcionário: uma cor só, colors.destructive. Previsão: variação em text-foreground, com a seta dizendo a direção.
-- Arquivos: `src/pages/AIAnalysisPage.tsx`, `src/components/ui/TrendIndicators.tsx`, `src/pages/TrendForecastPage.tsx`, `src/pages/admin/ComplianceFrameworksPage.tsx`, `src/pages/InternetAccessPage.tsx`, `src/hooks/useGamification.ts`, `src/pages/GamificationPage.tsx`, `src/components/ProductivityCard.tsx`, `src/components/EmployeeViolationsRanking.tsx`, `src/pages/FontesSincronizacaoPage.tsx`, `src/pages/admin/SsoSettingsPage.tsx`, `src/pages/admin/ScreenCapturePrivacyPage.tsx`, `src/components/security/SecurityPostureCard.tsx`, `src/components/security/IPWhitelistManager.tsx`, `src/pages/HoursTrackingPage.tsx`, `src/pages/WorkSchedulesPage.tsx`, `src/lib/uebaLevels.ts`, `src/pages/admin/ProcessMiningPage.tsx`, `src/pages/admin/DisasterRecoveryPage.tsx`, `src/pages/ApiDocsPage.tsx`, `src/components/map/OsmMap.tsx`, `src/pages/admin/EdgeFunctionDashboard.tsx`, `src/pages/EmployeeDetailPage.tsx`, `src/pages/DepartmentDetailPage.tsx`, `src/components/geofence/GeofencePositionCheck.tsx`, `src/components/KeystrokeActivityCard.tsx`, `src/components/AlertSettingsPanel.tsx`, `src/pages/admin/ueba/UEBADashboardPage.tsx`, `src/pages/admin/ueba/EmployeeRiskProfilePage.tsx`, `src/components/ui/RichTextEditor.tsx`, `src/components/ViolationsByEmployeeChart.tsx`
-- Aceite: Cores fixas: `grep -ohP '(?<![\w-])(bg|text|border|from|to|via|fill|stroke|ring|ring-offset)-(red|orange|amber|yellow|green|emerald|blue|sky|purple|gray|slate)-[0-9]{2,3}' src/pages/AIAnalysisPage.tsx src/components/ui/TrendIndicators.tsx src/pages/TrendForecastPage.tsx src/pages/admin/ComplianceFrameworksPage.tsx src/pages/InternetAccessPage.tsx src/hooks/useGamification.ts src/pages/GamificationPage.tsx src/components/ProductivityCard.tsx src/components/EmployeeViolationsRanking.tsx src/pages/FontesSincronizacaoPage.tsx src/pages/admin/SsoSettingsPage.tsx src/pages/admin/ScreenCapturePrivacyPage.tsx src/components/security/SecurityPostureCard.tsx src/components/security/IPWhitelistManager.tsx src/pages/HoursTrackingPage.tsx src/pages/WorkSchedulesPage.tsx src/lib/uebaLevels.ts src/pages/admin/ProcessMiningPage.tsx src/pages/admin/DisasterRecoveryPage.tsx src/pages/ApiDocsPage.tsx src/components/map/OsmMap.tsx src/pages/admin/EdgeFunctionDashboard.tsx src/pages/EmployeeDetailPage.tsx src/pages/DepartmentDetailPage.tsx src/components/geofence/GeofencePositionCheck.tsx src/components/KeystrokeActivityCard.tsx src/components/AlertSettingsPanel.tsx | wc -l` → 0 (hoje 109); Códigos de cor: `grep -nE '#(8884d8|82ca9d|f97316|94a3b8|9ca3af|22c55e|ef4444)' src/pages/admin/EdgeFunctionDashboard.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/admin/ueba/EmployeeRiskProfilePage.tsx src/pages/HoursTrackingPage.tsx src/components/ui/RichTextEditor.tsx src/components/ui/TrendIndicators.tsx | wc -l` → 0 (hoje 7); Gráfico com 5 cores: `rg -n '^  "hsl\([0-9]' src/components/ViolationsByEmployeeChart.tsx | wc -l` → 0 (hoje 5). No tema escuro, os 4 níveis de risco têm 4 cores diferentes, sempre com texto e ícone, e as etiquetas da Análise com IA são legíveis.
+- Arquivos: `src/pages/AIAnalysisPage.tsx`, `src/components/ui/TrendIndicators.tsx`, `src/pages/TrendForecastPage.tsx`, `src/pages/admin/ComplianceFrameworksPage.tsx`, `src/pages/InternetAccessPage.tsx`, `src/hooks/useGamification.ts`, `src/pages/GamificationPage.tsx`, `src/components/ProductivityCard.tsx`, `src/components/EmployeeViolationsRanking.tsx`, `src/pages/FontesSincronizacaoPage.tsx`, `src/pages/admin/SsoSettingsPage.tsx`, `src/pages/admin/ScreenCapturePrivacyPage.tsx`, `src/components/security/SecurityPostureCard.tsx`, `src/components/security/IPWhitelistManager.tsx`, `src/pages/HoursTrackingPage.tsx`, `src/pages/WorkSchedulesPage.tsx`, `src/lib/uebaLevels.ts`, `src/pages/admin/ProcessMiningPage.tsx`, `src/pages/admin/DisasterRecoveryPage.tsx`, `src/pages/ApiDocsPage.tsx`, `src/components/map/OsmMap.tsx`, `src/pages/admin/EdgeFunctionDashboard.tsx`, `src/pages/EmployeeDetailPage.tsx`, `src/pages/DepartmentDetailPage.tsx`, `src/components/geofence/GeofencePositionCheck.tsx`, `src/components/KeystrokeActivityCard.tsx`, `src/components/AlertSettingsPanel.tsx`, `src/pages/admin/ueba/UEBADashboardPage.tsx`, `src/pages/admin/ueba/EmployeeRiskProfilePage.tsx`, `src/components/ui/RichTextEditor.tsx`, `src/components/ViolationsByEmployeeChart.tsx`, `src/pages/admin/SentimentPage.tsx`, `src/hooks/useCollaborationSentiment.ts`
+- Aceite: Cores fixas: `grep -ohP '(?<![\w-])(bg|text|border|from|to|via|fill|stroke|ring|ring-offset)-(red|orange|amber|yellow|green|emerald|blue|sky|purple|gray|slate)-[0-9]{2,3}' src/pages/admin/SentimentPage.tsx src/hooks/useCollaborationSentiment.ts src/pages/AIAnalysisPage.tsx src/components/ui/TrendIndicators.tsx src/pages/TrendForecastPage.tsx src/pages/admin/ComplianceFrameworksPage.tsx src/pages/InternetAccessPage.tsx src/hooks/useGamification.ts src/pages/GamificationPage.tsx src/components/ProductivityCard.tsx src/components/EmployeeViolationsRanking.tsx src/pages/FontesSincronizacaoPage.tsx src/pages/admin/SsoSettingsPage.tsx src/pages/admin/ScreenCapturePrivacyPage.tsx src/components/security/SecurityPostureCard.tsx src/components/security/IPWhitelistManager.tsx src/pages/HoursTrackingPage.tsx src/pages/WorkSchedulesPage.tsx src/lib/uebaLevels.ts src/pages/admin/ProcessMiningPage.tsx src/pages/admin/DisasterRecoveryPage.tsx src/pages/ApiDocsPage.tsx src/components/map/OsmMap.tsx src/pages/admin/EdgeFunctionDashboard.tsx src/pages/EmployeeDetailPage.tsx src/pages/DepartmentDetailPage.tsx src/components/geofence/GeofencePositionCheck.tsx src/components/KeystrokeActivityCard.tsx src/components/AlertSettingsPanel.tsx | wc -l` → 0 (hoje 118); Códigos de cor: `grep -nE '#(8884d8|82ca9d|f97316|94a3b8|9ca3af|22c55e|ef4444)' src/pages/admin/EdgeFunctionDashboard.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/admin/ueba/EmployeeRiskProfilePage.tsx src/pages/HoursTrackingPage.tsx src/components/ui/RichTextEditor.tsx src/components/ui/TrendIndicators.tsx | wc -l` → 0 (hoje 7); Gráfico com 5 cores: `rg -n '^  "hsl\([0-9]' src/components/ViolationsByEmployeeChart.tsx | wc -l` → 0 (hoje 5). No tema escuro, os 4 níveis de risco têm 4 cores diferentes, sempre com texto e ícone, e as etiquetas da Análise com IA são legíveis.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E039
 - Status: [ ]
@@ -1167,7 +1167,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
 - Problema: O aceite de todo dia aparece como erro, com 3 sinais de bloqueio (título, cartão vermelho e cadeado), e o botão da foto fica parado sem dizer que espera a localização.
-- Usuário percebe: Quem entra de manhã acha que perdeu o acesso, quando só precisa confirmar a política. Depois vê a própria imagem na câmera e não entende por que o botão não funciona.
+- Usuário percebe: Quem entra de manhã entende que só precisa confirmar a política, e sabe por que o botão da foto ainda não funciona.
 - Evidência: `src/components/PolicyGate.tsx:104` · `src/components/PolicyGate.tsx:98` · `src/components/PolicyGate.tsx:102` · `src/components/PolicyAcknowledgmentDialog.tsx:418` · `src/components/PolicyAcknowledgmentDialog.tsx:370` · NÃO VERIFICADO VISUALMENTE (3 sinais de bloqueio na tela de aceite; 1 botão parado sem motivo; 1 botão de 12 px sem nome)
 - Mudança: Título "Acesso Bloqueado" → "Confirme a política de hoje para entrar"; cartão border-destructive/50 bg-destructive/5 → Card padrão, sem cor; cadeado vermelho → ShieldCheck em text-primary sobre bg-primary/10; "Confirmação Obrigatória" → "Vamos pedir uma foto e sua localização". Botão da foto: sem localização e sem erro → texto "Aguardando localização…"; com localização → "Capturar Foto". Localização negada: ícone sem nome → botão outline de 36 px "Tentar de novo", com o texto "Libere a localização no navegador e tente de novo" acima. O botão da foto continua travado sem localização: a regra não muda.
 - Arquivos: `src/components/PolicyGate.tsx`, `src/components/PolicyAcknowledgmentDialog.tsx`, `src/test/policy-gate.test.tsx`
@@ -1181,7 +1181,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
 - Problema: A 1366×768 cabem 6 folhas: a primeira linha começa em 409 px e o botão Aprovar, de 36 px, deixa a linha pendente mais alta que as outras.
-- Usuário percebe: Para aprovar as folhas do mês, você rola a tela a todo momento.
+- Usuário percebe: Para aprovar as folhas do mês, 8 aparecem de uma vez, sem rolar a cada três.
 - Evidência: `src/pages/TimesheetsPage.tsx:135` · `src/pages/TimesheetsPage.tsx:201` · `src/pages/TimesheetsPage.tsx:206` · `src/pages/TimesheetsPage.tsx:212` (6 linhas visíveis em 1366×768 (medido); 1 botão por linha pendente)
 - Mudança: Botão Aprovar size="sm" → 32 px (h-8), com a célula da ação em py-1, para a linha ficar em 40 px; busca e período de 40 → 36 px (h-9); nome em max-w-[220px] truncate com title; horas com tabular-nums; h1 text-3xl → PageHeader (text-2xl), se a E020 ainda não tiver trocado. A altura das demais células vem da tabela base (E051): não repetir aqui.
 - Arquivos: `src/pages/TimesheetsPage.tsx`
@@ -1223,7 +1223,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
 - Problema: Em 1366×768 só 2 alertas aparecem inteiros: os dois gráficos ocupam 260 px antes da lista e cada alerta gasta 118 px.
-- Usuário percebe: Quem entra para reconhecer alertas precisa rolar já no terceiro item.
+- Usuário percebe: Quem entra para reconhecer alertas vê 8 de uma vez. Os gráficos ficam a um clique.
 - Evidência: `src/pages/AlertsPage.tsx:78` · `src/pages/AlertsPage.tsx:97` · `src/components/AlertList.tsx:33` · `src/components/AlertList.tsx:37` · `src/components/AlertList.tsx:48` (2 alertas inteiros em 1366×768 (medido); 118 px por alerta)
 - Mudança: Gráficos → dentro de Collapsible, fechado ao abrir, com o botão outline "Gráficos" de 36 px na linha dos filtros. Lista: space-y-4 de blocos soltos → um só Card com divide-y; alerta p-4 → px-4 py-2, com a data na linha do título (à direita) e a mensagem em uma linha truncate com title (118 → cerca de 56 px). Botão de reconhecer com 32 px e variant outline, porque se repete em toda linha.
 - Arquivos: `src/pages/AlertsPage.tsx`, `src/components/AlertList.tsx`
@@ -1237,10 +1237,10 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
 - Problema: Em 1366×768 nenhuma violação aparece inteira: a primeira começa em y=723, depois de indicadores (114 px) e gráficos (239 px), e cada linha ocupa 89 px.
-- Usuário percebe: A tela existe para tratar violações, e a primeira só aparece depois de rolar. Os dois ícones parecidos não dizem qual abre o quê.
-- Evidência: `src/pages/ViolationsPage.tsx:230` · `src/pages/ViolationsPage.tsx:319` · `src/pages/ViolationsPage.tsx:367` · `src/pages/ViolationsPage.tsx:638` · `src/pages/ViolationsPage.tsx:640` (0 violações inteiras em 1366×768 (medido); 4 números de 28 px; 2 ícones de ver por linha)
+- Usuário percebe: Quem entra para tratar violações já vê a lista ao abrir. Os gráficos ficam a um clique.
+- Evidência: `src/pages/ViolationsPage.tsx:230` · `src/pages/ViolationsPage.tsx:319` · `src/pages/ViolationsPage.tsx:367` (0 violações inteiras em 1366×768 (medido); 4 números de 28 px)
 - Mudança: space-y-6 p-6 → space-y-6 (tela e esqueleto). Indicadores: pt-6 e text-3xl → faixa p-3 com ícone, número text-2xl tabular-nums e legenda lado a lado (114 → até 72 px). Gráficos → dentro de Collapsible, fechado ao abrir, com o botão outline "Gráficos" na linha dos filtros. "Selecionar todas" e as ações em lote → na linha dos filtros. Lista: cartões soltos → um só Card com divide-y; linha p-4 → px-4 py-2, com a data na linha do nome (89 → cerca de 58 px). Baixar Excel com a mesma altura de Exportar PDF.
-- Arquivos: `src/pages/ViolationsPage.tsx`, `src/hooks/useViolationsPage.ts`, `src/pages/ViolationDetailPage.tsx`, `src/hooks/useSecurityViolations.ts`, `src/pages/__tests__/Violations.test.tsx`
+- Arquivos: `src/pages/ViolationsPage.tsx`, `src/pages/__tests__/Violations.test.tsx`
 - Aceite: `grep -cE 'text-3xl|space-y-6 p-6' src/pages/ViolationsPage.tsx` deve dar 0 (hoje 6); `grep -c '<CollapsibleTrigger' src/pages/ViolationsPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 7 violações inteiras.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E018, E051
@@ -1251,7 +1251,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
 - Problema: A coluna da direita fica vazia (394 px em 1366 e 583 px em 1920, 34% da tela) e os 4 botões de decisão só aparecem em y≈1113, abaixo da captura.
-- Usuário percebe: Quem analisa a violação rola a tela para achar os botões, com um terço da tela em branco e dois botões Voltar.
+- Usuário percebe: Quem analisa a violação encontra os botões no topo, com um só Voltar e sem metade da tela em branco.
 - Evidência: `src/pages/ViolationDetailPage.tsx:73` · `src/pages/ViolationDetailPage.tsx:75` · `src/pages/ViolationDetailPage.tsx:100` · `src/pages/ViolationDetailPage.tsx:155` · `src/pages/ViolationDetailPage.tsx:239` (34% da tela vazia; 4 botões fora da 1ª tela; 2 botões Voltar; 2 títulos iguais)
 - Mudança: Comentários e Histórico de ações → terceira coluna, que já está reservada na grade (gap-6 → gap-4). Bloco de 4 botões → actions do PageHeader, com 36 px e flex-wrap, só quando a violação carregou; Reconhecer é o único principal e Contestar fica sempre outline. Apagar o Voltar manual (o PageHeader já tem um). Título repetido do cartão → "Evidência" em text-base. Captura max-h-[420px] → max-h-[320px]. space-y-6 p-6 → space-y-6.
 - Arquivos: `src/pages/ViolationDetailPage.tsx`
@@ -1321,7 +1321,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
 - Problema: Em 1366×768 aparecem 0 linhas: a primeira começa em 730 px, depois dos indicadores (92 px) e dos gráficos (278 px).
-- Usuário percebe: Você abre a tela para ver quem faltou e já vê os nomes, não só gráficos.
+- Usuário percebe: Você abre a tela para ver quem faltou e já vê os nomes. Os gráficos ficam a um clique.
 - Evidência: `src/pages/AttendancePage.tsx:176` · `src/pages/AttendancePage.tsx:182` · `src/pages/AttendancePage.tsx:190` · `src/pages/AttendancePage.tsx:213` · `src/pages/AttendancePage.tsx:238` (0 linhas visíveis em 1366×768 (medido); 6 indicadores e 3 gráficos antes da tabela)
 - Mudança: Indicadores: p-4 text-center → flex items-center gap-3 p-3, com número e legenda ao lado do ícone; número truncate tabular-nums com title, para Horas Extra não sair do cartão (92 → até 72 px). Três gráficos → dentro de Collapsible, fechado ao abrir, com o botão outline "Gráficos" de 36 px na linha dos filtros. Filtros gap-4 → gap-2 e campos de 36 px. A altura da linha vem da tabela base (E051).
 - Arquivos: `src/pages/AttendancePage.tsx`
@@ -1349,7 +1349,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
 - Problema: Em 1366×768 cabem 3 linhas: a primeira começa em 526 px, depois de indicadores (86 px) e filtros (121 px), e cada linha mede 73 px por causa do botão do mapa.
-- Usuário percebe: Para revisar as ocorrências do dia, você rola a cada três linhas.
+- Usuário percebe: As ocorrências do dia aparecem 8 por tela, sem rolar a cada três linhas.
 - Evidência: `src/pages/GeofenceViolationsPage.tsx:65` · `src/pages/GeofenceViolationsPage.tsx:86` · `src/pages/GeofenceViolationsPage.tsx:118` · `src/pages/GeofenceViolationsPage.tsx:199` · `src/pages/GeofenceViolationsPage.tsx:218` (3 linhas visíveis em 1366×768 (medido); com texto longo a linha chega a 200 px)
 - Mudança: p-6 space-y-6 → space-y-6. Indicadores: pt-6 e text-3xl mt-2 → faixa p-3 com ícone, número text-2xl tabular-nums e legenda lado a lado (86 → até 72 px). Cartão "Filtros Avançados" → uma linha de filtros sem cartão nem título, campos de 36 px e rótulo no aria-label. Botão do mapa size="icon" → size="icon-sm" com aria-label e célula py-1. Funcionário e dispositivo truncate max-w-[200px] com title. Distância text-right tabular-nums, sem selo. A altura das demais células vem da tabela base (E051).
 - Arquivos: `src/pages/GeofenceViolationsPage.tsx`
@@ -1363,7 +1363,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Ajuste
 - Problema: Em 1366×768 cabem 4 linhas: a primeira começa em 506 px, depois de margem extra (24 px), filtros (62 px), indicadores (77 px) e cabeçalho do cartão (cerca de 75 px).
-- Usuário percebe: Para comparar a equipe você rola a tela, e o vermelho em quase todas as linhas não destaca ninguém.
+- Usuário percebe: Dá para comparar 8 pessoas de uma vez, e o vermelho marca só quem precisa de atenção.
 - Evidência: `src/pages/admin/FocusTimePage.tsx:78` · `src/pages/admin/FocusTimePage.tsx:80` · `src/pages/admin/FocusTimePage.tsx:173` · `src/pages/admin/FocusTimePage.tsx:224` (4 linhas visíveis em 1366×768 (medido); 6 colunas de número alinhadas à esquerda)
 - Mudança: space-y-6 p-6 → space-y-6 e h1 manual → PageHeader. Filtros: rótulo em cima → rótulo ao lado do campo, na mesma linha, com 36 px (62 → 36 px). Indicadores numa faixa p-3 de até 72 px, com tabular-nums. Cabeçalho do cartão em uma linha: título text-base e, à direita, "Clique em uma linha para ver os blocos do dia". As 6 colunas de número text-right tabular-nums. Interrupções: selo vermelho acima de 5 → texto comum. A altura da linha vem da tabela base (E051).
 - Arquivos: `src/pages/admin/FocusTimePage.tsx`
@@ -1418,12 +1418,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 5 Telas das tarefas frequentes
 - Tipo: Padronização
-- Problema: A severidade média é azul em 6 mapas do código, amarela em 12 e cinza ou roxa em outros 3, a alta varia entre vermelho, amarelo e laranja, e o nome em português está copiado em 12 arquivos.
+- Problema: A severidade média é azul em 6 mapas do código, amarela em 13 e cinza ou roxa em outros 4, a alta varia entre vermelho, amarelo e laranja, e o nome em português está copiado em 13 arquivos.
 - Usuário percebe: A mesma cor quer dizer a mesma gravidade em todas as telas: vermelho é crítica, amarelo é alta, azul é média e cinza é baixa.
-- Evidência: `src/components/AlertList.tsx:16` · `src/pages/AlertsPage.tsx:36` · `src/pages/admin/ueba/UEBADashboardPage.tsx:58` · `src/pages/AlertDetailPage.tsx:34` · `src/hooks/useDlpFingerprintsPage.ts:33` (21 mapas de cor, 4 funções de cor e 12 cópias do nome)
+- Evidência: `src/components/AlertList.tsx:16` · `src/pages/AlertsPage.tsx:36` · `src/pages/admin/ueba/UEBADashboardPage.tsx:58` · `src/pages/AlertDetailPage.tsx:34` · `src/hooks/useDlpFingerprintsPage.ts:33` (23 mapas de cor, 4 funções de cor e 13 cópias do nome)
 - Mudança: Criar src/lib/severity.ts: SEVERITY_LABEL (Crítica, Alta, Média, Baixa), RISK_LABEL (Crítico, Alto, Médio, Baixo, para nível de risco) e SEVERITY_CLASS: crítica bg-destructive/10 text-destructive border-destructive/20; alta warning; média info (mesma receita); baixa bg-muted text-muted-foreground border-border. Gráfico: destructive, warning, info e muted de useChartColors. Mapas e funções locais → importar daqui; etiqueta = Badge variant="outline" com a classe.
-- Arquivos: (novo) `src/lib/severity.ts`, `src/components/AIInsightsPanel.tsx`, `src/components/AlertList.tsx`, `src/components/AnomalyDetectionPanel.tsx`, `src/components/Header.tsx`, `src/components/ViolationsBySeverityChart.tsx`, `src/components/ViolationsDrilldownDialog.tsx`, `src/components/dashboard/SecurityPostureCard.tsx`, `src/components/employees/EmployeeViolationsTab.tsx`, `src/components/employees/ForensicTimelineTab.tsx`, `src/components/recordings/RecordingEventTimeline.tsx`, `src/components/security/SecurityAlertsTab.tsx`, `src/components/violations/ViolationDetailDialog.tsx`, `src/components/violations/ViolationTimelineDialog.tsx`, `src/constants/index.ts`, `src/hooks/useDlpFingerprintsPage.ts`, `src/hooks/useMitreMappingPage.ts`, `src/hooks/useSIEMPage.ts`, `src/hooks/useSecurityNotifications.ts`, `src/hooks/useViolationsRealtime.ts`, `src/lib/uebaLevels.ts`, `src/pages/AlertDetailPage.tsx`, `src/pages/AlertsPage.tsx`, `src/pages/ViolationDetailPage.tsx`, `src/pages/ViolationsPage.tsx`, `src/pages/admin/DLPIncidentsPage.tsx`, `src/pages/admin/DLPPoliciesPage.tsx`, `src/pages/admin/DlpFingerprintsPage.tsx`, `src/pages/admin/ViolationRulesPage.tsx`, `src/pages/admin/ueba/UEBADashboardPage.tsx`, `src/pages/dashboard/dashboardData.ts`, `src/test/comprehensive-validation.test.ts`, `src/test/mitre-mapping.test.tsx`, `src/utils/violationsPdf.ts`
-- Aceite: `grep -rnE "medium['\"]?: *(c\.|colors\.|['\"](bg-|warning|yellow|default|secondary))" src --include=*.ts --include=*.tsx | grep -vE 'src/lib/severity.ts|src/pages/ProjectsPage.tsx|src/utils/violationsPdf.ts|/test/' | wc -l` → 0 (hoje 20); `grep -rnE "severity === ['\"]medium['\"](\) return| *$)" src --include=*.ts --include=*.tsx | wc -l` → 0 (hoje 4); `grep -rniE "critical['\"]?[:,] *(label: *)?['\"]cr.{1,2}tic[ao]['\"]" src --include=*.ts --include=*.tsx | grep -vE 'src/lib/severity.ts|SlackFallback|components/security/SecurityPostureCard|useAuditTrail|/test/' | wc -l` → 0 (hoje 12); `ls src/lib/severity.ts 2>/dev/null | wc -l` → >=1 (hoje 0). Alertas, Violações, detalhe de cada uma, Incidentes DLP, Análise de comportamento, Dashboard e sino do topo mostram a mesma cor e o mesmo nome para o mesmo nível, no claro e no escuro.
+- Arquivos: (novo) `src/lib/severity.ts`, `src/components/AIInsightsPanel.tsx`, `src/components/AlertList.tsx`, `src/components/AnomalyDetectionPanel.tsx`, `src/components/Header.tsx`, `src/components/ViolationsBySeverityChart.tsx`, `src/components/ViolationsDrilldownDialog.tsx`, `src/components/dashboard/SecurityPostureCard.tsx`, `src/components/employees/EmployeeViolationsTab.tsx`, `src/components/employees/ForensicTimelineTab.tsx`, `src/components/recordings/RecordingEventTimeline.tsx`, `src/components/security/SecurityAlertsTab.tsx`, `src/components/violations/ViolationDetailDialog.tsx`, `src/components/violations/ViolationTimelineDialog.tsx`, `src/constants/index.ts`, `src/hooks/useDlpFingerprintsPage.ts`, `src/hooks/useMitreMappingPage.ts`, `src/hooks/useSIEMPage.ts`, `src/hooks/useSecurityNotifications.ts`, `src/hooks/useViolationsRealtime.ts`, `src/lib/uebaLevels.ts`, `src/pages/AlertDetailPage.tsx`, `src/pages/AlertsPage.tsx`, `src/pages/ViolationDetailPage.tsx`, `src/pages/ViolationsPage.tsx`, `src/pages/admin/DLPIncidentsPage.tsx`, `src/pages/admin/DLPPoliciesPage.tsx`, `src/pages/admin/DlpFingerprintsPage.tsx`, `src/pages/admin/ViolationRulesPage.tsx`, `src/pages/admin/ueba/UEBADashboardPage.tsx`, `src/pages/dashboard/dashboardData.ts`, `src/test/comprehensive-validation.test.ts`, `src/test/mitre-mapping.test.tsx`, `src/utils/violationsPdf.ts`, `src/pages/admin/EdrConsolesPage.tsx`, `src/components/admin/ForensicCasesTab.tsx`
+- Aceite: `grep -rnE "medium['\"]?: *(c\.|colors\.|['\"](bg-|warning|yellow|default|secondary))" src --include=*.ts --include=*.tsx | grep -vE 'src/lib/severity.ts|src/pages/ProjectsPage.tsx|src/utils/violationsPdf.ts|/test/' | wc -l` → 0 (hoje 22); `grep -rnE "severity === ['\"]medium['\"](\) return| *$)" src --include=*.ts --include=*.tsx | wc -l` → 0 (hoje 4); `grep -rniE "critical['\"]?[:,] *(label: *)?['\"]cr.{1,2}tic[ao]['\"]" src --include=*.ts --include=*.tsx | grep -vE 'src/lib/severity.ts|SlackFallback|components/security/SecurityPostureCard|useAuditTrail|/test/' | wc -l` → 0 (hoje 13); `ls src/lib/severity.ts 2>/dev/null | wc -l` → >=1 (hoje 0). Alertas, Violações, detalhe de cada uma, Incidentes DLP, Análise de comportamento, Dashboard e sino do topo mostram a mesma cor e o mesmo nome para o mesmo nível, no claro e no escuro.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E039
 - Status: [ ]
@@ -1486,16 +1486,16 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: E049, E051
 - Status: [ ]
 
-### E090 — Usar o mesmo cabeçalho e a mesma margem nas 13 telas de segurança
+### E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança
 
 - Onda: 6 Demais telas
 - Tipo: Padronização
-- Problema: 7 das 13 telas montam o título à mão, 4 somam margem própria (o conteúdo começa a 44 px em vez de 20 px em três delas) e 6 telas do menu gastam 40 px com um "Voltar" acima do título.
+- Problema: 8 das 15 telas montam o título à mão, 6 somam margem própria (o conteúdo começa a 44 px em vez de 20 px em cinco delas) e 7 telas do menu gastam 40 px com um "Voltar" acima do título.
 - Usuário percebe: Título, margem e botões ficam no mesmo lugar em todas as telas, com mais espaço para a lista.
-- Evidência: `src/pages/admin/DLPPoliciesPage.tsx:185` · `src/pages/admin/DLPIncidentsPage.tsx:73` · `src/pages/admin/ueba/UEBADashboardPage.tsx:67` · `src/pages/AdminSecurityPage.tsx:21` · `src/pages/admin/DLPRedactionLogPage.tsx:58` (7 títulos à mão, 4 margens próprias e 6 "Voltar" sobrando em 13 telas)
-- Mudança: <h1> à mão, ícone e frase → <PageHeader title description actions>; tirar p-6 e container mx-auto py-6; showBackButton={false} nas 11 telas que estão no menu; o Voltar fica só em /admin/ueba/settings e /admin/ueba/:employeeId (que perdem o botão próprio); a nota de risco do perfil vai para actions.
-- Arquivos: `src/pages/admin/DLPPoliciesPage.tsx`, `src/pages/admin/DLPIncidentsPage.tsx`, `src/pages/admin/ForensicsPage.tsx`, `src/pages/admin/ueba/UEBADashboardPage.tsx`, `src/pages/admin/ueba/UEBASettingsPage.tsx`, `src/pages/admin/ueba/EmployeeRiskProfilePage.tsx`, `src/pages/AdminSecurityPage.tsx`, `src/pages/admin/DLPRedactionLogPage.tsx`, `src/pages/admin/SensitiveKeywordsPage.tsx`, `src/pages/admin/DlpFingerprintsPage.tsx`, `src/pages/admin/KeystrokeDetailsPage.tsx`, `src/pages/admin/SIEMPage.tsx`, `src/pages/admin/MitreMappingPage.tsx`
-- Aceite: `rg -n '<h1|className="space-y-6 p-6"|container mx-auto py-6' src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/ForensicsPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/admin/ueba/UEBASettingsPage.tsx src/pages/admin/ueba/EmployeeRiskProfilePage.tsx src/pages/AdminSecurityPage.tsx | wc -l` → 0 (hoje 11); `grep -L 'showBackButton={false}' src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/ForensicsPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/AdminSecurityPage.tsx src/pages/admin/DLPRedactionLogPage.tsx src/pages/admin/SensitiveKeywordsPage.tsx src/pages/admin/DlpFingerprintsPage.tsx src/pages/admin/KeystrokeDetailsPage.tsx src/pages/admin/SIEMPage.tsx src/pages/admin/MitreMappingPage.tsx | wc -l` → 0 (hoje 11). Um h1 por tela. A 1366 e 1920 o título começa na mesma posição nas 11 telas do menu (y=103); no celular o botão desce para baixo do título.
+- Evidência: `src/pages/admin/DLPPoliciesPage.tsx:185` · `src/pages/admin/DLPIncidentsPage.tsx:73` · `src/pages/admin/ueba/UEBADashboardPage.tsx:67` · `src/pages/AdminSecurityPage.tsx:21` · `src/pages/admin/DLPRedactionLogPage.tsx:58` (8 títulos à mão, 6 margens próprias e 7 "Voltar" sobrando em 15 telas)
+- Mudança: <h1> à mão, ícone e frase → <PageHeader title description actions>; tirar p-6 e container mx-auto py-6; showBackButton={false} nas 13 telas que estão no menu; o Voltar fica só em /admin/ueba/settings e /admin/ueba/:employeeId (que perdem o botão próprio); a nota de risco do perfil vai para actions.
+- Arquivos: `src/pages/admin/DLPPoliciesPage.tsx`, `src/pages/admin/DLPIncidentsPage.tsx`, `src/pages/admin/ForensicsPage.tsx`, `src/pages/admin/ueba/UEBADashboardPage.tsx`, `src/pages/admin/ueba/UEBASettingsPage.tsx`, `src/pages/admin/ueba/EmployeeRiskProfilePage.tsx`, `src/pages/AdminSecurityPage.tsx`, `src/pages/admin/DLPRedactionLogPage.tsx`, `src/pages/admin/SensitiveKeywordsPage.tsx`, `src/pages/admin/DlpFingerprintsPage.tsx`, `src/pages/admin/KeystrokeDetailsPage.tsx`, `src/pages/admin/SIEMPage.tsx`, `src/pages/admin/MitreMappingPage.tsx`, `src/pages/admin/EdrConsolesPage.tsx`, `src/pages/admin/ThreatIntelPage.tsx`
+- Aceite: `rg -n '<h1|className="space-y-6 p-6"|container mx-auto py-6' src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/ForensicsPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/admin/ueba/UEBASettingsPage.tsx src/pages/admin/ueba/EmployeeRiskProfilePage.tsx src/pages/AdminSecurityPage.tsx src/pages/admin/EdrConsolesPage.tsx src/pages/admin/ThreatIntelPage.tsx | wc -l` → 0 (hoje 14); `grep -L 'showBackButton={false}' src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/ForensicsPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/AdminSecurityPage.tsx src/pages/admin/DLPRedactionLogPage.tsx src/pages/admin/SensitiveKeywordsPage.tsx src/pages/admin/DlpFingerprintsPage.tsx src/pages/admin/KeystrokeDetailsPage.tsx src/pages/admin/SIEMPage.tsx src/pages/admin/MitreMappingPage.tsx src/pages/admin/EdrConsolesPage.tsx src/pages/admin/ThreatIntelPage.tsx | wc -l` → 0 (hoje 13). Um h1 por tela. A 1366 e 1920 o título começa na mesma posição nas 13 telas do menu (y=103); no celular o botão desce para baixo do título.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E052
 - Status: [ ]
@@ -1518,12 +1518,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 6 Demais telas
 - Tipo: Padronização
-- Problema: 9 telas somam margem própria à do sistema (44 px da borda contra 20 px, e 40 contra 16 no celular), 7 montam o título à mão e outras 2 só pulam de lugar ao carregar.
+- Problema: 10 telas somam margem própria à do sistema (44 px da borda contra 20 px, e 40 contra 16 no celular), 7 montam o título à mão e outras 2 só pulam de lugar ao carregar.
 - Usuário percebe: Ao passar de uma tela para outra o título não pula de lugar, e no celular sobra mais espaço para o dado.
-- Evidência: `src/pages/AnalyticsProductivityPage.tsx:122` · `src/pages/CustomReportsPage.tsx:43` · `src/pages/SmartRecommendationsPage.tsx:50` · `src/pages/admin/BenchmarkingPage.tsx:114` · `src/pages/ReportDetailPage.tsx:40` (9 telas com margem própria, 7 títulos à mão, 2 telas só no carregamento)
-- Mudança: p-6 space-y-6 e space-y-6 p-6 → space-y-6; p-6 dos retornos de carregamento e de "não encontrado" sai; <h1> à mão → <PageHeader title description actions showBackButton={false}>; Benchmarking e Mineração de Processos (que estão no menu) ganham showBackButton={false}; grades gap-6 → gap-4.
-- Arquivos: `src/pages/AnalyticsProductivityPage.tsx`, `src/pages/AnalyticsApplicationsPage.tsx`, `src/pages/AnalyticsTrendsPage.tsx`, `src/pages/CustomReportsPage.tsx`, `src/pages/AIAnalysisPage.tsx`, `src/pages/SmartRecommendationsPage.tsx`, `src/pages/TrendForecastPage.tsx`, `src/pages/admin/BenchmarkingPage.tsx`, `src/pages/admin/ProcessMiningPage.tsx`, `src/pages/ReportDetailPage.tsx`, `src/pages/ScheduledReportsPage.tsx`
-- Aceite: `grep -hE 'p-6 space-y-6|space-y-6 p-6|className="p-6"|<h1|grid gap-6' src/pages/AnalyticsProductivityPage.tsx src/pages/AnalyticsApplicationsPage.tsx src/pages/AnalyticsTrendsPage.tsx src/pages/CustomReportsPage.tsx src/pages/AIAnalysisPage.tsx src/pages/SmartRecommendationsPage.tsx src/pages/TrendForecastPage.tsx src/pages/admin/BenchmarkingPage.tsx src/pages/admin/ProcessMiningPage.tsx src/pages/ReportDetailPage.tsx src/pages/ScheduledReportsPage.tsx | wc -l` → 0 (hoje 25); `grep -L 'showBackButton={false}' src/pages/AnalyticsProductivityPage.tsx src/pages/AnalyticsApplicationsPage.tsx src/pages/AnalyticsTrendsPage.tsx src/pages/CustomReportsPage.tsx src/pages/AIAnalysisPage.tsx src/pages/SmartRecommendationsPage.tsx src/pages/TrendForecastPage.tsx src/pages/admin/BenchmarkingPage.tsx src/pages/admin/ProcessMiningPage.tsx | wc -l` → 0 (hoje 9). Nas 9 rotas a 1366 o conteúdo começa a 20 px da borda (hoje 44) e o h1 fica em y=103.
+- Evidência: `src/pages/AnalyticsProductivityPage.tsx:122` · `src/pages/CustomReportsPage.tsx:43` · `src/pages/SmartRecommendationsPage.tsx:50` · `src/pages/admin/BenchmarkingPage.tsx:114` · `src/pages/ReportDetailPage.tsx:40` (10 telas com margem própria, 7 títulos à mão, 2 telas só no carregamento e 5 do menu com "Voltar")
+- Mudança: p-6 space-y-6 e space-y-6 p-6 → space-y-6; p-6 dos retornos de carregamento e de "não encontrado" sai; <h1> à mão → <PageHeader title description actions showBackButton={false}>; Benchmarking, Mineração de Processos, Mineração de Integrações, Sentimento e Coaching (que estão no menu) ganham showBackButton={false}; grades gap-6 → gap-4.
+- Arquivos: `src/pages/AnalyticsProductivityPage.tsx`, `src/pages/AnalyticsApplicationsPage.tsx`, `src/pages/AnalyticsTrendsPage.tsx`, `src/pages/CustomReportsPage.tsx`, `src/pages/AIAnalysisPage.tsx`, `src/pages/SmartRecommendationsPage.tsx`, `src/pages/TrendForecastPage.tsx`, `src/pages/admin/BenchmarkingPage.tsx`, `src/pages/admin/ProcessMiningPage.tsx`, `src/pages/ReportDetailPage.tsx`, `src/pages/ScheduledReportsPage.tsx`, `src/pages/admin/IntegrationMiningPage.tsx`, `src/pages/admin/SentimentPage.tsx`, `src/pages/admin/CoachingNudgesPage.tsx`
+- Aceite: `grep -hE 'p-6 space-y-6|space-y-6 p-6|className="p-6"|<h1|grid gap-6' src/pages/AnalyticsProductivityPage.tsx src/pages/AnalyticsApplicationsPage.tsx src/pages/AnalyticsTrendsPage.tsx src/pages/CustomReportsPage.tsx src/pages/AIAnalysisPage.tsx src/pages/SmartRecommendationsPage.tsx src/pages/TrendForecastPage.tsx src/pages/admin/BenchmarkingPage.tsx src/pages/admin/ProcessMiningPage.tsx src/pages/ReportDetailPage.tsx src/pages/ScheduledReportsPage.tsx src/pages/admin/IntegrationMiningPage.tsx | wc -l` → 0 (hoje 26); `grep -L 'showBackButton={false}' src/pages/AnalyticsProductivityPage.tsx src/pages/AnalyticsApplicationsPage.tsx src/pages/AnalyticsTrendsPage.tsx src/pages/CustomReportsPage.tsx src/pages/AIAnalysisPage.tsx src/pages/SmartRecommendationsPage.tsx src/pages/TrendForecastPage.tsx src/pages/admin/BenchmarkingPage.tsx src/pages/admin/ProcessMiningPage.tsx src/pages/admin/IntegrationMiningPage.tsx src/pages/admin/SentimentPage.tsx src/pages/admin/CoachingNudgesPage.tsx | wc -l` → 0 (hoje 12). Nas 12 rotas a 1366 o conteúdo começa a 20 px da borda (hoje 44) e o h1 fica em y=103.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E052
 - Status: [ ]
@@ -1606,7 +1606,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Tipo: Correção
 - Problema: A única proteção contra erro envolve todas as rotas por fora do menu: uma falha em 1 tela apaga também o menu e o topo, e o botão Voltar do navegador continua mostrando o erro.
 - Usuário percebe: Se uma tela falhar, o menu continua no lugar e você segue trabalhando nas outras.
-- Evidência: `src/routes/AppRoutes.tsx:144` · `src/layouts/MainLayout.tsx:90` · `src/layouts/MainLayout.tsx:84` · `src/components/layout/RouteErrorBoundary.tsx:36` (1 proteção para todas as rotas; 0 dentro do layout)
+- Evidência: `src/routes/AppRoutes.tsx:149` · `src/layouts/MainLayout.tsx:90` · `src/layouts/MainLayout.tsx:84` · `src/components/layout/RouteErrorBoundary.tsx:36` (1 proteção para todas as rotas; 0 dentro do layout)
 - Mudança: MainLayout: <Outlet /> → <RouteErrorBoundary key={location.pathname}><Outlet /></RouteErrorBoundary>, dentro do motion.div. A proteção de fora continua para as telas públicas. "Tentar novamente": queryClient.clear() → queryClient.removeQueries({ type: "inactive" }), para não apagar os dados do menu e do topo que seguem na tela.
 - Arquivos: `src/layouts/MainLayout.tsx`, `src/components/layout/RouteErrorBoundary.tsx`
 - Aceite: `grep -c 'RouteErrorBoundary' src/layouts/MainLayout.tsx` → >=2 (hoje 0); `grep -c 'queryClient.clear()' src/components/layout/RouteErrorBoundary.tsx` → 0 (hoje 1). Com uma tela forçada a falhar: menu e topo continuam visíveis, abrir outra tela pelo menu ou pelo Voltar limpa o erro e "Tentar novamente" recarrega só a tela.
@@ -1647,7 +1647,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 7 Estados e retorno
 - Tipo: Ajuste
 - Problema: A janela "Resolver Violação" não diz de quem é a violação e tem 2 botões que gravam (Descartar e Marcar como Resolvida) e nenhum Cancelar.
-- Usuário percebe: Quem abre a janela por engano pode clicar em Descartar achando que está só fechando, e a violação é encerrada.
+- Usuário percebe: A janela diz qual violação está em jogo e tem um Cancelar, então ninguém encerra uma violação por engano.
 - Evidência: `src/pages/ViolationsPage.tsx:754` · `src/pages/ViolationsPage.tsx:774` (1 janela; 2 botões que gravam; 0 Cancelar)
 - Mudança: DialogHeader só com o título → acrescentar DialogDescription com funcionário, tipo e data (dd/MM/yyyy HH:mm) de selectedViolation; rodapé → Cancelar (variant="ghost", fecha com setIsResolveOpen(false)), "Descartar violação" (variant="outline") e "Marcar como Resolvida" (primário), nessa ordem. A gravação não muda.
 - Arquivos: `src/pages/ViolationsPage.tsx`
@@ -1661,7 +1661,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 7 Estados e retorno
 - Tipo: Correção
 - Problema: A tabela de Funcionários recebe só a lista: mostra o aviso de vazio enquanto ainda carrega e o botão de criar chama 1 função vazia.
-- Usuário percebe: Ao abrir a tela parece que os funcionários sumiram, e o botão para cadastrar não responde.
+- Usuário percebe: Ao abrir a tela aparece o carregamento, e não um aviso de lista vazia; o botão para cadastrar funciona.
 - Evidência: `src/components/employees/EmployeeTable.tsx:284` · `src/components/employees/EmployeeTable.tsx:289` · `src/pages/EmployeesPage.tsx:198` (1 ação vazia; 0 estado de carga na tabela)
 - Mudança: EmployeeTable passa a receber isLoading, hasFilters, onCreate e onClearFilters. isLoading → 8 linhas Skeleton h-10 no formato da tabela; vazio com filtro → TableEmptyState com "Limpar filtros"; vazio sem filtro → TableEmptyState com "Novo funcionário" → navigate("/employees/new"). hasFilters = busca preenchida, ou status ou equipe diferente de "all" (mesma regra de EmployeeFilters).
 - Arquivos: `src/components/employees/EmployeeTable.tsx`, `src/pages/EmployeesPage.tsx`
@@ -1675,7 +1675,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 7 Estados e retorno
 - Tipo: Correção
 - Problema: Os 6 botões de gravar (Entrada, Saída, Aprovar folha, Aprovar e Rejeitar hora extra, Salvar escala) continuam clicáveis durante o envio, e 4 avisos do ponto dizem "Clock-in" ou "Clock-out" sem o nome da pessoa.
-- Usuário percebe: Você clica, não vê reação, clica de novo e pode registrar duas vezes; o aviso não diz de quem foi o ponto.
+- Usuário percebe: O botão trava enquanto grava, ninguém registra duas vezes, e o aviso diz de quem foi o ponto.
 - Evidência: `src/pages/TimeClockPage.tsx:395` · `src/pages/TimeClockPage.tsx:175` · `src/pages/TimesheetsPage.tsx:212` · `src/pages/WorkSchedulesPage.tsx:347` · `src/pages/WorkSchedulesPage.tsx:445` · NÃO VERIFICADO VISUALMENTE (6 botões em 3 telas; 4 avisos em inglês)
 - Mudança: Botões → disabled enquanto a gravação estiver pendente, com Loader2 animate-spin só na linha que está sendo gravada; useWorkSchedulesPage passa a devolver o isPending das gravações. onSuccess → devolver Promise.all das invalidações, para o botão só liberar com a lista já atualizada. Avisos → "Entrada de {nome} registrada", "Saída de {nome} registrada", "Não foi possível registrar a entrada" e "Não foi possível registrar a saída".
 - Arquivos: `src/pages/TimeClockPage.tsx`, `src/pages/TimesheetsPage.tsx`, `src/pages/WorkSchedulesPage.tsx`, `src/hooks/useWorkSchedulesPage.ts`
@@ -1717,7 +1717,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Onda: 7 Estados e retorno
 - Tipo: Correção
 - Problema: O aviso geral de erro dispara em toda gravação: 194 das 234 já mostram o próprio aviso e saem em dobro, e o texto geral é a mensagem técnica do sistema.
-- Usuário percebe: Uma falha só gera dois avisos, um deles com texto técnico; em Funcionários até o sucesso aparece duas vezes.
+- Usuário percebe: Cada ação gera um aviso só, com texto que qualquer pessoa entende.
 - Evidência: `src/lib/queryClient.ts:258` · `src/hooks/useEmployeesPage.ts:190` · `src/components/EmployeeHeader.tsx:34` · `src/components/EmployeeEditDialog.tsx:68` · `src/pages/TimesheetsPage.tsx:100` · NÃO VERIFICADO VISUALMENTE (234 gravações: 197 com tratamento próprio (194 com aviso) e 37 sem; 5 avisos de sucesso repetidos em Funcionários)
 - Mudança: mutationCache.onError → não avisar quando a gravação tem onError próprio ou meta.silent; nos demais, "Não foi possível concluir a ação. Tente novamente." e o detalhe técnico só no logger. Colocar meta: { silent: true } nas 9 gravações cuja tela já mostra o erro (useDeleteSubjectData, useAppCategories, useViolationDisputes 2x, useFocusTime, useEvidenceExports 2x, useUsers 2x). Tirar os avisos repetidos de useEmployeesPage, EmployeeHeader, EmployeeEditDialog e do teste em WebhooksPage, deixando o do hook. Criar onError próprio em useFeedback e useScreenshots, que têm mensagem útil, em Aprovar folha ("Não foi possível aprovar a folha") e em mudar tarefa ("Não foi possível atualizar a tarefa"). Título "Erro" de TimesheetsPage → frase que diz o que falhou.
 - Arquivos: `src/lib/queryClient.ts`, `src/hooks/useDeleteSubjectData.ts`, `src/hooks/useAppCategories.ts`, `src/hooks/useViolationDisputes.ts`, `src/hooks/useFocusTime.ts`, `src/hooks/useEvidenceExports.ts`, `src/hooks/useUsers.ts`, `src/hooks/useFeedback.ts`, `src/hooks/useScreenshots.ts`, `src/hooks/useEmployeesPage.ts`, `src/components/EmployeeHeader.tsx`, `src/components/EmployeeEditDialog.tsx`, `src/pages/WebhooksPage.tsx`, `src/pages/TimesheetsPage.tsx`, `src/pages/ProjectsPage.tsx`
@@ -1774,7 +1774,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Tipo: Correção
 - Problema: Em 10 telas e 4 cartões de monitoramento a falha de carga vira lista vazia, como "Nenhuma atividade registrada neste dia." ou "Screenshot não encontrado".
 - Usuário percebe: Uma falha do sistema deixa de ser lida como "não houve atividade".
-- Evidência: `src/hooks/useDevicesPage.ts:187` · `src/pages/ActivityTimelinePage.tsx:63` · `src/pages/ActivityTimelinePage.tsx:39` · `src/components/KeystrokeActivityCard.tsx:38` · `src/components/LiveViewCard.tsx:85` (10 telas e 4 cartões sem bloco de erro)
+- Evidência: `src/hooks/useDevicesPage.ts:187` · `src/pages/ActivityTimelinePage.tsx:63` · `src/pages/ActivityTimelinePage.tsx:39` · `src/components/KeystrokeActivityCard.tsx:38` · `src/components/LiveViewCard.tsx:94` (10 telas e 4 cartões sem bloco de erro)
 - Mudança: Ler isError e refetch de cada consulta (os hooks de monitoramento, dispositivos e internet passam a devolver os dois). Falha sem dado → o bloco ErrorEmptyState de src/components/EmptyStates.tsx, com o botão "Tentar novamente" ligado ao refetch, antes do ramo de vazio ou de "não encontrado". Nos 4 cartões → o mesmo bloco com className="py-6"; LiveViewCard passa a ler o error da consulta e KeystrokeActivityCard e ProductivityCard guardam a falha do catch. Onde a tela atualiza sozinha e já há dado, manter o dado.
 - Arquivos: `src/pages/MonitoringPage.tsx`, `src/pages/DevicesPage.tsx`, `src/pages/InternetAccessPage.tsx`, `src/pages/ActivitiesPage.tsx`, `src/pages/ActivityDetailPage.tsx`, `src/pages/ActivityTimelinePage.tsx`, `src/pages/ScreenshotDetailPage.tsx`, `src/pages/admin/SessionRecordingsPage.tsx`, `src/pages/admin/FileTransfersPage.tsx`, `src/pages/admin/LiveViewReportPage.tsx`, `src/hooks/useMonitoringPage.ts`, `src/hooks/useDevicesPage.ts`, `src/hooks/useInternetAccessPage.ts`, `src/components/KeystrokeActivityCard.tsx`, `src/components/ProductivityCard.tsx`, `src/components/LiveViewCard.tsx`, `src/components/OcrTelemetriaCard.tsx`
 - Aceite: `rg --files-without-match 'ErrorEmptyState' src/pages/MonitoringPage.tsx src/pages/DevicesPage.tsx src/pages/InternetAccessPage.tsx src/pages/ActivitiesPage.tsx src/pages/ActivityDetailPage.tsx src/pages/ActivityTimelinePage.tsx src/pages/ScreenshotDetailPage.tsx src/pages/admin/SessionRecordingsPage.tsx src/pages/admin/FileTransfersPage.tsx src/pages/admin/LiveViewReportPage.tsx | wc -l` deve dar 0 (hoje 10); `rg --files-without-match 'ErrorEmptyState' src/components/KeystrokeActivityCard.tsx src/components/ProductivityCard.tsx src/components/LiveViewCard.tsx src/components/OcrTelemetriaCard.tsx | wc -l` deve dar 0 (hoje 4). Com a consulta bloqueada, as 10 telas e os 4 cartões mostram o aviso com "Tentar novamente"; com dado já na tela, uma atualização que falha não apaga a lista.
@@ -1866,32 +1866,32 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: —
 - Status: [ ]
 
-### E117 — Pedir confirmação com o nome do item antes de excluir cadastros
+### E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos
 
 - Onda: 7 Estados e retorno
 - Tipo: Correção
-- Problema: Em 8 pontos a exclusão não segue o padrão: 3 apagam no primeiro clique (departamento, conquista e comentário), 3 usam a caixa cinza do navegador, 1 usa uma janela comum e 1 não diz o nome da equipe.
+- Problema: Em 11 pontos a exclusão não segue o padrão: 4 agem no primeiro clique (departamento, conquista, comentário e escala de uma pessoa), 3 usam a caixa cinza do navegador, 1 usa uma janela comum e 3 perguntam sem dizer o nome (equipe, projeto e tarefa).
 - Usuário percebe: Um toque errado não apaga mais nada, e a pergunta mostra exatamente o que será excluído.
-- Evidência: `src/pages/DepartmentsPage.tsx:89` · `src/components/gamification/EmployeeGamificationPanel.tsx:208` · `src/components/EmployeeHeader.tsx:31` · `src/pages/RolesPage.tsx:321` · `src/pages/TeamsPage.tsx:332` (8 pontos: departamento, conquista e comentário (1 clique); funcionário, mensagem na fila do Slack e integração do Slack (caixa do navegador); papel (janela comum); equipe (sem nome).)
-- Mudança: Nos 8 pontos, usar AlertDialog com título "Excluir {nome}?" (conquista: "Remover a conquista {nome}?"; fila do Slack: "Descartar a mensagem {título}?"), uma frase com a consequência, Cancelar e a ação com variant="destructive" criada na E060. Guardar em estado o item escolhido e só chamar a gravação no botão da janela. Em Equipes, buscar o nome na lista pelo confirmDeleteId. Em Papéis, trocar Dialog por AlertDialog e manter o texto que já cita o nome. Comentário não tem nome: usar "Excluir este comentário?" com o começo do texto.
-- Arquivos: `src/pages/DepartmentsPage.tsx`, `src/components/gamification/EmployeeGamificationPanel.tsx`, `src/components/ViolationCommentsPanel.tsx`, `src/components/EmployeeHeader.tsx`, `src/components/admin/SlackDlqCard.tsx`, `src/components/admin/SlackIntegrationsCard.tsx`, `src/pages/RolesPage.tsx`, `src/pages/TeamsPage.tsx`
-- Aceite: Nenhuma caixa do navegador: `rg -n '[^a-zA-Z.]confirm\(' src --glob '!*.test.*' | wc -l` (hoje 3, alvo 0). Nenhuma exclusão direta e nenhum título sem nome: `rg -n '=> deleteDepartment.mutate\(dept.id\)|=> handleRemover\(conquista.id\)|=> deleteComment.mutate\(|<DialogTitle>Excluir fun|>Excluir equipe\?<' src/pages/DepartmentsPage.tsx src/components/gamification/EmployeeGamificationPanel.tsx src/components/ViolationCommentsPanel.tsx src/pages/RolesPage.tsx src/pages/TeamsPage.tsx | wc -l` (hoje 5, alvo 0). Na tela: clicar em Excluir abre a janela com o nome do item; Cancelar e Esc não gravam nada.
+- Evidência: `src/pages/DepartmentsPage.tsx:89` · `src/components/gamification/EmployeeGamificationPanel.tsx:208` · `src/pages/RolesPage.tsx:321` · `src/pages/TeamsPage.tsx:332` · `src/pages/WorkSchedulesPage.tsx:310` · `src/pages/ProjectsPage.tsx:704` (11 pontos em 10 arquivos: 4 no primeiro clique, 3 na caixa do navegador, 1 em janela comum e 3 sem o nome.)
+- Mudança: Nos 11 pontos, usar AlertDialog com título "Excluir {nome}?" (conquista: "Remover a conquista {nome}?"; fila do Slack: "Descartar a mensagem {título}?"), uma frase com a consequência, Cancelar e a ação com variant="destructive" criada na E060. Guardar em estado o item escolhido e só chamar a gravação no botão da janela. Em Equipes, buscar o nome na lista pelo confirmDeleteId. Em Papéis, trocar Dialog por AlertDialog e manter o texto que já cita o nome. Comentário não tem nome: usar "Excluir este comentário?" com o começo do texto. Escala: "Remover {funcionário} da escala {escala}?", com os nomes que a linha já mostra. Projetos: "Excluir o projeto {nome}?" e "Excluir a tarefa {nome}?", pelo id guardado.
+- Arquivos: `src/pages/DepartmentsPage.tsx`, `src/components/gamification/EmployeeGamificationPanel.tsx`, `src/components/ViolationCommentsPanel.tsx`, `src/components/EmployeeHeader.tsx`, `src/components/admin/SlackDlqCard.tsx`, `src/components/admin/SlackIntegrationsCard.tsx`, `src/pages/RolesPage.tsx`, `src/pages/TeamsPage.tsx`, `src/pages/WorkSchedulesPage.tsx`, `src/pages/ProjectsPage.tsx`
+- Aceite: Nenhuma caixa do navegador: `rg -n '[^a-zA-Z.]confirm\(' src --glob '!*.test.*' | wc -l` (hoje 3, alvo 0). Nenhuma exclusão direta e nenhum título sem nome: `rg -n '=> deleteDepartment.mutate\(dept.id\)|=> handleRemover\(conquista.id\)|=> deleteComment.mutate\(|<DialogTitle>Excluir fun|>Excluir equipe\?<' src/pages/DepartmentsPage.tsx src/components/gamification/EmployeeGamificationPanel.tsx src/components/ViolationCommentsPanel.tsx src/pages/RolesPage.tsx src/pages/TeamsPage.tsx | wc -l` (hoje 5, alvo 0). Na tela: clicar em Excluir abre a janela com o nome do item; Cancelar e Esc não gravam nada. Escala: `rg -n 'onClick=\{\(\) => handleRemoveAssignment\(es.id\)\}' src/pages/WorkSchedulesPage.tsx | wc -l` (hoje 1, alvo 0). Projetos: `rg -n '>Excluir (projeto|tarefa)\?<' src/pages/ProjectsPage.tsx | wc -l` (hoje 2, alvo 0).
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E060
 - Status: [ ]
 
-### E118 — Confirmar a remoção de escala e dizer o nome em cada exclusão
+### E118 — Avisar quando Coaching, Sentimento, EDR e Mineração não carregam
 
 - Onda: 7 Estados e retorno
 - Tipo: Correção
-- Problema: A escala de uma pessoa é removida em 1 clique, 2 janelas de Projetos não dizem o que será excluído e 2 botões Excluir (escala e cerca geográfica) usam a cor roxa das ações comuns.
-- Usuário percebe: Um clique errado não tira mais a escala de ninguém, e você sabe o que vai apagar antes de confirmar.
-- Evidência: `src/pages/WorkSchedulesPage.tsx:310` · `src/pages/WorkSchedulesPage.tsx:532` · `src/pages/GeofencingPage.tsx:461` · `src/pages/ProjectsPage.tsx:704` · `src/pages/ProjectsPage.tsx:731` · NÃO VERIFICADO VISUALMENTE (5 pontos: 1 remoção sem confirmação, 2 títulos sem nome e 2 botões roxos.)
-- Mudança: Escala da pessoa: abrir AlertDialog "Remover {funcionário} da escala {escala}?", com os nomes que a linha já mostra, e gravar só no botão da janela. Projetos: título "Excluir o projeto {nome}?" e "Excluir a tarefa {nome}?", buscando o nome nas listas já carregadas pelo id guardado. Botões Excluir da escala e da cerca geográfica e botão Remover: variant="destructive" da E060.
-- Arquivos: `src/pages/WorkSchedulesPage.tsx`, `src/pages/GeofencingPage.tsx`, `src/pages/ProjectsPage.tsx`
-- Aceite: Remoção direta: `rg -n 'onClick=\{\(\) => handleRemoveAssignment\(es.id\)\}' src/pages/WorkSchedulesPage.tsx | wc -l` (hoje 1, alvo 0). Botões sem o vermelho: `rg -n '<AlertDialogAction onClick=\{handleDelete' src/pages/WorkSchedulesPage.tsx src/pages/GeofencingPage.tsx | grep -v destructive | wc -l` (hoje 2, alvo 0). Títulos sem nome: `rg -n '>Excluir (projeto|tarefa)\?<' src/pages/ProjectsPage.tsx | wc -l` (hoje 2, alvo 0). Na tela: Remover abre a pergunta com os dois nomes; Cancelar mantém a escala.
-- Impacto: A · Esforço: P · Risco: B
-- Depende de: E060
+- Problema: As 4 telas tratam falha e espera como "não há nada": Coaching diz "Nada para empurrar agora" e nunca avisa que não conseguiu ler a empresa; Sentimento e EDR dizem "Sem empresa vinculada" quando a consulta falha; Mineração diz "Nenhuma interação" enquanto carrega.
+- Usuário percebe: A tela diz quando falhou ou ainda está carregando, e o gestor não conclui que a equipe está bem sem ter visto os dados.
+- Evidência: `src/pages/admin/CoachingNudgesPage.tsx:93` · `src/pages/admin/CoachingNudgesPage.tsx:185` · `src/pages/admin/SentimentPage.tsx:135` · `src/pages/admin/EdrConsolesPage.tsx:144` · `src/pages/admin/IntegrationMiningPage.tsx:240` (9 pontos em 4 telas: 4 falhas ao ler a empresa, 3 listas de Mineração sem aviso de carga ou de erro, a Evolução diária de Sentimento e as abas Detecções e Ações de EDR durante a carga)
+- Mudança: Falha ao ler a empresa → ErrorEmptyState com "Tentar novamente", nas 4 telas, antes de qualquer "vazio" ou "Sem empresa vinculada". Leitura ainda em curso → Skeleton: Coaching (lista e os 3 números), Mineração (Rede, Pessoas e Conectores), Detecções e Ações em EDR. Mineração: "fora do expediente" e Conectores passam a mostrar o erro. Sentimento: Evolução diária com erro → ErrorEmptyState. EDR: "Tentar novamente" repete a consulta, em vez de recarregar a página. useEmpresaDoUsuario em useIntegrationMining deixa de descartar o erro da consulta. Só apresentação: a consulta de Coaching que nunca encontra a empresa está em "Fora de escopo".
+- Arquivos: `src/pages/admin/CoachingNudgesPage.tsx`, `src/pages/admin/SentimentPage.tsx`, `src/pages/admin/IntegrationMiningPage.tsx`, `src/pages/admin/EdrConsolesPage.tsx`, `src/hooks/useIntegrationMining.ts`
+- Aceite: Erro da empresa: `rg -o 'empresa(Query)?\.isError' src/pages/admin/CoachingNudgesPage.tsx src/pages/admin/SentimentPage.tsx src/pages/admin/IntegrationMiningPage.tsx src/pages/admin/EdrConsolesPage.tsx | wc -l` (hoje 0, alvo >=4). Recarregar a página: `rg -n 'window.location.reload\(\)' src/pages/admin/EdrConsolesPage.tsx | wc -l` (hoje 1, alvo 0). Erro descartado: `rg -n 'const \{ data \} = await supabase' src/hooks/useIntegrationMining.ts | wc -l` (hoje 1, alvo 0). Mineração: `rg -o '(redeQuery|pessoasQuery|connectorsQuery)\.isLoading' src/pages/admin/IntegrationMiningPage.tsx | wc -l` (hoje 0, alvo >=3) e `rg -o 'pessoasQuery\.isError|connectorsQuery\.isError' src/pages/admin/IntegrationMiningPage.tsx | wc -l` (hoje 1, alvo >=3). Evolução diária: `rg -o 'diarioQuery\.isError' src/pages/admin/SentimentPage.tsx | wc -l` (hoje 0, alvo >=1). Na tela, com o servidor respondendo erro, as 4 mostram o aviso com "Tentar novamente"; com a rede lenta, nenhuma diz "Nenhum" ou "Nada" antes da resposta.
+- Impacto: A · Esforço: M · Risco: B
+- Depende de: —
 - Status: [ ]
 
 ### E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas
@@ -1984,12 +1984,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 8 Navegação e acessibilidade
 - Tipo: Padronização
-- Problema: Dos 89 itens do menu, 47 têm nome diferente do título da tela (36 mesmo ignorando acento e maiúscula), porque há 5 listas de nomes separadas.
+- Problema: Dos 94 itens do menu, 51 têm nome diferente do título da tela (37 mesmo ignorando acento e maiúscula), porque há 5 listas de nomes separadas.
 - Usuário percebe: Você clica em "Papéis" e chega em uma tela com esse mesmo nome, igual no topo, na busca e na aba do navegador.
-- Evidência: `src/components/AppSidebar.tsx:201` · `src/components/layout/Breadcrumbs.tsx:19` · `src/components/CommandPalette.tsx:101` · `src/hooks/useDocumentTitle.ts:4` · `src/components/layout/BottomNav.tsx:22` (47 telas com nomes diferentes; 5 listas: menu, trilha, busca rápida, barra de baixo e aba do navegador.)
+- Evidência: `src/components/AppSidebar.tsx:205` · `src/components/layout/Breadcrumbs.tsx:19` · `src/components/CommandPalette.tsx:101` · `src/hooks/useDocumentTitle.ts:4` · `src/components/layout/BottomNav.tsx:22` (51 telas com nomes diferentes; 5 listas: menu, trilha, busca rápida, barra de baixo e aba do navegador.)
 - Mudança: Criar src/constants/route-names.ts (rota → nome, ou chave do dicionário quando ela já existe, para manter os 6 idiomas) e fazer menu, trilha, busca rápida, barra de baixo e aba do navegador lerem dali. Nas telas com nome diferente, o PageHeader usa o mesmo nome e o complemento vai para a descrição. Seguir os termos do padrão, com acento e só a primeira letra maiúscula: "Papéis e permissões", "Escalas de trabalho", "Políticas DLP", "Incidentes DLP", "Documentos protegidos (DLP)", "Análise de comportamento (UEBA)", "Classificação MITRE ATT&CK", "Alta disponibilidade", "Diagnóstico ICE/TURN", "Edge Functions". Na barra de baixo, /violations passa de "Segurança" para "Violações".
 - Arquivos: (novo) `src/constants/route-names.ts`, (novo) `src/test/route-names.test.ts`, `src/components/AppSidebar.tsx`, `src/components/layout/Breadcrumbs.tsx`, `src/components/CommandPalette.tsx`, `src/components/layout/BottomNav.tsx`, `src/hooks/useDocumentTitle.ts`, `src/pages/*.tsx`, `src/pages/admin/*.tsx`, `src/pages/admin/ueba/UEBADashboardPage.tsx`, `src/test/breadcrumbs.test.tsx`
-- Aceite: Nomes escritos à mão no menu, na trilha e na busca: `rg -nP '(label|labelKey): ?[\x27"][A-ZÀ-Ú][^,]*, (path|parent):' src/components/AppSidebar.tsx src/components/layout/Breadcrumbs.tsx src/components/CommandPalette.tsx | wc -l` (hoje 90, alvo 0). Nomes à mão na aba do navegador: `rg -n "^  '/[a-z-]+': '" src/hooks/useDocumentTitle.ts | wc -l` (hoje 23, alvo 0). Títulos de segurança diferentes do menu: `rg -n 'DLP — |UEBA — |Fingerprints de Documentos|Fingerprints DLP|"Politicas DLP"|"Analise de Comportamento' src/components/AppSidebar.tsx src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/DlpFingerprintsPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx | wc -l` (hoje 7, alvo 0). Títulos técnicos diferentes do menu: `rg --no-filename 'Monitoramento de Edge Functions|STUN / TURN|Alta Disponibilidade e Failover' src/pages/admin/EdgeFunctionDashboard.tsx src/pages/admin/IceDiagnosticsPage.tsx src/pages/admin/DisasterRecoveryPage.tsx | wc -l` (hoje 3, alvo 0). O teste novo percorre as rotas do menu e falha se alguma não tiver nome na lista. Na tela: menu, trilha, título e aba iguais nas 47 telas.
+- Aceite: Nomes escritos à mão no menu, na trilha e na busca: `rg -nP '(label|labelKey): ?[\x27"][A-ZÀ-Ú][^,]*, (path|parent):' src/components/AppSidebar.tsx src/components/layout/Breadcrumbs.tsx src/components/CommandPalette.tsx | wc -l` (hoje 94, alvo 0). Nomes à mão na aba do navegador: `rg -n "^  '/[a-z-]+': '" src/hooks/useDocumentTitle.ts | wc -l` (hoje 23, alvo 0). Títulos de segurança diferentes do menu: `rg -n 'DLP — |UEBA — |Fingerprints de Documentos|Fingerprints DLP|"Politicas DLP"|"Analise de Comportamento' src/components/AppSidebar.tsx src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/DlpFingerprintsPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx | wc -l` (hoje 7, alvo 0). Títulos técnicos diferentes do menu: `rg --no-filename 'Monitoramento de Edge Functions|STUN / TURN|Alta Disponibilidade e Failover' src/pages/admin/EdgeFunctionDashboard.tsx src/pages/admin/IceDiagnosticsPage.tsx src/pages/admin/DisasterRecoveryPage.tsx | wc -l` (hoje 3, alvo 0). O teste novo percorre as rotas do menu e falha se alguma não tiver nome na lista. Na tela: menu, trilha, título e aba iguais nas 47 telas.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E122
 - Status: [ ]
@@ -2056,7 +2056,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Tipo: Correção
 - Problema: Em 107 telas a tecla Tab passa por 2 links iguais "Pular para o conteúdo principal", 2 áreas têm o mesmo nome "Navegação principal" e as 9 seções do menu não dizem se estão abertas.
 - Usuário percebe: Quem usa teclado ou leitor de tela chega ao conteúdo com menos passos e entende cada área.
-- Evidência: `index.html:50` · `src/layouts/MainLayout.tsx:42` · `src/components/AppSidebar.tsx:374` · `src/components/Header.tsx:275` · `src/components/layout/BottomNav.tsx:32` (6 pontos: link repetido, área repetida, botão de notificações, menu do usuário, barra de baixo sem nome e botão das seções do menu.)
+- Evidência: `index.html:50` · `src/layouts/MainLayout.tsx:42` · `src/components/AppSidebar.tsx:387` · `src/components/Header.tsx:275` · `src/components/layout/BottomNav.tsx:32` (6 pontos: link repetido, área repetida, botão de notificações, menu do usuário, barra de baixo sem nome e botão das seções do menu.)
 - Mudança: Tirar o link fixo de index.html e ficar com o de SkipLinks, que tem os dois destinos. <nav id="main-nav"> → <div id="main-nav">, porque o menu de dentro já é a área de navegação. Nome de Notificações → "Notificações, {n} não lidas" (sem número quando for zero) e do avatar → "Menu do usuário, {iniciais}", contendo o texto visível. Barra de baixo: aria-label "Atalhos". Botão de seção do menu: type="button", aria-expanded e, só quando aberta, aria-controls com o id da lista; rótulo text-[10px] → text-xs. Criar as chaves novas nos 6 arquivos de idioma.
 - Arquivos: `index.html`, `src/layouts/MainLayout.tsx`, `src/components/Header.tsx`, `src/components/AppSidebar.tsx`, `src/components/layout/BottomNav.tsx`, `src/i18n/locales/*.json`, `src/test/header-enhanced.test.tsx`
 - Aceite: Link e área repetidos: `rg -n '<nav id="main-nav"|Pular para o conte' src/layouts/MainLayout.tsx index.html | wc -l` (hoje 2, alvo 0). Nomes sem o texto visível: `rg -n 'aria-label=\{t\("header.(notifications|userMenu)"\)\}' src/components/Header.tsx | wc -l` (hoje 2, alvo 0). Seções sem estado: `rg --files-without-match 'aria-expanded' src/components/AppSidebar.tsx | wc -l` (hoje 1, alvo 0). Barra de baixo sem nome: `rg --files-without-match 'aria-label' src/components/layout/BottomNav.tsx | wc -l` (hoje 1, alvo 0). Rótulo de seção em 10 px: `rg -n 'text-\[10px\] font-semibold tracking' src/components/AppSidebar.tsx | wc -l` (hoje 1, alvo 0). Na tela: o primeiro Tab mostra um só link para o conteúdo, e o axe não aponta landmark-unique nem label-content-name-mismatch no topo.
@@ -2112,12 +2112,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 9 Responsivo, textos e formatos
 - Tipo: Correção
-- Problema: Em 14 pontos a severidade, em 10 o status, a origem ou o motivo e em 23 linhas o tipo da violação aparecem com o código do banco, como low, investigating e usb_device.
+- Problema: Em 15 pontos a severidade, em 10 o status, a origem ou o motivo e em 23 linhas o tipo da violação aparecem com o código do banco, como low, investigating e usb_device.
 - Usuário percebe: Quem investiga lê Alta, Investigando e Dispositivo USB, com os mesmos nomes dos filtros e dos gráficos.
-- Evidência: `src/pages/ViolationDetailPage.tsx:116` · `src/pages/ViolationsPage.tsx:249` · `src/pages/admin/DLPIncidentsPage.tsx:115` · `src/hooks/useDashboard.ts:272` · `src/components/disputes/DisputeSlaAlertsCard.tsx:57` (14 pontos de severidade, 10 de status, origem, categoria e motivo, 23 linhas de tipo, em cerca de 25 arquivos)
+- Evidência: `src/pages/ViolationDetailPage.tsx:116` · `src/pages/ViolationsPage.tsx:249` · `src/pages/admin/DLPIncidentsPage.tsx:115` · `src/hooks/useDashboard.ts:272` · `src/components/disputes/DisputeSlaAlertsCard.tsx:57` (15 pontos de severidade, 10 de status, origem, categoria e motivo, 23 linhas de tipo, em cerca de 25 arquivos)
 - Mudança: Severidade → SEVERITY_LABEL de src/lib/severity.ts, criado na E085. Status e tipo → novo src/lib/violation-labels.ts, com violationStatusLabel (Aberta, Investigando, Resolvida, Descartada) e violationTypeLabel, que reaproveita VIOLATION_TYPES e RULE_TYPES. Regra do tipo: código conhecido → nome em português; código desconhecido → troca _ por espaço e põe a primeira letra maiúscula; texto que já vem escrito, como "DLP: CPF", fica como está. Status ou severidade desconhecidos → "Outro". Categoria de contestação → DISPUTE_CATEGORY_LABEL, que já existe. Colunas do Excel também. No gráfico por tipo, traduzir só o rótulo: o valor passado ao clique continua o do banco.
-- Arquivos: (novo) `src/lib/violation-labels.ts`, `src/pages/ViolationsPage.tsx`, `src/pages/ViolationDetailPage.tsx`, `src/pages/AlertDetailPage.tsx`, `src/pages/admin/DLPPoliciesPage.tsx`, `src/pages/admin/DLPIncidentsPage.tsx`, `src/components/AlertList.tsx`, `src/components/ScreenCapturesCard.tsx`, `src/components/ViolationsByTypeChart.tsx`, `src/components/ViolationsDrilldownDialog.tsx`, `src/components/violations/ViolationDetailDialog.tsx`, `src/components/violations/ViolationTimelineDialog.tsx`, `src/components/recordings/RecordingEventTimeline.tsx`, `src/components/employees/EmployeeViolationsTab.tsx`, `src/components/security/SecurityAlertsTab.tsx`, `src/components/disputes/DisputeSlaAlertsCard.tsx`, `src/components/admin/SlackDlqCard.tsx`, `src/components/admin/SlackFallbackHistoryCard.tsx`, `src/hooks/useDashboard.ts`, `src/hooks/useDashboardWidgets.ts`, `src/hooks/useNotifications.ts`, `src/hooks/useAlerts.ts`, `src/hooks/useRecordingSessions.ts`, `src/hooks/useDailyJourney.ts`, `src/hooks/useSecurityNotifications.ts`, `src/utils/violationsPdf.ts`
-- Aceite: Severidade: `rg -nP '(^\s*|>)\{[\w.]*severity( ?\?\? ?["\x27]medium["\x27])?\}\s*(<|$)' src -g '*.tsx' -g '!*.test.tsx' -g '!TelemetryComponents.tsx' | wc -l` → 0 (hoje 14). Status, origem, categoria e motivo: `rg -nP '\{(main|data|violation|selectedViolation|v)\.status\}|Status: v\.status|Severidade: v\.severity|\{i\.source_type\}|\$\{a\.category\}|fb\?\.reason \?\? "unknown"' src -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | wc -l` → 0 (hoje 10). Tipo: `rg -nP '(title|label|message|description): [^(]*\.violation_type|message: \(v\.violation_type|[$ ]\{[\w.]+\.violation_type( \?\? "[^"]*")?\}|^\s+v\.violation_type,|\|\| v(iolation)?\.violation_type(?! ===)' src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' -g '!useComplianceFrameworks.ts' | wc -l` → 0 (hoje 23). Em /violations, em /dashboard e no sino, nenhum texto com sublinhado ou em inglês; a janela de detalhes nunca deixa o Tipo em branco.
+- Arquivos: (novo) `src/lib/violation-labels.ts`, `src/pages/ViolationsPage.tsx`, `src/pages/ViolationDetailPage.tsx`, `src/pages/AlertDetailPage.tsx`, `src/pages/admin/DLPPoliciesPage.tsx`, `src/pages/admin/DLPIncidentsPage.tsx`, `src/components/AlertList.tsx`, `src/components/ScreenCapturesCard.tsx`, `src/components/ViolationsByTypeChart.tsx`, `src/components/ViolationsDrilldownDialog.tsx`, `src/components/violations/ViolationDetailDialog.tsx`, `src/components/violations/ViolationTimelineDialog.tsx`, `src/components/recordings/RecordingEventTimeline.tsx`, `src/components/employees/EmployeeViolationsTab.tsx`, `src/components/security/SecurityAlertsTab.tsx`, `src/components/disputes/DisputeSlaAlertsCard.tsx`, `src/components/admin/SlackDlqCard.tsx`, `src/components/admin/SlackFallbackHistoryCard.tsx`, `src/hooks/useDashboard.ts`, `src/hooks/useDashboardWidgets.ts`, `src/hooks/useNotifications.ts`, `src/hooks/useAlerts.ts`, `src/hooks/useRecordingSessions.ts`, `src/hooks/useDailyJourney.ts`, `src/hooks/useSecurityNotifications.ts`, `src/utils/violationsPdf.ts`, `src/components/admin/ForensicCasesTab.tsx`
+- Aceite: Severidade: `rg -nP '(^\s*|>)\{[\w.]*severity( ?\?\? ?["\x27]medium["\x27])?\}\s*(<|$)' src -g '*.tsx' -g '!*.test.tsx' -g '!TelemetryComponents.tsx' | wc -l` → 0 (hoje 15). Status, origem, categoria e motivo: `rg -nP '\{(main|data|violation|selectedViolation|v)\.status\}|Status: v\.status|Severidade: v\.severity|\{i\.source_type\}|\$\{a\.category\}|fb\?\.reason \?\? "unknown"' src -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | wc -l` → 0 (hoje 10). Tipo: `rg -nP '(title|label|message|description): [^(]*\.violation_type|message: \(v\.violation_type|[$ ]\{[\w.]+\.violation_type( \?\? "[^"]*")?\}|^\s+v\.violation_type,|\|\| v(iolation)?\.violation_type(?! ===)' src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' -g '!useComplianceFrameworks.ts' | wc -l` → 0 (hoje 23). Em /violations, em /dashboard e no sino, nenhum texto com sublinhado ou em inglês; a janela de detalhes nunca deixa o Tipo em branco.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E085
 - Status: [ ]
@@ -2136,16 +2136,16 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: E134
 - Status: [ ]
 
-### E136 — Pôr acentos nas telas de Violações, Regras, Políticas, DLP e Perícia
+### E136 — Pôr acentos nas telas de Violações, Regras, Políticas, DLP, Perícia, EDR, Coaching e Sentimento
 
 - Onda: 9 Responsivo, textos e formatos
 - Tipo: Correção
-- Problema: 121 linhas de texto visível em 16 arquivos de segurança estão sem acento, como "Violacao de Politica", "Acoes" e "Seguranca".
+- Problema: 123 linhas de texto visível em 16 arquivos de segurança e 119 nas telas novas de EDR, Coaching, Sentimento e casos forenses estão sem acento, como "Violacao de Politica", "Acoes" e "Deteccoes".
 - Usuário percebe: A tela de segurança passa a parecer acabada, e o texto pode ir para um laudo sem parecer descuido.
-- Evidência: `src/hooks/useViolationsPage.ts:28` · `src/pages/AdminSecurityPage.tsx:23` · `src/pages/admin/MonitoringPoliciesPage.tsx:145` · `src/pages/admin/ViolationRulesPage.tsx:226` · `src/pages/ViolationsPage.tsx:493` (121 linhas em 16 arquivos, mais 2 em useSecurityPosture e useEvidenceExports)
+- Evidência: `src/hooks/useViolationsPage.ts:28` · `src/pages/AdminSecurityPage.tsx:23` · `src/pages/admin/MonitoringPoliciesPage.tsx:145` · `src/pages/admin/ViolationRulesPage.tsx:226` · `src/pages/ViolationsPage.tsx:493` (123 linhas em 16 arquivos, 119 em 7 arquivos das telas novas e 1 em useSecurityPosture)
 - Mudança: Só o texto visível ganha acento e til: Violacao → Violação, Politica → Política, Acoes → Ações, nao → não, ja → já, horario → horário, critica → crítica, e "e" verbo → "é". Chaves, nomes de variável, valores gravados no banco, nomes de arquivo e comentários não mudam. "Por que esta regra existe" já está certo e fica.
-- Arquivos: `src/hooks/useDlpFingerprintsPage.ts`, `src/hooks/useForensicTimeline.ts`, `src/hooks/useMitreMappingPage.ts`, `src/hooks/useMonitoringPoliciesPage.ts`, `src/hooks/useScreenCapturePrivacy.ts`, `src/hooks/useSensitiveKeywordsPage.ts`, `src/hooks/useViolationRulesPage.ts`, `src/hooks/useViolationsPage.ts`, `src/pages/AdminSecurityPage.tsx`, `src/pages/ViolationsPage.tsx`, `src/pages/admin/DLPRedactionLogPage.tsx`, `src/pages/admin/ForensicsPage.tsx`, `src/pages/admin/MonitoringPoliciesPage.tsx`, `src/pages/admin/ScreenCapturePrivacyPage.tsx`, `src/pages/admin/SensitiveKeywordsPage.tsx`, `src/pages/admin/ViolationRulesPage.tsx`, `src/hooks/useSecurityPosture.ts`, `src/hooks/useEvidenceExports.ts`
-- Aceite: `rg -niP '(?<![\w./$-])(?!(?<=["\x27])(?-i:[a-z_-]+)["\x27])(?:[a-z]{2,}(?:[cs]ao|[cs]oes|encias?|[ai]vel|[ai]veis)|acao|acoes|automatica|confianca|conteudo|critica|criticas|custodia|dai|divida|estao|extensao|extensoes|funcionario|horario|invalido|invalidos|ja|maiusculas|minusculas|mudanca|nao|numeros|padrao|politica|politicas|proprios|proxima|proximas|regioes|sao|seguranca|sera|tambem|tecnica|tecnicas|ultimo|uteis|validos)(?!\w|[/=-]|[(](?!oes)|[.?][\w.]|: ?["\x27\w{$])' src/hooks/useDlpFingerprintsPage.ts src/hooks/useForensicTimeline.ts src/hooks/useMitreMappingPage.ts src/hooks/useMonitoringPoliciesPage.ts src/hooks/useScreenCapturePrivacy.ts src/hooks/useSensitiveKeywordsPage.ts src/hooks/useViolationRulesPage.ts src/hooks/useViolationsPage.ts src/pages/AdminSecurityPage.tsx src/pages/ViolationsPage.tsx src/pages/admin/DLPRedactionLogPage.tsx src/pages/admin/ForensicsPage.tsx src/pages/admin/MonitoringPoliciesPage.tsx src/pages/admin/ScreenCapturePrivacyPage.tsx src/pages/admin/SensitiveKeywordsPage.tsx src/pages/admin/ViolationRulesPage.tsx | grep -vE ':[0-9]+: *([{]?/?[*]|//|import )|console\.|logger\.|ForensicSource|data: funcionario|\.uuid' | wc -l` → 0 (hoje 121). `rg -n '"nao classificado"|Pacote de custodia' src/hooks/useSecurityPosture.ts src/hooks/useEvidenceExports.ts | wc -l` → 0 (hoje 2). Leitura de /violations, /admin/violation-rules, /admin/monitoring-policies e /admin/forensics sem palavra sem acento; os testes que comparam esses textos são ajustados na mesma PR.
+- Arquivos: `src/hooks/useDlpFingerprintsPage.ts`, `src/hooks/useForensicTimeline.ts`, `src/hooks/useMitreMappingPage.ts`, `src/hooks/useMonitoringPoliciesPage.ts`, `src/hooks/useScreenCapturePrivacy.ts`, `src/hooks/useSensitiveKeywordsPage.ts`, `src/hooks/useViolationRulesPage.ts`, `src/hooks/useViolationsPage.ts`, `src/pages/AdminSecurityPage.tsx`, `src/pages/ViolationsPage.tsx`, `src/pages/admin/DLPRedactionLogPage.tsx`, `src/pages/admin/ForensicsPage.tsx`, `src/pages/admin/MonitoringPoliciesPage.tsx`, `src/pages/admin/ScreenCapturePrivacyPage.tsx`, `src/pages/admin/SensitiveKeywordsPage.tsx`, `src/pages/admin/ViolationRulesPage.tsx`, `src/hooks/useSecurityPosture.ts`, `src/hooks/useEvidenceExports.ts`, `src/pages/admin/EdrConsolesPage.tsx`, `src/pages/admin/CoachingNudgesPage.tsx`, `src/pages/admin/SentimentPage.tsx`, `src/components/admin/ForensicCasesTab.tsx`, `src/hooks/useEdrConsole.ts`, `src/hooks/useCoachingNudges.ts`, `src/hooks/useForensicCases.ts`
+- Aceite: `rg -niP '(?<![\w./$-])(?!(?<=["\x27])(?-i:[a-z_-]+)["\x27])(?:[a-z]{2,}(?:[cs]ao|[cs]oes|encias?|[ai]vel|[ai]veis)|acao|acoes|automatica|confianca|conteudo|critica|criticas|custodia|dai|divida|estao|extensao|extensoes|funcionario|horario|invalido|invalidos|ja|maiusculas|minusculas|mudanca|nao|numeros|padrao|politica|politicas|proprios|proxima|proximas|regioes|sao|seguranca|sera|tambem|tecnica|tecnicas|ultimo|uteis|validos)(?!\w|[/=-]|[(](?!oes)|[.?][\w.]|: ?["\x27\w{$])' src/hooks/useDlpFingerprintsPage.ts src/hooks/useForensicTimeline.ts src/hooks/useMitreMappingPage.ts src/hooks/useMonitoringPoliciesPage.ts src/hooks/useScreenCapturePrivacy.ts src/hooks/useSensitiveKeywordsPage.ts src/hooks/useViolationRulesPage.ts src/hooks/useViolationsPage.ts src/pages/AdminSecurityPage.tsx src/pages/ViolationsPage.tsx src/pages/admin/DLPRedactionLogPage.tsx src/pages/admin/ForensicsPage.tsx src/pages/admin/MonitoringPoliciesPage.tsx src/pages/admin/ScreenCapturePrivacyPage.tsx src/pages/admin/SensitiveKeywordsPage.tsx src/pages/admin/ViolationRulesPage.tsx | grep -vE ':[0-9]+: *([{]?/?[*]|//|import )|console\.|logger\.|ForensicSource|data: funcionario|\.uuid' | wc -l` → 0 (hoje 123). `rg -n '"nao classificado"|Pacote de custodia' src/hooks/useSecurityPosture.ts src/hooks/useEvidenceExports.ts | wc -l` → 0 (hoje 1). Leitura de /violations, /admin/violation-rules, /admin/monitoring-policies e /admin/forensics sem palavra sem acento; os testes que comparam esses textos são ajustados na mesma PR. Telas novas: `rg -niP '(?<![\w./$-])(?!(?<=["\x27])(?-i:[a-z_-]+)["\x27])(?:[a-z]{2,}(?:[cs]ao|[cs]oes|encias?|[ai]vel|[ai]veis)|acao|acoes|automatica|confianca|conteudo|critica|criticas|custodia|dai|divida|estao|extensao|extensoes|funcionario|horario|invalido|invalidos|ja|maiusculas|minusculas|mudanca|nao|numeros|padrao|politica|politicas|proprios|proxima|proximas|regioes|sao|seguranca|sera|tambem|tecnica|tecnicas|ultimo|uteis|validos|atencao|ausencia|criticos|empurrao|importacao|juridico|maquina|media|periodo|proximo|reacao|saida|saude|titulo|ultimos|usuario|serie)(?!\w|[/=-]|[(](?!oes)|[.?][\w.]|: ?["\x27\w{$])' src/pages/admin/EdrConsolesPage.tsx src/pages/admin/CoachingNudgesPage.tsx src/pages/admin/SentimentPage.tsx src/components/admin/ForensicCasesTab.tsx src/hooks/useEdrConsole.ts src/hooks/useCoachingNudges.ts src/hooks/useForensicCases.ts | grep -vE 'EdrAcao|EdrDeteccao|[aA]lvoAcao|[mM]otivoAcao|deteccoes[,.}]|\[deteccoes|"id, |titulo[,}]' | wc -l` → 0 (hoje 119). O teste coaching-nudges-wiring não confere nenhum desses textos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E125
 - Status: [ ]
@@ -2168,12 +2168,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 9 Responsivo, textos e formatos
 - Tipo: Correção
-- Problema: 176 linhas de texto visível em 34 arquivos do uso diário estão sem acento, como "Voce", "Usuarios" e "Nao foi possivel validar o link".
+- Problema: 181 linhas de texto visível em 34 arquivos do uso diário estão sem acento, como "Voce", "Usuarios" e "Nao foi possivel validar o link".
 - Usuário percebe: Quem redefine a senha, lê a Ajuda ou olha o painel encontra português correto.
-- Evidência: `src/pages/ResetPasswordPage.tsx:215` · `src/pages/HelpPage.tsx:90` · `src/pages/RolesPage.tsx:234` · `src/pages/CustomMetricsPage.tsx:151` · `src/components/ui/ErrorFallback.tsx:15` (176 linhas em 34 arquivos)
+- Evidência: `src/pages/ResetPasswordPage.tsx:215` · `src/pages/HelpPage.tsx:90` · `src/pages/RolesPage.tsx:234` · `src/pages/CustomMetricsPage.tsx:151` · `src/components/ui/ErrorFallback.tsx:15` (181 linhas em 34 arquivos)
 - Mudança: Só o texto visível ganha acento e til: Voce → Você, Usuarios → Usuários, Ultimos → Últimos, permissoes → permissões, nao → não, ja → já, e "e" verbo → "é". Corrigir também "sem usalo" → "sem usá-lo". Identificadores como htmlFor="periodo", definicoes e areas não mudam. Em Papéis, a palavra "funcao" ganha acento aqui e vira "papel" na E144.
 - Arquivos: `src/components/security/SessionDevicesPanel.tsx`, `src/hooks/usePWAPushNotifications.ts`, `src/hooks/usePlanChangeRequests.ts`, `src/pages/ApiKeysPage.tsx`, `src/pages/HelpPage.tsx`, `src/pages/InviteUserPage.tsx`, `src/pages/ResetPasswordPage.tsx`, `src/pages/RolesPage.tsx`, `src/pages/UserDetailPage.tsx`, `src/components/ActivityTimeline.tsx`, `src/components/ServiceWorkerUpdateNotice.tsx`, `src/components/geofence/GeofenceOccupancyMap.tsx`, `src/components/map/OsmMap.tsx`, `src/components/security/ColorBlindModePanel.tsx`, `src/components/ui/RichTextEditor.tsx`, `src/components/versions/EntityVersionsPanel.tsx`, `src/hooks/useAIAnalysisPage.ts`, `src/hooks/useDashboardLayout.ts`, `src/hooks/useDashboardWidgets.ts`, `src/hooks/useFeedback.ts`, `src/hooks/useInternetAccessPage.ts`, `src/hooks/usePolicyAckPendings.ts`, `src/hooks/useScheduledReportsPage.ts`, `src/hooks/useSessionManager.ts`, `src/hooks/useUsers.ts`, `src/pages/ActivitiesPage.tsx`, `src/pages/CustomMetricsPage.tsx`, `src/pages/DashboardPage.tsx`, `src/pages/GamificationPage.tsx`, `src/pages/InternetAccessPage.tsx`, `src/pages/dashboard/DashboardCharts.tsx`, `src/components/ui/ErrorFallback.tsx`, `src/utils/agenteAoVivo.ts`, `src/utils/analysisReportPdf.ts`
-- Aceite: `rg -niP '(?<![\w./$-])(?!(?<=["\x27])(?-i:[a-z_-]+)["\x27])(?:[a-z]{2,}(?:[cs]ao|[cs]oes|encias?|[ai]vel|[ai]veis)|acoes|areas|atribuida|calculo|codigo|concluida|conteudo|diferencas|dominio|duvida|endereco|especifico|estao|excluido|funcionario|funcionarios|historico|invalido|italico|ja|maiuscula|maximo|metricas|minimo|minuscula|mudanca|nao|numero|pagina|paginas|papeis|politica|programatico|proprios|proximos|rapidas|relatorio|relatorios|seguranca|sera|serao|servicos|simbolo|tambem|ultimo|ultimos|unica|usuario|usuarios|validas|versao|versoes|visao|voce)(?!\w|[/=-]|[(](?!oes)|[.?][\w.]|: ?["\x27\w{$])' src/components/security/SessionDevicesPanel.tsx src/hooks/usePWAPushNotifications.ts src/hooks/usePlanChangeRequests.ts src/pages/ApiKeysPage.tsx src/pages/HelpPage.tsx src/pages/InviteUserPage.tsx src/pages/ResetPasswordPage.tsx src/pages/RolesPage.tsx src/pages/UserDetailPage.tsx src/components/ActivityTimeline.tsx src/components/ServiceWorkerUpdateNotice.tsx src/components/geofence/GeofenceOccupancyMap.tsx src/components/map/OsmMap.tsx src/components/security/ColorBlindModePanel.tsx src/components/ui/RichTextEditor.tsx src/components/versions/EntityVersionsPanel.tsx src/hooks/useAIAnalysisPage.ts src/hooks/useDashboardLayout.ts src/hooks/useDashboardWidgets.ts src/hooks/useFeedback.ts src/hooks/useInternetAccessPage.ts src/hooks/usePolicyAckPendings.ts src/hooks/useScheduledReportsPage.ts src/hooks/useSessionManager.ts src/hooks/useUsers.ts src/pages/ActivitiesPage.tsx src/pages/CustomMetricsPage.tsx src/pages/DashboardPage.tsx src/pages/GamificationPage.tsx src/pages/InternetAccessPage.tsx src/pages/dashboard/DashboardCharts.tsx src/components/ui/ErrorFallback.tsx src/utils/agenteAoVivo.ts src/utils/analysisReportPdf.ts | grep -vE ':[0-9]+: *([{]?/?[*]|//|import )|console\.|logger\.|definicoes\b.*(=|=>)|const definicao|!definicao|return areas|areas, data|areas }|ACOES\[|<code>user_' | wc -l` → 0 (hoje 176). Leitura de /help, /reset-password, /admin/roles e /dashboard sem palavra sem acento; os testes que comparam esses textos são ajustados na mesma PR.
+- Aceite: `rg -niP '(?<![\w./$-])(?!(?<=["\x27])(?-i:[a-z_-]+)["\x27])(?:[a-z]{2,}(?:[cs]ao|[cs]oes|encias?|[ai]vel|[ai]veis)|acoes|areas|atribuida|calculo|codigo|concluida|conteudo|diferencas|dominio|duvida|endereco|especifico|estao|excluido|funcionario|funcionarios|historico|invalido|italico|ja|maiuscula|maximo|metricas|minimo|minuscula|mudanca|nao|numero|pagina|paginas|papeis|politica|programatico|proprios|proximos|rapidas|relatorio|relatorios|seguranca|sera|serao|servicos|simbolo|tambem|ultimo|ultimos|unica|usuario|usuarios|validas|versao|versoes|visao|voce)(?!\w|[/=-]|[(](?!oes)|[.?][\w.]|: ?["\x27\w{$])' src/components/security/SessionDevicesPanel.tsx src/hooks/usePWAPushNotifications.ts src/hooks/usePlanChangeRequests.ts src/pages/ApiKeysPage.tsx src/pages/HelpPage.tsx src/pages/InviteUserPage.tsx src/pages/ResetPasswordPage.tsx src/pages/RolesPage.tsx src/pages/UserDetailPage.tsx src/components/ActivityTimeline.tsx src/components/ServiceWorkerUpdateNotice.tsx src/components/geofence/GeofenceOccupancyMap.tsx src/components/map/OsmMap.tsx src/components/security/ColorBlindModePanel.tsx src/components/ui/RichTextEditor.tsx src/components/versions/EntityVersionsPanel.tsx src/hooks/useAIAnalysisPage.ts src/hooks/useDashboardLayout.ts src/hooks/useDashboardWidgets.ts src/hooks/useFeedback.ts src/hooks/useInternetAccessPage.ts src/hooks/usePolicyAckPendings.ts src/hooks/useScheduledReportsPage.ts src/hooks/useSessionManager.ts src/hooks/useUsers.ts src/pages/ActivitiesPage.tsx src/pages/CustomMetricsPage.tsx src/pages/DashboardPage.tsx src/pages/GamificationPage.tsx src/pages/InternetAccessPage.tsx src/pages/dashboard/DashboardCharts.tsx src/components/ui/ErrorFallback.tsx src/utils/agenteAoVivo.ts src/utils/analysisReportPdf.ts | grep -vE ':[0-9]+: *([{]?/?[*]|//|import )|console\.|logger\.|definicoes\b.*(=|=>)|const definicao|!definicao|return areas|areas, data|areas }|ACOES\[|<code>user_' | wc -l` → 0 (hoje 181). Leitura de /help, /reset-password, /admin/roles e /dashboard sem palavra sem acento; os testes que comparam esses textos são ajustados na mesma PR.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E032, E125
 - Status: [ ]
@@ -2182,12 +2182,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 9 Responsivo, textos e formatos
 - Tipo: Correção
-- Problema: Os 4 campos base e mais 9 campos com classe própria usam letra de até 14 px; abaixo de 16 px o iPhone dá zoom ao tocar e desloca a tela.
+- Problema: Os 4 campos base e mais 10 campos com classe própria usam letra de até 14 px; abaixo de 16 px o iPhone dá zoom ao tocar e desloca a tela.
 - Usuário percebe: No celular, tocar num campo não faz mais a tela pular.
-- Evidência: `src/components/ui/input.tsx:22` · `src/components/ui/textarea.tsx:11` · `src/components/ui/select.tsx:20` · `src/components/ui/command.tsx:47` · `src/components/geofence/PolygonUpload.tsx:172` (5 definições na base (Input tem 2 tamanhos, Select, Textarea e busca rápida) e 9 usos com letra própria)
+- Evidência: `src/components/ui/input.tsx:22` · `src/components/ui/textarea.tsx:11` · `src/components/ui/select.tsx:20` · `src/components/ui/command.tsx:47` · `src/components/geofence/PolygonUpload.tsx:172` (5 definições na base (Input tem 2 tamanhos, Select, Textarea e busca rápida) e 10 usos com letra própria)
 - Mudança: Input (tamanhos sm e default), SelectTrigger, Textarea e CommandInput: text-sm → text-base md:text-sm. Nos 9 usos com classe própria: text-sm → tirar a classe, ou text-base md:text-sm no campo que não usa a base; font-mono text-xs → font-mono text-base md:text-xs.
 - Arquivos: `src/components/ui/input.tsx`, `src/components/ui/select.tsx`, `src/components/ui/textarea.tsx`, `src/components/ui/command.tsx`, `src/components/Header.tsx`, `src/components/ScreenCapturesCard.tsx`, `src/components/geofence/PolygonUpload.tsx`, `src/pages/EmployeeCreatePage.tsx`, `src/pages/GamificationPage.tsx`, `src/pages/WhatsAppIntegrationPage.tsx`, `src/pages/VerifyReportPage.tsx`, `src/pages/admin/SsoSettingsPage.tsx`, `src/pages/admin/FeatureFlagsPage.tsx`
-- Aceite: Base: `rg -n 'text-base md:text-sm' src/components/ui/input.tsx src/components/ui/select.tsx src/components/ui/textarea.tsx src/components/ui/command.tsx | wc -l` → >=5 (hoje 0). Usos com letra própria: `rg -l '<(Input|SelectTrigger|Textarea|select|textarea)\b' src/pages src/components -g '*.tsx' -g '!*.test.tsx' -g '!**/dev/**' -g '!**/ui/**' | xargs perl -0777 -ne 'while(/<(?:Input|SelectTrigger|Textarea|select|textarea)\b(?:[^>]|=>)*?className=(?:"|\{cn\(\s*[\x22\x27])([^"\x27]*)/gs){print "x\n" if $1=~/(?<![\w:-])text-(xs|sm)(?![\w-])/}' | wc -l` → 0 (hoje 9). Em 375 px, a letra do campo de nome em /employees/new e da busca do topo mede 16 px; em 1366 px continua 14 px.
+- Aceite: Base: `rg -n 'text-base md:text-sm' src/components/ui/input.tsx src/components/ui/select.tsx src/components/ui/textarea.tsx src/components/ui/command.tsx | wc -l` → >=5 (hoje 0). Usos com letra própria: `rg -l '<(Input|SelectTrigger|Textarea|select|textarea)\b' src/pages src/components -g '*.tsx' -g '!*.test.tsx' -g '!**/dev/**' -g '!**/ui/**' | xargs perl -0777 -ne 'while(/<(?:Input|SelectTrigger|Textarea|select|textarea)\b(?:[^>]|=>)*?className=(?:"|\{cn\(\s*[\x22\x27])([^"\x27]*)/gs){print "x\n" if $1=~/(?<![\w:-])text-(xs|sm)(?![\w-])/}' | wc -l` → 0 (hoje 10). Em 375 px, a letra do campo de nome em /employees/new e da busca do topo mede 16 px; em 1366 px continua 14 px.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E055
 - Status: [ ]
@@ -2206,16 +2206,16 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Depende de: —
 - Status: [ ]
 
-### E141 — Colocar os cartões de número em duas colunas no celular em 16 telas
+### E141 — Colocar os cartões de número em duas colunas no celular em 20 telas
 
 - Onda: 9 Responsivo, textos e formatos
 - Tipo: Ajuste
-- Problema: Em 16 telas os 3 a 6 cartões de número ficam um embaixo do outro em 375 px, e a primeira linha da lista só aparece entre 798 e 1.918 px de altura.
+- Problema: Em 20 telas os 3 a 6 cartões de número ficam um embaixo do outro em 375 px, e a primeira linha da lista só aparece entre 798 e 1.918 px de altura.
 - Usuário percebe: No celular a pessoa vê os números e já o começo da lista, sem rolar uma ou duas telas.
-- Evidência: `src/pages/AttendancePage.tsx:176` · `src/pages/TimeClockPage.tsx:267` · `src/pages/AIAnalysisPage.tsx:74` · `src/pages/admin/SIEMPage.tsx:181` · `src/pages/admin/ueba/UEBADashboardPage.tsx:98` (17 grades em 16 telas (Análise com IA tem duas: a de espera e a dos números))
+- Evidência: `src/pages/AttendancePage.tsx:176` · `src/pages/TimeClockPage.tsx:267` · `src/pages/AIAnalysisPage.tsx:74` · `src/pages/admin/SIEMPage.tsx:181` · `src/pages/admin/ueba/UEBADashboardPage.tsx:98` (21 grades em 20 telas (Análise com IA tem duas: a de espera e a dos números))
 - Mudança: Grade dos cartões de número: grid gap-4 md:grid-cols-4 (e variações com grid-cols-1, sm: e gap-3) → grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4, mantendo o número de colunas que cada tela já tem no computador. Com 3 cartões, o último leva col-span-2 md:col-span-1. Folga do cartão p-3 abaixo de 768 px, número com truncate e title. As outras grades das mesmas telas não mudam.
-- Arquivos: `src/pages/TimeClockPage.tsx`, `src/pages/TimesheetsPage.tsx`, `src/pages/AttendancePage.tsx`, `src/pages/HoursTrackingPage.tsx`, `src/pages/GeofenceViolationsPage.tsx`, `src/pages/admin/FocusTimePage.tsx`, `src/pages/AnalyticsPage.tsx`, `src/pages/AIAnalysisPage.tsx`, `src/pages/SmartRecommendationsPage.tsx`, `src/pages/admin/BenchmarkingPage.tsx`, `src/pages/admin/DLPRedactionLogPage.tsx`, `src/pages/admin/SensitiveKeywordsPage.tsx`, `src/pages/admin/DlpFingerprintsPage.tsx`, `src/pages/admin/SIEMPage.tsx`, `src/pages/admin/MitreMappingPage.tsx`, `src/pages/admin/ueba/UEBADashboardPage.tsx`
-- Aceite: `rg -n 'grid grid-cols-2 gap-3 ' src/pages/TimeClockPage.tsx src/pages/TimesheetsPage.tsx src/pages/AttendancePage.tsx src/pages/HoursTrackingPage.tsx src/pages/GeofenceViolationsPage.tsx src/pages/admin/FocusTimePage.tsx src/pages/AnalyticsPage.tsx src/pages/AIAnalysisPage.tsx src/pages/SmartRecommendationsPage.tsx src/pages/admin/BenchmarkingPage.tsx src/pages/admin/DLPRedactionLogPage.tsx src/pages/admin/SensitiveKeywordsPage.tsx src/pages/admin/DlpFingerprintsPage.tsx src/pages/admin/SIEMPage.tsx src/pages/admin/MitreMappingPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx | wc -l` → >=17 (hoje 0). Em 375 px os cartões ficam em pares e nenhum número sai do cartão; em /attendance e /analytics a lista ou o gráfico começa pelo menos 150 px mais acima; em 1366 px nada muda.
+- Arquivos: `src/pages/TimeClockPage.tsx`, `src/pages/TimesheetsPage.tsx`, `src/pages/AttendancePage.tsx`, `src/pages/HoursTrackingPage.tsx`, `src/pages/GeofenceViolationsPage.tsx`, `src/pages/admin/FocusTimePage.tsx`, `src/pages/AnalyticsPage.tsx`, `src/pages/AIAnalysisPage.tsx`, `src/pages/SmartRecommendationsPage.tsx`, `src/pages/admin/BenchmarkingPage.tsx`, `src/pages/admin/DLPRedactionLogPage.tsx`, `src/pages/admin/SensitiveKeywordsPage.tsx`, `src/pages/admin/DlpFingerprintsPage.tsx`, `src/pages/admin/SIEMPage.tsx`, `src/pages/admin/MitreMappingPage.tsx`, `src/pages/admin/ueba/UEBADashboardPage.tsx`, `src/pages/admin/CoachingNudgesPage.tsx`, `src/pages/admin/SentimentPage.tsx`, `src/pages/admin/EdrConsolesPage.tsx`, `src/pages/admin/ThreatIntelPage.tsx`
+- Aceite: `rg -n 'grid grid-cols-2 gap-3 ' src/pages/TimeClockPage.tsx src/pages/TimesheetsPage.tsx src/pages/AttendancePage.tsx src/pages/HoursTrackingPage.tsx src/pages/GeofenceViolationsPage.tsx src/pages/admin/FocusTimePage.tsx src/pages/AnalyticsPage.tsx src/pages/AIAnalysisPage.tsx src/pages/SmartRecommendationsPage.tsx src/pages/admin/BenchmarkingPage.tsx src/pages/admin/DLPRedactionLogPage.tsx src/pages/admin/SensitiveKeywordsPage.tsx src/pages/admin/DlpFingerprintsPage.tsx src/pages/admin/SIEMPage.tsx src/pages/admin/MitreMappingPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/admin/CoachingNudgesPage.tsx src/pages/admin/SentimentPage.tsx src/pages/admin/EdrConsolesPage.tsx src/pages/admin/ThreatIntelPage.tsx | wc -l` → >=21 (hoje 0). Em 375 px os cartões ficam em pares e nenhum número sai do cartão; em /attendance e /analytics a lista ou o gráfico começa pelo menos 150 px mais acima; em 1366 px nada muda.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: —
 - Status: [ ]
@@ -2226,7 +2226,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Tipo: Ajuste
 - Problema: Em 375 px, 4.163 dos 4.897 controles medidos têm menos de 44 px em um dos lados, e nenhuma das 6 peças base trata o toque; os botões do topo têm 32 px.
 - Usuário percebe: No celular, o dedo acerta o botão na primeira vez.
-- Evidência: `src/components/Header.tsx:137` · `src/components/ui/button.tsx:40` · `src/components/ui/button.tsx:34` · `src/components/AppSidebar.tsx:418` (4.163 de 4.897 controles medidos em 375 px; 6 arquivos base a mudar)
+- Evidência: `src/components/Header.tsx:137` · `src/components/ui/button.tsx:40` · `src/components/ui/button.tsx:34` · `src/components/AppSidebar.tsx:431` (4.163 de 4.897 controles medidos em 375 px; 6 arquivos base a mudar)
 - Mudança: button.tsx: tamanhos default e sm ganham max-md:min-h-11; icon ganha max-md:min-h-11 max-md:min-w-11. xs e icon-sm ficam em 32 px, porque a E054 os reserva para linha de tabela, com 8 px entre eles. Input, SelectTrigger e TabsList: max-md:min-h-11. Topo: os botões de voltar, menu, tema, sino e conta ganham max-md:min-h-11 max-md:min-w-11, e a barra h-12 → h-14 md:h-12. Item do menu lateral: max-md:min-h-11.
 - Arquivos: `src/components/ui/button.tsx`, `src/components/ui/input.tsx`, `src/components/ui/select.tsx`, `src/components/ui/tabs.tsx`, `src/components/Header.tsx`, `src/components/AppSidebar.tsx`
 - Aceite: `grep -l 'max-md:min-h-11' src/components/ui/button.tsx src/components/ui/input.tsx src/components/ui/select.tsx src/components/ui/tabs.tsx src/components/Header.tsx src/components/AppSidebar.tsx | wc -l` → >=6 (hoje 0). Em 375 px os botões do topo, as abas, os campos e os itens do menu medem 44 px ou mais; o topo continua em uma linha; em 1366 px as medidas não mudam.
@@ -2252,26 +2252,26 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - Onda: 9 Responsivo, textos e formatos
 - Tipo: Padronização
-- Problema: A mesma pessoa é Colaborador em 91 linhas e Funcionário no menu, e outras 34 linhas dizem Infrações, Timeline, Score, Screenshots ou Empregado para coisas que já têm nome em português.
+- Problema: A mesma pessoa é Colaborador em 105 linhas e Funcionário no menu, e outras 34 linhas dizem Infrações, Timeline, Score, Screenshots ou Empregado para coisas que já têm nome em português.
 - Usuário percebe: O nome no menu, na tela e no PDF passa a ser o mesmo, e ninguém pensa que são cadastros diferentes.
-- Evidência: `src/components/layout/Breadcrumbs.tsx:22` · `src/pages/EmployeeDetailPage.tsx:123` · `src/pages/EmployeeDetailPage.tsx:119` · `src/pages/admin/ProcessMiningPage.tsx:43` · `src/pages/GeofenceViolationsPage.tsx:181` (91 linhas com Colaborador, 34 com os outros termos e 3 na tela de alertas de cerca)
+- Evidência: `src/components/layout/Breadcrumbs.tsx:22` · `src/pages/EmployeeDetailPage.tsx:123` · `src/pages/EmployeeDetailPage.tsx:119` · `src/pages/admin/ProcessMiningPage.tsx:43` · `src/pages/GeofenceViolationsPage.tsx:181` (105 linhas com Colaborador, 34 com os outros termos e 3 na tela de alertas de cerca)
 - Mudança: Colaborador e Empregado → Funcionário, com plural certo ("24 funcionários", não "colaborador(es)"); Infração → Violação; Timeline → Linha do tempo; Score → Pontuação; Screenshots → Capturas de tela; badges → medalhas. Papéis: função → papel. Alertas de cerca: coluna Ação → Medida tomada, Ações → Mapa, Exportar → Baixar PDF. Sincronização: a coluna de botão Contatos → Ações. Vale para telas, avisos e PDFs. "Titular" fica nos textos de LGPD e "usuário" para conta de acesso. Nomes de variável, tabela, rota e valores internos não mudam.
 - Arquivos: `src/components/**/*.tsx`, `src/pages/**/*.tsx`, `src/hooks/*.ts`, `src/utils/*Pdf.ts`, `src/utils/geofenceReport.ts`, `src/services/analyticsService.ts`, `src/test/*.test.tsx`
-- Aceite: Pessoa: `rg -ni 'colaborador' src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' -g '!**/test/**' -g '!**/integrations/**' | grep -viE ':[0-9]+: *([*]|//|/[*])|colaborador(es)?Espelho|buscaColaborador|(filtros|fonteKeys|p)[.:].*colaborador|colaboradores?([.:_]| =)|"colaboradores"|nao conseguiria' | wc -l` → 0 (hoje 91). Outros termos: `rg -nP '[>"](Timeline|Infrações|Screenshots|Score)[<"]|Infraç|infraç|Score (médio|coletivo|subiu|caiu|atual|de [Pp]rodutividade)|Maior Score|(?<![a-z])Score:|Rankings, badges|Timeline de (Atividades|Risk)|[Ee]mpregado|: "Score de risco' src/pages src/components src/hooks src/utils -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | grep -vE ':[0-9]+: *([*]|//|/[*])' | wc -l` → 0 (hoje 34). Alertas de cerca: `rg -n '>Ação<|>Ações<|^ *Exportar$' src/pages/GeofenceViolationsPage.tsx | wc -l` → 0 (hoje 3). Em /employees, na ficha do funcionário, em /violations e no PDF de violações, só aparecem os termos do padrão; os testes que procuram os textos antigos são ajustados na mesma PR.
+- Aceite: Pessoa: `rg -ni 'colaborador' src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' -g '!**/test/**' -g '!**/integrations/**' | grep -viE ':[0-9]+: *([*]|//|/[*])|colaborador(es)?Espelho|buscaColaborador|(filtros|fonteKeys|p)[.:].*colaborador|colaboradores?([.:_]| =)|"colaboradores"|nao conseguiria' | wc -l` → 0 (hoje 105). Outros termos: `rg -nP '[>"](Timeline|Infrações|Screenshots|Score)[<"]|Infraç|infraç|Score (médio|coletivo|subiu|caiu|atual|de [Pp]rodutividade)|Maior Score|(?<![a-z])Score:|Rankings, badges|Timeline de (Atividades|Risk)|[Ee]mpregado|: "Score de risco' src/pages src/components src/hooks src/utils -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | grep -vE ':[0-9]+: *([*]|//|/[*])' | wc -l` → 0 (hoje 34). Alertas de cerca: `rg -n '>Ação<|>Ações<|^ *Exportar$' src/pages/GeofenceViolationsPage.tsx | wc -l` → 0 (hoje 3). Em /employees, na ficha do funcionário, em /violations e no PDF de violações, só aparecem os termos do padrão; os testes que procuram os textos antigos são ajustados na mesma PR.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E125, E138
 - Status: [ ]
 
-### E145 — Usar vírgula nos decimais e dia/mês/ano nas datas em telas e PDFs
+### E145 — Usar vírgula nos decimais e dia/mês/ano nas datas, sem errar o prazo do caso forense
 
 - Onda: 9 Responsivo, textos e formatos
 - Tipo: Correção
-- Problema: 40 linhas mostram decimal com ponto, 10 datas saem sem ano ou com o mês antes do dia, 7 saem como 2026-12-23 e 7 mudam conforme o idioma do navegador.
+- Problema: 43 linhas mostram decimal com ponto, 13 datas saem sem ano ou com o mês antes do dia, 7 saem como 2026-12-23, 7 mudam conforme o idioma do navegador, e o prazo do caso forense aparece um dia antes do digitado.
 - Usuário percebe: A pessoa lê 87,5% e 23/12/2026, sem confundir 12/08 com 12 de agosto nem 1.250 com mil duzentos e cinquenta.
-- Evidência: `src/pages/admin/FocusTimePage.tsx:160` · `src/utils/disputeMetricsPdf.ts:62` · `src/pages/admin/ueba/EmployeeRiskProfilePage.tsx:25` · `src/pages/WorkSchedulesPage.tsx:299` · `src/pages/ApiKeysPage.tsx:222` (40 decimais, 10 datas sem ano, 7 datas no formato do banco e 7 chamadas sem idioma)
-- Mudança: Percentual: x.toFixed(1)% → formatPercent(x, 1). Número e tamanho de arquivo → formatNumber e formatBytes, que passa a usar vírgula. Hora em decimal, como 7.3h → "7 h 18 min", como manda o padrão, com um formatHours novo em src/lib/utils/number.ts. Data e hora: "dd/MM HH:mm" e "MM/dd" → dd/MM/yyyy HH:mm em lista e PDF; no eixo do gráfico de risco, dd/MM, com a data completa na dica. Data de escala: 2026-12-23 → 23/12/2026 com parseISO do date-fns, porque new Date() nesse texto volta um dia no Brasil. toLocaleString() → formatDateTime ou formatNumber. Coordenadas de mapa e contas internas continuam com ponto.
-- Arquivos: `src/pages/**/*.tsx`, `src/components/**/*.tsx`, `src/hooks/useProcessMining.ts`, `src/hooks/useCountUp.ts`, `src/lib/utils/number.ts`, `src/utils/disputeMetricsPdf.ts`, `src/utils/acknowledgmentReportPdf.ts`, `src/utils/escalationAuditPdf.ts`, `src/utils/violationsPdf.ts`, `src/test/useCountUp.test.ts`
-- Aceite: Decimais: `rg -nP '\.toFixed\([1-9]\)' src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' -g '!**/test/**' | grep -vE 'lat|lng|itude|passo|Number\(\(|Number\(u\.|useProductivityComparison' | wc -l` → 0 (hoje 40). Datas sem ano: `rg -nP "[\"'](MM/dd|dd/MM HH:mm)" src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | wc -l` → 0 (hoje 10). Datas do banco: `rg -nP 'vigente em \{|Vale em \{|effective_(from|until)\.slice\(0, 10\)\}|partir de \{es\.|até \$\{es\.' src/pages/EmployeeDetailPage.tsx src/pages/WorkSchedulesPage.tsx | wc -l` → 0 (hoje 7). Sem idioma: `rg -nP 'toLocale(Date|Time)?String\(\)' src -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | wc -l` → 0 (hoje 7). Contador: `grep -cE "toFixed|',')" src/hooks/useCountUp.ts` → 0 (hoje 1). Em /admin/focus-time aparece 87,5%; na ficha do funcionário, a escala de 23/12/2026 não vira 22/12/2026; os PDFs de contestações e de ciência usam vírgula.
+- Evidência: `src/pages/admin/FocusTimePage.tsx:160` · `src/utils/disputeMetricsPdf.ts:62` · `src/pages/admin/ueba/EmployeeRiskProfilePage.tsx:25` · `src/pages/WorkSchedulesPage.tsx:299` · `src/pages/ApiKeysPage.tsx:222` · `src/components/admin/ForensicCasesTab.tsx:98` (43 decimais, 13 datas sem ano, 7 datas no formato do banco, 7 chamadas sem idioma e 1 prazo com o dia errado)
+- Mudança: Percentual: x.toFixed(1)% → formatPercent(x, 1). Número e tamanho de arquivo → formatNumber e formatBytes, que passa a usar vírgula. Hora em decimal, como 7.3h → "7 h 18 min", como manda o padrão, com um formatHours novo em src/lib/utils/number.ts. Data e hora: "dd/MM HH:mm" e "MM/dd" → dd/MM/yyyy HH:mm em lista e PDF; no eixo do gráfico de risco, dd/MM, com a data completa na dica. Data de escala: 2026-12-23 → 23/12/2026 com parseISO do date-fns, porque new Date() nesse texto volta um dia no Brasil. toLocaleString() → formatDateTime ou formatNumber. Coordenadas de mapa e contas internas continuam com ponto. Prazo do caso forense: new Date(form.due_at) → fim do dia no horário local, com endOfDay(parseISO(form.due_at)).
+- Arquivos: `src/pages/**/*.tsx`, `src/components/**/*.tsx`, `src/hooks/useProcessMining.ts`, `src/hooks/useCountUp.ts`, `src/lib/utils/number.ts`, `src/utils/disputeMetricsPdf.ts`, `src/utils/acknowledgmentReportPdf.ts`, `src/utils/escalationAuditPdf.ts`, `src/utils/violationsPdf.ts`, `src/test/useCountUp.test.ts`, `src/components/admin/ForensicCasesTab.tsx`
+- Aceite: Decimais: `rg -nP '\.toFixed\([1-9]\)' src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' -g '!**/test/**' | grep -vE 'lat|lng|itude|passo|Number\(\(|Number\(u\.|useProductivityComparison|PolygonPreview' | wc -l` → 0 (hoje 43). Datas sem ano: `rg -nP "[\"'](MM/dd|dd/MM HH:mm)" src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | wc -l` → 0 (hoje 13). Datas do banco: `rg -nP 'vigente em \{|Vale em \{|effective_(from|until)\.slice\(0, 10\)\}|partir de \{es\.|até \$\{es\.' src/pages/EmployeeDetailPage.tsx src/pages/WorkSchedulesPage.tsx | wc -l` → 0 (hoje 7). Sem idioma: `rg -nP 'toLocale(Date|Time)?String\(\)' src -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | wc -l` → 0 (hoje 7). Contador: `grep -cE "toFixed|',')" src/hooks/useCountUp.ts` → 0 (hoje 1). Em /admin/focus-time aparece 87,5%; na ficha do funcionário, a escala de 23/12/2026 não vira 22/12/2026; os PDFs de contestações e de ciência usam vírgula. Prazo: `rg -n 'new Date\(form.due_at\)' src/components/admin/ForensicCasesTab.tsx | wc -l` → 0 (hoje 1); digitar 30/12/2026 mostra 30/12/2026 na lista de casos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E133
 - Status: [ ]
@@ -2312,7 +2312,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Tipo: Padronização
 - Problema: Nenhuma tela mostra juntos os 7 papéis de texto, as cores, os botões, os campos e os avisos do padrão; as 3 páginas de desenvolvimento são simuladores.
 - Usuário percebe: Quem cria ou confere uma tela vê o padrão em um lugar só, nos dois temas.
-- Evidência: `src/routes/AppRoutes.tsx:154` · `src/routes/AppRoutes.tsx:152` · NÃO VERIFICADO VISUALMENTE (3 rotas de desenvolvimento, 0 de referência visual)
+- Evidência: `src/routes/AppRoutes.tsx:159` · `src/routes/AppRoutes.tsx:155` · NÃO VERIFICADO VISUALMENTE (3 rotas de desenvolvimento, 0 de referência visual)
 - Mudança: Criar src/pages/dev/DesignSystemPage.tsx na rota /dev/design-system, dentro do bloco import.meta.env.DEV que já existe, para não ir para produção. Mostrar, em claro e escuro lado a lado: os 7 papéis de texto, as cores do tema com o nome, as cores de gráfico, os botões em cada tamanho e variante, campo, seletor, etiqueta de severidade, cartão de número, tabela, estado vazio, de erro e de carga. Usar os componentes reais, sem cópia.
 - Arquivos: (novo) `src/pages/dev/DesignSystemPage.tsx`, `src/routes/AppRoutes.tsx`
 - Aceite: `rg -n 'dev/design-system' src/routes/AppRoutes.tsx | wc -l` → >=1 (hoje 0). Com `npm run dev`, /dev/design-system abre sem login e sem erro no console, em 375 e 1366 px; no pacote de produção a rota não existe.
@@ -2341,7 +2341,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Problema: O index.css guarda 54 classes, 14 animações e 72 linhas de variáveis sem uso, e o arredondamento médio e o grande têm dois valores cada um.
 - Usuário percebe: A tela não muda; os próximos ajustes de cor e canto passam a dar o resultado esperado.
 - Evidência: `src/index.css:186` · `src/index.css:609` · `src/index.css:711` · `src/index.css:89` · `src/index.css:730` · NÃO VERIFICADO VISUALMENTE (54 classes, 14 animações, 72 linhas de variáveis e 2 arredondamentos definidos em dobro)
-- Mudança: Apagar as classes do comando 1 e as animações do comando 4, com seus @media; text-gradient fica só na versão @utility. Apagar as variáveis do comando 2. Arredondamento: valores finais só no @theme, com --radius-sm 0.375rem, --radius-md 0.625rem e --radius-lg 0.75rem, e apagar os repetidos de :root; o resultado na tela é o mesmo de hoje. Ficam: safe-area-*, que a E140 usa; --elevation-*, --shadow-elevation-3 e 4, --blur-*, --text-* e --leading-*; e a escala --z-index-*, criada na E045.
+- Mudança: Apagar as classes do comando 1 e as animações do comando 4, com seus @media; text-gradient fica só na versão @utility. Apagar as variáveis do comando 2. Arredondamento: valores finais só no @theme, com --radius-sm 0.375rem, --radius-md 0.625rem e --radius-lg 0.75rem, e apagar os repetidos de :root; o resultado na tela é o mesmo de hoje. Ficam: safe-area-_, que a E140 usa; --elevation-_, --shadow-elevation-3 e 4, --blur-_, --text-_ e --leading-_; e a escala --z-index-_, criada na E045.
 - Arquivos: `src/index.css`
 - Aceite: `for c in glass-heavy text-gradient-secondary glow-sm glow-lg elevation-1 elevation-2 elevation-3 elevation-4 elevation-5 hover-lift bg-gradient-secondary animate-pulse-slow animate-float interactive skeleton overlay dot-pattern pb-safe touch-target touch-target-lg mobile-full-width mobile-hidden mobile-only text-responsive-xs text-responsive-sm text-responsive-base text-responsive-lg text-responsive-xl text-responsive-2xl gap-responsive p-responsive px-responsive py-responsive pull-indicator swipe-container swipe-action swipe-action-left swipe-action-right table-responsive card-stack scroll-horizontal bottom-sheet-content fab mobile-header mobile-content table-row-hover page-enter bg-stripes stat-number nav-active-pill no-print focus-ring glass glow; do grep -qE "^ *(\.|@utility )$c( |:|\.|$)" src/index.css && echo $c; done | wc -l` → 0 (hoje 54). `grep -cE '^ *--(neutral-[0-9]+|gradient-(glow|shine|subtle|sidebar|secondary)|space-[0-9]+|spacing-(page|section|card)|transition-[a-z]+|touch-target(-lg)?|radius-(card|pill|full)|font-(normal|medium|semibold|bold)|animate-[a-z-]+|shadow-(card-hover|elevated|inner|elevation-[125])):' src/index.css` → 0 (hoje 72). `grep -cE '^ *--radius-(md|lg):' src/index.css` → 2 (hoje 4). `grep -cE '^@keyframes (page-fade-in|accordion-down|accordion-up|progress-stripes|shake|ripple|float|slide-up|slide-down|scale-in|spin-slow|bounce-in|slide-in-bottom|slide-out-bottom) ' src/index.css` → 0 (hoje 14). Print idêntico antes e depois em /dashboard, /violations e /auth, em claro e escuro, em 375 e 1366 px; repetir a busca de uso de cada classe no dia da PR.
 - Impacto: B · Esforço: P · Risco: M
@@ -2350,7 +2350,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 ## Backlog além das 150
 
-293 achados reais, com evidência no anexo de [AUDITORIA.md](AUDITORIA.md). Só os títulos, por onda.
+301 achados reais, com evidência no anexo de [AUDITORIA.md](AUDITORIA.md). Só os títulos, por onda.
 
 **Onda 1 — Quebras (31)**
 
@@ -2415,7 +2415,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Parar os pulsos infinitos em telas de trabalho — todas as telas (`COR-43`)
 - Remover o efeito de levantar e crescer de quem não é clicável — `/dashboard`, `/organization/chart`, `/activities` e outras (`COR-44`)
 
-**Onda 5 — Telas das tarefas frequentes (23)**
+**Onda 5 — Telas das tarefas frequentes (24)**
 
 - Usar a paleta única nas telas que montam a própria lista de cores — `/dashboard`, `/employees`, `/analytics/applications` e outras (`COR-23`)
 - Pintar a severidade da telemetria pelo nome, não pela ordem — `/admin/telemetria` (`COR-25`)
@@ -2427,6 +2427,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Fazer o relatório de sessões remotas caber em linhas simples — `/admin/live-view-report` (`MONITOR-16`)
 - Reduzir mapa e cartões do Monitoramento de celulares — `/admin/mobile-monitoring` (`MONITOR-17`)
 - Eliminar vazios e excesso de altura em Gravações — `/admin/session-recordings` (`MONITOR-18`)
+- Dizer de quem é o aviso de foco no Coaching — `/admin/coaching` (`NOVAS-10`)
 - Subir os filtros e encurtar os gráficos da telemetria — `/admin/telemetria` (`OPER-09`)
 - Compactar o topo da sincronização para mostrar 8 linhas — `/admin/fontes-sincronizacao` (`OPER-10`)
 - Compactar os blocos de limites para caber mais linhas — `/admin/rate-limits` (`OPER-11`)
@@ -2441,7 +2442,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Baixar as notas gigantes e juntar os títulos repetidos de Segurança — `/admin/security` (`SEGUR-24`)
 - Reequilibrar os cards do detalhe do alerta — `/alerts/:id` (`VIOLACAO-15`)
 
-**Onda 6 — Demais telas (61)**
+**Onda 6 — Demais telas (65)**
 
 - Trazer o funil para a primeira tela na Mineração de processos — `/admin/process-mining` (`ANALISE-16`)
 - Compactar Relatórios agendados para caber 8 itens — `/reports/scheduled` (`ANALISE-17`)
@@ -2473,6 +2474,10 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Usar a lixeira no botão de excluir regra — `/admin/violation-rules` (`MAPA-26`)
 - Mostrar "Iniciar sessão" sem rolar na Visualização remota — `/agents/:agentId/live` (`MONITOR-19`)
 - Alinhar rótulo e valor nas telas de detalhe — `/activities/:id`, `/screenshots/:id` (`MONITOR-21`)
+- Mostrar os consoles de EDR na primeira tela — `/admin/edr` (`NOVAS-07`)
+- Deixar um só botão cheio na tela de EDR — `/admin/edr` (`NOVAS-08`)
+- Trocar a barra de uma aba só do Coaching por um título — `/admin/coaching` (`NOVAS-11`)
+- Mostrar os casos forenses antes do formulário — `/admin/forensics` (`NOVAS-16`)
 - Encurtar a saúde de integrações e igualar os cards de canal — `/admin/integrations-health` (`OPER-13`)
 - Fazer os 6 tipos de dado da retenção caberem sem rolar — `/admin/retention` (`OPER-15`)
 - Alinhar os formulários e deixar uma ação principal em DR — `/admin/disaster-recovery` (`OPER-17`)
@@ -2505,7 +2510,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Encurtar o histórico e alinhar os cards de conformidade — `/compliance` (`VIOLACAO-20`)
 - Reduzir KPIs e equilibrar as colunas da tabela de normas — `/admin/compliance-frameworks` (`VIOLACAO-21`)
 
-**Onda 7 — Estados e retorno (53)**
+**Onda 7 — Estados e retorno (54)**
 
 - Dar carregando, vazio e erro às telas de Aplicações e Tendências — `/analytics/applications`, `/analytics/trends`, `/analytics/productivity` (`ANALISE-23`)
 - Trocar erro técnico em inglês por aviso claro com "Tentar novamente" — `/reports`, `/ai/recommendations`, `/ai/trends` e outras (`ANALISE-26`)
@@ -2535,6 +2540,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Dizer período, carregamento e falta de dados em Aplicativos — `/analytics/applications` (`MAPA-37`)
 - Dar mensagem a gráficos e tabela sem dados — `/activities`, `/monitoring`, `/devices` (`MONITOR-25`)
 - Separar "nada com este filtro" de "nada cadastrado" — `/monitoring`, `/devices`, `/internet-access` (`MONITOR-26`)
+- Avisar "salvo" e "falhou" no canto da tela em Mineração — `/admin/integration-mining` (`NOVAS-14`)
 - Explicar a falha e o vazio no diagnóstico de servidores ICE — `/admin/ice-diagnostics` (`OPER-20`)
 - Trocar o confirm() do navegador pelo diálogo do sistema — `/admin/integrations-health` (`OPER-22`)
 - Avisar quando o teste de backup é registrado — `/admin/disaster-recovery` (`OPER-23`)
@@ -2561,7 +2567,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Pedir confirmação com AlertDialog nas ações sem volta — `/admin/dispute-escalation-audit`, `/admin/violation-rules`, `/admin/monitoring-policies` e outras (`VIOLACAO-26`)
 - Explicar o vazio com filtro e guardar a seleção até o lote terminar — `/violations` (`VIOLACAO-27`)
 
-**Onda 8 — Navegação e acessibilidade (43)**
+**Onda 8 — Navegação e acessibilidade (44)**
 
 - Guardar filtros e abas na URL das telas de análise — `/analytics`, `/analytics/productivity`, `/reports/scheduled` e outras (`ANALISE-31`)
 - Dar nome a campos, seletores, barras e botões de ícone — `/analytics`, `/analytics/productivity`, `/reports/custom` e outras (`ANALISE-32`)
@@ -2590,6 +2596,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Tirar as 526 células dos mapas de calor da ordem do Tab — `/activities` (`MONITOR-31`)
 - Dar título e uma só trilha ao detalhe da captura — `/screenshots/:id` (`MONITOR-32`)
 - Remover o "Voltar" repetido e o "Limpar seleção" que nunca serve — `/agents/:agentId/live`, `/admin/mobile-monitoring` (`MONITOR-33`)
+- Dar nome aos controles sem rótulo das telas novas — `/admin/threat-intel`, `/admin/edr`, `/admin/sentiment` (`NOVAS-15`)
 - Guardar filtros, busca e aba na URL — `/admin/telemetria`, `/admin/fontes-sincronizacao`, `/admin/finops` e outras (`OPER-26`)
 - Dar nome aos botões de ícone e aos seletores de filtro — `/admin/rate-limits`, `/admin/message-templates`, `/admin/telemetria` e outras (`OPER-27`)
 - Fazer Voltar levar à lista de origem quando se entra por link direto — `/employees/:id`, `/employees/new`, `/admin/users/invite` e outras (`PESSOAS-32`)
@@ -2607,7 +2614,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Deixar um só Voltar no detalhe da violação — `/violations/:id` (`VIOLACAO-31`)
 - Dizer no botão que excluir dados leva a Funcionários — `/compliance` (`VIOLACAO-34`)
 
-**Onda 9 — Responsivo, textos e formatos (59)**
+**Onda 9 — Responsivo, textos e formatos (60)**
 
 - Pôr os acentos em Métricas e nos avisos de relatório e IA — `/reports/metrics`, `/reports/scheduled`, `/ai-analysis` (`ANALISE-33`)
 - Traduzir códigos do banco e termos técnicos mostrados na tela — `/reports`, `/reports/:id`, `/reports/custom` e outras (`ANALISE-35`)
@@ -2632,6 +2639,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Acentuar textos e explicar os avisos de sucesso — `/activities`, `/internet-access`, `/admin/mobile-monitoring` (`MONITOR-39`)
 - Traduzir códigos internos mostrados como etiqueta — `/internet-access`, `/admin/session-recordings`, `/admin/live-view-report` e outras (`MONITOR-40`)
 - Escrever tamanhos, porcentagens e durações no formato brasileiro — `/admin/session-recordings`, `/admin/file-transfers`, `/admin/live-view-report` e outras (`MONITOR-41`)
+- Trocar o jargão de Mineração por palavras do gestor — `/admin/integration-mining` (`NOVAS-13`)
 - Padronizar data, decimal e duração no formato brasileiro — `/admin/disaster-recovery`, `/admin/finops`, `/admin/fontes-sincronizacao` e outras (`OPER-30`)
 - Traduzir termos técnicos e códigos do banco que vão para a tela — `/admin/telemetria`, `/admin/rate-limits`, `/admin/edge-functions` e outras (`OPER-31`)
 - Tirar emojis e textos de 9 a 11px da telemetria e do uptime — `/admin/telemetria`, `/admin/integrations-health` (`OPER-33`)
@@ -2671,7 +2679,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 ## Propostas além do refinamento
 
-61 ideias que mudam estrutura, fluxo ou regra. Ficam fora das 150 e só valem com decisão do dono.
+65 ideias que mudam estrutura, fluxo ou regra. Ficam fora das 150 e só valem com decisão do dono.
 
 - Trazer a lista de trabalho para antes dos gráficos em Monitoramento, Violações e Funcionários
 - Abrir o formulário direto ao clicar em Novo relatório (hoje leva a /reports/custom e exige outro clique)
@@ -2681,7 +2689,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Escolher a coluna de Métricas numa lista em vez de texto livre
 - Trocar a tabela diária do Benchmarking por gráfico de linhas
 - Teste automático que digita em Input com register() e com defaultValue
-- Trava no lint contra ícone com mr-*/ml-* dentro de Button
+- Trava no lint contra ícone com mr-_/ml-_ dentro de Button
 - Trava no lint contra text-[Npx], paleta crua e z-[N] em src/components
 - Página interna com todos os componentes base e seus estados
 - Unificar /integrations e /settings/integrations
@@ -2710,6 +2718,10 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Retirar dos gráficos de Dispositivos o que os cartões já dizem
 - Abrir o detalhe ao clicar em uma linha de Atividades
 - Juntar os dois blocos de números do Monitoramento de celulares
+- Abrir caso forense em janela, deixando a lista como tela principal da aba
+- Ficha do caso forense com responsável, situação e eventos ligados
+- Escolher o evento numa lista, em vez de colar o código
+- Abrir a ficha do funcionário a partir de Sentimento, Coaching e Mineração
 - Telemetria: pôr a tabela antes dos gráficos ou deixar os gráficos recolhíveis
 - FinOps: mostrar o custo do mês antes da residência de dados
 - Saúde de integrações: separar a configuração do Slack em uma aba própria
