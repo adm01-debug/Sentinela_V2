@@ -169,7 +169,6 @@
     "src/components/admin/ChaosCoverageCard.tsx",
     "src/components/admin/telemetry/TelemetryCharts.tsx",
     "src/components/AlertFilters.tsx",
-    "src/components/AlertList.tsx",
     "src/components/AlertSettingsPanel.tsx",
     "src/components/ApplicationBreakdown.tsx",
     "src/components/ApplicationRuleRow.tsx",

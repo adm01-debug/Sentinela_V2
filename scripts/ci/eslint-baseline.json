@@ -61,10 +61,6 @@
       "sha256": "2d33a83a56e6daab763e68faef0f9b63b54788f1891da7ab3738997c13f50188"
     },
     {
-      "path": "src/components/AlertList.tsx",
-      "sha256": "032b706cc25287c1039787cc27bd3e2f161393ca220ee4683eb139582a9d07f8"
-    },
-    {
       "path": "src/components/ApplicationRuleRow.tsx",
       "sha256": "fa7ccdba09b96dca5a3890799d46d10bb6d4f6d36939ccad5ea50bc6a26e3e32"
     },
@@ -697,10 +693,6 @@
       "sha256": "8e8e6c965391fd6bbf85d522847729e3ba8c20183e3167628149ae9610135b12"
     },
     {
-      "path": "src/pages/AlertsPage.tsx",
-      "sha256": "d6a68df787f35317be4d713dd1ff0abdc634967799fa7296ee1753d3bd81f720"
-    },
-    {
       "path": "src/pages/AnalyticsApplicationsPage.tsx",
       "sha256": "03091359dec03bcd7ae6b871e87b781fa2ac29ad4f09024e9f293d501cc06f0a"
     },
@@ -1157,20 +1149,6 @@
       "spanHash": "63858c3f5ddd140f15f188e3bf032523a0761e0ca97534c80afae6c4de68a7d9",
       "lineHash": "63858c3f5ddd140f15f188e3bf032523a0761e0ca97534c80afae6c4de68a7d9",
       "contextHash": "cff1af97cf407377330321cebb035fe1b04a573bddc50be1fd175d3ccf0e421f"
-    },
-    {
-      "file": "src/components/AlertList.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/types`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "0e58aeeff5fa45227c0d9a0a47c1b0dbef51d7005215620a1e4dd585a62a5e2b"
     },
     {
       "file": "src/components/ApplicationRuleRow.tsx",
@@ -6211,48 +6189,6 @@
       "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
       "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
       "contextHash": "ac2190f0de8812c0916a1cfd3bad45fc54c42ccbdc8ef3beb345baa19ec60b3c"
-    },
-    {
-      "file": "src/pages/AlertsPage.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 13,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/hooks`",
-      "spanHash": "791be21a136d524ad346e487cadbdc4a4b31f4c46be588b3c41710bf0aa20a5a",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "dd10f7db073a97c89beeeca860be1d2325c98149563ab43db03b74a7c269bcbb"
-    },
-    {
-      "file": "src/pages/AlertsPage.tsx",
-      "line": 23,
-      "column": 9,
-      "endLine": 23,
-      "endColumn": 40,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'alertsList' logical expression could make the dependencies of useMemo Hook (at line 44) change on every render. To fix this, wrap the initialization of 'alertsList' in its own useMemo() Hook.",
-      "spanHash": "16d7981c2a0b6c25d678b4d5582795e0ccb18adbffd8abf666c8b3008bda4b10",
-      "lineHash": "bfbe3369c535f7adf123658d04204a283dae6349d3c40e4f6278fdf1b2fd3ee8",
-      "contextHash": "c7464846303aa07a1f73f118fceacabd5d9ee91d76e1b72f76fd6d5acccd51d1"
-    },
-    {
-      "file": "src/pages/AlertsPage.tsx",
-      "line": 23,
-      "column": 9,
-      "endLine": 23,
-      "endColumn": 40,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'alertsList' logical expression could make the dependencies of useMemo Hook (at line 54) change on every render. To fix this, wrap the initialization of 'alertsList' in its own useMemo() Hook.",
-      "spanHash": "16d7981c2a0b6c25d678b4d5582795e0ccb18adbffd8abf666c8b3008bda4b10",
-      "lineHash": "bfbe3369c535f7adf123658d04204a283dae6349d3c40e4f6278fdf1b2fd3ee8",
-      "contextHash": "c7464846303aa07a1f73f118fceacabd5d9ee91d76e1b72f76fd6d5acccd51d1"
     },
     {
       "file": "src/pages/AnalyticsApplicationsPage.tsx",

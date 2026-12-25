@@ -1,16 +1,18 @@
 import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAlerts, useAcknowledgeAlert, useAcknowledgeAllAlerts } from '@/hooks';
-import { AlertList } from '@/components/AlertList';
-import { AlertFilters } from '@/components/AlertFilters';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { useChartColors } from '@/hooks/useChartColors';
+import { BarChart3 } from 'lucide-react';
 import {
   BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from 'recharts';
+import { useAlerts, useAcknowledgeAlert, useAcknowledgeAllAlerts } from '@/hooks';
+import { AlertList } from '@/components/AlertList';
+import { AlertFilters } from '@/components/AlertFilters';
+import { Button } from '@/components/ui/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { useChartColors } from '@/hooks/useChartColors';
 
 export const AlertsPage = () => {
   const { t } = useTranslation();
@@ -20,7 +22,7 @@ export const AlertsPage = () => {
   const acknowledgeAll = useAcknowledgeAllAlerts();
   const colors = useChartColors();
 
-  const alertsList = alerts?.data || [];
+  const alertsList = useMemo(() => alerts?.data ?? [], [alerts]);
   const unacknowledgedCount = alertsList.filter((a: { acknowledged?: boolean }) => !a.acknowledged).length || 0;
 
   // Severity distribution
@@ -69,8 +71,18 @@ export const AlertsPage = () => {
         }
       />
 
-      {/* Charts */}
+      {/* Charts — recolhidos para a lista de alertas caber na primeira tela */}
       {alertsList.length > 0 && (
+        <Collapsible defaultOpen={false}>
+          <div className="flex justify-end">
+            <CollapsibleTrigger asChild>
+              <Button variant="outline" size="sm" className="h-9 gap-2">
+                <BarChart3 className="h-4 w-4" />
+                Graficos
+              </Button>
+            </CollapsibleTrigger>
+          </div>
+          <CollapsibleContent>
         <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
           <Card>
             <CardHeader className="pb-2"><CardTitle className="text-sm font-medium">Alertas por Severidade</CardTitle></CardHeader>
@@ -116,6 +128,8 @@ export const AlertsPage = () => {
             </CardContent>
           </Card>
         </div>
+          </CollapsibleContent>
+        </Collapsible>
       )}
 
       <AlertFilters filters={filters} onChange={setFilters} />
