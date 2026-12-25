@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2a226d21c` · branch `main` · 2026-12-25 18:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c06f8ce8ee` · branch `main` · 2026-12-25 22:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -840,6 +840,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `identity` | compara, escreve | `supabase/functions/_shared/stix.ts`<br>`supabase/functions/_shared/stix_test.ts` |
 | `type` | `image` | escreve | `src/types/attachment.ts` |
 | `type` | `image_url` | escreve | `supabase/functions/ocr-screenshot/index.ts` |
+| `type` | `inactive` | escreve | `src/components/layout/RouteErrorBoundary.tsx` |
 | `type` | `inbound-rtp` | compara | `src/hooks/useLiveViewSession.ts` |
 | `type` | `indicator` | compara, escreve | `supabase/functions/_shared/stix.ts`<br>`supabase/functions/_shared/stix_test.ts` |
 | `type` | `info` | escreve | `src/components/dashboard/NotificationsWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts`<br>`src/hooks/useNotifications.ts` |
@@ -3307,7 +3308,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2718 testes em 233 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2724 testes em 234 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3339,11 +3340,11 @@ _nenhum item encontrado_
 | `src/test/audit-trail.test.tsx` | 25 | rotulos · traduz acao, entidade e severidade conhecidas · changedFields · usa as chaves de changes e ignora chaves internas do trigger … |
 | `src/test/useEmployeesPage.test.ts` | 25 | useEmployeesPage Helpers & Constants · getInitials · returns initials for two-word name · returns initials for single name … |
 | `src/test/observability.test.ts` | 23 | Structured Logger · exports logger with all levels · creates scoped logger · logger.info calls console.info … |
+| `src/test/header-enhanced.test.tsx` | 22 | Header Enhanced Features · renders the header element · renders search input · renders online status indicator … |
 | `src/test/security-posture.test.tsx` | 22 | useTopRiskEmployees · usa o score MAIS RECENTE de cada colaborador, nao o maior do historico · colaborador apagado nao vira nome vazio · sem score no periodo devolve lista vazia e nao consulta employees … |
 | `src/test/violations.test.ts` | 21 | Violations System · Violation Data Model · should support all severity levels · should support all status values … |
 | `src/test/auth.test.ts` | 19 | Authentication System · Login Flow · should call signInWithPassword with correct credentials · should reject login with empty email … |
 | `src/test/dsar-requests.test.tsx` | 19 | prazo legal · conta os dias restantes arredondando para cima · marca vencido com o numero de dias de atraso · pedido fechado nao mostra prazo … |
-| `src/test/header-enhanced.test.tsx` | 19 | Header Enhanced Features · renders the header element · renders search input · renders online status indicator … |
 | `desktop-agent/src/services/portalScreenshot.test.ts` | 18 | comandoPortal · so monta comando no Wayland · chama o metodo certo do portal no Wayland · passa parent_window vazio e interactive=true … |
 | `src/test/charts.test.tsx` | 18 | Chart Library · ChartEmptyState · renders default empty state · renders custom messages … |
 | `src/test/dlp-redaction-log.test.tsx` | 18 | labelForRedactionAction · traduz as tres acoes gravadas pela edge · mostra o valor cru quando a edge manda acao nova · sinceISO … |
@@ -3534,6 +3535,7 @@ _nenhum item encontrado_
 | `src/test/lightbox-screenshot.test.tsx` | 3 | ScreenshotDetailPage · abre a captura num lightbox com zoom · descreve a imagem para quem nao ve a foto |
 | `src/test/report-runs-panel.test.tsx` | 3 | Painel de execucoes do gerador de relatorios · lista as execucoes da tabela reports com status e estatisticas · dispara o gerador cria registro em reports e invoca a edge generate-report |
 | `src/test/roles-crud.test.tsx` | 3 | funcoes e permissoes - cadastro · cria uma funcao nova com nome e descricao · nao oferece excluir para funcao do sistema |
+| `src/test/route-error-boundary.test.tsx` | 3 | RouteErrorBoundary · mostra o aviso e preserva o resto da tela · tentar novamente remove apenas as consultas inativas |
 | `src/test/security-posture-card.test.tsx` | 3 | SecurityPostureCard · mostra a nota e o nivel calculados · lista os controles e aponta os pendentes |
 | `src/test/security-provider-singleton.test.tsx` | 3 | SecurityProvider - instancia unica do useSecurity · desloga e avisa uma unica vez com aviso e badge consumindo o mesmo estado · expoe o mesmo estado (mesma referencia) para todos os consumidores |
 | `src/test/teams-rename.test.tsx` | 3 | TeamsPage - renomear equipe · o menu da equipe oferece Renomear e o submit chama useUpdateTeam com o novo nome · bloqueia o submit quando o nome ja existe em outra equipe |

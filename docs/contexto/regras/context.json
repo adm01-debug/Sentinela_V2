@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c2a226d21c13a7edf37197276b427eaff804015a",
+  "sha": "c06f8ce8eea1941e1b9483f209d9dd058e04f7d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-25 18:58 UTC",
+  "generated_at": "2026-12-25 22:28 UTC",
   "files_total": 2499,
   "code_files": 1844,
-  "code_lines": 274154
+  "code_lines": 274303
  },
  "version": "1.3.2",
- "facts_hash": "d7ae0e1659536408",
+ "facts_hash": "cdcf1326521de1d2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33832,17 +33832,15 @@
      "application_rules",
      "employees",
      "policy_acknowledgments",
-     "product_feedback",
      "push_subscriptions",
      "security_policies",
-     "settings_audit_log",
-     "user_companies"
+     "settings_audit_log"
     ],
     "invokes_transitive": [
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 76
+    "deps_count": 57
    },
    {
     "path": "",
@@ -33955,13 +33953,10 @@
     "path": "/attendance",
     "file": "src/pages/AttendancePage.tsx",
     "component": "AttendancePage",
-    "tables_transitive": [
-     "product_feedback",
-     "user_companies"
-    ],
+    "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 49
+    "deps_count": 30
    },
    {
     "path": "/calendar",
@@ -34055,13 +34050,10 @@
     "path": "/hours-tracking",
     "file": "src/pages/HoursTrackingPage.tsx",
     "component": "HoursTrackingPage",
-    "tables_transitive": [
-     "product_feedback",
-     "user_companies"
-    ],
+    "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 22
    },
    {
     "path": "/integrations",
@@ -34152,13 +34144,10 @@
     "path": "/projects",
     "file": "src/pages/ProjectsPage.tsx",
     "component": "ProjectsPage",
-    "tables_transitive": [
-     "product_feedback",
-     "user_companies"
-    ],
+    "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 24
    },
    {
     "path": "/reports/:id",
@@ -34214,13 +34203,10 @@
     "path": "/timesheets",
     "file": "src/pages/TimesheetsPage.tsx",
     "component": "TimesheetsPage",
-    "tables_transitive": [
-     "product_feedback",
-     "user_companies"
-    ],
+    "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 21
    },
    {
     "path": "/verify-report",
@@ -34560,7 +34546,7 @@
      "send-push-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 60
+    "deps_count": 57
    },
    {
     "path": "ROUTES.SETTINGS_API",
@@ -37591,7 +37577,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 265,
+  "components_count": 264,
   "hooks": [
    {
     "name": "useContacts",
@@ -39643,8 +39629,8 @@
   },
   {
    "module": "src/components",
-   "files": 265,
-   "lines": 37008,
+   "files": 264,
+   "lines": 37048,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40258,7 +40244,7 @@
   {
    "module": "src/layouts",
    "files": 2,
-   "lines": 106,
+   "lines": 112,
    "tables": [],
    "exports": [
     "MainLayout.tsx: MainLayout"
@@ -40728,8 +40714,8 @@
   },
   {
    "module": "src/test",
-   "files": 155,
-   "lines": 25061,
+   "files": 156,
+   "lines": 25164,
    "tables": [
     "application_rules",
     "badges",
@@ -63673,6 +63659,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/layout/RouteErrorBoundary.tsx",
+    "field": "type",
+    "value": "inactive",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/recordings/RecordingPlayer.tsx",
     "field": "status",
     "value": "recording",
@@ -75941,6 +75933,18 @@
     "name": "search input is read-only and opens command palette on click"
    },
    {
+    "file": "src/test/header-enhanced.test.tsx",
+    "name": "mostra o botao do menu em telas que nao sao o Dashboard"
+   },
+   {
+    "file": "src/test/header-enhanced.test.tsx",
+    "name": "mostra menu e voltar juntos nas telas de detalhe"
+   },
+   {
+    "file": "src/test/header-enhanced.test.tsx",
+    "name": "nao mostra a seta de voltar em telas que nao sao de detalhe"
+   },
+   {
     "file": "src/test/header-feedback.test.tsx",
     "name": "Header - feedback"
    },
@@ -78415,6 +78419,18 @@
    {
     "file": "src/test/rota-politicas-monitoramento.test.ts",
     "name": "o PolicyGate continua linkando para a rota publica"
+   },
+   {
+    "file": "src/test/route-error-boundary.test.tsx",
+    "name": "RouteErrorBoundary"
+   },
+   {
+    "file": "src/test/route-error-boundary.test.tsx",
+    "name": "mostra o aviso e preserva o resto da tela"
+   },
+   {
+    "file": "src/test/route-error-boundary.test.tsx",
+    "name": "tentar novamente remove apenas as consultas inativas"
    },
    {
     "file": "src/test/routes.test.ts",
@@ -89461,6 +89477,9 @@
      ],
      "dragleave": [
       "compara:src/components/geofence/PolygonUpload.tsx"
+     ],
+     "inactive": [
+      "escreve:src/components/layout/RouteErrorBoundary.tsx"
      ],
      "phone": [
       "compara:src/components/security/MFAStatusTab.tsx",
@@ -103488,7 +103507,7 @@
   },
   "src/components/DashboardSkeleton.tsx": {
    "path": "src/components/DashboardSkeleton.tsx",
-   "lines": 271,
+   "lines": 247,
    "exports": [
     "const StatCardSkeleton",
     "const ChartSkeleton",
@@ -103589,7 +103608,7 @@
   },
   "src/components/Header.tsx": {
    "path": "src/components/Header.tsx",
-   "lines": 441,
+   "lines": 455,
    "exports": [
     "const Header"
    ],
@@ -105148,7 +105167,7 @@
   },
   "src/components/employees/EmployeeTable.tsx": {
    "path": "src/components/employees/EmployeeTable.tsx",
-   "lines": 348,
+   "lines": 416,
    "exports": [
     "const EmployeeTable"
    ],
@@ -105444,6 +105463,13 @@
    ],
    "env": [
     "DEV"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "inactive",
+     "kind": "escreve"
+    }
    ]
   },
   "src/components/layout/index.ts": {
@@ -106150,16 +106176,9 @@
   },
   "src/components/skeletons/SettingsSkeleton.tsx": {
    "path": "src/components/skeletons/SettingsSkeleton.tsx",
-   "lines": 41,
+   "lines": 40,
    "exports": [
     "const SettingsSkeleton"
-   ]
-  },
-  "src/components/skeletons/SkeletonPageLayout.tsx": {
-   "path": "src/components/skeletons/SkeletonPageLayout.tsx",
-   "lines": 17,
-   "exports": [
-    "function SkeletonPageLayout"
    ]
   },
   "src/components/skeletons/index.ts": {
@@ -117424,7 +117443,7 @@
   },
   "src/layouts/MainLayout.tsx": {
    "path": "src/layouts/MainLayout.tsx",
-   "lines": 104,
+   "lines": 110,
    "exports": [
     "const MainLayout"
    ]
@@ -124732,7 +124751,7 @@
   },
   "src/test/header-enhanced.test.tsx": {
    "path": "src/test/header-enhanced.test.tsx",
-   "lines": 226,
+   "lines": 273,
    "is_test": true,
    "tests": [
     "Header Enhanced Features",
@@ -124753,12 +124772,15 @@
     "handles Ctrl+K shortcut",
     "does not trigger command palette without modifier key",
     "displays time since last update",
-    "search input is read-only and opens command palette on click"
+    "search input is read-only and opens command palette on click",
+    "mostra o botao do menu em telas que nao sao o Dashboard",
+    "mostra menu e voltar juntos nas telas de detalhe",
+    "nao mostra a seta de voltar em telas que nao sao de detalhe"
    ]
   },
   "src/test/header-feedback.test.tsx": {
    "path": "src/test/header-feedback.test.tsx",
-   "lines": 135,
+   "lines": 136,
    "is_test": true,
    "tests": [
     "Header - feedback",
@@ -124769,7 +124791,7 @@
   },
   "src/test/header-help-center.test.tsx": {
    "path": "src/test/header-help-center.test.tsx",
-   "lines": 93,
+   "lines": 94,
    "is_test": true,
    "tests": [
     "Header - central de ajuda alcancavel",
@@ -125752,6 +125774,19 @@
     "a rota publica nao esta dentro do bloco protegido por AuthGuard",
     "a pagina nao importa supabase: precisa abrir sem sessao",
     "o PolicyGate continua linkando para a rota publica"
+   ]
+  },
+  "src/test/route-error-boundary.test.tsx": {
+   "path": "src/test/route-error-boundary.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "errors": [
+    "falha simulada na tela"
+   ],
+   "tests": [
+    "RouteErrorBoundary",
+    "mostra o aviso e preserva o resto da tela",
+    "tentar novamente remove apenas as consultas inativas"
    ]
   },
   "src/test/routes.test.ts": {
@@ -140695,10 +140730,74 @@
   }
  },
  "git": {
-  "sha": "c2a226d21c13a7edf37197276b427eaff804015a",
+  "sha": "c06f8ce8eea1941e1b9483f209d9dd058e04f7d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "c06f8ce8e",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(erros): menu e topo continuam na tela quando uma pagina quebra (#890)",
+    "files": [
+     "scripts/ci/prettier-baseline.json",
+     "src/components/layout/RouteErrorBoundary.tsx",
+     "src/layouts/MainLayout.tsx",
+     "src/test/route-error-boundary.test.tsx"
+    ]
+   },
+   {
+    "sha": "7da336b92",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(design): menu lateral legivel - item ativo, e-mail e grupos com 4.5:1 (E040) (#893)",
+    "files": [
+     "src/components/AppSidebar.tsx",
+     "src/index.css"
+    ]
+   },
+   {
+    "sha": "c48ccaf2b",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(design): sobe corpo do texto para 14px e titulo de card para 16px (E038) (#891)",
+    "files": [
+     "src/index.css"
+    ]
+   },
+   {
+    "sha": "e11548f9b",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): botao do menu no topo em todas as telas do celular (#889)",
+    "files": [
+     "scripts/ci/prettier-baseline.json",
+     "src/components/Header.tsx",
+     "src/test/header-enhanced.test.tsx",
+     "src/test/header-feedback.test.tsx",
+     "src/test/header-help-center.test.tsx"
+    ]
+   },
+   {
+    "sha": "facf82fbb",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(funcionários): crachá do dispositivo deixa de desvincular num clique sem confirmação (#885)",
+    "files": [
+     "src/components/employees/EmployeeTable.tsx"
+    ]
+   },
+   {
+    "sha": "6f3a62ec7",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(ui): carregamento de Configurações não desenha menu e cabeçalho pela segunda vez (#884)",
+    "files": [
+     "src/components/DashboardSkeleton.tsx",
+     "src/components/skeletons/SettingsSkeleton.tsx",
+     "src/components/skeletons/SkeletonPageLayout.tsx"
+    ]
+   },
    {
     "sha": "c2a226d21",
     "date": "2026-12-25",
@@ -141599,78 +141698,16 @@
      "supabase/functions/_shared/validation_internalError_test.ts",
      "supabase/functions/get-mapbox-token/index.ts"
     ]
-   },
-   {
-    "sha": "35d51c8fb",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(infra): deploy para de acusar falha em commit que so muda documentacao (#867)",
-    "files": [
-     ".github/workflows/deploy.yml"
-    ]
-   },
-   {
-    "sha": "96a5d79b9",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore(docs): marca timeline forense como entregue (merge da #858) (#862)",
-    "files": [
-     "docs/GAP_ANALYSIS_ENTERPRISE.md"
-    ]
-   },
-   {
-    "sha": "c04958b32",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(colaborador): timeline forense unificada no detalhe do colaborador (#858)",
-    "files": [
-     "docs/GAP_ANALYSIS_ENTERPRISE.md",
-     "src/components/employees/ForensicTimelineTab.tsx",
-     "src/hooks/__tests__/useForensicTimeline.test.tsx",
-     "src/hooks/useForensicTimeline.ts",
-     "src/pages/EmployeeDetailPage.tsx"
-    ]
-   },
-   {
-    "sha": "000f7933a",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(flags): avisar na tela que nenhuma flag tem consumidor (#856)",
-    "files": [
-     "src/pages/admin/FeatureFlagsPage.tsx",
-     "src/test/feature-flags.test.tsx"
-    ]
-   },
-   {
-    "sha": "35780190a",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(colaborador): aba de infracoes de seguranca no detalhe do colaborador (#854)",
-    "files": [
-     "src/components/employees/EmployeeViolationsTab.tsx",
-     "src/hooks/__tests__/useEmployeeViolations.test.tsx",
-     "src/hooks/useEmployeeViolations.ts",
-     "src/pages/EmployeeDetailPage.tsx"
-    ]
-   },
-   {
-    "sha": "5b4dce311",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): veredito dos 12 orfaos restantes do baseline (#855)",
-    "files": [
-     "docs/pendencias/_linha-de-base.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    "scripts/ci/prettier-baseline.json",
     6
    ],
    [
     "src/components/AppSidebar.tsx",
-    5
+    6
    ],
    [
     "src/constants/routes.ts",
@@ -141685,6 +141722,10 @@
     5
    ],
    [
+    "docs/GAP_ANALYSIS_ENTERPRISE.md",
+    4
+   ],
+   [
     "src/config/edge-functions.ts",
     4
    ],
@@ -141693,19 +141734,19 @@
     4
    ],
    [
-    "scripts/ci/prettier-baseline.json",
-    4
-   ],
-   [
     "src/components/map/OsmMap.tsx",
     3
    ],
    [
-    "docs/agentes/deploy-infra.md",
+    "src/index.css",
     2
    ],
    [
-    "docs/pendencias/_linha-de-base.md",
+    "src/components/Header.tsx",
+    2
+   ],
+   [
+    "docs/agentes/deploy-infra.md",
     2
    ],
    [
@@ -141725,23 +141766,19 @@
     2
    ],
    [
-    "src/pages/EmployeeDetailPage.tsx",
-    2
-   ],
-   [
-    "src/components/Header.tsx",
+    "src/components/layout/RouteErrorBoundary.tsx",
     1
    ],
    [
-    "docs/MONITORING.md",
+    "src/layouts/MainLayout.tsx",
     1
    ],
    [
-    "src/lib/__tests__/securityHeaders.test.ts",
+    "src/test/route-error-boundary.test.tsx",
     1
    ],
    [
-    "src/lib/__tests__/sentry-envio.test.ts",
+    "src/test/header-enhanced.test.tsx",
     1
    ]
   ]
