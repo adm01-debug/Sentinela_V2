@@ -9,6 +9,7 @@ import { Header } from '@/components/Header';
 const mockNavigate = vi.fn();
 const mockLocation = { pathname: '/dashboard', search: '', hash: '', state: null, key: 'default' };
 vi.mock('react-router-dom', () => ({
+  matchPath: () => null,
   useNavigate: () => mockNavigate,
   useLocation: () => mockLocation,
   useSearchParams: () => [new URLSearchParams(), vi.fn()],
