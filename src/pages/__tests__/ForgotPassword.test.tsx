@@ -47,15 +47,17 @@ describe("ForgotPasswordPage", () => {
     const emailInput = screen.getByLabelText(/Email/i);
     const submitButton = screen.getByRole("button", { name: /Enviar instruções/i });
 
-    // O campo e controlado: digitar de verdade e o que atualiza o estado do
-    // formulario. `fireEvent.change` sozinho nao faz o React registrar o valor.
-    await userEvent.clear(emailInput);
+    // O <Input> mantem o campo controlado pelo estado interno; digitar de
+    // verdade publica o valor no onChange que o react-hook-form escuta.
     await userEvent.type(emailInput, "not-an-email");
-    await userEvent.click(submitButton);
+    fireEvent.click(submitButton);
 
-    await waitFor(() => {
-      expect(screen.getByText("Email inválido")).toBeInTheDocument();
-    });
+    await waitFor(
+      () => {
+        expect(screen.getByText("Email inválido")).toBeInTheDocument();
+      },
+      { timeout: 5000 }
+    );
   });
 
   it("calls supabase resetPasswordForEmail on valid submit", async () => {

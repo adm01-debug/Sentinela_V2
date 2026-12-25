@@ -57,27 +57,44 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       status,
       statusMessage,
       value,
+      onChange,
       ...props
     },
     ref
   ) => {
     const [showPassword, setShowPassword] = React.useState(false);
-    const [internalValue, setInternalValue] = React.useState(value || "");
+    const [internalValue, setInternalValue] = React.useState(String(value ?? ""));
+    const localRef = React.useRef<HTMLInputElement | null>(null);
 
     React.useEffect(() => {
       if (value !== undefined) {
-        setInternalValue(value);
+        setInternalValue(String(value));
       }
     }, [value]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setInternalValue(e.target.value);
-      props.onChange?.(e);
+      onChange?.(e);
     };
 
     const handleClear = () => {
       setInternalValue("");
+      // Sem `value` a tela nao controla o campo: esvaziar o estado nao basta,
+      // o DOM continua com o texto digitado.
+      if (value === undefined && localRef.current) {
+        localRef.current.value = "";
+        onChange?.({
+          target: localRef.current,
+          currentTarget: localRef.current,
+        } as React.ChangeEvent<HTMLInputElement>);
+      }
       onClear?.();
+    };
+
+    const assignRefs = (node: HTMLInputElement | null) => {
+      localRef.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
     };
 
     const inputType = type === "password" && showPassword ? "text" : type;
@@ -108,16 +125,16 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           )}
           <input
             type={inputType}
+            {...props}
             className={cn(
               inputVariants({ variant: getStatusVariant(), inputSize }),
               leftIcon && "pl-10",
               hasRightContent && "pr-10",
               className
             )}
+            ref={assignRefs}
             value={value !== undefined ? value : internalValue}
-            {...props}
             onChange={handleChange}
-            ref={ref}
           />
           {hasRightContent && (
             <div className="absolute top-1/2 right-3 flex -translate-y-1/2 items-center gap-1.5">

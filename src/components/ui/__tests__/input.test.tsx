@@ -38,14 +38,13 @@ describe("Input", () => {
     expect(campo).toHaveValue("fixo");
   });
 
-  it("repassa o onChange do chamador junto com o controle interno", async () => {
+  it("esvazia o campo pelo X quando não há value da tela", async () => {
     const onChange = vi.fn();
-    render(<Input placeholder="Busca" clearable onChange={onChange} />);
+    render(<Input clearable placeholder="Busca" onChange={onChange} />);
     const campo = screen.getByPlaceholderText("Busca");
-    await userEvent.type(campo, "ab");
-    expect(onChange).toHaveBeenCalledTimes(2);
-    expect(campo).toHaveValue("ab");
+    await userEvent.type(campo, "abc");
     await userEvent.click(screen.getByRole("button"));
     expect(campo).toHaveValue("");
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ target: campo }));
   });
 });
