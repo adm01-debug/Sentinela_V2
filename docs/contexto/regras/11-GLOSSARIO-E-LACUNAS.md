@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95c6ce22ae` · branch `main` · 2026-12-25 00:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ce81108c9` · branch `main` · 2026-12-25 00:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -75,6 +75,9 @@
 | `dr_objectives` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `dsar_requests` | Pedidos do titular dos dados (LGPD art. 18). due_at nasce com o prazo legal de 15 dias; a triagem e do admin em /admin/dsar. | 16 colunas | migration |
 | `edge_function_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `edr_acoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `edr_consoles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
+| `edr_deteccoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `employee_badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `employee_devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `employee_geofences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -293,6 +296,8 @@
 | `FingerprintSeverity` (TS) | low \| medium \| high \| critical |  | `src/hooks/useDlpFingerprintsPage.ts` |
 | `DsarStatus` (TS) | pending \| in_progress \| fulfilled \| rejected \| cancelled |  | `src/hooks/useDsarRequests.ts` |
 | `DSAR_TYPES` (TS) | { value: "access", label: "Acesso aos meus dados", artigo: "art. 18, II" }, { value: "portability", label: "Portabilidade", artigo: "art. 18, V" }, { value: "erasure", label: "Eliminação dos meus dados", artigo: "art. 18, VI" }, { value: "rectification", label: "Correção de dados", artigo: "art. 18, … |  | `src/hooks/useDsarRequests.ts` |
+| `EdrFornecedor` (TS) | crowdstrike \| sentinelone \| defender |  | `src/hooks/useEdrConsole.ts` |
+| `EdrAcao` (TS) | isolar_host \| liberar_host \| coletar_triagem \| varrer_host |  | `src/hooks/useEdrConsole.ts` |
 | `PeriodoPontos` (TS) | 7 \| 30 \| all |  | `src/hooks/useEmployeeGamification.ts` |
 | `SituacaoAtribuicao` (TS) | vigente \| futura \| encerrada \| substituida |  | `src/hooks/useEmployeeSchedules.ts` |
 | `SEVERIDADES_VIOLACAO` (TS) | "critical", "high", "medium", "low" |  | `src/hooks/useEmployeeViolations.ts` |
@@ -302,12 +307,7 @@
 | `TransferSensitivity` (TS) | unclassified \| public \| internal \| confidential \| restricted |  | `src/hooks/useFileTransfers.ts` |
 | `TRANSFER_CHANNELS` (TS) | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', |  | `src/hooks/useFileTransfers.ts` |
 | `PapelEmpresa` (TS) | cliente \| fornecedor \| transportadora |  | `src/hooks/useFontesEspelho.ts` |
-| `ForensicCaseStatus` (TS) | open \| investigating \| pending_action \| closed |  | `src/hooks/useForensicCases.ts` |
-| `ForensicCaseSeverity` (TS) | low \| medium \| high \| critical |  | `src/hooks/useForensicCases.ts` |
-| `ForensicSource` (TS) | acoes \| infracoes \| dlp \| capturas \| sessoes |  | `src/hooks/useForensicTimeline.ts` |
-| `CollaborationProvider` (TS) | slack \| teams \| jira \| salesforce \| o365 |  | `src/hooks/useIntegrationMining.ts` |
-| `LiveViewStatus` (TS) | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error |  | `src/hooks/useLiveViewSession.ts` |
-| … +197 linhas — lista completa em `context.json` | | | |
+| … +206 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -455,7 +455,8 @@ _nenhum item encontrado_
 - `compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `forensic_cases.status` tem valores ['closed', 'investigating', 'open', 'pending_action'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 217/244 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
+- `edr_acoes.status` tem valores ['enviada', 'falhou', 'pendente', 'recusada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- 220/247 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

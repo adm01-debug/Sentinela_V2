@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95c6ce22ae9f555b34e0754c970a1483ea0fd767",
+  "sha": "0ce81108c9785606916e012d3d2647cdcc162c03",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-25 00:13 UTC",
-  "files_total": 2481,
-  "code_files": 1830,
-  "code_lines": 270714
+  "generated_at": "2026-12-25 00:27 UTC",
+  "files_total": 2490,
+  "code_files": 1839,
+  "code_lines": 273414
  },
  "version": "1.3.2",
- "facts_hash": "8b106ed555167e3b",
+ "facts_hash": "23f1f3b9946fe0fa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,9 +269,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 781,
-   ".tsx": 510,
-   ".sql": 484,
+   ".ts": 788,
+   ".tsx": 511,
+   ".sql": 485,
    ".mjs": 41,
    ".py": 6,
    ".js": 5,
@@ -13472,6 +13472,384 @@
     "comment": "Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin.",
     "origin": "migration"
    },
+   "edr_consoles": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "UUID NOT NULL REFERENCES public.companies(id) ON DELETE CASCADE",
+      "fk": "companies.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "fornecedor",
+      "type": "TEXT NOT NULL CHECK (fornecedor IN ('crowdstrike', 'sentinelone', 'defender'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "nome",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "endpoint",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "credenciais_cifradas",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "config",
+      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "permite_isolamento",
+      "type": "BOOLEAN NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "BOOLEAN NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "pausado_ate",
+      "type": "TIMESTAMPTZ",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "falhas_consecutivas",
+      "type": "INTEGER NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "ultimo_sucesso_em",
+      "type": "TIMESTAMPTZ",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "ultimo_erro",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "ultimo_erro_em",
+      "type": "TIMESTAMPTZ",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "dias_retroativos",
+      "type": "INTEGER NOT NULL DEFAULT 7 CHECK (dias_retroativos BETWEEN 1 AND 90)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "criado_por",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "atualizado_em",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT edr_consoles_empresa_fornecedor_unico UNIQUE (company_id, fornecedor, nome)"
+    ],
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "edr_deteccoes": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "UUID NOT NULL REFERENCES public.companies(id) ON DELETE CASCADE",
+      "fk": "companies.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "console_id",
+      "type": "UUID REFERENCES public.edr_consoles(id) ON DELETE SET NULL",
+      "fk": "edr_consoles.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "fornecedor",
+      "type": "TEXT NOT NULL CHECK (fornecedor IN ('crowdstrike', 'sentinelone', 'defender'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "id_externo",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "hostname",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "host_id",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "severidade",
+      "type": "TEXT NOT NULL CHECK (severidade IN ('low', 'medium', 'high', 'critical'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "titulo",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "tecnica_mitre",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "ip_origem",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "ip_destino",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "ocorrida_em",
+      "type": "TIMESTAMPTZ NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "correlacionada",
+      "type": "BOOLEAN NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "violacao_ids",
+      "type": "UUID[] NOT NULL DEFAULT '{}'::uuid[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "motivo_correlacao",
+      "type": "TEXT CHECK (motivo_correlacao IN ('ip', 'host', 'nenhuma'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "severidade_caso",
+      "type": "TEXT NOT NULL CHECK (severidade_caso IN ('low', 'medium', 'high', 'critical'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "bruto",
+      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "importada_em",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT edr_deteccoes_unica_por_console UNIQUE (company_id, fornecedor, id_externo)"
+    ],
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "edr_acoes": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "UUID NOT NULL REFERENCES public.companies(id) ON DELETE CASCADE",
+      "fk": "companies.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "console_id",
+      "type": "UUID REFERENCES public.edr_consoles(id) ON DELETE SET NULL",
+      "fk": "edr_consoles.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "fornecedor",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "acao",
+      "type": "TEXT NOT NULL CHECK (acao IN ('isolar_host', 'liberar_host', 'coletar_triagem', 'varrer_host'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "hostname",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "host_id",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "status",
+      "type": "TEXT NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'enviada', 'falhou', 'recusada'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "erro",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "solicitada_por",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "solicitada_em",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     },
+     {
+      "name": "respondida_em",
+      "type": "TIMESTAMPTZ",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_arquivo_gamification_leaderboard": {
     "columns": [
      {
@@ -24869,6 +25247,66 @@
     "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "name": "edr_consoles_select",
+    "table": "edr_consoles",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "edr_consoles_insert",
+    "table": "edr_consoles",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "edr_consoles_update",
+    "table": "edr_consoles",
+    "cmd": "UPDATE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "edr_consoles_delete",
+    "table": "edr_consoles",
+    "cmd": "DELETE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "edr_deteccoes_select",
+    "table": "edr_deteccoes",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "edr_acoes_select",
+    "table": "edr_acoes",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
    }
   ],
   "triggers": [
@@ -26978,6 +27416,47 @@
     "raises": [],
     "tables": [
      "security_violations"
+    ]
+   },
+   "edr_violacoes_correlacionaveis": {
+    "args": "p_company_id UUID, p_de TIMESTAMPTZ, p_ate TIMESTAMPTZ",
+    "returns": "TABLE (\n  id UUID,\n  device TEXT,\n  ip_address TEXT,\n  created_at TIMESTAMPTZ\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT v.id, v.device, v.ip_address, v.created_at FROM public.security_violations v WHERE public.user_in_company(auth.uid(), p_company_id) AND v.created_at BETWEEN p_de AND p_ate;",
+    "raises": [],
+    "tables": [
+     "security_violations"
+    ]
+   },
+   "edr_resumo": {
+    "args": "p_company_id UUID, p_desde TIMESTAMPTZ",
+    "returns": "TABLE (\n  total BIGINT,\n  criticas BIGINT,\n  correlacionadas BIGINT,\n  hosts BIGINT\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT count(*)::BIGINT, count(*) FILTER (WHERE severidade = 'critical')::BIGINT, count(*) FILTER (WHERE correlacionada)::BIGINT, count(DISTINCT hostname)::BIGINT FROM public.edr_deteccoes WHERE company_id = p_company_id AND public.user_in_company(auth.uid(), p_company_id) AND ocorrida_em >= p_desde;",
+    "raises": [],
+    "tables": [
+     "edr_deteccoes"
+    ]
+   },
+   "edr_expurgar_antigas": {
+    "args": "p_dias INTEGER DEFAULT 180",
+    "returns": "INTEGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_apagadas INTEGER; BEGIN IF p_dias < 30 THEN RAISE EXCEPTION 'janela_minima_30_dias'; END IF; DELETE FROM public.edr_deteccoes WHERE ocorrida_em < now() - make_interval(days => p_dias); GET DIAGNOSTICS v_apagadas = ROW_COUNT; RETURN v_apagadas; END;",
+    "raises": [
+     "janela_minima_30_dias"
+    ],
+    "tables": [
+     "edr_deteccoes"
     ]
    },
    "Args": {
@@ -29239,6 +29718,46 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261223160000_coaching_nudges.sql"
+   },
+   {
+    "name": "idx_edr_consoles_empresa",
+    "table": "edr_consoles",
+    "columns": "company_id",
+    "unique": false,
+    "where": "WHERE ativo = true",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "idx_edr_deteccoes_empresa_data",
+    "table": "edr_deteccoes",
+    "columns": "company_id, ocorrida_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "idx_edr_deteccoes_host",
+    "table": "edr_deteccoes",
+    "columns": "company_id, hostname",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "idx_edr_deteccoes_caso",
+    "table": "edr_deteccoes",
+    "columns": "company_id, severidade_caso",
+    "unique": false,
+    "where": "WHERE correlacionada = true",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "idx_edr_acoes_empresa",
+    "table": "edr_acoes",
+    "columns": "company_id, solicitada_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
    }
   ],
   "cron_jobs": [],
@@ -29677,6 +30196,7 @@
    "supabase/migrations/20261223160000_coaching_nudges.sql",
    "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
    "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
+   "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -29857,7 +30377,10 @@
    "collaboration_events": "enabled",
    "collaboration_settings": "enabled",
    "coaching_nudges": "enabled",
-   "threat_intel_settings": "enabled"
+   "threat_intel_settings": "enabled",
+   "edr_consoles": "enabled",
+   "edr_deteccoes": "enabled",
+   "edr_acoes": "enabled"
   },
   "grants": [
    {
@@ -32835,6 +33358,70 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edr_consoles",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "edr_deteccoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "edr_acoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edr_violacoes_correlacionaveis",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edr_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "edr_violacoes_correlacionaveis",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "edr_resumo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edr_expurgar_antigas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
    }
   ],
   "raises": [
@@ -32967,6 +33554,11 @@
     "function": "create_evidence_export",
     "msg": "nenhum registro de auditoria no intervalo/filtro informado",
     "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "edr_expurgar_antigas",
+    "msg": "janela_minima_30_dias",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
    }
   ],
   "seed": [],
@@ -34436,6 +35028,31 @@
     "external": [],
     "invokes": [],
     "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "edr-sync",
+    "file": "supabase/functions/edr-sync/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "cron_secrets",
+     "edr_acoes",
+     "edr_consoles",
+     "edr_deteccoes"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "edr-sync — ponte entre o Sentinela e o console de endpoint da empresa. Tres modos: importar — puxa deteccoes do console, normaliza, correlaciona com security_violations e grava em edr_deteccoes; acionar — pede ao console isolamento/liberacao/varredura de um host, com trilha em edr_acoes; testar — va …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -36019,6 +36636,13 @@
     "file": "src/routes/AppRoutes.tsx"
    },
    {
+    "path": "/admin/edr",
+    "component": "AdminGuard",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/AppRoutes.tsx"
+   },
+   {
     "path": "/admin/feature-flags",
     "component": "AdminGuard",
     "guard": "",
@@ -37335,6 +37959,10 @@
    {
     "name": "useAdminDsarRequests",
     "file": "src/hooks/useDsarRequests.ts"
+   },
+   {
+    "name": "useEdrConsole",
+    "file": "src/hooks/useEdrConsole.ts"
    },
    {
     "name": "useEmployeeDetailPage",
@@ -39015,7 +39643,7 @@
   {
    "module": "src/components",
    "files": 265,
-   "lines": 37006,
+   "lines": 37008,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -39207,7 +39835,7 @@
   {
    "module": "src/config",
    "files": 1,
-   "lines": 103,
+   "lines": 104,
    "tables": [],
    "exports": [
     "edge-functions.ts: EdgeFunctionEntry, EDGE_FUNCTIONS, EDGE_FUNCTION_NAMES, edgeFunctionsByGroup"
@@ -39224,7 +39852,7 @@
   {
    "module": "src/constants",
    "files": 3,
-   "lines": 248,
+   "lines": 250,
    "tables": [],
    "exports": [
     "index.ts: APP_NAME, APP_VERSION, PAGINATION, DATE_FORMATS, STATUS_COLORS, SEVERITY_COLORS",
@@ -39288,8 +39916,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 192,
-   "lines": 32217,
+   "files": 193,
+   "lines": 32453,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -39326,6 +39954,9 @@
     "dlp_redaction_log",
     "dr_drills",
     "dsar_requests",
+    "edr_acoes",
+    "edr_consoles",
+    "edr_deteccoes",
     "employee_badges",
     "employee_devices",
     "employee_geofences",
@@ -39555,6 +40186,7 @@
     "src/hooks/useDlpFingerprintsPage.ts",
     "src/hooks/useDocumentTitle.ts",
     "src/hooks/useDsarRequests.ts",
+    "src/hooks/useEdrConsole.ts",
     "src/hooks/useEmployeeDetailPage.ts",
     "src/hooks/useEmployeeGamification.ts",
     "src/hooks/useEmployeeSchedules.ts",
@@ -39574,8 +40206,7 @@
     "src/hooks/useForensicTimeline.ts",
     "src/hooks/useForm.ts",
     "src/hooks/useGamification.ts",
-    "src/hooks/useGamificationPage.ts",
-    "src/hooks/useGeoBlocking.ts"
+    "src/hooks/useGamificationPage.ts"
    ]
   },
   {
@@ -39599,7 +40230,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 12023,
+   "lines": 12253,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -39763,8 +40394,8 @@
   },
   {
    "module": "src/pages",
-   "files": 142,
-   "lines": 38618,
+   "files": 143,
+   "lines": 39217,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40002,7 +40633,7 @@
   {
    "module": "src/routes",
    "files": 1,
-   "lines": 805,
+   "lines": 816,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AppRoutes"
@@ -40091,8 +40722,8 @@
   },
   {
    "module": "src/test",
-   "files": 154,
-   "lines": 25001,
+   "files": 155,
+   "lines": 25061,
    "tables": [
     "application_rules",
     "badges",
@@ -40194,6 +40825,7 @@
     "src/test/edge-function-dashboard-metricas.test.tsx",
     "src/test/edge-functions.test.ts",
     "src/test/edge-rate-limit-guard.test.ts",
+    "src/test/edr-wiring.test.ts",
     "src/test/employee-gamification.test.tsx",
     "src/test/employee-stats-panel.test.tsx",
     "src/test/employees.test.ts",
@@ -40229,8 +40861,7 @@
     "src/test/language-switcher.test.tsx",
     "src/test/lgpd-flow.test.ts",
     "src/test/lightbox-screenshot.test.tsx",
-    "src/test/live-view-card.test.tsx",
-    "src/test/mfa-guard.test.tsx"
+    "src/test/live-view-card.test.tsx"
    ]
   },
   {
@@ -40443,8 +41074,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 326,
-   "lines": 49443,
+   "files": 331,
+   "lines": 50800,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40467,6 +41098,9 @@
     "dlp_policies",
     "dlp_redaction_log",
     "edge_function_logs",
+    "edr_acoes",
+    "edr_consoles",
+    "edr_deteccoes",
     "employee_points",
     "employees",
     "file_transfers",
@@ -40530,6 +41164,7 @@
     "coaching.ts: CoachingContexto, NudgeTom, Nudge, nudgeDePausa, nudgeDeFoco, nudgeDeConversa",
     "cors.ts: corsHeaders, handleCors",
     "dlpAlert.ts: DLP_ALERT_MIN_SEVERITY, DlpSeverity, DlpIncidentLike, ViolationAlertPayload, normalizeSeverity, shouldAlert",
+    "edr.ts: EdrFornecedor, EDR_FORNECEDORES, EdrSeveridade, EdrAcao, EDR_ACOES, EDR_ACOES_DESTRUTIVAS",
     "env.ts: CredencialAusente, SEGREDOS, lerCredencial, temCredencial, credencialAusente, acaoDeEntrega",
     "halfSpaceTrees.ts: HSTConfig, HalfSpaceTrees, normalize, zScore",
     "iceServers.ts: IceServer, toIceServer, IceServerEntry, buildIceServerEntries, buildIceServers",
@@ -40560,16 +41195,15 @@
     "auth.ts: requireUserOrServiceRole, callerCompanyId",
     "db.ts: Row, Call, state, resetState, createClient, inserts",
     "push_rules.ts: identificadorDeLimite",
-    "rate_limiting.ts: resetJanela, debugJanela, checkRateLimitInMemory, checkRateLimit, rateLimitResponse",
-    "serve.ts: serve"
+    "rate_limiting.ts: resetJanela, debugJanela, checkRateLimitInMemory, checkRateLimit, rateLimitResponse"
    ],
    "docs": [
     "attrition.ts: ---------------------------------------------------------------- attrition \"Risco de saida\" nao e um modelo de ML: e a leitura de sinais que o produto ja mede por colaborador - queda de engajamento (produtividade), sobrecarga (horas e fim de semana), afastamento recente da tela e tempo de casa em ci …",
     "burnout.ts: ------------------------------------------------------------------ burnout Burnout nao e um numero que sai do banco: e a leitura de tres sinais que o produto ja mede - excesso de horas, trabalho em fim de semana e queda de produtividade. A edge `behavior-pattern` e o unico lugar com a serie diaria d …",
     "coaching.ts: ------------------------------------------------------------------ coaching Nudge e um empurrao curto, no contexto, para quem esta a beira de um problema que o produto ja sabe medir (burnout, foco perdido, risco de saida). O calculo e puro e mora aqui para poder ser testado sem banco: a edge `coachi …",
+    "edr.ts: EDR/XDR — traducao entre os consoles de endpoint (CrowdStrike Falcon, SentinelOne, Microsoft Defender) e o Sentinela. Por que modulos puros: toda a decisao que pode errar (como classificar o host, como deduzir severidade, quando pedir isolamento) fica aqui, testavel sem rede. A edge function so faz …",
     "halfSpaceTrees.ts: Half-Space Trees (HST) — streaming variant of Isolation Forest. Anomaly score in [0,1]: higher = more anomalous. No external dependencies; works in Deno edge runtime. Reference: Tan, Ting, Liu (2011) \"Fast Anomaly Detection for Streaming Data\"",
-    "iceServers.ts: Lista de ICE servers entregue ao browser pelo live view. O `RTCPeerConnection` ignora em silencio um servidor sem `urls`, entao entrada malformada em TURN_CREDENTIALS vira \"live view nao conecta\" sem nenhum erro visivel. Aqui a entrada e normalizada e o descarte e reportado.",
-    "ipGuard.ts: O painel de seguranca (src/components/BlockedIPsPanel.tsx) grava em `blocked_ips` e o banco ja tem `is_ip_blocked`/`is_ip_whitelisted`, mas nenhuma edge consultava essas funcoes: o admin bloqueava um IP e a coleta continuava aceitando os dados dele. Este modulo e o ponto unico de consulta."
+    "iceServers.ts: Lista de ICE servers entregue ao browser pelo live view. O `RTCPeerConnection` ignora em silencio um servidor sem `urls`, entao entrada malformada em TURN_CREDENTIALS vira \"live view nao conecta\" sem nenhum erro visivel. Aqui a entrada e normalizada e o descarte e reportado."
    ],
    "deps": [
     "https:",
@@ -40595,6 +41229,8 @@
     "supabase/functions/_shared/cors_test.ts",
     "supabase/functions/_shared/dlpAlert.ts",
     "supabase/functions/_shared/dlpAlert_test.ts",
+    "supabase/functions/_shared/edr.ts",
+    "supabase/functions/_shared/edr_test.ts",
     "supabase/functions/_shared/env.ts",
     "supabase/functions/_shared/env_test.ts",
     "supabase/functions/_shared/halfSpaceTrees.ts",
@@ -40656,15 +41292,13 @@
     "supabase/functions/admin-invite-user/test_stubs/push_rules.ts",
     "supabase/functions/admin-invite-user/test_stubs/rate_limiting.ts",
     "supabase/functions/admin-invite-user/test_stubs/serve.ts",
-    "supabase/functions/admin-invite-user/test_stubs/supabase_js.ts",
-    "supabase/functions/admin-invite-user/test_stubs/zod.ts",
-    "supabase/functions/admin-remove-user/behavior_test.ts"
+    "supabase/functions/admin-invite-user/test_stubs/supabase_js.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 197,
-   "lines": 18068,
+   "files": 198,
+   "lines": 18270,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41261,6 +41895,39 @@
     "ref": [
      "supabase/functions/slack-fallback-test/index.ts",
      "supabase/functions/slack-notify/index.ts"
+    ]
+   },
+   "edr_acoes": {
+    "select": [
+     "src/hooks/useEdrConsole.ts",
+     "supabase/functions/edr-sync/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/edr-sync/index.ts"
+    ],
+    "update": [
+     "supabase/functions/edr-sync/index.ts"
+    ]
+   },
+   "edr_consoles": {
+    "select": [
+     "src/hooks/useEdrConsole.ts",
+     "supabase/functions/edr-sync/index.ts"
+    ],
+    "update": [
+     "src/hooks/useEdrConsole.ts",
+     "supabase/functions/edr-sync/index.ts"
+    ],
+    "insert": [
+     "src/hooks/useEdrConsole.ts"
+    ]
+   },
+   "edr_deteccoes": {
+    "select": [
+     "src/hooks/useEdrConsole.ts"
+    ],
+    "upsert": [
+     "supabase/functions/edr-sync/index.ts"
     ]
    },
    "emails": {
@@ -43026,6 +43693,49 @@
     "payload_summary",
     "status"
    ],
+   "edr_acoes": [
+    "acao",
+    "company_id",
+    "erro",
+    "hostname",
+    "id",
+    "motivo",
+    "solicitada_em",
+    "status"
+   ],
+   "edr_consoles": [
+    "ativo",
+    "company_id",
+    "config",
+    "credenciais_cifradas",
+    "dias_retroativos",
+    "endpoint",
+    "falhas_consecutivas",
+    "fornecedor",
+    "id",
+    "nome",
+    "pausado_ate",
+    "permite_isolamento",
+    "ultimo_erro",
+    "ultimo_erro_em",
+    "ultimo_sucesso_em"
+   ],
+   "edr_deteccoes": [
+    "company_id",
+    "correlacionada",
+    "fornecedor",
+    "host_id",
+    "hostname",
+    "id",
+    "ip_origem",
+    "motivo_correlacao",
+    "ocorrida_em",
+    "severidade",
+    "severidade_caso",
+    "tecnica_mitre",
+    "titulo",
+    "violacao_ids"
+   ],
    "employee_badges": [
     "badge_id",
     "earned_at",
@@ -43992,6 +44702,7 @@
     "supabase/functions/delete-user-data/index.ts",
     "supabase/functions/dlp-incident-report/index.ts",
     "supabase/functions/dlp-policy-sync/index.ts",
+    "supabase/functions/edr-sync/index.ts",
     "supabase/functions/escalate-dispute-sla/index.ts",
     "supabase/functions/expire-recordings/index.ts",
     "supabase/functions/export-data/index.ts",
@@ -44059,6 +44770,7 @@
     "supabase/functions/delete-user-data/index.ts",
     "supabase/functions/dlp-incident-report/index.ts",
     "supabase/functions/dlp-policy-sync/index.ts",
+    "supabase/functions/edr-sync/index.ts",
     "supabase/functions/escalate-dispute-sla/index.ts",
     "supabase/functions/expire-recordings/index.ts",
     "supabase/functions/export-data/index.ts",
@@ -44155,6 +44867,7 @@
     "src/hooks/useCompliance.ts",
     "src/hooks/useComplianceFrameworks.ts",
     "src/hooks/useDashboardWidgets.ts",
+    "src/hooks/useEdrConsole.ts",
     "src/hooks/useThreatIntel.ts",
     "src/integrations/supabase/client.ts",
     "src/pages/DataExportPage.tsx",
@@ -44238,6 +44951,9 @@
    "dr_drill_status": [
     "src/hooks/useDisasterRecovery.ts"
    ],
+   "edr_violacoes_correlacionaveis": [
+    "supabase/functions/edr-sync/index.ts"
+   ],
    "evidence_manifest_for": [
     "src/hooks/useEvidenceExports.ts"
    ],
@@ -44270,6 +44986,7 @@
     "src/hooks/useFeatureFlagsPage.ts",
     "src/hooks/useRateLimit.ts",
     "src/hooks/useThreatIntel.ts",
+    "src/pages/admin/EdrConsolesPage.tsx",
     "src/providers/TenantThemeProvider.tsx",
     "supabase/functions/_shared/auth.ts"
    ],
@@ -44410,6 +45127,9 @@
    ],
    "delete-user-data": [
     "src/hooks/useDeleteSubjectData.ts"
+   ],
+   "edr-sync": [
+    "src/hooks/useEdrConsole.ts"
    ],
    "escalate-dispute-sla": [
     "src/pages/admin/DisputeEscalationAuditPage.tsx"
@@ -44763,7 +45483,10 @@
     "collaboration_events",
     "collaboration_settings",
     "coaching_nudges",
-    "threat_intel_settings"
+    "threat_intel_settings",
+    "edr_consoles",
+    "edr_deteccoes",
+    "edr_acoes"
    ],
    "users": [
     "policy_acknowledgments",
@@ -45843,6 +46566,14 @@
     "chain": []
    },
    {
+    "file": "supabase/functions/edr-sync/index.ts",
+    "name": "BodySchema",
+    "kind": "object",
+    "body": "{ modo: z.string(), console_id: z.string().uuid(), dias: z.number().int().optional(), acao: z.string().optional(), hostname: z.string().optional(), host_id: z.string().optional().nullable(), motivo: z.string().max(500).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/ingest-collaboration-event/index.ts",
     "name": "EventSchema",
     "kind": "object",
@@ -46183,6 +46914,16 @@
     "rules": "accept=.txt,.csv,.md,.json,.log,.xml,.html,.sql,text/*"
    },
    {
+    "file": "src/pages/admin/EdrConsolesPage.tsx",
+    "field": "edr-token",
+    "rules": "type=password"
+   },
+   {
+    "file": "src/pages/admin/EdrConsolesPage.tsx",
+    "field": "edr-dias",
+    "rules": "type=number, min=1, max=90"
+   },
+   {
     "file": "src/pages/admin/FinopsPage.tsx",
     "field": "from",
     "rules": "type=date"
@@ -46493,6 +47234,16 @@
     "file": "src/hooks/useDsarRequests.ts",
     "name": "DSAR_TYPES",
     "values": "{ value: \"access\", label: \"Acesso aos meus dados\", artigo: \"art. 18, II\" }, { value: \"portability\", label: \"Portabilidade\", artigo: \"art. 18, V\" }, { value: \"erasure\", label: \"Eliminação dos meus dados\", artigo: \"art. 18, VI\" }, { value: \"rectification\", label: \"Correção de dados\", artigo: \"art. 18, …"
+   },
+   {
+    "file": "src/hooks/useEdrConsole.ts",
+    "name": "EdrFornecedor",
+    "values": "crowdstrike | sentinelone | defender"
+   },
+   {
+    "file": "src/hooks/useEdrConsole.ts",
+    "name": "EdrAcao",
+    "values": "isolar_host | liberar_host | coletar_triagem | varrer_host"
    },
    {
     "file": "src/hooks/useEmployeeGamification.ts",
@@ -47300,6 +48051,21 @@
     "values": "low | medium | high | critical"
    },
    {
+    "file": "supabase/functions/_shared/edr.ts",
+    "name": "EdrFornecedor",
+    "values": "crowdstrike | sentinelone | defender"
+   },
+   {
+    "file": "supabase/functions/_shared/edr.ts",
+    "name": "EdrSeveridade",
+    "values": "low | medium | high | critical"
+   },
+   {
+    "file": "supabase/functions/_shared/edr.ts",
+    "name": "EdrAcao",
+    "values": "isolar_host | liberar_host | coletar_triagem | varrer_host"
+   },
+   {
     "file": "supabase/functions/_shared/liveViewSessions.ts",
     "name": "END_REASONS",
     "values": "\"user_stopped\", \"viewer_stopped\", \"os_stopped\", \"max_duration\", \"agent_shutdown\", \"error\","
@@ -47403,6 +48169,11 @@
     "file": "supabase/functions/data-retention-enforcer/retentionRules.ts",
     "name": "SituacaoAlvo",
     "values": "ok | vazio | truncado | erro"
+   },
+   {
+    "file": "supabase/functions/edr-sync/edrRules.ts",
+    "name": "ModoEdr",
+    "values": "importar | acionar | testar"
    },
    {
     "file": "supabase/functions/escalate-dispute-sla/disputeRules.ts",
@@ -48408,6 +49179,26 @@
     "msg": "Sua conta não tem e-mail: fale com o administrador."
    },
    {
+    "file": "src/hooks/useEdrConsole.ts",
+    "msg": "Console nao respondeu"
+   },
+   {
+    "file": "src/hooks/useEdrConsole.ts",
+    "msg": "Console recusou a acao"
+   },
+   {
+    "file": "src/hooks/useEdrConsole.ts",
+    "msg": "Falha ao salvar"
+   },
+   {
+    "file": "src/hooks/useEdrConsole.ts",
+    "msg": "Falha na importacao"
+   },
+   {
+    "file": "src/hooks/useEdrConsole.ts",
+    "msg": "sem_empresa"
+   },
+   {
     "file": "src/hooks/useEmployeeDetailPage.ts",
     "msg": "Employee ID required"
    },
@@ -49292,6 +50083,10 @@
     "msg": "\n              className="
    },
    {
+    "file": "src/pages/admin/EdrConsolesPage.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
     "file": "src/pages/admin/FeatureFlagsPage.tsx",
     "msg": ";\nimport { Badge } from "
    },
@@ -49422,6 +50217,10 @@
    {
     "file": "supabase/functions/_shared/dlpAlert_test.ts",
     "msg": "rede fora"
+   },
+   {
+    "file": "supabase/functions/_shared/edr.ts",
+    "msg": "hostname_obrigatorio"
    },
    {
     "file": "supabase/functions/_shared/validation_internalError_test.ts",
@@ -50816,6 +51615,10 @@
     "text": "notificacao nao pode derrubar a ingestao do incidente, que ja esta gravado."
    },
    {
+    "file": "supabase/functions/_shared/edr.ts",
+    "text": "// Regra que atravessa o arquivo: NUNCA expor o nome do colaborador. Deteccao"
+   },
+   {
     "file": "supabase/functions/_shared/halfSpaceTrees_test.ts",
     "text": "Sem variacao nao existe referencia: o valor nao pode virar anomalia."
    },
@@ -51266,6 +52069,18 @@
    {
     "file": "supabase/functions/dlp-policy-sync/policySyncRules.ts",
     "text": "- `chunk_hash` sem validacao: o agente compara hash exato, entao linha com"
+   },
+   {
+    "file": "supabase/functions/edr-sync/edrRules.ts",
+    "text": "SSRF: o endpoint e digitado pelo admin. Sem esta validacao, um admin (ou"
+   },
+   {
+    "file": "supabase/functions/edr-sync/edrRules.ts",
+    "text": "mudando o schema nao pode impedir importar o resto."
+   },
+   {
+    "file": "supabase/functions/edr-sync/edrRules.ts",
+    "text": "Deteccao sem hostname nao pode ser gravada (hostname e NOT NULL) e nao"
    },
    {
     "file": "supabase/functions/escalate-dispute-sla/disputeRules.ts",
@@ -58141,6 +58956,191 @@
     "rule": "default now()"
    },
    {
+    "table": "edr_consoles",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "company_id",
+    "rule": "obrigatório; FK → companies.id ON DELETE CASCADE"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "fornecedor",
+    "rule": "obrigatório; CHECK fornecedor IN ('crowdstrike', 'sentinelone', 'defender')"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "nome",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "endpoint",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "config",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "permite_isolamento",
+    "rule": "default false"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "falhas_consecutivas",
+    "rule": "default 0"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "dias_retroativos",
+    "rule": "default 7; CHECK dias_retroativos BETWEEN 1 AND 90"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "atualizado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "edr_consoles",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT edr_consoles_empresa_fornecedor_unico UNIQUE (company_id, fornecedor, nome)"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "company_id",
+    "rule": "obrigatório; FK → companies.id ON DELETE CASCADE"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "console_id",
+    "rule": "FK → edr_consoles.id ON DELETE SET NULL"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "fornecedor",
+    "rule": "obrigatório; CHECK fornecedor IN ('crowdstrike', 'sentinelone', 'defender')"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "id_externo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "hostname",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "severidade",
+    "rule": "obrigatório; CHECK severidade IN ('low', 'medium', 'high', 'critical')"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "titulo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "ocorrida_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "correlacionada",
+    "rule": "default false"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "violacao_ids",
+    "rule": "default '{}'::uuid[]"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "motivo_correlacao",
+    "rule": "CHECK motivo_correlacao IN ('ip', 'host', 'nenhuma')"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "severidade_caso",
+    "rule": "obrigatório; CHECK severidade_caso IN ('low', 'medium', 'high', 'critical')"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "bruto",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "importada_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "edr_deteccoes",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT edr_deteccoes_unica_por_console UNIQUE (company_id, fornecedor, id_externo)"
+   },
+   {
+    "table": "edr_acoes",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "edr_acoes",
+    "column": "company_id",
+    "rule": "obrigatório; FK → companies.id ON DELETE CASCADE"
+   },
+   {
+    "table": "edr_acoes",
+    "column": "console_id",
+    "rule": "FK → edr_consoles.id ON DELETE SET NULL"
+   },
+   {
+    "table": "edr_acoes",
+    "column": "fornecedor",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edr_acoes",
+    "column": "acao",
+    "rule": "obrigatório; CHECK acao IN ('isolar_host', 'liberar_host', 'coletar_triagem', 'varrer_host')"
+   },
+   {
+    "table": "edr_acoes",
+    "column": "hostname",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edr_acoes",
+    "column": "status",
+    "rule": "default 'pendente'; CHECK status IN ('pendente', 'enviada', 'falhou', 'recusada')"
+   },
+   {
+    "table": "edr_acoes",
+    "column": "solicitada_em",
+    "rule": "default now()"
+   },
+   {
     "table": "achievements",
     "column": "id",
     "rule": "obrigatório"
@@ -61731,6 +62731,16 @@
     "file": "supabase/functions/dlp-policy-sync/policySyncRules.ts",
     "name": "TETO_ITENS_SCOPE",
     "value": "50"
+   },
+   {
+    "file": "supabase/functions/edr-sync/edrRules.ts",
+    "name": "JANELA_MAXIMA_DIAS",
+    "value": "90"
+   },
+   {
+    "file": "supabase/functions/edr-sync/edrRules.ts",
+    "name": "LIMITE_FALHAS_CONSECUTIVAS",
+    "value": "3"
    },
    {
     "file": "supabase/functions/escalate-dispute-sla/disputeRules.ts",
@@ -65442,6 +66452,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/admin/EdrConsolesPage.tsx",
+    "field": "status",
+    "value": "falhou",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/EdrConsolesPage.tsx",
+    "field": "status",
+    "value": "recusada",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/admin/ForensicsPage.tsx",
     "field": "status",
     "value": "verificado",
@@ -66430,6 +67452,12 @@
     "field": "role",
     "value": "Admin",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/edr-sync/index.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/escalate-dispute-sla/disputeRules.ts",
@@ -68270,6 +69298,12 @@
     "body": "const validos = valores.filter((v) => Number.isFinite(v)); if (validos.length === 0) return 0; return validos.reduce((s, v) => s + v, 0) / validos.length;"
    },
    {
+    "file": "supabase/functions/edr-sync/edrRules.ts",
+    "name": "validarEndpoint",
+    "params": "bruto: unknown",
+    "body": "if (typeof bruto !== \"string\" || bruto.trim().length === 0) { return { ok: false, motivo: \"endpoint_ausente\", url: null }; } let url: URL; try { url = new URL(bruto.trim()); } catch { return { ok: false, motivo: \"endpoint_invalido\", url: null }; } // Console de EDR e sempre HTTPS: credencial do tenant trafega no header. if (url.protocol !== \"https:\") { return { ok: false, motivo: \"endpoint_exige_https\", url: null }; } const host = url.hostname.toLowerCase(); if (HOSTS_BLOQUEADOS.has(host)) { ret …"
+   },
+   {
     "file": "supabase/functions/escalate-dispute-sla/disputeRules.ts",
     "name": "arredondarHoras",
     "params": "horas: number",
@@ -68796,6 +69830,14 @@
    {
     "file": "supabase/functions/dlp-incident-report/incidentRules.ts",
     "line": "export const FOLGA_FUTURO_MS = 5 * 60 * 1000;"
+   },
+   {
+    "file": "supabase/functions/edr-sync/edrRules.ts",
+    "line": "const de = new Date(agora.getTime() - diasEfetivos * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "supabase/functions/edr-sync/edrRules.ts",
+    "line": "return new Date(agora.getTime() + 15 * 60 * 1000).toISOString();"
    },
    {
     "file": "supabase/functions/generate-insights/insightRules.ts",
@@ -73344,6 +74386,38 @@
    {
     "file": "src/test/edge-rate-limit-guard.test.ts",
     "name": "consome o resultado de checkRateLimit apenas por campos existentes"
+   },
+   {
+    "file": "src/test/edr-wiring.test.ts",
+    "name": "integracao EDR/XDR - fiacao"
+   },
+   {
+    "file": "src/test/edr-wiring.test.ts",
+    "name": "a tela existe e esta registrada na rota protegida por AdminGuard"
+   },
+   {
+    "file": "src/test/edr-wiring.test.ts",
+    "name": "a rota e o item de menu usam a constante central"
+   },
+   {
+    "file": "src/test/edr-wiring.test.ts",
+    "name": "a edge esta registrada no config.toml e no catalogo do front"
+   },
+   {
+    "file": "src/test/edr-wiring.test.ts",
+    "name": "integracao EDR/XDR - protecao de dado pessoal"
+   },
+   {
+    "file": "src/test/edr-wiring.test.ts",
+    "name": "deteccao de endpoint nao guarda nome de pessoa"
+   },
+   {
+    "file": "src/test/edr-wiring.test.ts",
+    "name": "credencial do console fica fora do SELECT de authenticated"
+   },
+   {
+    "file": "src/test/edr-wiring.test.ts",
+    "name": "toda funcao SECURITY DEFINER fixa search_path"
    },
    {
     "file": "src/test/employee-gamification.test.tsx",
@@ -79914,6 +80988,10 @@
     "call": "notifyError"
    },
    {
+    "file": "src/hooks/useEdrConsole.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/hooks/useGamificationPage.ts",
     "call": "invoke("
    },
@@ -84802,6 +85880,66 @@
     "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "name": "edr_consoles_select",
+    "table": "edr_consoles",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "edr_consoles_insert",
+    "table": "edr_consoles",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "edr_consoles_update",
+    "table": "edr_consoles",
+    "cmd": "UPDATE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "edr_consoles_delete",
+    "table": "edr_consoles",
+    "cmd": "DELETE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "edr_deteccoes_select",
+    "table": "edr_deteccoes",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "name": "edr_acoes_select",
+    "table": "edr_acoes",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
    }
   ],
   "db_triggers": [
@@ -86913,6 +88051,47 @@
      "security_violations"
     ]
    },
+   "edr_violacoes_correlacionaveis": {
+    "args": "p_company_id UUID, p_de TIMESTAMPTZ, p_ate TIMESTAMPTZ",
+    "returns": "TABLE (\n  id UUID,\n  device TEXT,\n  ip_address TEXT,\n  created_at TIMESTAMPTZ\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT v.id, v.device, v.ip_address, v.created_at FROM public.security_violations v WHERE public.user_in_company(auth.uid(), p_company_id) AND v.created_at BETWEEN p_de AND p_ate;",
+    "raises": [],
+    "tables": [
+     "security_violations"
+    ]
+   },
+   "edr_resumo": {
+    "args": "p_company_id UUID, p_desde TIMESTAMPTZ",
+    "returns": "TABLE (\n  total BIGINT,\n  criticas BIGINT,\n  correlacionadas BIGINT,\n  hosts BIGINT\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT count(*)::BIGINT, count(*) FILTER (WHERE severidade = 'critical')::BIGINT, count(*) FILTER (WHERE correlacionada)::BIGINT, count(DISTINCT hostname)::BIGINT FROM public.edr_deteccoes WHERE company_id = p_company_id AND public.user_in_company(auth.uid(), p_company_id) AND ocorrida_em >= p_desde;",
+    "raises": [],
+    "tables": [
+     "edr_deteccoes"
+    ]
+   },
+   "edr_expurgar_antigas": {
+    "args": "p_dias INTEGER DEFAULT 180",
+    "returns": "INTEGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_apagadas INTEGER; BEGIN IF p_dias < 30 THEN RAISE EXCEPTION 'janela_minima_30_dias'; END IF; DELETE FROM public.edr_deteccoes WHERE ocorrida_em < now() - make_interval(days => p_dias); GET DIAGNOSTICS v_apagadas = ROW_COUNT; RETURN v_apagadas; END;",
+    "raises": [
+     "janela_minima_30_dias"
+    ],
+    "tables": [
+     "edr_deteccoes"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -87142,6 +88321,11 @@
     "function": "create_evidence_export",
     "msg": "nenhum registro de auditoria no intervalo/filtro informado",
     "src": "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql"
+   },
+   {
+    "function": "edr_expurgar_antigas",
+    "msg": "janela_minima_30_dias",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
    }
   ],
   "db_generated": [],
@@ -87283,6 +88467,14 @@
    {
     "file": "src/hooks/useDashboardWidgets.ts",
     "limit": "1"
+   },
+   {
+    "file": "src/hooks/useEdrConsole.ts",
+    "limit": "200"
+   },
+   {
+    "file": "src/hooks/useEdrConsole.ts",
+    "limit": "50"
    },
    {
     "file": "src/hooks/useEmployeeDetailPage.ts",
@@ -87984,6 +89176,19 @@
      ],
      "default": "open",
      "type": "text not null default 'open' check (status in ('open', 'investigating', 'pending_action', 'closed'))"
+    },
+    {
+     "table": "edr_acoes",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "enviada",
+      "falhou",
+      "pendente",
+      "recusada"
+     ],
+     "default": "pendente",
+     "type": "TEXT NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'enviada', 'falhou', 'recusada'))"
     }
    ],
    "usage": {
@@ -88794,7 +89999,8 @@
       "escreve:supabase/functions/_shared/agentEvents_test.ts"
      ],
      "pendente": [
-      "escreve:src/hooks/useEvidenceExports.ts"
+      "escreve:src/hooks/useEvidenceExports.ts",
+      "escreve:supabase/functions/edr-sync/index.ts"
      ],
      "em_andamento": [
       "compara:src/pages/FontesSincronizacaoPage.tsx",
@@ -88927,6 +90133,12 @@
      ],
      "restore_falhou": [
       "compara:src/pages/admin/DisasterRecoveryPage.tsx"
+     ],
+     "falhou": [
+      "compara:src/pages/admin/EdrConsolesPage.tsx"
+     ],
+     "recusada": [
+      "compara:src/pages/admin/EdrConsolesPage.tsx"
      ],
      "verificado": [
       "compara:src/pages/admin/ForensicsPage.tsx"
@@ -90060,6 +91272,39 @@
     "rls": "enabled",
     "SELECT": [
      "public: company_id IN ( SELECT company_id FROM public.user_companies WHERE user_id = auth.uid() ) OR EXISTS ( SELECT 1 FROM public.user_role"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "edr_acoes": {
+    "rls": "enabled",
+    "SELECT": [
+     "public: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "edr_consoles": {
+    "rls": "enabled",
+    "SELECT": [
+     "public: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "INSERT": [
+     "public: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "UPDATE": [
+     "public: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "DELETE": [
+     "public: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
+    ]
+   },
+   "edr_deteccoes": {
+    "rls": "enabled",
+    "SELECT": [
+     "public: public.user_in_company(auth.uid(), company_id) AND public.has_role(auth.uid(), 'admin'::app_role)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -92227,6 +93472,7 @@
    "supabase/functions/delete-user-data/index.ts",
    "supabase/functions/dlp-incident-report/index.ts",
    "supabase/functions/dlp-policy-sync/index.ts",
+   "supabase/functions/edr-sync/index.ts",
    "supabase/functions/escalate-dispute-sla/index.ts",
    "supabase/functions/expire-recordings/index.ts",
    "supabase/functions/export-data/exportRules.ts",
@@ -92387,6 +93633,9 @@
    "create_scim_token",
    "dr_drill_status",
    "dr_fill_metrics",
+   "edr_expurgar_antigas",
+   "edr_resumo",
+   "edr_violacoes_correlacionaveis",
    "enqueue_siem_event",
    "evidence_manifest_for",
    "exec_sql",
@@ -95434,6 +96683,70 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edr_consoles",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "edr_deteccoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "edr_acoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edr_violacoes_correlacionaveis",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edr_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "edr_violacoes_correlacionaveis",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "edr_resumo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edr_expurgar_antigas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
    }
   ],
   "guards": [
@@ -95538,10 +96851,13 @@
    "collaboration_events",
    "collaboration_settings",
    "coaching_nudges",
-   "threat_intel_settings"
+   "threat_intel_settings",
+   "edr_consoles",
+   "edr_deteccoes",
+   "edr_acoes"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.3,
+  "tenant_cov": 0.31,
   "soft_delete": [
    [
     "agent_keys",
@@ -95661,6 +96977,10 @@
    ],
    [
     "produtos_espelho",
+    "ativo"
+   ],
+   [
+    "edr_consoles",
     "ativo"
    ],
    [
@@ -96193,6 +97513,13 @@
    "threat_intel_settings": [
     "atualizado_em"
    ],
+   "edr_consoles": [
+    "atualizado_em",
+    "criado_em",
+    "criado_por"
+   ],
+   "edr_deteccoes": [],
+   "edr_acoes": [],
    "_arquivo_gamification_leaderboard": [
     "updated_at"
    ],
@@ -97515,7 +98842,8 @@
    "`compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`forensic_cases.status` tem valores ['closed', 'investigating', 'open', 'pending_action'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "217/244 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
+   "`edr_acoes.status` tem valores ['enviada', 'falhou', 'pendente', 'recusada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "220/247 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -101862,7 +103190,7 @@
   },
   "src/components/AppSidebar.tsx": {
    "path": "src/components/AppSidebar.tsx",
-   "lines": 511,
+   "lines": 513,
    "exports": [
     "const AppSidebar"
    ],
@@ -105397,7 +106725,7 @@
   },
   "src/config/edge-functions.ts": {
    "path": "src/config/edge-functions.ts",
-   "lines": 103,
+   "lines": 104,
    "exports": [
     "interface EdgeFunctionEntry",
     "const EDGE_FUNCTIONS",
@@ -105449,7 +106777,7 @@
   },
   "src/constants/routes.ts": {
    "path": "src/constants/routes.ts",
-   "lines": 151,
+   "lines": 153,
    "exports": [
     "const ROUTES",
     "const generateRoute",
@@ -108786,6 +110114,120 @@
    "hooks": [
     "useMyDsarRequests",
     "useAdminDsarRequests"
+   ]
+  },
+  "src/hooks/useEdrConsole.ts": {
+   "path": "src/hooks/useEdrConsole.ts",
+   "lines": 236,
+   "exports": [
+    "type EdrFornecedor",
+    "type EdrAcao",
+    "interface EdrConsole",
+    "interface EdrDeteccao",
+    "interface EdrAcaoRegistro",
+    "const FORNECEDOR_LABEL",
+    "const ENDPOINT_PADRAO",
+    "function urlDaEdge",
+    "function useEdrConsole"
+   ],
+   "tables": [
+    {
+     "table": "edr_consoles",
+     "op": "select"
+    },
+    {
+     "table": "edr_deteccoes",
+     "op": "select"
+    },
+    {
+     "table": "edr_acoes",
+     "op": "select"
+    },
+    {
+     "table": "edr_consoles",
+     "op": "update"
+    },
+    {
+     "table": "edr_consoles",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "edr_consoles": [
+     "ativo",
+     "company_id",
+     "config",
+     "dias_retroativos",
+     "endpoint",
+     "falhas_consecutivas",
+     "fornecedor",
+     "id",
+     "nome",
+     "pausado_ate",
+     "permite_isolamento",
+     "ultimo_erro",
+     "ultimo_erro_em",
+     "ultimo_sucesso_em"
+    ],
+    "edr_deteccoes": [
+     "company_id",
+     "correlacionada",
+     "fornecedor",
+     "host_id",
+     "hostname",
+     "id",
+     "ip_origem",
+     "motivo_correlacao",
+     "ocorrida_em",
+     "severidade",
+     "severidade_caso",
+     "tecnica_mitre",
+     "titulo",
+     "violacao_ids"
+    ],
+    "edr_acoes": [
+     "acao",
+     "company_id",
+     "erro",
+     "hostname",
+     "id",
+     "motivo",
+     "solicitada_em",
+     "status"
+    ]
+   },
+   "invokes": [
+    "edr-sync"
+   ],
+   "env": [
+    "VITE_SUPABASE_URL"
+   ],
+   "errors": [
+    "Console nao respondeu",
+    "Console recusou a acao",
+    "Falha ao salvar",
+    "Falha na importacao",
+    "sem_empresa"
+   ],
+   "enums": [
+    {
+     "name": "EdrFornecedor",
+     "values": "crowdstrike | sentinelone | defender"
+    },
+    {
+     "name": "EdrAcao",
+     "values": "isolar_host | liberar_host | coletar_triagem | varrer_host"
+    }
+   ],
+   "hooks": [
+    "useEdrConsole"
+   ],
+   "side_effects": [
+    "invoke("
+   ],
+   "pagination": [
+    "200",
+    "50"
    ]
   },
   "src/hooks/useEmployeeDetailPage.ts": {
@@ -115744,7 +117186,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 11952,
+   "lines": 12182,
    "exports": [
     "type Json",
     "type Database",
@@ -119021,6 +120463,41 @@
     "100"
    ]
   },
+  "src/pages/admin/EdrConsolesPage.tsx": {
+   "path": "src/pages/admin/EdrConsolesPage.tsx",
+   "lines": 599,
+   "exports": [
+    "function EdrConsolesPage"
+   ],
+   "rpc": [
+    "get_user_company_id"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "html_constraints": [
+    {
+     "field": "edr-token",
+     "rules": "type=password"
+    },
+    {
+     "field": "edr-dias",
+     "rules": "type=number, min=1, max=90"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "recusada",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/pages/admin/FeatureFlagsPage.tsx": {
    "path": "src/pages/admin/FeatureFlagsPage.tsx",
    "lines": 372,
@@ -120023,7 +121500,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 805,
+   "lines": 816,
    "exports": [
     "const AppRoutes"
    ],
@@ -120591,6 +122068,12 @@
     },
     {
      "path": "ROUTES.ADMIN_THREAT_INTEL",
+     "component": "AdminGuard",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/edr",
      "component": "AdminGuard",
      "guard": "",
      "roles": []
@@ -122350,6 +123833,21 @@
     "declara os campos esperados em RateLimitResult",
     "encontra as edge functions que aplicam rate limit",
     "consome o resultado de checkRateLimit apenas por campos existentes"
+   ]
+  },
+  "src/test/edr-wiring.test.ts": {
+   "path": "src/test/edr-wiring.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "integracao EDR/XDR - fiacao",
+    "a tela existe e esta registrada na rota protegida por AdminGuard",
+    "a rota e o item de menu usam a constante central",
+    "a edge esta registrada no config.toml e no catalogo do front",
+    "integracao EDR/XDR - protecao de dado pessoal",
+    "deteccao de endpoint nao guarda nome de pessoa",
+    "credencial do console fica fora do SELECT de authenticated",
+    "toda funcao SECURITY DEFINER fixa search_path"
    ]
   },
   "src/test/employee-gamification.test.tsx": {
@@ -127708,6 +129206,62 @@
     "notify_managers"
    ]
   },
+  "supabase/functions/_shared/edr.ts": {
+   "path": "supabase/functions/_shared/edr.ts",
+   "lines": 271,
+   "exports": [
+    "type EdrFornecedor",
+    "const EDR_FORNECEDORES",
+    "type EdrSeveridade",
+    "type EdrAcao",
+    "const EDR_ACOES",
+    "const EDR_ACOES_DESTRUTIVAS",
+    "interface EdrDeteccao",
+    "interface EdrCorrelacao",
+    "function ehFornecedorValido",
+    "function ehAcaoValida",
+    "function acaoEhDestrutiva",
+    "function normalizarSeveridade",
+    "function normalizarHostname",
+    "function ehIpv4Valido",
+    "function ipServeParaCorrelacionar",
+    "interface ViolacaoParaCorrelacionar",
+    "function correlacionarDeteccao",
+    "function escalonarSeveridade",
+    "function severidadeDoCaso",
+    "function agruparPorHost",
+    "interface PedidoAcao",
+    "function montarPedidoAcao",
+    "function extrairHostId",
+    "interface EdrSaude",
+    "function resumirSaude"
+   ],
+   "errors": [
+    "hostname_obrigatorio"
+   ],
+   "enums": [
+    {
+     "name": "EdrFornecedor",
+     "values": "crowdstrike | sentinelone | defender"
+    },
+    {
+     "name": "EdrSeveridade",
+     "values": "low | medium | high | critical"
+    },
+    {
+     "name": "EdrAcao",
+     "values": "isolar_host | liberar_host | coletar_triagem | varrer_host"
+    }
+   ],
+   "rule_comments": [
+    "// Regra que atravessa o arquivo: NUNCA expor o nome do colaborador. Deteccao"
+   ],
+   "doc": "EDR/XDR — traducao entre os consoles de endpoint (CrowdStrike Falcon, SentinelOne, Microsoft Defender) e o Sentinela. Por que modulos puros: toda a decisao que pode errar (como classificar o host, como deduzir severidade, quando pedir isolamento) fica aqui, testavel sem rede. A edge function so faz …"
+  },
+  "supabase/functions/_shared/edr_test.ts": {
+   "path": "supabase/functions/_shared/edr_test.ts",
+   "lines": 215
+  },
   "supabase/functions/_shared/env.ts": {
    "path": "supabase/functions/_shared/env.ts",
    "lines": 93,
@@ -131368,6 +132922,148 @@
    "errors": [
     ");\n});\n\nDeno.test("
    ]
+  },
+  "supabase/functions/edr-sync/edrRules.ts": {
+   "path": "supabase/functions/edr-sync/edrRules.ts",
+   "lines": 222,
+   "exports": [
+    "type ModoEdr",
+    "const MODOS",
+    "function ehModoValido",
+    "interface ResultadoEndpoint",
+    "function validarEndpoint",
+    "const JANELA_MAXIMA_DIAS",
+    "function janelaImportacao",
+    "interface EntradaBruta",
+    "function texto",
+    "function lerCrowdstrike",
+    "function lerSentinelone",
+    "function lerDefender",
+    "function lerDeteccao",
+    "function separarImportaveis",
+    "function acaoPermitida",
+    "const LIMITE_FALHAS_CONSECUTIVAS",
+    "function proximoPausadoEm",
+    "function consoleSuspeito"
+   ],
+   "enums": [
+    {
+     "name": "ModoEdr",
+     "values": "importar | acionar | testar"
+    }
+   ],
+   "params": [
+    {
+     "name": "JANELA_MAXIMA_DIAS",
+     "value": "90"
+    },
+    {
+     "name": "LIMITE_FALHAS_CONSECUTIVAS",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "SSRF: o endpoint e digitado pelo admin. Sem esta validacao, um admin (ou",
+    "mudando o schema nao pode impedir importar o resto.",
+    "Deteccao sem hostname nao pode ser gravada (hostname e NOT NULL) e nao"
+   ],
+   "doc": "Regras da edge edr-sync, separadas do handler para serem testaveis. O handler so orquestra: valida entrada, autoriza, chama o console, grava. Toda decisao que pode errar de forma silenciosa mora aqui.",
+   "calc_fns": [
+    {
+     "name": "validarEndpoint",
+     "params": "bruto: unknown",
+     "body": "if (typeof bruto !== \"string\" || bruto.trim().length === 0) { return { ok: false, motivo: \"endpoint_ausente\", url: null }; } let url: URL; try { url = new URL(bruto.trim()); } catch { return { ok: false, motivo: \"endpoint_invalido\", url: null }; } // Console de EDR e sempre HTTPS: credencial do tenant trafega no header. if (url.protocol !== \"https:\") { return { ok: false, motivo: \"endpoint_exige_https\", url: null }; } const host = url.hostname.toLowerCase(); if (HOSTS_BLOQUEADOS.has(host)) { ret …"
+    }
+   ],
+   "temporal": [
+    "const de = new Date(agora.getTime() - diasEfetivos * 24 * 60 * 60 * 1000).toISOString();",
+    "return new Date(agora.getTime() + 15 * 60 * 1000).toISOString();"
+   ]
+  },
+  "supabase/functions/edr-sync/edrRules_test.ts": {
+   "path": "supabase/functions/edr-sync/edrRules_test.ts",
+   "lines": 190
+  },
+  "supabase/functions/edr-sync/index.ts": {
+   "path": "supabase/functions/edr-sync/index.ts",
+   "lines": 459,
+   "tables": [
+    {
+     "table": "edr_consoles",
+     "op": "select"
+    },
+    {
+     "table": "edr_consoles",
+     "op": "update"
+    },
+    {
+     "table": "edr_acoes",
+     "op": "insert,select"
+    },
+    {
+     "table": "edr_acoes",
+     "op": "update"
+    },
+    {
+     "table": "edr_consoles",
+     "op": "update"
+    },
+    {
+     "table": "edr_deteccoes",
+     "op": "upsert"
+    },
+    {
+     "table": "edr_consoles",
+     "op": "update"
+    },
+    {
+     "table": "edr_consoles",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "edr_consoles": [
+     "ativo",
+     "company_id",
+     "config",
+     "credenciais_cifradas",
+     "dias_retroativos",
+     "endpoint",
+     "falhas_consecutivas",
+     "fornecedor",
+     "id",
+     "pausado_ate",
+     "permite_isolamento"
+    ],
+    "edr_acoes": [
+     "id"
+    ]
+   },
+   "rpc": [
+    "edr_violacoes_correlacionaveis"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "zod": [
+    {
+     "name": "BodySchema",
+     "kind": "object",
+     "body": "{ modo: z.string(), console_id: z.string().uuid(), dias: z.number().int().optional(), acao: z.string().optional(), hostname: z.string().optional(), host_id: z.string().optional().nullable(), motivo: z.string().max(500).optional(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "edr-sync — ponte entre o Sentinela e o console de endpoint da empresa. Tres modos: importar — puxa deteccoes do console, normaliza, correlaciona com security_violations e grava em edr_deteccoes; acionar — pede ao console isolamento/liberacao/varredura de um host, com trilha em edr_acoes; testar — va …",
+   "uses_service_role": true
   },
   "supabase/functions/escalate-dispute-sla/disputeRules.ts": {
    "path": "supabase/functions/escalate-dispute-sla/disputeRules.ts",
@@ -138661,13 +140357,40 @@
    "path": "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
    "lines": 167,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql": {
+   "path": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+   "lines": 202
   }
  },
  "git": {
-  "sha": "95c6ce22ae9f555b34e0754c970a1483ea0fd767",
+  "sha": "0ce81108c9785606916e012d3d2647cdcc162c03",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "0ce81108c",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(edr): console EDR/XDR de endpoint (regressao de #868) (#868)",
+    "files": [
+     "src/components/AppSidebar.tsx",
+     "src/config/edge-functions.ts",
+     "src/constants/routes.ts",
+     "src/hooks/useEdrConsole.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/admin/EdrConsolesPage.tsx",
+     "src/routes/AppRoutes.tsx",
+     "src/test/edr-wiring.test.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/edr.ts",
+     "supabase/functions/_shared/edr_test.ts",
+     "supabase/functions/edr-sync/edrRules.ts",
+     "supabase/functions/edr-sync/edrRules_test.ts",
+     "supabase/functions/edr-sync/index.ts",
+     "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql"
+    ]
+   },
    {
     "sha": "95c6ce22a",
     "date": "2026-12-24",
@@ -139624,21 +141347,23 @@
      ".github/workflows/security-scan.yml",
      ".github/workflows/security.yml"
     ]
-   },
-   {
-    "sha": "bf4bc3fd2",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bump radix, lucide, sentry react e utilitarios (#827 #831) (#845)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/integrations/supabase/types.ts",
+    6
+   ],
+   [
+    "src/components/AppSidebar.tsx",
+    5
+   ],
+   [
+    "src/constants/routes.ts",
+    5
+   ],
+   [
+    "src/routes/AppRoutes.tsx",
     5
    ],
    [
@@ -139650,24 +141375,12 @@
     5
    ],
    [
-    "src/components/AppSidebar.tsx",
-    4
-   ],
-   [
-    "src/constants/routes.ts",
-    4
-   ],
-   [
-    "src/routes/AppRoutes.tsx",
-    4
-   ],
-   [
     "src/config/edge-functions.ts",
-    3
+    4
    ],
    [
     "supabase/config.toml",
-    3
+    4
    ],
    [
     "src/components/map/OsmMap.tsx",
@@ -139714,8 +141427,8 @@
     2
    ],
    [
-    "package-lock.json",
-    2
+    "src/hooks/useEdrConsole.ts",
+    1
    ]
   ]
  }

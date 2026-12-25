@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95c6ce22ae` · branch `main` · 2026-12-25 00:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ce81108c9` · branch `main` · 2026-12-25 00:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `push_subscriptions` | Users can insert own push subscriptions | INSERT | authenticated | permissive |  | `user_id = auth.uid() OR user_id IS NULL` |
 | `push_subscriptions` | Users can update own push subscriptions | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `push_subscriptions` | Users can delete own push subscriptions | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
-| … +144 linhas — lista completa em `context.json` | | | | | | |
+| … +150 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `behavioral_baselines` | `sample_size` | default 0 |
 | `behavioral_baselines` | `period_days` | default 30 |
 | `behavioral_baselines` | `insufficient_data` | default false |
-| … +1459 linhas — lista completa em `context.json` | | |
+| … +1496 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -729,6 +729,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_evidence_export` | titulo e motivo do pedido sao obrigatorios | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
 | `create_evidence_export` | intervalo invalido: % a % | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
 | `create_evidence_export` | nenhum registro de auditoria no intervalo/filtro informado | `supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql` |
+| `edr_expurgar_antigas` | janela_minima_30_dias | `supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -773,6 +774,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `compliance_evidence` | `status` | `met`, `not_applicable`, `not_met`, `pending` | `pending` |
 | `colaboradores_espelho` | `status` | **livre (sem enum/CHECK)** |  |
 | `forensic_cases` | `status` | `closed`, `investigating`, `open`, `pending_action` | `open` |
+| `edr_acoes` | `status` | `enviada`, `falhou`, `pendente`, `recusada` | `pendente` |
 
 ### E.2 Mapas de transição declarados no código
 
@@ -956,6 +958,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `failed` | compara, escreve | `src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingSessions.ts`<br>`src/hooks/useReportsPage.ts`<br>`src/hooks/useSIEMPage.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>… +6 |
 | `status` | `failure` | escreve | `supabase/functions/siem-forwarder/index.ts` |
 | `status` | `falha` | escreve | `supabase/functions/sync-fonte-externa/index.ts` |
+| `status` | `falhou` | compara | `src/pages/admin/EdrConsolesPage.tsx` |
 | `status` | `found_only` | compara | `src/pages/VerifyReportPage.tsx` |
 | `status` | `fulfilled` | compara | `src/hooks/useCompliance.ts`<br>`src/hooks/useComplianceFrameworks.ts`<br>`supabase/functions/send-push-notification/index.ts` |
 | `status` | `generating` | compara, escreve | `src/hooks/useReportsPage.ts`<br>`supabase/functions/generate-report/index.ts` |
@@ -985,13 +988,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `operational` | escreve | `src/components/dashboard/SystemStatusWidget.tsx`<br>`src/hooks/useDashboardWidgets.ts` |
 | `status` | `partial` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/admin/IceDiagnosticsPage.tsx` |
 | `status` | `pass` | escreve | `src/types/api.types.ts` |
-| `status` | `pendente` | escreve | `src/hooks/useEvidenceExports.ts` |
+| `status` | `pendente` | escreve | `src/hooks/useEvidenceExports.ts`<br>`supabase/functions/edr-sync/index.ts` |
 | `status` | `pending` | compara, escreve, filtra | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/components/violations/ViolationDisputeDialog.tsx`<br>`src/hooks/useComplianceFrameworks.ts`<br>`src/hooks/useDisputeMetrics.ts`<br>`src/hooks/useDisputeSlaAlerts.ts`<br>… +24 |
 | `status` | `present` | compara, escreve | `src/hooks/useEmployees.ts`<br>`src/pages/AttendancePage.tsx`<br>`src/pages/CalendarPage.tsx`<br>`supabase/functions/_shared/agentEvents.ts`<br>`supabase/functions/_shared/agentEvents_test.ts` |
 | `status` | `processing` | compara | `src/components/ScreenCapturesCard.tsx` |
 | `status` | `rate_limited` | escreve | `supabase/functions/health-check/index.ts` |
 | `status` | `read` | compara | `src/hooks/useWhatsAppIntegrationPage.ts` |
 | `status` | `recording` | compara, escreve, filtra | `src/components/recordings/RecordingPlayer.tsx`<br>`src/components/recordings/RecordingSessionList.tsx`<br>`src/hooks/useRecordingSessions.ts`<br>`supabase/functions/expire-recordings/index.ts`<br>`supabase/functions/upload-recording-chunk/index.ts` |
+| `status` | `recusada` | compara | `src/pages/admin/EdrConsolesPage.tsx` |
 | `status` | `redacted` | compara | `src/components/ScreenCapturesCard.tsx` |
 | `status` | `rejected` | compara, escreve | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/hooks/useDsarRequests.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useWorkSchedulesPage.ts`<br>`supabase/functions/send-push-notification/index.ts` |
 | `status` | `resolved` | compara, escreve | `src/hooks/useSecurityViolations.ts`<br>`src/hooks/useViolationsPage.ts`<br>`src/pages/ViolationDetailPage.tsx`<br>`supabase/functions/send-scheduled-report/scheduledReportRules_test.ts` |
@@ -1108,6 +1112,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | FingerprintSeverity | low \| medium \| high \| critical | `src/hooks/useDlpFingerprintsPage.ts` |
 | DsarStatus | pending \| in_progress \| fulfilled \| rejected \| cancelled | `src/hooks/useDsarRequests.ts` |
 | DSAR_TYPES | { value: "access", label: "Acesso aos meus dados", artigo: "art. 18, II" }, { value: "portability", label: "Portabilidade", artigo: "art. 18, V" }, { value: "erasure", label: "Eliminação dos meus dados", artigo: "art. 18, VI" }, { value: "rectification", label: "Correção de dados", artigo: "art. 18, … | `src/hooks/useDsarRequests.ts` |
+| EdrFornecedor | crowdstrike \| sentinelone \| defender | `src/hooks/useEdrConsole.ts` |
+| EdrAcao | isolar_host \| liberar_host \| coletar_triagem \| varrer_host | `src/hooks/useEdrConsole.ts` |
 | PeriodoPontos | 7 \| 30 \| all | `src/hooks/useEmployeeGamification.ts` |
 | SituacaoAtribuicao | vigente \| futura \| encerrada \| substituida | `src/hooks/useEmployeeSchedules.ts` |
 | SEVERIDADES_VIOLACAO | "critical", "high", "medium", "low" | `src/hooks/useEmployeeViolations.ts` |
@@ -1269,6 +1275,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | BurnoutLevel | low \| moderate \| high | `supabase/functions/_shared/burnout.ts` |
 | NudgeTom | pausa \| foco \| conversa | `supabase/functions/_shared/coaching.ts` |
 | DlpSeverity | low \| medium \| high \| critical | `supabase/functions/_shared/dlpAlert.ts` |
+| EdrFornecedor | crowdstrike \| sentinelone \| defender | `supabase/functions/_shared/edr.ts` |
+| EdrSeveridade | low \| medium \| high \| critical | `supabase/functions/_shared/edr.ts` |
+| EdrAcao | isolar_host \| liberar_host \| coletar_triagem \| varrer_host | `supabase/functions/_shared/edr.ts` |
 | END_REASONS | "user_stopped", "viewer_stopped", "os_stopped", "max_duration", "agent_shutdown", "error", | `supabase/functions/_shared/liveViewSessions.ts` |
 | Plan | free \| starter \| professional \| enterprise | `supabase/functions/_shared/rateLimitTiered.ts` |
 | PlaybookSeverity | low \| medium \| high \| critical | `supabase/functions/_shared/responsePlaybook.ts` |
@@ -1290,6 +1299,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | DecisaoDeEscopo | ok \| other_company \| unscoped_employee | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | PAPEIS_DE_ADMIN | "admin", "Admin" | `supabase/functions/award-gamification-points/gamificationRules.ts` |
 | SituacaoAlvo | ok \| vazio \| truncado \| erro | `supabase/functions/data-retention-enforcer/retentionRules.ts` |
+| ModoEdr | importar \| acionar \| testar | `supabase/functions/edr-sync/edrRules.ts` |
 | SeveridadeContestacao | warning \| critical \| breached | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | RECURSOS_PERMITIDOS | "employees", "activities", "violations", "devices", "keystroke_logs", "click_logs", | `supabase/functions/export-data/exportRules.ts` |
 | COLUNAS_FILTRAVEIS | "id", "agent_id", "device_id", "severity", "status" | `supabase/functions/export-data/exportRules.ts` |
@@ -1722,6 +1732,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { employee_id: z.string().uuid(), confirm_name: z.string().min(1).optional(), dry_run: z.boolean().optional(), }
   ```
+- **BodySchema** (`supabase/functions/edr-sync/index.ts`, z.object):
+  ```ts
+  { modo: z.string(), console_id: z.string().uuid(), dias: z.number().int().optional(), acao: z.string().optional(), hostname: z.string().optional(), host_id: z.string().optional().nullable(), motivo: z.string().max(500).optional(), }
+  ```
 - **EventSchema** (`supabase/functions/ingest-collaboration-event/index.ts`, z.object):
   ```ts
   { provider: z.enum(PROVIDERS), channel_kind: z.enum(CHANNEL_KINDS).default("message"), channel_ref: z.string().trim().max(200).optional(), participants: z .array(z.string().trim().min(1).max(200)) .min(1, "participants precisa ter ao menos uma pessoa") .max(200), subject_hash: z .string() .regex(/^[a-f0-9]{64}$/i, "subject_hash deve ser SHA-256 hexadecimal") .optional(), occurred_at: z.string().datetime(), duration_min: z .number() .int() .min(0) .max(24 * 60) .optional(), external_id: z.string().trim().max(300).optional(), metadata: z.record(z.unknown()).optional(), }
@@ -1828,6 +1842,8 @@ _nenhum item encontrado_
 | `from` | type=date | `src/pages/admin/DisputeMetricsPage.tsx` |
 | `to` | type=date | `src/pages/admin/DisputeMetricsPage.tsx` |
 | `fp-file` | accept=.txt,.csv,.md,.json,.log,.xml,.html,.sql,text/* | `src/pages/admin/DlpFingerprintsPage.tsx` |
+| `edr-token` | type=password | `src/pages/admin/EdrConsolesPage.tsx` |
+| `edr-dias` | type=number, min=1, max=90 | `src/pages/admin/EdrConsolesPage.tsx` |
 | `from` | type=date | `src/pages/admin/FinopsPage.tsx` |
 | `to` | type=date | `src/pages/admin/FinopsPage.tsx` |
 | `ft-day` | type=date, max=diaLocal() | `src/pages/admin/FocusTimePage.tsx` |
@@ -2226,6 +2242,10 @@ _nenhum item encontrado_
   ```
   const validos = valores.filter((v) => Number.isFinite(v)); if (validos.length === 0) return 0; return validos.reduce((s, v) => s + v, 0) / validos.length;
   ```
+- **validarEndpoint(bruto: unknown)** — `supabase/functions/edr-sync/edrRules.ts`
+  ```
+  if (typeof bruto !== "string" || bruto.trim().length === 0) { return { ok: false, motivo: "endpoint_ausente", url: null }; } let url: URL; try { url = new URL(bruto.trim()); } catch { return { ok: false, motivo: "endpoint_invalido", url: null }; } // Console de EDR e sempre HTTPS: credencial do tenant trafega no header. if (url.protocol !== "https:") { return { ok: false, motivo: "endpoint_exige_https", url: null }; } const host = url.hostname.toLowerCase(); if (HOSTS_BLOQUEADOS.has(host)) { ret …
+  ```
 - **arredondarHoras(horas: number)** — `supabase/functions/escalate-dispute-sla/disputeRules.ts`
   ```
   const r = Math.round(horas * 10) / 10; return r === 0 && horas > 0 ? 0.1 : r;
@@ -2607,6 +2627,8 @@ _nenhum item encontrado_
 | `CAPTURA_PADRAO_MINUTOS` | `5` | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
 | `TETO_PATTERN` | `2000` | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
 | `TETO_ITENS_SCOPE` | `50` | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
+| `JANELA_MAXIMA_DIAS` | `90` | `supabase/functions/edr-sync/edrRules.ts` |
+| `LIMITE_FALHAS_CONSECUTIVAS` | `3` | `supabase/functions/edr-sync/edrRules.ts` |
 | `SLA_HOURS` | `72` | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | `WARNING_H` | `12` | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | `CRITICAL_H` | `4` | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
@@ -2703,8 +2725,7 @@ _nenhum item encontrado_
 | `DIAS_HISTORICO` | `30` | `supabase/functions/trend-forecasting/index.ts` |
 | `BUCKET` | `"session-recordings"` | `supabase/functions/upload-recording-chunk/index.ts` |
 | `MAX_CHUNK_BYTES` | `12` | `supabase/functions/upload-recording-chunk/uploadRules.ts` |
-| `RATE_LIMIT_MAX` | `20` | `supabase/functions/verify-report/index.ts` |
-| `RATE_LIMIT_WINDOW_SECONDS` | `60` | `supabase/functions/verify-report/index.ts` |
+| … +2 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2792,6 +2813,8 @@ _nenhum item encontrado_
 | `return new Date(agora - dias * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavior-pattern/patternRules.ts` |
 | `const since = new Date(Date.now() - BASELINE_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/behavioral-baseline-builder/index.ts` |
 | `export const FOLGA_FUTURO_MS = 5 * 60 * 1000;` | `supabase/functions/dlp-incident-report/incidentRules.ts` |
+| `const de = new Date(agora.getTime() - diasEfetivos * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/edr-sync/edrRules.ts` |
+| `return new Date(agora.getTime() + 15 * 60 * 1000).toISOString();` | `supabase/functions/edr-sync/edrRules.ts` |
 | `const dia = 24 * 60 * 60 * 1000;` | `supabase/functions/generate-insights/insightRules.ts` |
 | `const HORA = 60 * 60 * 1000;` | `supabase/functions/generate-insights/insightRules_test.ts` |
 | `inicioData = new Date((fimData ?? agora).getTime() - diasPadrao * 24 * 60 * 60 * 1000);` | `supabase/functions/generate-report/reportRules.ts` |
@@ -2844,6 +2867,8 @@ _nenhum item encontrado_
 | 500 | `src/hooks/useDLPRedactionLogPage.ts` |
 | 200 | `src/hooks/useDailyJourney.ts` |
 | 1 | `src/hooks/useDashboardWidgets.ts` |
+| 200 | `src/hooks/useEdrConsole.ts` |
+| 50 | `src/hooks/useEdrConsole.ts` |
 | 20 | `src/hooks/useEmployeeDetailPage.ts` |
 | 50 | `src/hooks/useEmployeeDetailPage.ts` |
 | 100 | `src/hooks/useEmployeeGamification.ts` |
@@ -3141,6 +3166,11 @@ _nenhum item encontrado_
 | Recusa exige justificativa: o titular tem direito a saber o motivo. | `src/hooks/useDsarRequests.ts` |
 | Sessão expirada: entre novamente. | `src/hooks/useDsarRequests.ts` |
 | Sua conta não tem e-mail: fale com o administrador. | `src/hooks/useDsarRequests.ts` |
+| Console nao respondeu | `src/hooks/useEdrConsole.ts` |
+| Console recusou a acao | `src/hooks/useEdrConsole.ts` |
+| Falha ao salvar | `src/hooks/useEdrConsole.ts` |
+| Falha na importacao | `src/hooks/useEdrConsole.ts` |
+| sem_empresa | `src/hooks/useEdrConsole.ts` |
 | Employee ID required | `src/hooks/useEmployeeDetailPage.ts` |
 | Erro ao atualizar | `src/hooks/useEmployeeDetailPage.ts` |
 | Erro ao conceder conquista | `src/hooks/useEmployeeGamification.ts` |
@@ -3222,12 +3252,7 @@ _nenhum item encontrado_
 | Entre na sua conta para solicitar mudanca de plano. | `src/hooks/usePlanChangeRequests.ts` |
 | Este pedido nao esta mais em aberto. | `src/hooks/usePlanChangeRequests.ts` |
 | Nao foi possivel atualizar | `src/hooks/usePlanChangeRequests.ts` |
-| Nao foi possivel cancelar | `src/hooks/usePlanChangeRequests.ts` |
-| Nao foi possivel registrar a solicitacao | `src/hooks/usePlanChangeRequests.ts` |
-| Policy not found | `src/hooks/usePolicies.ts` |
-| Erro ao enviar pedido | `src/hooks/usePolicyAckPendings.ts` |
-| Selecione pelo menos um colaborador | `src/hooks/usePolicyAckPendings.ts` |
-| … +319 linhas — lista completa em `context.json` | |
+| … +326 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3277,7 +3302,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2675 testes em 229 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2683 testes em 230 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3376,6 +3401,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Analytics.test.tsx` | 8 | AnalyticsPage · renders correctly · renders chart · changes period when select is used … |
 | `src/test/api-monitor.test.ts` | 8 | apiMonitor · records a query metric · flags slow queries · tracks async operations … |
 | `src/test/dashboard-fuso-horario.test.tsx` | 8 | data civil local · localDateISO devolve o dia LOCAL, não o dia UTC · windowDates termina em hoje (local) e tem exatamente  · eixo X dos gráficos às 22:30 de Brasília … |
+| `src/test/edr-wiring.test.ts` | 8 | integracao EDR/XDR - fiacao · a tela existe e esta registrada na rota protegida por AdminGuard · a rota e o item de menu usam a constante central · a edge esta registrada no config.toml e no catalogo do front … |
 | `src/test/forensic-cases-wiring.test.ts` | 8 | forensics - casos · cria as tres tabelas com RLS e GRANT para authenticated · a trilha do caso e append-only · nao aceita caso fechado sem data de fechamento … |
 | `src/test/geofence-events.test.tsx` | 8 | GeofenceEventsPanel · mostra os funcionários que estão dentro de uma área agora · lista entradas e saídas com área, dispositivo e horário · explica o vazio quando não há funcionário dentro de área … |
 | `src/test/rate-limit-escopo-empresa.test.tsx` | 8 | rate limit - escopo por empresa · carrega as empresas para o seletor de escopo · mantem o limite global e o da empresa como linhas distintas · cria limite de empresa com o company_id escolhido … |
@@ -3564,6 +3590,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useDeviceDetection.ts` |
 | `notify` | `src/hooks/useDeviceDetection.ts` |
 | `notifyError` | `src/hooks/useDeviceDetection.ts` |
+| `invoke(` | `src/hooks/useEdrConsole.ts` |
 | `invoke(` | `src/hooks/useGamificationPage.ts` |
 | `invoke(` | `src/hooks/useMapboxToken.ts` |
 | `invoke(` | `src/hooks/useMobileDevices.ts` |
@@ -3834,6 +3861,7 @@ _nenhum item encontrado_
 | * Features que sao RAZAO em [0,1]. Desvio zero nelas nao pode virar 1: com | `supabase/functions/_shared/behavioralFeatures.ts` |
 | "Sem dado" nao pode ser 0: com 0, work_hours_start/end significam "jornada | `supabase/functions/_shared/behavioralFeatures_test.ts` |
 | notificacao nao pode derrubar a ingestao do incidente, que ja esta gravado. | `supabase/functions/_shared/dlpAlert.ts` |
+| // Regra que atravessa o arquivo: NUNCA expor o nome do colaborador. Deteccao | `supabase/functions/_shared/edr.ts` |
 | Sem variacao nao existe referencia: o valor nao pode virar anomalia. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
 | Modelo nao treinado nao pode acusar ninguem. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
 | updateNode/scoreNode caem em 0.5 quando o indice nao existe: nao pode lancar. | `supabase/functions/_shared/halfSpaceTrees_test.ts` |
@@ -3947,6 +3975,9 @@ _nenhum item encontrado_
 | Erro de leitura nao pode devolver politica "aberta" silenciosamente: o | `supabase/functions/dlp-policy-sync/index.ts` |
 | patologicamente longa travava o matcher a cada arquivo, sem limite. | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
 | - `chunk_hash` sem validacao: o agente compara hash exato, entao linha com | `supabase/functions/dlp-policy-sync/policySyncRules.ts` |
+| SSRF: o endpoint e digitado pelo admin. Sem esta validacao, um admin (ou | `supabase/functions/edr-sync/edrRules.ts` |
+| mudando o schema nao pode impedir importar o resto. | `supabase/functions/edr-sync/edrRules.ts` |
+| Deteccao sem hostname nao pode ser gravada (hostname e NOT NULL) e nao | `supabase/functions/edr-sync/edrRules.ts` |
 | desligado, Slack fora do ar) nao pode bloquear a reescalada — senao a | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | * Disputa encerrada nao pode ser escalada, mesmo com a linha vinda da consulta. */ | `supabase/functions/escalate-dispute-sla/disputeRules.ts` |
 | Data invalida nao pode virar NaN: `severidadeDeSla(NaN)` devolvia null e | `supabase/functions/escalate-dispute-sla/index.ts` |
@@ -3977,8 +4008,4 @@ _nenhum item encontrado_
 | 3. Validação de entrada | `supabase/functions/ingest-file-transfer/index.ts` |
 | * Sessao que ja terminou nao pode ser "ressuscitada". | `supabase/functions/live-view-agent/agentRules.ts` |
 | * Encerramento idempotente: repetir `ended` nao pode trocar o motivo original. | `supabase/functions/live-view-agent/agentRules.ts` |
-| `started_at`/`ended_at` — `live_view_sessions` tem RLS que aceita apenas | `supabase/functions/live-view-agent/index.ts` |
-| Responder "limite atingido" para quem nem podia pedir a sessao revelaria | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
-| A ordem protege o dado: nao conta vaga nem revela limite para quem nao pode pedir. | `supabase/functions/live-view-authorize/liveViewAuth_test.ts` |
-| sem LIMIT recebem `LIMIT <limit>` (default 100). | `supabase/functions/mcp-query/index.ts` |
-| … +130 linhas — lista completa em `context.json` | |
+| … +134 linhas — lista completa em `context.json` | |
