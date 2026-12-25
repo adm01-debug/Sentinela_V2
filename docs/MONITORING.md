@@ -7,7 +7,8 @@
 ## Erros de aplicacao
 
 - Sentry no front: `src/lib/errorTracker.ts:8` importa `@sentry/react`; o DSN vem de
-  `VITE_SENTRY_DSN` (`:57`) e o build publica sourcemap via `@sentry/vite-plugin` (`package.json:52-54`).
+  `VITE_SENTRY_DSN`. Sem gravacao de tela e sem dado de pessoa
+  (`src/lib/sentryPrivacidade.ts`); o build nao publica sourcemap.
 - Sem Sentry configurado o `errorTracker` continua funcionando, so nao envia.
 
 ## Saude do servico

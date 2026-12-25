@@ -4,6 +4,7 @@
 // ============================================================
 
 import { logger } from '@/lib/logger';
+import { opcoesDePrivacidade } from '@/lib/sentryPrivacidade';
 import { supabase } from '@/integrations/supabase/client';
 import * as Sentry from '@sentry/react';
 
@@ -58,16 +59,12 @@ class ErrorTracker {
     if (sentryDsn) {
       Sentry.init({
         dsn: sentryDsn,
-        integrations: [
-          Sentry.browserTracingIntegration(),
-          Sentry.replayIntegration(),
-        ],
+        integrations: [Sentry.browserTracingIntegration()],
         // Performance Monitoring
         tracesSampleRate: 1.0,
-        // Session Replay
-        replaysSessionSampleRate: 0.1,
-        replaysOnErrorSampleRate: 1.0,
         environment: import.meta.env.MODE,
+        // Sentry é serviço externo: sem gravação de tela e sem dado de pessoa.
+        ...opcoesDePrivacidade(),
       });
       logger.info('[ErrorTracker] Sentry Initialized');
     }
