@@ -58,7 +58,7 @@ export function ImageGallery({
           <button
             key={index}
             onClick={() => openLightbox(index)}
-            className="group focus:ring-ring relative aspect-square overflow-hidden rounded-lg focus:ring-2 focus:ring-offset-2 focus:outline-none"
+            className="group focus:ring-ring relative aspect-video overflow-hidden rounded-lg focus:ring-2 focus:ring-offset-2 focus:outline-none"
           >
             <img
               src={image.thumbnail || image.src}
@@ -66,6 +66,14 @@ export function ImageGallery({
               className="h-full w-full object-cover transition-transform group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/20" />
+            {image.title && (
+              <span
+                className="absolute inset-x-0 bottom-0 truncate bg-black/60 px-2 py-1 text-left text-xs text-white"
+                title={image.title}
+              >
+                {image.title}
+              </span>
+            )}
           </button>
         ))}
       </div>
