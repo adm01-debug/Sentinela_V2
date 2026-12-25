@@ -41,7 +41,7 @@ export function applySecurityHeaders(): void {
       // useWorker/useWorkerFn criam o Worker a partir de um Blob. Sem worker-src
       // a CSP cai em script-src, que nao lista blob:, e o navegador bloqueia.
       "worker-src 'self' blob:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.mapbox.com",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.mapbox.com https://o4511422295179264.ingest.de.sentry.io",
       "frame-src 'none'",
       "object-src 'none'",
       "base-uri 'self'",

@@ -61,7 +61,8 @@ export default defineConfig(({ mode: _mode }) => ({
   },
   build: {
     outDir: "dist",
-    sourcemap: true,
+    // Sem plugin de upload, o mapa só publicaria o código-fonte junto com o site.
+    sourcemap: false,
     rollupOptions: {
       output: {
         // Vite 8 (rolldown) exige função, não objeto, em manualChunks — mesmos 7
