@@ -13,7 +13,7 @@ import {
   Loader2,
   XCircle,
 } from "lucide-react";
-import { BarChart3, ExternalLink, FileDown, RefreshCw, Users } from "lucide-react";
+import { BarChart3, ExternalLink, FileDown, Users } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -54,6 +54,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { useViolationsPage, type ViolationStatus } from "@/hooks/useViolationsPage";
+import { PullToRefresh } from "@/components/ui/PullToRefresh";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { DataError } from "@/components/ui/DataState";
 import { TrendIndicator } from "@/components/ui/TrendIndicators";
@@ -227,20 +228,10 @@ export default function ViolationsPage() {
   }
 
   return (
-    <div className="min-h-full">
+    <PullToRefresh onRefresh={atualizarLista} disabled={isLoading} className="min-h-full">
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-muted-foreground mb-1 -ml-2 h-7 px-2"
-              onClick={() => void atualizarLista()}
-              disabled={isLoading}
-            >
-              <RefreshCw className={`mr-1 h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
-              Atualizar
-            </Button>
             <h1 className="text-2xl font-bold">Violações de Segurança</h1>
             <p className="text-muted-foreground mt-1">
               Gerencie incidentes e violações de políticas
@@ -885,7 +876,7 @@ export default function ViolationsPage() {
 
         <EmployeeViolationsRanking />
       </div>
-    </div>
+    </PullToRefresh>
   );
 }
 
