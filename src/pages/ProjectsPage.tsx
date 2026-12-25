@@ -104,19 +104,26 @@ function ProjectsPage() {
     },
   });
 
+  const filteredProjects = projects.filter((p) =>
+    p.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  // Projeto escolhido ou, na falta dele, o primeiro da lista filtrada: a tela nunca abre vazia.
+  const projetoAtivo = selectedProject ?? filteredProjects[0]?.id ?? null;
+
   const { data: tasks = [] } = useQuery({
-    queryKey: ["tasks", selectedProject],
+    queryKey: ["tasks", projetoAtivo],
     queryFn: async () => {
       let q = supabase
         .from("tasks")
         .select("*, employees(name)")
         .order("created_at", { ascending: false });
-      if (selectedProject) q = q.eq("project_id", selectedProject);
+      if (projetoAtivo) q = q.eq("project_id", projetoAtivo);
       const { data, error } = await q;
       if (error) throw error;
       return data || [];
     },
-    enabled: true,
+    enabled: !!projetoAtivo,
   });
 
   const { data: timeEntries = [] } = useQuery({
@@ -160,9 +167,9 @@ function ProjectsPage() {
 
   const createTask = useMutation({
     mutationFn: async () => {
-      if (!selectedProject) throw new Error("Selecione um projeto");
+      if (!projetoAtivo) throw new Error("Crie ou escolha um projeto para ver as tarefas");
       const { error } = await supabase.from("tasks").insert({
-        project_id: selectedProject,
+        project_id: projetoAtivo,
         name: newTask.name,
         description: newTask.description || null,
         priority: newTask.priority,
@@ -270,10 +277,6 @@ function ProjectsPage() {
     return Math.round((total / 60) * 10) / 10;
   };
 
-  const filteredProjects = projects.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase())
-  );
-
   return (
     <>
       <div className="space-y-6">
@@ -359,7 +362,7 @@ function ProjectsPage() {
           />
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-4 lg:grid-cols-3">
           {/* Projects list */}
           <div className="space-y-3">
             <h2 className="text-lg font-semibold">Projetos ({filteredProjects.length})</h2>
@@ -368,12 +371,12 @@ function ProjectsPage() {
             ) : (
               filteredProjects.map((project) => {
                 const hours = getProjectHours(project.id);
-                const isSelected = selectedProject === project.id;
+                const isSelected = projetoAtivo === project.id;
                 return (
                   <Card
                     key={project.id}
                     className={`cursor-pointer transition-all hover:shadow-md ${isSelected ? "ring-primary ring-2" : ""}`}
-                    onClick={() => setSelectedProject(isSelected ? null : project.id)}
+                    onClick={() => setSelectedProject(project.id)}
                   >
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3">
@@ -382,7 +385,9 @@ function ProjectsPage() {
                           style={{ backgroundColor: project.color }}
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate font-medium">{project.name}</p>
+                          <p className="truncate text-sm font-medium" title={project.name}>
+                            {project.name}
+                          </p>
                           {project.client_name && (
                             <p className="text-muted-foreground text-xs">{project.client_name}</p>
                           )}
@@ -436,13 +441,13 @@ function ProjectsPage() {
           </div>
 
           {/* Tasks */}
-          <div className="space-y-4 lg:col-span-2">
+          <div className="space-y-4 lg:sticky lg:top-4 lg:col-span-2 lg:self-start">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-lg font-semibold">
                 <ListTodo className="h-5 w-5" />
-                Tarefas {selectedProject ? `(${tasks.length})` : "— Selecione um projeto"}
+                Tarefas{projetoAtivo ? ` (${tasks.length})` : ""}
               </h2>
-              {selectedProject && (
+              {projetoAtivo && (
                 <Dialog open={showNewTask} onOpenChange={setShowNewTask}>
                   <DialogTrigger asChild>
                     <Button size="sm">
@@ -515,7 +520,7 @@ function ProjectsPage() {
             {!selectedProject ? (
               <Card>
                 <CardContent className="text-muted-foreground p-8 text-center">
-                  Selecione um projeto à esquerda para ver suas tarefas
+                  Crie ou escolha um projeto para ver as tarefas
                 </CardContent>
               </Card>
             ) : tasks.length === 0 ? (
