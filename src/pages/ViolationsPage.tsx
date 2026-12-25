@@ -213,7 +213,7 @@ export default function ViolationsPage() {
 
   if (isLoading) {
     return (
-      <div className="space-y-6 p-6">
+      <div className="space-y-6">
         <Skeleton className="h-8 w-48" />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
@@ -227,7 +227,7 @@ export default function ViolationsPage() {
 
   return (
     <PullToRefresh onRefresh={atualizarLista} disabled={isLoading} className="min-h-full">
-      <div className="space-y-6 p-6">
+      <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold">Violações de Segurança</h1>
@@ -311,12 +311,12 @@ export default function ViolationsPage() {
         {/* Stats Cards */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="px-3 py-2">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="text-destructive h-5 w-5" />
                 <span className="text-muted-foreground text-sm">Total</span>
               </div>
-              <p className="mt-2 text-3xl font-bold">{stats.total}</p>
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.total}</p>
               <StaleDataIndicator
                 isStale={isStale}
                 isFetching={isFetching}
@@ -326,33 +326,33 @@ export default function ViolationsPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="px-3 py-2">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="text-warning h-5 w-5" />
                 <span className="text-muted-foreground text-sm">Abertas</span>
               </div>
-              <p className="mt-2 text-3xl font-bold">{stats.open}</p>
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.open}</p>
               {variacaoSemanal !== null && (
                 <TrendIndicator value={variacaoSemanal} invertColors size="sm" className="mt-2" />
               )}
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="px-3 py-2">
               <div className="flex items-center gap-2">
                 <Clock className="text-info h-5 w-5" />
                 <span className="text-muted-foreground text-sm">Investigando</span>
               </div>
-              <p className="mt-2 text-3xl font-bold">{stats.investigating}</p>
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.investigating}</p>
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="px-3 py-2">
               <div className="flex items-center gap-2">
                 <CheckCircle className="text-success h-5 w-5" />
                 <span className="text-muted-foreground text-sm">Resolvidas</span>
               </div>
-              <p className="mt-2 text-3xl font-bold">{stats.resolved}</p>
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.resolved}</p>
             </CardContent>
           </Card>
         </div>
