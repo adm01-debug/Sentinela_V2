@@ -45,10 +45,6 @@
       "sha256": "28d86310dc7dd6c4dd919b2aa6cca808b843d48f480808afeb19d80990766e9d"
     },
     {
-      "path": "src/components/ActivityTable.tsx",
-      "sha256": "eccb4c3a2e87de5b8377f845e1ec8d3330994a6ca5021410778673601fd9f349"
-    },
-    {
       "path": "src/components/AddApplicationDialog.tsx",
       "sha256": "f068d06f969731d365cd833ec207e382d9f27cc602c725150a55ab9ec6bcd345"
     },
@@ -1093,20 +1089,6 @@
       "spanHash": "2d80a95e5996533d699aecbaa630c54b36cef73c24559b2ca69a7d24c74169be",
       "lineHash": "2d80a95e5996533d699aecbaa630c54b36cef73c24559b2ca69a7d24c74169be",
       "contextHash": "a316af27f01cae078c46724787f6e553493e2678905be9fc8039020308c3cede"
-    },
-    {
-      "file": "src/components/ActivityTable.tsx",
-      "line": 13,
-      "column": 1,
-      "endLine": 13,
-      "endColumn": 44,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/types`",
-      "spanHash": "566af6474c6f75d075fe11e5be83d5584bd41ea5a9d396bd4f9672e0ba9dac86",
-      "lineHash": "566af6474c6f75d075fe11e5be83d5584bd41ea5a9d396bd4f9672e0ba9dac86",
-      "contextHash": "4f98cf731d60c4a121d4ea5e06a9900f64100f57b89cbcd87d5e27b58a2840f5"
     },
     {
       "file": "src/components/AddApplicationDialog.tsx",
