@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -11,6 +11,7 @@ import {
   Phone,
   Building2,
   Briefcase,
+  X,
 } from "lucide-react";
 import { CreateFirstEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,16 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
 import type { EmployeeWithDetails, EmployeeDevice } from "@/hooks/useEmployees";
 import { statusConfig, getInitials } from "@/hooks/useEmployeesPage";
@@ -62,6 +73,13 @@ function EmployeeTableComponent({
   onUnassignDevice,
 }: EmployeeTableProps) {
   const { t } = useTranslation();
+  // Vinculo que a pessoa pediu para desfazer: so sai daqui apos a confirmacao.
+  const [desvincular, setDesvincular] = useState<{
+    employeeId: string;
+    employeeName: string;
+    deviceId: string;
+    deviceName: string;
+  } | null>(null);
 
   const getTeamName = useCallback(
     (teamId: string | null) => {
@@ -180,21 +198,32 @@ function EmployeeTableComponent({
                       <TooltipTrigger asChild>
                         <Badge
                           variant="secondary"
-                          className="flex cursor-pointer items-center gap-1 text-xs"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onUnassignDevice(employee.id, device.id);
-                          }}
+                          className="flex items-center gap-1 text-xs"
+                          onClick={(e) => e.stopPropagation()}
                         >
                           <DeviceIcon className="h-3 w-3" />
                           {device.device_name.slice(0, 10)}
                           {device.is_primary && <span>★</span>}
+                          <button
+                            type="button"
+                            aria-label={`Desvincular ${device.device_name}`}
+                            className="text-muted-foreground hover:text-destructive -my-1 flex h-6 w-6 items-center justify-center rounded"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setDesvincular({
+                                employeeId: employee.id,
+                                employeeName: employee.name,
+                                deviceId: device.id,
+                                deviceName: device.device_name,
+                              });
+                            }}
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
                         </Badge>
                       </TooltipTrigger>
                       <TooltipContent>
-                        <p>
-                          {t("common.delete")}: {device.device_name}
-                        </p>
+                        <p>{device.device_name}</p>
                       </TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
