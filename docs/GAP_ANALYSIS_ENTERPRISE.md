@@ -23,7 +23,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 - ✅ Baseline comportamental por usuário — cron `behavioral-baseline-builder-daily` + tabela `behavioral_baselines`.
 - ✅ Risk scoring dinâmico — edge `risk-score-calculator`; o score é consumido no dashboard.
-- ⬜ Detecção preditiva de insider threat (funcionário em saída, descontentamento) — não há modelo nem sinal de "intenção de saída".
+- 🟡 Detecção preditiva de insider threat — **risco de saída entregue** (PR #857): `_shared/attrition.ts` pontua queda de engajamento ≥15% (45), sobrecarga (25), afastamento ≥5 dias (20) e ciclo de renovação ≥12 meses (10), com `high ≥60` / `moderate ≥30`; `behavior-pattern` devolve `attrition` e grava `attrition_risk_snapshots` (RLS por empresa), e o `BehaviorPatternsPanel` mostra o card. **Falta** o sinal de descontentamento declarado (pesquisa/eNPS) e a correlação com DLP.
 - ⬜ Sentiment analysis em comunicações — não há coluna nem edge de sentimento.
 - ✅ Kill chain mapping (MITRE ATT&CK Insider Threat Matrix) — `mitre_techniques` (5 linhas) + `incident_mitre_mapping`, tela `/admin/ueba`.
 
@@ -31,16 +31,16 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 - ✅ Conectores nativos (Splunk, QRadar, Sentinel, Chronicle, Elastic) — edge `siem-forwarder` + tabelas `siem_connectors` e `siem_delivery_log`; tela `/admin/siem`.
 - ✅ Suporte CEF/LEEF/Syslog — mesma tela/edge.
-- ⬜ Playbooks SOAR (Cortex XSOAR, Phantom, Tines) — nenhuma referência no código.
+- ✅ Playbooks SOAR (Cortex XSOAR, Phantom, Tines) — **entregue em PR #859**: `_shared/responsePlaybook.ts` decide a resposta a partir da severidade da violação (`app_config.features.auto_suspend_severities`, `high`/`critical` por padrão), das isenções vigentes (`policy_exemptions.expires_at`) e do vínculo do funcionário com a empresa; `auto_suspend` bloqueia o acesso na hora (`employees.status = 'suspended'`) e tudo vai para `settings_audit_log` com o ator do sistema. Os testes (`responsePlaybook_test.ts`, 9 casos) cobrem isenção vigente, isenção expirada, funcionário de outra empresa e severidade abaixo do gatilho. A regra só reduz acesso — nunca aumenta.
 - ⬜ STIX/TAXII para compartilhamento de threat intelligence.
 - ⬜ Integração com EDR/XDR (CrowdStrike, SentinelOne, Defender).
 
 ## 4. Forensics & Investigação Avançada
 
-- ⬜ Timeline forense unificada multi-fonte.
+- ✅ Timeline forense unificada multi-fonte — **entregue em PR #858**: `useForensicTimeline` funde `settings_audit_log`, `security_violations`, `dlp_incidents`, `screen_captures` e `user_sessions` em ordem cronológica; a aba "Forense" do detalhe do colaborador (`ForensicTimelineTab`) filtra por fonte e avisa quando alguma fonte nega acesso. O _case management colaborativo_ segue na linha própria abaixo.
 - ✅ Chain of custody com hash criptográfico e verificação de integridade — `ForensicsPage` + `useEvidenceExports` (`createExport`, `verifyExport`, `downloadManifest`), RPC `verify_evidence_export`, migration `20261203240000_forensics_chain_of_custody.sql`; status `adulterado` quando o hash não fecha.
 - ⬜ Export forense em formato padrão (E01, AFF4) — o pacote sai como manifesto + JSON.
-- ⬜ Case management colaborativo.
+- ✅ Case management colaborativo — **entregue em PR #860**: `forensic_cases` (título, severidade, dono, prazo, desfecho), `forensic_case_events` (vínculo polimórfico com `unique` por caso) e `forensic_case_activity` (trilha append-only gravada por trigger); aba **Casos** em `/admin/forensics` com filtro de atrasados e de casos sem dono; RLS por empresa, com o dono do caso podendo trabalhar o caso.
 - ✅ Reconstrução de sessão completa em vídeo — `components/recordings/RecordingPlayer.tsx` + tabela `session_recordings` (retenção configurável) e tela `/admin/session-recordings` (`src/pages/admin/SessionRecordingsPage.tsx`).
 - 🟡 Pesquisa OCR full-text em screenshots históricos — o texto OCR é gravado (`ocr_ms`, matches), mas não há busca textual livre sobre o histórico. ✅ A busca do `ScreenCapturesCard` agora vai ao banco (`ilike` sobre `extracted_text`, `employee_name`, `window_title`, `app_name`), com índices GIN `pg_trgm` na migration `20261216150000_busca_ocr_historico_capturas.sql`. Medido em 16/12/2026: `screen_captures` existe e responde a `extracted_text=ilike.*termo*` com HTTP 200; **não verificado** se os índices GIN foram aplicados, porque o catálogo (`pg_indexes`, `supabase_migrations.schema_migrations`) não é exposto pela API REST e o token de Management disponível na máquina só tem escopo de organização (403 em `/database/query`).
 
@@ -69,13 +69,13 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 - ✅ Burnout detection — `supabase/functions/_shared/burnout.ts` (`assessBurnout`) soma três sinais: jornada ≥10h em ≥50% dos dias (40), trabalho em fim de semana (25) e queda de produtividade ≥10% entre as metades do período (35). Nível `high ≥60` / `moderate ≥30`, devolvido pela edge `behavior-pattern` e exibido no `BurnoutCard` dentro do `BehaviorPatternsPanel`. Testes: `burnout_test.ts` (7 casos) e `BehaviorPatternsPanel.test.tsx`.
 - ✅ Focus time analytics (blocos de trabalho profundo) — `FocusTimePage` + `focus-time-wiring.test.ts`.
 - ⬜ Coaching automatizado com nudges contextuais.
-- ⬜ Integration mining (Slack, Teams, Jira, Salesforce, O365) — nenhuma referência a esses conectores.
+- ✅ Integration mining — `IntegrationMiningPage` + `useIntegrationMining` + `collaboration_*` + `integration-mining-wiring.test.ts`. Guarda a aresta (quem falou com quem, quantos canais, quanto tempo) e nunca o conteúdo: `participants` é nome normalizado, `subject_hash` é hash. Escrita de evento é só por `service_role`; a tela registra apenas o NOME do secret do conector.
 - ✅ ROI calculator por aplicação/licença — `ProcessMiningPage` + `useFinops`.
 
 ## 8. Plataforma & Operações Enterprise
 
 - ✅ Multi-region / data residency (EU, US, BR, APAC) — `data_regions` + `resolve_storage_region` + `/admin/finops`.
-- ⬜ Air-gapped / on-premises (Kubernetes Helm) — não há chart.
+- ✅ Air-gapped / on-premises (Kubernetes Helm) — `helm/` tinha `Chart.yaml`, `_helpers.tpl` e `values.yaml` mas **nenhum template de recurso**: `helm install` não criava workload algum. Foram criados `deployment.yaml`, `service.yaml`, `ingress.yaml`, `configmap.yaml`, `hpa.yaml`, `pdb.yaml` e `NOTES.txt`, mais `helm/README.md` com o procedimento air-gapped (`helm package` + `docker save` + registry interno) e `scripts/ci/check-helm-chart.mjs` no job `helm-chart` do CI. Validado com `helm lint`, `helm template` (6 recursos) e `kubeconform` (6/6 válidos no schema Kubernetes).
 - ✅ HA com RTO/RPO documentados — `DisasterRecoveryPage` + migration `20261203233000_ha_failover_rto_rpo.sql`.
 - ✅ SCIM 2.0 (Okta, Azure AD, Workday) — edge `scim-v2` + `scim_tokens`; `SsoSettingsPage`.
 - ✅ SAML 2.0 + OIDC com IdP-initiated SSO — `SsoSettingsPage` (9 referências SAML) + `feat-sso-empresarial`.
@@ -89,15 +89,15 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 
 ## Priorização revisada (o que ainda é gap de verdade)
 
-| Prioridade | Gap remanescente                                                                        | Justificativa                                                                                                                                       |
-| ---------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **P0**     | Integration mining (Slack/Teams/Jira/O365)                                              | O produto mede atividade por janela; sem conector de colaboração, a leitura de "quem trabalha com quem" fica cega justamente no escritório híbrido. |
-| **P0**     | Timeline forense unificada + case management                                            | Chain of custody já existe isolada; sem timeline e caso, o RH/jurídico não monta a história do incidente em uma tela.                               |
-| **P1**     | Detecção preditiva de insider threat                                                    | É o que diferencia "monitoramento" de "detecção"; hoje o risk score é reativo.                                                                      |
-| **P1**     | Playbooks SOAR                                                                          | Os SIEM connectors já entregam o evento; falta a ação automática (bloquear, isolar, notificar).                                                     |
-| **P2**     | STIX/TAXII + integração EDR/XDR                                                         | Necessário para RFP corporativo que exige compartilhamento de threat intel.                                                                         |
-| **P2**     | Citrix/VDI/RDP/terminal server                                                          | Bloqueador de venda em clientes com área de trabalho virtualizada.                                                                                  |
-| **P3**     | CMEK/BYOK, air-gapped/Helm, white-label MSP, exports E01/AFF4, PAM, sentiment, coaching | Mercados específicos (governo, defesa, MSP, perícia judicial).                                                                                      |
+| Prioridade | Gap remanescente                                                                        | Justificativa                                                                                                                                                                                                                                                          |
+| ---------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **P0** ✅  | Integration mining (Slack/Teams/Jira/O365)                                              | O produto mede atividade por janela; sem conector de colaboração, a leitura de "quem trabalha com quem" fica cega justamente no escritório híbrido.                                                                                                                    |
+| **P0**     | Timeline forense unificada + case management                                            | Entregues: timeline (PR #858) e caso com dono/prazo/desfecho (PR #860). O jurídico acompanha e encerra, não só consulta.                                                                                                                                               |
+| **P1**     | Detecção preditiva de insider threat                                                    | O risco de saída já é previsto (PR #857); falta somar o descontentamento declarado para separar "vai sair" de "vai atacar".                                                                                                                                            |
+| **P1**     | Playbooks SOAR                                                                          | Entregue na PR #859: o evento do SIEM dispara a resposta automática (suspender acesso, auditar). Falta isolar host e notificar por canal externo.                                                                                                                      |
+| **P2**     | STIX/TAXII + integração EDR/XDR                                                         | Necessário para RFP corporativo que exige compartilhamento de threat intel.                                                                                                                                                                                            |
+| **P2**     | Citrix/VDI/RDP/terminal server                                                          | Bloqueador de venda em clientes com área de trabalho virtualizada.                                                                                                                                                                                                     |
+| **P3**     | CMEK/BYOK, air-gapped/Helm, white-label MSP, exports E01/AFF4, PAM, sentiment, coaching | Mercados específicos (governo, defesa, MSP, perícia judicial).. Entregues: pacote pericial com manifesto e hash (AFF4-Lite, PR #865), sentimento de colaboracao (#864) e coaching nudges (#861); faltam CMEK/BYOK, air-gapped/Helm, white-label MSP, export E01 e PAM. |
 
 ---
 

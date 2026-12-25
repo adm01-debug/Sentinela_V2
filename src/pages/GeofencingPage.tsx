@@ -55,6 +55,8 @@ import { GeofenceOccupancyMap } from "@/components/geofence/GeofenceOccupancyMap
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { PolygonUpload } from "@/components/geofence/PolygonUpload";
+import { GeofenceMapEditor } from "@/components/geofence/GeofenceMapEditor";
+import { PolygonPreview } from "@/components/geofence/PolygonPreview";
 
 // Parse numeric input tolerando vazio / NaN — evita gravar NaN no state
 const parseNumField = (raw: string, fallback = 0, isInt = false): number => {
@@ -88,6 +90,13 @@ export default function GeofencingPage() {
     handleCloseDialog,
     handleSubmit,
     handleDelete,
+    isDrawing,
+    setIsDrawing,
+    drawnPoints,
+    handleMapClick,
+    handleRemoveLastPoint,
+    handleClearPoints,
+    mapCenter,
   } = useGeofencingPage();
 
   if (isLoading) {
@@ -277,6 +286,10 @@ export default function GeofencingPage() {
               id: geofence.id,
               name: geofence.name,
               color: geofence.color,
+              latitude: geofence.center_lat,
+              longitude: geofence.center_lng,
+              radiusMeters: geofence.radius,
+              coordinates: (geofence.geometry?.coordinates?.[0] ?? null) as number[][] | null,
             }))}
           />
         </TabsContent>
@@ -399,14 +412,12 @@ export default function GeofencingPage() {
                 </div>
                 <div className="bg-muted max-h-32 overflow-auto rounded-md border p-3 font-mono text-xs">
                   {formData.coordinates && formData.coordinates.length > 0 ? (
-                    <div className="space-y-1">
+                    <div className="space-y-2">
                       <div className="text-success flex items-center gap-1 font-semibold">
                         <CheckCircle2 className="h-3 w-3" />
                         {formData.coordinates.length} pontos validados
                       </div>
-                      <div className="opacity-70">
-                        {JSON.stringify(formData.coordinates.slice(0, 3))}...
-                      </div>
+                      <PolygonPreview coordinates={formData.coordinates} />
                     </div>
                   ) : (
                     <div className="text-muted-foreground flex items-center gap-1">
@@ -416,6 +427,18 @@ export default function GeofencingPage() {
                   )}
                 </div>
               </div>
+            )}
+
+            {formData.type === "polygon" && (
+              <GeofenceMapEditor
+                points={drawnPoints}
+                isDrawing={isDrawing}
+                onMapClick={handleMapClick}
+                onRemoveLast={handleRemoveLastPoint}
+                onClear={handleClearPoints}
+                onToggleDrawing={() => setIsDrawing((current) => !current)}
+                center={mapCenter}
+              />
             )}
 
             <PolygonUpload

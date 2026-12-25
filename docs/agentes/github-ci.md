@@ -31,18 +31,21 @@ Qualquer mudança nos campos abaixo atualiza **esta tabela** no mesmo PR.
 | Campo                       | Estado canônico (medido)                                                                                                                                                                                                                                                                                     |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Branch protection em `main` | **NÃO EXISTE** — a API responde `404 Branch not protected`. Sem required check, sem revisão obrigatória, sem histórico linear. Push direto em `main` é tecnicamente possível: a proibição é regra do dono, não trava técnica                                                                                 |
-| Merge                       | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · **`allow_auto_merge=false`** · **`delete_branch_on_merge=false`** · `allow_update_branch=false`                                                                                                                          |
+| Merge                       | `allow_squash_merge=true` · **`allow_merge_commit=false`** · **`allow_rebase_merge=false`** · **`allow_auto_merge=true`** · **`delete_branch_on_merge=true`** · `allow_update_branch=false` (medido 18/12/2026 — esta tabela dizia o contrario nos quatro)                                                   |
 | Squash                      | `squash_merge_commit_message=COMMIT_MESSAGES` · `squash_merge_commit_title=COMMIT_OR_PR_TITLE`                                                                                                                                                                                                               |
 | Environments                | **3**: `copilot` · `Preview` · `Production` — **nenhum** com protection rule, nenhum com deployment branch policy, `can_admins_bypass=true`, e **nenhum com secret**                                                                                                                                         |
-| Actions                     | `enabled=true` · `allowed_actions=all` · **`sha_pinning_required=true`** (medido em 2026-12-08)                                                                                                                                                                                                                                    |
+| Actions                     | `enabled=true` · `allowed_actions=all` · **`sha_pinning_required=true`** (medido em 2026-12-08)                                                                                                                                                                                                              |
 | Secrets do repo             | **8**: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` (`GET /actions/secrets`, 2026-12-06). Só os dois primeiros são consumidos por workflow (`deploy.yml`); `SNYK_TOKEN` **não** existe |
 | Variables do repo           | **0**                                                                                                                                                                                                                                                                                                        |
 
 Consequências que custam retrabalho se ignoradas:
 
-- **Auto-merge está desligado** (`allow_auto_merge=false`): não existe "marcar auto-merge e sair" neste
-  repo. Merge é chamada explícita. E como `delete_branch_on_merge=false`, **apague a branch você**
-  depois do squash.
+- **Auto-merge está LIGADO** (`allow_auto_merge=true`, medido 18/12/2026): `gh pr merge <n> --squash
+--auto --delete-branch` agenda o merge para quando os checks fecharem. E como
+  `delete_branch_on_merge=true`, o GitHub apaga a branch sozinho — tentar apagar de novo retorna
+  422 "Reference does not exist", não é erro.
+- **Só squash.** `allow_merge_commit=false` e `allow_rebase_merge=false`: merge commit e rebase são
+  recusados pela API, não é escolha de estilo.
 - **Toda `uses:` precisa de SHA completo.** Com `sha_pinning_required=true`, referência por tag
   (`@v7`) não roda: o job morre no `Set up job` em ~2s com
   `all actions must be pinned to a full-length commit SHA`, e o resto do CI fica sem veredito.
@@ -87,6 +90,47 @@ Consequências que custam retrabalho se ignoradas:
    `node-version: 20` no `test` e o job ficou verde no run acima.
 6. ~~`deploy` falhando em `amondnet/vercel-action@v25` (`vercel-token` ausente)~~ — o workflow foi
    reescrito como **auditoria** do deployment da Vercel; não depende de secret Vercel.
+7. **`Integrity check failed` da esm.sh — uma causa só, nos DOIS especificadores.**
+
+   **Correção de 18/12 07:15 — a entrada anterior deste item estava errada e custou um merge.** Eu
+   havia registrado que o `tslib` era "lock velho" e que CI e sandbox mediam o mesmo hash novo. Não
+   medem. Os logs do CI do próprio dia mostram o `tslib` alternando, com o mesmo par de hashes:
+
+   | run           | hora  | lock da branch       | `Actual` que o runner serviu |
+   | ------------- | ----- | -------------------- | ---------------------------- |
+   | `50229519696` | 05:05 | `ebce3cd5…` (antigo) | `c38da5dd…`                  |
+   | `50236062573` | 05:56 | `c38da5dd…` (#813)   | `ebce3cd5…`                  |
+   | `50241524914` | 07:10 | `c38da5dd…` (#813)   | `ebce3cd5…`                  |
+
+   Ou seja: **o `tslib` tem a mesma divisão por runner que o `zod`.** Os dois bundles circulam ao
+   mesmo tempo e travar qualquer um quebra o outro lado. A #813 (`ebce3cd5…` → `c38da5dd…`) **não
+   destravou o CI; trocou quais runners falham.** Ela não é regressão (o hash antigo também quebrava,
+   run `50229519696`), mas também não é conserto — e eu a anunciei como conserto.
+
+   - `tslib@2.8.1/denonext/tslib.mjs` — `ebce3cd5…` × `c38da5dd…`, por runner (tabela acima).
+   - `zod@3.22.4/denonext/zod.mjs` — **dois bundles em circulação ao mesmo tempo, por localidade.**
+     Medido em 18/12 com Deno real e cache zerado dos dois lados: o runner do GitHub recebe
+     `2302c597…` (job 154955052022, PR #799) enquanto este sandbox recebe `fa9bffcb…`, que é o que a
+     `main` trava. **Travar qualquer um dos dois quebra o outro lado** — foi por isso que a #793
+     (que fixava `2302c597…`) não resolve.
+
+     **É por runner, e isso muda o que fazer.** No mesmo dia, com o mesmo lock: `deno-contract-tests`
+     passou na #795 e reprovou na #796; `deno-behavior-tests` passou na #803 e reprovou na #799. Ou
+     seja, parte das máquinas do GitHub recebe `fa9bffcb…` (bate com o lock e passa) e parte recebe
+     `2302c597…`. Consequência prática: **um job vermelho só por esse especificador merece exatamente
+     um re-run** — numa máquina nova ele tem chance real de passar. O que **não** funciona é retry
+     dentro do mesmo job (mesma máquina, mesmo PoP, mesmos bytes): foi o desenho da #806 e da #794.
+     Conserto definitivo é **não baixar** — stub local por import map nos `test_stubs/`, abordagem da
+     #807.
+
+   Em ambos os casos, **medir com `curl` dá falso positivo**: para URL sem `?target=` a esm.sh serve
+   bytes diferentes por User-Agent. Confira rodando `deno` com o cache limpo, nunca por `curl`.
+
+**Re-run não pega base nova.** `rerun-failed-jobs` reexecuta o **mesmo commit de merge** já calculado
+(`head_sha` e `run_attempt: 2` apontam para o mesmo SHA): uma correção que acabou de entrar na `main`
+**não** entra no re-run. Para a branch pegar o conserto da base, faça `git merge` da `main` dentro dela
+e empurre — isso cria um head novo e um run novo. Medido em 18/12 na #805, cujo re-run começou 2 min
+depois do merge da #813 e falhou com o hash velho.
 
 **O que ainda pode reprovar sem ser seu erro:** fila do GitHub Actions na `main` (já ficou ~40 min com
 um único job travado), runs de `push` em branch própria que não disparam, e PR de bot que altera

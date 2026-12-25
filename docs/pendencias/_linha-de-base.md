@@ -152,6 +152,18 @@ zero divergencia nas duas direcoes.
   `LOVABLE_API_KEY`, `MAPBOX_PUBLIC_TOKEN`, `FCM_SERVER_KEY`, `TURN_CREDENTIALS`.
   Sem eles os canais correspondentes falham (e-mail de alerta, Slack, OCR de
   screenshot, mapa, push mobile, TURN).
+
+  **Remedido em 18/12/2026.** Medi a lista inteira em `GET /v1/projects/{ref}/secrets`:
+  estao configurados 15 (`DP_*`, `PROMO_GIFTS_*`, `SINGU_*`, `MCP_SECRET`,
+  `SITE_URL`, `SUPABASE_*`) e os 6 acima seguem ausentes. Nenhum deles produz
+  falha silenciosa: cada funcao que os consome ja chama `credencialAusente()`
+  (`_shared/env.ts:45`) e devolve o motivo do canal nao estar configurado —
+  `notify-new-device`, `slack-notify`, `ocr-screenshot`, `get-mapbox-token`,
+  `notify-dispute-decision` e `live-view-agent`. Ou seja, o pendente e
+  **credencial de terceiro** (dominio Resend, workspace Slack, conta Mapbox,
+  projeto Firebase, servidor TURN), nao codigo: so o dono pode contratar/emitir.
+  `get-mapbox-token` fica fora do caminho do app — o front nunca chama essa funcao.
+
 - ~~Anon key legada (JWT) embutida inline nos comandos de `cron.job`~~ **CORRIGIDO
   em 12/12/2026** pela migration `20261212233000_cron_secrets_fora_do_job.sql`.
   Medido no banco antes do fix: os 8 jobs (32..39) tinham de 373 a 410 caracteres
@@ -186,6 +198,27 @@ zero divergencia nas duas direcoes.
   tipos (`catch unknown`, genericos do supabase-js, `new Date(null)` em coluna
   NOT NULL), congelado — nao corrigido.
 - Deploy das migrations/edge por PR futura conforme regra 8 (DDL/deploy).
+
+- **`deno-behavior-tests` / `deno-contract-tests` vermelhos por CDN, nao por codigo
+  (medido em 18/12/2026).** O job do run 50201713156 morreu em 7s com
+  `Integrity check failed for remote specifier` do `deno` (exit 10) comparando
+  `https://esm.sh/tslib@2.8.1/denonext/tslib.mjs`: hash servido
+  `c38da5dd...` contra `ebce3cd5...` gravado no `deno.lock`. Nenhuma edge
+  function foi tocada pela PR — o `esm.sh` passou a servir conteudo diferente para
+  o mesmo specifier. Rerun do mesmo commit (sem mudar uma linha) ja deu verde em
+  runs anteriores, o que confirma a causa externa. Enquanto isso durar, a saida e
+  reexecutar o job; so regravar o `deno.lock` quando o hash novo estiver estavel,
+  senao o lock vira alvo movel.
+
+- **"Supabase Preview" verdo so no papel errado (medido em 18/12/2026).** O check
+  nao e _required_ na `main`. A branch de preview do projeto aponta para outro
+  projeto Supabase (`jgvzactcawukdpyxfcuf`), que nasceu com **16 tabelas** e um
+  ledger de 12 migrations **vazias** (`name` = UUID, sem SQL) de 17/12/2025 —
+  nenhuma das 183 migrations do repo. Produção tem as mesmas 183 versoes com nome
+  real. Ou seja, a preview roda migrations contra um banco vazio e qualquer
+  migration que dependa do schema real vai falhar la, sempre. Para o Sentinela a
+  preview nao valida nada; o estado real e medido por
+  `schema-drift-guard`/`sql-behavior-tests` e pelas consultas diretas.
 
 ## Auxiliares orfaos
 
@@ -934,7 +967,10 @@ admin, nem edge de pedido, nem listener no agente. Diferente do caso do
 fluxo de autorizacao (quem pede, quem consente, como o agente fica sabendo).
 Documentado para nao ser reimplementado as pressas sem esse desenho.
 
-**Decisao (10/12/2026, sob autorizacao do dono): nao religar agora.** Nao e
+**Decisao (10/12/2026, sob autorizacao do dono): nao religar agora.**
+**SUPERADA PELO CODIGO EM 12/12/2026 — ver "Atualizacao 18/12/2026" no fim deste
+arquivo.** O commit `8ff254f3c7` (12/12/2026 11:04) ligou a gravacao continua por
+padrao; o texto abaixo descreve a intencao de 10/12, nao o estado atual. Nao e
 pendencia aberta esperando execucao — e decisao tomada. Gravacao de tela e
 dado sensivel (LGPD); abrir o gatilho sem desenhar antes quem autoriza, como
 o funcionario e avisado e por quanto tempo o trecho fica guardado cria uma
@@ -1051,6 +1087,9 @@ Dois registros deste arquivo estavam incompletos; ambos fechados:
 esquecimento: ver a decisao de 10/12/2026 acima (gravacao de tela exige
 desenho de autorizacao/consentimento/retencao antes do gatilho).
 
+> **INCORRETO a partir de 12/12/2026 11:04** (`8ff254f3c7`, PR #602): o agente
+> passou a instanciar o `ScreenRecorder` no boot. Ver "Atualizacao 18/12/2026".
+
 ## Atualizacao 12/12/2026 - auditoria byte a byte de todas as branches (22)
 
 Regra aplicada: nenhuma branch sai do disco sem estar preservada no GitHub e
@@ -1112,8 +1151,10 @@ Branches geradas por workflow (nao sao trabalho de agente):
 
 Pendencias que continuam dependendo de decisao do dono: rotacao da secret key
 `sb_secret_` e do PAT `sbp_` (nenhum dos dois esta no historico publico; rotacao
-preventiva), secrets Vercel e de canal, e religar `screenRecorder` (desenho de
-consentimento).
+preventiva), secrets Vercel e de canal, e o **desenho de consentimento do
+`screenRecorder`** — que desde 12/12/2026 nao e mais "religar", e sim decidir o
+fluxo de autorizacao de uma gravacao que **ja esta ligada por padrao** em
+producao (ver "Atualizacao 18/12/2026").
 
 ## Atualizacao 12/12/2026 - JWT legacy revogada e crons migrados
 
@@ -1299,8 +1340,10 @@ Lacuna que continua aberta, de proposito: **teste ponta a ponta em maquina real*
 `_shared` e os testes Vitest do protocolo nao cobrem `desktopCapturer`, permissao
 de midia nem ICE real.
 
-Nada de `screenRecorder` foi tocado: a decisao de 10/12/2026 (nao religar gravacao
-de tela sem desenho de autorizacao/retencao) continua valendo.
+Nada de `screenRecorder` foi tocado **nesta PR**. A frase original dizia que a
+decisao de 10/12/2026 "continua valendo"; isso ficou incorreto no mesmo dia, as
+11:04, quando `8ff254f3c7` (PR #602) ligou a gravacao continua por padrao. Ver
+"Atualizacao 18/12/2026".
 
 ## Atualizacao 12/12/2026 (4) - baselines baixados ao codigo
 
@@ -1350,9 +1393,11 @@ O que eram os 54 arquivos exclusivos da #12:
   palavra-chave; a `main` categoriza de verdade em `AppCategoryManager` sobre
   `productivity_categories`) e `get-policies`.
 - **Dependentes de feature desligada**: `SessionPlayback` (player de
-  `session_recordings`, 19 KB) so tem o que tocar quando a gravacao de tela for
-  religada — a decisao de 10/12/2026 continua valendo e o codigo segue em
-  `refs/pull/12/head`, nada foi apagado.
+  `session_recordings`, 19 KB). O rotulo "desligada" esta incorreto desde
+  12/12/2026: `8ff254f3c7` ligou a gravacao por padrao, entao `session_recordings`
+  passa a receber trechos em producao e esse player tem conteudo real a tocar. O
+  codigo segue em `refs/pull/12/head`, nada foi apagado. Ver "Atualizacao
+  18/12/2026".
 - **Workflows**: `cd.yml` e `mobile-build.yml`, substituidos por `deploy.yml` e
   `desktop-build.yml`.
 
@@ -2346,3 +2391,120 @@ esse controle, com risco de divergir dele. Deixar como esta e o correto.
 Nenhuma das 105 e melhoria pendente. O risco real nao esta nos arquivos: esta em
 o **guard nao enxergar** os 43 que so a auditoria ve. Enquanto "teste conta como
 consumidor", um componente novo que nasce so com teste nunca e barrado.
+
+## Atualizacao 18/12/2026 - a gravacao de tela esta LIGADA por padrao (corrige 4 passagens acima)
+
+Quatro passagens deste arquivo afirmavam que a gravacao de tela do agente desktop
+estava desligada "por decisao" de 10/12/2026. **Estao erradas desde 12/12/2026
+11:04.** Corrigidas acima; o registro fica aqui para nao se perder a causa.
+
+Medido em `origin/main` (commit `5566e1d550`):
+
+| Evidencia                           | Conteudo                                                                                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `desktop-agent/src/config.ts:13`    | `RECORDING_ENABLED: process.env.SENTINELA_RECORDING_ENABLED !== "false"` — **true salvo se a variavel for exatamente `"false"`**; ausente = ligado |
+| `desktop-agent/src/main.ts:467`     | `if (CONFIG.RECORDING_ENABLED) {` — sem outro gate                                                                                                 |
+| `desktop-agent/src/main.ts:468-477` | `new ScreenRecorder({ ... reason: "continuous_monitoring", consentAcknowledged: true })` e `notifyRecording(await recorder.start())`               |
+| `8ff254f3c7`                        | `feat(agente): gravacao continua de tela com retencao de 7 dias (#602)`, 12/12/2026 11:04                                                          |
+
+O que isso muda, em termos de negocio:
+
+1. **Nao ha "religar" a fazer.** O gatilho que as passagens antigas davam como
+   inexistente existe desde 12/12: e o proprio boot do agente, que roda como
+   administrador em Windows. O trabalho que falta nao e implementar, e **decidir**.
+2. **`consentAcknowledged: true` esta fixo no codigo** (`main.ts:474`), nao vem de
+   aceite do funcionario. O comentario em `main.ts:473` registra a intencao do
+   autor: o indicador exibido por `notifyRecording()` seria "a ciencia visivel
+   exigida pela politica". Ou seja, o desenho existente e **aviso**, nao
+   **consentimento**: nao ha registro de quem autorizou, nem por quanto tempo,
+   nem quem pode solicitar — que eram exatamente as tres perguntas que a decisao
+   de 10/12/2026 exigia responder antes de qualquer linha de codigo.
+3. **Risco de LGPD em producao, nao em backlog.** Gravacao continua de tela de
+   funcionario e dado sensivel. Enquanto o item 2 nao for decidido pelo dono, o
+   sistema grava em producao sob um consentimento presumido em codigo.
+
+Desligar nao e tarefa de agente: e decisao de produto. O caminho de desligamento
+existe e e uma variavel de ambiente no agente
+(`SENTINELA_RECORDING_ENABLED=false`), nao exige deploy de banco nem de edge.
+
+**Chame o dono.** Enquanto nao houver decisao, nenhuma PR deve tratar a gravacao
+de tela como "feature desligada" — ela nao esta.
+
+## Atualizacao 21/12/2026 - estado real da fila e o que aguarda o dono
+
+Medicao feita em `origin/main` `8cc63a601` (21/12/2026). Fonte curta para quem
+retomar: so entra aqui o que foi medido hoje, nao o historico das secoes acima.
+
+| Frente                                                           | Medido em 21/12/2026                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Evidencia                                                                                                                                                                                    | Situacao                                                                                                                                                                                                                |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Particionamento mensal inerte                                    | 4 tabelas pai + 76 particoes + 4 views + 1 funcao = 85 objetos; todas as particoes com 0 linhas (`n_tup_ins = 0`); 98 policies e 96 grants sem leitor nem consumidor                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | `docs/pendencias/2026-12-21-particionamento-medicao.md`                                                                                                                                      | Encerrar (dropar) e DDL: **aguarda o dono**                                                                                                                                                                             |
+| `colaboradores-api` (RB-006)                                     | `HTTP 500 {"erro":"sem_segredo"}`: falta `DP_COLABORADORES_API_SECRETS` no projeto do DP e `DP_COLABORADORES_API_SECRET` no Sentinela                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `auditoria de dependências` (commit `eff97c1f1`, #838)                                                                                                                                       | Bloqueada do lado do DP; pedido registrado no mural                                                                                                                                                                     |
+| PR #839 - limpezas fora da agenda                                | CI do Sentinela verde em `bbdcd5481` (`sql-behavior-tests` inclui os 5 casos novos); unico check vermelho e o `Supabase Preview` externo                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | PR #839                                                                                                                                                                                      | DDL: **aguarda o dono**                                                                                                                                                                                                 |
+| `Supabase Preview` do CI                                         | Nas #839/#840 falha apontando para `swpzphbdjixkmtbmdduj`, que nao e o projeto do Sentinela (`jgnmwvzephsozsqmcpzb`); na #820 aparece `skipping` com link para o projeto certo                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `gh pr checks` das PRs #839, #840 e #820                                                                                                                                                     | Configuracao do app no painel Supabase (fora do repo)                                                                                                                                                                   |
+| `Supabase Preview` do CI (medido de novo em 22/12/2026, PR #849) | O check falha em 12s apontando para um projeto que **nao existe mais**: `GET /v1/projects/swpzphbdjixkmtbmdduj` e `/v1/projects/jgvzactcawukdpyxfcuf` devolvem `404 Resource has been removed`. A integracao de branch cria projetos de preview **vazios**: `GET /v1/projects/jgnmwvzephsozsqmcpzb/branches` mostra a branch do PR em `cqlopypwzrdrpkllezvf`, cujo ledger tem **12 migrations** (nomes aleatorios de 17/12/2025) e **16 tabelas** contra as **189 migrations** da producao — `MIGRATIONS_FAILED`. Ou seja, a preview nao valida nada e nunca vai validar o schema real. O check **nao e required** na main (protecao exige 17 contextos, este nao esta entre eles). | `api.supabase.com/v1/projects/{ref}` (404 nos dois), `/branches` do projeto (branch do PR #849 em `cqlopypwzrdrpkllezvf`), contagem do ledger de migrations via `/database/query` (12 x 189) | Unico caminho e o painel Supabase do dono: remover a integracao GitHub de branches ou apontar para um projeto espelho com o schema real. Nao ha configuracao no repositorio. Nenhum PR deve ser barrado por este check. |
+| Guarda de orfaos                                                 | #819 mergeada (`8cc63a601`): separa arquivo apagado de arquivo que ganhou consumidor; `src/hooks/useSkipLinks.tsx` saiu do baseline por ter sido apagado na #796, nao por ter ganhado consumidor                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | `scripts/ci/orphan-guard.mjs`                                                                                                                                                                | Fechada                                                                                                                                                                                                                 |
+| Fila do Dependabot/bot                                           | #820, #826, #827 (grupo react, 33 pacotes, sem major), #828, #830, #831 e #832 sao minor/patch; #825 (lint) e #829 (TypeScript 7.1.2) falham; #821-#824 mexem em `.github/workflows`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | `gh pr checks` em 21/12; o log do lint da #825 mostra `@commitlint/*@21.3.0` exigindo Node >= 22.12 contra Node 20 no `lint.yml`                                                             | #825 e #829 precisam de decisao; #821-#824 sao Regra 8                                                                                                                                                                  |
+| Gravacao continua de tela                                        | Continua ligada por padrao (`SENTINELA_RECORDING_ENABLED` so desliga com `"false"`); `consentAcknowledged: true` fixo no agente                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | secao de 18/12/2026 neste arquivo; `desktop-agent/src/main.ts:474`                                                                                                                           | Decisao de produto/LGPD: **aguarda o dono**                                                                                                                                                                             |
+
+As 11 branches antigas de outros agentes continuam no remoto com PR **fechada**: cada uma foi
+conferida por conteudo em 21/12 e tem justificativa verificavel (recuperada em PR posterior,
+consolidada ou fechada por impossibilidade comprovada). Nao sao apagadas por regra: branch alheia e
+somente leitura. Issues abertas: 0.
+
+## Atualizacao 22/12/2026 — particionamento inerte encerrado
+
+O dono autorizou o encerramento recomendado em `2026-12-21-particionamento-medicao.md`. Migration
+`20261222210000_encerrar_particionamento_inertes.sql` derruba, em uma transacao e de forma idempotente:
+4 tabelas-pai (`click_logs_partitioned`, `keystroke_logs_partitioned`,
+`mobile_activity_logs_partitioned`, `productivity_logs_partitioned`), as 76 particoes mensais
+(`CASCADE`), as 4 views de uniao `All_*` e `create_monthly_partition(text, date)` — 85 objetos.
+
+Medicao que sustenta a decisao (API de consulta da Management API, 22/12): `n_live_tup = 0` nas 4
+tabelas-pai, 0 view com dependencia normal para as `all_*` fora delas mesmas, nenhum job em
+`cron.job` (13 jobs ativos, todos de edge function) chamando a funcao.
+
+Ajustes que acompanham a migration, para nao deixar referencia a objeto que nao existe mais:
+
+| Arquivo                                                              | Mudanca                                                                  |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `supabase/functions/_shared/lgpdPurge.ts`                            | 4 tabelas `*_partitioned` saem da lista de expurgo                       |
+| `supabase/functions/delete-user-data/behavior_test.ts`               | teste de tabela ausente passa a usar `_arquivo_gamification_leaderboard` |
+| `src/test/supabase-integration.test.ts`                              | bloco "Partitioned Table Queries" removido                               |
+| `docs/ADR.md`                                                        | ADR-008 marcado como superado, com nota                                  |
+| `docs/agentes/banco.md`, `ESTADO_ATUAL.md`, `docs/prod-readiness.md` | contagens e referencias atualizadas                                      |
+
+O `src/integrations/supabase/types.ts` ainda lista as particionadas: ele e snapshot do `gen types` e
+precisa ser regerado com o `SUPABASE_ACCESS_TOKEN` do projeto depois que a migration entrar em producao.
+
+## Atualizacao 22/12/2026 - os 12 orfaos restantes do baseline tem veredito (nada apagado)
+
+Medido apos o fechamento do particionamento (ver secao anterior). Os 35 arquivos
+congelados em `scripts/ci/orphan-baseline.json` caíram para 12 porque os demais
+ganharam consumidor em PRs anteriores ou estao cobertos por teste.
+
+| Arquivo                                                                                                        | Verificacao nesta rodada                                                                                                                                                                    | Veredito                      |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `src/hooks/useEmployeeDetailPage.ts`                                                                           | consultas de `settings_audit_log` e `security_violations`; a auditoria ja e servida por `useActivityTimeline` e as violacoes por `useEmployeeViolations` (aba nova na ficha do colaborador) | duplicata — nao ligar de novo |
+| `src/hooks/useWorker.ts`, `useWorkerFn.ts`                                                                     | `grep 'new Worker'` no `src/`: so os proprios hooks; nao existe `src/workers/`                                                                                                              | scaffolding sem tarefa        |
+| `src/hooks/useAccessControl.ts`                                                                                | `PermissionsProvider` + `usePermissions` estao montados em `AuthDependentProviders.tsx:30`                                                                                                  | duplicata                     |
+| `src/lib/feature-flags/exports.ts`                                                                             | segundo barrel do mesmo diretorio; os 14 arquivos que usam flags importam `@/lib/feature-flags` ou `provider`                                                                               | duplicata de barrel           |
+| `src/lib/permissions/exports.ts`                                                                               | idem (barrel paralelo a `index.ts`)                                                                                                                                                         | duplicata de barrel           |
+| `src/lib/circuitBreaker.ts`, `requestDedup.ts`                                                                 | zero chamadas a API externa no `src/`: as edges falam com Supabase e a deduplicacao ja vem do react-query (`staleTime`)                                                                     | nao existe ponto para plugar  |
+| `src/components/Cards/StatsCard.tsx`                                                                           | `Sparkline` (que ele usa) ja e consumido por `SecurityPostureCard`                                                                                                                          | duplicata de UI               |
+| `src/components/dashboard/DashboardSkeleton.tsx`                                                               | so ele mesmo se importa                                                                                                                                                                     | duplicata                     |
+| `src/components/employees/index.ts` + `usePagination/useSort/useFilter/useList/useToggle/useCounter/useSchema` | todos cobertos por `src/test/hooks-core.test.ts`; nenhuma tela os pede                                                                                                                      | scaffolding [QA-HOOKS-*]      |
+
+Nenhum dos 12 e funcionalidade esperando tela: os 7 hooks genericos e os 2 de
+worker nasceram como scaffolding `[QA-HOOKS-*]` (mesma conclusao da triagem de
+18/12), e os 5 restantes sao duplicatas de algo vivo (igual ou maior).
+
+Achado que sai desta rodada (registrado, nao corrigido aqui): o app carrega as
+flags no `FeatureFlagsProvider`, mas **nenhum componente de producao** consulta
+`useFeature`/`isFeatureEnabled` (grep em `src/` sem o diretorio `lib/feature-flags`).
+Na pratica, ligar uma flag em `/admin/feature-flags` nao muda nada na tela: so a
+tela de admin le a tabela. Ou as flags viram criterio de renderizacao nas telas
+que elas nomeiam, ou o recurso inteiro e reduzido ao painel de leitura.
+
+Decisao: nenhum arquivo dos 12 foi apagado nesta rodada. Apagar exige prova de
+que o conteudo ja existe na `main` ou esta obsoleto, e o guard do CI ja impede
+que novos orfaos entrem — o baseline so pode encolher.

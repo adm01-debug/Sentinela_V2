@@ -118,7 +118,7 @@ export function validateAppConfigForm(form: AppConfigForm): AppConfigFormErrors 
     MAX_UPLOAD_MB,
     "Limite de upload (MB)"
   );
-  if (!upload.ok) errors.maxUploadMb = upload.error;
+  if (!upload.ok) errors.maxUploadMb = (upload as { error: string }).error;
 
   const timeout = parseBoundedInt(
     form.sessionTimeoutMinutes,
@@ -126,10 +126,10 @@ export function validateAppConfigForm(form: AppConfigForm): AppConfigFormErrors 
     MAX_SESSION_MINUTES,
     "Timeout de sessao (min)"
   );
-  if (!timeout.ok) errors.sessionTimeoutMinutes = timeout.error;
+  if (!timeout.ok) errors.sessionTimeoutMinutes = (timeout as { error: string }).error;
 
   const ips = parseIpList(form.allowedIps);
-  if (!ips.ok) errors.allowedIps = ips.error;
+  if (!ips.ok) errors.allowedIps = (ips as { error: string }).error;
 
   if (form.supportedLanguages.length === 0) {
     errors.supportedLanguages = "Selecione pelo menos um idioma suportado";

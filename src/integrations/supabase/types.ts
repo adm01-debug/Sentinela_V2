@@ -8,6 +8,74 @@ export type Database = {
   };
   public: {
     Tables: {
+      _arquivo_gamification_leaderboard: {
+        Row: {
+          avatar_url: string | null;
+          badges: Json | null;
+          employee_id: string | null;
+          employee_name: string | null;
+          id: string | null;
+          level: number | null;
+          points: number | null;
+          updated_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          avatar_url?: string | null;
+          badges?: Json | null;
+          employee_id?: string | null;
+          employee_name?: string | null;
+          id?: string | null;
+          level?: number | null;
+          points?: number | null;
+          updated_at?: string | null;
+        };
+        Update: {
+          avatar_url?: string | null;
+          badges?: Json | null;
+          employee_id?: string | null;
+          employee_name?: string | null;
+          id?: string | null;
+          level?: number | null;
+          points?: number | null;
+          updated_at?: string | null;
+        };
+        Relationships: [];
+      };
+      _arquivo_productivity_metrics: {
+        Row: {
+          active_minutes: number | null;
+          created_at: string | null;
+          date: string | null;
+          employee_id: string | null;
+          id: string | null;
+          idle_minutes: number | null;
+          productivity_score: number | null;
+          total_minutes: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          active_minutes?: number | null;
+          created_at?: string | null;
+          date?: string | null;
+          employee_id?: string | null;
+          id?: string | null;
+          idle_minutes?: number | null;
+          productivity_score?: number | null;
+          total_minutes?: number | null;
+        };
+        Update: {
+          active_minutes?: number | null;
+          created_at?: string | null;
+          date?: string | null;
+          employee_id?: string | null;
+          id?: string | null;
+          idle_minutes?: number | null;
+          productivity_score?: number | null;
+          total_minutes?: number | null;
+        };
+        Relationships: [];
+      };
       achievements: {
         Row: {
           category: string | null;
@@ -20,6 +88,7 @@ export type Database = {
           points: number | null;
           unlocked_count: number | null;
         };
+        ComputedFields: never;
         Insert: {
           category?: string | null;
           created_at?: string | null;
@@ -58,6 +127,7 @@ export type Database = {
           user_agent: string | null;
           user_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           changes?: Json | null;
@@ -99,6 +169,7 @@ export type Database = {
           key_name: string;
           last_seen_at: string | null;
         };
+        ComputedFields: never;
         Insert: {
           agent_key?: string;
           company_id?: string | null;
@@ -148,6 +219,7 @@ export type Database = {
           risk_score: number | null;
           summary: string | null;
         };
+        ComputedFields: never;
         Insert: {
           analysis_period_end?: string | null;
           analysis_period_start?: string | null;
@@ -193,6 +265,7 @@ export type Database = {
           setting_type: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id?: string | null;
           created_at?: string;
@@ -243,6 +316,7 @@ export type Database = {
           id: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           app_identifier: string;
           app_type?: string;
@@ -281,7 +355,7 @@ export type Database = {
           company_id: string | null;
           created_at: string;
           default_language: string;
-          features: Json;
+          features: NonNullable<Json>;
           id: string;
           maintenance_message: string | null;
           maintenance_mode: boolean;
@@ -289,16 +363,17 @@ export type Database = {
           mfa_required: boolean;
           session_timeout: number;
           supported_languages: string[];
-          theme: Json;
+          theme: NonNullable<Json>;
           updated_at: string;
           updated_by: string | null;
         };
+        ComputedFields: never;
         Insert: {
           allowed_ips?: string[] | null;
           company_id?: string | null;
           created_at?: string;
           default_language?: string;
-          features?: Json;
+          features?: NonNullable<Json>;
           id?: string;
           maintenance_message?: string | null;
           maintenance_mode?: boolean;
@@ -306,7 +381,7 @@ export type Database = {
           mfa_required?: boolean;
           session_timeout?: number;
           supported_languages?: string[];
-          theme?: Json;
+          theme?: NonNullable<Json>;
           updated_at?: string;
           updated_by?: string | null;
         };
@@ -315,7 +390,7 @@ export type Database = {
           company_id?: string | null;
           created_at?: string;
           default_language?: string;
-          features?: Json;
+          features?: NonNullable<Json>;
           id?: string;
           maintenance_message?: string | null;
           maintenance_mode?: boolean;
@@ -323,7 +398,7 @@ export type Database = {
           mfa_required?: boolean;
           session_timeout?: number;
           supported_languages?: string[];
-          theme?: Json;
+          theme?: NonNullable<Json>;
           updated_at?: string;
           updated_by?: string | null;
         };
@@ -346,6 +421,7 @@ export type Database = {
           status: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           category: string;
           created_at?: string;
@@ -382,6 +458,7 @@ export type Database = {
           total_worked_minutes: number | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           actual_end?: string | null;
           actual_start?: string | null;
@@ -429,6 +506,7 @@ export type Database = {
       audit_logs: {
         Row: {
           action: string;
+          chain_seq: number | null;
           changes: Json | null;
           created_at: string;
           description: string | null;
@@ -440,6 +518,10 @@ export type Database = {
           module: string | null;
           new_values: Json | null;
           old_values: Json | null;
+          prev_hash: string | null;
+          record_hash: string | null;
+          redacted_at: string | null;
+          redaction_reason: string | null;
           request_id: string | null;
           severity: string | null;
           user_agent: string | null;
@@ -447,8 +529,10 @@ export type Database = {
           user_id: string | null;
           user_role: string | null;
         };
+        ComputedFields: never;
         Insert: {
           action: string;
+          chain_seq?: number | null;
           changes?: Json | null;
           created_at?: string;
           description?: string | null;
@@ -460,6 +544,10 @@ export type Database = {
           module?: string | null;
           new_values?: Json | null;
           old_values?: Json | null;
+          prev_hash?: string | null;
+          record_hash?: string | null;
+          redacted_at?: string | null;
+          redaction_reason?: string | null;
           request_id?: string | null;
           severity?: string | null;
           user_agent?: string | null;
@@ -469,6 +557,7 @@ export type Database = {
         };
         Update: {
           action?: string;
+          chain_seq?: number | null;
           changes?: Json | null;
           created_at?: string;
           description?: string | null;
@@ -480,12 +569,50 @@ export type Database = {
           module?: string | null;
           new_values?: Json | null;
           old_values?: Json | null;
+          prev_hash?: string | null;
+          record_hash?: string | null;
+          redacted_at?: string | null;
+          redaction_reason?: string | null;
           request_id?: string | null;
           severity?: string | null;
           user_agent?: string | null;
           user_email?: string | null;
           user_id?: string | null;
           user_role?: string | null;
+        };
+        Relationships: [];
+      };
+      backup_probes: {
+        Row: {
+          backup_taken_at: string;
+          created_at: string;
+          details: NonNullable<Json>;
+          id: string;
+          probe_ran_at: string;
+          restored_ok: boolean;
+          rows_checked: number | null;
+          source: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          backup_taken_at: string;
+          created_at?: string;
+          details?: NonNullable<Json>;
+          id?: string;
+          probe_ran_at?: string;
+          restored_ok?: boolean;
+          rows_checked?: number | null;
+          source: string;
+        };
+        Update: {
+          backup_taken_at?: string;
+          created_at?: string;
+          details?: NonNullable<Json>;
+          id?: string;
+          probe_ran_at?: string;
+          restored_ok?: boolean;
+          rows_checked?: number | null;
+          source?: string;
         };
         Relationships: [];
       };
@@ -501,6 +628,7 @@ export type Database = {
           points_required: number | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           category?: string;
           created_at?: string;
@@ -545,6 +673,7 @@ export type Database = {
           std_dev: number;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id?: string | null;
           computed_at?: string;
@@ -600,6 +729,36 @@ export type Database = {
           },
         ];
       };
+      benchmark_settings: {
+        Row: {
+          company_id: string;
+          janela_dias: number;
+          minimo_registros: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_id: string;
+          janela_dias?: number;
+          minimo_registros?: number;
+          updated_at?: string;
+        };
+        Update: {
+          company_id?: string;
+          janela_dias?: number;
+          minimo_registros?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "benchmark_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: true;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       blocked_ips: {
         Row: {
           blocked_at: string;
@@ -613,6 +772,7 @@ export type Database = {
           reason: string | null;
           request_count_at_block: number | null;
         };
+        ComputedFields: never;
         Insert: {
           blocked_at?: string;
           blocked_by?: string | null;
@@ -655,6 +815,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -685,7 +846,15 @@ export type Database = {
           x_position?: number | null;
           y_position?: number | null;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "click_logs_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       click_logs_partitioned: {
         Row: {
@@ -702,6 +871,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -747,6 +917,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -792,6 +963,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -837,6 +1009,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -882,6 +1055,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -927,6 +1101,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -972,6 +1147,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -1017,6 +1193,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -1062,6 +1239,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -1107,6 +1285,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -1152,6 +1331,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -1197,6 +1377,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -1242,6 +1423,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -1287,6 +1469,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           click_type?: string;
@@ -1317,231 +1500,381 @@ export type Database = {
         };
         Relationships: [];
       };
-      company_region_history: {
+      click_logs_partitioned_2027_01: {
         Row: {
-          bucket_id: string | null;
-          changed_at: string;
-          changed_by: string | null;
-          company_id: string;
+          app_name: string | null;
+          click_type: string;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
           id: string;
-          reason: string | null;
-          region_code: string;
+          recorded_at: string;
+          target_element: string | null;
+          url: string | null;
+          window_title: string | null;
+          x_position: number | null;
+          y_position: number | null;
         };
+        ComputedFields: never;
         Insert: {
-          bucket_id?: string | null;
-          changed_at?: string;
-          changed_by?: string | null;
-          company_id: string;
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
           id?: string;
-          reason?: string | null;
-          region_code: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
         };
         Update: {
-          bucket_id?: string | null;
-          changed_at?: string;
-          changed_by?: string | null;
-          company_id?: string;
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
           id?: string;
-          reason?: string | null;
-          region_code?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
         };
         Relationships: [];
       };
-      company_regions: {
+      click_logs_partitioned_2027_02: {
         Row: {
-          bucket_id: string | null;
+          app_name: string | null;
+          click_type: string;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          recorded_at: string;
+          target_element: string | null;
+          url: string | null;
+          window_title: string | null;
+          x_position: number | null;
+          y_position: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
+        };
+        Update: {
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
+        };
+        Relationships: [];
+      };
+      click_logs_partitioned_2027_03: {
+        Row: {
+          app_name: string | null;
+          click_type: string;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          recorded_at: string;
+          target_element: string | null;
+          url: string | null;
+          window_title: string | null;
+          x_position: number | null;
+          y_position: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
+        };
+        Update: {
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
+        };
+        Relationships: [];
+      };
+      click_logs_partitioned_2027_04: {
+        Row: {
+          app_name: string | null;
+          click_type: string;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          recorded_at: string;
+          target_element: string | null;
+          url: string | null;
+          window_title: string | null;
+          x_position: number | null;
+          y_position: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
+        };
+        Update: {
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
+        };
+        Relationships: [];
+      };
+      click_logs_partitioned_2027_05: {
+        Row: {
+          app_name: string | null;
+          click_type: string;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          recorded_at: string;
+          target_element: string | null;
+          url: string | null;
+          window_title: string | null;
+          x_position: number | null;
+          y_position: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
+        };
+        Update: {
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
+        };
+        Relationships: [];
+      };
+      click_logs_partitioned_2027_06: {
+        Row: {
+          app_name: string | null;
+          click_type: string;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          recorded_at: string;
+          target_element: string | null;
+          url: string | null;
+          window_title: string | null;
+          x_position: number | null;
+          y_position: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
+        };
+        Update: {
+          app_name?: string | null;
+          click_type?: string;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          recorded_at?: string;
+          target_element?: string | null;
+          url?: string | null;
+          window_title?: string | null;
+          x_position?: number | null;
+          y_position?: number | null;
+        };
+        Relationships: [];
+      };
+      colaboradores_espelho: {
+        Row: {
+          ativo: boolean;
+          cargo: string | null;
+          celular: string | null;
+          cpf_mascarado: string | null;
+          data_admissao: string | null;
+          data_desligamento: string | null;
+          departamento: string | null;
+          email_corporativo: string | null;
+          fonte: string;
+          foto_url: string | null;
+          gestor_nome: string | null;
+          id: string;
+          matricula: string | null;
+          nome: string;
+          origem_id: string;
+          sincronizado_em: string;
+          status: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          ativo?: boolean;
+          cargo?: string | null;
+          celular?: string | null;
+          cpf_mascarado?: string | null;
+          data_admissao?: string | null;
+          data_desligamento?: string | null;
+          departamento?: string | null;
+          email_corporativo?: string | null;
+          fonte?: string;
+          foto_url?: string | null;
+          gestor_nome?: string | null;
+          id?: string;
+          matricula?: string | null;
+          nome: string;
+          origem_id: string;
+          sincronizado_em?: string;
+          status?: string | null;
+        };
+        Update: {
+          ativo?: boolean;
+          cargo?: string | null;
+          celular?: string | null;
+          cpf_mascarado?: string | null;
+          data_admissao?: string | null;
+          data_desligamento?: string | null;
+          departamento?: string | null;
+          email_corporativo?: string | null;
+          fonte?: string;
+          foto_url?: string | null;
+          gestor_nome?: string | null;
+          id?: string;
+          matricula?: string | null;
+          nome?: string;
+          origem_id?: string;
+          sincronizado_em?: string;
+          status?: string | null;
+        };
+        Relationships: [];
+      };
+      collaboration_connectors: {
+        Row: {
           company_id: string;
           created_at: string;
-          created_by: string | null;
+          enabled: boolean;
           id: string;
-          is_default: boolean;
-          notes: string | null;
-          region_code: string;
+          label: string | null;
+          last_sync_at: string | null;
+          provider: string;
+          secret_ref: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
-          bucket_id?: string | null;
           company_id: string;
           created_at?: string;
-          created_by?: string | null;
+          enabled?: boolean;
           id?: string;
-          is_default?: boolean;
-          notes?: string | null;
-          region_code: string;
+          label?: string | null;
+          last_sync_at?: string | null;
+          provider: string;
+          secret_ref?: string | null;
           updated_at?: string;
         };
         Update: {
-          bucket_id?: string | null;
           company_id?: string;
           created_at?: string;
-          created_by?: string | null;
+          enabled?: boolean;
           id?: string;
-          is_default?: boolean;
-          notes?: string | null;
-          region_code?: string;
+          label?: string | null;
+          last_sync_at?: string | null;
+          provider?: string;
+          secret_ref?: string | null;
           updated_at?: string;
         };
-        Relationships: [];
-      };
-      cost_rates: {
-        Row: {
-          category: string;
-          company_id: string | null;
-          created_at: string;
-          effective_from: string;
-          id: string;
-          unit: string;
-          unit_price_usd: number;
-        };
-        Insert: {
-          category: string;
-          company_id?: string | null;
-          created_at?: string;
-          effective_from?: string;
-          id?: string;
-          unit: string;
-          unit_price_usd: number;
-        };
-        Update: {
-          category?: string;
-          company_id?: string | null;
-          created_at?: string;
-          effective_from?: string;
-          id?: string;
-          unit?: string;
-          unit_price_usd?: number;
-        };
-        Relationships: [];
-      };
-      data_regions: {
-        Row: {
-          code: string;
-          created_at: string;
-          is_active: boolean;
-          legal_basis: string | null;
-          name: string;
-          storage_endpoint: string | null;
-        };
-        Insert: {
-          code: string;
-          created_at?: string;
-          is_active?: boolean;
-          legal_basis?: string | null;
-          name: string;
-          storage_endpoint?: string | null;
-        };
-        Update: {
-          code?: string;
-          created_at?: string;
-          is_active?: boolean;
-          legal_basis?: string | null;
-          name?: string;
-          storage_endpoint?: string | null;
-        };
-        Relationships: [];
-      };
-      evidence_export_items: {
-        Row: {
-          audit_log_id: string;
-          chain_seq: number;
-          created_at: string;
-          export_id: string;
-          prev_hash: string;
-          record_hash: string;
-        };
-        Insert: {
-          audit_log_id: string;
-          chain_seq: number;
-          created_at: string;
-          export_id: string;
-          prev_hash: string;
-          record_hash: string;
-        };
-        Update: {
-          audit_log_id?: string;
-          chain_seq?: number;
-          created_at?: string;
-          export_id?: string;
-          prev_hash?: string;
-          record_hash?: string;
-        };
         Relationships: [
           {
-            foreignKeyName: "evidence_export_items_export_id_fkey";
-            columns: ["export_id"];
-            isOneToOne: false;
-            referencedRelation: "evidence_exports";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      evidence_exports: {
-        Row: {
-          company_id: string | null;
-          created_at: string;
-          created_by: string | null;
-          filter_action: string | null;
-          filter_entity_id: string | null;
-          filter_module: string | null;
-          first_record_hash: string | null;
-          id: string;
-          item_count: number;
-          last_record_hash: string | null;
-          last_verification: Json | null;
-          last_verified_at: string | null;
-          manifest: Json;
-          manifest_hash: string | null;
-          reason: string;
-          scope_from_seq: number;
-          scope_to_seq: number;
-          status: string;
-          title: string;
-        };
-        Insert: {
-          company_id?: string | null;
-          created_at?: string;
-          created_by?: string | null;
-          filter_action?: string | null;
-          filter_entity_id?: string | null;
-          filter_module?: string | null;
-          first_record_hash?: string | null;
-          id?: string;
-          item_count?: number;
-          last_record_hash?: string | null;
-          last_verification?: Json | null;
-          last_verified_at?: string | null;
-          manifest?: Json;
-          manifest_hash?: string | null;
-          reason: string;
-          scope_from_seq: number;
-          scope_to_seq: number;
-          status?: string;
-          title: string;
-        };
-        Update: {
-          company_id?: string | null;
-          created_at?: string;
-          created_by?: string | null;
-          filter_action?: string | null;
-          filter_entity_id?: string | null;
-          filter_module?: string | null;
-          first_record_hash?: string | null;
-          id?: string;
-          item_count?: number;
-          last_record_hash?: string | null;
-          last_verification?: Json | null;
-          last_verified_at?: string | null;
-          manifest?: Json;
-          manifest_hash?: string | null;
-          reason?: string;
-          scope_from_seq?: number;
-          scope_to_seq?: number;
-          status?: string;
-          title?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "evidence_exports_company_id_fkey";
+            foreignKeyName: "collaboration_connectors_company_id_fkey";
             columns: ["company_id"];
             isOneToOne: false;
             referencedRelation: "companies";
@@ -1549,56 +1882,158 @@ export type Database = {
           },
         ];
       };
-      finops_monthly_snapshots: {
+      collaboration_events: {
         Row: {
-          ai_analyses: number;
-          ai_usd: number;
+          channel_kind: string;
+          channel_ref: string | null;
           company_id: string;
-          cost_per_employee_usd: number;
-          edge_invocations: number;
-          edge_usd: number;
-          generated_at: string;
-          generated_by: string | null;
-          headcount: number;
+          connector_id: string | null;
+          created_at: string;
+          duration_min: number | null;
+          external_id: string | null;
           id: string;
-          period_start: string;
-          storage_bytes: number;
-          storage_usd: number;
-          total_usd: number;
+          metadata: Json;
+          occurred_at: string;
+          participants: string[];
+          provider: string;
+          subject_hash: string | null;
         };
+        ComputedFields: never;
         Insert: {
-          ai_analyses?: number;
-          ai_usd?: number;
+          channel_kind?: string;
+          channel_ref?: string | null;
           company_id: string;
-          cost_per_employee_usd?: number;
-          edge_invocations?: number;
-          edge_usd?: number;
-          generated_at?: string;
-          generated_by?: string | null;
-          headcount?: number;
+          connector_id?: string | null;
+          created_at?: string;
+          duration_min?: number | null;
+          external_id?: string | null;
           id?: string;
-          period_start: string;
-          storage_bytes?: number;
-          storage_usd?: number;
-          total_usd?: number;
+          metadata?: Json;
+          occurred_at: string;
+          participants: string[];
+          provider: string;
+          subject_hash?: string | null;
         };
         Update: {
-          ai_analyses?: number;
-          ai_usd?: number;
+          channel_kind?: string;
+          channel_ref?: string | null;
           company_id?: string;
-          cost_per_employee_usd?: number;
-          edge_invocations?: number;
-          edge_usd?: number;
-          generated_at?: string;
-          generated_by?: string | null;
-          headcount?: number;
+          connector_id?: string | null;
+          created_at?: string;
+          duration_min?: number | null;
+          external_id?: string | null;
           id?: string;
-          period_start?: string;
-          storage_bytes?: number;
-          storage_usd?: number;
-          total_usd?: number;
+          metadata?: Json;
+          occurred_at?: string;
+          participants?: string[];
+          provider?: string;
+          subject_hash?: string | null;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "collaboration_events_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "collaboration_events_connector_id_fkey";
+            columns: ["connector_id"];
+            isOneToOne: false;
+            referencedRelation: "collaboration_connectors";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      collaboration_settings: {
+        Row: {
+          company_id: string;
+          fora_do_expediente: boolean;
+          min_eventos_por_par: number;
+          retention_days: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_id: string;
+          fora_do_expediente?: boolean;
+          min_eventos_por_par?: number;
+          retention_days?: number;
+          updated_at?: string;
+        };
+        Update: {
+          company_id?: string;
+          fora_do_expediente?: boolean;
+          min_eventos_por_par?: number;
+          retention_days?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "collaboration_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: true;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      coaching_nudges: {
+        Row: {
+          acao: string;
+          company_id: string;
+          created_at: string;
+          employee_id: string;
+          id: string;
+          ja_enviado_at: string | null;
+          mensagem: string;
+          nudge_id: string;
+          prioridade: number;
+          resolvido_at: string | null;
+          titulo: string;
+          tom: string;
+          updated_at: string;
+        };
+        Insert: {
+          acao: string;
+          company_id: string;
+          created_at?: string;
+          employee_id: string;
+          id?: string;
+          ja_enviado_at?: string | null;
+          mensagem: string;
+          nudge_id: string;
+          prioridade?: number;
+          resolvido_at?: string | null;
+          titulo: string;
+          tom: string;
+          updated_at?: string;
+        };
+        Update: {
+          acao?: string;
+          company_id?: string;
+          created_at?: string;
+          employee_id?: string;
+          id?: string;
+          ja_enviado_at?: string | null;
+          mensagem?: string;
+          nudge_id?: string;
+          prioridade?: number;
+          resolvido_at?: string | null;
+          titulo?: string;
+          tom?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "coaching_nudges_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       companies: {
         Row: {
@@ -1613,6 +2048,7 @@ export type Database = {
           slug: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -1639,27 +2075,465 @@ export type Database = {
         };
         Relationships: [];
       };
+      company_rate_limit_overrides: {
+        Row: {
+          company_id: string;
+          created_at: string;
+          endpoint: string;
+          max_requests: number;
+          note: string | null;
+          updated_at: string;
+          window_seconds: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_id: string;
+          created_at?: string;
+          endpoint: string;
+          max_requests: number;
+          note?: string | null;
+          updated_at?: string;
+          window_seconds?: number | null;
+        };
+        Update: {
+          company_id?: string;
+          created_at?: string;
+          endpoint?: string;
+          max_requests?: number;
+          note?: string | null;
+          updated_at?: string;
+          window_seconds?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "company_rate_limit_overrides_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      company_region_history: {
+        Row: {
+          bucket_id: string | null;
+          changed_at: string;
+          changed_by: string | null;
+          company_id: string;
+          id: string;
+          reason: string | null;
+          region_code: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          bucket_id?: string | null;
+          changed_at?: string;
+          changed_by?: string | null;
+          company_id: string;
+          id?: string;
+          reason?: string | null;
+          region_code: string;
+        };
+        Update: {
+          bucket_id?: string | null;
+          changed_at?: string;
+          changed_by?: string | null;
+          company_id?: string;
+          id?: string;
+          reason?: string | null;
+          region_code?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "company_region_history_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      company_regions: {
+        Row: {
+          bucket_id: string | null;
+          company_id: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          is_default: boolean;
+          notes: string | null;
+          region_code: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          bucket_id?: string | null;
+          company_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          is_default?: boolean;
+          notes?: string | null;
+          region_code: string;
+          updated_at?: string;
+        };
+        Update: {
+          bucket_id?: string | null;
+          company_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          is_default?: boolean;
+          notes?: string | null;
+          region_code?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "company_regions_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "company_regions_region_code_fkey";
+            columns: ["region_code"];
+            isOneToOne: false;
+            referencedRelation: "data_regions";
+            referencedColumns: ["code"];
+          },
+        ];
+      };
+      compliance_controls: {
+        Row: {
+          category: string;
+          check_key: string | null;
+          code: string;
+          created_at: string;
+          description: string | null;
+          framework_id: string;
+          id: string;
+          is_core: boolean;
+          sort_order: number;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category?: string;
+          check_key?: string | null;
+          code: string;
+          created_at?: string;
+          description?: string | null;
+          framework_id: string;
+          id?: string;
+          is_core?: boolean;
+          sort_order?: number;
+          title: string;
+        };
+        Update: {
+          category?: string;
+          check_key?: string | null;
+          code?: string;
+          created_at?: string;
+          description?: string | null;
+          framework_id?: string;
+          id?: string;
+          is_core?: boolean;
+          sort_order?: number;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "compliance_controls_framework_id_fkey";
+            columns: ["framework_id"];
+            isOneToOne: false;
+            referencedRelation: "compliance_frameworks";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      compliance_evidence: {
+        Row: {
+          attested_at: string | null;
+          attested_by: string | null;
+          company_id: string;
+          control_id: string;
+          created_at: string;
+          evidence_ref: string | null;
+          expires_at: string | null;
+          id: string;
+          notes: string | null;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attested_at?: string | null;
+          attested_by?: string | null;
+          company_id: string;
+          control_id: string;
+          created_at?: string;
+          evidence_ref?: string | null;
+          expires_at?: string | null;
+          id?: string;
+          notes?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          attested_at?: string | null;
+          attested_by?: string | null;
+          company_id?: string;
+          control_id?: string;
+          created_at?: string;
+          evidence_ref?: string | null;
+          expires_at?: string | null;
+          id?: string;
+          notes?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "compliance_evidence_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "compliance_evidence_control_id_fkey";
+            columns: ["control_id"];
+            isOneToOne: false;
+            referencedRelation: "compliance_controls";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      compliance_frameworks: {
+        Row: {
+          authority: string | null;
+          code: string;
+          created_at: string;
+          description: string | null;
+          id: string;
+          is_active: boolean;
+          name: string;
+          sort_order: number;
+          source_url: string | null;
+          updated_at: string;
+          version: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          authority?: string | null;
+          code: string;
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          sort_order?: number;
+          source_url?: string | null;
+          updated_at?: string;
+          version?: string | null;
+        };
+        Update: {
+          authority?: string | null;
+          code?: string;
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          sort_order?: number;
+          source_url?: string | null;
+          updated_at?: string;
+          version?: string | null;
+        };
+        Relationships: [];
+      };
+      contatos_empresa_espelho: {
+        Row: {
+          aniversario: string | null;
+          ativo: boolean;
+          cargo: string | null;
+          email: string | null;
+          empresa_espelho_id: string | null;
+          empresa_origem_id: string;
+          fonte: string;
+          id: string;
+          linkedin: string | null;
+          nome: string;
+          observacoes: string | null;
+          origem_id: string;
+          papel: string | null;
+          sincronizado_em: string;
+          sobrenome: string | null;
+          tags: string[] | null;
+          telefone: string | null;
+          whatsapp: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          aniversario?: string | null;
+          ativo?: boolean;
+          cargo?: string | null;
+          email?: string | null;
+          empresa_espelho_id?: string | null;
+          empresa_origem_id: string;
+          fonte?: string;
+          id?: string;
+          linkedin?: string | null;
+          nome: string;
+          observacoes?: string | null;
+          origem_id: string;
+          papel?: string | null;
+          sincronizado_em?: string;
+          sobrenome?: string | null;
+          tags?: string[] | null;
+          telefone?: string | null;
+          whatsapp?: string | null;
+        };
+        Update: {
+          aniversario?: string | null;
+          ativo?: boolean;
+          cargo?: string | null;
+          email?: string | null;
+          empresa_espelho_id?: string | null;
+          empresa_origem_id?: string;
+          fonte?: string;
+          id?: string;
+          linkedin?: string | null;
+          nome?: string;
+          observacoes?: string | null;
+          origem_id?: string;
+          papel?: string | null;
+          sincronizado_em?: string;
+          sobrenome?: string | null;
+          tags?: string[] | null;
+          telefone?: string | null;
+          whatsapp?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "contatos_empresa_espelho_empresa_espelho_id_fkey";
+            columns: ["empresa_espelho_id"];
+            isOneToOne: false;
+            referencedRelation: "empresas_espelho";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      cost_rates: {
+        Row: {
+          category: string;
+          company_id: string | null;
+          created_at: string;
+          effective_from: string;
+          id: string;
+          unit: string;
+          unit_price_usd: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          company_id?: string | null;
+          created_at?: string;
+          effective_from?: string;
+          id?: string;
+          unit: string;
+          unit_price_usd: number;
+        };
+        Update: {
+          category?: string;
+          company_id?: string | null;
+          created_at?: string;
+          effective_from?: string;
+          id?: string;
+          unit?: string;
+          unit_price_usd?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "cost_rates_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      cron_secrets: {
+        Row: {
+          created_at: string;
+          name: string;
+          secret: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          name: string;
+          secret?: string;
+        };
+        Update: {
+          created_at?: string;
+          name?: string;
+          secret?: string;
+        };
+        Relationships: [];
+      };
       dashboard_layouts: {
         Row: {
           created_at: string;
           id: string;
           updated_at: string;
           user_id: string;
-          widgets: Json;
+          widgets: NonNullable<Json>;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
           updated_at?: string;
           user_id: string;
-          widgets?: Json;
+          widgets?: NonNullable<Json>;
         };
         Update: {
           created_at?: string;
           id?: string;
           updated_at?: string;
           user_id?: string;
-          widgets?: Json;
+          widgets?: NonNullable<Json>;
+        };
+        Relationships: [];
+      };
+      data_regions: {
+        Row: {
+          code: string;
+          created_at: string;
+          is_active: boolean;
+          legal_basis: string | null;
+          name: string;
+          storage_endpoint: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          created_at?: string;
+          is_active?: boolean;
+          legal_basis?: string | null;
+          name: string;
+          storage_endpoint?: string | null;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          is_active?: boolean;
+          legal_basis?: string | null;
+          name?: string;
+          storage_endpoint?: string | null;
         };
         Relationships: [];
       };
@@ -1674,6 +2548,7 @@ export type Database = {
           updated_at: string;
           updated_by: string | null;
         };
+        ComputedFields: never;
         Insert: {
           company_id?: string | null;
           created_at?: string;
@@ -1714,6 +2589,7 @@ export type Database = {
           parent_id: string | null;
           updated_at: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string | null;
           description?: string | null;
@@ -1760,6 +2636,7 @@ export type Database = {
           os_version: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           agent_version?: string | null;
           company_id?: string | null;
@@ -1827,6 +2704,7 @@ export type Database = {
           updated_at: string;
           validator: string | null;
         };
+        ComputedFields: never;
         Insert: {
           category?: string;
           code: string;
@@ -1874,6 +2752,7 @@ export type Database = {
           severity: string;
           total_chunks: number;
         };
+        ComputedFields: never;
         Insert: {
           action?: string;
           chunk_hash: string;
@@ -1933,6 +2812,7 @@ export type Database = {
           source_type: string;
           window_title: string | null;
         };
+        ComputedFields: never;
         Insert: {
           action_taken: string;
           agent_key_id?: string | null;
@@ -2014,6 +2894,7 @@ export type Database = {
           severity: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           action?: string;
           classifier_id?: string | null;
@@ -2075,6 +2956,7 @@ export type Database = {
           incident_id: string | null;
           occurred_at: string;
         };
+        ComputedFields: never;
         Insert: {
           action: string;
           bbox_count?: number | null;
@@ -2114,6 +2996,188 @@ export type Database = {
           },
         ];
       };
+      dr_drills: {
+        Row: {
+          conducted_by: string | null;
+          created_at: string;
+          id: string;
+          kind: string;
+          last_write_before_failure: string | null;
+          last_write_restored: string | null;
+          notes: string | null;
+          passed: boolean | null;
+          recovered_at: string | null;
+          restore_began_at: string | null;
+          restore_finished_at: string | null;
+          rpo_minutes: number | null;
+          rto_minutes: number | null;
+          runbook_url: string | null;
+          service: string;
+          started_at: string;
+          within_rpo: boolean | null;
+          within_rto: boolean | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          conducted_by?: string | null;
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          last_write_before_failure?: string | null;
+          last_write_restored?: string | null;
+          notes?: string | null;
+          passed?: boolean | null;
+          recovered_at?: string | null;
+          restore_began_at?: string | null;
+          restore_finished_at?: string | null;
+          rpo_minutes?: number | null;
+          rto_minutes?: number | null;
+          runbook_url?: string | null;
+          service: string;
+          started_at: string;
+          within_rpo?: boolean | null;
+          within_rto?: boolean | null;
+        };
+        Update: {
+          conducted_by?: string | null;
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          last_write_before_failure?: string | null;
+          last_write_restored?: string | null;
+          notes?: string | null;
+          passed?: boolean | null;
+          recovered_at?: string | null;
+          restore_began_at?: string | null;
+          restore_finished_at?: string | null;
+          rpo_minutes?: number | null;
+          rto_minutes?: number | null;
+          runbook_url?: string | null;
+          service?: string;
+          started_at?: string;
+          within_rpo?: boolean | null;
+          within_rto?: boolean | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "dr_drills_service_fkey";
+            columns: ["service"];
+            isOneToOne: false;
+            referencedRelation: "dr_objectives";
+            referencedColumns: ["service"];
+          },
+        ];
+      };
+      dr_objectives: {
+        Row: {
+          created_at: string;
+          description: string | null;
+          drill_frequency_days: number;
+          id: string;
+          is_active: boolean;
+          rpo_minutes: number;
+          rto_minutes: number;
+          service: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          description?: string | null;
+          drill_frequency_days?: number;
+          id?: string;
+          is_active?: boolean;
+          rpo_minutes: number;
+          rto_minutes: number;
+          service: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          description?: string | null;
+          drill_frequency_days?: number;
+          id?: string;
+          is_active?: boolean;
+          rpo_minutes?: number;
+          rto_minutes?: number;
+          service?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      dsar_requests: {
+        Row: {
+          company_id: string | null;
+          created_at: string;
+          details: string | null;
+          due_at: string;
+          employee_id: string | null;
+          evidence_ref: string | null;
+          handled_at: string | null;
+          handled_by: string | null;
+          id: string;
+          request_type: string;
+          requested_by: string | null;
+          resolution_notes: string | null;
+          status: string;
+          subject_email: string;
+          subject_name: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_id?: string | null;
+          created_at?: string;
+          details?: string | null;
+          due_at?: string;
+          employee_id?: string | null;
+          evidence_ref?: string | null;
+          handled_at?: string | null;
+          handled_by?: string | null;
+          id?: string;
+          request_type: string;
+          requested_by?: string | null;
+          resolution_notes?: string | null;
+          status?: string;
+          subject_email: string;
+          subject_name?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          company_id?: string | null;
+          created_at?: string;
+          details?: string | null;
+          due_at?: string;
+          employee_id?: string | null;
+          evidence_ref?: string | null;
+          handled_at?: string | null;
+          handled_by?: string | null;
+          id?: string;
+          request_type?: string;
+          requested_by?: string | null;
+          resolution_notes?: string | null;
+          status?: string;
+          subject_email?: string;
+          subject_name?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "dsar_requests_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "dsar_requests_employee_id_fkey";
+            columns: ["employee_id"];
+            isOneToOne: false;
+            referencedRelation: "employees";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       edge_function_logs: {
         Row: {
           agent_key_id: string | null;
@@ -2129,6 +3193,7 @@ export type Database = {
           request_id: string;
           status: number | null;
         };
+        ComputedFields: never;
         Insert: {
           agent_key_id?: string | null;
           company_id?: string | null;
@@ -2183,6 +3248,7 @@ export type Database = {
           id: string;
           notified: boolean;
         };
+        ComputedFields: never;
         Insert: {
           badge_id: string;
           context?: Json | null;
@@ -2226,6 +3292,7 @@ export type Database = {
           id: string;
           is_primary: boolean | null;
         };
+        ComputedFields: never;
         Insert: {
           agent_key_id?: string | null;
           assigned_at?: string;
@@ -2269,6 +3336,7 @@ export type Database = {
           geofence_id: string;
           id: string;
         };
+        ComputedFields: never;
         Insert: {
           assigned_at?: string;
           assigned_by?: string | null;
@@ -2310,6 +3378,7 @@ export type Database = {
           recorded_at: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           accuracy?: number | null;
           device_id: string;
@@ -2343,6 +3412,7 @@ export type Database = {
           total_points: number;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           current_streak?: number;
@@ -2387,6 +3457,7 @@ export type Database = {
           id: string;
           schedule_id: string;
         };
+        ComputedFields: never;
         Insert: {
           assigned_by?: string | null;
           created_at?: string;
@@ -2435,6 +3506,7 @@ export type Database = {
           total_today_minutes: number | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           clock_in_at?: string | null;
           current_project?: string | null;
@@ -2487,6 +3559,7 @@ export type Database = {
           team_id: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           avatar_url?: string | null;
           company_id?: string | null;
@@ -2538,22 +3611,96 @@ export type Database = {
           },
         ];
       };
+      empresas_espelho: {
+        Row: {
+          ativo: boolean;
+          cidade: string | null;
+          cnpj: string | null;
+          email: string | null;
+          endereco: string | null;
+          fonte: string;
+          id: string;
+          metadata_json: Json | null;
+          nome_fantasia: string | null;
+          observacoes: string | null;
+          origem_atualizada_em: string | null;
+          origem_id: string;
+          origem_user_id: string | null;
+          papeis: string[];
+          razao_social: string;
+          segmento: string | null;
+          sincronizado_em: string;
+          site: string | null;
+          tags: string[] | null;
+          telefone: string | null;
+          uf: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          ativo?: boolean;
+          cidade?: string | null;
+          cnpj?: string | null;
+          email?: string | null;
+          endereco?: string | null;
+          fonte?: string;
+          id?: string;
+          metadata_json?: Json | null;
+          nome_fantasia?: string | null;
+          observacoes?: string | null;
+          origem_atualizada_em?: string | null;
+          origem_id: string;
+          origem_user_id?: string | null;
+          papeis?: string[];
+          razao_social: string;
+          segmento?: string | null;
+          sincronizado_em?: string;
+          site?: string | null;
+          tags?: string[] | null;
+          telefone?: string | null;
+          uf?: string | null;
+        };
+        Update: {
+          ativo?: boolean;
+          cidade?: string | null;
+          cnpj?: string | null;
+          email?: string | null;
+          endereco?: string | null;
+          fonte?: string;
+          id?: string;
+          metadata_json?: Json | null;
+          nome_fantasia?: string | null;
+          observacoes?: string | null;
+          origem_atualizada_em?: string | null;
+          origem_id?: string;
+          origem_user_id?: string | null;
+          papeis?: string[];
+          razao_social?: string;
+          segmento?: string | null;
+          sincronizado_em?: string;
+          site?: string | null;
+          tags?: string[] | null;
+          telefone?: string | null;
+          uf?: string | null;
+        };
+        Relationships: [];
+      };
       entity_versions: {
         Row: {
           change_summary: string | null;
           changed_at: string | null;
           changed_by: string | null;
-          data: Json;
+          data: NonNullable<Json>;
           entity_id: string;
           entity_type: string;
           id: string;
           version_number: number;
         };
+        ComputedFields: never;
         Insert: {
           change_summary?: string | null;
           changed_at?: string | null;
           changed_by?: string | null;
-          data: Json;
+          data: NonNullable<Json>;
           entity_id: string;
           entity_type: string;
           id?: string;
@@ -2563,7 +3710,7 @@ export type Database = {
           change_summary?: string | null;
           changed_at?: string | null;
           changed_by?: string | null;
-          data?: Json;
+          data?: NonNullable<Json>;
           entity_id?: string;
           entity_type?: string;
           id?: string;
@@ -2584,6 +3731,7 @@ export type Database = {
           url: string | null;
           user_agent: string | null;
         };
+        ComputedFields: never;
         Insert: {
           component?: string | null;
           context?: Json | null;
@@ -2610,6 +3758,329 @@ export type Database = {
         };
         Relationships: [];
       };
+      evidence_export_items: {
+        Row: {
+          audit_log_id: string;
+          chain_seq: number;
+          created_at: string;
+          export_id: string;
+          prev_hash: string;
+          record_hash: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          audit_log_id: string;
+          chain_seq: number;
+          created_at: string;
+          export_id: string;
+          prev_hash: string;
+          record_hash: string;
+        };
+        Update: {
+          audit_log_id?: string;
+          chain_seq?: number;
+          created_at?: string;
+          export_id?: string;
+          prev_hash?: string;
+          record_hash?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "evidence_export_items_export_id_fkey";
+            columns: ["export_id"];
+            isOneToOne: false;
+            referencedRelation: "evidence_exports";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      edr_acoes: {
+        Row: {
+          acao: string;
+          company_id: string;
+          console_id: string | null;
+          erro: string | null;
+          fornecedor: string;
+          host_id: string | null;
+          hostname: string;
+          id: string;
+          motivo: string | null;
+          respondida_em: string | null;
+          solicitada_em: string;
+          solicitada_por: string | null;
+          status: string;
+        };
+        Insert: {
+          acao: string;
+          company_id: string;
+          console_id?: string | null;
+          erro?: string | null;
+          fornecedor: string;
+          host_id?: string | null;
+          hostname: string;
+          id?: string;
+          motivo?: string | null;
+          respondida_em?: string | null;
+          solicitada_em?: string;
+          solicitada_por?: string | null;
+          status?: string;
+        };
+        Update: {
+          acao?: string;
+          company_id?: string;
+          console_id?: string | null;
+          erro?: string | null;
+          fornecedor?: string;
+          host_id?: string | null;
+          hostname?: string;
+          id?: string;
+          motivo?: string | null;
+          respondida_em?: string | null;
+          solicitada_em?: string;
+          solicitada_por?: string | null;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "edr_acoes_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "edr_acoes_console_id_fkey";
+            columns: ["console_id"];
+            isOneToOne: false;
+            referencedRelation: "edr_consoles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      edr_consoles: {
+        Row: {
+          ativo: boolean;
+          atualizado_em: string;
+          company_id: string;
+          config: Json;
+          criado_em: string;
+          criado_por: string | null;
+          dias_retroativos: number;
+          endpoint: string;
+          falhas_consecutivas: number;
+          fornecedor: string;
+          id: string;
+          nome: string;
+          pausado_ate: string | null;
+          permite_isolamento: boolean;
+          ultimo_erro: string | null;
+          ultimo_erro_em: string | null;
+          ultimo_sucesso_em: string | null;
+        };
+        Insert: {
+          ativo?: boolean;
+          atualizado_em?: string;
+          company_id: string;
+          config?: Json;
+          criado_em?: string;
+          criado_por?: string | null;
+          dias_retroativos?: number;
+          endpoint: string;
+          falhas_consecutivas?: number;
+          fornecedor: string;
+          id?: string;
+          nome: string;
+          pausado_ate?: string | null;
+          permite_isolamento?: boolean;
+          ultimo_erro?: string | null;
+          ultimo_erro_em?: string | null;
+          ultimo_sucesso_em?: string | null;
+        };
+        Update: {
+          ativo?: boolean;
+          atualizado_em?: string;
+          company_id?: string;
+          config?: Json;
+          criado_em?: string;
+          criado_por?: string | null;
+          dias_retroativos?: number;
+          endpoint?: string;
+          falhas_consecutivas?: number;
+          fornecedor?: string;
+          id?: string;
+          nome?: string;
+          pausado_ate?: string | null;
+          permite_isolamento?: boolean;
+          ultimo_erro?: string | null;
+          ultimo_erro_em?: string | null;
+          ultimo_sucesso_em?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "edr_consoles_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      edr_deteccoes: {
+        Row: {
+          bruto: Json;
+          company_id: string;
+          console_id: string | null;
+          correlacionada: boolean;
+          fornecedor: string;
+          host_id: string | null;
+          hostname: string;
+          id: string;
+          id_externo: string;
+          importada_em: string;
+          ip_destino: string | null;
+          ip_origem: string | null;
+          motivo_correlacao: string | null;
+          ocorrida_em: string;
+          severidade: string;
+          severidade_caso: string;
+          tecnica_mitre: string | null;
+          titulo: string;
+          violacao_ids: string[];
+        };
+        Insert: {
+          bruto?: Json;
+          company_id: string;
+          console_id?: string | null;
+          correlacionada?: boolean;
+          fornecedor: string;
+          host_id?: string | null;
+          hostname: string;
+          id?: string;
+          id_externo: string;
+          importada_em?: string;
+          ip_destino?: string | null;
+          ip_origem?: string | null;
+          motivo_correlacao?: string | null;
+          ocorrida_em: string;
+          severidade: string;
+          severidade_caso: string;
+          tecnica_mitre?: string | null;
+          titulo: string;
+          violacao_ids?: string[];
+        };
+        Update: {
+          bruto?: Json;
+          company_id?: string;
+          console_id?: string | null;
+          correlacionada?: boolean;
+          fornecedor?: string;
+          host_id?: string | null;
+          hostname?: string;
+          id?: string;
+          id_externo?: string;
+          importada_em?: string;
+          ip_destino?: string | null;
+          ip_origem?: string | null;
+          motivo_correlacao?: string | null;
+          ocorrida_em?: string;
+          severidade?: string;
+          severidade_caso?: string;
+          tecnica_mitre?: string | null;
+          titulo?: string;
+          violacao_ids?: string[];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "edr_deteccoes_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "edr_deteccoes_console_id_fkey";
+            columns: ["console_id"];
+            isOneToOne: false;
+            referencedRelation: "edr_consoles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      evidence_exports: {
+        Row: {
+          company_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          filter_action: string | null;
+          filter_entity_id: string | null;
+          filter_module: string | null;
+          first_record_hash: string | null;
+          id: string;
+          item_count: number;
+          last_record_hash: string | null;
+          last_verification: Json | null;
+          last_verified_at: string | null;
+          manifest: NonNullable<Json>;
+          manifest_hash: string | null;
+          reason: string;
+          scope_from_seq: number;
+          scope_to_seq: number;
+          status: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          filter_action?: string | null;
+          filter_entity_id?: string | null;
+          filter_module?: string | null;
+          first_record_hash?: string | null;
+          id?: string;
+          item_count?: number;
+          last_record_hash?: string | null;
+          last_verification?: Json | null;
+          last_verified_at?: string | null;
+          manifest?: NonNullable<Json>;
+          manifest_hash?: string | null;
+          reason: string;
+          scope_from_seq: number;
+          scope_to_seq: number;
+          status?: string;
+          title: string;
+        };
+        Update: {
+          company_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          filter_action?: string | null;
+          filter_entity_id?: string | null;
+          filter_module?: string | null;
+          first_record_hash?: string | null;
+          id?: string;
+          item_count?: number;
+          last_record_hash?: string | null;
+          last_verification?: Json | null;
+          last_verified_at?: string | null;
+          manifest?: NonNullable<Json>;
+          manifest_hash?: string | null;
+          reason?: string;
+          scope_from_seq?: number;
+          scope_to_seq?: number;
+          status?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "evidence_exports_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       feature_flags: {
         Row: {
           company_id: string | null;
@@ -2621,6 +4092,7 @@ export type Database = {
           name: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id?: string | null;
           conditions?: Json | null;
@@ -2669,7 +4141,7 @@ export type Database = {
           file_name: string;
           file_size_bytes: number;
           id: string;
-          metadata: Json;
+          metadata: NonNullable<Json>;
           occurred_at: string;
           process_name: string | null;
           recording_session_id: string | null;
@@ -2681,6 +4153,7 @@ export type Database = {
           verdict: string;
           violation_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           application?: string | null;
           channel: string;
@@ -2698,7 +4171,7 @@ export type Database = {
           file_name: string;
           file_size_bytes?: number;
           id?: string;
-          metadata?: Json;
+          metadata?: NonNullable<Json>;
           occurred_at?: string;
           process_name?: string | null;
           recording_session_id?: string | null;
@@ -2727,7 +4200,7 @@ export type Database = {
           file_name?: string;
           file_size_bytes?: number;
           id?: string;
-          metadata?: Json;
+          metadata?: NonNullable<Json>;
           occurred_at?: string;
           process_name?: string | null;
           recording_session_id?: string | null;
@@ -2798,46 +4271,144 @@ export type Database = {
           },
         ];
       };
-      gamification_leaderboard: {
+      finops_monthly_snapshots: {
         Row: {
-          avatar_url: string | null;
-          badges: Json | null;
-          employee_id: string | null;
-          employee_name: string;
+          ai_analyses: number;
+          ai_usd: number;
+          company_id: string;
+          cost_per_employee_usd: number;
+          edge_invocations: number;
+          edge_usd: number;
+          generated_at: string;
+          generated_by: string | null;
+          headcount: number;
           id: string;
-          level: number | null;
-          points: number | null;
-          updated_at: string | null;
+          period_start: string;
+          storage_bytes: number;
+          storage_usd: number;
+          total_usd: number;
         };
+        ComputedFields: never;
         Insert: {
-          avatar_url?: string | null;
-          badges?: Json | null;
-          employee_id?: string | null;
-          employee_name: string;
+          ai_analyses?: number;
+          ai_usd?: number;
+          company_id: string;
+          cost_per_employee_usd?: number;
+          edge_invocations?: number;
+          edge_usd?: number;
+          generated_at?: string;
+          generated_by?: string | null;
+          headcount?: number;
           id?: string;
-          level?: number | null;
-          points?: number | null;
-          updated_at?: string | null;
+          period_start: string;
+          storage_bytes?: number;
+          storage_usd?: number;
+          total_usd?: number;
         };
         Update: {
-          avatar_url?: string | null;
-          badges?: Json | null;
-          employee_id?: string | null;
-          employee_name?: string;
+          ai_analyses?: number;
+          ai_usd?: number;
+          company_id?: string;
+          cost_per_employee_usd?: number;
+          edge_invocations?: number;
+          edge_usd?: number;
+          generated_at?: string;
+          generated_by?: string | null;
+          headcount?: number;
           id?: string;
-          level?: number | null;
-          points?: number | null;
-          updated_at?: string | null;
+          period_start?: string;
+          storage_bytes?: number;
+          storage_usd?: number;
+          total_usd?: number;
         };
         Relationships: [
           {
-            foreignKeyName: "gamification_leaderboard_employee_id_fkey";
-            columns: ["employee_id"];
+            foreignKeyName: "finops_monthly_snapshots_company_id_fkey";
+            columns: ["company_id"];
             isOneToOne: false;
-            referencedRelation: "employees";
+            referencedRelation: "companies";
             referencedColumns: ["id"];
           },
         ];
+      };
+      focus_settings: {
+        Row: {
+          company_id: string;
+          created_at: string;
+          focus_min_block_seconds: number;
+          focus_min_break_seconds: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_id: string;
+          created_at?: string;
+          focus_min_block_seconds?: number;
+          focus_min_break_seconds?: number;
+          updated_at?: string;
+        };
+        Update: {
+          company_id?: string;
+          created_at?: string;
+          focus_min_block_seconds?: number;
+          focus_min_break_seconds?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "focus_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: true;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      fonte_sync_runs: {
+        Row: {
+          detalhes: Json | null;
+          entidade: string;
+          erro: string | null;
+          finalizado_em: string | null;
+          fonte: string;
+          id: string;
+          iniciado_em: string;
+          registros_gravados: number;
+          registros_ignorados: number;
+          registros_lidos: number;
+          status: string;
+          watermark: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          detalhes?: Json | null;
+          entidade: string;
+          erro?: string | null;
+          finalizado_em?: string | null;
+          fonte: string;
+          id?: string;
+          iniciado_em?: string;
+          registros_gravados?: number;
+          registros_ignorados?: number;
+          registros_lidos?: number;
+          status?: string;
+          watermark?: string | null;
+        };
+        Update: {
+          detalhes?: Json | null;
+          entidade?: string;
+          erro?: string | null;
+          finalizado_em?: string | null;
+          fonte?: string;
+          id?: string;
+          iniciado_em?: string;
+          registros_gravados?: number;
+          registros_ignorados?: number;
+          registros_lidos?: number;
+          status?: string;
+          watermark?: string | null;
+        };
+        Relationships: [];
       };
       geo_blocking_settings: {
         Row: {
@@ -2851,6 +4422,7 @@ export type Database = {
           mode: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           block_proxy?: boolean;
           block_tor?: boolean;
@@ -2889,6 +4461,7 @@ export type Database = {
           region: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           block_type?: string;
           country_code: string;
@@ -2928,6 +4501,7 @@ export type Database = {
           location: Json | null;
           occurred_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string | null;
           device_id: string;
@@ -2958,6 +4532,7 @@ export type Database = {
           is_inside: boolean;
           last_checked: string | null;
         };
+        ComputedFields: never;
         Insert: {
           device_id: string;
           employee_id: string;
@@ -2977,6 +4552,7 @@ export type Database = {
       geofence_violations: {
         Row: {
           action_taken: string | null;
+          company_id: string | null;
           created_at: string;
           detected_address: string | null;
           device: string | null;
@@ -2987,8 +4563,10 @@ export type Database = {
           longitude: number;
           nearest_geofence_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           action_taken?: string | null;
+          company_id?: string | null;
           created_at?: string;
           detected_address?: string | null;
           device?: string | null;
@@ -3001,6 +4579,7 @@ export type Database = {
         };
         Update: {
           action_taken?: string | null;
+          company_id?: string | null;
           created_at?: string;
           detected_address?: string | null;
           device?: string | null;
@@ -3012,6 +4591,13 @@ export type Database = {
           nearest_geofence_id?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: "geofence_violations_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "geofence_violations_nearest_geofence_id_fkey";
             columns: ["nearest_geofence_id"];
@@ -3042,6 +4628,7 @@ export type Database = {
           type: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           address?: string | null;
           color?: string | null;
@@ -3103,6 +4690,7 @@ export type Database = {
           metadata: Json | null;
           technique_id: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id?: string | null;
           confidence?: number;
@@ -3154,6 +4742,7 @@ export type Database = {
           target_ids: string[] | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           applies_to?: string;
           created_at?: string;
@@ -3199,6 +4788,7 @@ export type Database = {
           updated_at: string;
           updated_by: string | null;
         };
+        ComputedFields: never;
         Insert: {
           access_level?: string;
           active_hours_end?: string | null;
@@ -3247,6 +4837,7 @@ export type Database = {
           recorded_at: string;
           window_title: string | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           created_at?: string;
@@ -3288,6 +4879,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3312,7 +4904,15 @@ export type Database = {
           keystrokes_count?: number;
           recorded_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "keystroke_logs_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       keystroke_logs_partitioned: {
         Row: {
@@ -3326,6 +4926,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3362,6 +4963,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3398,6 +5000,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3434,6 +5037,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3470,6 +5074,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3506,6 +5111,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3542,6 +5148,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3578,6 +5185,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3614,6 +5222,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3650,6 +5259,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3686,6 +5296,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3722,6 +5333,7 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3758,6 +5370,266 @@ export type Database = {
           keystrokes_count: number;
           recorded_at: string;
         };
+        ComputedFields: never;
+        Insert: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Update: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      keystroke_logs_partitioned_2026_12: {
+        Row: {
+          active_time_seconds: number;
+          app_name: string | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          idle_time_seconds: number;
+          keystrokes_count: number;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Update: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      keystroke_logs_partitioned_2027_01: {
+        Row: {
+          active_time_seconds: number;
+          app_name: string | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          idle_time_seconds: number;
+          keystrokes_count: number;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Update: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      keystroke_logs_partitioned_2027_02: {
+        Row: {
+          active_time_seconds: number;
+          app_name: string | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          idle_time_seconds: number;
+          keystrokes_count: number;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Update: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      keystroke_logs_partitioned_2027_03: {
+        Row: {
+          active_time_seconds: number;
+          app_name: string | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          idle_time_seconds: number;
+          keystrokes_count: number;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Update: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      keystroke_logs_partitioned_2027_04: {
+        Row: {
+          active_time_seconds: number;
+          app_name: string | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          idle_time_seconds: number;
+          keystrokes_count: number;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Update: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      keystroke_logs_partitioned_2027_05: {
+        Row: {
+          active_time_seconds: number;
+          app_name: string | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          idle_time_seconds: number;
+          keystrokes_count: number;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Update: {
+          active_time_seconds?: number;
+          app_name?: string | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          idle_time_seconds?: number;
+          keystrokes_count?: number;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      keystroke_logs_partitioned_2027_06: {
+        Row: {
+          active_time_seconds: number;
+          app_name: string | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          idle_time_seconds: number;
+          keystrokes_count: number;
+          recorded_at: string;
+        };
+        ComputedFields: never;
         Insert: {
           active_time_seconds?: number;
           app_name?: string | null;
@@ -3788,15 +5660,16 @@ export type Database = {
           created_at: string;
           event: string;
           id: string;
-          payload: Json;
+          payload: NonNullable<Json>;
           session_id: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id: string;
           created_at?: string;
           event: string;
           id?: string;
-          payload?: Json;
+          payload?: NonNullable<Json>;
           session_id: string;
         };
         Update: {
@@ -3804,7 +5677,7 @@ export type Database = {
           created_at?: string;
           event?: string;
           id?: string;
-          payload?: Json;
+          payload?: NonNullable<Json>;
           session_id?: string;
         };
         Relationships: [
@@ -3844,6 +5717,7 @@ export type Database = {
           updated_at: string;
           user_agent: string | null;
         };
+        ComputedFields: never;
         Insert: {
           agent_id: string;
           company_id: string;
@@ -3911,6 +5785,7 @@ export type Database = {
           user_agent: string | null;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           device_fingerprint?: string | null;
@@ -3951,6 +5826,7 @@ export type Database = {
           updated_at: string;
           variables: string[] | null;
         };
+        ComputedFields: never;
         Insert: {
           body: string;
           channel?: string;
@@ -3994,6 +5870,7 @@ export type Database = {
           tactic: string;
           url: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           description?: string | null;
@@ -4030,6 +5907,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4080,6 +5958,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4122,6 +6001,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4164,6 +6044,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4206,6 +6087,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4248,6 +6130,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4290,6 +6173,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4332,6 +6216,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4374,6 +6259,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4416,6 +6302,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4458,6 +6345,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4500,6 +6388,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4542,6 +6431,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4584,6 +6474,308 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string;
         };
+        ComputedFields: never;
+        Insert: {
+          activity_type: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Update: {
+          activity_type?: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name?: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      mobile_activity_logs_partitioned_2026_12: {
+        Row: {
+          activity_type: string;
+          app_name: string | null;
+          created_at: string;
+          device_id: string | null;
+          duration_seconds: number | null;
+          employee_name: string;
+          id: string;
+          latitude: number | null;
+          longitude: number | null;
+          metadata: Json | null;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_type: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Update: {
+          activity_type?: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name?: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      mobile_activity_logs_partitioned_2027_01: {
+        Row: {
+          activity_type: string;
+          app_name: string | null;
+          created_at: string;
+          device_id: string | null;
+          duration_seconds: number | null;
+          employee_name: string;
+          id: string;
+          latitude: number | null;
+          longitude: number | null;
+          metadata: Json | null;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_type: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Update: {
+          activity_type?: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name?: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      mobile_activity_logs_partitioned_2027_02: {
+        Row: {
+          activity_type: string;
+          app_name: string | null;
+          created_at: string;
+          device_id: string | null;
+          duration_seconds: number | null;
+          employee_name: string;
+          id: string;
+          latitude: number | null;
+          longitude: number | null;
+          metadata: Json | null;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_type: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Update: {
+          activity_type?: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name?: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      mobile_activity_logs_partitioned_2027_03: {
+        Row: {
+          activity_type: string;
+          app_name: string | null;
+          created_at: string;
+          device_id: string | null;
+          duration_seconds: number | null;
+          employee_name: string;
+          id: string;
+          latitude: number | null;
+          longitude: number | null;
+          metadata: Json | null;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_type: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Update: {
+          activity_type?: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name?: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      mobile_activity_logs_partitioned_2027_04: {
+        Row: {
+          activity_type: string;
+          app_name: string | null;
+          created_at: string;
+          device_id: string | null;
+          duration_seconds: number | null;
+          employee_name: string;
+          id: string;
+          latitude: number | null;
+          longitude: number | null;
+          metadata: Json | null;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_type: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Update: {
+          activity_type?: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name?: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      mobile_activity_logs_partitioned_2027_05: {
+        Row: {
+          activity_type: string;
+          app_name: string | null;
+          created_at: string;
+          device_id: string | null;
+          duration_seconds: number | null;
+          employee_name: string;
+          id: string;
+          latitude: number | null;
+          longitude: number | null;
+          metadata: Json | null;
+          recorded_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_type: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Update: {
+          activity_type?: string;
+          app_name?: string | null;
+          created_at?: string;
+          device_id?: string | null;
+          duration_seconds?: number | null;
+          employee_name?: string;
+          id?: string;
+          latitude?: number | null;
+          longitude?: number | null;
+          metadata?: Json | null;
+          recorded_at?: string;
+        };
+        Relationships: [];
+      };
+      mobile_activity_logs_partitioned_2027_06: {
+        Row: {
+          activity_type: string;
+          app_name: string | null;
+          created_at: string;
+          device_id: string | null;
+          duration_seconds: number | null;
+          employee_name: string;
+          id: string;
+          latitude: number | null;
+          longitude: number | null;
+          metadata: Json | null;
+          recorded_at: string;
+        };
+        ComputedFields: never;
         Insert: {
           activity_type: string;
           app_name?: string | null;
@@ -4615,6 +6807,7 @@ export type Database = {
       mobile_devices: {
         Row: {
           app_version: string | null;
+          company_id: string | null;
           created_at: string;
           device_id: string;
           device_model: string | null;
@@ -4629,8 +6822,10 @@ export type Database = {
           push_token: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           app_version?: string | null;
+          company_id?: string | null;
           created_at?: string;
           device_id: string;
           device_model?: string | null;
@@ -4647,6 +6842,7 @@ export type Database = {
         };
         Update: {
           app_version?: string | null;
+          company_id?: string | null;
           created_at?: string;
           device_id?: string;
           device_model?: string | null;
@@ -4661,34 +6857,54 @@ export type Database = {
           push_token?: string | null;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "mobile_devices_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       monitoring_settings: {
         Row: {
+          company_id: string | null;
           created_at: string;
           description: string | null;
           id: string;
           setting_key: string;
-          setting_value: Json;
+          setting_value: NonNullable<Json>;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
+          company_id?: string | null;
           created_at?: string;
           description?: string | null;
           id?: string;
           setting_key: string;
-          setting_value?: Json;
+          setting_value?: NonNullable<Json>;
           updated_at?: string;
         };
         Update: {
+          company_id?: string | null;
           created_at?: string;
           description?: string | null;
           id?: string;
           setting_key?: string;
-          setting_value?: Json;
+          setting_value?: NonNullable<Json>;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "monitoring_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       overtime_requests: {
         Row: {
@@ -4703,6 +6919,7 @@ export type Database = {
           start_time: string;
           status: string;
         };
+        ComputedFields: never;
         Insert: {
           approved_at?: string | null;
           approved_by?: string | null;
@@ -4752,6 +6969,7 @@ export type Database = {
           user_email: string;
           user_name: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -4791,6 +7009,7 @@ export type Database = {
           module: string;
           name: string;
         };
+        ComputedFields: never;
         Insert: {
           action: string;
           created_at?: string;
@@ -4809,6 +7028,88 @@ export type Database = {
         };
         Relationships: [];
       };
+      plan_change_requests: {
+        Row: {
+          admin_notes: string | null;
+          company_id: string | null;
+          created_at: string;
+          current_plan: string | null;
+          id: string;
+          notes: string | null;
+          requested_plan: string;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          status: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          admin_notes?: string | null;
+          company_id?: string | null;
+          created_at?: string;
+          current_plan?: string | null;
+          id?: string;
+          notes?: string | null;
+          requested_plan: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          status?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          admin_notes?: string | null;
+          company_id?: string | null;
+          created_at?: string;
+          current_plan?: string | null;
+          id?: string;
+          notes?: string | null;
+          requested_plan?: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          status?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "plan_change_requests_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      plan_rate_limits: {
+        Row: {
+          created_at: string;
+          endpoint: string;
+          max_requests: number;
+          plan: string;
+          updated_at: string;
+          window_seconds: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          endpoint: string;
+          max_requests: number;
+          plan: string;
+          updated_at?: string;
+          window_seconds?: number;
+        };
+        Update: {
+          created_at?: string;
+          endpoint?: string;
+          max_requests?: number;
+          plan?: string;
+          updated_at?: string;
+          window_seconds?: number;
+        };
+        Relationships: [];
+      };
       points_history: {
         Row: {
           action_type: string;
@@ -4818,6 +7119,7 @@ export type Database = {
           id: string;
           points: number;
         };
+        ComputedFields: never;
         Insert: {
           action_type: string;
           created_at?: string;
@@ -4858,6 +7160,7 @@ export type Database = {
           policy_version: string | null;
           user_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           acknowledged_at?: string;
           device_name?: string | null;
@@ -4895,6 +7198,7 @@ export type Database = {
           id: string;
           reason: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           employee_name: string;
@@ -4912,6 +7216,81 @@ export type Database = {
           reason?: string | null;
         };
         Relationships: [];
+      };
+      process_mining_settings: {
+        Row: {
+          company_id: string;
+          custo_hora: number;
+          sla_horas: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_id: string;
+          custo_hora?: number;
+          sla_horas?: number;
+          updated_at?: string;
+        };
+        Update: {
+          company_id?: string;
+          custo_hora?: number;
+          sla_horas?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "process_mining_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: true;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      product_feedback: {
+        Row: {
+          category: string;
+          company_id: string;
+          created_at: string;
+          id: string;
+          message: string | null;
+          page_path: string | null;
+          rating: number;
+          user_agent: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category?: string;
+          company_id: string;
+          created_at?: string;
+          id?: string;
+          message?: string | null;
+          page_path?: string | null;
+          rating: number;
+          user_agent?: string | null;
+          user_id: string;
+        };
+        Update: {
+          category?: string;
+          company_id?: string;
+          created_at?: string;
+          id?: string;
+          message?: string | null;
+          page_path?: string | null;
+          rating?: number;
+          user_agent?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "product_feedback_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       productivity_logs: {
         Row: {
@@ -4926,6 +7305,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           company_id?: string | null;
@@ -4950,7 +7330,15 @@ export type Database = {
           recorded_date?: string;
           unproductive_time_seconds?: number;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "productivity_logs_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       productivity_logs_partitioned: {
         Row: {
@@ -4964,6 +7352,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5000,6 +7389,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5036,6 +7426,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5072,6 +7463,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5108,6 +7500,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5144,6 +7537,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5180,6 +7574,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5216,6 +7611,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5252,6 +7648,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5288,6 +7685,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5324,6 +7722,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5360,6 +7759,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5396,6 +7796,7 @@ export type Database = {
           recorded_date: string;
           unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           apps_used?: Json | null;
           created_at?: string;
@@ -5420,75 +7821,364 @@ export type Database = {
         };
         Relationships: [];
       };
-      productivity_metrics: {
+      productivity_logs_partitioned_2026_12: {
         Row: {
-          active_minutes: number;
+          apps_used: Json | null;
           created_at: string;
-          date: string;
-          employee_id: string | null;
+          device: string | null;
+          employee_name: string;
           id: string;
-          idle_minutes: number;
-          productivity_score: number | null;
-          total_minutes: number;
+          neutral_time_seconds: number;
+          productive_time_seconds: number;
+          recorded_date: string;
+          unproductive_time_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
-          active_minutes?: number;
+          apps_used?: Json | null;
           created_at?: string;
-          date?: string;
-          employee_id?: string | null;
+          device?: string | null;
+          employee_name: string;
           id?: string;
-          idle_minutes?: number;
-          productivity_score?: number | null;
-          total_minutes?: number;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
         };
         Update: {
-          active_minutes?: number;
+          apps_used?: Json | null;
           created_at?: string;
-          date?: string;
-          employee_id?: string | null;
+          device?: string | null;
+          employee_name?: string;
           id?: string;
-          idle_minutes?: number;
-          productivity_score?: number | null;
-          total_minutes?: number;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Relationships: [];
+      };
+      productivity_logs_partitioned_2027_01: {
+        Row: {
+          apps_used: Json | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          neutral_time_seconds: number;
+          productive_time_seconds: number;
+          recorded_date: string;
+          unproductive_time_seconds: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Update: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Relationships: [];
+      };
+      productivity_logs_partitioned_2027_02: {
+        Row: {
+          apps_used: Json | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          neutral_time_seconds: number;
+          productive_time_seconds: number;
+          recorded_date: string;
+          unproductive_time_seconds: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Update: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Relationships: [];
+      };
+      productivity_logs_partitioned_2027_03: {
+        Row: {
+          apps_used: Json | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          neutral_time_seconds: number;
+          productive_time_seconds: number;
+          recorded_date: string;
+          unproductive_time_seconds: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Update: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Relationships: [];
+      };
+      productivity_logs_partitioned_2027_04: {
+        Row: {
+          apps_used: Json | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          neutral_time_seconds: number;
+          productive_time_seconds: number;
+          recorded_date: string;
+          unproductive_time_seconds: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Update: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Relationships: [];
+      };
+      productivity_logs_partitioned_2027_05: {
+        Row: {
+          apps_used: Json | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          neutral_time_seconds: number;
+          productive_time_seconds: number;
+          recorded_date: string;
+          unproductive_time_seconds: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Update: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Relationships: [];
+      };
+      productivity_logs_partitioned_2027_06: {
+        Row: {
+          apps_used: Json | null;
+          created_at: string;
+          device: string | null;
+          employee_name: string;
+          id: string;
+          neutral_time_seconds: number;
+          productive_time_seconds: number;
+          recorded_date: string;
+          unproductive_time_seconds: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Update: {
+          apps_used?: Json | null;
+          created_at?: string;
+          device?: string | null;
+          employee_name?: string;
+          id?: string;
+          neutral_time_seconds?: number;
+          productive_time_seconds?: number;
+          recorded_date?: string;
+          unproductive_time_seconds?: number;
+        };
+        Relationships: [];
+      };
+      produto_tecnicas_espelho: {
+        Row: {
+          area_maxima: string | null;
+          fonte: string;
+          id: string;
+          local_aplicacao: string | null;
+          max_cores: string | null;
+          origem_id: string;
+          prazo_dias: number | null;
+          produto_espelho_id: string | null;
+          produto_origem_id: string;
+          quantidade_minima: number | null;
+          sincronizado_em: string;
+          tecnica: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          area_maxima?: string | null;
+          fonte?: string;
+          id?: string;
+          local_aplicacao?: string | null;
+          max_cores?: string | null;
+          origem_id: string;
+          prazo_dias?: number | null;
+          produto_espelho_id?: string | null;
+          produto_origem_id: string;
+          quantidade_minima?: number | null;
+          sincronizado_em?: string;
+          tecnica: string;
+        };
+        Update: {
+          area_maxima?: string | null;
+          fonte?: string;
+          id?: string;
+          local_aplicacao?: string | null;
+          max_cores?: string | null;
+          origem_id?: string;
+          prazo_dias?: number | null;
+          produto_espelho_id?: string | null;
+          produto_origem_id?: string;
+          quantidade_minima?: number | null;
+          sincronizado_em?: string;
+          tecnica?: string;
         };
         Relationships: [
           {
-            foreignKeyName: "productivity_metrics_employee_id_fkey";
-            columns: ["employee_id"];
+            foreignKeyName: "produto_tecnicas_espelho_produto_espelho_id_fkey";
+            columns: ["produto_espelho_id"];
             isOneToOne: false;
-            referencedRelation: "employees";
+            referencedRelation: "produtos_espelho";
             referencedColumns: ["id"];
           },
         ];
       };
-      process_mining_settings: {
+      produtos_espelho: {
         Row: {
-          company_id: string;
-          custo_hora: number;
-          sla_horas: number;
-          updated_at: string;
+          ativo: boolean;
+          categoria: string | null;
+          descricao: string | null;
+          fonte: string;
+          id: string;
+          imagem_url: string | null;
+          material: string | null;
+          nome: string;
+          origem_atualizada_em: string | null;
+          origem_id: string;
+          sincronizado_em: string;
+          sku: string | null;
         };
+        ComputedFields: never;
         Insert: {
-          company_id: string;
-          custo_hora?: number;
-          sla_horas?: number;
-          updated_at?: string;
+          ativo?: boolean;
+          categoria?: string | null;
+          descricao?: string | null;
+          fonte?: string;
+          id?: string;
+          imagem_url?: string | null;
+          material?: string | null;
+          nome: string;
+          origem_atualizada_em?: string | null;
+          origem_id: string;
+          sincronizado_em?: string;
+          sku?: string | null;
         };
         Update: {
-          company_id?: string;
-          custo_hora?: number;
-          sla_horas?: number;
-          updated_at?: string;
+          ativo?: boolean;
+          categoria?: string | null;
+          descricao?: string | null;
+          fonte?: string;
+          id?: string;
+          imagem_url?: string | null;
+          material?: string | null;
+          nome?: string;
+          origem_atualizada_em?: string | null;
+          origem_id?: string;
+          sincronizado_em?: string;
+          sku?: string | null;
         };
-        Relationships: [
-          {
-            foreignKeyName: "process_mining_settings_company_id_fkey";
-            columns: ["company_id"];
-            isOneToOne: true;
-            referencedRelation: "companies";
-            referencedColumns: ["id"];
-          },
-        ];
+        Relationships: [];
       };
       profiles: {
         Row: {
@@ -5504,6 +8194,7 @@ export type Database = {
           provisioned_by: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           department?: string | null;
@@ -5530,7 +8221,15 @@ export type Database = {
           provisioned_by?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "profiles_idp_id_fkey";
+            columns: ["idp_id"];
+            isOneToOne: false;
+            referencedRelation: "sso_identity_providers";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       projects: {
         Row: {
@@ -5548,6 +8247,7 @@ export type Database = {
           status: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           budget_hours?: number | null;
           client_name?: string | null;
@@ -5593,16 +8293,17 @@ export type Database = {
           created_at: string;
           endpoint: string;
           id: string;
-          subscription: Json;
+          subscription: NonNullable<Json>;
           updated_at: string;
           user_agent: string | null;
           user_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           endpoint: string;
           id?: string;
-          subscription: Json;
+          subscription: NonNullable<Json>;
           updated_at?: string;
           user_agent?: string | null;
           user_id?: string | null;
@@ -5611,7 +8312,7 @@ export type Database = {
           created_at?: string;
           endpoint?: string;
           id?: string;
-          subscription?: Json;
+          subscription?: NonNullable<Json>;
           updated_at?: string;
           user_agent?: string | null;
           user_id?: string | null;
@@ -5634,6 +8335,7 @@ export type Database = {
           table_name: string | null;
           user_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           count_mode?: string | null;
           created_at?: string;
@@ -5663,162 +8365,6 @@ export type Database = {
           severity?: string;
           table_name?: string | null;
           user_id?: string | null;
-        };
-        Relationships: [];
-      };
-      backup_probes: {
-        Row: {
-          backup_taken_at: string;
-          created_at: string;
-          details: Json;
-          id: string;
-          probe_ran_at: string;
-          restored_ok: boolean;
-          rows_checked: number | null;
-          source: string;
-        };
-        Insert: {
-          backup_taken_at: string;
-          created_at: string;
-          details: Json;
-          id: string;
-          probe_ran_at: string;
-          restored_ok: boolean;
-          rows_checked?: number;
-          source: string;
-        };
-        Update: {
-          backup_taken_at: string;
-          created_at: string;
-          details: Json;
-          id: string;
-          probe_ran_at: string;
-          restored_ok: boolean;
-          rows_checked?: number;
-          source: string;
-        };
-        Relationships: [];
-      };
-      focus_settings: {
-        Row: {
-          company_id: string;
-          created_at: string;
-          focus_min_block_seconds: number;
-          focus_min_break_seconds: number;
-          updated_at: string;
-        };
-        Insert: {
-          company_id: string;
-          created_at?: string;
-          focus_min_block_seconds?: number;
-          focus_min_break_seconds?: number;
-          updated_at?: string;
-        };
-        Update: {
-          company_id?: string;
-          created_at?: string;
-          focus_min_block_seconds?: number;
-          focus_min_break_seconds?: number;
-          updated_at?: string;
-        };
-        Relationships: [];
-      };
-      dr_drills: {
-        Row: {
-          conducted_by: string | null;
-          created_at: string;
-          id: string;
-          kind: string;
-          last_write_before_failure: string | null;
-          last_write_restored: string | null;
-          notes: string | null;
-          passed: boolean | null;
-          recovered_at: string | null;
-          restore_began_at: string | null;
-          restore_finished_at: string | null;
-          rpo_minutes: number | null;
-          rto_minutes: number | null;
-          runbook_url: string | null;
-          service: string;
-          started_at: string;
-          within_rpo: boolean | null;
-          within_rto: boolean | null;
-        };
-        Insert: {
-          conducted_by?: string;
-          created_at: string;
-          id: string;
-          kind: string;
-          last_write_before_failure?: string;
-          last_write_restored?: string;
-          notes?: string;
-          passed?: boolean;
-          recovered_at?: string;
-          restore_began_at?: string;
-          restore_finished_at?: string;
-          rpo_minutes?: number;
-          rto_minutes?: number;
-          runbook_url?: string;
-          service: string;
-          started_at: string;
-          within_rpo?: boolean;
-          within_rto?: boolean;
-        };
-        Update: {
-          conducted_by?: string;
-          created_at: string;
-          id: string;
-          kind: string;
-          last_write_before_failure?: string;
-          last_write_restored?: string;
-          notes?: string;
-          passed?: boolean;
-          recovered_at?: string;
-          restore_began_at?: string;
-          restore_finished_at?: string;
-          rpo_minutes?: number;
-          rto_minutes?: number;
-          runbook_url?: string;
-          service: string;
-          started_at: string;
-          within_rpo?: boolean;
-          within_rto?: boolean;
-        };
-        Relationships: [];
-      };
-      dr_objectives: {
-        Row: {
-          created_at: string;
-          description: string | null;
-          drill_frequency_days: number;
-          id: string;
-          is_active: boolean;
-          rpo_minutes: number;
-          rto_minutes: number;
-          service: string;
-          updated_at: string;
-        };
-        Insert: {
-          created_at: string;
-          description?: string;
-          drill_frequency_days: number;
-          id: string;
-          is_active: boolean;
-          rpo_minutes: number;
-          rto_minutes: number;
-          service: string;
-          updated_at: string;
-        };
-        Update: {
-          created_at: string;
-          description?: string;
-          drill_frequency_days: number;
-          id: string;
-          is_active: boolean;
-          rpo_minutes: number;
-          rto_minutes: number;
-          service: string;
-          updated_at: string;
         };
         Relationships: [];
       };
@@ -5832,6 +8378,7 @@ export type Database = {
           threshold: number;
           window_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           alerted_at?: string;
           endpoint?: string | null;
@@ -5852,6 +8399,34 @@ export type Database = {
         };
         Relationships: [];
       };
+      rate_limit_buckets: {
+        Row: {
+          bucket_key: string;
+          bucket_start: string;
+          created_at: string;
+          endpoint: string;
+          hits: number;
+          window_seconds: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          bucket_key: string;
+          bucket_start: string;
+          created_at?: string;
+          endpoint: string;
+          hits?: number;
+          window_seconds: number;
+        };
+        Update: {
+          bucket_key?: string;
+          bucket_start?: string;
+          created_at?: string;
+          endpoint?: string;
+          hits?: number;
+          window_seconds?: number;
+        };
+        Relationships: [];
+      };
       rate_limit_logs: {
         Row: {
           created_at: string;
@@ -5862,6 +8437,7 @@ export type Database = {
           request_count: number | null;
           window_start: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           endpoint: string;
@@ -5882,44 +8458,6 @@ export type Database = {
         };
         Relationships: [];
       };
-      company_rate_limit_overrides: {
-        Row: {
-          company_id: string;
-          created_at: string;
-          endpoint: string;
-          max_requests: number;
-          note: string | null;
-          updated_at: string;
-          window_seconds: number | null;
-        };
-        Insert: {
-          company_id: string;
-          created_at?: string;
-          endpoint: string;
-          max_requests: number;
-          note?: string | null;
-          updated_at?: string;
-          window_seconds?: number | null;
-        };
-        Update: {
-          company_id?: string;
-          created_at?: string;
-          endpoint?: string;
-          max_requests?: number;
-          note?: string | null;
-          updated_at?: string;
-          window_seconds?: number | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "company_rate_limit_overrides_company_id_fkey";
-            columns: ["company_id"];
-            isOneToOne: false;
-            referencedRelation: "companies";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
       rate_limit_settings: {
         Row: {
           block_duration_seconds: number;
@@ -5932,6 +8470,7 @@ export type Database = {
           updated_at: string;
           window_seconds: number;
         };
+        ComputedFields: never;
         Insert: {
           block_duration_seconds?: number;
           company_id?: string | null;
@@ -5964,6 +8503,51 @@ export type Database = {
           },
         ];
       };
+      rate_limit_violations: {
+        Row: {
+          bucket_key: string;
+          company_id: string | null;
+          created_at: string;
+          endpoint: string;
+          hits: number;
+          id: string;
+          limit_max: number;
+          plan: string | null;
+          window_seconds: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          bucket_key: string;
+          company_id?: string | null;
+          created_at?: string;
+          endpoint: string;
+          hits: number;
+          id?: string;
+          limit_max: number;
+          plan?: string | null;
+          window_seconds: number;
+        };
+        Update: {
+          bucket_key?: string;
+          company_id?: string | null;
+          created_at?: string;
+          endpoint?: string;
+          hits?: number;
+          id?: string;
+          limit_max?: number;
+          plan?: string | null;
+          window_seconds?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "rate_limit_violations_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       recording_chunks: {
         Row: {
           app_name: string | null;
@@ -5980,6 +8564,7 @@ export type Database = {
           storage_path: string;
           window_title: string | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           company_id?: string | null;
@@ -6033,6 +8618,8 @@ export type Database = {
           chunk_count: number;
           company_id: string | null;
           consent_acknowledged: boolean;
+          consent_accepted_at: string | null;
+          consent_signer_name: string | null;
           created_at: string;
           device: string | null;
           device_id: string | null;
@@ -6049,11 +8636,14 @@ export type Database = {
           total_bytes: number;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           authorized_by?: string | null;
           chunk_count?: number;
           company_id?: string | null;
           consent_acknowledged?: boolean;
+          consent_accepted_at?: string | null;
+          consent_signer_name?: string | null;
           created_at?: string;
           device?: string | null;
           device_id?: string | null;
@@ -6075,6 +8665,8 @@ export type Database = {
           chunk_count?: number;
           company_id?: string | null;
           consent_acknowledged?: boolean;
+          consent_accepted_at?: string | null;
+          consent_signer_name?: string | null;
           created_at?: string;
           device?: string | null;
           device_id?: string | null;
@@ -6126,6 +8718,7 @@ export type Database = {
           report_id: string | null;
           status: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           error_message?: string | null;
@@ -6163,19 +8756,20 @@ export type Database = {
           event_count: number;
           generated_by: string | null;
           id: string;
-          payload: Json;
+          payload: NonNullable<Json>;
           period_label: string | null;
           report_id: string;
           report_type: string;
           signature: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id?: string | null;
           created_at?: string;
           event_count?: number;
           generated_by?: string | null;
           id?: string;
-          payload: Json;
+          payload: NonNullable<Json>;
           period_label?: string | null;
           report_id: string;
           report_type?: string;
@@ -6187,7 +8781,7 @@ export type Database = {
           event_count?: number;
           generated_by?: string | null;
           id?: string;
-          payload?: Json;
+          payload?: NonNullable<Json>;
           period_label?: string | null;
           report_id?: string;
           report_type?: string;
@@ -6207,6 +8801,7 @@ export type Database = {
           type: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           error_message?: string | null;
@@ -6243,6 +8838,7 @@ export type Database = {
           updated_at: string;
           weight: number;
         };
+        ComputedFields: never;
         Insert: {
           category?: string;
           created_at?: string;
@@ -6274,6 +8870,7 @@ export type Database = {
           permission_id: string;
           role_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -6312,6 +8909,7 @@ export type Database = {
           name: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           description?: string | null;
@@ -6334,17 +8932,18 @@ export type Database = {
         Row: {
           created_at: string;
           entity_type: string;
-          filters: Json;
+          filters: NonNullable<Json>;
           id: string;
           is_default: boolean;
           name: string;
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           entity_type: string;
-          filters?: Json;
+          filters?: NonNullable<Json>;
           id?: string;
           is_default?: boolean;
           name: string;
@@ -6354,60 +8953,12 @@ export type Database = {
         Update: {
           created_at?: string;
           entity_type?: string;
-          filters?: Json;
+          filters?: NonNullable<Json>;
           id?: string;
           is_default?: boolean;
           name?: string;
           updated_at?: string;
           user_id?: string;
-        };
-        Relationships: [];
-      };
-      scheduled_report_settings: {
-        Row: {
-          created_at: string;
-          created_by: string | null;
-          enabled: boolean;
-          id: string;
-          include_activity_summary: boolean;
-          include_productivity: boolean;
-          include_violations: boolean;
-          last_sent_at: string | null;
-          recipient_emails: string[];
-          report_type: string;
-          send_day_of_week: number | null;
-          send_time: string;
-          updated_at: string;
-        };
-        Insert: {
-          created_at?: string;
-          created_by?: string | null;
-          enabled?: boolean;
-          id?: string;
-          include_activity_summary?: boolean;
-          include_productivity?: boolean;
-          include_violations?: boolean;
-          last_sent_at?: string | null;
-          recipient_emails?: string[];
-          report_type?: string;
-          send_day_of_week?: number | null;
-          send_time?: string;
-          updated_at?: string;
-        };
-        Update: {
-          created_at?: string;
-          created_by?: string | null;
-          enabled?: boolean;
-          id?: string;
-          include_activity_summary?: boolean;
-          include_productivity?: boolean;
-          include_violations?: boolean;
-          last_sent_at?: string | null;
-          recipient_emails?: string[];
-          report_type?: string;
-          send_day_of_week?: number | null;
-          send_time?: string;
-          updated_at?: string;
         };
         Relationships: [];
       };
@@ -6427,6 +8978,7 @@ export type Database = {
           schedule: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           created_by?: string | null;
@@ -6473,6 +9025,7 @@ export type Database = {
           token_hash: string;
           token_prefix: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id: string;
           created_at?: string;
@@ -6499,112 +9052,15 @@ export type Database = {
           token_hash?: string;
           token_prefix?: string;
         };
-        Relationships: [];
-      };
-      sso_group_role_mappings: {
-        Row: {
-          app_role: Database["public"]["Enums"]["app_role"];
-          company_id: string;
-          company_role: string | null;
-          created_at: string;
-          id: string;
-          idp_group: string;
-          provider_id: string;
-        };
-        Insert: {
-          app_role?: Database["public"]["Enums"]["app_role"];
-          company_id: string;
-          company_role?: string | null;
-          created_at?: string;
-          id?: string;
-          idp_group: string;
-          provider_id: string;
-        };
-        Update: {
-          app_role?: Database["public"]["Enums"]["app_role"];
-          company_id?: string;
-          company_role?: string | null;
-          created_at?: string;
-          id?: string;
-          idp_group?: string;
-          provider_id?: string;
-        };
-        Relationships: [];
-      };
-      sso_identity_providers: {
-        Row: {
-          acs_url: string | null;
-          attribute_mapping: Json;
-          auto_provision: boolean;
-          client_id: string | null;
-          client_secret_ref: string | null;
-          company_id: string;
-          created_at: string;
-          created_by: string | null;
-          default_company_role: string | null;
-          default_role: string;
-          domains: string[];
-          entity_id: string | null;
-          id: string;
-          idp_certificate: string | null;
-          idp_metadata_url: string | null;
-          idp_metadata_xml: string | null;
-          is_active: boolean;
-          issuer_url: string | null;
-          name: string;
-          protocol: string;
-          scopes: string;
-          updated_at: string;
-        };
-        Insert: {
-          acs_url?: string | null;
-          attribute_mapping?: Json;
-          auto_provision?: boolean;
-          client_id?: string | null;
-          client_secret_ref?: string | null;
-          company_id: string;
-          created_at?: string;
-          created_by?: string | null;
-          default_company_role?: string | null;
-          default_role?: string;
-          domains?: string[];
-          entity_id?: string | null;
-          id?: string;
-          idp_certificate?: string | null;
-          idp_metadata_url?: string | null;
-          idp_metadata_xml?: string | null;
-          is_active?: boolean;
-          issuer_url?: string | null;
-          name: string;
-          protocol: string;
-          scopes?: string;
-          updated_at?: string;
-        };
-        Update: {
-          acs_url?: string | null;
-          attribute_mapping?: Json;
-          auto_provision?: boolean;
-          client_id?: string | null;
-          client_secret_ref?: string | null;
-          company_id?: string;
-          created_at?: string;
-          created_by?: string | null;
-          default_company_role?: string | null;
-          default_role?: string;
-          domains?: string[];
-          entity_id?: string | null;
-          id?: string;
-          idp_certificate?: string | null;
-          idp_metadata_url?: string | null;
-          idp_metadata_xml?: string | null;
-          is_active?: boolean;
-          issuer_url?: string | null;
-          name?: string;
-          protocol?: string;
-          scopes?: string;
-          updated_at?: string;
-        };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "scim_tokens_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       screen_captures: {
         Row: {
@@ -6612,59 +9068,83 @@ export type Database = {
           capture_url: string;
           captured_at: string;
           company_id: string | null;
+          content_hash: string | null;
           created_at: string;
           device: string | null;
+          dlp_unverified: boolean;
           employee_name: string;
           extracted_text: string | null;
           id: string;
+          ocr_cloud_ms: number | null;
+          ocr_cloud_reason: string | null;
+          ocr_ms: number | null;
           ocr_processed_at: string | null;
-          window_title: string | null;
+          original_hash: string | null;
           privacy_mode: string;
           redacted: boolean;
           redaction_classifiers: string[];
           redaction_regions: number;
           watermark_id: string | null;
-          content_hash: string | null;
+          window_title: string | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           capture_url: string;
           captured_at?: string;
           company_id?: string | null;
+          content_hash?: string | null;
           created_at?: string;
           device?: string | null;
+          dlp_unverified?: boolean;
           employee_name: string;
           extracted_text?: string | null;
           id?: string;
+          ocr_cloud_ms?: number | null;
+          ocr_cloud_reason?: string | null;
+          ocr_ms?: number | null;
           ocr_processed_at?: string | null;
-          window_title?: string | null;
+          original_hash?: string | null;
           privacy_mode?: string;
           redacted?: boolean;
           redaction_classifiers?: string[];
           redaction_regions?: number;
           watermark_id?: string | null;
-          content_hash?: string | null;
+          window_title?: string | null;
         };
         Update: {
           app_name?: string | null;
           capture_url?: string;
           captured_at?: string;
           company_id?: string | null;
+          content_hash?: string | null;
           created_at?: string;
           device?: string | null;
+          dlp_unverified?: boolean;
           employee_name?: string;
           extracted_text?: string | null;
           id?: string;
+          ocr_cloud_ms?: number | null;
+          ocr_cloud_reason?: string | null;
+          ocr_ms?: number | null;
           ocr_processed_at?: string | null;
-          window_title?: string | null;
+          original_hash?: string | null;
           privacy_mode?: string;
           redacted?: boolean;
           redaction_classifiers?: string[];
           redaction_regions?: number;
           watermark_id?: string | null;
-          content_hash?: string | null;
+          window_title?: string | null;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "screen_captures_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       security_policies: {
         Row: {
@@ -6677,6 +9157,7 @@ export type Database = {
           name: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           category: string;
           company_id?: string | null;
@@ -6737,6 +9218,7 @@ export type Database = {
           status: string;
           violation_type: string;
         };
+        ComputedFields: never;
         Insert: {
           assigned_to?: string | null;
           company_id?: string | null;
@@ -6813,6 +9295,7 @@ export type Database = {
           keyword: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -6842,6 +9325,7 @@ export type Database = {
           session_date: string;
           window_title: string | null;
         };
+        ComputedFields: never;
         Insert: {
           app_name?: string | null;
           created_at?: string;
@@ -6881,6 +9365,7 @@ export type Database = {
           user_email: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           action: string;
           created_at?: string;
@@ -6910,7 +9395,7 @@ export type Database = {
       siem_connectors: {
         Row: {
           company_id: string | null;
-          config: Json;
+          config: NonNullable<Json>;
           connector_type: Database["public"]["Enums"]["siem_connector_type"];
           consecutive_failures: number;
           created_at: string;
@@ -6930,9 +9415,10 @@ export type Database = {
           timeout_ms: number;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id?: string | null;
-          config?: Json;
+          config?: NonNullable<Json>;
           connector_type: Database["public"]["Enums"]["siem_connector_type"];
           consecutive_failures?: number;
           created_at?: string;
@@ -6954,7 +9440,7 @@ export type Database = {
         };
         Update: {
           company_id?: string | null;
-          config?: Json;
+          config?: NonNullable<Json>;
           connector_type?: Database["public"]["Enums"]["siem_connector_type"];
           consecutive_failures?: number;
           created_at?: string;
@@ -6998,6 +9484,7 @@ export type Database = {
           response_excerpt: string | null;
           status: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id?: string | null;
           connector_id: string;
@@ -7044,12 +9531,13 @@ export type Database = {
           id: string;
           last_error: string | null;
           next_retry_at: string;
-          payload: Json;
+          payload: NonNullable<Json>;
           sent_at: string | null;
           source_id: string | null;
           source_table: string | null;
           status: Database["public"]["Enums"]["siem_outbox_status"];
         };
+        ComputedFields: never;
         Insert: {
           attempts?: number;
           company_id?: string | null;
@@ -7059,7 +9547,7 @@ export type Database = {
           id?: string;
           last_error?: string | null;
           next_retry_at?: string;
-          payload: Json;
+          payload: NonNullable<Json>;
           sent_at?: string | null;
           source_id?: string | null;
           source_table?: string | null;
@@ -7074,7 +9562,7 @@ export type Database = {
           id?: string;
           last_error?: string | null;
           next_retry_at?: string;
-          payload?: Json;
+          payload?: NonNullable<Json>;
           sent_at?: string | null;
           source_id?: string | null;
           source_table?: string | null;
@@ -7104,6 +9592,7 @@ export type Database = {
           status_code: number | null;
           success: boolean;
         };
+        ComputedFields: never;
         Insert: {
           attempts?: number;
           company_id?: string | null;
@@ -7167,6 +9656,7 @@ export type Database = {
           updated_at: string;
           webhook_url: string;
         };
+        ComputedFields: never;
         Insert: {
           auto_pause_reason?: string | null;
           auto_pause_threshold?: number;
@@ -7220,7 +9710,7 @@ export type Database = {
           attempts: number;
           created_at: string;
           event_type: string;
-          fields: Json;
+          fields: NonNullable<Json>;
           id: string;
           integration_id: string | null;
           last_error: string;
@@ -7234,11 +9724,12 @@ export type Database = {
           title: string;
           url: string | null;
         };
+        ComputedFields: never;
         Insert: {
           attempts?: number;
           created_at?: string;
           event_type: string;
-          fields?: Json;
+          fields?: NonNullable<Json>;
           id?: string;
           integration_id?: string | null;
           last_error: string;
@@ -7256,7 +9747,7 @@ export type Database = {
           attempts?: number;
           created_at?: string;
           event_type?: string;
-          fields?: Json;
+          fields?: NonNullable<Json>;
           id?: string;
           integration_id?: string | null;
           last_error?: string;
@@ -7280,6 +9771,173 @@ export type Database = {
           },
         ];
       };
+      sso_group_role_mappings: {
+        Row: {
+          app_role: Database["public"]["Enums"]["app_role"];
+          company_id: string;
+          company_role: string | null;
+          created_at: string;
+          id: string;
+          idp_group: string;
+          provider_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          app_role?: Database["public"]["Enums"]["app_role"];
+          company_id: string;
+          company_role?: string | null;
+          created_at?: string;
+          id?: string;
+          idp_group: string;
+          provider_id: string;
+        };
+        Update: {
+          app_role?: Database["public"]["Enums"]["app_role"];
+          company_id?: string;
+          company_role?: string | null;
+          created_at?: string;
+          id?: string;
+          idp_group?: string;
+          provider_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sso_group_role_mappings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sso_group_role_mappings_provider_id_fkey";
+            columns: ["provider_id"];
+            isOneToOne: false;
+            referencedRelation: "sso_identity_providers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sso_identity_providers: {
+        Row: {
+          acs_url: string | null;
+          attribute_mapping: NonNullable<Json>;
+          auto_provision: boolean;
+          client_id: string | null;
+          client_secret_ref: string | null;
+          company_id: string;
+          created_at: string;
+          created_by: string | null;
+          default_company_role: string | null;
+          default_role: string;
+          domains: string[];
+          entity_id: string | null;
+          id: string;
+          idp_certificate: string | null;
+          idp_metadata_url: string | null;
+          idp_metadata_xml: string | null;
+          is_active: boolean;
+          issuer_url: string | null;
+          name: string;
+          protocol: string;
+          scopes: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          acs_url?: string | null;
+          attribute_mapping?: NonNullable<Json>;
+          auto_provision?: boolean;
+          client_id?: string | null;
+          client_secret_ref?: string | null;
+          company_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          default_company_role?: string | null;
+          default_role?: string;
+          domains?: string[];
+          entity_id?: string | null;
+          id?: string;
+          idp_certificate?: string | null;
+          idp_metadata_url?: string | null;
+          idp_metadata_xml?: string | null;
+          is_active?: boolean;
+          issuer_url?: string | null;
+          name: string;
+          protocol: string;
+          scopes?: string;
+          updated_at?: string;
+        };
+        Update: {
+          acs_url?: string | null;
+          attribute_mapping?: NonNullable<Json>;
+          auto_provision?: boolean;
+          client_id?: string | null;
+          client_secret_ref?: string | null;
+          company_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          default_company_role?: string | null;
+          default_role?: string;
+          domains?: string[];
+          entity_id?: string | null;
+          id?: string;
+          idp_certificate?: string | null;
+          idp_metadata_url?: string | null;
+          idp_metadata_xml?: string | null;
+          is_active?: boolean;
+          issuer_url?: string | null;
+          name?: string;
+          protocol?: string;
+          scopes?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sso_identity_providers_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sso_provider_domains: {
+        Row: {
+          company_id: string;
+          created_at: string;
+          domain: string;
+          provider_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company_id: string;
+          created_at?: string;
+          domain: string;
+          provider_id: string;
+        };
+        Update: {
+          company_id?: string;
+          created_at?: string;
+          domain?: string;
+          provider_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sso_provider_domains_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sso_provider_domains_provider_id_fkey";
+            columns: ["provider_id"];
+            isOneToOne: false;
+            referencedRelation: "sso_identity_providers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       station_block_logs: {
         Row: {
           block_type: string;
@@ -7290,6 +9948,7 @@ export type Database = {
           reason: string | null;
           unblocked_at: string | null;
         };
+        ComputedFields: never;
         Insert: {
           block_type: string;
           blocked_at?: string;
@@ -7324,6 +9983,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           cancel_at_period_end?: boolean;
           company_id?: string | null;
@@ -7371,6 +10031,7 @@ export type Database = {
           status: string;
           synced_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           data?: Json | null;
@@ -7417,6 +10078,7 @@ export type Database = {
           status: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           assigned_to?: string | null;
           completed_at?: string | null;
@@ -7472,6 +10134,7 @@ export type Database = {
           role: string | null;
           team_id: string;
         };
+        ComputedFields: never;
         Insert: {
           employee_name: string;
           id?: string;
@@ -7509,6 +10172,7 @@ export type Database = {
           parent_team_id: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id?: string | null;
           created_at?: string;
@@ -7550,6 +10214,48 @@ export type Database = {
           },
         ];
       };
+      threat_intel_settings: {
+        Row: {
+          atualizado_em: string;
+          atualizado_por: string | null;
+          collection_alias: string | null;
+          collection_descricao: string | null;
+          collection_id: string;
+          compartilhamento_ativo: boolean;
+          company_id: string;
+          dias_padrao: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          atualizado_em?: string;
+          atualizado_por?: string | null;
+          collection_alias?: string | null;
+          collection_descricao?: string | null;
+          collection_id: string;
+          compartilhamento_ativo?: boolean;
+          company_id: string;
+          dias_padrao?: number;
+        };
+        Update: {
+          atualizado_em?: string;
+          atualizado_por?: string | null;
+          collection_alias?: string | null;
+          collection_descricao?: string | null;
+          collection_id?: string;
+          compartilhamento_ativo?: boolean;
+          company_id?: string;
+          dias_padrao?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "threat_intel_settings_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: true;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       time_entries: {
         Row: {
           break_minutes: number | null;
@@ -7567,6 +10273,7 @@ export type Database = {
           task_id: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           break_minutes?: number | null;
           clock_in?: string;
@@ -7641,6 +10348,7 @@ export type Database = {
           total_hours: number | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           approved_at?: string | null;
           approved_by?: string | null;
@@ -7693,6 +10401,7 @@ export type Database = {
           role: string | null;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id: string;
           created_at?: string;
@@ -7733,6 +10442,7 @@ export type Database = {
           user_agent: string | null;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           browser_name?: string | null;
           created_at?: string;
@@ -7772,7 +10482,7 @@ export type Database = {
           company_id: string | null;
           created_at: string;
           employee_id: string;
-          factors: Json;
+          factors: NonNullable<Json>;
           hst_score: number | null;
           id: string;
           level: string;
@@ -7782,13 +10492,14 @@ export type Database = {
           shadow_mode: boolean;
           z_score_max: number | null;
         };
+        ComputedFields: never;
         Insert: {
           alert_triggered?: boolean;
           calculated_at?: string;
           company_id?: string | null;
           created_at?: string;
           employee_id: string;
-          factors?: Json;
+          factors?: NonNullable<Json>;
           hst_score?: number | null;
           id?: string;
           level?: string;
@@ -7804,7 +10515,7 @@ export type Database = {
           company_id?: string | null;
           created_at?: string;
           employee_id?: string;
-          factors?: Json;
+          factors?: NonNullable<Json>;
           hst_score?: number | null;
           id?: string;
           level?: string;
@@ -7838,6 +10549,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"];
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -7863,6 +10575,7 @@ export type Database = {
           location: string | null;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           browser?: string | null;
           created_at?: string;
@@ -7896,6 +10609,7 @@ export type Database = {
           user_id: string;
           violation_id: string;
         };
+        ComputedFields: never;
         Insert: {
           action_type: string;
           created_at?: string;
@@ -7948,6 +10662,7 @@ export type Database = {
           user_id: string;
           violation_id: string;
         };
+        ComputedFields: never;
         Insert: {
           attachments?: Json | null;
           comment_type?: string;
@@ -8014,6 +10729,7 @@ export type Database = {
           updated_at: string;
           violation_id: string;
         };
+        ComputedFields: never;
         Insert: {
           category: string;
           company_id: string;
@@ -8093,6 +10809,7 @@ export type Database = {
           severity: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           company_id?: string | null;
           created_at?: string;
@@ -8140,6 +10857,7 @@ export type Database = {
           type: string;
           user_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           challenge: string;
           created_at?: string;
@@ -8171,6 +10889,7 @@ export type Database = {
           transports: string[] | null;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           counter?: number;
           created_at?: string;
@@ -8205,12 +10924,13 @@ export type Database = {
           error_message: string | null;
           event_type: string;
           id: string;
-          payload: Json;
+          payload: NonNullable<Json>;
           response_body: string | null;
           response_code: number | null;
           status: string;
           webhook_id: string;
         };
+        ComputedFields: never;
         Insert: {
           attempt_number?: number;
           created_at?: string;
@@ -8218,7 +10938,7 @@ export type Database = {
           error_message?: string | null;
           event_type: string;
           id?: string;
-          payload: Json;
+          payload: NonNullable<Json>;
           response_body?: string | null;
           response_code?: number | null;
           status?: string;
@@ -8231,7 +10951,7 @@ export type Database = {
           error_message?: string | null;
           event_type?: string;
           id?: string;
-          payload?: Json;
+          payload?: NonNullable<Json>;
           response_body?: string | null;
           response_code?: number | null;
           status?: string;
@@ -8249,6 +10969,7 @@ export type Database = {
       };
       webhooks: {
         Row: {
+          company_id: string | null;
           created_at: string;
           created_by: string | null;
           events: string[];
@@ -8265,7 +10986,9 @@ export type Database = {
           updated_at: string;
           url: string;
         };
+        ComputedFields: never;
         Insert: {
+          company_id?: string | null;
           created_at?: string;
           created_by?: string | null;
           events?: string[];
@@ -8283,6 +11006,7 @@ export type Database = {
           url: string;
         };
         Update: {
+          company_id?: string | null;
           created_at?: string;
           created_by?: string | null;
           events?: string[];
@@ -8299,7 +11023,15 @@ export type Database = {
           updated_at?: string;
           url?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "webhooks_company_id_fkey";
+            columns: ["company_id"];
+            isOneToOne: false;
+            referencedRelation: "companies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       whatsapp_config: {
         Row: {
@@ -8316,6 +11048,7 @@ export type Database = {
           updated_at: string;
           webhook_verify_token: string | null;
         };
+        ComputedFields: never;
         Insert: {
           access_token?: string | null;
           business_account_id?: string | null;
@@ -8358,6 +11091,7 @@ export type Database = {
           violation_id: string | null;
           whatsapp_message_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           error_message?: string | null;
@@ -8411,6 +11145,7 @@ export type Database = {
           recipient_numbers: string[] | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           created_by?: string | null;
@@ -8439,50 +11174,6 @@ export type Database = {
         };
         Relationships: [];
       };
-      whatsapp_settings: {
-        Row: {
-          access_token: string | null;
-          business_account_id: string | null;
-          company_id: string | null;
-          created_at: string;
-          id: string;
-          is_active: boolean;
-          phone_number_id: string | null;
-          updated_at: string;
-          webhook_verify_token: string | null;
-        };
-        Insert: {
-          access_token?: string | null;
-          business_account_id?: string | null;
-          company_id?: string | null;
-          created_at?: string;
-          id?: string;
-          is_active?: boolean;
-          phone_number_id?: string | null;
-          updated_at?: string;
-          webhook_verify_token?: string | null;
-        };
-        Update: {
-          access_token?: string | null;
-          business_account_id?: string | null;
-          company_id?: string | null;
-          created_at?: string;
-          id?: string;
-          is_active?: boolean;
-          phone_number_id?: string | null;
-          updated_at?: string;
-          webhook_verify_token?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "whatsapp_settings_company_id_fkey";
-            columns: ["company_id"];
-            isOneToOne: false;
-            referencedRelation: "companies";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
       whatsapp_templates: {
         Row: {
           body: string | null;
@@ -8495,6 +11186,7 @@ export type Database = {
           template_id: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           body?: string | null;
           category?: string | null;
@@ -8532,6 +11224,7 @@ export type Database = {
           ip_address: string;
           is_active: boolean;
         };
+        ComputedFields: never;
         Insert: {
           allowed_endpoints?: string[] | null;
           bypass_auth?: boolean;
@@ -8576,6 +11269,7 @@ export type Database = {
           updated_at: string;
           work_days: number[];
         };
+        ComputedFields: never;
         Insert: {
           allow_overtime?: boolean;
           auto_block_enabled?: boolean;
@@ -8620,35 +11314,6 @@ export type Database = {
           },
         ];
       };
-      benchmark_settings: {
-        Row: {
-          company_id: string;
-          janela_dias: number;
-          minimo_registros: number;
-          updated_at: string;
-        };
-        Insert: {
-          company_id: string;
-          janela_dias?: number;
-          minimo_registros?: number;
-          updated_at?: string;
-        };
-        Update: {
-          company_id?: string;
-          janela_dias?: number;
-          minimo_registros?: number;
-          updated_at?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "benchmark_settings_company_id_fkey";
-            columns: ["company_id"];
-            isOneToOne: true;
-            referencedRelation: "companies";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
     };
     Views: {
       activities: {
@@ -8662,6 +11327,7 @@ export type Database = {
           id: string | null;
           productivity_score: number | null;
         };
+        ComputedFields: never;
         Insert: {
           activity_type?: string | null;
           created_at?: string | null;
@@ -8699,6 +11365,7 @@ export type Database = {
           x_position: number | null;
           y_position: number | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       all_keystroke_logs: {
@@ -8713,6 +11380,7 @@ export type Database = {
           keystrokes_count: number | null;
           recorded_at: string | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       all_mobile_activity_logs: {
@@ -8729,6 +11397,7 @@ export type Database = {
           metadata: Json | null;
           recorded_at: string | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       all_productivity_logs: {
@@ -8743,37 +11412,7 @@ export type Database = {
           recorded_date: string | null;
           unproductive_time_seconds: number | null;
         };
-        Relationships: [];
-      };
-      latest_versions: {
-        Row: {
-          change_summary: string | null;
-          changed_at: string | null;
-          changed_by: string | null;
-          data: Json | null;
-          entity_id: string | null;
-          entity_type: string | null;
-          id: string | null;
-          version_number: number | null;
-        };
-        Relationships: [];
-      };
-      recent_activities: {
-        Row: {
-          activity_type: string | null;
-          changes: Json | null;
-          created_at: string | null;
-          description: string | null;
-          entity_id: string | null;
-          entity_type: string | null;
-          id: string | null;
-          ip_address: unknown;
-          metadata: Json | null;
-          user_agent: string | null;
-          user_email: string | null;
-          user_id: string | null;
-          user_name: string | null;
-        };
+        ComputedFields: never;
         Relationships: [];
       };
       slack_webhook_mttr: {
@@ -8786,6 +11425,7 @@ export type Database = {
           mttr_p95_seconds: number | null;
           recovery_events: number | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "slack_notification_dlq_integration_id_fkey";
@@ -8826,6 +11466,7 @@ export type Database = {
           status: string | null;
           violation_type: string | null;
         };
+        ComputedFields: never;
         Insert: {
           assigned_to?: string | null;
           company_id?: string | null;
@@ -8896,132 +11537,146 @@ export type Database = {
       };
     };
     Functions: {
-      consume_rate_limit: {
-        Args: {
-          p_bucket_key: string;
-          p_endpoint: string;
-          p_company_id?: string | null;
-          p_max_override?: number | null;
-          p_window_override?: number | null;
-        };
+      collaboration_network: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
         Returns: {
-          allowed: boolean;
-          hits: number;
-          max_requests: number;
-          remaining: number;
-          reset_at: string;
-          retry_after: number | null;
-          plan: string;
-          source: string;
+          canais: number;
+          eventos: number;
+          minutos: number;
+          pessoa_a: string;
+          pessoa_b: string;
+          provedores: string[];
+          ultima_interacao: string;
         }[];
       };
-      create_evidence_export: {
-        Args: {
-          p_title: string;
-          p_reason: string;
-          p_from_seq: number;
-          p_to_seq: number;
-          p_company_id?: string;
-          p_filter_module?: string;
-          p_filter_action?: string;
-          p_filter_entity_id?: string;
-        };
-        Returns: string;
-      };
-      evidence_manifest_for: { Args: { p_export_id: string }; Returns: string };
-      verify_evidence_export: {
-        Args: { p_export_id: string };
+      collaboration_people: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
         Returns: {
-          status: string;
-          expected_hash: string;
-          actual_hash: string;
-          items: number;
-          missing: number;
-          redacted_after: number;
-          checked_at: string;
+          eventos: number;
+          minutos: number;
+          minutos_fora_expediente: number;
+          pares: number;
+          pct_fora_expediente: number;
+          pessoa: string;
+          primeira: string;
+          provedores: string[];
+          ultima: string;
         }[];
       };
-      compute_company_finops: {
-        Args: { _company_id: string; _from?: string; _to?: string };
-        Returns: Json;
+      collaboration_purge: {
+        Args: { p_company_id?: string };
+        Returns: {
+          apagados: number;
+        }[];
       };
-      get_company_finops: {
-        Args: { _company_id: string; _from?: string; _to?: string };
-        Returns: Json;
+      collaboration_sentiment: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          cobertura: number;
+          confiavel: boolean;
+          eventos: number;
+          eventos_periodo: number;
+          media: number;
+          melhor_evento: number;
+          pessoa: string;
+          pior_evento: number;
+          tom: string;
+        }[];
       };
-      resolve_storage_region: {
-        Args: { _bucket_id?: string; _company_id: string };
-        Returns: Json;
+      collaboration_sentiment_daily: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          criticos: number;
+          dia: string;
+          eventos: number;
+          media: number;
+          tensos: number;
+        }[];
       };
-      snapshot_company_finops: {
-        Args: { _company_id: string; _period_start?: string };
+      collaboration_settings_for: {
+        Args: { _company_id: string };
+        Returns: {
+          fora_do_expediente: boolean;
+          min_eventos_por_par: number;
+          retention_days: number;
+        }[];
+      };
+      assert_company_access: { Args: { p_company_id: string }; Returns: string };
+      audit_chain_status: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          primeiro_elo: number;
+          problemas: number;
+          redigidos: number;
+          selados: number;
+          sem_selo: number;
+          ultimo_elo: number;
+        }[];
+      };
+      audit_log_content: {
+        Args: {
+          _action: string;
+          _changes: Json;
+          _created_at: string;
+          _description: string;
+          _entity_id: string;
+          _entity_name: string;
+          _entity_type: string;
+          _id: string;
+          _ip_address: unknown;
+          _module: string;
+          _new_values: Json;
+          _old_values: Json;
+          _request_id: string;
+          _severity: string;
+          _user_agent: string;
+          _user_email: string;
+          _user_id: string;
+          _user_role: string;
+        };
         Returns: string;
       };
       backup_health: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
-          source: string;
+          age_minutes: number;
           last_backup_at: string;
           last_probe_at: string;
           last_restored_ok: boolean;
-          age_minutes: number;
           rpo_minutes: number;
-          within_rpo: boolean;
+          source: string;
           status: string;
+          within_rpo: boolean;
         }[];
       };
-      dr_drill_status: {
-        Args: never;
+      benchmark_sector_series: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
         Returns: {
-          service: string;
-          rto_minutes: number;
-          rpo_minutes: number;
-          drill_frequency_days: number;
-          last_drill_at: string | null;
-          last_drill_kind: string | null;
-          last_drill_passed: boolean;
-          last_rto_minutes: number | null;
-          last_rpo_minutes: number | null;
-          days_since_drill: number | null;
-          is_overdue: boolean;
-          conformance: string;
+          colaboradores: number;
+          dia: string;
+          produtivo_pct: number;
+          setor: string;
         }[];
       };
-      record_backup_probe: {
-        Args: {
-          p_source: string;
-          p_backup_taken_at: string;
-          p_restored_ok?: boolean;
-          p_rows_checked?: number | null;
-          p_details?: Json;
-        };
-        Returns: string;
-      };
-      focus_thresholds: {
-        Args: { p_company: string };
-        Returns: { min_block_seconds: number; min_break_seconds: number }[];
-      };
-      focus_blocks_for_day: {
-        Args: { p_employee: string; p_day: string; p_company?: string | null };
+      benchmark_sectors: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
         Returns: {
-          block_start: string;
-          block_end: string;
-          duration_seconds: number;
-          active_seconds: number;
-          apps: string[] | null;
+          dias_com_registro: number;
+          headcount: number;
+          improdutivo_seg: number;
+          indice: number;
+          jornada_ativa_diaria_seg: number;
+          neutro_seg: number;
+          produtivo_pct: number;
+          produtivo_seg: number;
+          setor: string;
         }[];
       };
-      focus_daily_summary: {
-        Args: { p_day?: string; p_company?: string | null };
+      benchmark_settings_for: {
+        Args: { _company_id: string };
         Returns: {
-          employee_name: string;
-          company_id: string;
-          focus_seconds: number;
-          active_seconds: number;
-          blocks: number;
-          longest_block_seconds: number;
-          interruptions: number;
-          focus_ratio: number;
+          janela_dias: number;
+          minimo_registros: number;
         }[];
       };
       check_rate_limit: {
@@ -9034,71 +11689,149 @@ export type Database = {
         };
         Returns: Json;
       };
-      cleanup_expired_webauthn_challenges: { Args: never; Returns: number };
+      cleanup_expired_webauthn_challenges: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       cleanup_old_activity_logs: {
         Args: { p_days_to_keep?: number };
         Returns: number;
       };
-      create_scim_token: {
-        Args: { _company_id: string; _label: string; _expires_at?: string | null };
+      cleanup_old_edge_function_logs: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
+      cleanup_rate_limit_logs: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
+      cleanup_slack_dlq_old_items: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
+      company_plan: { Args: { p_company_id: string }; Returns: string };
+      compute_company_finops: {
+        Args: { _company_id: string; _from?: string; _to?: string };
         Returns: Json;
       };
-      resolve_sso_provider: { Args: { _email: string }; Returns: Json };
-      revoke_scim_token: { Args: { _token_id: string }; Returns: undefined };
-      cleanup_old_edge_function_logs: { Args: never; Returns: number };
-      cleanup_rate_limit_logs: { Args: never; Returns: number };
-      cleanup_slack_dlq_old_items: { Args: never; Returns: number };
+      consume_rate_limit: {
+        Args: {
+          p_bucket_key: string;
+          p_company_id?: string;
+          p_endpoint: string;
+          p_max_override?: number;
+          p_window_override?: number;
+        };
+        Returns: {
+          allowed: boolean;
+          hits: number;
+          max_requests: number;
+          plan: string;
+          remaining: number;
+          reset_at: string;
+          retry_after: number;
+          source: string;
+        }[];
+      };
+      create_evidence_export: {
+        Args: {
+          p_company_id?: string;
+          p_filter_action?: string;
+          p_filter_entity_id?: string;
+          p_filter_module?: string;
+          p_from_seq: number;
+          p_reason: string;
+          p_title: string;
+          p_to_seq: number;
+        };
+        Returns: string;
+      };
       create_monthly_partition: {
         Args: { p_partition_date: string; p_table_name: string };
         Returns: string;
       };
+      create_scim_token: {
+        Args: { _company_id: string; _expires_at?: string; _label: string };
+        Returns: Json;
+      };
+      dr_drill_status: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          conformance: string;
+          days_since_drill: number;
+          drill_frequency_days: number;
+          is_overdue: boolean;
+          last_drill_at: string;
+          last_drill_kind: string;
+          last_drill_passed: boolean;
+          last_rpo_minutes: number;
+          last_rto_minutes: number;
+          rpo_minutes: number;
+          rto_minutes: number;
+          service: string;
+        }[];
+      };
+      edr_resumo: {
+        Args: { p_company_id: string; p_desde: string };
+        Returns: {
+          total: number;
+          criticas: number;
+          correlacionadas: number;
+          hosts: number;
+        }[];
+      };
+      edr_violacoes_correlacionaveis: {
+        Args: { p_company_id: string; p_de: string; p_ate: string };
+        Returns: {
+          id: string;
+          device: string | null;
+          ip_address: string | null;
+          created_at: string;
+        }[];
+      };
+      evidence_manifest_for: { Args: { p_export_id: string }; Returns: string };
       exec_sql: { Args: { query: string }; Returns: Json[] };
-      process_funnel: {
-        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+      fn_vincular_contatos_espelho: {
+        Args: { p_fonte: string };
+        Returns: number;
+      };
+      fn_vincular_tecnicas_espelho: {
+        Args: { p_fonte: string };
+        Returns: number;
+      };
+      focus_blocks_for_day: {
+        Args: { p_company?: string; p_day: string; p_employee: string };
         Returns: {
-          etapa: string;
-          ordem: number;
-          incidentes: number;
-          pct_do_anterior: number;
-          media_horas_etapa: number | null;
-          p95_horas_etapa: number | null;
+          active_seconds: number;
+          apps: string[];
+          block_end: string;
+          block_start: string;
+          duration_seconds: number;
         }[];
       };
-      process_incident_paths: {
-        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+      focus_daily_summary: {
+        Args: { p_company?: string; p_day?: string };
         Returns: {
-          violation_id: string;
-          caminho: string;
-          etapas: number;
-          completa: boolean;
-          com_quebra_ordem: boolean;
-          horas_ate_notificar: number | null;
-          horas_ate_reconhecer: number | null;
-          horas_ate_resolver: number | null;
-          horas_total: number | null;
+          active_seconds: number;
+          blocks: number;
+          company_id: string;
+          employee_name: string;
+          focus_ratio: number;
+          focus_seconds: number;
+          interruptions: number;
+          longest_block_seconds: number;
         }[];
       };
-      process_mining_settings_for: {
-        Args: { _company_id: string };
-        Returns: { custo_hora: number; sla_horas: number }[];
-      };
-      process_risk_alerts: {
-        Args: { p_company_id: string; p_de?: string; p_ate?: string };
-        Returns: { codigo: string; descricao: string; afetados: number; ordem: number }[];
-      };
-      process_roi: {
-        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+      focus_thresholds: {
+        Args: { p_company: string };
         Returns: {
-          incidentes: number;
-          incidentes_resolvidos: number;
-          horas_economizadas: number;
-          valor_economizado: number;
-          custo_hora: number;
-          sla_horas: number;
-          dentro_do_sla: number;
-          pct_dentro_do_sla: number | null;
-          horas_por_incidente: number;
+          min_block_seconds: number;
+          min_break_seconds: number;
         }[];
+      };
+      get_company_finops: {
+        Args: { _company_id: string; _from?: string; _to?: string };
+        Returns: Json;
       };
       get_geo_blocking_info: { Args: { p_country_code: string }; Returns: Json };
       get_ip_whitelist_info: { Args: { p_ip_address: string }; Returns: Json };
@@ -9119,6 +11852,7 @@ export type Database = {
         Args: { p_ip_address: string };
         Returns: boolean;
       };
+      is_company_admin: { Args: { _company_id: string }; Returns: boolean };
       is_country_blocked: { Args: { p_country_code: string }; Returns: boolean };
       is_ip_blocked: { Args: { p_ip_address: string }; Returns: boolean };
       is_ip_whitelisted: { Args: { p_ip_address: string }; Returns: boolean };
@@ -9133,52 +11867,161 @@ export type Database = {
         };
         Returns: string;
       };
+      log_rate_limit_violation: {
+        Args: {
+          p_bucket_key: string;
+          p_company_id?: string;
+          p_endpoint: string;
+          p_hits?: number;
+          p_limit_max?: number;
+          p_plan?: string;
+          p_window_seconds?: number;
+        };
+        Returns: undefined;
+      };
       my_policy_acknowledgment_status: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           has_acknowledged_today: boolean;
           is_exempt: boolean;
           last_acknowledged_at: string;
         }[];
       };
-      record_violation_action: {
+      process_funnel: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          etapa: string;
+          incidentes: number;
+          media_horas_etapa: number;
+          ordem: number;
+          p95_horas_etapa: number;
+          pct_do_anterior: number;
+        }[];
+      };
+      process_incident_paths: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          caminho: string;
+          com_quebra_ordem: boolean;
+          completa: boolean;
+          etapas: number;
+          horas_ate_notificar: number;
+          horas_ate_reconhecer: number;
+          horas_ate_resolver: number;
+          horas_total: number;
+          violation_id: string;
+        }[];
+      };
+      process_mining_settings_for: {
+        Args: { _company_id: string };
+        Returns: {
+          custo_hora: number;
+          sla_horas: number;
+        }[];
+      };
+      process_risk_alerts: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          afetados: number;
+          codigo: string;
+          descricao: string;
+          ordem: number;
+        }[];
+      };
+      process_roi: {
+        Args: { p_ate?: string; p_company_id: string; p_de?: string };
+        Returns: {
+          custo_hora: number;
+          dentro_do_sla: number;
+          horas_economizadas: number;
+          horas_por_incidente: number;
+          incidentes: number;
+          incidentes_resolvidos: number;
+          pct_dentro_do_sla: number;
+          sla_horas: number;
+          valor_economizado: number;
+        }[];
+      };
+      record_backup_probe: {
         Args: {
-          p_action_type: string;
-          p_notes?: string;
-          p_violation_id: string;
+          p_backup_taken_at: string;
+          p_details?: Json;
+          p_restored_ok?: boolean;
+          p_rows_checked?: number;
+          p_source: string;
         };
         Returns: string;
+      };
+      redact_audit_log_pii: {
+        Args: { _id: string; _reason: string };
+        Returns: undefined;
+      };
+      resolve_rate_limit: {
+        Args: { p_company_id: string; p_endpoint: string };
+        Returns: {
+          max_requests: number;
+          plan: string;
+          source: string;
+          window_seconds: number;
+        }[];
+      };
+      resolve_sso_provider: { Args: { _email: string }; Returns: Json };
+      resolve_storage_region: {
+        Args: { _bucket_id?: string; _company_id: string };
+        Returns: Json;
+      };
+      revoke_scim_token: { Args: { _token_id: string }; Returns: undefined };
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number };
+      show_trgm: { Args: { "": string }; Returns: string[] };
+      snapshot_company_finops: {
+        Args: { _company_id: string; _period_start?: string };
+        Returns: string;
+      };
+      threat_intel_resumo: {
+        Args: { p_ate: string; p_company_id: string; p_de: string };
+        Returns: {
+          com_host: number;
+          com_ip: number;
+          sem_observavel: number;
+          violacoes: number;
+        }[];
+      };
+      threat_intel_violacoes: {
+        Args: { p_ate: string; p_company_id: string; p_de: string };
+        Returns: {
+          created_at: string;
+          description: string | null;
+          device: string | null;
+          id: string;
+          ip_address: string | null;
+          policy_name: string | null;
+          severity: string | null;
+          violation_type: string;
+        }[];
       };
       user_in_company: {
         Args: { _company_id: string; _user_id: string };
         Returns: boolean;
       };
-      benchmark_sector_series: {
-        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+      verify_audit_chain: {
+        Args: { _from?: number; _to?: number };
         Returns: {
-          dia: string;
-          setor: string;
-          produtivo_pct: number;
-          colaboradores: number;
+          chain_seq: number;
+          id: string;
+          problema: string;
         }[];
       };
-      benchmark_sectors: {
-        Args: { p_company_id: string; p_de?: string; p_ate?: string };
+      verify_evidence_export: {
+        Args: { p_export_id: string };
         Returns: {
-          setor: string;
-          headcount: number;
-          dias_com_registro: number;
-          produtivo_seg: number;
-          improdutivo_seg: number;
-          neutro_seg: number;
-          produtivo_pct: number;
-          jornada_ativa_diaria_seg: number;
-          indice: number | null;
+          actual_hash: string;
+          checked_at: string;
+          expected_hash: string;
+          items: number;
+          missing: number;
+          redacted_after: number;
+          status: string;
         }[];
-      };
-      benchmark_settings_for: {
-        Args: { _company_id: string };
-        Returns: { janela_dias: number; minimo_registros: number }[];
       };
     };
     Enums: {

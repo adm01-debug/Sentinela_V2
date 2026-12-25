@@ -11,15 +11,14 @@ import {
   isFeatureEnabled,
   getFeatureFlags,
   subscribeFeatureFlags,
+  type FeatureFlagName,
 } from "./index";
 
 interface FeatureFlagsContextType {
-  isEnabled: (feature) => boolean;
+  isEnabled: (feature: FeatureFlagName) => boolean;
   isLoading: boolean;
 }
 const FeatureFlagsContext = createContext<FeatureFlagsContextType | null>(null);
-
-type FeatureFlagKey = Parameters<typeof isFeatureEnabled>[0];
 
 const snapshot = () => JSON.stringify(getFeatureFlags());
 
@@ -31,7 +30,7 @@ export const FeatureFlagsProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     initFeatureFlags().finally(() => setIsLoading(false));
   }, []);
-  const isEnabled = (feature) => isFeatureEnabled(feature as FeatureFlagKey);
+  const isEnabled = (feature: FeatureFlagName) => isFeatureEnabled(feature);
   return (
     <FeatureFlagsContext.Provider value={{ isEnabled, isLoading }}>
       {children}
@@ -43,7 +42,7 @@ export const useFeatureFlags = () => {
   if (!ctx) throw new Error("useFeatureFlags must be used within FeatureFlagsProvider");
   return ctx;
 };
-export const useFeature = (feature) => {
+export const useFeature = (feature: FeatureFlagName) => {
   const { isEnabled, isLoading } = useFeatureFlags();
   return { enabled: isEnabled(feature), isLoading };
 };

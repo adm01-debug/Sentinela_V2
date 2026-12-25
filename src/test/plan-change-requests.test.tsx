@@ -95,7 +95,9 @@ describe("usePlanChangeRequests", () => {
   });
 
   it("grava o pedido com empresa, plano atual e status padrão do banco", async () => {
-    results.profiles = [{ data: { company_id: "company-9" }, error: null }];
+    // O vinculo do usuario com a empresa mora em `user_companies`
+    // (`profiles` nao tem `company_id`).
+    results.user_companies = [{ data: { company_id: "company-9" }, error: null }];
     results.plan_change_requests = [
       { data: [request()], error: null },
       { data: request({ id: "req-2", company_id: "company-9" }), error: null },

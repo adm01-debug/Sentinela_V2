@@ -15,3 +15,12 @@ inventario/estado/
 # Cache de ferramenta local, nunca versionado como codigo
 .impeccable/
 .pytest_cache/
+
+# Templates Helm são Go template, não YAML válido: o prettier falha no parse.
+# A validação de verdade fica em scripts/ci/check-helm-chart.mjs (helm lint +
+# helm template) e no job `helm-chart` do CI.
+helm/templates/
+
+# Indice de contexto gerado por maquina (docs/contexto/*.json, ~9 MB). Reformatar
+# saida de gerador so cria ruido no diff e infla o baseline do format-ratchet.
+docs/contexto/

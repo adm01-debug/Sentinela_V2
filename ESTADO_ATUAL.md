@@ -22,8 +22,10 @@ estruturais**, todos verificados em runtime:
    são alimentados por constantes literais, sem qualquer caminho para dados reais. Alertas e
    atividades caem para nomes inventados ("Carlos Silva", "Ana Costa") sempre que as tabelas
    estão vazias — que é o estado atual.
-3. **O ambiente não nasce do repositório.** Não existe `supabase_migrations.schema_migrations`
-   no banco: as 102 migrations versionadas não são rastreadas. Seis funções declaradas no repo
+3. **O ambiente não nasce do repositório.** ~~Não existe `supabase_migrations.schema_migrations`
+   no banco: as 102 migrations versionadas não são rastreadas.~~ **Desatualizado** — ver item 10 da
+   tabela de pendências (`:996`) e a medição de 18/12/2026: o ledger existe com 183 linhas × 183
+   arquivos, 0 faltando e 0 extra. Seis funções declaradas no repo
    não existem no banco; duas funções vivas não estão em migration nenhuma.
 
 Além disso, **o sistema está dormente**: a última escrita em qualquer tabela de negócio foi em
@@ -503,23 +505,23 @@ expor a `service_role key`. Correção real, verificada no histórico do git.
 
 ### 6.4 Dados · `VERIFICADO`
 
-| Objeto                  |                  Repositório |                                                                                                                                                                 Banco vivo | Situação                                  |
-| ----------------------- | ---------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | ----------------------------------------- |
-| Tabelas base (`public`) | 104 declaradas em migrations |                                                                                                             **105 lógicas** (+ 49 partições + 4 tabelas-pai particionadas) | **1 faltando, 9 extras** — detalhe abaixo |
-| Views                   |                            — | **8** (`activities`, `all_click_logs`, `all_keystroke_logs`, `all_mobile_activity_logs`, `all_productivity_logs`, `recent_activities`, `slack_webhook_mttr`, `violations`) | ✅                                        |
-| Funções                 |                33 declaradas |                                                                                                                                                                     **29** | 6 faltando, 2 extras (§5.3)               |
-| Triggers                |                            — |                                                                                                                                                                     **40** | ✅                                        |
-| Políticas RLS           |                            — |                                                                                                                                                                    **388** | ✅                                        |
-| Materialized views      |                            — |                                                                                                                                                                      **0** | —                                         |
-| Migrations rastreadas   |                 102 arquivos |                                                                                                                                                     **schema inexistente** | 🔴 §5.3                                   |
+| Objeto                  |                  Repositório |                                                                                                      Banco vivo | Situação                                  |
+| ----------------------- | ---------------------------: | --------------------------------------------------------------------------------------------------------------: | ----------------------------------------- |
+| Tabelas base (`public`) | 104 declaradas em migrations |                                                  **105 lógicas** (+ 49 partições + 4 tabelas-pai particionadas) | **1 faltando, 9 extras** — detalhe abaixo |
+| Views                   |                            — | **4** (`activities`, `recent_activities`, `slack_webhook_mttr`, `violations`) — as `all_*` caíram em 22/12/2026 | ✅                                        |
+| Funções                 |                33 declaradas |                                                                                                          **29** | 6 faltando, 2 extras (§5.3)               |
+| Triggers                |                            — |                                                                                                          **40** | ✅                                        |
+| Políticas RLS           |                            — |                                                                                                         **388** | ✅                                        |
+| Materialized views      |                            — |                                                                                                           **0** | —                                         |
+| Migrations rastreadas   |                 102 arquivos |                                                                                          **schema inexistente** | 🔴 §5.3                                   |
 
-| Aspecto de dados                              | Classificação | Evidência                                                                                                                                                                                                         |
-| --------------------------------------------- | :-----------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Modelagem multi-tenant com RLS                |      ✅       | 388 políticas; `get_user_company_id`, `user_in_company` vivas; 151/154 tabelas com RLS                                                                                                                            |
-| Particionamento mensal de logs de alto volume |      🟨       | 49 partições provisionadas até 2026-12 para `click_logs`, `keystroke_logs`, `mobile_activity_logs`, `productivity_logs` — **todas com 0 registros**; função `create_monthly_partition` viva mas **sem agendador** |
-| Retenção de dados                             |      🟦       | `data_retention_policies` = 3 políticas cadastradas; **nenhum job de expurgo agendado** (§5.4) — a política não é aplicada                                                                                        |
-| Storage (3 buckets privados)                  |      🟨       | `violation-screenshots`, `acknowledgment-photos`, `session-recordings` criados em 04/08/2026 — **0 objetos em todos**                                                                                             |
-| RLS ausente em 3 tabelas                      |      🔴       | §5.6                                                                                                                                                                                                              |
+| Aspecto de dados                              | Classificação | Evidência                                                                                                                                                                                              |
+| --------------------------------------------- | :-----------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Modelagem multi-tenant com RLS                |      ✅       | 388 políticas; `get_user_company_id`, `user_in_company` vivas; 151/154 tabelas com RLS                                                                                                                 |
+| Particionamento mensal de logs de alto volume |      ✅       | **Encerrado em 22/12/2026** (migration `20261222210000`): 0 linha inserida em qualquer das 76 partições e nenhum leitor no código; 85 objetos mortos removidos. Volta a ser feito quando houver volume |
+| Retenção de dados                             |      🟦       | `data_retention_policies` = 3 políticas cadastradas; **nenhum job de expurgo agendado** (§5.4) — a política não é aplicada                                                                             |
+| Storage (3 buckets privados)                  |      🟨       | `violation-screenshots`, `acknowledgment-photos`, `session-recordings` criados em 04/08/2026 — **0 objetos em todos**                                                                                  |
+| RLS ausente em 3 tabelas                      |      🔴       | §5.6                                                                                                                                                                                                   |
 
 ### 6.5 Infraestrutura e CI
 

@@ -9,14 +9,14 @@ delas está comprovadamente funcionando por pipeline. O único caminho com actio
 
 ## Vercel (o caminho real do front)
 
-| O que                      | Valor                                                                                     |
-| -------------------------- | ----------------------------------------------------------------------------------------- |
-| Projeto                    | `sentinela-v2` (ID `prj_…`: Vercel → Settings → General, ou `mcp__Vercel__list_projects`) |
-| Team                       | `promo-brindes-2027` (ID `team_…`: Vercel → Team Settings, ou `mcp__Vercel__list_teams`)  |
-| URL                        | `https://sentinela-v2.vercel.app` (é a `homepage` registrada no GitHub)                   |
-| Framework / build / output | Vite + React 19 · `npm run build` · `dist/`                                               |
-| `vercel.json`              | **não existe no repo** — toda a configuração de build/rotas/headers está só no dashboard  |
-| MCP Vercel                 | `mcp__Vercel__*` — escrita = ação de produção                                             |
+| O que                      | Valor                                                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Projeto                    | `sentinela-v2` (ID `prj_…`: Vercel → Settings → General, ou `mcp__Vercel__list_projects`)                                          |
+| Team                       | `promo-brindes-2027` (ID `team_…`: Vercel → Team Settings, ou `mcp__Vercel__list_teams`)                                           |
+| URL                        | `https://sentinela-v2.vercel.app` (é a `homepage` registrada no GitHub)                                                            |
+| Framework / build / output | Vite + React 19 · `npm run build` · `dist/`                                                                                        |
+| `vercel.json`              | **existe** (raiz do repo): só `rewrites` `/(.*)` → `/index.html` (fallback de SPA). Build, headers e env continuam só no dashboard |
+| MCP Vercel                 | `mcp__Vercel__*` — escrita = ação de produção                                                                                      |
 
 - **O deploy real vem da integração nativa Git↔Vercel, não do workflow.** Evidência: o app
   `vercel[bot]` comenta em PR deste repo com a tabela de deployment do projeto `sentinela-v2`
@@ -70,7 +70,7 @@ falso no banco (corrigido em 02/12/2026; antes o OCR gravava o nome da variável
 | `VAPID_SUBJECT`                               | remetente do push no navegador                                                      | opcional; cai em `mailto:suporte@sentinela.app`                                                          |
 | `LOVABLE_API_KEY`                             | OCR do texto das capturas de tela (alimenta busca e DLP)                            | 503 `ocr_not_configured`; nenhuma captura é marcada como processada                                      |
 | `SLACK_WEBHOOK_URL`                           | notificação no Slack                                                                | a função reporta o motivo no corpo                                                                       |
-| `MAPBOX_PUBLIC_TOKEN` / `MAPBOX_SECRET_TOKEN` | mapa da geolocalização                                                              | 500 `Mapbox token not configured`                                                                        |
+| `MAPBOX_PUBLIC_TOKEN` / `MAPBOX_TEMPORARY_TOKEN` | mapa da geolocalização                                                       | 503 `nao_configurado`; o mapa cai no motor OSM, sem erro na tela                                         |
 | `TURN_CREDENTIALS`                            | visualização ao vivo atrás de NAT                                                   | degrada para STUN público e **reporta** o `skipped`                                                      |
 | `MCP_SECRET`                                  | acesso de agente ao banco pela `mcp-query`                                          | fecha, não abre: sem ele nada passa                                                                      |
 | `SITE_URL`, `RESEND_FROM_EMAIL`               | link e remetente nos e-mails                                                        | caem em valor padrão                                                                                     |

@@ -87,7 +87,7 @@ export function validateFlagForm(
   }
 
   const conditions = parseConditions(form.conditions);
-  if (!conditions.ok) errors.conditions = conditions.error;
+  if (!conditions.ok) errors.conditions = (conditions as { error: string }).error;
 
   return errors;
 }
@@ -142,7 +142,7 @@ export function useFeatureFlagsPage() {
   const saveMutation = useMutation({
     mutationFn: async () => {
       const conditions = parseConditions(formData.conditions);
-      if (!conditions.ok) throw new Error(conditions.error);
+      if (!conditions.ok) throw new Error((conditions as { error: string }).error);
 
       const payload = {
         name: normalizeFlagName(formData.name),

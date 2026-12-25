@@ -131,7 +131,7 @@ export function useRecordBackupProbe() {
         p_source: input.source,
         p_backup_taken_at: new Date(input.backupTakenAt).toISOString(),
         p_restored_ok: input.restoredOk,
-        p_rows_checked: null,
+        p_rows_checked: undefined,
         p_details: {},
       });
       if (error) throw error;

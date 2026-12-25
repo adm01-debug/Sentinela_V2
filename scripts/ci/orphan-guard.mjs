@@ -64,12 +64,21 @@ export function resolveSpecifier(fromFile, specifier, fileSet) {
   return null;
 }
 
+// Remove comentarios de linha e de bloco preservando as quebras de linha,
+// para o regex abaixo nao casar `from "./x"` escrito dentro de um comentario
+// (era o que mantinha `ui/toaster.tsx` como "consumido" pelo barrel).
+function stripComments(text) {
+  return text
+    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ""))
+    .replace(/(^|[^:\\])\/\/[^\n]*/g, "$1");
+}
+
 // Cobre `from "x"`, `import("x")` e o import de efeito colateral
 // `import "x"`, que nao tem clausula `from` e por isso passava batido.
 export function importSpecifiers(text) {
   const specs = [];
   const pattern = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)['"]([^'"]+)['"]/g;
-  for (const match of text.matchAll(pattern)) {
+  for (const match of stripComments(text).matchAll(pattern)) {
     specs.push(match[1]);
   }
   return specs;
@@ -124,7 +133,6 @@ export function findOrphans(root) {
   const soTeste = prod.filter((f) => !reachable.has(f) && consumedByTest.has(f)).sort();
   return { orphans, soTeste, prod, entryCount: queue.length };
 }
-
 function readBaseline(filePath) {
   if (!fs.existsSync(filePath)) return { schemaVersion: SCHEMA_VERSION, files: [] };
   const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -149,15 +157,31 @@ function main() {
 
   const baseline = readBaseline(baselinePath);
   const known = new Set(baseline.files);
-  const knownCurrent = new Set(orphans);
+  // Orfao e arquivo que so teste importa sao as duas formas de divida
+  // congelada no baseline; so sai da lista quem passou a ter consumidor de
+  // verdade.
+  const knownCurrent = new Set([...orphans, ...soTeste]);
   const added = orphans.filter((f) => !known.has(f));
-  const fixed = baseline.files.filter((f) => !knownCurrent.has(f));
+  // Quem saiu do baseline saiu por dois motivos diferentes. Dizer "agora tem
+  // consumidor" para um arquivo que foi APAGADO manda o leitor procurar um
+  // consumidor que nao existe — aconteceu com src/hooks/useSkipLinks.tsx em
+  // 18/12/2026, depois da #796.
+  const saiuDoBaseline = baseline.files.filter((f) => !knownCurrent.has(f));
+  const fixed = saiuDoBaseline.filter((f) => fs.existsSync(path.join(root, f)));
+  const apagados = saiuDoBaseline.filter((f) => !fs.existsSync(path.join(root, f)));
   // So barra o que nasceu agora: o que ja esta no baseline e divida antiga.
   const soTesteNovos = soTeste.filter((f) => !known.has(f));
 
   if (fixed.length > 0) {
     console.log(
       `${fixed.length} arquivo(s) do baseline agora tem consumidor — rode ` +
+        "`node scripts/ci/orphan-guard.mjs --update-baseline` para encolher a lista."
+    );
+  }
+
+  if (apagados.length > 0) {
+    console.log(
+      `${apagados.length} arquivo(s) do baseline nao existem mais — rode ` +
         "`node scripts/ci/orphan-guard.mjs --update-baseline` para encolher a lista."
     );
   }

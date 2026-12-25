@@ -12,6 +12,22 @@ const PAN_LIMIT = VIEW_WIDTH;
 
 const DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const OSM_COPYRIGHT_URL = "https://www.openstreetmap.org/copyright";
+export const OSM_ATTRIBUTION = { label: "OpenStreetMap", href: OSM_COPYRIGHT_URL } as const;
+export const MAPBOX_ATTRIBUTION = {
+  label: "Mapbox · OpenStreetMap",
+  href: "https://www.mapbox.com/about/maps/",
+} as const;
+
+/**
+ * Credito da fonte de tiles.
+ *
+ * O Mapbox exige o credito dele visivel quando os tiles sao dele; manter
+ * "OpenStreetMap" fixo com tiles Mapbox seria violacao de licenca.
+ */
+export interface OsmMapAttribution {
+  label: string;
+  href: string;
+}
 
 export interface OsmMapMarker {
   id: string;
@@ -22,6 +38,24 @@ export interface OsmMapMarker {
   tone?: "default" | "online" | "offline" | "activity";
 }
 
+/** Area desenhada sobre o mapa: circulo (raio em metros) ou poligono (anel GeoJSON). */
+export type OsmMapArea =
+  | {
+      id: string;
+      kind: "circle";
+      latitude: number;
+      longitude: number;
+      radiusMeters: number;
+      color?: string;
+    }
+  | {
+      id: string;
+      kind: "polygon";
+      /** Anel externo em [longitude, latitude] — mesmo formato do GeoJSON `coordinates[0]`. */
+      coordinates: number[][];
+      color?: string;
+    };
+
 interface OsmMapProps {
   markers: OsmMapMarker[];
   selectedId?: string | null;
@@ -30,6 +64,20 @@ interface OsmMapProps {
   className?: string;
   ariaLabel?: string;
   tileUrl?: string;
+  areas?: OsmMapArea[];
+  /** Credito da fonte; padrao OpenStreetMap. */
+  attribution?: OsmMapAttribution;
+  /** Clique/toque no mapa, com a coordenada geografica do ponto tocado. */
+  onMapClick?: (latitude: number, longitude: number) => void;
+  /**
+   * Centro do mapa quando nao ha marcador nem area para enquadrar.
+   *
+   * Sem isso o mapa de uma cerca nova (zero vertices) caia no "nada a mostrar"
+   * e nao havia como marcar o primeiro vertice.
+   */
+  center?: { latitude: number; longitude: number };
+  /** `true` desenha o mapa mesmo sem marcador e sem area (modo desenho). */
+  forceRender?: boolean;
 }
 
 const TONE_CLASS: Record<NonNullable<OsmMapMarker["tone"]>, string> = {
@@ -72,8 +120,55 @@ export function unprojectFromWorld(x: number, y: number, zoom: number) {
   return { latitude: (latitudeRadians * 180) / Math.PI, longitude };
 }
 
-/** Zoom que caberia todos os marcadores na viewport logica. */
-export function fitZoom(markers: OsmMapMarker[]) {
+const EARTH_RADIUS_METERS = 6378137;
+const CIRCLE_SEGMENTS = 64;
+
+/**
+ * Converte o raio em metros para deslocamento em graus. Usa a aproximacao
+ * esferica — suficiente para raios de geofence (dezenas a milhares de metros).
+ */
+export function circleToRing(
+  latitude: number,
+  longitude: number,
+  radiusMeters: number,
+  segments = CIRCLE_SEGMENTS
+): number[][] {
+  const ring: number[][] = [];
+  const latitudeRadians = (latitude * Math.PI) / 180;
+  const deltaLatitude = (radiusMeters / EARTH_RADIUS_METERS) * (180 / Math.PI);
+  const deltaLongitude =
+    (radiusMeters / EARTH_RADIUS_METERS / Math.max(Math.cos(latitudeRadians), 1e-6)) *
+    (180 / Math.PI);
+
+  for (let step = 0; step < segments; step += 1) {
+    const angle = (step / segments) * 2 * Math.PI;
+    ring.push([
+      longitude + deltaLongitude * Math.cos(angle),
+      latitude + deltaLatitude * Math.sin(angle),
+    ]);
+  }
+  return ring;
+}
+
+/** Anel de coordenadas de uma area, sempre no formato GeoJSON [lng, lat]. */
+export function areaRing(area: OsmMapArea): number[][] {
+  if (area.kind === "polygon") {
+    return area.coordinates.filter(
+      (point) =>
+        Array.isArray(point) &&
+        point.length >= 2 &&
+        isValidCoordinate(Number(point[1]), Number(point[0]))
+    );
+  }
+  if (!isValidCoordinate(area.latitude, area.longitude)) return [];
+  const radius = Number(area.radiusMeters);
+  if (!Number.isFinite(radius) || radius <= 0) return [];
+  return circleToRing(area.latitude, area.longitude, radius);
+}
+
+/** Zoom que caberia todos os marcadores na viewport logica. */ export function fitZoom(
+  markers: OsmMapMarker[]
+) {
   const valid = markers.filter((marker) => isValidCoordinate(marker.latitude, marker.longitude));
   if (valid.length < 2) return 13;
 
@@ -102,26 +197,65 @@ export function OsmMap({
   className,
   ariaLabel = "Mapa",
   tileUrl = DEFAULT_TILE_URL,
+  areas,
+  attribution = OSM_ATTRIBUTION,
+  onMapClick,
+  center: centerProp,
+  forceRender = false,
 }: OsmMapProps) {
   const validMarkers = useMemo(
     () => markers.filter((marker) => isValidCoordinate(marker.latitude, marker.longitude)),
     [markers]
   );
 
-  const [zoom, setZoom] = useState(() => zoomProp ?? fitZoom(validMarkers));
+  const renderedAreas = useMemo(
+    () =>
+      (areas ?? [])
+        .map((area) => ({ area, ring: areaRing(area) }))
+        .filter((entry) => entry.ring.length >= 3),
+    [areas]
+  );
+  const hasAreas = renderedAreas.length > 0;
+
+  const areaPoints = useMemo(
+    () =>
+      renderedAreas.flatMap(({ ring }) =>
+        ring.map((point) => ({ latitude: point[1], longitude: point[0] }))
+      ),
+    [renderedAreas]
+  );
+
+  const [zoom, setZoom] = useState(
+    () =>
+      zoomProp ??
+      fitZoom([
+        ...validMarkers,
+        ...areaPoints.map((point, index) => ({
+          id: `area-point-${index}`,
+          latitude: point.latitude,
+          longitude: point.longitude,
+          label: "",
+        })),
+      ])
+  );
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const dragRef = useRef<{ startX: number; startY: number; panX: number; panY: number } | null>(
     null
   );
 
   const center = useMemo(() => {
-    if (validMarkers.length === 0) return { latitude: -23.5505, longitude: -46.6333 };
-    const latitude =
-      validMarkers.reduce((sum, marker) => sum + marker.latitude, 0) / validMarkers.length;
-    const longitude =
-      validMarkers.reduce((sum, marker) => sum + marker.longitude, 0) / validMarkers.length;
+    if (validMarkers.length === 0 && !hasAreas) {
+      // Uma cerca nova comeca onde o formulario diz, nao em Sao Paulo fixo.
+      return centerProp ?? { latitude: -23.5505, longitude: -46.6333 };
+    }
+    const points = [
+      ...validMarkers.map((marker) => ({ latitude: marker.latitude, longitude: marker.longitude })),
+      ...areaPoints,
+    ];
+    const latitude = points.reduce((sum, point) => sum + point.latitude, 0) / points.length;
+    const longitude = points.reduce((sum, point) => sum + point.longitude, 0) / points.length;
     return { latitude, longitude };
-  }, [validMarkers]);
+  }, [validMarkers, areaPoints, hasAreas, centerProp]);
 
   const layout = useMemo(() => {
     const centerWorld = projectToWorld(center.latitude, center.longitude, zoom);
@@ -155,8 +289,18 @@ export function OsmMap({
       return { marker, left: world.x - originX, top: world.y - originY };
     });
 
-    return { tiles, positioned };
-  }, [center.latitude, center.longitude, zoom, pan, validMarkers]);
+    const positionedAreas = renderedAreas.map(({ area, ring }) => ({
+      area,
+      points: ring
+        .map((point) => {
+          const world = projectToWorld(point[1], point[0], zoom);
+          return `${world.x - originX},${world.y - originY}`;
+        })
+        .join(" "),
+    }));
+
+    return { tiles, positioned, positionedAreas };
+  }, [center.latitude, center.longitude, zoom, pan, validMarkers, renderedAreas]);
 
   const zoomBy = (delta: number) => {
     setZoom((current) => clamp(current + delta, MIN_ZOOM, MAX_ZOOM));
@@ -176,11 +320,41 @@ export function OsmMap({
     setPan({ x: nextX, y: nextY });
   };
 
+  /**
+   * Diferenca em pixels entre apertar e soltar que ainda conta como clique.
+   * Abaixo disso o usuario quis marcar um ponto; acima, arrastou o mapa.
+   */
+  const CLICK_TOLERANCE_PX = 4;
+
   const endDrag = () => {
     dragRef.current = null;
   };
 
-  if (validMarkers.length === 0) {
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    endDrag();
+    if (!drag || !onMapClick) return;
+    const moved = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+    if (moved > CLICK_TOLERANCE_PX) return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    // Mesma projecao do `layout`: o canto superior esquerdo em pixels e
+    // `origin` do mundo, entao o ponto tocado vira mundo e depois coordenada.
+    const centerWorld = projectToWorld(center.latitude, center.longitude, zoom);
+    const originX = centerWorld.x - VIEW_WIDTH / 2 - pan.x;
+    const originY = centerWorld.y - VIEW_HEIGHT / 2 - pan.y;
+    const worldX = originX + ((event.clientX - rect.left) / rect.width) * VIEW_WIDTH;
+    const worldY = originY + ((event.clientY - rect.top) / rect.height) * VIEW_HEIGHT;
+    const point = unprojectFromWorld(worldX, worldY, zoom);
+    if (!isValidCoordinate(point.latitude, point.longitude)) return;
+    onMapClick(point.latitude, point.longitude);
+  };
+
+  // Uma cerca sem ninguem dentro tem de aparecer: o vazio e "nada a mostrar",
+  // nao "nada para desenhar".
+  if (validMarkers.length === 0 && !hasAreas && !forceRender && !centerProp) {
     return (
       <div
         className={cn(
@@ -201,6 +375,7 @@ export function OsmMap({
     <div
       className={cn(
         "bg-muted relative aspect-video w-full touch-none overflow-hidden rounded-lg border",
+        onMapClick && "cursor-crosshair",
         className
       )}
       role="application"
@@ -208,7 +383,7 @@ export function OsmMap({
       data-testid="osm-map"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
-      onPointerUp={endDrag}
+      onPointerUp={handlePointerUp}
       onPointerLeave={endDrag}
     >
       {layout.tiles.map((tile) => (
@@ -231,6 +406,27 @@ export function OsmMap({
             height: `${(TILE_SIZE / VIEW_HEIGHT) * 100}%`,
           }}
         />
+      ))}
+
+      {layout.positionedAreas.map(({ area, points }) => (
+        <svg
+          key={area.id}
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          data-testid="osm-map-area"
+        >
+          <polygon
+            points={points}
+            fill={area.color ?? "currentColor"}
+            fillOpacity={0.15}
+            stroke={area.color ?? "currentColor"}
+            strokeOpacity={0.8}
+            strokeWidth={2}
+            className={area.color ? undefined : "text-primary"}
+          />
+        </svg>
       ))}
 
       {layout.positioned.map(({ marker, left, top }) => {
@@ -287,12 +483,13 @@ export function OsmMap({
       </div>
 
       <a
-        href={OSM_COPYRIGHT_URL}
+        href={attribution.href}
         target="_blank"
         rel="noreferrer"
+        data-testid="osm-map-attribution"
         className="bg-background/80 text-muted-foreground absolute right-1 bottom-1 rounded px-1 text-[10px] hover:underline"
       >
-        OpenStreetMap
+        {attribution.label}
       </a>
     </div>
   );

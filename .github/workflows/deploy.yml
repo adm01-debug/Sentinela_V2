@@ -126,6 +126,12 @@ jobs:
     needs: [migrate, deploy-functions]
     runs-on: ubuntu-latest
     steps:
+      # Necessario para saber se o commit tocou algo que a Vercel compila:
+      # `git show --name-only` precisa do commit no repositorio local.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
       - name: Confirma deployment de producao para o commit
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -134,6 +140,16 @@ jobs:
         run: |
           set -euo pipefail
           echo "Commit: $SHA"
+          # Commit que nao toca nada do que a Vercel compila nao gera deployment
+          # (a Vercel marca como "Deployment Ignored" no dashboard). Nao gerar
+          # deployment nesse caso e o comportamento correto, nao falha: sem esta
+          # saida, todo merge so-de-docs deixa a main com o Deploy vermelho
+          # (run 51411296517, commit 96a5d79b9, que mudou apenas um .md).
+          if [ -z "$(git show --pretty="" --name-only "$SHA" \
+              | grep -vE '^(docs/|.*\.md$|LICENSE$|\.github/|supabase/migrations/)' || true)" ]; then
+            echo "::notice::$SHA nao altera nada que a Vercel compila — nenhum deployment esperado."
+            exit 0
+          fi
           # A integracao Vercel <-> GitHub registra o deployment alguns segundos
           # depois do push. Este job espera ate ~6 min antes de declarar ausencia,
           # para nao falhar por corrida com a Vercel.

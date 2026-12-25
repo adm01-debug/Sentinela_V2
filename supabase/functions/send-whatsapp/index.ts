@@ -9,6 +9,7 @@ import {
   buildEvMediaBody,
   type EvolutionConfig,
 } from "../_shared/whatsapp-evolution.ts";
+import { linhaDeLog, registrarEnvios, type LinhaLog } from "../_shared/whatsappLog.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -76,6 +77,9 @@ const WhatsAppMessageSchema = z
     media_url: z.string().url().optional(),
     media_type: z.enum(["image", "document", "video", "audio"]).optional(),
     reply_to: z.string().optional(),
+    // `whatsapp_message_logs.violation_id` tem FK para `security_violations` e
+    // nunca podia ser preenchida: nenhum campo da requisicao chegava ate o log.
+    violation_id: z.string().uuid().optional(),
   })
   .refine((data) => data.template_name || data.message, {
     message: "Either template_name or message is required",
@@ -170,6 +174,7 @@ serve(async (req) => {
       message_id?: string;
       error?: string;
     }> = [];
+    const linhasDeLog: LinhaLog[] = [];
 
     // Config da integracao (banco whatsapp_config com fallback env) carregada
     // uma unica vez por request, para provider e credenciais consistentes.
@@ -322,12 +327,14 @@ serve(async (req) => {
             success: true,
             message_id: messageId,
           });
+          linhasDeLog.push(linhaDeLog(msg, { success: true, message_id: messageId }));
         } else {
           results.push({
             to: msg.to,
             success: false,
             error: "No message id returned",
           });
+          linhasDeLog.push(linhaDeLog(msg, { success: false, error: "No message id returned" }));
         }
       } catch (err) {
         const errMessage = err instanceof Error ? err.message : "Unknown error";
@@ -336,8 +343,20 @@ serve(async (req) => {
           success: false,
           error: errMessage,
         });
+        linhasDeLog.push(linhaDeLog(msg, { success: false, error: errMessage }));
       }
     }
+
+    // `whatsapp_message_logs` tinha ~480 linhas antigas e nenhum gravador: cada
+    // envio sumia do painel. Grava com service_role (a RLS da tabela so permite
+    // INSERT de admin) e nunca derruba a resposta, porque a mensagem ja saiu.
+    await registrarEnvios(
+      createClient(
+        Deno.env.get("SUPABASE_URL") ?? "",
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
+      ),
+      linhasDeLog
+    );
 
     const successCount = results.filter((r) => r.success).length;
     const failCount = results.filter((r) => !r.success).length;

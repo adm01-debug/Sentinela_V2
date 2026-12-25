@@ -20,6 +20,9 @@ const ChunkSchema = z.object({
   device: z.string().max(200).optional(),
   reason: z.string().max(500).optional(),
   consent_acknowledged: z.boolean().optional(),
+  /** Prova do aceite do termo de gravacao assinado na estacao (LGPD). */
+  consent_accepted_at: z.string().datetime().optional(),
+  consent_signer_name: z.string().min(1).max(200).optional(),
   sequence: z.number().int().min(0).max(100000),
   started_at: z.string().datetime(),
   duration_seconds: z.number().int().min(1).max(600).default(60),
@@ -98,11 +101,20 @@ serve(async (req) => {
 
     // 2. Rate limit por plano (1 trecho/min esperado; o free cobre replay de
     // fila offline com 30/min e o enterprise sobe para 300/min sem deploy).
+    // `ipAddress` liga a isencao por whitelist: IP cadastrado em
+    // `whitelisted_ips` com `bypass_rate_limit` passa sem consumir cota.
+    // Mesma precedencia de cabecalhos que o gateway entrega.
+    const ipOrigem =
+      req.headers.get("cf-connecting-ip") ??
+      req.headers.get("x-real-ip") ??
+      (req.headers.get("x-forwarded-for") ?? "").split(",")[0]?.trim() ??
+      null;
     const rateLimit = await consumeTieredRateLimit(supabase, {
       endpoint: "upload-recording-chunk",
       kind: "agent",
       id: agentKeyId,
       companyId,
+      ipAddress: ipOrigem,
       logViolation: true,
     });
     if (!rateLimit.allowed) {
@@ -218,6 +230,8 @@ serve(async (req) => {
           status: "recording",
           reason: payload.reason,
           consent_acknowledged: payload.consent_acknowledged ?? false,
+          consent_accepted_at: payload.consent_accepted_at ?? null,
+          consent_signer_name: payload.consent_signer_name ?? null,
           expires_at: new Date(Date.now() + retentionDays * 86400000).toISOString(),
         })
         .select("id")

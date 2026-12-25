@@ -31,6 +31,9 @@ interface RecorderOptions {
   segmentSeconds?: number;
   reason?: string;
   consentAcknowledged?: boolean;
+  /** Instante e assinante do termo aceito nesta estacao (LGPD). */
+  consentAcceptedAt?: string | null;
+  consentSignerName?: string | null;
 }
 
 /**
@@ -55,6 +58,8 @@ export class ScreenRecorder {
   private readonly segmentSeconds: number;
   private readonly reason?: string;
   private readonly consentAcknowledged: boolean;
+  private readonly consentAcceptedAt: string | null;
+  private readonly consentSignerName: string | null;
 
   private captureWindow: BrowserWindow | null = null;
   private sessionId: string | null = null;
@@ -73,6 +78,8 @@ export class ScreenRecorder {
     this.segmentSeconds = options.segmentSeconds ?? 60;
     this.reason = options.reason;
     this.consentAcknowledged = options.consentAcknowledged ?? false;
+    this.consentAcceptedAt = options.consentAcceptedAt ?? null;
+    this.consentSignerName = options.consentSignerName ?? null;
   }
 
   /** `false` quando nao ha tela capturavel (o chamador avisa o colaborador). */
@@ -285,6 +292,8 @@ export class ScreenRecorder {
             chunk_base64: chunk.base64,
             reason: this.reason,
             consent_acknowledged: this.consentAcknowledged,
+            consent_accepted_at: this.consentAcceptedAt,
+            consent_signer_name: this.consentSignerName,
             device: app.getName(),
             final: isLast,
           }),
