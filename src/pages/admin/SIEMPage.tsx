@@ -528,7 +528,7 @@ export default function SIEMPage() {
                             {connectorName(entry.connector_id)}
                           </TableCell>
                           <TableCell numeric className="text-xs">{entry.http_code ?? "—"}</TableCell>
-                          <TableCell className="text-xs">
+                          <TableCell numeric className="text-xs">
                             {entry.latency_ms === null ? "—" : `${entry.latency_ms} ms`}
                           </TableCell>
                           <TableCell>
