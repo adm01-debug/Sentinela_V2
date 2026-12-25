@@ -1,20 +1,20 @@
-import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { BrowserRouter } from "react-router-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import React from "react";
-import { EmployeesPage } from "../EmployeesPage";
+import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { BrowserRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import React from 'react';
+import { EmployeesPage } from '../EmployeesPage';
 
 // Mocks
-vi.mock("react-i18next", () => ({
+vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string) => key,
   }),
 }));
 
 const mockNavigate = vi.fn();
-vi.mock("react-router-dom", async () => {
-  const actual = await vi.importActual("react-router-dom");
+vi.mock('react-router-dom', async () => {
+  const actual = await vi.importActual('react-router-dom');
   return {
     ...actual,
     useNavigate: () => mockNavigate,
@@ -22,10 +22,7 @@ vi.mock("react-router-dom", async () => {
 });
 
 const employeeFixture = {
-  id: "1",
-  name: "Employee One",
-  department: "IT",
-  status: "active",
+  id: '1', name: 'Employee One', department: 'IT', status: 'active',
 };
 
 // Estado controlavel: os testes de dialog precisam abrir/editar os flags
@@ -34,10 +31,10 @@ const employeeFixture = {
 const defaultHookState = () => ({
   employees: [employeeFixture],
   filteredEmployees: [employeeFixture],
-  teams: [{ id: "1", name: "Team Alpha" }],
+  teams: [{ id: '1', name: 'Team Alpha' }],
   stats: { total: 1, active: 1, inactive: 0 },
   loading: false,
-  filters: { search: "", status: "all", team: "all" },
+  filters: { search: '', status: 'all', team: 'all' },
   setSearchTerm: vi.fn(),
   setStatusFilter: vi.fn(),
   setTeamFilter: vi.fn(),
@@ -48,18 +45,11 @@ const defaultHookState = () => ({
   handleUnassignDevice: vi.fn(),
   selectedEmployee: null as typeof employeeFixture | null,
   formData: {
-    name: "",
-    email: "",
-    department: "",
-    position: "",
-    team_id: "",
-    status: "active",
-    hire_date: "",
-    phone: "",
-    notes: "",
+    name: '', email: '', department: '', position: '',
+    team_id: '', status: 'active', hire_date: '', phone: '', notes: '',
   },
   setFormData: vi.fn(),
-  deviceData: { device_name: "", device_type: "desktop", is_primary: false },
+  deviceData: { device_name: '', device_type: 'desktop', is_primary: false },
   setDeviceData: vi.fn(),
   isEditOpen: false,
   isDeleteOpen: false,
@@ -77,23 +67,23 @@ const defaultHookState = () => ({
 
 let mockHookState: ReturnType<typeof defaultHookState>;
 
-vi.mock("@/hooks/useEmployeesPage", () => ({
+vi.mock('@/hooks/useEmployeesPage', () => ({
   useEmployeesPage: () => mockHookState,
 }));
 
-vi.mock("@/hooks/useChartColors", () => ({
+vi.mock('@/hooks/useChartColors', () => ({
   useChartColors: () => ({
-    success: "#000",
-    muted: "#111",
-    warning: "#222",
-    destructive: "#333",
-    border: "#444",
-    primary: "#555",
+    success: '#000',
+    muted: '#111',
+    warning: '#222',
+    destructive: '#333',
+    border: '#444',
+    primary: '#555',
   }),
 }));
 
 // Mock Recharts
-vi.mock("recharts", () => ({
+vi.mock('recharts', () => ({
   ResponsiveContainer: ({ children }: any) => <div>{children}</div>,
   BarChart: ({ children }: any) => <div data-testid="bar-chart">{children}</div>,
   Bar: () => <div />,
@@ -106,19 +96,19 @@ vi.mock("recharts", () => ({
   Cell: () => <div />,
 }));
 
-vi.mock("@/components/PageTransition", () => ({
+vi.mock('@/components/PageTransition', () => ({
   PageTransition: ({ children }: any) => <div>{children}</div>,
 }));
 
-vi.mock("@/components/employees/EmployeeStatsCards", () => ({
+vi.mock('@/components/employees/EmployeeStatsCards', () => ({
   EmployeeStatsCards: () => <div data-testid="stats-cards" />,
 }));
 
-vi.mock("@/components/employees/EmployeeFilters", () => ({
+vi.mock('@/components/employees/EmployeeFilters', () => ({
   EmployeeFilters: () => <div data-testid="employee-filters" />,
 }));
 
-vi.mock("@/components/employees/EmployeeTable", () => ({
+vi.mock('@/components/employees/EmployeeTable', () => ({
   EmployeeTable: () => <div data-testid="employee-table" />,
 }));
 
@@ -130,7 +120,7 @@ const queryClient = new QueryClient({
   },
 });
 
-describe("EmployeesPage", () => {
+describe('EmployeesPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockHookState = defaultHookState();
@@ -146,49 +136,49 @@ describe("EmployeesPage", () => {
     );
   };
 
-  it("renders correctly", async () => {
+  it('renders correctly', async () => {
     renderEmployees();
-    expect(screen.getByText("employees.title")).toBeInTheDocument();
-    expect(screen.getByText("employees.addEmployee")).toBeInTheDocument();
-    expect(screen.getByTestId("stats-cards")).toBeInTheDocument();
-    expect(screen.getByTestId("employee-filters")).toBeInTheDocument();
-    expect(screen.getByTestId("employee-table")).toBeInTheDocument();
+    expect(screen.getByText('employees.title')).toBeInTheDocument();
+    expect(screen.getByText('employees.addEmployee')).toBeInTheDocument();
+    expect(screen.getByTestId('stats-cards')).toBeInTheDocument();
+    expect(screen.getByTestId('employee-filters')).toBeInTheDocument();
+    expect(screen.getByTestId('employee-table')).toBeInTheDocument();
     // Os graficos comecam recolhidos para a lista aparecer na primeira tela (E070).
-    expect(screen.queryByTestId("bar-chart")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /graficos/i }));
-    expect(await screen.findByTestId("bar-chart")).toBeInTheDocument();
-    expect(screen.getByTestId("pie-chart")).toBeInTheDocument();
+    expect(screen.queryByTestId('bar-chart')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /graficos/i }));
+    expect(await screen.findByTestId('bar-chart')).toBeInTheDocument();
+    expect(screen.getByTestId('pie-chart')).toBeInTheDocument();
   });
 
-  it("navigates to create page on button click", () => {
+  it('navigates to create page on button click', () => {
     renderEmployees();
-    const addButton = screen.getByText("employees.addEmployee");
+    const addButton = screen.getByText('employees.addEmployee');
     fireEvent.click(addButton);
-    expect(mockNavigate).toHaveBeenCalledWith("/employees/new");
+    expect(mockNavigate).toHaveBeenCalledWith('/employees/new');
   });
 
-  it("abre o dialog de edicao quando isEditOpen esta ligado", () => {
+  it('abre o dialog de edicao quando isEditOpen esta ligado', () => {
     mockHookState.isEditOpen = true;
     mockHookState.selectedEmployee = employeeFixture;
-    mockHookState.formData = { ...mockHookState.formData, name: "Employee One" };
+    mockHookState.formData = { ...mockHookState.formData, name: 'Employee One' };
     renderEmployees();
-    expect(screen.getByText("Editar Funcionário")).toBeInTheDocument();
-    expect(screen.getByDisplayValue("Employee One")).toBeInTheDocument();
+    expect(screen.getByText('Editar Funcionário')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('Employee One')).toBeInTheDocument();
   });
 
-  it("abre a confirmacao de exclusao nomeando o funcionario", () => {
+  it('abre a confirmacao de exclusao nomeando o funcionario', () => {
     mockHookState.isDeleteOpen = true;
     mockHookState.selectedEmployee = employeeFixture;
     renderEmployees();
-    expect(screen.getByText("Excluir funcionário")).toBeInTheDocument();
+    expect(screen.getByText('Excluir funcionário')).toBeInTheDocument();
     expect(screen.getByText(/Remover Employee One/)).toBeInTheDocument();
   });
 
-  it("abre o dialog de vinculo de dispositivo quando isDeviceOpen esta ligado", () => {
+  it('abre o dialog de vinculo de dispositivo quando isDeviceOpen esta ligado', () => {
     mockHookState.isDeviceOpen = true;
     mockHookState.selectedEmployee = employeeFixture;
     renderEmployees();
-    expect(screen.getByText("Vincular Dispositivo")).toBeInTheDocument();
+    expect(screen.getByText('Vincular Dispositivo')).toBeInTheDocument();
     expect(screen.getByText(/Vincule um dispositivo a Employee One/)).toBeInTheDocument();
   });
 });
