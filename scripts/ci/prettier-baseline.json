@@ -536,7 +536,6 @@
     "src/test/empty-states.test.tsx",
     "src/test/error-tracker.test.ts",
     "src/test/forms.test.tsx",
-    "src/test/header-enhanced.test.tsx",
     "src/test/hooks-core.test.ts",
     "src/test/lgpd-flow.test.ts",
     "src/test/mfa-simulator.test.ts",
