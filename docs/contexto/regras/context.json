@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "a51e2e5b8831f0be7dfeeff082ce1b05f3195d3d",
+  "sha": "4def1e228bd44c9e26a054b49fa7c2be44846d5a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-25 03:21 UTC",
-  "files_total": 2490,
+  "generated_at": "2026-12-25 03:44 UTC",
+  "files_total": 2494,
   "code_files": 1839,
   "code_lines": 273414
  },
@@ -140364,10 +140364,22 @@
   }
  },
  "git": {
-  "sha": "a51e2e5b8831f0be7dfeeff082ce1b05f3195d3d",
+  "sha": "4def1e228bd44c9e26a054b49fa7c2be44846d5a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "4def1e228",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): auditoria de design e plano de 150 etapas (#882)",
+    "files": [
+     "docs/auditoria-design/AUDITORIA.md",
+     "docs/auditoria-design/BRIEFING.md",
+     "docs/auditoria-design/PADRAO-ALVO.md",
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "a51e2e5b8",
     "date": "2026-12-24",
@@ -141334,19 +141346,6 @@
      "src/test/app-config.test.tsx",
      "src/test/feature-flags.test.tsx"
     ]
-   },
-   {
-    "sha": "1ac977750",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(ci): atualizar SHAs das actions do Dependabot (#821 #822 #823 #824) (#847)",
-    "files": [
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/release.yml",
-     ".github/workflows/security-scan.yml",
-     ".github/workflows/security.yml",
-     ".github/workflows/update-deps.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -141423,11 +141422,11 @@
     2
    ],
    [
-    "docs/agentes/deploy-infra.md",
+    "docs/auditoria-design/AUDITORIA.md",
     1
    ],
    [
-    "src/hooks/useEdrConsole.ts",
+    "docs/auditoria-design/BRIEFING.md",
     1
    ]
   ]
