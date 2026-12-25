@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -11,6 +11,7 @@ import {
   Phone,
   Building2,
   Briefcase,
+  X,
 } from "lucide-react";
 import { CreateFirstEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,16 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
 import type { EmployeeWithDetails, EmployeeDevice } from "@/hooks/useEmployees";
 import { statusConfig, getInitials } from "@/hooks/useEmployeesPage";
@@ -62,6 +73,13 @@ function EmployeeTableComponent({
   onUnassignDevice,
 }: EmployeeTableProps) {
   const { t } = useTranslation();
+  // Vinculo que a pessoa pediu para desfazer: so sai daqui apos a confirmacao.
+  const [desvincular, setDesvincular] = useState<{
+    employeeId: string;
+    employeeName: string;
+    deviceId: string;
+    deviceName: string;
+  } | null>(null);
 
   const getTeamName = useCallback(
     (teamId: string | null) => {
@@ -80,11 +98,11 @@ function EmployeeTableComponent({
         width: "250px",
         render: (employee) => (
           <div className="flex items-center gap-3">
-            <Avatar className="h-8 w-8">
+            <Avatar className="h-7 w-7">
               <AvatarImage src={employee.avatar_url || undefined} />
               <AvatarFallback className="text-xs">{getInitials(employee.name)}</AvatarFallback>
             </Avatar>
-            <div className="min-w-0">
+            <div className="min-w-0 leading-4">
               <Link
                 to={`/employees/${employee.id}`}
                 className="hover:text-primary truncate font-medium hover:underline"
@@ -106,7 +124,7 @@ function EmployeeTableComponent({
         header: t("employees.email"),
         width: "200px",
         render: (employee) => (
-          <div className="min-w-0 space-y-0.5">
+          <div className="min-w-0 space-y-0.5 leading-4">
             {employee.email && (
               <p className="flex items-center gap-1 truncate text-sm">
                 <Mail className="text-muted-foreground h-3 w-3 flex-shrink-0" />
@@ -180,21 +198,32 @@ function EmployeeTableComponent({
                       <TooltipTrigger asChild>
                         <Badge
                           variant="secondary"
-                          className="flex cursor-pointer items-center gap-1 text-xs"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onUnassignDevice(employee.id, device.id);
-                          }}
+                          className="flex items-center gap-1 text-xs"
+                          onClick={(e) => e.stopPropagation()}
                         >
                           <DeviceIcon className="h-3 w-3" />
                           {device.device_name.slice(0, 10)}
                           {device.is_primary && <span>★</span>}
+                          <button
+                            type="button"
+                            aria-label={`Desvincular ${device.device_name}`}
+                            className="text-muted-foreground hover:text-destructive -my-1 flex h-6 w-6 items-center justify-center rounded"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setDesvincular({
+                                employeeId: employee.id,
+                                employeeName: employee.name,
+                                deviceId: device.id,
+                                deviceName: device.device_name,
+                              });
+                            }}
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
                         </Badge>
                       </TooltipTrigger>
                       <TooltipContent>
-                        <p>
-                          {t("common.delete")}: {device.device_name}
-                        </p>
+                        <p>{device.device_name}</p>
                       </TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
@@ -278,7 +307,7 @@ function EmployeeTableComponent({
         ),
       },
     ],
-    [t, getTeamName, onAssignDevice, onEdit, onDelete, onUnassignDevice]
+    [t, getTeamName, onAssignDevice, onEdit, onDelete]
   );
 
   if (employees.length === 0) {
@@ -293,54 +322,93 @@ function EmployeeTableComponent({
     );
   }
 
+  const dialogoDesvincular = (
+    <AlertDialog
+      open={desvincular !== null}
+      onOpenChange={(aberto) => {
+        if (!aberto) setDesvincular(null);
+      }}
+    >
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Desvincular dispositivo?</AlertDialogTitle>
+          <AlertDialogDescription>
+            O dispositivo {desvincular?.deviceName} deixa de ser de {desvincular?.employeeName}.
+            Para voltar a ver os dados dele, sera preciso vincular de novo.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogAction
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            onClick={() => {
+              if (desvincular) {
+                onUnassignDevice(desvincular.employeeId, desvincular.deviceId);
+              }
+              setDesvincular(null);
+            }}
+          >
+            Desvincular
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+
   // Use virtualization for large lists
   if (employees.length > VIRTUALIZATION_THRESHOLD) {
     return (
-      <VirtualizedTable
-        data={employees}
-        columns={columns}
-        rowHeight={64}
-        containerHeight={500}
-        keyExtractor={(employee) => employee.id}
-        emptyMessage={t("employees.noEmployees")}
-      />
+      <>
+        <VirtualizedTable
+          data={employees}
+          columns={columns}
+          rowHeight={40}
+          containerHeight={500}
+          keyExtractor={(employee) => employee.id}
+          emptyMessage={t("employees.noEmployees")}
+        />
+        {dialogoDesvincular}
+      </>
     );
   }
 
   // Regular table for small lists (better for accessibility)
   return (
-    <div className="bg-card rounded-md border">
-      <Table>
-        <TableHeader>
-          <TableRow className="hover:bg-transparent">
-            {columns.map((column) => (
-              <TableHead
-                key={column.key}
-                className={cn("h-12", column.className)}
-                style={{ width: column.width || "auto" }}
-              >
-                {column.header}
-              </TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {employees.map((employee, index) => (
-            <TableRow key={employee.id} className="h-16">
+    <>
+      <div className="bg-card rounded-md border">
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
               {columns.map((column) => (
-                <TableCell
+                <TableHead
                   key={column.key}
-                  className={cn(column.className)}
+                  className={cn("h-10", column.className)}
                   style={{ width: column.width || "auto" }}
                 >
-                  {column.render(employee, index)}
-                </TableCell>
+                  {column.header}
+                </TableHead>
               ))}
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+          </TableHeader>
+          <TableBody>
+            {employees.map((employee, index) => (
+              <TableRow key={employee.id} className="h-10">
+                {columns.map((column) => (
+                  <TableCell
+                    key={column.key}
+                    className={cn("py-1", column.className)}
+                    style={{ width: column.width || "auto" }}
+                  >
+                    {column.render(employee, index)}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+      {dialogoDesvincular}
+    </>
   );
 }
 

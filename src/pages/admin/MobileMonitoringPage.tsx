@@ -489,7 +489,7 @@ export default function MobileMonitoringPage() {
                   <TableRow>
                     <TableHead>Tipo</TableHead>
                     <TableHead>Aplicativo</TableHead>
-                    <TableHead>Duração</TableHead>
+                    <TableHead numeric>Duração</TableHead>
                     <TableHead className="hidden md:table-cell">Localização</TableHead>
                     <TableHead>Registrado em</TableHead>
                   </TableRow>
@@ -501,7 +501,7 @@ export default function MobileMonitoringPage() {
                         <Badge variant="outline">{activity.activity_type}</Badge>
                       </TableCell>
                       <TableCell className="text-sm">{activity.app_name || "-"}</TableCell>
-                      <TableCell className="text-sm">
+                      <TableCell numeric className="text-sm">
                         {activity.duration_seconds != null ? `${activity.duration_seconds}s` : "-"}
                       </TableCell>
                       <TableCell className="hidden text-xs md:table-cell">

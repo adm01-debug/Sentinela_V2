@@ -13,7 +13,7 @@ import {
   Loader2,
   XCircle,
 } from "lucide-react";
-import { ExternalLink, FileDown, Users } from "lucide-react";
+import { BarChart3, ExternalLink, FileDown, RefreshCw, Users } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -54,7 +54,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { useViolationsPage, type ViolationStatus } from "@/hooks/useViolationsPage";
-import { PullToRefresh } from "@/components/ui/PullToRefresh";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { DataError } from "@/components/ui/DataState";
 import { TrendIndicator } from "@/components/ui/TrendIndicators";
 import { RichTextEditor } from "@/components/ui/RichTextEditor";
@@ -89,6 +89,7 @@ const statusIcons: Record<string, React.ReactNode> = {
 
 export default function ViolationsPage() {
   const navigate = useNavigate();
+  const [chartsOpen, setChartsOpen] = useState(false);
   const {
     searchTerm,
     setSearchTerm,
@@ -213,7 +214,7 @@ export default function ViolationsPage() {
 
   if (isLoading) {
     return (
-      <div className="space-y-6 p-6">
+      <div className="space-y-6">
         <Skeleton className="h-8 w-48" />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
@@ -226,10 +227,20 @@ export default function ViolationsPage() {
   }
 
   return (
-    <PullToRefresh onRefresh={atualizarLista} disabled={isLoading} className="min-h-full">
-      <div className="space-y-6 p-6">
+    <div className="min-h-full">
+      <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground mb-1 -ml-2 h-7 px-2"
+              onClick={() => void atualizarLista()}
+              disabled={isLoading}
+            >
+              <RefreshCw className={`mr-1 h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
+              Atualizar
+            </Button>
             <h1 className="text-2xl font-bold">Violações de Segurança</h1>
             <p className="text-muted-foreground mt-1">
               Gerencie incidentes e violações de políticas
@@ -311,12 +322,12 @@ export default function ViolationsPage() {
         {/* Stats Cards */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="px-3 py-2">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="text-destructive h-5 w-5" />
                 <span className="text-muted-foreground text-sm">Total</span>
               </div>
-              <p className="mt-2 text-3xl font-bold">{stats.total}</p>
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.total}</p>
               <StaleDataIndicator
                 isStale={isStale}
                 isFetching={isFetching}
@@ -326,179 +337,196 @@ export default function ViolationsPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="px-3 py-2">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="text-warning h-5 w-5" />
                 <span className="text-muted-foreground text-sm">Abertas</span>
               </div>
-              <p className="mt-2 text-3xl font-bold">{stats.open}</p>
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.open}</p>
               {variacaoSemanal !== null && (
                 <TrendIndicator value={variacaoSemanal} invertColors size="sm" className="mt-2" />
               )}
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="px-3 py-2">
               <div className="flex items-center gap-2">
                 <Clock className="text-info h-5 w-5" />
                 <span className="text-muted-foreground text-sm">Investigando</span>
               </div>
-              <p className="mt-2 text-3xl font-bold">{stats.investigating}</p>
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.investigating}</p>
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="px-3 py-2">
               <div className="flex items-center gap-2">
                 <CheckCircle className="text-success h-5 w-5" />
                 <span className="text-muted-foreground text-sm">Resolvidas</span>
               </div>
-              <p className="mt-2 text-3xl font-bold">{stats.resolved}</p>
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.resolved}</p>
             </CardContent>
           </Card>
         </div>
 
         {/* Charts Row */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium">Tendência (7 dias)</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[180px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={dailyTrend} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
-                    <defs>
-                      <linearGradient id="violationGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor={colors.destructive} stopOpacity={0.3} />
-                        <stop offset="95%" stopColor={colors.destructive} stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                    <XAxis
-                      dataKey="date"
-                      tick={{ fill: colors.muted, fontSize: 11 }}
-                      stroke={colors.border}
-                    />
-                    <YAxis
-                      tick={{ fill: colors.muted, fontSize: 11 }}
-                      stroke={colors.border}
-                      allowDecimals={false}
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "hsl(var(--card))",
-                        border: "1px solid hsl(var(--border))",
-                        borderRadius: "8px",
-                      }}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="count"
-                      name="Violações"
-                      stroke={colors.destructive}
-                      fill="url(#violationGrad)"
-                      strokeWidth={2}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium">Por Severidade</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[180px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={severityChartData}
-                    margin={{ top: 5, right: 10, left: -20, bottom: 0 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                    <XAxis
-                      dataKey="name"
-                      tick={{ fill: colors.muted, fontSize: 11 }}
-                      stroke={colors.border}
-                    />
-                    <YAxis
-                      tick={{ fill: colors.muted, fontSize: 11 }}
-                      stroke={colors.border}
-                      allowDecimals={false}
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "hsl(var(--card))",
-                        border: "1px solid hsl(var(--border))",
-                        borderRadius: "8px",
-                      }}
-                    />
-                    <Bar dataKey="value" name="Violações" radius={[4, 4, 0, 0]}>
-                      {severityChartData.map((d, i) => (
-                        <Cell key={i} fill={d.color} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium">Por Status</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[150px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={statusChartData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={35}
-                      outerRadius={55}
-                      paddingAngle={3}
-                      dataKey="value"
-                    >
-                      {statusChartData.map((d, i) => (
-                        <Cell key={i} fill={d.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "hsl(var(--card))",
-                        border: "1px solid hsl(var(--border))",
-                        borderRadius: "8px",
-                      }}
-                    />
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-              <div className="flex justify-center gap-3">
-                {statusChartData.map((d) => (
-                  <div key={d.name} className="flex items-center gap-1.5 text-xs">
-                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: d.color }} />
-                    <span className="text-muted-foreground">{d.name}</span>
-                    <span className="font-medium">{d.value}</span>
+        <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
+          <div className="flex justify-end">
+            <CollapsibleTrigger asChild>
+              <Button variant="outline" size="sm" className="h-9">
+                <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
+              </Button>
+            </CollapsibleTrigger>
+          </div>
+          <CollapsibleContent className="mt-3">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Tendência (7 dias)</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-[180px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart
+                        data={dailyTrend}
+                        margin={{ top: 5, right: 10, left: -20, bottom: 0 }}
+                      >
+                        <defs>
+                          <linearGradient id="violationGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor={colors.destructive} stopOpacity={0.3} />
+                            <stop offset="95%" stopColor={colors.destructive} stopOpacity={0} />
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
+                        <XAxis
+                          dataKey="date"
+                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          stroke={colors.border}
+                        />
+                        <YAxis
+                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          stroke={colors.border}
+                          allowDecimals={false}
+                        />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: "hsl(var(--card))",
+                            border: "1px solid hsl(var(--border))",
+                            borderRadius: "8px",
+                          }}
+                        />
+                        <Area
+                          type="monotone"
+                          dataKey="count"
+                          name="Violações"
+                          stroke={colors.destructive}
+                          fill="url(#violationGrad)"
+                          strokeWidth={2}
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+                </CardContent>
+              </Card>
 
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium">Por Funcionario</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[180px]">
-                <ViolationsByEmployeeChart violations={allViolations} />
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Por Severidade</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-[180px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        data={severityChartData}
+                        margin={{ top: 5, right: 10, left: -20, bottom: 0 }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
+                        <XAxis
+                          dataKey="name"
+                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          stroke={colors.border}
+                        />
+                        <YAxis
+                          tick={{ fill: colors.muted, fontSize: 11 }}
+                          stroke={colors.border}
+                          allowDecimals={false}
+                        />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: "hsl(var(--card))",
+                            border: "1px solid hsl(var(--border))",
+                            borderRadius: "8px",
+                          }}
+                        />
+                        <Bar dataKey="value" name="Violações" radius={[4, 4, 0, 0]}>
+                          {severityChartData.map((d, i) => (
+                            <Cell key={i} fill={d.color} />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Por Status</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-[150px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={statusChartData}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={35}
+                          outerRadius={55}
+                          paddingAngle={3}
+                          dataKey="value"
+                        >
+                          {statusChartData.map((d, i) => (
+                            <Cell key={i} fill={d.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: "hsl(var(--card))",
+                            border: "1px solid hsl(var(--border))",
+                            borderRadius: "8px",
+                          }}
+                        />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="flex justify-center gap-3">
+                    {statusChartData.map((d) => (
+                      <div key={d.name} className="flex items-center gap-1.5 text-xs">
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: d.color }}
+                        />
+                        <span className="text-muted-foreground">{d.name}</span>
+                        <span className="font-medium">{d.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-medium">Por Funcionario</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-[180px]">
+                    <ViolationsByEmployeeChart violations={allViolations} />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
 
         {/* Filters */}
         <div className="flex flex-wrap gap-4">
@@ -562,8 +590,8 @@ export default function ViolationsPage() {
             </CardContent>
           </Card>
         ) : (
-          <div className="space-y-3">
-            <div className="bg-muted/40 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-2">
+          <Card>
+            <div className="bg-muted/40 flex flex-wrap items-center justify-between gap-3 rounded-t-lg border-b px-4 py-2">
               <div className="flex items-center gap-3">
                 <Checkbox
                   id="select-all-violations"
@@ -593,9 +621,12 @@ export default function ViolationsPage() {
                 </div>
               )}
             </div>
-            {violations.map((violation) => (
-              <Card key={violation.id} className="transition-shadow hover:shadow-md">
-                <CardContent className="flex items-center justify-between p-4">
+            <div className="divide-y">
+              {violations.map((violation) => (
+                <div
+                  key={violation.id}
+                  className="hover:bg-muted/40 flex items-center justify-between px-4 py-2 transition-colors"
+                >
                   <div className="flex flex-1 items-center gap-4">
                     <Checkbox
                       checked={isViolationSelected(violation.id)}
@@ -616,6 +647,11 @@ export default function ViolationsPage() {
                           {VIOLATION_TYPES.find((t) => t.value === violation.violation_type)
                             ?.label || violation.violation_type}
                         </Badge>
+                        <span className="text-muted-foreground ml-auto text-xs whitespace-nowrap">
+                          {format(new Date(violation.created_at), "dd/MM/yyyy 'às' HH:mm", {
+                            locale: ptBR,
+                          })}
+                        </span>
                       </div>
                       <p className="text-muted-foreground mt-1 truncate text-sm">
                         {violation.description || "Sem descrição"}
@@ -650,10 +686,10 @@ export default function ViolationsPage() {
                       </Button>
                     )}
                   </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                </div>
+              ))}
+            </div>
+          </Card>
         )}
 
         {/* Details Dialog */}
@@ -849,7 +885,7 @@ export default function ViolationsPage() {
 
         <EmployeeViolationsRanking />
       </div>
-    </PullToRefresh>
+    </div>
   );
 }
 

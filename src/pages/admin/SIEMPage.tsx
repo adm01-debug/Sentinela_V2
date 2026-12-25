@@ -449,7 +449,7 @@ export default function SIEMPage() {
                         <TableHead>Conector</TableHead>
                         <TableHead>Evento</TableHead>
                         <TableHead>Situação</TableHead>
-                        <TableHead>Tentativas</TableHead>
+                        <TableHead numeric>Tentativas</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -480,7 +480,9 @@ export default function SIEMPage() {
                               </div>
                             )}
                           </TableCell>
-                          <TableCell className="text-xs">{entry.attempts}</TableCell>
+                          <TableCell numeric className="text-xs">
+                            {entry.attempts}
+                          </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -513,8 +515,8 @@ export default function SIEMPage() {
                       <TableRow>
                         <TableHead>Quando</TableHead>
                         <TableHead>Conector</TableHead>
-                        <TableHead>HTTP</TableHead>
-                        <TableHead>Latência</TableHead>
+                        <TableHead numeric>HTTP</TableHead>
+                        <TableHead numeric>Latência</TableHead>
                         <TableHead>Resultado</TableHead>
                       </TableRow>
                     </TableHeader>
@@ -527,8 +529,10 @@ export default function SIEMPage() {
                           <TableCell className="text-xs">
                             {connectorName(entry.connector_id)}
                           </TableCell>
-                          <TableCell className="text-xs">{entry.http_code ?? "—"}</TableCell>
-                          <TableCell className="text-xs">
+                          <TableCell numeric className="text-xs">
+                            {entry.http_code ?? "—"}
+                          </TableCell>
+                          <TableCell numeric className="text-xs">
                             {entry.latency_ms === null ? "—" : `${entry.latency_ms} ms`}
                           </TableCell>
                           <TableCell>

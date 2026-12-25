@@ -157,7 +157,7 @@ const EdgeFunctionDashboard = () => {
               <TableRow>
                 <TableHead>Função</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Duração</TableHead>
+                <TableHead numeric>Duração</TableHead>
                 <TableHead>Request ID</TableHead>
                 <TableHead>Data</TableHead>
               </TableRow>
@@ -171,7 +171,7 @@ const EdgeFunctionDashboard = () => {
                       {log.status}
                     </Badge>
                   </TableCell>
-                  <TableCell>{log.duration_ms}ms</TableCell>
+                  <TableCell numeric>{log.duration_ms}ms</TableCell>
                   <TableCell className="font-mono text-xs">{log.request_id}</TableCell>
                   <TableCell className="text-muted-foreground text-xs">
                     {new Date(log.created_at).toLocaleString()}

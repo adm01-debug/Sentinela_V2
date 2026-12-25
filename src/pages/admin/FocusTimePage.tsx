@@ -135,7 +135,6 @@ export default function FocusTimePage() {
               if (texto === null || texto.trim() === "") return;
               const v = Number(texto);
               if (!Number.isFinite(v) || v <= 0 || v > 240) return;
-              if (v * 60 === (settings?.focus_min_block_seconds ?? 900)) return;
               void handleSave(v * 60, settings?.focus_min_break_seconds ?? 300);
             }}
             className="w-32"
@@ -157,7 +156,6 @@ export default function FocusTimePage() {
               if (texto === null || texto.trim() === "") return;
               const v = Number(texto);
               if (!Number.isFinite(v) || v < 0 || v > 60) return;
-              if (v * 60 === (settings?.focus_min_break_seconds ?? 300)) return;
               void handleSave(settings?.focus_min_block_seconds ?? 900, v * 60);
             }}
             className="w-32"
@@ -221,7 +219,7 @@ export default function FocusTimePage() {
                   <TableHead>Blocos</TableHead>
                   <TableHead>Maior bloco</TableHead>
                   <TableHead>Interrupcoes</TableHead>
-                  <TableHead>% em foco</TableHead>
+                  <TableHead numeric>% em foco</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -232,19 +230,19 @@ export default function FocusTimePage() {
                     onClick={() => setSelected(r.employee_name)}
                   >
                     <TableCell className="font-medium">{r.employee_name}</TableCell>
-                    <TableCell>{duration(r.focus_seconds)}</TableCell>
+                    <TableCell numeric>{duration(r.focus_seconds)}</TableCell>
                     <TableCell className="text-muted-foreground">
                       {duration(r.active_seconds)}
                     </TableCell>
-                    <TableCell>{r.blocks}</TableCell>
-                    <TableCell>{duration(r.longest_block_seconds)}</TableCell>
+                    <TableCell numeric>{r.blocks}</TableCell>
+                    <TableCell numeric>{duration(r.longest_block_seconds)}</TableCell>
                     <TableCell>
                       <Badge variant={r.interruptions > 5 ? "destructive" : "secondary"}>
                         {r.interruptions}
                       </Badge>
                     </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-1">
+                    <TableCell numeric>
+                      <div className="flex items-center justify-end gap-1">
                         <TrendingUp className="text-muted-foreground h-3 w-3" />
                         {Number(r.focus_ratio).toFixed(1)}%
                       </div>

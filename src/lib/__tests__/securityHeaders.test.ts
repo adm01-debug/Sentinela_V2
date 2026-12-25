@@ -15,6 +15,14 @@ describe("applySecurityHeaders", () => {
     expect(csp).not.toMatch(/gpteng|cdnjs|unpkg/);
   });
 
+  it("libera o envio de erros para o Sentry da organizacao", () => {
+    applySecurityHeaders();
+    const csp = document.head
+      .querySelector('meta[http-equiv="Content-Security-Policy"]')!
+      .getAttribute("content")!;
+    expect(csp).toMatch(/connect-src [^;]*https:\/\/o4511422295179264\.ingest\.de\.sentry\.io/);
+  });
+
   it("nao duplica a meta ao ser chamado duas vezes", () => {
     applySecurityHeaders();
     applySecurityHeaders();
