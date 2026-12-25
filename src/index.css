@@ -1269,25 +1269,25 @@ html {
 [data-sonner-toaster] [data-sonner-toast][data-type="success"] {
   --normal-bg: hsl(var(--success) / 0.1);
   --normal-border: hsl(var(--success) / 0.3);
-  --normal-text: hsl(var(--success));
+  --normal-text: hsl(var(--success-text));
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-type="error"] {
   --normal-bg: hsl(var(--destructive) / 0.1);
   --normal-border: hsl(var(--destructive) / 0.3);
-  --normal-text: hsl(var(--destructive));
+  --normal-text: hsl(var(--destructive-text));
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-type="warning"] {
   --normal-bg: hsl(var(--warning) / 0.1);
   --normal-border: hsl(var(--warning) / 0.3);
-  --normal-text: hsl(var(--warning));
+  --normal-text: hsl(var(--warning-text));
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-type="info"] {
   --normal-bg: hsl(var(--info) / 0.1);
   --normal-border: hsl(var(--info) / 0.3);
-  --normal-text: hsl(var(--info));
+  --normal-text: hsl(var(--info-text));
 }
 
 @media (prefers-reduced-motion: reduce) {
