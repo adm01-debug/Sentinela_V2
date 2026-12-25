@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd14096ab3` · branch `main` · 2026-12-24 23:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95c6ce22ae` · branch `main` · 2026-12-25 00:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -93,6 +93,9 @@
 | `finops_monthly_snapshots` | Fechamento mensal do custo por empresa, para tendencia. O valor ao vivo vem de compute_company_finops. | 14 colunas | migration |
 | `focus_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `fonte_sync_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `forensic_case_activity` | Trilha append-only do caso forense: quem abriu, atribuiu, mudou prazo, fechou. | 7 colunas | migration |
+| `forensic_case_events` | Evento vinculado a um caso forense. `source_id` e texto porque as fontes tem chaves de tipos diferentes. | 9 colunas | migration |
+| `forensic_cases` | Caso forense: agrupa eventos de origens diferentes num incidente com dono, prazo e conclusao. | 15 colunas | migration |
 | `geo_blocking_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | types.ts |
 | `geo_blocks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `geofence_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
@@ -299,15 +302,12 @@
 | `TransferSensitivity` (TS) | unclassified \| public \| internal \| confidential \| restricted |  | `src/hooks/useFileTransfers.ts` |
 | `TRANSFER_CHANNELS` (TS) | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', |  | `src/hooks/useFileTransfers.ts` |
 | `PapelEmpresa` (TS) | cliente \| fornecedor \| transportadora |  | `src/hooks/useFontesEspelho.ts` |
+| `ForensicCaseStatus` (TS) | open \| investigating \| pending_action \| closed |  | `src/hooks/useForensicCases.ts` |
+| `ForensicCaseSeverity` (TS) | low \| medium \| high \| critical |  | `src/hooks/useForensicCases.ts` |
 | `ForensicSource` (TS) | acoes \| infracoes \| dlp \| capturas \| sessoes |  | `src/hooks/useForensicTimeline.ts` |
 | `CollaborationProvider` (TS) | slack \| teams \| jira \| salesforce \| o365 |  | `src/hooks/useIntegrationMining.ts` |
 | `LiveViewStatus` (TS) | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error |  | `src/hooks/useLiveViewSession.ts` |
-| `ConsentState` (TS) | pending \| granted \| denied \| not_required \| timeout |  | `src/hooks/useLiveViewSession.ts` |
-| `IncidentType` (TS) | dlp_incident \| security_violation |  | `src/hooks/useMitreMappingPage.ts` |
-| `PlanKey` (TS) | free \| starter \| professional \| enterprise |  | `src/hooks/usePlanChangeRequests.ts` |
-| `PlanRequestStatus` (TS) | pending \| contacted \| approved \| rejected \| cancelled |  | `src/hooks/usePlanChangeRequests.ts` |
-| `POLICY_ACK_PENDING_QUERY_KEY` (TS) | "policy-acknowledgments", "pending" |  | `src/hooks/usePolicyAckPendings.ts` |
-| … +192 linhas — lista completa em `context.json` | | | |
+| … +197 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -454,7 +454,8 @@ _nenhum item encontrado_
 - `subscriptions.status` tem valores ['active', 'cancelled', 'inactive', 'past_due', 'trialing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 217/241 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
+- `forensic_cases.status` tem valores ['closed', 'investigating', 'open', 'pending_action'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- 217/244 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

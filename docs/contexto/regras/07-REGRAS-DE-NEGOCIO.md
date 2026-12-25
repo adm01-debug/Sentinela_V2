@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd14096ab3` · branch `main` · 2026-12-24 23:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95c6ce22ae` · branch `main` · 2026-12-25 00:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `push_subscriptions` | Users can insert own push subscriptions | INSERT | authenticated | permissive |  | `user_id = auth.uid() OR user_id IS NULL` |
 | `push_subscriptions` | Users can update own push subscriptions | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `push_subscriptions` | Users can delete own push subscriptions | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
-| … +135 linhas — lista completa em `context.json` | | | | | | |
+| … +144 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `behavioral_baselines` | `sample_size` | default 0 |
 | `behavioral_baselines` | `period_days` | default 30 |
 | `behavioral_baselines` | `insufficient_data` | default false |
-| … +1433 linhas — lista completa em `context.json` | | |
+| … +1459 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -693,6 +693,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_dr_fill_metrics | BEFORE INSERT OR UPDATE | `dr_drills` | `dr_fill_metrics` |  |
 | trg_plan_change_requests_aplica_plano | AFTER UPDATE | `plan_change_requests` | `aplicar_plano_aprovado` |  |
 | trg_saved_filters_unico_padrao | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` |  |
+| forensic_cases_touch | BEFORE UPDATE | `forensic_cases` | `forensic_cases_touch_updated_at` |  |
+| forensic_cases_activity | AFTER INSERT OR UPDATE | `forensic_cases` | `forensic_cases_registrar_activity` |  |
 | collaboration_connectors_touch | BEFORE UPDATE | `collaboration_connectors` | `collaboration_touch` |  |
 | collaboration_settings_touch | BEFORE UPDATE | `collaboration_settings` | `collaboration_touch` |  |
 | coaching_nudges_touch | BEFORE UPDATE | `coaching_nudges` | `coaching_nudges_touch` |  |
@@ -770,6 +772,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `subscriptions` | `status` | `active`, `cancelled`, `inactive`, `past_due`, `trialing` | `active` |
 | `compliance_evidence` | `status` | `met`, `not_applicable`, `not_met`, `pending` | `pending` |
 | `colaboradores_espelho` | `status` | **livre (sem enum/CHECK)** |  |
+| `forensic_cases` | `status` | `closed`, `investigating`, `open`, `pending_action` | `open` |
 
 ### E.2 Mapas de transição declarados no código
 
@@ -924,7 +927,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `acknowledged` | escreve | `src/pages/ViolationDetailPage.tsx` |
 | `status` | `active` | compara, escreve, filtra | `src/components/EmployeeHeader.tsx`<br>`src/hooks/useAIAnalysisPage.ts`<br>`src/hooks/useActiveEmployees.ts`<br>`src/hooks/useBulkActions.ts`<br>`src/hooks/useDashboard.ts`<br>… +21 |
 | `status` | `adulterado` | compara | `src/pages/admin/ForensicsPage.tsx` |
-| `status` | `all` | compara, escreve | `src/components/ViolationsDrilldownDialog.tsx`<br>`src/hooks/useDevicesPage.ts`<br>`src/hooks/usePlanChangeRequests.ts`<br>`src/hooks/useRecordingSessions.ts`<br>`src/utils/violationsPdf.ts` |
+| `status` | `all` | compara, escreve | `src/components/ViolationsDrilldownDialog.tsx`<br>`src/components/admin/ForensicCasesTab.tsx`<br>`src/hooks/useDevicesPage.ts`<br>`src/hooks/useForensicCases.ts`<br>`src/hooks/usePlanChangeRequests.ts`<br>… +2 |
 | `status` | `allowed` | compara, escreve | `src/components/ApplicationRuleRow.tsx`<br>`src/data/settingsData.ts`<br>`src/hooks/useSettings.ts`<br>`src/pages/Settings.tsx` |
 | `status` | `approved` | compara, escreve | `src/components/auth/PasswordResetApprovalPanel.tsx`<br>`src/hooks/useOvertimeRequests.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useWhatsAppIntegrationPage.ts`<br>`src/hooks/useWorkSchedulesPage.ts`<br>… +3 |
 | `status` | `archived` | escreve | `src/hooks/useBulkActions.ts` |
@@ -932,6 +935,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `blocked` | compara | `src/pages/Settings.tsx` |
 | `status` | `busy` | compara | `src/hooks/useMonitoringPage.ts` |
 | `status` | `cancelled` | escreve | `src/hooks/useDsarRequests.ts`<br>`src/hooks/usePlanChangeRequests.ts` |
+| `status` | `closed` | compara, filtra | `src/components/admin/ForensicCasesTab.tsx`<br>`src/hooks/useForensicCases.ts` |
 | `status` | `completed` | compara, escreve, filtra | `seed/generate_time_entries.cjs`<br>`src/components/ScreenCapturesCard.tsx`<br>`src/components/dashboard/DashboardOperationalWidgets.tsx`<br>`src/hooks/useReportsPage.ts`<br>`src/pages/AttendancePage.tsx`<br>… +5 |
 | `status` | `compliant` | compara, escreve | `src/hooks/useCompliance.ts`<br>`src/pages/CompliancePage.tsx` |
 | `status` | `configured` | compara | `src/pages/IntegrationSettingsPage.tsx`<br>`src/pages/IntegrationsPage.tsx` |
@@ -1113,6 +1117,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TransferSensitivity | unclassified \| public \| internal \| confidential \| restricted | `src/hooks/useFileTransfers.ts` |
 | TRANSFER_CHANNELS | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', | `src/hooks/useFileTransfers.ts` |
 | PapelEmpresa | cliente \| fornecedor \| transportadora | `src/hooks/useFontesEspelho.ts` |
+| ForensicCaseStatus | open \| investigating \| pending_action \| closed | `src/hooks/useForensicCases.ts` |
+| ForensicCaseSeverity | low \| medium \| high \| critical | `src/hooks/useForensicCases.ts` |
 | ForensicSource | acoes \| infracoes \| dlp \| capturas \| sessoes | `src/hooks/useForensicTimeline.ts` |
 | CollaborationProvider | slack \| teams \| jira \| salesforce \| o365 | `src/hooks/useIntegrationMining.ts` |
 | LiveViewStatus | idle \| authorizing \| waiting_consent \| waiting_agent \| connecting \| live \| ended \| error | `src/hooks/useLiveViewSession.ts` |
@@ -1781,6 +1787,7 @@ _nenhum item encontrado_
 | `end-date` | type=date | `src/components/ActivityFilters.tsx` |
 | `verify-code` | pattern=[0-9]*, max | `src/components/MFAEnroll.tsx` |
 | `mfa-code` | pattern=[0-9]*, max | `src/components/MFAVerify.tsx` |
+| `fc-due` | type=date | `src/components/admin/ForensicCasesTab.tsx` |
 | `email` | type=email | `src/components/auth/PasswordResetRequestForm.tsx` |
 | `sso-email` | type=email | `src/components/auth/SsoLoginButton.tsx` |
 | `dsar-detalhes` | max | `src/components/compliance/MyDsarRequestsCard.tsx` |
@@ -2847,6 +2854,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useFontesEspelho.ts` |
 | 50 | `src/hooks/useFontesEspelho.ts` |
 | 500 | `src/hooks/useFontesEspelho.ts` |
+| 200 | `src/hooks/useForensicCases.ts` |
 | 20 | `src/hooks/useGamificationPage.ts` |
 | 1 | `src/hooks/useGeoBlocking.ts` |
 | 1000 | `src/hooks/useGeofenceEvents.ts` |
@@ -3160,6 +3168,12 @@ _nenhum item encontrado_
 | Nao foi possivel salvar a regiao | `src/hooks/useFinops.ts` |
 | Selecione a empresa antes de definir a regiao. | `src/hooks/useFinops.ts` |
 | Selecione a empresa antes de fechar o mes. | `src/hooks/useFinops.ts` |
+| Caso nao encontrado | `src/hooks/useForensicCases.ts` |
+| Nao foi possivel abrir o caso | `src/hooks/useForensicCases.ts` |
+| Nao foi possivel atualizar o caso | `src/hooks/useForensicCases.ts` |
+| Nao foi possivel vincular o evento | `src/hooks/useForensicCases.ts` |
+| Usuario nao autenticado | `src/hooks/useForensicCases.ts` |
+| Usuario sem empresa vinculada | `src/hooks/useForensicCases.ts` |
 | Colaborador sem id | `src/hooks/useForensicTimeline.ts` |
 | Erro ao conceder badge | `src/hooks/useGamification.ts` |
 | Erro ao conceder pontos | `src/hooks/useGamification.ts` |
@@ -3213,13 +3227,7 @@ _nenhum item encontrado_
 | Policy not found | `src/hooks/usePolicies.ts` |
 | Erro ao enviar pedido | `src/hooks/usePolicyAckPendings.ts` |
 | Selecione pelo menos um colaborador | `src/hooks/usePolicyAckPendings.ts` |
-| Erro ao atualizar | `src/hooks/usePolicyAcknowledgments.ts` |
-| Erro ao criar política | `src/hooks/usePolicyAcknowledgments.ts` |
-| Erro ao enviar | `src/hooks/usePolicyAcknowledgments.ts` |
-| Erro ao excluir | `src/hooks/usePolicyAcknowledgments.ts` |
-| Selecione o funcionario | `src/hooks/usePolicyExemptionsPage.ts` |
-| Erro ao atualizar limite | `src/hooks/useRateLimitDashboardPage.ts` |
-| … +313 linhas — lista completa em `context.json` | |
+| … +319 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3269,7 +3277,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2667 testes em 228 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2675 testes em 229 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3368,6 +3376,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/Analytics.test.tsx` | 8 | AnalyticsPage · renders correctly · renders chart · changes period when select is used … |
 | `src/test/api-monitor.test.ts` | 8 | apiMonitor · records a query metric · flags slow queries · tracks async operations … |
 | `src/test/dashboard-fuso-horario.test.tsx` | 8 | data civil local · localDateISO devolve o dia LOCAL, não o dia UTC · windowDates termina em hoje (local) e tem exatamente  · eixo X dos gráficos às 22:30 de Brasília … |
+| `src/test/forensic-cases-wiring.test.ts` | 8 | forensics - casos · cria as tres tabelas com RLS e GRANT para authenticated · a trilha do caso e append-only · nao aceita caso fechado sem data de fechamento … |
 | `src/test/geofence-events.test.tsx` | 8 | GeofenceEventsPanel · mostra os funcionários que estão dentro de uma área agora · lista entradas e saídas com área, dispositivo e horário · explica o vazio quando não há funcionário dentro de área … |
 | `src/test/rate-limit-escopo-empresa.test.tsx` | 8 | rate limit - escopo por empresa · carrega as empresas para o seletor de escopo · mantem o limite global e o da empresa como linhas distintas · cria limite de empresa com o company_id escolhido … |
 | `src/test/verify-report-publico.test.tsx` | 8 | VerifyReportPage · verifica pela edge pública, não pela tabela · sem assinatura informada não afirma que a assinatura confere · assinatura divergente avisa que o documento pode ter sido alterado … |
@@ -3704,6 +3713,8 @@ _nenhum item encontrado_
 | Serial para não estourar rate limit da API de auth | `src/components/MFASettings.tsx` |
 | A RPC responde apenas pelo proprio usuario (security definer). Ler a tabela | `src/components/PolicyGate.tsx` |
 | chamada impura (regra react-hooks/purity). | `src/components/ScreenCapturesCard.tsx` |
+| * Prazo vencido sem conclusao: o caso esta atrasado. */ | `src/components/admin/ForensicCasesTab.tsx` |
+| prazo e conclusao. A timeline diz o que aconteceu; o caso diz quem respondeu, | `src/components/admin/ForensicCasesTab.tsx` |
 | `useId` nao pode ficar depois do return condicional, entao o id do | `src/components/charts/Sparkline.tsx` |
 | prazo. Aqui o proprio titular abre o pedido e acompanha. | `src/components/compliance/MyDsarRequestsCard.tsx` |
 | Deterministic, rule-based insights generated from current KPIs. | `src/components/dashboard/AIInsights.tsx` |
@@ -3733,6 +3744,8 @@ _nenhum item encontrado_
 | tem esse pedido na fila, e reabrir reiniciaria o prazo legal. | `src/hooks/useDsarRequests.ts` |
 | "open" junta os dois status em que o prazo corre: e a fila de trabalho. | `src/hooks/useDsarRequests.ts` |
 | `ingest-file-transfer`; o front apenas lê e reclassifica. | `src/hooks/useFileTransfers.ts` |
+| a tela nao pode forjar nem apagar historico. | `src/hooks/useForensicCases.ts` |
+| * Filtros da lista. `atrasados` usa o prazo vencido, nao a data de criacao. */ | `src/hooks/useForensicCases.ts` |
 | `last_activity`). A RLS de cada tabela continua valendo: fonte sem permissao | `src/hooks/useForensicTimeline.ts` |
 | Allowlist ligada sem nenhuma entrada 'allow' nao protege nada: a regra | `src/hooks/useGeoBlocking.ts` |
 | , permission:permissions(*)") | `src/hooks/useGranularPermissions.ts` |
@@ -3968,8 +3981,4 @@ _nenhum item encontrado_
 | Responder "limite atingido" para quem nem podia pedir a sessao revelaria | `supabase/functions/live-view-authorize/liveViewAuth.ts` |
 | A ordem protege o dado: nao conta vaga nem revela limite para quem nao pode pedir. | `supabase/functions/live-view-authorize/liveViewAuth_test.ts` |
 | sem LIMIT recebem `LIMIT <limit>` (default 100). | `supabase/functions/mcp-query/index.ts` |
-| * Limite que o chamador pode pedir quando nao informa `limit`. */ | `supabase/functions/mcp-query/mcpRules.ts` |
-| * A service_role ignora RLS, entao `limit` arbitrario e uma varredura | `supabase/functions/mcp-query/mcpRules.ts` |
-| * Normaliza o `limit` vindo do JSON. | `supabase/functions/mcp-query/mcpRules.ts` |
-| `""` em 100, mas deixa passar `-5` (vira `LIMIT -5` no SQL, erro de sintaxe) | `supabase/functions/mcp-query/mcpRules.ts` |
-| … +126 linhas — lista completa em `context.json` | |
+| … +130 linhas — lista completa em `context.json` | |

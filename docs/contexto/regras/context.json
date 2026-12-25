@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dd14096ab3ba4cb93edf52067dc2b52ec7fce2d4",
+  "sha": "95c6ce22ae9f555b34e0754c970a1483ea0fd767",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-24 23:17 UTC",
-  "files_total": 2477,
-  "code_files": 1826,
-  "code_lines": 269621
+  "generated_at": "2026-12-25 00:13 UTC",
+  "files_total": 2481,
+  "code_files": 1830,
+  "code_lines": 270714
  },
  "version": "1.3.2",
- "facts_hash": "11f1105b165d0c2f",
+ "facts_hash": "8b106ed555167e3b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,9 +269,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 779,
-   ".tsx": 509,
-   ".sql": 483,
+   ".ts": 781,
+   ".tsx": 510,
+   ".sql": 484,
    ".mjs": 41,
    ".py": 6,
    ".js": 5,
@@ -12844,6 +12844,252 @@
     "comment": "",
     "origin": "migration"
    },
+   "forensic_cases": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "uuid not null references public.companies(id) on delete cascade",
+      "fk": "companies.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "title",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "summary",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "severity",
+      "type": "text not null default 'medium' check (severity in ('low', 'medium', 'high', 'critical'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "status",
+      "type": "text not null default 'open' check (status in ('open', 'investigating', 'pending_action', 'closed'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "employee_name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "owner_user_id",
+      "type": "uuid references auth.users(id) on delete set null",
+      "fk": "users.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "due_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "resolution",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "closed_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "closed_by",
+      "type": "uuid references auth.users(id) on delete set null",
+      "fk": "users.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid references auth.users(id) on delete set null",
+      "fk": "users.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     }
+    ],
+    "constraints": [
+     "constraint forensic_cases_conclusao_coerente check ( (status = 'closed' and closed_at is not null) or (status <> 'closed' and closed_at is null) )",
+     "constraint forensic_cases_titulo_nao_vazio check (length(btrim(title)) > 0)"
+    ],
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql",
+    "comment": "Caso forense: agrupa eventos de origens diferentes num incidente com dono, prazo e conclusao.",
+    "origin": "migration"
+   },
+   "forensic_case_events": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "uuid not null references public.companies(id) on delete cascade",
+      "fk": "companies.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "case_id",
+      "type": "uuid not null references public.forensic_cases(id) on delete cascade",
+      "fk": "forensic_cases.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "source",
+      "type": "text not null check (source in ('security_violation', 'dlp_incident', 'screen_capture', 'settings_audit', 'user_session'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "source_id",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "occurred_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "label",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "added_by",
+      "type": "uuid references auth.users(id) on delete set null",
+      "fk": "users.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     }
+    ],
+    "constraints": [
+     "unique (case_id, source, source_id)"
+    ],
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql",
+    "comment": "Evento vinculado a um caso forense. `source_id` e texto porque as fontes tem chaves de tipos diferentes.",
+    "origin": "migration"
+   },
+   "forensic_case_activity": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "uuid not null references public.companies(id) on delete cascade",
+      "fk": "companies.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "case_id",
+      "type": "uuid not null references public.forensic_cases(id) on delete cascade",
+      "fk": "forensic_cases.id on delete cascade",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid references auth.users(id) on delete set null",
+      "fk": "users.id on delete set null",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "action",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "detail",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql",
+    "comment": "Trilha append-only do caso forense: quem abriu, atribuiu, mudou prazo, fechou.",
+    "origin": "migration"
+   },
    "collaboration_connectors": {
     "columns": [
      {
@@ -24435,6 +24681,96 @@
     "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
    },
    {
+    "name": "forensic_cases_select",
+    "table": "forensic_cases",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_cases_insert",
+    "table": "forensic_cases",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.user_in_company(auth.uid(), company_id)",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_cases_update",
+    "table": "forensic_cases",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) and ( public.has_role(auth.uid(), 'admin'::public.app_role) or owner_user_id = auth.uid() )",
+    "check": "public.user_in_company(auth.uid(), company_id) and ( public.has_role(auth.uid(), 'admin'::public.app_role) or owner_user_id = auth.uid() )",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_cases_delete",
+    "table": "forensic_cases",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_events_select",
+    "table": "forensic_case_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_events_insert",
+    "table": "forensic_case_events",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.user_in_company(auth.uid(), company_id) and exists ( select 1 from public.forensic_cases c where c.id = forensic_case_events.case_id and c.company_id = forensic_case_events.company_id )",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_events_delete",
+    "table": "forensic_case_events",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) and ( public.has_role(auth.uid(), 'admin'::public.app_role) or exists ( select 1 from public.forensic_cases c where c.id = forensic_case_events.case_id and c.owner_user_id = auth.uid() ) )",
+    "check": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_activity_select",
+    "table": "forensic_case_activity",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_activity_insert",
+    "table": "forensic_case_activity",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "false",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
     "name": "collaboration_connectors_select",
     "table": "collaboration_connectors",
     "cmd": "SELECT",
@@ -25165,6 +25501,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql"
+   },
+   {
+    "name": "forensic_cases_touch",
+    "when": "BEFORE UPDATE",
+    "table": "forensic_cases",
+    "function": "forensic_cases_touch_updated_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_cases_activity",
+    "when": "AFTER INSERT OR UPDATE",
+    "table": "forensic_cases",
+    "function": "forensic_cases_registrar_activity",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
    },
    {
     "name": "collaboration_connectors_touch",
@@ -26427,6 +26781,30 @@
     "tables": [
      "companies",
      "subscriptions"
+    ]
+   },
+   "forensic_cases_touch_updated_at": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin new.updated_at := now(); return new; end;",
+    "raises": [],
+    "tables": []
+   },
+   "forensic_cases_registrar_activity": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_action text; v_detail jsonb; begin if tg_op = 'INSERT' then v_action := 'case_opened'; v_detail := jsonb_build_object( 'title', new.title, 'severity', new.severity, 'owner_user_id', new.owner_user_id, 'due_at', new.due_at ); else v_detail := jsonb_strip_nulls(jsonb_build_object( 'status', case when new.status is distinct from old.status then jsonb_build_object('de', old.status, 'para', new.status) end, 'owner_user_id', case when new.owner_user_id is distinct from old.owner_user_id then jsonb_build_object('de', old.owner_user_id, 'para', new.owner_user_id) end, 'due_at', case when new.due_at is distinct from old.due_at then jsonb_build_object('de', old.due_at, 'para', new.due_at) en …",
+    "raises": [],
+    "tables": [
+     "forensic_case_activity"
     ]
    },
    "collaboration_touch": {
@@ -28775,6 +29153,54 @@
     "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
    },
    {
+    "name": "forensic_cases_empresa_status_idx",
+    "table": "forensic_cases",
+    "columns": "company_id, status, created_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_cases_dono_idx",
+    "table": "forensic_cases",
+    "columns": "owner_user_id, status",
+    "unique": false,
+    "where": "where owner_user_id is not null",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_cases_atrasados_idx",
+    "table": "forensic_cases",
+    "columns": "company_id, due_at",
+    "unique": false,
+    "where": "where status <> 'closed' and due_at is not null",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_events_caso_idx",
+    "table": "forensic_case_events",
+    "columns": "case_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_events_fonte_idx",
+    "table": "forensic_case_events",
+    "columns": "company_id, source, source_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_activity_caso_idx",
+    "table": "forensic_case_activity",
+    "columns": "case_id, created_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
     "name": "collaboration_events_dedupe",
     "table": "collaboration_events",
     "columns": "company_id, provider, external_id",
@@ -29246,6 +29672,7 @@
    "supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql",
    "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql",
    "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql",
+   "supabase/migrations/20261223120000_casos_forenses.sql",
    "supabase/migrations/20261223140000_integration_mining.sql",
    "supabase/migrations/20261223160000_coaching_nudges.sql",
    "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
@@ -29423,6 +29850,9 @@
    "produtos_espelho": "enabled",
    "produto_tecnicas_espelho": "enabled",
    "attrition_risk_snapshots": "enabled",
+   "forensic_cases": "enabled",
+   "forensic_case_events": "enabled",
+   "forensic_case_activity": "enabled",
    "collaboration_connectors": "enabled",
    "collaboration_events": "enabled",
    "collaboration_settings": "enabled",
@@ -32104,6 +32534,86 @@
    },
    {
     "kind": "revoke",
+    "privs": "update, delete",
+    "object": "forensic_case_activity",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "forensic_cases",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "forensic_case_events",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "forensic_case_activity",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "forensic_cases",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "forensic_case_events",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "forensic_case_activity",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "forensic_cases",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "forensic_case_events",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "forensic_case_activity",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "collaboration_connectors",
     "objkind": "table",
@@ -32510,6 +33020,11 @@
    "column:screen_captures.redaction_regions": "Quantidade de retangulos mascarados na imagem.",
    "column:screen_captures.watermark_id": "Identificador unico embutido na marca d'agua da imagem (rastreio de vazamento).",
    "column:screen_captures.content_hash": "SHA-256 do conteudo apos redacao, para deduplicacao e prova de integridade.",
+   "table:forensic_cases": "Caso forense: agrupa eventos de origens diferentes num incidente com dono, prazo e conclusao.",
+   "column:forensic_cases.owner_user_id": "Analista responsavel pelo caso. NULL = sem dono, o caso aparece como pendente de atribuicao.",
+   "column:forensic_cases.resolution": "Conclusao registrada ao fechar o caso. Obrigatoria na aplicacao (nao no banco) para nao travar casos legados.",
+   "table:forensic_case_events": "Evento vinculado a um caso forense. `source_id` e texto porque as fontes tem chaves de tipos diferentes.",
+   "table:forensic_case_activity": "Trilha append-only do caso forense: quem abriu, atribuiu, mudou prazo, fechou.",
    "column:collaboration_connectors.secret_ref": "Nome do secret (Vault/edge env). O token em si nunca e gravado nesta tabela.",
    "table:threat_intel_settings": "Collection TAXII 2.1 por empresa. Desligado por padrao: ligar e decisao do admin."
   },
@@ -36451,7 +36966,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 264,
+  "components_count": 265,
   "hooks": [
    {
     "name": "useContacts",
@@ -36948,6 +37463,26 @@
    {
     "name": "useFontesSyncRuns",
     "file": "src/hooks/useFontesEspelho.ts"
+   },
+   {
+    "name": "useForensicCases",
+    "file": "src/hooks/useForensicCases.ts"
+   },
+   {
+    "name": "useForensicCase",
+    "file": "src/hooks/useForensicCases.ts"
+   },
+   {
+    "name": "useCreateForensicCase",
+    "file": "src/hooks/useForensicCases.ts"
+   },
+   {
+    "name": "useUpdateForensicCase",
+    "file": "src/hooks/useForensicCases.ts"
+   },
+   {
+    "name": "useAddCaseEvent",
+    "file": "src/hooks/useForensicCases.ts"
    },
    {
     "name": "useForensicTimeline",
@@ -38479,8 +39014,8 @@
   },
   {
    "module": "src/components",
-   "files": 264,
-   "lines": 36663,
+   "files": 265,
+   "lines": 37006,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -38659,14 +39194,14 @@
     "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
     "src/components/__tests__/StatCard.sparkline.test.tsx",
     "src/components/admin/ChaosCoverageCard.tsx",
+    "src/components/admin/ForensicCasesTab.tsx",
     "src/components/admin/SlackDlqCard.tsx",
     "src/components/admin/SlackFallbackHistoryCard.tsx",
     "src/components/admin/SlackFallbackSettingsCard.tsx",
     "src/components/admin/SlackIntegrationsCard.tsx",
     "src/components/admin/SlackUptimeHistoryCard.tsx",
     "src/components/admin/SlackWebhookMttrCard.tsx",
-    "src/components/admin/telemetry/TelemetryCharts.tsx",
-    "src/components/analytics/ProductivityComparison.tsx"
+    "src/components/admin/telemetry/TelemetryCharts.tsx"
    ]
   },
   {
@@ -38753,8 +39288,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 191,
-   "lines": 31864,
+   "files": 192,
+   "lines": 32217,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -38806,6 +39341,9 @@
     "finops_monthly_snapshots",
     "focus_settings",
     "fonte_sync_runs",
+    "forensic_case_activity",
+    "forensic_case_events",
+    "forensic_cases",
     "geo_blocking_settings",
     "geo_blocks",
     "geofence_events",
@@ -39032,12 +39570,12 @@
     "src/hooks/useFinops.ts",
     "src/hooks/useFocusTime.ts",
     "src/hooks/useFontesEspelho.ts",
+    "src/hooks/useForensicCases.ts",
     "src/hooks/useForensicTimeline.ts",
     "src/hooks/useForm.ts",
     "src/hooks/useGamification.ts",
     "src/hooks/useGamificationPage.ts",
-    "src/hooks/useGeoBlocking.ts",
-    "src/hooks/useGeofenceDashboardStats.ts"
+    "src/hooks/useGeoBlocking.ts"
    ]
   },
   {
@@ -39226,7 +39764,7 @@
   {
    "module": "src/pages",
    "files": 142,
-   "lines": 38591,
+   "lines": 38618,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -39553,8 +40091,8 @@
   },
   {
    "module": "src/test",
-   "files": 153,
-   "lines": 24935,
+   "files": 154,
+   "lines": 25001,
    "tables": [
     "application_rules",
     "badges",
@@ -39667,6 +40205,7 @@
     "src/test/feature-flags.test.tsx",
     "src/test/focus-time-wiring.test.ts",
     "src/test/fontes-sincronizacao.test.tsx",
+    "src/test/forensic-cases-wiring.test.ts",
     "src/test/forensics-custody-wiring.test.ts",
     "src/test/forms.test.tsx",
     "src/test/gamification-award-badge.test.tsx",
@@ -39691,8 +40230,7 @@
     "src/test/lgpd-flow.test.ts",
     "src/test/lightbox-screenshot.test.tsx",
     "src/test/live-view-card.test.tsx",
-    "src/test/mfa-guard.test.tsx",
-    "src/test/mfa-simulator.test.ts"
+    "src/test/mfa-guard.test.tsx"
    ]
   },
   {
@@ -40125,8 +40663,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 196,
-   "lines": 17764,
+   "files": 197,
+   "lines": 18068,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40942,6 +41480,30 @@
     ],
     "update": [
      "supabase/functions/sync-fonte-externa/index.ts"
+    ]
+   },
+   "forensic_case_activity": {
+    "select": [
+     "src/hooks/useForensicCases.ts"
+    ]
+   },
+   "forensic_case_events": {
+    "select": [
+     "src/hooks/useForensicCases.ts"
+    ],
+    "insert": [
+     "src/hooks/useForensicCases.ts"
+    ]
+   },
+   "forensic_cases": {
+    "select": [
+     "src/hooks/useForensicCases.ts"
+    ],
+    "insert": [
+     "src/hooks/useForensicCases.ts"
+    ],
+    "update": [
+     "src/hooks/useForensicCases.ts"
     ]
    },
    "geo_blocking_settings": {
@@ -41931,6 +42493,7 @@
     "select": [
      "src/hooks/useAppCategories.ts",
      "src/hooks/useFeedback.ts",
+     "src/hooks/useForensicCases.ts",
      "src/hooks/useIntegrationMining.ts",
      "src/hooks/usePlanChangeRequests.ts",
      "src/hooks/useUsers.ts",
@@ -42539,6 +43102,15 @@
     "company_id"
    ],
    "fonte_sync_runs": [
+    "id"
+   ],
+   "forensic_case_activity": [
+    "case_id"
+   ],
+   "forensic_case_events": [
+    "case_id"
+   ],
+   "forensic_cases": [
     "id"
    ],
    "geo_blocking_settings": [
@@ -44184,6 +44756,9 @@
     "finops_monthly_snapshots",
     "company_rate_limit_overrides",
     "rate_limit_violations",
+    "forensic_cases",
+    "forensic_case_events",
+    "forensic_case_activity",
     "collaboration_connectors",
     "collaboration_events",
     "collaboration_settings",
@@ -44301,6 +44876,10 @@
    ],
    "produtos_espelho": [
     "produto_tecnicas_espelho"
+   ],
+   "forensic_cases": [
+    "forensic_case_events",
+    "forensic_case_activity"
    ]
   },
   "tables_only_in_code": [
@@ -45399,6 +45978,11 @@
     "rules": "pattern=[0-9]*, max"
    },
    {
+    "file": "src/components/admin/ForensicCasesTab.tsx",
+    "field": "fc-due",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/auth/PasswordResetRequestForm.tsx",
     "field": "email",
     "rules": "type=email"
@@ -45954,6 +46538,16 @@
     "file": "src/hooks/useFontesEspelho.ts",
     "name": "PapelEmpresa",
     "values": "cliente | fornecedor | transportadora"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "name": "ForensicCaseStatus",
+    "values": "open | investigating | pending_action | closed"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "name": "ForensicCaseSeverity",
+    "values": "low | medium | high | critical"
    },
    {
     "file": "src/hooks/useForensicTimeline.ts",
@@ -47922,6 +48516,30 @@
     "msg": "Selecione a empresa antes de fechar o mes."
    },
    {
+    "file": "src/hooks/useForensicCases.ts",
+    "msg": "Caso nao encontrado"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "msg": "Nao foi possivel abrir o caso"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "msg": "Nao foi possivel atualizar o caso"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "msg": "Nao foi possivel vincular o evento"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "msg": "Usuario nao autenticado"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "msg": "Usuario sem empresa vinculada"
+   },
+   {
     "file": "src/hooks/useForensicTimeline.ts",
     "msg": "Colaborador sem id"
    },
@@ -48687,7 +49305,7 @@
    },
    {
     "file": "src/pages/admin/ForensicsPage.tsx",
-    "msg": "Falha ao baixar o pacote"
+    "msg": "Falha ao baixar o manifesto"
    },
    {
     "file": "src/pages/admin/ForensicsPage.tsx",
@@ -49714,6 +50332,14 @@
     "text": "chamada impura (regra react-hooks/purity)."
    },
    {
+    "file": "src/components/admin/ForensicCasesTab.tsx",
+    "text": "* Prazo vencido sem conclusao: o caso esta atrasado. */"
+   },
+   {
+    "file": "src/components/admin/ForensicCasesTab.tsx",
+    "text": "prazo e conclusao. A timeline diz o que aconteceu; o caso diz quem respondeu,"
+   },
+   {
     "file": "src/components/charts/Sparkline.tsx",
     "text": "`useId` nao pode ficar depois do return condicional, entao o id do"
    },
@@ -49828,6 +50454,14 @@
    {
     "file": "src/hooks/useFileTransfers.ts",
     "text": "`ingest-file-transfer`; o front apenas lê e reclassifica."
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "text": "a tela nao pode forjar nem apagar historico."
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "text": "* Filtros da lista. `atrasados` usa o prazo vencido, nao a data de criacao. */"
    },
    {
     "file": "src/hooks/useForensicTimeline.ts",
@@ -57167,6 +57801,136 @@
     "rule": "default now()"
    },
    {
+    "table": "forensic_cases",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "company_id",
+    "rule": "obrigatório; FK → companies.id on delete cascade"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "title",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "severity",
+    "rule": "default 'medium'; CHECK severity in ('low', 'medium', 'high', 'critical')"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "status",
+    "rule": "default 'open'; CHECK status in ('open', 'investigating', 'pending_action', 'closed')"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "owner_user_id",
+    "rule": "FK → users.id on delete set null"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "closed_by",
+    "rule": "FK → users.id on delete set null"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "created_by",
+    "rule": "FK → users.id on delete set null"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "(tabela)",
+    "rule": "constraint forensic_cases_conclusao_coerente check ( (status = 'closed' and closed_at is not null) or (status <> 'closed' and closed_at is null) )"
+   },
+   {
+    "table": "forensic_cases",
+    "column": "(tabela)",
+    "rule": "constraint forensic_cases_titulo_nao_vazio check (length(btrim(title)) > 0)"
+   },
+   {
+    "table": "forensic_case_events",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "forensic_case_events",
+    "column": "company_id",
+    "rule": "obrigatório; FK → companies.id on delete cascade"
+   },
+   {
+    "table": "forensic_case_events",
+    "column": "case_id",
+    "rule": "obrigatório; FK → forensic_cases.id on delete cascade"
+   },
+   {
+    "table": "forensic_case_events",
+    "column": "source",
+    "rule": "obrigatório; CHECK source in ('security_violation', 'dlp_incident', 'screen_capture', 'settings_audit', 'user_session')"
+   },
+   {
+    "table": "forensic_case_events",
+    "column": "source_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "forensic_case_events",
+    "column": "added_by",
+    "rule": "FK → users.id on delete set null"
+   },
+   {
+    "table": "forensic_case_events",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "forensic_case_events",
+    "column": "(tabela)",
+    "rule": "unique (case_id, source, source_id)"
+   },
+   {
+    "table": "forensic_case_activity",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "forensic_case_activity",
+    "column": "company_id",
+    "rule": "obrigatório; FK → companies.id on delete cascade"
+   },
+   {
+    "table": "forensic_case_activity",
+    "column": "case_id",
+    "rule": "obrigatório; FK → forensic_cases.id on delete cascade"
+   },
+   {
+    "table": "forensic_case_activity",
+    "column": "user_id",
+    "rule": "FK → users.id on delete set null"
+   },
+   {
+    "table": "forensic_case_activity",
+    "column": "action",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "forensic_case_activity",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
     "table": "collaboration_connectors",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -61702,6 +62466,24 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/admin/ForensicCasesTab.tsx",
+    "field": "status",
+    "value": "all",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/admin/ForensicCasesTab.tsx",
+    "field": "status",
+    "value": "closed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/ForensicCasesTab.tsx",
+    "field": "status",
+    "value": "closed",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/admin/SlackFallbackSettingsCard.tsx",
     "field": "status",
     "value": "success",
@@ -63002,6 +63784,24 @@
     "field": "status",
     "value": "em_andamento",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "field": "status",
+    "value": "all",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "field": "status",
+    "value": "closed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "field": "status",
+    "value": "closed",
+    "kind": "filtra"
    },
    {
     "file": "src/hooks/useGeofencingPage.ts",
@@ -73414,6 +74214,38 @@
     "name": "avisa quando o produto nao tem tecnica sincronizada"
    },
    {
+    "file": "src/test/forensic-cases-wiring.test.ts",
+    "name": "forensics - casos"
+   },
+   {
+    "file": "src/test/forensic-cases-wiring.test.ts",
+    "name": "cria as tres tabelas com RLS e GRANT para authenticated"
+   },
+   {
+    "file": "src/test/forensic-cases-wiring.test.ts",
+    "name": "a trilha do caso e append-only"
+   },
+   {
+    "file": "src/test/forensic-cases-wiring.test.ts",
+    "name": "nao aceita caso fechado sem data de fechamento"
+   },
+   {
+    "file": "src/test/forensic-cases-wiring.test.ts",
+    "name": "o mesmo evento nao entra duas vezes no mesmo caso"
+   },
+   {
+    "file": "src/test/forensic-cases-wiring.test.ts",
+    "name": "o hook usa as tabelas reais e resolve a empresa por user_companies"
+   },
+   {
+    "file": "src/test/forensic-cases-wiring.test.ts",
+    "name": "a tela mostra a aba de casos dentro da pagina roteada"
+   },
+   {
+    "file": "src/test/forensic-cases-wiring.test.ts",
+    "name": "a aba nao calcula prazo com relogio no render"
+   },
+   {
     "file": "src/test/forensics-custody-wiring.test.ts",
     "name": "forensics - pacote de custodia da prova"
    },
@@ -83782,6 +84614,96 @@
     "src": "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
    },
    {
+    "name": "forensic_cases_select",
+    "table": "forensic_cases",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_cases_insert",
+    "table": "forensic_cases",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.user_in_company(auth.uid(), company_id)",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_cases_update",
+    "table": "forensic_cases",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) and ( public.has_role(auth.uid(), 'admin'::public.app_role) or owner_user_id = auth.uid() )",
+    "check": "public.user_in_company(auth.uid(), company_id) and ( public.has_role(auth.uid(), 'admin'::public.app_role) or owner_user_id = auth.uid() )",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_cases_delete",
+    "table": "forensic_cases",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_events_select",
+    "table": "forensic_case_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_events_insert",
+    "table": "forensic_case_events",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.user_in_company(auth.uid(), company_id) and exists ( select 1 from public.forensic_cases c where c.id = forensic_case_events.case_id and c.company_id = forensic_case_events.company_id )",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_events_delete",
+    "table": "forensic_case_events",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id) and ( public.has_role(auth.uid(), 'admin'::public.app_role) or exists ( select 1 from public.forensic_cases c where c.id = forensic_case_events.case_id and c.owner_user_id = auth.uid() ) )",
+    "check": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_activity_select",
+    "table": "forensic_case_activity",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_in_company(auth.uid(), company_id)",
+    "check": "",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_case_activity_insert",
+    "table": "forensic_case_activity",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "false",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
     "name": "collaboration_connectors_select",
     "table": "collaboration_connectors",
     "cmd": "SELECT",
@@ -84512,6 +85434,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql"
+   },
+   {
+    "name": "forensic_cases_touch",
+    "when": "BEFORE UPDATE",
+    "table": "forensic_cases",
+    "function": "forensic_cases_touch_updated_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "name": "forensic_cases_activity",
+    "when": "AFTER INSERT OR UPDATE",
+    "table": "forensic_cases",
+    "function": "forensic_cases_registrar_activity",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
    },
    {
     "name": "collaboration_connectors_touch",
@@ -85776,6 +86716,30 @@
      "subscriptions"
     ]
    },
+   "forensic_cases_touch_updated_at": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin new.updated_at := now(); return new; end;",
+    "raises": [],
+    "tables": []
+   },
+   "forensic_cases_registrar_activity": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_action text; v_detail jsonb; begin if tg_op = 'INSERT' then v_action := 'case_opened'; v_detail := jsonb_build_object( 'title', new.title, 'severity', new.severity, 'owner_user_id', new.owner_user_id, 'due_at', new.due_at ); else v_detail := jsonb_strip_nulls(jsonb_build_object( 'status', case when new.status is distinct from old.status then jsonb_build_object('de', old.status, 'para', new.status) end, 'owner_user_id', case when new.owner_user_id is distinct from old.owner_user_id then jsonb_build_object('de', old.owner_user_id, 'para', new.owner_user_id) end, 'due_at', case when new.due_at is distinct from old.due_at then jsonb_build_object('de', old.due_at, 'para', new.due_at) en …",
+    "raises": [],
+    "tables": [
+     "forensic_case_activity"
+    ]
+   },
    "collaboration_touch": {
     "args": "",
     "returns": "trigger",
@@ -86359,6 +87323,10 @@
    {
     "file": "src/hooks/useFontesEspelho.ts",
     "limit": "500"
+   },
+   {
+    "file": "src/hooks/useForensicCases.ts",
+    "limit": "200"
    },
    {
     "file": "src/hooks/useGamificationPage.ts",
@@ -87003,6 +87971,19 @@
      "allowed": [],
      "default": "",
      "type": "TEXT"
+    },
+    {
+     "table": "forensic_cases",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "closed",
+      "investigating",
+      "open",
+      "pending_action"
+     ],
+     "default": "open",
+     "type": "text not null default 'open' check (status in ('open', 'investigating', 'pending_action', 'closed'))"
     }
    ],
    "usage": {
@@ -87593,11 +88574,18 @@
      "all": [
       "compara:src/components/ViolationsDrilldownDialog.tsx",
       "compara:src/hooks/useDevicesPage.ts",
+      "compara:src/hooks/useForensicCases.ts",
       "compara:src/hooks/usePlanChangeRequests.ts",
       "compara:src/hooks/useRecordingSessions.ts",
       "compara:src/utils/violationsPdf.ts",
+      "escreve:src/components/admin/ForensicCasesTab.tsx",
       "escreve:src/hooks/useDevicesPage.ts",
       "escreve:src/hooks/usePlanChangeRequests.ts"
+     ],
+     "closed": [
+      "compara:src/components/admin/ForensicCasesTab.tsx",
+      "compara:src/hooks/useForensicCases.ts",
+      "filtra:src/hooks/useForensicCases.ts"
      ],
      "success": [
       "compara:src/components/admin/SlackFallbackSettingsCard.tsx",
@@ -89316,6 +90304,45 @@
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
+   },
+   "forensic_case_activity": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.user_in_company(auth.uid(), company_id)"
+    ],
+    "INSERT": [
+     "authenticated: false"
+    ],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "forensic_case_events": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.user_in_company(auth.uid(), company_id)"
+    ],
+    "INSERT": [
+     "authenticated: public.user_in_company(auth.uid(), company_id) and exists ( select 1 from public.forensic_cases c where c.id = forensic_case_"
+    ],
+    "UPDATE": [],
+    "DELETE": [
+     "authenticated: public.user_in_company(auth.uid(), company_id) and ( public.has_role(auth.uid(), 'admin'::public.app_role) or exists ( select"
+    ]
+   },
+   "forensic_cases": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.user_in_company(auth.uid(), company_id)"
+    ],
+    "INSERT": [
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.user_in_company(auth.uid(), company_id)"
+    ],
+    "UPDATE": [
+     "authenticated: public.user_in_company(auth.uid(), company_id) and ( public.has_role(auth.uid(), 'admin'::public.app_role) or owner_user_id ="
+    ],
+    "DELETE": [
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.user_in_company(auth.uid(), company_id)"
+    ]
    },
    "geo_blocking_settings": {
     "rls": "enabled",
@@ -91321,6 +92348,7 @@
    "supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
    "supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql",
    "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql",
+   "supabase/migrations/20261223120000_casos_forenses.sql",
    "supabase/migrations/20261223140000_integration_mining.sql",
    "supabase/migrations/20261223160000_coaching_nudges.sql",
    "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
@@ -91367,6 +92395,7 @@
    "focus_blocks_for_day",
    "focus_daily_summary",
    "focus_thresholds",
+   "forensic_cases_registrar_activity",
    "get_company_finops",
    "get_geo_blocking_info",
    "get_ip_whitelist_info",
@@ -94104,6 +95133,86 @@
    },
    {
     "kind": "revoke",
+    "privs": "update, delete",
+    "object": "forensic_case_activity",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "forensic_cases",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "forensic_case_events",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "forensic_case_activity",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "forensic_cases",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "forensic_case_events",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "forensic_case_activity",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "forensic_cases",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "forensic_case_events",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "forensic_case_activity",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261223120000_casos_forenses.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "collaboration_connectors",
     "objkind": "table",
@@ -94422,6 +95531,9 @@
    "company_rate_limit_overrides",
    "rate_limit_violations",
    "attrition_risk_snapshots",
+   "forensic_cases",
+   "forensic_case_events",
+   "forensic_case_activity",
    "collaboration_connectors",
    "collaboration_events",
    "collaboration_settings",
@@ -94429,7 +95541,7 @@
    "threat_intel_settings"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.29,
+  "tenant_cov": 0.3,
   "soft_delete": [
    [
     "agent_keys",
@@ -95053,6 +96165,17 @@
    "produtos_espelho": [],
    "produto_tecnicas_espelho": [],
    "attrition_risk_snapshots": [],
+   "forensic_cases": [
+    "created_at",
+    "created_by",
+    "updated_at"
+   ],
+   "forensic_case_events": [
+    "created_at"
+   ],
+   "forensic_case_activity": [
+    "created_at"
+   ],
    "collaboration_connectors": [
     "created_at",
     "updated_at"
@@ -96391,7 +97514,8 @@
    "`subscriptions.status` tem valores ['active', 'cancelled', 'inactive', 'past_due', 'trialing'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`compliance_evidence.status` tem valores ['met', 'not_applicable', 'not_met', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "217/241 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
+   "`forensic_cases.status` tem valores ['closed', 'investigating', 'open', 'pending_action'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "217/244 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `security_policies`, `security_violations`, `settings_audit_log`, `keystroke_logs`, `agent_keys`, `click_logs`, `policy_acknowledgments`, `policy_exemptions`, `session_recordings`, `screen_captures`, `teams`, `employees` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -101608,6 +102732,40 @@
    ],
    "pagination": [
     "200"
+   ]
+  },
+  "src/components/admin/ForensicCasesTab.tsx": {
+   "path": "src/components/admin/ForensicCasesTab.tsx",
+   "lines": 343,
+   "exports": [
+    "function ForensicCasesTab"
+   ],
+   "html_constraints": [
+    {
+     "field": "fc-due",
+     "rules": "type=date"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "closed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "closed",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Prazo vencido sem conclusao: o caso esta atrasado. */",
+    "prazo e conclusao. A timeline diz o que aconteceu; o caso diz quem respondeu,"
    ]
   },
   "src/components/admin/SlackDlqCard.tsx": {
@@ -108416,6 +109574,131 @@
     "200",
     "50",
     "500"
+   ]
+  },
+  "src/hooks/useForensicCases.ts": {
+   "path": "src/hooks/useForensicCases.ts",
+   "lines": 353,
+   "exports": [
+    "type ForensicCaseStatus",
+    "type ForensicCaseSeverity",
+    "interface ForensicCase",
+    "interface ForensicCaseEvent",
+    "interface ForensicCaseActivity",
+    "interface ForensicCaseDetail",
+    "interface ForensicCaseFilters",
+    "type CreateForensicCaseInput",
+    "type UpdateForensicCaseInput",
+    "const CASE_STATUS_LABEL",
+    "const CASE_SOURCE_LABEL",
+    "const forensicCaseKeys",
+    "function useForensicCases",
+    "function useForensicCase",
+    "function useCreateForensicCase",
+    "function useUpdateForensicCase",
+    "function useAddCaseEvent"
+   ],
+   "tables": [
+    {
+     "table": "user_companies",
+     "op": "select"
+    },
+    {
+     "table": "forensic_cases",
+     "op": "select"
+    },
+    {
+     "table": "forensic_cases",
+     "op": "select"
+    },
+    {
+     "table": "forensic_case_events",
+     "op": "select"
+    },
+    {
+     "table": "forensic_case_activity",
+     "op": "select"
+    },
+    {
+     "table": "forensic_cases",
+     "op": "insert,select"
+    },
+    {
+     "table": "forensic_case_events",
+     "op": "insert"
+    },
+    {
+     "table": "forensic_cases",
+     "op": "select,update"
+    },
+    {
+     "table": "forensic_case_events",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "user_companies": [
+     "company_id",
+     "user_id"
+    ],
+    "forensic_cases": [
+     "id"
+    ],
+    "forensic_case_events": [
+     "case_id"
+    ],
+    "forensic_case_activity": [
+     "case_id"
+    ]
+   },
+   "errors": [
+    "Caso nao encontrado",
+    "Nao foi possivel abrir o caso",
+    "Nao foi possivel atualizar o caso",
+    "Nao foi possivel vincular o evento",
+    "Usuario nao autenticado",
+    "Usuario sem empresa vinculada"
+   ],
+   "enums": [
+    {
+     "name": "ForensicCaseStatus",
+     "values": "open | investigating | pending_action | closed"
+    },
+    {
+     "name": "ForensicCaseSeverity",
+     "values": "low | medium | high | critical"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "closed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "closed",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "a tela nao pode forjar nem apagar historico.",
+    "* Filtros da lista. `atrasados` usa o prazo vencido, nao a data de criacao. */"
+   ],
+   "hooks": [
+    "useForensicCases",
+    "useForensicCase",
+    "useCreateForensicCase",
+    "useUpdateForensicCase",
+    "useAddCaseEvent"
+   ],
+   "pagination": [
+    "200"
    ]
   },
   "src/hooks/useForensicTimeline.ts": {
@@ -117802,13 +119085,13 @@
   },
   "src/pages/admin/ForensicsPage.tsx": {
    "path": "src/pages/admin/ForensicsPage.tsx",
-   "lines": 323,
+   "lines": 350,
    "exports": [
     "function ForensicsPage"
    ],
    "errors": [
     "${r.missing} registro(s) do pacote nao conferem com a trilha.",
-    "Falha ao baixar o pacote",
+    "Falha ao baixar o manifesto",
     "Falha na verificacao",
     "Intervalo invalido",
     "Nao foi possivel criar o pacote"
@@ -121427,6 +122710,24 @@
     "pede as tecnicas do produto pelo origem_id do Promo Gifts",
     "avisa quando a empresa nao tem contato sincronizado",
     "avisa quando o produto nao tem tecnica sincronizada"
+   ]
+  },
+  "src/test/forensic-cases-wiring.test.ts": {
+   "path": "src/test/forensic-cases-wiring.test.ts",
+   "lines": 66,
+   "is_test": true,
+   "rule_comments": [
+    "* O caso agrupa eventos de origens diferentes num incidente com dono e prazo."
+   ],
+   "tests": [
+    "forensics - casos",
+    "cria as tres tabelas com RLS e GRANT para authenticated",
+    "a trilha do caso e append-only",
+    "nao aceita caso fechado sem data de fechamento",
+    "o mesmo evento nao entra duas vezes no mesmo caso",
+    "o hook usa as tabelas reais e resolve a empresa por user_companies",
+    "a tela mostra a aba de casos dentro da pagina roteada",
+    "a aba nao calcula prazo com relogio no render"
    ]
   },
   "src/test/forensics-custody-wiring.test.ts": {
@@ -137336,6 +138637,11 @@
    "lines": 42,
    "uses_service_role": true
   },
+  "supabase/migrations/20261223120000_casos_forenses.sql": {
+   "path": "supabase/migrations/20261223120000_casos_forenses.sql",
+   "lines": 304,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261223140000_integration_mining.sql": {
    "path": "supabase/migrations/20261223140000_integration_mining.sql",
    "lines": 458,
@@ -137358,10 +138664,23 @@
   }
  },
  "git": {
-  "sha": "dd14096ab3ba4cb93edf52067dc2b52ec7fce2d4",
+  "sha": "95c6ce22ae9f555b34e0754c970a1483ea0fd767",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "95c6ce22a",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): casos forenses com dono, prazo e trilha imutavel (#860)",
+    "files": [
+     "src/components/admin/ForensicCasesTab.tsx",
+     "src/hooks/useForensicCases.ts",
+     "src/pages/admin/ForensicsPage.tsx",
+     "src/test/forensic-cases-wiring.test.ts",
+     "supabase/migrations/20261223120000_casos_forenses.sql"
+    ]
+   },
    {
     "sha": "dd14096ab",
     "date": "2026-12-24",
@@ -138315,16 +139634,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "840967753",
-    "date": "2026-12-22",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump the lint group across 1 directory with 2 updates (#843)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -138369,12 +139678,8 @@
     3
    ],
    [
-    "package-lock.json",
-    3
-   ],
-   [
-    "package.json",
-    3
+    "src/pages/admin/ForensicsPage.tsx",
+    2
    ],
    [
     "scripts/ci/eslint-baseline.json",
@@ -138406,6 +139711,10 @@
    ],
    [
     ".github/workflows/security.yml",
+    2
+   ],
+   [
+    "package-lock.json",
     2
    ]
   ]
