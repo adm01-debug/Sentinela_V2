@@ -480,7 +480,7 @@ export default function SIEMPage() {
                               </div>
                             )}
                           </TableCell>
-                          <TableCell className="text-xs">{entry.attempts}</TableCell>
+                          <TableCell numeric className="text-xs">{entry.attempts}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -527,7 +527,7 @@ export default function SIEMPage() {
                           <TableCell className="text-xs">
                             {connectorName(entry.connector_id)}
                           </TableCell>
-                          <TableCell className="text-xs">{entry.http_code ?? "—"}</TableCell>
+                          <TableCell numeric className="text-xs">{entry.http_code ?? "—"}</TableCell>
                           <TableCell className="text-xs">
                             {entry.latency_ms === null ? "—" : `${entry.latency_ms} ms`}
                           </TableCell>
