@@ -155,7 +155,7 @@ describe("EmployeesPage", () => {
     expect(screen.getByTestId("employee-table")).toBeInTheDocument();
     // Os graficos comecam recolhidos para a lista aparecer na primeira tela (E070).
     expect(screen.queryByTestId("bar-chart")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /mostrar graficos/i }));
+    fireEvent.click(screen.getByRole("button", { name: /graficos/i }));
     expect(await screen.findByTestId("bar-chart")).toBeInTheDocument();
     expect(screen.getByTestId("pie-chart")).toBeInTheDocument();
   });

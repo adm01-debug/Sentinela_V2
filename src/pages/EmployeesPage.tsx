@@ -153,29 +153,15 @@ export const EmployeesPage = () => {
       <EmployeeStatsCards stats={stats} isLoading={loading} />
 
       <Collapsible defaultOpen={false}>
-        <EmployeeFilters
-          filters={filters}
-          teams={safeTeams}
-          onSearchChange={setSearchTerm}
-          onStatusChange={setStatusFilter}
-          onTeamChange={setTeamFilter}
-          onClearFilters={clearFilters}
-          actions={
-            <CollapsibleTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-9 gap-2"
-                aria-label="Mostrar graficos"
-              >
-                <BarChart3 className="h-4 w-4" />
-                Graficos
-              </Button>
-            </CollapsibleTrigger>
-          }
-        />
-
-        <CollapsibleContent className="pt-3">
+        <div className="flex justify-end">
+          <CollapsibleTrigger asChild>
+            <Button variant="outline" size="sm" className="h-9 gap-2">
+              <BarChart3 className="h-4 w-4" />
+              Graficos
+            </Button>
+          </CollapsibleTrigger>
+        </div>
+        <CollapsibleContent>
           {/* Charts Row */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
             <Card className="lg:col-span-3">
@@ -226,6 +212,15 @@ export const EmployeesPage = () => {
           </div>
         </CollapsibleContent>
       </Collapsible>
+
+      <EmployeeFilters
+        filters={filters}
+        teams={safeTeams}
+        onSearchChange={setSearchTerm}
+        onStatusChange={setStatusFilter}
+        onTeamChange={setTeamFilter}
+        onClearFilters={clearFilters}
+      />
 
       <EmployeeTable
         employees={filteredEmployees}

@@ -23,8 +23,6 @@ interface EmployeeFiltersProps {
   onStatusChange: (value: string) => void;
   onTeamChange: (value: string) => void;
   onClearFilters: () => void;
-  /** Conteudo extra no fim da linha de filtros (ex.: o botao Graficos). */
-  actions?: React.ReactNode;
 }
 
 function EmployeeFiltersComponent({
@@ -34,7 +32,6 @@ function EmployeeFiltersComponent({
   onStatusChange,
   onTeamChange,
   onClearFilters,
-  actions,
 }: EmployeeFiltersProps) {
   const hasActiveFilters =
     filters.searchTerm !== "" || filters.statusFilter !== "all" || filters.teamFilter !== "all";
@@ -104,8 +101,6 @@ function EmployeeFiltersComponent({
           <X className="h-4 w-4" aria-hidden="true" />
         </Button>
       )}
-
-      {actions && <div className="flex items-center gap-2 sm:ml-auto">{actions}</div>}
     </div>
   );
 }
