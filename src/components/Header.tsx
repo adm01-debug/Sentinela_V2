@@ -16,7 +16,7 @@ import {
   Inbox,
   ArrowLeft,
 } from "lucide-react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, matchPath } from "react-router-dom";
 import { ROUTES } from "@/constants/routes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -54,6 +54,22 @@ const severityDot: Record<string, string> = {
   medium: "bg-info",
   low: "bg-muted-foreground",
 };
+
+// Rotas com identificador na URL: sao telas de detalhe, onde a seta de voltar
+// fica ao lado do botao do menu (que agora existe em todas as telas do celular).
+const ROTAS_DE_DETALHE = [
+  "/employees/:id",
+  "/activities/:id",
+  "/alerts/:id",
+  "/violations/:id",
+  "/screenshots/:id",
+  "/reports/:id",
+  "/admin/users/:id",
+  "/admin/teams/:id",
+  "/admin/departments/:id",
+  "/admin/ueba/:employeeId",
+  "/agents/:agentId/live",
+];
 
 export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }: HeaderProps) {
   const { toggleSidebarCollapse } = useUIStore();
@@ -124,13 +140,24 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
 
   const timeLabel = "agora";
 
-  const isDashboard =
-    location.pathname === "/dashboard" || location.pathname === "/" || location.pathname === "";
+  // Telas de detalhe: nelas a seta de voltar convive com o botao do menu.
+  const temVoltar = ROTAS_DE_DETALHE.some((rota) => matchPath(rota, location.pathname));
 
   return (
     <header className="border-border/60 bg-background/95 sticky top-0 z-30 flex h-12 items-center gap-2 border-b px-3 backdrop-blur-sm sm:px-4">
-      {/* Mobile back button */}
-      {!isDashboard && (
+      {/* Mobile menu: em todas as telas, sempre na primeira posicao */}
+      <Button
+        variant="ghost"
+        size="icon"
+        className="h-8 w-8 shrink-0 md:hidden"
+        onClick={handleMenuClick}
+        aria-label={t("header.openNavMenu")}
+      >
+        <Menu className="h-4 w-4" />
+      </Button>
+
+      {/* Mobile back button: so nas telas de detalhe */}
+      {temVoltar && (
         <Button
           variant="ghost"
           size="icon"
@@ -139,19 +166,6 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
           aria-label={t("common.back")}
         >
           <ArrowLeft className="h-4 w-4" />
-        </Button>
-      )}
-
-      {/* Mobile menu */}
-      {isDashboard && (
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 shrink-0 md:hidden"
-          onClick={handleMenuClick}
-          aria-label={t("header.openNavMenu")}
-        >
-          <Menu className="h-4 w-4" />
         </Button>
       )}
 
