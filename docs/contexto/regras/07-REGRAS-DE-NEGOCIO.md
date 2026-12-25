@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b269e336c7` · branch `main` · 2026-12-25 14:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a76c70cc8e` · branch `main` · 2026-12-25 17:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2090,6 +2090,10 @@ _nenhum item encontrado_
   ```
   const head = document.head; const metas: Record<string, string> = { // Prevent MIME-type sniffing "X-Content-Type-Options": "nosniff", // Referrer policy - only send origin on cross-origin "Referrer-Policy": "strict-origin-when-cross-origin", // Permissions policy - restrict powerful features "Permissions-Policy": "camera=(), microphone=(), geolocation=(self), payment=(), usb=()", }; for (const [name, content] of Object.entries(metas)) { if (!head.querySelector(`meta[http-equiv="${name}"]`)) { c …
   ```
+- **mascararValor(valor: unknown, profundidade = 0)** — `src/lib/sentryPrivacidade.ts`
+  ```
+  if (typeof valor === "string") return limparTexto(valor); if (valor === null || typeof valor !== "object") return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return "[cortado]"; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { saida[chave] = CHAVE_DE_SEGREDO.test(chave) && item != null ? "[segredo]" : mascararValor(item, profun …
+  ```
 - **generateId(prefix = '')** — `src/lib/utils/async.ts`
   ```
   const timestamp = Date.now().toString(36); const randomPart = Math.random().toString(36).substring(2, 9); return prefix ? `${prefix}_${timestamp}${randomPart}` : `${timestamp}${randomPart}`;
@@ -2544,6 +2548,11 @@ _nenhum item encontrado_
 | `VERY_SLOW_THRESHOLD_MS` | `8000` | `src/lib/apiMonitor.ts` |
 | `MAX_HISTORY` | `200` | `src/lib/apiMonitor.ts` |
 | `AFF4_LITE_VERSAO` | `"aff4-lite/1.0"` | `src/lib/pacotePericial.ts` |
+| `PROFUNDIDADE_MAXIMA` | `6` | `src/lib/sentryPrivacidade.ts` |
+| `TETO_EVENTOS_POR_JANELA` | `20` | `src/lib/sentryPrivacidade.ts` |
+| `TETO_REPETICAO_POR_ABA` | `2` | `src/lib/sentryPrivacidade.ts` |
+| `JANELA_DO_TETO_MS` | `60` | `src/lib/sentryPrivacidade.ts` |
+| `MAXIMO_DE_ASSINATURAS` | `500` | `src/lib/sentryPrivacidade.ts` |
 | `APP_SERVICE_WORKER` | `"/sw-enhanced.js"` | `src/lib/serviceWorker.ts` |
 | `MAPBOX_TILESET` | `"mapbox/streets-v12"` | `src/lib/map/tileProvider.ts` |
 | `MAPBOX_TILE_SIZE` | `512` | `src/lib/map/tileProvider.ts` |
@@ -2720,12 +2729,7 @@ _nenhum item encontrado_
 | `MAX_PAGINAS` | `20` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
 | `TAMANHO_DO_LOTE` | `100` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
 | `HOST_META` | `"graph.facebook.com"` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
-| `HORIZONTE_PADRAO_DIAS` | `7` | `supabase/functions/trend-forecasting/forecastRules.ts` |
-| `HORIZONTE_MAXIMO_DIAS` | `90` | `supabase/functions/trend-forecasting/forecastRules.ts` |
-| `DIAS_HISTORICO` | `30` | `supabase/functions/trend-forecasting/index.ts` |
-| `BUCKET` | `"session-recordings"` | `supabase/functions/upload-recording-chunk/index.ts` |
-| `MAX_CHUNK_BYTES` | `12` | `supabase/functions/upload-recording-chunk/uploadRules.ts` |
-| … +2 linhas — lista completa em `context.json` | | |
+| … +7 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2783,6 +2787,7 @@ _nenhum item encontrado_
 | `const SESSION_WARNING = 5 * 60 * 1000; // 5 minutes before timeout` | `src/hooks/useSecurity.ts` |
 | `timeout: 60000,` | `src/hooks/useWebAuthn.ts` |
 | `IMMUTABLE: 1000 * 60 * 60,` | `src/lib/queryClient.ts` |
+| `export const JANELA_DO_TETO_MS = 60 * 60 * 1000;` | `src/lib/sentryPrivacidade.ts` |
 | `new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 5000)),` | `src/lib/feature-flags/index.ts` |
 | `startDate: format(subDays(new Date(), 7), 'yyyy-MM-dd'),` | `src/pages/ActivitiesPage.tsx` |
 | `const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetriaPage.tsx` |
@@ -3302,7 +3307,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2683 testes em 230 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2718 testes em 233 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3324,6 +3329,7 @@ _nenhum item encontrado_
 | `src/test/app-config.test.tsx` | 31 | formFromConfig · converte bytes em MB e segundos em minutos · junta os IPs com quebra de linha e usa o tema salvo · parseIpList … |
 | `src/test/utils.test.ts` | 31 | Data Validation · Email Validation · should accept valid emails · should reject invalid emails … |
 | `src/test/empty-states.test.tsx` | 29 | EmptyState Component · Base EmptyState · renders default no-data state · renders with custom title and description … |
+| `src/lib/__tests__/sentryPrivacidade.test.ts` | 27 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `src/test/dashboard-skeleton.test.tsx` | 27 | Dashboard Skeleton Components · StatsCardSkeleton · renders card structure · renders title skeleton … |
 | `src/test/data-operations.test.ts` | 27 | Dashboard Stats · should fetch employee counts · Alerts System · should fetch alerts ordered by date … |
 | `src/test/policy-exemptions.test.tsx` | 27 | exemptionKeyFor · usa o e-mail porque o JWT sempre carrega esse campo · cai para o nome quando o cadastro nao tem e-mail · isExemptionActive … |
@@ -3449,6 +3455,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useActivityTimeline.test.tsx` | 5 | useActivityTimeline · le do settings_audit_log, nao do activity_logs obsoleto · filtra pelo colaborador e por entity_type employees · com data, recorta o dia inteiro no fuso de Sao Paulo … |
 | `src/hooks/__tests__/useForensicTimeline.test.tsx` | 5 | useForensicTimeline · junta as cinco fontes em ordem cronologica decrescente · devolve as falhas das fontes quando todas negam acesso · sem nome do colaborador consulta so a trilha de cadastro … |
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
+| `src/lib/__tests__/sentry-itens.test.ts` | 5 | Sentry: o que sai pela rede · código de link, Referer e query não saem · rótulo de elemento não sai no clique nem no span; usuário só com id · objeto lançado, linha do banco, arquivo e campos de segredo … |
 | `src/lib/__tests__/webVitals.rating.test.ts` | 5 | webVitals — faixas de nota · LCP: 2500ms e bom, 2501 pede melhoria, 4001 e ruim · FID: 100ms e bom, 101 pede melhoria, 301 e ruim · CLS: 0.05 e bom, 0.2 pede melhoria, 0.3 e ruim … |
 | `src/pages/__tests__/Monitoring.test.tsx` | 5 | MonitoringPage · renders correctly · renders stats · renders employee grid … |
 | `src/services/__tests__/analyticsService.test.ts` | 5 | analyticsService · calcula produtividade a partir dos tempos produtivo e improdutivo · retorna zeros quando não há registros · agrupa top performers por colaborador … |
@@ -3476,6 +3483,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDebounce.test.ts` | 4 | useDebounce · devolve o valor inicial imediatamente · so propaga o valor depois do atraso · cancelar o timer anterior evita propagar valor intermediario |
 | `src/hooks/__tests__/useForm.test.ts` | 4 | useForm · comeca com os valores iniciais · handleChange atualiza apenas o campo informado · handleSubmit previne o padrao e envia os valores atuais |
 | `src/lib/__tests__/error-boundary.test.tsx` | 4 | ErrorBoundary global · mostra mensagem em portugues e nao vaza detalhe tecnico ao usuario · reporta o erro mesmo com DEV=false (producao) · reexport de ui/error-boundary aponta para o mesmo componente |
+| `src/lib/__tests__/securityHeaders.test.ts` | 4 | applySecurityHeaders · aplica a CSP e nao autoriza scripts de terceiros · libera o envio de erros para o Sentry da organizacao · nao duplica a meta ao ser chamado duas vezes |
 | `src/pages/__tests__/Activities.test.tsx` | 4 | ActivitiesPage · renders correctly · liga os heatmaps na pagina com a serie agregada · leva a distribuicao horaria e os aplicativos do resumo para os graficos |
 | `src/pages/__tests__/Auth.test.tsx` | 4 | Auth Page · renders login mode by default · switches to register mode · redirects if authenticated |
 | `src/pages/__tests__/Devices.test.tsx` | 4 | DevicesPage · renders correctly · renders stats and charts · calls handleRefresh on button click |
@@ -3515,7 +3523,6 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/state-stubs.test.tsx` | 3 | estados de erro e carregamento · ErrorFallback nao renderiza texto placeholder e traz acao de tentar de novo · LoadingOverlay usa a implementacao real com spinner e mensagem |
 | `src/components/ui/__tests__/toast-a11y.test.tsx` | 3 | toast acessivel · anuncia erro de forma assertiva para leitores de tela · anuncia sucesso de forma educada |
 | `src/hooks/__tests__/useExport.test.ts` | 3 | useExport · exporta CSV com BOM e nome de arquivo · nao carrega script de CDN externo (dado do cliente nao sai do app) |
-| `src/lib/__tests__/securityHeaders.test.ts` | 3 | applySecurityHeaders · aplica a CSP e nao autoriza scripts de terceiros · nao duplica a meta ao ser chamado duas vezes |
 | `src/pages/__tests__/AuditLog.test.tsx` | 3 | AuditLogPage · renders correctly after loading · shows empty state when no events |
 | `src/pages/__tests__/Geofencing.test.tsx` | 3 | GeofencingPage · renders correctly · opens create dialog |
 | `src/pages/__tests__/Reports.test.tsx` | 3 | ReportsPage · renders correctly · shows empty state when no reports |
@@ -3532,6 +3539,7 @@ _nenhum item encontrado_
 | `src/test/teams-rename.test.tsx` | 3 | TeamsPage - renomear equipe · o menu da equipe oferece Renomear e o submit chama useUpdateTeam com o novo nome · bloqueia o submit quando o nome ja existe em outra equipe |
 | `src/test/violations-bulk-resolve.test.tsx` | 3 | useViolationsPage - resolução em lote · resolve todas as violações selecionadas em uma única chamada · descarta sem preencher resolved_at quando o status é dismissed |
 | `e2e/not-found.spec.ts` | 2 | rota inexistente mostra a pagina 404 · 404 oferece caminho de volta para o dashboard |
+| `src/lib/__tests__/sentry-envio.test.ts` | 2 | Sentry: envio real pelo SDK instalado · o que chega ao transporte não leva dado de pessoa nem gravação de tela |
 | `src/test/avisos-use-toast-visiveis.test.tsx` | 2 | avisos da fila do useToast · aviso emitido pelo useToast aparece na tela |
 | `src/test/header-help-center.test.tsx` | 2 | Header - central de ajuda alcancavel · o menu do usuario abre a central de ajuda em /help |
 | `src/test/sem-bitrix24.test.ts` | 2 | dependência de Bitrix24 · não há referência a Bitrix em src/, supabase/functions ou docs/ |
@@ -3809,6 +3817,13 @@ _nenhum item encontrado_
 | A mensagem util vem no corpo da resposta (ex.: "Apenas admin pode | `src/hooks/useUsers.ts` |
 | * Centralized Zod validation schemas for all major forms. | `src/lib/schemas.ts` |
 | INTERNET ACCESS RULE | `src/lib/schemas.ts` |
+| (organização `promobrindes`, dados na Europa). Regra da casa: nenhuma | `src/lib/sentryPrivacidade.ts` |
+| * Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token, | `src/lib/sentryPrivacidade.ts` |
+| não é reconhecido — por isso mensagem de erro não deve carregar nome. | `src/lib/sentryPrivacidade.ts` |
+| sistemas e não tem limite de taxa por projeto (isso é do plano Business). | `src/lib/sentryPrivacidade.ts` |
+| * - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver | `src/lib/sentryPrivacidade.ts` |
+| - Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera | `src/lib/sentryPrivacidade.ts` |
+| * Limite de assinaturas lembradas; acima disso a aba para de enviar. */ | `src/lib/sentryPrivacidade.ts` |
 | * Defaults das flags historicas. Sao apenas o valor inicial enquanto o banco nao | `src/lib/feature-flags/index.ts` |
 | regra do painel) as indexa. Com camelCase o lookup nunca casava e toda flag | `src/lib/feature-flags/index.ts` |
 | * O painel grava o nome normalizado; sem a mesma regra aqui, uma flag chamada | `src/lib/feature-flags/index.ts` |
@@ -4001,11 +4016,4 @@ _nenhum item encontrado_
 | (mapa) precisa saber que o token nao expira na validade informada. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | Token publico do Mapbox nao expira; `expires_at` aqui e a validade da | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | RESPOSTA (quando o cliente deve pedir outro), nao do token. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
-| saude. Parametro desconhecido deve ser ignorado, nao derrubar o check. | `supabase/functions/health-check/healthRules.ts` |
-| - respondeu, mas lento (> 2 s) → `degraded`, porque esta no limite do | `supabase/functions/health-check/healthRules.ts` |
-| monitor nao pode receber "erro de parametro" no lugar da saude. | `supabase/functions/health-check/healthRules.ts` |
-| 2. Rate limit — 60 lotes/min cobre replay de fila offline sem abrir DoS | `supabase/functions/ingest-file-transfer/index.ts` |
-| 3. Validação de entrada | `supabase/functions/ingest-file-transfer/index.ts` |
-| * Sessao que ja terminou nao pode ser "ressuscitada". | `supabase/functions/live-view-agent/agentRules.ts` |
-| * Encerramento idempotente: repetir `ended` nao pode trocar o motivo original. | `supabase/functions/live-view-agent/agentRules.ts` |
-| … +134 linhas — lista completa em `context.json` | |
+| … +141 linhas — lista completa em `context.json` | |

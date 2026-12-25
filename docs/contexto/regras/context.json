@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b269e336c742cd4ede67bc6b3db7145ed6a79160",
+  "sha": "a76c70cc8e241f9201d5410ed092e0f13f15f527",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-25 14:35 UTC",
-  "files_total": 2495,
-  "code_files": 1840,
-  "code_lines": 273444
+  "generated_at": "2026-12-25 17:04 UTC",
+  "files_total": 2499,
+  "code_files": 1844,
+  "code_lines": 274154
  },
  "version": "1.3.2",
- "facts_hash": "acce1f9960c4a757",
+ "facts_hash": "d7ae0e1659536408",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -269,7 +269,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 788,
+   ".ts": 792,
    ".tsx": 511,
    ".sql": 486,
    ".mjs": 41,
@@ -39114,7 +39114,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 239,
+   "lines": 240,
    "tables": [],
    "exports": [
     "playwright.config.ts: defineConfig",
@@ -40282,8 +40282,8 @@
   },
   {
    "module": "src/lib",
-   "files": 43,
-   "lines": 3982,
+   "files": 47,
+   "lines": 4691,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -40300,6 +40300,7 @@
     "requestDedup.ts: dedup, withDedup, clearDedup, requestDedup",
     "schemas.ts: emailSchema, passwordSchema, nameSchema, idSchema, dateSchema, phoneSchema",
     "securityHeaders.ts: applySecurityHeaders",
+    "sentryPrivacidade.ts: mascararTexto, limparTexto, mascararValor, semQueryString, limparSpan, TETO_EVENTOS_POR_JANELA",
     "serviceWorker.ts: APP_SERVICE_WORKER, registerAppServiceWorker",
     "structuredData.ts: injectStructuredData",
     "uebaLevels.ts: RiskLevel, RiskLevelMeta, levelFromScore, getLevelMeta, RISK_LEVEL_ORDER",
@@ -40359,6 +40360,7 @@
     "src/lib/requestDedup.ts",
     "src/lib/schemas.ts",
     "src/lib/securityHeaders.ts",
+    "src/lib/sentryPrivacidade.ts",
     "src/lib/serviceWorker.ts",
     "src/lib/structuredData.ts",
     "src/lib/supabase.ts",
@@ -40368,6 +40370,9 @@
     "src/lib/__tests__/error-boundary.test.tsx",
     "src/lib/__tests__/pacotePericial.test.ts",
     "src/lib/__tests__/securityHeaders.test.ts",
+    "src/lib/__tests__/sentry-envio.test.ts",
+    "src/lib/__tests__/sentry-itens.test.ts",
+    "src/lib/__tests__/sentryPrivacidade.test.ts",
     "src/lib/__tests__/webVitals.rating.test.ts",
     "src/lib/error-handling/boundary.tsx",
     "src/lib/error-handling/handler.ts",
@@ -51408,6 +51413,34 @@
     "text": "INTERNET ACCESS RULE"
    },
    {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "(organização `promobrindes`, dados na Europa). Regra da casa: nenhuma"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token,"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "não é reconhecido — por isso mensagem de erro não deve carregar nome."
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "sistemas e não tem limite de taxa por projeto (isso é do plano Business)."
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "- Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* Limite de assinaturas lembradas; acima disso a aba para de enviar. */"
+   },
+   {
     "file": "src/lib/feature-flags/index.ts",
     "text": "* Defaults das flags historicas. Sao apenas o valor inicial enquanto o banco nao"
    },
@@ -62319,6 +62352,31 @@
     "value": "\"aff4-lite/1.0\""
    },
    {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "PROFUNDIDADE_MAXIMA",
+    "value": "6"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "TETO_EVENTOS_POR_JANELA",
+    "value": "20"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "TETO_REPETICAO_POR_ABA",
+    "value": "2"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "JANELA_DO_TETO_MS",
+    "value": "60"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "MAXIMO_DE_ASSINATURAS",
+    "value": "500"
+   },
+   {
     "file": "src/lib/serviceWorker.ts",
     "name": "APP_SERVICE_WORKER",
     "value": "\"/sw-enhanced.js\""
@@ -69071,6 +69129,12 @@
     "body": "const head = document.head; const metas: Record<string, string> = { // Prevent MIME-type sniffing \"X-Content-Type-Options\": \"nosniff\", // Referrer policy - only send origin on cross-origin \"Referrer-Policy\": \"strict-origin-when-cross-origin\", // Permissions policy - restrict powerful features \"Permissions-Policy\": \"camera=(), microphone=(), geolocation=(self), payment=(), usb=()\", }; for (const [name, content] of Object.entries(metas)) { if (!head.querySelector(`meta[http-equiv=\"${name}\"]`)) { c …"
    },
    {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "mascararValor",
+    "params": "valor: unknown, profundidade = 0",
+    "body": "if (typeof valor === \"string\") return limparTexto(valor); if (valor === null || typeof valor !== \"object\") return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return \"[cortado]\"; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { saida[chave] = CHAVE_DE_SEGREDO.test(chave) && item != null ? \"[segredo]\" : mascararValor(item, profun …"
+   },
+   {
     "file": "src/lib/utils/async.ts",
     "name": "generateId",
     "params": "prefix = ''",
@@ -69711,6 +69775,10 @@
    {
     "file": "src/lib/queryClient.ts",
     "line": "IMMUTABLE: 1000 * 60 * 60,"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "line": "export const JANELA_DO_TETO_MS = 60 * 60 * 1000;"
    },
    {
     "file": "src/lib/feature-flags/index.ts",
@@ -71510,7 +71578,147 @@
    },
    {
     "file": "src/lib/__tests__/securityHeaders.test.ts",
+    "name": "libera o envio de erros para o Sentry da organizacao"
+   },
+   {
+    "file": "src/lib/__tests__/securityHeaders.test.ts",
     "name": "nao duplica a meta ao ser chamado duas vezes"
+   },
+   {
+    "file": "src/lib/__tests__/sentry-envio.test.ts",
+    "name": "Sentry: envio real pelo SDK instalado"
+   },
+   {
+    "file": "src/lib/__tests__/sentry-envio.test.ts",
+    "name": "o que chega ao transporte não leva dado de pessoa nem gravação de tela"
+   },
+   {
+    "file": "src/lib/__tests__/sentry-itens.test.ts",
+    "name": "Sentry: o que sai pela rede"
+   },
+   {
+    "file": "src/lib/__tests__/sentry-itens.test.ts",
+    "name": "código de link, Referer e query não saem"
+   },
+   {
+    "file": "src/lib/__tests__/sentry-itens.test.ts",
+    "name": "rótulo de elemento não sai no clique nem no span; usuário só com id"
+   },
+   {
+    "file": "src/lib/__tests__/sentry-itens.test.ts",
+    "name": "objeto lançado, linha do banco, arquivo e campos de segredo"
+   },
+   {
+    "file": "src/lib/__tests__/sentry-itens.test.ts",
+    "name": "o teto por aba vale para captureMessage"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "mascararTexto"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "troca e-mail, CPF, telefone e token por marcadores"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "bateria de cenários: dado de pessoa nunca passa"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "600 CPFs em 3 formatos e 4 frases"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "telefones de todos os DDDs em 7 formatos"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "120 e-mails com nomes, pontos, sinais e domínios variados"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "vários dados na mesma frase"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "bateria de cenários: texto técnico fica intacto"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "${intactos.length} frases sem dado de pessoa não mudam"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "mascararValor"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "percorre objetos e listas"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "corta o que está fundo demais em vez de deixar sair sem máscara"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "não entra em laço com referência circular"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "semQueryString"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "tira o filtro da chamada ao banco, onde vai nome de pessoa"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "limparSpan"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "tira a query do nome e dos atributos de endereço e descarta os de query"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "criarTetoPorSessao"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "laço de erro: 1.000 vezes o mesmo erro, saem 2"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "tempestade de erros diferentes: 1.000 na mesma hora, saem 20"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "limparTexto, limparTrilha e limparEvento"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "tira query, nome de arquivo, rótulo de elemento e linha do banco"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "descarta a trilha de console"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "limpa todos os campos do evento"
    },
    {
     "file": "src/lib/__tests__/webVitals.rating.test.ts",
@@ -98886,7 +99094,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 97,
+   "lines": 98,
    "exports": [
     "default defineConfig"
    ]
@@ -117296,7 +117504,7 @@
   },
   "src/lib/errorTracker.ts": {
    "path": "src/lib/errorTracker.ts",
-   "lines": 238,
+   "lines": 235,
    "exports": [
     "const errorTracker",
     "function initErrorTracking",
@@ -117608,6 +117816,65 @@
     }
    ]
   },
+  "src/lib/sentryPrivacidade.ts": {
+   "path": "src/lib/sentryPrivacidade.ts",
+   "lines": 262,
+   "exports": [
+    "function mascararTexto",
+    "function limparTexto",
+    "function mascararValor",
+    "function semQueryString",
+    "function limparSpan",
+    "const TETO_EVENTOS_POR_JANELA",
+    "const TETO_REPETICAO_POR_ABA",
+    "const JANELA_DO_TETO_MS",
+    "function criarTetoPorSessao",
+    "function limparTrilha",
+    "function limparEvento",
+    "function opcoesDePrivacidade"
+   ],
+   "params": [
+    {
+     "name": "PROFUNDIDADE_MAXIMA",
+     "value": "6"
+    },
+    {
+     "name": "TETO_EVENTOS_POR_JANELA",
+     "value": "20"
+    },
+    {
+     "name": "TETO_REPETICAO_POR_ABA",
+     "value": "2"
+    },
+    {
+     "name": "JANELA_DO_TETO_MS",
+     "value": "60"
+    },
+    {
+     "name": "MAXIMO_DE_ASSINATURAS",
+     "value": "500"
+    }
+   ],
+   "rule_comments": [
+    "(organização `promobrindes`, dados na Europa). Regra da casa: nenhuma",
+    "* Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token,",
+    "não é reconhecido — por isso mensagem de erro não deve carregar nome.",
+    "sistemas e não tem limite de taxa por projeto (isso é do plano Business).",
+    "* - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver",
+    "- Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera",
+    "* Limite de assinaturas lembradas; acima disso a aba para de enviar. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "mascararValor",
+     "params": "valor: unknown, profundidade = 0",
+     "body": "if (typeof valor === \"string\") return limparTexto(valor); if (valor === null || typeof valor !== \"object\") return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return \"[cortado]\"; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { saida[chave] = CHAVE_DE_SEGREDO.test(chave) && item != null ? \"[segredo]\" : mascararValor(item, profun …"
+    }
+   ],
+   "temporal": [
+    "export const JANELA_DO_TETO_MS = 60 * 60 * 1000;"
+   ]
+  },
   "src/lib/serviceWorker.ts": {
    "path": "src/lib/serviceWorker.ts",
    "lines": 18,
@@ -117715,12 +117982,71 @@
   },
   "src/lib/__tests__/securityHeaders.test.ts": {
    "path": "src/lib/__tests__/securityHeaders.test.ts",
-   "lines": 26,
+   "lines": 34,
    "is_test": true,
    "tests": [
     "applySecurityHeaders",
     "aplica a CSP e nao autoriza scripts de terceiros",
+    "libera o envio de erros para o Sentry da organizacao",
     "nao duplica a meta ao ser chamado duas vezes"
+   ]
+  },
+  "src/lib/__tests__/sentry-envio.test.ts": {
+   "path": "src/lib/__tests__/sentry-envio.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "Sentry: envio real pelo SDK instalado",
+    "o que chega ao transporte não leva dado de pessoa nem gravação de tela"
+   ]
+  },
+  "src/lib/__tests__/sentry-itens.test.ts": {
+   "path": "src/lib/__tests__/sentry-itens.test.ts",
+   "lines": 107,
+   "is_test": true,
+   "temporal": [
+    "await new Promise((r) => setTimeout(r, 1100));"
+   ],
+   "tests": [
+    "Sentry: o que sai pela rede",
+    "código de link, Referer e query não saem",
+    "rótulo de elemento não sai no clique nem no span; usuário só com id",
+    "objeto lançado, linha do banco, arquivo e campos de segredo",
+    "o teto por aba vale para captureMessage"
+   ]
+  },
+  "src/lib/__tests__/sentryPrivacidade.test.ts": {
+   "path": "src/lib/__tests__/sentryPrivacidade.test.ts",
+   "lines": 281,
+   "is_test": true,
+   "tests": [
+    "mascararTexto",
+    "troca e-mail, CPF, telefone e token por marcadores",
+    "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna",
+    "bateria de cenários: dado de pessoa nunca passa",
+    "600 CPFs em 3 formatos e 4 frases",
+    "telefones de todos os DDDs em 7 formatos",
+    "120 e-mails com nomes, pontos, sinais e domínios variados",
+    "vários dados na mesma frase",
+    "bateria de cenários: texto técnico fica intacto",
+    "${intactos.length} frases sem dado de pessoa não mudam",
+    "mascararValor",
+    "percorre objetos e listas",
+    "corta o que está fundo demais em vez de deixar sair sem máscara",
+    "não entra em laço com referência circular",
+    "semQueryString",
+    "tira o filtro da chamada ao banco, onde vai nome de pessoa",
+    "limparSpan",
+    "tira a query do nome e dos atributos de endereço e descarta os de query",
+    "criarTetoPorSessao",
+    "laço de erro: 1.000 vezes o mesmo erro, saem 2",
+    "tempestade de erros diferentes: 1.000 na mesma hora, saem 20",
+    "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não",
+    "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480",
+    "limparTexto, limparTrilha e limparEvento",
+    "tira query, nome de arquivo, rótulo de elemento e linha do banco",
+    "descarta a trilha de console",
+    "limpa todos os campos do evento"
    ]
   },
   "src/lib/__tests__/webVitals.rating.test.ts": {
@@ -140369,10 +140695,28 @@
   }
  },
  "git": {
-  "sha": "b269e336c742cd4ede67bc6b3db7145ed6a79160",
+  "sha": "a76c70cc8e241f9201d5410ed092e0f13f15f527",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "a76c70cc8",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(sentry): sem gravação de tela e sem dado de pessoa antes de ligar o Sentry online (#888)",
+    "files": [
+     "docs/MONITORING.md",
+     "docs/agentes/deploy-infra.md",
+     "src/lib/__tests__/securityHeaders.test.ts",
+     "src/lib/__tests__/sentry-envio.test.ts",
+     "src/lib/__tests__/sentry-itens.test.ts",
+     "src/lib/__tests__/sentryPrivacidade.test.ts",
+     "src/lib/errorTracker.ts",
+     "src/lib/securityHeaders.ts",
+     "src/lib/sentryPrivacidade.ts",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "b269e336c",
     "date": "2026-12-25",
@@ -141328,35 +141672,11 @@
      "supabase/functions/delete-user-data/behavior_test.ts",
      "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql"
     ]
-   },
-   {
-    "sha": "3a26ec7e8",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registrar diagnostico medido do Supabase Preview (#850)",
-    "files": [
-     "desktop-agent/src/main.ts",
-     "desktop-agent/src/preload.ts",
-     "desktop-agent/src/renderer/index.html",
-     "desktop-agent/src/services/recordingConsent.test.ts",
-     "desktop-agent/src/services/recordingConsent.ts",
-     "desktop-agent/src/services/screenRecorder.ts",
-     "docs/pendencias/_linha-de-base.md",
-     "src/components/recordings/RecordingSessionList.tsx",
-     "src/hooks/useRecordingSessions.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/upload-recording-chunk/index.ts",
-     "supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/GAP_ANALYSIS_ENTERPRISE.md",
-    6
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     6
    ],
    [
@@ -141368,16 +141688,16 @@
     5
    ],
    [
+    "src/integrations/supabase/types.ts",
+    5
+   ],
+   [
     "src/routes/AppRoutes.tsx",
     5
    ],
    [
     "scripts/ci/prettier-baseline.json",
     5
-   ],
-   [
-    "docs/pendencias/_linha-de-base.md",
-    4
    ],
    [
     "src/config/edge-functions.ts",
@@ -141388,8 +141708,16 @@
     4
    ],
    [
+    "docs/pendencias/_linha-de-base.md",
+    3
+   ],
+   [
     "src/components/map/OsmMap.tsx",
     3
+   ],
+   [
+    "docs/agentes/deploy-infra.md",
+    2
    ],
    [
     "docs/prod-readiness.md",
@@ -141420,15 +141748,11 @@
     2
    ],
    [
-    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+    "docs/MONITORING.md",
     1
    ],
    [
-    "docs/auditoria-design/AUDITORIA.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/BRIEFING.md",
+    "src/lib/__tests__/securityHeaders.test.ts",
     1
    ]
   ]
