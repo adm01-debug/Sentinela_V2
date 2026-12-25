@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a85d36ab36035e66bb6db075a80b475d2280df23",
+  "sha": "a51e2e5b8831f0be7dfeeff082ce1b05f3195d3d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-25 01:49 UTC",
+  "generated_at": "2026-12-25 02:35 UTC",
   "files_total": 2490,
   "code_files": 1839,
   "code_lines": 273414
@@ -140364,10 +140364,21 @@
   }
  },
  "git": {
-  "sha": "a85d36ab36035e66bb6db075a80b475d2280df23",
+  "sha": "a51e2e5b8831f0be7dfeeff082ce1b05f3195d3d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "a51e2e5b8",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): estado real da fila em 24/12 - branches limpas, orfaos e o mapa (#881)",
+    "files": [
+     "docs/agentes/deploy-infra.md",
+     "docs/pendencias/_linha-de-base.md",
+     "docs/prod-readiness.md"
+    ]
+   },
    {
     "sha": "a85d36ab3",
     "date": "2026-12-24",
@@ -141336,16 +141347,6 @@
      ".github/workflows/security.yml",
      ".github/workflows/update-deps.yml"
     ]
-   },
-   {
-    "sha": "fd494c88b",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bump i18next to 27.2.14 (#828) (#846)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -141374,6 +141375,10 @@
     5
    ],
    [
+    "docs/pendencias/_linha-de-base.md",
+    4
+   ],
+   [
     "src/config/edge-functions.ts",
     4
    ],
@@ -141386,8 +141391,8 @@
     3
    ],
    [
-    "docs/pendencias/_linha-de-base.md",
-    3
+    "docs/prod-readiness.md",
+    2
    ],
    [
     "src/pages/admin/ForensicsPage.tsx",
@@ -141418,15 +141423,11 @@
     2
    ],
    [
+    "docs/agentes/deploy-infra.md",
+    1
+   ],
+   [
     "src/hooks/useEdrConsole.ts",
-    1
-   ],
-   [
-    "src/pages/admin/EdrConsolesPage.tsx",
-    1
-   ],
-   [
-    "src/test/edr-wiring.test.ts",
     1
    ]
   ]
