@@ -254,20 +254,19 @@ describe("Header Enhanced Features", () => {
     mockLocation = { ...mockLocation, pathname: "/time-clock" };
     renderWithProviders(<Header />);
     expect(screen.getByLabelText("Open navigation menu")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Back")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("common.back")).not.toBeInTheDocument();
   });
 
   it("mostra menu e voltar juntos nas telas de detalhe", () => {
     mockLocation = { ...mockLocation, pathname: "/violations/123" };
     renderWithProviders(<Header />);
-    console.log("DBG", (mockLocation as any).pathname, document.querySelectorAll("header button").length, Array.from(document.querySelectorAll("header button")).map((b) => b.getAttribute("aria-label")));
     expect(screen.getByLabelText("Open navigation menu")).toBeInTheDocument();
-    expect(screen.getByLabelText("Back")).toBeInTheDocument();
+    expect(screen.getByLabelText("common.back")).toBeInTheDocument();
   });
 
   it("nao mostra a seta de voltar em telas que nao sao de detalhe", () => {
     mockLocation = { ...mockLocation, pathname: "/violations" };
     renderWithProviders(<Header />);
-    expect(screen.queryByLabelText("Back")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("common.back")).not.toBeInTheDocument();
   });
 });
