@@ -173,10 +173,6 @@
       "sha256": "63c3b3fd9ddefd7fe5c8c873687ced06214329524fee0ef88e3f8a7ee710785c"
     },
     {
-      "path": "src/components/DashboardSkeleton.tsx",
-      "sha256": "5b1491f9529d9bd4b1018d549e7bf41e0f32bfe23b68bb947094df79ddb3cc0b"
-    },
-    {
       "path": "src/components/DateRangePicker.tsx",
       "sha256": "444e4b948203e5785a2f7750034fb5dee1da6ba95db9fd78795685f5f1907463"
     },
@@ -223,10 +219,6 @@
     {
       "path": "src/components/layout/BottomNav.tsx",
       "sha256": "b02006d5ebcdc1f32319b1d211f10b0f2caedd5792a4d41375ee48b0bc92ff1c"
-    },
-    {
-      "path": "src/components/layout/PageLayout.tsx",
-      "sha256": "ce5e6ca256dc78cd463bebe0734f1588253d0d5191329cd879bea241cf43dbb8"
     },
     {
       "path": "src/components/LiveViewCard.tsx",
@@ -357,10 +349,6 @@
       "sha256": "b702488d429c610a8181982e82cec82eea00979402d41aed93ebf85a4d4bd05e"
     },
     {
-      "path": "src/components/skeletons/SettingsSkeleton.tsx",
-      "sha256": "448671c3f2b7e7c2136180195b02a462742f0378d8ad5f6480e75ef24cdbd2f4"
-    },
-    {
       "path": "src/components/timeline/TeamComparisonCard.tsx",
       "sha256": "62514bd1567d196defd6c8695acc3f0579a73f95a74793191bb129ae207585d0"
     },
@@ -391,10 +379,6 @@
     {
       "path": "src/components/ui/Feedback.tsx",
       "sha256": "ce8ec949987d0a41b3f831247df46b41c6c4ac3a9aaacf7a302e3ac11987468e"
-    },
-    {
-      "path": "src/components/ui/Headers.tsx",
-      "sha256": "7d55f9db0c0b6df705e517bae3594a97e39b49f6ad68a272a6235c279106e7bd"
     },
     {
       "path": "src/components/ui/Lightbox.tsx",
@@ -606,7 +590,7 @@
     },
     {
       "path": "src/lib/errorTracker.ts",
-      "sha256": "9d9130352ceb949ab1eb66cdd3fa9ab92bcbfabe693ddbbac26b422c981f9a7a"
+      "sha256": "a3ed67b52f1b2bd3f2229437d803cc280718012ecd06cfd20e24c2c20be426f0"
     },
     {
       "path": "src/lib/logger.ts",
@@ -2125,20 +2109,6 @@
       "contextHash": "43d9f32f9063c0f46e4403183fcdd47b74f76d0d907cec4cc6aa38529bfc297f"
     },
     {
-      "file": "src/components/DashboardSkeleton.tsx",
-      "line": 43,
-      "column": 35,
-      "endLine": 43,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "react-hooks/purity",
-      "messageId": null,
-      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/DashboardSkeleton.tsx:43:35 41 | key={i} 42 | className=\"flex-1 rounded-t\" > 43 | style={{ height: `${Math.random() * 60 + 40}%` }} | ^^^^^^^^^^^^^ Cannot call impure function 44 | /> 45 | ))} 46 | </div>",
-      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
-      "lineHash": "59bbd3e1d7b00c591a2b09a6490418505f2e67992c7f7628f6e9bb6aed45fd02",
-      "contextHash": "e47fbfe5604180275170e6e6c8d94a72434ba101703bd8999e39cb29d796e147"
-    },
-    {
       "file": "src/components/DateRangePicker.tsx",
       "line": 34,
       "column": 7,
@@ -2529,20 +2499,6 @@
       "spanHash": "79e5b36a941a8205e3c9fb55a7305ba578465361e5b4f76648c5c844f9ac9525",
       "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
       "contextHash": "12ef275dce64ce8c2ecef46b597de25b148ea1cc9eb792a2ec6f34989a085d78"
-    },
-    {
-      "file": "src/components/layout/PageLayout.tsx",
-      "line": 58,
-      "column": 3,
-      "endLine": 58,
-      "endColumn": 14,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'breadcrumbs' is assigned a value but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "ad89596effb51c17301f654c07dd145916c61a995b8a686bebe331c53041ac86",
-      "lineHash": "58aacd1600fff464a0942304e3950f51e3911dad2bb015f2b424221477550d96",
-      "contextHash": "ce42fea85607d15fcb187b9abaa523b662401cad6dc3fa893686b3201b35ce47"
     },
     {
       "file": "src/components/LiveViewCard.tsx",
@@ -3637,20 +3593,6 @@
       "contextHash": "2bc048883a05f14d4ebc3dfb8031bff1753234a1204bce1a001d7ea08e719d7b"
     },
     {
-      "file": "src/components/skeletons/SettingsSkeleton.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 59,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./SkeletonPageLayout` import should occur before import of `@/components/ui/skeleton`",
-      "spanHash": "6120b516850dfb20f572944c071ae76ea4ff8331fa189d87be28c55304649db4",
-      "lineHash": "6120b516850dfb20f572944c071ae76ea4ff8331fa189d87be28c55304649db4",
-      "contextHash": "21aeac58ccefbb1f87189a41b11b6e63cf77daf9af05be2f78174895a1801ac6"
-    },
-    {
       "file": "src/components/timeline/TeamComparisonCard.tsx",
       "line": 3,
       "column": 1,
@@ -3789,20 +3731,6 @@
       "spanHash": "a0a760b1d579a9c3c380f2fa0da7860ef98a8f4a648f0ccd3f922e318956e431",
       "lineHash": "a0a760b1d579a9c3c380f2fa0da7860ef98a8f4a648f0ccd3f922e318956e431",
       "contextHash": "29aaafd37a012c571f666c9c11e4b692bff8df330790896af4b76a10fff58fe5"
-    },
-    {
-      "file": "src/components/ui/Headers.tsx",
-      "line": 2,
-      "column": 1,
-      "endLine": 2,
-      "endColumn": 34,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/lib/utils` import should occur after import of `react-router-dom`",
-      "spanHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
-      "lineHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
-      "contextHash": "3ff952d38dd978a571d11f1782e378ac95049985cc41201c7212149770eab93e"
     },
     {
       "file": "src/components/ui/Lightbox.tsx",
@@ -5206,9 +5134,9 @@
     },
     {
       "file": "src/lib/errorTracker.ts",
-      "line": 172,
+      "line": 169,
       "column": 14,
-      "endLine": 172,
+      "endLine": 169,
       "endColumn": 15,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -5220,9 +5148,9 @@
     },
     {
       "file": "src/lib/errorTracker.ts",
-      "line": 8,
+      "line": 9,
       "column": 1,
-      "endLine": 8,
+      "endLine": 9,
       "endColumn": 41,
       "severity": 2,
       "ruleId": "import/order",
