@@ -1,8 +1,8 @@
-import { memo } from 'react';
-import { Users, UserCheck, Building2, Monitor } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-import type { EmployeeStats } from '@/hooks/useEmployeesPage';
+import { memo } from "react";
+import { Users, UserCheck, Building2, Monitor } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { EmployeeStats } from "@/hooks/useEmployeesPage";
 
 interface EmployeeStatsCardsProps {
   stats: EmployeeStats;
@@ -30,29 +30,29 @@ function EmployeeStatsCardsComponent({ stats, isLoading }: EmployeeStatsCardsPro
 
   const cards = [
     {
-      title: 'Total de Funcionários',
+      title: "Total de Funcionários",
       value: stats.total,
       icon: Users,
-      description: 'Cadastrados no sistema'
+      description: "Cadastrados no sistema",
     },
     {
-      title: 'Funcionários Ativos',
+      title: "Funcionários Ativos",
       value: stats.active,
       icon: UserCheck,
-      description: `${stats.total > 0 ? Math.round((stats.active / stats.total) * 100) : 0}% do total`
+      description: `${stats.total > 0 ? Math.round((stats.active / stats.total) * 100) : 0}% do total`,
     },
     {
-      title: 'Com Equipe',
+      title: "Com Equipe",
       value: stats.withTeam,
       icon: Building2,
-      description: 'Associados a equipes'
+      description: "Associados a equipes",
     },
     {
-      title: 'Com Dispositivos',
+      title: "Com Dispositivos",
       value: stats.withDevices,
       icon: Monitor,
-      description: 'Dispositivos vinculados'
-    }
+      description: "Dispositivos vinculados",
+    },
   ];
 
   return (
@@ -65,7 +65,7 @@ function EmployeeStatsCardsComponent({ stats, isLoading }: EmployeeStatsCardsPro
             <CardContent className="flex items-center gap-3 px-3 py-2">
               <Icon className="text-muted-foreground h-4 w-4 flex-shrink-0" />
               <div className="min-w-0">
-                <div className="text-2xl font-semibold tabular-nums leading-6">{card.value}</div>
+                <div className="text-2xl leading-6 font-semibold tabular-nums">{card.value}</div>
                 <p className="text-muted-foreground truncate text-xs leading-4">{card.title}</p>
               </div>
             </CardContent>
