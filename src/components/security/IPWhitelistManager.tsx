@@ -1,13 +1,13 @@
-import { useMemo, useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
-import { Switch } from '@/components/ui/switch';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Textarea } from '@/components/ui/textarea';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { useMemo, useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Textarea } from "@/components/ui/textarea";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Dialog,
   DialogContent,
@@ -16,7 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog';
+} from "@/components/ui/dialog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,7 +27,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+} from "@/components/ui/alert-dialog";
 import {
   Table,
   TableBody,
@@ -35,7 +35,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
+} from "@/components/ui/table";
 import {
   Shield,
   Plus,
@@ -49,9 +49,9 @@ import {
   Lock,
   Search,
   Loader2,
-} from 'lucide-react';
-import { formatDistanceToNow, isPast } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+} from "lucide-react";
+import { formatDistanceToNow, isPast } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import {
   useWhitelistedIPs,
   useCreateWhitelistIP,
@@ -59,10 +59,12 @@ import {
   useDeleteWhitelistIP,
   WhitelistedIP,
   CreateWhitelistData,
-} from '@/hooks/useIPWhitelist';
+} from "@/hooks/useIPWhitelist";
 
-const IPV4_REGEX = /^(25[0-5]|2[0-4]\d|[01]?\d\d?)(\.(25[0-5]|2[0-4]\d|[01]?\d\d?)){3}(\/([0-9]|[12]\d|3[0-2]))?$/;
-const IPV6_REGEX = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|::([0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{0,4}|([0-9a-fA-F]{1,4}:){1,6}(:[0-9a-fA-F]{1,4}){1,1}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5})(\/(1[01][0-9]|12[0-8]|[0-9]{1,2}))?$/;
+const IPV4_REGEX =
+  /^(25[0-5]|2[0-4]\d|[01]?\d\d?)(\.(25[0-5]|2[0-4]\d|[01]?\d\d?)){3}(\/([0-9]|[12]\d|3[0-2]))?$/;
+const IPV6_REGEX =
+  /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|::([0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{0,4}|([0-9a-fA-F]{1,4}:){1,6}(:[0-9a-fA-F]{1,4}){1,1}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5})(\/(1[01][0-9]|12[0-8]|[0-9]{1,2}))?$/;
 
 const isValidIP = (v: string) => {
   const t = v.trim();
@@ -71,10 +73,10 @@ const isValidIP = (v: string) => {
 
 // Converte ISO UTC -> string aceita pelo input datetime-local (hora local)
 const isoToLocalInput = (iso: string | null | undefined): string => {
-  if (!iso) return '';
+  if (!iso) return "";
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  const pad = (n: number) => String(n).padStart(2, '0');
+  if (Number.isNaN(d.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
 
@@ -90,8 +92,8 @@ interface FormState extends CreateWhitelistData {
 }
 
 const emptyForm = (): FormState => ({
-  ip_address: '',
-  description: '',
+  ip_address: "",
+  description: "",
   expires_at: null,
   bypass_rate_limit: true,
   bypass_auth: false,
@@ -117,14 +119,14 @@ function WhitelistForm({ value, onChange, errors }: WhitelistFormProps) {
           value={value.ip_address}
           onChange={(e) => onChange({ ip_address: e.target.value })}
           placeholder="192.168.1.0/24 ou 2001:db8::1"
-          className={errors.ip_address ? 'border-destructive' : ''}
+          className={errors.ip_address ? "border-destructive" : ""}
           aria-invalid={!!errors.ip_address}
-          aria-describedby={errors.ip_address ? 'wl-ip-error' : undefined}
+          aria-describedby={errors.ip_address ? "wl-ip-error" : undefined}
           autoComplete="off"
           spellCheck={false}
         />
         {errors.ip_address && (
-          <p id="wl-ip-error" role="alert" className="text-xs text-destructive">
+          <p id="wl-ip-error" role="alert" className="text-destructive text-xs">
             {errors.ip_address}
           </p>
         )}
@@ -134,7 +136,7 @@ function WhitelistForm({ value, onChange, errors }: WhitelistFormProps) {
         <Label htmlFor="wl-description">Descrição</Label>
         <Textarea
           id="wl-description"
-          value={value.description ?? ''}
+          value={value.description ?? ""}
           onChange={(e) => onChange({ description: e.target.value })}
           placeholder="Ex: Servidor de produção, Office principal"
           maxLength={500}
@@ -154,7 +156,7 @@ function WhitelistForm({ value, onChange, errors }: WhitelistFormProps) {
             })
           }
           aria-invalid={!!expiresInvalid}
-          aria-describedby={expiresInvalid ? 'wl-expires-warn' : undefined}
+          aria-describedby={expiresInvalid ? "wl-expires-warn" : undefined}
         />
         {expiresInvalid && (
           <p id="wl-expires-warn" className="text-xs text-amber-600 dark:text-amber-500">
@@ -163,13 +165,13 @@ function WhitelistForm({ value, onChange, errors }: WhitelistFormProps) {
         )}
       </div>
 
-      <div className="space-y-4 pt-4 border-t">
-        <h4 className="font-medium text-sm">Permissões</h4>
+      <div className="space-y-4 border-t pt-4">
+        <h4 className="text-sm font-medium">Permissões</h4>
 
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
             <Label htmlFor="wl-bypass-rate">Bypass Rate Limit</Label>
-            <p className="text-xs text-muted-foreground">Ignora limites de requisições</p>
+            <p className="text-muted-foreground text-xs">Ignora limites de requisições</p>
           </div>
           <Switch
             id="wl-bypass-rate"
@@ -181,7 +183,7 @@ function WhitelistForm({ value, onChange, errors }: WhitelistFormProps) {
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
             <Label htmlFor="wl-bypass-auth">Bypass Autenticação</Label>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-muted-foreground text-xs">
               ⚠️ Acesso sem autenticação (use com cuidado)
             </p>
           </div>
@@ -199,7 +201,7 @@ function WhitelistForm({ value, onChange, errors }: WhitelistFormProps) {
 export function IPWhitelistManager() {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingIP, setEditingIP] = useState<WhitelistedIP | null>(null);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const [formData, setFormData] = useState<FormState>(emptyForm);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
@@ -213,14 +215,13 @@ export function IPWhitelistManager() {
     if (!q) return whitelistedIPs;
     return whitelistedIPs.filter(
       (ip) =>
-        ip.ip_address.toLowerCase().includes(q) ||
-        (ip.description ?? '').toLowerCase().includes(q),
+        ip.ip_address.toLowerCase().includes(q) || (ip.description ?? "").toLowerCase().includes(q)
     );
   }, [whitelistedIPs, q]);
 
   const activeCount = useMemo(
     () => whitelistedIPs.filter((ip) => ip.is_active && !isExpired(ip.expires_at)).length,
-    [whitelistedIPs],
+    [whitelistedIPs]
   );
 
   const patchForm = (patch: Partial<FormState>) => {
@@ -240,17 +241,15 @@ export function IPWhitelistManager() {
     const errors: Record<string, string> = {};
 
     if (!formData.ip_address.trim()) {
-      errors.ip_address = 'IP é obrigatório';
+      errors.ip_address = "IP é obrigatório";
     } else if (!isValidIP(formData.ip_address)) {
-      errors.ip_address = 'IP inválido. Use IPv4, IPv6 ou notação CIDR.';
+      errors.ip_address = "IP inválido. Use IPv4, IPv6 ou notação CIDR.";
     } else {
       // Duplicata (ignora o registro sendo editado)
       const duplicate = whitelistedIPs.some(
-        (ip) =>
-          ip.ip_address === formData.ip_address.trim() &&
-          ip.id !== editingIP?.id,
+        (ip) => ip.ip_address === formData.ip_address.trim() && ip.id !== editingIP?.id
       );
-      if (duplicate) errors.ip_address = 'Este IP já está na whitelist.';
+      if (duplicate) errors.ip_address = "Este IP já está na whitelist.";
     }
 
     setFormErrors(errors);
@@ -271,7 +270,7 @@ export function IPWhitelistManager() {
           setIsCreateOpen(false);
           resetForm();
         },
-      },
+      }
     );
   };
 
@@ -284,7 +283,7 @@ export function IPWhitelistManager() {
           setEditingIP(null);
           resetForm();
         },
-      },
+      }
     );
   };
 
@@ -292,7 +291,7 @@ export function IPWhitelistManager() {
     setEditingIP(ip);
     setFormData({
       ip_address: ip.ip_address,
-      description: ip.description || '',
+      description: ip.description || "",
       expires_at: ip.expires_at,
       bypass_rate_limit: ip.bypass_rate_limit,
       bypass_auth: ip.bypass_auth,
@@ -335,13 +334,11 @@ export function IPWhitelistManager() {
               <Shield className="h-5 w-5" aria-hidden="true" />
               Whitelist de IP
             </CardTitle>
-            <CardDescription>
-              Gerencie IPs confiáveis que podem acessar o sistema
-            </CardDescription>
+            <CardDescription>Gerencie IPs confiáveis que podem acessar o sistema</CardDescription>
           </div>
           <div className="flex items-center gap-2">
             <Badge variant="outline" className="gap-1">
-              <CheckCircle className="h-3 w-3 text-success" aria-hidden="true" />
+              <CheckCircle className="text-success h-3 w-3" aria-hidden="true" />
               {activeCount} ativos
             </Badge>
             <Dialog
@@ -371,7 +368,7 @@ export function IPWhitelistManager() {
                   </Button>
                   <Button onClick={handleCreate} disabled={createIP.isPending}>
                     {createIP.isPending && (
-                      <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                     )}
                     Adicionar
                   </Button>
@@ -385,7 +382,7 @@ export function IPWhitelistManager() {
         {/* Search */}
         <div className="relative">
           <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
+            className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
             aria-hidden="true"
           />
           <Input
@@ -402,7 +399,7 @@ export function IPWhitelistManager() {
         {filteredIPs.length > 0 ? (
           <ScrollArea className="h-[400px] rounded-md border">
             <Table>
-              <TableHeader className="sticky top-0 bg-background z-10">
+              <TableHeader>
                 <TableRow>
                   <TableHead>IP</TableHead>
                   <TableHead>Descrição</TableHead>
@@ -417,12 +414,15 @@ export function IPWhitelistManager() {
                   <TableRow key={ip.id}>
                     <TableCell className="font-mono font-medium">
                       <div className="flex items-center gap-2">
-                        <Globe className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                        <Globe className="text-muted-foreground h-4 w-4" aria-hidden="true" />
                         {ip.ip_address}
                       </div>
                     </TableCell>
-                    <TableCell className="max-w-[200px] truncate" title={ip.description ?? undefined}>
-                      {ip.description || '-'}
+                    <TableCell
+                      className="max-w-[200px] truncate"
+                      title={ip.description ?? undefined}
+                    >
+                      {ip.description || "-"}
                     </TableCell>
                     <TableCell>{getStatusBadge(ip)}</TableCell>
                     <TableCell>
@@ -434,7 +434,7 @@ export function IPWhitelistManager() {
                           </Badge>
                         )}
                         {ip.bypass_auth && (
-                          <Badge variant="outline" className="gap-1 text-xs text-warning">
+                          <Badge variant="outline" className="text-warning gap-1 text-xs">
                             <Lock className="h-3 w-3" aria-hidden="true" />
                             Auth
                           </Badge>
@@ -459,16 +459,16 @@ export function IPWhitelistManager() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          onClick={() =>
-                            updateIP.mutate({ id: ip.id, is_active: !ip.is_active })
-                          }
+                          onClick={() => updateIP.mutate({ id: ip.id, is_active: !ip.is_active })}
                           disabled={updateIP.isPending}
-                          aria-label={ip.is_active ? `Desativar ${ip.ip_address}` : `Ativar ${ip.ip_address}`}
+                          aria-label={
+                            ip.is_active ? `Desativar ${ip.ip_address}` : `Ativar ${ip.ip_address}`
+                          }
                         >
                           {ip.is_active ? (
-                            <XCircle className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                            <XCircle className="text-muted-foreground h-4 w-4" aria-hidden="true" />
                           ) : (
-                            <CheckCircle className="h-4 w-4 text-success" aria-hidden="true" />
+                            <CheckCircle className="text-success h-4 w-4" aria-hidden="true" />
                           )}
                         </Button>
 
@@ -498,7 +498,11 @@ export function IPWhitelistManager() {
                                 Atualize as configurações deste IP
                               </DialogDescription>
                             </DialogHeader>
-                            <WhitelistForm value={formData} onChange={patchForm} errors={formErrors} />
+                            <WhitelistForm
+                              value={formData}
+                              onChange={patchForm}
+                              errors={formErrors}
+                            />
                             <DialogFooter>
                               <Button
                                 variant="outline"
@@ -511,7 +515,10 @@ export function IPWhitelistManager() {
                               </Button>
                               <Button onClick={handleUpdate} disabled={updateIP.isPending}>
                                 {updateIP.isPending && (
-                                  <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />
+                                  <Loader2
+                                    className="mr-2 h-4 w-4 animate-spin"
+                                    aria-hidden="true"
+                                  />
                                 )}
                                 Salvar
                               </Button>
@@ -534,9 +541,9 @@ export function IPWhitelistManager() {
                             <AlertDialogHeader>
                               <AlertDialogTitle>Remover IP</AlertDialogTitle>
                               <AlertDialogDescription>
-                                Tem certeza que deseja remover{' '}
-                                <span className="font-mono font-medium">{ip.ip_address}</span>{' '}
-                                da whitelist? Esta ação não pode ser desfeita.
+                                Tem certeza que deseja remover{" "}
+                                <span className="font-mono font-medium">{ip.ip_address}</span> da
+                                whitelist? Esta ação não pode ser desfeita.
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
@@ -558,20 +565,20 @@ export function IPWhitelistManager() {
             </Table>
           </ScrollArea>
         ) : (
-          <div className="flex flex-col items-center justify-center py-12 text-muted-foreground border rounded-md">
-            <Shield className="h-8 w-8 mb-2 opacity-50" aria-hidden="true" />
-            <p>{q ? 'Nenhum IP corresponde à busca' : 'Nenhum IP na whitelist'}</p>
+          <div className="text-muted-foreground flex flex-col items-center justify-center rounded-md border py-12">
+            <Shield className="mb-2 h-8 w-8 opacity-50" aria-hidden="true" />
+            <p>{q ? "Nenhum IP corresponde à busca" : "Nenhum IP na whitelist"}</p>
           </div>
         )}
 
         {/* Info */}
-        <div className="flex items-start gap-2 p-4 rounded-lg bg-muted/50 border text-sm">
-          <Shield className="h-4 w-4 mt-0.5 text-primary" aria-hidden="true" />
+        <div className="bg-muted/50 flex items-start gap-2 rounded-lg border p-4 text-sm">
+          <Shield className="text-primary mt-0.5 h-4 w-4" aria-hidden="true" />
           <div>
             <p className="font-medium">Sobre a Whitelist</p>
             <p className="text-muted-foreground">
-              IPs na whitelist podem ter acesso privilegiado, incluindo bypass de rate limiting.
-              Use CIDR para intervalos (ex: 192.168.1.0/24) ou IPv6 conforme necessário.
+              IPs na whitelist podem ter acesso privilegiado, incluindo bypass de rate limiting. Use
+              CIDR para intervalos (ex: 192.168.1.0/24) ou IPv6 conforme necessário.
             </p>
           </div>
         </div>

@@ -214,7 +214,7 @@ export default function DlpFingerprintsPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Documento</TableHead>
-                    <TableHead>Chunks</TableHead>
+                    <TableHead numeric>Chunks</TableHead>
                     <TableHead>Severidade</TableHead>
                     <TableHead>Ação</TableHead>
                     <TableHead>Situação</TableHead>
@@ -233,7 +233,7 @@ export default function DlpFingerprintsPage() {
                             : "tipo não informado"}
                         </div>
                       </TableCell>
-                      <TableCell className="text-xs">
+                      <TableCell numeric className="text-xs">
                         {formatChunkLabel(document.storedChunks, document.totalChunks)}
                       </TableCell>
                       <TableCell>

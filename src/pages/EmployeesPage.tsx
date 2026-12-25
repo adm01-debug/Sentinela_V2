@@ -1,19 +1,20 @@
-import { useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useEmployeesPage } from '@/hooks/useEmployeesPage';
-import { EmployeeStatsCards } from '@/components/employees/EmployeeStatsCards';
-import { EmployeeFilters } from '@/components/employees/EmployeeFilters';
-import { EmployeeTable } from '@/components/employees/EmployeeTable';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Plus } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { useChartColors } from '@/hooks/useChartColors';
-import { BaseBarChart, BaseDonutChart } from '@/components/charts';
-import { XlsxExportButton } from '@/components/exports/XlsxExportButton';
-import { EmployeeFormDialog } from '@/components/employees/EmployeeFormDialog';
-import { DeviceAssignDialog } from '@/components/employees/DeviceAssignDialog';
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { BarChart3, Plus } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useEmployeesPage } from "@/hooks/useEmployeesPage";
+import { EmployeeStatsCards } from "@/components/employees/EmployeeStatsCards";
+import { EmployeeFilters } from "@/components/employees/EmployeeFilters";
+import { EmployeeTable } from "@/components/employees/EmployeeTable";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { useChartColors } from "@/hooks/useChartColors";
+import { BaseBarChart, BaseDonutChart } from "@/components/charts";
+import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
+import { EmployeeFormDialog } from "@/components/employees/EmployeeFormDialog";
+import { DeviceAssignDialog } from "@/components/employees/DeviceAssignDialog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -23,8 +24,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-
+} from "@/components/ui/alert-dialog";
 
 export const EmployeesPage = () => {
   const navigate = useNavigate();
@@ -64,23 +64,25 @@ export const EmployeesPage = () => {
     closeDeviceDialog,
   } = useEmployeesPage();
 
-  const safeTeams = Array.isArray(teams) ? (teams as Array<{ id?: string; name?: string }>).map((t) => ({
-    id: String(t.id || ''),
-    name: String(t.name || ''),
-  })) : [];
+  const safeTeams = Array.isArray(teams)
+    ? (teams as Array<{ id?: string; name?: string }>).map((t) => ({
+        id: String(t.id || ""),
+        name: String(t.name || ""),
+      }))
+    : [];
 
   const STATUS_LABELS: Record<string, string> = {
-    active: 'Ativos',
-    inactive: 'Inativos',
-    vacation: 'Férias',
-    leave: 'Afastados',
+    active: "Ativos",
+    inactive: "Inativos",
+    vacation: "Férias",
+    leave: "Afastados",
   };
 
   // Department distribution — usa base completa (não filtrada) para métrica agregada estável
   const departmentData = useMemo(() => {
     const deptMap: Record<string, number> = {};
     employees.forEach((emp) => {
-      const dept = String(emp.department || 'Sem Departamento');
+      const dept = String(emp.department || "Sem Departamento");
       deptMap[dept] = (deptMap[dept] || 0) + 1;
     });
     return Object.entries(deptMap)
@@ -93,97 +95,123 @@ export const EmployeesPage = () => {
   const statusData = useMemo(() => {
     const statusMap: Record<string, number> = {};
     employees.forEach((emp) => {
-      const status = String(emp.status || 'unknown');
+      const status = String(emp.status || "unknown");
       statusMap[status] = (statusMap[status] || 0) + 1;
     });
     return Object.entries(statusMap).map(([name, value]) => ({
       name: STATUS_LABELS[name] ?? name,
       value,
     }));
+    // STATUS_LABELS e um mapa literal: recriado a cada render, mas com os mesmos valores.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [employees]);
 
-  const PIE_COLORS = [colors.success, colors.muted, colors.warning, colors.info, colors.destructive];
+  const PIE_COLORS = [
+    colors.success,
+    colors.muted,
+    colors.warning,
+    colors.info,
+    colors.destructive,
+  ];
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title={t('employees.title')}
-        description={t('employees.subtitle')}
+        title={t("employees.title")}
+        description={t("employees.subtitle")}
         showBackButton={false}
 
         actions={
           <div className="flex gap-2">
             <XlsxExportButton
               filename="funcionarios"
-              sheets={[{
-                name: 'Funcionários',
-                rows: filteredEmployees.map((e) => ({
-                  Nome: String(e.name ?? e.full_name ?? ''),
-                  Email: String(e.email ?? ''),
-                  Departamento: String(e.department ?? ''),
-                  Cargo: String(e.position ?? ''),
-                  Status: STATUS_LABELS[String(e.status ?? '')] ?? String(e.status ?? ''),
-                  'Contratado em': e.hire_date ? new Date(e.hire_date).toLocaleDateString('pt-BR') : '',
-                })),
-              }]}
+              sheets={[
+                {
+                  name: "Funcionários",
+                  rows: filteredEmployees.map((e) => ({
+                    Nome: String(e.name ?? e.full_name ?? ""),
+                    Email: String(e.email ?? ""),
+                    Departamento: String(e.department ?? ""),
+                    Cargo: String(e.position ?? ""),
+                    Status: STATUS_LABELS[String(e.status ?? "")] ?? String(e.status ?? ""),
+                    "Contratado em": e.hire_date
+                      ? new Date(e.hire_date).toLocaleDateString("pt-BR")
+                      : "",
+                  })),
+                },
+              ]}
               disabled={filteredEmployees.length === 0}
             />
-            <Button onClick={() => navigate('/employees/new')} className="gap-2 h-9">
+            <Button onClick={() => navigate("/employees/new")} className="h-9 gap-2">
               <Plus className="h-4 w-4" />
-              {t('employees.addEmployee')}
+              {t("employees.addEmployee")}
             </Button>
           </div>
         }
-
       />
 
       <EmployeeStatsCards stats={stats} isLoading={loading} />
 
-      {/* Charts Row */}
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-5">
-        <Card className="lg:col-span-3">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Distribuição por Departamento</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-[220px]">
-              <BaseBarChart
-                data={departmentData}
-                series={[{ dataKey: 'value', label: 'Funcionários', color: colors.primary }]}
-                xAxisKey="name"
-                height={220}
-              />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="lg:col-span-2">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Status dos Funcionários</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-[160px]">
-              <BaseDonutChart
-                data={statusData}
-                height={160}
-                innerRadius={40}
-                outerRadius={65}
-                colors={PIE_COLORS}
-                showLabel={false}
-              />
-            </div>
-            <div className="flex justify-center gap-4 mt-2">
-              {statusData.map((s, i) => (
-                <div key={s.name} className="flex items-center gap-1.5 text-xs">
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: PIE_COLORS[i % PIE_COLORS.length] }} />
-                  <span className="text-muted-foreground">{s.name}</span>
-                  <span className="font-medium">{s.value}</span>
+      <Collapsible defaultOpen={false}>
+        <div className="flex justify-end">
+          <CollapsibleTrigger asChild>
+            <Button variant="outline" size="sm" className="h-9 gap-2">
+              <BarChart3 className="h-4 w-4" />
+              Graficos
+            </Button>
+          </CollapsibleTrigger>
+        </div>
+        <CollapsibleContent>
+          {/* Charts Row */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
+            <Card className="lg:col-span-3">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium">Distribuição por Departamento</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-[220px]">
+                  <BaseBarChart
+                    data={departmentData}
+                    series={[{ dataKey: "value", label: "Funcionários", color: colors.primary }]}
+                    xAxisKey="name"
+                    height={220}
+                  />
                 </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+              </CardContent>
+            </Card>
+
+            <Card className="lg:col-span-2">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium">Status dos Funcionários</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-[160px]">
+                  <BaseDonutChart
+                    data={statusData}
+                    height={160}
+                    innerRadius={40}
+                    outerRadius={65}
+                    colors={PIE_COLORS}
+                    showLabel={false}
+                  />
+                </div>
+                <div className="mt-2 flex justify-center gap-4">
+                  {statusData.map((s, i) => (
+                    <div key={s.name} className="flex items-center gap-1.5 text-xs">
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: PIE_COLORS[i % PIE_COLORS.length] }}
+                      />
+                      <span className="text-muted-foreground">{s.name}</span>
+                      <span className="font-medium">{s.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
 
       <EmployeeFilters
         filters={filters}
@@ -205,7 +233,9 @@ export const EmployeesPage = () => {
 
       <EmployeeFormDialog
         open={isEditOpen}
-        onOpenChange={(open) => { if (!open) closeEditDialog(); }}
+        onOpenChange={(open) => {
+          if (!open) closeEditDialog();
+        }}
         formData={formData}
         setFormData={setFormData}
         onSubmit={handleUpdate}
@@ -216,7 +246,9 @@ export const EmployeesPage = () => {
 
       <DeviceAssignDialog
         open={isDeviceOpen}
-        onOpenChange={(open) => { if (!open) closeDeviceDialog(); }}
+        onOpenChange={(open) => {
+          if (!open) closeDeviceDialog();
+        }}
         employee={selectedEmployee}
         deviceData={deviceData}
         setDeviceData={setDeviceData}
@@ -224,14 +256,19 @@ export const EmployeesPage = () => {
         isSubmitting={isAssigningDevice}
       />
 
-      <AlertDialog open={isDeleteOpen} onOpenChange={(open) => { if (!open) closeDeleteDialog(); }}>
+      <AlertDialog
+        open={isDeleteOpen}
+        onOpenChange={(open) => {
+          if (!open) closeDeleteDialog();
+        }}
+      >
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir funcionário</AlertDialogTitle>
             <AlertDialogDescription>
               {selectedEmployee
                 ? `Remover ${selectedEmployee.name}? Esta ação não pode ser desfeita.`
-                : 'Remover este funcionário? Esta ação não pode ser desfeita.'}
+                : "Remover este funcionário? Esta ação não pode ser desfeita."}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

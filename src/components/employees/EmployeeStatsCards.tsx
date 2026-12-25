@@ -1,8 +1,8 @@
-import { memo } from 'react';
-import { Users, UserCheck, Building2, Monitor } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-import type { EmployeeStats } from '@/hooks/useEmployeesPage';
+import { memo } from "react";
+import { Users, UserCheck, Building2, Monitor } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { EmployeeStats } from "@/hooks/useEmployeesPage";
 
 interface EmployeeStatsCardsProps {
   stats: EmployeeStats;
@@ -12,15 +12,15 @@ interface EmployeeStatsCardsProps {
 function EmployeeStatsCardsComponent({ stats, isLoading }: EmployeeStatsCardsProps) {
   if (isLoading) {
     return (
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <Card key={i}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <Skeleton className="h-4 w-24" />
+            <CardContent className="flex items-center gap-3 px-3 py-2">
               <Skeleton className="h-4 w-4" />
-            </CardHeader>
-            <CardContent>
-              <Skeleton className="h-8 w-16" />
+              <div className="space-y-1">
+                <Skeleton className="h-6 w-10" />
+                <Skeleton className="h-3 w-24" />
+              </div>
             </CardContent>
           </Card>
         ))}
@@ -30,46 +30,44 @@ function EmployeeStatsCardsComponent({ stats, isLoading }: EmployeeStatsCardsPro
 
   const cards = [
     {
-      title: 'Total de Funcionários',
+      title: "Total de Funcionários",
       value: stats.total,
       icon: Users,
-      description: 'Cadastrados no sistema'
+      description: "Cadastrados no sistema",
     },
     {
-      title: 'Funcionários Ativos',
+      title: "Funcionários Ativos",
       value: stats.active,
       icon: UserCheck,
-      description: `${stats.total > 0 ? Math.round((stats.active / stats.total) * 100) : 0}% do total`
+      description: `${stats.total > 0 ? Math.round((stats.active / stats.total) * 100) : 0}% do total`,
     },
     {
-      title: 'Com Equipe',
+      title: "Com Equipe",
       value: stats.withTeam,
       icon: Building2,
-      description: 'Associados a equipes'
+      description: "Associados a equipes",
     },
     {
-      title: 'Com Dispositivos',
+      title: "Com Dispositivos",
       value: stats.withDevices,
       icon: Monitor,
-      description: 'Dispositivos vinculados'
-    }
+      description: "Dispositivos vinculados",
+    },
   ];
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
       {cards.map((card) => {
         const Icon = card.icon;
+        // Faixa compacta: numero e legenda lado a lado para a lista comecar cedo.
         return (
-          <Card key={card.title}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                {card.title}
-              </CardTitle>
-              <Icon className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{card.value}</div>
-              <p className="text-xs text-muted-foreground">{card.description}</p>
+          <Card key={card.title} title={card.description}>
+            <CardContent className="flex items-center gap-3 px-3 py-2">
+              <Icon className="text-muted-foreground h-4 w-4 flex-shrink-0" />
+              <div className="min-w-0">
+                <div className="text-2xl leading-6 font-semibold tabular-nums">{card.value}</div>
+                <p className="text-muted-foreground truncate text-xs leading-4">{card.title}</p>
+              </div>
             </CardContent>
           </Card>
         );
