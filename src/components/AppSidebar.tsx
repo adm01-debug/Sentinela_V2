@@ -343,7 +343,7 @@ export const AppSidebar = memo(function AppSidebar({
         <div className="flex h-14 shrink-0 items-center justify-between px-3">
           {!collapsed ? (
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[hsl(var(--sidebar-primary))] to-[hsl(var(--accent))]">
+              <div className="from-primary flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br to-[hsl(var(--accent))]">
                 <Shield className="h-4 w-4 text-white" />
               </div>
               <span className="text-[15px] font-bold tracking-tight text-[hsl(var(--sidebar-accent-foreground))]">
@@ -351,7 +351,7 @@ export const AppSidebar = memo(function AppSidebar({
               </span>
             </div>
           ) : (
-            <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[hsl(var(--sidebar-primary))] to-[hsl(var(--accent))]">
+            <div className="from-primary mx-auto flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br to-[hsl(var(--accent))]">
               <Shield className="h-4 w-4 text-white" />
             </div>
           )}
@@ -483,7 +483,7 @@ export const AppSidebar = memo(function AppSidebar({
         <div className="shrink-0 border-t border-[hsl(var(--sidebar-border))] px-3 py-2">
           {!collapsed ? (
             <div className="flex items-center gap-2 px-1 py-1">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[hsl(var(--sidebar-primary))] to-[hsl(var(--accent))] text-[10px] font-bold text-white">
+              <div className="from-primary flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br to-[hsl(var(--accent))] text-[10px] font-bold text-white">
                 {initials}
               </div>
               <div className="min-w-0 flex-1">
@@ -498,7 +498,7 @@ export const AppSidebar = memo(function AppSidebar({
           ) : (
             <Tooltip>
               <TooltipTrigger asChild>
-                <div className="mx-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[hsl(var(--sidebar-primary))] to-[hsl(var(--accent))] text-[10px] font-bold text-white">
+                <div className="from-primary mx-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br to-[hsl(var(--accent))] text-[10px] font-bold text-white">
                   {initials}
                 </div>
               </TooltipTrigger>

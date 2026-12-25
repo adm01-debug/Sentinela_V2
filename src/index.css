@@ -736,13 +736,13 @@ html {
   /* Sidebar */
   --sidebar-background: 220 30% 10%;
   --sidebar-foreground: 220 14% 80%;
-  --sidebar-primary: 243 75% 65%;
+  --sidebar-primary: 243 75% 73%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 220 20% 16%;
   --sidebar-accent-foreground: 220 14% 93%;
   --sidebar-border: 220 20% 18%;
   --sidebar-ring: 243 75% 59%;
-  --sidebar-muted: 220 15% 40%;
+  --sidebar-muted: 220 15% 57%;
   --sidebar-group-label: 220 15% 55%;
 
   /* Elevation System */
@@ -798,11 +798,13 @@ html {
 
   /* Typography scale */
   --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.875rem;
-  --text-lg: 1rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.4444;
   --text-xl: 1.125rem;
   --text-2xl: 1.375rem;
+  --text-2xl--line-height: 1.2727;
   --text-3xl: 1.75rem;
   --text-4xl: 2.25rem;
   --text-5xl: 3rem;
@@ -908,14 +910,14 @@ html {
   /* Sidebar Dark — slightly deeper than background */
   --sidebar-background: 222 24% 6%;
   --sidebar-foreground: 220 14% 75%;
-  --sidebar-primary: 243 75% 68%;
+  --sidebar-primary: 243 75% 70%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 222 20% 14%;
   --sidebar-accent-foreground: 220 14% 93%;
   --sidebar-border: 222 18% 14%;
   --sidebar-ring: 243 75% 68%;
-  --sidebar-muted: 220 12% 45%;
-  --sidebar-group-label: 220 12% 50%;
+  --sidebar-muted: 220 12% 55%;
+  --sidebar-group-label: 220 12% 55%;
 
   --elevation-1: 0 1px 2px hsl(0 0% 0% / 0.15), 0 1px 3px hsl(0 0% 0% / 0.1);
   --elevation-2: 0 2px 4px hsl(0 0% 0% / 0.15), 0 4px 8px hsl(0 0% 0% / 0.1);
