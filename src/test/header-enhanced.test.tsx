@@ -260,6 +260,7 @@ describe("Header Enhanced Features", () => {
   it("mostra menu e voltar juntos nas telas de detalhe", () => {
     mockLocation = { ...mockLocation, pathname: "/violations/123" };
     renderWithProviders(<Header />);
+    console.log("DBG", (mockLocation as any).pathname, document.querySelectorAll("header button").length, Array.from(document.querySelectorAll("header button")).map((b) => b.getAttribute("aria-label")));
     expect(screen.getByLabelText("Open navigation menu")).toBeInTheDocument();
     expect(screen.getByLabelText("Back")).toBeInTheDocument();
   });
