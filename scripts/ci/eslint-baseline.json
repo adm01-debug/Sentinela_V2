@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "command": "eslint . --format json",
   "eslintVersion": "9.39.5",
-  "eslintConfigSha256": "cbb3cde22acef837ad2be9cca3de60880e4f622f695502e0b87ee6095241c7cc",
+  "eslintConfigSha256": "8f88c33074523a21a7e8a9c60af66f4fef6accda734a5106d48dfc98fbe3c55d",
   "files": [
     {
       "path": "benchmarks/render-performance.ts",
@@ -171,10 +171,6 @@
     {
       "path": "src/components/DashboardCustomizer.tsx",
       "sha256": "63c3b3fd9ddefd7fe5c8c873687ced06214329524fee0ef88e3f8a7ee710785c"
-    },
-    {
-      "path": "src/components/DashboardSkeleton.tsx",
-      "sha256": "5b1491f9529d9bd4b1018d549e7bf41e0f32bfe23b68bb947094df79ddb3cc0b"
     },
     {
       "path": "src/components/DateRangePicker.tsx",
@@ -351,10 +347,6 @@
     {
       "path": "src/components/SettingsAuditLog.tsx",
       "sha256": "92c868352236608e45a81ef58b2ccd8add8cca3403e71b2665ba1cf9876bbbde"
-    },
-    {
-      "path": "src/components/skeletons/SettingsSkeleton.tsx",
-      "sha256": "448671c3f2b7e7c2136180195b02a462742f0378d8ad5f6480e75ef24cdbd2f4"
     },
     {
       "path": "src/components/timeline/TeamComparisonCard.tsx",
@@ -2121,20 +2113,6 @@
       "contextHash": "43d9f32f9063c0f46e4403183fcdd47b74f76d0d907cec4cc6aa38529bfc297f"
     },
     {
-      "file": "src/components/DashboardSkeleton.tsx",
-      "line": 43,
-      "column": 35,
-      "endLine": 43,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "react-hooks/purity",
-      "messageId": null,
-      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/DashboardSkeleton.tsx:43:35 41 | key={i} 42 | className=\"flex-1 rounded-t\" > 43 | style={{ height: `${Math.random() * 60 + 40}%` }} | ^^^^^^^^^^^^^ Cannot call impure function 44 | /> 45 | ))} 46 | </div>",
-      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
-      "lineHash": "59bbd3e1d7b00c591a2b09a6490418505f2e67992c7f7628f6e9bb6aed45fd02",
-      "contextHash": "e47fbfe5604180275170e6e6c8d94a72434ba101703bd8999e39cb29d796e147"
-    },
-    {
       "file": "src/components/DateRangePicker.tsx",
       "line": 34,
       "column": 7,
@@ -3617,20 +3595,6 @@
       "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
       "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
       "contextHash": "ca24b685c71152a23a50457436bc65f98dd9d9f021641846be4249b8249e3290"
-    },
-    {
-      "file": "src/components/skeletons/SettingsSkeleton.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 59,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./SkeletonPageLayout` import should occur before import of `@/components/ui/skeleton`",
-      "spanHash": "6120b516850dfb20f572944c071ae76ea4ff8331fa189d87be28c55304649db4",
-      "lineHash": "6120b516850dfb20f572944c071ae76ea4ff8331fa189d87be28c55304649db4",
-      "contextHash": "21aeac58ccefbb1f87189a41b11b6e63cf77daf9af05be2f78174895a1801ac6"
     },
     {
       "file": "src/components/timeline/TeamComparisonCard.tsx",
