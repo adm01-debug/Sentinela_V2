@@ -725,10 +725,6 @@
       "sha256": "bcb34fadb6fea84e886eca731bfd75cd82237c3a0941d5f23668d9cca93467d3"
     },
     {
-      "path": "src/pages/MonitoringPage.tsx",
-      "sha256": "dd354e88a81dfd687be409dbaef91590481d3d54d5af0007d72cce5eb45faa36"
-    },
-    {
       "path": "src/pages/OrgChartPage.tsx",
       "sha256": "e11b020707d49a6bfc5fa67aa51c2e83a823ac51178a7dbd191809c0425ece32"
     },
@@ -746,7 +742,7 @@
     },
     {
       "path": "src/pages/ViolationsPage.tsx",
-      "sha256": "5778c0f156d5a9a635c5912a1d743a2ab412e56ed3718c26f39277e4d8bcbc88"
+      "sha256": "744c24135c565a702f0cb4ebac77c115b8aeb0699f9f18317a82952224a3aedf"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -6397,34 +6393,6 @@
       "contextHash": "48e1d0e23ffb9035c7eda47e04de3ed7ed9d34c4d8b0aae35f5f5d34554495f9"
     },
     {
-      "file": "src/pages/MonitoringPage.tsx",
-      "line": 246,
-      "column": 15,
-      "endLine": 246,
-      "endColumn": 159,
-      "severity": 2,
-      "ruleId": "jsx-a11y/click-events-have-key-events",
-      "messageId": null,
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "spanHash": "f503d7dfdebcbf4dab81a07873f5035f0c7acbfcc9d35e0efc3de1da0e5179a3",
-      "lineHash": "f503d7dfdebcbf4dab81a07873f5035f0c7acbfcc9d35e0efc3de1da0e5179a3",
-      "contextHash": "553dd1d77fe6b4e803c67703a3ba3c418b93d40d4010c878ed59b7f6288bbfe5"
-    },
-    {
-      "file": "src/pages/MonitoringPage.tsx",
-      "line": 246,
-      "column": 15,
-      "endLine": 246,
-      "endColumn": 159,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-static-element-interactions",
-      "messageId": null,
-      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "spanHash": "f503d7dfdebcbf4dab81a07873f5035f0c7acbfcc9d35e0efc3de1da0e5179a3",
-      "lineHash": "f503d7dfdebcbf4dab81a07873f5035f0c7acbfcc9d35e0efc3de1da0e5179a3",
-      "contextHash": "553dd1d77fe6b4e803c67703a3ba3c418b93d40d4010c878ed59b7f6288bbfe5"
-    },
-    {
       "file": "src/pages/OrgChartPage.tsx",
       "line": 50,
       "column": 8,
@@ -6608,9 +6576,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 696,
+      "line": 705,
       "column": 21,
-      "endLine": 696,
+      "endLine": 705,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6622,9 +6590,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 700,
+      "line": 709,
       "column": 21,
-      "endLine": 700,
+      "endLine": 709,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6633,20 +6601,6 @@
       "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
       "lineHash": "f29147e008eb728e888fc9cd3c46b6ae2aea5d0e8da819e286ccb63e530a7f2e",
       "contextHash": "bcecdf33dcf55bea1488912dc819db1c10d4fe2f2610eb330a03c8171289d7ac"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 706,
-      "column": 21,
-      "endLine": 706,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "5c1fe95ceccf70ebc5d620668c67bd3dc3dffe99d03e3a6f64c1a554d1ec84bb",
-      "contextHash": "16b2f77047a8a4744da4ae932248f102a7c164a6d9a119bf537340d8e6eb939d"
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
@@ -6659,14 +6613,28 @@
       "messageId": null,
       "message": "A form label must be associated with a control.",
       "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
+      "lineHash": "5c1fe95ceccf70ebc5d620668c67bd3dc3dffe99d03e3a6f64c1a554d1ec84bb",
+      "contextHash": "16b2f77047a8a4744da4ae932248f102a7c164a6d9a119bf537340d8e6eb939d"
+    },
+    {
+      "file": "src/pages/ViolationsPage.tsx",
+      "line": 724,
+      "column": 21,
+      "endLine": 724,
+      "endColumn": 70,
+      "severity": 2,
+      "ruleId": "jsx-a11y/label-has-associated-control",
+      "messageId": null,
+      "message": "A form label must be associated with a control.",
+      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
       "lineHash": "fe7f6bb354289ef1ad80fd50e967163140419048d6f0559a49b5d8e86a955f29",
       "contextHash": "73df05749b2a906100914e09662d006524bcb5f4b77ba3fddfc93239e091932d"
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 722,
+      "line": 731,
       "column": 21,
-      "endLine": 722,
+      "endLine": 731,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6678,9 +6646,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 730,
+      "line": 739,
       "column": 21,
-      "endLine": 730,
+      "endLine": 739,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6692,9 +6660,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 735,
+      "line": 744,
       "column": 23,
-      "endLine": 735,
+      "endLine": 744,
       "endColumn": 72,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
