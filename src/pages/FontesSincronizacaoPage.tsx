@@ -160,7 +160,7 @@ function ListaTecnicas({ produtoOrigemId }: { produtoOrigemId: string }) {
               <TableHead>Local</TableHead>
               <TableHead>Área máx.</TableHead>
               <TableHead>Prazo</TableHead>
-              <TableHead>Qtd. mín.</TableHead>
+              <TableHead numeric>Qtd. mín.</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -172,7 +172,7 @@ function ListaTecnicas({ produtoOrigemId }: { produtoOrigemId: string }) {
                 <TableCell className="text-muted-foreground text-sm">
                   {t.prazo_dias != null ? `${t.prazo_dias} dias` : "—"}
                 </TableCell>
-                <TableCell className="text-muted-foreground text-sm">
+                <TableCell numeric className="text-muted-foreground text-sm">
                   {t.quantidade_minima != null ? t.quantidade_minima : "—"}
                 </TableCell>
               </TableRow>
