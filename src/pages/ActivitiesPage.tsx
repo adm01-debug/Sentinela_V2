@@ -1,28 +1,32 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { format, subDays } from 'date-fns';
-import { useActivities } from '@/hooks/useActivities';
-import { useActivitySummary } from '@/hooks/useActivitySummary';
-import { useActivityHeatmap } from '@/hooks/useActivityHeatmap';
-import { ActivityFilters } from '@/components/ActivityFilters';
-import { ActivityChart } from '@/components/ActivityChart';
-import { ActivityTable } from '@/components/ActivityTable';
-import { AnomalyDetectionPanel } from '@/components/AnomalyDetectionPanel';
-import { ApplicationBreakdown } from '@/components/ApplicationBreakdown';
-import { ActivityHeatmap, CalendarHeatmap } from '@/components/dashboard/heatmaps';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { XlsxExportButton } from '@/components/exports/XlsxExportButton';
+import { useState } from "react";
+import { BarChart3 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { format, subDays } from "date-fns";
+import { useActivities } from "@/hooks/useActivities";
+import { useActivitySummary } from "@/hooks/useActivitySummary";
+import { useActivityHeatmap } from "@/hooks/useActivityHeatmap";
+import { ActivityFilters } from "@/components/ActivityFilters";
+import { ActivityChart } from "@/components/ActivityChart";
+import { ActivityTable } from "@/components/ActivityTable";
+import { AnomalyDetectionPanel } from "@/components/AnomalyDetectionPanel";
+import { ApplicationBreakdown } from "@/components/ApplicationBreakdown";
+import { ActivityHeatmap, CalendarHeatmap } from "@/components/dashboard/heatmaps";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 
 export const ActivitiesPage = () => {
   const { t } = useTranslation();
+  const [chartsOpen, setChartsOpen] = useState(false);
   const [filters, setFilters] = useState<{
     startDate: string;
     endDate: string;
     employeeId?: string;
   }>({
-    startDate: format(subDays(new Date(), 7), 'yyyy-MM-dd'),
-    endDate: format(new Date(), 'yyyy-MM-dd'),
+    startDate: format(subDays(new Date(), 7), "yyyy-MM-dd"),
+    endDate: format(new Date(), "yyyy-MM-dd"),
   });
   const { data: activities, isLoading } = useActivities(filters);
   const { summary } = useActivitySummary({
@@ -33,7 +37,7 @@ export const ActivitiesPage = () => {
   const { data: heatmap } = useActivityHeatmap();
 
   const hourlyData = (summary?.hourlyDistribution ?? []).map((item) => ({
-    date: `${String(item.hour).padStart(2, '0')}h`,
+    date: `${String(item.hour).padStart(2, "0")}h`,
     value: item.count,
   }));
   const appsData = (summary?.topApplications ?? []).map((app) => ({
@@ -48,7 +52,7 @@ export const ActivitiesPage = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={t('nav.activities')}
+        title={t("nav.activities")}
         description="Visualize e analise todas as atividades registradas no sistema."
         showBackButton={false}
         actions={
@@ -56,7 +60,7 @@ export const ActivitiesPage = () => {
             filename="atividades"
             sheets={[
               {
-                name: 'Atividades',
+                name: "Atividades",
                 rows: (activityList as Array<Record<string, unknown>>).map((a) => ({ ...a })),
               },
             ]}
@@ -66,29 +70,41 @@ export const ActivitiesPage = () => {
       />
       <ActivityFilters filters={filters} onChange={setFilters} />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <ActivityChart data={hourlyData} />
-        </div>
-        <div>
-          <ApplicationBreakdown data={appsData} />
-        </div>
+      <div className="flex justify-end">
+        <CollapsibleTrigger asChild>
+          <Button variant="outline" size="sm" className="h-9">
+            <BarChart3 className="mr-2 h-4 w-4" /> Gráficos e anomalias
+          </Button>
+        </CollapsibleTrigger>
       </div>
 
-      <TooltipProvider>
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-          <ActivityHeatmap title="Atividade por dia e hora" data={heatmap?.hourly ?? []} />
-          <div className="space-y-2">
-            <h3 className="text-sm font-semibold">Atividade nos ultimos 12 meses</h3>
-            <CalendarHeatmap data={heatmap?.daily ?? []} />
+      <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
+        <CollapsibleContent className="space-y-6">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <ActivityChart data={hourlyData} />
+            </div>
+            <div>
+              <ApplicationBreakdown data={appsData} />
+            </div>
           </div>
-        </div>
-      </TooltipProvider>
 
-      <AnomalyDetectionPanel />
+          <TooltipProvider>
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              <ActivityHeatmap title="Atividade por dia e hora" data={heatmap?.hourly ?? []} />
+              <div className="space-y-2">
+                <h3 className="text-sm font-semibold">Atividade nos últimos 12 meses</h3>
+                <CalendarHeatmap data={heatmap?.daily ?? []} />
+              </div>
+            </div>
+          </TooltipProvider>
+
+          <AnomalyDetectionPanel />
+        </CollapsibleContent>
+      </Collapsible>
 
       <ActivityTable
-        activities={activityList as Parameters<typeof ActivityTable>[0]['activities']}
+        activities={activityList as Parameters<typeof ActivityTable>[0]["activities"]}
         isLoading={isLoading}
       />
     </div>
