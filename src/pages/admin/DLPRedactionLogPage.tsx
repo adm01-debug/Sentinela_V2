@@ -190,7 +190,7 @@ export default function DLPRedactionLogPage() {
                     <TableHead>Empresa</TableHead>
                     <TableHead>Classificador</TableHead>
                     <TableHead>Ação</TableHead>
-                    <TableHead>Regiões</TableHead>
+                    <TableHead numeric>Regiões</TableHead>
                     <TableHead>Incidente</TableHead>
                   </TableRow>
                 </TableHeader>

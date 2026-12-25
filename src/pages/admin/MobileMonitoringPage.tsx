@@ -489,7 +489,7 @@ export default function MobileMonitoringPage() {
                   <TableRow>
                     <TableHead>Tipo</TableHead>
                     <TableHead>Aplicativo</TableHead>
-                    <TableHead>Duração</TableHead>
+                    <TableHead numeric>Duração</TableHead>
                     <TableHead className="hidden md:table-cell">Localização</TableHead>
                     <TableHead>Registrado em</TableHead>
                   </TableRow>

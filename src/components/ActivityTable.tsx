@@ -34,7 +34,7 @@ const ActivityTableBase = ({ activities, isLoading }: Props) => {
           <TableHead>Time</TableHead>
           <TableHead>Application</TableHead>
           <TableHead>Title</TableHead>
-          <TableHead>Duration</TableHead>
+          <TableHead numeric>Duration</TableHead>
           <TableHead>Type</TableHead>
         </TableRow>
       </TableHeader>

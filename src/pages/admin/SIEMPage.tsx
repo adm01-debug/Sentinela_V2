@@ -449,7 +449,7 @@ export default function SIEMPage() {
                         <TableHead>Conector</TableHead>
                         <TableHead>Evento</TableHead>
                         <TableHead>Situação</TableHead>
-                        <TableHead>Tentativas</TableHead>
+                        <TableHead numeric>Tentativas</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -513,8 +513,8 @@ export default function SIEMPage() {
                       <TableRow>
                         <TableHead>Quando</TableHead>
                         <TableHead>Conector</TableHead>
-                        <TableHead>HTTP</TableHead>
-                        <TableHead>Latência</TableHead>
+                        <TableHead numeric>HTTP</TableHead>
+                        <TableHead numeric>Latência</TableHead>
                         <TableHead>Resultado</TableHead>
                       </TableRow>
                     </TableHeader>

@@ -75,7 +75,7 @@ export function FileTransferTable({ transfers, isLoading }: FileTransferTablePro
                   <TableHead>Arquivo</TableHead>
                   <TableHead>Canal</TableHead>
                   <TableHead>Destino</TableHead>
-                  <TableHead>Tamanho</TableHead>
+                  <TableHead numeric>Tamanho</TableHead>
                   <TableHead>Classificação</TableHead>
                   <TableHead>Veredito</TableHead>
                   <TableHead>Quando</TableHead>

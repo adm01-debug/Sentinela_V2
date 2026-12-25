@@ -160,7 +160,7 @@ function ListaTecnicas({ produtoOrigemId }: { produtoOrigemId: string }) {
               <TableHead>Local</TableHead>
               <TableHead>Área máx.</TableHead>
               <TableHead>Prazo</TableHead>
-              <TableHead>Qtd. mín.</TableHead>
+              <TableHead numeric>Qtd. mín.</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

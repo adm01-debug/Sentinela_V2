@@ -214,7 +214,7 @@ export default function DlpFingerprintsPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Documento</TableHead>
-                    <TableHead>Chunks</TableHead>
+                    <TableHead numeric>Chunks</TableHead>
                     <TableHead>Severidade</TableHead>
                     <TableHead>Ação</TableHead>
                     <TableHead>Situação</TableHead>

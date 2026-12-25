@@ -203,7 +203,7 @@ export default function FocusTimePage() {
                   <TableHead>Blocos</TableHead>
                   <TableHead>Maior bloco</TableHead>
                   <TableHead>Interrupcoes</TableHead>
-                  <TableHead>% em foco</TableHead>
+                  <TableHead numeric>% em foco</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

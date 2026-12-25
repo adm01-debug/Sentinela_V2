@@ -157,7 +157,7 @@ const EdgeFunctionDashboard = () => {
               <TableRow>
                 <TableHead>Função</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Duração</TableHead>
+                <TableHead numeric>Duração</TableHead>
                 <TableHead>Request ID</TableHead>
                 <TableHead>Data</TableHead>
               </TableRow>
