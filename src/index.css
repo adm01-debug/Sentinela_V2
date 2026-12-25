@@ -22,6 +22,7 @@ html {
   --color-foreground: hsl(var(--foreground));
 
   --color-primary: hsl(var(--primary));
+  --text-color-primary: hsl(var(--primary-text));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-primary-glow: hsl(var(--primary-glow));
   --color-primary-hover: hsl(var(--primary-hover));
@@ -39,18 +40,22 @@ html {
   --color-accent-hover: hsl(var(--accent-hover));
 
   --color-destructive: hsl(var(--destructive));
+  --text-color-destructive: hsl(var(--destructive-text));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-hover: hsl(var(--destructive-hover));
 
   --color-success: hsl(var(--success));
+  --text-color-success: hsl(var(--success-text));
   --color-success-foreground: hsl(var(--success-foreground));
   --color-success-hover: hsl(var(--success-hover));
 
   --color-warning: hsl(var(--warning));
+  --text-color-warning: hsl(var(--warning-text));
   --color-warning-foreground: hsl(var(--warning-foreground));
   --color-warning-hover: hsl(var(--warning-hover));
 
   --color-info: hsl(var(--info));
+  --text-color-info: hsl(var(--info-text));
   --color-info-foreground: hsl(var(--info-foreground));
   --color-info-hover: hsl(var(--info-hover));
 
@@ -707,6 +712,13 @@ html {
   --info-foreground: 0 0% 100%;
   --info-hover: 199 89% 42%;
 
+  /* Reading tones: same hue/saturation as the brand colors, dark enough for 4.5:1 text */
+  --success-text: 152 69% 29%;
+  --warning-text: 38 92% 31%;
+  --info-text: 199 89% 35%;
+  --destructive-text: 0 72% 47%;
+  --primary-text: 243 75% 59%;
+
   /* Neutral scale */
   --neutral-50: 220 16% 96%;
   --neutral-100: 220 14% 93%;
@@ -887,6 +899,13 @@ html {
   --info: 199 89% 58%;
   --info-foreground: 222 22% 8%;
   --info-hover: 199 89% 65%;
+
+  /* Reading tones: same hue/saturation as the brand colors, light enough for 4.5:1 text */
+  --success-text: 152 69% 48%;
+  --warning-text: 38 92% 58%;
+  --info-text: 199 89% 58%;
+  --destructive-text: 0 72% 63%;
+  --primary-text: 243 75% 71%;
 
   /* Neutral scale dark */
   --neutral-50: 222 22% 8%;
@@ -1250,25 +1269,25 @@ html {
 [data-sonner-toaster] [data-sonner-toast][data-type="success"] {
   --normal-bg: hsl(var(--success) / 0.1);
   --normal-border: hsl(var(--success) / 0.3);
-  --normal-text: hsl(var(--success));
+  --normal-text: hsl(var(--success-text));
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-type="error"] {
   --normal-bg: hsl(var(--destructive) / 0.1);
   --normal-border: hsl(var(--destructive) / 0.3);
-  --normal-text: hsl(var(--destructive));
+  --normal-text: hsl(var(--destructive-text));
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-type="warning"] {
   --normal-bg: hsl(var(--warning) / 0.1);
   --normal-border: hsl(var(--warning) / 0.3);
-  --normal-text: hsl(var(--warning));
+  --normal-text: hsl(var(--warning-text));
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-type="info"] {
   --normal-bg: hsl(var(--info) / 0.1);
   --normal-border: hsl(var(--info) / 0.3);
-  --normal-text: hsl(var(--info));
+  --normal-text: hsl(var(--info-text));
 }
 
 @media (prefers-reduced-motion: reduce) {
