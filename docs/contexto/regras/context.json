@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4def1e228bd44c9e26a054b49fa7c2be44846d5a",
+  "sha": "b269e336c742cd4ede67bc6b3db7145ed6a79160",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-25 13:35 UTC",
-  "files_total": 2494,
-  "code_files": 1839,
-  "code_lines": 273414
+  "generated_at": "2026-12-25 14:35 UTC",
+  "files_total": 2495,
+  "code_files": 1840,
+  "code_lines": 273444
  },
  "version": "1.3.2",
- "facts_hash": "23f1f3b9946fe0fa",
+ "facts_hash": "acce1f9960c4a757",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -271,7 +271,7 @@
   "languages": {
    ".ts": 788,
    ".tsx": 511,
-   ".sql": 485,
+   ".sql": 486,
    ".mjs": 41,
    ".py": 6,
    ".js": 5,
@@ -30197,6 +30197,7 @@
    "supabase/migrations/20261223180000_sentimento_colaboracao.sql",
    "supabase/migrations/20261223190000_stix_taxii_compartilhamento.sql",
    "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
+   "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -41297,8 +41298,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 198,
-   "lines": 18270,
+   "files": 199,
+   "lines": 18300,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -140361,13 +140362,26 @@
   "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql": {
    "path": "supabase/migrations/20261223193000_edr_xdr_console_de_endpoint.sql",
    "lines": 202
+  },
+  "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql": {
+   "path": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+   "lines": 30
   }
  },
  "git": {
-  "sha": "4def1e228bd44c9e26a054b49fa7c2be44846d5a",
+  "sha": "b269e336c742cd4ede67bc6b3db7145ed6a79160",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "b269e336c",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(db): pausa rotinas de expurgo (#886)",
+    "files": [
+     "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql"
+    ]
+   },
    {
     "sha": "4def1e228",
     "date": "2026-12-25",
@@ -141334,18 +141348,6 @@
      "supabase/functions/upload-recording-chunk/index.ts",
      "supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql"
     ]
-   },
-   {
-    "sha": "c70b5a154",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(types): destravar o narrowing dos resultados ok/erro (#848) (#848)",
-    "files": [
-     "src/hooks/useAppConfigPage.ts",
-     "src/hooks/useFeatureFlagsPage.ts",
-     "src/test/app-config.test.tsx",
-     "src/test/feature-flags.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141418,8 +141420,8 @@
     2
    ],
    [
-    "src/test/feature-flags.test.tsx",
-    2
+    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
+    1
    ],
    [
     "docs/auditoria-design/AUDITORIA.md",
