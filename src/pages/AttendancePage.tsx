@@ -121,24 +121,28 @@ function AttendancePage() {
     return matchSearch !== false && matchStatus;
   });
 
-  const stats = {
-    total: allRecords.length,
-    present: allRecords.filter((r) => r.status === "present").length,
-    late: allRecords.filter((r) => r.status === "late" || (r.late_minutes || 0) > 0).length,
-    absent: allRecords.filter((r) => r.status === "absent").length,
-    avgHours:
-      allRecords.length > 0
-        ? Math.round(
-            (allRecords.reduce((sum: number, r) => sum + (r.total_worked_minutes || 0), 0) /
-              allRecords.length /
-              60) *
-              10
-          ) / 10
-        : 0,
-    totalOvertime: Math.round(
-      allRecords.reduce((sum: number, r) => sum + (r.overtime_minutes || 0), 0) / 60
-    ),
-  };
+  // Objeto literal: useMemo evita invalidar o de statusPieData a cada render (lint).
+  const stats = useMemo(
+    () => ({
+      total: allRecords.length,
+      present: allRecords.filter((r) => r.status === "present").length,
+      late: allRecords.filter((r) => r.status === "late" || (r.late_minutes || 0) > 0).length,
+      absent: allRecords.filter((r) => r.status === "absent").length,
+      avgHours:
+        allRecords.length > 0
+          ? Math.round(
+              (allRecords.reduce((sum: number, r) => sum + (r.total_worked_minutes || 0), 0) /
+                allRecords.length /
+                60) *
+                10
+            ) / 10
+          : 0,
+      totalOvertime: Math.round(
+        allRecords.reduce((sum: number, r) => sum + (r.overtime_minutes || 0), 0) / 60
+      ),
+    }),
+    [allRecords]
+  );
 
   const presenceRate = stats.total > 0 ? Math.round((stats.present / stats.total) * 100) : 0;
 
@@ -447,43 +451,41 @@ function AttendancePage() {
           </div>
         </CollapsibleContent>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap gap-4">
-            <SearchInput
-              placeholder="Buscar funcionário..."
-              value={search}
-              onChange={setSearch}
-              className="max-w-md flex-1"
-            />
-            <Select value={dateRange} onValueChange={setDateRange}>
-              <SelectTrigger className="h-9 w-36">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="week">Última Semana</SelectItem>
-                <SelectItem value="month">Este Mês</SelectItem>
-                <SelectItem value="30days">30 Dias</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="h-9 w-40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todos Status</SelectItem>
-                {Object.entries(statusConfig).map(([key, cfg]) => (
-                  <SelectItem key={key} value={key}>
-                    {cfg.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <CollapsibleTrigger asChild>
-            <Button variant="outline" className="h-9">
-              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
-            </Button>
-          </CollapsibleTrigger>
+          <SearchInput
+            placeholder="Buscar funcionário..."
+            value={search}
+            onChange={setSearch}
+            className="max-w-md flex-1"
+          />
+          <Select value={dateRange} onValueChange={setDateRange}>
+            <SelectTrigger className="h-9 w-36">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="week">Última Semana</SelectItem>
+              <SelectItem value="month">Este Mês</SelectItem>
+              <SelectItem value="30days">30 Dias</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="h-9 w-40">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos Status</SelectItem>
+              {Object.entries(statusConfig).map(([key, cfg]) => (
+                <SelectItem key={key} value={key}>
+                  {cfg.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
+        <CollapsibleTrigger asChild>
+          <Button variant="outline" className="h-9">
+            <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
+          </Button>
+        </CollapsibleTrigger>
       </Collapsible>
 
       {/* Table */}
