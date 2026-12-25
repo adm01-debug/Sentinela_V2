@@ -97,7 +97,7 @@ Comparativo com líderes de mercado (Teramind, Veriato, ActivTrak, Microsoft Pur
 | **P1**     | Playbooks SOAR                                                                          | Entregue na PR #859: o evento do SIEM dispara a resposta automática (suspender acesso, auditar). Falta isolar host e notificar por canal externo.   |
 | **P2**     | STIX/TAXII + integração EDR/XDR                                                         | Necessário para RFP corporativo que exige compartilhamento de threat intel.                                                                         |
 | **P2**     | Citrix/VDI/RDP/terminal server                                                          | Bloqueador de venda em clientes com área de trabalho virtualizada.                                                                                  |
-| **P3**     | CMEK/BYOK, air-gapped/Helm, white-label MSP, exports E01/AFF4, PAM, sentiment, coaching | Mercados específicos (governo, defesa, MSP, perícia judicial).                                                                                      |
+| **P3**     | CMEK/BYOK, air-gapped/Helm, white-label MSP, exports E01/AFF4, PAM, sentiment, coaching | Mercados específicos (governo, defesa, MSP, perícia judicial).. Entregues: pacote pericial com manifesto e hash (AFF4-Lite, PR #865), sentimento de colaboracao (#864) e coaching nudges (#861); faltam CMEK/BYOK, air-gapped/Helm, white-label MSP, export E01 e PAM. |
 
 ---
 
