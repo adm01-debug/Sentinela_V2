@@ -103,7 +103,7 @@ export function FileTransferTable({ transfers, isLoading }: FileTransferTablePro
                     <TableCell className="max-w-[220px] truncate text-muted-foreground">
                       {t.destination_domain ?? t.removable_device_label ?? t.destination_path ?? '—'}
                     </TableCell>
-                    <TableCell>{formatBytes(t.file_size_bytes)}</TableCell>
+                    <TableCell numeric>{formatBytes(t.file_size_bytes)}</TableCell>
                     <TableCell>
                       <Badge variant="outline">{SENSITIVITY_LABELS[t.sensitivity]}</Badge>
                     </TableCell>

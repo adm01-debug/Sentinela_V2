@@ -44,7 +44,7 @@ const ActivityTableBase = ({ activities, isLoading }: Props) => {
             <TableCell>{formatActivityTime(a.timestamp)}</TableCell>
             <TableCell className="font-medium">{a.application || 'Unknown app'}</TableCell>
             <TableCell className="text-muted-foreground">{a.title || 'Sem título'}</TableCell>
-            <TableCell>{Math.max(0, Math.round((a.duration || 0) / 60))}min</TableCell>
+            <TableCell numeric>{Math.max(0, Math.round((a.duration || 0) / 60))}min</TableCell>
             <TableCell>
               <Badge variant={a.productive ? 'success' : 'secondary'}>
                 {a.productive ? 'Productive' : 'Unproductive'}
