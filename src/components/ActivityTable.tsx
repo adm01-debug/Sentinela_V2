@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { format, isValid } from "date-fns";
 import { Activity } from "@/types";
 import {
   Table,
@@ -10,7 +11,6 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { format, isValid } from "date-fns";
 
 interface Props {
   activities: Activity[];
