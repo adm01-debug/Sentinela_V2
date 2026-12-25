@@ -190,7 +190,7 @@ export default function DLPRedactionLogPage() {
                     <TableHead>Empresa</TableHead>
                     <TableHead>Classificador</TableHead>
                     <TableHead>Ação</TableHead>
-                    <TableHead>Regiões</TableHead>
+                    <TableHead numeric>Regiões</TableHead>
                     <TableHead>Incidente</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -214,7 +214,7 @@ export default function DLPRedactionLogPage() {
                           {labelForRedactionAction(entry.action)}
                         </Badge>
                       </TableCell>
-                      <TableCell>{entry.bbox_count ?? 0}</TableCell>
+                      <TableCell numeric>{entry.bbox_count ?? 0}</TableCell>
                       <TableCell className="font-mono text-xs">
                         {entry.incident_id ? `${entry.incident_id.slice(0, 8)}...` : "-"}
                       </TableCell>
