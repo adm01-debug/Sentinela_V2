@@ -19,8 +19,8 @@ interface Props {
 
 const formatActivityTime = (timestamp: string | Date) => {
   const parsed = new Date(timestamp);
-  if (!isValid(parsed)) return "--:--";
-  return format(parsed, "HH:mm");
+  if (!isValid(parsed)) return "--";
+  return format(parsed, "dd/MM/yyyy HH:mm");
 };
 
 const ActivityTableBase = ({ activities, isLoading }: Props) => {
@@ -40,8 +40,8 @@ const ActivityTableBase = ({ activities, isLoading }: Props) => {
         <TableRow>
           <TableHead>Time</TableHead>
           <TableHead>Application</TableHead>
-          <TableHead>Title</TableHead>
-          <TableHead numeric>Duration</TableHead>
+          <TableHead>Funcionário</TableHead>
+          <TableHead numeric>Duração</TableHead>
           <TableHead>Type</TableHead>
         </TableRow>
       </TableHeader>
@@ -50,8 +50,15 @@ const ActivityTableBase = ({ activities, isLoading }: Props) => {
           <TableRow key={a.id}>
             <TableCell>{formatActivityTime(a.timestamp)}</TableCell>
             <TableCell className="font-medium">{a.application || "Unknown app"}</TableCell>
-            <TableCell className="text-muted-foreground">{a.title || "Sem título"}</TableCell>
-            <TableCell numeric>{Math.max(0, Math.round((a.duration || 0) / 60))}min</TableCell>
+            <TableCell
+              className="text-muted-foreground max-w-[220px] truncate"
+              title={a.employeeId}
+            >
+              {a.employeeId || "Sem funcionário"}
+            </TableCell>
+            <TableCell numeric className="tabular-nums">
+              {Math.max(0, Math.round((a.duration || 0) / 60))}min
+            </TableCell>
             <TableCell>
               <Badge variant={a.productive ? "success" : "secondary"}>
                 {a.productive ? "Productive" : "Unproductive"}
