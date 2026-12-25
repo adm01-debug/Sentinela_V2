@@ -45,14 +45,17 @@ html {
   --color-destructive-hover: hsl(var(--destructive-hover));
 
   --color-success: hsl(var(--success));
+  --text-color-success: hsl(var(--success-text));
   --color-success-foreground: hsl(var(--success-foreground));
   --color-success-hover: hsl(var(--success-hover));
 
   --color-warning: hsl(var(--warning));
+  --text-color-warning: hsl(var(--warning-text));
   --color-warning-foreground: hsl(var(--warning-foreground));
   --color-warning-hover: hsl(var(--warning-hover));
 
   --color-info: hsl(var(--info));
+  --text-color-info: hsl(var(--info-text));
   --color-info-foreground: hsl(var(--info-foreground));
   --color-info-hover: hsl(var(--info-hover));
 
