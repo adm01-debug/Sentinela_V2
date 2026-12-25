@@ -2,15 +2,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import {
-  ArrowLeft,
-  AlertTriangle,
-  Monitor,
-  MapPin,
-  Shield,
-  CheckCircle2,
-  Loader2,
-} from "lucide-react";
+import { AlertTriangle, Monitor, MapPin, Shield, CheckCircle2, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -70,17 +62,55 @@ export default function ViolationDetailPage() {
   };
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" onClick={() => navigate(-1)}>
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Voltar
-        </Button>
-      </div>
-
+    <div className="space-y-6">
       <PageHeader
         title="Detalhes da Violação"
         description="Evidência completa do incidente, incluindo screenshot capturado no momento."
+        actions={
+          violation ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {(violation.status === "open" || violation.status === "investigating") && (
+                <Button
+                  size="sm"
+                  className="h-9"
+                  onClick={() => setAckOpen(true)}
+                  disabled={acknowledging}
+                >
+                  {acknowledging ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  Reconhecer
+                </Button>
+              )}
+              {violation.status !== "resolved" && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-9"
+                  onClick={handleResolve}
+                  disabled={resolving}
+                >
+                  {resolving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  Resolver
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-9"
+                onClick={() => setTimelineOpen(true)}
+              >
+                Timeline
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-9"
+                onClick={() => setDisputeOpen(true)}
+              >
+                {violation.dispute_status ? "Ver contestação" : "Contestar"}
+              </Button>
+            </div>
+          ) : null
+        }
       />
 
       {isLoading ? (
@@ -96,13 +126,13 @@ export default function ViolationDetailPage() {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="space-y-6 lg:col-span-2">
+        <div className="grid gap-4 lg:grid-cols-3">
+          <div className="space-y-4 lg:col-span-2">
             <Card>
               <CardHeader className="flex-row items-center justify-between space-y-0 pb-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <AlertTriangle className="text-destructive h-5 w-5" />
-                  <CardTitle className="text-lg">Detalhes da Violação</CardTitle>
+                  <CardTitle className="text-base">Evidência</CardTitle>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge
@@ -152,7 +182,7 @@ export default function ViolationDetailPage() {
                       <img
                         src={violation.screenshot_url}
                         alt={`Screenshot da violação ${violation.violation_type ?? ""}`}
-                        className="bg-muted max-h-[420px] w-full object-contain"
+                        className="bg-muted max-h-[320px] w-full object-contain"
                         loading="lazy"
                       />
                     </a>
@@ -218,35 +248,13 @@ export default function ViolationDetailPage() {
                     </Badge>
                   </div>
                 )}
-
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {(violation.status === "open" || violation.status === "investigating") && (
-                    <Button onClick={() => setAckOpen(true)} disabled={acknowledging}>
-                      {acknowledging ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                      Reconhecer violação
-                    </Button>
-                  )}
-                  {violation.status !== "resolved" && (
-                    <Button variant="outline" onClick={handleResolve} disabled={resolving}>
-                      {resolving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                      Resolver violação
-                    </Button>
-                  )}
-                  <Button variant="outline" onClick={() => setTimelineOpen(true)}>
-                    Ver timeline detalhada
-                  </Button>
-                  <Button
-                    variant={violation.dispute_status ? "outline" : "default"}
-                    onClick={() => setDisputeOpen(true)}
-                  >
-                    {violation.dispute_status ? "Ver contestação" : "Contestar violação"}
-                  </Button>
-                </div>
               </CardContent>
             </Card>
+          </div>
 
+          <div className="space-y-4">
             <Card>
-              <CardHeader>
+              <CardHeader className="pb-2">
                 <CardTitle className="text-base">Comentários</CardTitle>
               </CardHeader>
               <CardContent>
