@@ -162,7 +162,12 @@ export const EmployeesPage = () => {
           onClearFilters={clearFilters}
           actions={
             <CollapsibleTrigger asChild>
-              <Button variant="outline" size="sm" className="h-9 gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-9 gap-2"
+                aria-label="Mostrar graficos"
+              >
                 <BarChart3 className="h-4 w-4" />
                 Graficos
               </Button>
