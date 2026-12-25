@@ -67,7 +67,7 @@ const ROTAS_DE_DETALHE = [
   "/admin/users/:id",
   "/admin/teams/:id",
   "/admin/departments/:id",
-  "/admin/ueba/employees/:id",
+  "/admin/ueba/:employeeId",
   "/agents/:agentId/live",
 ];
 
@@ -145,9 +145,6 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
     () => ROTAS_DE_DETALHE.some((rota) => matchPath(rota, location.pathname)),
     [location.pathname]
   );
-
-  const isDashboard =
-    location.pathname === "/dashboard" || location.pathname === "/" || location.pathname === "";
 
   return (
     <header className="border-border/60 bg-background/95 sticky top-0 z-30 flex h-12 items-center gap-2 border-b px-3 backdrop-blur-sm sm:px-4">
