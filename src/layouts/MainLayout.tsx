@@ -16,6 +16,7 @@ import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import { ServiceWorkerUpdateNotice } from "@/components/ServiceWorkerUpdateNotice";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { RouteErrorBoundary } from "@/components/layout/RouteErrorBoundary";
 
 export const MainLayout = () => {
   useDocumentTitle();
@@ -87,7 +88,12 @@ export const MainLayout = () => {
                   exit={reduceMotion ? undefined : { opacity: 0 }}
                   transition={{ duration: reduceMotion ? 0 : 0.15, ease: [0.4, 0, 0.2, 1] }}
                 >
-                  <Outlet />
+                  {/* A protecao de fora continua para as telas publicas; esta
+                      mantem menu e topo na tela quando so a pagina quebra.
+                      A key por rota limpa o erro ao navegar de novo. */}
+                  <RouteErrorBoundary key={location.pathname}>
+                    <Outlet />
+                  </RouteErrorBoundary>
                 </motion.div>
               </AnimatePresence>
             </div>
