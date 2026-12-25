@@ -125,13 +125,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           )}
           <input
             type={inputType}
+            {...props}
             className={cn(
               inputVariants({ variant: getStatusVariant(), inputSize }),
               leftIcon && "pl-10",
               hasRightContent && "pr-10",
               className
             )}
-            {...props}
             ref={assignRefs}
             value={value !== undefined ? value : internalValue}
             onChange={handleChange}
