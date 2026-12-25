@@ -307,7 +307,7 @@ function EmployeeTableComponent({
         ),
       },
     ],
-    [t, getTeamName, onAssignDevice, onEdit, onDelete, onUnassignDevice]
+    [t, getTeamName, onAssignDevice, onEdit, onDelete]
   );
 
   if (employees.length === 0) {
