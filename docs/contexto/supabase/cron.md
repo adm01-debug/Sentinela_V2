@@ -4,8 +4,8 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 
 | id | nome | schedule | ativo | database | usuário | comando |
 |---|---|---|---|---|---|---|
-| 1 | cleanup-edge-function-logs-daily | `0 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_edge_function_logs();` |
-| 31 | cleanup-slack-dlq-daily | `10 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_slack_dlq_old_items();` |
+| 1 | cleanup-edge-function-logs-daily | `0 3 * * *` | não | postgres | postgres | `SELECT public.cleanup_old_edge_function_logs();` |
+| 31 | cleanup-slack-dlq-daily | `10 3 * * *` | não | postgres | postgres | `SELECT public.cleanup_slack_dlq_old_items();` |
 | 32 | escalate-dispute-sla-every-15min | `*/15 * * * *` | sim | postgres | postgres | `select net.http_post(url:='https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/escalate-dispute-sla', headers:=jsonb_build_object('Content-Type','application/json','apikey',(select secret from public.cron_secrets where name='public-apikey'),'x-cron-secret',(select secret from public.cron_secrets where name='escalate-dispute-sla')), timeout_milliseconds:=30000, body:='{"trigger":"cron"}'::jsonb);` |
 | 34 | slack-mttr-monitor-hourly | `20 * * * *` | sim | postgres | postgres | `SELECT net.http_post(url:='https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/slack-mttr-monitor', headers:=jsonb_build_object('x-cron-secret',(select secret from public.cron_secrets where name='slack-mttr-monitor'),'Content-Type','application/json','apikey',(select secret from public.cron_secrets where name='public-apikey')), timeout_milliseconds:=30000, body:='{"trigger":"cron"}'::jsonb);` |
 | 35 | slack-weekly-digest-monday | `0 9 * * 1` | sim | postgres | postgres | `SELECT net.http_post(url:='https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/slack-weekly-digest', headers:=jsonb_build_object('x-cron-secret',(select secret from public.cron_secrets where name='slack-weekly-digest'),'Content-Type','application/json','apikey',(select secret from public.cron_secrets where name='public-apikey')), body:='{"trigger":"cron"}'::jsonb);` |
