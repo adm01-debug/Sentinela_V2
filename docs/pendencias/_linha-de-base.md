@@ -162,7 +162,10 @@ zero divergencia nas duas direcoes.
   `notify-dispute-decision` e `live-view-agent`. Ou seja, o pendente e
   **credencial de terceiro** (dominio Resend, workspace Slack, conta Mapbox,
   projeto Firebase, servidor TURN), nao codigo: so o dono pode contratar/emitir.
-  `get-mapbox-token` fica fora do caminho do app — o front nunca chama essa funcao.
+  `get-mapbox-token` **saiu desta lista em 24/12/2026**: o mapa de geofence
+  (`GeofencingPage.tsx:284` → `GeofenceOccupancyMap.tsx:50`) já chama a função, e
+  sem o token o mapa cai no OSM funcionando (`src/lib/map/tileProvider.ts:35`).
+  Falta a credencial, não o código.
 
 - ~~Anon key legada (JWT) embutida inline nos comandos de `cron.job`~~ **CORRIGIDO
   em 12/12/2026** pela migration `20261212233000_cron_secrets_fora_do_job.sql`.
@@ -1419,6 +1422,15 @@ nao e lacuna: a `SessionRecordingsPage` ja tem player proprio (`RecordingPlayer.
 | workflow Deploy (Sicoob)          | obsoleto    | arquivo nao existe no repo; runs orfas de branch deletada                                                                                 |
 | `MAPBOX_PUBLIC_TOKEN` em producao | sem impacto | nenhuma tela renderiza mapa: `useMapbox`/`useMapboxToken` sem chamador, `mapbox-gl` fora do `package.json`                                |
 
+> **Corrigido em 24/12/2026.** A linha acima deixou de valer: `useMapboxToken`
+> tem consumidor (`src/components/geofence/GeofenceOccupancyMap.tsx:50`, montado
+> por `GeofencingPage.tsx:284`), `resolveTileSource` escolhe Mapbox quando há
+> token e **cai no OSM quando não há** (`src/lib/map/tileProvider.ts:35`), e a CSP
+> já libera `api.mapbox.com` (`src/lib/securityHeaders.ts:44`). Ou seja, sem a
+> variável o mapa funciona com tiles do OSM; com a variável, passa a usar Mapbox
+> sem mudar código. O que falta é só a credencial (`MAPBOX_PUBLIC_TOKEN`), não
+> integração.
+
 ## Atualizacao 13/12/2026 (7) - replay das migrations zerado (#614/#615)
 
 Replay honesto (banco descartavel + stub de `auth`/`cron`/`net`/`supabase_migrations`,
@@ -2508,3 +2520,45 @@ que elas nomeiam, ou o recurso inteiro e reduzido ao painel de leitura.
 Decisao: nenhum arquivo dos 12 foi apagado nesta rodada. Apagar exige prova de
 que o conteudo ja existe na `main` ou esta obsoleto, e o guard do CI ja impede
 que novos orfaos entrem — o baseline so pode encolher.
+
+## Atualizacao 24/12/2026 - resgate das branches e o estado real dos orfaos
+
+Sessao autopilot. Medido em `origin/main` `a85d36ab3` (depois das #860, #868 e #880).
+
+### 1. Branches e PRs: nada pendente
+
+As 11 branches de trabalho restantes foram provadas incorporadas **byte a byte**
+(SHA-256 por arquivo contra a `main`, nao por mensagem de commit) e apagadas,
+cada uma com tag `arquivo/2026-12-24/<nome>` publicada apontando para o SHA
+exato. Sobraram no remoto: `main`, `contexto` (artefato gerado a cada 30 min, nao
+e trabalho) e `copilot/infra-deploy-nao-aplica-branch-221222-1840` (**#852**,
+aguardando liberacao do dono por ser workflow). Nao existe PR de feature aberta
+nem trabalho parcial de agente fora da `main`.
+
+### 2. Os 105 orfaos de `src/`: a triagem continua valendo, e o `useInfiniteQuery` sumiu
+
+Nova varredura cruzando os 137 exports que o `orfaos-src.json` lista com o `src/`
+inteiro: **106 nao tem nenhuma mencao fora do proprio arquivo**. Conferido que
+`src/hooks/useInfiniteQuery.ts`, `src/providers/index.tsx` e `src/components/ui/micro/*`
+**nao existem mais** - foram removidos por commits anteriores com motivo declarado
+(`6fe352b4da` "remove seis arquivos mortos que duplicavam o debounce",
+`3d1fd37ee1` "remove arvore de providers e breadcrumbs concorrentes"). Os 106
+restantes sao tipos sem consumidor, barrels e duplicatas de componentes que a
+`main` ja substituiu; nenhum deles e feature esperando tela.
+
+### 3. O mapa nao esta mais orfao, e o Mapbox nao e infraestrutura morta
+
+Duas linhas deste arquivo diziam o contrario e foram corrigidas acima:
+
+- `MAPBOX_PUBLIC_TOKEN em producao | sem impacto | nenhuma tela renderiza mapa`
+  (secao de 12/12/2026). **Falso hoje**: `GeofencingPage.tsx:284` monta
+  `GeofenceOccupancyMap`, que chama `useMapboxToken` (`:50`) e
+  `resolveTileSource` (`src/lib/map/tileProvider.ts:35`). Sem token o mapa usa
+  OSM; com token, usa Mapbox. Nao ha nada a implementar - falta a credencial.
+- `get-mapbox-token fica fora do caminho do app - o front nunca chama essa funcao`.
+  **Falso hoje**, pelo mesmo caminho acima. A edge responde 503 `nao_configurado`
+  e o hook traduz isso em `token: null`, sem derrubar a tela.
+
+`docs/agentes/deploy-infra.md` tambem anunciava `500 Mapbox token not configured`
+e uma variavel `MAPBOX_SECRET_TOKEN` que a edge nao usa: o escopo `temporary` le
+`MAPBOX_TEMPORARY_TOKEN` (`tokenRules.ts:55`). Corrigido.
