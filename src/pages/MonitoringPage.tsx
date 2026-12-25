@@ -416,8 +416,16 @@ export default function MonitoringPage() {
             {employees.map((emp) => (
               <div
                 key={emp.id}
-                className="hover:bg-accent/50 flex cursor-pointer items-center justify-between p-4"
+                role="button"
+                tabIndex={0}
+                className="hover:bg-accent/50 focus-visible:ring-ring flex cursor-pointer items-center justify-between p-4 focus-visible:ring-2 focus-visible:outline-none"
                 onClick={() => handleSelectEmployee(emp)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleSelectEmployee(emp);
+                  }
+                }}
               >
                 <div className="flex flex-1 items-center gap-3">
                   <div className="relative">
