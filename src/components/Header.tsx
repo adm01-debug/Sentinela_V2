@@ -141,10 +141,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
   const timeLabel = "agora";
 
   // Telas de detalhe: nelas a seta de voltar convive com o botao do menu.
-  const temVoltar = useMemo(
-    () => ROTAS_DE_DETALHE.some((rota) => matchPath(rota, location.pathname)),
-    [location.pathname]
-  );
+  const temVoltar = ROTAS_DE_DETALHE.some((rota) => matchPath(rota, location.pathname));
 
   return (
     <header className="border-border/60 bg-background/95 sticky top-0 z-30 flex h-12 items-center gap-2 border-b px-3 backdrop-blur-sm sm:px-4">
