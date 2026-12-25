@@ -49,6 +49,10 @@ export default function FocusTimePage() {
   const [companyId, setCompanyId] = useState<string | null>(null);
   const [day, setDay] = useState(diaLocal());
   const [selected, setSelected] = useState<string | null>(null);
+  // Rascunho dos limiares enquanto a pessoa digita; o valor salvo manda quando
+  // o campo nao esta em edicao.
+  const [draftBlock, setDraftBlock] = useState<string | null>(null);
+  const [draftBreak, setDraftBreak] = useState<string | null>(null);
 
   const focus = useFocusTime(companyId, day);
   const { companies, empresa, summary, isLoading, error, settings, saveSettings } = focus;
@@ -121,11 +125,17 @@ export default function FocusTimePage() {
             type="number"
             min={1}
             max={240}
-            defaultValue={Math.round((settings?.focus_min_block_seconds ?? 900) / 60)}
-            onBlur={(e) => {
-              const v = Number(e.target.value);
-              if (Number.isFinite(v) && v > 0)
-                void handleSave(v * 60, settings?.focus_min_break_seconds ?? 300);
+            value={
+              draftBlock ?? String(Math.round((settings?.focus_min_block_seconds ?? 900) / 60))
+            }
+            onChange={(e) => setDraftBlock(e.target.value)}
+            onBlur={() => {
+              const texto = draftBlock;
+              setDraftBlock(null);
+              if (texto === null || texto.trim() === "") return;
+              const v = Number(texto);
+              if (!Number.isFinite(v) || v <= 0 || v > 240) return;
+              void handleSave(v * 60, settings?.focus_min_break_seconds ?? 300);
             }}
             className="w-32"
           />
@@ -136,11 +146,17 @@ export default function FocusTimePage() {
             type="number"
             min={0}
             max={60}
-            defaultValue={Math.round((settings?.focus_min_break_seconds ?? 300) / 60)}
-            onBlur={(e) => {
-              const v = Number(e.target.value);
-              if (Number.isFinite(v) && v >= 0)
-                void handleSave(settings?.focus_min_block_seconds ?? 900, v * 60);
+            value={
+              draftBreak ?? String(Math.round((settings?.focus_min_break_seconds ?? 300) / 60))
+            }
+            onChange={(e) => setDraftBreak(e.target.value)}
+            onBlur={() => {
+              const texto = draftBreak;
+              setDraftBreak(null);
+              if (texto === null || texto.trim() === "") return;
+              const v = Number(texto);
+              if (!Number.isFinite(v) || v < 0 || v > 60) return;
+              void handleSave(settings?.focus_min_block_seconds ?? 900, v * 60);
             }}
             className="w-32"
           />
