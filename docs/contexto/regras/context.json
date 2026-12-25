@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a76c70cc8e241f9201d5410ed092e0f13f15f527",
+  "sha": "c2a226d21c13a7edf37197276b427eaff804015a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-25 17:04 UTC",
+  "generated_at": "2026-12-25 18:58 UTC",
   "files_total": 2499,
   "code_files": 1844,
   "code_lines": 274154
@@ -140695,10 +140695,19 @@
   }
  },
  "git": {
-  "sha": "a76c70cc8e241f9201d5410ed092e0f13f15f527",
+  "sha": "c2a226d21c13a7edf37197276b427eaff804015a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "c2a226d21",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(header): tema, notificações e avatar encostam na borda direita (#887)",
+    "files": [
+     "src/components/Header.tsx"
+    ]
+   },
    {
     "sha": "a76c70cc8",
     "date": "2026-12-25",
@@ -141652,26 +141661,6 @@
     "files": [
      "docs/pendencias/_linha-de-base.md"
     ]
-   },
-   {
-    "sha": "edf13c22f",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(db): encerrar camada de particionamento inerte (#853)",
-    "files": [
-     "ESTADO_ATUAL.md",
-     "docs/ADR.md",
-     "docs/agentes/banco.md",
-     "docs/pendencias/_linha-de-base.md",
-     "docs/prod-readiness.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/test/supabase-integration.test.ts",
-     "supabase/functions/_shared/lgpdPurge.ts",
-     "supabase/functions/_shared/lgpdPurge_test.ts",
-     "supabase/functions/delete-user-data/behavior_test.ts",
-     "supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -141696,10 +141685,6 @@
     5
    ],
    [
-    "scripts/ci/prettier-baseline.json",
-    5
-   ],
-   [
     "src/config/edge-functions.ts",
     4
    ],
@@ -141708,8 +141693,8 @@
     4
    ],
    [
-    "docs/pendencias/_linha-de-base.md",
-    3
+    "scripts/ci/prettier-baseline.json",
+    4
    ],
    [
     "src/components/map/OsmMap.tsx",
@@ -141720,15 +141705,11 @@
     2
    ],
    [
-    "docs/prod-readiness.md",
+    "docs/pendencias/_linha-de-base.md",
     2
    ],
    [
     "src/pages/admin/ForensicsPage.tsx",
-    2
-   ],
-   [
-    "scripts/ci/eslint-baseline.json",
     2
    ],
    [
@@ -141748,11 +141729,19 @@
     2
    ],
    [
+    "src/components/Header.tsx",
+    1
+   ],
+   [
     "docs/MONITORING.md",
     1
    ],
    [
     "src/lib/__tests__/securityHeaders.test.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/sentry-envio.test.ts",
     1
    ]
   ]
