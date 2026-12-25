@@ -1,7 +1,7 @@
 import { memo, ReactNode, Suspense } from "react";
+import { PageHeader } from "./PageHeader";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PageHeader } from "./PageHeader";
 
 interface PageLayoutProps {
   children: ReactNode;
