@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 const { mockNavigate } = vi.hoisted(() => ({ mockNavigate: vi.fn() }));
 
 vi.mock("react-router-dom", () => ({
+  matchPath: () => null,
   useNavigate: () => mockNavigate,
   useLocation: () => ({
     pathname: "/dashboard",

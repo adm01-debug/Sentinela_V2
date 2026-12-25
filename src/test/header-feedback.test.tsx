@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 const mockMutateAsync = vi.fn();
 
 vi.mock("react-router-dom", () => ({
+  matchPath: () => null,
   useNavigate: () => vi.fn(),
   useLocation: () => ({
     pathname: "/dashboard",
