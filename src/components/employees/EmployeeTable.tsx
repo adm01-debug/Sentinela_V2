@@ -322,54 +322,93 @@ function EmployeeTableComponent({
     );
   }
 
+  const dialogoDesvincular = (
+    <AlertDialog
+      open={desvincular !== null}
+      onOpenChange={(aberto) => {
+        if (!aberto) setDesvincular(null);
+      }}
+    >
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Desvincular dispositivo?</AlertDialogTitle>
+          <AlertDialogDescription>
+            O dispositivo {desvincular?.deviceName} deixa de ser de {desvincular?.employeeName}.
+            Para voltar a ver os dados dele, sera preciso vincular de novo.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogAction
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            onClick={() => {
+              if (desvincular) {
+                onUnassignDevice(desvincular.employeeId, desvincular.deviceId);
+              }
+              setDesvincular(null);
+            }}
+          >
+            Desvincular
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+
   // Use virtualization for large lists
   if (employees.length > VIRTUALIZATION_THRESHOLD) {
     return (
-      <VirtualizedTable
-        data={employees}
-        columns={columns}
-        rowHeight={64}
-        containerHeight={500}
-        keyExtractor={(employee) => employee.id}
-        emptyMessage={t("employees.noEmployees")}
-      />
+      <>
+        <VirtualizedTable
+          data={employees}
+          columns={columns}
+          rowHeight={64}
+          containerHeight={500}
+          keyExtractor={(employee) => employee.id}
+          emptyMessage={t("employees.noEmployees")}
+        />
+        {dialogoDesvincular}
+      </>
     );
   }
 
   // Regular table for small lists (better for accessibility)
   return (
-    <div className="bg-card rounded-md border">
-      <Table>
-        <TableHeader>
-          <TableRow className="hover:bg-transparent">
-            {columns.map((column) => (
-              <TableHead
-                key={column.key}
-                className={cn("h-12", column.className)}
-                style={{ width: column.width || "auto" }}
-              >
-                {column.header}
-              </TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {employees.map((employee, index) => (
-            <TableRow key={employee.id} className="h-16">
+    <>
+      <div className="bg-card rounded-md border">
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
               {columns.map((column) => (
-                <TableCell
+                <TableHead
                   key={column.key}
-                  className={cn(column.className)}
+                  className={cn("h-12", column.className)}
                   style={{ width: column.width || "auto" }}
                 >
-                  {column.render(employee, index)}
-                </TableCell>
+                  {column.header}
+                </TableHead>
               ))}
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+          </TableHeader>
+          <TableBody>
+            {employees.map((employee, index) => (
+              <TableRow key={employee.id} className="h-16">
+                {columns.map((column) => (
+                  <TableCell
+                    key={column.key}
+                    className={cn(column.className)}
+                    style={{ width: column.width || "auto" }}
+                  >
+                    {column.render(employee, index)}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+      {dialogoDesvincular}
+    </>
   );
 }
 
