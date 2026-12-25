@@ -57,6 +57,9 @@ export default [
 
       // Regras do .eslintrc.json original
       'react/react-in-jsx-scope': 'off',
+      // prop-types n?o se aplica a TypeScript: os tipos j? validam as props.
+      // Recomenda??o oficial do typescript-eslint (mesma l?gica do no-undef abaixo).
+      'react/prop-types': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/no-explicit-any': 'warn',
