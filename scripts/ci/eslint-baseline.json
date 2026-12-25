@@ -217,10 +217,6 @@
       "sha256": "b02006d5ebcdc1f32319b1d211f10b0f2caedd5792a4d41375ee48b0bc92ff1c"
     },
     {
-      "path": "src/components/layout/PageLayout.tsx",
-      "sha256": "ce5e6ca256dc78cd463bebe0734f1588253d0d5191329cd879bea241cf43dbb8"
-    },
-    {
       "path": "src/components/LiveViewCard.tsx",
       "sha256": "b2a7ce43d46e05e8ef3042096af59032d735c4f39eff93f160a6dc6cbfa87942"
     },
@@ -379,10 +375,6 @@
     {
       "path": "src/components/ui/Feedback.tsx",
       "sha256": "ce8ec949987d0a41b3f831247df46b41c6c4ac3a9aaacf7a302e3ac11987468e"
-    },
-    {
-      "path": "src/components/ui/Headers.tsx",
-      "sha256": "7d55f9db0c0b6df705e517bae3594a97e39b49f6ad68a272a6235c279106e7bd"
     },
     {
       "path": "src/components/ui/Lightbox.tsx",
@@ -623,10 +615,6 @@
     {
       "path": "src/pages/__tests__/Employees.test.tsx",
       "sha256": "c4c904c55768531877bce3949ffbd128da33d44cd79a576479afbb8ec89c22d1"
-    },
-    {
-      "path": "src/pages/__tests__/ForgotPassword.test.tsx",
-      "sha256": "16276aa7ecc1d5523a6e6efb5ce9ba9894c9a2db40379bb99a208cf1bcd25048"
     },
     {
       "path": "src/pages/__tests__/Geofencing.test.tsx",
@@ -2487,20 +2475,6 @@
       "contextHash": "12ef275dce64ce8c2ecef46b597de25b148ea1cc9eb792a2ec6f34989a085d78"
     },
     {
-      "file": "src/components/layout/PageLayout.tsx",
-      "line": 58,
-      "column": 3,
-      "endLine": 58,
-      "endColumn": 14,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'breadcrumbs' is assigned a value but never used. Allowed unused args must match /^_/u.",
-      "spanHash": "ad89596effb51c17301f654c07dd145916c61a995b8a686bebe331c53041ac86",
-      "lineHash": "58aacd1600fff464a0942304e3950f51e3911dad2bb015f2b424221477550d96",
-      "contextHash": "ce42fea85607d15fcb187b9abaa523b662401cad6dc3fa893686b3201b35ce47"
-    },
-    {
       "file": "src/components/LiveViewCard.tsx",
       "line": 114,
       "column": 6,
@@ -3731,20 +3705,6 @@
       "spanHash": "a0a760b1d579a9c3c380f2fa0da7860ef98a8f4a648f0ccd3f922e318956e431",
       "lineHash": "a0a760b1d579a9c3c380f2fa0da7860ef98a8f4a648f0ccd3f922e318956e431",
       "contextHash": "29aaafd37a012c571f666c9c11e4b692bff8df330790896af4b76a10fff58fe5"
-    },
-    {
-      "file": "src/components/ui/Headers.tsx",
-      "line": 2,
-      "column": 1,
-      "endLine": 2,
-      "endColumn": 34,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@/lib/utils` import should occur after import of `react-router-dom`",
-      "spanHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
-      "lineHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
-      "contextHash": "3ff952d38dd978a571d11f1782e378ac95049985cc41201c7212149770eab93e"
     },
     {
       "file": "src/components/ui/Lightbox.tsx",
@@ -5481,20 +5441,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "efb5edf330c54e8c4e19346d4aa295a3684335b873b15b3a18218d14724d163c",
       "contextHash": "c26894d42c566347aa5e780d1ce30943c0d4c99e89d1db7721cb7f59f5272dc2"
-    },
-    {
-      "file": "src/pages/__tests__/ForgotPassword.test.tsx",
-      "line": 58,
-      "column": 99,
-      "endLine": 58,
-      "endColumn": 102,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-explicit-any",
-      "messageId": "unexpectedAny",
-      "message": "Unexpected any. Specify a different type.",
-      "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
-      "lineHash": "53a658f07d6177167392785176658c7594cb98a55ec50bde0f6f88d69b5f31c9",
-      "contextHash": "a3329404d55e7aac5606c440762734cff7ca0772715a011fabad806125f6205b"
     },
     {
       "file": "src/pages/__tests__/Geofencing.test.tsx",
