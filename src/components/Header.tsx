@@ -220,7 +220,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
         </DialogContent>
       </Dialog>
 
-      <div className="flex items-center gap-0.5">
+      <div className="ml-auto flex shrink-0 items-center gap-1">
         {/* Estado da sessão: conexão segura, inatividade e autenticação */}
         <SecurityBadge />
 
