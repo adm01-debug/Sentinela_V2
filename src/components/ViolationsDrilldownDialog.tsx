@@ -1,24 +1,24 @@
-import { useMemo, useState, useEffect } from 'react';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { useMemo, useState, useEffect } from "react";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
+} from "@/components/ui/dialog";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -26,7 +26,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
+} from "@/components/ui/table";
 import {
   Pagination,
   PaginationContent,
@@ -34,15 +34,15 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '@/components/ui/pagination';
-import type { SecurityViolation } from '@/hooks/useSecurityViolations';
+} from "@/components/ui/pagination";
+import type { SecurityViolation } from "@/hooks/useSecurityViolations";
 
-type Severity = SecurityViolation['severity'];
-type Status = SecurityViolation['status'];
+type Severity = SecurityViolation["severity"];
+type Status = SecurityViolation["status"];
 
 export interface DrilldownDateRange {
   from: string; // ISO date (yyyy-MM-dd) inclusive
-  to: string;   // ISO date (yyyy-MM-dd) inclusive
+  to: string; // ISO date (yyyy-MM-dd) inclusive
 }
 
 interface ViolationsDrilldownDialogProps {
@@ -61,26 +61,26 @@ interface ViolationsDrilldownDialogProps {
 }
 
 const SEVERITY_TOKEN: Record<Severity, string> = {
-  low: 'bg-info/15 text-info border-info/30',
-  medium: 'bg-warning/15 text-warning border-warning/30',
-  high: 'bg-destructive/15 text-destructive border-destructive/30',
-  critical: 'bg-destructive/25 text-destructive border-destructive/50',
+  low: "bg-info/15 text-info border-info/30",
+  medium: "bg-warning/15 text-warning border-warning/30",
+  high: "bg-destructive/15 text-destructive border-destructive/30",
+  critical: "bg-destructive/25 text-destructive border-destructive/50",
 };
 
 const STATUS_TOKEN: Record<Status, string> = {
-  open: 'bg-warning/15 text-warning border-warning/30',
-  acknowledged: 'bg-info/15 text-info border-info/30',
-  investigating: 'bg-destructive/15 text-destructive border-destructive/30',
-  resolved: 'bg-success/15 text-success border-success/30',
-  dismissed: 'bg-muted text-muted-foreground border-border',
-  escalated: 'bg-destructive/15 text-destructive border-destructive/30',
+  open: "bg-warning/15 text-warning border-warning/30",
+  acknowledged: "bg-info/15 text-info border-info/30",
+  investigating: "bg-destructive/15 text-destructive border-destructive/30",
+  resolved: "bg-success/15 text-success border-success/30",
+  dismissed: "bg-muted text-muted-foreground border-border",
+  escalated: "bg-destructive/15 text-destructive border-destructive/30",
 };
 
 const SEVERITY_LABEL: Record<Severity, string> = {
-  low: 'Baixa',
-  medium: 'Média',
-  high: 'Alta',
-  critical: 'Crítica',
+  low: "Baixa",
+  medium: "Média",
+  high: "Alta",
+  critical: "Crítica",
 };
 
 export function ViolationsDrilldownDialog({
@@ -93,17 +93,17 @@ export function ViolationsDrilldownDialog({
   titleOverride,
   pageSize = 10,
 }: ViolationsDrilldownDialogProps) {
-  const [severity, setSeverity] = useState<Severity | 'all'>('all');
-  const [status, setStatus] = useState<Status | 'all'>('all');
-  const [search, setSearch] = useState('');
+  const [severity, setSeverity] = useState<Severity | "all">("all");
+  const [status, setStatus] = useState<Status | "all">("all");
+  const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
 
   // Reset ao abrir ou mudar contexto de drill-down
   useEffect(() => {
     if (open) {
-      setSeverity(initialSeverity ?? 'all');
-      setStatus('all');
-      setSearch('');
+      setSeverity(initialSeverity ?? "all");
+      setStatus("all");
+      setSearch("");
       setPage(1);
     }
   }, [open, violationType, initialSeverity, dateRange?.from, dateRange?.to]);
@@ -115,19 +115,14 @@ export function ViolationsDrilldownDialog({
 
     return violations.filter((v) => {
       if (violationType && v.violation_type !== violationType) return false;
-      if (severity !== 'all' && v.severity !== severity) return false;
-      if (status !== 'all' && v.status !== status) return false;
+      if (severity !== "all" && v.severity !== severity) return false;
+      if (status !== "all" && v.status !== status) return false;
       if (fromMs !== null && toMs !== null) {
         const t = new Date(v.created_at).getTime();
         if (t < fromMs || t > toMs) return false;
       }
       if (term) {
-        const haystack = [
-          v.description,
-          v.employee_name ?? '',
-        ]
-          .join(' ')
-          .toLowerCase();
+        const haystack = [v.description, v.employee_name ?? ""].join(" ").toLowerCase();
         if (!haystack.includes(term)) return false;
       }
       return true;
@@ -136,10 +131,7 @@ export function ViolationsDrilldownDialog({
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, totalPages);
-  const pageItems = filtered.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize,
-  );
+  const pageItems = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   useEffect(() => {
     setPage(1);
@@ -151,27 +143,27 @@ export function ViolationsDrilldownDialog({
     if (initialSeverity) return `Violações de severidade: ${SEVERITY_LABEL[initialSeverity]}`;
     if (dateRange) {
       return dateRange.from === dateRange.to
-        ? `Violações em ${format(new Date(`${dateRange.from}T00:00:00`), 'dd/MM/yyyy', { locale: ptBR })}`
+        ? `Violações em ${format(new Date(`${dateRange.from}T00:00:00`), "dd/MM/yyyy", { locale: ptBR })}`
         : `Violações entre ${dateRange.from} e ${dateRange.to}`;
     }
-    return 'Detalhes de violações';
+    return "Detalhes de violações";
   }, [titleOverride, violationType, initialSeverity, dateRange]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+      <DialogContent className="flex max-w-4xl flex-col">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
             <span data-testid="drill-count">{filtered.length}</span> ocorrência
-            {filtered.length === 1 ? '' : 's'} encontrada
-            {filtered.length === 1 ? '' : 's'} com os filtros atuais.
+            {filtered.length === 1 ? "" : "s"} encontrada
+            {filtered.length === 1 ? "" : "s"} com os filtros atuais.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <div>
-            <Label htmlFor="drill-search" className="text-xs text-muted-foreground">
+            <Label htmlFor="drill-search" className="text-muted-foreground text-xs">
               Buscar
             </Label>
             <Input
@@ -182,8 +174,8 @@ export function ViolationsDrilldownDialog({
             />
           </div>
           <div>
-            <Label className="text-xs text-muted-foreground">Severidade</Label>
-            <Select value={severity} onValueChange={(v) => setSeverity(v as Severity | 'all')}>
+            <Label className="text-muted-foreground text-xs">Severidade</Label>
+            <Select value={severity} onValueChange={(v) => setSeverity(v as Severity | "all")}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
@@ -197,8 +189,8 @@ export function ViolationsDrilldownDialog({
             </Select>
           </div>
           <div>
-            <Label className="text-xs text-muted-foreground">Status</Label>
-            <Select value={status} onValueChange={(v) => setStatus(v as Status | 'all')}>
+            <Label className="text-muted-foreground text-xs">Status</Label>
+            <Select value={status} onValueChange={(v) => setStatus(v as Status | "all")}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
@@ -214,9 +206,9 @@ export function ViolationsDrilldownDialog({
           </div>
         </div>
 
-        <div className="flex-1 overflow-auto rounded-md border">
-          <Table>
-            <TableHeader className="sticky top-0 bg-card z-10">
+        <div className="max-h-[70vh] min-h-[400px] rounded-md border">
+          <Table containerClassName="h-full">
+            <TableHeader>
               <TableRow>
                 <TableHead>Data</TableHead>
                 <TableHead>Colaborador</TableHead>
@@ -228,18 +220,18 @@ export function ViolationsDrilldownDialog({
             <TableBody>
               {pageItems.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center text-muted-foreground py-10">
+                  <TableCell colSpan={5} className="text-muted-foreground py-10 text-center">
                     Nenhuma violação encontrada
                   </TableCell>
                 </TableRow>
               ) : (
                 pageItems.map((v) => (
                   <TableRow key={v.id}>
-                    <TableCell className="whitespace-nowrap text-sm">
+                    <TableCell className="text-sm whitespace-nowrap">
                       {format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
                     </TableCell>
                     <TableCell>
-                      <div className="text-sm font-medium">{v.employee_name ?? '—'}</div>
+                      <div className="text-sm font-medium">{v.employee_name ?? "—"}</div>
                     </TableCell>
                     <TableCell>
                       <Badge variant="outline" className={SEVERITY_TOKEN[v.severity]}>
@@ -251,7 +243,7 @@ export function ViolationsDrilldownDialog({
                         {v.status}
                       </Badge>
                     </TableCell>
-                    <TableCell className="max-w-[320px] truncate text-sm text-muted-foreground">
+                    <TableCell className="text-muted-foreground max-w-[320px] truncate text-sm">
                       {v.description}
                     </TableCell>
                   </TableRow>
@@ -262,7 +254,7 @@ export function ViolationsDrilldownDialog({
         </div>
 
         <div className="flex items-center justify-between gap-3 pt-2">
-          <div className="text-xs text-muted-foreground">
+          <div className="text-muted-foreground text-xs">
             Página {currentPage} de {totalPages}
           </div>
           <Pagination className="mx-0 w-auto">
@@ -275,26 +267,28 @@ export function ViolationsDrilldownDialog({
                     setPage((p) => Math.max(1, p - 1));
                   }}
                   aria-disabled={currentPage === 1}
-                  className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''}
+                  className={currentPage === 1 ? "pointer-events-none opacity-50" : ""}
                 />
               </PaginationItem>
-              {Array.from({ length: totalPages }).slice(0, 5).map((_, i) => {
-                const pageNum = i + 1;
-                return (
-                  <PaginationItem key={pageNum}>
-                    <PaginationLink
-                      href="#"
-                      isActive={pageNum === currentPage}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setPage(pageNum);
-                      }}
-                    >
-                      {pageNum}
-                    </PaginationLink>
-                  </PaginationItem>
-                );
-              })}
+              {Array.from({ length: totalPages })
+                .slice(0, 5)
+                .map((_, i) => {
+                  const pageNum = i + 1;
+                  return (
+                    <PaginationItem key={pageNum}>
+                      <PaginationLink
+                        href="#"
+                        isActive={pageNum === currentPage}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setPage(pageNum);
+                        }}
+                      >
+                        {pageNum}
+                      </PaginationLink>
+                    </PaginationItem>
+                  );
+                })}
               <PaginationItem>
                 <PaginationNext
                   href="#"
@@ -303,7 +297,7 @@ export function ViolationsDrilldownDialog({
                     setPage((p) => Math.min(totalPages, p + 1));
                   }}
                   aria-disabled={currentPage === totalPages}
-                  className={currentPage === totalPages ? 'pointer-events-none opacity-50' : ''}
+                  className={currentPage === totalPages ? "pointer-events-none opacity-50" : ""}
                 />
               </PaginationItem>
             </PaginationContent>

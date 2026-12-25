@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
-import { EmptyState } from '@/components/EmptyState';
+import { useState } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/EmptyState";
 import {
   Table,
   TableBody,
@@ -10,29 +10,29 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
+} from "@/components/ui/table";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { FileSymlink } from 'lucide-react';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+} from "@/components/ui/dialog";
+import { FileSymlink } from "lucide-react";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import {
   CHANNEL_LABELS,
   SENSITIVITY_LABELS,
   VERDICT_LABELS,
   type FileTransfer,
-} from '@/hooks/useFileTransfers';
-import { formatBytes } from './format';
+} from "@/hooks/useFileTransfers";
+import { formatBytes } from "./format";
 
-const verdictVariant: Record<FileTransfer['verdict'], string> = {
-  allowed: 'bg-muted text-muted-foreground',
-  flagged: 'bg-warning/15 text-warning',
-  blocked: 'bg-destructive/15 text-destructive',
+const verdictVariant: Record<FileTransfer["verdict"], string> = {
+  allowed: "bg-muted text-muted-foreground",
+  flagged: "bg-warning/15 text-warning",
+  blocked: "bg-destructive/15 text-destructive",
 };
 
 export interface FileTransferTableProps {
@@ -47,7 +47,7 @@ export function FileTransferTable({ transfers, isLoading }: FileTransferTablePro
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <FileSymlink className="h-5 w-5 text-primary" aria-hidden="true" />
+          <FileSymlink className="text-primary h-5 w-5" aria-hidden="true" />
           Transferências registradas
         </CardTitle>
         <CardDescription>
@@ -89,28 +89,33 @@ export function FileTransferTable({ transfers, isLoading }: FileTransferTablePro
                     role="button"
                     onClick={() => setSelected(t)}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
+                      if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
                         setSelected(t);
                       }
                     }}
-                    className="cursor-pointer odd:bg-muted/20 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="odd:bg-muted/20 hover:bg-muted/40 focus-visible:ring-ring cursor-pointer focus-visible:ring-2 focus-visible:outline-none"
                   >
                     <TableCell className="max-w-[280px] truncate font-medium">
                       {t.file_name}
                     </TableCell>
                     <TableCell>{CHANNEL_LABELS[t.channel]}</TableCell>
-                    <TableCell className="max-w-[220px] truncate text-muted-foreground">
-                      {t.destination_domain ?? t.removable_device_label ?? t.destination_path ?? '—'}
+                    <TableCell className="text-muted-foreground max-w-[220px] truncate">
+                      {t.destination_domain ??
+                        t.removable_device_label ??
+                        t.destination_path ??
+                        "—"}
                     </TableCell>
                     <TableCell numeric>{formatBytes(t.file_size_bytes)}</TableCell>
                     <TableCell>
                       <Badge variant="outline">{SENSITIVITY_LABELS[t.sensitivity]}</Badge>
                     </TableCell>
                     <TableCell>
-                      <Badge className={verdictVariant[t.verdict]}>{VERDICT_LABELS[t.verdict]}</Badge>
+                      <Badge className={verdictVariant[t.verdict]}>
+                        {VERDICT_LABELS[t.verdict]}
+                      </Badge>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-muted-foreground">
+                    <TableCell className="text-muted-foreground whitespace-nowrap">
                       {format(new Date(t.occurred_at), "dd/MM 'às' HH:mm", { locale: ptBR })}
                     </TableCell>
                   </TableRow>
@@ -133,33 +138,33 @@ export function FileTransferTable({ transfers, isLoading }: FileTransferTablePro
           {selected && (
             <dl className="grid gap-3 text-sm sm:grid-cols-2">
               <Detail label="Canal" value={CHANNEL_LABELS[selected.channel]} />
-              <Detail
-                label="Direção"
-                value={selected.direction === 'out' ? 'Saída' : 'Entrada'}
-              />
+              <Detail label="Direção" value={selected.direction === "out" ? "Saída" : "Entrada"} />
               <Detail label="Tamanho" value={formatBytes(selected.file_size_bytes)} />
-              <Detail label="Extensão" value={selected.file_extension ?? '—'} />
-              <Detail label="Aplicativo" value={selected.application ?? selected.process_name ?? '—'} />
-              <Detail label="Domínio de destino" value={selected.destination_domain ?? '—'} />
-              <Detail label="Origem" value={selected.source_path ?? '—'} />
-              <Detail label="Destino" value={selected.destination_path ?? '—'} />
+              <Detail label="Extensão" value={selected.file_extension ?? "—"} />
+              <Detail
+                label="Aplicativo"
+                value={selected.application ?? selected.process_name ?? "—"}
+              />
+              <Detail label="Domínio de destino" value={selected.destination_domain ?? "—"} />
+              <Detail label="Origem" value={selected.source_path ?? "—"} />
+              <Detail label="Destino" value={selected.destination_path ?? "—"} />
               <Detail
                 label="Dispositivo removível"
-                value={selected.removable_device_label ?? selected.removable_device_serial ?? '—'}
+                value={selected.removable_device_label ?? selected.removable_device_serial ?? "—"}
               />
               <Detail label="Classificação" value={SENSITIVITY_LABELS[selected.sensitivity]} />
               <Detail label="Veredito" value={VERDICT_LABELS[selected.verdict]} />
               <Detail
                 label="Política acionada"
-                value={selected.dlp_policy_id ? 'Sim — incidente DLP gerado' : 'Nenhuma'}
+                value={selected.dlp_policy_id ? "Sim — incidente DLP gerado" : "Nenhuma"}
               />
               <div className="sm:col-span-2">
-                <dt className="text-xs text-muted-foreground">Hash SHA-256</dt>
-                <dd className="break-all font-mono text-xs">{selected.file_hash ?? '—'}</dd>
+                <dt className="text-muted-foreground text-xs">Hash SHA-256</dt>
+                <dd className="font-mono text-xs break-all">{selected.file_hash ?? "—"}</dd>
               </div>
               {selected.recording_session_id && (
                 <div className="sm:col-span-2">
-                  <dt className="text-xs text-muted-foreground">Gravação correlacionada</dt>
+                  <dt className="text-muted-foreground text-xs">Gravação correlacionada</dt>
                   <dd>
                     <a
                       className="text-primary underline underline-offset-4"
@@ -181,7 +186,7 @@ export function FileTransferTable({ transfers, isLoading }: FileTransferTablePro
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dt className="text-muted-foreground text-xs">{label}</dt>
       <dd className="truncate font-medium">{value}</dd>
     </div>
   );

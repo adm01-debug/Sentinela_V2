@@ -151,8 +151,12 @@ export function SlackWebhookMttrCard() {
                 {data.map((row) => (
                   <tr key={row.integration_id} className="border-border/50 border-b">
                     <td className="py-2 pr-4 font-medium">{row.integration_name}</td>
-                    <td className="text-muted-foreground py-2 pr-4 text-right tabular-nums">{row.recovery_events}</td>
-                    <td className="py-2 pr-4 text-right tabular-nums">{fmt(row.mttr_avg_seconds)}</td>
+                    <td className="text-muted-foreground py-2 pr-4 text-right tabular-nums">
+                      {row.recovery_events}
+                    </td>
+                    <td className="py-2 pr-4 text-right tabular-nums">
+                      {fmt(row.mttr_avg_seconds)}
+                    </td>
                     <td className="py-2 pr-4 text-right tabular-nums">
                       <Badge variant={severityForMttr(row.mttr_p50_seconds)}>
                         {fmt(row.mttr_p50_seconds)}
@@ -163,7 +167,9 @@ export function SlackWebhookMttrCard() {
                         {fmt(row.mttr_p95_seconds)}
                       </Badge>
                     </td>
-                    <td className="text-muted-foreground py-2 text-right tabular-nums">{fmt(row.mttr_max_seconds)}</td>
+                    <td className="text-muted-foreground py-2 text-right tabular-nums">
+                      {fmt(row.mttr_max_seconds)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
