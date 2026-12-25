@@ -23,6 +23,8 @@ interface EmployeeFiltersProps {
   onStatusChange: (value: string) => void;
   onTeamChange: (value: string) => void;
   onClearFilters: () => void;
+  /** Conteudo extra no fim da linha de filtros (ex.: o botao Graficos). */
+  actions?: React.ReactNode;
 }
 
 function EmployeeFiltersComponent({
@@ -32,6 +34,7 @@ function EmployeeFiltersComponent({
   onStatusChange,
   onTeamChange,
   onClearFilters,
+  actions,
 }: EmployeeFiltersProps) {
   const hasActiveFilters = 
     filters.searchTerm !== '' || 
@@ -46,20 +49,20 @@ function EmployeeFiltersComponent({
   );
 
   return (
-    <div className="flex flex-col sm:flex-row gap-4">
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
       <div className="relative flex-1">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
         <Input
           placeholder="Buscar por nome, email ou departamento..."
           value={filters.searchTerm}
           onChange={handleSearchChange}
-          className="pl-10"
+          className="h-9 pl-10"
           aria-label="Buscar funcionários por nome, email ou departamento"
         />
       </div>
 
       <Select value={filters.statusFilter} onValueChange={onStatusChange}>
-        <SelectTrigger className="w-full sm:w-[180px]" aria-label="Filtrar por status do funcionário">
+        <SelectTrigger className="h-9 w-full sm:w-[160px]" aria-label="Filtrar por status do funcionário">
           <SelectValue placeholder="Status" />
         </SelectTrigger>
         <SelectContent>
@@ -72,7 +75,7 @@ function EmployeeFiltersComponent({
       </Select>
 
       <Select value={filters.teamFilter} onValueChange={onTeamChange}>
-        <SelectTrigger className="w-full sm:w-[180px]" aria-label="Filtrar por equipe">
+        <SelectTrigger className="h-9 w-full sm:w-[160px]" aria-label="Filtrar por equipe">
           <SelectValue placeholder="Equipe" />
         </SelectTrigger>
         <SelectContent>
@@ -87,10 +90,18 @@ function EmployeeFiltersComponent({
       </Select>
 
       {hasActiveFilters && (
-        <Button variant="ghost" size="icon" onClick={onClearFilters} aria-label="Limpar todos os filtros">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-9 w-9"
+          onClick={onClearFilters}
+          aria-label="Limpar todos os filtros"
+        >
           <X className="h-4 w-4" aria-hidden="true" />
         </Button>
       )}
+
+      {actions && <div className="flex items-center gap-2 sm:ml-auto">{actions}</div>}
     </div>
   );
 }
