@@ -798,11 +798,13 @@ html {
 
   /* Typography scale */
   --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.875rem;
-  --text-lg: 1rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.4444;
   --text-xl: 1.125rem;
   --text-2xl: 1.375rem;
+  --text-2xl--line-height: 1.2727;
   --text-3xl: 1.75rem;
   --text-4xl: 2.25rem;
   --text-5xl: 3rem;
