@@ -7,9 +7,12 @@ import { Header } from '@/components/Header';
 
 // Mock dependencies
 const mockNavigate = vi.fn();
-const mockLocation = { pathname: '/dashboard', search: '', hash: '', state: null, key: 'default' };
+let mockLocation = { pathname: '/dashboard', search: '', hash: '', state: null, key: 'default' };
 vi.mock('react-router-dom', () => ({
-  matchPath: () => null,
+  matchPath: (pattern: string, pathname: string) => {
+    const prefixo = String(pattern).split('/:')[0];
+    return pathname.startsWith(`${prefixo}/`) ? { params: {}, pathname, pattern } : null;
+  },
   useNavigate: () => mockNavigate,
   useLocation: () => mockLocation,
   useSearchParams: () => [new URLSearchParams(), vi.fn()],
@@ -222,5 +225,25 @@ describe('Header Enhanced Features', () => {
     expect(input).toHaveAttribute('readOnly');
     fireEvent.click(input);
     expect(onCommandPaletteOpen).toHaveBeenCalledOnce();
+  });
+
+  it('mostra o botao do menu em telas que nao sao o Dashboard', () => {
+    mockLocation = { ...mockLocation, pathname: '/time-clock' };
+    renderWithProviders(<Header />);
+    expect(screen.getByLabelText('Open navigation menu')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Voltar')).not.toBeInTheDocument();
+  });
+
+  it('mostra menu e voltar juntos nas telas de detalhe', () => {
+    mockLocation = { ...mockLocation, pathname: '/violations/123' };
+    renderWithProviders(<Header />);
+    expect(screen.getByLabelText('Open navigation menu')).toBeInTheDocument();
+    expect(screen.getByLabelText('Voltar')).toBeInTheDocument();
+  });
+
+  it('nao mostra a seta de voltar em telas que nao sao de detalhe', () => {
+    mockLocation = { ...mockLocation, pathname: '/violations' };
+    renderWithProviders(<Header />);
+    expect(screen.queryByLabelText('Voltar')).not.toBeInTheDocument();
   });
 });
