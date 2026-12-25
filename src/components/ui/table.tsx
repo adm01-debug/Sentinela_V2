@@ -63,13 +63,13 @@ TableRow.displayName = "TableRow";
 type TableHeadProps = React.ThHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean };
 
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
-  ({ className, numeric, ...props }, ref) => (
+  ({ className: _className, numeric, ...props }, ref) => (
     <th
       ref={ref}
       className={cn(
         "text-muted-foreground h-10 px-3 text-left align-middle font-medium [&:has([role=checkbox])]:pr-0",
         numeric && "text-right tabular-nums",
-        className
+        _className
       )}
       {...props}
     />
@@ -80,13 +80,13 @@ TableHead.displayName = "TableHead";
 type TableCellProps = React.TdHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean };
 
 const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
-  ({ className, numeric, ...props }, ref) => (
+  ({ className: _className, numeric, ...props }, ref) => (
     <td
       ref={ref}
       className={cn(
         "h-10 px-3 py-2 align-middle [&:has([role=checkbox])]:pr-0",
         numeric && "text-right tabular-nums",
-        className
+        _className
       )}
       {...props}
     />
