@@ -131,17 +131,17 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E067 — Trocar "Acesso Bloqueado" por um convite ao aceite e explicar o botão da foto parado (A/P)
 - [ ] E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto (A/P)
 - [ ] E069 — Trazer os indicadores do Dashboard para a primeira tela (A/M)
-- [ ] E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos (A/M)
-- [ ] E071 — Mostrar 8 alertas na primeira tela e recolher os gráficos (A/M)
-- [ ] E072 — Trazer a lista de violações para a primeira tela (A/M)
-- [ ] E073 — Ocupar a coluna vazia da violação e subir as ações com um só botão principal (A/M)
-- [ ] E074 — Subir a tabela de Atividades, recolher gráficos e mostrar data e funcionário (A/M)
+- [x] E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos (A/M)
+- [x] E071 — Mostrar 8 alertas na primeira tela e recolher os gráficos (A/M)
+- [x] E072 — Trazer a lista de violações para a primeira tela (A/M)
+- [x] E073 — Ocupar a coluna vazia da violação e subir as ações com um só botão principal (A/M)
+- [x] E074 — Subir a tabela de Atividades, recolher gráficos e mostrar data e funcionário (A/M)
 - [ ] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
 - [ ] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
 - [ ] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
 - [ ] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
 - [ ] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
-- [ ] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
+- [x] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
 - [ ] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
 - [ ] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
 - [ ] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
@@ -1216,7 +1216,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<CollapsibleTrigger' src/pages/EmployeesPage.tsx` deve dar 1 ou mais (hoje 0); `grep -cE 'className="h-16"|rowHeight=\{64\}' src/components/employees/EmployeeTable.tsx` deve dar 0 (hoje 2). Em /employees a 1366×768 aparecem 8 funcionários ou mais, inteiros, com 20 e com 60 cadastrados; o botão Gráficos abre e fecha os dois gráficos.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E051, E057
-- Status: [ ]
+- Status: [x]
 
 ### E071 — Mostrar 8 alertas na primeira tela e recolher os gráficos
 
@@ -1230,7 +1230,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<CollapsibleTrigger' src/pages/AlertsPage.tsx` deve dar 1 ou mais (hoje 0); `grep -cE 'space-y-4|p-4 bg-card' src/components/AlertList.tsx` deve dar 0 (hoje 2). Em 1366×768 aparecem pelo menos 8 alertas inteiros; o botão Gráficos abre e fecha os dois gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051, E054
-- Status: [ ]
+- Status: [x]
 
 ### E072 — Trazer a lista de violações para a primeira tela
 
@@ -1244,7 +1244,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'text-3xl|space-y-6 p-6' src/pages/ViolationsPage.tsx` deve dar 0 (hoje 6); `grep -c '<CollapsibleTrigger' src/pages/ViolationsPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 7 violações inteiras.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E018, E051
-- Status: [ ]
+- Status: [x]
 
 ### E073 — Ocupar a coluna vazia da violação e subir as ações com um só botão principal
 
@@ -1258,7 +1258,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'space-y-6 p-6|navigate\(-1\)|max-h-\[420px\]' src/pages/ViolationDetailPage.tsx` deve dar 0 (hoje 3); `grep -c 'dispute_status ? "outline" : "default"' src/pages/ViolationDetailPage.tsx` deve dar 0 (hoje 1). Em 1366×768 os botões de decisão ficam acima de y=250, há um só Voltar e a coluna da direita mostra comentários e histórico; no celular tudo fica em uma coluna.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E074 — Subir a tabela de Atividades, recolher gráficos e mostrar data e funcionário
 
@@ -1272,7 +1272,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<CollapsibleTrigger' src/pages/ActivitiesPage.tsx` deve dar 1 ou mais (hoje 0); `grep -c "'HH:mm'" src/components/ActivityTable.tsx` deve dar 0 (hoje 1); `grep -c 'a.employeeId' src/components/ActivityTable.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 8 registros inteiros, cada um com data, hora e funcionário; o botão abre e fecha gráficos, mapas e anomalias.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
 
 ### E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos
 
@@ -1356,7 +1356,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'p-6 space-y-6|text-3xl|Filtros Avançados|size="icon"' src/pages/GeofenceViolationsPage.tsx` deve dar 0 (hoje 6). Em 1366×768 aparecem pelo menos 8 linhas de até 41 px, também com nomes e endereços longos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
 
 ### E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha
 
