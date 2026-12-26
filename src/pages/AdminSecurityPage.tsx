@@ -5,12 +5,12 @@
 // rate_limit_*, blocked_ips, whitelisted_ips, geo_*) exigem role admin
 // no banco. Por isso a rota vive em /admin e e cercada por AdminGuard.
 
+import { PageHeader } from '@/components/layout/PageHeader';
 import { useState } from "react";
 import { Shield, KeyRound } from "lucide-react";
 import { UnifiedSecurityPanel } from "@/components/security/UnifiedSecurityPanel";
 import { SecurityPostureCard } from "@/components/security/SecurityPostureCard";
 import { PasswordResetApprovalPanel } from "@/components/auth/PasswordResetApprovalPanel";
-import { PageHeader } from "@/components/layout/PageHeader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type AdminSecurityTab = "security" | "password-resets";

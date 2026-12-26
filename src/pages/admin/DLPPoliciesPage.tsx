@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -183,13 +182,16 @@ export default function DLPPoliciesPage() {
     classifiers.find((c) => c.id === id)?.name ?? '—';
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 p-6">
       <header className="flex items-start justify-between gap-4">
-        <PageHeader
-          title="DLP — Políticas"
-          description="Inspeção de dados sensíveis em clipboard e screenshots no agente desktop."
-          showBackButton={false}
-        />
+        <div>
+          <h1 className="flex items-center gap-2 text-2xl font-semibold">
+            <Shield className="h-6 w-6 text-primary" /> DLP — Políticas
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Inspeção de dados sensíveis em clipboard e screenshots no agente desktop.
+          </p>
+        </div>
 
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>

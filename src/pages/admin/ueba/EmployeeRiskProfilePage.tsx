@@ -1,5 +1,4 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -33,14 +32,17 @@ export const EmployeeRiskProfilePage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        <PageHeader
-          title="Perfil de Risco"
-          description="Análise comportamental detalhada"
-          actions={
-            latest ? <RiskScoreBadge score={latest.score} level={latest.level} size="lg" /> : undefined,
-          }
-          backFallback="/admin/ueba"
-        />
+        <div className="flex items-center gap-3">
+          <Button variant="ghost" size="sm" onClick={() => navigate('/admin/ueba')} className="gap-2">
+            <ArrowLeft className="h-4 w-4" />
+            Voltar
+          </Button>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">Perfil de Risco</h1>
+            <p className="text-sm text-muted-foreground">Análise comportamental detalhada</p>
+          </div>
+          {latest && <RiskScoreBadge score={latest.score} level={latest.level} size="lg" className="ml-auto" />}
+        </div>
 
         <Card>
           <CardHeader>

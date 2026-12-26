@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -68,10 +67,10 @@ export const UEBASettingsPage = () => {
     <PageTransition>
       <div className="space-y-6">
         <PageHeader
-          title="Configurações UEBA"
-          description="Pesos de fatores e modo shadow"
-          backFallback="/admin/ueba"
-        />
+          title="Configurações UEBA</h1>
+            <p className="text-sm text-muted-foreground">Pesos de fatores e modo shadow</p>
+          </div>
+        </div>
 
         <Card>
           <CardHeader>

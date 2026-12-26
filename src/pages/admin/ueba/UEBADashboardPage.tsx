@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { PageHeader } from '@/components/layout/PageHeader';
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -63,11 +62,38 @@ export const UEBADashboardPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        <PageHeader
-          title="UEBA — Análise Comportamental"
-          description="Detecção de anomalias com Half-Space Trees + Z-score multi-feature"
-          showBackButton={false}
-        />
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold tracking-tight">
+              <Brain className="text-primary h-6 w-6" />
+              UEBA — Análise Comportamental
+            </h1>
+            <p className="text-muted-foreground text-sm">
+              Detecção de anomalias com Half-Space Trees + Z-score multi-feature
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              onClick={handleRecalculate}
+              disabled={recalculating}
+              variant="outline"
+              size="sm"
+              className="gap-2"
+            >
+              <RefreshCw className={`h-4 w-4 ${recalculating ? "animate-spin" : ""}`} />
+              Recalcular
+            </Button>
+            <Button
+              onClick={() => navigate("/admin/ueba/settings")}
+              variant="outline"
+              size="sm"
+              className="gap-2"
+            >
+              <Settings className="h-4 w-4" />
+              Configurações
+            </Button>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {RISK_LEVEL_ORDER.map((lvl) => {

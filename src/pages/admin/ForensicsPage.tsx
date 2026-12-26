@@ -324,6 +324,7 @@ export default function ForensicsPage() {
       <PageHeader
         title="Investigacao Forense"
         showBackButton={false}
+        className="mb-2"
       />
 
       <Tabs defaultValue="custodia" className="space-y-4">
