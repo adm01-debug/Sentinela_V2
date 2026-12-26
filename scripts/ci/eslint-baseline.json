@@ -626,7 +626,7 @@
     },
     {
       "path": "src/pages/__tests__/Violations.test.tsx",
-      "sha256": "aed59ca5e5996d5563eaff6751213454e89f8acf7af94b303e0b826be74a539a"
+      "sha256": "d9514c2d8927a4098864d6d6015b8df4f9193a857ccd32edd533872aa84a5d72"
     },
     {
       "path": "src/pages/admin/DisputeEscalationAuditPage.tsx",
@@ -707,10 +707,6 @@
     {
       "path": "src/pages/AuditLogPage.tsx",
       "sha256": "9ad6823dcdb707d16224c2a696bb2924eb463a256fe078ce2b01cc9c9c6a524d"
-    },
-    {
-      "path": "src/pages/dashboard/DashboardCards.tsx",
-      "sha256": "c88c6897706b78061eadfa994df4c049bd71c55be00610c851e6ec04b7006076"
     },
     {
       "path": "src/pages/dev/LiveViewSimulatorPage.tsx",
@@ -6265,20 +6261,6 @@
       "spanHash": "f4e0eaa448a4a05be7d6db80323e491f2377e2c17a034e8f2ee6e2bd44a923b0",
       "lineHash": "2b1842344d3ee5542486260ec8bd225ad34f9118ae7ed3bea7fcad22a2011884",
       "contextHash": "f04d2516669fa2df7214c229659e02c5c7b754c60e828f26399b87771ed1919d"
-    },
-    {
-      "file": "src/pages/dashboard/DashboardCards.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 66,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./dashboardData` import should occur before import of `@/components/ui/card`",
-      "spanHash": "033b7129e44b52728074f2a4746c213d44ef619b679e3f0b109801df5e936cff",
-      "lineHash": "033b7129e44b52728074f2a4746c213d44ef619b679e3f0b109801df5e936cff",
-      "contextHash": "4b0241cad1bef5baecf91b20a51ef996688538cc9c6fcafaf0848a331f5f54ab"
     },
     {
       "file": "src/pages/dev/LiveViewSimulatorPage.tsx",
