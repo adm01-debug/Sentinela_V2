@@ -131,94 +131,101 @@ export default function BenchmarkingPage() {
         }
       />
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Filtros</CardTitle>
-          <CardDescription>
-            O setor vem das equipes cadastradas. Colaborador sem equipe aparece como “Sem setor”.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-1">
-            <Label>Empresa</Label>
-            <Select value={empresa ?? ""} onValueChange={setCompanyId}>
-              <SelectTrigger>
-                <SelectValue placeholder="Selecione" />
-              </SelectTrigger>
-              <SelectContent>
-                {(companiesQuery.data ?? []).map((c) => (
-                  <SelectItem key={c.id} value={c.id}>
-                    {c.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="space-y-1">
+          <Label>Empresa</Label>
+          <Select value={empresa ?? ""} onValueChange={setCompanyId}>
+            <SelectTrigger className="h-9 w-[200px]">
+              <SelectValue placeholder="Selecione" />
+            </SelectTrigger>
+            <SelectContent>
+              {(companiesQuery.data ?? []).map((c) => (
+                <SelectItem key={c.id} value={c.id}>
+                  {c.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-1">
+          <Label>De</Label>
+          <Input
+            type="date"
+            className="h-9 w-[150px]"
+            value={de}
+            onChange={(e) => setDe(e.target.value)}
+          />
+        </div>
+        <div className="space-y-1">
+          <Label>Até</Label>
+          <Input
+            type="date"
+            className="h-9 w-[150px]"
+            value={ate}
+            onChange={(e) => setAte(e.target.value)}
+          />
+        </div>
+        <div className="space-y-1">
+          <Label>Janela padrão (dias)</Label>
+          <div className="flex gap-2">
+            <Input
+              type="number"
+              className="h-9 w-[90px]"
+              min={7}
+              max={365}
+              value={janela}
+              onChange={(e) => setJanelaEditada(Number(e.target.value))}
+              title="Janela padrão (dias)"
+            />
+            <Input
+              type="number"
+              className="h-9 w-[80px]"
+              min={1}
+              max={100}
+              value={minimo}
+              onChange={(e) => setMinimoEditado(Number(e.target.value))}
+              title="Mínimo de registros por setor"
+            />
+            <Button className="h-9" onClick={aplicarJanela} disabled={salvando || !empresa}>
+              <Save />
+              <span className="sr-only">Salvar janela</span>
+            </Button>
           </div>
-          <div className="space-y-1">
-            <Label>De</Label>
-            <Input type="date" value={de} onChange={(e) => setDe(e.target.value)} />
-          </div>
-          <div className="space-y-1">
-            <Label>Até</Label>
-            <Input type="date" value={ate} onChange={(e) => setAte(e.target.value)} />
-          </div>
-          <div className="space-y-1">
-            <Label>Janela padrão (dias)</Label>
-            <div className="flex gap-2">
-              <Input
-                type="number"
-                min={7}
-                max={365}
-                value={janela}
-                onChange={(e) => setJanelaEditada(Number(e.target.value))}
-              />
-              <Input
-                type="number"
-                min={1}
-                max={100}
-                value={minimo}
-                onChange={(e) => setMinimoEditado(Number(e.target.value))}
-                title="Mínimo de registros por setor"
-              />
-              <Button onClick={aplicarJanela} disabled={salvando || !empresa}>
-                <Save />
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {salvo && <p className="text-muted-foreground text-sm">{salvo}</p>}
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Colaboradores medidos</CardDescription>
-            <CardTitle className="text-2xl">{totalHeadcount}</CardTitle>
-          </CardHeader>
+        <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
+          <CardDescription className="text-xs">Colaboradores medidos</CardDescription>
+          <CardTitle className="text-xl">{totalHeadcount}</CardTitle>
         </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Melhor setor</CardDescription>
-            <CardTitle className="text-2xl">
-              {melhor ? `${melhor.setor} · ${Number(melhor.produtivo_pct).toFixed(1)}%` : "—"}
-            </CardTitle>
-          </CardHeader>
+        <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
+          <CardDescription className="text-xs">Melhor setor</CardDescription>
+          <CardTitle
+            className="max-w-[60%] truncate text-xl"
+            title={
+              melhor ? `${melhor.setor} · ${Number(melhor.produtivo_pct).toFixed(1)}%` : undefined
+            }
+          >
+            {melhor ? `${melhor.setor} · ${Number(melhor.produtivo_pct).toFixed(1)}%` : "—"}
+          </CardTitle>
         </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Amplitude entre setores</CardDescription>
-            <CardTitle className="text-2xl">{amplitude.toFixed(1)} p.p.</CardTitle>
-          </CardHeader>
+        <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
+          <CardDescription className="text-xs">Amplitude entre setores</CardDescription>
+          <CardTitle className="text-xl">{amplitude.toFixed(1)} p.p.</CardTitle>
         </Card>
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Comparativo por setor</CardTitle>
-          <CardDescription>
-            Percentual produtivo sobre a jornada ativa. O índice compara com a média da empresa.
-          </CardDescription>
+        <CardHeader className="pb-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <CardTitle className="text-base">Comparativo por setor</CardTitle>
+            <span className="text-muted-foreground text-xs">
+              O setor vem das equipes cadastradas; colaborador sem equipe aparece como “Sem setor”.
+            </span>
+          </div>
         </CardHeader>
         <CardContent>
           {sectorsQuery.isError ? (
@@ -301,7 +308,7 @@ export default function BenchmarkingPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Dia</TableHead>
-                    <TableHead className="text-right">Setor</TableHead>
+                    <TableHead>Setor</TableHead>
                     <TableHead className="text-right">Produtivo</TableHead>
                     <TableHead className="text-right">Pessoas</TableHead>
                   </TableRow>
@@ -310,7 +317,7 @@ export default function BenchmarkingPage() {
                   {(seriesQuery.data ?? []).map((p) => (
                     <TableRow key={`${p.dia}-${p.setor}`}>
                       <TableCell>{p.dia}</TableCell>
-                      <TableCell className="text-right">{p.setor}</TableCell>
+                      <TableCell>{p.setor}</TableCell>
                       <TableCell className="text-right">
                         {Number(p.produtivo_pct).toFixed(1)}%
                       </TableCell>
