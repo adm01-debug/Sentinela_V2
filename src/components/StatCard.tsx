@@ -81,6 +81,8 @@ interface StatCardProps {
   badge?: ReactNode;
   /** So vira clicavel quando existe de fato um destino. */
   onClick?: () => void;
+  /** Consulta falhou e nao ha numero na tela: avisa em vez de mostrar 0. */
+  isError?: boolean;
 }
 
 export function StatCard({
@@ -100,6 +102,7 @@ export function StatCard({
   compact = false,
   badge,
   onClick,
+  isError = false,
 }: StatCardProps) {
   // Parse numeric value for count-up
   const numericValue =
@@ -231,6 +234,7 @@ export function StatCard({
           </div>
         )}
         {description && <p className="text-muted-foreground mt-1 text-xs">{description}</p>}
+        {isError && <p className="text-destructive mt-1 text-xs">Não foi possível carregar</p>}
       </CardContent>
     </Card>
   );

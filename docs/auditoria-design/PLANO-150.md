@@ -174,7 +174,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E104 — Pedir confirmação antes de excluir ou desativar um dispositivo (A/P)
 - [x] E105 — Pedir confirmação citando o item em 9 exclusões e encerramentos (A/M)
 - [x] E106 — Mostrar um aviso só por ação, com texto simples ao salvar ou falhar (A/M)
-- [ ] E107 — Mostrar borda vermelha no campo, na lista e na área de texto com erro (A/P)
+- [x] E107 — Mostrar borda vermelha no campo, na lista e na área de texto com erro (A/P)
 - [ ] E108 — Avisar quando o Dashboard não consegue carregar números, alertas e aplicativos (A/M)
 - [ ] E109 — Mostrar erro com Tentar novamente em 6 telas de pessoas, equipes e papéis (A/M)
 - [ ] E110 — Avisar quando 10 telas e 4 cartões de monitoramento não carregam (A/M)
