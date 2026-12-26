@@ -60,5 +60,7 @@ export function useSendFeedback() {
       if (error) throw error;
       return true;
     },
+    // O painel de feedback mostra o erro no proprio formulario.
+    meta: { silent: true },
   });
 }

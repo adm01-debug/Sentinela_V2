@@ -27,7 +27,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useUpdateEmployee } from "@/hooks/useEmployees";
-import { toast } from "sonner";
 
 interface Props {
   employee: Employee;
@@ -65,11 +64,10 @@ export const EmployeeEditDialog = ({ employee, isOpen, onOpenChange }: Props) =>
     try {
       const updateData = { ...data, full_name: data.full_name || employee.full_name };
       await updateEmployee.mutateAsync({ id: employee.id, data: updateData });
-      toast.success("Funcionário atualizado com sucesso");
       onOpenChange(false);
     } catch (error) {
-      toast.error("Erro ao atualizar funcionário");
-      logger.error('[EmployeeEditDialog] update failed:', error);
+      // O aviso ja vem do proprio hook de gravacao; aqui so fica o detalhe tecnico.
+      logger.error("[EmployeeEditDialog] update failed:", error);
     }
   };
 
@@ -142,10 +140,7 @@ export const EmployeeEditDialog = ({ employee, isOpen, onOpenChange }: Props) =>
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Cargo</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Selecione o cargo" />
@@ -170,10 +165,7 @@ export const EmployeeEditDialog = ({ employee, isOpen, onOpenChange }: Props) =>
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Status</FormLabel>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Selecione o status" />
@@ -191,11 +183,7 @@ export const EmployeeEditDialog = ({ employee, isOpen, onOpenChange }: Props) =>
               )}
             />
             <DialogFooter className="pt-4">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => onOpenChange(false)}
-              >
+              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
                 Cancelar
               </Button>
               <Button type="submit" disabled={updateEmployee.isPending}>

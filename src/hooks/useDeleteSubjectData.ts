@@ -75,6 +75,8 @@ export const useDeleteSubjectData = (employeeId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    // A tela mostra o erro; sem isso o aviso generico da mutationCache repetia.
+    meta: { silent: true },
     mutationFn: (confirmName: string) =>
       invokeDeleteUserData<SubjectDataDeletionResult>({
         employee_id: employeeId,

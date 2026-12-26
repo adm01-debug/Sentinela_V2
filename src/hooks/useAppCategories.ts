@@ -1,10 +1,10 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/hooks/useAuth';
-import { useMemo } from 'react';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useMemo } from "react";
 
-export type ProductivityCategory = 'productive' | 'neutral' | 'unproductive';
-export type AppType = 'application' | 'website' | 'domain';
+export type ProductivityCategory = "productive" | "neutral" | "unproductive";
+export type AppType = "application" | "website" | "domain";
 
 export interface AppCategory {
   id: string;
@@ -29,13 +29,13 @@ export function useAppCategories() {
   const qc = useQueryClient();
 
   const companyIdQuery = useQuery({
-    queryKey: ['user-company-id', user?.id],
+    queryKey: ["user-company-id", user?.id],
     enabled: !!user?.id,
     queryFn: async (): Promise<string | null> => {
       const { data, error } = await supabase
-        .from('user_companies')
-        .select('company_id')
-        .eq('user_id', user!.id)
+        .from("user_companies")
+        .select("company_id")
+        .eq("user_id", user!.id)
         .maybeSingle();
       if (error) throw error;
       return data?.company_id ?? null;
@@ -46,14 +46,14 @@ export function useAppCategories() {
   const companyId = companyIdQuery.data ?? null;
 
   const list = useQuery({
-    queryKey: ['app-categories', companyId],
+    queryKey: ["app-categories", companyId],
     enabled: !!companyId,
     queryFn: async (): Promise<AppCategory[]> => {
       const { data, error } = await supabase
-        .from('app_categories')
-        .select('*')
-        .eq('company_id', companyId!)
-        .order('app_identifier', { ascending: true });
+        .from("app_categories")
+        .select("*")
+        .eq("company_id", companyId!)
+        .order("app_identifier", { ascending: true });
       if (error) throw error;
       return (data ?? []) as AppCategory[];
     },
@@ -67,39 +67,41 @@ export function useAppCategories() {
   }, [list.data]);
 
   const upsert = useMutation({
+    meta: { silent: true },
     mutationFn: async (input: UpsertAppCategoryInput) => {
-      if (!companyId || !user?.id) throw new Error('Empresa não identificada');
+      if (!companyId || !user?.id) throw new Error("Empresa não identificada");
       const { data, error } = await supabase
-        .from('app_categories')
+        .from("app_categories")
         .upsert(
           {
             company_id: companyId,
             app_identifier: input.app_identifier,
-            app_type: input.app_type ?? 'application',
+            app_type: input.app_type ?? "application",
             category: input.category,
             display_name: input.display_name ?? null,
             created_by: user.id,
           },
-          { onConflict: 'company_id,app_identifier,app_type' },
+          { onConflict: "company_id,app_identifier,app_type" }
         )
         .select()
         .maybeSingle();
       if (error) throw error;
       return data as AppCategory;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['app-categories', companyId] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["app-categories", companyId] }),
   });
 
   const remove = useMutation({
+    meta: { silent: true },
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('app_categories').delete().eq('id', id);
+      const { error } = await supabase.from("app_categories").delete().eq("id", id);
       if (error) throw error;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['app-categories', companyId] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["app-categories", companyId] }),
   });
 
   const classify = (identifier: string): ProductivityCategory => {
-    return byIdentifier.get(identifier.toLowerCase())?.category ?? 'neutral';
+    return byIdentifier.get(identifier.toLowerCase())?.category ?? "neutral";
   };
 
   return {
