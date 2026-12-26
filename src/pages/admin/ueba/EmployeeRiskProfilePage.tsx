@@ -32,19 +32,14 @@ export const EmployeeRiskProfilePage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" onClick={() => navigate('/admin/ueba')} className="gap-2">
-            <ArrowLeft className="h-4 w-4" />
-            Voltar
-          </Button>
-          <PageHeader
-            title="Perfil de Risco"
-            description="Análise comportamental detalhada"
-            backFallback="/admin/ueba"
-            actions={
-              latest ? <RiskScoreBadge score={latest.score} level={latest.level} size="lg" /> : undefined,
-            }
-          />
+        <PageHeader
+          title="Perfil de Risco"
+          description="Análise comportamental detalhada"
+          backFallback="/admin/ueba"
+          actions={
+            latest ? <RiskScoreBadge score={latest.score} level={latest.level} size="lg" /> : undefined,
+          }
+        />
 
         <Card>
           <CardHeader>
