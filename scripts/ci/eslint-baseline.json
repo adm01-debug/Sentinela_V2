@@ -697,10 +697,6 @@
       "sha256": "dcb8a8e2746d32b1fa35006b90e8f94d3442c0f93847b9aef6102efdce0b03ab"
     },
     {
-      "path": "src/pages/AttendancePage.tsx",
-      "sha256": "336097df799d03522c3eea84a48812cb919b061a489cc1f2502b95ff2583d185"
-    },
-    {
       "path": "src/pages/AuditLogPage.tsx",
       "sha256": "a3c3709fcb123e189f4946feb09c14d6870a448ca3e64f180b77848c08c38d62"
     },
@@ -6159,20 +6155,6 @@
       "spanHash": "36ff83f2ab1ca22822563184272083e3d652c46634145eebc4f904e68dc3f688",
       "lineHash": "36ff83f2ab1ca22822563184272083e3d652c46634145eebc4f904e68dc3f688",
       "contextHash": "39655e15d3e307bfba179ad91c26fb3f36123b409021181bb63b5bfa411fb895"
-    },
-    {
-      "file": "src/pages/AttendancePage.tsx",
-      "line": 95,
-      "column": 9,
-      "endLine": 104,
-      "endColumn": 4,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'stats' object makes the dependencies of useMemo Hook (at line 128) change on every render. To fix this, wrap the initialization of 'stats' in its own useMemo() Hook.",
-      "spanHash": "d8c5e61bca4556ddf8c2cd56db3c987cd79ecf71ece556a0c15f6a484a26ddcb",
-      "lineHash": "1c5f946a1a09bc3faf195f4027f8a430f37fa284f5445d31f0207105584d681d",
-      "contextHash": "508e8c9b597cf304cfca1e96e1fd3d214ae0479808f0bd3a98a421f1317fb18d"
     },
     {
       "file": "src/pages/AuditLogPage.tsx",
