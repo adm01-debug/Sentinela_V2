@@ -55,6 +55,16 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useDevicesPage } from "@/hooks/useDevicesPage";
@@ -68,6 +78,11 @@ const typeIcons: Record<string, React.ReactNode> = {
 
 export default function DevicesPage() {
   const [chartsOpen, setChartsOpen] = useState(false);
+  const [pendingAction, setPendingAction] = useState<{
+    deviceId: string;
+    deviceName: string;
+    action: "delete" | "deactivate";
+  } | null>(null);
   const {
     devices,
     stats,
@@ -442,7 +457,15 @@ export default function DevicesPage() {
                         Visualização remota
                       </DropdownMenuItem>
                       {device.is_active ? (
-                        <DropdownMenuItem onClick={() => handleDeactivate(device.id)}>
+                        <DropdownMenuItem
+                          onClick={() =>
+                            setPendingAction({
+                              deviceId: device.id,
+                              deviceName: device.name,
+                              action: "deactivate",
+                            })
+                          }
+                        >
                           <PowerOff className="mr-2 h-4 w-4" />
                           Desativar
                         </DropdownMenuItem>
@@ -454,7 +477,13 @@ export default function DevicesPage() {
                       )}
                       <DropdownMenuItem
                         className="text-destructive"
-                        onClick={() => handleDelete(device.id)}
+                        onClick={() =>
+                          setPendingAction({
+                            deviceId: device.id,
+                            deviceName: device.name,
+                            action: "delete",
+                          })
+                        }
                       >
                         <Trash2 className="mr-2 h-4 w-4" />
                         Remover
@@ -525,7 +554,13 @@ export default function DevicesPage() {
                 {selectedDevice.is_active ? (
                   <Button
                     variant="outline"
-                    onClick={() => handleDeactivate(selectedDevice.id)}
+                    onClick={() =>
+                      setPendingAction({
+                        deviceId: selectedDevice.id,
+                        deviceName: selectedDevice.name,
+                        action: "deactivate",
+                      })
+                    }
                     disabled={isDeactivating}
                   >
                     Desativar
@@ -537,7 +572,13 @@ export default function DevicesPage() {
                 )}
                 <Button
                   variant="destructive"
-                  onClick={() => handleDelete(selectedDevice.id)}
+                  onClick={() =>
+                    setPendingAction({
+                      deviceId: selectedDevice.id,
+                      deviceName: selectedDevice.name,
+                      action: "delete",
+                    })
+                  }
                   disabled={isDeleting}
                 >
                   Remover
@@ -547,6 +588,42 @@ export default function DevicesPage() {
           )}
         </DialogContent>
       </Dialog>
+
+      <AlertDialog
+        open={pendingAction !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingAction(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {pendingAction?.action === "delete"
+                ? `Excluir dispositivo ${pendingAction.deviceName}?`
+                : `Desativar dispositivo ${pendingAction?.deviceName}?`}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {pendingAction?.action === "delete"
+                ? "O cadastro do dispositivo e removido em definitivo. O computador para de aparecer na lista e o agente precisa ser cadastrado de novo para voltar a reportar."
+                : "O dispositivo fica inativo e deixa de receber politicas ate ser reativado. Voce pode reativar depois pelo mesmo menu."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (!pendingAction) return;
+                if (pendingAction.action === "delete") handleDelete(pendingAction.deviceId);
+                else handleDeactivate(pendingAction.deviceId);
+                setPendingAction(null);
+              }}
+            >
+              {pendingAction?.action === "delete" ? "Excluir" : "Desativar"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

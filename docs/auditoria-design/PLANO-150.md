@@ -171,7 +171,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E101 — Dizer qual violação está sendo resolvida e oferecer Cancelar (A/P)
 - [x] E102 — Consertar o vazio de Funcionários: botão que não age e aviso durante a carga (A/P)
 - [x] E103 — Travar botões e nomear a pessoa ao gravar ponto, folha, hora extra e escala (A/P)
-- [ ] E104 — Pedir confirmação antes de excluir ou desativar um dispositivo (A/P)
+- [x] E104 — Pedir confirmação antes de excluir ou desativar um dispositivo (A/P)
 - [ ] E105 — Pedir confirmação citando o item em 9 exclusões e encerramentos (A/M)
 - [ ] E106 — Mostrar um aviso só por ação, com texto simples ao salvar ou falhar (A/M)
 - [ ] E107 — Mostrar borda vermelha no campo, na lista e na área de texto com erro (A/P)
