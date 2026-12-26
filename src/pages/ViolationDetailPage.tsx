@@ -10,19 +10,15 @@ import { Skeleton } from "@/components/Skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useViolation, useUpdateViolationStatus } from "@/hooks/useSecurityViolations";
 import { ViolationCommentsPanel } from "@/components/ViolationCommentsPanel";
+import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
+
 import { ViolationActionsTimeline } from "@/components/ViolationActionsTimeline";
 import { ViolationTimelineDialog } from "@/components/violations/ViolationTimelineDialog";
 import { ViolationDisputeDialog } from "@/components/violations/ViolationDisputeDialog";
 import { ViolationAcknowledgeDialog } from "@/components/violations/ViolationAcknowledgeDialog";
 import { DISPUTE_STATUS_LABEL, type DisputeStatus } from "@/hooks/useViolationDisputes";
 
-const severityTone: Record<string, string> = {
-  low: "bg-muted text-muted-foreground",
-  medium: "bg-warning/15 text-warning",
-  high: "bg-destructive/15 text-destructive",
-  critical: "bg-destructive text-destructive-foreground",
-};
-
+const severityTone: Record<string, string> = SEVERITY_CLASS;
 export default function ViolationDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { data, isLoading, isError } = useViolation(id);
@@ -137,7 +133,7 @@ export default function ViolationDetailPage() {
                   <Badge
                     className={severityTone[violation.severity ?? "medium"] ?? severityTone.medium}
                   >
-                    {violation.severity ?? "medium"}
+                    {severityLabel(violation.severity ?? "medium")}
                   </Badge>
                   {violation.status && <Badge variant="outline">{violation.status}</Badge>}
                   {violation.violation_type && (

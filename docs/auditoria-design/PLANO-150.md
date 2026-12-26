@@ -146,7 +146,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
 - [x] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
 - [ ] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
-- [ ] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
+- [x] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
 - [ ] E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital (M/P)
 - [ ] E087 — Fechar os buracos dos quadros de baixo do Dashboard (M/P)
 - [ ] E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu (M/M)
@@ -1426,7 +1426,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -rnE "medium['\"]?: *(c\.|colors\.|['\"](bg-|warning|yellow|default|secondary))" src --include=*.ts --include=*.tsx | grep -vE 'src/lib/severity.ts|src/pages/ProjectsPage.tsx|src/utils/violationsPdf.ts|/test/' | wc -l` → 0 (hoje 22); `grep -rnE "severity === ['\"]medium['\"](\) return| *$)" src --include=*.ts --include=*.tsx | wc -l` → 0 (hoje 4); `grep -rniE "critical['\"]?[:,] *(label: *)?['\"]cr.{1,2}tic[ao]['\"]" src --include=*.ts --include=*.tsx | grep -vE 'src/lib/severity.ts|SlackFallback|components/security/SecurityPostureCard|useAuditTrail|/test/' | wc -l` → 0 (hoje 13); `ls src/lib/severity.ts 2>/dev/null | wc -l` → >=1 (hoje 0). Alertas, Violações, detalhe de cada uma, Incidentes DLP, Análise de comportamento, Dashboard e sino do topo mostram a mesma cor e o mesmo nome para o mesmo nível, no claro e no escuro.
 - Impacto: A · Esforço: G · Risco: M
 - Depende de: E039, E066
-- Status: [ ]
+- Status: [x]
 
 ### E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital
 

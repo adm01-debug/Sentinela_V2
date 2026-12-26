@@ -10,6 +10,8 @@ import {
   type ForensicEvent,
   type ForensicSource,
 } from "@/hooks/useForensicTimeline";
+import type { BadgeVariant } from "@/lib/severity";
+import { SEVERITY_BADGE_VARIANT, severityLabel } from "@/lib/severity";
 
 const FONTES: { key: ForensicSource; label: string; icon: typeof Activity }[] = [
   { key: "acoes", label: "Cadastro", icon: Activity },
@@ -19,13 +21,7 @@ const FONTES: { key: ForensicSource; label: string; icon: typeof Activity }[] = 
   { key: "sessoes", label: "Sessões", icon: ShieldAlert },
 ];
 
-const TOM_SEVERIDADE: Record<string, "destructive" | "default" | "secondary" | "outline"> = {
-  critical: "destructive",
-  high: "destructive",
-  medium: "default",
-  low: "outline",
-};
-
+const TOM_SEVERIDADE: Record<string, BadgeVariant> = SEVERITY_BADGE_VARIANT;
 function GrupoEvento({ evento, nomeFonte }: { evento: ForensicEvent; nomeFonte: string }) {
   return (
     <li className="relative pl-6">
@@ -39,7 +35,7 @@ function GrupoEvento({ evento, nomeFonte }: { evento: ForensicEvent; nomeFonte: 
         </Badge>
         {evento.severidade && (
           <Badge variant={TOM_SEVERIDADE[evento.severidade]} className="text-[10px]">
-            {evento.severidade}
+            {severityLabel(evento.severidade)}
           </Badge>
         )}
         <span className="text-sm font-medium">{evento.titulo}</span>

@@ -36,6 +36,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import type { SecurityViolation } from "@/hooks/useSecurityViolations";
+import { SEVERITY_CLASS, SEVERITY_LABEL } from "@/lib/severity";
 
 type Severity = SecurityViolation["severity"];
 type Status = SecurityViolation["status"];
@@ -60,12 +61,7 @@ interface ViolationsDrilldownDialogProps {
   pageSize?: number;
 }
 
-const SEVERITY_TOKEN: Record<Severity, string> = {
-  low: "bg-info/15 text-info border-info/30",
-  medium: "bg-warning/15 text-warning border-warning/30",
-  high: "bg-destructive/15 text-destructive border-destructive/30",
-  critical: "bg-destructive/25 text-destructive border-destructive/50",
-};
+const SEVERITY_TOKEN = SEVERITY_CLASS;
 
 const STATUS_TOKEN: Record<Status, string> = {
   open: "bg-warning/15 text-warning border-warning/30",
@@ -74,13 +70,6 @@ const STATUS_TOKEN: Record<Status, string> = {
   resolved: "bg-success/15 text-success border-success/30",
   dismissed: "bg-muted text-muted-foreground border-border",
   escalated: "bg-destructive/15 text-destructive border-destructive/30",
-};
-
-const SEVERITY_LABEL: Record<Severity, string> = {
-  low: "Baixa",
-  medium: "Média",
-  high: "Alta",
-  critical: "Crítica",
 };
 
 export function ViolationsDrilldownDialog({
