@@ -70,15 +70,15 @@ export const ActivitiesPage = () => {
       />
       <ActivityFilters filters={filters} onChange={setFilters} />
 
-      <div className="flex justify-end">
-        <CollapsibleTrigger asChild>
-          <Button variant="outline" size="sm" className="h-9">
-            <BarChart3 className="mr-2 h-4 w-4" /> Gráficos e anomalias
-          </Button>
-        </CollapsibleTrigger>
-      </div>
-
       <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
+        <div className="flex justify-end">
+          <CollapsibleTrigger asChild>
+            <Button variant="outline" size="sm" className="h-9">
+              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos e anomalias
+            </Button>
+          </CollapsibleTrigger>
+        </div>
+
         <CollapsibleContent className="space-y-6">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div className="lg:col-span-2">
