@@ -16,6 +16,7 @@ import { ImageGallery } from "@/components/ui/ImageGallery";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useScreenshots } from "@/hooks/useScreenshots";
 import { useEmployees } from "@/hooks/useEmployees";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { getErrorMessage } from "@/utils/error";
 
 interface EmployeeItem {
@@ -60,26 +61,31 @@ export default function ScreenshotsPage() {
   }));
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Screenshots</h1>
-        <div className="flex gap-2">
-          <Button
-            variant={view === "grid" ? "secondary" : "outline"}
-            size="icon"
-            onClick={() => setView("grid")}
-          >
-            <Grid className="h-4 w-4" />
-          </Button>
-          <Button
-            variant={view === "list" ? "secondary" : "outline"}
-            size="icon"
-            onClick={() => setView("list")}
-          >
-            <List className="h-4 w-4" />
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        showBackButton={false}
+        title="Screenshots"
+        actions={
+          <div className="flex gap-2">
+            <Button
+              variant={view === "grid" ? "secondary" : "outline"}
+              size="icon"
+              onClick={() => setView("grid")}
+            >
+              <Grid className="h-4 w-4" />
+              <span className="sr-only">Ver em grade</span>
+            </Button>
+            <Button
+              variant={view === "list" ? "secondary" : "outline"}
+              size="icon"
+              onClick={() => setView("list")}
+            >
+              <List className="h-4 w-4" />
+              <span className="sr-only">Ver em lista</span>
+            </Button>
+          </div>
+        }
+      />
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-[180px] flex-1">
           <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />

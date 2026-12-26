@@ -1,16 +1,22 @@
 import { memo } from "react";
 import { format } from "date-fns";
+import { CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { Alert } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { SEVERITY_BADGE_VARIANT, normalizeSeverity, severityLabel } from "@/lib/severity";
 
 interface Props {
   alerts: Alert[];
   isLoading?: boolean;
   onAcknowledge: (id: string) => void;
+  acknowledgingId?: string | null;
+  /** Verdadeiro quando ha filtro ativo — muda o texto do vazio. */
+  filtered?: boolean;
+  onClearFilters?: () => void;
 }
 
 const variantOf = (s?: string) => {
@@ -18,7 +24,14 @@ const variantOf = (s?: string) => {
   return n ? SEVERITY_BADGE_VARIANT[n] : "outline";
 };
 
-const AlertListBase = ({ alerts, isLoading, onAcknowledge }: Props) => {
+const AlertListBase = ({
+  alerts,
+  isLoading,
+  onAcknowledge,
+  acknowledgingId,
+  filtered,
+  onClearFilters,
+}: Props) => {
   if (isLoading) {
     return (
       <Card className="divide-y">
@@ -27,6 +40,33 @@ const AlertListBase = ({ alerts, isLoading, onAcknowledge }: Props) => {
             <Skeleton className="h-10 w-full" />
           </div>
         ))}
+      </Card>
+    );
+  }
+
+  if (alerts.length === 0) {
+    return (
+      <Card>
+        {filtered ? (
+          <EmptyState
+            icon={<ShieldCheck className="h-10 w-10" />}
+            title="Nenhum alerta com este filtro"
+            description="Os filtros esconderam todos os alertas desta lista."
+            action={
+              onClearFilters && (
+                <Button variant="outline" size="sm" onClick={onClearFilters}>
+                  Limpar filtros
+                </Button>
+              )
+            }
+          />
+        ) : (
+          <EmptyState
+            icon={<ShieldCheck className="h-10 w-10" />}
+            title="Nenhum alerta"
+            description="Nada pendente por aqui — o ambiente esta sem alertas de seguranca."
+          />
+        )}
       </Card>
     );
   }
@@ -52,9 +92,15 @@ const AlertListBase = ({ alerts, isLoading, onAcknowledge }: Props) => {
             <Button
               size="sm"
               variant="outline"
-              className="h-8 flex-shrink-0"
+              className="h-8 flex-shrink-0 gap-2"
               onClick={() => onAcknowledge(alert.id)}
+              disabled={acknowledgingId === alert.id}
             >
+              {acknowledgingId === alert.id ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <CheckCircle2 className="h-3.5 w-3.5" />
+              )}
               Acknowledge
             </Button>
           )}

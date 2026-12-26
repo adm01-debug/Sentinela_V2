@@ -41,6 +41,7 @@ export const EmployeesPage = () => {
     setStatusFilter,
     setTeamFilter,
     clearFilters,
+    openCreateDialog,
     openEditDialog,
     openDeleteDialog,
     openDeviceDialog,
@@ -229,6 +230,14 @@ export const EmployeesPage = () => {
         onDelete={openDeleteDialog}
         onAssignDevice={openDeviceDialog}
         onUnassignDevice={handleUnassignDevice}
+        isLoading={loading}
+        hasFilters={
+          Boolean(filters?.searchTerm) ||
+          (filters?.statusFilter ?? "all") !== "all" ||
+          (filters?.teamFilter ?? "all") !== "all"
+        }
+        onCreate={openCreateDialog}
+        onClearFilters={clearFilters}
       />
 
       <EmployeeFormDialog

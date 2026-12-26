@@ -661,10 +661,6 @@
       "sha256": "592cdfa7d834dc9ead4a2ee5404d63c6b672f8471fcbec1d2b69fe170793f2bb"
     },
     {
-      "path": "src/pages/ViolationsPage.tsx",
-      "sha256": "6c59a12093b76dcbceb9b630475d65eea88eebdb06836602f434e075b2f9fca2"
-    },
-    {
       "path": "src/test/auth.test.ts",
       "sha256": "05bd4abb4ff41c84284ddb7a5101965abf08406f1f9bda28ebdb4d2757cce995"
     },
@@ -5803,90 +5799,6 @@
       "spanHash": "78bc88cdad89c82f3d125609dd747c9552cfb23c097fdeee6bd951cc5f114f78",
       "lineHash": "78bc88cdad89c82f3d125609dd747c9552cfb23c097fdeee6bd951cc5f114f78",
       "contextHash": "924ce91e44dce06682d1534b988aba7c46af432540aba20148ab74456e0d7225"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 700,
-      "column": 21,
-      "endLine": 700,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "8555900ed1cfc58eab39afbde900851447400a59f03274ebdb0215273077f478",
-      "contextHash": "6846c28a7e35145941e5ec9b989d35ca60a035f98c7b0d321afc26eeba4696bc"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 710,
-      "column": 21,
-      "endLine": 710,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "5c1fe95ceccf70ebc5d620668c67bd3dc3dffe99d03e3a6f64c1a554d1ec84bb",
-      "contextHash": "16b2f77047a8a4744da4ae932248f102a7c164a6d9a119bf537340d8e6eb939d"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 719,
-      "column": 21,
-      "endLine": 719,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "fe7f6bb354289ef1ad80fd50e967163140419048d6f0559a49b5d8e86a955f29",
-      "contextHash": "73df05749b2a906100914e09662d006524bcb5f4b77ba3fddfc93239e091932d"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 726,
-      "column": 21,
-      "endLine": 726,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "44169d7a2e8861af366c87d72047fa85a5131a1f15b624868dbd11724fe3ff47",
-      "contextHash": "a2e79e3d0efaf3b54d376032cd721c9df518a09dfbfb709c3b60d9925176ef3a"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 734,
-      "column": 21,
-      "endLine": 734,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "42e40cda9e8303c7f957e9fee64a8a58eb9d89b9f31cc9be317234056b0f709f",
-      "contextHash": "f5916f53cdb82205dc8fad02f0665404fa3d0637938cccb83e3068639c6776ef"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 739,
-      "column": 23,
-      "endLine": 739,
-      "endColumn": 72,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "38eea3355f6f0b92ac3072b0eb021958ab95d845f43a8972ac9ef282abf8598f",
-      "contextHash": "67cb0d05e9ca9a3d1550d4bb99034b89652855f42e765bcf5f80bc5221adb6fb"
     },
     {
       "file": "src/test/auth.test.ts",

@@ -161,15 +161,15 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E094 — Mostrar 8 flags na primeira tela em vez de 1 (A/M)
 - [x] E095 — Usar o mesmo cabeçalho e a mesma margem nas 5 telas de ajuste (M/P)
 - [x] E096 — Subir a tabela de setores no Benchmarking (A/M)
-- [ ] E097 — Usar o cabeçalho e as margens padrão nas telas de atividade, captura e dispositivo (M/M)
+- [x] E097 — Usar o cabeçalho e as margens padrão nas telas de atividade, captura e dispositivo (M/M)
 
 **Onda 7 — Estados e retorno**
 
-- [ ] E098 — Manter o menu na tela quando uma página quebra (A/P)
-- [ ] E099 — Mostrar vazio e erro na lista de alertas (A/P)
-- [ ] E100 — Confirmar "Reconhecer todos", avisar que deu certo e atualizar o alerta aberto (A/P)
-- [ ] E101 — Dizer qual violação está sendo resolvida e oferecer Cancelar (A/P)
-- [ ] E102 — Consertar o vazio de Funcionários: botão que não age e aviso durante a carga (A/P)
+- [x] E098 — Manter o menu na tela quando uma página quebra (A/P)
+- [x] E099 — Mostrar vazio e erro na lista de alertas (A/P)
+- [x] E100 — Confirmar "Reconhecer todos", avisar que deu certo e atualizar o alerta aberto (A/P)
+- [x] E101 — Dizer qual violação está sendo resolvida e oferecer Cancelar (A/P)
+- [x] E102 — Consertar o vazio de Funcionários: botão que não age e aviso durante a carga (A/P)
 - [ ] E103 — Travar botões e nomear a pessoa ao gravar ponto, folha, hora extra e escala (A/P)
 - [ ] E104 — Pedir confirmação antes de excluir ou desativar um dispositivo (A/P)
 - [ ] E105 — Pedir confirmação citando o item em 9 exclusões e encerramentos (A/M)
