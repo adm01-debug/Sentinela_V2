@@ -148,12 +148,12 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
 - [ ] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
 - [ ] E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital (M/P)
-- [ ] E087 — Fechar os buracos dos quadros de baixo do Dashboard (M/P)
+- [x]E087 — Fechar os buracos dos quadros de baixo do Dashboard (M/P)
 - [ ] E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu (M/M)
 
 **Onda 6 — Demais telas**
 
-- [ ] E089 — Subir a lista de políticas DLP para mostrar 8 sem rolar (A/P)
+- [x] E089 — Subir a lista de políticas DLP para mostrar 8 sem rolar (A/P)
 - [x] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
 - [x] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
 - [ ] E092 — Usar o mesmo cabeçalho e a mesma margem nas telas de análise e relatório (M/M)
@@ -1454,7 +1454,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'ScrollArea className="h-\[2[45]0px\]"' src/pages/dashboard/DashboardCards.tsx src/components/dashboard/NotificationsWidget.tsx | wc -l` → 0 (hoje 3); `grep -c 'useTopRiskEmployees(5)' src/components/dashboard/SecurityPostureCard.tsx` → 0 (hoje 1); `grep -c 'services={services} className="h-full"' src/components/dashboard/DashboardOperationalWidgets.tsx` → 0 (hoje 1). Em /dashboard a 1366 e 1920: nenhum quadro de baixo com mais de 120 px em branco, 4 alertas inteiros sem rolar e "2 dia(s)" na mesma linha.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu
 
@@ -1484,7 +1484,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<CardDescription>' src/pages/admin/DLPPoliciesPage.tsx` → 0 (hoje 2). Em /admin/dlp/policies a 1366×768: 1ª linha até 440 px (hoje 509) e 8 políticas ou mais visíveis (hoje 4).
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E049, E051
-- Status: [ ]
+- Status: [x]
 
 ### E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança
 
