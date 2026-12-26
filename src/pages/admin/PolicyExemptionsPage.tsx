@@ -237,10 +237,10 @@ export default function PolicyExemptionsPage() {
                         <TableCell className="text-sm whitespace-nowrap">
                           {formatDate(exemption.created_at)}
                         </TableCell>
-                        <TableCell className="text-sm">
+                        <TableCell className="text-sm whitespace-nowrap">
                           {formatDate(exemption.expires_at)}
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="whitespace-nowrap">
                           <Badge variant={state === "active" ? "default" : "secondary"}>
                             {EXEMPTION_STATE_LABEL[state]}
                           </Badge>

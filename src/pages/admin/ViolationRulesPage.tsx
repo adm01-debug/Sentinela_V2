@@ -165,10 +165,7 @@ export default function ViolationRulesPage() {
               </SelectContent>
             </Select>
             <Select value={severityFilter} onValueChange={setSeverityFilter}>
-              <SelectTrigger
-                className="h-9 w-full sm:w-40"
-                aria-label="Filtrar por severidade"
-              >
+              <SelectTrigger className="h-9 w-full sm:w-40" aria-label="Filtrar por severidade">
                 <SelectValue placeholder="Severidade" />
               </SelectTrigger>
               <SelectContent>
