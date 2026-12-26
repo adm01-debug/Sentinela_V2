@@ -137,7 +137,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E073 — Ocupar a coluna vazia da violação e subir as ações com um só botão principal (A/M)
 - [x] E074 — Subir a tabela de Atividades, recolher gráficos e mostrar data e funcionário (A/M)
 - [ ] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
-- [ ] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
+- [x] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
 - [ ] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
 - [ ] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
 - [ ] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
@@ -1300,7 +1300,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'pt-4 text-center|justify-between p-4|👤' src/pages/DevicesPage.tsx` deve dar 0 (hoje 6); `grep -c '<CollapsibleTrigger' src/pages/DevicesPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 8 dispositivos inteiros; o botão Gráficos abre e fecha os três gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
 
 ### E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros
 

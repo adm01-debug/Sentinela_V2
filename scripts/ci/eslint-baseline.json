@@ -602,7 +602,7 @@
     },
     {
       "path": "src/pages/__tests__/Devices.test.tsx",
-      "sha256": "ca26017042536cd7d4bdb462670024cab1b89bd59cc616cad8735b37950b472a"
+      "sha256": "26a8b0408471437934094d80eacd8fe80e5d11cdf618281e1306ae5f1138164d"
     },
     {
       "path": "src/pages/__tests__/Employees.test.tsx",
@@ -5276,7 +5276,7 @@
       "message": "Unexpected any. Specify a different type.",
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "f8cfe7c47210b8d6b7aa86155e318638e7c4c62c6d9d0e1c5b7541cb3673c4ea",
-      "contextHash": "6eacdc5a0047f821c58c10cafb12f238b14390125f419b9fc142edaec85b0f1e"
+      "contextHash": "a79264d9df8d88b6081509d677a232bc5e1844bf1644b4737059c6084efe6710"
     },
     {
       "file": "src/pages/__tests__/Devices.test.tsx",
@@ -5308,9 +5308,9 @@
     },
     {
       "file": "src/pages/__tests__/Devices.test.tsx",
-      "line": 72,
+      "line": 79,
       "column": 10,
-      "endLine": 72,
+      "endLine": 79,
       "endColumn": 13,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
