@@ -1,4 +1,8 @@
 import { useState } from "react";
+import { FileSymlink } from "lucide-react";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { formatBytes } from "./format";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -18,16 +22,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FileSymlink } from "lucide-react";
-import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
 import {
   CHANNEL_LABELS,
   SENSITIVITY_LABELS,
   VERDICT_LABELS,
   type FileTransfer,
 } from "@/hooks/useFileTransfers";
-import { formatBytes } from "./format";
 
 const verdictVariant: Record<FileTransfer["verdict"], string> = {
   allowed: "bg-muted text-muted-foreground",
@@ -106,11 +106,13 @@ export function FileTransferTable({ transfers, isLoading }: FileTransferTablePro
                         t.destination_path ??
                         "—"}
                     </TableCell>
-                    <TableCell numeric>{formatBytes(t.file_size_bytes)}</TableCell>
-                    <TableCell>
+                    <TableCell numeric className="whitespace-nowrap">
+                      {formatBytes(t.file_size_bytes)}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap">
                       <Badge variant="outline">{SENSITIVITY_LABELS[t.sensitivity]}</Badge>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="whitespace-nowrap">
                       <Badge className={verdictVariant[t.verdict]}>
                         {VERDICT_LABELS[t.verdict]}
                       </Badge>
