@@ -72,6 +72,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import { useChartColors } from "@/hooks/useChartColors";
+import { SEVERITY_CLASS, severityClass, severityLabel } from "@/lib/severity";
 
 const severityColors: Record<string, string> = SEVERITY_CLASS;
 const statusIcons: Record<string, React.ReactNode> = {
@@ -635,7 +636,7 @@ export default function ViolationsPage() {
                           <DotIndicator status="error" pulse size="sm" aria-hidden="true" />
                         )}
                         <Badge variant="outline" className={severityColors[violation.severity]}>
-                          {violation.severity}
+                          {severityLabel(violation.severity)}
                         </Badge>
                         <Badge variant="secondary">
                           {VIOLATION_TYPES.find((t) => t.value === violation.violation_type)
@@ -701,8 +702,8 @@ export default function ViolationsPage() {
                   </div>
                   <div>
                     <label className="text-muted-foreground text-sm">Severidade</label>
-                    <Badge className={severityColors[selectedViolation.severity]}>
-                      {selectedViolation.severity}
+                    <Badge className={severityClass(selectedViolation.severity)}>
+                      {severityLabel(selectedViolation.severity)}
                     </Badge>
                   </div>
                   <div>

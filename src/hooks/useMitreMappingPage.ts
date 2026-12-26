@@ -4,7 +4,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { queryPresets } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { MitreTechnique } from "@/hooks/useMitreTechniques";
-import { SEVERITY_BADGE_VARIANT, normalizeSeverity } from "@/lib/severity";
+import {
+  SEVERITY_BADGE_VARIANT,
+  normalizeSeverity,
+  type SeverityBadgeVariant,
+} from "@/lib/severity";
 
 /**
  * Classificacao MITRE ATT&CK dos incidentes.
@@ -268,7 +272,7 @@ export function filterMappings(
   });
 }
 
-export function severityVariant(severity: string): "default" | "secondary" | "destructive" {
+export function severityVariant(severity: string): SeverityBadgeVariant {
   return SEVERITY_BADGE_VARIANT[normalizeSeverity(severity) ?? "low"];
 }
 

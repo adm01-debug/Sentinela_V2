@@ -45,6 +45,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { SEVERITY_BADGE_VARIANT, normalizeSeverity } from "@/lib/severity";
 import {
   Table,
   TableBody,
