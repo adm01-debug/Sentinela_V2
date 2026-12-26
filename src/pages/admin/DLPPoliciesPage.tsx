@@ -302,20 +302,22 @@ export default function DLPPoliciesPage() {
               </div>
 
               <div className="flex items-center gap-6">
-                <label className="flex items-center gap-2 text-sm">
+                <span className="flex items-center gap-2 text-sm">
                   <Switch
+                    id="scope-clipboard"
                     checked={form.scope_clipboard}
                     onCheckedChange={(v) => setForm({ ...form, scope_clipboard: v })}
                   />
-                  Clipboard
-                </label>
-                <label className="flex items-center gap-2 text-sm">
+                  <label htmlFor="scope-clipboard">Clipboard</label>
+                </span>
+                <span className="flex items-center gap-2 text-sm">
                   <Switch
+                    id="scope-screenshot"
                     checked={form.scope_screenshot}
                     onCheckedChange={(v) => setForm({ ...form, scope_screenshot: v })}
                   />
-                  Screenshot
-                </label>
+                  <label htmlFor="scope-screenshot">Screenshot</label>
+                </span>
               </div>
 
               <div>
@@ -393,7 +395,7 @@ export default function DLPPoliciesPage() {
             </div>
           ) : policies.length === 0 ? (
             <p className="text-muted-foreground py-8 text-center text-sm">
-              Nenhuma política criada. Clique em "Nova política" para começar.
+              Nenhuma política criada. Clique em &quot;Nova política&quot; para começar.
             </p>
           ) : (
             <Table>
