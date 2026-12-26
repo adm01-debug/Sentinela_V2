@@ -721,10 +721,6 @@
       "sha256": "b085aa08697c7591370e45bc317bf7c2fae25f68b2541c14cda89be3d4bc11b4"
     },
     {
-      "path": "src/pages/GeofenceViolationsPage.tsx",
-      "sha256": "bcb34fadb6fea84e886eca731bfd75cd82237c3a0941d5f23668d9cca93467d3"
-    },
-    {
       "path": "src/pages/MonitoringPage.tsx",
       "sha256": "dd354e88a81dfd687be409dbaef91590481d3d54d5af0007d72cce5eb45faa36"
     },
@@ -746,7 +742,7 @@
     },
     {
       "path": "src/pages/ViolationsPage.tsx",
-      "sha256": "5778c0f156d5a9a635c5912a1d743a2ab412e56ed3718c26f39277e4d8bcbc88"
+      "sha256": "744c24135c565a702f0cb4ebac77c115b8aeb0699f9f18317a82952224a3aedf"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -6313,90 +6309,6 @@
       "contextHash": "29ed0a8d456837a7f69e6c4d120c0e33fcd387a85656713be19deaf740e81ded"
     },
     {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 124,
-      "column": 15,
-      "endLine": 124,
-      "endColumn": 76,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "0eee95a4e9d704946cb3d8144f722a862cd4296f66ee7bc4ba6947dc253d1448",
-      "lineHash": "68e2c3392fe20bc42ce5160db162082583a9a4563120a0e919f09de3e7939056",
-      "contextHash": "4e5f4ceb5ce2e843ba6fa9cf5f0f7fdf8b7fa5f88312457c951b856118ad470c"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 136,
-      "column": 15,
-      "endLine": 136,
-      "endColumn": 76,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "0eee95a4e9d704946cb3d8144f722a862cd4296f66ee7bc4ba6947dc253d1448",
-      "lineHash": "9facdc80422bb64c84afdf96f2459e0a24c79ac35742542a68962fed543bc01c",
-      "contextHash": "56349e8a40b17ceaf7bbe2bcaacd3aef3f8b8c261e62ef9fc454af8481a0517a"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 148,
-      "column": 15,
-      "endLine": 148,
-      "endColumn": 76,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "0eee95a4e9d704946cb3d8144f722a862cd4296f66ee7bc4ba6947dc253d1448",
-      "lineHash": "133159d0217c9ed345cd2ee63f11cccfddd1c24dd1f8a381a5d3abe628e21ac9",
-      "contextHash": "ca70d1951291c68060920fe42efad63bca8b16e911c490115a3531628aca6acb"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 24,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/layout/PageHeader`",
-      "spanHash": "03702b1a4b94ff18d39983182cda477720d3724868acdb3945fce215128ba30b",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "d79b801ee4d324129d2bb1bf998cbc0361e301d1ad6945dd2c9c1507ea43c2b8"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 26,
-      "column": 1,
-      "endLine": 26,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/layout/PageHeader`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "9cd67091a07c8b975089dc35a5142b9b67e642ef9c2184eec796075d24653578"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 27,
-      "column": 1,
-      "endLine": 27,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/layout/PageHeader`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "48e1d0e23ffb9035c7eda47e04de3ed7ed9d34c4d8b0aae35f5f5d34554495f9"
-    },
-    {
       "file": "src/pages/MonitoringPage.tsx",
       "line": 246,
       "column": 15,
@@ -6608,9 +6520,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 696,
+      "line": 705,
       "column": 21,
-      "endLine": 696,
+      "endLine": 705,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6622,9 +6534,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 700,
+      "line": 709,
       "column": 21,
-      "endLine": 700,
+      "endLine": 709,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6633,20 +6545,6 @@
       "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
       "lineHash": "f29147e008eb728e888fc9cd3c46b6ae2aea5d0e8da819e286ccb63e530a7f2e",
       "contextHash": "bcecdf33dcf55bea1488912dc819db1c10d4fe2f2610eb330a03c8171289d7ac"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 706,
-      "column": 21,
-      "endLine": 706,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "5c1fe95ceccf70ebc5d620668c67bd3dc3dffe99d03e3a6f64c1a554d1ec84bb",
-      "contextHash": "16b2f77047a8a4744da4ae932248f102a7c164a6d9a119bf537340d8e6eb939d"
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
@@ -6659,14 +6557,28 @@
       "messageId": null,
       "message": "A form label must be associated with a control.",
       "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
+      "lineHash": "5c1fe95ceccf70ebc5d620668c67bd3dc3dffe99d03e3a6f64c1a554d1ec84bb",
+      "contextHash": "16b2f77047a8a4744da4ae932248f102a7c164a6d9a119bf537340d8e6eb939d"
+    },
+    {
+      "file": "src/pages/ViolationsPage.tsx",
+      "line": 724,
+      "column": 21,
+      "endLine": 724,
+      "endColumn": 70,
+      "severity": 2,
+      "ruleId": "jsx-a11y/label-has-associated-control",
+      "messageId": null,
+      "message": "A form label must be associated with a control.",
+      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
       "lineHash": "fe7f6bb354289ef1ad80fd50e967163140419048d6f0559a49b5d8e86a955f29",
       "contextHash": "73df05749b2a906100914e09662d006524bcb5f4b77ba3fddfc93239e091932d"
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 722,
+      "line": 731,
       "column": 21,
-      "endLine": 722,
+      "endLine": 731,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6678,9 +6590,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 730,
+      "line": 739,
       "column": 21,
-      "endLine": 730,
+      "endLine": 739,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6692,9 +6604,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 735,
+      "line": 744,
       "column": 23,
-      "endLine": 735,
+      "endLine": 744,
       "endColumn": 72,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
