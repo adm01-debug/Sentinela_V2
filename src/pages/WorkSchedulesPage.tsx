@@ -93,6 +93,7 @@ export default function WorkSchedulesPage() {
     overtimeUnderReview,
     isSavingSchedule,
     isAssigningSchedule,
+    isDeletingSchedule,
     openCreateScheduleDialog,
     openEditScheduleDialog,
     openDeleteDialog,

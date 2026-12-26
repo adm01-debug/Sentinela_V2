@@ -353,8 +353,7 @@ export function useWorkSchedulesPage() {
   // Escritas em andamento (para travar botões e evitar envio duplicado)
   const isReviewingOvertime = reviewOvertimeMutation.isPending;
   const overtimeUnderReview = reviewOvertimeMutation.variables?.id ?? null;
-  const isSavingSchedule =
-    createScheduleMutation.isPending || updateScheduleMutation.isPending;
+  const isSavingSchedule = createScheduleMutation.isPending || updateScheduleMutation.isPending;
   const isAssigningSchedule = assignMutation.isPending;
   const isDeletingSchedule = deleteScheduleMutation.isPending;
 
