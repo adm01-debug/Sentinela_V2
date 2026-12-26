@@ -11,6 +11,16 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/EmptyState";
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -68,6 +78,11 @@ export default function FinopsPage() {
   const [newRegion, setNewRegion] = useState<string>("");
   const [newBucket, setNewBucket] = useState<string>("__all__");
   const [newIsDefault, setNewIsDefault] = useState(true);
+  const [confirmar, setConfirmar] = useState<
+    | { tipo: "regiao"; id: string; nome: string }
+    | { tipo: "mes"; empresa: string; periodo: string }
+    | null
+  >(null);
   const colors = useChartColors();
 
   const companiesQuery = useQuery({
@@ -247,7 +262,13 @@ export default function FinopsPage() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => removeRegion.mutate(r.id)}
+                        onClick={() =>
+                          setConfirmar({
+                            tipo: "regiao",
+                            id: r.id,
+                            nome: regionName(r.region_code),
+                          })
+                        }
                         aria-label={`Remover região ${regionName(r.region_code)}`}
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -301,7 +322,13 @@ export default function FinopsPage() {
             <div className="flex items-end">
               <Button
                 variant="outline"
-                onClick={() => closePeriod.mutate()}
+                onClick={() =>
+                  setConfirmar({
+                    tipo: "mes",
+                    empresa: companies.find((c) => c.id === companyId)?.name ?? "empresa",
+                    periodo: `${from} a ${to}`,
+                  })
+                }
                 disabled={closePeriod.isPending}
               >
                 Fechar o mês
@@ -439,6 +466,41 @@ export default function FinopsPage() {
       </Card>
 
       <RecordingStorageCostCard />
+
+      <AlertDialog
+        open={confirmar !== null}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConfirmar(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {confirmar?.tipo === "regiao"
+                ? `Excluir região ${confirmar.nome}?`
+                : `Fechar o mês de ${confirmar?.tipo === "mes" ? confirmar.empresa : ""}?`}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {confirmar?.tipo === "regiao"
+                ? "A empresa volta a usar a região padrão para onde estão os dados dela. Registros que apontavam para esta região deixam de ser contabilizados nela."
+                : `O período de ${confirmar?.tipo === "mes" ? confirmar.periodo : ""} é fechado e vira histórico de custo. Depois de fechado o período não é recalculado.`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (confirmar?.tipo === "regiao") removeRegion.mutate(confirmar.id);
+                else if (confirmar?.tipo === "mes") closePeriod.mutate();
+                setConfirmar(null);
+              }}
+            >
+              {confirmar?.tipo === "regiao" ? "Excluir" : "Fechar o mês"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

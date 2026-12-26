@@ -83,6 +83,7 @@ export function useFocusTime(companyId: string | null, day: string) {
   });
 
   const saveSettings = useMutation({
+    meta: { silent: true },
     mutationFn: async (input: { minBlock: number; minBreak: number }) => {
       const { error } = await supabase.from("focus_settings").upsert(
         {
