@@ -220,6 +220,49 @@ export default function MonitoringPage() {
       </div>
 
       <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
+        {/* Filters */}
+        <div className="flex flex-wrap gap-2">
+          <div className="relative min-w-[200px] flex-1">
+            <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+            <Input
+              placeholder="Buscar funcionário..."
+              className="h-9 pl-9"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="h-9 w-[140px]">
+              <SelectValue placeholder="Status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos</SelectItem>
+              <SelectItem value="online">Online</SelectItem>
+              <SelectItem value="idle">Ocioso</SelectItem>
+              <SelectItem value="busy">Ocupado</SelectItem>
+              <SelectItem value="offline">Offline</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={departmentFilter} onValueChange={setDepartmentFilter}>
+            <SelectTrigger className="h-9 w-[180px]">
+              <SelectValue placeholder="Departamento" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos</SelectItem>
+              {(departments as string[]).map((d) => (
+                <SelectItem key={d} value={d}>
+                  {d}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <CollapsibleTrigger asChild>
+            <Button variant="outline" size="sm" className="h-9">
+              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
+            </Button>
+          </CollapsibleTrigger>
+        </div>
+
         <CollapsibleContent className="space-y-4">
           <OcrTelemetriaCard />
 
@@ -313,49 +356,6 @@ export default function MonitoringPage() {
           </div>
         </CollapsibleContent>
       </Collapsible>
-
-      {/* Filters */}
-      <div className="flex flex-wrap gap-2">
-        <div className="relative min-w-[200px] flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-          <Input
-            placeholder="Buscar funcionário..."
-            className="h-9 pl-9"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
-        <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="h-9 w-[140px]">
-            <SelectValue placeholder="Status" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Todos</SelectItem>
-            <SelectItem value="online">Online</SelectItem>
-            <SelectItem value="idle">Ocioso</SelectItem>
-            <SelectItem value="busy">Ocupado</SelectItem>
-            <SelectItem value="offline">Offline</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select value={departmentFilter} onValueChange={setDepartmentFilter}>
-          <SelectTrigger className="h-9 w-[180px]">
-            <SelectValue placeholder="Departamento" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Todos</SelectItem>
-            {(departments as string[]).map((d) => (
-              <SelectItem key={d} value={d}>
-                {d}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <CollapsibleTrigger asChild>
-          <Button variant="outline" size="sm" className="h-9">
-            <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
-          </Button>
-        </CollapsibleTrigger>
-      </div>
 
       {/* Employee Grid/List */}
       {employees.length === 0 ? (
