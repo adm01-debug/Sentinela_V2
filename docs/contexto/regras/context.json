@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c06f8ce8eea1941e1b9483f209d9dd058e04f7d2",
+  "sha": "477d2f0aec7262632f949727a712333d5009a7bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-25 22:28 UTC",
+  "generated_at": "2026-12-26 03:14 UTC",
   "files_total": 2499,
   "code_files": 1844,
-  "code_lines": 274303
+  "code_lines": 274479
  },
  "version": "1.3.2",
- "facts_hash": "cdcf1326521de1d2",
+ "facts_hash": "281d1192c2fbf24c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33807,7 +33807,7 @@
      "get_user_permissions",
      "has_permission"
     ],
-    "deps_count": 27
+    "deps_count": 26
    },
    {
     "path": "",
@@ -34288,7 +34288,7 @@
      "summarize-activity"
     ],
     "rpc_transitive": [],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "ROUTES.ADMIN_DEPARTMENTS",
@@ -34335,7 +34335,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "ROUTES.ANALYTICS",
@@ -34428,7 +34428,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "ROUTES.EMPLOYEE_CREATE",
@@ -39100,7 +39100,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 240,
+   "lines": 250,
    "tables": [],
    "exports": [
     "playwright.config.ts: defineConfig",
@@ -39630,7 +39630,7 @@
   {
    "module": "src/components",
    "files": 264,
-   "lines": 37048,
+   "lines": 37074,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -39691,11 +39691,11 @@
    ],
    "docs": [
     "LanguageSwitcher.tsx: Troca o idioma da interface. `src/i18n/index.ts` ja carregava os 6 bundles de `src/i18n/locales/` e expunha `SUPPORTED_LANGUAGES`, `changeLanguage` e `getCurrentLanguage`, mas nenhum componente chamava: o app ficava preso no idioma inicial (`pt-BR`, ou o que estivesse em `localStorage`), sem como tr …",
-    "PageHeader.tsx: Re-export PageHeader from layout for backward compatibility",
     "format.ts: Formatação compartilhada dos painéis de transferência de arquivos.",
     "MFAStatusTab.tsx: ============================================================ MFA Status Tab ============================================================",
     "SecurityAlertsTab.tsx: ============================================================ Security Alerts Tab ============================================================",
-    "SecurityScoreCard.tsx: ============================================================ Security Score Card - Header component for UnifiedSecurityPanel ============================================================"
+    "SecurityScoreCard.tsx: ============================================================ Security Score Card - Header component for UnifiedSecurityPanel ============================================================",
+    "SessionHistoryTab.tsx: ============================================================ Security Session History Tab ============================================================"
    ],
    "deps": [
     "@radix-ui/react-alert-dialog",
@@ -39779,7 +39779,6 @@
     "src/components/NetworkStatusBanner.tsx",
     "src/components/OcrTelemetriaCard.tsx",
     "src/components/PWAInstallPrompt.tsx",
-    "src/components/PageHeader.tsx",
     "src/components/PageTransition.tsx",
     "src/components/PolicyAcknowledgmentDialog.tsx",
     "src/components/PolicyGate.tsx",
@@ -39816,7 +39815,8 @@
     "src/components/admin/SlackIntegrationsCard.tsx",
     "src/components/admin/SlackUptimeHistoryCard.tsx",
     "src/components/admin/SlackWebhookMttrCard.tsx",
-    "src/components/admin/telemetry/TelemetryCharts.tsx"
+    "src/components/admin/telemetry/TelemetryCharts.tsx",
+    "src/components/analytics/ProductivityComparison.tsx"
    ]
   },
   {
@@ -40387,7 +40387,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 39217,
+   "lines": 39357,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -68938,7 +68938,7 @@
     "file": "src/components/security/IPWhitelistManager.tsx",
     "name": "validateForm",
     "params": "",
-    "body": "const errors: Record<string, string> = {}; if (!formData.ip_address.trim()) { errors.ip_address = 'IP é obrigatório'; } else if (!isValidIP(formData.ip_address)) { errors.ip_address = 'IP inválido. Use IPv4, IPv6 ou notação CIDR.'; } else { // Duplicata (ignora o registro sendo editado) const duplicate = whitelistedIPs.some( (ip) => ip.ip_address === formData.ip_address.trim() && ip.id !== editingIP?.id, ); if (duplicate) errors.ip_address = 'Este IP já está na whitelist.'; } setFormErrors(error …"
+    "body": "const errors: Record<string, string> = {}; if (!formData.ip_address.trim()) { errors.ip_address = \"IP é obrigatório\"; } else if (!isValidIP(formData.ip_address)) { errors.ip_address = \"IP inválido. Use IPv4, IPv6 ou notação CIDR.\"; } else { // Duplicata (ignora o registro sendo editado) const duplicate = whitelistedIPs.some( (ip) => ip.ip_address === formData.ip_address.trim() && ip.id !== editingIP?.id ); if (duplicate) errors.ip_address = \"Este IP já está na whitelist.\"; } setFormErrors(errors …"
    },
    {
     "file": "src/components/security/SecurityScoreCard.tsx",
@@ -69778,7 +69778,7 @@
    },
    {
     "file": "src/pages/ActivitiesPage.tsx",
-    "line": "startDate: format(subDays(new Date(), 7), 'yyyy-MM-dd'),"
+    "line": "startDate: format(subDays(new Date(), 7), \"yyyy-MM-dd\"),"
    },
    {
     "file": "src/pages/AdminTelemetriaPage.tsx",
@@ -71119,6 +71119,26 @@
    {
     "file": "src/components/ui/__tests__/button-loading.test.tsx",
     "name": "%s nao usa Loader2 dentro de botao (%s)"
+   },
+   {
+    "file": "src/components/ui/__tests__/input.test.tsx",
+    "name": "Input"
+   },
+   {
+    "file": "src/components/ui/__tests__/input.test.tsx",
+    "name": "guarda tudo o que se digita mesmo sem controlled value"
+   },
+   {
+    "file": "src/components/ui/__tests__/input.test.tsx",
+    "name": "mantém a digitação com register(), que devolve nome, ref, onChange e onBlur"
+   },
+   {
+    "file": "src/components/ui/__tests__/input.test.tsx",
+    "name": "usa o value da tela quando informado"
+   },
+   {
+    "file": "src/components/ui/__tests__/input.test.tsx",
+    "name": "esvazia o campo pelo X quando não há value da tela"
    },
    {
     "file": "src/components/ui/__tests__/loading-exports.test.tsx",
@@ -99084,7 +99104,7 @@
   },
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 76,
+   "lines": 86,
    "rule_comments": [
     "no-undef é ruído em TypeScript: o compilador já cobre isso, e a regra"
    ],
@@ -103359,7 +103379,7 @@
   },
   "src/components/ActivityTable.tsx": {
    "path": "src/components/ActivityTable.tsx",
-   "lines": 60,
+   "lines": 74,
    "exports": [
     "const ActivityTable"
    ]
@@ -103390,7 +103410,7 @@
   },
   "src/components/AlertList.tsx": {
    "path": "src/components/AlertList.tsx",
-   "lines": 63,
+   "lines": 68,
    "exports": [
     "const AlertList"
    ]
@@ -103849,11 +103869,6 @@
     "setTimeout(() => { setShowPrompt(true); }, 30000);"
    ]
   },
-  "src/components/PageHeader.tsx": {
-   "path": "src/components/PageHeader.tsx",
-   "lines": 3,
-   "doc": "Re-export PageHeader from layout for backward compatibility"
-  },
   "src/components/PageTransition.tsx": {
    "path": "src/components/PageTransition.tsx",
    "lines": 29,
@@ -104152,7 +104167,7 @@
   },
   "src/components/ViolationsDrilldownDialog.tsx": {
    "path": "src/components/ViolationsDrilldownDialog.tsx",
-   "lines": 319,
+   "lines": 313,
    "exports": [
     "interface DrilldownDateRange",
     "function ViolationsDrilldownDialog"
@@ -104582,7 +104597,7 @@
   },
   "src/components/admin/SlackWebhookMttrCard.tsx": {
    "path": "src/components/admin/SlackWebhookMttrCard.tsx",
-   "lines": 177,
+   "lines": 183,
    "exports": [
     "function SlackWebhookMttrCard"
    ],
@@ -105119,7 +105134,7 @@
   },
   "src/components/employees/EmployeeFilters.tsx": {
    "path": "src/components/employees/EmployeeFilters.tsx",
-   "lines": 99,
+   "lines": 109,
    "exports": [
     "const EmployeeFilters"
    ]
@@ -105149,7 +105164,7 @@
   },
   "src/components/employees/EmployeeStatsCards.tsx": {
    "path": "src/components/employees/EmployeeStatsCards.tsx",
-   "lines": 82,
+   "lines": 80,
    "exports": [
     "const EmployeeStatsCards"
    ]
@@ -105217,7 +105232,7 @@
   },
   "src/components/file-transfers/FileTransferTable.tsx": {
    "path": "src/components/file-transfers/FileTransferTable.tsx",
-   "lines": 189,
+   "lines": 194,
    "exports": [
     "interface FileTransferTableProps",
     "function FileTransferTable"
@@ -105441,14 +105456,14 @@
   },
   "src/components/layout/PageHeader.tsx": {
    "path": "src/components/layout/PageHeader.tsx",
-   "lines": 41,
+   "lines": 39,
    "exports": [
     "function PageHeader"
    ]
   },
   "src/components/layout/PageLayout.tsx": {
    "path": "src/components/layout/PageLayout.tsx",
-   "lines": 196,
+   "lines": 141,
    "exports": [
     "const PageLayout",
     "const PageSection",
@@ -105770,7 +105785,7 @@
   },
   "src/components/security/IPWhitelistManager.tsx": {
    "path": "src/components/security/IPWhitelistManager.tsx",
-   "lines": 582,
+   "lines": 589,
    "exports": [
     "function IPWhitelistManager"
    ],
@@ -105787,7 +105802,7 @@
     {
      "name": "validateForm",
      "params": "",
-     "body": "const errors: Record<string, string> = {}; if (!formData.ip_address.trim()) { errors.ip_address = 'IP é obrigatório'; } else if (!isValidIP(formData.ip_address)) { errors.ip_address = 'IP inválido. Use IPv4, IPv6 ou notação CIDR.'; } else { // Duplicata (ignora o registro sendo editado) const duplicate = whitelistedIPs.some( (ip) => ip.ip_address === formData.ip_address.trim() && ip.id !== editingIP?.id, ); if (duplicate) errors.ip_address = 'Este IP já está na whitelist.'; } setFormErrors(error …"
+     "body": "const errors: Record<string, string> = {}; if (!formData.ip_address.trim()) { errors.ip_address = \"IP é obrigatório\"; } else if (!isValidIP(formData.ip_address)) { errors.ip_address = \"IP inválido. Use IPv4, IPv6 ou notação CIDR.\"; } else { // Duplicata (ignora o registro sendo editado) const duplicate = whitelistedIPs.some( (ip) => ip.ip_address === formData.ip_address.trim() && ip.id !== editingIP?.id ); if (duplicate) errors.ip_address = \"Este IP já está na whitelist.\"; } setFormErrors(errors …"
     }
    ]
   },
@@ -106309,11 +106324,10 @@
   },
   "src/components/ui/Headers.tsx": {
    "path": "src/components/ui/Headers.tsx",
-   "lines": 268,
+   "lines": 218,
    "exports": [
     "interface BreadcrumbItem",
     "function Breadcrumb",
-    "function PageHeader",
     "function SectionHeader",
     "function CardHeader",
     "function Divider"
@@ -106568,7 +106582,7 @@
   },
   "src/components/ui/input.tsx": {
    "path": "src/components/ui/input.tsx",
-   "lines": 184,
+   "lines": 201,
    "exports": [
     "interface InputProps"
    ],
@@ -106683,7 +106697,7 @@
   },
   "src/components/ui/table.tsx": {
    "path": "src/components/ui/table.tsx",
-   "lines": 77
+   "lines": 106
   },
   "src/components/ui/tabs.tsx": {
    "path": "src/components/ui/tabs.tsx",
@@ -106736,6 +106750,18 @@
     "paginas sem spinner montado a mao no botao",
     "%s importa o spinner do ui (%s)",
     "%s nao usa Loader2 dentro de botao (%s)"
+   ]
+  },
+  "src/components/ui/__tests__/input.test.tsx": {
+   "path": "src/components/ui/__tests__/input.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "tests": [
+    "Input",
+    "guarda tudo o que se digita mesmo sem controlled value",
+    "mantém a digitação com register(), que devolve nome, ref, onChange e onBlur",
+    "usa o value da tela quando informado",
+    "esvazia o campo pelo X quando não há value da tela"
    ]
   },
   "src/components/ui/__tests__/loading-exports.test.tsx": {
@@ -118547,12 +118573,12 @@
   },
   "src/pages/ActivitiesPage.tsx": {
    "path": "src/pages/ActivitiesPage.tsx",
-   "lines": 99,
+   "lines": 115,
    "exports": [
     "const ActivitiesPage"
    ],
    "temporal": [
-    "startDate: format(subDays(new Date(), 7), 'yyyy-MM-dd'),"
+    "startDate: format(subDays(new Date(), 7), \"yyyy-MM-dd\"),"
    ]
   },
   "src/pages/ActivityDetailPage.tsx": {
@@ -118655,7 +118681,7 @@
   },
   "src/pages/AlertsPage.tsx": {
    "path": "src/pages/AlertsPage.tsx",
-   "lines": 132,
+   "lines": 146,
    "exports": [
     "const AlertsPage"
    ]
@@ -119107,7 +119133,7 @@
   },
   "src/pages/EmployeesPage.tsx": {
    "path": "src/pages/EmployeesPage.tsx",
-   "lines": 250,
+   "lines": 287,
    "exports": [
     "const EmployeesPage"
    ],
@@ -120123,7 +120149,7 @@
   },
   "src/pages/ViolationDetailPage.tsx": {
    "path": "src/pages/ViolationDetailPage.tsx",
-   "lines": 296,
+   "lines": 303,
    "exports": [
     "function ViolationDetailPage"
    ],
@@ -120157,7 +120183,7 @@
   },
   "src/pages/ViolationsPage.tsx": {
    "path": "src/pages/ViolationsPage.tsx",
-   "lines": 857,
+   "lines": 893,
    "exports": [
     "function ViolationsPage"
    ],
@@ -120309,7 +120335,7 @@
   },
   "src/pages/__tests__/Employees.test.tsx": {
    "path": "src/pages/__tests__/Employees.test.tsx",
-   "lines": 182,
+   "lines": 185,
    "is_test": true,
    "tests": [
     "EmployeesPage",
@@ -120322,7 +120348,7 @@
   },
   "src/pages/__tests__/ForgotPassword.test.tsx": {
    "path": "src/pages/__tests__/ForgotPassword.test.tsx",
-   "lines": 77,
+   "lines": 84,
    "is_test": true,
    "tests": [
     "ForgotPasswordPage",
@@ -120892,7 +120918,7 @@
   },
   "src/pages/admin/FocusTimePage.tsx": {
    "path": "src/pages/admin/FocusTimePage.tsx",
-   "lines": 288,
+   "lines": 304,
    "exports": [
     "function FocusTimePage"
    ],
@@ -121395,7 +121421,7 @@
   },
   "src/pages/admin/SIEMPage.tsx": {
    "path": "src/pages/admin/SIEMPage.tsx",
-   "lines": 708,
+   "lines": 712,
    "exports": [
     "function SIEMPage"
    ],
@@ -140730,10 +140756,166 @@
   }
  },
  "git": {
-  "sha": "c06f8ce8eea1941e1b9483f209d9dd058e04f7d2",
+  "sha": "477d2f0aec7262632f949727a712333d5009a7bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "477d2f0ae",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(docs): marca E070 a E074 como concluidas no plano de 150 etapas (#903)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
+   {
+    "sha": "4fe8e55ae",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(atividades): E074 - tabela sobe, graficos recolhidos e cada linha mostra data e funcionario (#902)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/ActivityTable.tsx",
+     "src/pages/ActivitiesPage.tsx"
+    ]
+   },
+   {
+    "sha": "031fd118d",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(violacoes): E073 - acoes no topo e comentarios na coluna vazia do detalhe (#901)",
+    "files": [
+     "src/pages/ViolationDetailPage.tsx"
+    ]
+   },
+   {
+    "sha": "8c06b5907",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(violacoes): botao Atualizar na tela no lugar do puxar-para-atualizar (#900)",
+    "files": [
+     "src/pages/ViolationsPage.tsx"
+    ]
+   },
+   {
+    "sha": "84f2de5d9",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "revert: desfaz commit acidental direto na main (troca de PullToRefresh por Atualizar)",
+    "files": [
+     "src/pages/ViolationsPage.tsx"
+    ]
+   },
+   {
+    "sha": "8ec264c09",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(violacoes): botao Atualizar na tela no lugar do puxar-para-atualizar",
+    "files": [
+     "src/pages/ViolationsPage.tsx"
+    ]
+   },
+   {
+    "sha": "f5fbe09dd",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(violacoes): E072 - indicadores compactos e graficos recolhidos na primeira tela (#899)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "src/pages/ViolationsPage.tsx"
+    ]
+   },
+   {
+    "sha": "ed3fa81ad",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(alertas): oito alertas cabem na primeira tela e graficos recolhidos (E071) (#898)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/AlertList.tsx",
+     "src/pages/AlertsPage.tsx"
+    ]
+   },
+   {
+    "sha": "3425e3ec6",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(funcionarios): lista de funcionarios cabe na primeira tela (E070) (#897)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/employees/EmployeeFilters.tsx",
+     "src/components/employees/EmployeeStatsCards.tsx",
+     "src/components/employees/EmployeeTable.tsx",
+     "src/pages/EmployeesPage.tsx",
+     "src/pages/__tests__/Employees.test.tsx"
+    ]
+   },
+   {
+    "sha": "c8923f4b9",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(design): tabelas compactas, cabecalho preso e numeros a direita (E051) (#894)",
+    "files": [
+     "eslint.config.js",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/ActivityTable.tsx",
+     "src/components/ViolationsDrilldownDialog.tsx",
+     "src/components/admin/SlackWebhookMttrCard.tsx",
+     "src/components/file-transfers/FileTransferTable.tsx",
+     "src/components/security/IPWhitelistManager.tsx",
+     "src/components/ui/table.tsx",
+     "src/pages/FontesSincronizacaoPage.tsx",
+     "src/pages/admin/DLPRedactionLogPage.tsx",
+     "src/pages/admin/DlpFingerprintsPage.tsx",
+     "src/pages/admin/EdgeFunctionDashboard.tsx",
+     "src/pages/admin/FocusTimePage.tsx",
+     "src/pages/admin/MobileMonitoringPage.tsx",
+     "src/pages/admin/SIEMPage.tsx"
+    ]
+   },
+   {
+    "sha": "30a61d355",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(ui): campo de texto deixa de apagar o que se digita e Tempo de Foco aceita rascunho (#896)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/ui/__tests__/input.test.tsx",
+     "src/components/ui/input.tsx",
+     "src/pages/__tests__/ForgotPassword.test.tsx",
+     "src/pages/admin/FocusTimePage.tsx"
+    ]
+   },
+   {
+    "sha": "03d7ddc13",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(design): tons de leitura com contraste 4.5:1 para verde, ambar, azul, vermelho e indigo (E039) (#892)",
+    "files": [
+     "src/index.css"
+    ]
+   },
+   {
+    "sha": "11a4042cb",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(header): um unico cabecalho de pagina (E052) (#895)",
+    "files": [
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/PageHeader.tsx",
+     "src/components/layout/PageHeader.tsx",
+     "src/components/layout/PageLayout.tsx",
+     "src/components/ui/Headers.tsx",
+     "src/pages/RolesPage.tsx"
+    ]
+   },
    {
     "sha": "c06f8ce8e",
     "date": "2026-12-25",
@@ -140956,789 +141138,55 @@
      "supabase/functions/_shared/sentiment_test.ts",
      "supabase/migrations/20261223180000_sentimento_colaboracao.sql"
     ]
-   },
-   {
-    "sha": "5fbe69ee3",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(rh): coaching com nudges a partir do que o sistema ja mede (#863)",
-    "files": [
-     "src/components/AppSidebar.tsx",
-     "src/config/edge-functions.ts",
-     "src/constants/routes.ts",
-     "src/hooks/useCoachingNudges.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/admin/CoachingNudgesPage.tsx",
-     "src/routes/AppRoutes.tsx",
-     "src/test/coaching-nudges-wiring.test.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/coaching.ts",
-     "supabase/functions/_shared/coaching_test.ts",
-     "supabase/functions/coaching-nudge/index.ts",
-     "supabase/migrations/20261223160000_coaching_nudges.sql"
-    ]
-   },
-   {
-    "sha": "ce01a6067",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): mineracao de integracoes sem ler conteudo (#861)",
-    "files": [
-     "docs/GAP_ANALYSIS_ENTERPRISE.md",
-     "scripts/ci/edge-gate-baseline.json",
-     "src/components/AppSidebar.tsx",
-     "src/config/edge-functions.ts",
-     "src/constants/routes.ts",
-     "src/hooks/useIntegrationMining.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/admin/IntegrationMiningPage.tsx",
-     "src/routes/AppRoutes.tsx",
-     "src/test/integration-mining-wiring.test.ts",
-     "supabase/config.toml",
-     "supabase/functions/ingest-collaboration-event/collaborationEventRules.ts",
-     "supabase/functions/ingest-collaboration-event/collaborationEventRules_test.ts",
-     "supabase/functions/ingest-collaboration-event/index.ts",
-     "supabase/migrations/20261223140000_integration_mining.sql"
-    ]
-   },
-   {
-    "sha": "c8a27670b",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): playbook SOAR responde a violacao de severidade alta (#859)",
-    "files": [
-     "docs/GAP_ANALYSIS_ENTERPRISE.md",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/AttritionRiskCard.tsx",
-     "src/components/BehaviorPatternsPanel.tsx",
-     "src/components/__tests__/BehaviorPatternsPanel.test.tsx",
-     "src/hooks/useBehaviorPatterns.ts",
-     "supabase/functions/_shared/attrition.ts",
-     "supabase/functions/_shared/attrition_test.ts",
-     "supabase/functions/_shared/responsePlaybook.ts",
-     "supabase/functions/_shared/responsePlaybook_test.ts",
-     "supabase/functions/behavior-pattern/index.ts",
-     "supabase/functions/process-violation-alert/index.ts",
-     "supabase/migrations/20261222220000_risco_de_saida_snapshots.sql"
-    ]
-   },
-   {
-    "sha": "ae3aae552",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(ci): encolhe os baselines de lint e de orfaos (#878)",
-    "files": [
-     "docs/auditoria/orfaos-decisoes-2026-12-24.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/orphan-baseline.json"
-    ]
-   },
-   {
-    "sha": "94b2e928e",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): parecer tecnico das PRs bloqueadas por DDL (#877)",
-    "files": [
-     "docs/auditoria/prs-bloqueadas-ddl.md"
-    ]
-   },
-   {
-    "sha": "68a9cd4b9",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(flags): runtime aceita qualquer flag e normaliza camelCase (#876)",
-    "files": [
-     "scripts/ci/prettier-baseline.json",
-     "src/components/LiveViewCard.tsx",
-     "src/lib/feature-flags/exports.ts",
-     "src/lib/feature-flags/index.ts",
-     "src/lib/feature-flags/provider.tsx",
-     "src/lib/feature-flags/runtime.test.ts",
-     "src/pages/__tests__/Monitoring.test.tsx",
-     "src/test/expanded-validation.test.ts",
-     "src/test/live-view-card.test.tsx"
-    ]
-   },
-   {
-    "sha": "2108a2859",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(contexto): resgata o indice de contexto para agentes de IA (547 arquivos orfaos) (#875)",
-    "files": [
-     ".prettierignore",
-     "docs/contexto/00-INDEX.md",
-     "docs/contexto/codigo/INDEX.md",
-     "docs/contexto/codigo/banco.json",
-     "docs/contexto/codigo/baseline.json",
-     "docs/contexto/codigo/componentes.json",
-     "docs/contexto/codigo/convencoes.json",
-     "docs/contexto/codigo/edge-functions.json",
-     "docs/contexto/codigo/ferramentas.json",
-     "docs/contexto/codigo/grafo-arestas.json",
-     "docs/contexto/codigo/grafo-graphify.json",
-     "docs/contexto/codigo/grafo.json",
-     "docs/contexto/codigo/hooks.json",
-     "docs/contexto/codigo/logica.json",
-     "docs/contexto/codigo/manifest.json",
-     "docs/contexto/codigo/modulos.json",
-     "docs/contexto/codigo/rotas.json",
-     "docs/contexto/codigo/scripts.json",
-     "docs/contexto/codigo/testes.json",
-     "docs/contexto/regras/.state.json",
-     "docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md",
-     "docs/contexto/regras/10-ACESSO-E-SEGURANCA.md",
-     "docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md",
-     "docs/contexto/regras/context.json",
-     "docs/contexto/regras/manifest.json",
-     "docs/contexto/regras/manual/README.md",
-     "docs/contexto/regras/manual/TEMPLATE-regras-de-negocio.md",
-     "docs/contexto/supabase/.gitattributes",
-     "docs/contexto/supabase/.supabase-snapshot-output",
-     "docs/contexto/supabase/CHANGELOG.md",
-     "docs/contexto/supabase/README.md",
-     "docs/contexto/supabase/auth.md",
-     "docs/contexto/supabase/cron-runs.md",
-     "docs/contexto/supabase/cron.md",
-     "docs/contexto/supabase/edge-functions.md",
-     "docs/contexto/supabase/edge-functions/acknowledge-violation/README.md",
-     "docs/contexto/supabase/edge-functions/admin-invite-user/README.md",
-     "docs/contexto/supabase/edge-functions/admin-remove-user/README.md",
-     "docs/contexto/supabase/edge-functions/agent-collector/README.md",
-     "docs/contexto/supabase/edge-functions/analyze-activity/README.md",
-     "docs/contexto/supabase/edge-functions/award-gamification-points/README.md",
-     "docs/contexto/supabase/edge-functions/behavior-pattern/README.md",
-     "docs/contexto/supabase/edge-functions/behavioral-baseline-builder/README.md",
-     "docs/contexto/supabase/edge-functions/check-geofence/README.md",
-     "docs/contexto/supabase/edge-functions/data-retention-enforcer/README.md",
-     "docs/contexto/supabase/edge-functions/delete-user-data/README.md",
-     "docs/contexto/supabase/edge-functions/dlp-incident-report/README.md",
-     "docs/contexto/supabase/edge-functions/dlp-policy-sync/README.md",
-     "docs/contexto/supabase/edge-functions/escalate-dispute-sla/README.md",
-     "docs/contexto/supabase/edge-functions/expire-recordings/README.md",
-     "docs/contexto/supabase/edge-functions/export-data/README.md",
-     "docs/contexto/supabase/edge-functions/generate-insights/README.md",
-     "docs/contexto/supabase/edge-functions/generate-report/README.md",
-     "docs/contexto/supabase/edge-functions/get-mapbox-token/README.md",
-     "docs/contexto/supabase/edge-functions/health-check/README.md",
-     "docs/contexto/supabase/edge-functions/ingest-file-transfer/README.md",
-     "docs/contexto/supabase/edge-functions/live-view-agent/README.md",
-     "docs/contexto/supabase/edge-functions/live-view-authorize/README.md",
-     "docs/contexto/supabase/edge-functions/mcp-query/README.md",
-     "docs/contexto/supabase/edge-functions/mobile-collector/README.md",
-     "docs/contexto/supabase/edge-functions/natural-language-query/README.md",
-     "docs/contexto/supabase/edge-functions/notify-dispute-decision/README.md",
-     "docs/contexto/supabase/edge-functions/notify-new-device/README.md",
-     "docs/contexto/supabase/edge-functions/ocr-screenshot/README.md",
-     "docs/contexto/supabase/edge-functions/pending-employee-violations/README.md",
-     "docs/contexto/supabase/edge-functions/predict-anomaly/README.md",
-     "docs/contexto/supabase/edge-functions/process-violation-alert/README.md",
-     "docs/contexto/supabase/edge-functions/rate-limit-logs/README.md",
-     "docs/contexto/supabase/edge-functions/risk-score-calculator/README.md",
-     "docs/contexto/supabase/edge-functions/scim-v2/README.md",
-     "docs/contexto/supabase/edge-functions/send-email-notification/README.md",
-     "docs/contexto/supabase/edge-functions/send-password-reset/README.md",
-     "docs/contexto/supabase/edge-functions/send-push-notification/README.md",
-     "docs/contexto/supabase/edge-functions/send-scheduled-report/README.md",
-     "docs/contexto/supabase/edge-functions/send-slack-notification/README.md",
-     "docs/contexto/supabase/edge-functions/send-webhook/README.md",
-     "docs/contexto/supabase/edge-functions/send-whatsapp/README.md",
-     "docs/contexto/supabase/edge-functions/siem-forwarder/README.md",
-     "docs/contexto/supabase/edge-functions/slack-dlq-bulk-replay/README.md",
-     "docs/contexto/supabase/edge-functions/slack-dlq-replay/README.md",
-     "docs/contexto/supabase/edge-functions/slack-fallback-test/README.md",
-     "docs/contexto/supabase/edge-functions/slack-mttr-monitor/README.md",
-     "docs/contexto/supabase/edge-functions/slack-notify/README.md",
-     "docs/contexto/supabase/edge-functions/slack-weekly-digest/README.md",
-     "docs/contexto/supabase/edge-functions/smart-recommendations/README.md",
-     "docs/contexto/supabase/edge-functions/sso-provision/README.md",
-     "docs/contexto/supabase/edge-functions/summarize-activity/README.md",
-     "docs/contexto/supabase/edge-functions/sync-fonte-externa/README.md",
-     "docs/contexto/supabase/edge-functions/sync-whatsapp-templates/README.md",
-     "docs/contexto/supabase/edge-functions/trend-forecasting/README.md",
-     "docs/contexto/supabase/edge-functions/upload-recording-chunk/README.md",
-     "docs/contexto/supabase/edge-functions/validate-agent-key/README.md",
-     "docs/contexto/supabase/edge-functions/verify-report/README.md",
-     "docs/contexto/supabase/edge-functions/webrtc-ice-config/README.md",
-     "docs/contexto/supabase/errors.md",
-     "docs/contexto/supabase/extensions.md",
-     "docs/contexto/supabase/foreign-servers.md",
-     "docs/contexto/supabase/functions.md",
-     "docs/contexto/supabase/functions/public/aplicar_plano_aprovado__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/assert_company_access__1e3a0e24ae48d77c.sql",
-     "docs/contexto/supabase/functions/public/audit_chain_status__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/audit_log_content__2055897832071127.sql",
-     "docs/contexto/supabase/functions/public/audit_logs_seal__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/audit_logs_worm__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/audit_trigger_func__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/auto_log_activity__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/backup_health__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/benchmark_sector_series__bf0a48cc58e84eed.sql",
-     "docs/contexto/supabase/functions/public/benchmark_sectors__bf0a48cc58e84eed.sql",
-     "docs/contexto/supabase/functions/public/benchmark_settings_for__34ef17a40e0f6220.sql",
-     "docs/contexto/supabase/functions/public/check_rate_limit__527afb0495af32b1.sql",
-     "docs/contexto/supabase/functions/public/cleanup_expired_webauthn_challenges__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/cleanup_old_activity_logs__b5ef0ce6e9ec19be.sql",
-     "docs/contexto/supabase/functions/public/cleanup_old_edge_function_logs__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/cleanup_rate_limit_logs__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/cleanup_slack_dlq_old_items__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/company_plan__1e3a0e24ae48d77c.sql",
-     "docs/contexto/supabase/functions/public/compute_company_finops__72fd94375daa6ebe.sql",
-     "docs/contexto/supabase/functions/public/consume_rate_limit__59554d9984aa5dce.sql",
-     "docs/contexto/supabase/functions/public/create_entity_version__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/create_evidence_export__3081a9d3e8bdbecd.sql",
-     "docs/contexto/supabase/functions/public/create_scim_token__26bf6661939c4412.sql",
-     "docs/contexto/supabase/functions/public/dr_drill_status__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/dr_fill_metrics__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/enqueue_siem_event__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/ensure_single_default_filter__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/evidence_manifest_for__0516c54b9080113e.sql",
-     "docs/contexto/supabase/functions/public/exec_sql__d35b3c66e2867cac.sql",
-     "docs/contexto/supabase/functions/public/fn_vincular_contatos_espelho__aa53b2c72e974f68.sql",
-     "docs/contexto/supabase/functions/public/fn_vincular_tecnicas_espelho__aa53b2c72e974f68.sql",
-     "docs/contexto/supabase/functions/public/focus_blocks_for_day__57bf357737c7ee0e.sql",
-     "docs/contexto/supabase/functions/public/focus_daily_summary__db6538233f95416d.sql",
-     "docs/contexto/supabase/functions/public/focus_thresholds__cead5469e43787f2.sql",
-     "docs/contexto/supabase/functions/public/get_company_finops__72fd94375daa6ebe.sql",
-     "docs/contexto/supabase/functions/public/get_geo_blocking_info__010e8b42aae29cf8.sql",
-     "docs/contexto/supabase/functions/public/get_ip_whitelist_info__aa307ea9f142fcea.sql",
-     "docs/contexto/supabase/functions/public/get_user_company_id__e207a757f8e4efc0.sql",
-     "docs/contexto/supabase/functions/public/get_user_permissions__e207a757f8e4efc0.sql",
-     "docs/contexto/supabase/functions/public/handle_new_user__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/has_permission__a7d2e96e871c53ab.sql",
-     "docs/contexto/supabase/functions/public/has_role__582c15feaee5796c.sql",
-     "docs/contexto/supabase/functions/public/ip_bypasses_rate_limit__aa307ea9f142fcea.sql",
-     "docs/contexto/supabase/functions/public/is_company_admin__34ef17a40e0f6220.sql",
-     "docs/contexto/supabase/functions/public/is_country_blocked__010e8b42aae29cf8.sql",
-     "docs/contexto/supabase/functions/public/is_ip_blocked__aa307ea9f142fcea.sql",
-     "docs/contexto/supabase/functions/public/is_ip_whitelisted__aa307ea9f142fcea.sql",
-     "docs/contexto/supabase/functions/public/log_activity__13149166b5143874.sql",
-     "docs/contexto/supabase/functions/public/log_company_region_change__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/log_rate_limit_violation__37dca323181fa71f.sql",
-     "docs/contexto/supabase/functions/public/my_policy_acknowledgment_status__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/preenche_company_id_do_chamador__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/preenche_company_id_do_criador__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/preenche_company_id_do_funcionario__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/process_funnel__bf0a48cc58e84eed.sql",
-     "docs/contexto/supabase/functions/public/process_incident_paths__bf0a48cc58e84eed.sql",
-     "docs/contexto/supabase/functions/public/process_mining_settings_for__34ef17a40e0f6220.sql",
-     "docs/contexto/supabase/functions/public/process_risk_alerts__bf0a48cc58e84eed.sql",
-     "docs/contexto/supabase/functions/public/process_roi__bf0a48cc58e84eed.sql",
-     "docs/contexto/supabase/functions/public/record_backup_probe__c64394248b1ba481.sql",
-     "docs/contexto/supabase/functions/public/redact_audit_log_pii__3df392ede15e6da2.sql",
-     "docs/contexto/supabase/functions/public/resolve_rate_limit__79d90d0d480dfe41.sql",
-     "docs/contexto/supabase/functions/public/resolve_sso_provider__38c8c1c19f94b1a8.sql",
-     "docs/contexto/supabase/functions/public/resolve_storage_region__71a1d7cef9e0026a.sql",
-     "docs/contexto/supabase/functions/public/revoke_scim_token__db00dc47dad11e7d.sql",
-     "docs/contexto/supabase/functions/public/set_sensitive_keywords_updated_at__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/snapshot_company_finops__a2366af6cb513cf1.sql",
-     "docs/contexto/supabase/functions/public/sso_sync_provider_domains__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/sync_violation_dispute_status__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/touch_compliance_updated_at__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/touch_dsar_requests_updated_at__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/touch_plan_change_requests_updated_at__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/update_roles_updated_at__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/update_saved_filters_updated_at__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/update_updated_at_column__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/update_violation_comment_updated_at__12ae32cb1ec02d01.sql",
-     "docs/contexto/supabase/functions/public/user_in_company__8c2d25eb594e59f7.sql",
-     "docs/contexto/supabase/functions/public/verify_audit_chain__d0f9956e7f092a47.sql",
-     "docs/contexto/supabase/functions/public/verify_evidence_export__0516c54b9080113e.sql",
-     "docs/contexto/supabase/grants.md",
-     "docs/contexto/supabase/indexes.md",
-     "docs/contexto/supabase/lints.md",
-     "docs/contexto/supabase/manifest.json",
-     "docs/contexto/supabase/migrations.md",
-     "docs/contexto/supabase/migrations/20251217201405_2f2ce61b-7a58-47d9-bfa9-4468dbb232ac.sql",
-     "docs/contexto/supabase/migrations/20251217201411_07cc89ba-c728-48ab-9dd0-78eea8b5f0fe.sql",
-     "docs/contexto/supabase/migrations/20251217210113_89f6002f-8e5d-424b-a514-cf221f0da154.sql",
-     "docs/contexto/supabase/migrations/20251217213558_3e579f9c-36de-435a-a125-3db9ef194931.sql",
-     "docs/contexto/supabase/migrations/20251217213803_861a9a6d-1739-49c2-a2af-65283b49ecbe.sql",
-     "docs/contexto/supabase/migrations/20251217214440_a5c03e42-e766-4166-b6fa-413a237f97a8.sql",
-     "docs/contexto/supabase/migrations/20251217225419_fe4ab0cc-585b-4c75-9982-c9172349981b.sql",
-     "docs/contexto/supabase/migrations/20251217231311_4c9cdc65-0b31-4e21-89e9-b6c03aa093aa.sql",
-     "docs/contexto/supabase/migrations/20251217231524_d590ccc1-425a-4463-9ccf-054919237f6f.sql",
-     "docs/contexto/supabase/migrations/20251217231614_f25792d2-2bd5-45e0-acb1-f1378cb11556.sql",
-     "docs/contexto/supabase/migrations/20251217231936_e0297e9f-2ff0-45c6-9c81-de4d32539c85.sql",
-     "docs/contexto/supabase/migrations/20251217234112_119c66e2-095b-42e2-b4c9-68ddba1c3fb5.sql",
-     "docs/contexto/supabase/migrations/20251218012236_f7bba10a-1c2e-4451-adb7-cbf98f49e9a8.sql",
-     "docs/contexto/supabase/migrations/20251218012928_401ff26b-441a-4b7a-a94e-8873ec508c91.sql",
-     "docs/contexto/supabase/migrations/20251218014834_a8fa62e2-661e-4568-a2d0-913eb6a6489e.sql",
-     "docs/contexto/supabase/migrations/20251218115030_b13e8b3a-3e40-4f55-bedd-7c8ce1e82d12.sql",
-     "docs/contexto/supabase/migrations/20251218115533_d89657be-ced9-455d-99a3-a0d7416dc41c.sql",
-     "docs/contexto/supabase/migrations/20251218134624_9490b434-d240-4dd8-9101-7f47114b0f4d.sql",
-     "docs/contexto/supabase/migrations/20251218135239_766c5e24-55e3-4cdb-a703-272728eaf751.sql",
-     "docs/contexto/supabase/migrations/20251218135726_b81abc3a-acb7-4981-bdce-beca3e621bd3.sql",
-     "docs/contexto/supabase/migrations/20251218141222_8d0e98d6-e3ca-4ba3-9948-7ab8a102f945.sql",
-     "docs/contexto/supabase/migrations/20251218154715_bcf24300-ec90-401b-b268-45487f1b8351.sql",
-     "docs/contexto/supabase/migrations/20251218164131_5f4d0d38-c69f-481c-ac9d-9ab0126ee26b.sql",
-     "docs/contexto/supabase/migrations/20251218173004_db83275a-b74f-46f5-bf6a-422a9a78b5ed.sql",
-     "docs/contexto/supabase/migrations/20251218181011_cb0774eb-dc82-4592-b023-eed1681f9360.sql",
-     "docs/contexto/supabase/migrations/20251218210000_app_role_valores_de_producao.sql",
-     "docs/contexto/supabase/migrations/20251218212804_5e721e21-b56a-4303-9da1-94af26339c40.sql",
-     "docs/contexto/supabase/migrations/20251218212820_592b3cec-6504-44c6-8e8b-9d72f7da4856.sql",
-     "docs/contexto/supabase/migrations/20251219112116_5e8aef75-cd42-465e-b26e-3cb835de1741.sql",
-     "docs/contexto/supabase/migrations/20251219114944_9f53255f-071d-4641-b01e-25997f92c640.sql",
-     "docs/contexto/supabase/migrations/20251219134230_3e4844c0-4185-4353-840d-6ee268f0f395.sql",
-     "docs/contexto/supabase/migrations/20251219141326_b7e280a3-2116-4ea5-9dff-a593bf6cfec2.sql",
-     "docs/contexto/supabase/migrations/20251219145831_6f99315a-90bc-43fc-80e5-aeff3300c994.sql",
-     "docs/contexto/supabase/migrations/20251219152952_3b94a55b-9574-438e-9036-5d69b26dc555.sql",
-     "docs/contexto/supabase/migrations/20251219164525_17c9c0cb-6cae-4330-9063-4fcb168fa676.sql",
-     "docs/contexto/supabase/migrations/20251219180000_granular_roles.sql",
-     "docs/contexto/supabase/migrations/20251219190000_complete_audit_system.sql",
-     "docs/contexto/supabase/migrations/20251219200000_saved_filters.sql",
-     "docs/contexto/supabase/migrations/20251219210000_gamification.sql",
-     "docs/contexto/supabase/migrations/20251219220000_violation_comments.sql",
-     "docs/contexto/supabase/migrations/20251220130120_f790a976-2e70-416c-a801-a14d9b34a555.sql",
-     "docs/contexto/supabase/migrations/20251220135659_8e8993a0-f57f-4df1-a68e-17b56ca74359.sql",
-     "docs/contexto/supabase/migrations/20251220135854_7eddc7c8-8ca7-437f-b607-e2526021d55e.sql",
-     "docs/contexto/supabase/migrations/20251220140238_3689b488-96d7-4701-beb4-224a28ac608e.sql",
-     "docs/contexto/supabase/migrations/20251220140944_850f4eef-3e31-45b9-8b5a-9364a8f8fe3c.sql",
-     "docs/contexto/supabase/migrations/20251220141003_d1979082-290e-4807-9994-cdf4a0fd8f25.sql",
-     "docs/contexto/supabase/migrations/20251220141021_55f09018-f11b-4668-a452-11b03f331278.sql",
-     "docs/contexto/supabase/migrations/20251220180543_7f62989c-2562-4293-9ee5-e82b278b6a96.sql",
-     "docs/contexto/supabase/migrations/20251231121444_18b361e3-4e17-4294-be53-7254e8b57b2c.sql",
-     "docs/contexto/supabase/migrations/20251231124553_3365996c-aef5-42fc-8891-91ac7777e53f.sql",
-     "docs/contexto/supabase/migrations/20251231125719_770fd8a5-d0d1-4bf9-bb04-8af6db89ebe9.sql",
-     "docs/contexto/supabase/migrations/20251231130344_e43381f3-3422-4b8e-b454-d39e6f79255b.sql",
-     "docs/contexto/supabase/migrations/20251231131348_ee4f9e13-caea-404e-814c-f6a7c417ad55.sql",
-     "docs/contexto/supabase/migrations/20260102000000_activity_logs.sql",
-     "docs/contexto/supabase/migrations/20260102000001_crud_improvements.sql",
-     "docs/contexto/supabase/migrations/20260102120000_views_funcoes_e_particoes_ausentes.sql",
-     "docs/contexto/supabase/migrations/20260306010457_7bc944d2-73e2-40d4-b5f7-4404cf71a55b.sql",
-     "docs/contexto/supabase/migrations/20260306010515_c48c5231-9e24-4471-ab22-42db23523e36.sql",
-     "docs/contexto/supabase/migrations/20260315143717_12d8c120-6b08-4d2e-8e95-741982da3860.sql",
-     "docs/contexto/supabase/migrations/20260315143739_9b3a89a8-4a95-4b58-8d58-111a079f13d1.sql",
-     "docs/contexto/supabase/migrations/20260315195716_dfae0e73-aa27-4cb0-a709-77dc38754886.sql",
-     "docs/contexto/supabase/migrations/20260315203611_221301c5-da14-4bf1-b54a-66611d2df0fe.sql",
-     "docs/contexto/supabase/migrations/20260323120550_c152a7e9-74eb-4661-86a7-858ab5535237.sql",
-     "docs/contexto/supabase/migrations/20260323124803_b5c2f8ba-2410-46a5-8441-9a2fcdfad88c.sql",
-     "docs/contexto/supabase/migrations/20260404154056_87f8f581-8c56-45ce-9db8-a7cb76e793e1.sql",
-     "docs/contexto/supabase/migrations/20260421004523_85140258-4755-48bc-924e-60d5ba90477c.sql",
-     "docs/contexto/supabase/migrations/20260421011225_c21f4569-2de1-4656-9b3b-72be47c84bb9.sql",
-     "docs/contexto/supabase/migrations/20260421014222_953c6149-80dc-488a-af19-e08733b7178b.sql",
-     "docs/contexto/supabase/migrations/20260513140027.sql",
-     "docs/contexto/supabase/migrations/20260522144459.sql",
-     "docs/contexto/supabase/migrations/20260523172305.sql",
-     "docs/contexto/supabase/migrations/20260712221249.sql",
-     "docs/contexto/supabase/migrations/20260712221350.sql",
-     "docs/contexto/supabase/migrations/20260712221410.sql",
-     "docs/contexto/supabase/migrations/20260712223714.sql",
-     "docs/contexto/supabase/migrations/20260712223939.sql",
-     "docs/contexto/supabase/migrations/20260715180708.sql",
-     "docs/contexto/supabase/migrations/20260715184443.sql",
-     "docs/contexto/supabase/migrations/20260715185405.sql",
-     "docs/contexto/supabase/migrations/20260715190144.sql",
-     "docs/contexto/supabase/migrations/20260715200657.sql",
-     "docs/contexto/supabase/migrations/20260723105701.sql",
-     "docs/contexto/supabase/migrations/20260723124548.sql",
-     "docs/contexto/supabase/migrations/20260723124724.sql",
-     "docs/contexto/supabase/migrations/20260723131158.sql",
-     "docs/contexto/supabase/migrations/20260723145210.sql",
-     "docs/contexto/supabase/migrations/20260723150119.sql",
-     "docs/contexto/supabase/migrations/20260723151748.sql",
-     "docs/contexto/supabase/migrations/20260723152502.sql",
-     "docs/contexto/supabase/migrations/20260723152524.sql",
-     "docs/contexto/supabase/migrations/20260723153934.sql",
-     "docs/contexto/supabase/migrations/20260723154317.sql",
-     "docs/contexto/supabase/migrations/20260723154542.sql",
-     "docs/contexto/supabase/migrations/20260723155609.sql",
-     "docs/contexto/supabase/migrations/20260723160014.sql",
-     "docs/contexto/supabase/migrations/20260723160537.sql",
-     "docs/contexto/supabase/migrations/20260723160924.sql",
-     "docs/contexto/supabase/migrations/20260723160947.sql",
-     "docs/contexto/supabase/migrations/20260723162702.sql",
-     "docs/contexto/supabase/migrations/20260723163151.sql",
-     "docs/contexto/supabase/migrations/20260726184830.sql",
-     "docs/contexto/supabase/migrations/20260726184858.sql",
-     "docs/contexto/supabase/migrations/20260726190133.sql",
-     "docs/contexto/supabase/migrations/20260727100104.sql",
-     "docs/contexto/supabase/migrations/20261120133000_20261120133000.sql",
-     "docs/contexto/supabase/migrations/20261121103305.sql",
-     "docs/contexto/supabase/migrations/20261121120000_20261121120000.sql",
-     "docs/contexto/supabase/migrations/20261121120001_harden_whatsapp_rls.sql",
-     "docs/contexto/supabase/migrations/20261121133000_harden_entity_versions_rls.sql",
-     "docs/contexto/supabase/migrations/20261121141500_whatsapp_config_provider_evolution.sql",
-     "docs/contexto/supabase/migrations/20261121170000_revoke_exec_sql_and_anon_rpc_hardening.sql",
-     "docs/contexto/supabase/migrations/20261121180000_create_missing_frontend_tables.sql",
-     "docs/contexto/supabase/migrations/20261121190000_fix_expire_recordings_cron_auth.sql",
-     "docs/contexto/supabase/migrations/20261121200000_create_missing_edge_tables.sql",
-     "docs/contexto/supabase/migrations/20261121200500_fix_slack_cron_auth.sql",
-     "docs/contexto/supabase/migrations/20261121201500_schedule_cron_no_collision.sql",
-     "docs/contexto/supabase/migrations/20261122010000_harden_open_write_policies.sql",
-     "docs/contexto/supabase/migrations/20261122020000_fix_tenant_rpcs_and_permission_seed.sql",
-     "docs/contexto/supabase/migrations/20261122021000_fix_departments_write_rls.sql",
-     "docs/contexto/supabase/migrations/20261122023000_storage_backups_bucket.sql",
-     "docs/contexto/supabase/migrations/20261122030000_harden_violations_and_open_selects.sql",
-     "docs/contexto/supabase/migrations/20261122034500_revoke_trigger_fn_execute_anon.sql",
-     "docs/contexto/supabase/migrations/20261122040000_create_missing_config_tables.sql",
-     "docs/contexto/supabase/migrations/20261122090000_fix_anon_public_insert_policies.sql",
-     "docs/contexto/supabase/migrations/20261122140000_unlock_policy_acknowledgment_by_user.sql",
-     "docs/contexto/supabase/migrations/20261123220000_cron_secrets_auth_jobs.sql",
-     "docs/contexto/supabase/migrations/20261125193000_company_id_tabelas_sem_tenant.sql",
-     "docs/contexto/supabase/migrations/20261125200000_trigger_company_id_automatico.sql",
-     "docs/contexto/supabase/migrations/20261126120000_habilitar_rls_policies_inertes.sql",
-     "docs/contexto/supabase/migrations/20261126140000_leitura_eventos_geofence.sql",
-     "docs/contexto/supabase/migrations/20261126223000_slack_integrations_escopo_empresa.sql",
-     "docs/contexto/supabase/migrations/20261127090000_auditoria_integridade_e_user_roles.sql",
-     "docs/contexto/supabase/migrations/20261127100000_consolidar_config_duplicada.sql",
-     "docs/contexto/supabase/migrations/20261127120000_fechar_gamificacao_e_ack_por_empresa.sql",
-     "docs/contexto/supabase/migrations/20261127130000_policies_departments_e_profiles.sql",
-     "docs/contexto/supabase/migrations/20261127140000_remover_objetos_sem_produtor.sql",
-     "docs/contexto/supabase/migrations/20261127150000_ligar_triggers_de_auditoria.sql",
-     "docs/contexto/supabase/migrations/20261128120000_plan_change_requests.sql",
-     "docs/contexto/supabase/migrations/20261202020000_cron_behavioral_baseline_builder.sql",
-     "docs/contexto/supabase/migrations/20261202030000_cron_siem_forwarder.sql",
-     "docs/contexto/supabase/migrations/20261202050000_audit_logs_worm_hash_chain.sql",
-     "docs/contexto/supabase/migrations/20261202060000_retencao_fk_e_cron.sql",
-     "docs/contexto/supabase/migrations/20261202070000_verify_audit_chain_admin_e_resumo.sql",
-     "docs/contexto/supabase/migrations/20261202080000_dsar_requests.sql",
-     "docs/contexto/supabase/migrations/20261202090000_alert_settings_por_empresa.sql",
-     "docs/contexto/supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql",
-     "docs/contexto/supabase/migrations/20261202110000_limpar_ocr_placeholder.sql",
-     "docs/contexto/supabase/migrations/20261203100000_baseline_rls_ja_aplicada.sql",
-     "docs/contexto/supabase/migrations/20261203105000_baseline_ocr_limpeza_ja_aplicada.sql",
-     "docs/contexto/supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql",
-     "docs/contexto/supabase/migrations/20261203200000_frameworks_conformidade.sql",
-     "docs/contexto/supabase/migrations/20261203210000_privacidade_capturas_marca_dagua.sql",
-     "docs/contexto/supabase/migrations/20261203210050_baseline_privacidade_capturas.sql",
-     "docs/contexto/supabase/migrations/20261203220000_sso_empresarial_saml_oidc_scim.sql",
-     "docs/contexto/supabase/migrations/20261203223000_multiregion_finops.sql",
-     "docs/contexto/supabase/migrations/20261203230000_rate_limiting_tiered.sql",
-     "docs/contexto/supabase/migrations/20261203233000_ha_failover_rto_rpo.sql",
-     "docs/contexto/supabase/migrations/20261203240000_forensics_chain_of_custody.sql",
-     "docs/contexto/supabase/migrations/20261203241000_focus_time.sql",
-     "docs/contexto/supabase/migrations/20261203242000_benchmarking_normalizado.sql",
-     "docs/contexto/supabase/migrations/20261203243000_process_mining_roi.sql",
-     "docs/contexto/supabase/migrations/20261203244000_sso_provider_domains_rls.sql",
-     "docs/contexto/supabase/migrations/20261203245000_revoga_truncate_api.sql",
-     "docs/contexto/supabase/migrations/20261203246000_revoga_truncate_residual.sql",
-     "docs/contexto/supabase/migrations/20261206250000_product_feedback.sql",
-     "docs/contexto/supabase/migrations/20261207010000_telemetria_ocr_capturas.sql",
-     "docs/contexto/supabase/migrations/20261207020000_sincronizacao_fontes_externas.sql",
-     "docs/contexto/supabase/migrations/20261207030000_cron_sync_fontes_externas.sql",
-     "docs/contexto/supabase/migrations/20261207040000_vincular_espelhos_em_lote.sql",
-     "docs/contexto/supabase/migrations/20261208100000_normaliza_departamento_funcionarios.sql",
-     "docs/contexto/supabase/migrations/20261210030000_dropar_funcoes_pg_orfas.sql",
-     "docs/contexto/supabase/migrations/20261212210000_gravacao_continua_retencao_7_dias.sql",
-     "docs/contexto/supabase/migrations/20261212220000_cron_sync_fonte_por_fonte.sql",
-     "docs/contexto/supabase/migrations/20261212230000_search_path_security_definer.sql",
-     "docs/contexto/supabase/migrations/20261212233000_cron_secrets_fora_do_job.sql",
-     "docs/contexto/supabase/migrations/20261213160000_revoke_anon_rpc_sensiveis.sql",
-     "docs/contexto/supabase/migrations/20261214120000_guarda_de_escopo_de_empresa_nas_rpc.sql",
-     "docs/contexto/supabase/migrations/20261214143000_session_recordings_sem_mock_nem_anon.sql",
-     "docs/contexto/supabase/migrations/20261214180000_rate_limit_settings_no_teto_efetivo.sql",
-     "docs/contexto/supabase/migrations/20261215120000_override_rate_limit_na_tela.sql",
-     "docs/contexto/supabase/migrations/20261215130000_anon_sem_escrita_em_tabelas.sql",
-     "docs/contexto/supabase/migrations/20261215140000_restaura_ranking_gamificacao_arquivado.sql",
-     "docs/contexto/supabase/migrations/20261216150000_busca_ocr_historico_capturas.sql",
-     "docs/contexto/supabase/migrations/20261217120000_colunas_ausentes_aceite_politica_e_violacoes.sql",
-     "docs/contexto/supabase/migrations/20261218120000_contato_sem_empresa_no_espelho.sql",
-     "docs/contexto/supabase/migrations/20261218150000_geobloqueio_respeita_block_type.sql",
-     "docs/contexto/supabase/migrations/20261218160000_aprovacao_de_plano_aplica_o_plano.sql",
-     "docs/contexto/supabase/migrations/20261218170000_unico_filtro_padrao_por_entidade.sql",
-     "docs/contexto/supabase/migrations/20261221120000_limpezas_automaticas_fora_da_agenda.sql",
-     "docs/contexto/supabase/migrations/20261222190000_prova_do_aceite_de_gravacao.sql",
-     "docs/contexto/supabase/migrations/20261222210000_encerrar_particionamento_inertes.sql",
-     "docs/contexto/supabase/policies.md",
-     "docs/contexto/supabase/project-config.md",
-     "docs/contexto/supabase/queues.md",
-     "docs/contexto/supabase/realtime.md",
-     "docs/contexto/supabase/relationships.md",
-     "docs/contexto/supabase/roles.md",
-     "docs/contexto/supabase/schemas.md",
-     "docs/contexto/supabase/sequences.md",
-     "docs/contexto/supabase/snapshot.json",
-     "docs/contexto/supabase/stats.json",
-     "docs/contexto/supabase/stats.md",
-     "docs/contexto/supabase/storage.md",
-     "docs/contexto/supabase/tables.md",
-     "docs/contexto/supabase/tables/_supabase_internal_triggers.md",
-     "docs/contexto/supabase/tables/public/achievements.md",
-     "docs/contexto/supabase/tables/public/activity_logs.md",
-     "docs/contexto/supabase/tables/public/agent_keys.md",
-     "docs/contexto/supabase/tables/public/ai_analysis_reports.md",
-     "docs/contexto/supabase/tables/public/alert_notification_settings.md",
-     "docs/contexto/supabase/tables/public/app_categories.md",
-     "docs/contexto/supabase/tables/public/app_config.md",
-     "docs/contexto/supabase/tables/public/application_rules.md",
-     "docs/contexto/supabase/tables/public/arquivo_gamification_leaderboard.md",
-     "docs/contexto/supabase/tables/public/arquivo_productivity_metrics.md",
-     "docs/contexto/supabase/tables/public/attendance_records.md",
-     "docs/contexto/supabase/tables/public/audit_logs.md",
-     "docs/contexto/supabase/tables/public/backup_probes.md",
-     "docs/contexto/supabase/tables/public/badges.md",
-     "docs/contexto/supabase/tables/public/behavioral_baselines.md",
-     "docs/contexto/supabase/tables/public/benchmark_settings.md",
-     "docs/contexto/supabase/tables/public/blocked_ips.md",
-     "docs/contexto/supabase/tables/public/click_logs.md",
-     "docs/contexto/supabase/tables/public/colaboradores_espelho.md",
-     "docs/contexto/supabase/tables/public/companies.md",
-     "docs/contexto/supabase/tables/public/company_rate_limit_overrides.md",
-     "docs/contexto/supabase/tables/public/company_region_history.md",
-     "docs/contexto/supabase/tables/public/company_regions.md",
-     "docs/contexto/supabase/tables/public/compliance_controls.md",
-     "docs/contexto/supabase/tables/public/compliance_evidence.md",
-     "docs/contexto/supabase/tables/public/compliance_frameworks.md",
-     "docs/contexto/supabase/tables/public/contatos_empresa_espelho.md",
-     "docs/contexto/supabase/tables/public/cost_rates.md",
-     "docs/contexto/supabase/tables/public/cron_secrets.md",
-     "docs/contexto/supabase/tables/public/dashboard_layouts.md",
-     "docs/contexto/supabase/tables/public/data_regions.md",
-     "docs/contexto/supabase/tables/public/data_retention_policies.md",
-     "docs/contexto/supabase/tables/public/departments.md",
-     "docs/contexto/supabase/tables/public/devices.md",
-     "docs/contexto/supabase/tables/public/dlp_classifiers.md",
-     "docs/contexto/supabase/tables/public/dlp_fingerprints.md",
-     "docs/contexto/supabase/tables/public/dlp_incidents.md",
-     "docs/contexto/supabase/tables/public/dlp_policies.md",
-     "docs/contexto/supabase/tables/public/dlp_redaction_log.md",
-     "docs/contexto/supabase/tables/public/dr_drills.md",
-     "docs/contexto/supabase/tables/public/dr_objectives.md",
-     "docs/contexto/supabase/tables/public/dsar_requests.md",
-     "docs/contexto/supabase/tables/public/edge_function_logs.md",
-     "docs/contexto/supabase/tables/public/employee_badges.md",
-     "docs/contexto/supabase/tables/public/employee_devices.md",
-     "docs/contexto/supabase/tables/public/employee_geofences.md",
-     "docs/contexto/supabase/tables/public/employee_locations.md",
-     "docs/contexto/supabase/tables/public/employee_points.md",
-     "docs/contexto/supabase/tables/public/employee_schedules.md",
-     "docs/contexto/supabase/tables/public/employee_status.md",
-     "docs/contexto/supabase/tables/public/employees.md",
-     "docs/contexto/supabase/tables/public/empresas_espelho.md",
-     "docs/contexto/supabase/tables/public/entity_versions.md",
-     "docs/contexto/supabase/tables/public/error_reports.md",
-     "docs/contexto/supabase/tables/public/evidence_export_items.md",
-     "docs/contexto/supabase/tables/public/evidence_exports.md",
-     "docs/contexto/supabase/tables/public/feature_flags.md",
-     "docs/contexto/supabase/tables/public/file_transfers.md",
-     "docs/contexto/supabase/tables/public/finops_monthly_snapshots.md",
-     "docs/contexto/supabase/tables/public/focus_settings.md",
-     "docs/contexto/supabase/tables/public/fonte_sync_runs.md",
-     "docs/contexto/supabase/tables/public/geo_blocking_settings.md",
-     "docs/contexto/supabase/tables/public/geo_blocks.md",
-     "docs/contexto/supabase/tables/public/geofence_events.md",
-     "docs/contexto/supabase/tables/public/geofence_states.md",
-     "docs/contexto/supabase/tables/public/geofence_violations.md",
-     "docs/contexto/supabase/tables/public/geofences.md",
-     "docs/contexto/supabase/tables/public/incident_mitre_mapping.md",
-     "docs/contexto/supabase/tables/public/internet_access_rules.md",
-     "docs/contexto/supabase/tables/public/internet_access_settings.md",
-     "docs/contexto/supabase/tables/public/keystroke_details.md",
-     "docs/contexto/supabase/tables/public/keystroke_logs.md",
-     "docs/contexto/supabase/tables/public/live_view_audit.md",
-     "docs/contexto/supabase/tables/public/live_view_sessions.md",
-     "docs/contexto/supabase/tables/public/login_security_events.md",
-     "docs/contexto/supabase/tables/public/message_templates.md",
-     "docs/contexto/supabase/tables/public/mitre_techniques.md",
-     "docs/contexto/supabase/tables/public/mobile_activity_logs.md",
-     "docs/contexto/supabase/tables/public/mobile_devices.md",
-     "docs/contexto/supabase/tables/public/monitoring_settings.md",
-     "docs/contexto/supabase/tables/public/overtime_requests.md",
-     "docs/contexto/supabase/tables/public/password_reset_requests.md",
-     "docs/contexto/supabase/tables/public/permissions.md",
-     "docs/contexto/supabase/tables/public/plan_change_requests.md",
-     "docs/contexto/supabase/tables/public/plan_rate_limits.md",
-     "docs/contexto/supabase/tables/public/points_history.md",
-     "docs/contexto/supabase/tables/public/policy_acknowledgments.md",
-     "docs/contexto/supabase/tables/public/policy_exemptions.md",
-     "docs/contexto/supabase/tables/public/process_mining_settings.md",
-     "docs/contexto/supabase/tables/public/product_feedback.md",
-     "docs/contexto/supabase/tables/public/productivity_logs.md",
-     "docs/contexto/supabase/tables/public/produto_tecnicas_espelho.md",
-     "docs/contexto/supabase/tables/public/produtos_espelho.md",
-     "docs/contexto/supabase/tables/public/profiles.md",
-     "docs/contexto/supabase/tables/public/projects.md",
-     "docs/contexto/supabase/tables/public/push_subscriptions.md",
-     "docs/contexto/supabase/tables/public/query_telemetry.md",
-     "docs/contexto/supabase/tables/public/rate_limit_alerts.md",
-     "docs/contexto/supabase/tables/public/rate_limit_buckets.md",
-     "docs/contexto/supabase/tables/public/rate_limit_logs.md",
-     "docs/contexto/supabase/tables/public/rate_limit_settings.md",
-     "docs/contexto/supabase/tables/public/rate_limit_violations.md",
-     "docs/contexto/supabase/tables/public/recording_chunks.md",
-     "docs/contexto/supabase/tables/public/recording_sessions.md",
-     "docs/contexto/supabase/tables/public/report_logs.md",
-     "docs/contexto/supabase/tables/public/report_signatures.md",
-     "docs/contexto/supabase/tables/public/reports.md",
-     "docs/contexto/supabase/tables/public/risk_score_factors.md",
-     "docs/contexto/supabase/tables/public/role_permissions.md",
-     "docs/contexto/supabase/tables/public/roles.md",
-     "docs/contexto/supabase/tables/public/saved_filters.md",
-     "docs/contexto/supabase/tables/public/scheduled_reports.md",
-     "docs/contexto/supabase/tables/public/scim_tokens.md",
-     "docs/contexto/supabase/tables/public/screen_captures.md",
-     "docs/contexto/supabase/tables/public/security_policies.md",
-     "docs/contexto/supabase/tables/public/security_violations.md",
-     "docs/contexto/supabase/tables/public/sensitive_keywords.md",
-     "docs/contexto/supabase/tables/public/session_recordings.md",
-     "docs/contexto/supabase/tables/public/settings_audit_log.md",
-     "docs/contexto/supabase/tables/public/siem_connectors.md",
-     "docs/contexto/supabase/tables/public/siem_delivery_log.md",
-     "docs/contexto/supabase/tables/public/siem_event_outbox.md",
-     "docs/contexto/supabase/tables/public/slack_delivery_events.md",
-     "docs/contexto/supabase/tables/public/slack_integrations.md",
-     "docs/contexto/supabase/tables/public/slack_notification_dlq.md",
-     "docs/contexto/supabase/tables/public/sso_group_role_mappings.md",
-     "docs/contexto/supabase/tables/public/sso_identity_providers.md",
-     "docs/contexto/supabase/tables/public/sso_provider_domains.md",
-     "docs/contexto/supabase/tables/public/station_block_logs.md",
-     "docs/contexto/supabase/tables/public/subscriptions.md",
-     "docs/contexto/supabase/tables/public/sync_logs.md",
-     "docs/contexto/supabase/tables/public/tasks.md",
-     "docs/contexto/supabase/tables/public/team_members.md",
-     "docs/contexto/supabase/tables/public/teams.md",
-     "docs/contexto/supabase/tables/public/time_entries.md",
-     "docs/contexto/supabase/tables/public/timesheets.md",
-     "docs/contexto/supabase/tables/public/user_companies.md",
-     "docs/contexto/supabase/tables/public/user_known_devices.md",
-     "docs/contexto/supabase/tables/public/user_risk_scores.md",
-     "docs/contexto/supabase/tables/public/user_roles.md",
-     "docs/contexto/supabase/tables/public/user_sessions.md",
-     "docs/contexto/supabase/tables/public/violation_actions.md",
-     "docs/contexto/supabase/tables/public/violation_comments.md",
-     "docs/contexto/supabase/tables/public/violation_disputes.md",
-     "docs/contexto/supabase/tables/public/violation_rules.md",
-     "docs/contexto/supabase/tables/public/webauthn_challenges.md",
-     "docs/contexto/supabase/tables/public/webauthn_credentials.md",
-     "docs/contexto/supabase/tables/public/webhook_logs.md",
-     "docs/contexto/supabase/tables/public/webhooks.md",
-     "docs/contexto/supabase/tables/public/whatsapp_config.md",
-     "docs/contexto/supabase/tables/public/whatsapp_message_logs.md",
-     "docs/contexto/supabase/tables/public/whatsapp_notification_settings.md",
-     "docs/contexto/supabase/tables/public/whatsapp_templates.md",
-     "docs/contexto/supabase/tables/public/whitelisted_ips.md",
-     "docs/contexto/supabase/tables/public/work_schedules.md",
-     "docs/contexto/supabase/triggers.md",
-     "docs/contexto/supabase/types-enums.md",
-     "docs/contexto/supabase/vault.md",
-     "docs/contexto/supabase/views.md",
-     "docs/contexto/supabase/webhooks.md",
-     "scripts/ci/prettier-baseline.json",
-     "src/test/sem-bitrix24.test.ts"
-    ]
-   },
-   {
-    "sha": "e692c460e",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(geofence): editor de desenho do poligono no mapa (#874)",
-    "files": [
-     "src/components/geofence/GeofenceMapEditor.test.tsx",
-     "src/components/geofence/GeofenceMapEditor.tsx",
-     "src/components/map/OsmMap.tsx",
-     "src/hooks/useGeofencingPage.ts",
-     "src/pages/GeofencingPage.tsx"
-    ]
-   },
-   {
-    "sha": "2d4566487",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(mapa): liga a infraestrutura Mapbox orfa num consumidor real (#873)",
-    "files": [
-     "src/components/geofence/GeofenceOccupancyMap.tsx",
-     "src/components/map/OsmMap.tsx",
-     "src/hooks/useMapboxToken.ts",
-     "src/lib/map/tileProvider.test.ts",
-     "src/lib/map/tileProvider.ts"
-    ]
-   },
-   {
-    "sha": "13fc58aaf",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(docs): resgata o DDL de bancos Docker orfaos da branch chore/resgate-bd-docker-20261221 (#872)",
-    "files": [
-     "docs/resgate-bd-docker/133b9d452b36.sql",
-     "docs/resgate-bd-docker/README.md"
-    ]
-   },
-   {
-    "sha": "26c946c72",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(mapa): desenha as cercas de geofence no mapa e mostra previa ao criar (#871)",
-    "files": [
-     "src/components/geofence/GeofenceOccupancyMap.tsx",
-     "src/components/geofence/PolygonPreview.tsx",
-     "src/components/map/OsmMap.areas.test.ts",
-     "src/components/map/OsmMap.tsx",
-     "src/pages/GeofencingPage.tsx"
-    ]
-   },
-   {
-    "sha": "3230d5a99",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(helm): completa o chart air-gapped (sem templates) e valida no CI (#870)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".prettierignore",
-     "docs/GAP_ANALYSIS_ENTERPRISE.md",
-     "helm/README.md",
-     "helm/templates/NOTES.txt",
-     "helm/templates/configmap.yaml",
-     "helm/templates/deployment.yaml",
-     "helm/templates/hpa.yaml",
-     "helm/templates/ingress.yaml",
-     "helm/templates/pdb.yaml",
-     "helm/templates/service.yaml",
-     "helm/values.yaml",
-     "scripts/ci/check-helm-chart.mjs",
-     "scripts/ci/prettier-baseline.json"
-    ]
-   },
-   {
-    "sha": "07943336d",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(edge): cria o internalErrorResponse que a guarda ja mandava usar (#869)",
-    "files": [
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/_shared/validation_internalError_test.ts",
-     "supabase/functions/get-mapbox-token/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/ci/prettier-baseline.json",
-    6
+    8
+   ],
+   [
+    "scripts/ci/eslint-baseline.json",
+    7
+   ],
+   [
+    "src/pages/ViolationsPage.tsx",
+    4
    ],
    [
     "src/components/AppSidebar.tsx",
-    6
-   ],
-   [
-    "src/constants/routes.ts",
-    5
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    5
-   ],
-   [
-    "src/routes/AppRoutes.tsx",
-    5
-   ],
-   [
-    "docs/GAP_ANALYSIS_ENTERPRISE.md",
     4
-   ],
-   [
-    "src/config/edge-functions.ts",
-    4
-   ],
-   [
-    "supabase/config.toml",
-    4
-   ],
-   [
-    "src/components/map/OsmMap.tsx",
-    3
    ],
    [
     "src/index.css",
+    3
+   ],
+   [
+    "src/constants/routes.ts",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "src/routes/AppRoutes.tsx",
+    3
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    2
+   ],
+   [
+    "src/components/ActivityTable.tsx",
+    2
+   ],
+   [
+    "src/components/employees/EmployeeTable.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/FocusTimePage.tsx",
     2
    ],
    [
@@ -141750,35 +141198,27 @@
     2
    ],
    [
+    "src/config/edge-functions.ts",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
+   ],
+   [
     "src/pages/admin/ForensicsPage.tsx",
     2
    ],
    [
-    ".prettierignore",
-    2
-   ],
-   [
-    "src/pages/GeofencingPage.tsx",
-    2
-   ],
-   [
-    "src/components/geofence/GeofenceOccupancyMap.tsx",
-    2
-   ],
-   [
-    "src/components/layout/RouteErrorBoundary.tsx",
+    "src/pages/ActivitiesPage.tsx",
     1
    ],
    [
-    "src/layouts/MainLayout.tsx",
+    "src/pages/ViolationDetailPage.tsx",
     1
    ],
    [
-    "src/test/route-error-boundary.test.tsx",
-    1
-   ],
-   [
-    "src/test/header-enhanced.test.tsx",
+    "src/components/AlertList.tsx",
     1
    ]
   ]

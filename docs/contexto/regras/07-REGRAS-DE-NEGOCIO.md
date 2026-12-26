@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c06f8ce8ee` · branch `main` · 2026-12-25 22:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `477d2f0aec` · branch `main` · 2026-12-26 03:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1969,7 +1969,7 @@ _nenhum item encontrado_
   ```
 - **validateForm()** — `src/components/security/IPWhitelistManager.tsx`
   ```
-  const errors: Record<string, string> = {}; if (!formData.ip_address.trim()) { errors.ip_address = 'IP é obrigatório'; } else if (!isValidIP(formData.ip_address)) { errors.ip_address = 'IP inválido. Use IPv4, IPv6 ou notação CIDR.'; } else { // Duplicata (ignora o registro sendo editado) const duplicate = whitelistedIPs.some( (ip) => ip.ip_address === formData.ip_address.trim() && ip.id !== editingIP?.id, ); if (duplicate) errors.ip_address = 'Este IP já está na whitelist.'; } setFormErrors(error …
+  const errors: Record<string, string> = {}; if (!formData.ip_address.trim()) { errors.ip_address = "IP é obrigatório"; } else if (!isValidIP(formData.ip_address)) { errors.ip_address = "IP inválido. Use IPv4, IPv6 ou notação CIDR."; } else { // Duplicata (ignora o registro sendo editado) const duplicate = whitelistedIPs.some( (ip) => ip.ip_address === formData.ip_address.trim() && ip.id !== editingIP?.id ); if (duplicate) errors.ip_address = "Este IP já está na whitelist."; } setFormErrors(errors …
   ```
 - **calculateSecurityScore(mfaEnabled: boolean, trustedDevices: number, totalDevices: number, unresolvedAlerts: number)** — `src/components/security/SecurityScoreCard.tsx`
   ```
@@ -2790,7 +2790,7 @@ _nenhum item encontrado_
 | `IMMUTABLE: 1000 * 60 * 60,` | `src/lib/queryClient.ts` |
 | `export const JANELA_DO_TETO_MS = 60 * 60 * 1000;` | `src/lib/sentryPrivacidade.ts` |
 | `new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 5000)),` | `src/lib/feature-flags/index.ts` |
-| `startDate: format(subDays(new Date(), 7), 'yyyy-MM-dd'),` | `src/pages/ActivitiesPage.tsx` |
+| `startDate: format(subDays(new Date(), 7), "yyyy-MM-dd"),` | `src/pages/ActivitiesPage.tsx` |
 | `const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetriaPage.tsx` |
 | `return { from: new Date(now.getTime() - h * 60 * 60 * 1000).toISOString(), to };` | `src/pages/AdminTelemetriaPage.tsx` |
 | `setTimeout(() => setCopied(false), 2500);` | `src/pages/AgentOnboardingPage.tsx` |
@@ -3308,7 +3308,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2724 testes em 234 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2729 testes em 235 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3453,6 +3453,7 @@ _nenhum item encontrado_
 | `src/components/__tests__/AIInsightsPanel.test.tsx` | 5 | AIInsightsPanel · gera insights ao abrir pedindo apenas os tipos suportados · lista o insight com tipo, severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/AnomalyDetectionPanel.test.tsx` | 5 | AnomalyDetectionPanel · analisa ao abrir e mostra o estado vazio · lista a anomalia com severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
 | `src/components/__tests__/StatCard.sparkline.test.tsx` | 5 | StatCard — mini grafico de tendencia · desenha o sparkline quando ha serie com mais de um ponto · nao desenha nada com um unico ponto, que nao forma tendencia · segue sem sparkline quando a serie nao e informada … |
+| `src/components/ui/__tests__/input.test.tsx` | 5 | Input · guarda tudo o que se digita mesmo sem controlled value · mantém a digitação com register(), que devolve nome, ref, onChange e onBlur · usa o value da tela quando informado … |
 | `src/hooks/__tests__/useActivityTimeline.test.tsx` | 5 | useActivityTimeline · le do settings_audit_log, nao do activity_logs obsoleto · filtra pelo colaborador e por entity_type employees · com data, recorta o dia inteiro no fuso de Sao Paulo … |
 | `src/hooks/__tests__/useForensicTimeline.test.tsx` | 5 | useForensicTimeline · junta as cinco fontes em ordem cronologica decrescente · devolve as falhas das fontes quando todas negam acesso · sem nome do colaborador consulta so a trilha de cadastro … |
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 5 | useLocalStorage · usa o valor inicial quando a chave nao existe · le o valor ja gravado no localStorage · grava no localStorage e atualiza o estado … |
