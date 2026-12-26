@@ -1,9 +1,6 @@
 import { useMemo, useState } from 'react';
 import { format, subDays } from 'date-fns';
 import { AlertTriangle, CheckCircle2, Clock, Download, Gavel, TrendingUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { DisputeSlaAlertsCard } from '@/components/disputes/DisputeSlaAlertsCard';
-import { exportDisputeMetricsPdf } from '@/utils/disputeMetricsPdf';
 import {
   BarChart,
   Bar,
@@ -16,8 +13,12 @@ import {
   LineChart,
   Legend,
 } from 'recharts';
+import { StatCard } from '@/components/StatCard';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { Button } from '@/components/ui/button';
+import { DisputeSlaAlertsCard } from '@/components/disputes/DisputeSlaAlertsCard';
+import { exportDisputeMetricsPdf } from '@/utils/disputeMetricsPdf';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -117,15 +118,17 @@ export default function DisputeMetricsPage() {
       ) : data ? (
         <>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <MetricCard
-              icon={<Gavel className="h-4 w-4" />}
-              label="Total no período"
-              value={String(data.total)}
-              hint={`${data.pending} pendentes`}
+            <StatCard
+              compact
+              icon={Gavel}
+              title="Total no período"
+              value={data.total}
+              description={`${data.pending} pendentes`}
             />
-            <MetricCard
-              icon={<TrendingUp className="h-4 w-4" />}
-              label={`Compliance ${DISPUTE_SLA_HOURS}h`}
+            <StatCard
+              compact
+              icon={TrendingUp}
+              title={`Compliance ${DISPUTE_SLA_HOURS}h`}
               value={`${data.slaCompliancePct.toFixed(1)}%`}
               badge={
                 <Badge variant={complianceVariant(data.slaCompliancePct)}>
@@ -133,20 +136,22 @@ export default function DisputeMetricsPage() {
                 </Badge>
               }
             />
-            <MetricCard
-              icon={<Clock className="h-4 w-4" />}
-              label="Tempo médio de julgamento"
+            <StatCard
+              compact
+              icon={Clock}
+              title="Tempo médio de julgamento"
               value={data.avgResolutionHours ? `${data.avgResolutionHours.toFixed(1)}h` : '—'}
-              hint={data.p90ResolutionHours ? `p90: ${data.p90ResolutionHours.toFixed(1)}h` : ''}
+              description={data.p90ResolutionHours ? `p90: ${data.p90ResolutionHours.toFixed(1)}h` : ''}
             />
-            <MetricCard
-              icon={<AlertTriangle className="h-4 w-4" />}
-              label="Backlog fora de SLA"
-              value={String(
+            <StatCard
+              compact
+              icon={AlertTriangle}
+              title="Backlog fora de SLA"
+              value={
                 data.backlogAgeBuckets.find((b) => b.label === '72h-7d')!.count +
-                  data.backlogAgeBuckets.find((b) => b.label === '>7d')!.count,
-              )}
-              hint="Pendentes > 72h"
+                data.backlogAgeBuckets.find((b) => b.label === '>7d')!.count
+              }
+              description="Pendentes > 72h"
             />
           </div>
 
@@ -227,35 +232,5 @@ export default function DisputeMetricsPage() {
         </>
       ) : null}
     </PageLayout>
-  );
-}
-
-function MetricCard({
-  icon,
-  label,
-  value,
-  hint,
-  badge,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  hint?: string;
-  badge?: React.ReactNode;
-}) {
-  return (
-    <Card>
-      <CardContent className="pt-6 space-y-2">
-        <div className="flex items-center justify-between text-xs uppercase tracking-wide text-muted-foreground">
-          <div className="flex items-center gap-1.5">
-            {icon}
-            {label}
-          </div>
-          {badge}
-        </div>
-        <div className="text-3xl font-semibold">{value}</div>
-        {hint ? <div className="text-xs text-muted-foreground">{hint}</div> : null}
-      </CardContent>
-    </Card>
   );
 }
