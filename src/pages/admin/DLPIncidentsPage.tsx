@@ -69,7 +69,7 @@ export default function DLPIncidentsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 p-6">
       <PageHeader
         title="DLP — Incidentes"
         description="Detecções de dados sensíveis em tempo real."

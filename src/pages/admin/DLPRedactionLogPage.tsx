@@ -56,6 +56,7 @@ export default function DLPRedactionLogPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        showBackButton={false}
         title="Log de redações DLP"
         description="Registro append-only do que o agente fez com cada incidente de DLP: alertou, redigiu ou bloqueou. Alimentado pela edge dlp-incident-report; não pode ser editado pela tela."
         actions={

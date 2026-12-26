@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { PageHeader } from '@/components/layout/PageHeader';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -8,6 +7,7 @@ import {
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -321,11 +321,7 @@ function CustodiaTab() {
 export default function ForensicsPage() {
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Investigacao Forense"
-        showBackButton={false}
-        className="mb-2"
-      />
+      <PageHeader title="Investigacao Forense" showBackButton={false} className="mb-2" />
 
       <Tabs defaultValue="custodia" className="space-y-4">
         <TabsList>

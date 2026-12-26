@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PageHeader } from '@/components/layout/PageHeader';
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -7,7 +8,7 @@ import { RiskScoreBadge } from "@/components/ueba/RiskScoreBadge";
 import { useTopRiskyUsers } from "@/hooks/useRiskScores";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Brain, RefreshCw, Settings, TrendingUp, Users, AlertTriangle } from "lucide-react";
+import { RefreshCw, Settings, TrendingUp, Users, AlertTriangle } from "lucide-react";
 import { useChartColors } from "@/hooks/useChartColors";
 import {
   BarChart,
@@ -63,15 +64,34 @@ export const UEBADashboardPage = () => {
     <PageTransition>
       <div className="space-y-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold tracking-tight">
-              <Brain className="text-primary h-6 w-6" />
-              UEBA — Análise Comportamental
-            </h1>
-            <p className="text-muted-foreground text-sm">
-              Detecção de anomalias com Half-Space Trees + Z-score multi-feature
-            </p>
-          </div>
+          <PageHeader
+            title="UEBA — Análise Comportamental"
+            description="Detecção de anomalias com Half-Space Trees + Z-score multi-feature"
+            showBackButton={false}
+            actions={
+              <div className="flex gap-2">
+                <Button
+                  onClick={handleRecalculate}
+                  disabled={recalculating}
+                  variant="outline"
+                  size="sm"
+                  className="gap-2"
+                >
+                  <RefreshCw className={`h-4 w-4 ${recalculating ? "animate-spin" : ""}`} />
+                  Recalcular
+                </Button>
+                <Button
+                  onClick={() => navigate("/admin/ueba/settings")}
+                  variant="outline"
+                  size="sm"
+                  className="gap-2"
+                >
+                  <Settings className="h-4 w-4" />
+                  Configurações
+                </Button>
+              </div>
+            }
+          />
           <div className="flex gap-2">
             <Button
               onClick={handleRecalculate}
@@ -129,7 +149,7 @@ export const UEBADashboardPage = () => {
               ) : users.length === 0 ? (
                 <div className="text-muted-foreground py-8 text-center text-sm">
                   <Users className="mx-auto mb-2 h-8 w-8 opacity-50" />
-                  Nenhum risk score calculado ainda. Clique em "Recalcular" para começar.
+                  Nenhum risk score calculado ainda. Clique em “Recalcular” para começar.
                 </div>
               ) : (
                 <div className="space-y-2">

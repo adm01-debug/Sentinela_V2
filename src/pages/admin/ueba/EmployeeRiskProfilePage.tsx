@@ -1,4 +1,5 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -7,14 +8,13 @@ import { RiskScoreBadge } from '@/components/ueba/RiskScoreBadge';
 import { useRiskScores } from '@/hooks/useRiskScores';
 import { useBehavioralBaseline } from '@/hooks/useBehavioralBaseline';
 import { useMitreTechniques } from '@/hooks/useMitreTechniques';
-import { ArrowLeft, ExternalLink, Activity, Target } from 'lucide-react';
+import { ExternalLink, Activity, Target } from 'lucide-react';
 import { useChartColors } from '@/hooks/useChartColors';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { format } from 'date-fns';
 
 export const EmployeeRiskProfilePage = () => {
   const { employeeId } = useParams<{ employeeId: string }>();
-  const navigate = useNavigate();
   const colors = useChartColors();
   const { scores, loading } = useRiskScores(employeeId, 30);
   const { baselines } = useBehavioralBaseline(employeeId);
@@ -37,12 +37,14 @@ export const EmployeeRiskProfilePage = () => {
             <ArrowLeft className="h-4 w-4" />
             Voltar
           </Button>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">Perfil de Risco</h1>
-            <p className="text-sm text-muted-foreground">Análise comportamental detalhada</p>
-          </div>
-          {latest && <RiskScoreBadge score={latest.score} level={latest.level} size="lg" className="ml-auto" />}
-        </div>
+          <PageHeader
+            title="Perfil de Risco"
+            description="Análise comportamental detalhada"
+            backFallback="/admin/ueba"
+            actions={
+              latest ? <RiskScoreBadge score={latest.score} level={latest.level} size="lg" /> : undefined,
+            }
+          />
 
         <Card>
           <CardHeader>
