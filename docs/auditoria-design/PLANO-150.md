@@ -145,7 +145,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
 - [ ] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
 - [ ] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
-- [ ] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
+- [x] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
 - [ ] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
 - [ ] E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital (M/P)
 - [ ] E087 — Fechar os buracos dos quadros de baixo do Dashboard (M/P)
@@ -1412,7 +1412,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'h-\[600px\]|estimateSize: \(\) => 80|"p-6"' src/pages/AuditLogPage.tsx | wc -l` → 0 (hoje 3). Em /admin/audit a 1366×768: 10 eventos ou mais inteiros na tela, linha de 40 px e a página sem rolagem própria. A 375 px nenhuma linha sobrepõe a outra.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E030, E051
-- Status: [ ]
+- Status: [x]
 
 ### E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos
 
