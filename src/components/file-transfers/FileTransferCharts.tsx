@@ -8,14 +8,14 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-} from 'recharts';
-import { Activity, Upload } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-import { EmptyState } from '@/components/EmptyState';
-import { useChartColors } from '@/hooks/useChartColors';
-import { CHANNEL_LABELS, TRANSFER_CHANNELS, type TransferChannel } from '@/hooks/useFileTransfers';
-import { formatBytes, formatDay } from './format';
+} from "recharts";
+import { Activity, Upload } from "lucide-react";
+import { formatBytes, formatDay } from "./format";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/EmptyState";
+import { useChartColors } from "@/hooks/useChartColors";
+import { CHANNEL_LABELS, TRANSFER_CHANNELS, type TransferChannel } from "@/hooks/useFileTransfers";
 
 interface TopSender {
   label: string;
@@ -57,7 +57,7 @@ export function FileTransferCharts({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Activity className="h-5 w-5 text-primary" aria-hidden="true" />
+            <Activity className="text-primary h-5 w-5" aria-hidden="true" />
             Volume por canal
           </CardTitle>
         </CardHeader>
@@ -73,7 +73,10 @@ export function FileTransferCharts({
           ) : (
             <div className="h-40 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={byChannelOverTime} margin={{ top: 8, right: 8, left: 0, bottom: 8 }}>
+                <AreaChart
+                  data={byChannelOverTime}
+                  margin={{ top: 8, right: 8, left: 0, bottom: 8 }}
+                >
                   <CartesianGrid strokeDasharray="3 3" stroke={colors.border} vertical={false} />
                   <XAxis
                     dataKey="day"
@@ -115,7 +118,7 @@ export function FileTransferCharts({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Upload className="h-5 w-5 text-primary" aria-hidden="true" />
+            <Upload className="text-primary h-5 w-5" aria-hidden="true" />
             Maiores volumes de saída
           </CardTitle>
         </CardHeader>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FileSymlink } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { formatBytes } from "./format";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -27,7 +28,6 @@ import {
   VERDICT_LABELS,
   type FileTransfer,
 } from "@/hooks/useFileTransfers";
-import { formatBytes } from "./format";
 
 const verdictVariant: Record<FileTransfer["verdict"], string> = {
   allowed: "bg-muted text-muted-foreground",
