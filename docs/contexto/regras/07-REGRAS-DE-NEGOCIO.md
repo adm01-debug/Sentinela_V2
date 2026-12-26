@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e22a8d4b1d` · branch `main` · 2026-12-26 20:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f7824844cc` · branch `main` · 2026-12-26 23:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -820,10 +820,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `changed` | compara, escreve | `src/components/versions/EntityVersionsPanel.tsx`<br>`src/hooks/useVersions.ts` |
 | `type` | `chart` | escreve | `src/hooks/useDashboardLayout.ts` |
 | `type` | `circle` | compara, escreve | `src/hooks/useGeofencingPage.ts`<br>`src/pages/GeofencingPage.tsx` |
-| `type` | `company` | compara, escreve | `src/pages/OrgChartPage.tsx` |
+| `type` | `company` | escreve | `src/pages/OrgChartPage.tsx` |
 | `type` | `context` | escreve | `supabase/functions/_shared/slackReplay.ts`<br>`supabase/functions/slack-notify/index.ts` |
 | `type` | `custom` | compara, escreve | `src/components/EmptyStates.tsx`<br>`src/hooks/useDashboardLayout.ts` |
-| `type` | `department` | compara, escreve | `src/pages/OrgChartPage.tsx` |
+| `type` | `department` | escreve | `src/pages/OrgChartPage.tsx` |
 | `type` | `desktop` | escreve | `src/types/session.ts` |
 | `type` | `deviation` | compara, escreve | `src/hooks/useBehaviorPatterns.ts`<br>`supabase/functions/behavior-pattern/index.ts` |
 | `type` | `divider` | escreve | `supabase/functions/send-slack-notification/slackRules_test.ts` |
@@ -890,7 +890,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `success` | escreve | `src/components/ui/alert.tsx`<br>`src/hooks/useAlert.ts`<br>`src/types/async.types.ts` |
 | `type` | `summary` | compara | `supabase/functions/generate-report/index.ts` |
 | `type` | `sync` | escreve | `src/types/integration.ts` |
-| `type` | `team` | compara, escreve | `src/pages/OrgChartPage.tsx` |
+| `type` | `team` | escreve | `src/pages/OrgChartPage.tsx` |
 | `type` | `template` | escreve | `supabase/functions/send-whatsapp/index.ts` |
 | `type` | `text` | escreve | `src/hooks/useWhatsAppIntegrationPage.ts`<br>`supabase/functions/ocr-screenshot/index.ts`<br>`supabase/functions/send-whatsapp/index.ts` |
 | `type` | `time` | escreve | `src/types/application.ts` |
@@ -1050,6 +1050,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `is` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts`<br>`supabase/functions/slack-dlq-bulk-replay/test_stubs/db.ts` |
 | `tipo` | `keystroke` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `manifest` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
+| `tipo` | `mapeamento` | escreve | `src/pages/admin/SsoSettingsPage.tsx` |
+| `tipo` | `mes` | compara, escreve | `src/pages/admin/FinopsPage.tsx` |
 | `tipo` | `monthly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `tipo` | `mrkdwn` | escreve | `supabase/functions/_shared/slackReplay.ts` |
 | `tipo` | `objects` | escreve | `supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
@@ -1058,10 +1060,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `politica_nao_informada` | escreve | `supabase/functions/process-violation-alert/violationRules.ts` |
 | `tipo` | `polygon` | compara | `supabase/functions/check-geofence/geoRules.ts` |
 | `tipo` | `productivity` | compara | `supabase/functions/analyze-activity/analysisRules.ts`<br>`supabase/functions/send-scheduled-report/index.ts` |
+| `tipo` | `provedor` | compara, escreve | `src/pages/admin/SsoSettingsPage.tsx` |
 | `tipo` | `raiz` | compara, escreve | `supabase/functions/stix-taxii/index.ts`<br>`supabase/functions/stix-taxii/taxiiRules.ts`<br>`supabase/functions/stix-taxii/taxiiRules_test.ts` |
 | `tipo` | `regex` | compara, escreve | `supabase/functions/pending-employee-violations/test_stubs/db.ts` |
+| `tipo` | `regiao` | compara, escreve | `src/pages/admin/FinopsPage.tsx` |
 | `tipo` | `string` | compara | `supabase/functions/generate-report/reportRules.ts` |
 | `tipo` | `summary` | compara | `supabase/functions/analyze-activity/analysisRules.ts` |
+| `tipo` | `token` | compara, escreve | `src/pages/admin/SsoSettingsPage.tsx` |
 | `tipo` | `violations` | compara | `supabase/functions/send-scheduled-report/index.ts` |
 | `tipo` | `weekly` | compara | `supabase/functions/send-scheduled-report/scheduledReportRules.ts` |
 | `estado` | `degraded` | compara | `supabase/functions/health-check/healthRules.ts` |
@@ -2561,6 +2566,7 @@ _nenhum item encontrado_
 | `MAPBOX_TILESET` | `"mapbox/streets-v12"` | `src/lib/map/tileProvider.ts` |
 | `MAPBOX_TILE_SIZE` | `512` | `src/lib/map/tileProvider.ts` |
 | `CHART_SERIES_LABEL` | `'Produtividade'` | `src/pages/AnalyticsPage.tsx` |
+| `INDISPONIVEL` | `"—"` | `src/pages/DashboardPage.tsx` |
 | `PAGE_SIZE` | `20` | `src/pages/ReportsPage.tsx` |
 | `TODOS` | `"__todos__"` | `src/pages/ScreenshotsPage.tsx` |
 | `ALL` | `"__all__"` | `src/pages/admin/KeystrokeDetailsPage.tsx` |
@@ -2732,8 +2738,7 @@ _nenhum item encontrado_
 | `PAGINA_FONTE` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
 | `LOTE_ESCRITA` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
 | `TEMPLATES_POR_PAGINA` | `100` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
-| `MAX_PAGINAS` | `20` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
-| … +9 linhas — lista completa em `context.json` | | |
+| … +10 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3054,8 +3059,6 @@ _nenhum item encontrado_
 | Root element not found | `src/main.tsx` |
 |  className= | `src/components/ActivityTimeline.tsx` |
 |  className= | `src/components/BlockedIPsPanel.tsx` |
-| Erro ao atualizar funcionário | `src/components/EmployeeEditDialog.tsx` |
-| Erro ao excluir funcionário | `src/components/EmployeeHeader.tsx` |
 |  className= | `src/components/Header.tsx` |
 | ; import { Tabs, TabsContent, TabsList, TabsTrigger } from  | `src/components/MFAEnroll.tsx` |
 | >               <AlertDescription>{error}</AlertDescription>             </Alert>           )}            <div className= | `src/components/MFAEnroll.tsx` |
@@ -3130,7 +3133,9 @@ _nenhum item encontrado_
 | Erro ao reativar chave | `src/hooks/useAgentKeysPage.ts` |
 | Erro ao remover chave | `src/hooks/useAgentKeysPage.ts` |
 | Erro ao revogar chave | `src/hooks/useAgentKeysPage.ts` |
-| , id],     queryFn: async () => {       const { data, error } = await supabase.from( | `src/hooks/useAlerts.ts` |
+| , id],     queryFn: async () => {       const { data, error } = await supabase         .from( | `src/hooks/useAlerts.ts` |
+| Nao foi possivel reconhecer o alerta: ${error.message} | `src/hooks/useAlerts.ts` |
+| Nao foi possivel reconhecer todos: ${error.message} | `src/hooks/useAlerts.ts` |
 | Empresa não identificada | `src/hooks/useAppCategories.ts` |
 | Nao foi possivel salvar | `src/hooks/useAppConfigPage.ts` |
 | ${MAX_ATTEMPTS} tentativas falhas. Bloqueado por ${formatTimeRemaining(lockoutDuration)}. | `src/hooks/useAuthPage.ts` |
@@ -3261,7 +3266,7 @@ _nenhum item encontrado_
 | Entre na sua conta para solicitar mudanca de plano. | `src/hooks/usePlanChangeRequests.ts` |
 | Este pedido nao esta mais em aberto. | `src/hooks/usePlanChangeRequests.ts` |
 | Nao foi possivel atualizar | `src/hooks/usePlanChangeRequests.ts` |
-| … +326 linhas — lista completa em `context.json` | |
+| … +329 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3769,7 +3774,6 @@ _nenhum item encontrado_
 | * Exige uma permissao da matriz granular (role_permissions -> permissions). | `src/guards/index.tsx` |
 | /admin/roles, que e o que o negocio realmente controla. | `src/guards/index.tsx` |
 | * O RLS de `settings_audit_log` libera SELECT apenas para admin (policy | `src/hooks/useActivityHeatmap.ts` |
-| ').order('created_at', { ascending: false }).limit(100); | `src/hooks/useAlerts.ts` |
 | Persist rate limit state in localStorage to survive page refreshes | `src/hooks/useAuthPage.ts` |
 | * Regra desta tela: **cada item diz de onde veio**. Antes, 4 dos 10 itens eram | `src/hooks/useCompliance.ts` |
 | erro de permissao, e o item aparece como nao verificavel em vez de conforme. | `src/hooks/useCompliance.ts` |
@@ -3839,7 +3843,6 @@ _nenhum item encontrado_
 | * Primeiras letras do nome (maximo 2), para avatar. | `src/lib/utils/string.ts` |
 | Validation utilities | `src/lib/utils/validation.ts` |
 | * Senha forte: minimo 8 caracteres com maiuscula, minuscula e digito. | `src/lib/utils/validation.ts` |
-| ").gte("created_at", from).lte("created_at", to).order("created_at", { ascending: false }).limit(500); | `src/pages/AdminTelemetriaPage.tsx` |
 | O erro NAO pode ser descartado: `data: null` com `error` preenchido | `src/pages/AuditLogPage.tsx` |
 | (falta de permissao na RLS, por exemplo) fazia a tela dizer "Nenhum | `src/pages/AuditLogPage.tsx` |
 | nao pode ver os eventos" sao coisas diferentes, e confundir as duas e | `src/pages/AuditLogPage.tsx` |
@@ -4021,4 +4024,6 @@ _nenhum item encontrado_
 | Token publico do Mapbox nao expira; `expires_at` aqui e a validade da | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | RESPOSTA (quando o cliente deve pedir outro), nao do token. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | saude. Parametro desconhecido deve ser ignorado, nao derrubar o check. | `supabase/functions/health-check/healthRules.ts` |
-| … +140 linhas — lista completa em `context.json` | |
+| - respondeu, mas lento (> 2 s) → `degraded`, porque esta no limite do | `supabase/functions/health-check/healthRules.ts` |
+| monitor nao pode receber "erro de parametro" no lugar da saude. | `supabase/functions/health-check/healthRules.ts` |
+| … +138 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e22a8d4b1dae4025465fbfb0ef9416bb17283e5c",
+  "sha": "f7824844cc19c8e2f69cc4f8ec3a16258b5aa3dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-26 20:09 UTC",
+  "generated_at": "2026-12-26 23:58 UTC",
   "files_total": 2497,
   "code_files": 1842,
-  "code_lines": 275368
+  "code_lines": 276839
  },
  "version": "1.3.2",
- "facts_hash": "2cfb23aaceefae61",
+ "facts_hash": "34da6ee32cf4e809",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33661,7 +33661,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -33807,7 +33807,7 @@
      "get_user_permissions",
      "has_permission"
     ],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -33884,7 +33884,7 @@
      "admin-remove-user"
     ],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "*",
@@ -33904,7 +33904,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 68
+    "deps_count": 72
    },
    {
     "path": "/activities/timeline",
@@ -33919,7 +33919,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 79
+    "deps_count": 82
    },
    {
     "path": "/ai-analysis",
@@ -34008,7 +34008,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "/docs/api",
@@ -34044,7 +34044,7 @@
      "award-gamification-points"
     ],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "/hours-tracking",
@@ -34138,7 +34138,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "/projects",
@@ -34188,7 +34188,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 20
    },
    {
     "path": "/time-clock",
@@ -34299,7 +34299,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "ROUTES.AI_RECOMMENDATIONS",
@@ -34335,7 +34335,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 93
+    "deps_count": 96
    },
    {
     "path": "ROUTES.ANALYTICS",
@@ -34379,7 +34379,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "ROUTES.ANALYTICS_TRENDS",
@@ -34412,7 +34412,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "ROUTES.EMPLOYEES",
@@ -34527,7 +34527,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 32
    },
    {
     "path": "ROUTES.SETTINGS",
@@ -34572,7 +34572,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 26
    },
    {
     "path": "ROUTES.SETTINGS_INTEGRATIONS",
@@ -34585,7 +34585,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 19
    },
    {
     "path": "ROUTES.SETTINGS_NOTIFICATIONS",
@@ -34596,7 +34596,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 56
+    "deps_count": 58
    },
    {
     "path": "ROUTES.SETTINGS_PROFILE",
@@ -34607,7 +34607,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 55
+    "deps_count": 57
    },
    {
     "path": "ROUTES.SETTINGS_SECURITY",
@@ -39630,7 +39630,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37006,
+   "lines": 37260,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -39904,7 +39904,7 @@
   {
    "module": "src/hooks",
    "files": 193,
-   "lines": 32447,
+   "lines": 32525,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40098,7 +40098,6 @@
     "date-fns",
     "lucide-react",
     "react",
-    "react-i18next",
     "react-router-dom",
     "sonner",
     "vitest"
@@ -40269,7 +40268,7 @@
   {
    "module": "src/lib",
    "files": 48,
-   "lines": 4778,
+   "lines": 4782,
    "tables": [
     "error_reports",
     "feature_flags",
@@ -40389,7 +40388,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 40191,
+   "lines": 41326,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -48704,14 +48703,6 @@
     "msg": " className="
    },
    {
-    "file": "src/components/EmployeeEditDialog.tsx",
-    "msg": "Erro ao atualizar funcionário"
-   },
-   {
-    "file": "src/components/EmployeeHeader.tsx",
-    "msg": "Erro ao excluir funcionário"
-   },
-   {
     "file": "src/components/Header.tsx",
     "msg": " className="
    },
@@ -49009,7 +49000,15 @@
    },
    {
     "file": "src/hooks/useAlerts.ts",
-    "msg": ", id],\n    queryFn: async () => {\n      const { data, error } = await supabase.from("
+    "msg": ", id],\n    queryFn: async () => {\n      const { data, error } = await supabase\n        .from("
+   },
+   {
+    "file": "src/hooks/useAlerts.ts",
+    "msg": "Nao foi possivel reconhecer o alerta: ${error.message}"
+   },
+   {
+    "file": "src/hooks/useAlerts.ts",
+    "msg": "Nao foi possivel reconhecer todos: ${error.message}"
    },
    {
     "file": "src/hooks/useAppCategories.ts",
@@ -49880,6 +49879,10 @@
     "msg": "Circuit breaker [${this.name}] is OPEN"
    },
    {
+    "file": "src/lib/queryClient.ts",
+    "msg": "Não foi possível concluir a ação. Tente novamente."
+   },
+   {
     "file": "src/lib/error-handling/boundary.tsx",
     "msg": "\n            className="
    },
@@ -49980,6 +49983,10 @@
     "msg": "Crie ou escolha um projeto para ver as tarefas"
    },
    {
+    "file": "src/pages/ProjectsPage.tsx",
+    "msg": "Não foi possível atualizar a tarefa"
+   },
+   {
     "file": "src/pages/ResetPasswordPage.tsx",
     "msg": ";\nimport { ROUTES } from "
    },
@@ -50010,6 +50017,14 @@
    {
     "file": "src/pages/TimesheetsPage.tsx",
     "msg": "Nenhum registro de ponto encontrado no período"
+   },
+   {
+    "file": "src/pages/TimesheetsPage.tsx",
+    "msg": "Não foi possível aprovar a folha"
+   },
+   {
+    "file": "src/pages/TimesheetsPage.tsx",
+    "msg": "Não foi possível gerar as folhas de ponto"
    },
    {
     "file": "src/pages/TrendForecastPage.tsx",
@@ -50093,10 +50108,6 @@
    },
    {
     "file": "src/pages/admin/EdrConsolesPage.tsx",
-    "msg": ";\nimport { Badge } from "
-   },
-   {
-    "file": "src/pages/admin/FeatureFlagsPage.tsx",
     "msg": ";\nimport { Badge } from "
    },
    {
@@ -51204,10 +51215,6 @@
     "text": "* O RLS de `settings_audit_log` libera SELECT apenas para admin (policy"
    },
    {
-    "file": "src/hooks/useAlerts.ts",
-    "text": "').order('created_at', { ascending: false }).limit(100);"
-   },
-   {
     "file": "src/hooks/useAuthPage.ts",
     "text": "Persist rate limit state in localStorage to survive page refreshes"
    },
@@ -51482,10 +51489,6 @@
    {
     "file": "src/lib/utils/validation.ts",
     "text": "* Senha forte: minimo 8 caracteres com maiuscula, minuscula e digito."
-   },
-   {
-    "file": "src/pages/AdminTelemetriaPage.tsx",
-    "text": "\").gte(\"created_at\", from).lte(\"created_at\", to).order(\"created_at\", { ascending: false }).limit(500);"
    },
    {
     "file": "src/pages/AuditLogPage.tsx",
@@ -62396,6 +62399,11 @@
     "value": "'Produtividade'"
    },
    {
+    "file": "src/pages/DashboardPage.tsx",
+    "name": "INDISPONIVEL",
+    "value": "\"—\""
+   },
+   {
     "file": "src/pages/ReportsPage.tsx",
     "name": "PAGE_SIZE",
     "value": "20"
@@ -66178,30 +66186,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/pages/OrgChartPage.tsx",
-    "field": "type",
-    "value": "company",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/OrgChartPage.tsx",
-    "field": "type",
-    "value": "department",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/OrgChartPage.tsx",
-    "field": "type",
-    "value": "team",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/OrgChartPage.tsx",
-    "field": "type",
-    "value": "employee",
-    "kind": "compara"
-   },
-   {
     "file": "src/pages/ProjectsPage.tsx",
     "field": "status",
     "value": "done",
@@ -66538,6 +66522,72 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "regiao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "mes",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "regiao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "mes",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "regiao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "mes",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "regiao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "mes",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "regiao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "mes",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/FinopsPage.tsx",
+    "field": "tipo",
+    "value": "regiao",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/admin/ForensicsPage.tsx",
     "field": "status",
     "value": "verificado",
@@ -66685,6 +66735,42 @@
     "file": "src/pages/admin/SIEMPage.tsx",
     "field": "status",
     "value": "success",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/SsoSettingsPage.tsx",
+    "field": "tipo",
+    "value": "provedor",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/SsoSettingsPage.tsx",
+    "field": "tipo",
+    "value": "provedor",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/SsoSettingsPage.tsx",
+    "field": "tipo",
+    "value": "token",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/SsoSettingsPage.tsx",
+    "field": "tipo",
+    "value": "mapeamento",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/SsoSettingsPage.tsx",
+    "field": "tipo",
+    "value": "provedor",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/SsoSettingsPage.tsx",
+    "field": "tipo",
+    "value": "token",
     "kind": "compara"
    },
    {
@@ -89655,15 +89741,12 @@
       "escreve:src/pages/IntegrationsPage.tsx"
      ],
      "company": [
-      "compara:src/pages/OrgChartPage.tsx",
       "escreve:src/pages/OrgChartPage.tsx"
      ],
      "department": [
-      "compara:src/pages/OrgChartPage.tsx",
       "escreve:src/pages/OrgChartPage.tsx"
      ],
      "team": [
-      "compara:src/pages/OrgChartPage.tsx",
       "escreve:src/pages/OrgChartPage.tsx"
      ],
      "employee": [
@@ -90492,6 +90575,25 @@
      ]
     },
     "tipo": {
+     "regiao": [
+      "compara:src/pages/admin/FinopsPage.tsx",
+      "escreve:src/pages/admin/FinopsPage.tsx"
+     ],
+     "mes": [
+      "compara:src/pages/admin/FinopsPage.tsx",
+      "escreve:src/pages/admin/FinopsPage.tsx"
+     ],
+     "provedor": [
+      "compara:src/pages/admin/SsoSettingsPage.tsx",
+      "escreve:src/pages/admin/SsoSettingsPage.tsx"
+     ],
+     "token": [
+      "compara:src/pages/admin/SsoSettingsPage.tsx",
+      "escreve:src/pages/admin/SsoSettingsPage.tsx"
+     ],
+     "mapeamento": [
+      "escreve:src/pages/admin/SsoSettingsPage.tsx"
+     ],
      "mrkdwn": [
       "escreve:supabase/functions/_shared/slackReplay.ts"
      ],
@@ -103369,7 +103471,7 @@
   },
   "src/components/AlertList.tsx": {
    "path": "src/components/AlertList.tsx",
-   "lines": 67,
+   "lines": 113,
    "exports": [
     "const AlertList"
    ]
@@ -103514,25 +103616,19 @@
   },
   "src/components/EmployeeEditDialog.tsx": {
    "path": "src/components/EmployeeEditDialog.tsx",
-   "lines": 211,
+   "lines": 199,
    "exports": [
     "const EmployeeEditDialog"
-   ],
-   "errors": [
-    "Erro ao atualizar funcionário"
    ]
   },
   "src/components/EmployeeHeader.tsx": {
    "path": "src/components/EmployeeHeader.tsx",
-   "lines": 94,
+   "lines": 92,
    "exports": [
     "const EmployeeHeader"
    ],
    "navigates": [
     "/employees"
-   ],
-   "errors": [
-    "Erro ao excluir funcionário"
    ],
    "status_values": [
     {
@@ -103971,7 +104067,7 @@
   },
   "src/components/SavedFiltersBar.tsx": {
    "path": "src/components/SavedFiltersBar.tsx",
-   "lines": 218,
+   "lines": 256,
    "exports": [
     "const SavedFiltersBar"
    ]
@@ -104083,7 +104179,7 @@
   },
   "src/components/StatCard.tsx": {
    "path": "src/components/StatCard.tsx",
-   "lines": 253,
+   "lines": 257,
    "exports": [
     "function StatCard",
     "function StatCardsGrid"
@@ -104883,7 +104979,7 @@
   },
   "src/components/dashboard/AIInsights.tsx": {
    "path": "src/components/dashboard/AIInsights.tsx",
-   "lines": 146,
+   "lines": 178,
    "exports": [
     "function AIInsights"
    ],
@@ -104999,7 +105095,7 @@
   },
   "src/components/dashboard/TopApplicationsCard.tsx": {
    "path": "src/components/dashboard/TopApplicationsCard.tsx",
-   "lines": 92,
+   "lines": 103,
    "exports": [
     "const TopApplicationsCard"
    ]
@@ -105137,7 +105233,7 @@
   },
   "src/components/employees/EmployeeTable.tsx": {
    "path": "src/components/employees/EmployeeTable.tsx",
-   "lines": 416,
+   "lines": 439,
    "exports": [
     "const EmployeeTable"
    ],
@@ -105179,7 +105275,7 @@
   },
   "src/components/file-transfers/FileTransferCharts.tsx": {
    "path": "src/components/file-transfers/FileTransferCharts.tsx",
-   "lines": 163,
+   "lines": 164,
    "exports": [
     "interface FileTransferChartsProps",
     "function FileTransferCharts"
@@ -105187,7 +105283,7 @@
   },
   "src/components/file-transfers/FileTransferTable.tsx": {
    "path": "src/components/file-transfers/FileTransferTable.tsx",
-   "lines": 194,
+   "lines": 196,
    "exports": [
     "interface FileTransferTableProps",
     "function FileTransferTable"
@@ -105204,7 +105300,7 @@
   },
   "src/components/forms/index.tsx": {
    "path": "src/components/forms/index.tsx",
-   "lines": 258,
+   "lines": 264,
    "exports": [
     "function FormInput",
     "function FormTextarea",
@@ -105542,7 +105638,7 @@
   },
   "src/components/productivity/AppCategoryManager.tsx": {
    "path": "src/components/productivity/AppCategoryManager.tsx",
-   "lines": 174,
+   "lines": 262,
    "exports": [
     "function AppCategoryManager"
    ],
@@ -105677,7 +105773,7 @@
   },
   "src/components/reports/ReportRunsPanel.tsx": {
    "path": "src/components/reports/ReportRunsPanel.tsx",
-   "lines": 273,
+   "lines": 281,
    "exports": [
     "function ReportRunsPanel"
    ]
@@ -105740,7 +105836,7 @@
   },
   "src/components/security/IPWhitelistManager.tsx": {
    "path": "src/components/security/IPWhitelistManager.tsx",
-   "lines": 589,
+   "lines": 588,
    "exports": [
     "function IPWhitelistManager"
    ],
@@ -106612,7 +106708,7 @@
   },
   "src/components/ui/select.tsx": {
    "path": "src/components/ui/select.tsx",
-   "lines": 144
+   "lines": 152
   },
   "src/components/ui/separator.tsx": {
    "path": "src/components/ui/separator.tsx",
@@ -106651,9 +106747,9 @@
   },
   "src/components/ui/textarea.tsx": {
    "path": "src/components/ui/textarea.tsx",
-   "lines": 22,
+   "lines": 24,
    "exports": [
-    "interface TextareaProps"
+    "type TextareaProps"
    ]
   },
   "src/components/ui/toast.tsx": {
@@ -107561,7 +107657,7 @@
   },
   "src/hooks/useAlerts.ts": {
    "path": "src/hooks/useAlerts.ts",
-   "lines": 79,
+   "lines": 109,
    "exports": [
     "const useAlerts",
     "const useAlert",
@@ -107598,10 +107694,9 @@
     ]
    },
    "errors": [
-    ", id],\n    queryFn: async () => {\n      const { data, error } = await supabase.from("
-   ],
-   "rule_comments": [
-    "').order('created_at', { ascending: false }).limit(100);"
+    ", id],\n    queryFn: async () => {\n      const { data, error } = await supabase\n        .from(",
+    "Nao foi possivel reconhecer o alerta: ${error.message}",
+    "Nao foi possivel reconhecer todos: ${error.message}"
    ],
    "hooks": [
     "useAlerts",
@@ -107658,7 +107753,7 @@
   },
   "src/hooks/useAppCategories.ts": {
    "path": "src/hooks/useAppCategories.ts",
-   "lines": 117,
+   "lines": 119,
    "exports": [
     "type ProductivityCategory",
     "type AppType",
@@ -109689,7 +109784,7 @@
   },
   "src/hooks/useDeleteSubjectData.ts": {
    "path": "src/hooks/useDeleteSubjectData.ts",
-   "lines": 112,
+   "lines": 114,
    "exports": [
     "interface SubjectDataCount",
     "interface SubjectDataPreview",
@@ -110702,7 +110797,7 @@
   },
   "src/hooks/useEmployeesPage.ts": {
    "path": "src/hooks/useEmployeesPage.ts",
-   "lines": 399,
+   "lines": 418,
    "exports": [
     "interface EmployeeFormData",
     "interface DeviceFormData",
@@ -110734,7 +110829,7 @@
   },
   "src/hooks/useEvidenceExports.ts": {
    "path": "src/hooks/useEvidenceExports.ts",
-   "lines": 167,
+   "lines": 169,
    "exports": [
     "interface EvidenceExport",
     "interface EvidenceVerification",
@@ -110879,7 +110974,7 @@
   },
   "src/hooks/useFeedback.ts": {
    "path": "src/hooks/useFeedback.ts",
-   "lines": 65,
+   "lines": 67,
    "exports": [
     "type FeedbackCategory",
     "interface FeedbackInput",
@@ -111086,7 +111181,7 @@
   },
   "src/hooks/useFocusTime.ts": {
    "path": "src/hooks/useFocusTime.ts",
-   "lines": 132,
+   "lines": 133,
    "exports": [
     "interface FocusBlock",
     "interface FocusSummary",
@@ -111565,7 +111660,7 @@
   },
   "src/hooks/useGamificationPage.ts": {
    "path": "src/hooks/useGamificationPage.ts",
-   "lines": 148,
+   "lines": 150,
    "exports": [
     "function useGamificationPage"
    ],
@@ -116231,7 +116326,7 @@
   },
   "src/hooks/useUsers.ts": {
    "path": "src/hooks/useUsers.ts",
-   "lines": 255,
+   "lines": 257,
    "exports": [
     "interface UserCompanyLink",
     "interface UserDetail",
@@ -116477,7 +116572,7 @@
   },
   "src/hooks/useViolationDisputes.ts": {
    "path": "src/hooks/useViolationDisputes.ts",
-   "lines": 160,
+   "lines": 162,
    "exports": [
     "type DisputeCategory",
     "type DisputeStatus",
@@ -117104,7 +117199,7 @@
   },
   "src/hooks/useWorkSchedulesPage.ts": {
    "path": "src/hooks/useWorkSchedulesPage.ts",
-   "lines": 448,
+   "lines": 462,
    "exports": [
     "interface ScheduleFormData",
     "interface AssignFormData",
@@ -117586,7 +117681,7 @@
   },
   "src/lib/queryClient.ts": {
    "path": "src/lib/queryClient.ts",
-   "lines": 335,
+   "lines": 339,
    "exports": [
     "const CACHE_TIMES",
     "const REFETCH_INTERVALS",
@@ -117594,6 +117689,9 @@
     "const queryClient",
     "const queryPresets",
     "const invalidateRelated"
+   ],
+   "errors": [
+    "Não foi possível concluir a ação. Tente novamente."
    ],
    "temporal": [
     "IMMUTABLE: 1000 * 60 * 60,"
@@ -118554,14 +118652,14 @@
   },
   "src/pages/ActivityDetailPage.tsx": {
    "path": "src/pages/ActivityDetailPage.tsx",
-   "lines": 80,
+   "lines": 93,
    "exports": [
     "function ActivityDetailPage"
    ]
   },
   "src/pages/ActivityTimelinePage.tsx": {
    "path": "src/pages/ActivityTimelinePage.tsx",
-   "lines": 94,
+   "lines": 130,
    "exports": [
     "function ActivityTimelinePage"
    ]
@@ -118576,7 +118674,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 216,
+   "lines": 435,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -118599,9 +118697,6 @@
     "Erro ao exportar PDF",
     "Erro ao limpar dados antigos",
     "Nenhum dado para exportar"
-   ],
-   "rule_comments": [
-    "\").gte(\"created_at\", from).lte(\"created_at\", to).order(\"created_at\", { ascending: false }).limit(500);"
    ],
    "temporal": [
     "const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();",
@@ -118652,7 +118747,7 @@
   },
   "src/pages/AlertsPage.tsx": {
    "path": "src/pages/AlertsPage.tsx",
-   "lines": 200,
+   "lines": 253,
    "exports": [
     "const AlertsPage"
    ]
@@ -118990,9 +119085,15 @@
   },
   "src/pages/DashboardPage.tsx": {
    "path": "src/pages/DashboardPage.tsx",
-   "lines": 410,
+   "lines": 465,
    "exports": [
     "const DashboardPage"
+   ],
+   "params": [
+    {
+     "name": "INDISPONIVEL",
+     "value": "\"—\""
+    }
    ],
    "status_values": [
     {
@@ -119033,14 +119134,14 @@
   },
   "src/pages/DepartmentsPage.tsx": {
    "path": "src/pages/DepartmentsPage.tsx",
-   "lines": 126,
+   "lines": 136,
    "exports": [
     "function DepartmentsPage"
    ]
   },
   "src/pages/DevicesPage.tsx": {
    "path": "src/pages/DevicesPage.tsx",
-   "lines": 555,
+   "lines": 632,
    "exports": [
     "function DevicesPage"
    ],
@@ -119102,7 +119203,7 @@
   },
   "src/pages/EmployeesPage.tsx": {
    "path": "src/pages/EmployeesPage.tsx",
-   "lines": 287,
+   "lines": 308,
    "exports": [
     "const EmployeesPage"
    ],
@@ -119153,7 +119254,7 @@
   },
   "src/pages/GamificationPage.tsx": {
    "path": "src/pages/GamificationPage.tsx",
-   "lines": 444,
+   "lines": 458,
    "exports": [
     "function GamificationPage"
    ],
@@ -119239,7 +119340,7 @@
   },
   "src/pages/IntegrationSettingsPage.tsx": {
    "path": "src/pages/IntegrationSettingsPage.tsx",
-   "lines": 60,
+   "lines": 93,
    "exports": [
     "function IntegrationSettingsPage"
    ],
@@ -119337,7 +119438,7 @@
   },
   "src/pages/InternetAccessPage.tsx": {
    "path": "src/pages/InternetAccessPage.tsx",
-   "lines": 162,
+   "lines": 356,
    "exports": [
     "function InternetAccessPage"
    ],
@@ -119449,7 +119550,7 @@
   },
   "src/pages/NotificationSettingsPage.tsx": {
    "path": "src/pages/NotificationSettingsPage.tsx",
-   "lines": 171,
+   "lines": 168,
    "exports": [
     "function NotificationSettingsPage"
    ],
@@ -119488,7 +119589,7 @@
   },
   "src/pages/OrgChartPage.tsx": {
    "path": "src/pages/OrgChartPage.tsx",
-   "lines": 252,
+   "lines": 321,
    "exports": [
     "function OrgChartPage"
    ],
@@ -119567,26 +119668,6 @@
      "field": "type",
      "value": "employee",
      "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "company",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "department",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "team",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "employee",
-     "kind": "compara"
     }
    ],
    "pagination": [
@@ -119597,14 +119678,14 @@
   },
   "src/pages/ProfileSettingsPage.tsx": {
    "path": "src/pages/ProfileSettingsPage.tsx",
-   "lines": 92,
+   "lines": 91,
    "exports": [
     "function ProfileSettingsPage"
    ]
   },
   "src/pages/ProjectsPage.tsx": {
    "path": "src/pages/ProjectsPage.tsx",
-   "lines": 757,
+   "lines": 763,
    "exports": [
     "default ProjectsPage"
    ],
@@ -119659,7 +119740,8 @@
     ]
    },
    "errors": [
-    "Crie ou escolha um projeto para ver as tarefas"
+    "Crie ou escolha um projeto para ver as tarefas",
+    "Não foi possível atualizar a tarefa"
    ],
    "status_values": [
     {
@@ -119726,7 +119808,7 @@
   },
   "src/pages/RolesPage.tsx": {
    "path": "src/pages/RolesPage.tsx",
-   "lines": 346,
+   "lines": 363,
    "exports": [
     "function RolesPage"
    ],
@@ -119747,7 +119829,7 @@
   },
   "src/pages/ScheduledReportsPage.tsx": {
    "path": "src/pages/ScheduledReportsPage.tsx",
-   "lines": 464,
+   "lines": 463,
    "exports": [
     "function ScheduledReportsPage"
    ],
@@ -119766,14 +119848,14 @@
   },
   "src/pages/ScreenshotDetailPage.tsx": {
    "path": "src/pages/ScreenshotDetailPage.tsx",
-   "lines": 94,
+   "lines": 86,
    "exports": [
     "function ScreenshotDetailPage"
    ]
   },
   "src/pages/ScreenshotsPage.tsx": {
    "path": "src/pages/ScreenshotsPage.tsx",
-   "lines": 166,
+   "lines": 172,
    "exports": [
     "function ScreenshotsPage"
    ],
@@ -119857,7 +119939,7 @@
   },
   "src/pages/TimeClockPage.tsx": {
    "path": "src/pages/TimeClockPage.tsx",
-   "lines": 435,
+   "lines": 449,
    "exports": [
     "default TimeClockPage"
    ],
@@ -119948,7 +120030,7 @@
   },
   "src/pages/TimesheetsPage.tsx": {
    "path": "src/pages/TimesheetsPage.tsx",
-   "lines": 229,
+   "lines": 331,
    "exports": [
     "default TimesheetsPage"
    ],
@@ -119983,7 +120065,9 @@
     ]
    },
    "errors": [
-    "Nenhum registro de ponto encontrado no período"
+    "Nenhum registro de ponto encontrado no período",
+    "Não foi possível aprovar a folha",
+    "Não foi possível gerar as folhas de ponto"
    ],
    "status_values": [
     {
@@ -120045,7 +120129,7 @@
   },
   "src/pages/UsersPage.tsx": {
    "path": "src/pages/UsersPage.tsx",
-   "lines": 195,
+   "lines": 207,
    "exports": [
     "function UsersPage"
    ],
@@ -120164,7 +120248,7 @@
   },
   "src/pages/ViolationsPage.tsx": {
    "path": "src/pages/ViolationsPage.tsx",
-   "lines": 888,
+   "lines": 907,
    "exports": [
     "function ViolationsPage"
    ],
@@ -120225,7 +120309,7 @@
   },
   "src/pages/WorkSchedulesPage.tsx": {
    "path": "src/pages/WorkSchedulesPage.tsx",
-   "lines": 541,
+   "lines": 566,
    "exports": [
     "function WorkSchedulesPage"
    ],
@@ -120462,7 +120546,7 @@
   },
   "src/pages/admin/BenchmarkingPage.tsx": {
    "path": "src/pages/admin/BenchmarkingPage.tsx",
-   "lines": 329,
+   "lines": 336,
    "exports": [
     "function BenchmarkingPage"
    ],
@@ -120853,12 +120937,9 @@
   },
   "src/pages/admin/FeatureFlagsPage.tsx": {
    "path": "src/pages/admin/FeatureFlagsPage.tsx",
-   "lines": 372,
+   "lines": 356,
    "exports": [
     "function FeatureFlagsPage"
-   ],
-   "errors": [
-    ";\nimport { Badge } from "
    ]
   },
   "src/pages/admin/FileTransfersPage.tsx": {
@@ -120870,7 +120951,7 @@
   },
   "src/pages/admin/FinopsPage.tsx": {
    "path": "src/pages/admin/FinopsPage.tsx",
-   "lines": 445,
+   "lines": 507,
    "exports": [
     "function FinopsPage"
    ],
@@ -120894,6 +120975,63 @@
     {
      "field": "to",
      "rules": "type=date"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "regiao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "mes",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "regiao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "mes",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "regiao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "mes",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "regiao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "mes",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "regiao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "mes",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "regiao",
+     "kind": "compara"
     }
    ]
   },
@@ -121478,7 +121616,7 @@
   },
   "src/pages/admin/SsoSettingsPage.tsx": {
    "path": "src/pages/admin/SsoSettingsPage.tsx",
-   "lines": 721,
+   "lines": 796,
    "exports": [
     "function SsoSettingsPage"
    ],
@@ -121496,6 +121634,38 @@
    },
    "env": [
     "VITE_SUPABASE_URL"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "provedor",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provedor",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "token",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "mapeamento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provedor",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "token",
+     "kind": "compara"
+    }
    ],
    "temporal": [
     "setTimeout(() => setCopiado(null), 2000);"
@@ -121618,7 +121788,7 @@
   },
   "src/pages/dashboard/DashboardCards.tsx": {
    "path": "src/pages/dashboard/DashboardCards.tsx",
-   "lines": 160,
+   "lines": 185,
    "exports": [
     "const DashboardAlertsCard",
     "const DashboardActivityCard"
@@ -140722,10 +140892,215 @@
   }
  },
  "git": {
-  "sha": "e22a8d4b1dae4025465fbfb0ef9416bb17283e5c",
+  "sha": "f7824844cc19c8e2f69cc4f8ec3a16258b5aa3dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "f7824844c",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(e109): erro com tentar novamente em pessoas, equipes e papeis (#939)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/hooks/useEmployeesPage.ts",
+     "src/hooks/useGamificationPage.ts",
+     "src/pages/DepartmentsPage.tsx",
+     "src/pages/EmployeesPage.tsx",
+     "src/pages/GamificationPage.tsx",
+     "src/pages/OrgChartPage.tsx",
+     "src/pages/RolesPage.tsx",
+     "src/pages/UsersPage.tsx"
+    ]
+   },
+   {
+    "sha": "0616be979",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(dashboard): avisar quando os indicadores nao carregam (#937)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/StatCard.tsx",
+     "src/components/dashboard/AIInsights.tsx",
+     "src/components/dashboard/TopApplicationsCard.tsx",
+     "src/pages/DashboardPage.tsx",
+     "src/pages/dashboard/DashboardCards.tsx"
+    ]
+   },
+   {
+    "sha": "d0851d773",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(form): campo, lista e area de texto mostram borda vermelha quando ha erro (#936)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/forms/index.tsx",
+     "src/components/security/IPWhitelistManager.tsx",
+     "src/components/ui/input.tsx",
+     "src/components/ui/select.tsx",
+     "src/components/ui/textarea.tsx"
+    ]
+   },
+   {
+    "sha": "d001a74ce",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(ux): um aviso por acao, sem repetir a mensagem tecnica do banco (#935)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/EmployeeEditDialog.tsx",
+     "src/components/EmployeeHeader.tsx",
+     "src/hooks/useAppCategories.ts",
+     "src/hooks/useDeleteSubjectData.ts",
+     "src/hooks/useEmployeesPage.ts",
+     "src/hooks/useEvidenceExports.ts",
+     "src/hooks/useFeedback.ts",
+     "src/hooks/useFocusTime.ts",
+     "src/hooks/useUsers.ts",
+     "src/hooks/useViolationDisputes.ts",
+     "src/lib/queryClient.ts",
+     "src/pages/ProjectsPage.tsx",
+     "src/pages/TimesheetsPage.tsx"
+    ]
+   },
+   {
+    "sha": "d785fbf97",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(exclusoes): pedir confirmacao citando o item em 9 acoes destrutivas (E105) (#934)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/SavedFiltersBar.tsx",
+     "src/components/productivity/AppCategoryManager.tsx",
+     "src/components/reports/ReportRunsPanel.tsx",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/admin/FinopsPage.tsx",
+     "src/pages/admin/SsoSettingsPage.tsx"
+    ]
+   },
+   {
+    "sha": "c844cc959",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(dispositivos): confirmar antes de remover ou desativar (E104) (#933)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/pages/DevicesPage.tsx"
+    ]
+   },
+   {
+    "sha": "142a31fa6",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(time-clock,timesheets,schedules): travar botoes durante a gravacao (#932)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/prettier-baseline.json",
+     "src/hooks/useWorkSchedulesPage.ts",
+     "src/pages/TimeClockPage.tsx",
+     "src/pages/TimesheetsPage.tsx",
+     "src/pages/WorkSchedulesPage.tsx"
+    ]
+   },
+   {
+    "sha": "d31912746",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(funcionarios): esqueleto durante a carga e botao de criar que funciona (E102) (#931)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/employees/EmployeeTable.tsx",
+     "src/pages/EmployeesPage.tsx"
+    ]
+   },
+   {
+    "sha": "cf074c1bf",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(alertas): estados de vazio e erro, confirmacao e Cancelar (E098-E101) (#930)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/AlertList.tsx",
+     "src/hooks/useAlerts.ts",
+     "src/pages/AlertsPage.tsx",
+     "src/pages/ViolationsPage.tsx"
+    ]
+   },
+   {
+    "sha": "3fcb22e74",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(ui): cabecalho e margens padrao nas telas de atividade e captura (E097) (#928)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/pages/ActivityDetailPage.tsx",
+     "src/pages/ActivityTimelinePage.tsx",
+     "src/pages/DevicesPage.tsx",
+     "src/pages/InternetAccessPage.tsx",
+     "src/pages/MonitoringPage.tsx",
+     "src/pages/ScreenshotDetailPage.tsx",
+     "src/pages/ScreenshotsPage.tsx"
+    ]
+   },
+   {
+    "sha": "6fa274b39",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(design): subir a tabela de setores no Benchmarking (E096) (#927)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/pages/admin/BenchmarkingPage.tsx"
+    ]
+   },
+   {
+    "sha": "18b8f26f4",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(design): cabeçalho e margem padrão nas 5 telas de ajuste (E095) (#926)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/pages/BillingSettingsPage.tsx",
+     "src/pages/IntegrationSettingsPage.tsx",
+     "src/pages/NotificationSettingsPage.tsx",
+     "src/pages/ProfileSettingsPage.tsx",
+     "src/pages/admin/SsoSettingsPage.tsx"
+    ]
+   },
+   {
+    "sha": "7b316cdb6",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(design): mostrar 8 flags na primeira tela em vez de 1 (E094) (#925)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/pages/admin/FeatureFlagsPage.tsx",
+     "src/test/feature-flags.test.tsx"
+    ]
+   },
+   {
+    "sha": "d590e06de",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(design): compactar Transferências de Arquivos para a tabela aparecer (E093) (#924)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/file-transfers/FileTransferCharts.tsx",
+     "src/components/file-transfers/FileTransferTable.tsx",
+     "src/pages/ScheduledReportsPage.tsx"
+    ]
+   },
    {
     "sha": "e22a8d4b1",
     "date": "2026-12-26",
@@ -140969,193 +141344,63 @@
      "scripts/ci/prettier-baseline.json",
      "src/pages/GeofenceViolationsPage.tsx"
     ]
-   },
-   {
-    "sha": "94c13f357",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "chore(ci): PullToRefresh entra na quarentena do orphan-guard preservando o arquivo (#910)",
-    "files": [
-     "scripts/ci/orphan-baseline.json"
-    ]
-   },
-   {
-    "sha": "d53344b4b",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(atividades): botao de graficos dentro do Collapsible e testes das telas recolhidas (#909)",
-    "files": [
-     "scripts/ci/prettier-baseline.json",
-     "src/pages/ActivitiesPage.tsx",
-     "src/pages/__tests__/Activities.test.tsx",
-     "src/pages/__tests__/Violations.test.tsx"
-    ]
-   },
-   {
-    "sha": "477d2f0ae",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(docs): marca E070 a E074 como concluidas no plano de 150 etapas (#903)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md"
-    ]
-   },
-   {
-    "sha": "4fe8e55ae",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(atividades): E074 - tabela sobe, graficos recolhidos e cada linha mostra data e funcionario (#902)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/ActivityTable.tsx",
-     "src/pages/ActivitiesPage.tsx"
-    ]
-   },
-   {
-    "sha": "031fd118d",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(violacoes): E073 - acoes no topo e comentarios na coluna vazia do detalhe (#901)",
-    "files": [
-     "src/pages/ViolationDetailPage.tsx"
-    ]
-   },
-   {
-    "sha": "8c06b5907",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(violacoes): botao Atualizar na tela no lugar do puxar-para-atualizar (#900)",
-    "files": [
-     "src/pages/ViolationsPage.tsx"
-    ]
-   },
-   {
-    "sha": "84f2de5d9",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "revert: desfaz commit acidental direto na main (troca de PullToRefresh por Atualizar)",
-    "files": [
-     "src/pages/ViolationsPage.tsx"
-    ]
-   },
-   {
-    "sha": "8ec264c09",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(violacoes): botao Atualizar na tela no lugar do puxar-para-atualizar",
-    "files": [
-     "src/pages/ViolationsPage.tsx"
-    ]
-   },
-   {
-    "sha": "f5fbe09dd",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(violacoes): E072 - indicadores compactos e graficos recolhidos na primeira tela (#899)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "src/pages/ViolationsPage.tsx"
-    ]
-   },
-   {
-    "sha": "ed3fa81ad",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(alertas): oito alertas cabem na primeira tela e graficos recolhidos (E071) (#898)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/AlertList.tsx",
-     "src/pages/AlertsPage.tsx"
-    ]
-   },
-   {
-    "sha": "3425e3ec6",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(funcionarios): lista de funcionarios cabe na primeira tela (E070) (#897)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/employees/EmployeeFilters.tsx",
-     "src/components/employees/EmployeeStatsCards.tsx",
-     "src/components/employees/EmployeeTable.tsx",
-     "src/pages/EmployeesPage.tsx",
-     "src/pages/__tests__/Employees.test.tsx"
-    ]
-   },
-   {
-    "sha": "c8923f4b9",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(design): tabelas compactas, cabecalho preso e numeros a direita (E051) (#894)",
-    "files": [
-     "eslint.config.js",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/ActivityTable.tsx",
-     "src/components/ViolationsDrilldownDialog.tsx",
-     "src/components/admin/SlackWebhookMttrCard.tsx",
-     "src/components/file-transfers/FileTransferTable.tsx",
-     "src/components/security/IPWhitelistManager.tsx",
-     "src/components/ui/table.tsx",
-     "src/pages/FontesSincronizacaoPage.tsx",
-     "src/pages/admin/DLPRedactionLogPage.tsx",
-     "src/pages/admin/DlpFingerprintsPage.tsx",
-     "src/pages/admin/EdgeFunctionDashboard.tsx",
-     "src/pages/admin/FocusTimePage.tsx",
-     "src/pages/admin/MobileMonitoringPage.tsx",
-     "src/pages/admin/SIEMPage.tsx"
-    ]
-   },
-   {
-    "sha": "30a61d355",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(ui): campo de texto deixa de apagar o que se digita e Tempo de Foco aceita rascunho (#896)",
-    "files": [
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/ui/__tests__/input.test.tsx",
-     "src/components/ui/input.tsx",
-     "src/pages/__tests__/ForgotPassword.test.tsx",
-     "src/pages/admin/FocusTimePage.tsx"
-    ]
-   },
-   {
-    "sha": "03d7ddc13",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(design): tons de leitura com contraste 4.5:1 para verde, ambar, azul, vermelho e indigo (E039) (#892)",
-    "files": [
-     "src/index.css"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    17
+    30
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    15
+    16
    ],
    [
     "scripts/ci/eslint-baseline.json",
     14
    ],
    [
-    "src/pages/ViolationsPage.tsx",
-    5
-   ],
-   [
-    "src/pages/admin/FocusTimePage.tsx",
+    "src/pages/DevicesPage.tsx",
     3
    ],
    [
-    "src/pages/AnalyticsProductivityPage.tsx",
+    "src/hooks/useEmployeesPage.ts",
+    2
+   ],
+   [
+    "src/pages/EmployeesPage.tsx",
+    2
+   ],
+   [
+    "src/components/StatCard.tsx",
+    2
+   ],
+   [
+    "src/pages/DashboardPage.tsx",
+    2
+   ],
+   [
+    "src/pages/dashboard/DashboardCards.tsx",
+    2
+   ],
+   [
+    "src/pages/ProjectsPage.tsx",
+    2
+   ],
+   [
+    "src/pages/TimesheetsPage.tsx",
+    2
+   ],
+   [
+    "src/components/reports/ReportRunsPanel.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/SsoSettingsPage.tsx",
+    2
+   ],
+   [
+    "src/pages/TimeClockPage.tsx",
     2
    ],
    [
@@ -141163,56 +141408,24 @@
     2
    ],
    [
-    "src/components/ViolationsDrilldownDialog.tsx",
-    2
-   ],
-   [
-    "src/components/dashboard/SecurityPostureCard.tsx",
-    2
-   ],
-   [
     "src/pages/AlertsPage.tsx",
     2
    ],
    [
-    "src/pages/ViolationDetailPage.tsx",
+    "src/pages/ViolationsPage.tsx",
     2
    ],
    [
-    "src/pages/admin/DLPPoliciesPage.tsx",
+    "src/pages/MonitoringPage.tsx",
     2
    ],
    [
-    "src/pages/admin/DlpFingerprintsPage.tsx",
+    "src/pages/ScreenshotsPage.tsx",
     2
    ],
    [
-    "src/components/employees/EmployeeStatsCards.tsx",
+    "src/pages/admin/BenchmarkingPage.tsx",
     2
-   ],
-   [
-    "src/pages/ActivitiesPage.tsx",
-    2
-   ],
-   [
-    "src/components/ActivityTable.tsx",
-    2
-   ],
-   [
-    "src/pages/AIAnalysisPage.tsx",
-    1
-   ],
-   [
-    "src/pages/AnalyticsApplicationsPage.tsx",
-    1
-   ],
-   [
-    "src/pages/AnalyticsTrendsPage.tsx",
-    1
-   ],
-   [
-    "src/pages/CustomReportsPage.tsx",
-    1
    ]
   ]
  }
