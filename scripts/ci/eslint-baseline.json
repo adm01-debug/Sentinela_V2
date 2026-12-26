@@ -257,10 +257,6 @@
       "sha256": "a24e1bf050118a5b79b37808f0214501f242dfd5f21a2687674f43bd9d89f1f8"
     },
     {
-      "path": "src/components/security/IPWhitelistManager.tsx",
-      "sha256": "5e1ad127c8cfb1e311f3530e002b2f250b64265d18681f17553414d20954ab78"
-    },
-    {
       "path": "src/components/security/KnownDevicesPanel.tsx",
       "sha256": "02901e1c68d3d3e979b80b940ff7a0cffad62248b0561da9b3c22aeba5f32c3b"
     },
@@ -363,10 +359,6 @@
     {
       "path": "src/components/ui/StatusBadge.tsx",
       "sha256": "67b9ff54a636c5549da04168d2e0901679d8dc351dea1a893358869d0da1b0d0"
-    },
-    {
-      "path": "src/components/ui/textarea.tsx",
-      "sha256": "2f5b24d28dc5c41817ca69653a396adcb2fe495200f8184777d086a62fc70461"
     },
     {
       "path": "src/components/ui/TrendIndicators.tsx",
@@ -2589,48 +2581,6 @@
       "contextHash": "e513668b41aa9591ec7df744534771bf84b92495d5d9bda236bbea67d1bf258d"
     },
     {
-      "file": "src/components/security/IPWhitelistManager.tsx",
-      "line": 39,
-      "column": 1,
-      "endLine": 52,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "2606029b838353a958ac36444c26f616dda1279d6050e859c959f4c1b637b3b5",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "794881bb0215bf75b235c31700f80a7d91cfff5bf54623ead649fed97e095908"
-    },
-    {
-      "file": "src/components/security/IPWhitelistManager.tsx",
-      "line": 53,
-      "column": 1,
-      "endLine": 53,
-      "endColumn": 56,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "40269b80e9f4f19e577c79738dd0099dd60cd3739d0dc37a1719b01e0163ed2f",
-      "lineHash": "40269b80e9f4f19e577c79738dd0099dd60cd3739d0dc37a1719b01e0163ed2f",
-      "contextHash": "ae632addaef94d4cc47c04def4f118ef545001b0154f4725bba3ac8ea95661d6"
-    },
-    {
-      "file": "src/components/security/IPWhitelistManager.tsx",
-      "line": 54,
-      "column": 1,
-      "endLine": 54,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ef945ff6acd939ecf763b049d5ba2dc2439bd1711f02545eb7c605baf060846c",
-      "lineHash": "ef945ff6acd939ecf763b049d5ba2dc2439bd1711f02545eb7c605baf060846c",
-      "contextHash": "803e0c387e1258611e2f6d64823d88a65daccd615165457985321267322507d5"
-    },
-    {
       "file": "src/components/security/KnownDevicesPanel.tsx",
       "line": 17,
       "column": 1,
@@ -3343,20 +3293,6 @@
       "spanHash": "590367b067451be53cf08be514892c1b8ba1fc8a90bce78055240040f203aa1d",
       "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
       "contextHash": "32ee543ed1b5e241b39224350f114965123fa0c2324fdf83c416d7e85d9f198e"
-    },
-    {
-      "file": "src/components/ui/textarea.tsx",
-      "line": 5,
-      "column": 18,
-      "endLine": 5,
-      "endColumn": 31,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-empty-object-type",
-      "messageId": "noEmptyInterfaceWithSuper",
-      "message": "An interface declaring no members is equivalent to its supertype.",
-      "spanHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
-      "lineHash": "06708b9335218f9e0b707edbe609da5d1fd380f48bbcccc78c4ac3fcb760684b",
-      "contextHash": "47eca4e4c2015e940a0a3c4c2af06e368f5d5ba9d7ebf3664e4b151c06895ff7"
     },
     {
       "file": "src/components/ui/TrendIndicators.tsx",
