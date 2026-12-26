@@ -100,7 +100,7 @@ function Linhas({ n }: { n: number }) {
  */
 export function SecurityPostureCard() {
   const navigate = useNavigate();
-  const { data: risco, isLoading: riscoLoading, isError: riscoError } = useTopRiskEmployees(5);
+  const { data: risco, isLoading: riscoLoading, isError: riscoError } = useTopRiskEmployees(8);
   const { data: dlp, isLoading: dlpLoading, isError: dlpError } = useDlpIncidentSummary(7);
 
   return (
