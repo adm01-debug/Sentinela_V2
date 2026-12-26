@@ -218,7 +218,6 @@
     "src/components/EmptyState.tsx",
     "src/components/EmptyStates.tsx",
     "src/components/exports/XlsxExportButton.tsx",
-    "src/components/file-transfers/FileTransferCharts.tsx",
     "src/components/file-transfers/format.ts",
     "src/components/forms/index.tsx",
     "src/components/geofence/GeofenceDashboard.tsx",

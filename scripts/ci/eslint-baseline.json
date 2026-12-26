@@ -181,14 +181,6 @@
       "sha256": "8f7f450abb07af91a32d4d62772fecea3b0cba289f53a994fad9d60b820b8d15"
     },
     {
-      "path": "src/components/file-transfers/FileTransferCharts.tsx",
-      "sha256": "70f750acdebe19e9a8a4e0029f9664b251f41c31d403d994b5c277a241cf5272"
-    },
-    {
-      "path": "src/components/file-transfers/FileTransferTable.tsx",
-      "sha256": "cfc9a5d2f9631be76f35f57305e87160f74ef3e6ce1c64afc230d6f2f61608bd"
-    },
-    {
       "path": "src/components/geofence/GeofenceDashboard.tsx",
       "sha256": "f27eaf50bebc9376f89ecbf0790b3e1d5df03ddda8f0a5cce4a8b60f4dabdbfe"
     },
@@ -643,14 +635,6 @@
     {
       "path": "src/pages/AdminTelemetriaPage.tsx",
       "sha256": "490cf6fa3c3ff5f7bf6ae3af4b7434227c85e527c22fbae79106e299a125542e"
-    },
-    {
-      "path": "src/pages/AnalyticsApplicationsPage.tsx",
-      "sha256": "03091359dec03bcd7ae6b871e87b781fa2ac29ad4f09024e9f293d501cc06f0a"
-    },
-    {
-      "path": "src/pages/AnalyticsTrendsPage.tsx",
-      "sha256": "dcb8a8e2746d32b1fa35006b90e8f94d3442c0f93847b9aef6102efdce0b03ab"
     },
     {
       "path": "src/pages/AuditLogPage.tsx",
@@ -2137,90 +2121,6 @@
       "spanHash": "1f81c9b65af675d95e0fcbaefa1fb2c2c719434ac7fabea6e36def9452098d37",
       "lineHash": "1f81c9b65af675d95e0fcbaefa1fb2c2c719434ac7fabea6e36def9452098d37",
       "contextHash": "98030cd7ef98c82155967315ba0b2b72e2a3239f4e0691c9127acc7b97a0c0fc"
-    },
-    {
-      "file": "src/components/file-transfers/FileTransferCharts.tsx",
-      "line": 17,
-      "column": 1,
-      "endLine": 17,
-      "endColumn": 51,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./format` import should occur before import of `@/components/ui/card`",
-      "spanHash": "86d26482cae82afa55c4203ca6e278dd9bf1ae63be73eb6674b32fc67fae1f52",
-      "lineHash": "86d26482cae82afa55c4203ca6e278dd9bf1ae63be73eb6674b32fc67fae1f52",
-      "contextHash": "c7a4cd05f348246e8909067f4fa8a4026c14e04b3a13554e3f9bb3c14bd8db3c"
-    },
-    {
-      "file": "src/components/file-transfers/FileTransferCharts.tsx",
-      "line": 18,
-      "column": 1,
-      "endLine": 18,
-      "endColumn": 49,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "8eb72a065e47021a7dae502ecf7d48c435428fa4ebe52ab85a8f2f89c6324681",
-      "lineHash": "8eb72a065e47021a7dae502ecf7d48c435428fa4ebe52ab85a8f2f89c6324681",
-      "contextHash": "0b8c96bd098f3e3b739c8d0a8ec93512b6a4b1c4800806409cf3d32f49ace062"
-    },
-    {
-      "file": "src/components/file-transfers/FileTransferTable.tsx",
-      "line": 21,
-      "column": 1,
-      "endLine": 21,
-      "endColumn": 44,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "4ab5dedd26a980921df08e36c30b5fa675b8f8a6541e06e82abaf0ab669444f1",
-      "lineHash": "4ab5dedd26a980921df08e36c30b5fa675b8f8a6541e06e82abaf0ab669444f1",
-      "contextHash": "42a6da016cec0e5389eeeb1e11a33c054ecdd3ba038c5609cca3af183007e908"
-    },
-    {
-      "file": "src/components/file-transfers/FileTransferTable.tsx",
-      "line": 22,
-      "column": 1,
-      "endLine": 22,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "30a40ca7ab0b396c279d8d4774c7529bfeba353e0f9330976a722921ea869610",
-      "lineHash": "30a40ca7ab0b396c279d8d4774c7529bfeba353e0f9330976a722921ea869610",
-      "contextHash": "ab4136c8d2921f3087eeabff8ba328bfffb08809ed11df033be4345791b52e77"
-    },
-    {
-      "file": "src/components/file-transfers/FileTransferTable.tsx",
-      "line": 23,
-      "column": 1,
-      "endLine": 23,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ef945ff6acd939ecf763b049d5ba2dc2439bd1711f02545eb7c605baf060846c",
-      "lineHash": "ef945ff6acd939ecf763b049d5ba2dc2439bd1711f02545eb7c605baf060846c",
-      "contextHash": "5accb1b2b1f466163a03d31e9a6cb814755dd9bf2bc1c03121f4d24d1e035b8f"
-    },
-    {
-      "file": "src/components/file-transfers/FileTransferTable.tsx",
-      "line": 30,
-      "column": 1,
-      "endLine": 30,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./format` import should occur before import of `@/components/ui/card`",
-      "spanHash": "b01e0f1c28fb9cf8364f2ee1412bfa77d5ba4c52920cb8e4d637df1135dd8d37",
-      "lineHash": "b01e0f1c28fb9cf8364f2ee1412bfa77d5ba4c52920cb8e4d637df1135dd8d37",
-      "contextHash": "74dc6224767a30e28c8862753044a6cad8b19e44c114f081f47b360ad3aaa9ba"
     },
     {
       "file": "src/components/geofence/GeofenceDashboard.tsx",
@@ -5721,48 +5621,6 @@
       "spanHash": "6467f3e409af862ad745d94457458be7f51196426ba17afd511d2d01e61b08a9",
       "lineHash": "6467f3e409af862ad745d94457458be7f51196426ba17afd511d2d01e61b08a9",
       "contextHash": "3dd5660f46dfa8451c16d3c6e59547e6c4e2b6303e154786814b72a542781cc7"
-    },
-    {
-      "file": "src/pages/AnalyticsApplicationsPage.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 107,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/components/ui/card`",
-      "spanHash": "16ba3f867170ca13b9ec451844de8c0c77fdaaf6bf5aab12aba8d96c5006b908",
-      "lineHash": "16ba3f867170ca13b9ec451844de8c0c77fdaaf6bf5aab12aba8d96c5006b908",
-      "contextHash": "decc03c0c7ef728cafac5d4e479721a254182455199cd5ec02db570c60baf44b"
-    },
-    {
-      "file": "src/pages/AnalyticsTrendsPage.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 69,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "8bc2e2ecf68f033b01b45d23e8a9c09f4521a6ad4a1db39064a1e081b85c464c",
-      "lineHash": "8bc2e2ecf68f033b01b45d23e8a9c09f4521a6ad4a1db39064a1e081b85c464c",
-      "contextHash": "191897d371bca211d8c1b3c3e9c1121afa91eef56408307364e8f8f2155d57f9"
-    },
-    {
-      "file": "src/pages/AnalyticsTrendsPage.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 111,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/components/ui/card`",
-      "spanHash": "36ff83f2ab1ca22822563184272083e3d652c46634145eebc4f904e68dc3f688",
-      "lineHash": "36ff83f2ab1ca22822563184272083e3d652c46634145eebc4f904e68dc3f688",
-      "contextHash": "39655e15d3e307bfba179ad91c26fb3f36123b409021181bb63b5bfa411fb895"
     },
     {
       "file": "src/pages/AuditLogPage.tsx",
