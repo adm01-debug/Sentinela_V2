@@ -9,6 +9,10 @@ on:
     branches: [main]
 permissions:
   contents: read
+# Mede o site publicado: com vários merges seguidos só a última medição interessa.
+concurrency:
+  group: performance
+  cancel-in-progress: true
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
