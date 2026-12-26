@@ -1,11 +1,19 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ShieldAlert, Loader2 } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { useEffect, useState } from "react";
+import { ShieldAlert, Loader2 } from "lucide-react";
+import { formatDistanceToNow } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { supabase } from "@/integrations/supabase/client";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
 
 interface Incident {
   id: string;
@@ -20,17 +28,12 @@ interface Incident {
   detected_at: string;
 }
 
-const severityColor: Record<string, string> = {
-  low: 'bg-muted text-muted-foreground',
-  medium: 'bg-warning/15 text-warning',
-  high: 'bg-destructive/15 text-destructive',
-  critical: 'bg-destructive text-destructive-foreground',
-};
+const severityColor: Record<string, string> = SEVERITY_CLASS;
 
 const actionLabel: Record<string, string> = {
-  alert: 'Alerta',
-  redact: 'Redigido',
-  block: 'Bloqueado',
+  alert: "Alerta",
+  redact: "Redigido",
+  block: "Bloqueado",
 };
 
 export default function DLPIncidentsPage() {
@@ -41,13 +44,13 @@ export default function DLPIncidentsPage() {
     void load();
 
     const channel = supabase
-      .channel('dlp-incidents-feed')
+      .channel("dlp-incidents-feed")
       .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'dlp_incidents' },
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "dlp_incidents" },
         (payload) => {
           setIncidents((prev) => [payload.new as Incident, ...prev].slice(0, 100));
-        },
+        }
       )
       .subscribe();
 
@@ -59,9 +62,11 @@ export default function DLPIncidentsPage() {
   async function load() {
     setLoading(true);
     const { data } = await supabase
-      .from('dlp_incidents')
-      .select('id, source_type, action_taken, severity, classifier_code, employee_name, device_name, match_count, match_summary, detected_at')
-      .order('detected_at', { ascending: false })
+      .from("dlp_incidents")
+      .select(
+        "id, source_type, action_taken, severity, classifier_code, employee_name, device_name, match_count, match_summary, detected_at"
+      )
+      .order("detected_at", { ascending: false })
       .limit(100);
     setIncidents((data as Incident[]) || []);
     setLoading(false);
@@ -71,11 +76,9 @@ export default function DLPIncidentsPage() {
     <div className="space-y-6 p-6">
       <header>
         <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <ShieldAlert className="h-6 w-6 text-destructive" /> DLP — Incidentes
+          <ShieldAlert className="text-destructive h-6 w-6" /> DLP — Incidentes
         </h1>
-        <p className="text-sm text-muted-foreground">
-          Detecções de dados sensíveis em tempo real.
-        </p>
+        <p className="text-muted-foreground text-sm">Detecções de dados sensíveis em tempo real.</p>
       </header>
 
       <Card>
@@ -86,10 +89,10 @@ export default function DLPIncidentsPage() {
         <CardContent>
           {loading ? (
             <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
           ) : incidents.length === 0 ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">
+            <p className="text-muted-foreground py-8 text-center text-sm">
               Nenhum incidente registrado ainda.
             </p>
           ) : (
@@ -108,15 +111,20 @@ export default function DLPIncidentsPage() {
               <TableBody>
                 {incidents.map((i) => (
                   <TableRow key={i.id}>
-                    <TableCell className="text-xs text-muted-foreground">
-                      {formatDistanceToNow(new Date(i.detected_at), { addSuffix: true, locale: ptBR })}
+                    <TableCell className="text-muted-foreground text-xs">
+                      {formatDistanceToNow(new Date(i.detected_at), {
+                        addSuffix: true,
+                        locale: ptBR,
+                      })}
                     </TableCell>
-                    <TableCell>{i.employee_name || '—'}</TableCell>
-                    <TableCell><Badge variant="outline">{i.source_type}</Badge></TableCell>
-                    <TableCell className="font-mono text-xs">{i.classifier_code || '—'}</TableCell>
+                    <TableCell>{i.employee_name || "—"}</TableCell>
+                    <TableCell>
+                      <Badge variant="outline">{i.source_type}</Badge>
+                    </TableCell>
+                    <TableCell className="font-mono text-xs">{i.classifier_code || "—"}</TableCell>
                     <TableCell>
                       <Badge variant="outline" className={severityColor[i.severity]}>
-                        {i.severity}
+                        {severityLabel(i.severity)}
                       </Badge>
                     </TableCell>
                     <TableCell>{actionLabel[i.action_taken] ?? i.action_taken}</TableCell>

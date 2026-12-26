@@ -42,19 +42,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { SEVERITY_DOT } from "@/lib/severity";
 
 interface HeaderProps {
   onMenuClick?: () => void;
   onCommandPaletteOpen?: () => void;
 }
 
-const severityDot: Record<string, string> = {
-  critical: "bg-destructive",
-  high: "bg-warning",
-  medium: "bg-info",
-  low: "bg-muted-foreground",
-};
-
+const severityDot: Record<string, string> = SEVERITY_DOT;
 // Rotas com identificador na URL: sao telas de detalhe, onde a seta de voltar
 // fica ao lado do botao do menu (que agora existe em todas as telas do celular).
 const ROTAS_DE_DETALHE = [

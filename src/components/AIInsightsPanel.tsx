@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAIInsights, type AIInsightType } from "@/hooks/useAIInsights";
+import { SEVERITY_BADGE_VARIANT, SEVERITY_LABEL, type BadgeVariant } from "@/lib/severity";
 
 const INSIGHT_TYPES: AIInsightType[] = ["trend", "anomaly", "recommendation"];
 
@@ -12,18 +13,6 @@ const TYPE_LABEL: Record<AIInsightType, string> = {
   anomaly: "Anomalia",
   recommendation: "Recomendação",
   prediction: "Previsão",
-};
-
-const SEVERITY_LABEL: Record<"low" | "medium" | "high", string> = {
-  low: "Baixa",
-  medium: "Média",
-  high: "Alta",
-};
-
-const SEVERITY_VARIANT: Record<"low" | "medium" | "high", "outline" | "secondary" | "warning"> = {
-  low: "outline",
-  medium: "secondary",
-  high: "warning",
 };
 
 export const AIInsightsPanel = () => {
@@ -91,7 +80,7 @@ export const AIInsightsPanel = () => {
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="outline">{TYPE_LABEL[insight.type]}</Badge>
                       {insight.severity && (
-                        <Badge variant={SEVERITY_VARIANT[insight.severity]}>
+                        <Badge variant={SEVERITY_BADGE_VARIANT[insight.severity] as BadgeVariant}>
                           {SEVERITY_LABEL[insight.severity]}
                         </Badge>
                       )}
