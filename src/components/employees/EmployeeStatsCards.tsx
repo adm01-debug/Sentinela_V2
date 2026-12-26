@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { Users, UserCheck, Building2, Monitor } from "lucide-react";
-import { StatCard } from "@/components/StatCard";import type { EmployeeStats } from "@/hooks/useEmployeesPage";
+import { StatCard } from "@/components/StatCard";
+import type { EmployeeStats } from "@/hooks/useEmployeesPage";
 
 interface EmployeeStatsCardsProps {
   stats: EmployeeStats;
