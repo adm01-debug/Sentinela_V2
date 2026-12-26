@@ -67,7 +67,7 @@ export function UpcomingEventsWidget({
                   {formatDate(event.startTime)} {formatTime(event.startTime)}
                 </span>
                 {event.location && (
-                  <span className="flex items-center gap-1">
+                  <span className="flex items-center gap-1 whitespace-nowrap">
                     <MapPin className="h-3 w-3" />
                     {event.location}
                   </span>
