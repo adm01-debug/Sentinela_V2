@@ -26,6 +26,7 @@ import { Skeleton } from "@/components/Skeleton";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveDisplayUrls } from "@/hooks/useScreenshots";
 import { cn } from "@/lib/utils";
+import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
 
 interface Props {
   violationId: string | null;
@@ -86,13 +87,7 @@ type TimelineEvent =
       capture: CaptureRow;
     };
 
-const severityTone: Record<string, string> = {
-  low: "bg-muted text-muted-foreground",
-  medium: "bg-warning/15 text-warning",
-  high: "bg-destructive/15 text-destructive",
-  critical: "bg-destructive text-destructive-foreground",
-};
-
+const severityTone: Record<string, string> = SEVERITY_CLASS;
 function formatTime(iso: string) {
   return format(new Date(iso), "HH:mm:ss", { locale: ptBR });
 }
@@ -247,7 +242,7 @@ export function ViolationTimelineDialog({
             <div className="bg-card space-y-3 rounded-lg border p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge className={severityTone[main.severity ?? "medium"] ?? severityTone.medium}>
-                  {main.severity ?? "medium"}
+                  {severityLabel(main.severity ?? "medium")}
                 </Badge>
                 {main.status && <Badge variant="outline">{main.status}</Badge>}
                 {main.violation_type && (

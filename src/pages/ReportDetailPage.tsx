@@ -36,8 +36,8 @@ export default function ReportDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { data: report, isLoading } = useReport(id!);
 
-  if (isLoading) return <div className="p-6"><Skeleton className="h-96" /></div>;
-  if (!report) return <div className="p-6">Relatório não encontrado</div>;
+  if (isLoading) return <Skeleton className="h-96" />;
+  if (!report) return <p className="text-muted-foreground">Relatório não encontrado</p>;
 
   const r = report as ReportData;
 
@@ -45,7 +45,7 @@ export default function ReportDetailPage() {
     <div className="space-y-6">
       <PageHeader 
         title={r.name || r.report_type || 'Relatório'} 
-        showBackButton={true}
+        showBackButton
         actions={
           <div className="flex items-center gap-2">
             <Badge variant={r.status === 'completed' ? 'default' : 'secondary'}>{r.status || 'pending'}</Badge>
@@ -57,7 +57,7 @@ export default function ReportDetailPage() {
       />
 
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 text-muted-foreground"><FileText className="h-4 w-4" /><span>Tipo</span></div>

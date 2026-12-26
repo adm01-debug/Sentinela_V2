@@ -3,24 +3,8 @@ import { AlertTriangle, Loader2, RefreshCw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useAnomalyDetection, type AnomalySeverity } from "@/hooks/useAnomalyDetection";
-
-const SEVERITY_LABEL: Record<AnomalySeverity, string> = {
-  critical: "Crítica",
-  high: "Alta",
-  medium: "Média",
-  low: "Baixa",
-};
-
-const SEVERITY_VARIANT: Record<
-  AnomalySeverity,
-  "destructive" | "warning" | "secondary" | "outline"
-> = {
-  critical: "destructive",
-  high: "warning",
-  medium: "secondary",
-  low: "outline",
-};
+import { useAnomalyDetection } from "@/hooks/useAnomalyDetection";
+import { SEVERITY_BADGE_VARIANT, SEVERITY_LABEL, type BadgeVariant } from "@/lib/severity";
 
 export const AnomalyDetectionPanel = () => {
   const {
@@ -97,7 +81,7 @@ export const AnomalyDetectionPanel = () => {
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant={SEVERITY_VARIANT[anomaly.severity]}>
+                      <Badge variant={SEVERITY_BADGE_VARIANT[anomaly.severity] as BadgeVariant}>
                         {SEVERITY_LABEL[anomaly.severity]}
                       </Badge>
                       <span className="text-muted-foreground text-xs">

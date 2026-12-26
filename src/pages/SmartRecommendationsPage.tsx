@@ -1,4 +1,4 @@
-import { CheckCircle2, Lightbulb, RefreshCw, Sparkles } from "lucide-react";
+import { CheckCircle2, Lightbulb, RefreshCw } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   recommendationEffortLabel,
@@ -47,23 +48,18 @@ export default function SmartRecommendationsPage() {
   const analyzed = metadata?.dataAnalyzed;
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold">
-            <Sparkles className="text-primary h-6 w-6" />
-            Recomendações inteligentes
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Sugestões geradas a partir da atividade monitorada, das violações e da cobertura de
-            funcionários da sua empresa
-          </p>
-        </div>
-        <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing}>
-          <RefreshCw className={isRefreshing ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"} />
-          {isRefreshing ? "Atualizando..." : "Atualizar"}
-        </Button>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Recomendações inteligentes"
+        description="Sugestões geradas a partir da atividade monitorada, das violações e da cobertura de funcionários da sua empresa"
+        showBackButton={false}
+        actions={
+          <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing}>
+            <RefreshCw className={isRefreshing ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"} />
+            {isRefreshing ? "Atualizando..." : "Atualizar"}
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Card>

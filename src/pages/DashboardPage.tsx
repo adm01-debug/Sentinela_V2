@@ -1,10 +1,14 @@
-﻿import { useState, useMemo, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Users, Activity, TrendingUp, AlertTriangle, Filter, X } from 'lucide-react';
-import { type Period } from './dashboard/dashboardData';
-import { DashboardChartsRow, DepartmentPieChart, type ChartPoint } from './dashboard/DashboardCharts';
-import { DashboardAlertsCard, DashboardActivityCard } from './dashboard/DashboardCards';
-import { DashboardSkeleton } from './dashboard/DashboardSkeleton';
+﻿import { useState, useMemo, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { Users, Activity, TrendingUp, AlertTriangle, Filter, X } from "lucide-react";
+import { type Period } from "./dashboard/dashboardData";
+import {
+  DashboardChartsRow,
+  DepartmentPieChart,
+  type ChartPoint,
+} from "./dashboard/DashboardCharts";
+import { DashboardAlertsCard, DashboardActivityCard } from "./dashboard/DashboardCards";
+import { DashboardSkeleton } from "./dashboard/DashboardSkeleton";
 import {
   ALL_DEPARTMENTS,
   useActivityChart,
@@ -13,39 +17,45 @@ import {
   useProductivityChart,
   useRecentActivity,
   useRecentAlerts,
-} from '@/hooks/useDashboard';
-import { useChartColors } from '@/hooks/useChartColors';
-import { useOnlineEmployeesCount } from '@/hooks/useActiveEmployees';
-import { StatCard } from '@/components/StatCard';
-import { DashboardCustomizer } from '@/components/DashboardCustomizer';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { WelcomeBanner } from '@/components/WelcomeBanner';
-import { PageHeader } from '@/components/layout/PageHeader';
+} from "@/hooks/useDashboard";
+import { useChartColors } from "@/hooks/useChartColors";
+import { useOnlineEmployeesCount } from "@/hooks/useActiveEmployees";
+import { StatCard } from "@/components/StatCard";
+import { DashboardCustomizer } from "@/components/DashboardCustomizer";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { WelcomeBanner } from "@/components/WelcomeBanner";
+import { PageHeader } from "@/components/layout/PageHeader";
 
-import { PresentationMode } from '@/components/dashboard/PresentationMode';
-import { useDashboardLayout } from '@/hooks/useDashboardLayout';
-import { AIInsights } from '@/components/dashboard/AIInsights';
-import { TopApplicationsCard } from '@/components/dashboard/TopApplicationsCard';
-import { OnboardingChecklist } from '@/components/onboarding/OnboardingChecklist';
-import { SecurityPostureCard } from '@/components/dashboard/SecurityPostureCard';
+import { PresentationMode } from "@/components/dashboard/PresentationMode";
+import { useDashboardLayout } from "@/hooks/useDashboardLayout";
+import { AIInsights } from "@/components/dashboard/AIInsights";
+import { TopApplicationsCard } from "@/components/dashboard/TopApplicationsCard";
+import { OnboardingChecklist } from "@/components/onboarding/OnboardingChecklist";
+import { SecurityPostureCard } from "@/components/dashboard/SecurityPostureCard";
 import {
   DashboardDeadlines,
   DashboardNotifications,
   DashboardQuickTasks,
   DashboardSystemStatus,
-} from '@/components/dashboard/DashboardOperationalWidgets';
-import { useAuth } from '@/hooks/useAuth';
+} from "@/components/dashboard/DashboardOperationalWidgets";
+import { useAuth } from "@/hooks/useAuth";
 
 /** Rotulo curto para o eixo X das series diarias: 2026-12-02 -> 02/12. */
 const dayLabel = (iso: string) => {
-  const [, m, d] = iso.split('-');
+  const [, m, d] = iso.split("-");
   return d && m ? `${d}/${m}` : iso;
 };
 
 export const DashboardPage = () => {
-  const [period, setPeriod] = useState<Period>('week');
+  const [period, setPeriod] = useState<Period>("week");
   const [showFilters, setShowFilters] = useState(false);
   const [departmentFilter, setDepartmentFilter] = useState(ALL_DEPARTMENTS);
   const [now, setNow] = useState(() => new Date());
@@ -82,7 +92,7 @@ export const DashboardPage = () => {
   // comum as duas consultas voltam vazias. Montar o card nele seria exibir
   // "nenhum incidente" como se fosse ausencia de incidente, e nao falta de
   // permissao — por isso o widget so existe para admin.
-  const isAdmin = user?.role === 'admin' || user?.isAdmin === true;
+  const isAdmin = user?.role === "admin" || user?.isAdmin === true;
 
   // O DashboardCustomizer grava a escolha em dashboard_layouts e nada no dashboard
   // a lia: o usuario configurava e a tela nao mudava. Aqui a visibilidade salva
@@ -96,8 +106,15 @@ export const DashboardPage = () => {
   }, []);
 
   const palette = useMemo(
-    () => [colors.primary, colors.accent, colors.success, colors.info, colors.warning, colors.destructive],
-    [colors],
+    () => [
+      colors.primary,
+      colors.accent,
+      colors.success,
+      colors.info,
+      colors.warning,
+      colors.destructive,
+    ],
+    [colors]
   );
 
   // Distribuicao real por departamento (employees ativos agrupados por
@@ -116,7 +133,7 @@ export const DashboardPage = () => {
       activityChart?.hasData
         ? activityChart.points.map((p) => ({ label: dayLabel(p.date), value: p.value }))
         : [],
-    [activityChart],
+    [activityChart]
   );
 
   const productivityPoints = useMemo<ChartPoint[]>(
@@ -124,22 +141,68 @@ export const DashboardPage = () => {
       productivityChart?.hasData
         ? productivityChart.points.map((p) => ({ label: dayLabel(p.date), value: p.value }))
         : [],
-    [productivityChart],
+    [productivityChart]
   );
 
-  const trendLabel = period === 'day' ? 'vs. dia anterior' : period === 'month' ? 'vs. 30 dias anteriores' : 'vs. semana anterior';
+  const trendLabel =
+    period === "day"
+      ? "vs. dia anterior"
+      : period === "month"
+        ? "vs. 30 dias anteriores"
+        : "vs. semana anterior";
 
   // Tendencia so aparece quando ha serie historica para calcula-la. "Ativos
   // agora" nao tem: `employees` guarda status atual, sem historico — por isso o
   // card sai sem tendencia em vez de exibir um numero inventado.
-  const statsCards = useMemo(() => [
-    { title: t('dashboard.totalEmployees'), value: stats?.totalEmployees ?? 0, icon: Users, iconColor: 'bg-primary/10 text-primary', trend: stats ? { value: stats.employeesTrend, label: `admissoes ${trendLabel}` } : undefined, accentColor: 'primary' as const },
-    { title: t('dashboard.activeNow'), value: onlineNow ?? 0, icon: Activity, iconColor: 'bg-success/10 text-success', accentColor: 'success' as const, pulse: true },
-    // A serie diaria ja alimenta o grafico de produtividade do periodo: o mesmo
-    // dado vira o mini grafico do card, sem requisicao nova.
-    { title: t('dashboard.productivity'), value: (stats?.averageProductivity ?? 0) + '%', icon: TrendingUp, iconColor: 'bg-warning/10 text-warning', trend: stats?.hasProductivityData ? { value: stats.productivityTrend, label: trendLabel } : undefined, accentColor: 'warning' as const, sparklineData: productivityPoints, sparklineColor: 'hsl(var(--warning))' },
-    { title: t('dashboard.alerts'), value: stats?.alertsInPeriod ?? 0, icon: AlertTriangle, iconColor: 'bg-destructive/10 text-destructive', trend: stats ? { value: stats.alertsTrend, label: trendLabel, isPositive: stats.alertsTrend <= 0 } : undefined, accentColor: 'destructive' as const, sparklineData: activityPoints, sparklineColor: 'hsl(var(--destructive))' },
-  ], [stats, t, trendLabel, onlineNow, productivityPoints, activityPoints]);
+  const statsCards = useMemo(
+    () => [
+      {
+        title: t("dashboard.totalEmployees"),
+        value: stats?.totalEmployees ?? 0,
+        icon: Users,
+        iconColor: "bg-primary/10 text-primary",
+        trend: stats
+          ? { value: stats.employeesTrend, label: `admissoes ${trendLabel}` }
+          : undefined,
+        accentColor: "primary" as const,
+      },
+      {
+        title: t("dashboard.activeNow"),
+        value: onlineNow ?? 0,
+        icon: Activity,
+        iconColor: "bg-success/10 text-success",
+        accentColor: "success" as const,
+        pulse: true,
+      },
+      // A serie diaria ja alimenta o grafico de produtividade do periodo: o mesmo
+      // dado vira o mini grafico do card, sem requisicao nova.
+      {
+        title: t("dashboard.productivity"),
+        value: (stats?.averageProductivity ?? 0) + "%",
+        icon: TrendingUp,
+        iconColor: "bg-warning/10 text-warning",
+        trend: stats?.hasProductivityData
+          ? { value: stats.productivityTrend, label: trendLabel }
+          : undefined,
+        accentColor: "warning" as const,
+        sparklineData: productivityPoints,
+        sparklineColor: "hsl(var(--warning))",
+      },
+      {
+        title: t("dashboard.alerts"),
+        value: stats?.alertsInPeriod ?? 0,
+        icon: AlertTriangle,
+        iconColor: "bg-destructive/10 text-destructive",
+        trend: stats
+          ? { value: stats.alertsTrend, label: trendLabel, isPositive: stats.alertsTrend <= 0 }
+          : undefined,
+        accentColor: "destructive" as const,
+        sparklineData: activityPoints,
+        sparklineColor: "hsl(var(--destructive))",
+      },
+    ],
+    [stats, t, trendLabel, onlineNow, productivityPoints, activityPoints]
+  );
 
   const alerts = useMemo(() => realAlerts ?? [], [realAlerts]);
   const activities = useMemo(() => realActivity ?? [], [realActivity]);
@@ -155,32 +218,36 @@ export const DashboardPage = () => {
     <div className="space-y-6">
       <WelcomeBanner />
       <OnboardingChecklist />
-      
-      
+
       <PageHeader
-        title={t('dashboard.title')}
-        description={`${t('dashboard.subtitle')} — ${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}`}
+        title={t("dashboard.title")}
+        description={`${t("dashboard.subtitle")} — ${new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}`}
         showBackButton={false}
         actions={
           <div className="flex items-center gap-2">
-            <div className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground mr-2" aria-live="polite">
+            <div
+              className="text-muted-foreground mr-2 hidden items-center gap-1.5 text-xs sm:flex"
+              aria-live="polite"
+            >
               <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-70" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
+                <span className="bg-success absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" />
+                <span className="bg-success relative inline-flex h-2 w-2 rounded-full" />
               </span>
-              <span>Ao vivo · {now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>
+              <span>
+                Ao vivo · {now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
+              </span>
             </div>
-            <div role="tablist" aria-label="Período" className="flex gap-1 mr-2">
-              {(['day', 'week', 'month'] as Period[]).map(p => (
+            <div role="tablist" aria-label="Período" className="mr-2 flex gap-1">
+              {(["day", "week", "month"] as Period[]).map((p) => (
                 <Button
                   key={p}
                   role="tab"
                   aria-selected={period === p}
-                  variant={period === p ? 'default' : 'outline'}
+                  variant={period === p ? "default" : "outline"}
                   onClick={() => setPeriod(p)}
                   className="min-h-11 min-w-11 px-3"
                 >
-                  {p === 'day' ? 'Dia' : p === 'week' ? 'Semana' : 'Mês'}
+                  {p === "day" ? "Dia" : p === "week" ? "Semana" : "Mês"}
                 </Button>
               ))}
             </div>
@@ -188,20 +255,27 @@ export const DashboardPage = () => {
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
               className="min-h-11 min-w-11"
-              aria-label={departmentFilter !== ALL_DEPARTMENTS ? 'Filtros (1 ativo)' : 'Filtros'}
+              aria-label={departmentFilter !== ALL_DEPARTMENTS ? "Filtros (1 ativo)" : "Filtros"}
               aria-expanded={showFilters}
             >
-              <Filter className="h-4 w-4 mr-1.5" />
+              <Filter className="mr-1.5 h-4 w-4" />
               Filtros
-              {departmentFilter !== ALL_DEPARTMENTS && <Badge variant="secondary" className="ml-1.5 h-5 min-w-5 px-1 flex items-center justify-center">1</Badge>}
+              {departmentFilter !== ALL_DEPARTMENTS && (
+                <Badge
+                  variant="secondary"
+                  className="ml-1.5 flex h-5 min-w-5 items-center justify-center px-1"
+                >
+                  1
+                </Badge>
+              )}
             </Button>
             <PresentationMode
               slides={[
                 {
-                  id: 'kpis',
-                  title: 'Indicadores-chave',
+                  id: "kpis",
+                  title: "Indicadores-chave",
                   content: (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                       {statsCards.map((card) => (
                         <StatCard key={card.accentColor} {...card} />
                       ))}
@@ -209,8 +283,8 @@ export const DashboardPage = () => {
                   ),
                 },
                 {
-                  id: 'charts',
-                  title: 'Tendências & Performance',
+                  id: "charts",
+                  title: "Tendências & Performance",
                   content: (
                     <DashboardChartsRow
                       colors={colors}
@@ -223,10 +297,10 @@ export const DashboardPage = () => {
                   ),
                 },
                 {
-                  id: 'ops',
-                  title: 'Alertas, Atividade & Departamentos',
+                  id: "ops",
+                  title: "Alertas, Atividade & Departamentos",
                   content: (
-                    <div className="grid gap-4 grid-cols-1 lg:grid-cols-12">
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                       <DashboardAlertsCard alerts={alerts} />
                       <DashboardActivityCard activities={activities} />
                       <DepartmentPieChart
@@ -245,45 +319,54 @@ export const DashboardPage = () => {
       />
 
       {showFilters && (
-        <div className="flex items-center gap-4 p-3 rounded-lg border bg-muted/30">
+        <div className="bg-muted/30 flex items-center gap-4 rounded-lg border p-3">
           <Select value={departmentFilter} onValueChange={setDepartmentFilter}>
-            <SelectTrigger className="w-[180px]"><SelectValue placeholder="Departamento" /></SelectTrigger>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Departamento" />
+            </SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL_DEPARTMENTS}>Todos os departamentos</SelectItem>
               {departmentOptions.map((name) => (
-                <SelectItem key={name} value={name}>{name}</SelectItem>
+                <SelectItem key={name} value={name}>
+                  {name}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>
           {departmentFilter !== ALL_DEPARTMENTS && (
             <Button variant="ghost" size="sm" onClick={() => setDepartmentFilter(ALL_DEPARTMENTS)}>
-              <X className="h-4 w-4 mr-1" />Limpar
+              <X className="mr-1 h-4 w-4" />
+              Limpar
             </Button>
           )}
         </div>
       )}
 
       {/* Stats Cards */}
-      {isVisible('stats') && (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {statsCards.map((card, i) => (
-          <div key={card.accentColor} className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both" style={{ animationDelay: `${i * 80}ms`, animationDuration: '400ms' }}>
-            <StatCard {...card} />
-          </div>
-        ))}
-      </div>
+      {isVisible("stats") && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {statsCards.map((card, i) => (
+            <div
+              key={card.accentColor}
+              className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both"
+              style={{ animationDelay: `${i * 80}ms`, animationDuration: "400ms" }}
+            >
+              <StatCard {...card} />
+            </div>
+          ))}
+        </div>
       )}
 
-      {isVisible('insights') && (
-      <AIInsights
-        totalEmployees={totalEmployees}
-        activeEmployees={activeEmployees}
-        productivity={productivity}
-        alertsCount={alertsCount}
-      />
+      {isVisible("insights") && (
+        <AIInsights
+          totalEmployees={totalEmployees}
+          activeEmployees={activeEmployees}
+          productivity={productivity}
+          alertsCount={alertsCount}
+        />
       )}
 
-      {isVisible('charts') && (
+      {isVisible("charts") && (
         <DashboardChartsRow
           colors={colors}
           period={period}
@@ -295,29 +378,29 @@ export const DashboardPage = () => {
       )}
 
       {/* Bottom Row */}
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-12">
-        {isVisible('alerts') && <DashboardAlertsCard alerts={alerts} />}
-        {isVisible('activity') && <DashboardActivityCard activities={activities} />}
-        {isVisible('department') && (
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        {isVisible("alerts") && <DashboardAlertsCard alerts={alerts} />}
+        {isVisible("activity") && <DashboardActivityCard activities={activities} />}
+        {isVisible("department") && (
           <DepartmentPieChart
             departmentData={departmentData}
             isLoading={departmentsLoading}
             isError={departmentsError}
           />
         )}
-        {isVisible('apps') && <TopApplicationsCard />}
+        {isVisible("apps") && <TopApplicationsCard />}
       </div>
 
-      {isAdmin && isVisible('security') && <SecurityPostureCard />}
+      {isAdmin && isVisible("security") && <SecurityPostureCard />}
 
       {/* Estes quatro widgets existiam no repo desde jan/2026 sem nenhum
           consumidor. Aqui eles recebem dados reais: `tasks`, `security_violations`,
           os prazos legais dos pedidos LGPD e a edge `health-check`. */}
-      <div className="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
-        {isVisible('quick-tasks') && <DashboardQuickTasks />}
-        {isVisible('notifications') && <DashboardNotifications />}
-        {isVisible('deadlines') && <DashboardDeadlines />}
-        {isAdmin && isVisible('system-status') && <DashboardSystemStatus />}
+      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {isVisible("quick-tasks") && <DashboardQuickTasks />}
+        {isVisible("notifications") && <DashboardNotifications />}
+        {isVisible("deadlines") && <DashboardDeadlines />}
+        {isAdmin && isVisible("system-status") && <DashboardSystemStatus />}
       </div>
     </div>
   );

@@ -1,8 +1,9 @@
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { useTrendsAnalytics } from '@/hooks/useAnalytics';
+import { PageHeader } from '@/components/layout/PageHeader';
 
 interface TrendInsight {
   id: string;
@@ -29,8 +30,8 @@ export default function AnalyticsTrendsPage() {
   const { data } = useTrendsAnalytics();
 
   return (
-    <div className="p-6 space-y-6">
-      <h1 className="text-2xl font-bold">Tendências</h1>
+    <div className="space-y-6">
+      <PageHeader title="Tendências" showBackButton={false} />
 
       <div className="grid gap-4 md:grid-cols-3">
         {data?.insights?.map((insight: TrendInsight) => (

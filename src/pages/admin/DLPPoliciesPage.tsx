@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Shield, Plus, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -32,6 +32,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { SEVERITY_CLASS } from "@/lib/severity";
+
 import { useToast } from "@/hooks/use-toast";
 
 interface Classifier {
@@ -56,12 +58,7 @@ interface Policy {
   is_active: boolean;
 }
 
-const severityColor: Record<string, string> = {
-  low: "bg-muted text-muted-foreground",
-  medium: "bg-warning/15 text-warning",
-  high: "bg-destructive/15 text-destructive",
-  critical: "bg-destructive text-destructive-foreground",
-};
+const severityColor: Record<string, string> = SEVERITY_CLASS;
 
 const actionLabel: Record<string, string> = {
   alert: "Alertar",
@@ -307,17 +304,19 @@ export default function DLPPoliciesPage() {
               <div className="flex items-center gap-6">
                 <span className="flex items-center gap-2 text-sm">
                   <Switch
+                    id="scope-clipboard"
                     checked={form.scope_clipboard}
                     onCheckedChange={(v) => setForm({ ...form, scope_clipboard: v })}
                   />
-                  Clipboard
+                  <label htmlFor="scope-clipboard">Clipboard</label>
                 </span>
                 <span className="flex items-center gap-2 text-sm">
                   <Switch
+                    id="scope-screenshot"
                     checked={form.scope_screenshot}
                     onCheckedChange={(v) => setForm({ ...form, scope_screenshot: v })}
                   />
-                  Screenshot
+                  <label htmlFor="scope-screenshot">Screenshot</label>
                 </span>
               </div>
 
@@ -357,8 +356,13 @@ export default function DLPPoliciesPage() {
       </header>
 
       <Card>
-        <CardContent className="flex flex-col gap-2 p-3 lg:flex-row lg:items-start lg:gap-4">
-          <span className="shrink-0 pt-0.5 text-sm font-medium">Classificadores</span>
+        <CardHeader>
+          <CardTitle>Classifiers disponíveis</CardTitle>
+          <CardDescription>
+            Detectores pré-configurados para dados sensíveis brasileiros e segredos comuns.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
           <div className="flex flex-wrap gap-2">
             {classifiers.map((c) => (
               <Badge key={c.id} variant="outline" className="gap-1">
@@ -379,7 +383,10 @@ export default function DLPPoliciesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Pol?ticas ativas ({policies.length})</CardTitle>
+          <CardTitle>Políticas ativas</CardTitle>
+          <CardDescription>
+            {policies.length} política(s) configurada(s) para esta empresa.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
@@ -388,7 +395,7 @@ export default function DLPPoliciesPage() {
             </div>
           ) : policies.length === 0 ? (
             <p className="text-muted-foreground py-8 text-center text-sm">
-              Nenhuma política criada. Clique em ?Nova pol?tica? para come?ar.
+              Nenhuma política criada. Clique em &quot;Nova política&quot; para começar.
             </p>
           ) : (
             <Table>
@@ -404,7 +411,7 @@ export default function DLPPoliciesPage() {
               </TableHeader>
               <TableBody>
                 {policies.map((p) => (
-                  <TableRow key={p.id} className="[&>td]:py-2">
+                  <TableRow key={p.id}>
                     <TableCell className="font-medium">{p.name}</TableCell>
                     <TableCell>{classifierName(p.classifier_id)}</TableCell>
                     <TableCell>

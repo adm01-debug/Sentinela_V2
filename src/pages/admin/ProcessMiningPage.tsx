@@ -104,9 +104,10 @@ export default function ProcessMiningPage() {
   const riscosAbertos = (riscosQuery.data ?? []).filter((r) => r.afetados > 0);
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <PageHeader
         title="Mineração de Processos e ROI"
+        showBackButton={false}
         description="Caminho real de cada incidente, do alerta à resolução, e o tempo de gestão que o processo devolve."
         actions={
           <Button

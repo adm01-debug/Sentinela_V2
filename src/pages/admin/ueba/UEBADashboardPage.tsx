@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { PageTransition } from "@/components/PageTransition";
-import { RiskScoreBadge } from "@/components/ueba/RiskScoreBadge";
-import { useTopRiskyUsers } from "@/hooks/useRiskScores";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Brain, RefreshCw, Settings, TrendingUp, Users, AlertTriangle } from "lucide-react";
-import { useChartColors } from "@/hooks/useChartColors";
 import {
   BarChart,
   Bar,
@@ -19,8 +12,16 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { PageTransition } from "@/components/PageTransition";
+import { RiskScoreBadge } from "@/components/ueba/RiskScoreBadge";
+import { useTopRiskyUsers } from "@/hooks/useRiskScores";
+import { supabase } from "@/integrations/supabase/client";
+import { useChartColors } from "@/hooks/useChartColors";
 import { getLevelMeta, RISK_LEVEL_ORDER, type RiskLevel } from "@/lib/uebaLevels";
 import { ListSkeleton } from "@/components/skeletons";
+import { SEVERITY_CHART_KEY } from "@/lib/severity";
 
 export const UEBADashboardPage = () => {
   const navigate = useNavigate();
@@ -51,13 +52,7 @@ export const UEBADashboardPage = () => {
     count: users.filter((u) => u.level === lvl).length,
   }));
 
-  const levelColor = (lvl: RiskLevel) =>
-    ({
-      low: colors.success,
-      medium: colors.warning,
-      high: "#f97316",
-      critical: colors.destructive,
-    })[lvl];
+  const levelColor = (lvl: RiskLevel) => colors[SEVERITY_CHART_KEY[lvl]];
 
   return (
     <PageTransition>

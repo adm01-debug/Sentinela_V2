@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { BarChart3, Clock, TrendingUp, Zap } from "lucide-react";
+import { BarChart3, Clock, TrendingUp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -79,23 +80,18 @@ export default function FocusTimePage() {
   };
 
   return (
-    <div className="space-y-6 p-6">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <Zap className="h-6 w-6" />
-          Tempo de Foco
-        </h1>
-        <p className="text-muted-foreground text-sm">
-          Derivado das amostras de atividade que o agente ja coletava. Nao ha monitoramento novo.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Tempo de Foco"
+        description="Derivado das amostras de atividade que o agente já coletava. Não há monitoramento novo."
+      />
 
-      <div className="flex flex-wrap items-end gap-4">
+      <div className="flex flex-wrap items-center gap-2">
         {companies.length > 1 && (
-          <div className="space-y-1">
-            <Label>Empresa</Label>
+          <div className="flex items-center gap-2">
+            <Label className="text-muted-foreground text-xs">Empresa</Label>
             <Select value={empresa ?? ""} onValueChange={setCompanyId}>
-              <SelectTrigger className="w-56">
+              <SelectTrigger className="h-9 w-48">
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent>
@@ -116,12 +112,13 @@ export default function FocusTimePage() {
             value={day}
             max={diaLocal()}
             onChange={(e) => setDay(e.target.value)}
-            className="w-44"
+            className="h-9 w-40"
           />
         </div>
         <div className="space-y-1">
           <Label>Bloco minimo (min)</Label>
           <Input
+            id="ft-block"
             type="number"
             min={1}
             max={240}
@@ -137,12 +134,13 @@ export default function FocusTimePage() {
               if (!Number.isFinite(v) || v <= 0 || v > 240) return;
               void handleSave(v * 60, settings?.focus_min_break_seconds ?? 300);
             }}
-            className="w-32"
+            className="h-9 w-24"
           />
         </div>
         <div className="space-y-1">
           <Label>Pausa que quebra (min)</Label>
           <Input
+            id="ft-break"
             type="number"
             min={0}
             max={60}
@@ -158,39 +156,41 @@ export default function FocusTimePage() {
               if (!Number.isFinite(v) || v < 0 || v > 60) return;
               void handleSave(settings?.focus_min_block_seconds ?? 900, v * 60);
             }}
-            className="w-32"
+            className="h-9 w-24"
           />
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Tempo em foco no dia</CardDescription>
-            <CardTitle className="text-2xl">{duration(totalFoco)}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Proporcao do tempo ativo</CardDescription>
-            <CardTitle className="text-2xl">{mediaRatio.toFixed(1)}%</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Maior bloco ininterrupto</CardDescription>
-            <CardTitle className="text-2xl">{duration(maiorBloco)}</CardTitle>
-          </CardHeader>
-        </Card>
+      <div className="bg-card flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border p-3">
+        <div className="flex items-baseline gap-2">
+          <span className="text-muted-foreground text-xs">Tempo em foco no dia</span>
+          <span className="text-2xl leading-7 font-semibold tabular-nums">
+            {duration(totalFoco)}
+          </span>
+        </div>
+        <div className="flex items-baseline gap-2">
+          <span className="text-muted-foreground text-xs">Proporcao do tempo ativo</span>
+          <span className="text-2xl leading-7 font-semibold tabular-nums">
+            {mediaRatio.toFixed(1)}%
+          </span>
+        </div>
+        <div className="flex items-baseline gap-2">
+          <span className="text-muted-foreground text-xs">Maior bloco ininterrupto</span>
+          <span className="text-2xl leading-7 font-semibold tabular-nums">
+            {duration(maiorBloco)}
+          </span>
+        </div>
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+        <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-3">
+          <CardTitle className="flex items-center gap-2 text-base">
             <BarChart3 className="h-4 w-4" />
             Por colaborador
           </CardTitle>
-          <CardDescription>Clique em uma linha para ver os blocos do dia.</CardDescription>
+          <CardDescription className="text-xs">
+            Clique em uma linha para ver os blocos do dia.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -231,16 +231,12 @@ export default function FocusTimePage() {
                   >
                     <TableCell className="font-medium">{r.employee_name}</TableCell>
                     <TableCell numeric>{duration(r.focus_seconds)}</TableCell>
-                    <TableCell className="text-muted-foreground">
+                    <TableCell className="text-muted-foreground text-right tabular-nums">
                       {duration(r.active_seconds)}
                     </TableCell>
                     <TableCell numeric>{r.blocks}</TableCell>
                     <TableCell numeric>{duration(r.longest_block_seconds)}</TableCell>
-                    <TableCell>
-                      <Badge variant={r.interruptions > 5 ? "destructive" : "secondary"}>
-                        {r.interruptions}
-                      </Badge>
-                    </TableCell>
+                    <TableCell className="text-right tabular-nums">{r.interruptions}</TableCell>
                     <TableCell numeric>
                       <div className="flex items-center justify-end gap-1">
                         <TrendingUp className="text-muted-foreground h-3 w-3" />

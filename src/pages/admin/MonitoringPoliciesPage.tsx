@@ -1,5 +1,16 @@
-import { Camera, Loader2, MapPin, Pencil, Plus, PowerOff, Search, ShieldCheck } from "lucide-react";
+import {
+  Camera,
+  Loader2,
+  MapPin,
+  Pencil,
+  Plus,
+  PowerOff,
+  Search,
+  ShieldCheck,
+  Sliders,
+} from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { StatCard } from "@/components/StatCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -70,6 +81,7 @@ export default function MonitoringPoliciesPage() {
       <PageHeader
         title="Politicas de monitoramento"
         description="Define o que e coletado dos aparelhos: capturas de tela, aplicativos, sites, localizacao e deteccao de inatividade."
+        showBackButton={false}
         actions={
           <Button onClick={handleOpenCreate}>
             <Plus className="mr-2 h-4 w-4" />
@@ -79,36 +91,10 @@ export default function MonitoringPoliciesPage() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Politicas</CardDescription>
-            <CardTitle className="text-2xl">{stats.total}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-1">
-              <ShieldCheck className="h-3.5 w-3.5" /> Ativas
-            </CardDescription>
-            <CardTitle className="text-2xl">{stats.active}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-1">
-              <Camera className="h-3.5 w-3.5" /> Com captura de tela
-            </CardDescription>
-            <CardTitle className="text-2xl">{stats.withScreenshots}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5" /> Com localizacao
-            </CardDescription>
-            <CardTitle className="text-2xl">{stats.withLocation}</CardTitle>
-          </CardHeader>
-        </Card>
+        <StatCard compact title="Politicas" value={stats.total} icon={Sliders} />
+        <StatCard compact title="Ativas" value={stats.active} icon={ShieldCheck} />
+        <StatCard compact title="Com captura de tela" value={stats.withScreenshots} icon={Camera} />
+        <StatCard compact title="Com localizacao" value={stats.withLocation} icon={MapPin} />
       </div>
 
       <Card>
@@ -121,7 +107,7 @@ export default function MonitoringPoliciesPage() {
             <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
             <Input
               placeholder="Buscar por nome"
-              className="pl-8"
+              className="h-9 pl-8"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
             />
@@ -154,17 +140,26 @@ export default function MonitoringPoliciesPage() {
                 {policies.map((policy) => (
                   <TableRow key={policy.id}>
                     <TableCell>
-                      <div className="font-medium">{policy.name}</div>
+                      <div className="max-w-[280px] truncate font-medium" title={policy.name}>
+                        {policy.name}
+                      </div>
                       {policy.description ? (
-                        <div className="text-muted-foreground text-xs">{policy.description}</div>
+                        <div
+                          className="text-muted-foreground max-w-[280px] truncate text-xs"
+                          title={policy.description}
+                        >
+                          {policy.description}
+                        </div>
                       ) : null}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="whitespace-nowrap">
                       {policy.screenshot_interval > 0
                         ? `a cada ${policy.screenshot_interval}s`
                         : "desligada"}
                     </TableCell>
-                    <TableCell>{appliesToLabel[policy.applies_to] ?? policy.applies_to}</TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      {appliesToLabel[policy.applies_to] ?? policy.applies_to}
+                    </TableCell>
                     <TableCell>
                       <div className="flex flex-wrap gap-1">
                         {policy.app_tracking && <Badge variant="secondary">Apps</Badge>}

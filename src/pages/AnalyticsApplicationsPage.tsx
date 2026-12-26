@@ -1,8 +1,9 @@
+import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { useApplicationAnalytics } from '@/hooks/useAnalytics';
+import { PageHeader } from '@/components/layout/PageHeader';
 
 const COLORS = [
   'hsl(var(--primary))',
@@ -27,9 +28,9 @@ export default function AnalyticsApplicationsPage() {
   const { data } = useApplicationAnalytics();
 
   return (
-    <div className="p-6 space-y-6">
-      <h1 className="text-2xl font-bold">Uso de Aplicações</h1>
-      <div className="grid gap-6 md:grid-cols-2">
+    <div className="space-y-6">
+      <PageHeader title="Uso de Aplicações" showBackButton={false} />
+      <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Distribuição por Categoria</CardTitle>
