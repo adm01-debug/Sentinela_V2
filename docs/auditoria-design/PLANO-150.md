@@ -143,7 +143,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
 - [x] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
 - [ ] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
-- [ ] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
+- [x] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
 - [ ] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
 - [ ] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
 - [ ] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
@@ -1384,7 +1384,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<WeeklyRankingCard' src/pages/AnalyticsProductivityPage.tsx` deve dar 1 (hoje 2); `grep -c 'prod-range' src/pages/AnalyticsProductivityPage.tsx` deve dar 0 (hoje 2); `cat src/pages/AnalyticsProductivityPage.tsx src/components/productivity/ProductivityScoreCard.tsx src/components/productivity/WeeklyTrendCard.tsx | grep -cE 'text-(3xl|5xl)'` deve dar 1 (hoje 3). Em 1366×768, Tendência e Score aparecem inteiros sem rolar e a página fica com até 2.400 px (hoje 3.030); mudar o período pelos atalhos continua atualizando todos os cartões.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E028
-- Status: [ ]
+- Status: [x]
 
 ### E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto
 

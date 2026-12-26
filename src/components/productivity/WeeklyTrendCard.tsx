@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/Skeleton';
-import { ArrowDown, ArrowUp, Minus, TrendingUp } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { useQuery } from "@tanstack/react-query";
+import { ArrowDown, ArrowUp, Minus, TrendingUp } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/Skeleton";
+import { supabase } from "@/integrations/supabase/client";
 
 interface Props {
   days?: number;
@@ -29,7 +29,7 @@ function isoDate(offset: number): string {
  */
 export function WeeklyTrendCard({ days = 7 }: Props) {
   const { data, isLoading } = useQuery({
-    queryKey: ['weekly-trend-wow', days],
+    queryKey: ["weekly-trend-wow", days],
     staleTime: 60_000,
     queryFn: async (): Promise<WoWResult> => {
       const currentStart = isoDate(days - 1);
@@ -39,25 +39,29 @@ export function WeeklyTrendCard({ days = 7 }: Props) {
 
       const [curRes, prevRes] = await Promise.all([
         supabase
-          .from('productivity_logs')
-          .select('productive_time_seconds, neutral_time_seconds, unproductive_time_seconds')
-          .gte('recorded_date', currentStart)
-          .lte('recorded_date', currentEnd),
+          .from("productivity_logs")
+          .select("productive_time_seconds, neutral_time_seconds, unproductive_time_seconds")
+          .gte("recorded_date", currentStart)
+          .lte("recorded_date", currentEnd),
         supabase
-          .from('productivity_logs')
-          .select('productive_time_seconds, neutral_time_seconds, unproductive_time_seconds')
-          .gte('recorded_date', previousStart)
-          .lte('recorded_date', previousEnd),
+          .from("productivity_logs")
+          .select("productive_time_seconds, neutral_time_seconds, unproductive_time_seconds")
+          .gte("recorded_date", previousStart)
+          .lte("recorded_date", previousEnd),
       ]);
       if (curRes.error) throw curRes.error;
       if (prevRes.error) throw prevRes.error;
 
-      const agg = (rows: Array<{
-        productive_time_seconds: number | null;
-        neutral_time_seconds: number | null;
-        unproductive_time_seconds: number | null;
-      }>) => {
-        let p = 0, n = 0, u = 0;
+      const agg = (
+        rows: Array<{
+          productive_time_seconds: number | null;
+          neutral_time_seconds: number | null;
+          unproductive_time_seconds: number | null;
+        }>
+      ) => {
+        let p = 0,
+          n = 0,
+          u = 0;
         for (const r of rows) {
           p += r.productive_time_seconds ?? 0;
           n += r.neutral_time_seconds ?? 0;
@@ -85,10 +89,12 @@ export function WeeklyTrendCard({ days = 7 }: Props) {
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-sm">
-            <TrendingUp className="h-4 w-4 text-primary" /> Tendência semanal
+            <TrendingUp className="text-primary h-4 w-4" /> Tendência semanal
           </CardTitle>
         </CardHeader>
-        <CardContent><Skeleton className="h-20 w-full" /></CardContent>
+        <CardContent>
+          <Skeleton className="h-20 w-full" />
+        </CardContent>
       </Card>
     );
   }
@@ -96,7 +102,7 @@ export function WeeklyTrendCard({ days = 7 }: Props) {
   const diff = data.diffPoints;
   const abs = Math.abs(diff);
   const Icon = diff > 1 ? ArrowUp : diff < -1 ? ArrowDown : Minus;
-  const tone = diff > 1 ? 'text-success' : diff < -1 ? 'text-destructive' : 'text-muted-foreground';
+  const tone = diff > 1 ? "text-success" : diff < -1 ? "text-destructive" : "text-muted-foreground";
   const rangeLabel = `Últimos ${days}d vs ${days}d anteriores`;
   const productiveDelta = data.currentProductiveSeconds - data.previousProductiveSeconds;
   const productiveDeltaMin = Math.round(productiveDelta / 60);
@@ -105,38 +111,42 @@ export function WeeklyTrendCard({ days = 7 }: Props) {
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-sm">
-          <TrendingUp className="h-4 w-4 text-primary" /> Tendência semanal
+          <TrendingUp className="text-primary h-4 w-4" /> Tendência semanal
         </CardTitle>
       </CardHeader>
       <CardContent>
         {!data.hasPrevious ? (
-          <div className="text-sm text-muted-foreground">
+          <div className="text-muted-foreground text-sm">
             Sem dados suficientes na janela anterior para comparação.
           </div>
         ) : (
           <div className="space-y-3">
             <div className="flex items-baseline justify-between">
               <div>
-                <div className="text-xs text-muted-foreground">Score atual</div>
-                <div className="text-3xl font-bold text-foreground">{data.currentScore}%</div>
+                <div className="text-muted-foreground text-xs">Score atual</div>
+                <div className="text-foreground text-3xl font-bold tabular-nums">
+                  {data.currentScore}%
+                </div>
               </div>
               <div className="text-right">
-                <div className="text-xs text-muted-foreground">Período anterior</div>
-                <div className="text-2xl font-bold text-muted-foreground">{data.previousScore}%</div>
+                <div className="text-muted-foreground text-xs">Período anterior</div>
+                <div className="text-muted-foreground text-base font-semibold tabular-nums">
+                  {data.previousScore}%
+                </div>
               </div>
             </div>
             <div className={`flex items-center gap-2 text-sm font-medium ${tone}`}>
               <Icon className="h-4 w-4" />
               {diff === 0
-                ? 'Sem variação relevante'
-                : `${diff > 0 ? '+' : '−'}${abs} pts ${diff > 0 ? 'acima' : 'abaixo'} do período anterior`}
+                ? "Sem variação relevante"
+                : `${diff > 0 ? "+" : "−"}${abs} pts ${diff > 0 ? "acima" : "abaixo"} do período anterior`}
             </div>
-            <div className="text-xs text-muted-foreground flex justify-between">
+            <div className="text-muted-foreground flex justify-between text-xs">
               <span>{rangeLabel}</span>
               <span>
-                Tempo produtivo:{' '}
-                <span className={productiveDelta >= 0 ? 'text-success' : 'text-destructive'}>
-                  {productiveDelta >= 0 ? '+' : ''}
+                Tempo produtivo:{" "}
+                <span className={productiveDelta >= 0 ? "text-success" : "text-destructive"}>
+                  {productiveDelta >= 0 ? "+" : ""}
                   {productiveDeltaMin} min
                 </span>
               </span>
