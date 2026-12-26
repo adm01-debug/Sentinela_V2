@@ -702,7 +702,7 @@
     },
     {
       "path": "src/pages/AuditLogPage.tsx",
-      "sha256": "9ad6823dcdb707d16224c2a696bb2924eb463a256fe078ce2b01cc9c9c6a524d"
+      "sha256": "a3c3709fcb123e189f4946feb09c14d6870a448ca3e64f180b77848c08c38d62"
     },
     {
       "path": "src/pages/dev/LiveViewSimulatorPage.tsx",
@@ -6176,14 +6176,14 @@
     },
     {
       "file": "src/pages/AuditLogPage.tsx",
-      "line": 89,
+      "line": 119,
       "column": 26,
-      "endLine": 89,
+      "endLine": 119,
       "endColumn": 40,
       "severity": 1,
       "ruleId": "react-hooks/incompatible-library",
       "messageId": null,
-      "message": "Compilation Skipped: Use of incompatible library This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized. <ROOT>/src/pages/AuditLogPage.tsx:89:26 87 | const parentRef = useRef<HTMLDivElement>(null); 88 | > 89 | const rowVirtualizer = useVirtualizer({ | ^^^^^^^^^^^^^^ TanStack Virtual's `useVirtualizer()` API returns functions that cannot be memoized safely 90 | count: filtered.length, 91 | getScrollElement: () => parentRef.current, 92 | estimateSize: () => 80,",
+      "message": "Compilation Skipped: Use of incompatible library This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized. <ROOT>/src/pages/AuditLogPage.tsx:119:26 117 | const parentRef = useRef<HTMLDivElement>(null); 118 | > 119 | const rowVirtualizer = useVirtualizer({ | ^^^^^^^^^^^^^^ TanStack Virtual's `useVirtualizer()` API returns functions that cannot be memoized safely 120 | count: filtered.length, 121 | getScrollElement: () => parentRef.current, 122 | estimateSize: () => 40,",
       "spanHash": "f4e0eaa448a4a05be7d6db80323e491f2377e2c17a034e8f2ee6e2bd44a923b0",
       "lineHash": "2b1842344d3ee5542486260ec8bd225ad34f9118ae7ed3bea7fcad22a2011884",
       "contextHash": "f04d2516669fa2df7214c229659e02c5c7b754c60e828f26399b87771ed1919d"
