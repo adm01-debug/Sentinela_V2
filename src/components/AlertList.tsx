@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
+import { SEVERITY_BADGE_VARIANT, normalizeSeverity, severityLabel } from "@/lib/severity";
 
 interface Props {
   alerts: Alert[];
@@ -12,11 +13,9 @@ interface Props {
   onAcknowledge: (id: string) => void;
 }
 
-const severityVariants: Record<string, "default" | "warning" | "destructive"> = {
-  low: "default",
-  medium: "warning",
-  high: "destructive",
-  critical: "destructive",
+const variantOf = (s?: string) => {
+  const n = normalizeSeverity(s);
+  return n ? SEVERITY_BADGE_VARIANT[n] : "outline";
 };
 
 const AlertListBase = ({ alerts, isLoading, onAcknowledge }: Props) => {
@@ -39,7 +38,7 @@ const AlertListBase = ({ alerts, isLoading, onAcknowledge }: Props) => {
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <span className="truncate font-medium">{alert.title}</span>
-              <Badge variant={severityVariants[alert.severity]}>{alert.severity}</Badge>
+              <Badge variant={variantOf(alert.severity)}>{severityLabel(alert.severity)}</Badge>
               {alert.acknowledged && <Badge variant="secondary">Acknowledged</Badge>}
               <span className="text-muted-foreground ml-auto flex-shrink-0 text-xs tabular-nums">
                 {format(new Date(alert.createdAt), "MMM dd, yyyy HH:mm")}

@@ -9,21 +9,10 @@ import {
   useTopRiskEmployees,
   type RiskLevel,
 } from "@/hooks/useSecurityPosture";
+import { RISK_LABEL, SEVERITY_CLASS } from "@/lib/severity";
 
-const LEVEL_STYLE: Record<RiskLevel, string> = {
-  critical: "bg-destructive/10 text-destructive border-destructive/20",
-  high: "bg-warning/10 text-warning border-warning/20",
-  medium: "bg-info/10 text-info border-info/20",
-  low: "bg-muted text-muted-foreground border-border",
-};
-
-const LEVEL_LABEL: Record<RiskLevel, string> = {
-  critical: "Crítico",
-  high: "Alto",
-  medium: "Médio",
-  low: "Baixo",
-};
-
+const LEVEL_STYLE: Record<RiskLevel, string> = SEVERITY_CLASS;
+const LEVEL_LABEL: Record<RiskLevel, string> = RISK_LABEL;
 const relativo = (iso: string) => {
   const t = new Date(iso).getTime();
   if (Number.isNaN(t)) return "";
@@ -100,7 +89,7 @@ function Linhas({ n }: { n: number }) {
  */
 export function SecurityPostureCard() {
   const navigate = useNavigate();
-  const { data: risco, isLoading: riscoLoading, isError: riscoError } = useTopRiskEmployees(5);
+  const { data: risco, isLoading: riscoLoading, isError: riscoError } = useTopRiskEmployees(8);
   const { data: dlp, isLoading: dlpLoading, isError: dlpError } = useDlpIncidentSummary(7);
 
   return (

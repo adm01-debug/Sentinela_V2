@@ -1,15 +1,19 @@
 import {
   AlertCircle,
   CalendarPlus,
+  CalendarX,
+  ListChecks,
   Loader2,
   Pencil,
   Plus,
   Search,
+  Timer,
   Trash2,
   UserCheck,
 } from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { StatCard } from "@/components/StatCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -103,6 +107,7 @@ export default function PolicyExemptionsPage() {
       <PageHeader
         title="Isenções de Aceite"
         description="Funcionários isentos do aceite diário de políticas de monitoramento. O acesso deles é liberado direto pelo policy gate enquanto a isenção estiver vigente."
+        showBackButton={false}
         actions={
           <Button onClick={handleOpenCreate}>
             <Plus className="mr-2 h-4 w-4" />
@@ -111,31 +116,17 @@ export default function PolicyExemptionsPage() {
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Vigentes</CardDescription>
-            <CardTitle className="text-2xl">{summary.active}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Expiradas</CardDescription>
-            <CardTitle className="text-2xl">{summary.expired}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Sem prazo</CardDescription>
-            <CardTitle className="text-2xl">{summary.withoutDeadline}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Registradas</CardDescription>
-            <CardTitle className="text-2xl">{summary.total}</CardTitle>
-          </CardHeader>
-        </Card>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard compact title="Vigentes" value={summary.active} icon={UserCheck} />
+        <StatCard
+          compact
+          title="Expiradas"
+          value={summary.expired}
+          icon={CalendarX}
+          iconColor="destructive"
+        />
+        <StatCard compact title="Sem prazo" value={summary.withoutDeadline} icon={Timer} />
+        <StatCard compact title="Registradas" value={summary.total} icon={ListChecks} />
       </div>
 
       <Card>
@@ -148,14 +139,14 @@ export default function PolicyExemptionsPage() {
             A isenção vale enquanto não passar a data de validade. Expirada, o funcionário volta a
             confirmar as políticas todos os dias.
           </CardDescription>
-          <div className="flex flex-col gap-2 pt-4 sm:flex-row">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Buscar por funcionário ou motivo"
-                className="pl-9"
+                className="h-9 pl-9"
                 aria-label="Buscar isenções"
               />
             </div>
@@ -163,7 +154,7 @@ export default function PolicyExemptionsPage() {
               value={stateFilter}
               onValueChange={(value) => setStateFilter(value as typeof stateFilter)}
             >
-              <SelectTrigger className="sm:w-48" aria-label="Filtrar por situação">
+              <SelectTrigger className="h-9 sm:w-48" aria-label="Filtrar por situação">
                 <SelectValue placeholder="Situação" />
               </SelectTrigger>
               <SelectContent>
@@ -227,26 +218,29 @@ export default function PolicyExemptionsPage() {
                     return (
                       <TableRow key={exemption.id}>
                         <TableCell>
-                          <div className="font-medium">
+                          <div className="max-w-[280px] truncate font-medium">
                             {employee?.name ?? exemption.employee_name}
                           </div>
-                          <div className="text-muted-foreground text-xs">
+                          <div
+                            className="text-muted-foreground max-w-[280px] truncate text-xs"
+                            title={exemption.employee_name}
+                          >
                             {employee
                               ? `chave: ${exemption.employee_name}`
                               : "sem cadastro de funcionário para esta chave"}
                             {employee?.department ? ` · ${employee.department}` : ""}
                           </div>
                         </TableCell>
-                        <TableCell className="max-w-xs text-sm">
+                        <TableCell className="max-w-[280px] truncate text-sm">
                           {exemption.reason || <span className="text-muted-foreground">—</span>}
                         </TableCell>
-                        <TableCell className="text-sm">
+                        <TableCell className="text-sm whitespace-nowrap">
                           {formatDate(exemption.created_at)}
                         </TableCell>
-                        <TableCell className="text-sm">
+                        <TableCell className="text-sm whitespace-nowrap">
                           {formatDate(exemption.expires_at)}
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="whitespace-nowrap">
                           <Badge variant={state === "active" ? "default" : "secondary"}>
                             {EXEMPTION_STATE_LABEL[state]}
                           </Badge>

@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { queryPresets } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { SEVERITY_LABEL as SEVERITY_LABEL_MAP } from "@/lib/severity";
 
 /**
  * Fingerprinting de documentos sigilosos (Exact Data Match, roadmap DLP F3).
@@ -26,13 +27,7 @@ export const ACTION_LABEL: Record<FingerprintAction, string> = {
   block: "Bloquear",
 };
 
-export const SEVERITY_LABEL: Record<FingerprintSeverity, string> = {
-  low: "Baixa",
-  medium: "Media",
-  high: "Alta",
-  critical: "Critica",
-};
-
+export const SEVERITY_LABEL: Record<FingerprintSeverity, string> = SEVERITY_LABEL_MAP;
 export const ACTIONS: FingerprintAction[] = ["alert", "redact", "block"];
 export const SEVERITIES: FingerprintSeverity[] = ["low", "medium", "high", "critical"];
 
