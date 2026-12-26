@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AlertTriangle, Check, Copy, Network, RefreshCw, ShieldOff } from "lucide-react";
-import { PageHeader } from '@/components/layout/PageHeader';
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -136,7 +136,7 @@ export default function ThreatIntelPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <PageHeader
         title="Inteligência de Ameaças (STIX/TAXII)"
         showBackButton={false}

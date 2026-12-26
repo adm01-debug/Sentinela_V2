@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+
 import { Badge } from '@/components/ui/badge';
 import { PageTransition } from '@/components/PageTransition';
 import { RiskScoreBadge } from '@/components/ueba/RiskScoreBadge';
@@ -34,10 +34,10 @@ export const EmployeeRiskProfilePage = () => {
       <div className="space-y-6">
         <PageHeader
           title="Perfil de Risco"
-          description="Análise comportamental detalhada"
+          description="Analise comportamental detalhada"
           backFallback="/admin/ueba"
           actions={
-            latest ? <RiskScoreBadge score={latest.score} level={latest.level} size="lg" /> : undefined,
+            latest ? <RiskScoreBadge score={latest.score} level={latest.level} size="lg" /> : undefined
           }
         />
 
