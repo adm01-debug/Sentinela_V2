@@ -677,10 +677,6 @@
       "sha256": "592cdfa7d834dc9ead4a2ee5404d63c6b672f8471fcbec1d2b69fe170793f2bb"
     },
     {
-      "path": "src/pages/TimeClockPage.tsx",
-      "sha256": "04c8e5ec22d066328b8308113ca539a07132e6490c19b4f024706862354f1ee4"
-    },
-    {
       "path": "src/pages/ViolationsPage.tsx",
       "sha256": "6c59a12093b76dcbceb9b630475d65eea88eebdb06836602f434e075b2f9fca2"
     },
@@ -5949,48 +5945,6 @@
       "spanHash": "78bc88cdad89c82f3d125609dd747c9552cfb23c097fdeee6bd951cc5f114f78",
       "lineHash": "78bc88cdad89c82f3d125609dd747c9552cfb23c097fdeee6bd951cc5f114f78",
       "contextHash": "924ce91e44dce06682d1534b988aba7c46af432540aba20148ab74456e0d7225"
-    },
-    {
-      "file": "src/pages/TimeClockPage.tsx",
-      "line": 11,
-      "column": 1,
-      "endLine": 11,
-      "endColumn": 56,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "48ceda13ad6fb3aaec31c94076313399ff3e84d0a4acfcd1db669a4a54885389",
-      "lineHash": "48ceda13ad6fb3aaec31c94076313399ff3e84d0a4acfcd1db669a4a54885389",
-      "contextHash": "f4ad4a094ced0548c86169aad1a0143de7e1c8247329127c170a226f704a8964"
-    },
-    {
-      "file": "src/pages/TimeClockPage.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "4605602c7287a5bbfbeee065b3d1d385729b221343b4c1ae04ec91c79487a020"
-    },
-    {
-      "file": "src/pages/TimeClockPage.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 74,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "1ae0a4296826a597a306741ff92b978c142056feeeee76283f1e735b2142f6a8",
-      "lineHash": "1ae0a4296826a597a306741ff92b978c142056feeeee76283f1e735b2142f6a8",
-      "contextHash": "8e4766e1967be07c3f15f9bc305cf986771f838f4ed68b6a609dafc7c02ae9ba"
     },
     {
       "file": "src/pages/ViolationsPage.tsx",

@@ -471,7 +471,6 @@
     "src/pages/SettingsPage.tsx",
     "src/pages/TeamDetailPage.tsx",
     "src/pages/TeamsPage.tsx",
-    "src/pages/TimeClockPage.tsx",
     "src/pages/TimesheetsPage.tsx",
     "src/pages/WebhooksPage.tsx",
     "src/providers/AnalyticsProvider.tsx",
