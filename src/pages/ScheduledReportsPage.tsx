@@ -86,11 +86,7 @@ export default function ScheduledReportsPage() {
   } = useScheduledReportsPage();
 
   if (isLoading)
-    return (
-      <div className="p-6">
-        <Skeleton className="h-96" />
-      </div>
-    );
+    return <Skeleton className="h-96" />;
 
   return (
     <div className="space-y-6">

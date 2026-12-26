@@ -15,6 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useProductivityAnalytics } from "@/hooks/useAnalytics";
 import { useCompanyAppUsage } from "@/hooks/useCompanyAppUsage";
 import { useEmployees, type EmployeeWithDetails } from "@/hooks/useEmployees";
@@ -115,8 +116,8 @@ export default function AnalyticsProductivityPage() {
   };
 
   return (
-    <div className="space-y-6 p-6">
-      <h1 className="text-2xl font-bold">Análise de Produtividade</h1>
+    <div className="space-y-6">
+      <PageHeader title="Análise de Produtividade" showBackButton={false} />
 
       <Tabs defaultValue="overview" className="space-y-4">
         <TabsList>
@@ -229,7 +230,7 @@ export default function AnalyticsProductivityPage() {
 
           <WeeklyInsightsCard days={Math.max(1, Number(days) || 7)} />
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle>Top Produtivos</CardTitle>
