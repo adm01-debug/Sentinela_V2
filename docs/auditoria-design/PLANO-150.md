@@ -136,9 +136,9 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E072 — Trazer a lista de violações para a primeira tela (A/M)
 - [x] E073 — Ocupar a coluna vazia da violação e subir as ações com um só botão principal (A/M)
 - [x] E074 — Subir a tabela de Atividades, recolher gráficos e mostrar data e funcionário (A/M)
-- [ ] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
+- [x] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
 - [ ] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
-- [ ] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
+- [x] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
 - [ ] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
 - [x] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
 - [ ] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
@@ -1286,7 +1286,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'pt-4 text-center|text-xl|mt-8' src/pages/MonitoringPage.tsx` deve dar 0 (hoje 9); `grep -c '<CollapsibleTrigger' src/pages/MonitoringPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 o primeiro cartão de funcionário começa em y ≤ 360 (hoje cerca de 913); o botão Gráficos abre e fecha o painel do leitor e os dois gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E049
-- Status: [ ]
+- Status: [x]
 
 ### E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos
 
@@ -1314,7 +1314,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'aspect-square' src/components/ui/ImageGallery.tsx` deve dar 0 (hoje 1); `grep -c '{image.title}' src/components/ui/ImageGallery.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'Todos os funcionários' src/pages/ScreenshotsPage.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'Limpar filtros' src/pages/ScreenshotsPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366 px, busca, funcionário e data ficam na mesma linha; cada miniatura traz nome, data e hora; Limpar filtros volta às 24 capturas; no celular são 2 colunas.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos
 

@@ -59,7 +59,6 @@ export { LoadingSpinner } from './LoadingSpinner';
 // Custom components - explicit exports to avoid duplicates
 export { ErrorFallback } from './ErrorFallback';
 export { ImageGallery } from './ImageGallery';
-export { StatCard } from './StatCard';
 export {
   Spinner,
   PulseDots,
