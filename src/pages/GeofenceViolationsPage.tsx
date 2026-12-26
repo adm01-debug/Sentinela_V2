@@ -1,17 +1,6 @@
 import { useState } from "react";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import {
   Search,
   MapPin,
@@ -21,14 +10,25 @@ import {
   AlertTriangle,
   ExternalLink,
 } from "lucide-react";
-import { useGeofenceViolations } from "@/hooks/useGeofenceViolations";
-import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
 import { DateRangePicker } from "@/components/DateRangePicker";
-import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/EmptyState";
-import { generateGeofencePDFReport } from "@/utils/geofenceReport";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
+import { useGeofenceViolations } from "@/hooks/useGeofenceViolations";
+import { generateGeofencePDFReport } from "@/utils/geofenceReport";
 
 export default function GeofenceViolationsPage() {
   const { toast } = useToast();
