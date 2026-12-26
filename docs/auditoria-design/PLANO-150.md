@@ -115,7 +115,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E054 — Ficar com 3 alturas de botão (32, 36 e 40 px) e tirar as escritas à mão (A/M)
 - [ ] E055 — Ficar com 2 alturas de campo (36 e 40 px) e dar foco visível aos botões de dentro (A/M)
 - [ ] E056 — Usar um só campo de busca e trazer de volta a lupa e os ícones escondidos (A/M)
-- [ ] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
+- [x] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
 - [ ] E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido (A/M)
 - [ ] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
 - [ ] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
@@ -154,8 +154,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 **Onda 6 — Demais telas**
 
 - [ ] E089 — Subir a lista de políticas DLP para mostrar 8 sem rolar (A/P)
-- [ ] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
-- [ ] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
+- [x] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
+- [x] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
 - [ ] E092 — Usar o mesmo cabeçalho e a mesma margem nas telas de análise e relatório (M/M)
 - [ ] E093 — Compactar Transferências de Arquivos para a tabela aparecer (A/M)
 - [ ] E094 — Mostrar 8 flags na primeira tela em vez de 1 (A/M)
