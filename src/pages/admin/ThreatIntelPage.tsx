@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { AlertTriangle, Check, Copy, Network, RefreshCw, Share2, ShieldOff } from "lucide-react";
+import { AlertTriangle, Check, Copy, Network, RefreshCw, ShieldOff } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -135,17 +136,12 @@ export default function ThreatIntelPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <Share2 className="h-6 w-6" />
-          Inteligência de Ameaças (STIX/TAXII)
-        </h1>
-        <p className="text-muted-foreground text-sm">
-          As violações de compliance viram indicadores no formato que SIEM, MISP e EDR já leem. O
-          nome do colaborador nunca sai: só o ativo observado (IP ou máquina).
-        </p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Inteligência de Ameaças (STIX/TAXII)"
+        description="As violações de compliance viram indicadores no formato que SIEM, MISP e EDR já leem. O nome do colaborador nunca sai: só o ativo observado (IP ou máquina)."
+        showBackButton={false}
+      />
 
       <Tabs defaultValue="painel">
         <TabsList>

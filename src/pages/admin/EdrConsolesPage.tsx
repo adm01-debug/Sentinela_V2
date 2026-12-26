@@ -166,11 +166,12 @@ export default function EdrConsolesPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <PageHeader
         title="Integracao EDR/XDR"
         description="Deteccao de endpoint do CrowdStrike, SentinelOne e Defender correlacionada com as violacoes de politica do Sentinela."
         actions={<Button onClick={abrirNovo}>Novo console</Button>}
+        showBackButton={false}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

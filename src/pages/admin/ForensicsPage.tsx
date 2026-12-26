@@ -8,6 +8,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -319,18 +320,12 @@ function CustodiaTab() {
  */
 export default function ForensicsPage() {
   return (
-    <div className="space-y-6 p-6">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <FileSearch className="h-6 w-6" />
-          Investigacao Forense
-        </h1>
-        <p className="text-muted-foreground text-sm">
-          Envelope auditavel sobre a trilha imutavel e o caso que agrupa os eventos de um incidente
-          sob um responsavel e um prazo. O hash e calculado pelo banco a partir dos registros reais
-          — quem recebe o pacote consegue reconferir sem acesso ao sistema.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Investigacao Forense"
+        description="Envelope auditavel sobre a trilha imutavel e o caso que agrupa os eventos de um incidente sob um responsavel e um prazo. O hash e calculado pelo banco a partir dos registros reais — quem recebe o pacote consegue reconferir sem acesso ao sistema."
+        showBackButton={false}
+      />
 
       <Tabs defaultValue="custodia" className="space-y-4">
         <TabsList>

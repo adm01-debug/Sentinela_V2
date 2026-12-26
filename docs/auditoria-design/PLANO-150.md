@@ -154,7 +154,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 **Onda 6 — Demais telas**
 
 - [ ] E089 — Subir a lista de políticas DLP para mostrar 8 sem rolar (A/P)
-- [ ] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
+- [x] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
 - [ ] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
 - [ ] E092 — Usar o mesmo cabeçalho e a mesma margem nas telas de análise e relatório (M/M)
 - [ ] E093 — Compactar Transferências de Arquivos para a tabela aparecer (A/M)

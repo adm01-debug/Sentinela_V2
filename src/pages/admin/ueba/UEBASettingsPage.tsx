@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
+import { Save, Eye } from 'lucide-react';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
@@ -8,8 +10,6 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { PageTransition } from '@/components/PageTransition';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
-import { ArrowLeft, Save, Eye } from 'lucide-react';
 
 interface Factor {
   id: string;
@@ -22,7 +22,6 @@ interface Factor {
 }
 
 export const UEBASettingsPage = () => {
-  const navigate = useNavigate();
   const [factors, setFactors] = useState<Factor[]>([]);
   const [shadowMode, setShadowMode] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -66,16 +65,11 @@ export const UEBASettingsPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" onClick={() => navigate('/admin/ueba')} className="gap-2">
-            <ArrowLeft className="h-4 w-4" />
-            Voltar
-          </Button>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">Configurações UEBA</h1>
-            <p className="text-sm text-muted-foreground">Pesos de fatores e modo shadow</p>
-          </div>
-        </div>
+        <PageHeader
+          title="Configurações UEBA"
+          description="Pesos de fatores e modo shadow"
+          backFallback="/admin/ueba"
+        />
 
         <Card>
           <CardHeader>
