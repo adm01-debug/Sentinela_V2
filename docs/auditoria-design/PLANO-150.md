@@ -161,7 +161,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E094 — Mostrar 8 flags na primeira tela em vez de 1 (A/M)
 - [x] E095 — Usar o mesmo cabeçalho e a mesma margem nas 5 telas de ajuste (M/P)
 - [x] E096 — Subir a tabela de setores no Benchmarking (A/M)
-- [ ] E097 — Usar o cabeçalho e as margens padrão nas telas de atividade, captura e dispositivo (M/M)
+- [x] E097 — Usar o cabeçalho e as margens padrão nas telas de atividade, captura e dispositivo (M/M)
 
 **Onda 7 — Estados e retorno**
 
