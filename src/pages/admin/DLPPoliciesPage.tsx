@@ -182,17 +182,14 @@ export default function DLPPoliciesPage() {
     classifiers.find((c) => c.id === id)?.name ?? '—';
 
   return (
-    <div className="space-y-6 p-6">
-      <header className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold">
-            <Shield className="h-6 w-6 text-primary" /> DLP — Políticas
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Inspeção de dados sensíveis em clipboard e screenshots no agente desktop.
-          </p>
-        </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="DLP ? Pol?ticas"
+        description="Inspe??o de dados sens?veis em clipboard e screenshots no agente desktop."
+        showBackButton={false}
+      />
 
+      <div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button>
@@ -313,7 +310,7 @@ export default function DLPPoliciesPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
-      </header>
+      </div>
 
       <Card>
         <CardHeader>
