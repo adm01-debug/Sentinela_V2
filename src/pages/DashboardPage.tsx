@@ -54,6 +54,10 @@ const dayLabel = (iso: string) => {
   return d && m ? `${d}/${m}` : iso;
 };
 
+/** Sem dado por falha: mostra "—" em vez de 0, que pareceria um numero real. */
+const INDISPONIVEL = "—";
+const falhou = (isError: boolean) => isError;
+
 export const DashboardPage = () => {
   const [period, setPeriod] = useState<Period>("week");
   const [showFilters, setShowFilters] = useState(false);
@@ -63,16 +67,33 @@ export const DashboardPage = () => {
   // Periodo e departamento alimentam TODAS as consultas — antes o seletor de
   // periodo so trocava o texto da tendencia e o filtro de departamento so
   // recortava uma lista literal, sem tocar em KPI, grafico, alerta ou atividade.
-  const { data: stats, isLoading: statsLoading } = useDashboardStats(period, departmentFilter);
+  const {
+    data: stats,
+    isLoading: statsLoading,
+    isError: statsError,
+    refetch: refetchStats,
+  } = useDashboardStats(period, departmentFilter);
   // "Ativos Agora" precisa ser quem esta online de fato (employee_status), nao
   // o cadastro: employees.status='active' inclui quem nunca abriu o agente.
-  const { data: onlineNow } = useOnlineEmployeesCount();
-  const { data: realAlerts } = useRecentAlerts(4, departmentFilter);
-  const { data: realActivity } = useRecentActivity(5, departmentFilter);
+  const {
+    data: onlineNow,
+    isError: onlineNowError,
+    refetch: refetchOnlineNow,
+  } = useOnlineEmployeesCount();
+  const {
+    data: realAlerts,
+    isError: alertsError,
+    refetch: refetchAlerts,
+  } = useRecentAlerts(4, departmentFilter);
+  const {
+    data: realActivity,
+    isError: activityError,
+    refetch: refetchActivity,
+  } = useRecentActivity(5, departmentFilter);
   const {
     data: activityChart,
     isLoading: activityLoading,
-    isError: activityError,
+    isError: activityChartError,
   } = useActivityChart(period, departmentFilter);
   const {
     data: productivityChart,
@@ -156,29 +177,33 @@ export const DashboardPage = () => {
   // card sai sem tendencia em vez de exibir um numero inventado.
   const statsCards = useMemo(
     () => [
+      // `falhou` so vale quando nao ha numero na tela: com dado ja carregado uma
+      // atualizacao que falha mantem o valor anterior em vez de virar zero.
       {
         title: t("dashboard.totalEmployees"),
-        value: stats?.totalEmployees ?? 0,
+        value: stats ? stats.totalEmployees : falhou(statsError) ? INDISPONIVEL : 0,
         icon: Users,
         iconColor: "bg-primary/10 text-primary",
         trend: stats
           ? { value: stats.employeesTrend, label: `admissoes ${trendLabel}` }
           : undefined,
         accentColor: "primary" as const,
+        isError: !stats && statsError,
       },
       {
         title: t("dashboard.activeNow"),
-        value: onlineNow ?? 0,
+        value: onlineNow != null ? onlineNow : falhou(onlineNowError) ? INDISPONIVEL : 0,
         icon: Activity,
         iconColor: "bg-success/10 text-success",
         accentColor: "success" as const,
         pulse: true,
+        isError: onlineNow == null && onlineNowError,
       },
       // A serie diaria ja alimenta o grafico de produtividade do periodo: o mesmo
       // dado vira o mini grafico do card, sem requisicao nova.
       {
         title: t("dashboard.productivity"),
-        value: (stats?.averageProductivity ?? 0) + "%",
+        value: stats ? stats.averageProductivity + "%" : falhou(statsError) ? INDISPONIVEL : "0%",
         icon: TrendingUp,
         iconColor: "bg-warning/10 text-warning",
         trend: stats?.hasProductivityData
@@ -190,7 +215,7 @@ export const DashboardPage = () => {
       },
       {
         title: t("dashboard.alerts"),
-        value: stats?.alertsInPeriod ?? 0,
+        value: stats ? stats.alertsInPeriod : falhou(statsError) ? INDISPONIVEL : 0,
         icon: AlertTriangle,
         iconColor: "bg-destructive/10 text-destructive",
         trend: stats
@@ -201,11 +226,27 @@ export const DashboardPage = () => {
         sparklineColor: "hsl(var(--destructive))",
       },
     ],
-    [stats, t, trendLabel, onlineNow, productivityPoints, activityPoints]
+    [
+      stats,
+      t,
+      trendLabel,
+      onlineNow,
+      productivityPoints,
+      activityPoints,
+      statsError,
+      onlineNowError,
+    ]
   );
 
   const alerts = useMemo(() => realAlerts ?? [], [realAlerts]);
   const activities = useMemo(() => realActivity ?? [], [realActivity]);
+
+  const tentarNovamente = () => {
+    if (statsError) void refetchStats();
+    if (onlineNowError) void refetchOnlineNow();
+    if (alertsError) void refetchAlerts();
+    if (activityError) void refetchActivity();
+  };
 
   if (statsLoading) return <DashboardSkeleton />;
 
@@ -292,7 +333,7 @@ export const DashboardPage = () => {
                       activity={activityPoints}
                       productivity={productivityPoints}
                       isLoading={activityLoading || productivityLoading}
-                      isError={activityError || productivityError}
+                      isError={activityChartError || productivityError}
                     />
                   ),
                 },
@@ -363,6 +404,8 @@ export const DashboardPage = () => {
           activeEmployees={activeEmployees}
           productivity={productivity}
           alertsCount={alertsCount}
+          isError={statsError && !stats}
+          onRetry={tentarNovamente}
         />
       )}
 
@@ -379,8 +422,20 @@ export const DashboardPage = () => {
 
       {/* Bottom Row */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {isVisible("alerts") && <DashboardAlertsCard alerts={alerts} />}
-        {isVisible("activity") && <DashboardActivityCard activities={activities} />}
+        {isVisible("alerts") && (
+          <DashboardAlertsCard
+            alerts={alerts}
+            isError={alertsError && alerts.length === 0}
+            onRetry={tentarNovamente}
+          />
+        )}
+        {isVisible("activity") && (
+          <DashboardActivityCard
+            activities={activities}
+            isError={activityError && activities.length === 0}
+            onRetry={tentarNovamente}
+          />
+        )}
         {isVisible("department") && (
           <DepartmentPieChart
             departmentData={departmentData}

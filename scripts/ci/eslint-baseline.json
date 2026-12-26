@@ -133,10 +133,6 @@
       "sha256": "c49b9d01aacf40939a359627c5c0460cb5eb401ded52cab91500b38b078ff655"
     },
     {
-      "path": "src/components/dashboard/AIInsights.tsx",
-      "sha256": "c49b7eb2704398922c657d8ce6ec15c79210a6a2d64e552f092c390891f5472d"
-    },
-    {
       "path": "src/components/dashboard/chart/ChartControls.tsx",
       "sha256": "8f32f6437c1291626cc9ccca59be04ab70db3b55ba17351077f110e44edd3078"
     },
@@ -1739,20 +1735,6 @@
       "spanHash": "25348bf5d0a1f30a14abd0e6b1d388c1a90281a3fb09c3a0a186388b836b7b3f",
       "lineHash": "0994ee5919190a80e7df610fe2d72489fd5f0972b74ebce3145446ff080c80a7",
       "contextHash": "dc03dd871c516f23048d783a42a2dd40004ddd03e95121a17ac981d99e6e475d"
-    },
-    {
-      "file": "src/components/dashboard/AIInsights.tsx",
-      "line": 117,
-      "column": 9,
-      "endLine": 117,
-      "endColumn": 75,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-redundant-roles",
-      "messageId": null,
-      "message": "The element ul has an implicit role of list. Defining this explicitly is redundant and should be avoided.",
-      "spanHash": "8c3ceb1ef5e749fc256957280711fcf67df4dcccaad3076d33ca4eb797ab78e4",
-      "lineHash": "8c3ceb1ef5e749fc256957280711fcf67df4dcccaad3076d33ca4eb797ab78e4",
-      "contextHash": "691b16ccaf4ccfb4b7f864349101372363e1e838427f895079047624633362d6"
     },
     {
       "file": "src/components/dashboard/chart/ChartControls.tsx",
