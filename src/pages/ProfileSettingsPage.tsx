@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { User, Save } from "lucide-react";
+import { Save } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ButtonLoading } from "@/components/ui";
@@ -32,14 +33,12 @@ export default function ProfileSettingsPage() {
   };
 
   return (
-    <div className="space-y-6 p-6">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <User className="text-primary h-6 w-6" />
-          Configurações de Perfil
-        </h1>
-        <p className="text-muted-foreground mt-1">Gerencie suas informações pessoais</p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        showBackButton={false}
+        title="Configurações de Perfil"
+        description="Gerencie suas informações pessoais"
+      />
       <Card>
         <CardHeader>
           <CardTitle>Informações Pessoais</CardTitle>

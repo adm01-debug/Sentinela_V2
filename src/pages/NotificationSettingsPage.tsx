@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Bell, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -35,22 +36,18 @@ export default function NotificationSettingsPage() {
 
   if (isLoading)
     return (
-      <div className="p-6">
+      <div className="space-y-6">
         <Skeleton className="h-96" />
       </div>
     );
 
   return (
-    <div className="space-y-6 p-6">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <Bell className="text-primary h-6 w-6" />
-          Notificações
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Configure alertas por email e push no navegador
-        </p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        showBackButton={false}
+        title="Notificações"
+        description="Configure alertas por email e push no navegador"
+      />
       <CardEmail key={settings?.id ?? "nova"} linha={settings ?? null} />
       <BrowserPushCard />
     </div>
