@@ -23,6 +23,9 @@ interface EmployeeItem {
   name: string;
 }
 
+/** Valor do Select para "sem filtro": o Radix nao aceita item com value vazio. */
+const TODOS = "__todos__";
+
 export default function ScreenshotsPage() {
   const navigate = useNavigate();
   const [view, setView] = useState<"grid" | "list">("grid");
@@ -53,7 +56,7 @@ export default function ScreenshotsPage() {
     id: s.id,
     src: s.url,
     alt: s.app_name || "",
-    title: `${s.employee_name} - ${format(new Date(s.captured_at), "HH:mm")}`,
+    title: `${s.employee_name} - ${format(new Date(s.captured_at), "dd/MM/yyyy HH:mm")}`,
   }));
 
   return (
@@ -62,14 +65,14 @@ export default function ScreenshotsPage() {
         <h1 className="text-2xl font-bold">Screenshots</h1>
         <div className="flex gap-2">
           <Button
-            variant={view === "grid" ? "default" : "outline"}
+            variant={view === "grid" ? "secondary" : "outline"}
             size="icon"
             onClick={() => setView("grid")}
           >
             <Grid className="h-4 w-4" />
           </Button>
           <Button
-            variant={view === "list" ? "default" : "outline"}
+            variant={view === "list" ? "secondary" : "outline"}
             size="icon"
             onClick={() => setView("list")}
           >
@@ -77,21 +80,25 @@ export default function ScreenshotsPage() {
           </Button>
         </div>
       </div>
-      <div className="flex flex-wrap gap-4">
-        <div className="relative min-w-[200px] flex-1">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative min-w-[180px] flex-1">
           <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <Input
             placeholder="Buscar por aplicação..."
-            className="pl-9"
+            className="h-9 pl-9"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <Select value={employeeId} onValueChange={setEmployeeId}>
-          <SelectTrigger className="w-[200px]">
+        <Select
+          value={employeeId || TODOS}
+          onValueChange={(v) => setEmployeeId(v === TODOS ? "" : v)}
+        >
+          <SelectTrigger className="h-9 w-full sm:w-[200px]">
             <SelectValue placeholder="Funcionário" />
           </SelectTrigger>
           <SelectContent>
+            <SelectItem value={TODOS}>Todos os funcionários</SelectItem>
             {employees?.map((e) => (
               <SelectItem key={e.id} value={e.id}>
                 {e.name}
@@ -99,10 +106,28 @@ export default function ScreenshotsPage() {
             ))}
           </SelectContent>
         </Select>
-        <DatePicker date={date} onDateChange={setDate} placeholder="Selecionar data" />
+        <DatePicker
+          date={date}
+          onDateChange={setDate}
+          placeholder="Selecionar data"
+          className="h-9 w-full sm:w-[220px]"
+        />
+        {(termo || employeeId || date) && (
+          <Button
+            variant="ghost"
+            className="h-9"
+            onClick={() => {
+              setSearch("");
+              setEmployeeId("");
+              setDate(undefined);
+            }}
+          >
+            Limpar filtros
+          </Button>
+        )}
       </div>
       {isLoading ? (
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
             <Skeleton key={i} className="aspect-video" />
           ))}

@@ -136,15 +136,15 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E072 — Trazer a lista de violações para a primeira tela (A/M)
 - [x] E073 — Ocupar a coluna vazia da violação e subir as ações com um só botão principal (A/M)
 - [x] E074 — Subir a tabela de Atividades, recolher gráficos e mostrar data e funcionário (A/M)
-- [ ] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
+- [x] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
 - [ ] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
-- [ ] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
+- [x] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
 - [ ] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
-- [ ] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
-- [x] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
-- [ ] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
+- [x] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
+- [ ] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
+- [x] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
 - [ ] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
-- [ ] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
+- [x] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
 - [ ] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
 - [x] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
 - [ ] E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital (M/P)
@@ -1286,7 +1286,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'pt-4 text-center|text-xl|mt-8' src/pages/MonitoringPage.tsx` deve dar 0 (hoje 9); `grep -c '<CollapsibleTrigger' src/pages/MonitoringPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 o primeiro cartão de funcionário começa em y ≤ 360 (hoje cerca de 913); o botão Gráficos abre e fecha o painel do leitor e os dois gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E049
-- Status: [ ]
+- Status: [x]
 
 ### E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos
 
@@ -1314,7 +1314,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'aspect-square' src/components/ui/ImageGallery.tsx` deve dar 0 (hoje 1); `grep -c '{image.title}' src/components/ui/ImageGallery.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'Todos os funcionários' src/pages/ScreenshotsPage.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'Limpar filtros' src/pages/ScreenshotsPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366 px, busca, funcionário e data ficam na mesma linha; cada miniatura traz nome, data e hora; Limpar filtros volta às 24 capturas; no celular são 2 colunas.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos
 
@@ -1342,7 +1342,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE '— Selecione um projeto|projeto à esquerda' src/pages/ProjectsPage.tsx` deve dar 0 (hoje 2); `grep -c 'isSelected ? null' src/pages/ProjectsPage.tsx` deve dar 0 (hoje 1); `grep -c 'lg:sticky' src/pages/ProjectsPage.tsx` deve dar 1 ou mais (hoje 0). Ao abrir em 1366 e 1920 px, a coluna da direita mostra as tarefas do primeiro projeto e acompanha a rolagem; sem nenhum projeto, o aviso aparece uma única vez.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica
 
@@ -1356,7 +1356,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'p-6 space-y-6|text-3xl|Filtros Avançados|size="icon"' src/pages/GeofenceViolationsPage.tsx` deve dar 0 (hoje 6). Em 1366×768 aparecem pelo menos 8 linhas de até 41 px, também com nomes e endereços longos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [x]
+- Status: [ ]
 
 ### E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha
 
@@ -1370,7 +1370,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'space-y-6 p-6|<h1' src/pages/admin/FocusTimePage.tsx` deve dar 0 (hoje 2); `grep -c 'r.interruptions > 5' src/pages/admin/FocusTimePage.tsx` deve dar 0 (hoje 1); `grep -c 'tabular-nums' src/pages/admin/FocusTimePage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 8 pessoas; os números ficam alinhados à direita e nenhuma linha tem selo vermelho.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
 
 ### E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido
 
@@ -1398,7 +1398,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<TableRow' src/pages/ReportsPage.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'ui/pagination' src/pages/ReportsPage.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'justify-between gap-4 p-4' src/pages/ReportsPage.tsx` deve dar 0 (hoje 1). Em 1366×768 aparecem pelo menos 8 relatórios; o painel do gerador começa em y ≤ 1.300 com 24 e com 300 relatórios; o nome abre o relatório pelo teclado e pelo mouse.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
 
 ### E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px
 

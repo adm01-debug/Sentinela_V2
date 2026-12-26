@@ -75,6 +75,12 @@ interface StatCardProps {
   /** Serie que vira o mini grafico de tendencia ao lado do numero. */
   sparklineData?: SparklinePoint[];
   sparklineColor?: string;
+  /** Faixa baixa (rotulo e numero na mesma linha, ate 56 px) para telas densas. */
+  compact?: boolean;
+  /** Etiqueta curta no canto do rotulo (ex.: prazo do pedido). */
+  badge?: ReactNode;
+  /** So vira clicavel quando existe de fato um destino. */
+  onClick?: () => void;
 }
 
 export function StatCard({
@@ -91,6 +97,9 @@ export function StatCard({
   pulse = false,
   sparklineData,
   sparklineColor,
+  compact = false,
+  badge,
+  onClick,
 }: StatCardProps) {
   // Parse numeric value for count-up
   const numericValue =
@@ -103,15 +112,24 @@ export function StatCard({
 
   if (isLoading) {
     return (
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <Skeleton className="h-4 w-24" />
-          <Skeleton className="h-4 w-4 rounded" />
-        </CardHeader>
-        <CardContent>
-          <Skeleton className="mb-1 h-8 w-20" />
-          <Skeleton className="h-3 w-32" />
-        </CardContent>
+      <Card className={cn("h-full", compact && "py-0")}>
+        {compact ? (
+          <CardContent className="flex items-center gap-3 px-4 py-3">
+            <Skeleton className="h-4 w-16" />
+            <Skeleton className="ml-auto h-5 w-10" />
+          </CardContent>
+        ) : (
+          <>
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-4 w-4 rounded" />
+            </CardHeader>
+            <CardContent>
+              <Skeleton className="mb-1 h-8 w-20" />
+              <Skeleton className="h-3 w-32" />
+            </CardContent>
+          </>
+        )}
       </Card>
     );
   }
@@ -119,23 +137,52 @@ export function StatCard({
   const isPositive =
     trend?.isPositive ?? (trend?.value !== undefined ? trend.value >= 0 : undefined);
 
+  const numero = (
+    <div
+      className={cn(
+        "text-card-foreground text-2xl font-bold tracking-tight tabular-nums",
+        compact && "leading-6",
+        valueClassName
+      )}
+      aria-live="polite"
+    >
+      {displayValue}
+    </div>
+  );
+
+  if (compact) {
+    return (
+      <Card
+        className={cn("h-full py-0", accentColor && `border-l-4 ${accentBorderMap[accentColor]}`)}
+        onClick={onClick}
+        title={description}
+        aria-label={`${title}: ${value}`}
+      >
+        <CardContent className="flex items-center gap-3 px-4 py-3">
+          {Icon && <Icon className={cn("h-4 w-4 flex-shrink-0", iconColor)} aria-hidden="true" />}
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <p className="text-muted-foreground truncate text-xs font-medium">{title}</p>
+              {badge}
+            </div>
+            {numero}
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <Card
-      // `variant` era aceita e ignorada: o card sempre saia "interactive".
-      variant={variant === "gradient" ? "default" : "interactive"}
-      className={cn(
-        "group relative overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg",
-        accentColor && `border-l-4 ${accentBorderMap[accentColor]}`
-      )}
+      // "interactive" so quando ha clique; cartao parado nao finge ser botao.
+      variant={onClick ? "interactive" : variant === "gradient" ? "default" : "interactive"}
+      onClick={onClick}
+      className={cn("h-full", accentColor && `border-l-4 ${accentBorderMap[accentColor]}`)}
       aria-label={`${title}: ${value}`}
     >
-      {/* Hover gradient accent */}
-      <div className="from-primary/5 pointer-events-none absolute inset-0 bg-gradient-to-br via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-      {/* Subtle shimmer on hover */}
-      <div className="via-foreground/[0.03] pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-
-      <CardContent className="relative p-5">
-        <div className="mb-3 flex items-center justify-between">
+      <CardContent className="relative p-4">
+        {" "}
+        <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             {pulse && (
               <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
@@ -143,14 +190,13 @@ export function StatCard({
                 <span className="bg-success relative inline-flex h-2.5 w-2.5 rounded-full" />
               </span>
             )}
-            <p className="text-muted-foreground group-hover:text-foreground/80 text-sm font-medium transition-colors duration-200">
-              {title}
-            </p>
+            <p className="text-muted-foreground text-sm font-medium">{title}</p>
+            {badge}
           </div>
           {Icon && (
             <div
               className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-300 group-hover:scale-110 group-hover:shadow-md",
+                "flex h-8 w-8 items-center justify-center rounded-lg",
                 iconColor.includes("bg-") ? iconColor : `bg-muted ${iconColor}`
               )}
               aria-hidden="true"
@@ -160,12 +206,7 @@ export function StatCard({
           )}
         </div>
         <div className="flex items-end justify-between gap-2">
-          <div
-            className={cn("text-card-foreground text-2xl font-bold tracking-tight", valueClassName)}
-            aria-live="polite"
-          >
-            {displayValue}
-          </div>
+          {numero}
           {sparklineData && sparklineData.length > 1 && (
             <Sparkline data={sparklineData} color={sparklineColor} id={sparklineId} />
           )}
@@ -173,7 +214,7 @@ export function StatCard({
         {trend && (
           <div
             className={cn(
-              "mt-2 flex items-center text-xs font-medium",
+              "mt-1 flex items-center text-xs font-medium",
               isPositive ? "text-success" : "text-destructive"
             )}
           >
@@ -189,7 +230,7 @@ export function StatCard({
             </span>
           </div>
         )}
-        {description && <p className="text-muted-foreground mt-2 text-xs">{description}</p>}
+        {description && <p className="text-muted-foreground mt-1 text-xs">{description}</p>}
       </CardContent>
     </Card>
   );

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Monitor,
@@ -12,6 +12,8 @@ import {
   Eye,
   HardDrive,
   Radio,
+  User,
+  BarChart3,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -28,6 +30,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { EmptyState } from "@/components/EmptyState";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -64,6 +67,7 @@ const typeIcons: Record<string, React.ReactNode> = {
 };
 
 export default function DevicesPage() {
+  const [chartsOpen, setChartsOpen] = useState(false);
   const {
     devices,
     stats,
@@ -152,199 +156,217 @@ export default function DevicesPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <Card>
-          <CardContent className="pt-4 text-center">
-            <HardDrive className="text-muted-foreground mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.total}</p>
-            <p className="text-muted-foreground text-xs">Total</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <Power className="text-success mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.active}</p>
-            <p className="text-muted-foreground text-xs">Ativos</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <Monitor className="text-primary mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.desktop}</p>
-            <p className="text-muted-foreground text-xs">Desktop</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-4 text-center">
-            <Smartphone className="text-accent-foreground mx-auto h-5 w-5" />
-            <p className="mt-1 text-2xl font-bold">{stats.mobile}</p>
-            <p className="text-muted-foreground text-xs">Mobile</p>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Charts Row */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Por Tipo</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-[180px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={typeData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={40}
-                    outerRadius={65}
-                    paddingAngle={3}
-                    dataKey="value"
-                  >
-                    {typeData.map((d, i) => (
-                      <Cell key={i} fill={d.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "hsl(var(--card))",
-                      border: "1px solid hsl(var(--border))",
-                      borderRadius: "8px",
-                    }}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="flex justify-center gap-4">
-              {typeData.map((d) => (
-                <div key={d.name} className="flex items-center gap-1.5 text-xs">
-                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: d.color }} />
-                  <span className="text-muted-foreground">{d.name}</span>
-                  <span className="font-medium">{d.value}</span>
-                </div>
-              ))}
+          <CardContent className="flex items-center gap-2 p-3">
+            <HardDrive className="text-muted-foreground h-5 w-5 shrink-0" />
+            <div className="min-w-0">
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.total}</p>
+              <p className="text-muted-foreground truncate text-xs">Total</p>
             </div>
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Status</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-[180px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={statusData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={40}
-                    outerRadius={65}
-                    paddingAngle={3}
-                    dataKey="value"
-                  >
-                    {statusData.map((d, i) => (
-                      <Cell key={i} fill={d.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "hsl(var(--card))",
-                      border: "1px solid hsl(var(--border))",
-                      borderRadius: "8px",
-                    }}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="flex justify-center gap-4">
-              {statusData.map((d) => (
-                <div key={d.name} className="flex items-center gap-1.5 text-xs">
-                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: d.color }} />
-                  <span className="text-muted-foreground">{d.name}</span>
-                  <span className="font-medium">{d.value}</span>
-                </div>
-              ))}
+          <CardContent className="flex items-center gap-2 p-3">
+            <Power className="text-success h-5 w-5 shrink-0" />
+            <div className="min-w-0">
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.active}</p>
+              <p className="text-muted-foreground truncate text-xs">Ativos</p>
             </div>
           </CardContent>
         </Card>
-
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Por Sistema Operacional</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="h-[200px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={osData}
-                  layout="vertical"
-                  margin={{ top: 0, right: 10, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                  <XAxis
-                    type="number"
-                    tick={{ fill: colors.muted, fontSize: 11 }}
-                    stroke={colors.border}
-                    allowDecimals={false}
-                  />
-                  <YAxis
-                    type="category"
-                    dataKey="name"
-                    tick={{ fill: colors.muted, fontSize: 11 }}
-                    stroke={colors.border}
-                    width={80}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "hsl(var(--card))",
-                      border: "1px solid hsl(var(--border))",
-                      borderRadius: "8px",
-                    }}
-                  />
-                  <Bar
-                    dataKey="value"
-                    name="Dispositivos"
-                    fill={colors.info}
-                    radius={[0, 4, 4, 0]}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
+          <CardContent className="flex items-center gap-2 p-3">
+            <Monitor className="text-primary h-5 w-5 shrink-0" />
+            <div className="min-w-0">
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.desktop}</p>
+              <p className="text-muted-foreground truncate text-xs">Desktop</p>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="flex items-center gap-2 p-3">
+            <Smartphone className="text-accent-foreground h-5 w-5 shrink-0" />
+            <div className="min-w-0">
+              <p className="text-2xl leading-7 font-semibold tabular-nums">{stats.mobile}</p>
+              <p className="text-muted-foreground truncate text-xs">Mobile</p>
             </div>
           </CardContent>
         </Card>
       </div>
+
+      <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
+        <CollapsibleContent className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium">Por Tipo</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-[180px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={typeData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={40}
+                        outerRadius={65}
+                        paddingAngle={3}
+                        dataKey="value"
+                      >
+                        {typeData.map((d, i) => (
+                          <Cell key={i} fill={d.color} />
+                        ))}
+                      </Pie>
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "hsl(var(--card))",
+                          border: "1px solid hsl(var(--border))",
+                          borderRadius: "8px",
+                        }}
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="flex justify-center gap-4">
+                  {typeData.map((d) => (
+                    <div key={d.name} className="flex items-center gap-1.5 text-xs">
+                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: d.color }} />
+                      <span className="text-muted-foreground">{d.name}</span>
+                      <span className="font-medium">{d.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium">Status</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-[180px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={statusData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={40}
+                        outerRadius={65}
+                        paddingAngle={3}
+                        dataKey="value"
+                      >
+                        {statusData.map((d, i) => (
+                          <Cell key={i} fill={d.color} />
+                        ))}
+                      </Pie>
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "hsl(var(--card))",
+                          border: "1px solid hsl(var(--border))",
+                          borderRadius: "8px",
+                        }}
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="flex justify-center gap-4">
+                  {statusData.map((d) => (
+                    <div key={d.name} className="flex items-center gap-1.5 text-xs">
+                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: d.color }} />
+                      <span className="text-muted-foreground">{d.name}</span>
+                      <span className="font-medium">{d.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium">Por Sistema Operacional</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-[200px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart
+                      data={osData}
+                      layout="vertical"
+                      margin={{ top: 0, right: 10, left: 0, bottom: 0 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
+                      <XAxis
+                        type="number"
+                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        stroke={colors.border}
+                        allowDecimals={false}
+                      />
+                      <YAxis
+                        type="category"
+                        dataKey="name"
+                        tick={{ fill: colors.muted, fontSize: 11 }}
+                        stroke={colors.border}
+                        width={80}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "hsl(var(--card))",
+                          border: "1px solid hsl(var(--border))",
+                          borderRadius: "8px",
+                        }}
+                      />
+                      <Bar
+                        dataKey="value"
+                        name="Dispositivos"
+                        fill={colors.info}
+                        radius={[0, 4, 4, 0]}
+                      />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
 
       {/* Filters */}
-      <div className="flex flex-wrap gap-4">
-        <SearchInput
-          value={filters.search}
-          onChange={(value) => handleFilterChange("search", value)}
-          placeholder="Buscar por nome ou IP..."
-          className="min-w-[200px] flex-1"
-        />
-        <Select value={filters.type} onValueChange={(v) => handleFilterChange("type", v)}>
-          <SelectTrigger className="w-[140px]">
-            <SelectValue placeholder="Tipo" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Todos</SelectItem>
-            <SelectItem value="desktop">Desktop</SelectItem>
-            <SelectItem value="mobile">Mobile</SelectItem>
-            <SelectItem value="tablet">Tablet</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select value={filters.status} onValueChange={(v) => handleFilterChange("status", v)}>
-          <SelectTrigger className="w-[140px]">
-            <SelectValue placeholder="Status" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Todos</SelectItem>
-            <SelectItem value="active">Ativos</SelectItem>
-            <SelectItem value="inactive">Inativos</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+      <Collapsible open={chartsOpen} onOpenChange={setChartsOpen}>
+        <div className="flex flex-wrap items-center gap-2">
+          <SearchInput
+            value={filters.search}
+            onChange={(value) => handleFilterChange("search", value)}
+            placeholder="Buscar por nome ou IP..."
+            className="min-w-[200px] flex-1"
+          />
+          <Select value={filters.type} onValueChange={(v) => handleFilterChange("type", v)}>
+            <SelectTrigger className="h-9 w-[140px]">
+              <SelectValue placeholder="Tipo" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos</SelectItem>
+              <SelectItem value="desktop">Desktop</SelectItem>
+              <SelectItem value="mobile">Mobile</SelectItem>
+              <SelectItem value="tablet">Tablet</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={filters.status} onValueChange={(v) => handleFilterChange("status", v)}>
+            <SelectTrigger className="h-9 w-[140px]">
+              <SelectValue placeholder="Status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos</SelectItem>
+              <SelectItem value="active">Ativos</SelectItem>
+              <SelectItem value="inactive">Inativos</SelectItem>
+            </SelectContent>
+          </Select>
+          <CollapsibleTrigger asChild>
+            <Button variant="outline" className="h-9">
+              <BarChart3 className="mr-2 h-4 w-4" /> Gráficos
+            </Button>
+          </CollapsibleTrigger>
+        </div>
+      </Collapsible>
 
       {/* Devices Table */}
       {devices.length === 0 ? (
@@ -363,29 +385,30 @@ export default function DevicesPage() {
             {devices.map((device) => (
               <div
                 key={device.id}
-                className="hover:bg-accent/50 flex items-center justify-between p-4"
+                className="hover:bg-accent/50 flex items-center justify-between px-4 py-2"
               >
-                <div className="flex flex-1 items-center gap-4">
-                  <div className="bg-muted rounded-lg p-2">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <div className="bg-muted shrink-0 rounded-md p-1.5">
                     {typeIcons[device.device_type] || <Monitor className="h-5 w-5" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="font-medium">{device.name}</p>
+                      <p className="truncate text-sm leading-5 font-medium">{device.name}</p>
                       <Badge variant={device.is_active ? "default" : "secondary"}>
                         {device.is_active ? "Ativo" : "Inativo"}
                       </Badge>
                     </div>
-                    <div className="text-muted-foreground mt-1 flex gap-4 text-sm">
+                    <div className="text-muted-foreground flex flex-wrap gap-x-3 text-xs">
                       {device.os_name && (
                         <span>
                           {device.os_name} {device.os_version}
                         </span>
                       )}
                       {device.ip_address && <span>IP: {device.ip_address}</span>}
-                      {(device as { employee?: { name: string } }).employee && (
-                        <span>👤 {(device as { employee?: { name: string } }).employee?.name}</span>
-                      )}
+                      <span className="inline-flex items-center gap-1">
+                        <User className="h-3 w-3" />
+                        {(device as { employee?: { name: string } }).employee?.name}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -405,7 +428,7 @@ export default function DevicesPage() {
                   )}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
+                      <Button variant="ghost" size="icon-sm" aria-label="Ações do dispositivo">
                         <MoreVertical className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>

@@ -4,6 +4,7 @@ import { Download, FileText, ShieldCheck, Clock, BellOff, TrendingUp } from "luc
 import { Send } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { StatCard } from "@/components/StatCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -134,28 +135,34 @@ export default function AcknowledgmentReportPage() {
 
       <div className="grid gap-4 md:grid-cols-4">
         <StatCard
-          icon={<TrendingUp className="h-4 w-4" />}
-          label="Total de violações"
-          value={isLoading ? null : (data?.totals.total ?? 0)}
-          tone="text-foreground"
+          compact
+          icon={TrendingUp}
+          title="Total de violações"
+          value={isLoading ? "" : (data?.totals.total ?? 0)}
+          isLoading={isLoading}
         />
         <StatCard
-          icon={<ShieldCheck className="h-4 w-4" />}
-          label="Ciência confirmada"
-          value={isLoading ? null : (data?.totals.acknowledged ?? 0)}
-          tone="text-success"
+          compact
+          icon={ShieldCheck}
+          iconColor="text-success"
+          title="Ciência confirmada"
+          value={data?.totals.acknowledged ?? 0}
+          isLoading={isLoading}
         />
         <StatCard
-          icon={<Clock className="h-4 w-4" />}
-          label="Aguardando ciência"
-          value={isLoading ? null : (data?.totals.pending ?? 0)}
-          tone="text-warning"
+          compact
+          icon={Clock}
+          iconColor="text-warning"
+          title="Aguardando ciência"
+          value={data?.totals.pending ?? 0}
+          isLoading={isLoading}
         />
         <StatCard
-          icon={<BellOff className="h-4 w-4" />}
-          label="Sem notificação"
-          value={isLoading ? null : (data?.totals.notNotified ?? 0)}
-          tone="text-muted-foreground"
+          compact
+          icon={BellOff}
+          title="Sem notificação"
+          value={data?.totals.notNotified ?? 0}
+          isLoading={isLoading}
         />
       </div>
 
@@ -365,30 +372,4 @@ function formatEntryDate(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "-";
   return format(date, "dd/MM/yyyy HH:mm");
-}
-
-function StatCard({
-  icon,
-  label,
-  value,
-  tone,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: number | null;
-  tone: string;
-}) {
-  return (
-    <Card>
-      <CardContent className="pt-6">
-        <div className="text-muted-foreground flex items-center gap-2 text-xs">
-          {icon}
-          {label}
-        </div>
-        <div className={`mt-2 text-2xl font-bold ${tone}`}>
-          {value === null ? <Skeleton className="h-8 w-16" /> : value.toLocaleString("pt-BR")}
-        </div>
-      </CardContent>
-    </Card>
-  );
 }
