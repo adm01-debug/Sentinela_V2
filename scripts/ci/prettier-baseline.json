@@ -450,7 +450,6 @@
     "src/pages/admin/DisputeEscalationAuditPage.tsx",
     "src/pages/admin/DisputeMetricsPage.tsx",
     "src/pages/admin/DLPIncidentsPage.tsx",
-    "src/pages/admin/DLPPoliciesPage.tsx",
     "src/pages/admin/FileTransfersPage.tsx",
     "src/pages/admin/IceDiagnosticsPage.tsx",
     "src/pages/admin/LiveViewReportPage.tsx",
