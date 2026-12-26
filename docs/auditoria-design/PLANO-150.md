@@ -169,7 +169,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E099 — Mostrar vazio e erro na lista de alertas (A/P)
 - [x] E100 — Confirmar "Reconhecer todos", avisar que deu certo e atualizar o alerta aberto (A/P)
 - [x] E101 — Dizer qual violação está sendo resolvida e oferecer Cancelar (A/P)
-- [ ] E102 — Consertar o vazio de Funcionários: botão que não age e aviso durante a carga (A/P)
+- [x] E102 — Consertar o vazio de Funcionários: botão que não age e aviso durante a carga (A/P)
 - [ ] E103 — Travar botões e nomear a pessoa ao gravar ponto, folha, hora extra e escala (A/P)
 - [ ] E104 — Pedir confirmação antes de excluir ou desativar um dispositivo (A/P)
 - [ ] E105 — Pedir confirmação citando o item em 9 exclusões e encerramentos (A/M)
