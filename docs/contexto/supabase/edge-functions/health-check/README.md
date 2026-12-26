@@ -4,9 +4,9 @@
 |---|---|
 | nome | health-check |
 | status | ACTIVE |
-| versão | 651 |
+| versão | 654 |
 | verify_jwt | não |
-| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_85a0e981-effa-4486-9bbe-eaa70fe2fd8e_651/source/supabase/functions/health-check/index.ts |
+| entrypoint | file:///tmp/user_fn_jgnmwvzephsozsqmcpzb_85a0e981-effa-4486-9bbe-eaa70fe2fd8e_654/source/supabase/functions/health-check/index.ts |
 | import_map |  |
 | URL | https://jgnmwvzephsozsqmcpzb.supabase.co/functions/v1/health-check |
 | fonte no repo | `supabase/functions/health-check/` |
