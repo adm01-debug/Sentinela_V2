@@ -1,33 +1,61 @@
-import { useMemo, useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Loader2, Plus, Trash2 } from 'lucide-react';
-import { useAppCategories, type ProductivityCategory, type AppType } from '@/hooks/useAppCategories';
-import { useToast } from '@/hooks/use-toast';
+import { useMemo, useState } from "react";
+import { Loader2, Plus, Trash2 } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  useAppCategories,
+  type ProductivityCategory,
+  type AppType,
+} from "@/hooks/useAppCategories";
+import { useToast } from "@/hooks/use-toast";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 const CATEGORY_LABEL: Record<ProductivityCategory, string> = {
-  productive: 'Produtivo',
-  neutral: 'Neutro',
-  unproductive: 'Improdutivo',
+  productive: "Produtivo",
+  neutral: "Neutro",
+  unproductive: "Improdutivo",
 };
 
-const CATEGORY_VARIANT: Record<ProductivityCategory, 'default' | 'secondary' | 'destructive'> = {
-  productive: 'default',
-  neutral: 'secondary',
-  unproductive: 'destructive',
+const CATEGORY_VARIANT: Record<ProductivityCategory, "default" | "secondary" | "destructive"> = {
+  productive: "default",
+  neutral: "secondary",
+  unproductive: "destructive",
 };
 
 export function AppCategoryManager() {
   const { categories, isLoading, upsert, remove } = useAppCategories();
   const { toast } = useToast();
-  const [search, setSearch] = useState('');
-  const [newApp, setNewApp] = useState('');
-  const [newType, setNewType] = useState<AppType>('application');
-  const [newCategory, setNewCategory] = useState<ProductivityCategory>('productive');
+  const [search, setSearch] = useState("");
+  const [newApp, setNewApp] = useState("");
+  const [newType, setNewType] = useState<AppType>("application");
+  const [newCategory, setNewCategory] = useState<ProductivityCategory>("productive");
+  const [removing, setRemoving] = useState<{ id: string; nome: string } | null>(null);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -35,7 +63,7 @@ export function AppCategoryManager() {
     return categories.filter(
       (c) =>
         c.app_identifier.toLowerCase().includes(q) ||
-        (c.display_name?.toLowerCase().includes(q) ?? false),
+        (c.display_name?.toLowerCase().includes(q) ?? false)
     );
   }, [categories, search]);
 
@@ -44,10 +72,10 @@ export function AppCategoryManager() {
     if (!id) return;
     try {
       await upsert.mutateAsync({ app_identifier: id, app_type: newType, category: newCategory });
-      setNewApp('');
-      toast({ title: 'Aplicação categorizada', description: id });
+      setNewApp("");
+      toast({ title: "Aplicação categorizada", description: id });
     } catch (e) {
-      toast({ title: 'Erro ao salvar', description: (e as Error).message, variant: 'destructive' });
+      toast({ title: "Erro ao salvar", description: (e as Error).message, variant: "destructive" });
     }
   };
 
@@ -55,7 +83,7 @@ export function AppCategoryManager() {
     appId: string,
     appType: AppType,
     category: ProductivityCategory,
-    displayName: string | null,
+    displayName: string | null
   ) => {
     try {
       await upsert.mutateAsync({
@@ -65,7 +93,11 @@ export function AppCategoryManager() {
         display_name: displayName,
       });
     } catch (e) {
-      toast({ title: 'Erro ao atualizar', description: (e as Error).message, variant: 'destructive' });
+      toast({
+        title: "Erro ao atualizar",
+        description: (e as Error).message,
+        variant: "destructive",
+      });
     }
   };
 
@@ -83,15 +115,22 @@ export function AppCategoryManager() {
             onChange={(e) => setNewApp(e.target.value)}
           />
           <Select value={newType} onValueChange={(v) => setNewType(v as AppType)}>
-            <SelectTrigger aria-label="Tipo"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Tipo">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               <SelectItem value="application">Aplicação</SelectItem>
               <SelectItem value="website">Website</SelectItem>
               <SelectItem value="domain">Domínio</SelectItem>
             </SelectContent>
           </Select>
-          <Select value={newCategory} onValueChange={(v) => setNewCategory(v as ProductivityCategory)}>
-            <SelectTrigger aria-label="Categoria"><SelectValue /></SelectTrigger>
+          <Select
+            value={newCategory}
+            onValueChange={(v) => setNewCategory(v as ProductivityCategory)}
+          >
+            <SelectTrigger aria-label="Categoria">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               <SelectItem value="productive">Produtivo</SelectItem>
               <SelectItem value="neutral">Neutro</SelectItem>
@@ -99,7 +138,11 @@ export function AppCategoryManager() {
             </SelectContent>
           </Select>
           <Button onClick={handleAdd} disabled={upsert.isPending || !newApp.trim()}>
-            {upsert.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+            {upsert.isPending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Plus className="h-4 w-4" />
+            )}
             Adicionar
           </Button>
         </div>
@@ -113,9 +156,11 @@ export function AppCategoryManager() {
         />
 
         {isLoading ? (
-          <div className="flex justify-center py-8"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>
+          <div className="flex justify-center py-8">
+            <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+          </div>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-muted-foreground py-8">Nenhuma categoria cadastrada.</p>
+          <p className="text-muted-foreground py-8 text-center">Nenhuma categoria cadastrada.</p>
         ) : (
           <div className="rounded-md border">
             <Table>
@@ -131,17 +176,29 @@ export function AppCategoryManager() {
                 {filtered.map((c) => (
                   <TableRow key={c.id}>
                     <TableCell className="font-mono text-sm">{c.app_identifier}</TableCell>
-                    <TableCell><Badge variant="outline">{c.app_type}</Badge></TableCell>
+                    <TableCell>
+                      <Badge variant="outline">{c.app_type}</Badge>
+                    </TableCell>
                     <TableCell>
                       <Select
                         value={c.category}
                         onValueChange={(v) =>
-                          handleUpdate(c.app_identifier, c.app_type, v as ProductivityCategory, c.display_name)
+                          handleUpdate(
+                            c.app_identifier,
+                            c.app_type,
+                            v as ProductivityCategory,
+                            c.display_name
+                          )
                         }
                       >
-                        <SelectTrigger className="w-40" aria-label={`Categoria de ${c.app_identifier}`}>
+                        <SelectTrigger
+                          className="w-40"
+                          aria-label={`Categoria de ${c.app_identifier}`}
+                        >
                           <SelectValue>
-                            <Badge variant={CATEGORY_VARIANT[c.category]}>{CATEGORY_LABEL[c.category]}</Badge>
+                            <Badge variant={CATEGORY_VARIANT[c.category]}>
+                              {CATEGORY_LABEL[c.category]}
+                            </Badge>
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
@@ -156,7 +213,9 @@ export function AppCategoryManager() {
                         size="icon"
                         variant="ghost"
                         aria-label={`Remover ${c.app_identifier}`}
-                        onClick={() => remove.mutate(c.id)}
+                        onClick={() =>
+                          setRemoving({ id: c.id, nome: c.display_name || c.app_identifier })
+                        }
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -168,6 +227,35 @@ export function AppCategoryManager() {
           </div>
         )}
       </CardContent>
+
+      <AlertDialog
+        open={removing !== null}
+        onOpenChange={(open) => {
+          if (!open) setRemoving(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir categoria {removing?.nome}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O aplicativo deixa de ser classificado e volta a contar como neutro nos relatorios de
+              produtividade ate ser cadastrado de novo.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (removing) remove.mutate(removing.id);
+                setRemoving(null);
+              }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }
