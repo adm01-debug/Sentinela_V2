@@ -123,6 +123,7 @@ export default function RetentionPoliciesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+            showBackButton={false}
         title="Retencao de dados"
         description="Por quanto tempo o sistema guarda cada tipo de dado. Politica da empresa vence a global, que vence o padrao do codigo. Sem politica cadastrada, vale o padrao."
       />

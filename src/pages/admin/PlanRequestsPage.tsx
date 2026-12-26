@@ -69,6 +69,7 @@ export default function PlanRequestsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+            showBackButton={false}
         title="Solicitações de plano"
         description="Pedidos de mudança de plano feitos em Configurações > Planos e Cobrança."
         actions={

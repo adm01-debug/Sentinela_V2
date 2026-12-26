@@ -74,6 +74,7 @@ export default function SensitiveKeywordsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+            showBackButton={false}
         title="Palavras Sensiveis"
         description="Termos que o monitoramento procura no texto capturado das telas. Uma deteccao gera alerta de vazamento."
         actions={

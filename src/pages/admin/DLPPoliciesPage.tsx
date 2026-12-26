@@ -16,6 +16,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
 import { Shield, Plus, Loader2 } from 'lucide-react';
+import { PageHeader } from '@/components/layout/PageHeader';
 
 interface Classifier {
   id: string;

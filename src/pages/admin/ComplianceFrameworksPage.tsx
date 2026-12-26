@@ -147,6 +147,7 @@ export default function ComplianceFrameworksPage() {
   return (
     <div className="space-y-6 p-6">
       <PageHeader
+            showBackButton={false}
         title="Normas de Conformidade"
         description="Controle a controle, o que a plataforma mede, o que esta atendido e o que falta para cada certificacao."
         actions={

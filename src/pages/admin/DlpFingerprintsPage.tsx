@@ -89,6 +89,7 @@ export default function DlpFingerprintsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+            showBackButton={false}
         title="Fingerprints de Documentos"
         description="Registre documentos sigilosos por hash SHA-256 dos chunks para detectar vazamento por comparação de conteúdo (Exact Data Match)."
         actions={

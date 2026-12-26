@@ -304,6 +304,7 @@ export default function DisputeEscalationAuditPage() {
   return (
     <PageLayout>
       <PageHeader
+            showBackButton={false}
         title="Auditoria de Escalações de SLA"
         description="Histórico das escalações da função escalate-dispute-sla (cron a cada 15min)."
         actions={

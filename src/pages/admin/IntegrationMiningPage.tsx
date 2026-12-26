@@ -138,6 +138,7 @@ export default function IntegrationMiningPage() {
   return (
     <div className="space-y-6 p-6">
       <PageHeader
+            showBackButton={false}
         title="Mineração de Integrações"
         description="Quem fala com quem, por qual ferramenta, e quanto disso cai fora do expediente. Nenhuma mensagem é lida — só a aresta entre pessoas."
         actions={

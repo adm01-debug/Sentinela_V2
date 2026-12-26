@@ -138,6 +138,7 @@ export default function SentimentPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+            showBackButton={false}
         title="Sentimento das comunicacoes"
         description="Tom das conversas por colaborador, lido de sinais estruturados do conector (reacao, prazo, bloqueio). O conteudo das mensagens nao e coletado."
       />

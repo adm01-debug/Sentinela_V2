@@ -63,6 +63,7 @@ export default function AppConfigPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+            showBackButton={false}
         title="Configuracoes Globais"
         description="Modo de manutencao, seguranca de sessao, limites de upload, IPs permitidos, idiomas e tema desta empresa."
       />

@@ -102,6 +102,7 @@ export default function ViolationRulesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+            showBackButton={false}
         title="Regras de violacao"
         description="Define o que conta como violacao: sites, palavras-chave, aplicativos, extensoes de arquivo e horario de trabalho."
         actions={

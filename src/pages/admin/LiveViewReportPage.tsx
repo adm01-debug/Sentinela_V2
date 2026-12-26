@@ -88,6 +88,7 @@ export default function LiveViewReportPage() {
   return (
     <PageLayout>
       <PageHeader
+            showBackButton={false}
         title="Relatório de Live View"
         description="Auditoria completa das sessões de visualização remota, filtráveis por período e agente. Exporte para CSV ou PDF."
       />

@@ -101,6 +101,7 @@ export default function PolicyExemptionsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+            showBackButton={false}
         title="Isenções de Aceite"
         description="Funcionários isentos do aceite diário de políticas de monitoramento. O acesso deles é liberado direto pelo policy gate enquanto a isenção estiver vigente."
         actions={

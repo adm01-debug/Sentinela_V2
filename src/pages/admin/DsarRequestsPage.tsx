@@ -101,6 +101,7 @@ export default function DsarRequestsPage() {
   return (
     <div className="space-y-6 p-6">
       <PageHeader
+            showBackButton={false}
         title="Pedidos do titular (LGPD)"
         description="Direitos do art. 18: acesso, portabilidade, eliminação, correção e oposição. Prazo legal de 15 dias."
       />

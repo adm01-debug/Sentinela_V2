@@ -89,6 +89,7 @@ export default function MitreMappingPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+            showBackButton={false}
         title="Classificação MITRE ATT&CK"
         description="Vincule as técnicas do framework a incidentes DLP e violações de política para saber quais ameaças já apareceram na empresa."
         actions={

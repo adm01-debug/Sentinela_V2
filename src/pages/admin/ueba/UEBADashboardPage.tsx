@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PageHeader } from '@/components/layout/PageHeader';
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -62,16 +63,12 @@ export const UEBADashboardPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold tracking-tight">
-              <Brain className="text-primary h-6 w-6" />
-              UEBA — Análise Comportamental
-            </h1>
-            <p className="text-muted-foreground text-sm">
-              Detecção de anomalias com Half-Space Trees + Z-score multi-feature
-            </p>
-          </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <PageHeader
+            title="UEBA ? An?lise Comportamental"
+            description="Detec??o de anomalias com Half-Space Trees + Z-score multi-feature"
+            showBackButton={false}
+          />
           <div className="flex gap-2">
             <Button
               onClick={handleRecalculate}
