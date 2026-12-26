@@ -34,10 +34,11 @@ export const SEVERITY_CLASS: Record<Severity, string> = {
 };
 
 /** Variantes do Badge que representam cada severidade. */
-export const SEVERITY_BADGE_VARIANT: Record<
-  Severity,
-  "destructive" | "warning" | "secondary" | "outline"
-> = {
+export type SeverityBadgeVariant = "destructive" | "warning" | "secondary" | "outline";
+/** Apelido curto usado nos componentes que tipam a variante. */
+export type BadgeVariant = SeverityBadgeVariant;
+
+export const SEVERITY_BADGE_VARIANT: Record<Severity, SeverityBadgeVariant> = {
   critical: "destructive",
   high: "warning",
   medium: "secondary",

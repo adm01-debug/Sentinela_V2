@@ -701,7 +701,7 @@ export default function ViolationsPage() {
                     <p className="font-medium">{selectedViolation.employee_name}</p>
                   </div>
                   <div>
-                    <label className="text-muted-foreground text-sm">Severidade</label>
+                    <span className="text-muted-foreground text-sm">Severidade</span>
                     <Badge className={severityClass(selectedViolation.severity)}>
                       {severityLabel(selectedViolation.severity)}
                     </Badge>

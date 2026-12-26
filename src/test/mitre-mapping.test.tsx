@@ -352,9 +352,9 @@ describe("filterMappings", () => {
 describe("severityVariant", () => {
   it("destaca criticidade alta na tabela do catalogo", () => {
     expect(severityVariant("critical")).toBe("destructive");
-    expect(severityVariant("high")).toBe("destructive");
-    expect(severityVariant("medium")).toBe("default");
-    expect(severityVariant("low")).toBe("secondary");
+    expect(severityVariant("high")).toBe("warning");
+    expect(severityVariant("medium")).toBe("secondary");
+    expect(severityVariant("low")).toBe("outline");
   });
 });
 
