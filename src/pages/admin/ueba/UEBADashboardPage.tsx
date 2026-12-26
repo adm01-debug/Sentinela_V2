@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+import { RefreshCw, Settings, TrendingUp, Users, AlertTriangle } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PageTransition } from "@/components/PageTransition";
 import { RiskScoreBadge } from "@/components/ueba/RiskScoreBadge";
 import { useTopRiskyUsers } from "@/hooks/useRiskScores";
 import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
-import { RefreshCw, Settings, TrendingUp, Users, AlertTriangle } from "lucide-react";
-import { PageHeader } from "@/components/layout/PageHeader";
 import { useChartColors } from "@/hooks/useChartColors";
 import {
   BarChart,
