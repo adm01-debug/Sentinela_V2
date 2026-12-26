@@ -12,7 +12,7 @@ import { useMemo, useState } from "react";
 import { ViolationsDrilldownDialog } from "./ViolationsDrilldownDialog";
 import { SecurityViolation } from "@/hooks/useSecurityViolations";
 import { useChartColors } from "@/hooks/useChartColors";
-import { SEVERITY_CHART_KEY, SEVERITY_LABEL, SEVERITY_ORDER, type Severity } from "@/lib/severity";
+import { SEVERITY_CHART_KEY, SEVERITY_ORDER, type Severity } from "@/lib/severity";
 
 interface ViolationsBySeverityChartProps {
   violations: SecurityViolation[];

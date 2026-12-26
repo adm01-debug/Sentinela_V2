@@ -409,16 +409,8 @@
       "sha256": "229cde1e9756d17296d4b286f382b5811a4c9284d9ce389936d7edf112f0122c"
     },
     {
-      "path": "src/components/violations/ViolationDetailDialog.tsx",
-      "sha256": "d0fe34b631325c4f6f0fa863a3f4a3245abf2c3fa8995ca04427601ff20ad017"
-    },
-    {
       "path": "src/components/violations/ViolationDisputeDialog.tsx",
       "sha256": "0ac2278c2d5817812ce795109889b8bd5eebe292f3c294c2d9cb547815714517"
-    },
-    {
-      "path": "src/components/ViolationsBySeverityChart.tsx",
-      "sha256": "0a72a16c2ac3c0fe2d7de0941ea9c97d34bb58d882a446dc200030295f088535"
     },
     {
       "path": "src/components/ViolationsByTypeChart.tsx",
@@ -426,11 +418,7 @@
     },
     {
       "path": "src/components/ViolationsDrilldownDialog.tsx",
-      "sha256": "18dbdded95014e2e78ee584014fd859306a4e7fb9751e5021396c5c63099bf30"
-    },
-    {
-      "path": "src/components/ViolationsTrendChart.tsx",
-      "sha256": "7f0dd8ec147b89533c4738359dbb5c70fc572bad338c72a80833df99d1e79f77"
+      "sha256": "73aeec6d4708e400978f43b465e51f7515a7bf9519971514719c7844e6ec677e"
     },
     {
       "path": "src/components/VirtualizedTable.tsx",
@@ -554,7 +542,7 @@
     },
     {
       "path": "src/hooks/useSecurityNotifications.ts",
-      "sha256": "34087994a006e2dc524025f9ab6494a4bf800a6d39bad3fed6ba616b88906a1b"
+      "sha256": "5afee906d470f6e0d3196ee0f0fdee61cb199487d71202a3e9deff0d7bf6a839"
     },
     {
       "path": "src/hooks/useSecurityScore.ts",
@@ -570,7 +558,7 @@
     },
     {
       "path": "src/hooks/useViolationsRealtime.ts",
-      "sha256": "4efdfb772f30d1387ff54408d4d24fd1c746a9fdb3c15e4821ab48a04f219315"
+      "sha256": "3a230a8c743232d41bb0bad6c75b568506cc03bfca22b7005f1d94a2c3aaf163"
     },
     {
       "path": "src/hooks/useWebAuthn.ts",
@@ -626,7 +614,7 @@
     },
     {
       "path": "src/pages/__tests__/Violations.test.tsx",
-      "sha256": "aed59ca5e5996d5563eaff6751213454e89f8acf7af94b303e0b826be74a539a"
+      "sha256": "d9514c2d8927a4098864d6d6015b8df4f9193a857ccd32edd533872aa84a5d72"
     },
     {
       "path": "src/pages/admin/DisputeEscalationAuditPage.tsx",
@@ -638,11 +626,11 @@
     },
     {
       "path": "src/pages/admin/DLPIncidentsPage.tsx",
-      "sha256": "a1609c9a1e15b952e2f58948584e67a1768f190c8806dabb481e645e3221092b"
+      "sha256": "6015eabc45e083748cbaa6e32320c818b979f5c652bf99f0625416a09a9e78f2"
     },
     {
       "path": "src/pages/admin/DLPPoliciesPage.tsx",
-      "sha256": "cd3d425412eb39e4f0c67e0c22a75572e77c81b5c71ac99626ae6c659a69c785"
+      "sha256": "9e2a59b7134d14864f09a7b60c69bdac97d924523fb65bb975531d06785d8c49"
     },
     {
       "path": "src/pages/admin/FileTransfersPage.tsx",
@@ -674,7 +662,7 @@
     },
     {
       "path": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "sha256": "148df959f2245f5308a71af64107618ae2464aee66706ef63e01abf89ac2dda2"
+      "sha256": "92a06904b15cc06c133426533519a7c54124f0cd18c85eb424605711d4673dc6"
     },
     {
       "path": "src/pages/admin/ueba/UEBASettingsPage.tsx",
@@ -683,10 +671,6 @@
     {
       "path": "src/pages/AdminTelemetriaPage.tsx",
       "sha256": "490cf6fa3c3ff5f7bf6ae3af4b7434227c85e527c22fbae79106e299a125542e"
-    },
-    {
-      "path": "src/pages/AlertDetailPage.tsx",
-      "sha256": "8e8e6c965391fd6bbf85d522847729e3ba8c20183e3167628149ae9610135b12"
     },
     {
       "path": "src/pages/AnalyticsApplicationsPage.tsx",
@@ -742,7 +726,7 @@
     },
     {
       "path": "src/pages/ViolationsPage.tsx",
-      "sha256": "744c24135c565a702f0cb4ebac77c115b8aeb0699f9f18317a82952224a3aedf"
+      "sha256": "7e33f672986cf9a0e61b237e53d1fac7db6f183bc66fd53fd4d2dd37b580b9b3"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -3915,34 +3899,6 @@
       "contextHash": "36e31776bc6612f5c7c81b6e7182c8fa7c4255e91ee62366c425f6aba03b0ecb"
     },
     {
-      "file": "src/components/violations/ViolationDetailDialog.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 15,
-      "endColumn": 127,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/dialog`",
-      "spanHash": "15429e7358447625ca5ccedf4b09695ef4534e183f1e79b5796d2e160689fb6e",
-      "lineHash": "15429e7358447625ca5ccedf4b09695ef4534e183f1e79b5796d2e160689fb6e",
-      "contextHash": "f54cea8a2241be1533e75ec1256901c32abb46cf467aa79c644b00b37755f8ae"
-    },
-    {
-      "file": "src/components/violations/ViolationDetailDialog.tsx",
-      "line": 17,
-      "column": 1,
-      "endLine": 17,
-      "endColumn": 67,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./ViolationDisputeDialog` import should occur before import of `@/components/ui/dialog`",
-      "spanHash": "1c6c909467472f56795a31106427456d06cea3fff34c254d6d0d9de5022362b2",
-      "lineHash": "1c6c909467472f56795a31106427456d06cea3fff34c254d6d0d9de5022362b2",
-      "contextHash": "7b0cb70bb07be2ef49065edca3cac34cee197d9c840be66a340316c0153c4045"
-    },
-    {
       "file": "src/components/violations/ViolationDisputeDialog.tsx",
       "line": 32,
       "column": 1,
@@ -3955,34 +3911,6 @@
       "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "contextHash": "4d2f5a297f70661642a5e93063e6c5550aa579b5a4f8ed2efb2bdbca5ca7440f"
-    },
-    {
-      "file": "src/components/ViolationsBySeverityChart.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 43,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react` import should occur before import of `@/hooks/useSecurityViolations`",
-      "spanHash": "de345d3c75afb05ecf9376d71b0c2f44a47e8b01943eb1e37391a2ab58bd9585",
-      "lineHash": "de345d3c75afb05ecf9376d71b0c2f44a47e8b01943eb1e37391a2ab58bd9585",
-      "contextHash": "6965bedf4eab4a5f7acb39bf3aae66baa5cb524d95be0ea897ec22db42f93afb"
-    },
-    {
-      "file": "src/components/ViolationsBySeverityChart.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 73,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./ViolationsDrilldownDialog` import should occur before import of `@/hooks/useSecurityViolations`",
-      "spanHash": "045507283d411c5dde5fa063205ddea37978cb595968ac87a943d82c8d54e447",
-      "lineHash": "045507283d411c5dde5fa063205ddea37978cb595968ac87a943d82c8d54e447",
-      "contextHash": "63a5b900a316e49d488e93c13b1b9acbc1c97d83ef7e66e4e7e1bf3c82484868"
     },
     {
       "file": "src/components/ViolationsByTypeChart.tsx",
@@ -4014,73 +3942,31 @@
     },
     {
       "file": "src/components/ViolationsDrilldownDialog.tsx",
-      "line": 104,
-      "column": 7,
-      "endLine": 104,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ViolationsDrilldownDialog.tsx:104:7 102 | useEffect(() => { 103 | if (open) { > 104 | setSeverity(initialSeverity ?? \"all\"); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 105 | setStatus(\"all\"); 106 | setSearch(\"\"); 107 | setPage(1);",
-      "spanHash": "f33994df8b81fe807d5d06d48a25b53a3b6fc5b4d8429edb28f168097a43cfaf",
-      "lineHash": "b0edc690d18aacc5c75a9d9f75cd3a6293fd0bc49a0eddc272497ddb5bccaccb",
-      "contextHash": "3be0d92fdbe18e59c757260894ce5010c160e089503727c1ba4dae453d76cee2"
-    },
-    {
-      "file": "src/components/ViolationsDrilldownDialog.tsx",
-      "line": 137,
+      "line": 126,
       "column": 5,
-      "endLine": 137,
+      "endLine": 126,
       "endColumn": 12,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ViolationsDrilldownDialog.tsx:137:5 135 | 136 | useEffect(() => { > 137 | setPage(1); | ^^^^^^^ Avoid calling setState() directly within an effect 138 | }, [severity, status, search]); 139 | 140 | const title = useMemo(() => {",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ViolationsDrilldownDialog.tsx:126:5 124 | 125 | useEffect(() => { > 126 | setPage(1); | ^^^^^^^ Avoid calling setState() directly within an effect 127 | }, [severity, status, search]); 128 | 129 | const title = useMemo(() => {",
       "spanHash": "6a854c4be2bf65f3bfe3a097d3ccd2444468567dd01f67d2406b8517a3d36647",
       "lineHash": "27e2e23abcac2aecce357526ff04e69359c4b859c4b38e7fb4ba8ee4a86573b4",
       "contextHash": "3ba58b4e1dcc00edcaf5cf036b293777189a1ae6b318bd4d30ca6f40d773182d"
     },
     {
-      "file": "src/components/ViolationsTrendChart.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 15,
-      "endColumn": 40,
+      "file": "src/components/ViolationsDrilldownDialog.tsx",
+      "line": 93,
+      "column": 7,
+      "endLine": 93,
+      "endColumn": 18,
       "severity": 2,
-      "ruleId": "import/order",
+      "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/hooks/useChartColors`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "08b5e8d205f573d9ecefc186f3bc2be605cc473702721dceb1b8ae20e0e76c86"
-    },
-    {
-      "file": "src/components/ViolationsTrendChart.tsx",
-      "line": 23,
-      "column": 1,
-      "endLine": 23,
-      "endColumn": 64,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/hooks/useChartColors`",
-      "spanHash": "7e2cf4aecfbe523ddcc666b9eb2924a96d6d50fbe1a695e4d076306e3d8b4861",
-      "lineHash": "7e2cf4aecfbe523ddcc666b9eb2924a96d6d50fbe1a695e4d076306e3d8b4861",
-      "contextHash": "ffc32506846a979c928046c972731448e1370f7952acb47155fbfd6e19696639"
-    },
-    {
-      "file": "src/components/ViolationsTrendChart.tsx",
-      "line": 25,
-      "column": 1,
-      "endLine": 25,
-      "endColumn": 73,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./ViolationsDrilldownDialog` import should occur before import of `@/hooks/useChartColors`",
-      "spanHash": "045507283d411c5dde5fa063205ddea37978cb595968ac87a943d82c8d54e447",
-      "lineHash": "045507283d411c5dde5fa063205ddea37978cb595968ac87a943d82c8d54e447",
-      "contextHash": "78bee993dda322021a4b71c8ef13a3f862526bd855812376c5fecbb39572f1d9"
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ViolationsDrilldownDialog.tsx:93:7 91 | useEffect(() => { 92 | if (open) { > 93 | setSeverity(initialSeverity ?? \"all\"); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 94 | setStatus(\"all\"); 95 | setSearch(\"\"); 96 | setPage(1);",
+      "spanHash": "f33994df8b81fe807d5d06d48a25b53a3b6fc5b4d8429edb28f168097a43cfaf",
+      "lineHash": "b0edc690d18aacc5c75a9d9f75cd3a6293fd0bc49a0eddc272497ddb5bccaccb",
+      "contextHash": "3be0d92fdbe18e59c757260894ce5010c160e089503727c1ba4dae453d76cee2"
     },
     {
       "file": "src/components/VirtualizedTable.tsx",
@@ -4840,37 +4726,37 @@
     },
     {
       "file": "src/hooks/useSecurityNotifications.ts",
-      "line": 29,
+      "line": 30,
       "column": 5,
-      "endLine": 29,
+      "endLine": 30,
       "endColumn": 19,
       "severity": 2,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useSecurityNotifications.ts:29:5 27 | useEffect(() => { 28 | const supported = 'Notification' in window; > 29 | setIsSupported(supported); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 30 | 31 | if (supported) { 32 | setPermission(Notification.permission as NotificationPermission);",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useSecurityNotifications.ts:30:5 28 | useEffect(() => { 29 | const supported = \"Notification\" in window; > 30 | setIsSupported(supported); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 31 | 32 | if (supported) { 33 | setPermission(Notification.permission as NotificationPermission);",
       "spanHash": "3b722e24a3670db75c1ea6cd7411ec2a1267922b7f6e96de494442e54df3f52f",
       "lineHash": "f46a9e9845be1c0ee09f0648e0fedf58a1d3e46be073c776d566f7fed59fbcf4",
-      "contextHash": "f081c5f9a3888aad9ad97a715fb94da034c991fe5affb9c7b9fc9ec6b75021c0"
+      "contextHash": "77c71fd5e34c4003b6137d589323556bfd26b2870239a4c4e2717f0b37c424c3"
     },
     {
       "file": "src/hooks/useSecurityNotifications.ts",
-      "line": 60,
+      "line": 61,
       "column": 9,
-      "endLine": 60,
+      "endLine": 61,
       "endColumn": 25,
       "severity": 2,
       "ruleId": "react-hooks/immutability",
       "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `showNotification` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useSecurityNotifications.ts:60:9 58 | 59 | // Send test notification > 60 | showNotification('Notificações ativadas', { | ^^^^^^^^^^^^^^^^ `showNotification` accessed before it is declared 61 | body: 'Você receberá alertas de segurança em tempo real.', 62 | icon: '/favicon.ico', 63 | tag: 'test-notification', <ROOT>/src/hooks/useSecurityNotifications.ts:89:3 87 | 88 | // Show a notification > 89 | const showNotification = useCallback((title: string, options?: NotificationOptions) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 90 | if (!isSupported || permission !== 'granted') { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 91 | logger.info('Notifications not available or not permitted'); … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 112 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 113 | }, [isSupported, permission]); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `showNotification` is declared here 114 | 115 | // Show security alert notification 116 | const showSecurityAlert = useCallback((violation: SecurityViolation) => {",
+      "message": "Error: Cannot access variable before it is declared `showNotification` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useSecurityNotifications.ts:61:9 59 | 60 | // Send test notification > 61 | showNotification(\"Notificações ativadas\", { | ^^^^^^^^^^^^^^^^ `showNotification` accessed before it is declared 62 | body: \"Você receberá alertas de segurança em tempo real.\", 63 | icon: \"/favicon.ico\", 64 | tag: \"test-notification\", <ROOT>/src/hooks/useSecurityNotifications.ts:90:3 88 | 89 | // Show a notification > 90 | const showNotification = useCallback( | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 91 | (title: string, options?: NotificationOptions) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 92 | if (!isSupported || permission !== \"granted\") { … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 116 | [isSupported, permission] | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 117 | ); | ^^^^^ `showNotification` is declared here 118 | 119 | // Show security alert notification 120 | const showSecurityAlert = useCallback(",
       "spanHash": "e665a1c5e6875ca5421b3d887814e2ae184901e9c75dd4995ebdf07ef7f44682",
-      "lineHash": "eb49259f85b7a73e51a1e95a490c36cf1f0f39ac0473f975c37d61e0b63bc885",
-      "contextHash": "36c7b934d1298f23895dc46b9d8a94927882c82968477eb467cde909e1733d7b"
+      "lineHash": "55fcdf0f0be99cb3e9cc43ba8ec8955018b31f4ee25a49bea2c80ccd604b6b28",
+      "contextHash": "ad33473703ebf079f5d6a58873705ab532fc6c0039de973dce002339f6ed3772"
     },
     {
       "file": "src/hooks/useSecurityNotifications.ts",
-      "line": 86,
+      "line": 87,
       "column": 6,
-      "endLine": 86,
+      "endLine": 87,
       "endColumn": 26,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -4882,17 +4768,17 @@
     },
     {
       "file": "src/hooks/useSecurityNotifications.ts",
-      "line": 89,
-      "column": 40,
-      "endLine": 113,
-      "endColumn": 4,
+      "line": 91,
+      "column": 5,
+      "endLine": 115,
+      "endColumn": 6,
       "severity": 2,
       "ruleId": "react-hooks/preserve-manual-memoization",
       "messageId": null,
-      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useSecurityNotifications.ts:89:40 87 | 88 | // Show a notification > 89 | const showNotification = useCallback((title: string, options?: NotificationOptions) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 90 | if (!isSupported || permission !== 'granted') { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 91 | logger.info('Notifications not available or not permitted'); … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 112 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 113 | }, [isSupported, permission]); | ^^^^ Could not preserve existing memoization 114 | 115 | // Show security alert notification 116 | const showSecurityAlert = useCallback((violation: SecurityViolation) => {",
-      "spanHash": "0e4629aefa7be49bdfaaff2d3b669d4c6dfa11afd1264825e10f0171a355b243",
-      "lineHash": "1a0a4db07c235bc0ff51ba7222fefa2eb4aee53471213c33120521c011d843b5",
-      "contextHash": "ff94199a95bd1705fad09c2a9b0e5c2531ed5143e3f29c73d7815755202a9817"
+      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useSecurityNotifications.ts:91:5 89 | // Show a notification 90 | const showNotification = useCallback( > 91 | (title: string, options?: NotificationOptions) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 92 | if (!isSupported || permission !== \"granted\") { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 93 | logger.info(\"Notifications not available or not permitted\"); … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 114 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 115 | }, | ^^^^^^ Could not preserve existing memoization 116 | [isSupported, permission] 117 | ); 118 |",
+      "spanHash": "fea4f9d48066fd54568045dfd6b4297af7ce0fccc5412a2d4e10214827252ceb",
+      "lineHash": "242677e03d254f9f3211e220c72b45da02cd88911d0e66b0c0587ea5a8fa63e5",
+      "contextHash": "b55dfddd486a37b44fe39c64eab5fdd908426b79a8f88d605a1815886caf4fda"
     },
     {
       "file": "src/hooks/useSecurityScore.ts",
@@ -5008,14 +4894,14 @@
     },
     {
       "file": "src/hooks/useViolationsRealtime.ts",
-      "line": 32,
+      "line": 26,
       "column": 3,
-      "endLine": 32,
+      "endLine": 26,
       "endColumn": 22,
       "severity": 2,
       "ruleId": "react-hooks/refs",
       "messageId": null,
-      "message": "Error: Cannot access refs during render React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef). <ROOT>/src/hooks/useViolationsRealtime.ts:32:3 30 | const queryClient = useQueryClient(); 31 | const onInsertRef = useRef(options?.onInsert); > 32 | onInsertRef.current = options?.onInsert; | ^^^^^^^^^^^^^^^^^^^ Cannot update ref during render 33 | 34 | useEffect(() => { 35 | const channel = supabase",
+      "message": "Error: Cannot access refs during render React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef). <ROOT>/src/hooks/useViolationsRealtime.ts:26:3 24 | const queryClient = useQueryClient(); 25 | const onInsertRef = useRef(options?.onInsert); > 26 | onInsertRef.current = options?.onInsert; | ^^^^^^^^^^^^^^^^^^^ Cannot update ref during render 27 | 28 | useEffect(() => { 29 | const channel = supabase",
       "spanHash": "2e097094148d04560af86fbd523271e8e9823f2310f3758e3c7b102cc77ff40c",
       "lineHash": "88a6fb14ac068c9e6b0ab17c8b705ec55f2afd4f8217240dd4d1d30bf3968fd6",
       "contextHash": "0a47f1711cf91b3a1cacfde5b0cc456c0a24fc745097ddb2113f79eab8721d56"
@@ -5708,79 +5594,23 @@
     },
     {
       "file": "src/pages/admin/DLPIncidentsPage.tsx",
-      "line": 41,
+      "line": 44,
       "column": 10,
-      "endLine": 41,
+      "endLine": 44,
       "endColumn": 14,
       "severity": 2,
       "ruleId": "react-hooks/immutability",
       "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `load` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/pages/admin/DLPIncidentsPage.tsx:41:10 39 | 40 | useEffect(() => { > 41 | void load(); | ^^^^ `load` accessed before it is declared 42 | 43 | const channel = supabase 44 | .channel('dlp-incidents-feed') <ROOT>/src/pages/admin/DLPIncidentsPage.tsx:59:3 57 | }, []); 58 | > 59 | async function load() { | ^^^^^^^^^^^^^^^^^^^^^^^ > 60 | setLoading(true); | ^^^^^^^^^^^^^^^^^^^^^ > 61 | const { data } = await supabase | ^^^^^^^^^^^^^^^^^^^^^ > 62 | .from('dlp_incidents') | ^^^^^^^^^^^^^^^^^^^^^ > 63 | .select('id, source_type, action_taken, severity, classifier_code, employee_name, device_name, match_count, match_summary, detected_at') | ^^^^^^^^^^^^^^^^^^^^^ > 64 | .order('detected_at', { ascending: false }) | ^^^^^^^^^^^^^^^^^^^^^ > 65 | .limit(100); | ^^^^^^^^^^^^^^^^^^^^^ > 66 | setIncidents((data as Incident[]) || []); | ^^^^^^^^^^^^^^^^^^^^^ > 67 | setLoading(false); | ^^^^^^^^^^^^^^^^^^^^^ > 68 | } | ^^^^ `load` is declared here 69 | 70 | return ( 71 | <div className=\"space-y-6 p-6\">",
+      "message": "Error: Cannot access variable before it is declared `load` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/pages/admin/DLPIncidentsPage.tsx:44:10 42 | 43 | useEffect(() => { > 44 | void load(); | ^^^^ `load` accessed before it is declared 45 | 46 | const channel = supabase 47 | .channel(\"dlp-incidents-feed\") <ROOT>/src/pages/admin/DLPIncidentsPage.tsx:62:3 60 | }, []); 61 | > 62 | async function load() { | ^^^^^^^^^^^^^^^^^^^^^^^ > 63 | setLoading(true); | ^^^^^^^^^^^^^^^^^^^^^ > 64 | const { data } = await supabase … | ^^^^^^^^^^^^^^^^^^^^^ > 72 | setLoading(false); | ^^^^^^^^^^^^^^^^^^^^^ > 73 | } | ^^^^ `load` is declared here 74 | 75 | return ( 76 | <div className=\"space-y-6 p-6\">",
       "spanHash": "0cf67fc72b3c86c7a454f6d86b43ed245a8e491d0e5288d4da8c7ff43a7bcdb0",
       "lineHash": "0894bdc0940d031bb3f95f446994bab92434ecb7b59d91c094b00f4abd406031",
       "contextHash": "dddc9bb9784bdd918997d14c366ccd9024f31cda245fbd5f89fd0150f03039ec"
     },
     {
-      "file": "src/pages/admin/DLPIncidentsPage.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 53,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "d9b8202cc86873207d9eab4124f4532abb25f7a4c9a2e8d4b72efa30ef445f43",
-      "lineHash": "d9b8202cc86873207d9eab4124f4532abb25f7a4c9a2e8d4b72efa30ef445f43",
-      "contextHash": "8d0a8c16aa138bcccc6d66d7ae32a730c913e7b7efe2384961a54afa7d08e943"
-    },
-    {
-      "file": "src/pages/admin/DLPIncidentsPage.tsx",
-      "line": 7,
-      "column": 1,
-      "endLine": 7,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "d47a9981aece1dccb0bcbceb49bf3589c93c2ff9d5d9cbb0d838f69eaf00c399",
-      "lineHash": "d47a9981aece1dccb0bcbceb49bf3589c93c2ff9d5d9cbb0d838f69eaf00c399",
-      "contextHash": "db1fc9604a36df7f4e0719b9fb5d573d8174855e90c56551521bab665c73c942"
-    },
-    {
-      "file": "src/pages/admin/DLPIncidentsPage.tsx",
-      "line": 8,
-      "column": 1,
-      "endLine": 8,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "200d08b65014ded6535f7af6977795a8fae0868dda6f5ac622ad63c3de41c915"
-    },
-    {
       "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 18,
-      "column": 1,
-      "endLine": 18,
-      "endColumn": 54,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "73ce92d9d35bd1d7cb6d578491cc52b201f7a44567b4827363758f118bb2c67e",
-      "lineHash": "73ce92d9d35bd1d7cb6d578491cc52b201f7a44567b4827363758f118bb2c67e",
-      "contextHash": "72782210ed9b481d9aacc1d2feb3b6db4272e2ca7898b132e895a87862be3d37"
-    },
-    {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 267,
+      "line": 305,
       "column": 17,
-      "endLine": 267,
+      "endLine": 305,
       "endColumn": 68,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -5792,9 +5622,9 @@
     },
     {
       "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 274,
+      "line": 312,
       "column": 17,
-      "endLine": 274,
+      "endLine": 312,
       "endColumn": 68,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -5806,7 +5636,7 @@
     },
     {
       "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 356,
+      "line": 396,
       "column": 50,
       "endLine": 0,
       "endColumn": 0,
@@ -5816,11 +5646,11 @@
       "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
       "spanHash": null,
       "lineHash": "35bbfd24ee28e4c947d781e519ef79420424dcbbf259003955dd3076a87a5612",
-      "contextHash": "93d28ba7f06fc5a32b1af52bae4cc2d31abf99606ca5eb234b96569530943f30"
+      "contextHash": "ebcbeca83c49b4dc8bb912ddae3d4e74c01298617bc1994daefa3235869cf9ea"
     },
     {
       "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 356,
+      "line": 396,
       "column": 64,
       "endLine": 0,
       "endColumn": 0,
@@ -5830,7 +5660,7 @@
       "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
       "spanHash": null,
       "lineHash": "35bbfd24ee28e4c947d781e519ef79420424dcbbf259003955dd3076a87a5612",
-      "contextHash": "93d28ba7f06fc5a32b1af52bae4cc2d31abf99606ca5eb234b96569530943f30"
+      "contextHash": "ebcbeca83c49b4dc8bb912ddae3d4e74c01298617bc1994daefa3235869cf9ea"
     },
     {
       "file": "src/pages/admin/FileTransfersPage.tsx",
@@ -5988,35 +5818,7 @@
     },
     {
       "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 10,
-      "endColumn": 93,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "cf93887dfd27be57023b3493dea02998d02eb1880238d199906534ced34d416a",
-      "lineHash": "cf93887dfd27be57023b3493dea02998d02eb1880238d199906534ced34d416a",
-      "contextHash": "08180ab48f19c54de05aca5072d72241c967dffc2452dbcc2043e245fa3f774a"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 21,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/components/ui/card`",
-      "spanHash": "0a9634511c775ff487439e110a7522197bbde29629e60e2a9376870c92ae6157",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "1de85364f61c6c9d070d6ac6669842e71c3d1905149538385b4999a6a1daa8d3"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 132,
+      "line": 127,
       "column": 64,
       "endLine": 0,
       "endColumn": 0,
@@ -6030,7 +5832,7 @@
     },
     {
       "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 132,
+      "line": 127,
       "column": 75,
       "endLine": 0,
       "endColumn": 0,
@@ -6041,20 +5843,6 @@
       "spanHash": null,
       "lineHash": "2965d06017548ca5d8d59230f0a48f460c08eeddfca664441ef9f5c202ee4bdc",
       "contextHash": "470e68e5e9582b73206f14319e366a8bb067c366e064484f4f1594ca7a7fb588"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/components/ui/card`",
-      "spanHash": "3604c8182d5dd85cea19cb311b6e43809ec5f81f22f75016577b802f4561cd36",
-      "lineHash": "3604c8182d5dd85cea19cb311b6e43809ec5f81f22f75016577b802f4561cd36",
-      "contextHash": "d75e9aaa88967088d2e5a00a7dabf9e81fa6280f9404b4bf1c609d6ec7679e2e"
     },
     {
       "file": "src/pages/admin/ueba/UEBASettingsPage.tsx",
@@ -6153,20 +5941,6 @@
       "spanHash": "6467f3e409af862ad745d94457458be7f51196426ba17afd511d2d01e61b08a9",
       "lineHash": "6467f3e409af862ad745d94457458be7f51196426ba17afd511d2d01e61b08a9",
       "contextHash": "3dd5660f46dfa8451c16d3c6e59547e6c4e2b6303e154786814b72a542781cc7"
-    },
-    {
-      "file": "src/pages/AlertDetailPage.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/layout/PageHeader`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "ac2190f0de8812c0916a1cfd3bad45fc54c42ccbdc8ef3beb345baa19ec60b3c"
     },
     {
       "file": "src/pages/AnalyticsApplicationsPage.tsx",
@@ -6520,9 +6294,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 705,
+      "line": 699,
       "column": 21,
-      "endLine": 705,
+      "endLine": 699,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6531,6 +6305,20 @@
       "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
       "lineHash": "8555900ed1cfc58eab39afbde900851447400a59f03274ebdb0215273077f478",
       "contextHash": "6846c28a7e35145941e5ec9b989d35ca60a035f98c7b0d321afc26eeba4696bc"
+    },
+    {
+      "file": "src/pages/ViolationsPage.tsx",
+      "line": 703,
+      "column": 21,
+      "endLine": 703,
+      "endColumn": 70,
+      "severity": 2,
+      "ruleId": "jsx-a11y/label-has-associated-control",
+      "messageId": null,
+      "message": "A form label must be associated with a control.",
+      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
+      "lineHash": "f29147e008eb728e888fc9cd3c46b6ae2aea5d0e8da819e286ccb63e530a7f2e",
+      "contextHash": "bcecdf33dcf55bea1488912dc819db1c10d4fe2f2610eb330a03c8171289d7ac"
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
@@ -6543,28 +6331,14 @@
       "messageId": null,
       "message": "A form label must be associated with a control.",
       "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "f29147e008eb728e888fc9cd3c46b6ae2aea5d0e8da819e286ccb63e530a7f2e",
-      "contextHash": "bcecdf33dcf55bea1488912dc819db1c10d4fe2f2610eb330a03c8171289d7ac"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 715,
-      "column": 21,
-      "endLine": 715,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
       "lineHash": "5c1fe95ceccf70ebc5d620668c67bd3dc3dffe99d03e3a6f64c1a554d1ec84bb",
       "contextHash": "16b2f77047a8a4744da4ae932248f102a7c164a6d9a119bf537340d8e6eb939d"
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 724,
+      "line": 718,
       "column": 21,
-      "endLine": 724,
+      "endLine": 718,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6576,9 +6350,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 731,
+      "line": 725,
       "column": 21,
-      "endLine": 731,
+      "endLine": 725,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6590,9 +6364,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 739,
+      "line": 733,
       "column": 21,
-      "endLine": 739,
+      "endLine": 733,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",
@@ -6604,9 +6378,9 @@
     },
     {
       "file": "src/pages/ViolationsPage.tsx",
-      "line": 744,
+      "line": 738,
       "column": 23,
-      "endLine": 744,
+      "endLine": 738,
       "endColumn": 72,
       "severity": 2,
       "ruleId": "jsx-a11y/label-has-associated-control",

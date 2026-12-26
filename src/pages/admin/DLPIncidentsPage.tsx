@@ -124,7 +124,7 @@ export default function DLPIncidentsPage() {
                     <TableCell className="font-mono text-xs">{i.classifier_code || "—"}</TableCell>
                     <TableCell>
                       <Badge variant="outline" className={severityColor[i.severity]}>
-                        {i.severity}
+                        {severityLabel(i.severity)}
                       </Badge>
                     </TableCell>
                     <TableCell>{actionLabel[i.action_taken] ?? i.action_taken}</TableCell>
