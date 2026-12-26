@@ -446,7 +446,7 @@
     },
     {
       "path": "src/hooks/useEmployeesPage.ts",
-      "sha256": "d5245dd95ca3a0ac4965ed16e3aa7af9349aa3dbaf2de2564ce41d9076954bf2"
+      "sha256": "60547bbba997adffdec23d1b0bef683052211b0eafd0ecd02b09bdc5548f4c12"
     },
     {
       "path": "src/hooks/useFileTransfers.ts",
@@ -618,7 +618,7 @@
     },
     {
       "path": "src/pages/OrgChartPage.tsx",
-      "sha256": "e11b020707d49a6bfc5fa67aa51c2e83a823ac51178a7dbd191809c0425ece32"
+      "sha256": "d6fc8b0e07139a1f0dea2bc1c73c5fb8cb321299d265656d01d01f3a08e18b97"
     },
     {
       "path": "src/pages/TeamDetailPage.tsx",
@@ -3873,7 +3873,7 @@
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 136) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
+      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 138) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
       "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
       "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
       "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
@@ -3887,49 +3887,49 @@
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 146) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
+      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 148) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
       "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
       "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
       "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 84,
+      "line": 86,
       "column": 9,
-      "endLine": 84,
+      "endLine": 86,
       "endColumn": 95,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 201) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
+      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 203) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
       "spanHash": "990e3ffc969fda15f638187cdc236691796923b0ec21ab544014da10c67bafeb",
       "lineHash": "a91dfd1aa9961b8ef1e88019049e671408454f96bf117ac2f3e4923f63a1761a",
       "contextHash": "10908b10e8586da636055677cef4c680d531832dae45840b39cff3aab08d4302"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 85,
+      "line": 87,
       "column": 9,
-      "endLine": 86,
+      "endLine": 88,
       "endColumn": 74,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 229) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
+      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 231) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
       "spanHash": "a98e97f408112131291faea19fe4a7cee2575e8850426664a90e7a84e25ea998",
       "lineHash": "00f1d0df6347636c99abc951532fb76ced207ceaaf77730928f0696f7b2e01cd",
       "contextHash": "52fa2bfa3cea7502d6ef614818b508f8bf7ad98bba531877fcd83b80a1b12333"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 87,
+      "line": 89,
       "column": 9,
-      "endLine": 87,
+      "endLine": 89,
       "endColumn": 78,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 241) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
+      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 243) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
       "spanHash": "5dfc8c5331e4ab77ec00c0bcd86a1ab21a81928563a39d8d15d2135c5991fb36",
       "lineHash": "49b079c9fd81e95a559f8f14111685f2aace7d9dedc620c6bf33e30c1e853ec5",
       "contextHash": "e9e294e830ea8a784c5abcd4cda19cc3edf4c037c425e793042f115843894146"
@@ -5210,31 +5210,17 @@
     },
     {
       "file": "src/pages/OrgChartPage.tsx",
-      "line": 50,
+      "line": 54,
       "column": 8,
-      "endLine": 50,
+      "endLine": 54,
       "endColumn": 12,
       "severity": 2,
       "ruleId": "react-hooks/static-components",
       "messageId": null,
-      "message": "Error: Cannot create components during render Components created during render will reset their state each time they are created. Declare components outside of render. <ROOT>/src/pages/OrgChartPage.tsx:50:8 48 | aria-label={`${node.type} ${node.name}`} 49 | > > 50 | <Icon className=\"h-4 w-4 text-primary\" /> | ^^^^ This component is created during render 51 | <span className=\"text-sm font-medium\">{node.name}</span> 52 | {typeof node.count === 'number' && ( 53 | <Badge variant=\"secondary\" className=\"text-xs\">{node.count}</Badge> <ROOT>/src/pages/OrgChartPage.tsx:37:16 35 | 36 | function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) { > 37 | const Icon = iconFor(node.type); | ^^^^^^^^^^^^^^^^^^ The component is created during render here 38 | const matches = 39 | highlight.length > 0 && node.name.toLowerCase().includes(highlight.toLowerCase()); 40 |",
+      "message": "Error: Cannot create components during render Components created during render will reset their state each time they are created. Declare components outside of render. <ROOT>/src/pages/OrgChartPage.tsx:54:8 52 | aria-label={`${node.type} ${node.name}`} 53 | > > 54 | <Icon className=\"h-4 w-4 text-primary\" /> | ^^^^ This component is created during render 55 | <span className=\"text-sm font-medium\">{node.name}</span> 56 | {typeof node.count === \"number\" && ( 57 | <Badge variant=\"secondary\" className=\"text-xs\"> <ROOT>/src/pages/OrgChartPage.tsx:42:16 40 | 41 | function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) { > 42 | const Icon = iconFor(node.type); | ^^^^^^^^^^^^^^^^^^ The component is created during render here 43 | const matches = highlight.length > 0 && node.name.toLowerCase().includes(highlight.toLowerCase()); 44 | 45 | return (",
       "spanHash": "a35abcd6dac9a2e5c1d7d6a58b9bcd2e7b00cad33a8aa63b75766f1ba6ce207b",
       "lineHash": "fef6bf72407b701320638e9f2c16fa377c41572b5a270fe447a41aeedc7e5907",
       "contextHash": "4d434b5f819b5a6677b91507a5a4a57f4c1ad7314a76851f97a016e702090442"
-    },
-    {
-      "file": "src/pages/OrgChartPage.tsx",
-      "line": 8,
-      "column": 1,
-      "endLine": 8,
-      "endColumn": 89,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "c5b6abad2ad4a06467f1e59c3bb339591d931d9e8c942a864dbdec79efe3a264",
-      "lineHash": "c5b6abad2ad4a06467f1e59c3bb339591d931d9e8c942a864dbdec79efe3a264",
-      "contextHash": "53059c770d89487b555ad1a13392171e348ef7525a4fbd29de5115cb1266b86e"
     },
     {
       "file": "src/pages/TeamDetailPage.tsx",

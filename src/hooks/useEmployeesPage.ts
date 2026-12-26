@@ -74,6 +74,8 @@ export function useEmployeesPage() {
   const employeesQuery = useEmployees();
   const employees = (employeesQuery.data as EmployeeWithDetails[]) || [];
   const loading = employeesQuery.isLoading;
+  const isError = employeesQuery.isError;
+  const refetch = employeesQuery.refetch;
 
   const createMutation = useCreateEmployee();
   const updateMutation = useUpdateEmployee();
@@ -335,6 +337,8 @@ export function useEmployeesPage() {
     teams,
     stats,
     loading,
+    isError,
+    refetch,
     selectedEmployee,
 
     // Filters
