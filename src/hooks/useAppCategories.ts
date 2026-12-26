@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { useMemo } from "react";
 
 export type ProductivityCategory = "productive" | "neutral" | "unproductive";
 export type AppType = "application" | "website" | "domain";

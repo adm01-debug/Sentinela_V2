@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
+import { toast } from "sonner";
 import {
   useEmployees,
   useCreateEmployee,
@@ -11,8 +12,6 @@ import {
   type EmployeeUpdateInput,
 } from "@/hooks/useEmployees";
 import { useTeams } from "@/hooks/useTeams";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 
 // ============================================================
 // TYPES
@@ -72,7 +71,6 @@ const initialDeviceData: DeviceFormData = {
 // ============================================================
 
 export function useEmployeesPage() {
-  const { t } = useTranslation();
   const employeesQuery = useEmployees();
   const employees = (employeesQuery.data as EmployeeWithDetails[]) || [];
   const loading = employeesQuery.isLoading;
@@ -255,7 +253,7 @@ export function useEmployeesPage() {
 
       resetDeviceForm();
       setIsDeviceOpen(false);
-    } catch (err) {
+    } catch {
       // Error handled by mutation toast
     }
   }, [selectedEmployee, deviceData, assignDeviceMutation, resetDeviceForm]);
@@ -264,7 +262,7 @@ export function useEmployeesPage() {
     async (employeeId: string, deviceId: string) => {
       try {
         await unassignDeviceMutation.mutateAsync({ employeeId, deviceId });
-      } catch (err) {
+      } catch {
         // Error handled by mutation toast
       }
     },
