@@ -446,7 +446,7 @@
     },
     {
       "path": "src/hooks/useEmployeesPage.ts",
-      "sha256": "d5245dd95ca3a0ac4965ed16e3aa7af9349aa3dbaf2de2564ce41d9076954bf2"
+      "sha256": "60547bbba997adffdec23d1b0bef683052211b0eafd0ecd02b09bdc5548f4c12"
     },
     {
       "path": "src/hooks/useFileTransfers.ts",
@@ -3873,7 +3873,7 @@
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 136) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
+      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 138) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
       "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
       "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
       "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
@@ -3887,49 +3887,49 @@
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 146) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
+      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 148) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
       "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
       "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
       "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 84,
+      "line": 86,
       "column": 9,
-      "endLine": 84,
+      "endLine": 86,
       "endColumn": 95,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 201) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
+      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 203) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
       "spanHash": "990e3ffc969fda15f638187cdc236691796923b0ec21ab544014da10c67bafeb",
       "lineHash": "a91dfd1aa9961b8ef1e88019049e671408454f96bf117ac2f3e4923f63a1761a",
       "contextHash": "10908b10e8586da636055677cef4c680d531832dae45840b39cff3aab08d4302"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 85,
+      "line": 87,
       "column": 9,
-      "endLine": 86,
+      "endLine": 88,
       "endColumn": 74,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 229) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
+      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 231) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
       "spanHash": "a98e97f408112131291faea19fe4a7cee2575e8850426664a90e7a84e25ea998",
       "lineHash": "00f1d0df6347636c99abc951532fb76ced207ceaaf77730928f0696f7b2e01cd",
       "contextHash": "52fa2bfa3cea7502d6ef614818b508f8bf7ad98bba531877fcd83b80a1b12333"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 87,
+      "line": 89,
       "column": 9,
-      "endLine": 87,
+      "endLine": 89,
       "endColumn": 78,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 241) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
+      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 243) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
       "spanHash": "5dfc8c5331e4ab77ec00c0bcd86a1ab21a81928563a39d8d15d2135c5991fb36",
       "lineHash": "49b079c9fd81e95a559f8f14111685f2aace7d9dedc620c6bf33e30c1e853ec5",
       "contextHash": "e9e294e830ea8a784c5abcd4cda19cc3edf4c037c425e793042f115843894146"
