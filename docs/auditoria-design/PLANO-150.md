@@ -144,7 +144,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
 - [ ] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
 - [ ] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
-- [ ] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
+- [x] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
 - [ ] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
 - [ ] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
 - [ ] E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital (M/P)
@@ -1398,7 +1398,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<TableRow' src/pages/ReportsPage.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'ui/pagination' src/pages/ReportsPage.tsx` deve dar 1 ou mais (hoje 0); `grep -c 'justify-between gap-4 p-4' src/pages/ReportsPage.tsx` deve dar 0 (hoje 1). Em 1366×768 aparecem pelo menos 8 relatórios; o painel do gerador começa em y ≤ 1.300 com 24 e com 300 relatórios; o nome abre o relatório pelo teclado e pelo mouse.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
 
 ### E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px
 
