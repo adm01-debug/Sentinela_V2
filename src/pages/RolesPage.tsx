@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -33,7 +34,12 @@ import {
  * banco ja exigem admin para escrita, isto evita oferecer o que falharia).
  */
 export default function RolesPage() {
-  const { data: roles = [], isLoading } = useRolesWithPermissions();
+  const {
+    data: roles = [],
+    isLoading,
+    isError: rolesError,
+    refetch: refetchRoles,
+  } = useRolesWithPermissions();
   const permissionsByModule = usePermissionsByModule();
   const bulkUpdate = useBulkUpdateRolePermissions();
   const { user } = useAuth();
@@ -145,7 +151,18 @@ export default function RolesPage() {
         }
       />
 
-      {roles.length === 0 ? (
+      {rolesError && roles.length === 0 ? (
+        <Card>
+          <CardContent>
+            <ErrorEmptyState
+              title="Não foi possível carregar as funções"
+              errorMessage="A lista de funções e permissões não respondeu."
+              onRetry={() => void refetchRoles()}
+              className="py-10"
+            />
+          </CardContent>
+        </Card>
+      ) : roles.length === 0 ? (
         <Card>
           <CardContent className="text-muted-foreground py-10 text-center">
             Nenhuma funcao encontrada no banco.

@@ -21,12 +21,13 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { useDepartments } from "@/hooks/useDepartments";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 
 export default function DepartmentsPage() {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const { departments, createDepartment, deleteDepartment } = useDepartments();
+  const { departments, createDepartment, deleteDepartment, isError, refetch } = useDepartments();
 
   const filtered = departments.filter((d) => d.name.toLowerCase().includes(search.toLowerCase()));
 
@@ -53,12 +54,21 @@ export default function DepartmentsPage() {
           placeholder="Buscar departamento..."
           aria-label="Buscar departamento"
         />
-        {filtered.length === 0 && (
-          <p className="text-muted-foreground py-12 text-center text-sm">
-            {search
-              ? `Nenhum departamento encontrado para "${search}".`
-              : "Nenhum departamento cadastrado ainda."}
-          </p>
+        {isError && departments.length === 0 ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar os departamentos"
+            errorMessage="A lista não respondeu. Os departamentos continuam cadastrados."
+            onRetry={() => void refetch()}
+            className="py-10"
+          />
+        ) : (
+          filtered.length === 0 && (
+            <p className="text-muted-foreground py-12 text-center text-sm">
+              {search
+                ? `Nenhum departamento encontrado para "${search}".`
+                : "Nenhum departamento cadastrado ainda."}
+            </p>
+          )
         )}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((dept) => (

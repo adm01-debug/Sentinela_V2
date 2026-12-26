@@ -447,7 +447,6 @@
     "src/pages/EmployeeCreatePage.tsx",
     "src/pages/HoursTrackingPage.tsx",
     "src/pages/IntegrationsPage.tsx",
-    "src/pages/OrgChartPage.tsx",
     "src/pages/ReportDetailPage.tsx",
     "src/pages/SettingsPage.tsx",
     "src/pages/TeamDetailPage.tsx",
