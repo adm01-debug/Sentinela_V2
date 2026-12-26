@@ -618,7 +618,7 @@
     },
     {
       "path": "src/pages/OrgChartPage.tsx",
-      "sha256": "e11b020707d49a6bfc5fa67aa51c2e83a823ac51178a7dbd191809c0425ece32"
+      "sha256": "d6fc8b0e07139a1f0dea2bc1c73c5fb8cb321299d265656d01d01f3a08e18b97"
     },
     {
       "path": "src/pages/TeamDetailPage.tsx",
