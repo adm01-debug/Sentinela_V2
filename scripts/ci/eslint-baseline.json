@@ -5217,24 +5217,10 @@
       "severity": 2,
       "ruleId": "react-hooks/static-components",
       "messageId": null,
-      "message": "Error: Cannot create components during render\n\nComponents created during render will reset their state each time they are created. Declare components outside of render.\n\n/home/joaquim_ataides/projetos/Sentinela_V2/src/pages/OrgChartPage.tsx:54:8\n  52 |       aria-label={`${node.type} ${node.name}`}\n  53 |     >\n> 54 |       <Icon className=\"h-4 w-4 text-primary\" />\n     |        ^^^^ This component is created during render\n  55 |       <span className=\"text-sm font-medium\">{node.name}</span>\n  56 |       {typeof node.count === \"number\" && (\n  57 |         <Badge variant=\"secondary\" className=\"text-xs\">\n\n/home/joaquim_ataides/projetos/Sentinela_V2/src/pages/OrgChartPage.tsx:42:16\n  40 |\n  41 | function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) {\n> 42 |   const Icon = iconFor(node.type);\n     |                ^^^^^^^^^^^^^^^^^^ The component is created during render here\n  43 |   const matches = highlight.length > 0 && node.name.toLowerCase().includes(highlight.toLowerCase());\n  44 |\n  45 |   return (",
+      "message": "Error: Cannot create components during render Components created during render will reset their state each time they are created. Declare components outside of render. <ROOT>/src/pages/OrgChartPage.tsx:54:8 52 | aria-label={`${node.type} ${node.name}`} 53 | > > 54 | <Icon className=\"h-4 w-4 text-primary\" /> | ^^^^ This component is created during render 55 | <span className=\"text-sm font-medium\">{node.name}</span> 56 | {typeof node.count === \"number\" && ( 57 | <Badge variant=\"secondary\" className=\"text-xs\"> <ROOT>/src/pages/OrgChartPage.tsx:42:16 40 | 41 | function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) { > 42 | const Icon = iconFor(node.type); | ^^^^^^^^^^^^^^^^^^ The component is created during render here 43 | const matches = highlight.length > 0 && node.name.toLowerCase().includes(highlight.toLowerCase()); 44 | 45 | return (",
       "spanHash": "a35abcd6dac9a2e5c1d7d6a58b9bcd2e7b00cad33a8aa63b75766f1ba6ce207b",
       "lineHash": "fef6bf72407b701320638e9f2c16fa377c41572b5a270fe447a41aeedc7e5907",
       "contextHash": "4d434b5f819b5a6677b91507a5a4a57f4c1ad7314a76851f97a016e702090442"
-    },
-    {
-      "file": "src/pages/OrgChartPage.tsx",
-      "line": 8,
-      "column": 1,
-      "endLine": 8,
-      "endColumn": 89,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "c5b6abad2ad4a06467f1e59c3bb339591d931d9e8c942a864dbdec79efe3a264",
-      "lineHash": "c5b6abad2ad4a06467f1e59c3bb339591d931d9e8c942a864dbdec79efe3a264",
-      "contextHash": "53059c770d89487b555ad1a13392171e348ef7525a4fbd29de5115cb1266b86e"
     },
     {
       "file": "src/pages/TeamDetailPage.tsx",
