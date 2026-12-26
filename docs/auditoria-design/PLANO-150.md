@@ -149,7 +149,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
 - [ ] E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital (M/P)
 - [ ] E087 — Fechar os buracos dos quadros de baixo do Dashboard (M/P)
-- [ ] E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu (M/M)
+- [x]E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu (M/M)
 
 **Onda 6 — Demais telas**
 
@@ -1468,7 +1468,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE '>\{displayName\}<|h-16 w-16|variant="destructive"' src/components/EmployeeHeader.tsx` → 0 (hoje 3); `grep -cE 'Detalhes e histórico de atividades de|grid gap-3 md:grid-cols-4' src/pages/EmployeeDetailPage.tsx` → 0 (hoje 2). Em /employees/:id a 1366: um só h1, nome escrito uma vez no topo, abas 60 px ou mais acima (hoje em 449 px). Excluir continua pedindo confirmação.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E005
-- Status: [ ]
+- Status: [x]
 
 ## Onda 6 — Demais telas (9 etapas)
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { format, subDays, addDays, parseISO } from "date-fns";
-import { Calendar, CheckCircle, ChevronLeft, ChevronRight, FileDown, Trash2 } from "lucide-react";
+import { Calendar, CheckCircle, ChevronLeft, ChevronRight, FileDown } from "lucide-react";
 import { useEmployee, useEmployeeStats, type EmployeeWithDetails } from "@/hooks/useEmployees";
 import { EmployeeHeader } from "@/components/EmployeeHeader";
 import { ActivityTimeline } from "@/components/ActivityTimeline";
@@ -67,17 +67,9 @@ export default function EmployeeDetailPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title={displayName}
-        description={`Detalhes e histórico de atividades de ${displayName}.`}
-        actions={
-          <Button variant="outline" size="sm" onClick={() => setDeleteDataOpen(true)}>
-            <Trash2 className="mr-2 h-4 w-4" /> Excluir dados (LGPD)
-          </Button>
-        }
-      />
+      <PageHeader title={displayName} />
 
-      <EmployeeHeader employee={employee} />
+      <EmployeeHeader employee={employee} onDeleteData={() => setDeleteDataOpen(true)} />
 
       <div className="bg-card flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border p-4">
         <div className="flex items-center gap-2">
@@ -190,7 +182,7 @@ export default function EmployeeDetailPage() {
             </div>
           </div>
           {journeySummary && journeySummary.totalSeconds > 0 && (
-            <div className="grid gap-3 md:grid-cols-4">
+            <div className="grid gap-4 md:grid-cols-4">
               <div className="bg-card rounded-lg border p-4">
                 <div className="text-muted-foreground text-xs">Score de produtividade</div>
                 <div className="text-success text-2xl font-bold">

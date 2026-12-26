@@ -178,7 +178,7 @@
     },
     {
       "path": "src/components/EmployeeHeader.tsx",
-      "sha256": "a550d49db0441c4885862baadbdabf7053774db8434c3c5900aebfab2383ad4a"
+      "sha256": "5e5f3c12c6decae7522576bdec1789f226fe91ee8d1443ebfae022f672161e63"
     },
     {
       "path": "src/components/exports/XlsxExportButton.tsx",
@@ -626,7 +626,7 @@
     },
     {
       "path": "src/pages/__tests__/Violations.test.tsx",
-      "sha256": "aed59ca5e5996d5563eaff6751213454e89f8acf7af94b303e0b826be74a539a"
+      "sha256": "d9514c2d8927a4098864d6d6015b8df4f9193a857ccd32edd533872aa84a5d72"
     },
     {
       "path": "src/pages/admin/DisputeEscalationAuditPage.tsx",
@@ -2124,79 +2124,9 @@
     },
     {
       "file": "src/components/EmployeeHeader.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 10,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react-router-dom` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "7d51bbacee6187e218310fe8dd35b8426e216419fab7a94027f809aaa2f26911",
-      "lineHash": "7d51bbacee6187e218310fe8dd35b8426e216419fab7a94027f809aaa2f26911",
-      "contextHash": "bef0d107b42ef4fbf808c84a470198e732808804a1a47af9732205ce5943c7b8"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 36,
-      "column": 16,
-      "endLine": 36,
-      "endColumn": 21,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'error' is defined but never used.",
-      "spanHash": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178",
-      "lineHash": "7a9b78c9d21162522e694917a89f05d73292fb75bff89f0cb933a7f3e63a983a",
-      "contextHash": "2f2618c0a88ea251999432cb4cbfe5133a4affb1950d0d800a8a38b7d49d6c54"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 58,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "f43066fa80866b6a6e6b077a67a12bfde9071e0738d43c4817796647ac9635b1",
-      "lineHash": "f43066fa80866b6a6e6b077a67a12bfde9071e0738d43c4817796647ac9635b1",
-      "contextHash": "729d6f7962f04b86b1409a42c094934bf22d04ade4618424f80668f75126e2a2"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 34,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "34aeebe8414c0af971926555e4c33f2bd6273ae093fd91452a5c41625562d808",
-      "lineHash": "34aeebe8414c0af971926555e4c33f2bd6273ae093fd91452a5c41625562d808",
-      "contextHash": "62ade12f4692317d70232fdc9cdbae4d04816634e26ab28b9f1a87c32a442bb7"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 7,
-      "column": 1,
-      "endLine": 7,
-      "endColumn": 59,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./EmployeeEditDialog` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "b60652e6f0a5d53e71ad45880ab2a218519571c5507ee746d6ab1f9fcf0c5e0b",
-      "lineHash": "b60652e6f0a5d53e71ad45880ab2a218519571c5507ee746d6ab1f9fcf0c5e0b",
-      "contextHash": "a8fb96592e1df7a226e60456741c060e18bbbee5035ea0d337202ae4b68baf20"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 87,
+      "line": 114,
       "column": 31,
-      "endLine": 87,
+      "endLine": 114,
       "endColumn": 34,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -2205,20 +2135,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "b4b90713ca5180aba5399af127696310751522fe32199142604b3cf3389b9231",
       "contextHash": "42e76cf56bb5cc37fb5da1878360183a7976424c001eaf464be91ce306c40fe9"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "2e7edfc6d4657911630e8049794ef4c0e1c13ed11f2051f1af881d3a4ee8b4c2"
     },
     {
       "file": "src/components/exports/XlsxExportButton.tsx",
