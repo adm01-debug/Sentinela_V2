@@ -69,7 +69,18 @@ jobs:
           # e, sem terminal, aborta com "Confirmation required ... Nothing was
           # changed". O job ficava vermelho e a migration nao era aplicada
           # (aconteceu no deploy de 261122, run 45052256730).
-          bash scripts/lib/supabase-retry.sh supabase db push --remote --include-all --yes
+          #
+          # --include-all foi REMOVIDO (issue #851): ele faz o db push aplicar
+          # toda migration local, inclusive as que existem so em branch nao
+          # mergeada e ja estao no checkout do runner. Medido no run
+          # 51161078756 (deploy de 3a26ec7e8): o job aplicou
+          # 20261222190000_prova_do_aceite_de_gravacao.sql, que so existia na
+          # branch da PR #849. Qualquer DDL empurrada ao remoto entrava em
+          # producao no deploy seguinte, sem revisao e sem a PR mergeada.
+          # As migrations com timestamp fora de ordem que motivaram a flag ja
+          # estao no ledger de producao; se uma nova precisar disso, ela entra
+          # na main antes do deploy.
+          bash scripts/lib/supabase-retry.sh supabase db push --remote --yes
 
   # Publica em producao TODAS as edge functions versionadas em supabase/functions.
   # Antes disto o workflow so aplicava migrations: uma correcao de edge function
