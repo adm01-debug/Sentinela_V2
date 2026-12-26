@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 
 export const useAlerts = (filters?: { severity?: string; acknowledged?: boolean }) => {
@@ -51,7 +52,13 @@ export const useAcknowledgeAlert = () => {
       const { error } = await supabase.from('security_violations').update({ read: true }).eq('id', id);
       if (error) throw error;
     },
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['alerts'] }); },
+    onSuccess: () => {
+      // O alerta aberto na tela de detalhe tambem precisa refletir o reconhecimento.
+      queryClient.invalidateQueries({ queryKey: ['alerts'] });
+      queryClient.invalidateQueries({ queryKey: ['alert'] });
+      toast.success('Alerta reconhecido');
+    },
+    onError: (error: Error) => toast.error(`Nao foi possivel reconhecer o alerta: ${error.message}`),
   });
 };
 
@@ -62,7 +69,12 @@ export const useAcknowledgeAllAlerts = () => {
       const { error } = await supabase.from('security_violations').update({ read: true }).eq('read', false);
       if (error) throw error;
     },
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['alerts'] }); },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['alerts'] });
+      queryClient.invalidateQueries({ queryKey: ['alert'] });
+      toast.success('Todos os alertas pendentes foram reconhecidos');
+    },
+    onError: (error: Error) => toast.error(`Nao foi possivel reconhecer todos: ${error.message}`),
   });
 };
 

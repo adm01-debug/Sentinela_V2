@@ -1,16 +1,22 @@
 import { memo } from "react";
 import { format } from "date-fns";
+import { CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { Alert } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { SEVERITY_BADGE_VARIANT, normalizeSeverity, severityLabel } from "@/lib/severity";
 
 interface Props {
   alerts: Alert[];
   isLoading?: boolean;
   onAcknowledge: (id: string) => void;
+  acknowledgingId?: string | null;
+  /** Verdadeiro quando ha filtro ativo — muda o texto do vazio. */
+  filtered?: boolean;
+  onClearFilters?: () => void;
 }
 
 const variantOf = (s?: string) => {
