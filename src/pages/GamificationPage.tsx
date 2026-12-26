@@ -31,6 +31,7 @@ import {
 import { useAwardBadge } from "@/hooks/useGamification";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useGamificationPage } from "@/hooks/useGamificationPage";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { EmployeeGamificationPanel } from "@/components/gamification/EmployeeGamificationPanel";
 import { useAuth } from "@/hooks/useAuth";
 import { useChartColors } from "@/hooks/useChartColors";
@@ -42,6 +43,8 @@ export default function GamificationPage() {
     stats,
     period,
     isLoading,
+    isError,
+    refetch,
     handlePeriodChange,
     handleAwardPoints,
   } = useGamificationPage();
@@ -236,7 +239,18 @@ export default function GamificationPage() {
         </TabsList>
 
         <TabsContent value="leaderboard" className="mt-4 space-y-3">
-          {leaderboard.length === 0 ? (
+          {isError && leaderboard.length === 0 ? (
+            <Card>
+              <CardContent>
+                <ErrorEmptyState
+                  title="Não foi possível carregar o ranking"
+                  errorMessage="A pontuação não respondeu no momento."
+                  onRetry={() => void refetch()}
+                  className="py-10"
+                />
+              </CardContent>
+            </Card>
+          ) : leaderboard.length === 0 ? (
             <Card>
               <CardContent className="text-muted-foreground py-12 text-center">
                 <Trophy className="mx-auto mb-4 h-12 w-12 opacity-50" />

@@ -24,6 +24,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useUsers, useDeleteUser } from "@/hooks/useUsers";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { useExport } from "@/hooks/useExport";
 import { useToast } from "@/hooks/use-toast";
 import { ROUTES, generateRoute } from "@/constants/routes";
@@ -31,7 +32,7 @@ import { ROUTES, generateRoute } from "@/constants/routes";
 export default function UsersPage() {
   const [search, setSearch] = useState("");
   const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
-  const { data: users } = useUsers();
+  const { data: users, isError: usersError, refetch: refetchUsers } = useUsers();
   const { toast } = useToast();
   const deleteUser = useDeleteUser();
   const filtered = (users || []).filter(
@@ -158,8 +159,19 @@ export default function UsersPage() {
               </div>
             </div>
           ))}
-          {filtered.length === 0 && (
-            <div className="text-muted-foreground p-8 text-center">Nenhum usuário encontrado.</div>
+          {usersError && !users?.length ? (
+            <ErrorEmptyState
+              title="Não foi possível carregar os usuários"
+              errorMessage="A lista não respondeu. Os usuários continuam cadastrados."
+              onRetry={() => void refetchUsers()}
+              className="py-10"
+            />
+          ) : (
+            filtered.length === 0 && (
+              <div className="text-muted-foreground p-8 text-center">
+                Nenhum usuário encontrado.
+              </div>
+            )
           )}
         </CardContent>
       </Card>

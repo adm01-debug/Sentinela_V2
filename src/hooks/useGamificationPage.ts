@@ -138,6 +138,8 @@ export function useGamificationPage() {
     stats,
     period,
     isLoading: leaderboardQuery.isLoading,
+    isError: leaderboardQuery.isError,
+    refetch: leaderboardQuery.refetch,
     handlePeriodChange: useCallback((p: "week" | "month" | "all") => setPeriod(p), []),
     handleAwardPoints: useCallback(
       (employeeId: string, points: number) => awardPointsMutation.mutate({ employeeId, points }),

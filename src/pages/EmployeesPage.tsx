@@ -4,6 +4,7 @@ import { BarChart3, Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useEmployeesPage } from "@/hooks/useEmployeesPage";
 import { EmployeeStatsCards } from "@/components/employees/EmployeeStatsCards";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { EmployeeFilters } from "@/components/employees/EmployeeFilters";
 import { EmployeeTable } from "@/components/employees/EmployeeTable";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -36,6 +37,8 @@ export const EmployeesPage = () => {
     teams,
     stats,
     loading,
+    isError,
+    refetch,
     filters,
     setSearchTerm,
     setStatusFilter,
@@ -222,6 +225,15 @@ export const EmployeesPage = () => {
         onTeamChange={setTeamFilter}
         onClearFilters={clearFilters}
       />
+
+      {isError && employees.length === 0 && (
+        <ErrorEmptyState
+          title="Não foi possível carregar os funcionários"
+          errorMessage="A lista não respondeu. Ninguém foi excluído: os cadastros continuam salvos."
+          onRetry={() => void refetch()}
+          className="py-10"
+        />
+      )}
 
       <EmployeeTable
         employees={filteredEmployees}
