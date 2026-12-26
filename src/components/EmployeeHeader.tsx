@@ -41,7 +41,7 @@ export const EmployeeHeader = ({ employee, onDeleteData }: Props) => {
         await deleteEmployee.mutateAsync(employee.id);
         toast.success("Funcionário excluído com sucesso");
         navigate("/employees");
-      } catch (error) {
+      } catch {
         toast.error("Erro ao excluir funcionário");
       }
     }
