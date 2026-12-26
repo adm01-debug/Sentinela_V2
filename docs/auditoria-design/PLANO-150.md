@@ -153,7 +153,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 **Onda 6 — Demais telas**
 
-- [ ] E089 — Subir a lista de políticas DLP para mostrar 8 sem rolar (A/P)
+- [x]E089 — Subir a lista de políticas DLP para mostrar 8 sem rolar (A/P)
 - [ ] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
 - [ ] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
 - [ ] E092 — Usar o mesmo cabeçalho e a mesma margem nas telas de análise e relatório (M/M)
@@ -1484,7 +1484,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<CardDescription>' src/pages/admin/DLPPoliciesPage.tsx` → 0 (hoje 2). Em /admin/dlp/policies a 1366×768: 1ª linha até 440 px (hoje 509) e 8 políticas ou mais visíveis (hoje 4).
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E049, E051
-- Status: [ ]
+- Status: [x]
 
 ### E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança
 

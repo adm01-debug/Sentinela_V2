@@ -641,10 +641,6 @@
       "sha256": "a1609c9a1e15b952e2f58948584e67a1768f190c8806dabb481e645e3221092b"
     },
     {
-      "path": "src/pages/admin/DLPPoliciesPage.tsx",
-      "sha256": "cd3d425412eb39e4f0c67e0c22a75572e77c81b5c71ac99626ae6c659a69c785"
-    },
-    {
       "path": "src/pages/admin/FileTransfersPage.tsx",
       "sha256": "6393dd1d867fdb31b688d9a74a40885ce20307c2e22a84ce7a5993d355def180"
     },
@@ -5757,76 +5753,6 @@
       "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
       "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
       "contextHash": "200d08b65014ded6535f7af6977795a8fae0868dda6f5ac622ad63c3de41c915"
-    },
-    {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 18,
-      "column": 1,
-      "endLine": 18,
-      "endColumn": 54,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "73ce92d9d35bd1d7cb6d578491cc52b201f7a44567b4827363758f118bb2c67e",
-      "lineHash": "73ce92d9d35bd1d7cb6d578491cc52b201f7a44567b4827363758f118bb2c67e",
-      "contextHash": "72782210ed9b481d9aacc1d2feb3b6db4272e2ca7898b132e895a87862be3d37"
-    },
-    {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 267,
-      "column": 17,
-      "endLine": 267,
-      "endColumn": 68,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "6f90a642cbb71a85100c289d3883075feaf5fc3363777087e9ac624e5b2acc82",
-      "lineHash": "6f90a642cbb71a85100c289d3883075feaf5fc3363777087e9ac624e5b2acc82",
-      "contextHash": "91cf563966b57dc9889e6c526f6fdbe66eb88f2465aad8556fc46ab24f84206f"
-    },
-    {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 274,
-      "column": 17,
-      "endLine": 274,
-      "endColumn": 68,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "6f90a642cbb71a85100c289d3883075feaf5fc3363777087e9ac624e5b2acc82",
-      "lineHash": "6f90a642cbb71a85100c289d3883075feaf5fc3363777087e9ac624e5b2acc82",
-      "contextHash": "c44917b533f3bdb5321247b79ae14d00fb196d28d5f6a0a1895a83a29188d630"
-    },
-    {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 356,
-      "column": 50,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "35bbfd24ee28e4c947d781e519ef79420424dcbbf259003955dd3076a87a5612",
-      "contextHash": "93d28ba7f06fc5a32b1af52bae4cc2d31abf99606ca5eb234b96569530943f30"
-    },
-    {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 356,
-      "column": 64,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "35bbfd24ee28e4c947d781e519ef79420424dcbbf259003955dd3076a87a5612",
-      "contextHash": "93d28ba7f06fc5a32b1af52bae4cc2d31abf99606ca5eb234b96569530943f30"
     },
     {
       "file": "src/pages/admin/FileTransfersPage.tsx",
