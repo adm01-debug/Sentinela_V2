@@ -134,6 +134,7 @@ describe("ActivitiesPage", () => {
     };
 
     renderActivities();
+    fireEvent.click(screen.getByRole("button", { name: /gr[a\u00e1]ficos e anomalias/i }));
 
     expect(screen.getByTestId("activity-chart")).toHaveAttribute("data-count", "24");
     expect(screen.getByTestId("app-breakdown")).toHaveAttribute("data-count", "2");
