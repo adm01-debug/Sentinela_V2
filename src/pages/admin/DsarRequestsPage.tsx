@@ -99,10 +99,11 @@ export default function DsarRequestsPage() {
   };
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <PageHeader
         title="Pedidos do titular (LGPD)"
         description="Direitos do art. 18: acesso, portabilidade, eliminação, correção e oposição. Prazo legal de 15 dias."
+        showBackButton={false}
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -188,27 +189,35 @@ export default function DsarRequestsPage() {
                   <>
                     <TableRow key={req.id}>
                       <TableCell>
-                        <span className="block text-sm font-medium">
+                        <span className="block max-w-[280px] truncate text-sm font-medium">
                           {req.subject_name || req.subject_email}
                         </span>
                         {req.subject_name && (
-                          <span className="text-muted-foreground text-xs">{req.subject_email}</span>
+                          <span
+                            className="text-muted-foreground block max-w-[280px] truncate text-xs"
+                            title={req.subject_email}
+                          >
+                            {req.subject_email}
+                          </span>
                         )}
                       </TableCell>
                       <TableCell className="text-sm">
                         {dsarTypeLabel(req.request_type)}
                         {req.details && (
-                          <span className="text-muted-foreground block max-w-[320px] truncate text-xs">
+                          <span
+                            className="text-muted-foreground block max-w-[320px] truncate text-xs"
+                            title={req.details}
+                          >
                             {req.details}
                           </span>
                         )}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap">
                         <Badge variant="outline" className={STATUS_STYLE[req.status]}>
                           {DSAR_STATUS_LABEL[req.status]}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-muted-foreground text-sm">
+                      <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
                         {dataBR(req.created_at)}
                       </TableCell>
                       <TableCell>

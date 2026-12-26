@@ -111,7 +111,7 @@ export function ReportRunsPanel() {
                 ))}
               </SelectContent>
             </Select>
-            <Button variant="outline" className="h-9 gap-2" onClick={() => setIsGenerateOpen(true)}>
+            <Button className="h-9 gap-2" onClick={() => setIsGenerateOpen(true)}>
               <Plus className="h-4 w-4" />
               Gerar agora
             </Button>
@@ -127,7 +127,7 @@ export function ReportRunsPanel() {
             { rotulo: "Falhas", valor: stats.failed },
           ].map((item) => (
             <div key={item.rotulo} className="rounded-lg border p-3">
-              <p className="text-2xl font-semibold tabular-nums">{item.valor}</p>
+              <p className="text-2xl font-bold">{item.valor}</p>
               <p className="text-muted-foreground text-xs">{item.rotulo}</p>
             </div>
           ))}
