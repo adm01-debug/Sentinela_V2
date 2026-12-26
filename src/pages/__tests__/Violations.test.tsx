@@ -121,6 +121,8 @@ describe("ViolationsPage", () => {
 
   it("renders charts", () => {
     renderViolations();
+    // E072: os graficos vivem recolhidos atras do botao Graficos.
+    fireEvent.click(screen.getByRole("button", { name: /gr[a\u00e1]ficos/i }));
     expect(screen.getByTestId("area-chart")).toBeInTheDocument();
     expect(screen.getAllByTestId("bar-chart")).toHaveLength(2);
     expect(screen.getByTestId("pie-chart")).toBeInTheDocument();

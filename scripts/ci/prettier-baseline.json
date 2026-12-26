@@ -438,7 +438,6 @@
     "src/lib/utils/date.ts",
     "src/lib/utils/number.ts",
     "src/lib/webVitals.ts",
-    "src/pages/__tests__/Activities.test.tsx",
     "src/pages/__tests__/Analytics.test.tsx",
     "src/pages/__tests__/AuditLog.test.tsx",
     "src/pages/__tests__/Auth.test.tsx",
