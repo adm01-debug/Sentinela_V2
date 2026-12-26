@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { RefreshCw, FileSymlink, ShieldAlert, HardDrive, Usb } from 'lucide-react';
+import { StatCard } from '@/components/StatCard';
 import { FileTransferCharts } from '@/components/file-transfers/FileTransferCharts';
 import { FileTransferTable } from '@/components/file-transfers/FileTransferTable';
 import { formatBytes } from '@/components/file-transfers/format';
@@ -63,24 +64,32 @@ export default function FileTransfersPage() {
     >
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          icon={<FileSymlink className="h-5 w-5 text-primary" aria-hidden="true" />}
-          value={String(stats.total)}
-          label="Eventos no período"
+          compact
+          icon={FileSymlink}
+          iconColor="text-primary"
+          value={stats.total}
+          title="Eventos no período"
         />
         <StatCard
-          icon={<HardDrive className="h-5 w-5 text-primary" aria-hidden="true" />}
+          compact
+          icon={HardDrive}
+          iconColor="text-primary"
           value={formatBytes(stats.outboundBytes)}
-          label="Volume de saída"
+          title="Volume de saída"
         />
         <StatCard
-          icon={<ShieldAlert className="h-5 w-5 text-destructive" aria-hidden="true" />}
+          compact
+          icon={ShieldAlert}
+          iconColor="text-destructive"
           value={`${stats.blocked} / ${stats.flagged}`}
-          label="Bloqueadas / sinalizadas"
+          title="Bloqueadas / sinalizadas"
         />
         <StatCard
-          icon={<Usb className="h-5 w-5 text-primary" aria-hidden="true" />}
-          value={String(stats.removableDevices)}
-          label="Dispositivos USB distintos"
+          compact
+          icon={Usb}
+          iconColor="text-primary"
+          value={stats.removableDevices}
+          title="Dispositivos USB distintos"
         />
       </div>
 
@@ -170,27 +179,5 @@ export default function FileTransfersPage() {
 
       <FileTransferTable transfers={transfers} isLoading={isLoading} />
     </PageLayout>
-  );
-}
-
-function StatCard({
-  icon,
-  value,
-  label,
-}: {
-  icon: React.ReactNode;
-  value: string;
-  label: string;
-}) {
-  return (
-    <Card>
-      <CardContent className="flex items-center gap-3 p-4">
-        {icon}
-        <div>
-          <p className="text-2xl font-semibold">{value}</p>
-          <p className="text-xs text-muted-foreground">{label}</p>
-        </div>
-      </CardContent>
-    </Card>
   );
 }

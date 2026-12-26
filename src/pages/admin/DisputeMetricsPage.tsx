@@ -116,16 +116,18 @@ export default function DisputeMetricsPage() {
         </div>
       ) : data ? (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <MetricCard
-              icon={<Gavel className="h-4 w-4" />}
-              label="Total no período"
-              value={String(data.total)}
-              hint={`${data.pending} pendentes`}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+            <StatCard
+              compact
+              icon={Gavel}
+              title="Total no período"
+              value={data.total}
+              description={`${data.pending} pendentes`}
             />
-            <MetricCard
-              icon={<TrendingUp className="h-4 w-4" />}
-              label={`Compliance ${DISPUTE_SLA_HOURS}h`}
+            <StatCard
+              compact
+              icon={TrendingUp}
+              title={`Compliance ${DISPUTE_SLA_HOURS}h`}
               value={`${data.slaCompliancePct.toFixed(1)}%`}
               badge={
                 <Badge variant={complianceVariant(data.slaCompliancePct)}>
@@ -133,20 +135,24 @@ export default function DisputeMetricsPage() {
                 </Badge>
               }
             />
-            <MetricCard
-              icon={<Clock className="h-4 w-4" />}
-              label="Tempo médio de julgamento"
+            <StatCard
+              compact
+              icon={Clock}
+              title="Tempo médio de julgamento"
               value={data.avgResolutionHours ? `${data.avgResolutionHours.toFixed(1)}h` : '—'}
-              hint={data.p90ResolutionHours ? `p90: ${data.p90ResolutionHours.toFixed(1)}h` : ''}
+              description={
+                data.p90ResolutionHours ? `p90: ${data.p90ResolutionHours.toFixed(1)}h` : ''
+              }
             />
-            <MetricCard
-              icon={<AlertTriangle className="h-4 w-4" />}
-              label="Backlog fora de SLA"
-              value={String(
+            <StatCard
+              compact
+              icon={AlertTriangle}
+              title="Backlog fora de SLA"
+              value={
                 data.backlogAgeBuckets.find((b) => b.label === '72h-7d')!.count +
-                  data.backlogAgeBuckets.find((b) => b.label === '>7d')!.count,
-              )}
-              hint="Pendentes > 72h"
+                data.backlogAgeBuckets.find((b) => b.label === '>7d')!.count
+              }
+              description="Pendentes > 72h"
             />
           </div>
 

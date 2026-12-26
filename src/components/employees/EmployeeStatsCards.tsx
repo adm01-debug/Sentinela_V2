@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { Users, UserCheck, Building2, Monitor } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { StatCard } from "@/components/StatCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { EmployeeStats } from "@/hooks/useEmployeesPage";
 
@@ -57,21 +57,16 @@ function EmployeeStatsCardsComponent({ stats, isLoading }: EmployeeStatsCardsPro
 
   return (
     <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-      {cards.map((card) => {
-        const Icon = card.icon;
-        // Faixa compacta: numero e legenda lado a lado para a lista comecar cedo.
-        return (
-          <Card key={card.title} title={card.description}>
-            <CardContent className="flex items-center gap-3 px-3 py-2">
-              <Icon className="text-muted-foreground h-4 w-4 flex-shrink-0" />
-              <div className="min-w-0">
-                <div className="text-2xl leading-6 font-semibold tabular-nums">{card.value}</div>
-                <p className="text-muted-foreground truncate text-xs leading-4">{card.title}</p>
-              </div>
-            </CardContent>
-          </Card>
-        );
-      })}
+      {cards.map((card) => (
+        <StatCard
+          key={card.title}
+          compact
+          title={card.title}
+          value={card.value}
+          icon={card.icon}
+          description={card.description}
+        />
+      ))}
     </div>
   );
 }
