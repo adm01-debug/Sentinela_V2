@@ -8,6 +8,16 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Loader2, Plus, Trash2 } from 'lucide-react';
 import { useAppCategories, type ProductivityCategory, type AppType } from '@/hooks/useAppCategories';
 import { useToast } from '@/hooks/use-toast';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 const CATEGORY_LABEL: Record<ProductivityCategory, string> = {
   productive: 'Produtivo',
@@ -28,6 +38,7 @@ export function AppCategoryManager() {
   const [newApp, setNewApp] = useState('');
   const [newType, setNewType] = useState<AppType>('application');
   const [newCategory, setNewCategory] = useState<ProductivityCategory>('productive');
+  const [removing, setRemoving] = useState<{ id: string; nome: string } | null>(null);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -156,7 +167,9 @@ export function AppCategoryManager() {
                         size="icon"
                         variant="ghost"
                         aria-label={`Remover ${c.app_identifier}`}
-                        onClick={() => remove.mutate(c.id)}
+                        onClick={() =>
+                          setRemoving({ id: c.id, nome: c.display_name || c.app_identifier })
+                        }
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -168,6 +181,35 @@ export function AppCategoryManager() {
           </div>
         )}
       </CardContent>
+
+      <AlertDialog
+        open={removing !== null}
+        onOpenChange={(open) => {
+          if (!open) setRemoving(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir categoria {removing?.nome}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O aplicativo deixa de ser classificado e volta a contar como neutro nos relatorios de
+              produtividade ate ser cadastrado de novo.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (removing) remove.mutate(removing.id);
+                setRemoving(null);
+              }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }

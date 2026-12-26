@@ -11,6 +11,16 @@ import {
   DialogTitle 
 } from '@/components/ui/dialog';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -54,6 +64,7 @@ function SavedFiltersBarBase({
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [newFilterName, setNewFilterName] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<string | null>(null);
+  const [filterToDelete, setFilterToDelete] = useState<SavedFilter | null>(null);
 
   // Apply default filter on mount
   useEffect(() => {
@@ -126,7 +137,7 @@ function SavedFiltersBarBase({
               <DropdownMenuSeparator />
               <DropdownMenuItem 
                 className="text-destructive"
-                onClick={() => deleteFilter(filter.id)}
+                onClick={() => setFilterToDelete(filter)}
               >
                 <Trash2 className="h-4 w-4 mr-2" />
                 Excluir
@@ -210,6 +221,35 @@ function SavedFiltersBarBase({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <AlertDialog
+        open={filterToDelete !== null}
+        onOpenChange={(open) => {
+          if (!open) setFilterToDelete(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir filtro {filterToDelete?.name}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O filtro salvo sai da barra e deixa de aparecer para todo mundo que usa este modulo.
+              Os outros filtros nao mudam.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (filterToDelete) deleteFilter(filterToDelete.id);
+                setFilterToDelete(null);
+              }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
