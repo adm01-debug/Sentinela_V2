@@ -123,5 +123,5 @@ export function DashboardSystemStatus() {
   const { data: services, isLoading } = useSystemStatus();
 
   if (isLoading || !services) return null;
-  return <SystemStatusWidget services={services} className="h-full" />;
+  return <SystemStatusWidget services={services} />;
 }

@@ -602,7 +602,7 @@
     },
     {
       "path": "src/pages/__tests__/Devices.test.tsx",
-      "sha256": "ca26017042536cd7d4bdb462670024cab1b89bd59cc616cad8735b37950b472a"
+      "sha256": "26a8b0408471437934094d80eacd8fe80e5d11cdf618281e1306ae5f1138164d"
     },
     {
       "path": "src/pages/__tests__/Employees.test.tsx",
@@ -626,7 +626,7 @@
     },
     {
       "path": "src/pages/__tests__/Violations.test.tsx",
-      "sha256": "aed59ca5e5996d5563eaff6751213454e89f8acf7af94b303e0b826be74a539a"
+      "sha256": "d9514c2d8927a4098864d6d6015b8df4f9193a857ccd32edd533872aa84a5d72"
     },
     {
       "path": "src/pages/admin/DisputeEscalationAuditPage.tsx",
@@ -639,10 +639,6 @@
     {
       "path": "src/pages/admin/DLPIncidentsPage.tsx",
       "sha256": "a1609c9a1e15b952e2f58948584e67a1768f190c8806dabb481e645e3221092b"
-    },
-    {
-      "path": "src/pages/admin/DLPPoliciesPage.tsx",
-      "sha256": "cd3d425412eb39e4f0c67e0c22a75572e77c81b5c71ac99626ae6c659a69c785"
     },
     {
       "path": "src/pages/admin/FileTransfersPage.tsx",
@@ -701,16 +697,8 @@
       "sha256": "dcb8a8e2746d32b1fa35006b90e8f94d3442c0f93847b9aef6102efdce0b03ab"
     },
     {
-      "path": "src/pages/AttendancePage.tsx",
-      "sha256": "336097df799d03522c3eea84a48812cb919b061a489cc1f2502b95ff2583d185"
-    },
-    {
       "path": "src/pages/AuditLogPage.tsx",
-      "sha256": "9ad6823dcdb707d16224c2a696bb2924eb463a256fe078ce2b01cc9c9c6a524d"
-    },
-    {
-      "path": "src/pages/dashboard/DashboardCards.tsx",
-      "sha256": "c88c6897706b78061eadfa994df4c049bd71c55be00610c851e6ec04b7006076"
+      "sha256": "a3c3709fcb123e189f4946feb09c14d6870a448ca3e64f180b77848c08c38d62"
     },
     {
       "path": "src/pages/dev/LiveViewSimulatorPage.tsx",
@@ -719,10 +707,6 @@
     {
       "path": "src/pages/dev/VerifyReportSimulatorPage.tsx",
       "sha256": "b085aa08697c7591370e45bc317bf7c2fae25f68b2541c14cda89be3d4bc11b4"
-    },
-    {
-      "path": "src/pages/GeofenceViolationsPage.tsx",
-      "sha256": "bcb34fadb6fea84e886eca731bfd75cd82237c3a0941d5f23668d9cca93467d3"
     },
     {
       "path": "src/pages/MonitoringPage.tsx",
@@ -5288,7 +5272,7 @@
       "message": "Unexpected any. Specify a different type.",
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "f8cfe7c47210b8d6b7aa86155e318638e7c4c62c6d9d0e1c5b7541cb3673c4ea",
-      "contextHash": "6eacdc5a0047f821c58c10cafb12f238b14390125f419b9fc142edaec85b0f1e"
+      "contextHash": "a79264d9df8d88b6081509d677a232bc5e1844bf1644b4737059c6084efe6710"
     },
     {
       "file": "src/pages/__tests__/Devices.test.tsx",
@@ -5320,9 +5304,9 @@
     },
     {
       "file": "src/pages/__tests__/Devices.test.tsx",
-      "line": 72,
+      "line": 79,
       "column": 10,
-      "endLine": 72,
+      "endLine": 79,
       "endColumn": 13,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -5767,76 +5751,6 @@
       "contextHash": "200d08b65014ded6535f7af6977795a8fae0868dda6f5ac622ad63c3de41c915"
     },
     {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 18,
-      "column": 1,
-      "endLine": 18,
-      "endColumn": 54,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "73ce92d9d35bd1d7cb6d578491cc52b201f7a44567b4827363758f118bb2c67e",
-      "lineHash": "73ce92d9d35bd1d7cb6d578491cc52b201f7a44567b4827363758f118bb2c67e",
-      "contextHash": "72782210ed9b481d9aacc1d2feb3b6db4272e2ca7898b132e895a87862be3d37"
-    },
-    {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 267,
-      "column": 17,
-      "endLine": 267,
-      "endColumn": 68,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "6f90a642cbb71a85100c289d3883075feaf5fc3363777087e9ac624e5b2acc82",
-      "lineHash": "6f90a642cbb71a85100c289d3883075feaf5fc3363777087e9ac624e5b2acc82",
-      "contextHash": "91cf563966b57dc9889e6c526f6fdbe66eb88f2465aad8556fc46ab24f84206f"
-    },
-    {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 274,
-      "column": 17,
-      "endLine": 274,
-      "endColumn": 68,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "6f90a642cbb71a85100c289d3883075feaf5fc3363777087e9ac624e5b2acc82",
-      "lineHash": "6f90a642cbb71a85100c289d3883075feaf5fc3363777087e9ac624e5b2acc82",
-      "contextHash": "c44917b533f3bdb5321247b79ae14d00fb196d28d5f6a0a1895a83a29188d630"
-    },
-    {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 356,
-      "column": 50,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "35bbfd24ee28e4c947d781e519ef79420424dcbbf259003955dd3076a87a5612",
-      "contextHash": "93d28ba7f06fc5a32b1af52bae4cc2d31abf99606ca5eb234b96569530943f30"
-    },
-    {
-      "file": "src/pages/admin/DLPPoliciesPage.tsx",
-      "line": 356,
-      "column": 64,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "35bbfd24ee28e4c947d781e519ef79420424dcbbf259003955dd3076a87a5612",
-      "contextHash": "93d28ba7f06fc5a32b1af52bae4cc2d31abf99606ca5eb234b96569530943f30"
-    },
-    {
       "file": "src/pages/admin/FileTransfersPage.tsx",
       "line": 14,
       "column": 1,
@@ -6243,46 +6157,18 @@
       "contextHash": "39655e15d3e307bfba179ad91c26fb3f36123b409021181bb63b5bfa411fb895"
     },
     {
-      "file": "src/pages/AttendancePage.tsx",
-      "line": 95,
-      "column": 9,
-      "endLine": 104,
-      "endColumn": 4,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'stats' object makes the dependencies of useMemo Hook (at line 128) change on every render. To fix this, wrap the initialization of 'stats' in its own useMemo() Hook.",
-      "spanHash": "d8c5e61bca4556ddf8c2cd56db3c987cd79ecf71ece556a0c15f6a484a26ddcb",
-      "lineHash": "1c5f946a1a09bc3faf195f4027f8a430f37fa284f5445d31f0207105584d681d",
-      "contextHash": "508e8c9b597cf304cfca1e96e1fd3d214ae0479808f0bd3a98a421f1317fb18d"
-    },
-    {
       "file": "src/pages/AuditLogPage.tsx",
-      "line": 89,
+      "line": 119,
       "column": 26,
-      "endLine": 89,
+      "endLine": 119,
       "endColumn": 40,
       "severity": 1,
       "ruleId": "react-hooks/incompatible-library",
       "messageId": null,
-      "message": "Compilation Skipped: Use of incompatible library This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized. <ROOT>/src/pages/AuditLogPage.tsx:89:26 87 | const parentRef = useRef<HTMLDivElement>(null); 88 | > 89 | const rowVirtualizer = useVirtualizer({ | ^^^^^^^^^^^^^^ TanStack Virtual's `useVirtualizer()` API returns functions that cannot be memoized safely 90 | count: filtered.length, 91 | getScrollElement: () => parentRef.current, 92 | estimateSize: () => 80,",
+      "message": "Compilation Skipped: Use of incompatible library This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized. <ROOT>/src/pages/AuditLogPage.tsx:119:26 117 | const parentRef = useRef<HTMLDivElement>(null); 118 | > 119 | const rowVirtualizer = useVirtualizer({ | ^^^^^^^^^^^^^^ TanStack Virtual's `useVirtualizer()` API returns functions that cannot be memoized safely 120 | count: filtered.length, 121 | getScrollElement: () => parentRef.current, 122 | estimateSize: () => 40,",
       "spanHash": "f4e0eaa448a4a05be7d6db80323e491f2377e2c17a034e8f2ee6e2bd44a923b0",
       "lineHash": "2b1842344d3ee5542486260ec8bd225ad34f9118ae7ed3bea7fcad22a2011884",
       "contextHash": "f04d2516669fa2df7214c229659e02c5c7b754c60e828f26399b87771ed1919d"
-    },
-    {
-      "file": "src/pages/dashboard/DashboardCards.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 66,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./dashboardData` import should occur before import of `@/components/ui/card`",
-      "spanHash": "033b7129e44b52728074f2a4746c213d44ef619b679e3f0b109801df5e936cff",
-      "lineHash": "033b7129e44b52728074f2a4746c213d44ef619b679e3f0b109801df5e936cff",
-      "contextHash": "4b0241cad1bef5baecf91b20a51ef996688538cc9c6fcafaf0848a331f5f54ab"
     },
     {
       "file": "src/pages/dev/LiveViewSimulatorPage.tsx",
@@ -6311,90 +6197,6 @@
       "spanHash": "9606ae0318582b8b41c12fdfc13b6216411ad36c89ba29264e9ff8161a5f907f",
       "lineHash": "9606ae0318582b8b41c12fdfc13b6216411ad36c89ba29264e9ff8161a5f907f",
       "contextHash": "29ed0a8d456837a7f69e6c4d120c0e33fcd387a85656713be19deaf740e81ded"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 124,
-      "column": 15,
-      "endLine": 124,
-      "endColumn": 76,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "0eee95a4e9d704946cb3d8144f722a862cd4296f66ee7bc4ba6947dc253d1448",
-      "lineHash": "68e2c3392fe20bc42ce5160db162082583a9a4563120a0e919f09de3e7939056",
-      "contextHash": "4e5f4ceb5ce2e843ba6fa9cf5f0f7fdf8b7fa5f88312457c951b856118ad470c"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 136,
-      "column": 15,
-      "endLine": 136,
-      "endColumn": 76,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "0eee95a4e9d704946cb3d8144f722a862cd4296f66ee7bc4ba6947dc253d1448",
-      "lineHash": "9facdc80422bb64c84afdf96f2459e0a24c79ac35742542a68962fed543bc01c",
-      "contextHash": "56349e8a40b17ceaf7bbe2bcaacd3aef3f8b8c261e62ef9fc454af8481a0517a"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 148,
-      "column": 15,
-      "endLine": 148,
-      "endColumn": 76,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "0eee95a4e9d704946cb3d8144f722a862cd4296f66ee7bc4ba6947dc253d1448",
-      "lineHash": "133159d0217c9ed345cd2ee63f11cccfddd1c24dd1f8a381a5d3abe628e21ac9",
-      "contextHash": "ca70d1951291c68060920fe42efad63bca8b16e911c490115a3531628aca6acb"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 24,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/layout/PageHeader`",
-      "spanHash": "03702b1a4b94ff18d39983182cda477720d3724868acdb3945fce215128ba30b",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "d79b801ee4d324129d2bb1bf998cbc0361e301d1ad6945dd2c9c1507ea43c2b8"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 26,
-      "column": 1,
-      "endLine": 26,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/layout/PageHeader`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "9cd67091a07c8b975089dc35a5142b9b67e642ef9c2184eec796075d24653578"
-    },
-    {
-      "file": "src/pages/GeofenceViolationsPage.tsx",
-      "line": 27,
-      "column": 1,
-      "endLine": 27,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/layout/PageHeader`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "48e1d0e23ffb9035c7eda47e04de3ed7ed9d34c4d8b0aae35f5f5d34554495f9"
     },
     {
       "file": "src/pages/MonitoringPage.tsx",

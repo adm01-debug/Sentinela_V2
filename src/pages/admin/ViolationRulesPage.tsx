@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  Layers,
   Loader2,
   Pencil,
   Plus,
@@ -9,6 +10,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { StatCard } from "@/components/StatCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -104,6 +106,7 @@ export default function ViolationRulesPage() {
       <PageHeader
         title="Regras de violacao"
         description="Define o que conta como violacao: sites, palavras-chave, aplicativos, extensoes de arquivo e horario de trabalho."
+        showBackButton={false}
         actions={
           <Button onClick={handleOpenCreate}>
             <Plus className="mr-2 h-4 w-4" />
@@ -113,36 +116,22 @@ export default function ViolationRulesPage() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Regras</CardDescription>
-            <CardTitle className="text-2xl">{stats.total}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-1">
-              <Power className="h-3.5 w-3.5" /> Ativas
-            </CardDescription>
-            <CardTitle className="text-2xl">{stats.active}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-1">
-              <AlertTriangle className="h-3.5 w-3.5" /> Criticas
-            </CardDescription>
-            <CardTitle className="text-2xl">{stats.bySeverity.critical}</CardTitle>
-          </CardHeader>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-1">
-              <ShieldAlert className="h-3.5 w-3.5" /> Altas
-            </CardDescription>
-            <CardTitle className="text-2xl">{stats.bySeverity.high}</CardTitle>
-          </CardHeader>
-        </Card>
+        <StatCard compact title="Regras" value={stats.total} icon={Layers} />
+        <StatCard compact title="Ativas" value={stats.active} icon={Power} />
+        <StatCard
+          compact
+          title="Criticas"
+          value={stats.bySeverity.critical}
+          icon={AlertTriangle}
+          iconColor="destructive"
+        />
+        <StatCard
+          compact
+          title="Altas"
+          value={stats.bySeverity.high}
+          icon={ShieldAlert}
+          iconColor="warning"
+        />
       </div>
 
       <Card>
@@ -152,18 +141,18 @@ export default function ViolationRulesPage() {
             Cada regra e avaliada pelo motor de violacoes junto com os eventos coletados dos
             aparelhos.
           </CardDescription>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
               <Input
                 placeholder="Buscar por valor ou descricao"
-                className="pl-8"
+                className="h-9 pl-8"
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
               />
             </div>
             <Select value={typeFilter} onValueChange={setTypeFilter}>
-              <SelectTrigger className="w-full sm:w-52" aria-label="Filtrar por tipo">
+              <SelectTrigger className="h-9 w-full sm:w-52" aria-label="Filtrar por tipo">
                 <SelectValue placeholder="Tipo" />
               </SelectTrigger>
               <SelectContent>
@@ -176,7 +165,7 @@ export default function ViolationRulesPage() {
               </SelectContent>
             </Select>
             <Select value={severityFilter} onValueChange={setSeverityFilter}>
-              <SelectTrigger className="w-full sm:w-40" aria-label="Filtrar por severidade">
+              <SelectTrigger className="h-9 w-full sm:w-40" aria-label="Filtrar por severidade">
                 <SelectValue placeholder="Severidade" />
               </SelectTrigger>
               <SelectContent>
@@ -189,7 +178,7 @@ export default function ViolationRulesPage() {
               </SelectContent>
             </Select>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-full sm:w-36" aria-label="Filtrar por status">
+              <SelectTrigger className="h-9 w-full sm:w-36" aria-label="Filtrar por status">
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
               <SelectContent>
@@ -233,17 +222,24 @@ export default function ViolationRulesPage() {
                     <TableRow key={rule.id}>
                       <TableCell className="whitespace-nowrap">{typeLabel(rule.type)}</TableCell>
                       <TableCell>
-                        <div className="font-medium">{rule.name}</div>
+                        <div className="max-w-[280px] truncate font-medium" title={rule.name}>
+                          {rule.name}
+                        </div>
                         {rule.description ? (
-                          <div className="text-muted-foreground text-xs">{rule.description}</div>
+                          <div
+                            className="text-muted-foreground max-w-[280px] truncate text-xs"
+                            title={rule.description}
+                          >
+                            {rule.description}
+                          </div>
                         ) : null}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap">
                         <Badge variant={meta?.variant ?? "secondary"}>
                           {meta?.label ?? rule.severity}
                         </Badge>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap">
                         <div className="flex flex-wrap gap-1">
                           {rule.notify_employee && <Badge variant="outline">Colaborador</Badge>}
                           {rule.notify_admin && <Badge variant="outline">Admin</Badge>}
@@ -252,7 +248,7 @@ export default function ViolationRulesPage() {
                           )}
                         </div>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="whitespace-nowrap">
                         <Badge variant={rule.is_active ? "default" : "outline"}>
                           {rule.is_active ? "Ativa" : "Inativa"}
                         </Badge>
