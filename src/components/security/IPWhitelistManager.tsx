@@ -119,7 +119,6 @@ function WhitelistForm({ value, onChange, errors }: WhitelistFormProps) {
           value={value.ip_address}
           onChange={(e) => onChange({ ip_address: e.target.value })}
           placeholder="192.168.1.0/24 ou 2001:db8::1"
-          className={errors.ip_address ? "border-destructive" : ""}
           aria-invalid={!!errors.ip_address}
           aria-describedby={errors.ip_address ? "wl-ip-error" : undefined}
           autoComplete="off"

@@ -169,12 +169,8 @@
       "sha256": "a630f586cce44c8cafefd0a18f7a4cde5a211fb86cff324f832d1ad1e819b808"
     },
     {
-      "path": "src/components/EmployeeEditDialog.tsx",
-      "sha256": "990895b6cd300a44cbcd7c5176078afa0a60ce5e7f67f7e9eae143c8917b4e6e"
-    },
-    {
       "path": "src/components/EmployeeHeader.tsx",
-      "sha256": "a550d49db0441c4885862baadbdabf7053774db8434c3c5900aebfab2383ad4a"
+      "sha256": "29f1bea83c7b32d89f14fccd0be1c91033c9749d272a62980ce79cba781eab2a"
     },
     {
       "path": "src/components/exports/XlsxExportButton.tsx",
@@ -221,10 +217,6 @@
       "sha256": "dd763dcde2dc7d37e7a3b240d98ed6143bc7f8ecc05176789d0090386ba753dc"
     },
     {
-      "path": "src/components/productivity/AppCategoryManager.tsx",
-      "sha256": "c273b303c9e30f4aa6031c8aafa7bfff708b3d85f71d964ec99c40de8c0f8889"
-    },
-    {
       "path": "src/components/productivity/ProductivityCategoryDonut.tsx",
       "sha256": "83f7c7b72ab9c9384f4872db5525407d42c9e834fd66f6c4e92cb49090e7c0b9"
     },
@@ -259,10 +251,6 @@
     {
       "path": "src/components/recordings/RecordingStorageCostCard.tsx",
       "sha256": "c2742d69169afcb8f68c461476391d15deb5c9c2f96ad85172a9b7214e6c6f0c"
-    },
-    {
-      "path": "src/components/SavedFiltersBar.tsx",
-      "sha256": "fb3b3a93684c663d4702d12228e5a0ca2ba24673f5ca4e48e0633f4320ccbd5e"
     },
     {
       "path": "src/components/security/GeoBlockingManager.tsx",
@@ -417,10 +405,6 @@
       "sha256": "cb7c56340634852e8cee2af42c0dba9531a5a5746d8cfe05e9af05e1783cfde4"
     },
     {
-      "path": "src/hooks/useAppCategories.ts",
-      "sha256": "fe9d0ca4b25dc6315041c54daa09ebdff543e5f9a9f6e7e7b9ee7fa385399f13"
-    },
-    {
       "path": "src/hooks/useAppConfig.ts",
       "sha256": "4f7c04ee8bc299db5546d0ec28e460f547060b24431c21194cae880dd1752fed"
     },
@@ -474,7 +458,7 @@
     },
     {
       "path": "src/hooks/useEmployeesPage.ts",
-      "sha256": "b31220930749768ce87495dd29744433e9d3675ed19f683bb234800a9ae23234"
+      "sha256": "d5245dd95ca3a0ac4965ed16e3aa7af9349aa3dbaf2de2564ce41d9076954bf2"
     },
     {
       "path": "src/hooks/useFileTransfers.ts",
@@ -554,7 +538,7 @@
     },
     {
       "path": "src/lib/queryClient.ts",
-      "sha256": "6b223c680252a7115f56d037cd9c76ab2a9b54e79a8f65b9828eaccf6d4bb014"
+      "sha256": "3ba019a8326159973d4f1ec0cf42c811e9542e2f37eb86eabc49f136790f6a57"
     },
     {
       "path": "src/pages/__tests__/Analytics.test.tsx",
@@ -633,10 +617,6 @@
       "sha256": "36d51c8884a2eab814f44bf5eab9b9e6750a8efdf8065d72e7dd6e7d4374f98a"
     },
     {
-      "path": "src/pages/AdminTelemetriaPage.tsx",
-      "sha256": "490cf6fa3c3ff5f7bf6ae3af4b7434227c85e527c22fbae79106e299a125542e"
-    },
-    {
       "path": "src/pages/AuditLogPage.tsx",
       "sha256": "a3c3709fcb123e189f4946feb09c14d6870a448ca3e64f180b77848c08c38d62"
     },
@@ -659,10 +639,6 @@
     {
       "path": "src/pages/TeamsPage.tsx",
       "sha256": "592cdfa7d834dc9ead4a2ee5404d63c6b672f8471fcbec1d2b69fe170793f2bb"
-    },
-    {
-      "path": "src/pages/ViolationsPage.tsx",
-      "sha256": "6c59a12093b76dcbceb9b630475d65eea88eebdb06836602f434e075b2f9fca2"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -1969,122 +1945,10 @@
       "contextHash": "25d6ead4dbc7aeebf7d6c74e38b20f6b16f6261a94a57a83171999d02bb791c9"
     },
     {
-      "file": "src/components/EmployeeEditDialog.tsx",
-      "line": 1,
-      "column": 10,
-      "endLine": 1,
-      "endColumn": 18,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useState' is defined but never used.",
-      "spanHash": "2d15bcb160433286d6e0a1f858bc932a0b63e5715c0b9fe595e6b33cabe088ae",
-      "lineHash": "2758f05b3a66cf49d4ad4d1623b5031e4505c72e16fa913b611ca2c20a3e0171",
-      "contextHash": "a205525a9bd203cb6a8994ed78f34d3a4cd31d655e43471f9a2bfa417c010dd4"
-    },
-    {
-      "file": "src/components/EmployeeEditDialog.tsx",
-      "line": 3,
-      "column": 1,
-      "endLine": 3,
-      "endColumn": 43,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react-hook-form` import should occur before import of `@/lib/logger`",
-      "spanHash": "3274f6091c08baffad11a8136d654103b838bb271a77674a2c6efba7386035f3",
-      "lineHash": "3274f6091c08baffad11a8136d654103b838bb271a77674a2c6efba7386035f3",
-      "contextHash": "f1c8770a037920c346e4a46b4bca37bfd166b1b88409d11768a99081d74991ac"
-    },
-    {
-      "file": "src/components/EmployeeEditDialog.tsx",
-      "line": 30,
-      "column": 1,
-      "endLine": 30,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/lib/logger`",
-      "spanHash": "3604c8182d5dd85cea19cb311b6e43809ec5f81f22f75016577b802f4561cd36",
-      "lineHash": "3604c8182d5dd85cea19cb311b6e43809ec5f81f22f75016577b802f4561cd36",
-      "contextHash": "3117a3e7c77b5af7b58a284e57118ed11a6d4406d078bc7b8ede683039905a51"
-    },
-    {
       "file": "src/components/EmployeeHeader.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 10,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react-router-dom` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "7d51bbacee6187e218310fe8dd35b8426e216419fab7a94027f809aaa2f26911",
-      "lineHash": "7d51bbacee6187e218310fe8dd35b8426e216419fab7a94027f809aaa2f26911",
-      "contextHash": "bef0d107b42ef4fbf808c84a470198e732808804a1a47af9732205ce5943c7b8"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 36,
-      "column": 16,
-      "endLine": 36,
-      "endColumn": 21,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'error' is defined but never used.",
-      "spanHash": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178",
-      "lineHash": "7a9b78c9d21162522e694917a89f05d73292fb75bff89f0cb933a7f3e63a983a",
-      "contextHash": "2f2618c0a88ea251999432cb4cbfe5133a4affb1950d0d800a8a38b7d49d6c54"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 58,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "f43066fa80866b6a6e6b077a67a12bfde9071e0738d43c4817796647ac9635b1",
-      "lineHash": "f43066fa80866b6a6e6b077a67a12bfde9071e0738d43c4817796647ac9635b1",
-      "contextHash": "729d6f7962f04b86b1409a42c094934bf22d04ade4618424f80668f75126e2a2"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 6,
-      "column": 1,
-      "endLine": 6,
-      "endColumn": 34,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "34aeebe8414c0af971926555e4c33f2bd6273ae093fd91452a5c41625562d808",
-      "lineHash": "34aeebe8414c0af971926555e4c33f2bd6273ae093fd91452a5c41625562d808",
-      "contextHash": "62ade12f4692317d70232fdc9cdbae4d04816634e26ab28b9f1a87c32a442bb7"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 7,
-      "column": 1,
-      "endLine": 7,
-      "endColumn": 59,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./EmployeeEditDialog` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "b60652e6f0a5d53e71ad45880ab2a218519571c5507ee746d6ab1f9fcf0c5e0b",
-      "lineHash": "b60652e6f0a5d53e71ad45880ab2a218519571c5507ee746d6ab1f9fcf0c5e0b",
-      "contextHash": "a8fb96592e1df7a226e60456741c060e18bbbee5035ea0d337202ae4b68baf20"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 87,
+      "line": 85,
       "column": 31,
-      "endLine": 87,
+      "endLine": 85,
       "endColumn": 34,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -2093,20 +1957,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "b4b90713ca5180aba5399af127696310751522fe32199142604b3cf3389b9231",
       "contextHash": "42e76cf56bb5cc37fb5da1878360183a7976424c001eaf464be91ce306c40fe9"
-    },
-    {
-      "file": "src/components/EmployeeHeader.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "2e7edfc6d4657911630e8049794ef4c0e1c13ed11f2051f1af881d3a4ee8b4c2"
     },
     {
       "file": "src/components/exports/XlsxExportButton.tsx",
@@ -2387,20 +2237,6 @@
       "spanHash": "3058fd72fa32c0a5ca43327702582b020097c911aab68c18c332608ce87e46a5",
       "lineHash": "3058fd72fa32c0a5ca43327702582b020097c911aab68c18c332608ce87e46a5",
       "contextHash": "fc5a90f79d4dd1351a404d812d49c699971946a964884af53b42d88c22068c1a"
-    },
-    {
-      "file": "src/components/productivity/AppCategoryManager.tsx",
-      "line": 8,
-      "column": 1,
-      "endLine": 8,
-      "endColumn": 54,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "6c15de414554106fc848524ce708b8cf411bed1ad3e1736cde5444f6693f53a1",
-      "lineHash": "6c15de414554106fc848524ce708b8cf411bed1ad3e1736cde5444f6693f53a1",
-      "contextHash": "bdd12c14ad1898916b1c0ce4960897bd2166d33e1a64b5789c3a1db1cd0746f2"
     },
     {
       "file": "src/components/productivity/ProductivityCategoryDonut.tsx",
@@ -2709,62 +2545,6 @@
       "spanHash": "6499fc0e844fd6ee2986c8c7e70e98b051bdbb929d4c4458f7eb451c2b5d5420",
       "lineHash": "6499fc0e844fd6ee2986c8c7e70e98b051bdbb929d4c4458f7eb451c2b5d5420",
       "contextHash": "acd5a0ae3a6d1e16bcdc446e14ccc804e06ff0c589b36c3760e6f7c0620a2af7"
-    },
-    {
-      "file": "src/components/SavedFiltersBar.tsx",
-      "line": 177,
-      "column": 15,
-      "endLine": 177,
-      "endColumn": 54,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "7874f87d2830485f8650a7bdaec17e96c20a1187a4e0ca65cba1a658016c164a",
-      "lineHash": "52a8ca25af3a4d41c3d3b7f43cdbe1303daf7a8be62238c07d09194e292643bb",
-      "contextHash": "fe843483a8b264ae67a889b580e9cfa6b6caee367c8656211527bcccd3e70897"
-    },
-    {
-      "file": "src/components/SavedFiltersBar.tsx",
-      "line": 20,
-      "column": 1,
-      "endLine": 26,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/button`",
-      "spanHash": "dee0ad65e2343189f5df5eb0935cdd19bee34569f7e73518b4d6ac792b97a123",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "fdb525069e66560b98cd49cd38d9b623d846fb459bc082e51a56df43c43c9452"
-    },
-    {
-      "file": "src/components/SavedFiltersBar.tsx",
-      "line": 61,
-      "column": 7,
-      "endLine": 61,
-      "endColumn": 24,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/SavedFiltersBar.tsx:61:7 59 | useEffect(() => { 60 | if (defaultFilter && !selectedFilter) { > 61 | setSelectedFilter(defaultFilter.id); | ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 62 | onApplyFilter(defaultFilter.filters as Record<string, unknown>); 63 | } 64 | }, [defaultFilter]);",
-      "spanHash": "6035af6bdaea96a1af8570695f6dff324e18cd79880e9f685ee92f094106fd42",
-      "lineHash": "1c3a7a1f3f868db9fee709f9bb83eb11e161365deaa1f8a58138fe25d69bc945",
-      "contextHash": "3b0b50380452b2ffc4e55e65f4c3371bbb32e5b57b696f80aaa0e857fa1bafb1"
-    },
-    {
-      "file": "src/components/SavedFiltersBar.tsx",
-      "line": 64,
-      "column": 6,
-      "endLine": 64,
-      "endColumn": 21,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has missing dependencies: 'onApplyFilter' and 'selectedFilter'. Either include them or remove the dependency array. If 'onApplyFilter' changes too often, find the parent component that defines it and wrap that definition in useCallback.",
-      "spanHash": "bd2af15cd2973e2426a09d7de5497a329df8317eb9198925f7a217d38a0c4b59",
-      "lineHash": "ba5bae9af0021c2ad4348b6f1eb1b16f29cd25c4515ffad4f59d594606aa5064",
-      "contextHash": "ab4268694eae14e4facea263820c37c0e86def80d9a8d058c74d92789a1d678f"
     },
     {
       "file": "src/components/security/GeoBlockingManager.tsx",
@@ -3887,20 +3667,6 @@
       "contextHash": "904eda30f3dbc67f0956a499e62a21f6e2d73ab4f432ea38d2464f40e3cbf152"
     },
     {
-      "file": "src/hooks/useAppCategories.ts",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 33,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "f3c86eddd40a42ae58cc0a16092d9226b13be08b9e4aa365f482e451e7ed576b",
-      "lineHash": "f3c86eddd40a42ae58cc0a16092d9226b13be08b9e4aa365f482e451e7ed576b",
-      "contextHash": "53196fc6a05a1de71e9a99ac65d5b5d9329f8f02a57199ca403d8dd2602ed9ed"
-    },
-    {
       "file": "src/hooks/useAppConfig.ts",
       "line": 122,
       "column": 5,
@@ -4182,143 +3948,73 @@
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 14,
-      "column": 1,
-      "endLine": 14,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "import/order",
+      "line": 75,
+      "column": 9,
+      "endLine": 75,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "`react-i18next` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "c8e08111877e0a7aeb109194bc59419680ebe24e82d5f38b7be60207ea04c08c",
-      "lineHash": "c8e08111877e0a7aeb109194bc59419680ebe24e82d5f38b7be60207ea04c08c",
-      "contextHash": "6ef95e98da15abb28fbb10546163c2bcc77b3920e53b03c15b08f3f8817c2d02"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 15,
-      "column": 1,
-      "endLine": 15,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/hooks/useEmployees`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "0da1e5d9e117468ce0d9c4a5bf67273ff43f8693ddb19d8ef52c2b9b5bc07c42"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 254,
-      "column": 14,
-      "endLine": 254,
-      "endColumn": 17,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'err' is defined but never used.",
-      "spanHash": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f",
-      "lineHash": "e1be4fdef0777b6419a857a596ee0e6d60ee93858aea1ea66fe44ad2252f708e",
-      "contextHash": "70e20afdcb72b48c2401686bfe00990bf00eb7feac4b3580efa00e4267ab5ac7"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 262,
-      "column": 14,
-      "endLine": 262,
-      "endColumn": 17,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'err' is defined but never used.",
-      "spanHash": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f",
-      "lineHash": "e1be4fdef0777b6419a857a596ee0e6d60ee93858aea1ea66fe44ad2252f708e",
-      "contextHash": "c4f00ada32d4cd9d16ca3130ece8c7b1e5498db3f3ebfc62ae5586d32b3ecef1"
+      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 136) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
+      "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
+      "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
+      "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
       "line": 75,
-      "column": 11,
+      "column": 9,
       "endLine": 75,
-      "endColumn": 12,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'t' is assigned a value but never used.",
-      "spanHash": "e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8",
-      "lineHash": "e731aadc7974fcb0f7808fc3ec1de88b27e6eef0058d34669e94737337b4ae19",
-      "contextHash": "016a2b6e9b3ba278b5d6d71544efd8b62751ce52a6243f1d4a9ab5d9c8f024bc"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 77,
-      "column": 9,
-      "endLine": 77,
       "endColumn": 73,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 131) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
+      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 146) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
       "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
       "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
       "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 77,
+      "line": 84,
       "column": 9,
-      "endLine": 77,
-      "endColumn": 73,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 139) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
-      "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
-      "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
-      "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 86,
-      "column": 9,
-      "endLine": 86,
+      "endLine": 84,
       "endColumn": 95,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 195) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
+      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 201) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
       "spanHash": "990e3ffc969fda15f638187cdc236691796923b0ec21ab544014da10c67bafeb",
       "lineHash": "a91dfd1aa9961b8ef1e88019049e671408454f96bf117ac2f3e4923f63a1761a",
-      "contextHash": "5a3b2d84a015256290444195eaed1738d7919b7c8bf3264637a4f4336dbc0d9e"
+      "contextHash": "10908b10e8586da636055677cef4c680d531832dae45840b39cff3aab08d4302"
+    },
+    {
+      "file": "src/hooks/useEmployeesPage.ts",
+      "line": 85,
+      "column": 9,
+      "endLine": 86,
+      "endColumn": 74,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 229) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
+      "spanHash": "a98e97f408112131291faea19fe4a7cee2575e8850426664a90e7a84e25ea998",
+      "lineHash": "00f1d0df6347636c99abc951532fb76ced207ceaaf77730928f0696f7b2e01cd",
+      "contextHash": "52fa2bfa3cea7502d6ef614818b508f8bf7ad98bba531877fcd83b80a1b12333"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
       "line": 87,
       "column": 9,
       "endLine": 87,
-      "endColumn": 153,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 225) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
-      "spanHash": "a98e97f408112131291faea19fe4a7cee2575e8850426664a90e7a84e25ea998",
-      "lineHash": "202fe297a9dffa7b8d22064e376352f70003022662c6c4b58247b9e3cce148fd",
-      "contextHash": "5f92893629272554ba627f30748bacbda7cf899a882390ef8091306f925698ca"
-    },
-    {
-      "file": "src/hooks/useEmployeesPage.ts",
-      "line": 88,
-      "column": 9,
-      "endLine": 88,
       "endColumn": 78,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 239) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
+      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 241) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
       "spanHash": "5dfc8c5331e4ab77ec00c0bcd86a1ab21a81928563a39d8d15d2135c5991fb36",
       "lineHash": "49b079c9fd81e95a559f8f14111685f2aace7d9dedc620c6bf33e30c1e853ec5",
-      "contextHash": "99ca06bcdd9003926faf91c396c406a3b513f6cb63ca75d01cb7d61cf3237234"
+      "contextHash": "e9e294e830ea8a784c5abcd4cda19cc3edf4c037c425e793042f115843894146"
     },
     {
       "file": "src/hooks/useFileTransfers.ts",
@@ -4770,9 +4466,9 @@
     },
     {
       "file": "src/lib/queryClient.ts",
-      "line": 334,
+      "line": 338,
       "column": 6,
-      "endLine": 334,
+      "endLine": 338,
       "endColumn": 9,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -5553,76 +5249,6 @@
       "contextHash": "b063b2b6b0a20e2bbaff9137051c2a5f8e173e6b7231a2ccc068353ee2453801"
     },
     {
-      "file": "src/pages/AdminTelemetriaPage.tsx",
-      "line": 11,
-      "column": 1,
-      "endLine": 11,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/components/ui/button`",
-      "spanHash": "3604c8182d5dd85cea19cb311b6e43809ec5f81f22f75016577b802f4561cd36",
-      "lineHash": "3604c8182d5dd85cea19cb311b6e43809ec5f81f22f75016577b802f4561cd36",
-      "contextHash": "e9f406ffffa08504dfc16f43a58c1939ae2e5419131708279fe06b683ac5394f"
-    },
-    {
-      "file": "src/pages/AdminTelemetriaPage.tsx",
-      "line": 14,
-      "column": 1,
-      "endLine": 14,
-      "endColumn": 85,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./admin/TelemetryComponents` import should occur before import of `@/components/ui/button`",
-      "spanHash": "d050c203d515ae5a4ea8fb6bdff616f0aed2c629e2728f2416377ee3629085ff",
-      "lineHash": "d050c203d515ae5a4ea8fb6bdff616f0aed2c629e2728f2416377ee3629085ff",
-      "contextHash": "0f40812b697fdf5475da3ad7e48eb4d114acfba3eeb9d251e94a6285ce231d8b"
-    },
-    {
-      "file": "src/pages/AdminTelemetriaPage.tsx",
-      "line": 15,
-      "column": 1,
-      "endLine": 15,
-      "endColumn": 57,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./admin/TelemetryTable` import should occur before import of `@/components/ui/button`",
-      "spanHash": "6cf9be8bd73e6813a2d06d9bc3e1a4fd5c816e93f23ec90406b4c9b52cefb745",
-      "lineHash": "6cf9be8bd73e6813a2d06d9bc3e1a4fd5c816e93f23ec90406b4c9b52cefb745",
-      "contextHash": "a9c5c6a643120f766b86f3a403e073d5ad568693fc39179fe772e862fc15e323"
-    },
-    {
-      "file": "src/pages/AdminTelemetriaPage.tsx",
-      "line": 7,
-      "column": 1,
-      "endLine": 7,
-      "endColumn": 50,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`@tanstack/react-query` import should occur before import of `@/components/ui/button`",
-      "spanHash": "f0e76d4ba66a812a877bf1363d57951896d9820eb721facbfd75e489763b1648",
-      "lineHash": "f0e76d4ba66a812a877bf1363d57951896d9820eb721facbfd75e489763b1648",
-      "contextHash": "b008c85c9a5e8a73256655d347e8e8323fea09ccef3102cfbd58dceb04bc628e"
-    },
-    {
-      "file": "src/pages/AdminTelemetriaPage.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 94,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/button`",
-      "spanHash": "6467f3e409af862ad745d94457458be7f51196426ba17afd511d2d01e61b08a9",
-      "lineHash": "6467f3e409af862ad745d94457458be7f51196426ba17afd511d2d01e61b08a9",
-      "contextHash": "3dd5660f46dfa8451c16d3c6e59547e6c4e2b6303e154786814b72a542781cc7"
-    },
-    {
       "file": "src/pages/AuditLogPage.tsx",
       "line": 119,
       "column": 26,
@@ -5803,90 +5429,6 @@
       "spanHash": "78bc88cdad89c82f3d125609dd747c9552cfb23c097fdeee6bd951cc5f114f78",
       "lineHash": "78bc88cdad89c82f3d125609dd747c9552cfb23c097fdeee6bd951cc5f114f78",
       "contextHash": "924ce91e44dce06682d1534b988aba7c46af432540aba20148ab74456e0d7225"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 700,
-      "column": 21,
-      "endLine": 700,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "8555900ed1cfc58eab39afbde900851447400a59f03274ebdb0215273077f478",
-      "contextHash": "6846c28a7e35145941e5ec9b989d35ca60a035f98c7b0d321afc26eeba4696bc"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 710,
-      "column": 21,
-      "endLine": 710,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "5c1fe95ceccf70ebc5d620668c67bd3dc3dffe99d03e3a6f64c1a554d1ec84bb",
-      "contextHash": "16b2f77047a8a4744da4ae932248f102a7c164a6d9a119bf537340d8e6eb939d"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 719,
-      "column": 21,
-      "endLine": 719,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "fe7f6bb354289ef1ad80fd50e967163140419048d6f0559a49b5d8e86a955f29",
-      "contextHash": "73df05749b2a906100914e09662d006524bcb5f4b77ba3fddfc93239e091932d"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 726,
-      "column": 21,
-      "endLine": 726,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "44169d7a2e8861af366c87d72047fa85a5131a1f15b624868dbd11724fe3ff47",
-      "contextHash": "a2e79e3d0efaf3b54d376032cd721c9df518a09dfbfb709c3b60d9925176ef3a"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 734,
-      "column": 21,
-      "endLine": 734,
-      "endColumn": 70,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "42e40cda9e8303c7f957e9fee64a8a58eb9d89b9f31cc9be317234056b0f709f",
-      "contextHash": "f5916f53cdb82205dc8fad02f0665404fa3d0637938cccb83e3068639c6776ef"
-    },
-    {
-      "file": "src/pages/ViolationsPage.tsx",
-      "line": 739,
-      "column": 23,
-      "endLine": 739,
-      "endColumn": 72,
-      "severity": 2,
-      "ruleId": "jsx-a11y/label-has-associated-control",
-      "messageId": null,
-      "message": "A form label must be associated with a control.",
-      "spanHash": "11712ca658d70f7d20238c51d15021b5665a0bbf332ecdee416482af429d4e0f",
-      "lineHash": "38eea3355f6f0b92ac3072b0eb021958ab95d845f43a8972ac9ef282abf8598f",
-      "contextHash": "67cb0d05e9ca9a3d1550d4bb99034b89652855f42e765bcf5f80bc5221adb6fb"
     },
     {
       "file": "src/test/auth.test.ts",

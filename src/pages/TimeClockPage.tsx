@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Clock, Play, Square, Users, Search, UserX } from "lucide-react";
+import { Clock, Play, Square, Users, Search, UserX, Loader2 } from "lucide-react";
 import { format, differenceInMinutes } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
@@ -174,10 +174,10 @@ function TimeClockPage() {
       );
       if (esError) throw esError;
     },
-    onSuccess: () => {
+    onSuccess: (_data, employeeId) => {
       queryClient.invalidateQueries({ queryKey: ["employee-status"] });
       queryClient.invalidateQueries({ queryKey: ["active-time-entries"] });
-      toast({ title: "Clock-in realizado com sucesso!" });
+      toast({ title: `Entrada registrada: ${nomeDoFuncionario(employeeId)}` });
     },
     onError: (err: Error) =>
       toast({ title: "Erro ao fazer clock-in", description: err.message, variant: "destructive" }),
@@ -214,7 +214,6 @@ function TimeClockPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["employee-status"] });
       queryClient.invalidateQueries({ queryKey: ["active-time-entries"] });
-      toast({ title: "Clock-out realizado com sucesso!" });
     },
     onError: (err: Error) =>
       toast({ title: "Erro ao fazer clock-out", description: err.message, variant: "destructive" }),
@@ -231,6 +230,9 @@ function TimeClockPage() {
       supabase.removeChannel(channel);
     };
   }, [queryClient]);
+
+  const nomeDoFuncionario = (employeeId: string): string =>
+    allEmployees.find((emp) => emp.id === employeeId)?.name ?? "funcionário";
 
   const employeesWithStatus = allEmployees.map((emp) => {
     const statusRow = statuses.find((s) => s.employee_id === emp.id);
@@ -402,21 +404,33 @@ function TimeClockPage() {
                         <Button
                           size="xs"
                           variant="outline"
-                          className="text-destructive hover:text-destructive"
+                          className="text-destructive hover:text-destructive gap-1"
                           onClick={() => clockOut.mutate(emp.id)}
+                          disabled={clockOut.isPending && clockOut.variables === emp.id}
                           aria-label={`Registrar saída de ${emp.name}`}
                         >
-                          <Square className="mr-1 h-3 w-3" aria-hidden="true" /> Saída
+                          {clockOut.isPending && clockOut.variables === emp.id ? (
+                            <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+                          ) : (
+                            <Square className="h-3 w-3" aria-hidden="true" />
+                          )}
+                          Saída
                         </Button>
                       ) : (
                         <Button
                           size="xs"
                           variant="outline"
-                          className="text-primary hover:text-primary"
+                          className="text-primary hover:text-primary gap-1"
                           onClick={() => clockIn.mutate(emp.id)}
+                          disabled={clockIn.isPending && clockIn.variables === emp.id}
                           aria-label={`Registrar entrada de ${emp.name}`}
                         >
-                          <Play className="mr-1 h-3 w-3" aria-hidden="true" /> Entrada
+                          {clockIn.isPending && clockIn.variables === emp.id ? (
+                            <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+                          ) : (
+                            <Play className="h-3 w-3" aria-hidden="true" />
+                          )}
+                          Entrada
                         </Button>
                       )}
                     </div>

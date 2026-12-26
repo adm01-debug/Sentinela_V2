@@ -13,7 +13,9 @@ import {
   Briefcase,
   X,
 } from "lucide-react";
-import { CreateFirstEmptyState } from "@/components/EmptyStates";
+import { TableEmptyState } from "@/components/EmptyStates";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -53,6 +55,10 @@ interface EmployeeTableProps {
   onDelete: (employee: EmployeeWithDetails) => void;
   onAssignDevice: (employee: EmployeeWithDetails) => void;
   onUnassignDevice: (employeeId: string, deviceId: string) => void;
+  isLoading?: boolean;
+  hasFilters?: boolean;
+  onCreate?: () => void;
+  onClearFilters?: () => void;
 }
 
 const deviceTypeIcons = {
@@ -71,6 +77,10 @@ function EmployeeTableComponent({
   onDelete,
   onAssignDevice,
   onUnassignDevice,
+  isLoading = false,
+  hasFilters = false,
+  onCreate,
+  onClearFilters,
 }: EmployeeTableProps) {
   const { t } = useTranslation();
   // Vinculo que a pessoa pediu para desfazer: so sai daqui apos a confirmacao.
@@ -310,13 +320,26 @@ function EmployeeTableComponent({
     [t, getTeamName, onAssignDevice, onEdit, onDelete]
   );
 
-  if (employees.length === 0) {
+  if (isLoading) {
     return (
-      <CreateFirstEmptyState
-        itemName="funcionário"
-        onCreate={() => {
-          /* handled by parent */
-        }}
+      <Card className="divide-y">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} className="px-4 py-2">
+            <Skeleton className="h-10 w-full" />
+          </div>
+        ))}
+      </Card>
+    );
+  }
+
+  if (employees.length === 0) {
+    // Com filtro ativo, o vazio significa "nada bate com a busca", nao "sem cadastros".
+    return (
+      <TableEmptyState
+        hasFilters={hasFilters}
+        onClearFilters={onClearFilters}
+        onCreate={onCreate}
+        createLabel="Criar funcionário"
         size="lg"
       />
     );

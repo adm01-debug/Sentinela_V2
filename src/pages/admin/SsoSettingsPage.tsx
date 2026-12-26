@@ -14,6 +14,16 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -101,6 +111,13 @@ export default function SsoSettingsPage() {
   const [tokenLabel, setTokenLabel] = useState("");
   const [novoToken, setNovoToken] = useState<string | null>(null);
   const [copiado, setCopiado] = useState<string | null>(null);
+  const [confirmar, setConfirmar] = useState<{
+    tipo: "provedor" | "token" | "mapeamento";
+    id: string;
+    titulo: string;
+    descricao: string;
+    rotulo: string;
+  } | null>(null);
   const [mappingDraft, setMappingDraft] = useState({
     providerId: "",
     idpGroup: "",
@@ -297,7 +314,16 @@ export default function SsoSettingsPage() {
                         size="sm"
                         variant="ghost"
                         className="text-destructive"
-                        onClick={() => removeProvider.mutate(provider.id)}
+                        onClick={() =>
+                          setConfirmar({
+                            tipo: "provedor",
+                            id: provider.id,
+                            titulo: `Excluir provedor ${provider.name}?`,
+                            descricao:
+                              "O provedor deixa de aparecer na tela e as regras de grupo ligadas a ele param de valer. Quem entrava por ele perde o acesso pelo SSO.",
+                            rotulo: "Excluir",
+                          })
+                        }
                         disabled={removeProvider.isPending}
                       >
                         <Trash2 className="mr-1 h-4 w-4" /> Remover
@@ -415,7 +441,16 @@ export default function SsoSettingsPage() {
                           size="sm"
                           variant="ghost"
                           className="text-destructive"
-                          onClick={() => revokeToken.mutate(token.id)}
+                          onClick={() =>
+                            setConfirmar({
+                              tipo: "token",
+                              id: token.id,
+                              titulo: `Revogar o token ${token.label}?`,
+                              descricao:
+                                "Qualquer sistema que use este token para acessar a API para de funcionar imediatamente. O token não pode ser reativado; é preciso gerar outro.",
+                              rotulo: "Revogar",
+                            })
+                          }
                           disabled={revokeToken.isPending}
                         >
                           Revogar
@@ -544,7 +579,15 @@ export default function SsoSettingsPage() {
                         size="sm"
                         variant="ghost"
                         className="text-destructive"
-                        onClick={() => removeMapping.mutate(mapping.id)}
+                        onClick={() =>
+                          setConfirmar({
+                            tipo: "mapeamento",
+                            id: mapping.id,
+                            titulo: `Excluir o mapeamento do grupo ${mapping.idp_group}?`,
+                            descricao: `Quem pertencer a este grupo no provedor deixa de receber o papel ${mapping.app_role} ao entrar pelo SSO.`,
+                            rotulo: "Excluir",
+                          })
+                        }
                         disabled={removeMapping.isPending}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -718,6 +761,35 @@ export default function SsoSettingsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <AlertDialog
+        open={confirmar !== null}
+        onOpenChange={(aberto) => {
+          if (!aberto) setConfirmar(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{confirmar?.titulo}</AlertDialogTitle>
+            <AlertDialogDescription>{confirmar?.descricao}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (!confirmar) return;
+                if (confirmar.tipo === "provedor") removeProvider.mutate(confirmar.id);
+                else if (confirmar.tipo === "token") revokeToken.mutate(confirmar.id);
+                else removeMapping.mutate(confirmar.id);
+                setConfirmar(null);
+              }}
+            >
+              {confirmar?.rotulo}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

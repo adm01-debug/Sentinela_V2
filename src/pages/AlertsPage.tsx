@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { BarChart3 } from "lucide-react";
+import { BarChart3, Loader2 } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -20,18 +20,43 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { DataError } from "@/components/ui/DataState";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useChartColors } from "@/hooks/useChartColors";
 import { SEVERITY_CHART_KEY, normalizeSeverity, severityLabel } from "@/lib/severity";
 
 export const AlertsPage = () => {
   const { t } = useTranslation();
   const [filters, setFilters] = useState<{ severity?: string; acknowledged?: boolean }>({});
-  const { data: alerts, isLoading } = useAlerts(filters);
+  const [confirmarTodos, setConfirmarTodos] = useState(false);
+  const [reconhecendoId, setReconhecendoId] = useState<string | null>(null);
+  const { data: alerts, isLoading, isError, error, refetch } = useAlerts(filters);
   const acknowledgeAlert = useAcknowledgeAlert();
   const acknowledgeAll = useAcknowledgeAllAlerts();
   const colors = useChartColors();
 
   const alertsList = useMemo(() => alerts?.data ?? [], [alerts]);
+  const temFiltro = filters.severity !== undefined || filters.acknowledged !== undefined;
+  const limparFiltros = () => setFilters({});
+
+  const reconhecerUm = (id: string) => {
+    setReconhecendoId(id);
+    acknowledgeAlert.mutate(id, { onSettled: () => setReconhecendoId(null) });
+  };
+
+  const reconhecerTodos = () => {
+    setConfirmarTodos(false);
+    acknowledgeAll.mutate();
+  };
   const unacknowledgedCount =
     alertsList.filter((a: { acknowledged?: boolean }) => !a.acknowledged).length || 0;
 
@@ -74,14 +99,31 @@ export const AlertsPage = () => {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => acknowledgeAll.mutate()}
-              className="h-9"
+              onClick={() => setConfirmarTodos(true)}
+              disabled={acknowledgeAll.isPending}
+              className="h-9 gap-2"
             >
+              {acknowledgeAll.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               Reconhecer Todos ({unacknowledgedCount})
             </Button>
           )
         }
       />
+
+      <AlertDialog open={confirmarTodos} onOpenChange={setConfirmarTodos}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Reconhecer todos os alertas pendentes?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Inclui os que nao aparecem nesta lista. Nao da para desfazer.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={reconhecerTodos}>Reconhecer todos</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Charts — recolhidos para a lista de alertas caber na primeira tela */}
       {alertsList.length > 0 && (
@@ -187,11 +229,22 @@ export const AlertsPage = () => {
       )}
 
       <AlertFilters filters={filters} onChange={setFilters} />
-      <AlertList
-        alerts={alertsList}
-        isLoading={isLoading}
-        onAcknowledge={(id) => acknowledgeAlert.mutate(id)}
-      />
+      {isError ? (
+        <DataError
+          title="Não foi possível carregar os alertas"
+          description={error instanceof Error ? error.message : undefined}
+          onRetry={() => void refetch()}
+        />
+      ) : (
+        <AlertList
+          alerts={alertsList}
+          isLoading={isLoading}
+          onAcknowledge={reconhecerUm}
+          acknowledgingId={reconhecendoId}
+          filtered={temFiltro}
+          onClearFilters={limparFiltros}
+        />
+      )}
     </div>
   );
 };
