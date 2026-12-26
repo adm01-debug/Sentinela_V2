@@ -141,7 +141,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
 - [ ] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
 - [ ] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
-- [ ] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
+- [x] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
 - [ ] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
 - [ ] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
 - [ ] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
@@ -1356,7 +1356,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'p-6 space-y-6|text-3xl|Filtros Avançados|size="icon"' src/pages/GeofenceViolationsPage.tsx` deve dar 0 (hoje 6). Em 1366×768 aparecem pelo menos 8 linhas de até 41 px, também com nomes e endereços longos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [ ]
+- Status: [x]
 
 ### E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha
 

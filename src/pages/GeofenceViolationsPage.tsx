@@ -1,68 +1,70 @@
-import { useState } from 'react';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
-} from '@/components/ui/table';
-import { 
-  Search, 
-  MapPin, 
-  Smartphone, 
-  Calendar as CalendarIcon, 
-  Filter, 
+import { useState } from "react";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import {
+  Search,
+  MapPin,
+  Smartphone,
+  Calendar as CalendarIcon,
   Download,
   AlertTriangle,
-  ExternalLink
-} from 'lucide-react';
-import { useGeofenceViolations } from '@/hooks/useGeofenceViolations';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
-import { DateRangePicker } from '@/components/DateRangePicker';
-import { Skeleton } from '@/components/ui/skeleton';
-import { EmptyState } from '@/components/EmptyState';
-import { generateGeofencePDFReport } from '@/utils/geofenceReport';
-import { useToast } from '@/hooks/use-toast';
+  ExternalLink,
+} from "lucide-react";
+import { DateRangePicker } from "@/components/DateRangePicker";
+import { EmptyState } from "@/components/EmptyState";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { useToast } from "@/hooks/use-toast";
+import { useGeofenceViolations } from "@/hooks/useGeofenceViolations";
+import { generateGeofencePDFReport } from "@/utils/geofenceReport";
 
 export default function GeofenceViolationsPage() {
   const { toast } = useToast();
-  const [employeeFilter, setEmployeeFilter] = useState('');
-  const [deviceFilter, setDeviceFilter] = useState('');
+  const [employeeFilter, setEmployeeFilter] = useState("");
+  const [deviceFilter, setDeviceFilter] = useState("");
   const [dateRange, setDateRange] = useState<{ from: Date | undefined; to: Date | undefined }>({
     from: undefined,
-    to: undefined
+    to: undefined,
   });
 
   const { data: violations = [], isLoading } = useGeofenceViolations({
     employeeName: employeeFilter || undefined,
     device: deviceFilter || undefined,
     startDate: dateRange.from?.toISOString(),
-    endDate: dateRange.to?.toISOString()
+    endDate: dateRange.to?.toISOString(),
   });
 
   const handleExport = () => {
     if (violations.length === 0) {
-      toast({ title: 'Sem dados para exportar', variant: 'destructive' });
+      toast({ title: "Sem dados para exportar", variant: "destructive" });
       return;
     }
-    
-    const period = dateRange.from ? 
-      `${format(dateRange.from, 'MMMM yyyy', { locale: ptBR })}` : 
-      'Geral';
-      
-    generateGeofencePDFReport(violations as unknown as Parameters<typeof generateGeofencePDFReport>[0], period);
-    toast({ title: 'Relatório PDF gerado com sucesso!' });
+
+    const period = dateRange.from
+      ? `${format(dateRange.from, "MMMM yyyy", { locale: ptBR })}`
+      : "Geral";
+
+    generateGeofencePDFReport(
+      violations as unknown as Parameters<typeof generateGeofencePDFReport>[0],
+      period
+    );
+    toast({ title: "Relatório PDF gerado com sucesso!" });
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-3">
       <PageHeader
         title="Alertas de Geofencing"
         description="Monitoramento em tempo real de violações de cercas geográficas"
@@ -75,91 +77,74 @@ export default function GeofenceViolationsPage() {
         }
       />
 
-      {/* Stats Summary */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-destructive" />
-              <span className="text-sm font-medium text-muted-foreground">Total de Violações</span>
-            </div>
-            <p className="text-3xl font-bold mt-2">{violations.length}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-2">
-              <Smartphone className="h-5 w-5 text-primary" />
-              <span className="text-sm font-medium text-muted-foreground">Dispositivos Ativos</span>
-            </div>
-            <p className="text-3xl font-bold mt-2">
-              {new Set(violations.map(v => v.device)).size}
+      {/* Indicadores em faixa: numero e legenda lado a lado, 72 px de altura */}
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+        <div className="bg-card flex items-center gap-3 rounded-lg border p-3">
+          <AlertTriangle className="text-destructive h-5 w-5 shrink-0" />
+          <div className="min-w-0">
+            <p className="text-2xl leading-7 font-semibold tabular-nums">{violations.length}</p>
+            <p className="text-muted-foreground truncate text-xs">Total de Violações</p>
+          </div>
+        </div>
+        <div className="bg-card flex items-center gap-3 rounded-lg border p-3">
+          <Smartphone className="text-primary h-5 w-5 shrink-0" />
+          <div className="min-w-0">
+            <p className="text-2xl leading-7 font-semibold tabular-nums">
+              {new Set(violations.map((v) => v.device)).size}
             </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-2">
-              <MapPin className="h-5 w-5 text-warning" />
-              <span className="text-sm font-medium text-muted-foreground">Zonas com Ocorrências</span>
-            </div>
-            <p className="text-3xl font-bold mt-2">
-              {new Set(violations.map(v => v.nearest_geofence_id)).size}
+            <p className="text-muted-foreground truncate text-xs">Dispositivos Ativos</p>
+          </div>
+        </div>
+        <div className="bg-card flex items-center gap-3 rounded-lg border p-3">
+          <MapPin className="text-warning h-5 w-5 shrink-0" />
+          <div className="min-w-0">
+            <p className="text-2xl leading-7 font-semibold tabular-nums">
+              {new Set(violations.map((v) => v.nearest_geofence_id)).size}
             </p>
-          </CardContent>
-        </Card>
+            <p className="text-muted-foreground truncate text-xs">Zonas com Ocorrências</p>
+          </div>
+        </div>
       </div>
 
-      {/* Filters */}
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-medium flex items-center gap-2">
-            <Filter className="h-4 w-4" />
-            Filtros Avançados
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="space-y-2">
-              <label className="text-xs font-medium text-muted-foreground">Colaborador</label>
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Nome do colaborador..."
-                  className="pl-8"
-                  value={employeeFilter}
-                  onChange={(e) => setEmployeeFilter(e.target.value)}
-                />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <label className="text-xs font-medium text-muted-foreground">Dispositivo</label>
-              <div className="relative">
-                <Smartphone className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Modelo ou ID do dispositivo..."
-                  className="pl-8"
-                  value={deviceFilter}
-                  onChange={(e) => setDeviceFilter(e.target.value)}
-                />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <label className="text-xs font-medium text-muted-foreground">Período</label>
-              <DateRangePicker
-                value={dateRange.from && dateRange.to ? { from: dateRange.from, to: dateRange.to } : undefined}
-                onChange={(range) => setDateRange({ from: range?.from, to: range?.to })}
-              />
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Filtros em uma linha, sem cartao: o rotulo vive no aria-label */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative">
+          <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
+          <Input
+            placeholder="Colaborador"
+            aria-label="Colaborador"
+            className="h-9 w-[200px] pl-8"
+            value={employeeFilter}
+            onChange={(e) => setEmployeeFilter(e.target.value)}
+          />
+        </div>
+        <div className="relative">
+          <Smartphone className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
+          <Input
+            placeholder="Dispositivo"
+            aria-label="Dispositivo"
+            className="h-9 w-[200px] pl-8"
+            value={deviceFilter}
+            onChange={(e) => setDeviceFilter(e.target.value)}
+          />
+        </div>
+        <div className="w-[220px]">
+          <DateRangePicker
+            value={
+              dateRange.from && dateRange.to
+                ? { from: dateRange.from, to: dateRange.to }
+                : undefined
+            }
+            onChange={(range) => setDateRange({ from: range?.from, to: range?.to })}
+          />
+        </div>
+      </div>
 
       {/* Violations Table */}
       <Card>
         <CardContent className="p-0">
           {isLoading ? (
-            <div className="p-8 space-y-4">
+            <div className="space-y-4 p-8">
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
@@ -191,38 +176,50 @@ export default function GeofenceViolationsPage() {
                     <TableRow key={violation.id}>
                       <TableCell className="whitespace-nowrap">
                         <div className="flex items-center gap-2">
-                          <CalendarIcon className="h-3 w-3 text-muted-foreground" />
-                          {format(new Date(violation.created_at), "dd/MM/yy HH:mm", { locale: ptBR })}
+                          <CalendarIcon className="text-muted-foreground h-3 w-3" />
+                          {format(new Date(violation.created_at), "dd/MM/yy HH:mm", {
+                            locale: ptBR,
+                          })}
                         </div>
                       </TableCell>
-                      <TableCell className="font-medium">{violation.employee_name}</TableCell>
-                      <TableCell>{violation.device}</TableCell>
+                      <TableCell
+                        className="max-w-[200px] truncate font-medium"
+                        title={violation.employee_name}
+                      >
+                        {violation.employee_name}
+                      </TableCell>
+                      <TableCell className="max-w-[200px] truncate" title={violation.device}>
+                        {violation.device}
+                      </TableCell>
                       <TableCell>
                         <div className="max-w-[200px] truncate" title={violation.detected_address}>
-                          {violation.detected_address || 'Endereço não detectado'}
+                          {violation.detected_address || "Endereço não detectado"}
                         </div>
                       </TableCell>
-                      <TableCell>
-                        <Badge variant="outline" className="font-mono">
-                          {violation.distance_meters}m
-                        </Badge>
+                      <TableCell className="text-right tabular-nums">
+                        {violation.distance_meters}m
                       </TableCell>
                       <TableCell>
-                        <Badge variant={violation.action_taken === 'blocked' ? 'destructive' : 'secondary'}>
-                          {violation.action_taken === 'blocked' ? 'Bloqueado' : 'Notificado'}
+                        <Badge
+                          variant={
+                            violation.action_taken === "blocked" ? "destructive" : "secondary"
+                          }
+                        >
+                          {violation.action_taken === "blocked" ? "Bloqueado" : "Notificado"}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
                         <Button
                           variant="ghost"
-                          size="icon"
+                          size="icon-sm"
+                          aria-label="Ver no mapa"
                           title="Ver no Mapa"
                           disabled={!violation.latitude || !violation.longitude}
                           onClick={() =>
                             window.open(
                               `https://www.google.com/maps?q=${violation.latitude},${violation.longitude}`,
                               "_blank",
-                              "noopener,noreferrer",
+                              "noopener,noreferrer"
                             )
                           }
                         >

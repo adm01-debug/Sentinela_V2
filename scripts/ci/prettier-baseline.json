@@ -482,7 +482,6 @@
     "src/pages/dev/LiveViewSimulatorPage.tsx",
     "src/pages/dev/VerifyReportSimulatorPage.tsx",
     "src/pages/EmployeeCreatePage.tsx",
-    "src/pages/GeofenceViolationsPage.tsx",
     "src/pages/HoursTrackingPage.tsx",
     "src/pages/IntegrationSettingsPage.tsx",
     "src/pages/IntegrationsPage.tsx",
