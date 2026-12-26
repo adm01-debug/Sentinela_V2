@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle, Search, Calendar } from 'lucide-react';
+import { CheckCircle, Search, Calendar, Loader2 } from 'lucide-react';
 import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, subWeeks } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { supabase } from '@/integrations/supabase/client';
@@ -113,6 +113,9 @@ function TimesheetsPage() {
       queryClient.invalidateQueries({ queryKey: ['timesheets'] });
       toast({ title: 'Folha de ponto aprovada!' });
     },
+    onError: (error: Error) => {
+      toast({ title: 'Erro ao aprovar folha', description: error.message, variant: 'destructive' });
+    },
   });
 
   const filtered = timesheets.filter((ts) => {
@@ -209,8 +212,19 @@ function TimesheetsPage() {
                     <TableCell><Badge variant={stCfg.variant}>{stCfg.label}</Badge></TableCell>
                     <TableCell className="text-right">
                       {ts.status === 'pending' && (
-                        <Button size="sm" variant="outline" onClick={() => approveTimesheet.mutate(ts.id)}>
-                          <CheckCircle className="h-4 w-4 mr-1" /> Aprovar
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => approveTimesheet.mutate(ts.id)}
+                          disabled={approveTimesheet.isPending && approveTimesheet.variables === ts.id}
+                          className="gap-1"
+                        >
+                          {approveTimesheet.isPending && approveTimesheet.variables === ts.id ? (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <CheckCircle className="h-4 w-4" />
+                          )}
+                          Aprovar
                         </Button>
                       )}
                     </TableCell>

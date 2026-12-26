@@ -8,6 +8,7 @@ import {
   Search,
   CheckCircle,
   XCircle,
+  Loader2,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -88,6 +89,10 @@ export default function WorkSchedulesPage() {
     handleRemoveAssignment,
     handleApproveOvertime,
     handleRejectOvertime,
+    isReviewingOvertime,
+    overtimeUnderReview,
+    isSavingSchedule,
+    isAssigningSchedule,
     openCreateScheduleDialog,
     openEditScheduleDialog,
     openDeleteDialog,
@@ -339,13 +344,28 @@ export default function WorkSchedulesPage() {
                     <Button
                       variant="outline"
                       size="sm"
+                      className="gap-1"
                       onClick={() => handleRejectOvertime(req.id)}
+                      disabled={isReviewingOvertime}
                     >
-                      <XCircle className="mr-1 h-3 w-3" />
+                      {isReviewingOvertime && overtimeUnderReview === req.id ? (
+                        <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <XCircle className="h-3 w-3" aria-hidden="true" />
+                      )}
                       Rejeitar
                     </Button>
-                    <Button size="sm" onClick={() => handleApproveOvertime(req.id)}>
-                      <CheckCircle className="mr-1 h-3 w-3" />
+                    <Button
+                      size="sm"
+                      className="gap-1"
+                      onClick={() => handleApproveOvertime(req.id)}
+                      disabled={isReviewingOvertime}
+                    >
+                      {isReviewingOvertime && overtimeUnderReview === req.id ? (
+                        <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <CheckCircle className="h-3 w-3" aria-hidden="true" />
+                      )}
                       Aprovar
                     </Button>
                   </div>
@@ -442,8 +462,9 @@ export default function WorkSchedulesPage() {
             </Button>
             <Button
               onClick={selectedSchedule ? handleUpdateSchedule : handleCreateSchedule}
-              disabled={!scheduleForm.name}
+              disabled={!scheduleForm.name || isSavingSchedule}
             >
+              {isSavingSchedule && <Loader2 className="mr-1 h-4 w-4 animate-spin" />}
               {selectedSchedule ? "Atualizar" : "Criar"}
             </Button>
           </DialogFooter>
@@ -510,8 +531,9 @@ export default function WorkSchedulesPage() {
             </Button>
             <Button
               onClick={handleAssignSchedule}
-              disabled={!assignForm.employee_id || !assignForm.schedule_id}
+              disabled={!assignForm.employee_id || !assignForm.schedule_id || isAssigningSchedule}
             >
+              {isAssigningSchedule && <Loader2 className="mr-1 h-4 w-4 animate-spin" />}
               Atribuir
             </Button>
           </DialogFooter>
@@ -529,7 +551,9 @@ export default function WorkSchedulesPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteSchedule}>Excluir</AlertDialogAction>
+            <AlertDialogAction onClick={handleDeleteSchedule} disabled={isDeletingSchedule}>
+              Excluir
+            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
