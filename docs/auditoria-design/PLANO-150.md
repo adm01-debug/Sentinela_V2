@@ -147,7 +147,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
 - [ ] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
 - [ ] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
-- [ ] E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital (M/P)
+- [x] E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital (M/P)
 - [ ] E087 — Fechar os buracos dos quadros de baixo do Dashboard (M/P)
 - [ ] E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu (M/M)
 
@@ -1440,7 +1440,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'text-3xl|variant="destructive"|truncate">\{emp\.name\}' src/pages/TimeClockPage.tsx` → 0 (hoje 3). Em /time-clock a 1366: h1 com 22 px, botões Entrada e Saída com 32 px, nome de 80 caracteres cortado com dica. No celular os botões também ficam com 32 px, como a E142 define para botão de linha.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E054
-- Status: [ ]
+- Status: [x]
 
 ### E087 — Fechar os buracos dos quadros de baixo do Dashboard
 
