@@ -107,7 +107,6 @@ export default function CoachingNudgesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-            showBackButton={false}
         title="Coaching e nudges"
         description="Sinais de desgaste, foco e risco de saida viram um empurrao curto com o que fazer nas proximas 24h."
         actions={

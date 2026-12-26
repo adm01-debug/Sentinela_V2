@@ -121,7 +121,6 @@ export default function MobileMonitoringPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-            showBackButton={false}
         title="Monitoramento Mobile"
         description="Aparelhos com o app instalado, última localização conhecida e atividades registradas pelo mobile-collector."
         actions={

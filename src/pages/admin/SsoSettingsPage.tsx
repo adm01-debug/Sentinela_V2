@@ -195,7 +195,6 @@ export default function SsoSettingsPage() {
   return (
     <div className="space-y-6 p-6">
       <PageHeader
-            showBackButton={false}
         title="SSO e Provisionamento (SAML / OIDC / SCIM)"
         description="Login federado pelo IdP do cliente e criação automática de contas pelo SCIM 2.0."
       />

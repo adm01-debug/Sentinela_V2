@@ -67,7 +67,6 @@ export default function FeatureFlagsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-            showBackButton={false}
         title="Feature Flags"
         description="Ligue e desligue recursos por empresa sem deploy. Cada flag é lida pelo nome (snake_case) direto do banco."
         actions={

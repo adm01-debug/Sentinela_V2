@@ -152,7 +152,7 @@ export default function SIEMPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-            showBackButton={false}
+          showBackButton={false}
         title="Conectores SIEM"
         description="Envio dos eventos de segurança para Splunk, Sentinel, syslog CEF ou webhook, com fila e histórico de entrega."
         actions={

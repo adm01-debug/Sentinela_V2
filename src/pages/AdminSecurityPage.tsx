@@ -22,7 +22,7 @@ export default function AdminSecurityPage() {
     <div className="space-y-6">
       <PageHeader
         title="Segurança"
-        description="Score de seguranca, MFA, dispositivos confiaveis, sessoes, IPs bloqueados, geolocalizacao e aprovacao de redefinicao de senha."
+        description="Score de segurança, MFA, dispositivos confiáveis, sessões, IPs bloqueados, geolocalização e aprovação de redefinição de senha."
         showBackButton={false}
       />
 

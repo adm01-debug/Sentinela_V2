@@ -75,7 +75,6 @@ export default function DisputeMetricsPage() {
   return (
     <PageLayout>
       <PageHeader
-            showBackButton={false}
         title="Métricas de Contestação (SLA)"
         description={`Acompanhamento do SLA de ${DISPUTE_SLA_HOURS}h para julgamento formal de contestações LGPD.`}
         actions={

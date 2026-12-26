@@ -530,7 +530,6 @@ export default function IntegrationsHealthPage() {
   return (
     <PageLayout>
       <PageHeader
-            showBackButton={false}
         title="Saúde de Integrações"
         description="Status em tempo real dos canais de notificação e de todas as funções publicadas: Slack, WhatsApp, FCM/Push Mobile, funções essenciais e o catálogo completo."
       />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,7 +17,6 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
 import { Shield, Plus, Loader2 } from 'lucide-react';
-import { PageHeader } from '@/components/layout/PageHeader';
 
 interface Classifier {
   id: string;
@@ -184,13 +184,13 @@ export default function DLPPoliciesPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="DLP ? Pol?ticas"
-        description="Inspe??o de dados sens?veis em clipboard e screenshots no agente desktop."
-        showBackButton={false}
-      />
+      <header className="flex items-start justify-between gap-4">
+        <PageHeader
+          title="DLP — Políticas"
+          description="Inspeção de dados sensíveis em clipboard e screenshots no agente desktop."
+          showBackButton={false}
+        />
 
-      <div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button>
@@ -311,7 +311,7 @@ export default function DLPPoliciesPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
-      </div>
+      </header>
 
       <Card>
         <CardHeader>

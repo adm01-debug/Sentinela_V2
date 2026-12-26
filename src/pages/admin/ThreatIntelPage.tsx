@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { PageHeader } from '@/components/layout/PageHeader';
 import { AlertTriangle, Check, Copy, Network, RefreshCw, Share2, ShieldOff } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -137,11 +137,17 @@ export default function ThreatIntelPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Inteligência de Ameaças (STIX/TAXII)"
-        description="As violações de compliance viram indicadores no formato que SIEM, MISP e EDR já leem. O nome do colaborador nunca sai: só o ativo observado (IP ou máquina)."
-        showBackButton={false}
-      />
+      <div>
+        <PageHeader
+          title="Inteligência de Ameaças (STIX/TAXII)"
+          showBackButton={false}
+          className="mb-1"
+        />
+        <p className="text-muted-foreground text-sm">
+          As violações de compliance viram indicadores no formato que SIEM, MISP e EDR já leem. O
+          nome do colaborador nunca sai: só o ativo observado (IP ou máquina).
+        </p>
+      </div>
 
       <Tabs defaultValue="painel">
         <TabsList>

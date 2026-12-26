@@ -113,7 +113,6 @@ export default function BenchmarkingPage() {
   return (
     <div className="space-y-6 p-6">
       <PageHeader
-            showBackButton={false}
         title="Benchmarking entre setores"
         description="Produtividade normalizada por headcount e jornada. Índice 1,00 = média da empresa."
         actions={

@@ -68,7 +68,6 @@ export default function MonitoringPoliciesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-            showBackButton={false}
         title="Politicas de monitoramento"
         description="Define o que e coletado dos aparelhos: capturas de tela, aplicativos, sites, localizacao e deteccao de inatividade."
         actions={

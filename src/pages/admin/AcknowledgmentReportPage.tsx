@@ -86,7 +86,6 @@ export default function AcknowledgmentReportPage() {
   return (
     <PageLayout>
       <PageHeader
-            showBackButton={false}
         title="Relatório de Ciência LGPD"
         description="Taxa de reconhecimento das violações por colaborador com trilha assinada."
       />

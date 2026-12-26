@@ -71,7 +71,7 @@ export default function KeystrokeDetailsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-            showBackButton={false}
+          showBackButton={false}
         title="Detalhe de Digitação"
         description="Teclas individuais enviadas pelo agente no período selecionado. Registros de campos sensíveis aparecem mascarados."
         actions={

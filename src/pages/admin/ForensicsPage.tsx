@@ -322,8 +322,7 @@ export default function ForensicsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Investigação Forense"
-        description="Envelope auditavel sobre a trilha imutavel e o caso que agrupa os eventos de um incidente sob um responsavel e um prazo. O hash e calculado pelo banco a partir dos registros reais — quem recebe o pacote consegue reconferir sem acesso ao sistema."
+        title="Investigacao Forense"
         showBackButton={false}
       />
 

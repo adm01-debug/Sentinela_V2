@@ -106,7 +106,6 @@ export default function ProcessMiningPage() {
   return (
     <div className="space-y-6 p-6">
       <PageHeader
-            showBackButton={false}
         title="Mineração de Processos e ROI"
         description="Caminho real de cada incidente, do alerta à resolução, e o tempo de gestão que o processo devolve."
         actions={

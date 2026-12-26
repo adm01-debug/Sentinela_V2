@@ -130,7 +130,6 @@ export default function IceDiagnosticsPage() {
   return (
     <PageLayout>
       <PageHeader
-            showBackButton={false}
         title="Diagnóstico STUN / TURN"
         description="Valida a conectividade dos servidores usados pela visualização remota (Live View) via WebRTC."
         actions={

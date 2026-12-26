@@ -63,34 +63,11 @@ export const UEBADashboardPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <PageHeader
-            title="UEBA ? An?lise Comportamental"
-            description="Detec??o de anomalias com Half-Space Trees + Z-score multi-feature"
-            showBackButton={false}
-          />
-          <div className="flex gap-2">
-            <Button
-              onClick={handleRecalculate}
-              disabled={recalculating}
-              variant="outline"
-              size="sm"
-              className="gap-2"
-            >
-              <RefreshCw className={`h-4 w-4 ${recalculating ? "animate-spin" : ""}`} />
-              Recalcular
-            </Button>
-            <Button
-              onClick={() => navigate("/admin/ueba/settings")}
-              variant="outline"
-              size="sm"
-              className="gap-2"
-            >
-              <Settings className="h-4 w-4" />
-              Configurações
-            </Button>
-          </div>
-        </div>
+        <PageHeader
+          title="UEBA — Análise Comportamental"
+          description="Detecção de anomalias com Half-Space Trees + Z-score multi-feature"
+          showBackButton={false}
+        />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {RISK_LEVEL_ORDER.map((lvl) => {

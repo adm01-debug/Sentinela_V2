@@ -47,7 +47,6 @@ export default function ScreenCapturePrivacyPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-            showBackButton={false}
         title="Privacidade das Capturas"
         description="Controla se o agente redige regioes sensiveis antes de enviar a captura de tela."
       />

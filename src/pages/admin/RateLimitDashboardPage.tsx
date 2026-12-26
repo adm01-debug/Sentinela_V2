@@ -279,7 +279,6 @@ export default function RateLimitDashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-            showBackButton={false}
         title="Rate Limiting"
         description="Volume de requisicoes por identificador e os limites aplicados por endpoint nas edge functions."
         actions={

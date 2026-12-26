@@ -198,7 +198,6 @@ export default function MessageTemplatesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-            showBackButton={false}
         title="Modelos de Mensagem"
         description="Textos usados nos avisos automaticos por WhatsApp, e-mail, SMS e push. Variaveis entre chaves duplas sao preenchidas no envio."
         actions={

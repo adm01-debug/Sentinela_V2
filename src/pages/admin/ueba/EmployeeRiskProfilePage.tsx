@@ -1,26 +1,17 @@
-import { useParams, useNavigate } from "react-router-dom";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { PageTransition } from "@/components/PageTransition";
-import { RiskScoreBadge } from "@/components/ueba/RiskScoreBadge";
-import { useRiskScores } from "@/hooks/useRiskScores";
-import { useBehavioralBaseline } from "@/hooks/useBehavioralBaseline";
-import { useMitreTechniques } from "@/hooks/useMitreTechniques";
-import { ArrowLeft, ExternalLink, Activity, Target } from "lucide-react";
-import { useChartColors } from "@/hooks/useChartColors";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  ReferenceLine,
-} from "recharts";
-import { format } from "date-fns";
+import { useParams, useNavigate } from 'react-router-dom';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { PageTransition } from '@/components/PageTransition';
+import { RiskScoreBadge } from '@/components/ueba/RiskScoreBadge';
+import { useRiskScores } from '@/hooks/useRiskScores';
+import { useBehavioralBaseline } from '@/hooks/useBehavioralBaseline';
+import { useMitreTechniques } from '@/hooks/useMitreTechniques';
+import { ArrowLeft, ExternalLink, Activity, Target } from 'lucide-react';
+import { useChartColors } from '@/hooks/useChartColors';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
+import { format } from 'date-fns';
 
 export const EmployeeRiskProfilePage = () => {
   const { employeeId } = useParams<{ employeeId: string }>();
@@ -32,7 +23,7 @@ export const EmployeeRiskProfilePage = () => {
 
   const latest = scores[0];
   const timeline = [...scores].reverse().map((s) => ({
-    date: format(new Date(s.calculated_at), "MM/dd HH:mm"),
+    date: format(new Date(s.calculated_at), 'MM/dd HH:mm'),
     score: s.score,
   }));
 
@@ -43,15 +34,12 @@ export const EmployeeRiskProfilePage = () => {
     <PageTransition>
       <div className="space-y-6">
         <PageHeader
-            showBackButton={false}
           title="Perfil de Risco"
-          description="An?lise comportamental detalhada"
-          backFallback="/admin/ueba"
+          description="Análise comportamental detalhada"
           actions={
-            latest ? (
-              <RiskScoreBadge score={latest.score} level={latest.level} size="lg" />
-            ) : undefined
+            latest ? <RiskScoreBadge score={latest.score} level={latest.level} size="lg" /> : undefined,
           }
+          backFallback="/admin/ueba"
         />
 
         <Card>
@@ -64,42 +52,26 @@ export const EmployeeRiskProfilePage = () => {
           <CardContent>
             <div className="h-[260px]">
               {loading ? (
-                <div className="text-muted-foreground py-12 text-center text-sm">Carregando...</div>
+                <div className="text-center py-12 text-sm text-muted-foreground">Carregando...</div>
               ) : timeline.length === 0 ? (
-                <div className="text-muted-foreground py-12 text-center text-sm">
-                  Sem histórico de scores
-                </div>
+                <div className="text-center py-12 text-sm text-muted-foreground">Sem histórico de scores</div>
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={timeline} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                    <XAxis
-                      dataKey="date"
-                      tick={{ fill: colors.muted, fontSize: 10 }}
-                      stroke={colors.border}
-                    />
-                    <YAxis
-                      domain={[0, 100]}
-                      tick={{ fill: colors.muted, fontSize: 11 }}
-                      stroke={colors.border}
-                    />
+                    <XAxis dataKey="date" tick={{ fill: colors.muted, fontSize: 10 }} stroke={colors.border} />
+                    <YAxis domain={[0, 100]} tick={{ fill: colors.muted, fontSize: 11 }} stroke={colors.border} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "hsl(var(--card))",
-                        border: "1px solid hsl(var(--border))",
-                        borderRadius: "8px",
+                        backgroundColor: 'hsl(var(--card))',
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: '8px',
                       }}
                     />
                     <ReferenceLine y={26} stroke={colors.warning} strokeDasharray="3 3" />
                     <ReferenceLine y={51} stroke="#f97316" strokeDasharray="3 3" />
                     <ReferenceLine y={76} stroke={colors.destructive} strokeDasharray="3 3" />
-                    <Line
-                      type="monotone"
-                      dataKey="score"
-                      stroke={colors.primary}
-                      strokeWidth={2}
-                      dot={{ r: 3 }}
-                    />
+                    <Line type="monotone" dataKey="score" stroke={colors.primary} strokeWidth={2} dot={{ r: 3 }} />
                   </LineChart>
                 </ResponsiveContainer>
               )}
@@ -107,33 +79,26 @@ export const EmployeeRiskProfilePage = () => {
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle className="text-sm font-medium">
-                Fatores Contribuintes (último cálculo)
-              </CardTitle>
+              <CardTitle className="text-sm font-medium">Fatores Contribuintes (último cálculo)</CardTitle>
             </CardHeader>
             <CardContent>
               {!latest || latest.factors.length === 0 ? (
-                <p className="text-muted-foreground py-4 text-sm">
-                  Nenhum fator anômalo detectado.
-                </p>
+                <p className="text-sm text-muted-foreground py-4">Nenhum fator anômalo detectado.</p>
               ) : (
                 <div className="space-y-3">
                   {latest.factors.map((f) => (
-                    <div key={f.name} className="border-warning border-l-2 pl-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-medium capitalize">
-                          {f.name.replace(/_/g, " ")}
-                        </span>
+                    <div key={f.name} className="border-l-2 border-warning pl-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium capitalize">{f.name.replace(/_/g, ' ')}</span>
                         <Badge variant="outline" className="text-xs">
                           z={f.z_score}
                         </Badge>
                       </div>
-                      <p className="text-muted-foreground text-xs">
-                        Atual: {f.current.toFixed(1)} · Baseline: {f.baseline_mean.toFixed(1)} ·
-                        Peso: {f.weight}
+                      <p className="text-xs text-muted-foreground">
+                        Atual: {f.current.toFixed(1)} · Baseline: {f.baseline_mean.toFixed(1)} · Peso: {f.weight}
                       </p>
                     </div>
                   ))}
@@ -151,9 +116,7 @@ export const EmployeeRiskProfilePage = () => {
             </CardHeader>
             <CardContent>
               {allMitre.size === 0 ? (
-                <p className="text-muted-foreground py-4 text-sm">
-                  Nenhuma técnica MITRE associada.
-                </p>
+                <p className="text-sm text-muted-foreground py-4">Nenhuma técnica MITRE associada.</p>
               ) : (
                 <div className="space-y-2">
                   {Array.from(allMitre).map((id) => {
@@ -164,18 +127,16 @@ export const EmployeeRiskProfilePage = () => {
                         href={t?.url || `https://attack.mitre.org/techniques/${id}/`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border-border hover:bg-muted/50 block rounded-md border p-2 transition-colors"
+                        className="block p-2 rounded-md border border-border hover:bg-muted/50 transition-colors"
                       >
                         <div className="flex items-center justify-between">
                           <div>
-                            <span className="text-primary font-mono text-xs">{id}</span>
-                            <span className="ml-2 text-sm font-medium">{t?.name || "Unknown"}</span>
+                            <span className="font-mono text-xs text-primary">{id}</span>
+                            <span className="ml-2 text-sm font-medium">{t?.name || 'Unknown'}</span>
                           </div>
-                          <ExternalLink className="text-muted-foreground h-3 w-3" />
+                          <ExternalLink className="h-3 w-3 text-muted-foreground" />
                         </div>
-                        {t?.tactic && (
-                          <p className="text-muted-foreground mt-1 text-xs">{t.tactic}</p>
-                        )}
+                        {t?.tactic && <p className="text-xs text-muted-foreground mt-1">{t.tactic}</p>}
                       </a>
                     );
                   })}
@@ -187,29 +148,19 @@ export const EmployeeRiskProfilePage = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">
-              Baselines Comportamentais ({baselines.length} features)
-            </CardTitle>
+            <CardTitle className="text-sm font-medium">Baselines Comportamentais ({baselines.length} features)</CardTitle>
           </CardHeader>
           <CardContent>
             {baselines.length === 0 ? (
-              <p className="text-muted-foreground py-4 text-sm">
-                Sem baseline ainda. Aguarde o build noturno.
-              </p>
+              <p className="text-sm text-muted-foreground py-4">Sem baseline ainda. Aguarde o build noturno.</p>
             ) : (
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {baselines.map((b) => (
-                  <div key={b.id} className="border-border rounded-md border p-2 text-xs">
-                    <div className="font-medium capitalize">
-                      {b.feature_name.replace(/_/g, " ")}
-                    </div>
+                  <div key={b.id} className="p-2 border border-border rounded-md text-xs">
+                    <div className="font-medium capitalize">{b.feature_name.replace(/_/g, ' ')}</div>
                     <div className="text-muted-foreground mt-1">
                       μ={b.mean.toFixed(1)} σ={b.std_dev.toFixed(1)} n={b.sample_size}
-                      {b.insufficient_data && (
-                        <Badge variant="outline" className="ml-1 text-[10px]">
-                          low data
-                        </Badge>
-                      )}
+                      {b.insufficient_data && <Badge variant="outline" className="ml-1 text-[10px]">low data</Badge>}
                     </div>
                   </div>
                 ))}
