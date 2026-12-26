@@ -1,4 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
+import { RefreshCw, FileSymlink, ShieldAlert, HardDrive, Usb } from 'lucide-react';
+import { StatCard } from '@/components/StatCard';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -11,8 +13,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { RefreshCw, FileSymlink, ShieldAlert, HardDrive, Usb } from 'lucide-react';
-import { StatCard } from '@/components/StatCard';
 import { FileTransferCharts } from '@/components/file-transfers/FileTransferCharts';
 import { FileTransferTable } from '@/components/file-transfers/FileTransferTable';
 import { formatBytes } from '@/components/file-transfers/format';
@@ -63,20 +63,8 @@ export default function FileTransfersPage() {
       }
     >
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          compact
-          icon={FileSymlink}
-          iconColor="text-primary"
-          value={stats.total}
-          title="Eventos no período"
-        />
-        <StatCard
-          compact
-          icon={HardDrive}
-          iconColor="text-primary"
-          value={formatBytes(stats.outboundBytes)}
-          title="Volume de saída"
-        />
+        <StatCard compact icon={FileSymlink} iconColor="text-primary" value={stats.total} title="Eventos no período" />
+        <StatCard compact icon={HardDrive} iconColor="text-primary" value={formatBytes(stats.outboundBytes)} title="Volume de saída" />
         <StatCard
           compact
           icon={ShieldAlert}

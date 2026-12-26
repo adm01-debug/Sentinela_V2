@@ -1,8 +1,6 @@
 import { memo } from "react";
 import { Users, UserCheck, Building2, Monitor } from "lucide-react";
-import { StatCard } from "@/components/StatCard";
-import { Skeleton } from "@/components/ui/skeleton";
-import type { EmployeeStats } from "@/hooks/useEmployeesPage";
+import { StatCard } from "@/components/StatCard";import type { EmployeeStats } from "@/hooks/useEmployeesPage";
 
 interface EmployeeStatsCardsProps {
   stats: EmployeeStats;
@@ -14,15 +12,7 @@ function EmployeeStatsCardsComponent({ stats, isLoading }: EmployeeStatsCardsPro
     return (
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <Card key={i}>
-            <CardContent className="flex items-center gap-3 px-3 py-2">
-              <Skeleton className="h-4 w-4" />
-              <div className="space-y-1">
-                <Skeleton className="h-6 w-10" />
-                <Skeleton className="h-3 w-24" />
-              </div>
-            </CardContent>
-          </Card>
+          <StatCard key={i} compact isLoading title="" value="" />
         ))}
       </div>
     );
