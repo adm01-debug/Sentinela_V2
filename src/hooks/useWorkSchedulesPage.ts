@@ -350,6 +350,13 @@ export function useWorkSchedulesPage() {
     }));
   }, []);
 
+  // Escritas em andamento (para travar botões e evitar envio duplicado)
+  const isReviewingOvertime = reviewOvertimeMutation.isPending;
+  const overtimeUnderReview = reviewOvertimeMutation.variables?.id ?? null;
+  const isSavingSchedule = createScheduleMutation.isPending || updateScheduleMutation.isPending;
+  const isAssigningSchedule = assignMutation.isPending;
+  const isDeletingSchedule = deleteScheduleMutation.isPending;
+
   return {
     // Data
     schedules,
@@ -401,6 +408,13 @@ export function useWorkSchedulesPage() {
     handleRemoveAssignment,
     handleApproveOvertime,
     handleRejectOvertime,
+
+    // Escritas em andamento
+    isReviewingOvertime,
+    overtimeUnderReview,
+    isSavingSchedule,
+    isAssigningSchedule,
+    isDeletingSchedule,
 
     // Dialog handlers
     openCreateScheduleDialog,
