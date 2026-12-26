@@ -23,7 +23,7 @@ describe("widgets operacionais do dashboard (wiring)", () => {
     expect(dashboard).toContain("DashboardDeadlines");
     expect(dashboard).toContain("DashboardSystemStatus");
     for (const id of ids) {
-      expect(dashboard).toContain(`isVisible('${id}')`);
+      expect(dashboard.replace(/\s+/g, " ")).toContain(`isVisible('${id}')`);
     }
   });
 
