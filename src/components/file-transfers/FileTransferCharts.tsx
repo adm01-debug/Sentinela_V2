@@ -8,14 +8,14 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-} from 'recharts';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-import { EmptyState } from '@/components/EmptyState';
-import { useChartColors } from '@/hooks/useChartColors';
-import { CHANNEL_LABELS, TRANSFER_CHANNELS, type TransferChannel } from '@/hooks/useFileTransfers';
-import { formatBytes, formatDay } from './format';
-import { Activity, Upload } from 'lucide-react';
+} from "recharts";
+import { Activity, Upload } from "lucide-react";
+import { formatBytes, formatDay } from "./format";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/EmptyState";
+import { useChartColors } from "@/hooks/useChartColors";
+import { CHANNEL_LABELS, TRANSFER_CHANNELS, type TransferChannel } from "@/hooks/useFileTransfers";
 
 interface TopSender {
   label: string;
@@ -53,18 +53,17 @@ export function FileTransferCharts({
   }));
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-4 lg:grid-cols-2">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Activity className="h-5 w-5 text-primary" aria-hidden="true" />
+            <Activity className="text-primary h-5 w-5" aria-hidden="true" />
             Volume por canal
           </CardTitle>
-          <CardDescription>Eventos de transferência por dia, separados por canal.</CardDescription>
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <Skeleton className="h-64 w-full" />
+            <Skeleton className="h-40 w-full" />
           ) : byChannelOverTime.length === 0 ? (
             <EmptyState
               icon={Activity}
@@ -72,9 +71,12 @@ export function FileTransferCharts({
               description="Ajuste o período ou os filtros para ver movimentações."
             />
           ) : (
-            <div className="h-64 w-full">
+            <div className="h-40 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={byChannelOverTime} margin={{ top: 8, right: 8, left: 0, bottom: 8 }}>
+                <AreaChart
+                  data={byChannelOverTime}
+                  margin={{ top: 8, right: 8, left: 0, bottom: 8 }}
+                >
                   <CartesianGrid strokeDasharray="3 3" stroke={colors.border} vertical={false} />
                   <XAxis
                     dataKey="day"
@@ -116,14 +118,13 @@ export function FileTransferCharts({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Upload className="h-5 w-5 text-primary" aria-hidden="true" />
+            <Upload className="text-primary h-5 w-5" aria-hidden="true" />
             Maiores volumes de saída
           </CardTitle>
-          <CardDescription>Colaboradores com maior volume enviado para fora.</CardDescription>
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <Skeleton className="h-64 w-full" />
+            <Skeleton className="h-40 w-full" />
           ) : senderData.length === 0 ? (
             <EmptyState
               icon={Upload}
@@ -131,7 +132,7 @@ export function FileTransferCharts({
               description="Nenhum arquivo saiu do perímetro no período filtrado."
             />
           ) : (
-            <div className="h-64 w-full">
+            <div className="h-40 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={senderData} margin={{ top: 8, right: 8, left: 0, bottom: 8 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={colors.border} vertical={false} />
