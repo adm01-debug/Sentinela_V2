@@ -140,7 +140,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
 - [x] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
 - [ ] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
-- [ ] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
+- [x] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
 - [ ] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
 - [ ] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
 - [ ] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
@@ -1342,7 +1342,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE '— Selecione um projeto|projeto à esquerda' src/pages/ProjectsPage.tsx` deve dar 0 (hoje 2); `grep -c 'isSelected ? null' src/pages/ProjectsPage.tsx` deve dar 0 (hoje 1); `grep -c 'lg:sticky' src/pages/ProjectsPage.tsx` deve dar 1 ou mais (hoje 0). Ao abrir em 1366 e 1920 px, a coluna da direita mostra as tarefas do primeiro projeto e acompanha a rolagem; sem nenhum projeto, o aviso aparece uma única vez.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica
 
