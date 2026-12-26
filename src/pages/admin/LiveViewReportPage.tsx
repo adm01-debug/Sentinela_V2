@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Download, FileSpreadsheet, FileText, Filter, ShieldCheck, ShieldX, Clock } from 'lucide-react';
+import { toast } from 'sonner';
+import { StatCard } from '@/components/StatCard';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,7 +15,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { supabase } from '@/integrations/supabase/client';
 import { useLiveViewReport, formatDuration } from '@/hooks/useLiveViewReport';
 import { exportLiveViewCsv, exportLiveViewPdf } from '@/utils/liveViewReportPdf';
-import { toast } from 'sonner';
 
 const CONSENT_META: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
   pending: { label: 'Pendente', variant: 'secondary' },
@@ -133,21 +134,30 @@ export default function LiveViewReportPage() {
       </Card>
 
       <div className="grid gap-3 sm:grid-cols-4">
-        <StatCard label="Sessões" value={String(sessions.length)} icon={<Download className="size-4" />} />
+        <StatCard compact icon={Download} title="Sessões" value={sessions.length} />
         <StatCard
-          label="Consentidas"
-          value={String(sessions.filter((s) => s.consent_state === 'granted' || s.consent_state === 'not_required').length)}
-          icon={<ShieldCheck className="size-4 text-success" />}
+          compact
+          icon={ShieldCheck}
+          iconColor="text-success"
+          title="Consentidas"
+          value={
+            sessions.filter(
+              (s) => s.consent_state === 'granted' || s.consent_state === 'not_required'
+            ).length
+          }
         />
         <StatCard
-          label="Recusadas"
-          value={String(sessions.filter((s) => s.consent_state === 'denied').length)}
-          icon={<ShieldX className="size-4 text-destructive" />}
+          compact
+          icon={ShieldX}
+          iconColor="text-destructive"
+          title="Recusadas"
+          value={sessions.filter((s) => s.consent_state === 'denied').length}
         />
         <StatCard
-          label="Tempo total"
+          compact
+          icon={Clock}
+          title="Tempo total"
           value={formatDuration(sessions.reduce((acc, s) => acc + (s.duration_seconds ?? 0), 0))}
-          icon={<Clock className="size-4" />}
         />
       </div>
 
@@ -236,16 +246,3 @@ export default function LiveViewReportPage() {
   );
 }
 
-function StatCard({ label, value, icon }: { label: string; value: string; icon: React.ReactNode }) {
-  return (
-    <Card className="border-border/60">
-      <CardContent className="flex items-center justify-between p-4">
-        <div>
-          <div className="text-xs uppercase text-muted-foreground">{label}</div>
-          <div className="mt-1 text-2xl font-semibold tabular-nums">{value}</div>
-        </div>
-        <div className="rounded-md bg-muted p-2">{icon}</div>
-      </CardContent>
-    </Card>
-  );
-}
