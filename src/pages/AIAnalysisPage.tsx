@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useAIAnalysisPage } from '@/hooks/useAIAnalysisPage';
 import { AIInsightsPanel } from '@/components/AIInsightsPanel';
 import { BehaviorPatternsPanel } from '@/components/BehaviorPatternsPanel';
+import { PageHeader } from '@/components/layout/PageHeader';
 
 const typeLabels: Record<string, string> = {
   productivity: 'Produtividade',
@@ -44,7 +45,7 @@ export default function AIAnalysisPage() {
 
   if (isLoading) {
     return (
-      <div className="p-6 space-y-6">
+      <div className="space-y-6">
         <Skeleton className="h-8 w-48" />
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-24" />)}
@@ -55,20 +56,18 @@ export default function AIAnalysisPage() {
   }
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Brain className="h-6 w-6 text-primary" />
-            Análise com IA
-          </h1>
-          <p className="text-muted-foreground mt-1">Insights e análises baseadas em inteligência artificial</p>
-        </div>
-        <Button onClick={() => handleRunAnalysis()} disabled={isAnalyzing}>
-          {isAnalyzing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
-          {isAnalyzing ? 'Analisando...' : 'Nova Análise'}
-        </Button>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Análise com IA"
+        description="Insights e análises baseadas em inteligência artificial"
+        showBackButton={false}
+        actions={
+          <Button onClick={() => handleRunAnalysis()} disabled={isAnalyzing}>
+            {isAnalyzing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
+            {isAnalyzing ? 'Analisando...' : 'Nova Análise'}
+          </Button>
+        }
+      />
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">

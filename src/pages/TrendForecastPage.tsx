@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PageHeader } from "@/components/layout/PageHeader";
 import {
   FORECAST_DAY_OPTIONS,
   forecastDirectionLabel,
@@ -47,36 +48,32 @@ export default function TrendForecastPage() {
   const colors = useChartColors();
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold">
-            <TrendingUp className="text-primary h-6 w-6" />
-            Previsão de tendências
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Projeção dos próximos {days} dias com base nos últimos 30 dias de dados da sua empresa
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Select value={String(days)} onValueChange={(value) => setDays(Number(value))}>
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Horizonte" />
-            </SelectTrigger>
-            <SelectContent>
-              {FORECAST_DAY_OPTIONS.map((option) => (
-                <SelectItem key={option} value={String(option)}>
-                  Próximos {option} dias
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing}>
-            <RefreshCw className={isRefreshing ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"} />
-            {isRefreshing ? "Calculando..." : "Atualizar"}
-          </Button>
-        </div>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Previsão de tendências"
+        description={`Projeção dos próximos ${days} dias com base nos últimos 30 dias de dados da sua empresa`}
+        showBackButton={false}
+        actions={
+          <>
+            <Select value={String(days)} onValueChange={(value) => setDays(Number(value))}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Horizonte" />
+              </SelectTrigger>
+              <SelectContent>
+                {FORECAST_DAY_OPTIONS.map((option) => (
+                  <SelectItem key={option} value={String(option)}>
+                    Próximos {option} dias
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button variant="outline" onClick={handleRefresh} disabled={isRefreshing}>
+              <RefreshCw className={isRefreshing ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"} />
+              {isRefreshing ? "Calculando..." : "Atualizar"}
+            </Button>
+          </>
+        }
+      />
 
       {worseningViolations ? (
         <Alert variant="destructive">

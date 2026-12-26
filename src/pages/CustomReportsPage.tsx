@@ -13,6 +13,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from '@/components/ui/skeleton';
+import { PageHeader } from '@/components/layout/PageHeader';
 
 export default function CustomReportsPage() {
   const { toast } = useToast();
@@ -40,14 +41,16 @@ export default function CustomReportsPage() {
     onError: (e: Error) => toast({ title: 'Erro', description: e.message, variant: 'destructive' }),
   });
 
-  if (isLoading) return <div className="p-6"><Skeleton className="h-96" /></div>;
+  if (isLoading) return <Skeleton className="h-96" />;
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div><h1 className="text-2xl font-bold">Relatórios Personalizados</h1><p className="text-muted-foreground mt-1">Crie e gerencie relatórios customizados</p></div>
-        <Button onClick={() => setIsOpen(true)}><Plus className="mr-2 h-4 w-4" />Novo Relatório</Button>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Relatórios Personalizados"
+        description="Crie e gerencie relatórios customizados"
+        showBackButton={false}
+        actions={<Button onClick={() => setIsOpen(true)}><Plus className="mr-2 h-4 w-4" />Novo Relatório</Button>}
+      />
       {(reports || []).length === 0 ? (
         <Card><CardContent className="py-12 text-center text-muted-foreground"><FileText className="h-12 w-12 mx-auto mb-4 opacity-50" /><p>Nenhum relatório encontrado.</p></CardContent></Card>
       ) : (
