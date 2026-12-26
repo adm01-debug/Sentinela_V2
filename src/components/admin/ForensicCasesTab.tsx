@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { EmptyState } from "@/components/EmptyState";
+import { SEVERITY_BADGE_VARIANT, severityLabel, type BadgeVariant } from "@/lib/severity";
 import {
   CASE_SOURCE_LABEL,
   CASE_STATUS_LABEL,
@@ -43,16 +44,7 @@ const TOM_STATUS: Record<ForensicCaseStatus, "default" | "secondary" | "destruct
     closed: "secondary",
   };
 
-const TOM_SEVERIDADE: Record<
-  ForensicCaseSeverity,
-  "default" | "secondary" | "destructive" | "outline"
-> = {
-  critical: "destructive",
-  high: "destructive",
-  medium: "default",
-  low: "outline",
-};
-
+const TOM_SEVERIDADE: Record<ForensicCaseSeverity, BadgeVariant> = SEVERITY_BADGE_VARIANT;
 /** Prazo vencido sem conclusao: o caso esta atrasado. */
 function estaAtrasado(caso: ForensicCase, agora: number): boolean {
   return (
@@ -306,7 +298,7 @@ export function ForensicCasesTab() {
                       </TableCell>
                       <TableCell className="text-sm">{caso.employee_name ?? "—"}</TableCell>
                       <TableCell>
-                        <Badge variant={TOM_SEVERIDADE[caso.severity]}>{caso.severity}</Badge>
+                        <Badge variant={TOM_SEVERIDADE[caso.severity]}>{severityLabel(caso.severity)}</Badge>
                       </TableCell>
                       <TableCell>
                         <Badge variant={TOM_STATUS[caso.status]}>

@@ -16,6 +16,8 @@ import { AlertTriangle, Image as ImageIcon, MapPin, Monitor, Shield, ShieldCheck
 import { supabase } from '@/integrations/supabase/client';
 import { ViolationDisputeDialog } from './ViolationDisputeDialog';
 import { DISPUTE_STATUS_LABEL, type DisputeStatus } from '@/hooks/useViolationDisputes';
+import { SEVERITY_CLASS, severityLabel } from '@/lib/severity';
+
 
 interface Props {
   violationId: string | null;
@@ -47,13 +49,7 @@ interface ViolationDetail {
   dispute_status: DisputeStatus | null;
 }
 
-const severityTone: Record<string, string> = {
-  low: 'bg-muted text-muted-foreground',
-  medium: 'bg-warning/15 text-warning',
-  high: 'bg-destructive/15 text-destructive',
-  critical: 'bg-destructive text-destructive-foreground',
-};
-
+const severityTone: Record<string, string> = SEVERITY_CLASS;
 /**
  * Modal detalhado de uma violação de segurança, com screenshot associado (quando disponível).
  */
@@ -102,7 +98,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <Badge className={severityTone[data.severity ?? 'medium'] ?? severityTone.medium}>
-                {data.severity ?? 'medium'}
+                {severityLabel(data.severity ?? "medium")}
               </Badge>
               {data.status && <Badge variant="outline">{data.status}</Badge>}
               {data.violation_type && (

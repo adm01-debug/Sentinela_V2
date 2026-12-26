@@ -73,13 +73,7 @@ import {
 
 import { useChartColors } from "@/hooks/useChartColors";
 
-const severityColors: Record<string, string> = {
-  critical: "bg-destructive/10 text-destructive border-destructive/20",
-  high: "bg-warning/10 text-warning border-warning/20",
-  medium: "bg-info/10 text-info border-info/20",
-  low: "bg-primary/10 text-primary border-primary/20",
-};
-
+const severityColors: Record<string, string> = SEVERITY_CLASS;
 const statusIcons: Record<string, React.ReactNode> = {
   open: <AlertTriangle className="text-destructive h-4 w-4" />,
   investigating: <Clock className="text-warning h-4 w-4" />,

@@ -8,21 +8,13 @@ import {
   type EmployeeViolation,
   type SeverityKey,
 } from "@/hooks/useEmployeeViolations";
+import { SEVERITY_CLASS, SEVERITY_LABEL } from "@/lib/severity";
 
-const SEVERIDADE_LABEL: Record<SeverityKey, string> = {
-  critical: "Crítica",
-  high: "Alta",
-  medium: "Média",
-  low: "Baixa",
-};
-
-const SEVERIDADE_TONE: Record<SeverityKey, string> = {
-  critical: "bg-destructive text-destructive-foreground",
-  high: "bg-destructive/15 text-destructive",
-  medium: "bg-warning/15 text-warning",
-  low: "bg-muted text-muted-foreground",
-};
-
+const SEVERIDADE_LABEL: Record<SeverityKey, string> = SEVERITY_LABEL as Record<
+  SeverityKey,
+  string
+>;
+const SEVERIDADE_TONE: Record<SeverityKey, string> = SEVERITY_CLASS;
 const STATUS_LABEL: Record<string, string> = {
   open: "Aberta",
   pending: "Pendente",

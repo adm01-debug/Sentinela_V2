@@ -6,6 +6,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { ShieldAlert, Loader2 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { SEVERITY_CLASS, severityLabel } from '@/lib/severity';
+
 
 interface Incident {
   id: string;
@@ -20,12 +22,7 @@ interface Incident {
   detected_at: string;
 }
 
-const severityColor: Record<string, string> = {
-  low: 'bg-muted text-muted-foreground',
-  medium: 'bg-warning/15 text-warning',
-  high: 'bg-destructive/15 text-destructive',
-  critical: 'bg-destructive text-destructive-foreground',
-};
+const severityColor: Record<string, string> = SEVERITY_CLASS;
 
 const actionLabel: Record<string, string> = {
   alert: 'Alerta',

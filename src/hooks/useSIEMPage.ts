@@ -3,6 +3,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { queryPresets } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import {
+  SEVERITY_LABEL,
+  SEVERITY_ORDER,
+  severityLabel,
+  type Severity as SEVERITY,
+} from "@/lib/severity";
 
 /**
  * Conectores SIEM (ADR-008).
@@ -102,16 +108,12 @@ export const OUTBOX_STATUS_LABEL: Record<SiemOutboxStatus, string> = {
   dead_letter: "Descartado",
 };
 
-export const SEVERITY_OPTIONS = [
-  { value: "low", label: "Baixa" },
-  { value: "medium", label: "Média" },
-  { value: "high", label: "Alta" },
-  { value: "critical", label: "Crítica" },
-] as const;
+export const SEVERITY_OPTIONS = SEVERITY_ORDER.map((value) => ({
+  value,
+  label: SEVERITY_LABEL[value],
+})) as readonly { value: SEVERITY; label: string }[];
 
-export function severityLabel(value: string): string {
-  return SEVERITY_OPTIONS.find((option) => option.value === value)?.label ?? value;
-}
+export { severityLabel } from "@/lib/severity";
 
 /** Mesmo filtro padrao do banco: violacoes, incidentes DLP e anomalias UEBA. */
 export const DEFAULT_EVENT_FILTERS: SiemEventType[] = [

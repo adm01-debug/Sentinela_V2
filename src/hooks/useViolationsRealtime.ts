@@ -15,13 +15,6 @@ interface ViolationRow {
   created_at?: string | null;
 }
 
-const SEVERITY_LABEL: Record<string, string> = {
-  critical: 'Crítica',
-  high: 'Alta',
-  medium: 'Média',
-  low: 'Baixa',
-};
-
 /**
  * Subscribe to new security_violations in real time and refresh the
  * violations queries. Shows a toast with the incoming violation.

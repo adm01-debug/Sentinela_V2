@@ -14,6 +14,8 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { SEVERITY_CLASS, severityLabel } from '@/lib/severity';
+
 import { useToast } from '@/hooks/use-toast';
 import { Shield, Plus, Loader2 } from 'lucide-react';
 
@@ -39,12 +41,7 @@ interface Policy {
   is_active: boolean;
 }
 
-const severityColor: Record<string, string> = {
-  low: 'bg-muted text-muted-foreground',
-  medium: 'bg-warning/15 text-warning',
-  high: 'bg-destructive/15 text-destructive',
-  critical: 'bg-destructive text-destructive-foreground',
-};
+const severityColor: Record<string, string> = SEVERITY_CLASS;
 
 const actionLabel: Record<string, string> = {
   alert: 'Alertar',

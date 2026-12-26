@@ -13,6 +13,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { useChartColors } from '@/hooks/useChartColors';
+import { SEVERITY_CHART_KEY, normalizeSeverity, severityLabel } from '@/lib/severity';
 
 export const AlertsPage = () => {
   const { t } = useTranslation();
@@ -32,17 +33,14 @@ export const AlertsPage = () => {
       const s = a.severity || 'unknown';
       map[s] = (map[s] || 0) + 1;
     });
-    const severityColors: Record<string, string> = {
-      critical: colors.destructive,
-      high: colors.warning,
-      medium: colors.info,
-      low: colors.muted,
-    };
-    return Object.entries(map).map(([name, value]) => ({
-      name: name === 'critical' ? 'Crítico' : name === 'high' ? 'Alto' : name === 'medium' ? 'Médio' : name === 'low' ? 'Baixo' : name,
-      value,
-      color: severityColors[name] || colors.accent,
-    }));
+    return Object.entries(map).map(([name, value]) => {
+      const nivel = normalizeSeverity(name);
+      return {
+        name: nivel ? severityLabel(name, true) : name,
+        value,
+        color: nivel ? colors[SEVERITY_CHART_KEY[nivel]] : colors.accent,
+      };
+    });
   }, [alertsList, colors]);
 
   // Acknowledged vs pending
