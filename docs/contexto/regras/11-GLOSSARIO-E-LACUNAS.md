@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a3072fd448` · branch `main` · 2026-12-26 17:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e22a8d4b1d` · branch `main` · 2026-12-26 20:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `TransferSensitivity` (TS) | unclassified \| public \| internal \| confidential \| restricted |  | `src/hooks/useFileTransfers.ts` |
 | `TRANSFER_CHANNELS` (TS) | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', |  | `src/hooks/useFileTransfers.ts` |
 | `PapelEmpresa` (TS) | cliente \| fornecedor \| transportadora |  | `src/hooks/useFontesEspelho.ts` |
-| … +206 linhas — lista completa em `context.json` | | | |
+| … +207 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

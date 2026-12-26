@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a3072fd448` · branch `main` · 2026-12-26 17:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e22a8d4b1d` · branch `main` · 2026-12-26 20:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1144,7 +1144,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SiemEventType | security_violation \| dlp_incident \| ueba_anomaly \| auth_event \| policy_change | `src/hooks/useSIEMPage.ts` |
 | SiemOutboxStatus | pending \| sent \| failed \| dead_letter | `src/hooks/useSIEMPage.ts` |
 | ConnectorHealth | active \| paused \| failing \| inactive | `src/hooks/useSIEMPage.ts` |
-| SEVERITY_OPTIONS | { value: "low", label: "Baixa" }, { value: "medium", label: "Média" }, { value: "high", label: "Alta" }, { value: "critical", label: "Crítica" }, | `src/hooks/useSIEMPage.ts` |
 | RiskLevel | low \| medium \| high \| critical | `src/hooks/useSecurityPosture.ts` |
 | ViolationStatus | open \| acknowledged \| investigating \| resolved \| dismissed \| escalated | `src/hooks/useSecurityViolations.ts` |
 | SsoProtocol | saml \| oidc | `src/hooks/useSsoProviders.ts` |
@@ -1158,6 +1157,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | InsightSeverity | positive \| warning \| critical \| info | `src/hooks/useWeeklyProductivityInsights.ts` |
 | WEEKDAYS | { value: 1, label: "Segunda", short: "Seg" }, { value: 2, label: "Terça", short: "Ter" }, { value: 3, label: "Quarta", short: "Qua" }, { value: 4, label: "Quinta", short: "Qui" }, { value: 5, label: "Sexta", short: "Sex" }, { value: 6, label: "Sábado", short: "Sáb" }, { value: 0, label: "Domingo", s … | `src/hooks/useWorkSchedulesPage.ts` |
 | SupportedLanguage | pt-BR \| en-US \| es \| fr \| de \| it | `src/i18n/index.ts` |
+| Severity | critical \| high \| medium \| low | `src/lib/severity.ts` |
+| SeverityBadgeVariant | destructive \| warning \| secondary \| outline | `src/lib/severity.ts` |
 | RiskLevel | low \| medium \| high \| critical | `src/lib/uebaLevels.ts` |
 | FactorType | totp \| phone | `src/lib/mfa/mfaSimulator.ts` |
 | FactorStatus | unverified \| verified | `src/lib/mfa/mfaSimulator.ts` |
@@ -1848,6 +1849,8 @@ _nenhum item encontrado_
 | `from` | type=date | `src/pages/admin/FinopsPage.tsx` |
 | `to` | type=date | `src/pages/admin/FinopsPage.tsx` |
 | `ft-day` | type=date, max=diaLocal() | `src/pages/admin/FocusTimePage.tsx` |
+| `ft-block` | type=number, min=1, max=240 | `src/pages/admin/FocusTimePage.tsx` |
+| `ft-break` | type=number, min=0, max=60 | `src/pages/admin/FocusTimePage.tsx` |
 | `fx-from` | type=number, min=1 | `src/pages/admin/ForensicsPage.tsx` |
 | `fx-to` | type=number, min=1 | `src/pages/admin/ForensicsPage.tsx` |
 | `retencao` | type=number, min=7, max=3650 | `src/pages/admin/IntegrationMiningPage.tsx` |
@@ -2177,7 +2180,7 @@ _nenhum item encontrado_
   ```
 - **generateViolationsPdf(payload: ViolationsPdfPayload)** — `src/utils/violationsPdf.ts`
   ```
-  const { violations, periodLabel, filters, typeLabels, groupByEmployee } = payload; const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const margin = 14; // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, 'F'); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont('helvetica', 'bold'); doc.text('Relatório de Violações', margin, 20); doc.setFontSize(10); doc.setFont('hel …
+  const { violations, periodLabel, filters, typeLabels, groupByEmployee } = payload; const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); const margin = 14; // Header doc.setFillColor(colors.dark[0], colors.dark[1], colors.dark[2]); doc.rect(0, 0, pageWidth, 40, "F"); doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]); doc.setFontSize(20); doc.setFont("helvetica", "bold"); doc.text("Relatório de Violações", margin, 20); doc.setFontSize(10); doc.setFont("hel …
   ```
 - **drawRoundedRect(doc: jsPDF, x: number, y: number, w: number, h: number, r: number, style: 'F' | 'S' | 'FD' = 'F',)** — `src/utils/pdf/pdfHelpers.ts`
   ```
@@ -2558,6 +2561,8 @@ _nenhum item encontrado_
 | `MAPBOX_TILESET` | `"mapbox/streets-v12"` | `src/lib/map/tileProvider.ts` |
 | `MAPBOX_TILE_SIZE` | `512` | `src/lib/map/tileProvider.ts` |
 | `CHART_SERIES_LABEL` | `'Produtividade'` | `src/pages/AnalyticsPage.tsx` |
+| `PAGE_SIZE` | `20` | `src/pages/ReportsPage.tsx` |
+| `TODOS` | `"__todos__"` | `src/pages/ScreenshotsPage.tsx` |
 | `ALL` | `"__all__"` | `src/pages/admin/KeystrokeDetailsPage.tsx` |
 | `GLOBAL_SCOPE` | `"__global__"` | `src/pages/admin/RateLimitDashboardPage.tsx` |
 | `WARNING_SECONDS` | `5` | `src/providers/SessionTimeoutGuard.tsx` |
@@ -2728,9 +2733,7 @@ _nenhum item encontrado_
 | `LOTE_ESCRITA` | `500` | `supabase/functions/sync-fonte-externa/index.ts` |
 | `TEMPLATES_POR_PAGINA` | `100` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
 | `MAX_PAGINAS` | `20` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
-| `TAMANHO_DO_LOTE` | `100` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
-| `HOST_META` | `"graph.facebook.com"` | `supabase/functions/sync-whatsapp-templates/templateRules.ts` |
-| … +7 linhas — lista completa em `context.json` | | |
+| … +9 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2794,7 +2797,7 @@ _nenhum item encontrado_
 | `const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/AdminTelemetriaPage.tsx` |
 | `return { from: new Date(now.getTime() - h * 60 * 60 * 1000).toISOString(), to };` | `src/pages/AdminTelemetriaPage.tsx` |
 | `setTimeout(() => setCopied(false), 2500);` | `src/pages/AgentOnboardingPage.tsx` |
-| `if (dateRange === 'week') return { start: subDays(now, 7), end: now };` | `src/pages/AttendancePage.tsx` |
+| `if (dateRange === "week") return { start: subDays(now, 7), end: now };` | `src/pages/AttendancePage.tsx` |
 | `return { start: subDays(now, 30), end: now };` | `src/pages/AttendancePage.tsx` |
 | `const startDate = format(subDays(new Date(), 7), "yyyy-MM-dd");` | `src/pages/EmployeeDetailPage.tsx` |
 | `return { start: subDays(now, 30), end: now };` | `src/pages/HoursTrackingPage.tsx` |
@@ -3308,7 +3311,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2729 testes em 235 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2713 testes em 234 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3357,7 +3360,6 @@ _nenhum item encontrado_
 | `src/test/dashboard-dados-reais.test.tsx` | 16 | useDepartmentDistribution · agrupa funcionarios ativos por departamento e nomeia os sem departamento · filtro de departamento nas consultas do dashboard · nao restringe nada quando o filtro e  … |
 | `src/test/escopo-service-role.test.ts` | 16 | ri[REDACTED] não cruza empresa · usa o resultado de requireUserOrServiceRole em vez de descartá-lo · resolve a empresa do chamador · as quatro leituras de telemetria passam pelo filtro de empresa … |
 | `src/test/session-devices.test.tsx` | 16 | describeDevice · identifica Chrome no Windows · identifica Edge antes de Chrome · identifica iPhone com Safari … |
-| `src/test/stats-card.test.tsx` | 16 | StatsCard Component · renders title correctly · renders numeric value · renders string value … |
 | `src/lib/__tests__/pacotePericial.test.ts` | 15 | pacote pericial - hash · sha256Hex bate com o vetor conhecido  · serializarDigest ordena por nome, para o perito recalcular · digest do conjunto muda se qualquer arquivo mudar … |
 | `src/test/forms.test.tsx` | 15 | Form Components · FormInput · renders with label and required indicator · shows error state … |
 | `src/test/lgpd-flow.test.ts` | 15 | LGPD — assinatura de contestação · gera hash SHA-256 determinístico para o mesmo payload · não colide entre categorias diferentes · preserva integridade com unicode (êã 中文) … |
@@ -3488,7 +3490,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/securityHeaders.test.ts` | 4 | applySecurityHeaders · aplica a CSP e nao autoriza scripts de terceiros · libera o envio de erros para o Sentry da organizacao · nao duplica a meta ao ser chamado duas vezes |
 | `src/pages/__tests__/Activities.test.tsx` | 4 | ActivitiesPage · renders correctly · liga os heatmaps na pagina com a serie agregada · leva a distribuicao horaria e os aplicativos do resumo para os graficos |
 | `src/pages/__tests__/Auth.test.tsx` | 4 | Auth Page · renders login mode by default · switches to register mode · redirects if authenticated |
-| `src/pages/__tests__/Devices.test.tsx` | 4 | DevicesPage · renders correctly · renders stats and charts · calls handleRefresh on button click |
+| `src/pages/__tests__/Devices.test.tsx` | 4 | DevicesPage · renders correctly · renders stats and reveals charts from the Graficos button · calls handleRefresh on button click |
 | `src/pages/__tests__/ForgotPassword.test.tsx` | 4 | ForgotPasswordPage · renders correctly · shows error for invalid email · calls supabase resetPasswordForEmail on valid submit |
 | `src/pages/__tests__/HelpPage.test.tsx` | 4 | HelpPage · renderiza a central de ajuda · nao cria link para rota morta · lista os atalhos reais do sistema |
 | `src/pages/__tests__/Settings.test.tsx` | 4 | Settings Page · renders tabs correctly · renders policies by default · filters applications by search |
@@ -3751,6 +3753,7 @@ _nenhum item encontrado_
 | Serial para não estourar rate limit da API de auth | `src/components/MFASettings.tsx` |
 | A RPC responde apenas pelo proprio usuario (security definer). Ler a tabela | `src/components/PolicyGate.tsx` |
 | chamada impura (regra react-hooks/purity). | `src/components/ScreenCapturesCard.tsx` |
+| * Etiqueta curta no canto do rotulo (ex.: prazo do pedido). */ | `src/components/StatCard.tsx` |
 | * Prazo vencido sem conclusao: o caso esta atrasado. */ | `src/components/admin/ForensicCasesTab.tsx` |
 | prazo e conclusao. A timeline diz o que aconteceu; o caso diz quem respondeu, | `src/components/admin/ForensicCasesTab.tsx` |
 | `useId` nao pode ficar depois do return condicional, entao o id do | `src/components/charts/Sparkline.tsx` |
@@ -3837,11 +3840,9 @@ _nenhum item encontrado_
 | Validation utilities | `src/lib/utils/validation.ts` |
 | * Senha forte: minimo 8 caracteres com maiuscula, minuscula e digito. | `src/lib/utils/validation.ts` |
 | ").gte("created_at", from).lte("created_at", to).order("created_at", { ascending: false }).limit(500); | `src/pages/AdminTelemetriaPage.tsx` |
-| ').order('created_at', { ascending: false }).limit(100); | `src/pages/AuditLogPage.tsx` |
 | O erro NAO pode ser descartado: `data: null` com `error` preenchido | `src/pages/AuditLogPage.tsx` |
 | (falta de permissao na RLS, por exemplo) fazia a tela dizer "Nenhum | `src/pages/AuditLogPage.tsx` |
 | nao pode ver os eventos" sao coisas diferentes, e confundir as duas e | `src/pages/AuditLogPage.tsx` |
-| ').order('created_at', { ascending: false }).limit(100); | `src/pages/AuditLogPage.tsx` |
 | Somente tabelas com policy de SELECT para `authenticated` nas migrations. | `src/pages/CustomMetricsPage.tsx` |
 | permissao — por isso o widget so existe para admin. | `src/pages/DashboardPage.tsx` |
 | horário) continua em monitoring_settings, visível apenas para administradores. | `src/pages/MonitoringPoliciesPage.tsx` |
@@ -4019,4 +4020,5 @@ _nenhum item encontrado_
 | (mapa) precisa saber que o token nao expira na validade informada. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | Token publico do Mapbox nao expira; `expires_at` aqui e a validade da | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | RESPOSTA (quando o cliente deve pedir outro), nao do token. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
-| … +141 linhas — lista completa em `context.json` | |
+| saude. Parametro desconhecido deve ser ignorado, nao derrubar o check. | `supabase/functions/health-check/healthRules.ts` |
+| … +140 linhas — lista completa em `context.json` | |
