@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-26 05:16 UTC · HEAD `477d2f0aec` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-26 17:54 UTC · HEAD `a3072fd448` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -9,8 +9,8 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
 | Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 0 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | desatualizado · 117 min atrás · ⚠️ desatualizado há 1h57 |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | desatualizado · 423h atrás · ⚠️ desatualizado há 423h02; gerado no commit `2205b0d`, HEAD é `477d2f0` |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | desatualizado · 2h atrás · ⚠️ desatualizado há 2h08 |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | desatualizado · 435h atrás · ⚠️ desatualizado há 435h40; gerado no commit `2205b0d`, HEAD é `a3072fd` |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
