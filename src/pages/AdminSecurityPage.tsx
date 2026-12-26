@@ -7,7 +7,6 @@
 
 import { useState } from "react";
 import { Shield, KeyRound } from "lucide-react";
-import { PageHeader } from "@/components/layout/PageHeader";
 import { UnifiedSecurityPanel } from "@/components/security/UnifiedSecurityPanel";
 import { SecurityPostureCard } from "@/components/security/SecurityPostureCard";
 import { PasswordResetApprovalPanel } from "@/components/auth/PasswordResetApprovalPanel";
@@ -19,12 +18,14 @@ export default function AdminSecurityPage() {
   const [tab, setTab] = useState<AdminSecurityTab>("security");
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Segurança"
-        description="Score de segurança, MFA, dispositivos confiáveis, sessões, IPs bloqueados, geolocalização e aprovação de redefinição de senha."
-        showBackButton={false}
-      />
+    <div className="container mx-auto py-6">
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold">Seguranca</h1>
+        <p className="text-muted-foreground">
+          Score de seguranca, MFA, dispositivos confiaveis, sessoes, IPs bloqueados, geolocalizacao
+          e aprovacao de redefinicao de senha.
+        </p>
+      </div>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as AdminSecurityTab)}>
         <TabsList className="mb-4">

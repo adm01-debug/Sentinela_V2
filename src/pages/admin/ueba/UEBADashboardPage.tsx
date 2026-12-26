@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { PageTransition } from "@/components/PageTransition";
+import { RiskScoreBadge } from "@/components/ueba/RiskScoreBadge";
+import { useTopRiskyUsers } from "@/hooks/useRiskScores";
+import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { RefreshCw, Settings, TrendingUp, Users, AlertTriangle } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { useChartColors } from "@/hooks/useChartColors";
 import {
   BarChart,
   Bar,
@@ -12,14 +20,6 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { PageTransition } from "@/components/PageTransition";
-import { RiskScoreBadge } from "@/components/ueba/RiskScoreBadge";
-import { useTopRiskyUsers } from "@/hooks/useRiskScores";
-import { supabase } from "@/integrations/supabase/client";
-import { useChartColors } from "@/hooks/useChartColors";
 import { getLevelMeta, RISK_LEVEL_ORDER, type RiskLevel } from "@/lib/uebaLevels";
 import { ListSkeleton } from "@/components/skeletons";
 
@@ -63,57 +63,34 @@ export const UEBADashboardPage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <PageHeader
-            title="UEBA — Análise Comportamental"
-            description="Detecção de anomalias com Half-Space Trees + Z-score multi-feature"
-            showBackButton={false}
-            actions={
-              <div className="flex gap-2">
-                <Button
-                  onClick={handleRecalculate}
-                  disabled={recalculating}
-                  variant="outline"
-                  size="sm"
-                  className="gap-2"
-                >
-                  <RefreshCw className={`h-4 w-4 ${recalculating ? "animate-spin" : ""}`} />
-                  Recalcular
-                </Button>
-                <Button
-                  onClick={() => navigate("/admin/ueba/settings")}
-                  variant="outline"
-                  size="sm"
-                  className="gap-2"
-                >
-                  <Settings className="h-4 w-4" />
-                  Configurações
-                </Button>
-              </div>
-            }
-          />
-          <div className="flex gap-2">
-            <Button
-              onClick={handleRecalculate}
-              disabled={recalculating}
-              variant="outline"
-              size="sm"
-              className="gap-2"
-            >
-              <RefreshCw className={`h-4 w-4 ${recalculating ? "animate-spin" : ""}`} />
-              Recalcular
-            </Button>
-            <Button
-              onClick={() => navigate("/admin/ueba/settings")}
-              variant="outline"
-              size="sm"
-              className="gap-2"
-            >
-              <Settings className="h-4 w-4" />
-              Configurações
-            </Button>
-          </div>
-        </div>
+        <PageHeader
+          title="UEBA — Análise Comportamental"
+          description="Detecção de anomalias com Half-Space Trees + Z-score multi-feature"
+          showBackButton={false}
+          actions={
+            <div className="flex gap-2">
+              <Button
+                onClick={handleRecalculate}
+                disabled={recalculating}
+                variant="outline"
+                size="sm"
+                className="gap-2"
+              >
+                <RefreshCw className={`h-4 w-4 ${recalculating ? "animate-spin" : ""}`} />
+                Recalcular
+              </Button>
+              <Button
+                onClick={() => navigate("/admin/ueba/settings")}
+                variant="outline"
+                size="sm"
+                className="gap-2"
+              >
+                <Settings className="h-4 w-4" />
+                Configurações
+              </Button>
+            </div>
+          }
+        />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {RISK_LEVEL_ORDER.map((lvl) => {

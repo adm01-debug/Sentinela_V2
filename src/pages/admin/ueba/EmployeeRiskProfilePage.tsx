@@ -1,17 +1,16 @@
 import { useParams } from 'react-router-dom';
+import { ExternalLink, Activity, Target } from 'lucide-react';
+import { format } from 'date-fns';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-
 import { Badge } from '@/components/ui/badge';
 import { PageTransition } from '@/components/PageTransition';
 import { RiskScoreBadge } from '@/components/ueba/RiskScoreBadge';
 import { useRiskScores } from '@/hooks/useRiskScores';
 import { useBehavioralBaseline } from '@/hooks/useBehavioralBaseline';
 import { useMitreTechniques } from '@/hooks/useMitreTechniques';
-import { ExternalLink, Activity, Target } from 'lucide-react';
 import { useChartColors } from '@/hooks/useChartColors';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
-import { format } from 'date-fns';
 
 export const EmployeeRiskProfilePage = () => {
   const { employeeId } = useParams<{ employeeId: string }>();
@@ -34,7 +33,7 @@ export const EmployeeRiskProfilePage = () => {
       <div className="space-y-6">
         <PageHeader
           title="Perfil de Risco"
-          description="Analise comportamental detalhada"
+          description="Análise comportamental detalhada"
           backFallback="/admin/ueba"
           actions={
             latest ? <RiskScoreBadge score={latest.score} level={latest.level} size="lg" /> : undefined
