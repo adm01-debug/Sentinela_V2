@@ -201,6 +201,7 @@ export const useUpdateUser = () => {
 export const useDeleteUser = () => {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { silent: true },
     mutationFn: async (id: string) => {
       const { data, error: fnError } = await supabase.functions.invoke("admin-remove-user", {
         body: { user_id: id },
@@ -237,6 +238,7 @@ export const useDeleteUser = () => {
 export const useInviteUser = () => {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: { silent: true },
     mutationFn: async (input: InviteUserInput) => {
       const { data, error: fnError } = await supabase.functions.invoke("admin-invite-user", {
         body: input,
