@@ -1,18 +1,28 @@
 import { useState } from "react";
 import { format } from "date-fns";
+import { useQuery } from "@tanstack/react-query";
+import { Activity, RefreshCw, Trash2, Download, FileText, CalendarIcon } from "lucide-react";
+import { toast } from "sonner";
+import { TelemetryStatsCards, TopOffendersCard } from "./admin/TelemetryComponents";
+import { TelemetryTable } from "./admin/TelemetryTable";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Activity, RefreshCw, Trash2, Download, FileText, CalendarIcon } from "lucide-react";
 import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
-import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { logger } from '@/lib/logger';
-import { TelemetryStatsCards, TopOffendersCard } from "./admin/TelemetryComponents";
-import { TelemetryTable } from "./admin/TelemetryTable";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 interface TelemetryRow {
   id: string;
@@ -37,6 +47,7 @@ const formatDuration = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(1)}s`
 const formatTime = (iso: string) => new Date(iso).toLocaleString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit", day: "2-digit", month: "2-digit" });
 
 export default function AdminTelemetriaPage() {
+  const [confirmarLimpeza, setConfirmarLimpeza] = useState(false);
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("all");
   const [timeFilter, setTimeFilter] = useState<TimeFilter>("24h");
   const [customDateFrom, setCustomDateFrom] = useState<Date | undefined>();
@@ -136,7 +147,7 @@ export default function AdminTelemetriaPage() {
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={handleExportCSV}><Download className="h-3.5 w-3.5 mr-1.5" />CSV</Button>
           <Button variant="outline" size="sm" onClick={handleExportPDF}><FileText className="h-3.5 w-3.5 mr-1.5" />PDF</Button>
-          <Button variant="outline" size="sm" onClick={handleCleanup}><Trash2 className="h-3.5 w-3.5 mr-1.5" />Limpar +7d</Button>
+          <Button variant="outline" size="sm" onClick={() => setConfirmarLimpeza(true)}><Trash2 className="h-3.5 w-3.5 mr-1.5" />Limpar +7d</Button>
           <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}><RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? "animate-spin" : ""}`} />Atualizar</Button>
         </div>
       </div>
@@ -210,6 +221,30 @@ export default function AdminTelemetriaPage() {
       </div>
 
       <TelemetryTable rows={rows} isLoading={isLoading} formatDuration={formatDuration} formatTime={formatTime} />
+
+      <AlertDialog open={confirmarLimpeza} onOpenChange={setConfirmarLimpeza}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir telemetria com mais de 7 dias?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Os registros de desempenho das consultas antigas saem do banco sem volta. Os ultimos
+              7 dias continuam disponiveis.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                setConfirmarLimpeza(false);
+                void handleCleanup();
+              }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

@@ -84,7 +84,10 @@ export function ReportRunsPanel() {
     handleDelete,
     handleDownload,
   } = useReportsPage();
-  const [confirmarExclusao, setConfirmarExclusao] = useState<string | null>(null);
+  const [confirmarExclusao, setConfirmarExclusao] = useState<{
+    id: string;
+    nome: string;
+  } | null>(null);
 
   return (
     <Card>
@@ -186,7 +189,12 @@ export function ReportRunsPanel() {
                         variant="ghost"
                         size="sm"
                         className="text-destructive h-8 gap-1"
-                        onClick={() => setConfirmarExclusao(relatorio.id)}
+                        onClick={() =>
+                          setConfirmarExclusao({
+                            id: relatorio.id,
+                            nome: `${relatorio.name || TIPO_LABEL[relatorio.type] || relatorio.type} de ${formatarData(relatorio.created_at)}`,
+                          })
+                        }
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span className="sr-only">Excluir {relatorio.name}</span>
@@ -247,7 +255,7 @@ export function ReportRunsPanel() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir execução do gerador?</AlertDialogTitle>
+            <AlertDialogTitle>Excluir relatório {confirmarExclusao?.nome}?</AlertDialogTitle>
             <AlertDialogDescription>
               O registro e o arquivo gerado saem do histórico. Esta ação não pode ser desfeita.
             </AlertDialogDescription>
@@ -256,7 +264,7 @@ export function ReportRunsPanel() {
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
-                if (confirmarExclusao) handleDelete(confirmarExclusao);
+                if (confirmarExclusao) handleDelete(confirmarExclusao.id);
                 setConfirmarExclusao(null);
               }}
             >
