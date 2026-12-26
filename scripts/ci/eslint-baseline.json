@@ -5217,10 +5217,10 @@
       "severity": 2,
       "ruleId": "react-hooks/static-components",
       "messageId": null,
-      "message": "Error: Cannot create components during render Components created during render will reset their state each time they are created. Declare components outside of render. <ROOT>/src/pages/OrgChartPage.tsx:50:8 48 | aria-label={`${node.type} ${node.name}`} 49 | > > 50 | <Icon className=\"h-4 w-4 text-primary\" /> | ^^^^ This component is created during render 51 | <span className=\"text-sm font-medium\">{node.name}</span> 52 | {typeof node.count === 'number' && ( 53 | <Badge variant=\"secondary\" className=\"text-xs\">{node.count}</Badge> <ROOT>/src/pages/OrgChartPage.tsx:37:16 35 | 36 | function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) { > 37 | const Icon = iconFor(node.type); | ^^^^^^^^^^^^^^^^^^ The component is created during render here 38 | const matches = 39 | highlight.length > 0 && node.name.toLowerCase().includes(highlight.toLowerCase()); 40 |",
+      "message": "Error: Cannot create components during render\n\nComponents created during render will reset their state each time they are created. Declare components outside of render.\n\n/home/joaquim_ataides/projetos/Sentinela_V2/src/pages/OrgChartPage.tsx:54:8\n  52 |       aria-label={`${node.type} ${node.name}`}\n  53 |     >\n> 54 |       <Icon className=\"h-4 w-4 text-primary\" />\n     |        ^^^^ This component is created during render\n  55 |       <span className=\"text-sm font-medium\">{node.name}</span>\n  56 |       {typeof node.count === \"number\" && (\n  57 |         <Badge variant=\"secondary\" className=\"text-xs\">\n\n/home/joaquim_ataides/projetos/Sentinela_V2/src/pages/OrgChartPage.tsx:42:16\n  40 |\n  41 | function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) {\n> 42 |   const Icon = iconFor(node.type);\n     |                ^^^^^^^^^^^^^^^^^^ The component is created during render here\n  43 |   const matches = highlight.length > 0 && node.name.toLowerCase().includes(highlight.toLowerCase());\n  44 |\n  45 |   return (",
       "spanHash": "a35abcd6dac9a2e5c1d7d6a58b9bcd2e7b00cad33a8aa63b75766f1ba6ce207b",
       "lineHash": "fef6bf72407b701320638e9f2c16fa377c41572b5a270fe447a41aeedc7e5907",
-      "contextHash": "0cbcdd0c93900d0850f655cb3c916413afd5d906e20401eb999905904126a0c2"
+      "contextHash": "4d434b5f819b5a6677b91507a5a4a57f4c1ad7314a76851f97a016e702090442"
     },
     {
       "file": "src/pages/OrgChartPage.tsx",
