@@ -88,7 +88,10 @@ export default function FeatureFlagsPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Flags cadastradas</CardDescription>
-          <CardTitle className="text-xl" title={`${page.summary.enabled} ativas, ${page.summary.disabled} desligadas`}>
+          <CardTitle
+            className="text-xl"
+            title={`${page.summary.enabled} ativas, ${page.summary.disabled} desligadas`}
+          >
             {page.summary.total}
           </CardTitle>
         </Card>
@@ -137,7 +140,7 @@ export default function FeatureFlagsPage() {
                 onChange={(event) => page.setTerm(event.target.value)}
               />
             </div>
-            <span className="text-muted-foreground whitespace-nowrap text-sm">
+            <span className="text-muted-foreground text-sm whitespace-nowrap">
               {page.visibleFlags.length} de {page.flags.length} flags
             </span>
           </div>
@@ -193,7 +196,7 @@ export default function FeatureFlagsPage() {
                         <span className="text-muted-foreground text-xs">—</span>
                       )}
                     </TableCell>
-                    <TableCell className="text-muted-foreground whitespace-nowrap text-xs">
+                    <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
                       {formatDate(flag.updated_at)}
                     </TableCell>
                     <TableCell>

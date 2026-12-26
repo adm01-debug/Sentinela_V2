@@ -1,5 +1,6 @@
 import { Plug, Key, Globe, MessageCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -24,11 +25,12 @@ export default function IntegrationSettingsPage() {
   };
 
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2"><Plug className="h-6 w-6 text-primary" />Integrações</h1>
-        <p className="text-muted-foreground mt-1">Gerencie conexões do sistema</p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        showBackButton={false}
+        title="Integrações"
+        description="Gerencie conexões do sistema"
+      />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {ITEMS.map(item => {
           const status = getStatus(item.type);

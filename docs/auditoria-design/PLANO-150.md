@@ -158,7 +158,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
 - [x] E092 — Usar o mesmo cabeçalho e a mesma margem nas telas de análise e relatório (M/M)
 - [x] E093 — Compactar Transferências de Arquivos para a tabela aparecer (A/M)
-- [ ] E094 — Mostrar 8 flags na primeira tela em vez de 1 (A/M)
+- [x] E094 — Mostrar 8 flags na primeira tela em vez de 1 (A/M)
 - [ ] E095 — Usar o mesmo cabeçalho e a mesma margem nas 5 telas de ajuste (M/P)
 - [ ] E096 — Subir a tabela de setores no Benchmarking (A/M)
 - [ ] E097 — Usar o cabeçalho e as margens padrão nas telas de atividade, captura e dispositivo (M/M)

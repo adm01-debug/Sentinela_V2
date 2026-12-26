@@ -1,4 +1,5 @@
 import { Check, X, Mail } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -142,13 +143,12 @@ export default function BillingSettingsPage() {
   };
 
   return (
-    <div className="space-y-6 p-6">
-      <div>
-        <h1 className="text-2xl font-bold">Planos e Cobrança</h1>
-        <p className="text-muted-foreground">
-          Compare os planos disponíveis e escolha o que atende sua operação.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        showBackButton={false}
+        title="Planos e Cobrança"
+        description="Compare os planos disponíveis e escolha o que atende sua operação."
+      />
 
       {isLoading ? (
         <p className="text-muted-foreground text-sm">Carregando assinatura...</p>
