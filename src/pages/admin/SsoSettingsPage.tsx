@@ -180,7 +180,7 @@ export default function SsoSettingsPage() {
 
   if (companiesQuery.isError || isError) {
     return (
-      <div className="p-6">
+      <div className="space-y-6">
         <ErrorEmptyState
           errorMessage={
             companiesQuery.error?.message ??
@@ -193,10 +193,16 @@ export default function SsoSettingsPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       <PageHeader
+        showBackButton={false}
         title="SSO e Provisionamento (SAML / OIDC / SCIM)"
         description="Login federado pelo IdP do cliente e criação automática de contas pelo SCIM 2.0."
+        actions={
+          <Button onClick={abrirNovo} disabled={!companyId}>
+            <Plus className="mr-2 h-4 w-4" /> Novo provedor
+          </Button>
+        }
       />
 
       <div className="flex flex-wrap items-end gap-3">
@@ -215,9 +221,6 @@ export default function SsoSettingsPage() {
             </SelectContent>
           </Select>
         </div>
-        <Button onClick={abrirNovo} disabled={!companyId}>
-          <Plus className="mr-2 h-4 w-4" /> Novo provedor
-        </Button>
       </div>
 
       <Tabs defaultValue="providers">
