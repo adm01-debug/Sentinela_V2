@@ -51,7 +51,7 @@ function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) {
       }`}
       aria-label={`${node.type} ${node.name}`}
     >
-      <Icon className="text-primary h-4 w-4" />
+      <Icon className="h-4 w-4 text-primary" />
       <span className="text-sm font-medium">{node.name}</span>
       {typeof node.count === "number" && (
         <Badge variant="secondary" className="text-xs">
