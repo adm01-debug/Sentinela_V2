@@ -379,7 +379,7 @@ export default function DLPPoliciesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Políticas ativas</CardTitle>
+          <CardTitle>Pol?ticas ativas ({policies.length})</CardTitle>
         </CardHeader>
         <CardContent>
           {loading ? (
