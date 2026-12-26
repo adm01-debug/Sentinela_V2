@@ -1,4 +1,11 @@
-import { memo, useState, useEffect } from 'react';
+import { memo, useState, useEffect, useRef } from 'react';
+import { 
+  Star, 
+  Plus, 
+  MoreHorizontal, 
+  Trash2, 
+  Loader2
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -27,13 +34,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { 
-  Star, 
-  Plus, 
-  MoreHorizontal, 
-  Trash2, 
-  Loader2
-} from 'lucide-react';
 import { useSavedFilters, SavedFilter } from '@/hooks/useSavedFilters';
 import { cn } from '@/lib/utils';
 
@@ -63,16 +63,19 @@ function SavedFiltersBarBase({
 
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [newFilterName, setNewFilterName] = useState('');
-  const [selectedFilter, setSelectedFilter] = useState<string | null>(null);
+  const [chosenFilter, setSelectedFilter] = useState<string | null>(null);
   const [filterToDelete, setFilterToDelete] = useState<SavedFilter | null>(null);
+  // Sem escolha explicita, o padrao aparece marcado — sem passada extra de render.
+  const selectedFilter = chosenFilter ?? defaultFilter?.id ?? null;
 
-  // Apply default filter on mount
+  // Aplica o filtro padrao uma vez, sem setState dentro do efeito: o filtro
+  // padrao ja nasce marcado como selecionado.
+  const appliedDefaultRef = useRef<string | null>(null);
   useEffect(() => {
-    if (defaultFilter && !selectedFilter) {
-      setSelectedFilter(defaultFilter.id);
-      onApplyFilter(defaultFilter.filters as Record<string, unknown>);
-    }
-  }, [defaultFilter]);
+    if (!defaultFilter || appliedDefaultRef.current === defaultFilter.id) return;
+    appliedDefaultRef.current = defaultFilter.id;
+    onApplyFilter(defaultFilter.filters as Record<string, unknown>);
+  }, [defaultFilter, onApplyFilter]);
 
   const handleSaveFilter = () => {
     if (!newFilterName.trim()) return;
@@ -185,8 +188,11 @@ function SavedFiltersBarBase({
           
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium">Nome do filtro</label>
+              <label htmlFor="saved-filter-name" className="text-sm font-medium">
+                Nome do filtro
+              </label>
               <Input
+                id="saved-filter-name"
                 placeholder="Ex: Funcionários ativos do RH"
                 value={newFilterName}
                 onChange={(e) => setNewFilterName(e.target.value)}
