@@ -46,6 +46,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -697,7 +698,7 @@ export default function ViolationsPage() {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-muted-foreground text-sm">Funcionário</label>
+                    <dt className="text-muted-foreground text-sm">Funcionário</dt>
                     <p className="font-medium">{selectedViolation.employee_name}</p>
                   </div>
                   <div>
@@ -707,7 +708,7 @@ export default function ViolationsPage() {
                     </Badge>
                   </div>
                   <div>
-                    <label className="text-muted-foreground text-sm">Tipo</label>
+                    <dt className="text-muted-foreground text-sm">Tipo</dt>
                     <p>
                       {
                         VIOLATION_TYPES.find((t) => t.value === selectedViolation.violation_type)
@@ -716,14 +717,14 @@ export default function ViolationsPage() {
                     </p>
                   </div>
                   <div>
-                    <label className="text-muted-foreground text-sm">Status</label>
+                    <dt className="text-muted-foreground text-sm">Status</dt>
                     <div className="flex items-center gap-1">
                       {statusIcons[selectedViolation.status]}{" "}
                       <span className="capitalize">{selectedViolation.status}</span>
                     </div>
                   </div>
                   <div className="col-span-2">
-                    <label className="text-muted-foreground text-sm">Data</label>
+                    <dt className="text-muted-foreground text-sm">Data</dt>
                     <p>
                       {format(new Date(selectedViolation.created_at), "dd/MM/yyyy 'às' HH:mm:ss", {
                         locale: ptBR,
@@ -731,12 +732,12 @@ export default function ViolationsPage() {
                     </p>
                   </div>
                   <div className="col-span-2">
-                    <label className="text-muted-foreground text-sm">Descrição</label>
+                    <dt className="text-muted-foreground text-sm">Descrição</dt>
                     <p>{selectedViolation.description || "Sem descrição"}</p>
                   </div>
                   {selectedViolation.resolution_notes && (
                     <div className="col-span-2 border-t pt-3">
-                      <label className="text-muted-foreground text-sm">Notas de resolução</label>
+                      <dt className="text-muted-foreground text-sm">Notas de resolução</dt>
                       <p className="text-sm">{selectedViolation.resolution_notes}</p>
                       {selectedViolation.resolved_at && (
                         <p className="text-muted-foreground mt-1 text-xs">
@@ -783,6 +784,17 @@ export default function ViolationsPage() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Resolver Violação</DialogTitle>
+              {selectedViolation && (
+                <DialogDescription>
+                  {selectedViolation.employee_name} ·{" "}
+                  {VIOLATION_TYPES.find((t) => t.value === selectedViolation.violation_type)
+                    ?.label || selectedViolation.violation_type}{" "}
+                  ·{" "}
+                  {format(new Date(selectedViolation.created_at), "dd/MM/yyyy HH:mm", {
+                    locale: ptBR,
+                  })}
+                </DialogDescription>
+              )}
             </DialogHeader>
             <div className="space-y-4">
               <div>
@@ -800,6 +812,13 @@ export default function ViolationsPage() {
               </div>
             </div>
             <DialogFooter className="gap-2">
+              <Button
+                variant="ghost"
+                onClick={() => setIsResolveOpen(false)}
+                disabled={isResolving}
+              >
+                Cancelar
+              </Button>
               <Button
                 variant="outline"
                 onClick={() => handleResolve("dismissed" as ViolationStatus)}

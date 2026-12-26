@@ -165,10 +165,10 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 **Onda 7 — Estados e retorno**
 
-- [ ] E098 — Manter o menu na tela quando uma página quebra (A/P)
-- [ ] E099 — Mostrar vazio e erro na lista de alertas (A/P)
-- [ ] E100 — Confirmar "Reconhecer todos", avisar que deu certo e atualizar o alerta aberto (A/P)
-- [ ] E101 — Dizer qual violação está sendo resolvida e oferecer Cancelar (A/P)
+- [x] E098 — Manter o menu na tela quando uma página quebra (A/P)
+- [x] E099 — Mostrar vazio e erro na lista de alertas (A/P)
+- [x] E100 — Confirmar "Reconhecer todos", avisar que deu certo e atualizar o alerta aberto (A/P)
+- [x] E101 — Dizer qual violação está sendo resolvida e oferecer Cancelar (A/P)
 - [ ] E102 — Consertar o vazio de Funcionários: botão que não age e aviso durante a carga (A/P)
 - [ ] E103 — Travar botões e nomear a pessoa ao gravar ponto, folha, hora extra e escala (A/P)
 - [ ] E104 — Pedir confirmação antes de excluir ou desativar um dispositivo (A/P)
