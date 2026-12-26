@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BrowserRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -128,9 +128,12 @@ describe("MonitoringPage", () => {
     expect(screen.getByText("Jane Smith")).toBeInTheDocument();
   });
 
-  it("renders charts", () => {
+  it("renders charts", async () => {
     renderMonitoring();
-    expect(screen.getByTestId("pie-chart")).toBeInTheDocument();
+    // Gráficos ficam recolhidos atrás do botão "Gráficos" para a lista aparecer primeiro.
+    expect(screen.queryByTestId("pie-chart")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Gráficos/i }));
+    expect(await screen.findByTestId("pie-chart")).toBeInTheDocument();
     expect(screen.getByTestId("bar-chart")).toBeInTheDocument();
   });
 });

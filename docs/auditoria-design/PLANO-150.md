@@ -115,7 +115,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E054 — Ficar com 3 alturas de botão (32, 36 e 40 px) e tirar as escritas à mão (A/M)
 - [ ] E055 — Ficar com 2 alturas de campo (36 e 40 px) e dar foco visível aos botões de dentro (A/M)
 - [ ] E056 — Usar um só campo de busca e trazer de volta a lupa e os ícones escondidos (A/M)
-- [x] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
+- [ ] E057 — Ficar com um só cartão de indicador, com altura igual e sem efeito de clique falso (A/M)
 - [ ] E058 — Mostrar todos os avisos rápidos no mesmo lugar e no tema escolhido (A/M)
 - [ ] E059 — Tirar o roxo ao passar o mouse em botões, menus e linhas de lista (M/P)
 - [ ] E060 — Deixar vermelho todo botão que confirma exclusão e citar o item no MITRE (M/P)
@@ -136,26 +136,26 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E072 — Trazer a lista de violações para a primeira tela (A/M)
 - [x] E073 — Ocupar a coluna vazia da violação e subir as ações com um só botão principal (A/M)
 - [x] E074 — Subir a tabela de Atividades, recolher gráficos e mostrar data e funcionário (A/M)
-- [ ] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
-- [x] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
+- [x] E075 — Trazer os funcionários do Monitoramento para a primeira tela e recolher os gráficos (A/M)
+- [ ] E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos (A/M)
 - [ ] E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros (A/M)
-- [x] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
+- [ ] E078 — Trazer a tabela de Assiduidade para a primeira tela e recolher os gráficos (A/M)
 - [ ] E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado (A/M)
-- [x] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
+- [ ] E080 — Passar de 3 para 8 ocorrências visíveis nos alertas de cerca geográfica (A/M)
 - [ ] E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha (A/M)
-- [x] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
+- [ ] E082 — Unir os filtros da Análise de produtividade e tirar o ranking repetido (A/M)
 - [ ] E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto (A/M)
-- [x] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
+- [ ] E084 — Mostrar mais eventos por tela na auditoria, com linhas de 40 px (M/P)
 - [ ] E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos (A/G)
 - [ ] E086 — Acertar título, botões e nomes cortados do quadro de Ponto Digital (M/P)
-- [x]E087 — Fechar os buracos dos quadros de baixo do Dashboard (M/P)
+- [ ] E087 — Fechar os buracos dos quadros de baixo do Dashboard (M/P)
 - [ ] E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu (M/M)
 
 **Onda 6 — Demais telas**
 
-- [x] E089 — Subir a lista de políticas DLP para mostrar 8 sem rolar (A/P)
-- [x] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
-- [x] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
+- [ ] E089 — Subir a lista de políticas DLP para mostrar 8 sem rolar (A/P)
+- [ ] E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança (A/M)
+- [ ] E091 — Compactar indicadores, filtros e linhas em 4 telas de administração (A/M)
 - [ ] E092 — Usar o mesmo cabeçalho e a mesma margem nas telas de análise e relatório (M/M)
 - [ ] E093 — Compactar Transferências de Arquivos para a tabela aparecer (A/M)
 - [ ] E094 — Mostrar 8 flags na primeira tela em vez de 1 (A/M)
@@ -1286,7 +1286,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'pt-4 text-center|text-xl|mt-8' src/pages/MonitoringPage.tsx` deve dar 0 (hoje 9); `grep -c '<CollapsibleTrigger' src/pages/MonitoringPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 o primeiro cartão de funcionário começa em y ≤ 360 (hoje cerca de 913); o botão Gráficos abre e fecha o painel do leitor e os dois gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E049
-- Status: [ ]
+- Status: [x]
 
 ### E076 — Mostrar 8 dispositivos na primeira tela e recolher os gráficos
 
@@ -1300,7 +1300,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'pt-4 text-center|justify-between p-4|👤' src/pages/DevicesPage.tsx` deve dar 0 (hoje 6); `grep -c '<CollapsibleTrigger' src/pages/DevicesPage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 8 dispositivos inteiros; o botão Gráficos abre e fecha os três gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [x]
+- Status: [ ]
 
 ### E077 — Identificar cada captura e pôr os filtros em uma linha, com Todos e Limpar filtros
 
@@ -1328,7 +1328,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c 'p-4 text-center' src/pages/AttendancePage.tsx` deve dar 0 (hoje 6); `grep -c '<CollapsibleTrigger' src/pages/AttendancePage.tsx` deve dar 1 ou mais (hoje 0). Em 1366×768 aparecem pelo menos 8 linhas inteiras; nenhum número sai do cartão; o botão Gráficos abre e fecha os três gráficos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [x]
+- Status: [ ]
 
 ### E079 — Abrir Projetos com o primeiro já escolhido, sem área vazia ao lado
 
@@ -1356,7 +1356,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE 'p-6 space-y-6|text-3xl|Filtros Avançados|size="icon"' src/pages/GeofenceViolationsPage.tsx` deve dar 0 (hoje 6). Em 1366×768 aparecem pelo menos 8 linhas de até 41 px, também com nomes e endereços longos.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E051
-- Status: [x]
+- Status: [ ]
 
 ### E081 — Passar de 4 para 8 pessoas visíveis em Tempo de Foco, sem vermelho em toda linha
 
@@ -1384,7 +1384,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<WeeklyRankingCard' src/pages/AnalyticsProductivityPage.tsx` deve dar 1 (hoje 2); `grep -c 'prod-range' src/pages/AnalyticsProductivityPage.tsx` deve dar 0 (hoje 2); `cat src/pages/AnalyticsProductivityPage.tsx src/components/productivity/ProductivityScoreCard.tsx src/components/productivity/WeeklyTrendCard.tsx | grep -cE 'text-(3xl|5xl)'` deve dar 1 (hoje 3). Em 1366×768, Tendência e Score aparecem inteiros sem rolar e a página fica com até 2.400 px (hoje 3.030); mudar o período pelos atalhos continua atualizando todos os cartões.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E028
-- Status: [x]
+- Status: [ ]
 
 ### E083 — Transformar Relatórios em tabela com páginas e trazer o gerador para perto
 
@@ -1412,7 +1412,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'h-\[600px\]|estimateSize: \(\) => 80|"p-6"' src/pages/AuditLogPage.tsx | wc -l` → 0 (hoje 3). Em /admin/audit a 1366×768: 10 eventos ou mais inteiros na tela, linha de 40 px e a página sem rolagem própria. A 375 px nenhuma linha sobrepõe a outra.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E030, E051
-- Status: [x]
+- Status: [ ]
 
 ### E085 — Usar uma só cor e um só nome para cada severidade em listas, detalhes e gráficos
 
@@ -1454,7 +1454,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'ScrollArea className="h-\[2[45]0px\]"' src/pages/dashboard/DashboardCards.tsx src/components/dashboard/NotificationsWidget.tsx | wc -l` → 0 (hoje 3); `grep -c 'useTopRiskEmployees(5)' src/components/dashboard/SecurityPostureCard.tsx` → 0 (hoje 1); `grep -c 'services={services} className="h-full"' src/components/dashboard/DashboardOperationalWidgets.tsx` → 0 (hoje 1). Em /dashboard a 1366 e 1920: nenhum quadro de baixo com mais de 120 px em branco, 4 alertas inteiros sem rolar e "2 dia(s)" na mesma linha.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [x]
+- Status: [ ]
 
 ### E088 — Mostrar o nome uma vez na ficha do funcionário e juntar as exclusões num menu
 
@@ -1484,7 +1484,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -c '<CardDescription>' src/pages/admin/DLPPoliciesPage.tsx` → 0 (hoje 2). Em /admin/dlp/policies a 1366×768: 1ª linha até 440 px (hoje 509) e 8 políticas ou mais visíveis (hoje 4).
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E049, E051
-- Status: [x]
+- Status: [ ]
 
 ### E090 — Usar o mesmo cabeçalho e a mesma margem nas 15 telas de segurança
 
