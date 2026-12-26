@@ -11,10 +11,9 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -65,10 +64,11 @@ export default function FeatureFlagsPage() {
   const normalizedName = normalizeFlagName(page.formData.name);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeader
+        showBackButton={false}
         title="Feature Flags"
-        description="Ligue e desligue recursos por empresa sem deploy. Cada flag é lida pelo nome (snake_case) direto do banco."
+        description="Ligue e desligue recursos por empresa sem deploy. Toda a empresa vê as flags (leitura), mas só administradores alteram, e uma flag nova nasce desligada."
         actions={
           <div className="flex gap-2">
             <Button variant="outline" onClick={page.refetch} disabled={page.isLoading}>
@@ -85,44 +85,27 @@ export default function FeatureFlagsPage() {
         }
       />
 
-      <Alert>
-        <Flag className="h-4 w-4" />
-        <AlertTitle>Liberação gradual sem deploy</AlertTitle>
-        <AlertDescription>
-          Toda a empresa vê as flags (leitura), mas só administradores alteram. Uma flag nova nasce
-          desligada: ativar aqui é o que libera o recurso para a empresa.
-        </AlertDescription>
-      </Alert>
-
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Flags cadastradas</CardDescription>
-            <CardTitle className="text-2xl">{page.summary.total}</CardTitle>
-          </CardHeader>
-          <CardContent className="text-muted-foreground text-xs">
-            {page.summary.enabled} ativas · {page.summary.disabled} desligadas
-          </CardContent>
+        <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
+          <CardDescription className="text-xs">Flags cadastradas</CardDescription>
+          <CardTitle
+            className="text-xl"
+            title={`${page.summary.enabled} ativas, ${page.summary.disabled} desligadas`}
+          >
+            {page.summary.total}
+          </CardTitle>
         </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Recursos liberados</CardDescription>
-            <CardTitle className="text-2xl">{page.summary.enabled}</CardTitle>
-          </CardHeader>
-          <CardContent className="text-muted-foreground text-xs">
-            Visíveis para os usuários da empresa
-          </CardContent>
+        <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
+          <CardDescription className="text-xs">Recursos liberados</CardDescription>
+          <CardTitle className="text-xl" title="Visíveis para os usuários da empresa">
+            {page.summary.enabled}
+          </CardTitle>
         </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardDescription>Com condições</CardDescription>
-            <CardTitle className="text-2xl">
-              {page.flags.filter((flag) => flag.conditions !== null).length}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-muted-foreground text-xs">
-            Regras extras gravadas em JSON
-          </CardContent>
+        <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
+          <CardDescription className="text-xs">Com condições</CardDescription>
+          <CardTitle className="text-xl" title="Regras extras gravadas em JSON">
+            {page.flags.filter((flag) => flag.conditions !== null).length}
+          </CardTitle>
         </Card>
       </div>
 
@@ -142,114 +125,115 @@ export default function FeatureFlagsPage() {
       ) : page.isLoading ? (
         <div className="space-y-2">
           {Array.from({ length: 4 }).map((_, index) => (
-            <Skeleton key={index} className="h-14 w-full" />
+            <Skeleton key={index} className="h-10 w-full" />
           ))}
         </div>
       ) : (
-        <Card>
-          <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <CardTitle className="text-base">Flags da empresa</CardTitle>
-              <CardDescription>
-                {page.visibleFlags.length} de {page.flags.length} flags
-              </CardDescription>
-            </div>
-            <div className="relative">
+        <>
+          <div className="flex items-center gap-4">
+            <div className="relative flex-1 sm:max-w-[320px]">
               <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
-                className="w-[260px] pl-9"
+                className="pl-9"
                 placeholder="Buscar por nome ou descrição"
                 value={page.term}
                 onChange={(event) => page.setTerm(event.target.value)}
               />
             </div>
-          </CardHeader>
-          <CardContent className="p-0">
-            {page.flags.length > 0 && (
-              <div className="border-b p-4">
-                <Alert>
-                  <Info className="h-4 w-4" />
-                  <AlertTitle>Nenhum ponto do app lê estas flags</AlertTitle>
-                  <AlertDescription>
-                    O app carrega as flags, mas nenhuma tela consulta o valor: ligar ou desligar
-                    aqui não muda o que o usuário vê. Só as flags que algum componente precisa vão
-                    ter efeito real.
-                  </AlertDescription>
-                </Alert>
-              </div>
-            )}
-            {page.visibleFlags.length === 0 ? (
-              <div className="p-6">
-                <EmptyState
-                  icon={Flag}
-                  title={page.term ? "Nenhuma flag com essa busca" : "Nenhuma flag cadastrada"}
-                  description={
-                    page.term
-                      ? "Ajuste a busca para encontrar a flag."
-                      : "Cadastre a primeira flag para liberar um recurso sem deploy."
-                  }
-                  primaryAction={
-                    page.term
-                      ? { label: "Limpar busca", onClick: () => page.setTerm("") }
-                      : { label: "Nova flag", onClick: page.openCreate, icon: Plus }
-                  }
-                />
-              </div>
-            ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Flag</TableHead>
-                    <TableHead>Descrição</TableHead>
-                    <TableHead>Condições</TableHead>
-                    <TableHead>Atualizada em</TableHead>
-                    <TableHead>Ativa</TableHead>
-                    <TableHead className="text-right">Ações</TableHead>
+            <span className="text-muted-foreground text-sm whitespace-nowrap">
+              {page.visibleFlags.length} de {page.flags.length} flags
+            </span>
+          </div>
+
+          {page.flags.length > 0 && (
+            <p className="text-muted-foreground border-b px-4 py-2 text-sm">
+              <Info className="mr-2 inline h-4 w-4 align-text-bottom" aria-hidden="true" />
+              Nenhuma tela do app lê estas flags ainda: ligar ou desligar aqui não muda o que o
+              usuário vê.
+            </p>
+          )}
+
+          {page.visibleFlags.length === 0 ? (
+            <div className="py-8">
+              <EmptyState
+                icon={Flag}
+                title={page.term ? "Nenhuma flag com essa busca" : "Nenhuma flag cadastrada"}
+                description={
+                  page.term
+                    ? "Ajuste a busca para encontrar a flag."
+                    : "Cadastre a primeira flag para liberar um recurso sem deploy."
+                }
+                primaryAction={
+                  page.term
+                    ? { label: "Limpar busca", onClick: () => page.setTerm("") }
+                    : { label: "Nova flag", onClick: page.openCreate, icon: Plus }
+                }
+              />
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Flag</TableHead>
+                  <TableHead>Descrição</TableHead>
+                  <TableHead>Condições</TableHead>
+                  <TableHead>Atualizada em</TableHead>
+                  <TableHead>Ativa</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {page.visibleFlags.map((flag) => (
+                  <TableRow key={flag.id}>
+                    <TableCell className="font-mono text-xs">{flag.name}</TableCell>
+                    <TableCell className="max-w-[320px] truncate text-sm">
+                      {flag.description || <span className="text-muted-foreground">—</span>}
+                    </TableCell>
+                    <TableCell>
+                      {flag.conditions ? (
+                        <Badge variant="outline">com condições</Badge>
+                      ) : (
+                        <span className="text-muted-foreground text-xs">—</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
+                      {formatDate(flag.updated_at)}
+                    </TableCell>
+                    <TableCell>
+                      <Switch
+                        checked={flag.enabled}
+                        onCheckedChange={() => page.toggleFlag(flag)}
+                        aria-label={`Alternar ${flag.name}`}
+                      />
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-1">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0"
+                          onClick={() => page.openEdit(flag)}
+                        >
+                          <Pencil className="h-4 w-4" />
+                          <span className="sr-only">Editar flag</span>
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0"
+                          onClick={() => page.setRemoving(flag)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                          <span className="sr-only">Remover flag</span>
+                        </Button>
+                      </div>
+                    </TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {page.visibleFlags.map((flag) => (
-                    <TableRow key={flag.id}>
-                      <TableCell className="font-mono text-xs">{flag.name}</TableCell>
-                      <TableCell className="max-w-[320px] truncate text-sm">
-                        {flag.description || <span className="text-muted-foreground">—</span>}
-                      </TableCell>
-                      <TableCell>
-                        {flag.conditions ? (
-                          <Badge variant="outline">com condições</Badge>
-                        ) : (
-                          <span className="text-muted-foreground text-xs">—</span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-muted-foreground text-xs">
-                        {formatDate(flag.updated_at)}
-                      </TableCell>
-                      <TableCell>
-                        <Switch
-                          checked={flag.enabled}
-                          onCheckedChange={() => page.toggleFlag(flag)}
-                          aria-label={`Alternar ${flag.name}`}
-                        />
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex justify-end gap-1">
-                          <Button variant="ghost" size="sm" onClick={() => page.openEdit(flag)}>
-                            <Pencil className="h-4 w-4" />
-                            <span className="sr-only">Editar flag</span>
-                          </Button>
-                          <Button variant="ghost" size="sm" onClick={() => page.setRemoving(flag)}>
-                            <Trash2 className="h-4 w-4" />
-                            <span className="sr-only">Remover flag</span>
-                          </Button>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            )}
-          </CardContent>
-        </Card>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </>
       )}
 
       <Dialog open={page.dialogOpen} onOpenChange={page.handleDialogOpenChange}>
