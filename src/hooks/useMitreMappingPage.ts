@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { queryPresets } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { MitreTechnique } from "@/hooks/useMitreTechniques";
+import { SEVERITY_BADGE_VARIANT, normalizeSeverity } from "@/lib/severity";
 
 /**
  * Classificacao MITRE ATT&CK dos incidentes.
@@ -268,9 +269,7 @@ export function filterMappings(
 }
 
 export function severityVariant(severity: string): "default" | "secondary" | "destructive" {
-  if (severity === "critical" || severity === "high") return "destructive";
-  if (severity === "medium") return "default";
-  return "secondary";
+  return SEVERITY_BADGE_VARIANT[normalizeSeverity(severity) ?? "low"];
 }
 
 export function useMitreMappingPage(techniques: MitreTechnique[]) {

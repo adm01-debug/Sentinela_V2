@@ -26,8 +26,7 @@ import { Skeleton } from "@/components/Skeleton";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveDisplayUrls } from "@/hooks/useScreenshots";
 import { cn } from "@/lib/utils";
-import { SEVERITY_CLASS, severityLabel } from '@/lib/severity';
-
+import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
 
 interface Props {
   violationId: string | null;

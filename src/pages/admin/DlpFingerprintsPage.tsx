@@ -80,11 +80,7 @@ export default function DlpFingerprintsPage() {
   const estimatedChunks = chunkText(page.formData.text).length;
 
   const severityVariant = (severity: FingerprintSeverity) =>
-    severity === "critical" || severity === "high"
-      ? "destructive"
-      : severity === "medium"
-        ? "default"
-        : "secondary";
+    SEVERITY_BADGE_VARIANT[normalizeSeverity(severity) ?? "low"];
 
   return (
     <div className="space-y-6">

@@ -1,27 +1,28 @@
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { SecurityViolation } from '@/hooks/useSecurityViolations';
-import { useMemo, useState } from 'react';
-import { useChartColors } from '@/hooks/useChartColors';
-import { ViolationsDrilldownDialog } from './ViolationsDrilldownDialog';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Cell,
+} from "recharts";
+import { useMemo, useState } from "react";
+import { ViolationsDrilldownDialog } from "./ViolationsDrilldownDialog";
+import { SecurityViolation } from "@/hooks/useSecurityViolations";
+import { useChartColors } from "@/hooks/useChartColors";
+import { SEVERITY_CHART_KEY, SEVERITY_LABEL, SEVERITY_ORDER, type Severity } from "@/lib/severity";
 
 interface ViolationsBySeverityChartProps {
   violations: SecurityViolation[];
   /** Callback opcional acionado ao clicar em uma barra (drill-down externo). */
-  onSeveritySelect?: (severity: SecurityViolation['severity']) => void;
+  onSeveritySelect?: (severity: SecurityViolation["severity"]) => void;
   /** Desativa o diálogo interno de drill-down (use quando controlar externamente). */
   disableInternalDrilldown?: boolean;
 }
 
-const SEVERITY_ORDER = ['critical', 'high', 'medium', 'low'] as const;
-type SeverityKey = (typeof SEVERITY_ORDER)[number];
-
-const SEVERITY_LABELS: Record<SeverityKey, string> = {
-  critical: 'Crítica',
-  high: 'Alta',
-  medium: 'Média',
-  low: 'Baixa',
-};
-
+type SeverityKey = Severity;
 export function ViolationsBySeverityChart({
   violations,
   onSeveritySelect,
@@ -31,23 +32,24 @@ export function ViolationsBySeverityChart({
   const [selected, setSelected] = useState<SeverityKey | null>(null);
   const [open, setOpen] = useState(false);
 
-  const severityColors: Record<SeverityKey, string> = useMemo(
-    () => ({
-      critical: c.destructive,
-      high: c.warning,
-      medium: c.info,
-      low: c.success,
-    }),
-    [c],
+  const severityColors = useMemo(
+    () =>
+      Object.fromEntries(
+        SEVERITY_ORDER.map((nivel) => [nivel, c[SEVERITY_CHART_KEY[nivel]]])
+      ) as Record<SeverityKey, string>,
+    [c]
   );
 
   const data = useMemo(() => {
-    const severityCounts = violations.reduce((acc, v) => {
-      acc[v.severity] = (acc[v.severity] || 0) + 1;
-      return acc;
-    }, {} as Record<string, number>);
+    const severityCounts = violations.reduce(
+      (acc, v) => {
+        acc[v.severity] = (acc[v.severity] || 0) + 1;
+        return acc;
+      },
+      {} as Record<string, number>
+    );
 
-    return SEVERITY_ORDER.map(severity => ({
+    return SEVERITY_ORDER.map((severity) => ({
       key: severity,
       severity: SEVERITY_LABELS[severity],
       count: severityCounts[severity] || 0,
@@ -81,7 +83,7 @@ export function ViolationsBySeverityChart({
             contentStyle={{
               backgroundColor: c.card,
               border: `1px solid ${c.border}`,
-              borderRadius: '8px',
+              borderRadius: "8px",
               color: c.foreground,
             }}
           />

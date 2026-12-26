@@ -38,9 +38,7 @@ const AlertListBase = ({ alerts, isLoading, onAcknowledge }: Props) => {
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <span className="truncate font-medium">{alert.title}</span>
-              <Badge variant={variantOf(alert.severity)}>
-                {severityLabel(alert.severity)}
-              </Badge>
+              <Badge variant={variantOf(alert.severity)}>{severityLabel(alert.severity)}</Badge>
               {alert.acknowledged && <Badge variant="secondary">Acknowledged</Badge>}
               <span className="text-muted-foreground ml-auto flex-shrink-0 text-xs tabular-nums">
                 {format(new Date(alert.createdAt), "MMM dd, yyyy HH:mm")}

@@ -45,17 +45,9 @@ import {
   type EdrFornecedor,
   useEdrConsole,
 } from "@/hooks/useEdrConsole";
+import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
 
-const SEVERIDADE_COR: Record<string, string> = {
-  low: "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200",
-  medium: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200",
-  high: "bg-orange-100 text-orange-900 dark:bg-orange-900/40 dark:text-orange-200",
-  critical: "bg-red-100 text-red-900 dark:bg-red-900/40 dark:text-red-200",
-};
-
-function severidadeLabel(s: string): string {
-  return { low: "Baixa", medium: "Media", high: "Alta", critical: "Critica" }[s] ?? s;
-}
+const SEVERIDADE_COR: Record<string, string> = SEVERITY_CLASS;
 
 function acaoLabel(a: string): string {
   return (
@@ -348,11 +340,11 @@ export default function EdrConsolesPage() {
                           </TableCell>
                           <TableCell>
                             <Badge className={SEVERIDADE_COR[d.severidade_caso] ?? ""}>
-                              {severidadeLabel(d.severidade_caso)}
+                              {severityLabel(d.severidade_caso)}
                             </Badge>
                             {d.severidade_caso !== d.severidade && (
                               <div className="text-muted-foreground text-xs">
-                                base {severidadeLabel(d.severidade)}
+                                base {severityLabel(d.severidade)}
                               </div>
                             )}
                           </TableCell>

@@ -298,7 +298,9 @@ export function ForensicCasesTab() {
                       </TableCell>
                       <TableCell className="text-sm">{caso.employee_name ?? "—"}</TableCell>
                       <TableCell>
-                        <Badge variant={TOM_SEVERIDADE[caso.severity]}>{severityLabel(caso.severity)}</Badge>
+                        <Badge variant={TOM_SEVERIDADE[caso.severity]}>
+                          {severityLabel(caso.severity)}
+                        </Badge>
                       </TableCell>
                       <TableCell>
                         <Badge variant={TOM_STATUS[caso.status]}>

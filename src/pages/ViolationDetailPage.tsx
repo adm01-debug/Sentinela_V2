@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/Skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useViolation, useUpdateViolationStatus } from "@/hooks/useSecurityViolations";
 import { ViolationCommentsPanel } from "@/components/ViolationCommentsPanel";
-import { SEVERITY_CLASS, severityLabel } from '@/lib/severity';
+import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
 
 import { ViolationActionsTimeline } from "@/components/ViolationActionsTimeline";
 import { ViolationTimelineDialog } from "@/components/violations/ViolationTimelineDialog";

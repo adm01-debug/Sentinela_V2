@@ -3,12 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { queryPresets } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import {
-  SEVERITY_LABEL,
-  SEVERITY_ORDER,
-  severityLabel,
-  type Severity as SEVERITY,
-} from "@/lib/severity";
+import { SEVERITY_LABEL, SEVERITY_ORDER, type Severity as SEVERITY } from "@/lib/severity";
 
 /**
  * Conectores SIEM (ADR-008).

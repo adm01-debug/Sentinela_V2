@@ -3,7 +3,7 @@ import { AlertTriangle, Loader2, RefreshCw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useAnomalyDetection, type AnomalySeverity } from "@/hooks/useAnomalyDetection";
+import { useAnomalyDetection } from "@/hooks/useAnomalyDetection";
 import { SEVERITY_BADGE_VARIANT, SEVERITY_LABEL, type BadgeVariant } from "@/lib/severity";
 
 export const AnomalyDetectionPanel = () => {

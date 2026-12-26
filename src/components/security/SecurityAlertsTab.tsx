@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
+import { SEVERITY_BADGE_VARIANT, normalizeSeverity } from "@/lib/severity";
 
 export type AlertSeverity = "critical" | "high" | "medium" | "low" | (string & {});
 
@@ -64,9 +65,7 @@ function severityLabel(severity?: AlertSeverity): string {
 function severityVariant(
   severity?: AlertSeverity
 ): "default" | "secondary" | "destructive" | "outline" {
-  if (severity === "critical" || severity === "high") return "destructive";
-  if (severity === "medium") return "secondary";
-  return "outline";
+  return SEVERITY_BADGE_VARIANT[normalizeSeverity(severity) ?? "low"];
 }
 
 function safeDate(iso?: string): Date | null {

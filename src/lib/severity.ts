@@ -34,7 +34,10 @@ export const SEVERITY_CLASS: Record<Severity, string> = {
 };
 
 /** Variantes do Badge que representam cada severidade. */
-export const SEVERITY_BADGE_VARIANT: Record<Severity, "destructive" | "warning" | "secondary" | "outline"> = {
+export const SEVERITY_BADGE_VARIANT: Record<
+  Severity,
+  "destructive" | "warning" | "secondary" | "outline"
+> = {
   critical: "destructive",
   high: "warning",
   medium: "secondary",
@@ -49,9 +52,18 @@ export const SEVERITY_CHART_KEY: Record<Severity, "destructive" | "warning" | "i
   low: "muted",
 };
 
+/** Ponto colorido de notificacao (classes Tailwind). */
+export const SEVERITY_DOT: Record<Severity, string> = {
+  critical: "bg-destructive",
+  high: "bg-warning",
+  medium: "bg-info",
+  low: "bg-muted-foreground",
+};
+
 export function normalizeSeverity(valor?: string | null): Severity | null {
   const v = (valor ?? "").trim().toLowerCase();
-  if (v === "critical" || v === "critica" || v === "cr\u00edtica" || v === "critico") return "critical";
+  if (v === "critical" || v === "critica" || v === "cr\u00edtica" || v === "critico")
+    return "critical";
   if (v === "high" || v === "alta" || v === "alto") return "high";
   if (v === "medium" || v === "media" || v === "m\u00e9dia" || v === "medio") return "medium";
   if (v === "low" || v === "baixa" || v === "baixo") return "low";
@@ -64,7 +76,10 @@ export function severityLabel(valor?: string | null, risco = false): string {
   return risco ? RISK_LABEL[s] : SEVERITY_LABEL[s];
 }
 
-export function severityClass(valor?: string | null, fallback = "bg-muted text-muted-foreground"): string {
+export function severityClass(
+  valor?: string | null,
+  fallback = "bg-muted text-muted-foreground"
+): string {
   const s = normalizeSeverity(valor);
   return s ? SEVERITY_CLASS[s] : fallback;
 }
