@@ -212,14 +212,14 @@ describe("FeatureFlagsPage — aviso de flag sem consumidor", () => {
       flag({ id: "flag-2", name: "mobile_app" }),
     ];
     render(<FeatureFlagsPage />, { wrapper: pageWrapper });
-    expect(await screen.findByText("Nenhum ponto do app lê estas flags")).toBeInTheDocument();
+    expect(await screen.findByText(/Nenhuma tela do app lê estas flags/)).toBeInTheDocument();
   });
 
   it("nao avisa quando nao ha flag cadastrada", async () => {
     flagRows = [];
     render(<FeatureFlagsPage />, { wrapper: pageWrapper });
     await screen.findByText("Nenhuma flag cadastrada");
-    expect(screen.queryByText("Nenhum ponto do app lê estas flags")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Nenhuma tela do app lê estas flags/)).not.toBeInTheDocument();
   });
 });
 
