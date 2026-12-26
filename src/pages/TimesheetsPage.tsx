@@ -114,7 +114,11 @@ function TimesheetsPage() {
       toast({ title: `${count} folhas de ponto geradas!` });
     },
     onError: (err: Error) =>
-      toast({ title: "Erro", description: err.message, variant: "destructive" }),
+      toast({
+        title: "Não foi possível gerar as folhas de ponto",
+        description: err.message,
+        variant: "destructive",
+      }),
   });
 
   const approveTimesheet = useMutation({
@@ -134,7 +138,11 @@ function TimesheetsPage() {
       toast({ title: "Folha de ponto aprovada!" });
     },
     onError: (error: Error) => {
-      toast({ title: "Erro ao aprovar folha", description: error.message, variant: "destructive" });
+      toast({
+        title: "Não foi possível aprovar a folha",
+        description: error.message,
+        variant: "destructive",
+      });
     },
   });
 

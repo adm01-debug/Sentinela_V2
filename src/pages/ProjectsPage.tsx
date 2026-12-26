@@ -203,6 +203,12 @@ function ProjectsPage() {
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
       toast({ title: "Status atualizado!" });
     },
+    onError: (error: Error) =>
+      toast({
+        title: "Não foi possível atualizar a tarefa",
+        description: error.message,
+        variant: "destructive",
+      }),
   });
 
   const updateProject = useMutation({

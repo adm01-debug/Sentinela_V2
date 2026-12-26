@@ -72,6 +72,7 @@ export function useEvidenceExports() {
   });
 
   const createExport = useMutation({
+    meta: { silent: true },
     mutationFn: async (req: EvidenceRequest): Promise<string> => {
       const { data, error } = await supabase.rpc("create_evidence_export", {
         p_title: req.title,
@@ -92,6 +93,7 @@ export function useEvidenceExports() {
   });
 
   const verifyExport = useMutation({
+    meta: { silent: true },
     mutationFn: async (exportId: string): Promise<EvidenceVerification> => {
       const { data, error } = await supabase.rpc("verify_evidence_export", {
         p_export_id: exportId,

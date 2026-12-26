@@ -253,9 +253,13 @@ export const queryClient = new QueryClient({
     },
   }),
   mutationCache: new MutationCache({
-    onError: (error: unknown) => {
+    onError: (error: unknown, _vars, _ctx, mutation) => {
       logger.error("[Mutation Error]:", error);
-      toast.error(error instanceof Error ? error.message : "Ocorreu um erro na operação");
+      // Quem ja mostra o proprio aviso (onError da mutation ou meta.silent) nao
+      // recebe um segundo aviso generico com a mensagem tecnica do banco.
+      if (mutation.meta?.silent) return;
+      if (mutation.options.onError) return;
+      toast.error("Não foi possível concluir a ação. Tente novamente.");
     },
   }),
 });

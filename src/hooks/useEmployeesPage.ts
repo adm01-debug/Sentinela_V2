@@ -1,18 +1,17 @@
-import { useState, useMemo, useCallback } from 'react';
-import { 
-  useEmployees, 
-  useCreateEmployee, 
-  useUpdateEmployee, 
-  useDeleteEmployee, 
+import { useState, useMemo, useCallback } from "react";
+import { toast } from "sonner";
+import {
+  useEmployees,
+  useCreateEmployee,
+  useUpdateEmployee,
+  useDeleteEmployee,
   useAssignDevice,
   useUnassignDevice,
-  type EmployeeWithDetails, 
-  type EmployeeCreateInput, 
-  type EmployeeUpdateInput 
-} from '@/hooks/useEmployees';
-import { useTeams } from '@/hooks/useTeams';
-import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
+  type EmployeeWithDetails,
+  type EmployeeCreateInput,
+  type EmployeeUpdateInput,
+} from "@/hooks/useEmployees";
+import { useTeams } from "@/hooks/useTeams";
 
 // ============================================================
 // TYPES
@@ -50,21 +49,21 @@ export interface EmployeeStats {
 }
 
 const initialFormData: EmployeeFormData = {
-  name: '',
-  email: '',
-  department: '',
-  position: '',
-  team_id: '',
-  status: 'active',
-  hire_date: '',
-  phone: '',
-  notes: ''
+  name: "",
+  email: "",
+  department: "",
+  position: "",
+  team_id: "",
+  status: "active",
+  hire_date: "",
+  phone: "",
+  notes: "",
 };
 
 const initialDeviceData: DeviceFormData = {
-  device_name: '',
-  device_type: 'desktop',
-  is_primary: false
+  device_name: "",
+  device_type: "desktop",
+  is_primary: false,
 };
 
 // ============================================================
@@ -72,29 +71,29 @@ const initialDeviceData: DeviceFormData = {
 // ============================================================
 
 export function useEmployeesPage() {
-  const { t } = useTranslation();
   const employeesQuery = useEmployees();
   const employees = (employeesQuery.data as EmployeeWithDetails[]) || [];
   const loading = employeesQuery.isLoading;
-  
+
   const createMutation = useCreateEmployee();
   const updateMutation = useUpdateEmployee();
   const deleteMutation = useDeleteEmployee();
   const assignDeviceMutation = useAssignDevice();
   const unassignDeviceMutation = useUnassignDevice();
-  
+
   const createEmployee = async (data: EmployeeCreateInput) => createMutation.mutateAsync(data);
-  const updateEmployee = async (id: string, data: Partial<EmployeeUpdateInput>) => updateMutation.mutateAsync({ id, data: data as EmployeeUpdateInput });
+  const updateEmployee = async (id: string, data: Partial<EmployeeUpdateInput>) =>
+    updateMutation.mutateAsync({ id, data: data as EmployeeUpdateInput });
   const deleteEmployee = async (id: string) => deleteMutation.mutateAsync(id);
-  
+
   const teamsQuery = useTeams();
   const teams = teamsQuery.data || [];
 
   // Filters
   const [filters, setFilters] = useState<EmployeeFilters>({
-    searchTerm: '',
-    statusFilter: 'all',
-    teamFilter: 'all'
+    searchTerm: "",
+    statusFilter: "all",
+    teamFilter: "all",
   });
 
   // Dialog states
@@ -113,46 +112,55 @@ export function useEmployeesPage() {
   // Filtered employees
   const filteredEmployees = useMemo(() => {
     if (!Array.isArray(employees)) return [];
-    return employees.filter(emp => {
-      const name = emp.name || '';
-      const email = emp.email || '';
-      const department = emp.department || '';
-      const searchTerm = (filters.searchTerm || '').toLowerCase();
+    return employees.filter((emp) => {
+      const name = emp.name || "";
+      const email = emp.email || "";
+      const department = emp.department || "";
+      const searchTerm = (filters.searchTerm || "").toLowerCase();
 
-      const matchesSearch = 
+      const matchesSearch =
         name.toLowerCase().includes(searchTerm) ||
         email.toLowerCase().includes(searchTerm) ||
         department.toLowerCase().includes(searchTerm);
-      const matchesStatus = !filters.statusFilter || filters.statusFilter === 'all' || emp.status === filters.statusFilter;
-      const matchesTeam = !filters.teamFilter || filters.teamFilter === 'all' || emp.team_id === filters.teamFilter || 
-        (!emp.team_id && filters.teamFilter === 'none');
+      const matchesStatus =
+        !filters.statusFilter ||
+        filters.statusFilter === "all" ||
+        emp.status === filters.statusFilter;
+      const matchesTeam =
+        !filters.teamFilter ||
+        filters.teamFilter === "all" ||
+        emp.team_id === filters.teamFilter ||
+        (!emp.team_id && filters.teamFilter === "none");
       return matchesSearch && matchesStatus && matchesTeam;
     });
   }, [employees, filters]);
 
   // Stats
-  const stats = useMemo<EmployeeStats>(() => ({
-    total: employees.length,
-    active: employees.filter(e => e.status === 'active').length,
-    withTeam: employees.filter(e => e.team_id).length,
-    withDevices: employees.filter(e => e.devices && e.devices.length > 0).length
-  }), [employees]);
+  const stats = useMemo<EmployeeStats>(
+    () => ({
+      total: employees.length,
+      active: employees.filter((e) => e.status === "active").length,
+      withTeam: employees.filter((e) => e.team_id).length,
+      withDevices: employees.filter((e) => e.devices && e.devices.length > 0).length,
+    }),
+    [employees]
+  );
 
   // Filter handlers
   const setSearchTerm = useCallback((value: string) => {
-    setFilters(prev => ({ ...prev, searchTerm: value }));
+    setFilters((prev) => ({ ...prev, searchTerm: value }));
   }, []);
 
   const setStatusFilter = useCallback((value: string) => {
-    setFilters(prev => ({ ...prev, statusFilter: value }));
+    setFilters((prev) => ({ ...prev, statusFilter: value }));
   }, []);
 
   const setTeamFilter = useCallback((value: string) => {
-    setFilters(prev => ({ ...prev, teamFilter: value }));
+    setFilters((prev) => ({ ...prev, teamFilter: value }));
   }, []);
 
   const clearFilters = useCallback(() => {
-    setFilters({ searchTerm: '', statusFilter: 'all', teamFilter: 'all' });
+    setFilters({ searchTerm: "", statusFilter: "all", teamFilter: "all" });
   }, []);
 
   // Form handlers
@@ -166,10 +174,10 @@ export function useEmployeesPage() {
 
   const handleCreate = useCallback(async () => {
     if (!formData.name.trim()) {
-      toast.error('O nome do funcionário é obrigatório');
+      toast.error("O nome do funcionário é obrigatório");
       return;
     }
-    
+
     try {
       await createEmployee({
         name: formData.name.trim(),
@@ -182,24 +190,22 @@ export function useEmployeesPage() {
         hire_date: formData.hire_date || undefined,
         phone: formData.phone.trim() || undefined,
         avatar_url: undefined,
-        notes: formData.notes.trim() || undefined
+        notes: formData.notes.trim() || undefined,
       });
-      
+
       resetForm();
       setIsCreateOpen(false);
-      toast.success('Funcionário criado com sucesso');
-    } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      toast.error(message || 'Erro ao criar funcionário');
+    } catch {
+      // O aviso de erro ja vem do proprio hook de gravacao.
     }
   }, [formData, createEmployee, resetForm]);
 
   const handleUpdate = useCallback(async () => {
     if (!selectedEmployee || !formData.name.trim()) {
-      toast.error('O nome do funcionário é obrigatório');
+      toast.error("O nome do funcionário é obrigatório");
       return;
     }
-    
+
     try {
       await updateEmployee(selectedEmployee.id, {
         name: formData.name.trim(),
@@ -211,58 +217,57 @@ export function useEmployeesPage() {
         status: formData.status,
         hire_date: formData.hire_date || undefined,
         phone: formData.phone.trim() || undefined,
-        notes: formData.notes.trim() || undefined
+        notes: formData.notes.trim() || undefined,
       });
-      
+
       resetForm();
       setSelectedEmployee(null);
       setIsEditOpen(false);
-      toast.success('Funcionário atualizado com sucesso');
-    } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      toast.error(message || 'Erro ao atualizar funcionário');
+    } catch {
+      // O aviso de erro ja vem do proprio hook de gravacao.
     }
   }, [selectedEmployee, formData, updateEmployee, resetForm]);
 
   const handleDelete = useCallback(async () => {
     if (!selectedEmployee) return;
-    
+
     try {
       await deleteEmployee(selectedEmployee.id);
       setSelectedEmployee(null);
       setIsDeleteOpen(false);
-      toast.success('Funcionário removido com sucesso');
-    } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      toast.error(message || 'Erro ao remover funcionário');
+    } catch {
+      // O aviso de erro ja vem do proprio hook de gravacao.
     }
   }, [selectedEmployee, deleteEmployee]);
 
   const handleAssignDevice = useCallback(async () => {
     if (!selectedEmployee || !deviceData.device_name.trim()) return;
-    
+
     try {
       await assignDeviceMutation.mutateAsync({
         employeeId: selectedEmployee.id,
         name: deviceData.device_name.trim(),
         type: deviceData.device_type,
-        primary: deviceData.is_primary
+        primary: deviceData.is_primary,
       });
-      
+
       resetDeviceForm();
       setIsDeviceOpen(false);
-    } catch (err) {
+    } catch {
       // Error handled by mutation toast
     }
   }, [selectedEmployee, deviceData, assignDeviceMutation, resetDeviceForm]);
 
-  const handleUnassignDevice = useCallback(async (employeeId: string, deviceId: string) => {
-    try {
-      await unassignDeviceMutation.mutateAsync({ employeeId, deviceId });
-    } catch (err) {
-      // Error handled by mutation toast
-    }
-  }, [unassignDeviceMutation]);
+  const handleUnassignDevice = useCallback(
+    async (employeeId: string, deviceId: string) => {
+      try {
+        await unassignDeviceMutation.mutateAsync({ employeeId, deviceId });
+      } catch {
+        // Error handled by mutation toast
+      }
+    },
+    [unassignDeviceMutation]
+  );
 
   // Dialog openers
   const openCreateDialog = useCallback(() => {
@@ -274,23 +279,26 @@ export function useEmployeesPage() {
     setSelectedEmployee(employee);
     setFormData({
       name: employee.name,
-      email: employee.email || '',
-      department: employee.department || '',
-      position: employee.position || '',
-      team_id: employee.team_id || '',
+      email: employee.email || "",
+      department: employee.department || "",
+      position: employee.position || "",
+      team_id: employee.team_id || "",
       status: employee.status,
-      hire_date: employee.hire_date || '',
-      phone: employee.phone || '',
-      notes: employee.notes || ''
+      hire_date: employee.hire_date || "",
+      phone: employee.phone || "",
+      notes: employee.notes || "",
     });
     setIsEditOpen(true);
   }, []);
 
-  const openDeviceDialog = useCallback((employee: EmployeeWithDetails) => {
-    setSelectedEmployee(employee);
-    resetDeviceForm();
-    setIsDeviceOpen(true);
-  }, [resetDeviceForm]);
+  const openDeviceDialog = useCallback(
+    (employee: EmployeeWithDetails) => {
+      setSelectedEmployee(employee);
+      resetDeviceForm();
+      setIsDeviceOpen(true);
+    },
+    [resetDeviceForm]
+  );
 
   const openDeleteDialog = useCallback((employee: EmployeeWithDetails) => {
     setSelectedEmployee(employee);
@@ -377,16 +385,16 @@ export function useEmployeesPage() {
 // ============================================================
 
 export const statusConfig = {
-  active: { label: 'Ativo', color: 'bg-success/20 text-success' },
-  inactive: { label: 'Inativo', color: 'bg-muted text-muted-foreground' },
-  vacation: { label: 'Férias', color: 'bg-warning/20 text-warning' },
-  leave: { label: 'Afastado', color: 'bg-info/20 text-info' }
+  active: { label: "Ativo", color: "bg-success/20 text-success" },
+  inactive: { label: "Inativo", color: "bg-muted text-muted-foreground" },
+  vacation: { label: "Férias", color: "bg-warning/20 text-warning" },
+  leave: { label: "Afastado", color: "bg-info/20 text-info" },
 } as const;
 
 export const deviceTypeLabels = {
-  desktop: 'Desktop',
-  laptop: 'Laptop',
-  mobile: 'Mobile'
+  desktop: "Desktop",
+  laptop: "Laptop",
+  mobile: "Mobile",
 } as const;
 
 // ============================================================
@@ -394,6 +402,12 @@ export const deviceTypeLabels = {
 // ============================================================
 
 export function getInitials(name: string): string {
-  if (!name) return '??';
-  return name.split(' ').filter(Boolean).map(n => n[0]).join('').substring(0, 2).toUpperCase();
+  if (!name) return "??";
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .map((n) => n[0])
+    .join("")
+    .substring(0, 2)
+    .toUpperCase();
 }
