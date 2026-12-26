@@ -3,6 +3,7 @@ import { format, isValid } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Calendar, Clock, Monitor } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { DatePicker } from '@/components/ui/DatePicker';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/Skeleton';
@@ -42,16 +43,15 @@ export default function ActivityTimelinePage() {
   const activities = (Array.isArray(activitiesData) ? activitiesData : (activitiesData as DataWithArray)?.data || []) as Activity[];
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Timeline de Atividades</h1>
-        <div className="flex gap-4">
-          <Select value={employeeId} onValueChange={setEmployeeId}>
-            <SelectTrigger className="w-[200px]"><SelectValue placeholder="Funcionário" /></SelectTrigger>
-            <SelectContent>{employees?.map((e) => <SelectItem key={e.id} value={e.id}>{e.name}</SelectItem>)}</SelectContent>
-          </Select>
-          <DatePicker date={date} onDateChange={(d: Date | undefined) => d && setDate(d)} />
-        </div>
+    <div className="space-y-6">
+      <PageHeader showBackButton={false} title="Timeline de Atividades" />
+
+      <div className="flex flex-wrap items-center gap-3">
+        <Select value={employeeId} onValueChange={setEmployeeId}>
+          <SelectTrigger className="w-[200px]"><SelectValue placeholder="Funcionário" /></SelectTrigger>
+          <SelectContent>{employees?.map((e) => <SelectItem key={e.id} value={e.id}>{e.name}</SelectItem>)}</SelectContent>
+        </Select>
+        <DatePicker date={date} onDateChange={(d: Date | undefined) => d && setDate(d)} />
       </div>
 
       <Card>

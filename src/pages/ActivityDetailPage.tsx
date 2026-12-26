@@ -3,6 +3,7 @@ import { ArrowLeft, Clock, Monitor, Keyboard, Mouse, Calendar } from 'lucide-rea
 import { format, isValid } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -13,8 +14,13 @@ export default function ActivityDetailPage() {
   const navigate = useNavigate();
   const { data: activity, isLoading } = useActivity(id!);
 
-  if (isLoading) return <div className="p-6"><Skeleton className="h-96" /></div>;
-  if (!activity) return <div className="p-6">Atividade não encontrada</div>;
+  if (isLoading)
+    return (
+      <div className="space-y-6">
+        <Skeleton className="h-96" />
+      </div>
+    );
+  if (!activity) return <div>Atividade não encontrada</div>;
 
   const timestamp = new Date(activity.timestamp);
   const formattedDate = isValid(timestamp)
@@ -22,15 +28,18 @@ export default function ActivityDetailPage() {
     : 'Data indisponível';
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" onClick={() => navigate(-1)}>
-          <ArrowLeft className="mr-2 h-4 w-4" />Voltar
-        </Button>
-        <h1 className="text-2xl font-bold">Detalhes da Atividade</h1>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Detalhes da Atividade"
+        actions={
+          <Button variant="ghost" onClick={() => navigate(-1)}>
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Voltar
+          </Button>
+        }
+      />
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader><CardTitle>Informações Gerais</CardTitle></CardHeader>
           <CardContent className="space-y-4">
