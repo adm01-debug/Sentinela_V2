@@ -1,17 +1,4 @@
-import {
-  MessageSquare,
-  Send,
-  MoreHorizontal,
-  Pencil,
-  Trash2,
-  Loader2,
-  CheckCircle,
-  Eye,
-  Search,
-  XCircle,
-  RotateCcw,
-  AlertTriangle,
-} from "lucide-react";
+import { MessageSquare, Send, MoreHorizontal, Pencil, Trash2, Loader2 } from "lucide-react";
 import { memo, useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -24,7 +11,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -105,52 +91,6 @@ function ViolationCommentsPanelBase({
           <span className="text-muted-foreground text-sm">Status:</span>
           <Badge className={status.color}>{status.label}</Badge>
         </div>
-
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm">
-              Ações
-              <MoreHorizontal className="ml-2 h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {currentStatus === "open" && (
-              <DropdownMenuItem>
-                <Eye className="mr-2 h-4 w-4" />
-                Reconhecer
-              </DropdownMenuItem>
-            )}
-            {["open", "acknowledged"].includes(currentStatus) && (
-              <DropdownMenuItem>
-                <Search className="mr-2 h-4 w-4" />
-                Investigar
-              </DropdownMenuItem>
-            )}
-            <DropdownMenuItem>
-              <AlertTriangle className="mr-2 h-4 w-4" />
-              Escalar
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            {!["resolved", "dismissed"].includes(currentStatus) && (
-              <>
-                <DropdownMenuItem>
-                  <CheckCircle className="mr-2 h-4 w-4 text-green-500" />
-                  Resolver
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <XCircle className="mr-2 h-4 w-4 text-gray-500" />
-                  Dispensar
-                </DropdownMenuItem>
-              </>
-            )}
-            {["resolved", "dismissed"].includes(currentStatus) && (
-              <DropdownMenuItem>
-                <RotateCcw className="mr-2 h-4 w-4 text-red-500" />
-                Reabrir
-              </DropdownMenuItem>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
       </div>
 
       <Separator />

@@ -193,7 +193,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E120 — Manter o botão do menu no topo em todas as telas do celular (A/P)
 - [x] E121 — Avisar quando a pessoa não tem acesso à tela que abriu (A/P)
 - [x] E122 — Tirar da trilha do topo os links que levam a página inexistente (A/P)
-- [ ] E123 — Retirar o menu Ações sem função do painel de comentários da violação (A/P)
+- [x] E123 — Retirar o menu Ações sem função do painel de comentários da violação (A/P)
 - [ ] E124 — Abrir o detalhe pela linha em Alertas e em Violações (A/P)
 - [ ] E125 — Usar um nome só por tela no menu, na trilha, no título, na busca e na aba (A/G)
 - [ ] E126 — Dar nome aos filtros e botões só de ícone em violações, alertas e Slack (A/M)
@@ -1964,7 +1964,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Itens sem função: `rg -n '^\s*<DropdownMenuItem>$' src/components/ViolationCommentsPanel.tsx | wc -l` (hoje 6, alvo 0). Na tela /violations/:id há um só lugar para mudar a situação, o botão "Registrar ação", e ele grava.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E124 — Abrir o detalhe pela linha em Alertas e em Violações
 
