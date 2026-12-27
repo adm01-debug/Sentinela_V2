@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Plus, Building, MoreVertical, Edit, Trash2 } from "lucide-react";
 import { PageTransition } from "@/components/PageTransition";
 import { Button } from "@/components/ui/button";
@@ -34,7 +34,18 @@ import { useDepartments } from "@/hooks/useDepartments";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 
 export default function DepartmentsPage() {
-  const [search, setSearch] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("q") ?? "";
+  const setSearch = (value: string) =>
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value) next.delete("q");
+        else next.set("q", value);
+        return next;
+      },
+      { replace: true }
+    );
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [deletingDepartment, setDeletingDepartment] = useState<{
