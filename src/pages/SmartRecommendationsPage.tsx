@@ -46,6 +46,8 @@ export default function SmartRecommendationsPage() {
   } = useSmartRecommendationsPage();
 
   const analyzed = metadata?.dataAnalyzed;
+  const indicador = (valor: number) =>
+    isLoading ? <Skeleton className="mt-2 h-8 w-20" /> : isError ? "—" : String(valor);
 
   return (
     <div className="space-y-6">
@@ -65,19 +67,19 @@ export default function SmartRecommendationsPage() {
         <Card>
           <CardContent className="pt-6">
             <span className="text-muted-foreground text-sm">Recomendações ativas</span>
-            <p className="mt-2 text-3xl font-bold">{total}</p>
+            <p className="mt-2 text-3xl font-bold">{indicador(total)}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
             <span className="text-muted-foreground text-sm">Prioridade alta (85+)</span>
-            <p className="mt-2 text-3xl font-bold">{highPriorityCount}</p>
+            <p className="mt-2 text-3xl font-bold">{indicador(highPriorityCount)}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
             <span className="text-muted-foreground text-sm">Tipos identificados</span>
-            <p className="mt-2 text-3xl font-bold">{types.length}</p>
+            <p className="mt-2 text-3xl font-bold">{indicador(types.length)}</p>
           </CardContent>
         </Card>
       </div>

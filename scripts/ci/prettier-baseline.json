@@ -413,7 +413,6 @@
     "src/pages/admin/TelemetryTable.tsx",
     "src/pages/AgentOnboardingPage.tsx",
     "src/pages/AnalyticsApplicationsPage.tsx",
-    "src/pages/AnalyticsPage.tsx",
     "src/pages/AnalyticsTrendsPage.tsx",
     "src/pages/dashboard/DashboardCharts.tsx",
     "src/pages/dashboard/DashboardSkeleton.tsx",

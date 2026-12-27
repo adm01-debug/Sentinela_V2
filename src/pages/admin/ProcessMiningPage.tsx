@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, ChevronRight, Coins, RefreshCw, Route, Save, Timer } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { Skeleton } from "@/components/Skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -194,10 +195,21 @@ export default function ProcessMiningPage() {
             <CardDescription className="flex items-center gap-1">
               <Coins className="h-3 w-3" /> Valor devolvido no período
             </CardDescription>
-            <CardTitle className="text-2xl">{formatarMoeda(roi?.valor_economizado ?? 0)}</CardTitle>
+            <CardTitle className="text-2xl">
+              {roiQuery.isLoading ? (
+                <Skeleton className="h-8 w-20" />
+              ) : roiQuery.isError ||
+                roi?.valor_economizado === null ||
+                roi?.valor_economizado === undefined ? (
+                "—"
+              ) : (
+                formatarMoeda(roi.valor_economizado)
+              )}
+            </CardTitle>
             <p className="text-muted-foreground text-xs">
-              {formatarHoras(roi?.horas_economizadas ?? 0)} a {formatarMoeda(roi?.custo_hora ?? 0)}
-              /h
+              {roiQuery.isLoading || roiQuery.isError
+                ? "—"
+                : `${formatarHoras(roi?.horas_economizadas ?? 0)} a ${formatarMoeda(roi?.custo_hora ?? 0)}/h`}
             </p>
           </CardHeader>
         </Card>
@@ -207,12 +219,18 @@ export default function ProcessMiningPage() {
               <Timer className="h-3 w-3" /> Dentro do SLA
             </CardDescription>
             <CardTitle className="text-2xl">
-              {roi?.pct_dentro_do_sla === null || roi?.pct_dentro_do_sla === undefined
-                ? "—"
-                : `${Number(roi.pct_dentro_do_sla).toFixed(1)}%`}
+              {roiQuery.isLoading ? (
+                <Skeleton className="h-8 w-20" />
+              ) : roi?.pct_dentro_do_sla === null || roi?.pct_dentro_do_sla === undefined ? (
+                "—"
+              ) : (
+                `${Number(roi.pct_dentro_do_sla).toFixed(1)}%`
+              )}
             </CardTitle>
             <p className="text-muted-foreground text-xs">
-              {roi?.dentro_do_sla ?? 0} de {roi?.incidentes_resolvidos ?? 0} resolvidos
+              {roiQuery.isLoading || roiQuery.isError
+                ? "—"
+                : `${roi?.dentro_do_sla ?? 0} de ${roi?.incidentes_resolvidos ?? 0} resolvidos`}
             </p>
           </CardHeader>
         </Card>
@@ -222,10 +240,20 @@ export default function ProcessMiningPage() {
               <Route className="h-3 w-3" /> Tempo médio de resolução
             </CardDescription>
             <CardTitle className="text-2xl">
-              {formatarHoras(roi?.horas_por_incidente ?? 0)}
+              {roiQuery.isLoading ? (
+                <Skeleton className="h-8 w-20" />
+              ) : roiQuery.isError ||
+                roi?.horas_por_incidente === null ||
+                roi?.horas_por_incidente === undefined ? (
+                "—"
+              ) : (
+                formatarHoras(roi.horas_por_incidente)
+              )}
             </CardTitle>
             <p className="text-muted-foreground text-xs">
-              {roi?.incidentes_resolvidos ?? 0} de {roi?.incidentes ?? 0} concluídos
+              {roiQuery.isLoading || roiQuery.isError
+                ? "—"
+                : `${roi?.incidentes_resolvidos ?? 0} de ${roi?.incidentes ?? 0} concluídos`}
             </p>
           </CardHeader>
         </Card>
@@ -234,7 +262,15 @@ export default function ProcessMiningPage() {
             <CardDescription className="flex items-center gap-1">
               <AlertTriangle className="h-3 w-3" /> Desvios de processo
             </CardDescription>
-            <CardTitle className="text-2xl">{incompletos + quebrados}</CardTitle>
+            <CardTitle className="text-2xl">
+              {pathsQuery.isLoading ? (
+                <Skeleton className="h-8 w-20" />
+              ) : pathsQuery.isError ? (
+                "—"
+              ) : (
+                incompletos + quebrados
+              )}
+            </CardTitle>
             <p className="text-muted-foreground text-xs">
               {incompletos} incompletos · {quebrados} fora de ordem
             </p>
@@ -286,6 +322,8 @@ export default function ProcessMiningPage() {
                   }
                   onRetry={() => funilQuery.refetch()}
                 />
+              ) : funilQuery.isLoading ? (
+                <Skeleton className="h-48 w-full" />
               ) : (funilQuery.data ?? []).every((f) => f.incidentes === 0) ? (
                 <EmptyState
                   icon={Route}
