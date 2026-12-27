@@ -1,27 +1,52 @@
-import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Download, FileSpreadsheet, FileText, Filter, ShieldCheck, ShieldX, Clock } from 'lucide-react';
-import { toast } from 'sonner';
-import { StatCard } from '@/components/StatCard';
-import { PageLayout } from '@/components/layout/PageLayout';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { supabase } from '@/integrations/supabase/client';
-import { useLiveViewReport, formatDuration } from '@/hooks/useLiveViewReport';
-import { exportLiveViewCsv, exportLiveViewPdf } from '@/utils/liveViewReportPdf';
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import {
+  Download,
+  FileSpreadsheet,
+  FileText,
+  Filter,
+  ShieldCheck,
+  ShieldX,
+  Clock,
+} from "lucide-react";
+import { toast } from "sonner";
+import { StatCard } from "@/components/StatCard";
+import { ErrorEmptyState } from "@/components/EmptyStates";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { supabase } from "@/integrations/supabase/client";
+import { useLiveViewReport, formatDuration } from "@/hooks/useLiveViewReport";
+import { exportLiveViewCsv, exportLiveViewPdf } from "@/utils/liveViewReportPdf";
 
-const CONSENT_META: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
-  pending: { label: 'Pendente', variant: 'secondary' },
-  granted: { label: 'Consentido', variant: 'default' },
-  denied: { label: 'Recusado', variant: 'destructive' },
-  timeout: { label: 'Sem resposta', variant: 'outline' },
-  not_required: { label: 'Não requerido', variant: 'outline' },
+const CONSENT_META: Record<
+  string,
+  { label: string; variant: "default" | "secondary" | "destructive" | "outline" }
+> = {
+  pending: { label: "Pendente", variant: "secondary" },
+  granted: { label: "Consentido", variant: "default" },
+  denied: { label: "Recusado", variant: "destructive" },
+  timeout: { label: "Sem resposta", variant: "outline" },
+  not_required: { label: "Não requerido", variant: "outline" },
 };
 
 function toIso(dateStr: string, endOfDay = false): string {
@@ -40,15 +65,15 @@ function todayIso(offsetDays = 0): string {
 export default function LiveViewReportPage() {
   const [fromDate, setFromDate] = useState(todayIso(-7));
   const [toDate, setToDate] = useState(todayIso(0));
-  const [agentId, setAgentId] = useState<string>('all');
+  const [agentId, setAgentId] = useState<string>("all");
 
   const { data: agents } = useQuery({
-    queryKey: ['agent-keys-select'],
+    queryKey: ["agent-keys-select"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('agent_keys')
-        .select('id, key_name, employee_name')
-        .order('key_name');
+        .from("agent_keys")
+        .select("id, key_name, employee_name")
+        .order("key_name");
       if (error) throw error;
       return data ?? [];
     },
@@ -59,31 +84,38 @@ export default function LiveViewReportPage() {
     () => ({
       from: toIso(fromDate),
       to: toIso(toDate, true),
-      agentId: agentId === 'all' ? null : agentId,
+      agentId: agentId === "all" ? null : agentId,
     }),
-    [fromDate, toDate, agentId],
+    [fromDate, toDate, agentId]
   );
 
-  const { data, isLoading } = useLiveViewReport(filters);
+  const { data, isLoading, isError, refetch } = useLiveViewReport(filters);
   const sessions = data?.sessions ?? [];
   const audit = data?.audit ?? [];
 
-  const periodLabel = `${new Date(fromDate).toLocaleDateString('pt-BR')} — ${new Date(toDate).toLocaleDateString('pt-BR')}`;
-  const agentLabel = agentId === 'all'
-    ? 'Todos'
-    : agents?.find((a) => a.id === agentId)?.employee_name ??
-      agents?.find((a) => a.id === agentId)?.key_name ??
-      agentId.slice(0, 8);
+  const periodLabel = `${new Date(fromDate).toLocaleDateString("pt-BR")} — ${new Date(toDate).toLocaleDateString("pt-BR")}`;
+  const agentLabel =
+    agentId === "all"
+      ? "Todos"
+      : (agents?.find((a) => a.id === agentId)?.employee_name ??
+        agents?.find((a) => a.id === agentId)?.key_name ??
+        agentId.slice(0, 8));
 
   const handleCsv = () => {
-    if (!sessions.length) { toast.warning('Sem dados para exportar.'); return; }
+    if (!sessions.length) {
+      toast.warning("Sem dados para exportar.");
+      return;
+    }
     exportLiveViewCsv(sessions, audit, periodLabel);
-    toast.success('CSV exportado.');
+    toast.success("CSV exportado.");
   };
   const handlePdf = () => {
-    if (!sessions.length) { toast.warning('Sem dados para exportar.'); return; }
+    if (!sessions.length) {
+      toast.warning("Sem dados para exportar.");
+      return;
+    }
     exportLiveViewPdf(sessions, audit, periodLabel, agentLabel);
-    toast.success('PDF exportado.');
+    toast.success("PDF exportado.");
   };
 
   return (
@@ -96,13 +128,18 @@ export default function LiveViewReportPage() {
       <Card className="border-border/60">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Filter className="size-4 text-primary" /> Filtros
+            <Filter className="text-primary size-4" /> Filtros
           </CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-4">
           <div className="space-y-1.5">
             <Label htmlFor="from">De</Label>
-            <Input id="from" type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} />
+            <Input
+              id="from"
+              type="date"
+              value={fromDate}
+              onChange={(e) => setFromDate(e.target.value)}
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="to">Até</Label>
@@ -111,7 +148,9 @@ export default function LiveViewReportPage() {
           <div className="space-y-1.5">
             <Label>Agente</Label>
             <Select value={agentId} onValueChange={setAgentId}>
-              <SelectTrigger><SelectValue placeholder="Todos" /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue placeholder="Todos" />
+              </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todos os agentes</SelectItem>
                 {(agents ?? []).map((a) => (
@@ -142,7 +181,7 @@ export default function LiveViewReportPage() {
           title="Consentidas"
           value={
             sessions.filter(
-              (s) => s.consent_state === 'granted' || s.consent_state === 'not_required'
+              (s) => s.consent_state === "granted" || s.consent_state === "not_required"
             ).length
           }
         />
@@ -151,7 +190,7 @@ export default function LiveViewReportPage() {
           icon={ShieldX}
           iconColor="text-destructive"
           title="Recusadas"
-          value={sessions.filter((s) => s.consent_state === 'denied').length}
+          value={sessions.filter((s) => s.consent_state === "denied").length}
         />
         <StatCard
           compact
@@ -181,24 +220,57 @@ export default function LiveViewReportPage() {
               </TableHeader>
               <TableBody>
                 {isLoading && (
-                  <TableRow><TableCell colSpan={7} className="text-center text-sm text-muted-foreground py-8">Carregando…</TableCell></TableRow>
+                  <TableRow>
+                    <TableCell
+                      colSpan={7}
+                      className="text-muted-foreground py-8 text-center text-sm"
+                    >
+                      Carregando…
+                    </TableCell>
+                  </TableRow>
                 )}
-                {!isLoading && sessions.length === 0 && (
-                  <TableRow><TableCell colSpan={7} className="text-center text-sm text-muted-foreground py-8">Nenhuma sessão no período.</TableCell></TableRow>
+                {!isLoading && isError && sessions.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={7} className="p-0">
+                      <ErrorEmptyState
+                        title="Não foi possível carregar o relatório"
+                        errorMessage="As sessões de acesso remoto não puderam ser carregadas agora."
+                        onRetry={() => void refetch()}
+                      />
+                    </TableCell>
+                  </TableRow>
+                )}
+                {!isLoading && !isError && sessions.length === 0 && (
+                  <TableRow>
+                    <TableCell
+                      colSpan={7}
+                      className="text-muted-foreground py-8 text-center text-sm"
+                    >
+                      Nenhuma sessão no período.
+                    </TableCell>
+                  </TableRow>
                 )}
                 {sessions.map((s) => {
                   const meta = CONSENT_META[s.consent_state] ?? CONSENT_META.pending;
                   return (
                     <TableRow key={s.id}>
-                      <TableCell className="tabular-nums text-xs">
-                        {new Date(s.started_at ?? s.created_at).toLocaleString('pt-BR')}
+                      <TableCell className="text-xs tabular-nums">
+                        {new Date(s.started_at ?? s.created_at).toLocaleString("pt-BR")}
                       </TableCell>
                       <TableCell className="font-medium">{s.agent_label}</TableCell>
                       <TableCell>{s.viewer_label}</TableCell>
-                      <TableCell className="text-right tabular-nums">{formatDuration(s.duration_seconds)}</TableCell>
-                      <TableCell><Badge variant={meta.variant}>{meta.label}</Badge></TableCell>
-                      <TableCell className="max-w-[220px] truncate text-xs text-muted-foreground">{s.consent_reason ?? '—'}</TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{s.end_reason ?? '—'}</TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {formatDuration(s.duration_seconds)}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={meta.variant}>{meta.label}</Badge>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground max-w-[220px] truncate text-xs">
+                        {s.consent_reason ?? "—"}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground text-xs">
+                        {s.end_reason ?? "—"}
+                      </TableCell>
                     </TableRow>
                   );
                 })}
@@ -225,15 +297,26 @@ export default function LiveViewReportPage() {
               </TableHeader>
               <TableBody>
                 {audit.length === 0 && (
-                  <TableRow><TableCell colSpan={4} className="text-center text-sm text-muted-foreground py-6">Sem eventos.</TableCell></TableRow>
+                  <TableRow>
+                    <TableCell
+                      colSpan={4}
+                      className="text-muted-foreground py-6 text-center text-sm"
+                    >
+                      Sem eventos.
+                    </TableCell>
+                  </TableRow>
                 )}
                 {audit.map((a) => (
                   <TableRow key={a.id}>
-                    <TableCell className="tabular-nums text-xs">{new Date(a.created_at).toLocaleString('pt-BR')}</TableCell>
+                    <TableCell className="text-xs tabular-nums">
+                      {new Date(a.created_at).toLocaleString("pt-BR")}
+                    </TableCell>
                     <TableCell className="font-mono text-xs">{a.session_id.slice(0, 8)}</TableCell>
-                    <TableCell><Badge variant="outline">{a.event}</Badge></TableCell>
-                    <TableCell className="max-w-[420px] truncate font-mono text-xs text-muted-foreground">
-                      {a.payload ? JSON.stringify(a.payload) : '—'}
+                    <TableCell>
+                      <Badge variant="outline">{a.event}</Badge>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground max-w-[420px] truncate font-mono text-xs">
+                      {a.payload ? JSON.stringify(a.payload) : "—"}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -245,4 +328,3 @@ export default function LiveViewReportPage() {
     </PageLayout>
   );
 }
-

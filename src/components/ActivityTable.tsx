@@ -11,10 +11,13 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 
 interface Props {
   activities: Activity[];
   isLoading?: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
 const formatActivityTime = (timestamp: string | Date) => {
@@ -23,7 +26,7 @@ const formatActivityTime = (timestamp: string | Date) => {
   return format(parsed, "dd/MM/yyyy HH:mm");
 };
 
-const ActivityTableBase = ({ activities, isLoading }: Props) => {
+const ActivityTableBase = ({ activities, isLoading, isError, onRetry }: Props) => {
   if (isLoading) {
     return (
       <div className="space-y-2">
@@ -31,6 +34,16 @@ const ActivityTableBase = ({ activities, isLoading }: Props) => {
           <Skeleton key={i} className="h-12 w-full" />
         ))}
       </div>
+    );
+  }
+
+  if (isError && activities.length === 0) {
+    return (
+      <ErrorEmptyState
+        title="Não foi possível carregar as atividades"
+        errorMessage="A lista de atividades não pôde ser carregada agora."
+        onRetry={onRetry}
+      />
     );
   }
 

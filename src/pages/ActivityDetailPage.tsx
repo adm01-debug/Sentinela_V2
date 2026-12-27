@@ -8,17 +8,26 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useActivity } from "@/hooks/useActivities";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 
 export default function ActivityDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { data: activity, isLoading } = useActivity(id!);
+  const { data: activity, isLoading, isError, refetch } = useActivity(id!);
 
   if (isLoading)
     return (
       <div className="space-y-6">
         <Skeleton className="h-96" />
       </div>
+    );
+  if (isError)
+    return (
+      <ErrorEmptyState
+        title="Não foi possível carregar a atividade"
+        errorMessage="Os detalhes desta atividade não puderam ser carregados agora."
+        onRetry={() => void refetch()}
+      />
     );
   if (!activity) return <div>Atividade não encontrada</div>;
 

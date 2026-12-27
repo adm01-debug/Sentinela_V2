@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 /**
  * Consulta e agregação de transferências de arquivo.
@@ -15,46 +15,42 @@ import { supabase } from '@/integrations/supabase/client';
  */
 
 export const TRANSFER_CHANNELS = [
-  'usb',
-  'browser_upload',
-  'browser_download',
-  'cloud_sync',
-  'email_attach',
-  'network_share',
-  'print',
+  "usb",
+  "browser_upload",
+  "browser_download",
+  "cloud_sync",
+  "email_attach",
+  "network_share",
+  "print",
 ] as const;
 
 export type TransferChannel = (typeof TRANSFER_CHANNELS)[number];
-export type TransferVerdict = 'allowed' | 'blocked' | 'flagged';
+export type TransferVerdict = "allowed" | "blocked" | "flagged";
 export type TransferSensitivity =
-  | 'unclassified'
-  | 'public'
-  | 'internal'
-  | 'confidential'
-  | 'restricted';
+  "unclassified" | "public" | "internal" | "confidential" | "restricted";
 
 export const CHANNEL_LABELS: Record<TransferChannel, string> = {
-  usb: 'USB',
-  browser_upload: 'Upload no navegador',
-  browser_download: 'Download no navegador',
-  cloud_sync: 'Sincronização em nuvem',
-  email_attach: 'Anexo de e-mail',
-  network_share: 'Compartilhamento de rede',
-  print: 'Impressão',
+  usb: "USB",
+  browser_upload: "Upload no navegador",
+  browser_download: "Download no navegador",
+  cloud_sync: "Sincronização em nuvem",
+  email_attach: "Anexo de e-mail",
+  network_share: "Compartilhamento de rede",
+  print: "Impressão",
 };
 
 export const VERDICT_LABELS: Record<TransferVerdict, string> = {
-  allowed: 'Permitida',
-  blocked: 'Bloqueada',
-  flagged: 'Sinalizada',
+  allowed: "Permitida",
+  blocked: "Bloqueada",
+  flagged: "Sinalizada",
 };
 
 export const SENSITIVITY_LABELS: Record<TransferSensitivity, string> = {
-  unclassified: 'Não classificado',
-  public: 'Público',
-  internal: 'Interno',
-  confidential: 'Confidencial',
-  restricted: 'Restrito',
+  unclassified: "Não classificado",
+  public: "Público",
+  internal: "Interno",
+  confidential: "Confidencial",
+  restricted: "Restrito",
 };
 
 export interface FileTransfer {
@@ -68,7 +64,7 @@ export interface FileTransfer {
   source_path: string | null;
   destination_path: string | null;
   channel: TransferChannel;
-  direction: 'in' | 'out';
+  direction: "in" | "out";
   application: string | null;
   process_name: string | null;
   destination_domain: string | null;
@@ -86,43 +82,46 @@ export interface FileTransfer {
 
 export interface FileTransferFilters {
   search: string;
-  channel: TransferChannel | 'all';
-  verdict: TransferVerdict | 'all';
-  sensitivity: TransferSensitivity | 'all';
+  channel: TransferChannel | "all";
+  verdict: TransferVerdict | "all";
+  sensitivity: TransferSensitivity | "all";
   /** Janela em dias a partir de agora. */
   days: number;
 }
 
 export const DEFAULT_FILTERS: FileTransferFilters = {
-  search: '',
-  channel: 'all',
-  verdict: 'all',
-  sensitivity: 'all',
+  search: "",
+  channel: "all",
+  verdict: "all",
+  sensitivity: "all",
   days: 7,
 };
 
 const MAX_ROWS = 1000;
 
 export function useFileTransfers(filters: FileTransferFilters) {
-  const since = useMemo(() => {
-    const clamped = Number.isFinite(filters.days) && filters.days > 0 ? filters.days : 7;
-    return new Date(Date.now() - clamped * 86400000).toISOString();
-  }, [filters.days]);
-
   const query = useQuery({
-    queryKey: ['file-transfers', filters.channel, filters.verdict, filters.sensitivity, since],
+    queryKey: [
+      "file-transfers",
+      filters.channel,
+      filters.verdict,
+      filters.sensitivity,
+      filters.days,
+    ],
     staleTime: 30_000,
     queryFn: async (): Promise<FileTransfer[]> => {
+      const clamped = Number.isFinite(filters.days) && filters.days > 0 ? filters.days : 7;
+      const since = new Date(Date.now() - clamped * 86400000).toISOString();
       let builder = supabase
-        .from('file_transfers')
-        .select('*')
-        .gte('occurred_at', since)
-        .order('occurred_at', { ascending: false })
+        .from("file_transfers")
+        .select("*")
+        .gte("occurred_at", since)
+        .order("occurred_at", { ascending: false })
         .limit(MAX_ROWS);
 
-      if (filters.channel !== 'all') builder = builder.eq('channel', filters.channel);
-      if (filters.verdict !== 'all') builder = builder.eq('verdict', filters.verdict);
-      if (filters.sensitivity !== 'all') builder = builder.eq('sensitivity', filters.sensitivity);
+      if (filters.channel !== "all") builder = builder.eq("channel", filters.channel);
+      if (filters.verdict !== "all") builder = builder.eq("verdict", filters.verdict);
+      if (filters.sensitivity !== "all") builder = builder.eq("sensitivity", filters.sensitivity);
 
       const { data, error } = await builder;
       if (error) throw error;
@@ -138,26 +137,26 @@ export function useFileTransfers(filters: FileTransferFilters) {
     return rows.filter((row) =>
       [row.file_name, row.destination_domain, row.application, row.removable_device_label]
         .filter(Boolean)
-        .some((value) => (value as string).toLowerCase().includes(term)),
+        .some((value) => (value as string).toLowerCase().includes(term))
     );
   }, [query.data, filters.search]);
 
   const stats = useMemo(() => {
-    const outbound = transfers.filter((t) => t.direction === 'out');
+    const outbound = transfers.filter((t) => t.direction === "out");
     return {
       total: transfers.length,
       totalBytes: transfers.reduce((sum, t) => sum + Number(t.file_size_bytes ?? 0), 0),
       outboundBytes: outbound.reduce((sum, t) => sum + Number(t.file_size_bytes ?? 0), 0),
-      blocked: transfers.filter((t) => t.verdict === 'blocked').length,
-      flagged: transfers.filter((t) => t.verdict === 'flagged').length,
+      blocked: transfers.filter((t) => t.verdict === "blocked").length,
+      flagged: transfers.filter((t) => t.verdict === "flagged").length,
       sensitive: transfers.filter(
-        (t) => t.sensitivity === 'confidential' || t.sensitivity === 'restricted',
+        (t) => t.sensitivity === "confidential" || t.sensitivity === "restricted"
       ).length,
       removableDevices: new Set(
         transfers
-          .filter((t) => t.channel === 'usb')
+          .filter((t) => t.channel === "usb")
           .map((t) => t.removable_device_serial ?? t.removable_device_label)
-          .filter(Boolean),
+          .filter(Boolean)
       ).size,
     };
   }, [transfers]);
@@ -180,11 +179,11 @@ export function useFileTransfers(filters: FileTransferFilters) {
   const topSenders = useMemo(() => {
     const acc = new Map<string, { label: string; bytes: number; events: number }>();
     for (const t of transfers) {
-      if (t.direction !== 'out') continue;
+      if (t.direction !== "out") continue;
       const label =
-        (typeof t.metadata?.employee_name === 'string' ? t.metadata.employee_name : null) ??
+        (typeof t.metadata?.employee_name === "string" ? t.metadata.employee_name : null) ??
         t.employee_id ??
-        'Desconhecido';
+        "Desconhecido";
       const current = acc.get(label) ?? { label, bytes: 0, events: 0 };
       current.bytes += Number(t.file_size_bytes ?? 0);
       current.events += 1;
@@ -202,6 +201,7 @@ export function useFileTransfers(filters: FileTransferFilters) {
     topSenders,
     isLoading: query.isLoading,
     error: query.error,
+    isError: query.isError,
     refetch: query.refetch,
   };
 }

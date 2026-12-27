@@ -3,6 +3,7 @@ import { Monitor, RefreshCw, Maximize2, User, Clock } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -63,6 +64,7 @@ export const LiveViewCard = memo(function LiveViewCard() {
   const [selectedEmployee, setSelectedEmployee] = useState<string>("");
   const [latestScreenshot, setLatestScreenshot] = useState<CapturaExibida | null>(null);
   const [loading, setLoading] = useState(false);
+  const [falhou, setFalhou] = useState(false);
   const [fullscreenOpen, setFullscreenOpen] = useState(false);
 
   // Fetch unique employees
@@ -91,13 +93,22 @@ export const LiveViewCard = memo(function LiveViewCard() {
     if (!selectedEmployee) return;
 
     setLoading(true);
-    const { data } = await supabase
+    setFalhou(false);
+    const { data, error } = await supabase
       .from("screen_captures")
       .select("id, employee_name, device, capture_url, app_name, window_title, captured_at")
       .eq("employee_name", selectedEmployee)
       .order("captured_at", { ascending: false })
       .limit(1)
       .maybeSingle();
+
+    if (error) {
+      console.error("LiveView fetch error", error);
+      setFalhou(true);
+      setLatestScreenshot(null);
+      setLoading(false);
+      return;
+    }
 
     if (data) {
       const linha = data as Captura;
@@ -186,6 +197,15 @@ export const LiveViewCard = memo(function LiveViewCard() {
           {!selectedEmployee ? (
             <div className="bg-muted/50 flex h-[400px] items-center justify-center rounded-lg">
               <p className="text-muted-foreground">Selecione um funcionário para visualizar</p>
+            </div>
+          ) : falhou ? (
+            <div className="bg-muted/50 flex h-[400px] items-center justify-center rounded-lg">
+              <ErrorEmptyState
+                title="Não foi possível carregar a captura"
+                errorMessage="A última captura deste funcionário não pôde ser carregada agora."
+                onRetry={() => void fetchLatestScreenshot()}
+                className="py-6"
+              />
             </div>
           ) : !latestScreenshot ? (
             <div className="bg-muted/50 flex h-[400px] items-center justify-center rounded-lg">

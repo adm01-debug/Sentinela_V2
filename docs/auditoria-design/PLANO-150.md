@@ -177,7 +177,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E107 — Mostrar borda vermelha no campo, na lista e na área de texto com erro (A/P)
 - [x] E108 — Avisar quando o Dashboard não consegue carregar números, alertas e aplicativos (A/M)
 - [x] E109 — Mostrar erro com Tentar novamente em 6 telas de pessoas, equipes e papéis (A/M)
-- [ ] E110 — Avisar quando 10 telas e 4 cartões de monitoramento não carregam (A/M)
+- [x] E110 — Avisar quando 10 telas e 4 cartões de monitoramento não carregam (A/M)
 - [ ] E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack (A/M)
 - [ ] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
 - [ ] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
@@ -1780,7 +1780,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg --files-without-match 'ErrorEmptyState' src/pages/MonitoringPage.tsx src/pages/DevicesPage.tsx src/pages/InternetAccessPage.tsx src/pages/ActivitiesPage.tsx src/pages/ActivityDetailPage.tsx src/pages/ActivityTimelinePage.tsx src/pages/ScreenshotDetailPage.tsx src/pages/admin/SessionRecordingsPage.tsx src/pages/admin/FileTransfersPage.tsx src/pages/admin/LiveViewReportPage.tsx | wc -l` deve dar 0 (hoje 10); `rg --files-without-match 'ErrorEmptyState' src/components/KeystrokeActivityCard.tsx src/components/ProductivityCard.tsx src/components/LiveViewCard.tsx src/components/OcrTelemetriaCard.tsx | wc -l` deve dar 0 (hoje 4). Com a consulta bloqueada, as 10 telas e os 4 cartões mostram o aviso com "Tentar novamente"; com dado já na tela, uma atualização que falha não apaga a lista.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack
 

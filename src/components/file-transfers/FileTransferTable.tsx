@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import {
   Table,
   TableBody,
@@ -38,9 +39,16 @@ const verdictVariant: Record<FileTransfer["verdict"], string> = {
 export interface FileTransferTableProps {
   transfers: FileTransfer[];
   isLoading: boolean;
+  isError?: boolean;
+  onRetry?: () => void;
 }
 
-export function FileTransferTable({ transfers, isLoading }: FileTransferTableProps) {
+export function FileTransferTable({
+  transfers,
+  isLoading,
+  isError,
+  onRetry,
+}: FileTransferTableProps) {
   const [selected, setSelected] = useState<FileTransfer | null>(null);
 
   return (
@@ -61,6 +69,12 @@ export function FileTransferTable({ transfers, isLoading }: FileTransferTablePro
               <Skeleton key={`skeleton-row-${i}`} className="h-10 w-full" />
             ))}
           </div>
+        ) : isError && transfers.length === 0 ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar as transferências"
+            errorMessage="Os eventos de transferência de arquivos não puderam ser carregados agora."
+            onRetry={onRetry}
+          />
         ) : transfers.length === 0 ? (
           <EmptyState
             icon={FileSymlink}
