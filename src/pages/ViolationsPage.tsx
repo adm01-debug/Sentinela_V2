@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Search,
@@ -13,7 +13,7 @@ import {
   Loader2,
   XCircle,
 } from "lucide-react";
-import { BarChart3, ExternalLink, FileDown, RefreshCw, Users } from "lucide-react";
+import { BarChart3, FileDown, RefreshCw, Users } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -84,7 +84,6 @@ const statusIcons: Record<string, React.ReactNode> = {
 };
 
 export default function ViolationsPage() {
-  const navigate = useNavigate();
   const [chartsOpen, setChartsOpen] = useState(false);
   const {
     searchTerm,
@@ -632,7 +631,12 @@ export default function ViolationsPage() {
                     {statusIcons[violation.status]}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-medium">{violation.employee_name}</span>
+                        <Link
+                          to={`/violations/${violation.id}`}
+                          className="hover:text-primary font-medium underline-offset-4 hover:underline"
+                        >
+                          {violation.employee_name}
+                        </Link>
                         {violation.status === "open" && (
                           <DotIndicator status="error" pulse size="sm" aria-hidden="true" />
                         )}
@@ -663,13 +667,10 @@ export default function ViolationsPage() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      title="Ver página completa"
-                      aria-label="Ver página completa da violação"
-                      onClick={() => navigate(`/violations/${violation.id}`)}
+                      aria-label={`Ver resumo da violação de ${violation.employee_name}`}
+                      title="Ver resumo"
+                      onClick={() => handleViewDetails(violation)}
                     >
-                      <ExternalLink className="h-4 w-4" />
-                    </Button>
-                    <Button variant="ghost" size="sm" onClick={() => handleViewDetails(violation)}>
                       <Eye className="h-4 w-4" />
                     </Button>
                     {violation.status === "open" && (
