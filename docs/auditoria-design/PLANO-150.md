@@ -183,7 +183,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
 - [x] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
 - [x] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
-- [ ] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
+- [x] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
 - [ ] E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos (A/M)
 - [ ] E118 — Avisar quando Coaching, Sentimento, EDR e Mineração não carregam (A/M)
 - [ ] E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas (A/G)
@@ -1864,7 +1864,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -nE 'data\?\.[a-zA-Z]+ \|\| 0' src/pages/AnalyticsPage.tsx | wc -l` deve dar 0 (hoje 4); `grep -c 'if (total === 0) return 0;' src/components/productivity/ProductivityScoreCard.tsx` deve dar 0 (hoje 1); `grep -cE 'roi\?\.(valor_economizado|horas_por_incidente) \?\? 0' src/pages/admin/ProcessMiningPage.tsx` deve dar 0 (hoje 2). Com rede lenta aparece o esqueleto e nunca 0; sem uso no período, a nota mostra "—" e "Sem dados no período", sem vermelho.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos
 
