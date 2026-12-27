@@ -215,7 +215,6 @@
     "src/components/EmptyStates.tsx",
     "src/components/exports/XlsxExportButton.tsx",
     "src/components/file-transfers/format.ts",
-    "src/components/geofence/GeofenceDashboard.tsx",
     "src/components/geofence/PolygonUpload.tsx",
     "src/components/HealthMonitor.tsx",
     "src/components/KeyboardShortcutsDialog.tsx",
