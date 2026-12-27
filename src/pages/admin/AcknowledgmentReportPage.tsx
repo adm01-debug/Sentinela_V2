@@ -3,6 +3,7 @@ import { format, subDays } from "date-fns";
 import { Download, FileText, ShieldCheck, Clock, BellOff, TrendingUp } from "lucide-react";
 import { Send } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { StatCard } from "@/components/StatCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,7 +44,7 @@ export default function AcknowledgmentReportPage() {
     [from, to, employee]
   );
 
-  const { data, isLoading } = useAcknowledgmentReport(params);
+  const { data, isLoading, isError, refetch } = useAcknowledgmentReport(params);
 
   const {
     data: pending,
@@ -132,6 +133,14 @@ export default function AcknowledgmentReportPage() {
           </div>
         </CardContent>
       </Card>
+
+      {isError && !data && (
+        <ErrorEmptyState
+          title="Não foi possível carregar o relatório de ciência"
+          errorMessage="As violações e os aceites não puderam ser lidos agora."
+          onRetry={() => void refetch()}
+        />
+      )}
 
       <div className="grid gap-4 md:grid-cols-4">
         <StatCard

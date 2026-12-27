@@ -29,6 +29,7 @@ import {
 } from 'recharts';
 import { supabase } from '@/integrations/supabase/client';
 import { PageLayout } from '@/components/layout/PageLayout';
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -102,7 +103,7 @@ export default function DisputeEscalationAuditPage() {
   const [severityFilter, setSeverityFilter] = useState<'all' | Severity>('all');
 
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['dispute-escalation-audit'],
     queryFn: async (): Promise<EscalationRow[]> => {
       const { data, error } = await supabase
@@ -329,6 +330,14 @@ export default function DisputeEscalationAuditPage() {
         }
       />
 
+
+      {isError && rows.length === 0 && (
+        <ErrorEmptyState
+          title="Não foi possível carregar a auditoria de escalações"
+          errorMessage="O histórico de escalações de SLA não pôde ser lido agora."
+          onRetry={() => void refetch()}
+        />
+      )}
       <div className="grid gap-4 md:grid-cols-2 mb-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">

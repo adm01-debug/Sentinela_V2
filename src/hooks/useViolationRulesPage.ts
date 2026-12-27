@@ -68,7 +68,12 @@ export function useViolationRulesPage() {
   const [deletingRule, setDeletingRule] = useState<ViolationRule | null>(null);
   const [formData, setFormData] = useState<RuleFormData>(initialFormData);
 
-  const { data: rules = [], isLoading } = useQuery({
+  const {
+    data: rules = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['violation-rules'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -252,7 +257,7 @@ export function useViolationRulesPage() {
     isDialogOpen, isDeleteDialogOpen, setIsDeleteDialogOpen,
     editingRule, deletingRule, setDeletingRule,
     formData, setFormData,
-    rules: filteredRules, teams, stats, isLoading,
+    rules: filteredRules, teams, stats, isLoading, isError, refetch,
     isCreating: createMutation.isPending,
     isUpdating: updateMutation.isPending,
     isDeleting: deleteMutation.isPending,

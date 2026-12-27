@@ -14,6 +14,7 @@ import {
   Legend,
 } from 'recharts';
 import { StatCard } from '@/components/StatCard';
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Button } from '@/components/ui/button';
@@ -45,7 +46,7 @@ export default function DisputeMetricsPage() {
     [from, to],
   );
 
-  const { data, isLoading } = useDisputeMetrics(params);
+  const { data, isLoading, isError, refetch } = useDisputeMetrics(params);
   const colors = useChartColors();
 
   const complianceVariant = (pct: number) =>
@@ -115,6 +116,12 @@ export default function DisputeMetricsPage() {
             <Skeleton key={i} className="h-28" />
           ))}
         </div>
+      ) : isError && !data ? (
+        <ErrorEmptyState
+          title="Não foi possível carregar as métricas de disputa"
+          errorMessage="As disputas do período não puderam ser lidas agora."
+          onRetry={() => void refetch()}
+        />
       ) : data ? (
         <>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
