@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a57b57fa95` · branch `main` · 2026-12-27 13:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `305b5ed40c` · branch `main` · 2026-12-27 14:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2397,6 +2397,8 @@ _nenhum item encontrado_
 | Trecho | Arquivo |
 |---|---|
 | `/** Cor de fundo da tarja, RGBA. Preto 55% por padrao. */` | `desktop-agent/src/services/privacy/imagePrivacy.ts` |
+| `/** null = dia sem envio; nao vira 100%. */` | `src/components/admin/SlackUptimeHistoryCard.tsx` |
+| `/** null quando nao ha envio no periodo: uptime sem dado nao e 100%. */` | `src/components/admin/SlackUptimeHistoryCard.tsx` |
 | `fillOpacity={0.1 + ratio * 0.9}` | `src/components/charts/BaseHeatmap.tsx` |
 | `transition={{ delay: weekIndex * 0.01 }}` | `src/components/dashboard/heatmaps.tsx` |
 | `const fitsHeight = bottomRight.y - topLeft.y <= VIEW_HEIGHT * 0.8;` | `src/components/map/OsmMap.tsx` |
@@ -2810,7 +2812,7 @@ _nenhum item encontrado_
 | `periodStart = startOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });` | `src/pages/TimesheetsPage.tsx` |
 | `const [from, setFrom] = useState(format(subDays(new Date(), 30), "yyyy-MM-dd"));` | `src/pages/admin/AcknowledgmentReportPage.tsx` |
 | `const cutoff24h = subHours(new Date(), 24);` | `src/pages/admin/DisputeEscalationAuditPage.tsx` |
-| `const [from, setFrom] = useState(format(subDays(new Date(), 30), 'yyyy-MM-dd'));` | `src/pages/admin/DisputeMetricsPage.tsx` |
+| `const [from, setFrom] = useState(format(subDays(new Date(), 30), "yyyy-MM-dd"));` | `src/pages/admin/DisputeMetricsPage.tsx` |
 | `setTimeout(finish, 6000);` | `src/pages/admin/IceDiagnosticsPage.tsx` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/IntegrationsHealthPage.tsx` |
 | `setTimeout(() => setCopiado(null), 2000);` | `src/pages/admin/SsoSettingsPage.tsx` |
@@ -3266,7 +3268,7 @@ _nenhum item encontrado_
 | Entre na sua conta para solicitar mudanca de plano. | `src/hooks/usePlanChangeRequests.ts` |
 | Este pedido nao esta mais em aberto. | `src/hooks/usePlanChangeRequests.ts` |
 | Nao foi possivel atualizar | `src/hooks/usePlanChangeRequests.ts` |
-| … +329 linhas — lista completa em `context.json` | |
+| … +330 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
