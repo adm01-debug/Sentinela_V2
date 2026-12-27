@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f7824844cc` · branch `main` · 2026-12-27 12:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a57b57fa95` · branch `main` · 2026-12-27 13:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -305,7 +305,7 @@
 | `FeedbackCategory` (TS) | geral \| bug \| sugestao \| elogio |  | `src/hooks/useFeedback.ts` |
 | `TransferVerdict` (TS) | allowed \| blocked \| flagged |  | `src/hooks/useFileTransfers.ts` |
 | `TransferSensitivity` (TS) | unclassified \| public \| internal \| confidential \| restricted |  | `src/hooks/useFileTransfers.ts` |
-| `TRANSFER_CHANNELS` (TS) | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', |  | `src/hooks/useFileTransfers.ts` |
+| `TRANSFER_CHANNELS` (TS) | "usb", "browser_upload", "browser_download", "cloud_sync", "email_attach", "network_share", "print", |  | `src/hooks/useFileTransfers.ts` |
 | `PapelEmpresa` (TS) | cliente \| fornecedor \| transportadora |  | `src/hooks/useFontesEspelho.ts` |
 | … +207 linhas — lista completa em `context.json` | | | |
 

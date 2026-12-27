@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f7824844cc` · branch `main` · 2026-12-27 12:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a57b57fa95` · branch `main` · 2026-12-27 13:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1127,7 +1127,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | FeedbackCategory | geral \| bug \| sugestao \| elogio | `src/hooks/useFeedback.ts` |
 | TransferVerdict | allowed \| blocked \| flagged | `src/hooks/useFileTransfers.ts` |
 | TransferSensitivity | unclassified \| public \| internal \| confidential \| restricted | `src/hooks/useFileTransfers.ts` |
-| TRANSFER_CHANNELS | 'usb', 'browser_upload', 'browser_download', 'cloud_sync', 'email_attach', 'network_share', 'print', | `src/hooks/useFileTransfers.ts` |
+| TRANSFER_CHANNELS | "usb", "browser_upload", "browser_download", "cloud_sync", "email_attach", "network_share", "print", | `src/hooks/useFileTransfers.ts` |
 | PapelEmpresa | cliente \| fornecedor \| transportadora | `src/hooks/useFontesEspelho.ts` |
 | ForensicCaseStatus | open \| investigating \| pending_action \| closed | `src/hooks/useForensicCases.ts` |
 | ForensicCaseSeverity | low \| medium \| high \| critical | `src/hooks/useForensicCases.ts` |
@@ -2537,7 +2537,7 @@ _nenhum item encontrado_
 | `DEFAULT_DAYS` | `7` | `src/hooks/useProductivityComparison.ts` |
 | `STABLE_BAND` | `2` | `src/hooks/useProductivityComparison.ts` |
 | `REAUTH_TIMEOUT_MS` | `5` | `src/hooks/useReauthentication.ts` |
-| `RECORDINGS_BUCKET` | `'session-recordings'` | `src/hooks/useRecordingSessions.ts` |
+| `RECORDINGS_BUCKET` | `"session-recordings"` | `src/hooks/useRecordingSessions.ts` |
 | `OUTBOX_LIMIT` | `200` | `src/hooks/useSIEMPage.ts` |
 | `DELIVERY_LIMIT` | `100` | `src/hooks/useSIEMPage.ts` |
 | `PAUSE_MINUTES` | `15` | `src/hooks/useSIEMPage.ts` |
