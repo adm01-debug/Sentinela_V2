@@ -143,6 +143,20 @@ export function useWorkSchedulesPage() {
     overtimeQuery.isLoading ||
     blocksQuery.isLoading;
 
+  // Sem isso a tela de escalas mostrava "nenhuma escala" quando o banco falhava.
+  const isError =
+    schedulesQuery.isError ||
+    assignmentsQuery.isError ||
+    overtimeQuery.isError ||
+    blocksQuery.isError;
+
+  const refetch = () => {
+    void schedulesQuery.refetch();
+    void assignmentsQuery.refetch();
+    void overtimeQuery.refetch();
+    void blocksQuery.refetch();
+  };
+
   const employeesQuery = useEmployees();
   const employees = useMemo(
     () => (employeesQuery.data ?? []) as Array<{ id: string; name: string }>,
@@ -369,6 +383,8 @@ export function useWorkSchedulesPage() {
     blockLogs,
     stats,
     loading,
+    isError,
+    refetch,
 
     // State
     searchTerm,

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -92,7 +93,12 @@ function ProjectsPage() {
   const [deletingProjectId, setDeletingProjectId] = useState<string | null>(null);
   const [deletingTaskId, setDeletingTaskId] = useState<string | null>(null);
 
-  const { data: projects = [], isLoading } = useQuery({
+  const {
+    data: projects = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["projects"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -371,9 +377,17 @@ function ProjectsPage() {
         <div className="grid gap-4 lg:grid-cols-3">
           {/* Projects list */}
           <div className="space-y-3">
-            <h2 className="text-lg font-semibold">Projetos ({filteredProjects.length})</h2>
+            <h2 className="text-lg font-semibold">
+              Projetos ({isError ? "—" : filteredProjects.length})
+            </h2>
             {isLoading ? (
               <ListSkeleton rows={4} />
+            ) : isError && projects.length === 0 ? (
+              <ErrorEmptyState
+                title="Não foi possível carregar os projetos"
+                errorMessage="A lista de projetos não pôde ser lida agora."
+                onRetry={() => void refetch()}
+              />
             ) : (
               filteredProjects.map((project) => {
                 const hours = getProjectHours(project.id);
@@ -441,7 +455,7 @@ function ProjectsPage() {
                 );
               })
             )}
-            {filteredProjects.length === 0 && !isLoading && (
+            {filteredProjects.length === 0 && !isLoading && !isError && (
               <p className="text-muted-foreground py-8 text-center">Nenhum projeto encontrado</p>
             )}
           </div>
