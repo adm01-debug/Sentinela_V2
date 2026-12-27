@@ -32,6 +32,7 @@ import {
   AlertDialogCancel,
 } from "@/components/ui/alert-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { useInternetAccessPage } from "@/hooks/useInternetAccessPage";
 
 export default function InternetAccessPage() {
@@ -51,6 +52,8 @@ export default function InternetAccessPage() {
     rules,
     stats,
     isLoading,
+    isError,
+    refetch,
     isCreating,
     isUpdating,
     isDeleting,
@@ -149,7 +152,17 @@ export default function InternetAccessPage() {
       </div>
 
       {/* Rules List */}
-      {rules.length === 0 ? (
+      {isError && rules.length === 0 ? (
+        <Card>
+          <CardContent className="py-0">
+            <ErrorEmptyState
+              title="Não foi possível carregar as regras"
+              errorMessage="As regras de acesso à internet não puderam ser carregadas agora."
+              onRetry={refetch}
+            />
+          </CardContent>
+        </Card>
+      ) : rules.length === 0 ? (
         <Card>
           <CardContent className="text-muted-foreground py-12 text-center">
             <Globe className="mx-auto mb-4 h-12 w-12 opacity-50" />
