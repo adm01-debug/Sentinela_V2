@@ -179,7 +179,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E109 — Mostrar erro com Tentar novamente em 6 telas de pessoas, equipes e papéis (A/M)
 - [x] E110 — Avisar quando 10 telas e 4 cartões de monitoramento não carregam (A/M)
 - [x] E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack (A/M)
-- [ ] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
+- [x] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
 - [ ] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
 - [ ] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
 - [ ] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
@@ -1808,7 +1808,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -L 'isError' src/pages/TimeClockPage.tsx src/pages/TimesheetsPage.tsx src/pages/AttendancePage.tsx src/pages/HoursTrackingPage.tsx src/pages/ProjectsPage.tsx | wc -l` deve dar 0 (hoje 5); `grep -L 'isError' src/hooks/useWorkSchedulesPage.ts src/pages/CalendarPage.tsx src/hooks/useGeofencingPage.ts src/pages/GeofenceViolationsPage.tsx src/components/geofence/GeofenceDashboard.tsx | wc -l` deve dar 0 (hoje 5). Com a consulta bloqueada, as 10 áreas mostram o aviso com "Tentar novamente" e nenhuma mostra 0 ou "nenhum".
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais
 
