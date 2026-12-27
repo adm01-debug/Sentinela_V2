@@ -4,6 +4,7 @@ import { Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -14,7 +15,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { BrowserPushCard } from "@/components/settings/BrowserPushCard";
 
 export default function NotificationSettingsPage() {
-  const { data: settings, isLoading } = useQuery({
+  const {
+    data: settings,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["notification-settings"],
     queryFn: async () => {
       // Antes: `.select("*").limit(1)` sem filtro nenhum — devolvia uma linha
@@ -48,7 +54,19 @@ export default function NotificationSettingsPage() {
         title="Notificações"
         description="Configure alertas por email e push no navegador"
       />
-      <CardEmail key={settings?.id ?? "nova"} linha={settings ?? null} />
+      {isError ? (
+        <Card>
+          <CardContent>
+            <ErrorEmptyState
+              title="Não foi possível carregar as configurações de notificação"
+              errorMessage="A leitura dos ajustes falhou. Sem ela, salvar gravaria valores de fábrica por cima do que já existe."
+              onRetry={() => refetch()}
+            />
+          </CardContent>
+        </Card>
+      ) : (
+        <CardEmail key={settings?.id ?? "nova"} linha={settings ?? null} />
+      )}
       <BrowserPushCard />
     </div>
   );

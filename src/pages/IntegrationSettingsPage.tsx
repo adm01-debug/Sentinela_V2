@@ -1,6 +1,7 @@
 import { Plug, Key, Globe, MessageCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -40,7 +41,7 @@ const ITEMS = [
 
 export default function IntegrationSettingsPage() {
   const navigate = useNavigate();
-  const { integrations, isLoading } = useIntegrations();
+  const { integrations, isLoading, error, refetch } = useIntegrations();
 
   const getStatus = (type) => {
     if (type === "api" || type === "all") return "configured";
@@ -85,6 +86,13 @@ export default function IntegrationSettingsPage() {
           );
         })}
       </div>
+      {error && !isLoading ? (
+        <ErrorEmptyState
+          title="Não foi possível carregar o estado das integrações"
+          errorMessage={error instanceof Error ? error.message : undefined}
+          onRetry={() => void refetch()}
+        />
+      ) : null}
     </div>
   );
 }

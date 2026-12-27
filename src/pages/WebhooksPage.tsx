@@ -15,6 +15,7 @@ import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import {
   useWebhooks,
   useCreateWebhook,
@@ -85,7 +86,12 @@ export default function WebhooksPage() {
     setIsOpen(true);
   };
 
-  const { data: webhooks = [], isLoading } = useWebhooks();
+  const {
+    data: webhooks = [],
+    isLoading,
+    isError: isWebhooksError,
+    refetch: refetchWebhooks,
+  } = useWebhooks();
 
   const {
     data: deliveries = [],
@@ -104,10 +110,7 @@ export default function WebhooksPage() {
     isPending: createWebhook.isPending || updateWebhook.isPending,
     mutate: () => {
       if (editingId) {
-        updateWebhook.mutate(
-          { id: editingId, name, url, events },
-          { onSuccess: closeDialog }
-        );
+        updateWebhook.mutate({ id: editingId, name, url, events }, { onSuccess: closeDialog });
       } else {
         createWebhook.mutate({ name, url, events }, { onSuccess: closeDialog });
       }
@@ -175,6 +178,7 @@ export default function WebhooksPage() {
               closeDialog();
               setIsOpen(true);
             }}
+            disabled={isWebhooksError}
             className="h-9 gap-2"
           >
             <Plus className="h-4 w-4" />
@@ -183,7 +187,17 @@ export default function WebhooksPage() {
         }
       />
 
-      {webhooks.length === 0 ? (
+      {isWebhooksError && webhooks.length === 0 ? (
+        <Card>
+          <CardContent>
+            <ErrorEmptyState
+              title="Não foi possível carregar os webhooks"
+              errorMessage="A lista de webhooks falhou. Tente novamente antes de criar ou alterar."
+              onRetry={() => refetchWebhooks()}
+            />
+          </CardContent>
+        </Card>
+      ) : webhooks.length === 0 ? (
         <Card>
           <CardContent className="text-muted-foreground py-12 text-center">
             <Webhook className="mx-auto mb-4 h-12 w-12 opacity-50" />

@@ -465,10 +465,6 @@
       "sha256": "863d951577e7424cd7f743b6339e7eee7afe960620fb8f83520c58bd0f0ad338"
     },
     {
-      "path": "src/hooks/useRiskScores.ts",
-      "sha256": "080c5cbb03468461b7597cc0a8e29f1ad54f77aa48e9123731fab4f536585354"
-    },
-    {
       "path": "src/hooks/useSchema.ts",
       "sha256": "9c7c13a84f56aed08eb5053eb3fda74bb93fa755599042f60dbfb7835fa0963d"
     },
@@ -549,10 +545,6 @@
       "sha256": "d9514c2d8927a4098864d6d6015b8df4f9193a857ccd32edd533872aa84a5d72"
     },
     {
-      "path": "src/pages/admin/DLPIncidentsPage.tsx",
-      "sha256": "6015eabc45e083748cbaa6e32320c818b979f5c652bf99f0625416a09a9e78f2"
-    },
-    {
       "path": "src/pages/admin/IceDiagnosticsPage.tsx",
       "sha256": "45ba69f9009f6e793b8f843e8cd356f9316b6bf538c2ff4844332dead3fa444c"
     },
@@ -563,18 +555,6 @@
     {
       "path": "src/pages/admin/TelemetryTable.tsx",
       "sha256": "bb0cf7747355e9b937d347ed979367da6ef768e0f38eb792c543137f67c38d77"
-    },
-    {
-      "path": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-      "sha256": "39af7a15497f0af531131da4f8196b51bda0fa480af532b8723e19dc7884c5b4"
-    },
-    {
-      "path": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "sha256": "92a06904b15cc06c133426533519a7c54124f0cd18c85eb424605711d4673dc6"
-    },
-    {
-      "path": "src/pages/admin/ueba/UEBASettingsPage.tsx",
-      "sha256": "36d51c8884a2eab814f44bf5eab9b9e6750a8efdf8065d72e7dd6e7d4374f98a"
     },
     {
       "path": "src/pages/AuditLogPage.tsx",
@@ -3917,20 +3897,6 @@
       "contextHash": "3c4e1471ed494bd008c55275a40e2d970dc75bf429691dc35781145470dcc633"
     },
     {
-      "file": "src/hooks/useRiskScores.ts",
-      "line": 49,
-      "column": 5,
-      "endLine": 49,
-      "endColumn": 16,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useRiskScores.ts:49:5 47 | 48 | useEffect(() => { > 49 | fetchScores(); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 50 | const channel = supabase 51 | .channel(`risk_scores_${employeeId || 'all'}`) 52 | .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'user_risk_scores' }, fetchScores)",
-      "spanHash": "a4a1fd47fdc3a8cca8305dc05eb2abdbc7eb06b40d377bda6a73e57c669aee40",
-      "lineHash": "b69c660216399d84ce2f42b1f01006d46c300f1a737765669453c2df3c96d359",
-      "contextHash": "3d440010efc9b3e5a26dd33ebb290d364d39cff56a6c7c15f95a6ce2b2ee6575"
-    },
-    {
       "file": "src/hooks/useSchema.ts",
       "line": 1,
       "column": 23,
@@ -4757,20 +4723,6 @@
       "contextHash": "9d182a5d72468d03aeb5aeeb3a79fa1c0b507365a1b83bd9f8eead170a452f60"
     },
     {
-      "file": "src/pages/admin/DLPIncidentsPage.tsx",
-      "line": 44,
-      "column": 10,
-      "endLine": 44,
-      "endColumn": 14,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `load` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/pages/admin/DLPIncidentsPage.tsx:44:10 42 | 43 | useEffect(() => { > 44 | void load(); | ^^^^ `load` accessed before it is declared 45 | 46 | const channel = supabase 47 | .channel(\"dlp-incidents-feed\") <ROOT>/src/pages/admin/DLPIncidentsPage.tsx:62:3 60 | }, []); 61 | > 62 | async function load() { | ^^^^^^^^^^^^^^^^^^^^^^^ > 63 | setLoading(true); | ^^^^^^^^^^^^^^^^^^^^^ > 64 | const { data } = await supabase … | ^^^^^^^^^^^^^^^^^^^^^ > 72 | setLoading(false); | ^^^^^^^^^^^^^^^^^^^^^ > 73 | } | ^^^^ `load` is declared here 74 | 75 | return ( 76 | <div className=\"space-y-6 p-6\">",
-      "spanHash": "0cf67fc72b3c86c7a454f6d86b43ed245a8e491d0e5288d4da8c7ff43a7bcdb0",
-      "lineHash": "0894bdc0940d031bb3f95f446994bab92434ecb7b59d91c094b00f4abd406031",
-      "contextHash": "dddc9bb9784bdd918997d14c366ccd9024f31cda245fbd5f89fd0150f03039ec"
-    },
-    {
       "file": "src/pages/admin/IceDiagnosticsPage.tsx",
       "line": 10,
       "column": 1,
@@ -4839,104 +4791,6 @@
       "spanHash": "1bf4a42726869d9cd9cab608cccabe2b89673350a8d25bc47d08569e5ee83194",
       "lineHash": "1bf4a42726869d9cd9cab608cccabe2b89673350a8d25bc47d08569e5ee83194",
       "contextHash": "59c8110615c7af9fa71ab48e94fe1e25a0581adf3eb0db05b62413def533d15a"
-    },
-    {
-      "file": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 10,
-      "endColumn": 74,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "114a391bf5f73353751fac8cf2558ec97ca1418b47f753e035af67d19808fdf5",
-      "lineHash": "114a391bf5f73353751fac8cf2558ec97ca1418b47f753e035af67d19808fdf5",
-      "contextHash": "464aca8d86c31502713d2313139837016d0c4155930a0c03db14b80b33720296"
-    },
-    {
-      "file": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 118,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/components/ui/card`",
-      "spanHash": "c677f06fb4eba1a8d051f673a0ac0a5a568e1de49e190a6d6a0bdf0ce4b01e26",
-      "lineHash": "c677f06fb4eba1a8d051f673a0ac0a5a568e1de49e190a6d6a0bdf0ce4b01e26",
-      "contextHash": "fd2d62500d87ec1ad34846a1ba770bde34a1929008dc24b5f81733424283559a"
-    },
-    {
-      "file": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-      "line": 13,
-      "column": 1,
-      "endLine": 13,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "a72ed3a1d9c961080a137ef7a583902b0fdea2c8496e09f7a5096ca46d60fd96"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 127,
-      "column": 64,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "2965d06017548ca5d8d59230f0a48f460c08eeddfca664441ef9f5c202ee4bdc",
-      "contextHash": "470e68e5e9582b73206f14319e366a8bb067c366e064484f4f1594ca7a7fb588"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 127,
-      "column": 75,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "2965d06017548ca5d8d59230f0a48f460c08eeddfca664441ef9f5c202ee4bdc",
-      "contextHash": "470e68e5e9582b73206f14319e366a8bb067c366e064484f4f1594ca7a7fb588"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBASettingsPage.tsx",
-      "line": 11,
-      "column": 1,
-      "endLine": 11,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/components/ui/card`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "8c191f77b22bccbe0c37bc2bd2559f89e42e192107c39846010b41b5ff53595a"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBASettingsPage.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 53,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ca2fcefb1686def9729cb200dc4ec5e2bb86fffed3465af918458b8ce6605942",
-      "lineHash": "ca2fcefb1686def9729cb200dc4ec5e2bb86fffed3465af918458b8ce6605942",
-      "contextHash": "b063b2b6b0a20e2bbaff9137051c2a5f8e173e6b7231a2ccc068353ee2453801"
     },
     {
       "file": "src/pages/AuditLogPage.tsx",
