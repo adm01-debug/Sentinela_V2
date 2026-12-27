@@ -22,6 +22,8 @@ export const useAlerts = (filters?: { severity?: string; acknowledged?: boolean 
         acknowledged: !!row.read,
         createdAt: row.created_at,
         ...row,
+        // security_violations guarda o nome do funcionario na propria linha.
+        employeeName: (row.employee_name as string | null) ?? undefined,
       }));
       return { data: mapped, total: mapped.length };
     },
@@ -47,6 +49,7 @@ export const useAlert = (id: string) => {
         acknowledged: !!data.read,
         createdAt: data.created_at,
         ...data,
+        employeeName: data.employee_name ?? undefined,
       };
     },
     enabled: !!id,

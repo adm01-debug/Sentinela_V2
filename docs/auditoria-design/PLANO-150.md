@@ -194,7 +194,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E121 — Avisar quando a pessoa não tem acesso à tela que abriu (A/P)
 - [x] E122 — Tirar da trilha do topo os links que levam a página inexistente (A/P)
 - [x] E123 — Retirar o menu Ações sem função do painel de comentários da violação (A/P)
-- [ ] E124 — Abrir o detalhe pela linha em Alertas e em Violações (A/P)
+- [x] E124 — Abrir o detalhe pela linha em Alertas e em Violações (A/P)
 - [ ] E125 — Usar um nome só por tela no menu, na trilha, no título, na busca e na aba (A/G)
 - [ ] E126 — Dar nome aos filtros e botões só de ícone em violações, alertas e Slack (A/M)
 - [ ] E127 — Guardar busca, filtros e abas no endereço das telas de pessoas (A/M)
@@ -1978,7 +1978,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Lista de alertas sem link: `rg --files-without-match '<Link' src/components/AlertList.tsx | wc -l` (hoje 1, alvo 0). Ícone repetido em Violações: `rg -n 'Ver página completa da violação' src/pages/ViolationsPage.tsx | wc -l` (hoje 1, alvo 0). Olho sem nome: `rg -n '<Button variant=\"ghost\" size=\"sm\" onClick=\{\(\) => handleViewDetails\(violation\)\}>$' src/pages/ViolationsPage.tsx | wc -l` (hoje 1, alvo 0). Na tela: clicar no título abre /alerts/:id e a linha diz de quem é o alerta; clicar no nome abre /violations/:id.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E071, E072
-- Status: [ ]
+- Status: [x]
 
 ### E125 — Usar um nome só por tela no menu, na trilha, no título, na busca e na aba
 
