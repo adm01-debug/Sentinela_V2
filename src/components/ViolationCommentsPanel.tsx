@@ -12,6 +12,16 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   MessageSquare,
   Send,
   MoreHorizontal,
@@ -64,6 +74,7 @@ function ViolationCommentsPanelBase({ violationId, currentStatus = 'open' }: Vio
   const { user } = useAuth();
   const [newComment, setNewComment] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [comentarioARemover, setComentarioARemover] = useState<string | null>(null);
   const [editContent, setEditContent] = useState('');
 
   const { data: comments, isLoading: loadingComments } = useViolationComments(violationId);
@@ -222,7 +233,7 @@ function ViolationCommentsPanelBase({ violationId, currentStatus = 'open' }: Vio
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-destructive"
-                        onClick={() => deleteComment.mutate({ id: comment.id, violationId })}
+                        onClick={() => setComentarioARemover(comment.id)}
                       >
                         <Trash2 className="h-4 w-4 mr-2" />
                         Excluir
@@ -262,6 +273,36 @@ function ViolationCommentsPanelBase({ violationId, currentStatus = 'open' }: Vio
           </Button>
         </div>
       </div>
+
+      <AlertDialog
+        open={comentarioARemover !== null}
+        onOpenChange={(isOpen) => !isOpen && setComentarioARemover(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir este comentário?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O comentário sai do histórico da ocorrência e não pode ser recuperado.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleteComment.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={deleteComment.isPending}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (!comentarioARemover) return;
+                deleteComment.mutate(
+                  { id: comentarioARemover, violationId },
+                  { onSettled: () => setComentarioARemover(null) }
+                );
+              }}
+            >
+              {deleteComment.isPending ? "Excluindo..." : "Excluir"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
