@@ -11,6 +11,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useEmployeeGamification, type PeriodoPontos } from "@/hooks/useEmployeeGamification";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -33,6 +43,10 @@ function formatarData(valor: string) {
 export function EmployeeGamificationPanel() {
   const { user } = useAuth();
   const isAdmin = Boolean(user?.isAdmin);
+  const [conquistaARemover, setConquistaARemover] = useState<{
+    id: string;
+    nome: string;
+  } | null>(null);
   const {
     funcionarios,
     employeeId,
@@ -205,7 +219,12 @@ export function EmployeeGamificationPanel() {
                           size="sm"
                           className="text-destructive h-8"
                           disabled={isSaving}
-                          onClick={() => handleRemover(conquista.id)}
+                          onClick={() =>
+                            setConquistaARemover({
+                              id: conquista.id,
+                              nome: conquista.badge?.name ?? "sem nome",
+                            })
+                          }
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           <span className="sr-only">
@@ -254,6 +273,35 @@ export function EmployeeGamificationPanel() {
           </>
         )}
       </CardContent>
+
+      <AlertDialog
+        open={conquistaARemover !== null}
+        onOpenChange={(isOpen) => !isOpen && setConquistaARemover(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remover a conquista {conquistaARemover?.nome}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A conquista sai do histórico do colaborador. O selo pode ser concedido novamente
+              depois.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isSaving}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={isSaving}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (!conquistaARemover) return;
+                handleRemover(conquistaARemover.id);
+                setConquistaARemover(null);
+              }}
+            >
+              Remover
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }
