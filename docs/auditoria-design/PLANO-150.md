@@ -180,7 +180,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E110 — Avisar quando 10 telas e 4 cartões de monitoramento não carregam (A/M)
 - [x] E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack (A/M)
 - [x] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
-- [ ] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
+- [x] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
 - [ ] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
 - [ ] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
 - [ ] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
@@ -1822,7 +1822,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -L 'ErrorEmptyState' src/pages/ReportsPage.tsx src/pages/CustomReportsPage.tsx src/pages/ReportDetailPage.tsx src/pages/ScheduledReportsPage.tsx src/pages/AIAnalysisPage.tsx src/components/reports/ReportRunsPanel.tsx | wc -l` deve dar 0 (hoje 6); `grep -nE 'isLoading \|\| !data' src/components/productivity/WeeklyTrendCard.tsx src/components/productivity/WeeklyInsightsCard.tsx | wc -l` deve dar 0 (hoje 2); `cat src/pages/admin/BenchmarkingPage.tsx src/pages/admin/ProcessMiningPage.tsx | grep -cE '(seriesQuery|pathsQuery)\.isError'` deve dar ao menos 2 (hoje 0). Com a consulta bloqueada, todas mostram o aviso com "Tentar novamente", e nenhum cartão semanal continua carregando.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco
 

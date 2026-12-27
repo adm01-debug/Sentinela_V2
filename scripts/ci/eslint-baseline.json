@@ -209,10 +209,6 @@
       "sha256": "83f7c7b72ab9c9384f4872db5525407d42c9e834fd66f6c4e92cb49090e7c0b9"
     },
     {
-      "path": "src/components/productivity/WeeklyInsightsCard.tsx",
-      "sha256": "a52519fd397c30af89faa1e75b6b357e0aae465b7022a946a548f345e176a510"
-    },
-    {
       "path": "src/components/productivity/WeeklyRankingCard.tsx",
       "sha256": "531ebe0b87bd06902d4225ebdcf4c5277d2f7ef912c55a2f050e28d9d0e0590e"
     },
@@ -2155,20 +2151,6 @@
       "spanHash": "9a1923417bc7e8939ffb1075acb89d4cb1f9731d3435e18bcad43cddffccaa1b",
       "lineHash": "9a1923417bc7e8939ffb1075acb89d4cb1f9731d3435e18bcad43cddffccaa1b",
       "contextHash": "4286ad1836902daf69f24417882a848fda3fa02e2613074778a740e40662333d"
-    },
-    {
-      "file": "src/components/productivity/WeeklyInsightsCard.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 102,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "63321e7e400e76c12dd97897e79a746551d5c731536273945146b0eb5e2ba22b",
-      "lineHash": "63321e7e400e76c12dd97897e79a746551d5c731536273945146b0eb5e2ba22b",
-      "contextHash": "41cd6ac152b11563e8d5b4f93b3955f3445ea8532c4c04ee39a5bec9d20675b2"
     },
     {
       "file": "src/components/productivity/WeeklyRankingCard.tsx",
