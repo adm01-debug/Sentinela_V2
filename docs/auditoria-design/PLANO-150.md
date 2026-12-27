@@ -186,7 +186,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
 - [x] E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos (A/M)
 - [x] E118 — Avisar quando Coaching, Sentimento, EDR e Mineração não carregam (A/M)
-- [ ] E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas (A/G)
+- [x] E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas (A/G)
 
 **Onda 8 — Navegação e acessibilidade**
 
@@ -1906,7 +1906,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Telas que nunca leem o erro: `rg --files-without-match 'isError' src/pages/AdminTelemetriaPage.tsx src/pages/admin/EdgeFunctionDashboard.tsx src/pages/admin/IntegrationsHealthPage.tsx src/pages/admin/ScreenCapturePrivacyPage.tsx | wc -l` (hoje 4, alvo 0). Consultas tratadas nas outras: `rg -o 'companiesQuery.isError|runs.isError|backups.isError|drills.isError' src/pages/FontesSincronizacaoPage.tsx src/pages/admin/FinopsPage.tsx src/pages/admin/DisasterRecoveryPage.tsx | sort -u | wc -l` (hoje 0, alvo >=4). Exceções por empresa: `rg -n 'overridesQuery.isError' src/hooks/useRateLimitDashboardPage.ts | wc -l` (hoje 0, alvo >=1). Na tela: com a consulta falhando, as 8 telas mostram a mensagem de erro e o botão "Tentar novamente", e a de privacidade não mostra o formulário.
 - Impacto: A · Esforço: G · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ## Onda 8 — Navegação e acessibilidade (12 etapas)
 

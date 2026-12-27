@@ -51,6 +51,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { EmptyState } from "@/components/EmptyStates";
+import { DataError } from "@/components/ui/DataState";
 import {
   RateLimitOverride,
   RateLimitOverrideInput,
@@ -112,6 +113,7 @@ export default function RateLimitDashboardPage() {
     isLoading,
     isError,
     error,
+    overridesQuery,
     isRefreshing,
     handleFilterChange,
     handleUpdateSettings,
@@ -368,6 +370,12 @@ export default function RateLimitDashboardPage() {
             <div className="flex justify-center py-10">
               <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
+          ) : isError ? (
+            <DataError
+              title="Não foi possível ler os limites"
+              error={error}
+              onRetry={handleRefresh}
+            />
           ) : settings.length === 0 ? (
             <EmptyState
               icon={Gauge}
@@ -452,7 +460,17 @@ export default function RateLimitDashboardPage() {
           </Button>
         </CardHeader>
         <CardContent>
-          {overrides.length === 0 ? (
+          {overridesQuery.isError ? (
+            <DataError
+              title="Não foi possível ler as exceções por empresa"
+              error={overridesQuery.error as Error}
+              onRetry={() => void overridesQuery.refetch()}
+            />
+          ) : overridesQuery.isLoading ? (
+            <div className="flex justify-center py-10">
+              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+            </div>
+          ) : overrides.length === 0 ? (
             <EmptyState
               icon={Building2}
               title="Nenhum override por empresa"

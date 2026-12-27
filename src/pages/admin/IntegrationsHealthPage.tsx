@@ -16,6 +16,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DataError } from "@/components/ui/DataState";
 import { ChaosCoverageCard } from "@/components/admin/ChaosCoverageCard";
 import { SlackIntegrationsCard } from "@/components/admin/SlackIntegrationsCard";
 import { SlackDlqCard } from "@/components/admin/SlackDlqCard";
@@ -540,6 +541,12 @@ export default function IntegrationsHealthPage() {
             <Skeleton key={i} className="h-64" />
           ))}
         </div>
+      ) : query.isError ? (
+        <DataError
+          title="Não foi possível ler a saúde das integrações"
+          error={query.error as Error}
+          onRetry={() => void query.refetch()}
+        />
       ) : (
         <>
           <Card>

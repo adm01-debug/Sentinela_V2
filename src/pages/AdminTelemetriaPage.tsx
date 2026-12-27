@@ -86,6 +86,8 @@ export default function AdminTelemetriaPage() {
     isLoading,
     refetch,
     isRefetching,
+    isError,
+    error,
   } = useQuery<TelemetryRow[]>({
     queryKey: [
       "query-telemetry",
@@ -402,6 +404,9 @@ export default function AdminTelemetriaPage() {
       <TelemetryTable
         rows={rows}
         isLoading={isLoading}
+        isError={isError}
+        error={error}
+        onRetry={() => void refetch()}
         formatDuration={formatDuration}
         formatTime={formatTime}
       />

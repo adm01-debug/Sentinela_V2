@@ -29,7 +29,13 @@ export function useScreenCapturePrivacy() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: record, isLoading } = useQuery({
+  const {
+    data: record,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ["screen-capture-privacy"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -99,6 +105,9 @@ export function useScreenCapturePrivacy() {
   return {
     policy,
     isLoading,
+    isError,
+    error: error as Error | null,
+    refetch,
     save: saveMutation.mutate,
     isSaving: saveMutation.isPending,
   };

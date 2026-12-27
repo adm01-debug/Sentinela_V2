@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DataError } from "@/components/ui/DataState";
 import { EmptyState } from "@/components/EmptyState";
 import {
   AlertDialog,
@@ -102,11 +103,14 @@ export default function FinopsPage() {
     companyRegions,
     history,
     isLoading: loadingRegions,
+    isError: regionsError,
+    error: regionsErrorObj,
+    refetch: refetchRegions,
     saveRegion,
     removeRegion,
   } = useCompanyRegions(companyId);
 
-  const { data, snapshots, isLoading, isError, error, closePeriod } = useCompanyFinops(
+  const { data, snapshots, isLoading, isError, error, refetch, closePeriod } = useCompanyFinops(
     companyId,
     from,
     to
@@ -228,6 +232,12 @@ export default function FinopsPage() {
 
           {loadingRegions ? (
             <Skeleton className="h-24 w-full" />
+          ) : regionsError ? (
+            <DataError
+              title="Não foi possível ler as regiões"
+              error={regionsErrorObj}
+              onRetry={() => void refetchRegions()}
+            />
           ) : companyRegions.length === 0 ? (
             <EmptyState
               icon={Globe2}
@@ -345,9 +355,11 @@ export default function FinopsPage() {
           ) : isLoading ? (
             <Skeleton className="h-32 w-full" />
           ) : isError ? (
-            <p className="text-destructive text-sm">
-              Não foi possível calcular o custo: {error?.message ?? "erro desconhecido"}
-            </p>
+            <DataError
+              title="Não foi possível calcular o custo"
+              error={error}
+              onRetry={() => void refetch()}
+            />
           ) : !data ? (
             <EmptyState icon={Coins} title="Sem dados no período" description="Ajuste as datas." />
           ) : (

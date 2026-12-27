@@ -549,10 +549,6 @@
       "sha256": "9f356fd8a226628debce5560ec14414c7672293a463988f39ec79bb8761e6766"
     },
     {
-      "path": "src/pages/admin/TelemetryTable.tsx",
-      "sha256": "bb0cf7747355e9b937d347ed979367da6ef768e0f38eb792c543137f67c38d77"
-    },
-    {
       "path": "src/pages/AuditLogPage.tsx",
       "sha256": "a3c3709fcb123e189f4946feb09c14d6870a448ca3e64f180b77848c08c38d62"
     },
@@ -4675,34 +4671,6 @@
       "spanHash": "04fc9e38f3c6f31cdb5126ed2ac2033e2e221c4156a1b2eb02339c1fb854e788",
       "lineHash": "04fc9e38f3c6f31cdb5126ed2ac2033e2e221c4156a1b2eb02339c1fb854e788",
       "contextHash": "711dfec45b7a2046ebefe28b5d0d0fc11d503641c424148088a399ea757256da"
-    },
-    {
-      "file": "src/pages/admin/TelemetryTable.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/badge`",
-      "spanHash": "89331ea4d92cc8abe0f6e9b404b57b1a5a6de2037de7e009b01925c341a10540",
-      "lineHash": "89331ea4d92cc8abe0f6e9b404b57b1a5a6de2037de7e009b01925c341a10540",
-      "contextHash": "8f3781757b72cbd80e2857ea57cb1c27cff81fa92e8b505a6f4b4dd994091a0e"
-    },
-    {
-      "file": "src/pages/admin/TelemetryTable.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 58,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./TelemetryComponents` import should occur before import of `@/components/ui/badge`",
-      "spanHash": "1bf4a42726869d9cd9cab608cccabe2b89673350a8d25bc47d08569e5ee83194",
-      "lineHash": "1bf4a42726869d9cd9cab608cccabe2b89673350a8d25bc47d08569e5ee83194",
-      "contextHash": "59c8110615c7af9fa71ab48e94fe1e25a0581adf3eb0db05b62413def533d15a"
     },
     {
       "file": "src/pages/AuditLogPage.tsx",
