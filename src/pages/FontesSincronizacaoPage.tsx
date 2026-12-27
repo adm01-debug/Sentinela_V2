@@ -33,6 +33,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { DataError } from "@/components/ui/DataState";
 import {
   useEmpresasEspelho,
   useColaboradoresEspelho,
@@ -257,6 +258,8 @@ export default function FontesSincronizacaoPage() {
               <CardContent className="text-sm">
                 {runs.isLoading ? (
                   <Skeleton className="h-4 w-32" />
+                ) : runs.isError ? (
+                  <p className="text-destructive text-xs">Não foi possível ler o status.</p>
                 ) : status && StatusIcone ? (
                   <div className="space-y-1">
                     <div className={`flex items-center gap-1.5 font-medium ${status.classe}`}>
@@ -530,6 +533,12 @@ export default function FontesSincronizacaoPage() {
                     <Skeleton key={i} className="h-10 w-full" />
                   ))}
                 </div>
+              ) : runs.isError ? (
+                <DataError
+                  title="Não foi possível ler o histórico"
+                  error={runs.error as Error}
+                  onRetry={() => void runs.refetch()}
+                />
               ) : (runs.data ?? []).length === 0 ? (
                 <EmptyState
                   icon={<RefreshCw className="h-10 w-10" />}

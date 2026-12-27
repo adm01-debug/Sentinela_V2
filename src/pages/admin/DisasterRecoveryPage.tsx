@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DataError } from "@/components/ui/DataState";
 import { EmptyState } from "@/components/EmptyState";
 import {
   Select,
@@ -195,6 +196,12 @@ export default function DisasterRecoveryPage() {
         <CardContent className="space-y-4">
           {backups.isLoading ? (
             <Skeleton className="h-24 w-full" />
+          ) : backups.isError ? (
+            <DataError
+              title="Não foi possível ler a saúde do backup"
+              error={backups.error as Error}
+              onRetry={() => void backups.refetch()}
+            />
           ) : (backups.data ?? []).length === 0 ? (
             <p className="text-muted-foreground text-sm">
               Nenhum backup verificado ainda. Registre abaixo o primeiro teste de restauração.
@@ -393,6 +400,12 @@ export default function DisasterRecoveryPage() {
         <CardContent>
           {drills.isLoading ? (
             <Skeleton className="h-24 w-full" />
+          ) : drills.isError ? (
+            <DataError
+              title="Não foi possível ler os testes de recuperação"
+              error={drills.error as Error}
+              onRetry={() => void drills.refetch()}
+            />
           ) : (drills.data ?? []).length === 0 ? (
             <p className="text-muted-foreground text-sm">
               Nenhum drill registrado ainda. O primeiro deve ser o de banco.
