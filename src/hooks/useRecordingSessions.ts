@@ -103,6 +103,7 @@ export function useRecordingSessions(filters: RecordingFilters = {}) {
     stats,
     isLoading: query.isLoading,
     error: query.error,
+    isError: query.isError,
     refetch: query.refetch,
   };
 }

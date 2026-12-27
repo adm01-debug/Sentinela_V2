@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Badge } from '@/components/ui/badge';
 import { Keyboard, Clock, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -19,12 +20,15 @@ interface KeystrokeLog {
 export function KeystrokeActivityCard() {
   const [logs, setLogs] = useState<KeystrokeLog[]>([]);
   const [loading, setLoading] = useState(true);
+  const [falhou, setFalhou] = useState(false);
 
   useEffect(() => {
     fetchLogs();
   }, []);
 
   const fetchLogs = async () => {
+    setLoading(true);
+    setFalhou(false);
     try {
       const { data, error } = await supabase
         .from('keystroke_logs')
@@ -35,6 +39,7 @@ export function KeystrokeActivityCard() {
       if (error) throw error;
       setLogs(data || []);
     } catch (error) {
+      setFalhou(true);
       logger.error('Error fetching keystroke logs:', error);
     } finally {
       setLoading(false);
@@ -73,7 +78,13 @@ export function KeystrokeActivityCard() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        {logs.length === 0 ? (
+        {falhou && logs.length === 0 ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar os dados"
+            errorMessage="Os registros não puderam ser carregados agora."
+            onRetry={() => void fetchLogs()}
+          />
+        ) : logs.length === 0 ? (
           <p className="text-center text-muted-foreground py-8">
             Nenhum registro de atividade
           </p>

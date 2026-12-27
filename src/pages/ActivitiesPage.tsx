@@ -28,12 +28,7 @@ export const ActivitiesPage = () => {
     startDate: format(subDays(new Date(), 7), "yyyy-MM-dd"),
     endDate: format(new Date(), "yyyy-MM-dd"),
   });
-  const {
-    data: activities,
-    isLoading,
-    isError,
-    refetch,
-  } = useActivities(filters);
+  const { data: activities, isLoading, isError, refetch } = useActivities(filters);
   const { summary } = useActivitySummary({
     startDate: filters.startDate,
     endDate: filters.endDate,

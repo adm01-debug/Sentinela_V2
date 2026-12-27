@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { format, differenceInMinutes, subHours, startOfHour } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { useEffect, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { format, differenceInMinutes, subHours, startOfHour } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import {
   AlertTriangle,
   ShieldAlert,
@@ -15,7 +15,7 @@ import {
   XCircle,
   FileText,
   LineChart as LineChartIcon,
-} from 'lucide-react';
+} from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -26,21 +26,21 @@ import {
   CartesianGrid,
   LineChart,
   Line,
-} from 'recharts';
-import { supabase } from '@/integrations/supabase/client';
-import { PageLayout } from '@/components/layout/PageLayout';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
+} from "recharts";
+import { supabase } from "@/integrations/supabase/client";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -48,19 +48,18 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
-import { toast } from 'sonner';
-import { useChartColors } from '@/hooks/useChartColors';
-import { exportEscalationAuditPdf } from '@/utils/escalationAuditPdf';
-import { SlackIntegrationsCard } from '@/components/admin/SlackIntegrationsCard';
-import { SlackDlqCard } from '@/components/admin/SlackDlqCard';
-import { SlackWebhookMttrCard } from '@/components/admin/SlackWebhookMttrCard';
-import { SlackUptimeHistoryCard } from '@/components/admin/SlackUptimeHistoryCard';
-import { SlackFallbackSettingsCard } from '@/components/admin/SlackFallbackSettingsCard';
-import { SlackFallbackHistoryCard } from '@/components/admin/SlackFallbackHistoryCard';
+} from "@/components/ui/table";
+import { toast } from "sonner";
+import { useChartColors } from "@/hooks/useChartColors";
+import { exportEscalationAuditPdf } from "@/utils/escalationAuditPdf";
+import { SlackIntegrationsCard } from "@/components/admin/SlackIntegrationsCard";
+import { SlackDlqCard } from "@/components/admin/SlackDlqCard";
+import { SlackWebhookMttrCard } from "@/components/admin/SlackWebhookMttrCard";
+import { SlackUptimeHistoryCard } from "@/components/admin/SlackUptimeHistoryCard";
+import { SlackFallbackSettingsCard } from "@/components/admin/SlackFallbackSettingsCard";
+import { SlackFallbackHistoryCard } from "@/components/admin/SlackFallbackHistoryCard";
 
-
-type Severity = 'warning' | 'critical' | 'breached';
+type Severity = "warning" | "critical" | "breached";
 
 interface EscalationRow {
   id: string;
@@ -80,10 +79,12 @@ interface EscalationRow {
 }
 
 function severityBadge(s: Severity | undefined) {
-  if (s === 'breached') return <Badge variant="destructive">Violado</Badge>;
-  if (s === 'critical')
-    return <Badge className="bg-destructive/20 text-destructive hover:bg-destructive/30">Crítico</Badge>;
-  if (s === 'warning')
+  if (s === "breached") return <Badge variant="destructive">Violado</Badge>;
+  if (s === "critical")
+    return (
+      <Badge className="bg-destructive/20 text-destructive hover:bg-destructive/30">Crítico</Badge>
+    );
+  if (s === "warning")
     return <Badge className="bg-warning/20 text-warning hover:bg-warning/30">Atenção</Badge>;
   return <Badge variant="outline">—</Badge>;
 }
@@ -99,17 +100,16 @@ export default function DisputeEscalationAuditPage() {
   const queryClient = useQueryClient();
   const chartColors = useChartColors();
   const [invoking, setInvoking] = useState(false);
-  const [severityFilter, setSeverityFilter] = useState<'all' | Severity>('all');
-
+  const [severityFilter, setSeverityFilter] = useState<"all" | Severity>("all");
 
   const { data, isLoading } = useQuery({
-    queryKey: ['dispute-escalation-audit'],
+    queryKey: ["dispute-escalation-audit"],
     queryFn: async (): Promise<EscalationRow[]> => {
       const { data, error } = await supabase
-        .from('edge_function_logs')
-        .select('id, created_at, status, duration_ms, error_message, payload_summary')
-        .eq('function_name', 'escalate-dispute-sla')
-        .order('created_at', { ascending: false })
+        .from("edge_function_logs")
+        .select("id, created_at, status, duration_ms, error_message, payload_summary")
+        .eq("function_name", "escalate-dispute-sla")
+        .order("created_at", { ascending: false })
         .limit(200);
       if (error) throw error;
       return (data ?? []) as EscalationRow[];
@@ -118,38 +118,39 @@ export default function DisputeEscalationAuditPage() {
   });
 
   const rows = useMemo(() => data ?? [], [data]);
-  const breached = rows.filter((r) => r.payload_summary?.severity === 'breached').length;
-  const critical = rows.filter((r) => r.payload_summary?.severity === 'critical').length;
-  const warning = rows.filter((r) => r.payload_summary?.severity === 'warning').length;
+  const breached = rows.filter((r) => r.payload_summary?.severity === "breached").length;
+  const critical = rows.filter((r) => r.payload_summary?.severity === "critical").length;
+  const warning = rows.filter((r) => r.payload_summary?.severity === "warning").length;
   const lastRun = rows[0]?.created_at ? new Date(rows[0].created_at) : null;
   const minutesSinceLastRun = lastRun ? differenceInMinutes(new Date(), lastRun) : null;
-  const heartbeatStatus: 'ok' | 'warn' | 'down' =
+  const heartbeatStatus: "ok" | "warn" | "down" =
     minutesSinceLastRun === null
-      ? 'warn'
+      ? "warn"
       : minutesSinceLastRun > 60
-        ? 'down'
+        ? "down"
         : minutesSinceLastRun > 30
-          ? 'warn'
-          : 'ok';
+          ? "warn"
+          : "ok";
 
   // Métricas de performance (últimas 200 execuções).
   const durations = rows.map((r) => r.duration_ms ?? 0).filter((d) => d > 0);
   const p50 = percentile(durations, 50);
   const p95 = percentile(durations, 95);
-  const successRate = rows.length === 0
-    ? 100
-    : Math.round((rows.filter((r) => (r.status ?? 500) < 400).length / rows.length) * 100);
+  const successRate =
+    rows.length === 0
+      ? 100
+      : Math.round((rows.filter((r) => (r.status ?? 500) < 400).length / rows.length) * 100);
 
   // Histograma de latência por bucket (ms).
   const histogram = useMemo(() => {
     const buckets = [
-      { label: '<100ms', min: 0, max: 100, count: 0 },
-      { label: '100-300', min: 100, max: 300, count: 0 },
-      { label: '300-600', min: 300, max: 600, count: 0 },
-      { label: '600ms-1s', min: 600, max: 1000, count: 0 },
-      { label: '1-2s', min: 1000, max: 2000, count: 0 },
-      { label: '2-5s', min: 2000, max: 5000, count: 0 },
-      { label: '>5s', min: 5000, max: Infinity, count: 0 },
+      { label: "<100ms", min: 0, max: 100, count: 0 },
+      { label: "100-300", min: 100, max: 300, count: 0 },
+      { label: "300-600", min: 300, max: 600, count: 0 },
+      { label: "600ms-1s", min: 600, max: 1000, count: 0 },
+      { label: "1-2s", min: 1000, max: 2000, count: 0 },
+      { label: "2-5s", min: 2000, max: 5000, count: 0 },
+      { label: ">5s", min: 5000, max: Infinity, count: 0 },
     ];
     for (const d of durations) {
       const b = buckets.find((x) => d >= x.min && d < x.max);
@@ -162,11 +163,10 @@ export default function DisputeEscalationAuditPage() {
   const cutoff24h = subHours(new Date(), 24);
   const last24h = rows.filter((r) => new Date(r.created_at) >= cutoff24h);
   const errors24h = last24h.filter((r) => (r.status ?? 500) >= 400);
-  const errorRate24h = last24h.length === 0
-    ? 0
-    : Math.round((errors24h.length / last24h.length) * 100);
-  const errorTrend: 'ok' | 'watch' | 'alert' =
-    errorRate24h >= 15 ? 'alert' : errorRate24h >= 5 ? 'watch' : 'ok';
+  const errorRate24h =
+    last24h.length === 0 ? 0 : Math.round((errors24h.length / last24h.length) * 100);
+  const errorTrend: "ok" | "watch" | "alert" =
+    errorRate24h >= 15 ? "alert" : errorRate24h >= 5 ? "watch" : "ok";
   const recentErrors = errors24h.slice(0, 5);
 
   // Timeline de execuções por hora (últimas 24h) — expõe gaps do cron.
@@ -184,7 +184,7 @@ export default function DisputeEscalationAuditPage() {
       else b.fail += 1;
     }
     return Array.from(bucketMap.entries()).map(([ts, v]) => ({
-      hour: format(new Date(ts), 'HH:mm'),
+      hour: format(new Date(ts), "HH:mm"),
       ok: v.ok,
       fail: v.fail,
       total: v.ok + v.fail,
@@ -194,24 +194,23 @@ export default function DisputeEscalationAuditPage() {
   // Filtro de severidade aplicado à tabela.
   const filteredRows = useMemo(
     () =>
-      severityFilter === 'all'
+      severityFilter === "all"
         ? rows
         : rows.filter((r) => r.payload_summary?.severity === severityFilter),
-    [rows, severityFilter],
+    [rows, severityFilter]
   );
-
 
   // Alerta realtime quando heartbeat degrada.
   useEffect(() => {
-    if (heartbeatStatus === 'down') {
-      toast.error('Cron de escalação inativo há mais de 60 minutos', {
-        description: 'Verifique o agendamento pg_cron imediatamente.',
-        id: 'heartbeat-down',
+    if (heartbeatStatus === "down") {
+      toast.error("Cron de escalação inativo há mais de 60 minutos", {
+        description: "Verifique o agendamento pg_cron imediatamente.",
+        id: "heartbeat-down",
       });
-    } else if (heartbeatStatus === 'warn' && minutesSinceLastRun && minutesSinceLastRun > 30) {
-      toast.warning('Cron de escalação atrasado', {
+    } else if (heartbeatStatus === "warn" && minutesSinceLastRun && minutesSinceLastRun > 30) {
+      toast.warning("Cron de escalação atrasado", {
         description: `Última execução há ${minutesSinceLastRun} minutos.`,
-        id: 'heartbeat-warn',
+        id: "heartbeat-warn",
       });
     }
   }, [heartbeatStatus, minutesSinceLastRun]);
@@ -219,18 +218,18 @@ export default function DisputeEscalationAuditPage() {
   async function handleManualTrigger() {
     setInvoking(true);
     try {
-      const { data, error } = await supabase.functions.invoke('escalate-dispute-sla', {
+      const { data, error } = await supabase.functions.invoke("escalate-dispute-sla", {
         body: { manual: true, triggered_at: new Date().toISOString() },
       });
       if (error) throw error;
       const summary = data as { escalated?: number; checked?: number } | null;
-      toast.success('Escalação executada manualmente', {
+      toast.success("Escalação executada manualmente", {
         description: `Verificadas: ${summary?.checked ?? 0} · Escaladas: ${summary?.escalated ?? 0}`,
       });
-      await queryClient.invalidateQueries({ queryKey: ['dispute-escalation-audit'] });
+      await queryClient.invalidateQueries({ queryKey: ["dispute-escalation-audit"] });
     } catch (err) {
-      toast.error('Falha ao executar escalação', {
-        description: err instanceof Error ? err.message : 'Erro desconhecido',
+      toast.error("Falha ao executar escalação", {
+        description: err instanceof Error ? err.message : "Erro desconhecido",
       });
     } finally {
       setInvoking(false);
@@ -239,30 +238,38 @@ export default function DisputeEscalationAuditPage() {
 
   function handleExportCsv() {
     const header = [
-      'created_at', 'severity', 'dispute_id', 'hours_until_breach',
-      'push_delivered', 'status', 'duration_ms', 'error_message',
+      "created_at",
+      "severity",
+      "dispute_id",
+      "hours_until_breach",
+      "push_delivered",
+      "status",
+      "duration_ms",
+      "error_message",
     ];
-    const escape = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const escape = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const lines = [
-      header.join(','),
+      header.join(","),
       ...rows.map((r) =>
         [
           r.created_at,
-          r.payload_summary?.severity ?? '',
-          r.payload_summary?.dispute_id ?? '',
-          r.payload_summary?.hours_until_breach ?? '',
+          r.payload_summary?.severity ?? "",
+          r.payload_summary?.dispute_id ?? "",
+          r.payload_summary?.hours_until_breach ?? "",
           r.payload_summary?.push_delivered ?? 0,
-          r.status ?? '',
-          r.duration_ms ?? '',
-          r.error_message ?? r.payload_summary?.title ?? '',
-        ].map(escape).join(','),
+          r.status ?? "",
+          r.duration_ms ?? "",
+          r.error_message ?? r.payload_summary?.title ?? "",
+        ]
+          .map(escape)
+          .join(",")
       ),
     ];
-    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = url;
-    a.download = `escalacoes-sla-${format(new Date(), 'yyyy-MM-dd-HHmm')}.csv`;
+    a.download = `escalacoes-sla-${format(new Date(), "yyyy-MM-dd-HHmm")}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -285,21 +292,18 @@ export default function DisputeEscalationAuditPage() {
           recent: recentErrors.map((e) => ({
             created_at: e.created_at,
             status: e.status,
-            message: e.error_message ?? e.payload_summary?.title ?? 'Falha desconhecida',
+            message: e.error_message ?? e.payload_summary?.title ?? "Falha desconhecida",
           })),
         },
         histogram: histogram.map((h) => ({ label: h.label, count: h.count })),
       });
-      toast.success('PDF gerado com sucesso');
+      toast.success("PDF gerado com sucesso");
     } catch (err) {
-      toast.error('Falha ao gerar PDF', {
-        description: err instanceof Error ? err.message : 'Erro desconhecido',
+      toast.error("Falha ao gerar PDF", {
+        description: err instanceof Error ? err.message : "Erro desconhecido",
       });
     }
   }
-
-
-
 
   return (
     <PageLayout>
@@ -310,61 +314,74 @@ export default function DisputeEscalationAuditPage() {
           <div className="flex gap-2">
             <Button size="sm" onClick={handleManualTrigger} disabled={invoking}>
               {invoking ? (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
-                <PlayCircle className="h-4 w-4 mr-2" />
+                <PlayCircle className="mr-2 h-4 w-4" />
               )}
               Executar agora
             </Button>
-            <Button variant="outline" size="sm" onClick={handleExportCsv} disabled={rows.length === 0}>
-              <Download className="h-4 w-4 mr-2" />
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleExportCsv}
+              disabled={rows.length === 0}
+            >
+              <Download className="mr-2 h-4 w-4" />
               Exportar CSV
             </Button>
-            <Button variant="outline" size="sm" onClick={handleExportPdf} disabled={rows.length === 0}>
-              <FileText className="h-4 w-4 mr-2" />
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleExportPdf}
+              disabled={rows.length === 0}
+            >
+              <FileText className="mr-2 h-4 w-4" />
               Exportar PDF
             </Button>
-
           </div>
         }
       />
 
-      <div className="grid gap-4 md:grid-cols-2 mb-6">
+      <div className="mb-6 grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium flex items-center gap-2">
+            <CardTitle className="flex items-center gap-2 text-sm font-medium">
               <Heart
                 className={
-                  heartbeatStatus === 'ok'
-                    ? 'h-4 w-4 text-success animate-pulse'
-                    : heartbeatStatus === 'warn'
-                      ? 'h-4 w-4 text-warning'
-                      : 'h-4 w-4 text-destructive'
+                  heartbeatStatus === "ok"
+                    ? "text-success h-4 w-4 animate-pulse"
+                    : heartbeatStatus === "warn"
+                      ? "text-warning h-4 w-4"
+                      : "text-destructive h-4 w-4"
                 }
               />
               Saúde do Cron
             </CardTitle>
             <Badge
               variant={
-                heartbeatStatus === 'ok'
-                  ? 'default'
-                  : heartbeatStatus === 'warn'
-                    ? 'secondary'
-                    : 'destructive'
+                heartbeatStatus === "ok"
+                  ? "default"
+                  : heartbeatStatus === "warn"
+                    ? "secondary"
+                    : "destructive"
               }
             >
-              {heartbeatStatus === 'ok' ? 'Saudável' : heartbeatStatus === 'warn' ? 'Atenção' : 'Inativo'}
+              {heartbeatStatus === "ok"
+                ? "Saudável"
+                : heartbeatStatus === "warn"
+                  ? "Atenção"
+                  : "Inativo"}
             </Badge>
           </CardHeader>
           <CardContent>
-            <div className="text-sm text-muted-foreground">
+            <div className="text-muted-foreground text-sm">
               {lastRun
                 ? `Última execução: ${format(lastRun, "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })} (${minutesSinceLastRun} min atrás)`
-                : 'Sem execuções registradas. Verifique o agendamento pg_cron.'}
+                : "Sem execuções registradas. Verifique o agendamento pg_cron."}
             </div>
-            {heartbeatStatus === 'down' && (
-              <p className="text-xs text-destructive mt-2">
-                Cron não executa há mais de 60 minutos. Use "Executar agora" e verifique{' '}
+            {heartbeatStatus === "down" && (
+              <p className="text-destructive mt-2 text-xs">
+                Cron não executa há mais de 60 minutos. Use "Executar agora" e verifique{" "}
                 <code>cron.job</code>.
               </p>
             )}
@@ -373,11 +390,15 @@ export default function DisputeEscalationAuditPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <Gauge className="h-4 w-4 text-primary" />
+            <CardTitle className="flex items-center gap-2 text-sm font-medium">
+              <Gauge className="text-primary h-4 w-4" />
               Performance da Função
             </CardTitle>
-            <Badge variant={successRate >= 95 ? 'default' : successRate >= 80 ? 'secondary' : 'destructive'}>
+            <Badge
+              variant={
+                successRate >= 95 ? "default" : successRate >= 80 ? "secondary" : "destructive"
+              }
+            >
               {successRate}% sucesso
             </Badge>
           </CardHeader>
@@ -392,27 +413,27 @@ export default function DisputeEscalationAuditPage() {
                 <div className="text-lg font-bold tabular-nums">{p95}ms</div>
               </div>
             </div>
-            <p className="text-xs text-muted-foreground mt-2">
+            <p className="text-muted-foreground mt-2 text-xs">
               Baseado nas últimas {durations.length} execuções com duração registrada.
             </p>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3 mb-6">
+      <div className="mb-6 grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">SLAs Violados</CardTitle>
-            <ShieldAlert className="h-4 w-4 text-destructive" />
+            <ShieldAlert className="text-destructive h-4 w-4" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-destructive">{breached}</div>
+            <div className="text-destructive text-2xl font-bold">{breached}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Críticos (≤4h)</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-destructive" />
+            <AlertTriangle className="text-destructive h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{critical}</div>
@@ -421,7 +442,7 @@ export default function DisputeEscalationAuditPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Atenção (≤12h)</CardTitle>
-            <Activity className="h-4 w-4 text-warning" />
+            <Activity className="text-warning h-4 w-4" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{warning}</div>
@@ -431,8 +452,8 @@ export default function DisputeEscalationAuditPage() {
 
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="text-sm font-medium flex items-center gap-2">
-            <LineChartIcon className="h-4 w-4 text-primary" />
+          <CardTitle className="flex items-center gap-2 text-sm font-medium">
+            <LineChartIcon className="text-primary h-4 w-4" />
             Execuções por hora (últimas 24h)
           </CardTitle>
         </CardHeader>
@@ -468,24 +489,23 @@ export default function DisputeEscalationAuditPage() {
               />
             </LineChart>
           </ResponsiveContainer>
-          <p className="text-xs text-muted-foreground mt-2">
+          <p className="text-muted-foreground mt-2 text-xs">
             Gaps consecutivos indicam falha do agendamento pg_cron. Esperado: ~4 execuções/h.
           </p>
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-3 mb-6">
-
+      <div className="mb-6 grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-primary" />
+            <CardTitle className="flex items-center gap-2 text-sm font-medium">
+              <BarChart3 className="text-primary h-4 w-4" />
               Distribuição de Latência
             </CardTitle>
           </CardHeader>
           <CardContent>
             {durations.length === 0 ? (
-              <p className="text-sm text-muted-foreground py-8 text-center">
+              <p className="text-muted-foreground py-8 text-center text-sm">
                 Sem dados de duração ainda.
               </p>
             ) : (
@@ -501,13 +521,13 @@ export default function DisputeEscalationAuditPage() {
                       borderRadius: 8,
                       color: chartColors.foreground,
                     }}
-                    formatter={(value) => [`${value} execuções`, 'Quantidade']}
+                    formatter={(value) => [`${value} execuções`, "Quantidade"]}
                   />
                   <Bar dataKey="count" fill={chartColors.primary} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
-            <p className="text-xs text-muted-foreground mt-2">
+            <p className="text-muted-foreground mt-2 text-xs">
               Distribuição em {durations.length} execuções. p95: <strong>{p95}ms</strong>.
             </p>
           </CardContent>
@@ -515,21 +535,25 @@ export default function DisputeEscalationAuditPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium flex items-center gap-2">
+            <CardTitle className="flex items-center gap-2 text-sm font-medium">
               <XCircle
                 className={
-                  errorTrend === 'alert'
-                    ? 'h-4 w-4 text-destructive'
-                    : errorTrend === 'watch'
-                      ? 'h-4 w-4 text-warning'
-                      : 'h-4 w-4 text-success'
+                  errorTrend === "alert"
+                    ? "text-destructive h-4 w-4"
+                    : errorTrend === "watch"
+                      ? "text-warning h-4 w-4"
+                      : "text-success h-4 w-4"
                 }
               />
               Taxa de Erro 24h
             </CardTitle>
             <Badge
               variant={
-                errorTrend === 'alert' ? 'destructive' : errorTrend === 'watch' ? 'secondary' : 'default'
+                errorTrend === "alert"
+                  ? "destructive"
+                  : errorTrend === "watch"
+                    ? "secondary"
+                    : "default"
               }
             >
               {errorRate24h}%
@@ -538,21 +562,22 @@ export default function DisputeEscalationAuditPage() {
           <CardContent>
             <div className="text-2xl font-bold tabular-nums">
               {errors24h.length}
-              <span className="text-sm font-normal text-muted-foreground ml-2">
+              <span className="text-muted-foreground ml-2 text-sm font-normal">
                 / {last24h.length} execuções
               </span>
             </div>
-            <div className="mt-3 space-y-1.5 max-h-32 overflow-auto">
+            <div className="mt-3 max-h-32 space-y-1.5 overflow-auto">
               {recentErrors.length === 0 ? (
-                <p className="text-xs text-muted-foreground">Nenhuma falha nas últimas 24h.</p>
+                <p className="text-muted-foreground text-xs">Nenhuma falha nas últimas 24h.</p>
               ) : (
                 recentErrors.map((e) => (
-                  <div key={e.id} className="text-xs border-l-2 border-destructive/60 pl-2">
+                  <div key={e.id} className="border-destructive/60 border-l-2 pl-2 text-xs">
                     <div className="text-muted-foreground">
-                      {format(new Date(e.created_at), 'dd/MM HH:mm', { locale: ptBR })} · HTTP {e.status ?? '?'}
+                      {format(new Date(e.created_at), "dd/MM HH:mm", { locale: ptBR })} · HTTP{" "}
+                      {e.status ?? "?"}
                     </div>
-                    <div className="truncate text-foreground">
-                      {e.error_message ?? e.payload_summary?.title ?? 'Falha desconhecida'}
+                    <div className="text-foreground truncate">
+                      {e.error_message ?? e.payload_summary?.title ?? "Falha desconhecida"}
                     </div>
                   </div>
                 ))
@@ -575,10 +600,10 @@ export default function DisputeEscalationAuditPage() {
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle>Últimas 200 escalações</CardTitle>
           <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground">Filtrar:</span>
+            <span className="text-muted-foreground text-xs">Filtrar:</span>
             <Select
               value={severityFilter}
-              onValueChange={(v) => setSeverityFilter(v as 'all' | Severity)}
+              onValueChange={(v) => setSeverityFilter(v as "all" | Severity)}
             >
               <SelectTrigger className="h-8 w-40">
                 <SelectValue />
@@ -600,10 +625,10 @@ export default function DisputeEscalationAuditPage() {
               ))}
             </div>
           ) : filteredRows.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-6 text-center">
+            <p className="text-muted-foreground py-6 text-center text-sm">
               {rows.length === 0
                 ? 'Nenhuma escalação registrada ainda. Use "Executar agora" para forçar uma verificação.'
-                : 'Nenhuma escalação corresponde ao filtro selecionado.'}
+                : "Nenhuma escalação corresponde ao filtro selecionado."}
             </p>
           ) : (
             <Table>
@@ -621,24 +646,24 @@ export default function DisputeEscalationAuditPage() {
               <TableBody>
                 {filteredRows.map((row) => (
                   <TableRow key={row.id}>
-                    <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
-                      {format(new Date(row.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
+                    <TableCell className="text-muted-foreground text-xs whitespace-nowrap">
+                      {format(new Date(row.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
                     </TableCell>
                     <TableCell>{severityBadge(row.payload_summary?.severity)}</TableCell>
                     <TableCell className="font-mono text-xs">
-                      {row.payload_summary?.dispute_id?.slice(0, 8) ?? '—'}
+                      {row.payload_summary?.dispute_id?.slice(0, 8) ?? "—"}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
-                      {row.payload_summary?.hours_until_breach ?? '—'}h
+                      {row.payload_summary?.hours_until_breach ?? "—"}h
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
                       {row.payload_summary?.push_delivered ?? 0}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums text-xs text-muted-foreground">
-                      {row.duration_ms ?? '—'}ms
+                    <TableCell className="text-muted-foreground text-right text-xs tabular-nums">
+                      {row.duration_ms ?? "—"}ms
                     </TableCell>
-                    <TableCell className="text-xs max-w-md truncate">
-                      {row.error_message ?? row.payload_summary?.title ?? '—'}
+                    <TableCell className="max-w-md truncate text-xs">
+                      {row.error_message ?? row.payload_summary?.title ?? "—"}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -650,4 +675,3 @@ export default function DisputeEscalationAuditPage() {
     </PageLayout>
   );
 }
-

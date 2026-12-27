@@ -1,21 +1,21 @@
-import { useSearchParams } from 'react-router-dom';
-import { RefreshCw, FileSymlink, ShieldAlert, HardDrive, Usb } from 'lucide-react';
-import { StatCard } from '@/components/StatCard';
-import { PageLayout } from '@/components/layout/PageLayout';
-import { Card, CardContent } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
+import { useSearchParams } from "react-router-dom";
+import { RefreshCw, FileSymlink, ShieldAlert, HardDrive, Usb } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { FileTransferCharts } from '@/components/file-transfers/FileTransferCharts';
-import { FileTransferTable } from '@/components/file-transfers/FileTransferTable';
-import { formatBytes } from '@/components/file-transfers/format';
+} from "@/components/ui/select";
+import { FileTransferCharts } from "@/components/file-transfers/FileTransferCharts";
+import { FileTransferTable } from "@/components/file-transfers/FileTransferTable";
+import { formatBytes } from "@/components/file-transfers/format";
 import {
   CHANNEL_LABELS,
   SENSITIVITY_LABELS,
@@ -26,7 +26,7 @@ import {
   type TransferChannel,
   type TransferSensitivity,
   type TransferVerdict,
-} from '@/hooks/useFileTransfers';
+} from "@/hooks/useFileTransfers";
 
 const PERIODS = [1, 7, 30, 90];
 
@@ -34,21 +34,21 @@ export default function FileTransfersPage() {
   const [params, setParams] = useSearchParams();
 
   const filters: FileTransferFilters = {
-    search: params.get('q') ?? '',
-    channel: (params.get('channel') as TransferChannel | 'all') ?? 'all',
-    verdict: (params.get('verdict') as TransferVerdict | 'all') ?? 'all',
-    sensitivity: (params.get('sensitivity') as TransferSensitivity | 'all') ?? 'all',
-    days: Number(params.get('days') ?? 7),
+    search: params.get("q") ?? "",
+    channel: (params.get("channel") as TransferChannel | "all") ?? "all",
+    verdict: (params.get("verdict") as TransferVerdict | "all") ?? "all",
+    sensitivity: (params.get("sensitivity") as TransferSensitivity | "all") ?? "all",
+    days: Number(params.get("days") ?? 7),
   };
 
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(params);
-    if (!value || value === 'all') next.delete(key);
+    if (!value || value === "all") next.delete(key);
     else next.set(key, value);
     setParams(next, { replace: true });
   };
 
-  const { transfers, stats, byChannelOverTime, topSenders, isLoading, refetch } =
+  const { transfers, stats, byChannelOverTime, topSenders, isLoading, isError, refetch } =
     useFileTransfers(filters);
 
   return (
@@ -63,8 +63,20 @@ export default function FileTransfersPage() {
       }
     >
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard compact icon={FileSymlink} iconColor="text-primary" value={stats.total} title="Eventos no período" />
-        <StatCard compact icon={HardDrive} iconColor="text-primary" value={formatBytes(stats.outboundBytes)} title="Volume de saída" />
+        <StatCard
+          compact
+          icon={FileSymlink}
+          iconColor="text-primary"
+          value={stats.total}
+          title="Eventos no período"
+        />
+        <StatCard
+          compact
+          icon={HardDrive}
+          iconColor="text-primary"
+          value={formatBytes(stats.outboundBytes)}
+          title="Volume de saída"
+        />
         <StatCard
           compact
           icon={ShieldAlert}
@@ -88,14 +100,14 @@ export default function FileTransfersPage() {
             <Input
               id="ft-search"
               value={filters.search}
-              onChange={(e) => update('q', e.target.value)}
+              onChange={(e) => update("q", e.target.value)}
               placeholder="Arquivo, domínio ou app"
               maxLength={120}
             />
           </div>
           <div className="space-y-2">
             <Label htmlFor="ft-channel">Canal</Label>
-            <Select value={filters.channel} onValueChange={(v) => update('channel', v)}>
+            <Select value={filters.channel} onValueChange={(v) => update("channel", v)}>
               <SelectTrigger id="ft-channel">
                 <SelectValue placeholder="Todos" />
               </SelectTrigger>
@@ -111,7 +123,7 @@ export default function FileTransfersPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="ft-verdict">Veredito</Label>
-            <Select value={filters.verdict} onValueChange={(v) => update('verdict', v)}>
+            <Select value={filters.verdict} onValueChange={(v) => update("verdict", v)}>
               <SelectTrigger id="ft-verdict">
                 <SelectValue placeholder="Todos" />
               </SelectTrigger>
@@ -127,7 +139,7 @@ export default function FileTransfersPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="ft-sensitivity">Classificação</Label>
-            <Select value={filters.sensitivity} onValueChange={(v) => update('sensitivity', v)}>
+            <Select value={filters.sensitivity} onValueChange={(v) => update("sensitivity", v)}>
               <SelectTrigger id="ft-sensitivity">
                 <SelectValue placeholder="Todas" />
               </SelectTrigger>
@@ -143,14 +155,14 @@ export default function FileTransfersPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="ft-days">Período</Label>
-            <Select value={String(filters.days)} onValueChange={(v) => update('days', v)}>
+            <Select value={String(filters.days)} onValueChange={(v) => update("days", v)}>
               <SelectTrigger id="ft-days">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {PERIODS.map((d) => (
                   <SelectItem key={d} value={String(d)}>
-                    Últimos {d} {d === 1 ? 'dia' : 'dias'}
+                    Últimos {d} {d === 1 ? "dia" : "dias"}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -165,7 +177,12 @@ export default function FileTransfersPage() {
         isLoading={isLoading}
       />
 
-      <FileTransferTable transfers={transfers} isLoading={isLoading} />
+      <FileTransferTable
+        transfers={transfers}
+        isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void refetch()}
+      />
     </PageLayout>
   );
 }

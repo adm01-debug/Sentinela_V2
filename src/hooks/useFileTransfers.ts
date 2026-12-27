@@ -202,6 +202,7 @@ export function useFileTransfers(filters: FileTransferFilters) {
     topSenders,
     isLoading: query.isLoading,
     error: query.error,
+    isError: query.isError,
     refetch: query.refetch,
   };
 }

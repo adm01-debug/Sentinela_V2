@@ -3,13 +3,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useOcrTelemetria, OCR_P95_TARGET_MS } from "@/hooks/useOcrTelemetria";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 
 function ms(v: number) {
   return `${Math.round(v)} ms`;
 }
 
 export function OcrTelemetriaCard() {
-  const { data, isLoading } = useOcrTelemetria();
+  const { data, isLoading, isError, refetch } = useOcrTelemetria();
   const t = data;
 
   const dentroDaMeta = (t?.p95Ms ?? 0) <= OCR_P95_TARGET_MS;
@@ -32,6 +33,13 @@ export function OcrTelemetriaCard() {
       <CardContent className="space-y-3">
         {isLoading ? (
           <p className="text-muted-foreground text-xs">Carregando telemetria…</p>
+        ) : isError ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar a telemetria"
+            errorMessage="Os números de OCR não puderam ser lidos agora."
+            onRetry={() => void refetch()}
+            className="py-4"
+          />
         ) : !t || t.amostras === 0 ? (
           <p className="text-muted-foreground text-xs">
             Nenhuma captura com OCR processado ainda. Os números aparecem assim que os agentes
