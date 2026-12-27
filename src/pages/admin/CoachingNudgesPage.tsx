@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
@@ -121,11 +122,21 @@ export default function CoachingNudgesPage() {
         }
       />
 
+      {empresa.isError && (
+        <ErrorEmptyState
+          title="Não foi possível ler a empresa"
+          errorMessage={(empresa.error as Error)?.message}
+          onRetry={() => void empresa.refetch()}
+        />
+      )}
+
       <div className="grid gap-4 sm:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Pausa</CardDescription>
-            <CardTitle className="text-2xl">{resumo.pausa}</CardTitle>
+            <CardTitle className="text-2xl">
+              {empresa.isLoading ? <Skeleton className="h-8 w-10" /> : resumo.pausa}
+            </CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
             Ritmo de trabalho fora do saudavel
@@ -134,7 +145,9 @@ export default function CoachingNudgesPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Foco</CardDescription>
-            <CardTitle className="text-2xl">{resumo.foco}</CardTitle>
+            <CardTitle className="text-2xl">
+              {empresa.isLoading ? <Skeleton className="h-8 w-10" /> : resumo.foco}
+            </CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
             Blocos de trabalho profundo sumiram
@@ -143,7 +156,9 @@ export default function CoachingNudgesPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription>Conversa</CardDescription>
-            <CardTitle className="text-2xl">{resumo.conversa}</CardTitle>
+            <CardTitle className="text-2xl">
+              {empresa.isLoading ? <Skeleton className="h-8 w-10" /> : resumo.conversa}
+            </CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
             Risco de saida alto ou 1:1 atrasado
@@ -173,13 +188,23 @@ export default function CoachingNudgesPage() {
           </Select>
         </CardHeader>
         <CardContent className="space-y-3">
-          {nudges.isError ? (
+          {empresa.isError ? (
+            <ErrorEmptyState
+              title="Não foi possível ler a empresa"
+              errorMessage={(empresa.error as Error)?.message}
+              onRetry={() => void empresa.refetch()}
+            />
+          ) : nudges.isError ? (
             <ErrorEmptyState
               errorMessage={(nudges.error as Error).message}
               onRetry={() => void nudges.refetch()}
             />
-          ) : nudges.isLoading ? (
-            <p className="text-muted-foreground py-6 text-center text-sm">Carregando nudges...</p>
+          ) : empresa.isLoading || nudges.isLoading ? (
+            <div className="space-y-3">
+              <p className="sr-only">Carregando nudges...</p>
+              <Skeleton className="h-24 w-full" />
+              <Skeleton className="h-24 w-full" />
+            </div>
           ) : lista.length === 0 ? (
             <EmptyState
               title="Nada para empurrar agora"
