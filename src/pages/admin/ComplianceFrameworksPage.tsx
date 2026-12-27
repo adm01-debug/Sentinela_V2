@@ -152,7 +152,7 @@ export default function ComplianceFrameworksPage() {
         actions={
           <div className="flex items-center gap-2">
             <Select value={companyId ?? ""} onValueChange={setSelectedCompanyId}>
-              <SelectTrigger className="w-[220px]">
+              <SelectTrigger className="w-[220px]" aria-label="Empresa">
                 <SelectValue placeholder="Empresa" />
               </SelectTrigger>
               <SelectContent>
@@ -401,12 +401,12 @@ export default function ComplianceFrameworksPage() {
           {edit && (
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label>Situacao</Label>
+                <Label htmlFor="evidence-status">Situacao</Label>
                 <Select
                   value={edit.status}
                   onValueChange={(v) => setEdit({ ...edit, status: v as EvidenceStatus })}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="evidence-status" aria-label="Situação da evidência">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -431,15 +431,16 @@ export default function ComplianceFrameworksPage() {
                 )}
               </div>
               <div className="space-y-2">
-                <Label>Referencia da evidencia</Label>
+                <Label htmlFor="evidence-ref">Referencia da evidencia</Label>
                 <Input
+                  id="evidence-ref"
                   placeholder="Ex.: politica-interna-v3.pdf, auditoria 2026-Q1"
                   value={edit.evidenceRef}
                   onChange={(e) => setEdit({ ...edit, evidenceRef: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
-                <Label>
+                <Label htmlFor="evidence-notes">
                   Observacoes
                   {edit.status === "not_applicable" && (
                     <span className="text-muted-foreground ml-1 text-xs">
@@ -448,14 +449,16 @@ export default function ComplianceFrameworksPage() {
                   )}
                 </Label>
                 <Textarea
+                  id="evidence-notes"
                   rows={3}
                   value={edit.notes}
                   onChange={(e) => setEdit({ ...edit, notes: e.target.value })}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Vale ate</Label>
+                <Label htmlFor="evidence-expires">Vale ate</Label>
                 <Input
+                  id="evidence-expires"
                   type="date"
                   value={edit.expiresAt}
                   onChange={(e) => setEdit({ ...edit, expiresAt: e.target.value })}

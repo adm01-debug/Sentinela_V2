@@ -53,10 +53,6 @@
       "sha256": "db8d2582f76e9d5b8aa61c69196ed091836124eaa44f31ec9aa50eaa4325e011"
     },
     {
-      "path": "src/components/AlertFilters.tsx",
-      "sha256": "2d33a83a56e6daab763e68faef0f9b63b54788f1891da7ab3738997c13f50188"
-    },
-    {
       "path": "src/components/ApplicationRuleRow.tsx",
       "sha256": "fa7ccdba09b96dca5a3890799d46d10bb6d4f6d36939ccad5ea50bc6a26e3e32"
     },
@@ -933,20 +929,6 @@
       "spanHash": "ff4932b7455d2a466d05908c75f9d0e5751e6aabb67e148f66a4b6ba2efc9050",
       "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
       "contextHash": "5f275ba5cf6005c81a7214f988d657c8a11214f0ef5b72f9d8c79177575dfe75"
-    },
-    {
-      "file": "src/components/AlertFilters.tsx",
-      "line": 9,
-      "column": 1,
-      "endLine": 9,
-      "endColumn": 34,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/select`",
-      "spanHash": "63858c3f5ddd140f15f188e3bf032523a0761e0ca97534c80afae6c4de68a7d9",
-      "lineHash": "63858c3f5ddd140f15f188e3bf032523a0761e0ca97534c80afae6c4de68a7d9",
-      "contextHash": "cff1af97cf407377330321cebb035fe1b04a573bddc50be1fd175d3ccf0e421f"
     },
     {
       "file": "src/components/ApplicationRuleRow.tsx",
