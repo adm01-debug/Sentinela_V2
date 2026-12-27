@@ -59,7 +59,12 @@ export function useInternetAccessPage() {
   const [deletingRule, setDeletingRule] = useState<InternetAccessRule | null>(null);
   const [formData, setFormData] = useState<RuleFormData>(initialFormData);
 
-  const { data: rules = [], isLoading } = useQuery({
+  const {
+    data: rules = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['internet-access-rules'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -206,7 +211,7 @@ export function useInternetAccessPage() {
     isDialogOpen, isDeleteDialogOpen, setIsDeleteDialogOpen,
     editingRule, deletingRule, setDeletingRule,
     formData, setFormData,
-    rules: filteredRules, stats, isLoading,
+    rules: filteredRules, stats, isLoading, isError, refetch,
     isCreating: createMutation.isPending,
     isUpdating: updateMutation.isPending,
     isDeleting: deleteMutation.isPending,

@@ -617,10 +617,6 @@
       "sha256": "b085aa08697c7591370e45bc317bf7c2fae25f68b2541c14cda89be3d4bc11b4"
     },
     {
-      "path": "src/pages/OrgChartPage.tsx",
-      "sha256": "d6fc8b0e07139a1f0dea2bc1c73c5fb8cb321299d265656d01d01f3a08e18b97"
-    },
-    {
       "path": "src/pages/TeamDetailPage.tsx",
       "sha256": "f6fc12d544aec83e14e40613e8f5c1c26721e6943b79b147144dcaf991363484"
     },
@@ -5207,20 +5203,6 @@
       "spanHash": "9606ae0318582b8b41c12fdfc13b6216411ad36c89ba29264e9ff8161a5f907f",
       "lineHash": "9606ae0318582b8b41c12fdfc13b6216411ad36c89ba29264e9ff8161a5f907f",
       "contextHash": "29ed0a8d456837a7f69e6c4d120c0e33fcd387a85656713be19deaf740e81ded"
-    },
-    {
-      "file": "src/pages/OrgChartPage.tsx",
-      "line": 54,
-      "column": 8,
-      "endLine": 54,
-      "endColumn": 12,
-      "severity": 2,
-      "ruleId": "react-hooks/static-components",
-      "messageId": null,
-      "message": "Error: Cannot create components during render Components created during render will reset their state each time they are created. Declare components outside of render. <ROOT>/src/pages/OrgChartPage.tsx:54:8 52 | aria-label={`${node.type} ${node.name}`} 53 | > > 54 | <Icon className=\"h-4 w-4 text-primary\" /> | ^^^^ This component is created during render 55 | <span className=\"text-sm font-medium\">{node.name}</span> 56 | {typeof node.count === \"number\" && ( 57 | <Badge variant=\"secondary\" className=\"text-xs\"> <ROOT>/src/pages/OrgChartPage.tsx:42:16 40 | 41 | function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) { > 42 | const Icon = iconFor(node.type); | ^^^^^^^^^^^^^^^^^^ The component is created during render here 43 | const matches = highlight.length > 0 && node.name.toLowerCase().includes(highlight.toLowerCase()); 44 | 45 | return (",
-      "spanHash": "a35abcd6dac9a2e5c1d7d6a58b9bcd2e7b00cad33a8aa63b75766f1ba6ce207b",
-      "lineHash": "fef6bf72407b701320638e9f2c16fa377c41572b5a270fe447a41aeedc7e5907",
-      "contextHash": "4d434b5f819b5a6677b91507a5a4a57f4c1ad7314a76851f97a016e702090442"
     },
     {
       "file": "src/pages/TeamDetailPage.tsx",

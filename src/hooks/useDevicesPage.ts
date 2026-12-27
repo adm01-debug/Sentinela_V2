@@ -186,6 +186,8 @@ export function useDevicesPage() {
     // Loading states
     isLoading: devicesQuery.isLoading,
     isRefreshing: devicesQuery.isFetching,
+    isError: devicesQuery.isError,
+    refetch: devicesQuery.refetch,
     
     // Handlers
     handleFilterChange,

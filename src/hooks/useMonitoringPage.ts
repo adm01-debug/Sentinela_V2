@@ -32,7 +32,12 @@ export function useMonitoringPage() {
   const [refreshInterval, setRefreshInterval] = useState(30000);
 
   // Real-time employees status
-  const { data: employees = [], isLoading: isLoadingEmployees } = useQuery({
+  const {
+    data: employees = [],
+    isLoading: isLoadingEmployees,
+    isError: employeesError,
+    refetch: refetchEmployees,
+  } = useQuery({
     queryKey: ['monitoring-employees'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -61,7 +66,12 @@ export function useMonitoringPage() {
   });
 
   // Activity summary for selected employee
-  const { data: activitySummary, isLoading: isLoadingSummary } = useQuery({
+  const {
+    data: activitySummary,
+    isLoading: isLoadingSummary,
+    isError: summaryError,
+    refetch: refetchSummary,
+  } = useQuery({
     queryKey: ['employee-activity-summary', selectedEmployee?.id],
     queryFn: async () => {
       if (!selectedEmployee) return null;
@@ -154,6 +164,11 @@ export function useMonitoringPage() {
     stats,
     isLoadingEmployees,
     isLoadingSummary,
+    isError: employeesError || summaryError,
+    refetch: () => {
+      if (employeesError) void refetchEmployees();
+      if (summaryError) void refetchSummary();
+    },
     handleSelectEmployee,
   };
 }
