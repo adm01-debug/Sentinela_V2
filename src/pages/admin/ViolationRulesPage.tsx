@@ -10,6 +10,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { StatCard } from "@/components/StatCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -86,6 +87,8 @@ export default function ViolationRulesPage() {
     rules,
     stats,
     isLoading,
+    isError,
+    refetch,
     isCreating,
     isUpdating,
     isDeleting,
@@ -194,6 +197,12 @@ export default function ViolationRulesPage() {
             <div className="text-muted-foreground flex items-center justify-center py-12">
               <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando regras...
             </div>
+          ) : isError && rules.length === 0 ? (
+            <ErrorEmptyState
+              title="Não foi possível carregar as regras"
+              errorMessage="As regras de violação não puderam ser carregadas agora."
+              onRetry={() => void refetch()}
+            />
           ) : rules.length === 0 ? (
             <div className="text-muted-foreground py-12 text-center text-sm">
               {searchTerm ||

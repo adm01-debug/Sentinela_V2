@@ -27,6 +27,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 
 type Severity = "warning" | "critical" | "breached";
 
@@ -88,7 +89,12 @@ export function SlackIntegrationsCard() {
   const companyName = (id: string | null) =>
     id ? (companies.find((c) => c.id === id)?.name ?? "Empresa desconhecida") : "Global (todas)";
 
-  const { data: integrations = [], isLoading } = useQuery({
+  const {
+    data: integrations = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["slack-integrations"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -333,6 +339,12 @@ export function SlackIntegrationsCard() {
           <div className="text-muted-foreground flex items-center justify-center py-6">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando integrações…
           </div>
+        ) : isError ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar as integrações"
+            errorMessage="As integrações Slack não puderam ser lidas agora."
+            onRetry={() => void refetch()}
+          />
         ) : integrations.length === 0 ? (
           <div className="border-border text-muted-foreground rounded-md border border-dashed p-6 text-center text-sm">
             Nenhuma integração Slack configurada ainda.

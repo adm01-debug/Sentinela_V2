@@ -10,6 +10,7 @@ import {
   Sliders,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { StatCard } from "@/components/StatCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -64,6 +65,8 @@ export default function MonitoringPoliciesPage() {
     policies,
     stats,
     isLoading,
+    isError,
+    refetch,
     isCreating,
     isUpdating,
     isDeleting,
@@ -118,6 +121,12 @@ export default function MonitoringPoliciesPage() {
             <div className="text-muted-foreground flex items-center justify-center py-12">
               <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando politicas...
             </div>
+          ) : isError && policies.length === 0 ? (
+            <ErrorEmptyState
+              title="Não foi possível carregar as políticas"
+              errorMessage="As políticas de monitoramento não puderam ser carregadas agora."
+              onRetry={() => void refetch()}
+            />
           ) : policies.length === 0 ? (
             <div className="text-muted-foreground py-12 text-center text-sm">
               {searchTerm

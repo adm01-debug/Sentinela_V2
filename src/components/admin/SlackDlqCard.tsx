@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 
 interface DlqItem {
   id: string;
@@ -36,7 +37,12 @@ export function SlackDlqCard() {
   const qc = useQueryClient();
   const [bulkTarget, setBulkTarget] = useState<string | null>(null);
 
-  const { data: items = [], isLoading } = useQuery({
+  const {
+    data: items = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["slack-dlq"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -189,6 +195,12 @@ export function SlackDlqCard() {
           <div className="text-muted-foreground flex items-center justify-center py-6">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando fila…
           </div>
+        ) : isError ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar a fila"
+            errorMessage="A fila de reenvio do Slack não pôde ser lida agora."
+            onRetry={() => void refetch()}
+          />
         ) : items.length === 0 ? (
           <div className="border-border text-muted-foreground flex flex-col items-center gap-2 rounded-md border border-dashed p-6 text-center text-sm">
             <CheckCircle2 className="text-success h-6 w-6" />

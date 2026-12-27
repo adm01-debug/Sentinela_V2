@@ -178,7 +178,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E108 — Avisar quando o Dashboard não consegue carregar números, alertas e aplicativos (A/M)
 - [x] E109 — Mostrar erro com Tentar novamente em 6 telas de pessoas, equipes e papéis (A/M)
 - [x] E110 — Avisar quando 10 telas e 4 cartões de monitoramento não carregam (A/M)
-- [ ] E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack (A/M)
+- [x] E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack (A/M)
 - [ ] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
 - [ ] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
 - [ ] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
@@ -1794,7 +1794,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg --files-without-match 'ErrorEmptyState' src/pages/admin/ViolationRulesPage.tsx src/pages/admin/MonitoringPoliciesPage.tsx src/pages/admin/AcknowledgmentReportPage.tsx src/pages/admin/DisputeMetricsPage.tsx src/pages/admin/DisputeEscalationAuditPage.tsx src/pages/CompliancePage.tsx | wc -l` deve dar 0 (hoje 6); `rg --files-without-match 'isError' src/components/admin/SlackIntegrationsCard.tsx src/components/admin/SlackDlqCard.tsx src/components/admin/SlackWebhookMttrCard.tsx src/components/admin/SlackUptimeHistoryCard.tsx src/components/admin/SlackFallbackSettingsCard.tsx src/components/admin/SlackFallbackHistoryCard.tsx | wc -l` deve dar 0 (hoje 6); `grep -c 'envios: 0, uptime: 100' src/components/admin/SlackUptimeHistoryCard.tsx` deve dar 0 (hoje 1). Com a consulta bloqueada, as telas e os cartões mostram o aviso com "Tentar novamente", nenhum diz "nenhuma regra" e a disponibilidade mostra "—".
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam
 
