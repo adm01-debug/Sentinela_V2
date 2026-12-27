@@ -15,6 +15,7 @@ import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -58,7 +59,7 @@ export function SlackFallbackSettingsCard() {
   const [testing, setTesting] = useState(false);
   // Sem override, o formulario reflete o que veio do banco (sem setState em efeito).
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["slack-fallback-settings"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -175,6 +176,14 @@ export function SlackFallbackSettingsCard() {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Sem dado, o formulario mostraria o padrao como se fosse o configurado. */}
+        {isError && (
+          <ErrorEmptyState
+            title="Não foi possível carregar a configuração de fallback"
+            errorMessage="Os destinatários acionados quando o Slack falha não puderam ser lidos."
+            onRetry={() => void refetch()}
+          />
+        )}
         <div className="border-warning/20 bg-warning/5 flex items-start gap-2 rounded-md border p-3 text-sm">
           <AlertCircle className="text-warning mt-0.5 h-4 w-4 flex-shrink-0" />
           <span className="text-muted-foreground">

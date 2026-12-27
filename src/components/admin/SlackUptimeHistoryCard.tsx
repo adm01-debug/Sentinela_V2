@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useChartColors } from "@/hooks/useChartColors";
 import { Badge } from "@/components/ui/badge";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 
 interface DeliveryEvent {
   integration_id: string | null;
@@ -26,13 +27,15 @@ interface DailyPoint {
   success: number;
   failure: number;
   total: number;
-  uptime: number;
+  /** null = dia sem envio; nao vira 100%. */
+  uptime: number | null;
 }
 
 interface IntegrationSeries {
   integration: Integration;
   daily: DailyPoint[];
-  uptime7d: number;
+  /** null quando nao ha envio no periodo: uptime sem dado nao e 100%. */
+  uptime7d: number | null;
   total7d: number;
 }
 
@@ -41,7 +44,7 @@ const DAYS = 7;
 export function SlackUptimeHistoryCard() {
   const colors = useChartColors();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["slack-uptime-history"],
     refetchInterval: 60_000,
     queryFn: async (): Promise<IntegrationSeries[]> => {
@@ -79,7 +82,7 @@ export function SlackUptimeHistoryCard() {
         const daily: DailyPoint[] = days.map((day) => {
           const b = buckets.get(day)!;
           const total = b.success + b.failure;
-          const uptime = total === 0 ? 100 : Math.round((b.success / total) * 100);
+          const uptime = total === 0 ? null : Math.round((b.success / total) * 100);
           return {
             day,
             label: format(new Date(day), "dd/MM", { locale: ptBR }),
@@ -92,7 +95,7 @@ export function SlackUptimeHistoryCard() {
 
         const total7d = daily.reduce((a, d) => a + d.total, 0);
         const success7d = daily.reduce((a, d) => a + d.success, 0);
-        const uptime7d = total7d === 0 ? 100 : Math.round((success7d / total7d) * 100);
+        const uptime7d = total7d === 0 ? null : Math.round((success7d / total7d) * 100);
 
         return { integration, daily, uptime7d, total7d };
       });
@@ -100,10 +103,10 @@ export function SlackUptimeHistoryCard() {
   });
 
   const totals = useMemo(() => {
-    if (!data) return { channels: 0, envios: 0, uptime: 100 };
+    if (!data) return { channels: 0, envios: 0, uptime: null };
     const envios = data.reduce((a, s) => a + s.total7d, 0);
     const success = data.reduce((a, s) => a + s.daily.reduce((x, d) => x + d.success, 0), 0);
-    const uptime = envios === 0 ? 100 : Math.round((success / envios) * 100);
+    const uptime = envios === 0 ? null : Math.round((success / envios) * 100);
     return { channels: data.length, envios, uptime };
   }, [data]);
 
@@ -124,14 +127,16 @@ export function SlackUptimeHistoryCard() {
           </span>
           <span
             className={
-              totals.uptime >= 99
-                ? "bg-primary text-primary-foreground inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium"
-                : totals.uptime >= 95
-                  ? "bg-secondary inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium"
-                  : "bg-destructive text-destructive-foreground inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium"
+              totals.uptime === null
+                ? "bg-secondary inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium"
+                : totals.uptime >= 99
+                  ? "bg-primary text-primary-foreground inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium"
+                  : totals.uptime >= 95
+                    ? "bg-secondary inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium"
+                    : "bg-destructive text-destructive-foreground inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium"
             }
           >
-            Uptime global: {totals.uptime}%
+            Uptime global: {totals.uptime === null ? "—" : `${totals.uptime}%`}
           </span>
         </CardDescription>
       </CardHeader>
@@ -140,6 +145,12 @@ export function SlackUptimeHistoryCard() {
           <div className="text-muted-foreground flex items-center justify-center py-8">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando telemetria…
           </div>
+        ) : isError ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar a telemetria do Slack"
+            errorMessage="A telemetria dos webhooks não pôde ser lida agora."
+            onRetry={() => void refetch()}
+          />
         ) : !data || data.length === 0 ? (
           <div className="border-border text-muted-foreground rounded-md border border-dashed p-6 text-center text-sm">
             Nenhuma integração Slack configurada. Adicione um webhook para começar a registrar
@@ -157,14 +168,17 @@ export function SlackUptimeHistoryCard() {
                 </div>
                 <Badge
                   variant={
-                    series.uptime7d >= 99
-                      ? "default"
-                      : series.uptime7d >= 95
-                        ? "secondary"
-                        : "destructive"
+                    series.uptime7d === null
+                      ? "outline"
+                      : series.uptime7d >= 99
+                        ? "default"
+                        : series.uptime7d >= 95
+                          ? "secondary"
+                          : "destructive"
                   }
                 >
-                  {series.uptime7d}% uptime
+                  {/* Sem envio no periodo, "100%" era mentira: mostra "—". */}
+                  {series.uptime7d === null ? "— uptime" : `${series.uptime7d}% uptime`}
                 </Badge>
               </div>
               <div className="h-32">

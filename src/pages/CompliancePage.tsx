@@ -15,6 +15,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,7 @@ import { PolicyAcknowledgmentDialog } from "@/components/PolicyAcknowledgmentDia
 import { MyDsarRequestsCard } from "@/components/compliance/MyDsarRequestsCard";
 
 export default function CompliancePage() {
-  const { rules, counts, checking, compliancePercentage } = useCompliance();
+  const { rules, counts, checking, compliancePercentage, error, refetch } = useCompliance();
   const compliant = counts.compliant;
   const colors = useChartColors();
   const { user } = useAuth();
@@ -89,6 +90,14 @@ export default function CompliancePage() {
           </Button>
         }
       />
+
+      {error && rules.length === 0 && (
+        <ErrorEmptyState
+          title="Não foi possível carregar a conformidade"
+          errorMessage="O status de conformidade não pôde ser medido agora. Os números abaixo estão sem dado real."
+          onRetry={() => void refetch()}
+        />
+      )}
 
       <Card>
         <CardContent className="pt-6">
