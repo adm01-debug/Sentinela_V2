@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Keyboard, Clock, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Badge } from "@/components/ui/badge";
-import { Keyboard, Clock, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
 
@@ -19,31 +19,40 @@ interface KeystrokeLog {
 
 export function KeystrokeActivityCard() {
   const [logs, setLogs] = useState<KeystrokeLog[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [falhou, setFalhou] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
-    fetchLogs();
-  }, []);
-
-  const fetchLogs = async () => {
-    setLoading(true);
-    setFalhou(false);
-    try {
+    let cancelado = false;
+    const rodar = async () => {
       const { data, error } = await supabase
         .from("keystroke_logs")
         .select("*")
         .order("recorded_at", { ascending: false })
         .limit(10);
 
-      if (error) throw error;
+      if (cancelado) return;
+      if (error) {
+        logger.error("Error fetching keystroke logs:", error);
+        setFalhou(true);
+        setLoading(false);
+        return;
+      }
       setLogs(data || []);
-    } catch (error) {
-      setFalhou(true);
-      logger.error("Error fetching keystroke logs:", error);
-    } finally {
+      setFalhou(false);
       setLoading(false);
-    }
+    };
+    void rodar();
+    return () => {
+      cancelado = true;
+    };
+  }, [tentativa]);
+
+  const tentarNovamente = () => {
+    setLoading(true);
+    setFalhou(false);
+    setTentativa((n) => n + 1);
   };
 
   const formatTime = (seconds: number) => {
@@ -82,7 +91,7 @@ export function KeystrokeActivityCard() {
           <ErrorEmptyState
             title="Não foi possível carregar os dados"
             errorMessage="Os registros não puderam ser carregados agora."
-            onRetry={() => void fetchLogs()}
+            onRetry={tentarNovamente}
           />
         ) : logs.length === 0 ? (
           <p className="text-muted-foreground py-8 text-center">Nenhum registro de atividade</p>

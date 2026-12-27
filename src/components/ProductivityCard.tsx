@@ -1,9 +1,8 @@
-import { useState, useEffect, useMemo } from "react";
+import { useEffect, useState } from "react";
+import { TrendingUp, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
-import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { TrendingUp, Clock, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
 
@@ -20,31 +19,40 @@ interface ProductivityLog {
 
 export function ProductivityCard() {
   const [logs, setLogs] = useState<ProductivityLog[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [falhou, setFalhou] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
-    fetchLogs();
-  }, []);
-
-  const fetchLogs = async () => {
-    setLoading(true);
-    setFalhou(false);
-    try {
+    let cancelado = false;
+    const rodar = async () => {
       const { data, error } = await supabase
         .from("productivity_logs")
         .select("*")
         .order("recorded_date", { ascending: false })
         .limit(10);
 
-      if (error) throw error;
+      if (cancelado) return;
+      if (error) {
+        logger.error("Error fetching productivity logs:", error);
+        setFalhou(true);
+        setLoading(false);
+        return;
+      }
       setLogs(data || []);
-    } catch (error) {
-      setFalhou(true);
-      logger.error("Error fetching productivity logs:", error);
-    } finally {
+      setFalhou(false);
       setLoading(false);
-    }
+    };
+    void rodar();
+    return () => {
+      cancelado = true;
+    };
+  }, [tentativa]);
+
+  const tentarNovamente = () => {
+    setLoading(true);
+    setFalhou(false);
+    setTentativa((n) => n + 1);
   };
 
   const formatTime = (seconds: number) => {
@@ -96,7 +104,7 @@ export function ProductivityCard() {
           <ErrorEmptyState
             title="Não foi possível carregar os dados"
             errorMessage="Os registros não puderam ser carregados agora."
-            onRetry={() => void fetchLogs()}
+            onRetry={tentarNovamente}
           />
         ) : logs.length === 0 ? (
           <p className="text-muted-foreground py-8 text-center">Nenhum registro de produtividade</p>

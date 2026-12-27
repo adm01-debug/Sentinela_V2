@@ -185,16 +185,12 @@
       "sha256": "7dd3af68d704d0d06b0f98d1ab45f438a7f2ef5ede12faf4285cc3272e9b66cb"
     },
     {
-      "path": "src/components/KeystrokeActivityCard.tsx",
-      "sha256": "2de1bd8fce07779b1884c27e84f3c26dafe1cbdc80800c89ab4a17b378523992"
-    },
-    {
       "path": "src/components/layout/BottomNav.tsx",
       "sha256": "b02006d5ebcdc1f32319b1d211f10b0f2caedd5792a4d41375ee48b0bc92ff1c"
     },
     {
       "path": "src/components/LiveViewCard.tsx",
-      "sha256": "b2a7ce43d46e05e8ef3042096af59032d735c4f39eff93f160a6dc6cbfa87942"
+      "sha256": "0c5884172445b51610f9bb7a47b915a759730891ddbc4226744a43c3e675b5ba"
     },
     {
       "path": "src/components/MFAEnroll.tsx",
@@ -223,10 +219,6 @@
     {
       "path": "src/components/productivity/WeeklyRankingCard.tsx",
       "sha256": "531ebe0b87bd06902d4225ebdcf4c5277d2f7ef912c55a2f050e28d9d0e0590e"
-    },
-    {
-      "path": "src/components/ProductivityCard.tsx",
-      "sha256": "926f683cdf89ffc1ef816f6c3c8353702db1711d661162d5486ff0051113e756"
     },
     {
       "path": "src/components/PWAInstallPrompt.tsx",
@@ -450,7 +442,7 @@
     },
     {
       "path": "src/hooks/useFileTransfers.ts",
-      "sha256": "0ed7ed4a4f56011a73df8700c2a7ff2fa03ca971e42cccb11114066837df4294"
+      "sha256": "5309e9027e7b4297385a818808cca8772ee391c128632ee4e3fc78c8a0f3ae49"
     },
     {
       "path": "src/hooks/useGeofenceDashboardStats.ts",
@@ -579,10 +571,6 @@
     {
       "path": "src/pages/admin/IceDiagnosticsPage.tsx",
       "sha256": "45ba69f9009f6e793b8f843e8cd356f9316b6bf538c2ff4844332dead3fa444c"
-    },
-    {
-      "path": "src/pages/admin/SessionRecordingsPage.tsx",
-      "sha256": "9c7859bb88cb709f4b11d640a1374211fc8b5c67ba2bc7c96dc59c97c82be2b5"
     },
     {
       "path": "src/pages/admin/TelemetryComponents.tsx",
@@ -2027,34 +2015,6 @@
       "contextHash": "e7f69e1e0c2d902a7d18e96cc6b348e11a8c33ad831c92d7a3fa69a6f47d1218"
     },
     {
-      "file": "src/components/KeystrokeActivityCard.tsx",
-      "line": 24,
-      "column": 5,
-      "endLine": 24,
-      "endColumn": 14,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `fetchLogs` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/components/KeystrokeActivityCard.tsx:24:5 22 | 23 | useEffect(() => { > 24 | fetchLogs(); | ^^^^^^^^^ `fetchLogs` accessed before it is declared 25 | }, []); 26 | 27 | const fetchLogs = async () => { <ROOT>/src/components/KeystrokeActivityCard.tsx:27:3 25 | }, []); 26 | > 27 | const fetchLogs = async () => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 28 | try { | ^^^^^^^^^ > 29 | const { data, error } = await supabase … | ^^^^^^^^^ > 41 | } | ^^^^^^^^^ > 42 | }; | ^^^^^ `fetchLogs` is declared here 43 | 44 | const formatTime = (seconds: number) => { 45 | const hours = Math.floor(seconds / 3600);",
-      "spanHash": "2ca7b313ad1927c6de1d01bc248926036c59c21ac283b831a2ff79bfa7597347",
-      "lineHash": "df7a5f4187b813eae7f4ab6bcfc0d5d3f483328813971b7ef6d4604cd5d880c2",
-      "contextHash": "383c71d26ea8d70130dd8640442bb7fe9069748197694a7205b59cbc8c42cae1"
-    },
-    {
-      "file": "src/components/KeystrokeActivityCard.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 57,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ee95ca383449a7cd30dc21189efefce863d7b2c2b10bd1ff6f8a8d12cb0fc855",
-      "lineHash": "ee95ca383449a7cd30dc21189efefce863d7b2c2b10bd1ff6f8a8d12cb0fc855",
-      "contextHash": "e053f1f29a99f327e10cf3092c470df8622b6fc873fae12884a51f7e26708a46"
-    },
-    {
       "file": "src/components/layout/BottomNav.tsx",
       "line": 5,
       "column": 1,
@@ -2070,9 +2030,9 @@
     },
     {
       "file": "src/components/LiveViewCard.tsx",
-      "line": 114,
+      "line": 125,
       "column": 6,
-      "endLine": 114,
+      "endLine": 125,
       "endColumn": 24,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -2249,76 +2209,6 @@
       "spanHash": "be548c2edf5924d08314da37bbbd9c87a732619dfcdf503ffdc3ec35025895b0",
       "lineHash": "be548c2edf5924d08314da37bbbd9c87a732619dfcdf503ffdc3ec35025895b0",
       "contextHash": "4de2b7b4269ef427e6013e36907489fb25c250dc1eff9a2117c8ca3ff4f70b78"
-    },
-    {
-      "file": "src/components/ProductivityCard.tsx",
-      "line": 1,
-      "column": 31,
-      "endLine": 1,
-      "endColumn": 38,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useMemo' is defined but never used.",
-      "spanHash": "c2840b6e27d4d6166b548e02cfc32f12d53a6f554303e08da607d9653783299f",
-      "lineHash": "3e7d8bfd7abe26cbeed5472ac43f88e611b72518538fa9d01340d2ca48419bf4",
-      "contextHash": "77c9932841468bfea0e1f6bee3b8f0da129823a157c88b3d8696966e3fdc7891"
-    },
-    {
-      "file": "src/components/ProductivityCard.tsx",
-      "line": 25,
-      "column": 5,
-      "endLine": 25,
-      "endColumn": 14,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `fetchLogs` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/components/ProductivityCard.tsx:25:5 23 | 24 | useEffect(() => { > 25 | fetchLogs(); | ^^^^^^^^^ `fetchLogs` accessed before it is declared 26 | }, []); 27 | 28 | const fetchLogs = async () => { <ROOT>/src/components/ProductivityCard.tsx:28:3 26 | }, []); 27 | > 28 | const fetchLogs = async () => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 29 | try { | ^^^^^^^^^ > 30 | const { data, error } = await supabase … | ^^^^^^^^^ > 42 | } | ^^^^^^^^^ > 43 | }; | ^^^^^ `fetchLogs` is declared here 44 | 45 | const formatTime = (seconds: number) => { 46 | const hours = Math.floor(seconds / 3600);",
-      "spanHash": "2ca7b313ad1927c6de1d01bc248926036c59c21ac283b831a2ff79bfa7597347",
-      "lineHash": "df7a5f4187b813eae7f4ab6bcfc0d5d3f483328813971b7ef6d4604cd5d880c2",
-      "contextHash": "383c71d26ea8d70130dd8640442bb7fe9069748197694a7205b59cbc8c42cae1"
-    },
-    {
-      "file": "src/components/ProductivityCard.tsx",
-      "line": 3,
-      "column": 10,
-      "endLine": 3,
-      "endColumn": 15,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Badge' is defined but never used.",
-      "spanHash": "002474e368210827e5f71950ba7cb0b2cafa82d71b047c356f46d37dd276a5f3",
-      "lineHash": "1a5eaf82b9fe538f5c52ae1c57372d2b90f81d68b2c8d7045da2ecf63b8128e7",
-      "contextHash": "f8b1491eceed6cd55f44b98c385afcf30813c042f14b2cad930b6430ef6a1a59"
-    },
-    {
-      "file": "src/components/ProductivityCard.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 59,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "d2372ddda3c3f17498a425f4a6e368574134875cc0893a61a732d49fbdcda102",
-      "lineHash": "d2372ddda3c3f17498a425f4a6e368574134875cc0893a61a732d49fbdcda102",
-      "contextHash": "e565c09e4c7ca1fc6f9baf799594ba7bb0e5e1895ccfdfb264dcba52defe11b9"
-    },
-    {
-      "file": "src/components/ProductivityCard.tsx",
-      "line": 5,
-      "column": 22,
-      "endLine": 5,
-      "endColumn": 27,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Clock' is defined but never used.",
-      "spanHash": "93ff9273de4b131b4cc3187f9d59229bf3e2c50626cbc733f6e44e3cd7b47d25",
-      "lineHash": "d2372ddda3c3f17498a425f4a6e368574134875cc0893a61a732d49fbdcda102",
-      "contextHash": "e565c09e4c7ca1fc6f9baf799594ba7bb0e5e1895ccfdfb264dcba52defe11b9"
     },
     {
       "file": "src/components/PWAInstallPrompt.tsx",
@@ -3932,14 +3822,14 @@
     },
     {
       "file": "src/hooks/useFileTransfers.ts",
-      "line": 109,
+      "line": 105,
       "column": 21,
-      "endLine": 109,
+      "endLine": 105,
       "endColumn": 31,
       "severity": 2,
       "ruleId": "react-hooks/purity",
       "messageId": null,
-      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useFileTransfers.ts:109:21 107 | const since = useMemo(() => { 108 | const clamped = Number.isFinite(filters.days) && filters.days > 0 ? filters.days : 7; > 109 | return new Date(Date.now() - clamped * 86400000).toISOString(); | ^^^^^^^^^^ Cannot call impure function 110 | }, [filters.days]); 111 | 112 | const query = useQuery({",
+      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useFileTransfers.ts:105:21 103 | const since = useMemo(() => { 104 | const clamped = Number.isFinite(filters.days) && filters.days > 0 ? filters.days : 7; > 105 | return new Date(Date.now() - clamped * 86400000).toISOString(); | ^^^^^^^^^^ Cannot call impure function 106 | }, [filters.days]); 107 | 108 | const query = useQuery({",
       "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
       "lineHash": "b2befac15db1146debd9f3a6b1418df14c94a47da20d264a1b27fc7b3d075820",
       "contextHash": "ee885d7d20bb8363b577b21a5852f00312dda08ec542f4c20289d07d49eece03"
@@ -5007,20 +4897,6 @@
       "spanHash": "175b5b2b5fd81b285359ee9bb696181533d50f19e73c79ce72dfd9b3eb5e4f1a",
       "lineHash": "4be9cc30bd8e24c5c2fbacb82b0f903abb58c3311550c5bf13a036e930f7cfe5",
       "contextHash": "d2c4b4fa20431cccd8631f72641da4be50ea4608c0b4820553b5c8a0aa99d83d"
-    },
-    {
-      "file": "src/pages/admin/SessionRecordingsPage.tsx",
-      "line": 14,
-      "column": 1,
-      "endLine": 14,
-      "endColumn": 79,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/layout/PageLayout`",
-      "spanHash": "d1e6e235273b45c9d55fa00c4bdbc9fbdb760ed71e596c2f9e73fc9655677cb1",
-      "lineHash": "d1e6e235273b45c9d55fa00c4bdbc9fbdb760ed71e596c2f9e73fc9655677cb1",
-      "contextHash": "8dbc8c34ecd1b2e26a2e0294fb1efb13950daa25b62ca2f76536177efb6f777e"
     },
     {
       "file": "src/pages/admin/TelemetryComponents.tsx",

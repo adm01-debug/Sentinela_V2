@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { RefreshCw, Clapperboard, HardDrive, TimerReset } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,7 +13,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, Clapperboard, HardDrive, TimerReset } from "lucide-react";
 import { RecordingSessionList } from "@/components/recordings/RecordingSessionList";
 import { RecordingPlayer } from "@/components/recordings/RecordingPlayer";
 import { RecordingEventTimeline } from "@/components/recordings/RecordingEventTimeline";
