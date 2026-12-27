@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Activity } from "lucide-react";
+import { DataError } from "@/components/ui/DataState";
 import { getSeverityBadge } from "./TelemetryComponents";
 
 interface TelemetryRow {
@@ -22,11 +23,22 @@ interface TelemetryRow {
 interface TelemetryTableProps {
   rows: TelemetryRow[];
   isLoading: boolean;
+  isError?: boolean;
+  error?: Error | null;
+  onRetry?: () => void;
   formatDuration: (ms: number) => string;
   formatTime: (iso: string) => string;
 }
 
-export function TelemetryTable({ rows, isLoading, formatDuration, formatTime }: TelemetryTableProps) {
+export function TelemetryTable({
+  rows,
+  isLoading,
+  isError,
+  error,
+  onRetry,
+  formatDuration,
+  formatTime,
+}: TelemetryTableProps) {
   return (
     <Card>
       <CardContent className="p-0">
@@ -36,6 +48,12 @@ export function TelemetryTable({ rows, isLoading, formatDuration, formatTime }: 
               <Skeleton key={i} className="h-12 w-full" />
             ))}
           </div>
+        ) : isError ? (
+          <DataError
+            title="Nao foi possivel ler a telemetria"
+            error={error}
+            onRetry={onRetry}
+          />
         ) : rows.length === 0 ? (
           <div className="text-center py-16 text-muted-foreground">
             <Activity className="h-12 w-12 mx-auto mb-3 opacity-30" />
