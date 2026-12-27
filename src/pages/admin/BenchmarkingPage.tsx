@@ -296,7 +296,16 @@ export default function BenchmarkingPage() {
           <CardDescription>Percentual produtivo por setor em cada dia do período.</CardDescription>
         </CardHeader>
         <CardContent>
-          {linhasSerie.dias.length === 0 ? (
+          {seriesQuery.isError ? (
+            <ErrorEmptyState
+              icon={BarChart3}
+              title="Não foi possível carregar a série diária"
+              errorMessage={
+                seriesQuery.error instanceof Error ? seriesQuery.error.message : undefined
+              }
+              onRetry={() => seriesQuery.refetch()}
+            />
+          ) : linhasSerie.dias.length === 0 ? (
             <EmptyState
               icon={BarChart3}
               title="Sem série no período"

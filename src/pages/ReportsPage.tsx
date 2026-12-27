@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { AlertCircle, FileText, Loader2, Plus } from "lucide-react";
+import { FileText, Loader2, Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useReports } from "@/hooks/useReports";
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import {
   Pagination,
   PaginationContent,
@@ -59,7 +60,7 @@ const fmtData = (iso?: string) => {
 
 export const ReportsPage = () => {
   const navigate = useNavigate();
-  const { data: reportsData, isLoading, isError, error } = useReports();
+  const { data: reportsData, isLoading, isError, error, refetch } = useReports();
   const [page, setPage] = useState(1);
 
   const reports: ReportItem[] = Array.isArray(reportsData)
@@ -108,15 +109,11 @@ export const ReportsPage = () => {
           <span className="sr-only">Carregando relatórios…</span>
         </div>
       ) : isError ? (
-        <Card>
-          <CardContent className="space-y-2 py-12 text-center">
-            <AlertCircle className="text-destructive mx-auto h-10 w-10" />
-            <p className="font-medium">Não foi possível carregar os relatórios</p>
-            <p className="text-muted-foreground text-sm">
-              {(error as Error)?.message || "Tente novamente em alguns instantes."}
-            </p>
-          </CardContent>
-        </Card>
+        <ErrorEmptyState
+          title="Não foi possível carregar os relatórios"
+          errorMessage={(error as Error)?.message || "Tente novamente em alguns instantes."}
+          onRetry={() => refetch()}
+        />
       ) : reports.length === 0 ? (
         <Card>
           <CardContent className="space-y-3 py-12 text-center">
