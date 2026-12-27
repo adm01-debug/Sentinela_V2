@@ -8,10 +8,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useScreenshot } from "@/hooks/useScreenshots";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 
 export default function ScreenshotDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const { data: screenshot, isLoading } = useScreenshot(id!);
+  const { data: screenshot, isLoading, isError, refetch } = useScreenshot(id!);
   const [lightboxAberto, setLightboxAberto] = useState(false);
 
   if (isLoading)
@@ -19,6 +20,14 @@ export default function ScreenshotDetailPage() {
       <div className="space-y-6">
         <Skeleton className="h-96" />
       </div>
+    );
+  if (isError)
+    return (
+      <ErrorEmptyState
+        title="Não foi possível carregar a captura"
+        errorMessage="Os dados desta captura de tela não puderam ser carregados agora."
+        onRetry={() => void refetch()}
+      />
     );
   if (!screenshot) return <div>Screenshot não encontrado</div>;
 
