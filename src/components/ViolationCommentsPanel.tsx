@@ -1,16 +1,9 @@
-import { memo, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Separator } from "@/components/ui/separator";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { memo, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Badge } from '@/components/ui/badge';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Separator } from '@/components/ui/separator';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,7 +13,14 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+} from '@/components/ui/alert-dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import {
   MessageSquare,
   Send,
@@ -34,35 +34,35 @@ import {
   XCircle,
   RotateCcw,
   AlertTriangle,
-} from "lucide-react";
+} from 'lucide-react';
 import {
   useViolationComments,
   useCreateViolationComment,
   useUpdateViolationComment,
   useDeleteViolationComment,
   ViolationComment,
-} from "@/hooks/useViolationComments";
-import { useAuth } from "@/hooks/useAuth";
-import { cn } from "@/lib/utils";
-import { formatDistanceToNow } from "date-fns";
-import { ptBR } from "date-fns/locale";
+} from '@/hooks/useViolationComments';
+import { useAuth } from '@/hooks/useAuth';
+import { cn } from '@/lib/utils';
+import { formatDistanceToNow } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 
 // Action and status configs
 const actionConfig = {
-  acknowledge: { label: "Reconhecido", icon: "👁️" },
-  investigate: { label: "Em investigação", icon: "🔍" },
-  escalate: { label: "Escalado", icon: "⚠️" },
-  resolve: { label: "Resolvido", icon: "✅" },
-  dismiss: { label: "Dispensado", icon: "❌" },
-  reopen: { label: "Reaberto", icon: "🔄" },
+  acknowledge: { label: 'Reconhecido', icon: '👁️' },
+  investigate: { label: 'Em investigação', icon: '🔍' },
+  escalate: { label: 'Escalado', icon: '⚠️' },
+  resolve: { label: 'Resolvido', icon: '✅' },
+  dismiss: { label: 'Dispensado', icon: '❌' },
+  reopen: { label: 'Reaberto', icon: '🔄' },
 };
 
 const statusConfig: Record<string, { label: string; color: string }> = {
-  open: { label: "Aberto", color: "bg-yellow-500 text-white" },
-  acknowledged: { label: "Reconhecido", color: "bg-blue-500 text-white" },
-  investigating: { label: "Em Investigação", color: "bg-purple-500 text-white" },
-  resolved: { label: "Resolvido", color: "bg-green-500 text-white" },
-  dismissed: { label: "Dispensado", color: "bg-gray-500 text-white" },
+  open: { label: 'Aberto', color: 'bg-yellow-500 text-white' },
+  acknowledged: { label: 'Reconhecido', color: 'bg-blue-500 text-white' },
+  investigating: { label: 'Em Investigação', color: 'bg-purple-500 text-white' },
+  resolved: { label: 'Resolvido', color: 'bg-green-500 text-white' },
+  dismissed: { label: 'Dispensado', color: 'bg-gray-500 text-white' },
 };
 
 interface ViolationCommentsPanelProps {
@@ -70,15 +70,12 @@ interface ViolationCommentsPanelProps {
   currentStatus?: string;
 }
 
-function ViolationCommentsPanelBase({
-  violationId,
-  currentStatus = "open",
-}: ViolationCommentsPanelProps) {
+function ViolationCommentsPanelBase({ violationId, currentStatus = 'open' }: ViolationCommentsPanelProps) {
   const { user } = useAuth();
-  const [newComment, setNewComment] = useState("");
+  const [newComment, setNewComment] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [comentarioARemover, setComentarioARemover] = useState<string | null>(null);
-  const [editContent, setEditContent] = useState("");
+  const [editContent, setEditContent] = useState('');
 
   const { data: comments, isLoading: loadingComments } = useViolationComments(violationId);
 
@@ -90,7 +87,7 @@ function ViolationCommentsPanelBase({
     if (!newComment.trim()) return;
     createComment.mutate(
       { violation_id: violationId, content: newComment },
-      { onSuccess: () => setNewComment("") }
+      { onSuccess: () => setNewComment('') }
     );
   };
 
@@ -98,12 +95,7 @@ function ViolationCommentsPanelBase({
     if (!editContent.trim()) return;
     updateComment.mutate(
       { id: commentId, content: editContent },
-      {
-        onSuccess: () => {
-          setEditingId(null);
-          setEditContent("");
-        },
-      }
+      { onSuccess: () => { setEditingId(null); setEditContent(''); } }
     );
   };
 
@@ -114,50 +106,50 @@ function ViolationCommentsPanelBase({
       {/* Status */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-sm">Status:</span>
+          <span className="text-sm text-muted-foreground">Status:</span>
           <Badge className={status.color}>{status.label}</Badge>
         </div>
-
+        
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm">
               Ações
-              <MoreHorizontal className="ml-2 h-4 w-4" />
+              <MoreHorizontal className="h-4 w-4 ml-2" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            {currentStatus === "open" && (
+            {currentStatus === 'open' && (
               <DropdownMenuItem>
-                <Eye className="mr-2 h-4 w-4" />
+                <Eye className="h-4 w-4 mr-2" />
                 Reconhecer
               </DropdownMenuItem>
             )}
-            {["open", "acknowledged"].includes(currentStatus) && (
+            {['open', 'acknowledged'].includes(currentStatus) && (
               <DropdownMenuItem>
-                <Search className="mr-2 h-4 w-4" />
+                <Search className="h-4 w-4 mr-2" />
                 Investigar
               </DropdownMenuItem>
             )}
             <DropdownMenuItem>
-              <AlertTriangle className="mr-2 h-4 w-4" />
+              <AlertTriangle className="h-4 w-4 mr-2" />
               Escalar
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            {!["resolved", "dismissed"].includes(currentStatus) && (
+            {!['resolved', 'dismissed'].includes(currentStatus) && (
               <>
                 <DropdownMenuItem>
-                  <CheckCircle className="mr-2 h-4 w-4 text-green-500" />
+                  <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
                   Resolver
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <XCircle className="mr-2 h-4 w-4 text-gray-500" />
+                  <XCircle className="h-4 w-4 mr-2 text-gray-500" />
                   Dispensar
                 </DropdownMenuItem>
               </>
             )}
-            {["resolved", "dismissed"].includes(currentStatus) && (
+            {['resolved', 'dismissed'].includes(currentStatus) && (
               <DropdownMenuItem>
-                <RotateCcw className="mr-2 h-4 w-4 text-red-500" />
+                <RotateCcw className="h-4 w-4 mr-2 text-red-500" />
                 Reabrir
               </DropdownMenuItem>
             )}
@@ -169,7 +161,7 @@ function ViolationCommentsPanelBase({
 
       {/* Comments */}
       <div className="space-y-4">
-        <h4 className="flex items-center gap-2 text-sm font-medium">
+        <h4 className="text-sm font-medium flex items-center gap-2">
           <MessageSquare className="h-4 w-4" />
           Comentários ({comments?.length || 0})
         </h4>
@@ -179,14 +171,12 @@ function ViolationCommentsPanelBase({
             <Loader2 className="h-5 w-5 animate-spin" />
           </div>
         ) : (
-          <div className="max-h-[300px] space-y-3 overflow-y-auto">
+          <div className="space-y-3 max-h-[300px] overflow-y-auto">
             {comments?.map((comment) => (
               <div key={comment.id} className="flex gap-3">
                 <Avatar className="h-8 w-8">
                   <AvatarFallback className="text-xs">
-                    {(comment.user?.full_name || comment.user?.email || "?")
-                      .substring(0, 2)
-                      .toUpperCase()}
+                    {(comment.user?.full_name || comment.user?.email || '?').substring(0, 2).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 space-y-1">
@@ -194,22 +184,17 @@ function ViolationCommentsPanelBase({
                     <span className="text-sm font-medium">
                       {comment.user?.full_name || comment.user?.email}
                     </span>
-                    <span className="text-muted-foreground text-xs">
-                      {formatDistanceToNow(new Date(comment.created_at), {
-                        addSuffix: true,
-                        locale: ptBR,
-                      })}
+                    <span className="text-xs text-muted-foreground">
+                      {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true, locale: ptBR })}
                     </span>
                     {comment.updated_at !== comment.created_at && (
-                      <span className="text-muted-foreground text-xs">(editado)</span>
+                      <span className="text-xs text-muted-foreground">(editado)</span>
                     )}
                     {comment.is_internal && (
-                      <Badge variant="outline" className="text-xs">
-                        Interno
-                      </Badge>
+                      <Badge variant="outline" className="text-xs">Interno</Badge>
                     )}
                   </div>
-
+                  
                   {editingId === comment.id ? (
                     <div className="space-y-2">
                       <Textarea
@@ -230,7 +215,7 @@ function ViolationCommentsPanelBase({
                     <p className="text-sm">{comment.content}</p>
                   )}
                 </div>
-
+                
                 {comment.user_id === user?.id && editingId !== comment.id && (
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -239,20 +224,18 @@ function ViolationCommentsPanelBase({
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem
-                        onClick={() => {
-                          setEditingId(comment.id);
-                          setEditContent(comment.content);
-                        }}
-                      >
-                        <Pencil className="mr-2 h-4 w-4" />
+                      <DropdownMenuItem onClick={() => {
+                        setEditingId(comment.id);
+                        setEditContent(comment.content);
+                      }}>
+                        <Pencil className="h-4 w-4 mr-2" />
                         Editar
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         className="text-destructive"
                         onClick={() => setComentarioARemover(comment.id)}
                       >
-                        <Trash2 className="mr-2 h-4 w-4" />
+                        <Trash2 className="h-4 w-4 mr-2" />
                         Excluir
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -260,9 +243,9 @@ function ViolationCommentsPanelBase({
                 )}
               </div>
             ))}
-
+            
             {(!comments || comments.length === 0) && (
-              <p className="text-muted-foreground py-4 text-center text-sm">
+              <p className="text-sm text-muted-foreground text-center py-4">
                 Nenhum comentário ainda
               </p>
             )}
