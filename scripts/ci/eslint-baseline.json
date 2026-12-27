@@ -133,10 +133,6 @@
       "sha256": "c49b9d01aacf40939a359627c5c0460cb5eb401ded52cab91500b38b078ff655"
     },
     {
-      "path": "src/components/dashboard/AIInsights.tsx",
-      "sha256": "c49b7eb2704398922c657d8ce6ec15c79210a6a2d64e552f092c390891f5472d"
-    },
-    {
       "path": "src/components/dashboard/chart/ChartControls.tsx",
       "sha256": "8f32f6437c1291626cc9ccca59be04ab70db3b55ba17351077f110e44edd3078"
     },
@@ -257,10 +253,6 @@
       "sha256": "a24e1bf050118a5b79b37808f0214501f242dfd5f21a2687674f43bd9d89f1f8"
     },
     {
-      "path": "src/components/security/IPWhitelistManager.tsx",
-      "sha256": "5e1ad127c8cfb1e311f3530e002b2f250b64265d18681f17553414d20954ab78"
-    },
-    {
       "path": "src/components/security/KnownDevicesPanel.tsx",
       "sha256": "02901e1c68d3d3e979b80b940ff7a0cffad62248b0561da9b3c22aeba5f32c3b"
     },
@@ -365,10 +357,6 @@
       "sha256": "67b9ff54a636c5549da04168d2e0901679d8dc351dea1a893358869d0da1b0d0"
     },
     {
-      "path": "src/components/ui/textarea.tsx",
-      "sha256": "2f5b24d28dc5c41817ca69653a396adcb2fe495200f8184777d086a62fc70461"
-    },
-    {
       "path": "src/components/ui/TrendIndicators.tsx",
       "sha256": "883200fcf9bdee5d3793685966204e35b09affb92810e9427a9c4c7be2cb2430"
     },
@@ -458,7 +446,7 @@
     },
     {
       "path": "src/hooks/useEmployeesPage.ts",
-      "sha256": "d5245dd95ca3a0ac4965ed16e3aa7af9349aa3dbaf2de2564ce41d9076954bf2"
+      "sha256": "60547bbba997adffdec23d1b0bef683052211b0eafd0ecd02b09bdc5548f4c12"
     },
     {
       "path": "src/hooks/useFileTransfers.ts",
@@ -627,10 +615,6 @@
     {
       "path": "src/pages/dev/VerifyReportSimulatorPage.tsx",
       "sha256": "b085aa08697c7591370e45bc317bf7c2fae25f68b2541c14cda89be3d4bc11b4"
-    },
-    {
-      "path": "src/pages/OrgChartPage.tsx",
-      "sha256": "e11b020707d49a6bfc5fa67aa51c2e83a823ac51178a7dbd191809c0425ece32"
     },
     {
       "path": "src/pages/TeamDetailPage.tsx",
@@ -1749,20 +1733,6 @@
       "contextHash": "dc03dd871c516f23048d783a42a2dd40004ddd03e95121a17ac981d99e6e475d"
     },
     {
-      "file": "src/components/dashboard/AIInsights.tsx",
-      "line": 117,
-      "column": 9,
-      "endLine": 117,
-      "endColumn": 75,
-      "severity": 2,
-      "ruleId": "jsx-a11y/no-redundant-roles",
-      "messageId": null,
-      "message": "The element ul has an implicit role of list. Defining this explicitly is redundant and should be avoided.",
-      "spanHash": "8c3ceb1ef5e749fc256957280711fcf67df4dcccaad3076d33ca4eb797ab78e4",
-      "lineHash": "8c3ceb1ef5e749fc256957280711fcf67df4dcccaad3076d33ca4eb797ab78e4",
-      "contextHash": "691b16ccaf4ccfb4b7f864349101372363e1e838427f895079047624633362d6"
-    },
-    {
       "file": "src/components/dashboard/chart/ChartControls.tsx",
       "line": 3,
       "column": 1,
@@ -2589,48 +2559,6 @@
       "contextHash": "e513668b41aa9591ec7df744534771bf84b92495d5d9bda236bbea67d1bf258d"
     },
     {
-      "file": "src/components/security/IPWhitelistManager.tsx",
-      "line": 39,
-      "column": 1,
-      "endLine": 52,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "2606029b838353a958ac36444c26f616dda1279d6050e859c959f4c1b637b3b5",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "794881bb0215bf75b235c31700f80a7d91cfff5bf54623ead649fed97e095908"
-    },
-    {
-      "file": "src/components/security/IPWhitelistManager.tsx",
-      "line": 53,
-      "column": 1,
-      "endLine": 53,
-      "endColumn": 56,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "40269b80e9f4f19e577c79738dd0099dd60cd3739d0dc37a1719b01e0163ed2f",
-      "lineHash": "40269b80e9f4f19e577c79738dd0099dd60cd3739d0dc37a1719b01e0163ed2f",
-      "contextHash": "ae632addaef94d4cc47c04def4f118ef545001b0154f4725bba3ac8ea95661d6"
-    },
-    {
-      "file": "src/components/security/IPWhitelistManager.tsx",
-      "line": 54,
-      "column": 1,
-      "endLine": 54,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ef945ff6acd939ecf763b049d5ba2dc2439bd1711f02545eb7c605baf060846c",
-      "lineHash": "ef945ff6acd939ecf763b049d5ba2dc2439bd1711f02545eb7c605baf060846c",
-      "contextHash": "803e0c387e1258611e2f6d64823d88a65daccd615165457985321267322507d5"
-    },
-    {
       "file": "src/components/security/KnownDevicesPanel.tsx",
       "line": 17,
       "column": 1,
@@ -3345,20 +3273,6 @@
       "contextHash": "32ee543ed1b5e241b39224350f114965123fa0c2324fdf83c416d7e85d9f198e"
     },
     {
-      "file": "src/components/ui/textarea.tsx",
-      "line": 5,
-      "column": 18,
-      "endLine": 5,
-      "endColumn": 31,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-empty-object-type",
-      "messageId": "noEmptyInterfaceWithSuper",
-      "message": "An interface declaring no members is equivalent to its supertype.",
-      "spanHash": "ba412bf529f12b908960fc9402c7d38db556a3972fa69b64c3edf1542786b924",
-      "lineHash": "06708b9335218f9e0b707edbe609da5d1fd380f48bbcccc78c4ac3fcb760684b",
-      "contextHash": "47eca4e4c2015e940a0a3c4c2af06e368f5d5ba9d7ebf3664e4b151c06895ff7"
-    },
-    {
       "file": "src/components/ui/TrendIndicators.tsx",
       "line": 3,
       "column": 1,
@@ -3955,7 +3869,7 @@
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 136) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
+      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 138) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
       "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
       "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
       "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
@@ -3969,49 +3883,49 @@
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 146) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
+      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 148) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
       "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
       "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
       "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 84,
+      "line": 86,
       "column": 9,
-      "endLine": 84,
+      "endLine": 86,
       "endColumn": 95,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 201) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
+      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 203) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
       "spanHash": "990e3ffc969fda15f638187cdc236691796923b0ec21ab544014da10c67bafeb",
       "lineHash": "a91dfd1aa9961b8ef1e88019049e671408454f96bf117ac2f3e4923f63a1761a",
       "contextHash": "10908b10e8586da636055677cef4c680d531832dae45840b39cff3aab08d4302"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 85,
+      "line": 87,
       "column": 9,
-      "endLine": 86,
+      "endLine": 88,
       "endColumn": 74,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 229) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
+      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 231) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
       "spanHash": "a98e97f408112131291faea19fe4a7cee2575e8850426664a90e7a84e25ea998",
       "lineHash": "00f1d0df6347636c99abc951532fb76ced207ceaaf77730928f0696f7b2e01cd",
       "contextHash": "52fa2bfa3cea7502d6ef614818b508f8bf7ad98bba531877fcd83b80a1b12333"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 87,
+      "line": 89,
       "column": 9,
-      "endLine": 87,
+      "endLine": 89,
       "endColumn": 78,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 241) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
+      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 243) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
       "spanHash": "5dfc8c5331e4ab77ec00c0bcd86a1ab21a81928563a39d8d15d2135c5991fb36",
       "lineHash": "49b079c9fd81e95a559f8f14111685f2aace7d9dedc620c6bf33e30c1e853ec5",
       "contextHash": "e9e294e830ea8a784c5abcd4cda19cc3edf4c037c425e793042f115843894146"
@@ -5289,34 +5203,6 @@
       "spanHash": "9606ae0318582b8b41c12fdfc13b6216411ad36c89ba29264e9ff8161a5f907f",
       "lineHash": "9606ae0318582b8b41c12fdfc13b6216411ad36c89ba29264e9ff8161a5f907f",
       "contextHash": "29ed0a8d456837a7f69e6c4d120c0e33fcd387a85656713be19deaf740e81ded"
-    },
-    {
-      "file": "src/pages/OrgChartPage.tsx",
-      "line": 50,
-      "column": 8,
-      "endLine": 50,
-      "endColumn": 12,
-      "severity": 2,
-      "ruleId": "react-hooks/static-components",
-      "messageId": null,
-      "message": "Error: Cannot create components during render Components created during render will reset their state each time they are created. Declare components outside of render. <ROOT>/src/pages/OrgChartPage.tsx:50:8 48 | aria-label={`${node.type} ${node.name}`} 49 | > > 50 | <Icon className=\"h-4 w-4 text-primary\" /> | ^^^^ This component is created during render 51 | <span className=\"text-sm font-medium\">{node.name}</span> 52 | {typeof node.count === 'number' && ( 53 | <Badge variant=\"secondary\" className=\"text-xs\">{node.count}</Badge> <ROOT>/src/pages/OrgChartPage.tsx:37:16 35 | 36 | function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) { > 37 | const Icon = iconFor(node.type); | ^^^^^^^^^^^^^^^^^^ The component is created during render here 38 | const matches = 39 | highlight.length > 0 && node.name.toLowerCase().includes(highlight.toLowerCase()); 40 |",
-      "spanHash": "a35abcd6dac9a2e5c1d7d6a58b9bcd2e7b00cad33a8aa63b75766f1ba6ce207b",
-      "lineHash": "fef6bf72407b701320638e9f2c16fa377c41572b5a270fe447a41aeedc7e5907",
-      "contextHash": "4d434b5f819b5a6677b91507a5a4a57f4c1ad7314a76851f97a016e702090442"
-    },
-    {
-      "file": "src/pages/OrgChartPage.tsx",
-      "line": 8,
-      "column": 1,
-      "endLine": 8,
-      "endColumn": 89,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "c5b6abad2ad4a06467f1e59c3bb339591d931d9e8c942a864dbdec79efe3a264",
-      "lineHash": "c5b6abad2ad4a06467f1e59c3bb339591d931d9e8c942a864dbdec79efe3a264",
-      "contextHash": "53059c770d89487b555ad1a13392171e348ef7525a4fbd29de5115cb1266b86e"
     },
     {
       "file": "src/pages/TeamDetailPage.tsx",
