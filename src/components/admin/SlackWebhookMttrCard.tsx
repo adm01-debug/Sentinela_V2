@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 
 interface MttrRow {
@@ -31,7 +32,12 @@ function severityForMttr(sec: number): "default" | "secondary" | "destructive" {
 }
 
 export function SlackWebhookMttrCard() {
-  const { data = [], isLoading } = useQuery({
+  const {
+    data = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["slack-webhook-mttr"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -128,6 +134,12 @@ export function SlackWebhookMttrCard() {
           <div className="text-muted-foreground flex items-center justify-center py-6">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Calculando…
           </div>
+        ) : isError ? (
+          <ErrorEmptyState
+            title="Não foi possível calcular o tempo de entrega"
+            errorMessage="O histórico de webhooks não pôde ser lido agora."
+            onRetry={() => void refetch()}
+          />
         ) : data.length === 0 ? (
           <div className="border-border text-muted-foreground rounded-md border border-dashed p-6 text-center text-sm">
             <TrendingUp className="text-success mx-auto mb-2 h-6 w-6" />
