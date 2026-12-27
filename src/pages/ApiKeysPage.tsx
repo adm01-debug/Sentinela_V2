@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import {
   Dialog,
   DialogContent,
@@ -98,6 +99,8 @@ export default function ApiKeysPage() {
     isCreateDialogOpen,
     isDetailsOpen,
     isLoading,
+    isError,
+    refetch,
     handleSearchChange,
     handleStatusFilterChange,
     handleOpenCreateDialog,
@@ -154,7 +157,12 @@ export default function ApiKeysPage() {
         description="Gerencie as chaves de autentica\u00e7\u00e3o do desktop agent"
         showBackButton={false}
         actions={
-          <Button onClick={handleOpenCreateDialog} className="h-9 gap-2">
+          <Button
+            onClick={handleOpenCreateDialog}
+            disabled={isError}
+            title={isError ? "Corrija a carga das chaves antes de criar outra" : undefined}
+            className="h-9 gap-2"
+          >
             <Plus className="h-4 w-4" />
             Nova Chave
           </Button>
@@ -163,6 +171,12 @@ export default function ApiKeysPage() {
 
       {isLoading ? (
         <Skeleton className="h-96" />
+      ) : isError && keys.length === 0 ? (
+        <ErrorEmptyState
+          title="Não foi possível carregar as chaves de API"
+          errorMessage="A lista de chaves falhou. Tente novamente antes de criar ou revogar chaves."
+          onRetry={() => refetch()}
+        />
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-3">

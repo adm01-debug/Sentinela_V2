@@ -182,7 +182,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
 - [x] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
 - [x] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
-- [ ] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
+- [x] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
 - [ ] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
 - [ ] E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos (A/M)
 - [ ] E118 — Avisar quando Coaching, Sentimento, EDR e Mineração não carregam (A/M)
@@ -1850,7 +1850,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg --files-without-match 'ErrorEmptyState' src/pages/ApiKeysPage.tsx src/pages/WebhooksPage.tsx src/pages/NotificationSettingsPage.tsx src/pages/IntegrationsPage.tsx src/pages/IntegrationSettingsPage.tsx src/pages/WhatsAppIntegrationPage.tsx | wc -l` deve dar 0 (hoje 6). Com a consulta bloqueada, as 6 telas mostram o aviso com "Tentar novamente" e nenhum formulário pode ser salvo.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise
 
