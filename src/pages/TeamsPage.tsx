@@ -37,6 +37,7 @@ export default function TeamsPage() {
   const [renameName, setRenameName] = useState('');
 
   const { data: teams, isLoading, isError, error, refetch } = useTeams();
+  const deletingTeam = (teams ?? []).find((tm) => tm.id === confirmDeleteId);
   const createTeam = useCreateTeam();
   const deleteTeam = useDeleteTeam();
   const updateTeam = useUpdateTeam();
@@ -329,7 +330,7 @@ export default function TeamsPage() {
         <AlertDialog open={confirmDeleteId !== null} onOpenChange={(open) => !open && setConfirmDeleteId(null)}>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Excluir equipe?</AlertDialogTitle>
+              <AlertDialogTitle>Excluir a equipe {deletingTeam?.name ?? ''}?</AlertDialogTitle>
               <AlertDialogDescription>
                 Esta ação não pode ser desfeita. Os membros perderão o vínculo com esta equipe.
               </AlertDialogDescription>

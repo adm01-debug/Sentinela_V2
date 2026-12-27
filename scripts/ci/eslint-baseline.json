@@ -166,7 +166,7 @@
     },
     {
       "path": "src/components/EmployeeHeader.tsx",
-      "sha256": "29f1bea83c7b32d89f14fccd0be1c91033c9749d272a62980ce79cba781eab2a"
+      "sha256": "a5737d373540e7c09d2567ab6fa800df2f1cd9695f417d7e67cf9710fd77c407"
     },
     {
       "path": "src/components/exports/XlsxExportButton.tsx",
@@ -343,10 +343,6 @@
     {
       "path": "src/components/ui/TrendIndicators.tsx",
       "sha256": "883200fcf9bdee5d3793685966204e35b09affb92810e9427a9c4c7be2cb2430"
-    },
-    {
-      "path": "src/components/ViolationCommentsPanel.tsx",
-      "sha256": "229cde1e9756d17296d4b286f382b5811a4c9284d9ce389936d7edf112f0122c"
     },
     {
       "path": "src/components/violations/ViolationDisputeDialog.tsx",
@@ -574,7 +570,7 @@
     },
     {
       "path": "src/pages/TeamsPage.tsx",
-      "sha256": "592cdfa7d834dc9ead4a2ee5404d63c6b672f8471fcbec1d2b69fe170793f2bb"
+      "sha256": "852d094e6177d6946ca2173351bf1975c8925694a72cdc6eaf02b3571a71df5d"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -1868,9 +1864,9 @@
     },
     {
       "file": "src/components/EmployeeHeader.tsx",
-      "line": 85,
+      "line": 100,
       "column": 31,
-      "endLine": 85,
+      "endLine": 100,
       "endColumn": 34,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -3111,90 +3107,6 @@
       "spanHash": "c365bd865a98f7387d162d8a87fe711c51ff9a093340728082122bf51fc1ff0e",
       "lineHash": "c365bd865a98f7387d162d8a87fe711c51ff9a093340728082122bf51fc1ff0e",
       "contextHash": "301430fb0738e773ec75d01a1cc31ea83678f2eba1a4aa3859afcbd4b671102a"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 14,
-      "column": 1,
-      "endLine": 27,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/button`",
-      "spanHash": "bdda02ab25b5abb5116e6ad649d5f9bb54e8bbeb707b7f63157c81c7c5d84906",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "b32cef3fd852e306554e28b46d04516b23be45dc89c0e3a2eea8abb46cb60c40"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 33,
-      "column": 3,
-      "endLine": 33,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'ViolationComment' is defined but never used.",
-      "spanHash": "0aead554b1b60029266399fba9eb07381e9417a6df8c661e80a043228439318e",
-      "lineHash": "f24b1f81501f11f6abec4023fba29992a4d2d157456226649a812e9e54f821dd",
-      "contextHash": "336d7a8eb73b69b9e2bce761d501938577a1d19f3c69ee6ade017b792d2b2d57"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 36,
-      "column": 10,
-      "endLine": 36,
-      "endColumn": 12,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'cn' is defined but never used.",
-      "spanHash": "ff2082aa78aea80a27cb4fb91f0350153702c16dce790a77f0bb0bfbf6899977",
-      "lineHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
-      "contextHash": "78e84d7e9f6de1ebd1c23beedd07d1a2f3a5dd850a471c51ff9521448de55e44"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 37,
-      "column": 1,
-      "endLine": 37,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/button`",
-      "spanHash": "d47a9981aece1dccb0bcbceb49bf3589c93c2ff9d5d9cbb0d838f69eaf00c399",
-      "lineHash": "d47a9981aece1dccb0bcbceb49bf3589c93c2ff9d5d9cbb0d838f69eaf00c399",
-      "contextHash": "5f6b17b3b5e887075ac30c13531e321672f134bbb6c13457530c1e248e109576"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 38,
-      "column": 1,
-      "endLine": 38,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/button`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "f6fdfe5d7651c5dc0721aa45b7acf26e44f175399b802a23400e37976b66a8b7"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 41,
-      "column": 7,
-      "endLine": 41,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'actionConfig' is assigned a value but never used.",
-      "spanHash": "750d33c0225dad7ac3f56224d6e9da892297098c5c01445417a208cf84bf9897",
-      "lineHash": "93998dec6c7cb28fd5e4890cd3ab7275e078c0d2c95ca1be2c47f6f4cf58df9b",
-      "contextHash": "36e31776bc6612f5c7c81b6e7182c8fa7c4255e91ee62366c425f6aba03b0ecb"
     },
     {
       "file": "src/components/violations/ViolationDisputeDialog.tsx",
@@ -4892,9 +4804,9 @@
     },
     {
       "file": "src/pages/TeamsPage.tsx",
-      "line": 265,
+      "line": 266,
       "column": 17,
-      "endLine": 265,
+      "endLine": 266,
       "endColumn": 26,
       "severity": 2,
       "ruleId": "jsx-a11y/no-autofocus",
