@@ -221,12 +221,17 @@ export function useEdrConsole(companyId: string | null) {
       toast({ title: "Console recusou a acao", description: e.message, variant: "destructive" }),
   });
 
+  async function recarregar() {
+    await Promise.all([consolesQuery.refetch(), deteccoesQuery.refetch(), acoesQuery.refetch()]);
+  }
+
   return {
     consoles: consolesQuery.data ?? [],
     deteccoes: deteccoesQuery.data ?? [],
     acoes: acoesQuery.data ?? [],
-    carregando: consolesQuery.isLoading || deteccoesQuery.isLoading,
-    erro: consolesQuery.error ?? deteccoesQuery.error,
+    carregando: consolesQuery.isLoading || deteccoesQuery.isLoading || acoesQuery.isLoading,
+    erro: consolesQuery.error ?? deteccoesQuery.error ?? acoesQuery.error,
+    recarregar,
     salvarConsole,
     importar,
     testar,

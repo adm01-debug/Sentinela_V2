@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -159,6 +160,14 @@ export default function IntegrationMiningPage() {
         }
       />
 
+      {empresaQuery.isError && (
+        <ErrorEmptyState
+          title="Não foi possível ler a empresa"
+          errorMessage={(empresaQuery.error as Error)?.message}
+          onRetry={() => void empresaQuery.refetch()}
+        />
+      )}
+
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Janela e retenção</CardTitle>
@@ -238,6 +247,8 @@ export default function IntegrationMiningPage() {
                   errorMessage="A consulta de colaboração falhou. Tente novamente."
                   onRetry={() => void redeQuery.refetch()}
                 />
+              ) : redeQuery.isLoading ? (
+                <Skeleton className="h-32 w-full" />
               ) : rede.length === 0 ? (
                 <EmptyState
                   icon={Network}
@@ -301,6 +312,8 @@ export default function IntegrationMiningPage() {
                   errorMessage="A consulta de colaboração falhou. Tente novamente."
                   onRetry={() => void pessoasQuery.refetch()}
                 />
+              ) : pessoasQuery.isLoading ? (
+                <Skeleton className="h-32 w-full" />
               ) : isolados.length === 0 ? (
                 <p className="text-muted-foreground text-sm">
                   Ninguém isolado no período. Todo colaborador toca pelo menos dois colegas.
@@ -339,7 +352,15 @@ export default function IntegrationMiningPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {foraExpediente.length === 0 ? (
+              {pessoasQuery.isError ? (
+                <ErrorEmptyState
+                  title="Não foi possível ler o tempo fora do expediente"
+                  errorMessage="A consulta de colaboração falhou. Tente novamente."
+                  onRetry={() => void pessoasQuery.refetch()}
+                />
+              ) : pessoasQuery.isLoading ? (
+                <Skeleton className="h-20 w-full" />
+              ) : foraExpediente.length === 0 ? (
                 <p className="text-muted-foreground text-sm">
                   Nenhum colaborador acima de 30% de interação fora do expediente.
                 </p>
@@ -382,6 +403,15 @@ export default function IntegrationMiningPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
+              {connectorsQuery.isError ? (
+                <ErrorEmptyState
+                  title="Não foi possível ler os conectores"
+                  errorMessage="A consulta de conectores falhou. Tente novamente."
+                  onRetry={() => void connectorsQuery.refetch()}
+                />
+              ) : connectorsQuery.isLoading ? (
+                <Skeleton className="h-20 w-full" />
+              ) : null}
               {conectores.length > 0 && (
                 <Table>
                   <TableHeader>

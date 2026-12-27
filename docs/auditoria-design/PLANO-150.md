@@ -185,7 +185,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
 - [x] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
 - [x] E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos (A/M)
-- [ ] E118 — Avisar quando Coaching, Sentimento, EDR e Mineração não carregam (A/M)
+- [x] E118 — Avisar quando Coaching, Sentimento, EDR e Mineração não carregam (A/M)
 - [ ] E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas (A/G)
 
 **Onda 8 — Navegação e acessibilidade**
@@ -1892,7 +1892,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Erro da empresa: `rg -o 'empresa(Query)?\.isError' src/pages/admin/CoachingNudgesPage.tsx src/pages/admin/SentimentPage.tsx src/pages/admin/IntegrationMiningPage.tsx src/pages/admin/EdrConsolesPage.tsx | wc -l` (hoje 0, alvo >=4). Recarregar a página: `rg -n 'window.location.reload\(\)' src/pages/admin/EdrConsolesPage.tsx | wc -l` (hoje 1, alvo 0). Erro descartado: `rg -n 'const \{ data \} = await supabase' src/hooks/useIntegrationMining.ts | wc -l` (hoje 1, alvo 0). Mineração: `rg -o '(redeQuery|pessoasQuery|connectorsQuery)\.isLoading' src/pages/admin/IntegrationMiningPage.tsx | wc -l` (hoje 0, alvo >=3) e `rg -o 'pessoasQuery\.isError|connectorsQuery\.isError' src/pages/admin/IntegrationMiningPage.tsx | wc -l` (hoje 1, alvo >=3). Evolução diária: `rg -o 'diarioQuery\.isError' src/pages/admin/SentimentPage.tsx | wc -l` (hoje 0, alvo >=1). Na tela, com o servidor respondendo erro, as 4 mostram o aviso com "Tentar novamente"; com a rede lenta, nenhuma diz "Nenhum" ou "Nada" antes da resposta.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas
 
