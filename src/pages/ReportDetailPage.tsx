@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import { Download, Calendar, User, FileText } from 'lucide-react';
 import { format } from 'date-fns';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { ErrorEmptyState } from '@/components/EmptyStates';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -34,9 +35,18 @@ interface ReportData {
 
 export default function ReportDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const { data: report, isLoading } = useReport(id!);
+  const { data: report, isLoading, isError, error, refetch } = useReport(id!);
 
   if (isLoading) return <Skeleton className="h-96" />;
+  if (isError) {
+    return (
+      <ErrorEmptyState
+        title="Não foi possível carregar o relatório"
+        errorMessage={error instanceof Error ? error.message : undefined}
+        onRetry={() => refetch()}
+      />
+    );
+  }
   if (!report) return <p className="text-muted-foreground">Relatório não encontrado</p>;
 
   const r = report as ReportData;

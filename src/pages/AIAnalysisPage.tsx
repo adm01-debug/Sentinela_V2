@@ -2,6 +2,7 @@ import { Brain, Play, TrendingUp, AlertTriangle, BarChart3, Lightbulb, Loader2 }
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
+import { ErrorEmptyState } from '@/components/EmptyStates';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -40,7 +41,7 @@ export default function AIAnalysisPage() {
     selectedEmployee, setSelectedEmployee, selectedEmployeeName,
     analysisType, setAnalysisType,
     analyses, employees, stats,
-    isLoading, isAnalyzing, handleRunAnalysis,
+    isLoading, isError, refetch, isAnalyzing, handleRunAnalysis,
   } = useAIAnalysisPage();
 
   if (isLoading) {
@@ -108,7 +109,13 @@ export default function AIAnalysisPage() {
       </div>
 
       {/* Analyses List */}
-      {analyses.length === 0 ? (
+      {isError && analyses.length === 0 ? (
+        <ErrorEmptyState
+          title="Não foi possível carregar as análises"
+          errorMessage="A consulta de análises falhou. Tente novamente."
+          onRetry={() => refetch()}
+        />
+      ) : analyses.length === 0 ? (
         <Card><CardContent className="py-12 text-center text-muted-foreground"><Brain className="h-12 w-12 mx-auto mb-4 opacity-50" /><p>Nenhuma análise encontrada. Selecione um funcionário e clique &quot;Nova Análise&quot; para começar.</p></CardContent></Card>
       ) : (
         <div className="space-y-4">

@@ -100,15 +100,18 @@ export const DEFAULT_FILTERS: FileTransferFilters = {
 const MAX_ROWS = 1000;
 
 export function useFileTransfers(filters: FileTransferFilters) {
-  const since = useMemo(() => {
-    const clamped = Number.isFinite(filters.days) && filters.days > 0 ? filters.days : 7;
-    return new Date(Date.now() - clamped * 86400000).toISOString();
-  }, [filters.days]);
-
   const query = useQuery({
-    queryKey: ["file-transfers", filters.channel, filters.verdict, filters.sensitivity, since],
+    queryKey: [
+      "file-transfers",
+      filters.channel,
+      filters.verdict,
+      filters.sensitivity,
+      filters.days,
+    ],
     staleTime: 30_000,
     queryFn: async (): Promise<FileTransfer[]> => {
+      const clamped = Number.isFinite(filters.days) && filters.days > 0 ? filters.days : 7;
+      const since = new Date(Date.now() - clamped * 86400000).toISOString();
       let builder = supabase
         .from("file_transfers")
         .select("*")

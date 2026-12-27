@@ -11,6 +11,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -76,6 +77,8 @@ export function ReportRunsPanel() {
     isGenerateOpen,
     selectedType,
     isLoading,
+    isError,
+    refetch,
     isGenerating,
     setTypeFilter,
     setIsGenerateOpen,
@@ -141,6 +144,12 @@ export function ReportRunsPanel() {
             <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             <span className="sr-only">Carregando execuções do gerador...</span>
           </div>
+        ) : isError && !reports.length ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar as execuções"
+            errorMessage="A lista de execuções do gerador falhou. Tente novamente."
+            onRetry={() => refetch()}
+          />
         ) : !reports.length ? (
           <div className="py-8 text-center">
             <FileText className="text-muted-foreground mx-auto mb-3 h-8 w-8 opacity-50" />

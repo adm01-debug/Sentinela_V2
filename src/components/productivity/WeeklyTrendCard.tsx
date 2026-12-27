@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDown, ArrowUp, Minus, TrendingUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Skeleton } from "@/components/Skeleton";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -28,7 +29,7 @@ function isoDate(offset: number): string {
  * e do tempo produtivo agregados na empresa.
  */
 export function WeeklyTrendCard({ days = 7 }: Props) {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["weekly-trend-wow", days],
     staleTime: 60_000,
     queryFn: async (): Promise<WoWResult> => {
@@ -84,7 +85,26 @@ export function WeeklyTrendCard({ days = 7 }: Props) {
     },
   });
 
-  if (isLoading || !data) {
+  if (isError) {
+    return (
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="flex items-center gap-2 text-sm">
+            <TrendingUp className="text-primary h-4 w-4" /> Tendência semanal
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ErrorEmptyState
+            title="Não foi possível carregar a tendência semanal"
+            errorMessage={error instanceof Error ? error.message : undefined}
+            onRetry={() => refetch()}
+          />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (isLoading) {
     return (
       <Card>
         <CardHeader className="pb-2">

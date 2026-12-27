@@ -5,6 +5,7 @@ import { format, startOfWeek, endOfWeek, startOfMonth, endOfMonth, subWeeks } fr
 import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -41,7 +42,12 @@ function TimesheetsPage() {
   const [search, setSearch] = useState("");
   const [periodFilter, setPeriodFilter] = useState<string>("all");
 
-  const { data: timesheets = [], isLoading } = useQuery({
+  const {
+    data: timesheets = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["timesheets"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -260,6 +266,16 @@ function TimesheetsPage() {
                 <TableRow>
                   <TableCell colSpan={8} className="p-0">
                     <TableSkeleton rows={5} cols={8} />
+                  </TableCell>
+                </TableRow>
+              ) : isError && timesheets.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={8} className="p-0">
+                    <ErrorEmptyState
+                      title="Não foi possível carregar as folhas"
+                      errorMessage="As folhas de ponto não puderam ser lidas agora."
+                      onRetry={() => void refetch()}
+                    />
                   </TableCell>
                 </TableRow>
               ) : filtered.length === 0 ? (

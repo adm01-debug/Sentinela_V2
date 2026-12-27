@@ -66,7 +66,12 @@ export function useMonitoringPoliciesPage() {
   const [deletingPolicy, setDeletingPolicy] = useState<MonitoringPolicy | null>(null);
   const [formData, setFormData] = useState<PolicyFormData>(initialFormData);
 
-  const { data: policies = [], isLoading } = useQuery({
+  const {
+    data: policies = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["monitoring-policies"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -281,6 +286,8 @@ export function useMonitoringPoliciesPage() {
     policies: filteredPolicies,
     stats,
     isLoading,
+    isError,
+    refetch,
     isCreating: createMutation.isPending,
     isUpdating: updateMutation.isPending,
     isDeleting: deleteMutation.isPending,

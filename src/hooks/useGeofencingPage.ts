@@ -73,7 +73,12 @@ export function useGeofencingPage() {
   const [isDrawing, setIsDrawing] = useState(false);
   const [drawnPoints, setDrawnPoints] = useState<Array<{ lat: number; lng: number }>>([]);
 
-  const { data: geofences = [], isLoading } = useQuery({
+  const {
+    data: geofences = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["geofences"],
     queryFn: async () => {
       const { data, error } = await supabase.from("geofences").select("*").order("name");
@@ -328,6 +333,8 @@ export function useGeofencingPage() {
     events,
     stats,
     isLoading,
+    isError,
+    refetch,
     isCreating: createMutation.isPending,
     isUpdating: updateMutation.isPending,
     isDeleting: deleteMutation.isPending,

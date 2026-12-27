@@ -177,9 +177,9 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E107 — Mostrar borda vermelha no campo, na lista e na área de texto com erro (A/P)
 - [x] E108 — Avisar quando o Dashboard não consegue carregar números, alertas e aplicativos (A/M)
 - [x] E109 — Mostrar erro com Tentar novamente em 6 telas de pessoas, equipes e papéis (A/M)
-- [ ] E110 — Avisar quando 10 telas e 4 cartões de monitoramento não carregam (A/M)
-- [ ] E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack (A/M)
-- [ ] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
+- [x] E110 — Avisar quando 10 telas e 4 cartões de monitoramento não carregam (A/M)
+- [x] E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack (A/M)
+- [x] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
 - [ ] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
 - [ ] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
 - [ ] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
@@ -1780,7 +1780,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg --files-without-match 'ErrorEmptyState' src/pages/MonitoringPage.tsx src/pages/DevicesPage.tsx src/pages/InternetAccessPage.tsx src/pages/ActivitiesPage.tsx src/pages/ActivityDetailPage.tsx src/pages/ActivityTimelinePage.tsx src/pages/ScreenshotDetailPage.tsx src/pages/admin/SessionRecordingsPage.tsx src/pages/admin/FileTransfersPage.tsx src/pages/admin/LiveViewReportPage.tsx | wc -l` deve dar 0 (hoje 10); `rg --files-without-match 'ErrorEmptyState' src/components/KeystrokeActivityCard.tsx src/components/ProductivityCard.tsx src/components/LiveViewCard.tsx src/components/OcrTelemetriaCard.tsx | wc -l` deve dar 0 (hoje 4). Com a consulta bloqueada, as 10 telas e os 4 cartões mostram o aviso com "Tentar novamente"; com dado já na tela, uma atualização que falha não apaga a lista.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack
 
@@ -1794,7 +1794,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg --files-without-match 'ErrorEmptyState' src/pages/admin/ViolationRulesPage.tsx src/pages/admin/MonitoringPoliciesPage.tsx src/pages/admin/AcknowledgmentReportPage.tsx src/pages/admin/DisputeMetricsPage.tsx src/pages/admin/DisputeEscalationAuditPage.tsx src/pages/CompliancePage.tsx | wc -l` deve dar 0 (hoje 6); `rg --files-without-match 'isError' src/components/admin/SlackIntegrationsCard.tsx src/components/admin/SlackDlqCard.tsx src/components/admin/SlackWebhookMttrCard.tsx src/components/admin/SlackUptimeHistoryCard.tsx src/components/admin/SlackFallbackSettingsCard.tsx src/components/admin/SlackFallbackHistoryCard.tsx | wc -l` deve dar 0 (hoje 6); `grep -c 'envios: 0, uptime: 100' src/components/admin/SlackUptimeHistoryCard.tsx` deve dar 0 (hoje 1). Com a consulta bloqueada, as telas e os cartões mostram o aviso com "Tentar novamente", nenhum diz "nenhuma regra" e a disponibilidade mostra "—".
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam
 
@@ -1808,7 +1808,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -L 'isError' src/pages/TimeClockPage.tsx src/pages/TimesheetsPage.tsx src/pages/AttendancePage.tsx src/pages/HoursTrackingPage.tsx src/pages/ProjectsPage.tsx | wc -l` deve dar 0 (hoje 5); `grep -L 'isError' src/hooks/useWorkSchedulesPage.ts src/pages/CalendarPage.tsx src/hooks/useGeofencingPage.ts src/pages/GeofenceViolationsPage.tsx src/components/geofence/GeofenceDashboard.tsx | wc -l` deve dar 0 (hoje 5). Com a consulta bloqueada, as 10 áreas mostram o aviso com "Tentar novamente" e nenhuma mostra 0 ou "nenhum".
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais
 

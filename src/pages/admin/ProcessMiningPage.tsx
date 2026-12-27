@@ -338,7 +338,16 @@ export default function ProcessMiningPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="overflow-x-auto">
-              {pathsQuery.isLoading ? (
+              {pathsQuery.isError ? (
+                <ErrorEmptyState
+                  icon={Route}
+                  title="Não foi possível carregar os caminhos"
+                  errorMessage={
+                    pathsQuery.error instanceof Error ? pathsQuery.error.message : undefined
+                  }
+                  onRetry={() => pathsQuery.refetch()}
+                />
+              ) : pathsQuery.isLoading ? (
                 <p className="text-muted-foreground py-8 text-center text-sm">Carregando…</p>
               ) : caminhos.length === 0 ? (
                 <EmptyState

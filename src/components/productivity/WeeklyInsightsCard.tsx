@@ -1,7 +1,8 @@
+import { AlertTriangle, CheckCircle2, Info, Sparkles, TrendingDown, TrendingUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { ErrorEmptyState } from '@/components/EmptyStates';
 import { Skeleton } from '@/components/Skeleton';
-import { AlertTriangle, CheckCircle2, Info, Sparkles, TrendingDown, TrendingUp } from 'lucide-react';
 import {
   useWeeklyProductivityInsights,
   type InsightSeverity,
@@ -55,7 +56,7 @@ function InsightRow({ insight }: { insight: ProductivityInsight }) {
  * e nas variações Week-over-Week (WoW).
  */
 export function WeeklyInsightsCard({ days = 7 }: Props) {
-  const { data, isLoading } = useWeeklyProductivityInsights(days);
+  const { data, isLoading, isError, error, refetch } = useWeeklyProductivityInsights(days);
 
   const TrendIcon =
     !data || data.teamDiffPoints === 0
@@ -94,13 +95,19 @@ export function WeeklyInsightsCard({ days = 7 }: Props) {
         </div>
       </CardHeader>
       <CardContent>
-        {isLoading || !data ? (
+        {isLoading ? (
           <div className="space-y-3">
             <Skeleton className="h-20 w-full" />
             <Skeleton className="h-20 w-full" />
             <Skeleton className="h-20 w-full" />
           </div>
-        ) : data.insights.length === 0 ? (
+        ) : isError ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar os insights da semana"
+            errorMessage={error instanceof Error ? error.message : undefined}
+            onRetry={() => refetch()}
+          />
+        ) : !data || data.insights.length === 0 ? (
           <div className="py-8 text-center text-sm text-muted-foreground">
             Nenhum insight relevante identificado no período.
           </div>

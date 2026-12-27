@@ -4,6 +4,7 @@ import { FileText, Plus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
+import { ErrorEmptyState } from '@/components/EmptyStates';
 import { Card, CardContent, } from '@/components/ui/card';
 import { ButtonLoading } from '@/components/ui';
 import { Badge } from '@/components/ui/badge';
@@ -23,7 +24,7 @@ export default function CustomReportsPage() {
   const [type, setType] = useState('productivity');
   const [description, setDescription] = useState('');
 
-  const { data: reports, isLoading } = useQuery({
+  const { data: reports, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['custom-reports'],
     queryFn: async () => {
       const { data, error } = await supabase.from('ai_analysis_reports').select('*').order('created_at', { ascending: false });
@@ -51,7 +52,13 @@ export default function CustomReportsPage() {
         showBackButton={false}
         actions={<Button onClick={() => setIsOpen(true)}><Plus className="mr-2 h-4 w-4" />Novo Relatório</Button>}
       />
-      {(reports || []).length === 0 ? (
+      {isError ? (
+        <ErrorEmptyState
+          title="Não foi possível carregar os relatórios"
+          errorMessage={error instanceof Error ? error.message : undefined}
+          onRetry={() => refetch()}
+        />
+      ) : (reports || []).length === 0 ? (
         <Card><CardContent className="py-12 text-center text-muted-foreground"><FileText className="h-12 w-12 mx-auto mb-4 opacity-50" /><p>Nenhum relatório encontrado.</p></CardContent></Card>
       ) : (
         <div className="space-y-3">

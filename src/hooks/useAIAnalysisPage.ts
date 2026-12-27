@@ -207,6 +207,8 @@ export function useAIAnalysisPage() {
     employees,
     stats,
     isLoading,
+    isError,
+    refetch,
     isAnalyzing,
     handleRunAnalysis,
   };

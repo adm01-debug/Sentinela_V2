@@ -173,10 +173,6 @@
       "sha256": "8f7f450abb07af91a32d4d62772fecea3b0cba289f53a994fad9d60b820b8d15"
     },
     {
-      "path": "src/components/geofence/GeofenceDashboard.tsx",
-      "sha256": "f27eaf50bebc9376f89ecbf0790b3e1d5df03ddda8f0a5cce4a8b60f4dabdbfe"
-    },
-    {
       "path": "src/components/geofence/PolygonUpload.tsx",
       "sha256": "42043636b7c9b4f5928eb3a318746f5348b1e1a10c5e181d8279fddcb6386ee0"
     },
@@ -441,16 +437,12 @@
       "sha256": "60547bbba997adffdec23d1b0bef683052211b0eafd0ecd02b09bdc5548f4c12"
     },
     {
-      "path": "src/hooks/useFileTransfers.ts",
-      "sha256": "5309e9027e7b4297385a818808cca8772ee391c128632ee4e3fc78c8a0f3ae49"
-    },
-    {
       "path": "src/hooks/useGeofenceDashboardStats.ts",
       "sha256": "d2b97afffab48462c1d6038753575b472f2dc6a8a42760ada2928d022f884cc8"
     },
     {
       "path": "src/hooks/useGeofencingPage.ts",
-      "sha256": "6284499ba29ed9576526c283e38625ba80e22edafcf2f369693bfb4934d5af61"
+      "sha256": "c378f1abd60723da39e16333932ea3ff8c7e1fa2046a4421755d109ac5a414f0"
     },
     {
       "path": "src/hooks/useGlobalShortcuts.ts",
@@ -559,10 +551,6 @@
     {
       "path": "src/pages/__tests__/Violations.test.tsx",
       "sha256": "d9514c2d8927a4098864d6d6015b8df4f9193a857ccd32edd533872aa84a5d72"
-    },
-    {
-      "path": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "sha256": "2a0d21ea434bc2eeccd9e178a46732027a3b3128a5cf5442c233a79aefa29988"
     },
     {
       "path": "src/pages/admin/DLPIncidentsPage.tsx",
@@ -1929,20 +1917,6 @@
       "spanHash": "1f81c9b65af675d95e0fcbaefa1fb2c2c719434ac7fabea6e36def9452098d37",
       "lineHash": "1f81c9b65af675d95e0fcbaefa1fb2c2c719434ac7fabea6e36def9452098d37",
       "contextHash": "98030cd7ef98c82155967315ba0b2b72e2a3239f4e0691c9127acc7b97a0c0fc"
-    },
-    {
-      "file": "src/components/geofence/GeofenceDashboard.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 77,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/hooks/useGeofenceDashboardStats`",
-      "spanHash": "4d53c904b196a22a622ee9e54c61e972d8fa4d82442a3aa821cce4cb5fc21c58",
-      "lineHash": "4d53c904b196a22a622ee9e54c61e972d8fa4d82442a3aa821cce4cb5fc21c58",
-      "contextHash": "a1c1ba6ffc16d53202623fff7e0c6b54fc0ea4b7a99ef18da21fa685e36a3d51"
     },
     {
       "file": "src/components/geofence/PolygonUpload.tsx",
@@ -3821,20 +3795,6 @@
       "contextHash": "e9e294e830ea8a784c5abcd4cda19cc3edf4c037c425e793042f115843894146"
     },
     {
-      "file": "src/hooks/useFileTransfers.ts",
-      "line": 105,
-      "column": 21,
-      "endLine": 105,
-      "endColumn": 31,
-      "severity": 2,
-      "ruleId": "react-hooks/purity",
-      "messageId": null,
-      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useFileTransfers.ts:105:21 103 | const since = useMemo(() => { 104 | const clamped = Number.isFinite(filters.days) && filters.days > 0 ? filters.days : 7; > 105 | return new Date(Date.now() - clamped * 86400000).toISOString(); | ^^^^^^^^^^ Cannot call impure function 106 | }, [filters.days]); 107 | 108 | const query = useQuery({",
-      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
-      "lineHash": "b2befac15db1146debd9f3a6b1418df14c94a47da20d264a1b27fc7b3d075820",
-      "contextHash": "ee885d7d20bb8363b577b21a5852f00312dda08ec542f4c20289d07d49eece03"
-    },
-    {
       "file": "src/hooks/useGeofenceDashboardStats.ts",
       "line": 2,
       "column": 1,
@@ -3850,9 +3810,9 @@
     },
     {
       "file": "src/hooks/useGeofencingPage.ts",
-      "line": 97,
+      "line": 102,
       "column": 42,
-      "endLine": 97,
+      "endLine": 102,
       "endColumn": 45,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -4813,48 +4773,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "efb5edf330c54e8c4e19346d4aa295a3684335b873b15b3a18218d14724d163c",
       "contextHash": "9d182a5d72468d03aeb5aeeb3a79fa1c0b507365a1b83bd9f8eead170a452f60"
-    },
-    {
-      "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "line": 367,
-      "column": 61,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "a22b69757ee7cc6004720558ffe21276c1fde1b223faf448804439abf6e26b50",
-      "contextHash": "cbf8428d395f1e7c8cb02fee9a2f31ac3173eb77891f4ae9aa85719329d08e05"
-    },
-    {
-      "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "line": 367,
-      "column": 76,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "a22b69757ee7cc6004720558ffe21276c1fde1b223faf448804439abf6e26b50",
-      "contextHash": "cbf8428d395f1e7c8cb02fee9a2f31ac3173eb77891f4ae9aa85719329d08e05"
-    },
-    {
-      "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "line": 52,
-      "column": 1,
-      "endLine": 52,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "3f03c190f3bb978392215a951d34464baf820b1bfdabefc106bfc6bf8e2ac796"
     },
     {
       "file": "src/pages/admin/DLPIncidentsPage.tsx",

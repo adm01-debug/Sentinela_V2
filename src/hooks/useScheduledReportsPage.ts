@@ -86,7 +86,7 @@ export function useScheduledReportsPage() {
   // A tela gerencia agendamentos em scheduled_reports (mesma tabela que as
   // mutations usam). scheduled_report_settings e o modelo legado de linhas
   // fixas por report_type e nao suporta multiplos agendamentos.
-  const { data: reports = [], isLoading } = useQuery({
+  const reportsQuery = useQuery({
     queryKey: ["scheduled-reports"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -114,6 +114,7 @@ export function useScheduledReportsPage() {
       }) as ScheduledReport[];
     },
   });
+  const reports = reportsQuery.data ?? [];
 
   const reportIds = useMemo(() => reports.map((r) => r.id), [reports]);
 
@@ -320,6 +321,9 @@ export function useScheduledReportsPage() {
     reports: filteredReports,
     stats,
     isLoading,
+    isError: reportsQuery.isError,
+    error: reportsQuery.error,
+    refetch: reportsQuery.refetch,
     isCreating: createMutation.isPending,
     isUpdating: updateMutation.isPending,
     isDeleting: deleteMutation.isPending,
