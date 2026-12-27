@@ -191,7 +191,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 **Onda 8 — Navegação e acessibilidade**
 
 - [ ] E120 — Manter o botão do menu no topo em todas as telas do celular (A/P)
-- [ ] E121 — Avisar quando a pessoa não tem acesso à tela que abriu (A/P)
+- [x] E121 — Avisar quando a pessoa não tem acesso à tela que abriu (A/P)
 - [ ] E122 — Tirar da trilha do topo os links que levam a página inexistente (A/P)
 - [ ] E123 — Retirar o menu Ações sem função do painel de comentários da violação (A/P)
 - [ ] E124 — Abrir o detalhe pela linha em Alertas e em Violações (A/P)
@@ -1936,7 +1936,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Aviso existe: `rg --files-without-match 'não tem acesso' src/guards/index.tsx | wc -l` (hoje 1, alvo 0). Redirecionamentos mudos: `rg -n 'return <Navigate to="/dashboard" replace />;' src/guards/index.tsx | wc -l` (hoje 4, alvo <=2) (ficam o de visitante e o do componente novo). Na tela: usuário comum que abre /admin/users cai no Dashboard e lê o aviso uma única vez; o teste do bloqueio por permissão confere o texto.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E122 — Tirar da trilha do topo os links que levam a página inexistente
 
