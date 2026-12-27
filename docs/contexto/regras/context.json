@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "750399696638a8c4b494bdadcccce78535814a41",
+  "sha": "ffdd2b6ffe3022e009950e599b9b29a2647acce1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-27 20:18 UTC",
+  "generated_at": "2026-12-27 20:45 UTC",
   "files_total": 2497,
   "code_files": 1842,
-  "code_lines": 278833
+  "code_lines": 279087
  },
  "version": "1.3.2",
- "facts_hash": "5d1791d3d93fa9da",
+ "facts_hash": "709a1232e1d46a79",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33661,7 +33661,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -33710,7 +33710,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "",
@@ -34335,7 +34335,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "ROUTES.ANALYTICS",
@@ -39630,7 +39630,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37717,
+   "lines": 37710,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -39878,7 +39878,7 @@
   {
    "module": "src/guards",
    "files": 2,
-   "lines": 164,
+   "lines": 179,
    "tables": [],
    "exports": [
     "MFAGuard.tsx: MFAGuard",
@@ -39887,7 +39887,8 @@
    "docs": [],
    "deps": [
     "react",
-    "react-router-dom"
+    "react-router-dom",
+    "sonner"
    ],
    "imports_modules": [
     "src/components",
@@ -39904,7 +39905,7 @@
   {
    "module": "src/hooks",
    "files": 193,
-   "lines": 32718,
+   "lines": 32740,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40388,7 +40389,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 42670,
+   "lines": 42820,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40716,7 +40717,7 @@
   {
    "module": "src/test",
    "files": 155,
-   "lines": 25050,
+   "lines": 25124,
    "tables": [
     "application_rules",
     "badges",
@@ -51357,6 +51358,10 @@
    {
     "file": "src/hooks/useRateLimitDashboardPage.ts",
     "text": "company_id nulo = limite global, igual ao default da tabela."
+   },
+   {
+    "file": "src/hooks/useRateLimitDashboardPage.ts",
+    "text": "limite configurado\" quando a consulta tinha falhado."
    },
    {
     "file": "src/hooks/useReauthentication.ts",
@@ -72895,6 +72900,14 @@
    },
    {
     "file": "src/test/breadcrumbs.test.tsx",
+    "name": "nao transforma em link o trecho que nao tem pagina propria"
+   },
+   {
+    "file": "src/test/breadcrumbs.test.tsx",
+    "name": "mantem o link do caminho pai que existe de verdade"
+   },
+   {
+    "file": "src/test/breadcrumbs.test.tsx",
     "name": "handles unknown routes with capitalization"
    },
    {
@@ -77843,6 +77856,14 @@
    },
    {
     "file": "src/test/permission-guard.test.tsx",
+    "name": "avisa que falta permissao em vez de sumir sem explicacao"
+   },
+   {
+    "file": "src/test/permission-guard.test.tsx",
+    "name": "nao avisa quando a permissao esta atribuida"
+   },
+   {
+    "file": "src/test/permission-guard.test.tsx",
     "name": "as constantes usam o formato modulo.acao do banco"
    },
    {
@@ -79960,6 +79981,14 @@
    {
     "file": "src/test/supervisor-guard.test.tsx",
     "name": "bloqueia quem nao e admin"
+   },
+   {
+    "file": "src/test/supervisor-guard.test.tsx",
+    "name": "avisa quem nao e admin antes de mandar para o dashboard"
+   },
+   {
+    "file": "src/test/supervisor-guard.test.tsx",
+    "name": "nao avisa o admin que entra normalmente"
    },
    {
     "file": "src/test/teams-rename.test.tsx",
@@ -103479,7 +103508,7 @@
   },
   "src/components/AlertList.tsx": {
    "path": "src/components/AlertList.tsx",
-   "lines": 113,
+   "lines": 123,
    "exports": [
     "const AlertList"
    ]
@@ -104205,7 +104234,7 @@
   },
   "src/components/ViolationCommentsPanel.tsx": {
    "path": "src/components/ViolationCommentsPanel.tsx",
-   "lines": 316,
+   "lines": 256,
    "exports": [
     "const ViolationCommentsPanel"
    ]
@@ -105512,7 +105541,7 @@
   },
   "src/components/layout/Breadcrumbs.tsx": {
    "path": "src/components/layout/Breadcrumbs.tsx",
-   "lines": 121,
+   "lines": 164,
    "exports": [
     "const Breadcrumbs"
    ]
@@ -107136,7 +107165,7 @@
   },
   "src/guards/index.tsx": {
    "path": "src/guards/index.tsx",
-   "lines": 96,
+   "lines": 111,
    "exports": [
     "function AuthGuard",
     "function GuestGuard",
@@ -107669,7 +107698,7 @@
   },
   "src/hooks/useAlerts.ts": {
    "path": "src/hooks/useAlerts.ts",
-   "lines": 109,
+   "lines": 112,
    "exports": [
     "const useAlerts",
     "const useAlert",
@@ -111089,7 +111118,7 @@
   },
   "src/hooks/useFinops.ts": {
    "path": "src/hooks/useFinops.ts",
-   "lines": 278,
+   "lines": 282,
    "exports": [
     "interface DataRegion",
     "interface CompanyRegion",
@@ -114356,7 +114385,7 @@
   },
   "src/hooks/useRateLimitDashboardPage.ts": {
    "path": "src/hooks/useRateLimitDashboardPage.ts",
-   "lines": 358,
+   "lines": 364,
    "exports": [
     "interface RateLimitLog",
     "interface RateLimitSettings",
@@ -114432,7 +114461,8 @@
     "edge rate-limit-logs, que exige usuario admin (ou a propria service_role).",
     "O teto efetivo tem tres niveis configuraveis: override da empresa, limite da",
     "empresa e limite global. Sem a lista de empresas o formulario so conseguia",
-    "company_id nulo = limite global, igual ao default da tabela."
+    "company_id nulo = limite global, igual ao default da tabela.",
+    "limite configurado\" quando a consulta tinha falhado."
    ],
    "hooks": [
     "useRateLimitDashboardPage"
@@ -115314,7 +115344,7 @@
   },
   "src/hooks/useScreenCapturePrivacy.ts": {
    "path": "src/hooks/useScreenCapturePrivacy.ts",
-   "lines": 106,
+   "lines": 115,
    "exports": [
     "interface ScreenCapturePrivacy",
     "function useScreenCapturePrivacy"
@@ -118683,7 +118713,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 435,
+   "lines": 440,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -119222,7 +119252,7 @@
   },
   "src/pages/FontesSincronizacaoPage.tsx": {
    "path": "src/pages/FontesSincronizacaoPage.tsx",
-   "lines": 589,
+   "lines": 598,
    "exports": [
     "function FontesSincronizacaoPage"
    ],
@@ -120257,12 +120287,9 @@
   },
   "src/pages/ViolationsPage.tsx": {
    "path": "src/pages/ViolationsPage.tsx",
-   "lines": 907,
+   "lines": 908,
    "exports": [
     "function ViolationsPage"
-   ],
-   "navigates": [
-    "/violations/"
    ],
    "status_values": [
     {
@@ -120720,7 +120747,7 @@
   },
   "src/pages/admin/DisasterRecoveryPage.tsx": {
    "path": "src/pages/admin/DisasterRecoveryPage.tsx",
-   "lines": 435,
+   "lines": 448,
    "exports": [
     "function DisasterRecoveryPage"
    ],
@@ -120896,7 +120923,7 @@
   },
   "src/pages/admin/EdgeFunctionDashboard.tsx": {
    "path": "src/pages/admin/EdgeFunctionDashboard.tsx",
-   "lines": 190,
+   "lines": 215,
    "exports": [
     "default EdgeFunctionDashboard"
    ],
@@ -120961,7 +120988,7 @@
   },
   "src/pages/admin/FinopsPage.tsx": {
    "path": "src/pages/admin/FinopsPage.tsx",
-   "lines": 507,
+   "lines": 519,
    "exports": [
     "function FinopsPage"
    ],
@@ -121188,7 +121215,7 @@
   },
   "src/pages/admin/IntegrationsHealthPage.tsx": {
    "path": "src/pages/admin/IntegrationsHealthPage.tsx",
-   "lines": 599,
+   "lines": 606,
    "exports": [
     "function IntegrationsHealthPage"
    ],
@@ -121506,7 +121533,7 @@
   },
   "src/pages/admin/RateLimitDashboardPage.tsx": {
    "path": "src/pages/admin/RateLimitDashboardPage.tsx",
-   "lines": 950,
+   "lines": 968,
    "exports": [
     "function RateLimitDashboardPage"
    ],
@@ -121586,7 +121613,7 @@
   },
   "src/pages/admin/ScreenCapturePrivacyPage.tsx": {
    "path": "src/pages/admin/ScreenCapturePrivacyPage.tsx",
-   "lines": 167,
+   "lines": 186,
    "exports": [
     "function ScreenCapturePrivacyPage"
    ],
@@ -121692,7 +121719,7 @@
   },
   "src/pages/admin/TelemetryTable.tsx": {
    "path": "src/pages/admin/TelemetryTable.tsx",
-   "lines": 85,
+   "lines": 126,
    "exports": [
     "function TelemetryTable"
    ]
@@ -123428,7 +123455,7 @@
   },
   "src/test/breadcrumbs.test.tsx": {
    "path": "src/test/breadcrumbs.test.tsx",
-   "lines": 87,
+   "lines": 101,
    "is_test": true,
    "navigates": [
     "/"
@@ -123443,6 +123470,8 @@
     "shows Home icon link",
     "renders last crumb as non-link text",
     "renders intermediate crumbs as links",
+    "nao transforma em link o trecho que nao tem pagina propria",
+    "mantem o link do caminho pai que existe de verdade",
     "handles unknown routes with capitalization",
     "renders chevron separators",
     "has proper aria-label",
@@ -125607,7 +125636,7 @@
   },
   "src/test/permission-guard.test.tsx": {
    "path": "src/test/permission-guard.test.tsx",
-   "lines": 56,
+   "lines": 82,
    "is_test": true,
    "routes": [
     {
@@ -125627,6 +125656,8 @@
     "PermissionGuard",
     "libera quando a permissao configurada esta atribuida",
     "manda para o dashboard quando falta a permissao",
+    "avisa que falta permissao em vez de sumir sem explicacao",
+    "nao avisa quando a permissao esta atribuida",
     "as constantes usam o formato modulo.acao do banco"
    ]
   },
@@ -126586,7 +126617,7 @@
   },
   "src/test/supervisor-guard.test.tsx": {
    "path": "src/test/supervisor-guard.test.tsx",
-   "lines": 88,
+   "lines": 122,
    "is_test": true,
    "tests": [
     "SupervisorGuard",
@@ -126594,7 +126625,9 @@
     "libera supervisor vindo de user_roles",
     "libera admin",
     "AdminGuard",
-    "bloqueia quem nao e admin"
+    "bloqueia quem nao e admin",
+    "avisa quem nao e admin antes de mandar para o dashboard",
+    "nao avisa o admin que entra normalmente"
    ]
   },
   "src/test/teams-rename.test.tsx": {
@@ -140902,10 +140935,79 @@
   }
  },
  "git": {
-  "sha": "750399696638a8c4b494bdadcccce78535814a41",
+  "sha": "ffdd2b6ffe3022e009950e599b9b29a2647acce1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "ffdd2b6ff",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(e124): abrir o detalhe pela linha em Alertas e em Violacoes (#955)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/AlertList.tsx",
+     "src/hooks/useAlerts.ts",
+     "src/pages/ViolationsPage.tsx"
+    ]
+   },
+   {
+    "sha": "f2594562c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(e123): retirar o menu Acoes sem funcao do painel de comentarios (#954)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/ViolationCommentsPanel.tsx"
+    ]
+   },
+   {
+    "sha": "36deb7fd5",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(e122): tirar da trilha do topo os links para paginas que nao existem (#953)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/layout/Breadcrumbs.tsx",
+     "src/test/breadcrumbs.test.tsx"
+    ]
+   },
+   {
+    "sha": "a47af665f",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(e121): avisar quem nao tem acesso a tela antes de mandar ao dashboard (#952)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/guards/index.tsx",
+     "src/test/permission-guard.test.tsx",
+     "src/test/supervisor-guard.test.tsx"
+    ]
+   },
+   {
+    "sha": "8cb898d4c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(e119): mostrar erro de carga em vez de vazio ou tudo bem em 8 telas (#951)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/hooks/useFinops.ts",
+     "src/hooks/useRateLimitDashboardPage.ts",
+     "src/hooks/useScreenCapturePrivacy.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/FontesSincronizacaoPage.tsx",
+     "src/pages/admin/DisasterRecoveryPage.tsx",
+     "src/pages/admin/EdgeFunctionDashboard.tsx",
+     "src/pages/admin/FinopsPage.tsx",
+     "src/pages/admin/IntegrationsHealthPage.tsx",
+     "src/pages/admin/RateLimitDashboardPage.tsx",
+     "src/pages/admin/ScreenCapturePrivacyPage.tsx",
+     "src/pages/admin/TelemetryTable.tsx"
+    ]
+   },
    {
     "sha": "750399696",
     "date": "2026-12-27",
@@ -141333,92 +141435,6 @@
      "scripts/ci/prettier-baseline.json",
      "src/pages/TimeClockPage.tsx"
     ]
-   },
-   {
-    "sha": "e4c7eb280",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(design): fonte unica de severidade em listas, detalhes e graficos (E085) (#916)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/AIInsightsPanel.tsx",
-     "src/components/AlertList.tsx",
-     "src/components/AnomalyDetectionPanel.tsx",
-     "src/components/Header.tsx",
-     "src/components/ViolationsBySeverityChart.tsx",
-     "src/components/ViolationsDrilldownDialog.tsx",
-     "src/components/ViolationsTrendChart.tsx",
-     "src/components/admin/ForensicCasesTab.tsx",
-     "src/components/dashboard/SecurityPostureCard.tsx",
-     "src/components/employees/EmployeeViolationsTab.tsx",
-     "src/components/employees/ForensicTimelineTab.tsx",
-     "src/components/security/SecurityAlertsTab.tsx",
-     "src/components/violations/ViolationDetailDialog.tsx",
-     "src/components/violations/ViolationTimelineDialog.tsx",
-     "src/hooks/useDlpFingerprintsPage.ts",
-     "src/hooks/useMitreMappingPage.ts",
-     "src/hooks/useSIEMPage.ts",
-     "src/hooks/useSecurityNotifications.ts",
-     "src/hooks/useViolationsRealtime.ts",
-     "src/lib/severity.ts",
-     "src/pages/AlertDetailPage.tsx",
-     "src/pages/AlertsPage.tsx",
-     "src/pages/ViolationDetailPage.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/admin/DLPIncidentsPage.tsx",
-     "src/pages/admin/DLPPoliciesPage.tsx",
-     "src/pages/admin/DlpFingerprintsPage.tsx",
-     "src/pages/admin/EdrConsolesPage.tsx",
-     "src/pages/admin/ueba/UEBADashboardPage.tsx",
-     "src/pages/dashboard/dashboardData.ts",
-     "src/test/mitre-mapping.test.tsx",
-     "src/utils/violationsPdf.ts"
-    ]
-   },
-   {
-    "sha": "989c1eea8",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(ui): transforma Relatorios em tabela paginada (E083) (#914)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/reports/ReportRunsPanel.tsx",
-     "src/pages/ReportsPage.tsx"
-    ]
-   },
-   {
-    "sha": "14fa2243c",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(ui): compacta Tempo de Foco para oito pessoas visiveis (E081) (#912)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/admin/FocusTimePage.tsx"
-    ]
-   },
-   {
-    "sha": "995386419",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(projetos): tarefas do projeto ativo ja na abertura e coluna fixa (E079) (#908)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/ProjectsPage.tsx"
-    ]
-   },
-   {
-    "sha": "ec39b9074",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(capturas): nome e horario em cada miniatura e filtros em uma linha (E077) (#906)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/ui/ImageGallery.tsx",
-     "src/pages/ScreenshotsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141435,12 +141451,12 @@
     14
    ],
    [
-    "src/pages/ProjectsPage.tsx",
+    "src/pages/admin/BenchmarkingPage.tsx",
     4
    ],
    [
-    "src/pages/admin/BenchmarkingPage.tsx",
-    4
+    "src/pages/ProjectsPage.tsx",
+    3
    ],
    [
     "src/pages/WorkSchedulesPage.tsx",
@@ -141448,10 +141464,6 @@
    ],
    [
     "src/pages/admin/ProcessMiningPage.tsx",
-    3
-   ],
-   [
-    "src/components/reports/ReportRunsPanel.tsx",
     3
    ],
    [
@@ -141471,7 +141483,27 @@
     3
    ],
    [
-    "src/pages/admin/EdrConsolesPage.tsx",
+    "src/components/AlertList.tsx",
+    2
+   ],
+   [
+    "src/hooks/useAlerts.ts",
+    2
+   ],
+   [
+    "src/pages/ViolationsPage.tsx",
+    2
+   ],
+   [
+    "src/components/ViolationCommentsPanel.tsx",
+    2
+   ],
+   [
+    "src/pages/AdminTelemetriaPage.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/FinopsPage.tsx",
     2
    ],
    [
@@ -141484,22 +141516,6 @@
    ],
    [
     "src/components/admin/SlackDlqCard.tsx",
-    2
-   ],
-   [
-    "src/components/admin/SlackIntegrationsCard.tsx",
-    2
-   ],
-   [
-    "src/pages/DepartmentsPage.tsx",
-    2
-   ],
-   [
-    "src/pages/RolesPage.tsx",
-    2
-   ],
-   [
-    "src/pages/SmartRecommendationsPage.tsx",
     2
    ]
   ]

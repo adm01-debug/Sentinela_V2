@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7503996966` · branch `main` · 2026-12-27 20:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ffdd2b6ffe` · branch `main` · 2026-12-27 20:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3318,7 +3318,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261202100000_escopo_empresa_logs_volume.sql` |
 | `admin` | `supabase/migrations/20261203190000_isolamento_multitenant_catalogos_e_compliance.sql` |
 
-## K. Testes como especificação (2713 testes em 234 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2719 testes em 234 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3368,6 +3368,7 @@ _nenhum item encontrado_
 | `src/test/escopo-service-role.test.ts` | 16 | ri[REDACTED] não cruza empresa · usa o resultado de requireUserOrServiceRole em vez de descartá-lo · resolve a empresa do chamador · as quatro leituras de telemetria passam pelo filtro de empresa … |
 | `src/test/session-devices.test.tsx` | 16 | describeDevice · identifica Chrome no Windows · identifica Edge antes de Chrome · identifica iPhone com Safari … |
 | `src/lib/__tests__/pacotePericial.test.ts` | 15 | pacote pericial - hash · sha256Hex bate com o vetor conhecido  · serializarDigest ordena por nome, para o perito recalcular · digest do conjunto muda se qualquer arquivo mudar … |
+| `src/test/breadcrumbs.test.tsx` | 15 | Breadcrumbs Component · hides on dashboard route · hides on root route · shows home link on single-segment routes like /employees … |
 | `src/test/forms.test.tsx` | 15 | Form Components · FormInput · renders with label and required indicator · shows error state … |
 | `src/test/lgpd-flow.test.ts` | 15 | LGPD — assinatura de contestação · gera hash SHA-256 determinístico para o mesmo payload · não colide entre categorias diferentes · preserva integridade com unicode (êã 中文) … |
 | `src/test/security-score.test.ts` | 15 | calculateSecurityScore · returns 100 when all conditions are perfect · returns 0 for mfa when not enrolled · calculates device score proportionally … |
@@ -3378,7 +3379,6 @@ _nenhum item encontrado_
 | `src/test/sessao-ao-vivo-alcancavel.test.tsx` | 14 | a sessão ao vivo deixou de ser inalcançável · o agente online ganha link para /agents/<id>/live · agente offline e chave revogada aparecem desabilitados, com o motivo · quem não é admin não vê o botão: a rota é protegida por AdminGuard … |
 | `desktop-agent/src/services/displayServer.test.ts` | 13 | detectDisplayServer · fora do linux nao se aplica · WAYLAND_DISPLAY indica wayland · XDG_SESSION_TYPE=wayland tambem indica wayland … |
 | `desktop-agent/src/services/liveViewProtocol.test.ts` | 13 | liveViewProtocol.parseHandshake · aceita o contrato completo devolvido pela edge · recusa contrato sem canal, sem realtime ou sem agente · usa os limites padrao quando a edge nao informa … |
-| `src/test/breadcrumbs.test.tsx` | 13 | Breadcrumbs Component · hides on dashboard route · hides on root route · shows home link on single-segment routes like /employees … |
 | `src/test/credenciais-falham-explicito.test.ts` | 13 | credencial ausente nao vira sucesso · nenhuma funcao grava o texto de erro do OCR como se fosse texto extraido · as funcoes que dependem da credencial consultam o helper · escalate-dispute-sla reporta a falta da chave em vez de recusar o ciclo … |
 | `src/test/routes.test.ts` | 13 | Route Configuration · should have ${ALL_ROUTES.length} routes defined · route ${route} should start with / · route ${route} should not have trailing slash … |
 | `desktop-agent/src/services/onboarding.test.ts` | 12 | pendingPermissionSteps · nao pede nada fora do macOS · nao pede nada quando ja esta pronto · lista tela antes de acessibilidade … |
@@ -3421,6 +3421,7 @@ _nenhum item encontrado_
 | `src/test/forensic-cases-wiring.test.ts` | 8 | forensics - casos · cria as tres tabelas com RLS e GRANT para authenticated · a trilha do caso e append-only · nao aceita caso fechado sem data de fechamento … |
 | `src/test/geofence-events.test.tsx` | 8 | GeofenceEventsPanel · mostra os funcionários que estão dentro de uma área agora · lista entradas e saídas com área, dispositivo e horário · explica o vazio quando não há funcionário dentro de área … |
 | `src/test/rate-limit-escopo-empresa.test.tsx` | 8 | rate limit - escopo por empresa · carrega as empresas para o seletor de escopo · mantem o limite global e o da empresa como linhas distintas · cria limite de empresa com o company_id escolhido … |
+| `src/test/supervisor-guard.test.tsx` | 8 | SupervisorGuard · bloqueia usuario que so se declarou supervisor no metadata · libera supervisor vindo de user_roles · libera admin … |
 | `src/test/verify-report-publico.test.tsx` | 8 | VerifyReportPage · verifica pela edge pública, não pela tabela · sem assinatura informada não afirma que a assinatura confere · assinatura divergente avisa que o documento pode ter sido alterado … |
 | `desktop-agent/src/services/dlp/policySync.test.ts` | 7 | contrato de screen_capture · o tipo aceita enabled vindo do servidor · enabled do json chega ao estado da politica · comeca fechado ate o servidor responder … |
 | `src/components/security/__tests__/painel-seguranca.test.tsx` | 7 | aba de alertas de seguranca · oferece marcar como lido quando a acao esta disponivel · nao mostra a acao em alerta ja lido · dispara onMarkAsRead com o id do alerta … |
@@ -3449,6 +3450,7 @@ _nenhum item encontrado_
 | `src/test/fontes-sincronizacao.test.tsx` | 6 | FontesSincronizacaoPage — contatos e técnicas · nao consulta contato nem tecnica antes de o usuario abrir o dialogo · pede os contatos da empresa pelo origem_id do Singu · pede as tecnicas do produto pelo origem_id do Promo Gifts … |
 | `src/test/live-view-card.test.tsx` | 6 | LiveViewCard lê a tabela certa · mostra a captura real de screen_captures, não  · resolve caminho de bucket (linha do agente) para URL assinada · URL absoluta (linha antiga) não chama o storage … |
 | `src/test/performance-budget.test.ts` | 6 | performanceBudget · auditPerformanceBudget · returns empty array when DOM is within budget · createRenderTracker … |
+| `src/test/permission-guard.test.tsx` | 6 | PermissionGuard · libera quando a permissao configurada esta atribuida · manda para o dashboard quando falta a permissao · avisa que falta permissao em vez de sumir sem explicacao … |
 | `src/test/request-dedup.test.ts` | 6 | requestDedup · deduplicates concurrent identical requests · allows new request after previous completes · does not deduplicate different keys … |
 | `src/test/scheduled-report-executions.test.tsx` | 6 | useScheduledReportsPage - execucoes · carrega o historico de report_logs com o nome do agendamento · filtra report_logs pelos agendamentos visiveis · nao consulta report_logs quando nao existe agendamento … |
 | `src/test/screen-privacy-wiring.test.ts` | 6 | modo privacy-first das capturas · migration cria as colunas que o agente e a UI usam · agente aplica a política antes de enviar e não manda a tela crua se falhar · a política vem do servidor: edge devolve blur_sensitive e o agente consome … |
@@ -3456,7 +3458,6 @@ _nenhum item encontrado_
 | `src/test/slack-observability-cards.test.tsx` | 6 | observabilidade Slack - cards ligados a tabela real · integracoes le slack_integrations e mostra o nome da integracao · DLQ le slack_notification_dlq · uptime le slack_delivery_events e slack_integrations … |
 | `src/test/sso-empresarial-wiring.test.ts` | 6 | SSO empresarial · a tela de SSO está registrada na rota protegida de admin e no menu · a edge function scim-v2 está publicada, no catálogo do painel e aceita o token sem JWT · o endpoint SCIM autentica pelo token e nunca aceita token revogado … |
 | `src/test/sso-login-wiring.test.ts` | 6 | login federado ponta a ponta · a tela de login oferece o botao de SSO · o botao descobre o provedor pelo dominio e entrega o login ao IdP · a edge espelha o provedor no Auth e respeita a empresa … |
-| `src/test/supervisor-guard.test.tsx` | 6 | SupervisorGuard · bloqueia usuario que so se declarou supervisor no metadata · libera supervisor vindo de user_roles · libera admin … |
 | `desktop-agent/src/services/fileTransferWatcher.print.test.ts` | 5 | canal print no fileTransferWatcher · monta o evento com canal, destino e nome do documento · leva impressora, paginas e dono do trabalho para o metadado · sem nome de impressora cai no rotulo generico … |
 | `desktop-agent/src/services/dlp/fingerprintMatcher.test.ts` | 5 | paridade cliente -> desktop · constantes iguais as do cliente · normalizeText colapsa espacos e apara pontas · hashes identicos: ${name} … |
 | `src/components/__tests__/AIInsightsPanel.test.tsx` | 5 | AIInsightsPanel · gera insights ao abrir pedindo apenas os tipos suportados · lista o insight com tipo, severidade, confiança e permite dispensar · mostra o erro e permite tentar de novo … |
@@ -3515,7 +3516,6 @@ _nenhum item encontrado_
 | `src/test/header-feedback.test.tsx` | 4 | Header - feedback · o item de ajuda abre o formulario de feedback · envia nota e texto ao backend e fecha o dialogo · mostra o erro quando o envio falha |
 | `src/test/integrations-health-edges.test.tsx` | 4 | IntegrationsHealthPage · verifica no gateway toda funcao de push monitorada · mostra o canal de funcoes fora do ar e expoe quais quebraram · confere no gateway todas as funcoes publicadas do catalogo |
 | `src/test/monitoring-policies-page.test.tsx` | 4 | MonitoringPoliciesPage · mostra estado vazio quando nao ha politica cadastrada · lista as politicas com captura, aplicacao e coleta · mostra loading enquanto carrega |
-| `src/test/permission-guard.test.tsx` | 4 | PermissionGuard · libera quando a permissao configurada esta atribuida · manda para o dashboard quando falta a permissao · as constantes usam o formato modulo.acao do banco |
 | `src/test/policy-acknowledgment-upload.test.tsx` | 4 | PolicyAcknowledgmentDialog - caminho do upload · envia a foto para a pasta do usuario autenticado · grava a URL assinada, e nao a URL publica de um bucket privado · grava o user_id do funcionario, senao o aceite fica anonimo e o gate nunca destrava |
 | `src/test/saved-filters-default.test.tsx` | 4 | useSavedFilters - um unico filtro padrao · salvar como padrao limpa o padrao anterior antes de inserir · salvar sem marcar como padrao nao mexe nos outros filtros · definir padrao limpa so os filtros do proprio usuario e da mesma entidade |
 | `src/test/session-timeout-guard.test.tsx` | 4 | useSecurity - inatividade · avisa faltando 5 min e nao desloga cedo demais · desloga uma unica vez ao expirar (antes chamava signOut duas vezes) · atividade do usuario desfaz o aviso |
@@ -3811,6 +3811,7 @@ _nenhum item encontrado_
 | O teto efetivo tem tres niveis configuraveis: override da empresa, limite da | `src/hooks/useRateLimitDashboardPage.ts` |
 | empresa e limite global. Sem a lista de empresas o formulario so conseguia | `src/hooks/useRateLimitDashboardPage.ts` |
 | company_id nulo = limite global, igual ao default da tabela. | `src/hooks/useRateLimitDashboardPage.ts` |
+| limite configurado" quando a consulta tinha falhado. | `src/hooks/useRateLimitDashboardPage.ts` |
 | Reauth required every 5 minutes for sensitive actions | `src/hooks/useReauthentication.ts` |
 | - RLS por company_id no banco; aqui apenas consultamos. | `src/hooks/useRecordingSessions.ts` |
 | * Regra de precedencia (identica a das edges): politica ativa da empresa vence a | `src/hooks/useRetentionPoliciesPage.ts` |
@@ -4027,5 +4028,4 @@ _nenhum item encontrado_
 | saude. Parametro desconhecido deve ser ignorado, nao derrubar o check. | `supabase/functions/health-check/healthRules.ts` |
 | - respondeu, mas lento (> 2 s) → `degraded`, porque esta no limite do | `supabase/functions/health-check/healthRules.ts` |
 | monitor nao pode receber "erro de parametro" no lugar da saude. | `supabase/functions/health-check/healthRules.ts` |
-| 2. Rate limit — 60 lotes/min cobre replay de fila offline sem abrir DoS | `supabase/functions/ingest-file-transfer/index.ts` |
-| … +137 linhas — lista completa em `context.json` | |
+| … +138 linhas — lista completa em `context.json` | |
