@@ -336,8 +336,14 @@ export function useRateLimitDashboardPage() {
       settingsQuery.isLoading ||
       companiesQuery.isLoading ||
       overridesQuery.isLoading,
-    isError: logsQuery.isError || settingsQuery.isError,
-    error: (logsQuery.error as Error | null) ?? (settingsQuery.error as Error | null),
+    isError: logsQuery.isError || settingsQuery.isError || companiesQuery.isError,
+    error:
+      (logsQuery.error as Error | null) ??
+      (settingsQuery.error as Error | null) ??
+      (companiesQuery.error as Error | null),
+    // O erro das excecoes por empresa era ignorado: a tela dizia "nenhum
+    // limite configurado" quando a consulta tinha falhado.
+    overridesQuery,
     isRefreshing: logsQuery.isFetching,
 
     handleFilterChange,

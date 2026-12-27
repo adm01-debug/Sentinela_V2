@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useScreenCapturePrivacy } from "@/hooks/useScreenCapturePrivacy";
+import { DataError } from "@/components/ui/DataState";
 
 /**
  * Configuracao do modo privacy-first das capturas de tela.
@@ -21,7 +22,7 @@ import { useScreenCapturePrivacy } from "@/hooks/useScreenCapturePrivacy";
  *    sem precisar reinstalar nem reiniciar.
  */
 export default function ScreenCapturePrivacyPage() {
-  const { policy, isLoading, save, isSaving } = useScreenCapturePrivacy();
+  const { policy, isLoading, isError, error, refetch, save, isSaving } = useScreenCapturePrivacy();
   // O que o admin mexeu vence o que veio do servidor; o resto segue a politica
   // salva. Assim nao precisa de `useEffect` sincronizando estado.
   const [draft, setDraft] = useState<{
@@ -40,6 +41,24 @@ export default function ScreenCapturePrivacyPage() {
     return (
       <div className="flex justify-center py-16">
         <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+      </div>
+    );
+  }
+
+  // Sem a politica do servidor o formulario mostraria os defaults e gravaria por
+  // cima da configuracao real: no erro, a tela nao abre para edicao.
+  if (isError) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="Privacidade das Capturas"
+          description="Controla se o agente redige regioes sensiveis antes de enviar a captura de tela."
+        />
+        <DataError
+          title="Não foi possível ler a política de captura"
+          error={error}
+          onRetry={() => void refetch()}
+        />
       </div>
     );
   }
