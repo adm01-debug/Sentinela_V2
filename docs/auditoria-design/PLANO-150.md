@@ -181,7 +181,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack (A/M)
 - [x] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
 - [x] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
-- [ ] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
+- [x] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
 - [ ] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
 - [ ] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
 - [ ] E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos (A/M)
@@ -1836,7 +1836,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'const \{ data \} = await supabase|\{ data: cls \}' src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/ueba/UEBASettingsPage.tsx src/hooks/useRiskScores.ts | wc -l` deve dar 0 (hoje 4); `rg --files-without-match 'ErrorEmptyState' src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/admin/ueba/UEBASettingsPage.tsx src/pages/admin/ueba/EmployeeRiskProfilePage.tsx | wc -l` deve dar 0 (hoje 5). Com a consulta bloqueada, as 5 telas mostram o aviso com "Tentar novamente" e nenhuma diz "nenhum incidente".
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp
 

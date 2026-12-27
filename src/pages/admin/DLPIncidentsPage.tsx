@@ -4,6 +4,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -39,6 +40,7 @@ const actionLabel: Record<string, string> = {
 export default function DLPIncidentsPage() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     void load();
@@ -61,13 +63,20 @@ export default function DLPIncidentsPage() {
 
   async function load() {
     setLoading(true);
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("dlp_incidents")
       .select(
         "id, source_type, action_taken, severity, classifier_code, employee_name, device_name, match_count, match_summary, detected_at"
       )
       .order("detected_at", { ascending: false })
       .limit(100);
+    if (error) {
+      setLoadError(error.message);
+      setIncidents([]);
+      setLoading(false);
+      return;
+    }
+    setLoadError(null);
     setIncidents((data as Incident[]) || []);
     setLoading(false);
   }
@@ -91,6 +100,12 @@ export default function DLPIncidentsPage() {
             <div className="flex items-center justify-center py-8">
               <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
+          ) : loadError ? (
+            <ErrorEmptyState
+              title="Não foi possível carregar os incidentes"
+              errorMessage={loadError}
+              onRetry={() => void load()}
+            />
           ) : incidents.length === 0 ? (
             <p className="text-muted-foreground py-8 text-center text-sm">
               Nenhum incidente registrado ainda.
