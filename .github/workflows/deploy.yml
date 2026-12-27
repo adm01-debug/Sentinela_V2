@@ -39,6 +39,9 @@ jobs:
   # supabase_migrations.schema_migrations e so roda o que falta. Toda migration
   # nova precisa ser reaplicavel (DROP ... IF EXISTS antes de CREATE).
   migrate:
+    # Disparo manual aceita qualquer branch, e o checkout e o dela: sem esta trava, migrations e
+    # functions ainda nao mergeadas iriam para a producao. Os outros jobs dependem deste.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency:
       group: supabase-migrate-production
