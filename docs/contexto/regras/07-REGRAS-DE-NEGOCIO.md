@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `305b5ed40c` · branch `main` · 2026-12-27 14:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2d81d0eb88` · branch `main` · 2026-12-27 17:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2567,7 +2567,7 @@ _nenhum item encontrado_
 | `APP_SERVICE_WORKER` | `"/sw-enhanced.js"` | `src/lib/serviceWorker.ts` |
 | `MAPBOX_TILESET` | `"mapbox/streets-v12"` | `src/lib/map/tileProvider.ts` |
 | `MAPBOX_TILE_SIZE` | `512` | `src/lib/map/tileProvider.ts` |
-| `CHART_SERIES_LABEL` | `'Produtividade'` | `src/pages/AnalyticsPage.tsx` |
+| `CHART_SERIES_LABEL` | `"Produtividade"` | `src/pages/AnalyticsPage.tsx` |
 | `INDISPONIVEL` | `"—"` | `src/pages/DashboardPage.tsx` |
 | `PAGE_SIZE` | `20` | `src/pages/ReportsPage.tsx` |
 | `TODOS` | `"__todos__"` | `src/pages/ScreenshotsPage.tsx` |
@@ -3814,7 +3814,6 @@ _nenhum item encontrado_
 | Reauth required every 5 minutes for sensitive actions | `src/hooks/useReauthentication.ts` |
 | - RLS por company_id no banco; aqui apenas consultamos. | `src/hooks/useRecordingSessions.ts` |
 | * Regra de precedencia (identica a das edges): politica ativa da empresa vence a | `src/hooks/useRetentionPoliciesPage.ts` |
-| ').order('calculated_at', { ascending: false }).limit(limit); | `src/hooks/useRiskScores.ts` |
 | Request notification permission | `src/hooks/useSecurityNotifications.ts` |
 | A janela e varrida POR PAGINAS. Antes era um `.limit(500)` unico, e o | `src/hooks/useSecurityPosture.ts` |
 | Antes isto era UMA consulta com `.limit(1000)` e `total: rows.length`: | `src/hooks/useSecurityPosture.ts` |
@@ -4028,4 +4027,5 @@ _nenhum item encontrado_
 | saude. Parametro desconhecido deve ser ignorado, nao derrubar o check. | `supabase/functions/health-check/healthRules.ts` |
 | - respondeu, mas lento (> 2 s) → `degraded`, porque esta no limite do | `supabase/functions/health-check/healthRules.ts` |
 | monitor nao pode receber "erro de parametro" no lugar da saude. | `supabase/functions/health-check/healthRules.ts` |
-| … +138 linhas — lista completa em `context.json` | |
+| 2. Rate limit — 60 lotes/min cobre replay de fila offline sem abrir DoS | `supabase/functions/ingest-file-transfer/index.ts` |
+| … +137 linhas — lista completa em `context.json` | |

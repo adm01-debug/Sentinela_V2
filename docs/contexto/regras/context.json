@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "305b5ed40c7c681f78b202000ea46749cee3f2b8",
+  "sha": "2d81d0eb8813eaab001229bc77d1a37c16ea09df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-27 14:34 UTC",
+  "generated_at": "2026-12-27 17:44 UTC",
   "files_total": 2497,
   "code_files": 1842,
-  "code_lines": 277400
+  "code_lines": 278459
  },
  "version": "1.3.2",
- "facts_hash": "9f67b15ef722a399",
+ "facts_hash": "15c92e02fd681435",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33734,7 +33734,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -33753,7 +33753,7 @@
      "get-mapbox-token"
     ],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -33821,7 +33821,7 @@
      "send-scheduled-report"
     ],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -33935,7 +33935,7 @@
      "generate-insights"
     ],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "/alerts/:id",
@@ -33956,7 +33956,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "/calendar",
@@ -33965,7 +33965,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "/compliance",
@@ -34053,7 +34053,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "/integrations",
@@ -34066,7 +34066,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "/integrations/webhooks",
@@ -34080,7 +34080,7 @@
      "send-webhook"
     ],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "/integrations/whatsapp",
@@ -34096,7 +34096,7 @@
      "sync-whatsapp-templates"
     ],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/internet-access",
@@ -34147,7 +34147,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "/reports/:id",
@@ -34158,7 +34158,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "/reports/custom",
@@ -34167,7 +34167,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "/reports/metrics",
@@ -34197,7 +34197,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "/timesheets",
@@ -34206,7 +34206,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 22
    },
    {
     "path": "/verify-report",
@@ -34271,7 +34271,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "ROUTES.ACTIVITIES",
@@ -34347,7 +34347,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "ROUTES.ANALYTICS_APPLICATIONS",
@@ -34379,7 +34379,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "ROUTES.ANALYTICS_TRENDS",
@@ -34500,7 +34500,7 @@
      "generate-report"
     ],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "ROUTES.RESET_PASSWORD",
@@ -34558,7 +34558,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "ROUTES.SETTINGS_BILLING",
@@ -34585,7 +34585,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "ROUTES.SETTINGS_NOTIFICATIONS",
@@ -34596,7 +34596,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "ROUTES.SETTINGS_PROFILE",
@@ -39630,7 +39630,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37420,
+   "lines": 37515,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -39904,7 +39904,7 @@
   {
    "module": "src/hooks",
    "files": 193,
-   "lines": 32631,
+   "lines": 32712,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40388,7 +40388,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 41621,
+   "lines": 42504,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -51369,10 +51369,6 @@
    {
     "file": "src/hooks/useRetentionPoliciesPage.ts",
     "text": "* Regra de precedencia (identica a das edges): politica ativa da empresa vence a"
-   },
-   {
-    "file": "src/hooks/useRiskScores.ts",
-    "text": "').order('calculated_at', { ascending: false }).limit(limit);"
    },
    {
     "file": "src/hooks/useSecurityNotifications.ts",
@@ -62400,7 +62396,7 @@
    {
     "file": "src/pages/AnalyticsPage.tsx",
     "name": "CHART_SERIES_LABEL",
-    "value": "'Produtividade'"
+    "value": "\"Produtividade\""
    },
    {
     "file": "src/pages/DashboardPage.tsx",
@@ -105345,7 +105341,7 @@
   },
   "src/components/geofence/GeofenceDashboard.tsx": {
    "path": "src/components/geofence/GeofenceDashboard.tsx",
-   "lines": 96,
+   "lines": 111,
    "exports": [
     "function GeofenceDashboard"
    ]
@@ -105672,7 +105668,7 @@
   },
   "src/components/productivity/ProductivityScoreCard.tsx": {
    "path": "src/components/productivity/ProductivityScoreCard.tsx",
-   "lines": 68,
+   "lines": 87,
    "exports": [
     "function ProductivityScoreCard"
    ],
@@ -105682,7 +105678,7 @@
   },
   "src/components/productivity/WeeklyInsightsCard.tsx": {
    "path": "src/components/productivity/WeeklyInsightsCard.tsx",
-   "lines": 118,
+   "lines": 150,
    "exports": [
     "function WeeklyInsightsCard"
    ]
@@ -105703,7 +105699,7 @@
   },
   "src/components/productivity/WeeklyTrendCard.tsx": {
    "path": "src/components/productivity/WeeklyTrendCard.tsx",
-   "lines": 160,
+   "lines": 180,
    "exports": [
     "function WeeklyTrendCard"
    ],
@@ -105789,7 +105785,7 @@
   },
   "src/components/reports/ReportRunsPanel.tsx": {
    "path": "src/components/reports/ReportRunsPanel.tsx",
-   "lines": 281,
+   "lines": 290,
    "exports": [
     "function ReportRunsPanel"
    ]
@@ -107253,7 +107249,7 @@
   },
   "src/hooks/useAIAnalysisPage.ts": {
    "path": "src/hooks/useAIAnalysisPage.ts",
-   "lines": 214,
+   "lines": 224,
    "exports": [
     "interface AIAnalysisResult",
     "interface AIInsight",
@@ -107573,7 +107569,7 @@
   },
   "src/hooks/useAgentKeysPage.ts": {
    "path": "src/hooks/useAgentKeysPage.ts",
-   "lines": 243,
+   "lines": 254,
    "exports": [
     "function useAgentKeysPage"
    ],
@@ -111994,7 +111990,7 @@
   },
   "src/hooks/useGeofencingPage.ts": {
    "path": "src/hooks/useGeofencingPage.ts",
-   "lines": 345,
+   "lines": 352,
    "exports": [
     "interface Geofence",
     "interface GeofenceFormData",
@@ -114805,7 +114801,7 @@
   },
   "src/hooks/useReportsPage.ts": {
    "path": "src/hooks/useReportsPage.ts",
-   "lines": 101,
+   "lines": 104,
    "exports": [
     "function useReportsPage"
    ],
@@ -114947,7 +114943,7 @@
   },
   "src/hooks/useRiskScores.ts": {
    "path": "src/hooks/useRiskScores.ts",
-   "lines": 102,
+   "lines": 125,
    "exports": [
     "interface RiskScore",
     "function useRiskScores",
@@ -114966,9 +114962,6 @@
    ],
    "channels": [
     "risk_scores_${employeeId || "
-   ],
-   "rule_comments": [
-    "').order('calculated_at', { ascending: false }).limit(limit);"
    ],
    "hooks": [
     "useRiskScores",
@@ -115244,7 +115237,7 @@
   },
   "src/hooks/useScheduledReportsPage.ts": {
    "path": "src/hooks/useScheduledReportsPage.ts",
-   "lines": 344,
+   "lines": 348,
    "exports": [
     "interface ScheduledReport",
     "interface ReportExecution",
@@ -117072,7 +117065,7 @@
   },
   "src/hooks/useWhatsAppIntegrationPage.ts": {
    "path": "src/hooks/useWhatsAppIntegrationPage.ts",
-   "lines": 292,
+   "lines": 299,
    "exports": [
     "interface WhatsAppConfig",
     "interface WhatsAppMessage",
@@ -117215,7 +117208,7 @@
   },
   "src/hooks/useWorkSchedulesPage.ts": {
    "path": "src/hooks/useWorkSchedulesPage.ts",
-   "lines": 462,
+   "lines": 478,
    "exports": [
     "interface ScheduleFormData",
     "interface AssignFormData",
@@ -118651,7 +118644,7 @@
   },
   "src/pages/AIAnalysisPage.tsx": {
    "path": "src/pages/AIAnalysisPage.tsx",
-   "lines": 162,
+   "lines": 254,
    "exports": [
     "function AIAnalysisPage"
    ]
@@ -118777,14 +118770,14 @@
   },
   "src/pages/AnalyticsPage.tsx": {
    "path": "src/pages/AnalyticsPage.tsx",
-   "lines": 112,
+   "lines": 161,
    "exports": [
     "function AnalyticsPage"
    ],
    "params": [
     {
      "name": "CHART_SERIES_LABEL",
-     "value": "'Produtividade'"
+     "value": "\"Produtividade\""
     }
    ]
   },
@@ -118814,7 +118807,7 @@
   },
   "src/pages/ApiKeysPage.tsx": {
    "path": "src/pages/ApiKeysPage.tsx",
-   "lines": 456,
+   "lines": 470,
    "exports": [
     "function ApiKeysPage"
    ],
@@ -118832,7 +118825,7 @@
   },
   "src/pages/AttendancePage.tsx": {
    "path": "src/pages/AttendancePage.tsx",
-   "lines": 570,
+   "lines": 586,
    "exports": [
     "default AttendancePage"
    ],
@@ -118975,7 +118968,7 @@
   },
   "src/pages/CalendarPage.tsx": {
    "path": "src/pages/CalendarPage.tsx",
-   "lines": 239,
+   "lines": 256,
    "exports": [
     "function CalendarPage"
    ],
@@ -119082,7 +119075,7 @@
   },
   "src/pages/CustomReportsPage.tsx": {
    "path": "src/pages/CustomReportsPage.tsx",
-   "lines": 82,
+   "lines": 168,
    "exports": [
     "function CustomReportsPage"
    ],
@@ -119283,7 +119276,7 @@
   },
   "src/pages/GeofenceViolationsPage.tsx": {
    "path": "src/pages/GeofenceViolationsPage.tsx",
-   "lines": 240,
+   "lines": 254,
    "exports": [
     "function GeofenceViolationsPage"
    ],
@@ -119293,7 +119286,7 @@
   },
   "src/pages/GeofencingPage.tsx": {
    "path": "src/pages/GeofencingPage.tsx",
-   "lines": 495,
+   "lines": 508,
    "exports": [
     "function GeofencingPage"
    ],
@@ -119323,7 +119316,7 @@
   },
   "src/pages/HoursTrackingPage.tsx": {
    "path": "src/pages/HoursTrackingPage.tsx",
-   "lines": 192,
+   "lines": 342,
    "exports": [
     "default HoursTrackingPage"
    ],
@@ -119356,7 +119349,7 @@
   },
   "src/pages/IntegrationSettingsPage.tsx": {
    "path": "src/pages/IntegrationSettingsPage.tsx",
-   "lines": 93,
+   "lines": 101,
    "exports": [
     "function IntegrationSettingsPage"
    ],
@@ -119405,7 +119398,7 @@
   },
   "src/pages/IntegrationsPage.tsx": {
    "path": "src/pages/IntegrationsPage.tsx",
-   "lines": 70,
+   "lines": 119,
    "exports": [
     "function IntegrationsPage"
    ],
@@ -119566,7 +119559,7 @@
   },
   "src/pages/NotificationSettingsPage.tsx": {
    "path": "src/pages/NotificationSettingsPage.tsx",
-   "lines": 168,
+   "lines": 186,
    "exports": [
     "function NotificationSettingsPage"
    ],
@@ -119701,7 +119694,7 @@
   },
   "src/pages/ProjectsPage.tsx": {
    "path": "src/pages/ProjectsPage.tsx",
-   "lines": 763,
+   "lines": 777,
    "exports": [
     "default ProjectsPage"
    ],
@@ -119769,7 +119762,7 @@
   },
   "src/pages/ReportDetailPage.tsx": {
    "path": "src/pages/ReportDetailPage.tsx",
-   "lines": 94,
+   "lines": 128,
    "exports": [
     "function ReportDetailPage"
    ],
@@ -119783,7 +119776,7 @@
   },
   "src/pages/ReportsPage.tsx": {
    "path": "src/pages/ReportsPage.tsx",
-   "lines": 252,
+   "lines": 249,
    "exports": [
     "const ReportsPage"
    ],
@@ -119845,7 +119838,7 @@
   },
   "src/pages/ScheduledReportsPage.tsx": {
    "path": "src/pages/ScheduledReportsPage.tsx",
-   "lines": 463,
+   "lines": 472,
    "exports": [
     "function ScheduledReportsPage"
    ],
@@ -119931,7 +119924,7 @@
   },
   "src/pages/SmartRecommendationsPage.tsx": {
    "path": "src/pages/SmartRecommendationsPage.tsx",
-   "lines": 213,
+   "lines": 215,
    "exports": [
     "function SmartRecommendationsPage"
    ],
@@ -119955,7 +119948,7 @@
   },
   "src/pages/TimeClockPage.tsx": {
    "path": "src/pages/TimeClockPage.tsx",
-   "lines": 449,
+   "lines": 481,
    "exports": [
     "default TimeClockPage"
    ],
@@ -120046,7 +120039,7 @@
   },
   "src/pages/TimesheetsPage.tsx": {
    "path": "src/pages/TimesheetsPage.tsx",
-   "lines": 331,
+   "lines": 347,
    "exports": [
     "default TimesheetsPage"
    ],
@@ -120294,7 +120287,7 @@
   },
   "src/pages/WebhooksPage.tsx": {
    "path": "src/pages/WebhooksPage.tsx",
-   "lines": 436,
+   "lines": 450,
    "exports": [
     "function WebhooksPage"
    ],
@@ -120311,7 +120304,7 @@
   },
   "src/pages/WhatsAppIntegrationPage.tsx": {
    "path": "src/pages/WhatsAppIntegrationPage.tsx",
-   "lines": 393,
+   "lines": 408,
    "exports": [
     "function WhatsAppIntegrationPage"
    ],
@@ -120325,7 +120318,7 @@
   },
   "src/pages/WorkSchedulesPage.tsx": {
    "path": "src/pages/WorkSchedulesPage.tsx",
-   "lines": 566,
+   "lines": 579,
    "exports": [
     "function WorkSchedulesPage"
    ],
@@ -120562,7 +120555,7 @@
   },
   "src/pages/admin/BenchmarkingPage.tsx": {
    "path": "src/pages/admin/BenchmarkingPage.tsx",
-   "lines": 336,
+   "lines": 362,
    "exports": [
     "function BenchmarkingPage"
    ],
@@ -120631,7 +120624,7 @@
   },
   "src/pages/admin/DLPIncidentsPage.tsx": {
    "path": "src/pages/admin/DLPIncidentsPage.tsx",
-   "lines": 142,
+   "lines": 157,
    "exports": [
     "function DLPIncidentsPage"
    ],
@@ -120664,7 +120657,7 @@
   },
   "src/pages/admin/DLPPoliciesPage.tsx": {
    "path": "src/pages/admin/DLPPoliciesPage.tsx",
-   "lines": 442,
+   "lines": 457,
    "exports": [
     "function DLPPoliciesPage"
    ],
@@ -121494,7 +121487,7 @@
   },
   "src/pages/admin/ProcessMiningPage.tsx": {
    "path": "src/pages/admin/ProcessMiningPage.tsx",
-   "lines": 415,
+   "lines": 462,
    "exports": [
     "function ProcessMiningPage"
    ],
@@ -121750,7 +121743,7 @@
   },
   "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx": {
    "path": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-   "lines": 179,
+   "lines": 244,
    "exports": [
     "const EmployeeRiskProfilePage"
    ],
@@ -121760,7 +121753,7 @@
   },
   "src/pages/admin/ueba/UEBADashboardPage.tsx": {
    "path": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-   "lines": 197,
+   "lines": 204,
    "exports": [
     "const UEBADashboardPage"
    ],
@@ -121777,7 +121770,7 @@
   },
   "src/pages/admin/ueba/UEBASettingsPage.tsx": {
    "path": "src/pages/admin/ueba/UEBASettingsPage.tsx",
-   "lines": 156,
+   "lines": 192,
    "exports": [
     "const UEBASettingsPage"
    ],
@@ -140909,10 +140902,107 @@
   }
  },
  "git": {
-  "sha": "305b5ed40c7c681f78b202000ea46749cee3f2b8",
+  "sha": "2d81d0eb8813eaab001229bc77d1a37c16ea09df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "2d81d0eb8",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(analise): nao mostrar zero enquanto carrega ou quando faltou dado (#947)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/productivity/ProductivityScoreCard.tsx",
+     "src/pages/AnalyticsPage.tsx",
+     "src/pages/SmartRecommendationsPage.tsx",
+     "src/pages/admin/BenchmarkingPage.tsx",
+     "src/pages/admin/ProcessMiningPage.tsx"
+    ]
+   },
+   {
+    "sha": "a2111ddd7",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(config): avisar quando chaves, webhooks, notificacoes e integracoes falham (#946)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/prettier-baseline.json",
+     "src/hooks/useAgentKeysPage.ts",
+     "src/hooks/useWhatsAppIntegrationPage.ts",
+     "src/pages/ApiKeysPage.tsx",
+     "src/pages/IntegrationSettingsPage.tsx",
+     "src/pages/IntegrationsPage.tsx",
+     "src/pages/NotificationSettingsPage.tsx",
+     "src/pages/WebhooksPage.tsx",
+     "src/pages/WhatsAppIntegrationPage.tsx"
+    ]
+   },
+   {
+    "sha": "d7b804d5c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(dlp-risco): avisar quando incidentes, politicas e risco nao carregam (#945)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/hooks/useRiskScores.ts",
+     "src/pages/admin/DLPIncidentsPage.tsx",
+     "src/pages/admin/DLPPoliciesPage.tsx",
+     "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
+     "src/pages/admin/ueba/UEBADashboardPage.tsx",
+     "src/pages/admin/ueba/UEBASettingsPage.tsx"
+    ]
+   },
+   {
+    "sha": "5a14c690f",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(relatorios): avisar quando relatorio, IA e cartoes semanais nao carregam (#944)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/productivity/WeeklyInsightsCard.tsx",
+     "src/components/productivity/WeeklyTrendCard.tsx",
+     "src/components/reports/ReportRunsPanel.tsx",
+     "src/hooks/useAIAnalysisPage.ts",
+     "src/hooks/useReportsPage.ts",
+     "src/hooks/useScheduledReportsPage.ts",
+     "src/pages/AIAnalysisPage.tsx",
+     "src/pages/CustomReportsPage.tsx",
+     "src/pages/ReportDetailPage.tsx",
+     "src/pages/ReportsPage.tsx",
+     "src/pages/ScheduledReportsPage.tsx",
+     "src/pages/admin/BenchmarkingPage.tsx",
+     "src/pages/admin/ProcessMiningPage.tsx"
+    ]
+   },
+   {
+    "sha": "9f527dc62",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(e112): avisar quando ponto, folhas, projetos, escalas, agenda e cercas nao carregam (#943)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/geofence/GeofenceDashboard.tsx",
+     "src/hooks/useGeofencingPage.ts",
+     "src/hooks/useWorkSchedulesPage.ts",
+     "src/pages/AttendancePage.tsx",
+     "src/pages/CalendarPage.tsx",
+     "src/pages/GeofenceViolationsPage.tsx",
+     "src/pages/GeofencingPage.tsx",
+     "src/pages/HoursTrackingPage.tsx",
+     "src/pages/ProjectsPage.tsx",
+     "src/pages/TimeClockPage.tsx",
+     "src/pages/TimesheetsPage.tsx",
+     "src/pages/WorkSchedulesPage.tsx"
+    ]
+   },
    {
     "sha": "305b5ed40",
     "date": "2026-12-27",
@@ -141317,77 +141407,6 @@
      "scripts/ci/prettier-baseline.json",
      "src/pages/AttendancePage.tsx"
     ]
-   },
-   {
-    "sha": "ff959ad19",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(dispositivos): oito aparelhos na primeira tela e graficos recolhidos (E076) (#905)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/pages/DevicesPage.tsx",
-     "src/pages/__tests__/Devices.test.tsx"
-    ]
-   },
-   {
-    "sha": "b7f01ff13",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(ui): mostra mais eventos por tela na auditoria com linhas de 40 px (E084) (#915)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "src/pages/AuditLogPage.tsx"
-    ]
-   },
-   {
-    "sha": "f69fbc78d",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(ui): une filtros da Analise de produtividade e tira ranking repetido (E082) (#913)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/productivity/ProductivityScoreCard.tsx",
-     "src/components/productivity/WeeklyTrendCard.tsx",
-     "src/pages/AnalyticsProductivityPage.tsx"
-    ]
-   },
-   {
-    "sha": "9d1575528",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "chore(ui): um só cartão de indicador e telas de administração compactas (E057, E091) (#922)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/Cards/StatsCard.tsx",
-     "src/components/StatCard.tsx",
-     "src/components/employees/EmployeeStatsCards.tsx",
-     "src/components/ui/StatCard.tsx",
-     "src/components/ui/index.ts",
-     "src/pages/admin/AcknowledgmentReportPage.tsx",
-     "src/pages/admin/DisputeMetricsPage.tsx",
-     "src/pages/admin/DsarRequestsPage.tsx",
-     "src/pages/admin/FileTransfersPage.tsx",
-     "src/pages/admin/LiveViewReportPage.tsx",
-     "src/pages/admin/MonitoringPoliciesPage.tsx",
-     "src/pages/admin/PolicyExemptionsPage.tsx",
-     "src/pages/admin/ViolationRulesPage.tsx",
-     "src/test/stats-card.test.tsx"
-    ]
-   },
-   {
-    "sha": "87a219465",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(dlp): subir a lista de politicas e mostrar 8 sem rolar (E089) (#920)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/pages/admin/DLPPoliciesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141397,78 +141416,78 @@
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    16
+    19
    ],
    [
     "scripts/ci/eslint-baseline.json",
     14
    ],
    [
-    "src/pages/DevicesPage.tsx",
+    "src/pages/admin/BenchmarkingPage.tsx",
     4
+   ],
+   [
+    "src/pages/admin/ProcessMiningPage.tsx",
+    3
+   ],
+   [
+    "src/components/reports/ReportRunsPanel.tsx",
+    3
+   ],
+   [
+    "src/pages/ScheduledReportsPage.tsx",
+    3
+   ],
+   [
+    "src/pages/ProjectsPage.tsx",
+    3
+   ],
+   [
+    "src/pages/TimeClockPage.tsx",
+    3
+   ],
+   [
+    "src/pages/TimesheetsPage.tsx",
+    3
+   ],
+   [
+    "src/pages/DevicesPage.tsx",
+    3
    ],
    [
     "src/pages/MonitoringPage.tsx",
     3
    ],
    [
-    "src/pages/admin/AcknowledgmentReportPage.tsx",
+    "src/pages/SmartRecommendationsPage.tsx",
     2
    ],
    [
-    "src/pages/admin/DisputeMetricsPage.tsx",
+    "src/pages/IntegrationSettingsPage.tsx",
     2
    ],
    [
-    "src/pages/admin/MonitoringPoliciesPage.tsx",
+    "src/pages/NotificationSettingsPage.tsx",
     2
    ],
    [
-    "src/pages/admin/ViolationRulesPage.tsx",
+    "src/pages/admin/DLPIncidentsPage.tsx",
     2
    ],
    [
-    "src/components/file-transfers/FileTransferTable.tsx",
+    "src/pages/admin/DLPPoliciesPage.tsx",
     2
    ],
    [
-    "src/pages/ActivityDetailPage.tsx",
+    "src/pages/admin/ueba/UEBADashboardPage.tsx",
     2
    ],
    [
-    "src/pages/ActivityTimelinePage.tsx",
+    "src/pages/AIAnalysisPage.tsx",
     2
    ],
    [
-    "src/pages/InternetAccessPage.tsx",
-    2
-   ],
-   [
-    "src/pages/ScreenshotDetailPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/FileTransfersPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/LiveViewReportPage.tsx",
-    2
-   ],
-   [
-    "src/hooks/useEmployeesPage.ts",
-    2
-   ],
-   [
-    "src/pages/EmployeesPage.tsx",
-    2
-   ],
-   [
-    "src/components/StatCard.tsx",
-    2
-   ],
-   [
-    "src/pages/ProjectsPage.tsx",
+    "src/pages/CustomReportsPage.tsx",
     2
    ]
   ]
