@@ -103,6 +103,7 @@ export const ActivitiesPage = () => {
         </CollapsibleContent>
       </Collapsible>
 
+      {/* Falha de carga vira ErrorEmptyState dentro do ActivityTable. */}
       <ActivityTable
         activities={activityList as Parameters<typeof ActivityTable>[0]["activities"]}
         isLoading={isLoading}

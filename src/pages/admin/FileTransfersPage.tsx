@@ -177,6 +177,7 @@ export default function FileTransfersPage() {
         isLoading={isLoading}
       />
 
+      {/* Falha de carga vira ErrorEmptyState dentro do FileTransferTable. */}
       <FileTransferTable
         transfers={transfers}
         isLoading={isLoading}
