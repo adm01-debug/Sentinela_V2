@@ -5,6 +5,7 @@ import { format, subDays, startOfWeek, endOfWeek, eachDayOfInterval, startOfMont
 import { ptBR } from 'date-fns/locale';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Line, Legend } from 'recharts';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartSkeleton } from '@/components/skeletons';
@@ -24,7 +25,7 @@ function HoursTrackingPage() {
 
   const { start, end } = getRange();
 
-  const { data: timeEntries = [], isLoading } = useQuery({
+  const { data: timeEntries = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['hours-tracking', period],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -107,11 +108,19 @@ function HoursTrackingPage() {
 
       {/* Stats */}
       <div className="grid gap-4 md:grid-cols-4">
-        <Card><CardContent className="p-4 flex items-center gap-3"><Clock className="h-8 w-8 text-primary" /><div><p className="text-sm text-muted-foreground">Total de Horas</p><p className="text-2xl font-bold">{totalHours}h</p></div></CardContent></Card>
-        <Card><CardContent className="p-4 flex items-center gap-3"><Users className="h-8 w-8 text-blue-600" /><div><p className="text-sm text-muted-foreground">Funcionários Ativos</p><p className="text-2xl font-bold">{uniqueEmployees}</p></div></CardContent></Card>
-        <Card><CardContent className="p-4 flex items-center gap-3"><TrendingUp className="h-8 w-8 text-green-600" /><div><p className="text-sm text-muted-foreground">Média por Funcionário</p><p className="text-2xl font-bold">{avgPerEmployee}h</p></div></CardContent></Card>
-        <Card><CardContent className="p-4 flex items-center gap-3"><Target className="h-8 w-8 text-orange-600" /><div><p className="text-sm text-muted-foreground">Projetos Ativos</p><p className="text-2xl font-bold">{projectHours.length}</p></div></CardContent></Card>
+        <Card><CardContent className="p-4 flex items-center gap-3"><Clock className="h-8 w-8 text-primary" /><div><p className="text-sm text-muted-foreground">Total de Horas</p><p className="text-2xl font-bold">{isError ? "—" : `${totalHours}h`}</p></div></CardContent></Card>
+        <Card><CardContent className="p-4 flex items-center gap-3"><Users className="h-8 w-8 text-blue-600" /><div><p className="text-sm text-muted-foreground">Funcionários Ativos</p><p className="text-2xl font-bold">{isError ? "—" : uniqueEmployees}</p></div></CardContent></Card>
+        <Card><CardContent className="p-4 flex items-center gap-3"><TrendingUp className="h-8 w-8 text-green-600" /><div><p className="text-sm text-muted-foreground">Média por Funcionário</p><p className="text-2xl font-bold">{isError ? "—" : `${avgPerEmployee}h`}</p></div></CardContent></Card>
+        <Card><CardContent className="p-4 flex items-center gap-3"><Target className="h-8 w-8 text-orange-600" /><div><p className="text-sm text-muted-foreground">Projetos Ativos</p><p className="text-2xl font-bold">{isError ? "—" : projectHours.length}</p></div></CardContent></Card>
       </div>
+
+      {isError && timeEntries.length === 0 && (
+        <ErrorEmptyState
+          title="Não foi possível carregar as horas"
+          errorMessage="Os registros de ponto do período não puderam ser lidos agora."
+          onRetry={() => void refetch()}
+        />
+      )}
 
       {/* Daily Hours Chart */}
       <Card>

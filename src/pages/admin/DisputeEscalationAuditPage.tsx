@@ -389,7 +389,7 @@ export default function DisputeEscalationAuditPage() {
             </div>
             {heartbeatStatus === "down" && (
               <p className="text-destructive mt-2 text-xs">
-                Cron não executa há mais de 60 minutos. Use "Executar agora" e verifique{" "}
+                Cron não executa há mais de 60 minutos. Use &quot;Executar agora&quot; e verifique{" "}
                 <code>cron.job</code>.
               </p>
             )}

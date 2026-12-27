@@ -18,6 +18,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -69,7 +70,12 @@ function AttendancePage() {
 
   const { start, end } = getDateRange();
 
-  const { data: records = [], isLoading } = useQuery({
+  const {
+    data: records = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["attendance-records", dateRange],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -223,7 +229,7 @@ function AttendancePage() {
                 })),
               },
             ]}
-            disabled={filtered.length === 0}
+            disabled={(isError && records.length === 0) || filtered.length === 0}
           />
         }
       />
@@ -509,6 +515,16 @@ function AttendancePage() {
                 <TableRow>
                   <TableCell colSpan={8} className="p-0">
                     <TableSkeleton rows={5} cols={8} />
+                  </TableCell>
+                </TableRow>
+              ) : isError && records.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={8} className="p-0">
+                    <ErrorEmptyState
+                      title="Não foi possível carregar as presenças"
+                      errorMessage="Os registros de presença não puderam ser lidos agora."
+                      onRetry={() => void refetch()}
+                    />
                   </TableCell>
                 </TableRow>
               ) : filtered.length === 0 ? (

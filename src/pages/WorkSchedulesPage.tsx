@@ -11,6 +11,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -98,6 +99,8 @@ export default function WorkSchedulesPage() {
     openEditScheduleDialog,
     openDeleteDialog,
     openAssignDialog,
+    isError,
+    refetch,
   } = useWorkSchedulesPage();
 
   if (loading) {
@@ -191,7 +194,17 @@ export default function WorkSchedulesPage() {
         </TabsList>
 
         <TabsContent value="schedules" className="mt-4">
-          {filteredSchedules.length === 0 ? (
+          {isError ? (
+            <Card>
+              <CardContent className="py-8">
+                <ErrorEmptyState
+                  title="Não foi possível carregar as escalas"
+                  errorMessage="As escalas, atribuições e horas extras não puderam ser lidas agora."
+                  onRetry={() => void refetch()}
+                />
+              </CardContent>
+            </Card>
+          ) : filteredSchedules.length === 0 ? (
             <Card>
               <CardContent className="text-muted-foreground py-12 text-center">
                 <Clock className="mx-auto mb-4 h-12 w-12 opacity-50" />

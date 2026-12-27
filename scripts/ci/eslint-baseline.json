@@ -557,10 +557,6 @@
       "sha256": "d9514c2d8927a4098864d6d6015b8df4f9193a857ccd32edd533872aa84a5d72"
     },
     {
-      "path": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "sha256": "2a0d21ea434bc2eeccd9e178a46732027a3b3128a5cf5442c233a79aefa29988"
-    },
-    {
       "path": "src/pages/admin/DLPIncidentsPage.tsx",
       "sha256": "6015eabc45e083748cbaa6e32320c818b979f5c652bf99f0625416a09a9e78f2"
     },
@@ -4795,48 +4791,6 @@
       "spanHash": "d6a7cd2a7371b1a15d543196979ff74fdb027023ebf187d5d329be11055c77fd",
       "lineHash": "efb5edf330c54e8c4e19346d4aa295a3684335b873b15b3a18218d14724d163c",
       "contextHash": "9d182a5d72468d03aeb5aeeb3a79fa1c0b507365a1b83bd9f8eead170a452f60"
-    },
-    {
-      "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "line": 367,
-      "column": 61,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "a22b69757ee7cc6004720558ffe21276c1fde1b223faf448804439abf6e26b50",
-      "contextHash": "cbf8428d395f1e7c8cb02fee9a2f31ac3173eb77891f4ae9aa85719329d08e05"
-    },
-    {
-      "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "line": 367,
-      "column": 76,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "a22b69757ee7cc6004720558ffe21276c1fde1b223faf448804439abf6e26b50",
-      "contextHash": "cbf8428d395f1e7c8cb02fee9a2f31ac3173eb77891f4ae9aa85719329d08e05"
-    },
-    {
-      "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "line": 52,
-      "column": 1,
-      "endLine": 52,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "3f03c190f3bb978392215a951d34464baf820b1bfdabefc106bfc6bf8e2ac796"
     },
     {
       "file": "src/pages/admin/DLPIncidentsPage.tsx",

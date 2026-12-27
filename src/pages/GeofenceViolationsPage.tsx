@@ -11,6 +11,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { DateRangePicker } from "@/components/DateRangePicker";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
@@ -39,7 +40,12 @@ export default function GeofenceViolationsPage() {
     to: undefined,
   });
 
-  const { data: violations = [], isLoading } = useGeofenceViolations({
+  const {
+    data: violations = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useGeofenceViolations({
     employeeName: employeeFilter || undefined,
     device: deviceFilter || undefined,
     startDate: dateRange.from?.toISOString(),
@@ -148,6 +154,14 @@ export default function GeofenceViolationsPage() {
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
+            </div>
+          ) : isError && violations.length === 0 ? (
+            <div className="py-8">
+              <ErrorEmptyState
+                title="Não foi possível carregar os alertas"
+                errorMessage="As violações de cerca geográfica não puderam ser lidas agora."
+                onRetry={() => void refetch()}
+              />
             </div>
           ) : violations.length === 0 ? (
             <div className="py-12">

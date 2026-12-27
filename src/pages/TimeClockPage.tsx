@@ -5,6 +5,7 @@ import { format, differenceInMinutes } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -113,7 +114,12 @@ function TimeClockPage() {
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState<StatusKey | null>(null);
 
-  const { data: statuses = [], isLoading } = useQuery({
+  const {
+    data: statuses = [],
+    isLoading,
+    isError: statusesError,
+    refetch: refetchStatuses,
+  } = useQuery({
     queryKey: ["employee-status"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -126,7 +132,11 @@ function TimeClockPage() {
     refetchInterval: 15000,
   });
 
-  const { data: allEmployees = [] } = useQuery({
+  const {
+    data: allEmployees = [],
+    isError: employeesError,
+    refetch: refetchEmployees,
+  } = useQuery({
     queryKey: ["employees-for-clock"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -139,7 +149,11 @@ function TimeClockPage() {
     },
   });
 
-  const { data: activeEntries = [] } = useQuery({
+  const {
+    data: activeEntries = [],
+    isError: entriesError,
+    refetch: refetchEntries,
+  } = useQuery({
     queryKey: ["active-time-entries"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -261,6 +275,15 @@ function TimeClockPage() {
     offline: employeesWithStatus.filter((e) => e.currentStatus === "offline").length,
   };
 
+  // Falha em qualquer das tres consultas vira aviso: sem isso a tela dizia
+  // "nenhum funcionario" e zerava os contadores mesmo com o banco fora.
+  const falhou = statusesError || employeesError || entriesError;
+  const tentarNovamente = () => {
+    void refetchStatuses();
+    void refetchEmployees();
+    void refetchEntries();
+  };
+
   if (isLoading) return <TimeClockSkeleton />;
 
   return (
@@ -294,7 +317,7 @@ function TimeClockPage() {
                 <div className={`h-3 w-3 rounded-full ${cfg.dotClass}`} aria-hidden="true" />
                 <div>
                   <p className="text-muted-foreground text-sm">{cfg.label}</p>
-                  <p className="text-2xl font-bold">{counts[key]}</p>
+                  <p className="text-2xl font-bold">{falhou ? "—" : counts[key]}</p>
                 </div>
               </CardContent>
             </Card>
@@ -322,11 +345,17 @@ function TimeClockPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="h-5 w-5" aria-hidden="true" />
-            Quadro de Status ({filtered.length} funcionários)
+            Quadro de Status ({falhou ? "—" : filtered.length} funcionários)
           </CardTitle>
         </CardHeader>
         <CardContent>
-          {filtered.length === 0 ? (
+          {falhou && filtered.length === 0 ? (
+            <ErrorEmptyState
+              title="Não foi possível carregar o quadro de status"
+              errorMessage="Os funcionários e o ponto em tempo real não puderam ser lidos agora."
+              onRetry={tentarNovamente}
+            />
+          ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <div className="bg-muted mb-4 rounded-full p-3">
                 <UserX className="text-muted-foreground h-8 w-8" />
@@ -406,7 +435,10 @@ function TimeClockPage() {
                           variant="outline"
                           className="text-destructive hover:text-destructive gap-1"
                           onClick={() => clockOut.mutate(emp.id)}
-                          disabled={clockOut.isPending && clockOut.variables === emp.id}
+                          // Sem os registros abertos nao ha o que fechar.
+                          disabled={
+                            entriesError || (clockOut.isPending && clockOut.variables === emp.id)
+                          }
                           aria-label={`Registrar saída de ${emp.name}`}
                         >
                           {clockOut.isPending && clockOut.variables === emp.id ? (

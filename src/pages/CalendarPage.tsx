@@ -11,6 +11,7 @@ import {
   Clock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -52,7 +53,12 @@ export default function CalendarPage() {
   const monthEnd = endOfMonth(currentDate);
   const startDay = getDay(monthStart);
 
-  const { data: records = [], isLoading } = useQuery<AttendanceRecord[]>({
+  const {
+    data: records = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<AttendanceRecord[]>({
     queryKey: ["attendance-calendar", format(monthStart, "yyyy-MM")],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -163,37 +169,48 @@ export default function CalendarPage() {
             {Array.from({ length: startDay }).map((_, i) => (
               <div key={`empty-${i}`} />
             ))}
+            {isError && records.length === 0 && (
+              <div className="col-span-7">
+                <ErrorEmptyState
+                  title="Não foi possível carregar a agenda"
+                  errorMessage="Os registros de presença do mês não puderam ser lidos agora."
+                  onRetry={() => void refetch()}
+                />
+              </div>
+            )}
             {isLoading
               ? days.map((day) => <Skeleton key={day.toISOString()} className="h-16 rounded-lg" />)
-              : days.map((day) => {
-                  const dateKey = format(day, "yyyy-MM-dd");
-                  const dayRecords = recordsByDate[dateKey] ?? [];
-                  const counts: Record<string, number> = {};
-                  for (const r of dayRecords) counts[r.status] = (counts[r.status] || 0) + 1;
-                  const dominant = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0];
-                  return (
-                    <div
-                      key={dateKey}
-                      className={`hover:bg-accent/50 min-h-[60px] rounded-lg border p-1.5 text-xs transition-colors ${
-                        isToday(day)
-                          ? "border-primary ring-primary/40 ring-1"
-                          : "border-transparent"
-                      } ${dominant ? (STATUS_COLORS[dominant] ?? "") : ""}`}
-                    >
-                      <span
-                        className={`mb-0.5 block text-right font-medium ${isToday(day) ? "text-primary" : ""}`}
+              : isError && records.length === 0
+                ? null
+                : days.map((day) => {
+                    const dateKey = format(day, "yyyy-MM-dd");
+                    const dayRecords = recordsByDate[dateKey] ?? [];
+                    const counts: Record<string, number> = {};
+                    for (const r of dayRecords) counts[r.status] = (counts[r.status] || 0) + 1;
+                    const dominant = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0];
+                    return (
+                      <div
+                        key={dateKey}
+                        className={`hover:bg-accent/50 min-h-[60px] rounded-lg border p-1.5 text-xs transition-colors ${
+                          isToday(day)
+                            ? "border-primary ring-primary/40 ring-1"
+                            : "border-transparent"
+                        } ${dominant ? (STATUS_COLORS[dominant] ?? "") : ""}`}
                       >
-                        {format(day, "d")}
-                      </span>
-                      {dominant && (
-                        <span className="block text-center text-[10px] leading-tight">
-                          {STATUS_LABELS[dominant] ?? dominant}
-                          {dayRecords.length > 1 && ` ×${dayRecords.length}`}
+                        <span
+                          className={`mb-0.5 block text-right font-medium ${isToday(day) ? "text-primary" : ""}`}
+                        >
+                          {format(day, "d")}
                         </span>
-                      )}
-                    </div>
-                  );
-                })}
+                        {dominant && (
+                          <span className="block text-center text-[10px] leading-tight">
+                            {STATUS_LABELS[dominant] ?? dominant}
+                            {dayRecords.length > 1 && ` ×${dayRecords.length}`}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
           </div>
         </CardContent>
       </Card>

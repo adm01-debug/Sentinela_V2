@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -97,6 +98,8 @@ export default function GeofencingPage() {
     handleRemoveLastPoint,
     handleClearPoints,
     mapCenter,
+    isError,
+    refetch,
   } = useGeofencingPage();
 
   if (isLoading) {
@@ -190,7 +193,17 @@ export default function GeofencingPage() {
           </div>
 
           {/* Geofences Grid */}
-          {geofences.length === 0 ? (
+          {isError && geofences.length === 0 ? (
+            <Card>
+              <CardContent className="py-8">
+                <ErrorEmptyState
+                  title="Não foi possível carregar as cercas"
+                  errorMessage="As cercas geográficas não puderam ser lidas agora."
+                  onRetry={() => void refetch()}
+                />
+              </CardContent>
+            </Card>
+          ) : geofences.length === 0 ? (
             <Card>
               <CardContent className="text-muted-foreground py-12 text-center">
                 <MapPin className="mx-auto mb-4 h-12 w-12 opacity-50" />
