@@ -114,7 +114,7 @@ export function useScheduledReportsPage() {
       }) as ScheduledReport[];
     },
   });
-  const reports = reportsQuery.data ?? [];
+  const reports = useMemo(() => reportsQuery.data ?? [], [reportsQuery.data]);
 
   const reportIds = useMemo(() => reports.map((r) => r.id), [reports]);
 
@@ -320,7 +320,7 @@ export function useScheduledReportsPage() {
     setNewRecipient,
     reports: filteredReports,
     stats,
-    isLoading,
+    isLoading: reportsQuery.isLoading,
     isError: reportsQuery.isError,
     error: reportsQuery.error,
     refetch: reportsQuery.refetch,

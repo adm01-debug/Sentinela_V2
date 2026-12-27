@@ -104,7 +104,7 @@ export function WeeklyTrendCard({ days = 7 }: Props) {
     );
   }
 
-  if (isLoading) {
+  if (isLoading || !data) {
     return (
       <Card>
         <CardHeader className="pb-2">

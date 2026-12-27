@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Shield, Plus, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -72,6 +73,7 @@ export default function DLPPoliciesPage() {
   const [classifiers, setClassifiers] = useState<Classifier[]>([]);
   const [companyId, setCompanyId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -112,7 +114,7 @@ export default function DLPPoliciesPage() {
       }
       setCompanyId(cid);
 
-      const [{ data: cls }, { data: pol }] = await Promise.all([
+      const [{ data: cls, error: clsError }, { data: pol, error: polError }] = await Promise.all([
         supabase
           .from("dlp_classifiers")
           .select("id, code, name, category, default_severity, default_action")
@@ -127,6 +129,13 @@ export default function DLPPoliciesPage() {
           : Promise.resolve({ data: [] as Policy[] }),
       ]);
 
+      const failure = clsError?.message || polError?.message || null;
+      setLoadError(failure);
+      if (failure) {
+        setClassifiers([]);
+        setPolicies([]);
+        return;
+      }
       setClassifiers((cls as Classifier[]) || []);
       setPolicies((pol as Policy[]) || []);
     } finally {
@@ -393,6 +402,12 @@ export default function DLPPoliciesPage() {
             <div className="flex items-center justify-center py-8">
               <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
+          ) : loadError ? (
+            <ErrorEmptyState
+              title="Não foi possível carregar as políticas"
+              errorMessage={loadError}
+              onRetry={() => void load()}
+            />
           ) : policies.length === 0 ? (
             <p className="text-muted-foreground py-8 text-center text-sm">
               Nenhuma política criada. Clique em &quot;Nova política&quot; para começar.

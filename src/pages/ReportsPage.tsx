@@ -111,9 +111,7 @@ export const ReportsPage = () => {
       ) : isError ? (
         <ErrorEmptyState
           title="Não foi possível carregar os relatórios"
-          errorMessage={
-            (error as Error)?.message || "Tente novamente em alguns instantes."
-          }
+          errorMessage={(error as Error)?.message || "Tente novamente em alguns instantes."}
           onRetry={() => refetch()}
         />
       ) : reports.length === 0 ? (
