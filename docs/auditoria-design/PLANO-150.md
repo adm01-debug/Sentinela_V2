@@ -192,7 +192,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - [ ] E120 — Manter o botão do menu no topo em todas as telas do celular (A/P)
 - [x] E121 — Avisar quando a pessoa não tem acesso à tela que abriu (A/P)
-- [ ] E122 — Tirar da trilha do topo os links que levam a página inexistente (A/P)
+- [x] E122 — Tirar da trilha do topo os links que levam a página inexistente (A/P)
 - [ ] E123 — Retirar o menu Ações sem função do painel de comentários da violação (A/P)
 - [ ] E124 — Abrir o detalhe pela linha em Alertas e em Violações (A/P)
 - [ ] E125 — Usar um nome só por tela no menu, na trilha, no título, na busca e na aba (A/G)
@@ -1950,7 +1950,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Link sem condição: `rg -n '<BreadcrumbLink asChild><Link to=\{item.path\}' src/components/layout/Breadcrumbs.tsx | wc -l` (hoje 1, alvo 0). Caminhos reais ainda não cadastrados: `for p in /activities /admin/departments /admin/teams /admin/ueba /admin/users /alerts /alerts/rules /analytics /geofencing /integrations /reports /screenshots /docs/api /agents/onboarding; do grep -q "'$p':" src/components/layout/Breadcrumbs.tsx || echo $p; done | wc -l` (hoje 14, alvo 0). Na tela: em /admin/dlp/incidents, "Admin" e "DLP" não são clicáveis; em /reports/:id, "Relatórios" continua clicável; em /docs/api e /agents/onboarding nenhum link abre página inexistente.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E123 — Retirar o menu Ações sem função do painel de comentários da violação
 
