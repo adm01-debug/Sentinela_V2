@@ -168,7 +168,7 @@ export default function EmployeeDetailPage() {
                   type="date"
                   value={journeyDate}
                   max={format(new Date(), "yyyy-MM-dd")}
-                  onChange={(e) => setJourneyDate(e.target.value)}
+                  onChange={(e) => updateParam("dia", e.target.value)}
                   className="w-40"
                 />
               </div>
@@ -182,11 +182,7 @@ export default function EmployeeDetailPage() {
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setJourneyDate(format(new Date(), "yyyy-MM-dd"))}
-            >
+            <Button variant="ghost" size="sm" onClick={() => updateParam("dia", "")}>
               Hoje
             </Button>
             <Button
