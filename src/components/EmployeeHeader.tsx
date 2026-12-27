@@ -6,6 +6,16 @@ import { EmployeeWithDetails } from "@/hooks/useEmployees";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useDeleteEmployee } from "@/hooks/useEmployees";
 
 interface Props {
@@ -14,6 +24,7 @@ interface Props {
 
 export const EmployeeHeader = ({ employee }: Props) => {
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const deleteEmployee = useDeleteEmployee();
   const navigate = useNavigate();
 
@@ -27,13 +38,13 @@ export const EmployeeHeader = ({ employee }: Props) => {
   };
 
   const handleDelete = async () => {
-    if (confirm(`Tem certeza que deseja excluir ${displayName}?`)) {
-      try {
-        await deleteEmployee.mutateAsync(employee.id);
-        navigate("/employees");
-      } catch {
-        // O aviso de erro ja vem do proprio hook de gravacao.
-      }
+    try {
+      await deleteEmployee.mutateAsync(employee.id);
+      navigate("/employees");
+    } catch {
+      // O aviso de erro ja vem do proprio hook de gravacao.
+    } finally {
+      setIsDeleteOpen(false);
     }
   };
 
@@ -76,7 +87,11 @@ export const EmployeeHeader = ({ employee }: Props) => {
         <Button variant="outline" onClick={() => setIsEditOpen(true)}>
           <Edit className="mr-2 h-4 w-4" /> Editar
         </Button>
-        <Button variant="destructive" onClick={handleDelete} disabled={deleteEmployee.isPending}>
+        <Button
+          variant="destructive"
+          onClick={() => setIsDeleteOpen(true)}
+          disabled={deleteEmployee.isPending}
+        >
           <Trash2 className="h-4 w-4" />
         </Button>
       </div>
@@ -86,6 +101,28 @@ export const EmployeeHeader = ({ employee }: Props) => {
         isOpen={isEditOpen}
         onOpenChange={setIsEditOpen}
       />
+
+      <AlertDialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir {displayName}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Esta ação não pode ser desfeita. O cadastro do colaborador será removido, junto com os
+              vínculos de equipe e as métricas ligadas a ele.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleteEmployee.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={deleteEmployee.isPending}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => void handleDelete()}
+            >
+              {deleteEmployee.isPending ? "Excluindo..." : "Excluir"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
