@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
-import { Badge } from '@/components/ui/badge';
-import { Keyboard, Clock, Loader2 } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
-import { logger } from '@/lib/logger';
+import { Badge } from "@/components/ui/badge";
+import { Keyboard, Clock, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { logger } from "@/lib/logger";
 
 interface KeystrokeLog {
   id: string;
@@ -31,16 +31,16 @@ export function KeystrokeActivityCard() {
     setFalhou(false);
     try {
       const { data, error } = await supabase
-        .from('keystroke_logs')
-        .select('*')
-        .order('recorded_at', { ascending: false })
+        .from("keystroke_logs")
+        .select("*")
+        .order("recorded_at", { ascending: false })
         .limit(10);
 
       if (error) throw error;
       setLogs(data || []);
     } catch (error) {
       setFalhou(true);
-      logger.error('Error fetching keystroke logs:', error);
+      logger.error("Error fetching keystroke logs:", error);
     } finally {
       setLoading(false);
     }
@@ -58,12 +58,12 @@ export function KeystrokeActivityCard() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Keyboard className="h-5 w-5 text-primary" />
+            <Keyboard className="text-primary h-5 w-5" />
             Atividade de Teclas
           </CardTitle>
         </CardHeader>
         <CardContent className="flex justify-center py-8">
-          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+          <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
         </CardContent>
       </Card>
     );
@@ -73,7 +73,7 @@ export function KeystrokeActivityCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Keyboard className="h-5 w-5 text-primary" />
+          <Keyboard className="text-primary h-5 w-5" />
           Atividade de Teclas
         </CardTitle>
       </CardHeader>
@@ -85,33 +85,35 @@ export function KeystrokeActivityCard() {
             onRetry={() => void fetchLogs()}
           />
         ) : logs.length === 0 ? (
-          <p className="text-center text-muted-foreground py-8">
-            Nenhum registro de atividade
-          </p>
+          <p className="text-muted-foreground py-8 text-center">Nenhum registro de atividade</p>
         ) : (
           <div className="space-y-3">
             {logs.map((log) => (
               <div
                 key={log.id}
-                className="flex items-center justify-between p-3 rounded-lg bg-muted/50"
+                className="bg-muted/50 flex items-center justify-between rounded-lg p-3"
               >
                 <div className="flex-1">
                   <p className="font-medium">{log.employee_name}</p>
-                  <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground">
-                    <span>{log.app_name || 'Sistema'}</span>
-                    {log.device && <Badge variant="outline" className="text-xs">{log.device}</Badge>}
+                  <div className="text-muted-foreground mt-1 flex items-center gap-2 text-sm">
+                    <span>{log.app_name || "Sistema"}</span>
+                    {log.device && (
+                      <Badge variant="outline" className="text-xs">
+                        {log.device}
+                      </Badge>
+                    )}
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-lg">{log.keystrokes_count.toLocaleString()}</p>
-                  <p className="text-xs text-muted-foreground">teclas</p>
+                  <p className="text-lg font-bold">{log.keystrokes_count.toLocaleString()}</p>
+                  <p className="text-muted-foreground text-xs">teclas</p>
                 </div>
-                <div className="text-right ml-4">
+                <div className="ml-4 text-right">
                   <div className="flex items-center gap-1 text-sm">
                     <Clock className="h-3 w-3" />
                     <span className="text-green-500">{formatTime(log.active_time_seconds)}</span>
                   </div>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-muted-foreground text-xs">
                     idle: {formatTime(log.idle_time_seconds)}
                   </p>
                 </div>

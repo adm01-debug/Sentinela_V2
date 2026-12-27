@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
-import { PageLayout } from "@/components/layout/PageLayout";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
+import { useMemo, useState } from 'react';
+import { PageLayout } from '@/components/layout/PageLayout';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 
 // Pure simulator — models the state machine of the Live View handshake
 // without opening real RTCPeerConnections. Validates authorize/ICE/consent
@@ -16,7 +16,7 @@ type Scenario = {
   category: string;
   input: {
     agentOnline: boolean;
-    consent: "granted" | "denied" | "pending";
+    consent: 'granted' | 'denied' | 'pending';
     turnAvailable: boolean;
     sameCompany: boolean;
     isAdmin: boolean;
@@ -25,45 +25,45 @@ type Scenario = {
     tokenExpiredMs: number; // negative => already expired
     packetLossPct: number;
   };
-  expected: "live" | "denied" | "forbidden" | "agent_offline" | "rate_limit" | "ended" | "error";
+  expected: 'live' | 'denied' | 'forbidden' | 'agent_offline' | 'rate_limit' | 'ended' | 'error';
 };
 
 interface Result extends Scenario {
-  actual: Scenario["expected"];
+  actual: Scenario['expected'];
   pass: boolean;
 }
 
-function evaluate(s: Scenario["input"]): Scenario["expected"] {
-  if (!s.isAdmin || !s.sameCompany) return "forbidden";
-  if (s.tokenExpiredMs < 0) return "error";
-  if (s.concurrentAdmin >= 3 || s.concurrentAgent >= 1) return "rate_limit";
-  if (!s.agentOnline) return "agent_offline";
-  if (s.consent === "denied") return "denied";
-  if (s.consent === "pending") return "ended";
-  if (!s.turnAvailable && s.packetLossPct > 40) return "error";
-  return "live";
+function evaluate(s: Scenario['input']): Scenario['expected'] {
+  if (!s.isAdmin || !s.sameCompany) return 'forbidden';
+  if (s.tokenExpiredMs < 0) return 'error';
+  if (s.concurrentAdmin >= 3 || s.concurrentAgent >= 1) return 'rate_limit';
+  if (!s.agentOnline) return 'agent_offline';
+  if (s.consent === 'denied') return 'denied';
+  if (s.consent === 'pending') return 'ended';
+  if (!s.turnAvailable && s.packetLossPct > 40) return 'error';
+  return 'live';
 }
 
 function buildScenarios(): Scenario[] {
   const categories = [
-    "happy_path",
-    "consent_denied",
-    "agent_offline",
-    "not_admin",
-    "cross_company",
-    "rate_limit_admin",
-    "rate_limit_agent",
-    "token_expired",
-    "turn_missing_heavy_loss",
-    "turn_missing_low_loss",
-    "consent_pending_timeout",
+    'happy_path',
+    'consent_denied',
+    'agent_offline',
+    'not_admin',
+    'cross_company',
+    'rate_limit_admin',
+    'rate_limit_agent',
+    'token_expired',
+    'turn_missing_heavy_loss',
+    'turn_missing_low_loss',
+    'consent_pending_timeout',
   ] as const;
   const scenarios: Scenario[] = [];
   for (const cat of categories) {
     for (let i = 0; i < 25; i++) {
-      const input: Scenario["input"] = {
+      const input: Scenario['input'] = {
         agentOnline: true,
-        consent: "granted",
+        consent: 'granted',
         turnAvailable: true,
         sameCompany: true,
         isAdmin: true,
@@ -72,49 +72,49 @@ function buildScenarios(): Scenario[] {
         tokenExpiredMs: 300_000,
         packetLossPct: Math.random() * 20,
       };
-      let expected: Scenario["expected"] = "live";
+      let expected: Scenario['expected'] = 'live';
       switch (cat) {
-        case "consent_denied":
-          input.consent = "denied";
-          expected = "denied";
+        case 'consent_denied':
+          input.consent = 'denied';
+          expected = 'denied';
           break;
-        case "agent_offline":
+        case 'agent_offline':
           input.agentOnline = false;
-          expected = "agent_offline";
+          expected = 'agent_offline';
           break;
-        case "not_admin":
+        case 'not_admin':
           input.isAdmin = false;
-          expected = "forbidden";
+          expected = 'forbidden';
           break;
-        case "cross_company":
+        case 'cross_company':
           input.sameCompany = false;
-          expected = "forbidden";
+          expected = 'forbidden';
           break;
-        case "rate_limit_admin":
+        case 'rate_limit_admin':
           input.concurrentAdmin = 3 + (i % 3);
-          expected = "rate_limit";
+          expected = 'rate_limit';
           break;
-        case "rate_limit_agent":
+        case 'rate_limit_agent':
           input.concurrentAgent = 1 + (i % 2);
-          expected = "rate_limit";
+          expected = 'rate_limit';
           break;
-        case "token_expired":
+        case 'token_expired':
           input.tokenExpiredMs = -1000 * (i + 1);
-          expected = "error";
+          expected = 'error';
           break;
-        case "turn_missing_heavy_loss":
+        case 'turn_missing_heavy_loss':
           input.turnAvailable = false;
           input.packetLossPct = 45 + (i % 30);
-          expected = "error";
+          expected = 'error';
           break;
-        case "turn_missing_low_loss":
+        case 'turn_missing_low_loss':
           input.turnAvailable = false;
           input.packetLossPct = Math.random() * 20;
-          expected = "live";
+          expected = 'live';
           break;
-        case "consent_pending_timeout":
-          input.consent = "pending";
-          expected = "ended";
+        case 'consent_pending_timeout':
+          input.consent = 'pending';
+          expected = 'ended';
           break;
       }
       scenarios.push({
@@ -128,9 +128,9 @@ function buildScenarios(): Scenario[] {
   }
   // Extra: cross-product stress cases
   for (let i = 0; i < 25; i++) {
-    const input: Scenario["input"] = {
+    const input: Scenario['input'] = {
       agentOnline: Math.random() > 0.3,
-      consent: (["granted", "denied", "pending"] as const)[i % 3],
+      consent: (['granted', 'denied', 'pending'] as const)[i % 3],
       turnAvailable: Math.random() > 0.5,
       sameCompany: Math.random() > 0.1,
       isAdmin: Math.random() > 0.1,
@@ -140,13 +140,7 @@ function buildScenarios(): Scenario[] {
       packetLossPct: Math.random() * 80,
     };
     const expected = evaluate(input);
-    scenarios.push({
-      id: `stress-${i}`,
-      name: `stress #${i}`,
-      category: "stress",
-      input,
-      expected,
-    });
+    scenarios.push({ id: `stress-${i}`, name: `stress #${i}`, category: 'stress', input, expected });
   }
   return scenarios;
 }
@@ -200,7 +194,7 @@ export default function LiveViewSimulatorPage() {
           <div className="flex items-center gap-3">
             <Badge variant="outline">{scenarios.length} cenários</Badge>
             <Button onClick={() => void run()} disabled={running}>
-              {running ? "Rodando…" : "Executar"}
+              {running ? 'Rodando…' : 'Executar'}
             </Button>
           </div>
         </CardHeader>
@@ -209,7 +203,7 @@ export default function LiveViewSimulatorPage() {
           {total > 0 && (
             <>
               <div className="flex flex-wrap gap-3 text-sm">
-                <Badge variant={rate >= 99 ? "default" : "destructive"}>
+                <Badge variant={rate >= 99 ? 'default' : 'destructive'}>
                   Taxa de sucesso: {rate.toFixed(1)}%
                 </Badge>
                 <Badge variant="outline">
@@ -218,19 +212,16 @@ export default function LiveViewSimulatorPage() {
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs md:grid-cols-3">
                 {Object.entries(byCat).map(([cat, v]) => (
-                  <div
-                    key={cat}
-                    className="border-border/60 flex items-center justify-between rounded border px-2 py-1"
-                  >
+                  <div key={cat} className="flex items-center justify-between rounded border border-border/60 px-2 py-1">
                     <span className="font-mono">{cat}</span>
-                    <Badge variant={v.pass === v.total ? "default" : "destructive"}>
+                    <Badge variant={v.pass === v.total ? 'default' : 'destructive'}>
                       {v.pass}/{v.total}
                     </Badge>
                   </div>
                 ))}
               </div>
               {failures.length > 0 && (
-                <div className="border-destructive/40 bg-destructive/5 rounded border p-3 text-xs">
+                <div className="rounded border border-destructive/40 bg-destructive/5 p-3 text-xs">
                   <p className="mb-2 font-semibold">Falhas ({failures.length}):</p>
                   <ul className="space-y-1 font-mono">
                     {failures.map((f) => (
