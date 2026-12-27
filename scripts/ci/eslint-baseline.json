@@ -422,7 +422,7 @@
     },
     {
       "path": "src/hooks/useEmployeesPage.ts",
-      "sha256": "60547bbba997adffdec23d1b0bef683052211b0eafd0ecd02b09bdc5548f4c12"
+      "sha256": "6b6322551ecd4c78b535aec3e4b09b14e62b69cfbdd5089c3913ba4a2258ce23"
     },
     {
       "path": "src/hooks/useGeofenceDashboardStats.ts",
@@ -558,11 +558,11 @@
     },
     {
       "path": "src/pages/TeamDetailPage.tsx",
-      "sha256": "f6fc12d544aec83e14e40613e8f5c1c26721e6943b79b147144dcaf991363484"
+      "sha256": "e1f89eedbdc0b40169fc71bf9a2bf5e415e53d1b299e50d600351e9ad6bf8ac8"
     },
     {
       "path": "src/pages/TeamsPage.tsx",
-      "sha256": "852d094e6177d6946ca2173351bf1975c8925694a72cdc6eaf02b3571a71df5d"
+      "sha256": "44f1dec412de809c9e85d81f0c0e334a76babcd59b09e9a2feffd6af13ce763f"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -3578,70 +3578,70 @@
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 75,
+      "line": 76,
       "column": 9,
-      "endLine": 75,
+      "endLine": 76,
       "endColumn": 73,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 138) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
+      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 157) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
       "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
       "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
       "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 75,
+      "line": 76,
       "column": 9,
-      "endLine": 75,
+      "endLine": 76,
       "endColumn": 73,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 148) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
+      "message": "The 'employees' logical expression could make the dependencies of useMemo Hook (at line 167) change on every render. To fix this, wrap the initialization of 'employees' in its own useMemo() Hook.",
       "spanHash": "d3d850ad8ae005df7db09d381308c12254e88fb872ef6a68ff750a37f496bf11",
       "lineHash": "9347110c79a8e9c84ce21c9913ed16637014103f22804825e7d04774a6d3e2f5",
       "contextHash": "13eb2983b48b4274b9ab73d6ccfef411213b00a20166bd4c2b89fdd6f0667bf8"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 86,
+      "line": 87,
       "column": 9,
-      "endLine": 86,
+      "endLine": 87,
       "endColumn": 95,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 203) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
+      "message": "The 'createEmployee' function makes the dependencies of useCallback Hook (at line 234) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'createEmployee' in its own useCallback() Hook.",
       "spanHash": "990e3ffc969fda15f638187cdc236691796923b0ec21ab544014da10c67bafeb",
       "lineHash": "a91dfd1aa9961b8ef1e88019049e671408454f96bf117ac2f3e4923f63a1761a",
       "contextHash": "10908b10e8586da636055677cef4c680d531832dae45840b39cff3aab08d4302"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 87,
+      "line": 88,
       "column": 9,
-      "endLine": 88,
+      "endLine": 89,
       "endColumn": 74,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 231) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
+      "message": "The 'updateEmployee' function makes the dependencies of useCallback Hook (at line 262) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'updateEmployee' in its own useCallback() Hook.",
       "spanHash": "a98e97f408112131291faea19fe4a7cee2575e8850426664a90e7a84e25ea998",
       "lineHash": "00f1d0df6347636c99abc951532fb76ced207ceaaf77730928f0696f7b2e01cd",
       "contextHash": "52fa2bfa3cea7502d6ef614818b508f8bf7ad98bba531877fcd83b80a1b12333"
     },
     {
       "file": "src/hooks/useEmployeesPage.ts",
-      "line": 89,
+      "line": 90,
       "column": 9,
-      "endLine": 89,
+      "endLine": 90,
       "endColumn": 78,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 243) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
+      "message": "The 'deleteEmployee' function makes the dependencies of useCallback Hook (at line 274) change on every render. Move it inside the useCallback callback. Alternatively, wrap the definition of 'deleteEmployee' in its own useCallback() Hook.",
       "spanHash": "5dfc8c5331e4ab77ec00c0bcd86a1ab21a81928563a39d8d15d2135c5991fb36",
       "lineHash": "49b079c9fd81e95a559f8f14111685f2aace7d9dedc620c6bf33e30c1e853ec5",
       "contextHash": "e9e294e830ea8a784c5abcd4cda19cc3edf4c037c425e793042f115843894146"
@@ -4698,23 +4698,23 @@
     },
     {
       "file": "src/pages/TeamDetailPage.tsx",
-      "line": 185,
+      "line": 200,
       "column": 15,
-      "endLine": 185,
+      "endLine": 200,
       "endColumn": 66,
       "severity": 2,
       "ruleId": "jsx-a11y/no-redundant-roles",
       "messageId": null,
       "message": "The element ul has an implicit role of list. Defining this explicitly is redundant and should be avoided.",
-      "spanHash": "4753d267b3a51495aba0a600a4c4db3db5f1e4bcaf343e384096ebee9b4a9535",
-      "lineHash": "4753d267b3a51495aba0a600a4c4db3db5f1e4bcaf343e384096ebee9b4a9535",
-      "contextHash": "512f12c381fb878202d12d8fda2f5200b0d1b74deae3b8706dc33319d83bdc1d"
+      "spanHash": "aa2c5048c9c7f7d648e1628c630a5120b3b57dbae9b6b21f770d1b9524261fea",
+      "lineHash": "aa2c5048c9c7f7d648e1628c630a5120b3b57dbae9b6b21f770d1b9524261fea",
+      "contextHash": "5bf6bca3b1648a051d8b0b50ad11508eb818534ed6554b9d3bdc9507c7bdae53"
     },
     {
       "file": "src/pages/TeamDetailPage.tsx",
-      "line": 246,
+      "line": 268,
       "column": 19,
-      "endLine": 246,
+      "endLine": 268,
       "endColumn": 28,
       "severity": 2,
       "ruleId": "jsx-a11y/no-autofocus",
@@ -4726,37 +4726,23 @@
     },
     {
       "file": "src/pages/TeamDetailPage.tsx",
-      "line": 256,
+      "line": 278,
       "column": 19,
-      "endLine": 256,
+      "endLine": 278,
       "endColumn": 70,
       "severity": 2,
       "ruleId": "jsx-a11y/no-redundant-roles",
       "messageId": null,
       "message": "The element ul has an implicit role of list. Defining this explicitly is redundant and should be avoided.",
-      "spanHash": "4753d267b3a51495aba0a600a4c4db3db5f1e4bcaf343e384096ebee9b4a9535",
-      "lineHash": "4753d267b3a51495aba0a600a4c4db3db5f1e4bcaf343e384096ebee9b4a9535",
-      "contextHash": "e36ed5d93f3f66e9f316235a5a078b70956a756dfded8620464580b613dd384b"
+      "spanHash": "aa2c5048c9c7f7d648e1628c630a5120b3b57dbae9b6b21f770d1b9524261fea",
+      "lineHash": "aa2c5048c9c7f7d648e1628c630a5120b3b57dbae9b6b21f770d1b9524261fea",
+      "contextHash": "e534be516380783f8614e7ee4fb525e95b81b35482ff14604beb5db191602f97"
     },
     {
       "file": "src/pages/TeamsPage.tsx",
-      "line": 23,
-      "column": 1,
-      "endLine": 23,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`react-i18next` import should occur before import of `@/components/PageTransition`",
-      "spanHash": "c8e08111877e0a7aeb109194bc59419680ebe24e82d5f38b7be60207ea04c08c",
-      "lineHash": "c8e08111877e0a7aeb109194bc59419680ebe24e82d5f38b7be60207ea04c08c",
-      "contextHash": "2458c3b101e445c8f5306fe3e0ac45371691763048fe3bd603b3268d20949083"
-    },
-    {
-      "file": "src/pages/TeamsPage.tsx",
-      "line": 266,
+      "line": 298,
       "column": 17,
-      "endLine": 266,
+      "endLine": 298,
       "endColumn": 26,
       "severity": 2,
       "ruleId": "jsx-a11y/no-autofocus",
@@ -4776,23 +4762,37 @@
       "ruleId": "import/order",
       "messageId": null,
       "message": "`react` import should occur before import of `@/components/PageTransition`",
-      "spanHash": "2f3a9ceb8bed6b51b4ec412a3a361b4be7eeb753f65b49eb0081ce5d4c7cfc4c",
-      "lineHash": "2f3a9ceb8bed6b51b4ec412a3a361b4be7eeb753f65b49eb0081ce5d4c7cfc4c",
-      "contextHash": "05d7a28fe45ef1aca645578351f53f0a890a791692483550f126e1e6a3b5e4f3"
+      "spanHash": "c5385408b3b2159b13e94c8e0e8d55db0953c1e6541dc768ad3cde24c55e21ac",
+      "lineHash": "c5385408b3b2159b13e94c8e0e8d55db0953c1e6541dc768ad3cde24c55e21ac",
+      "contextHash": "af35c0191a57c82cfc82d775ca7ed063f4256782fd31873183ffbd23b97beba0"
+    },
+    {
+      "file": "src/pages/TeamsPage.tsx",
+      "line": 35,
+      "column": 1,
+      "endLine": 35,
+      "endColumn": 48,
+      "severity": 2,
+      "ruleId": "import/order",
+      "messageId": null,
+      "message": "`react-i18next` import should occur before import of `@/components/PageTransition`",
+      "spanHash": "fa3f9d7bb14df6f9a1c5328388f965e99901ffd0648a0a5c03224c2bc4d0851b",
+      "lineHash": "fa3f9d7bb14df6f9a1c5328388f965e99901ffd0648a0a5c03224c2bc4d0851b",
+      "contextHash": "8ecebc9a0b888834301ef6f4da13d5f57a95c7ca95342567df2dc770685e9e77"
     },
     {
       "file": "src/pages/TeamsPage.tsx",
       "line": 4,
       "column": 1,
       "endLine": 4,
-      "endColumn": 41,
+      "endColumn": 58,
       "severity": 2,
       "ruleId": "import/order",
       "messageId": null,
       "message": "`react-router-dom` import should occur before import of `@/components/PageTransition`",
-      "spanHash": "3125a36fdeae29492c3dabe0043401660311121dbd31ecfefa2f89c6594c404d",
-      "lineHash": "3125a36fdeae29492c3dabe0043401660311121dbd31ecfefa2f89c6594c404d",
-      "contextHash": "cd6964a830d94ed99463c2e30ea81ad494dfe28ec2bd07a678297f0b6012d0e9"
+      "spanHash": "7616340fedcda610bb6078733a88a8aef25251c2945a2ada56573b6dd05659d8",
+      "lineHash": "7616340fedcda610bb6078733a88a8aef25251c2945a2ada56573b6dd05659d8",
+      "contextHash": "ea8b10a574036e31cbae76500c1aca1f4479285fe32047d32b8f5fb22ae042a2"
     },
     {
       "file": "src/pages/TeamsPage.tsx",
@@ -4804,9 +4804,9 @@
       "ruleId": "import/order",
       "messageId": null,
       "message": "`lucide-react` import should occur before import of `@/components/PageTransition`",
-      "spanHash": "78bc88cdad89c82f3d125609dd747c9552cfb23c097fdeee6bd951cc5f114f78",
-      "lineHash": "78bc88cdad89c82f3d125609dd747c9552cfb23c097fdeee6bd951cc5f114f78",
-      "contextHash": "924ce91e44dce06682d1534b988aba7c46af432540aba20148ab74456e0d7225"
+      "spanHash": "ab6eabc63628764245360fd65a578d5df9171e9ca3a9256ea0ddbc7ab245c57e",
+      "lineHash": "ab6eabc63628764245360fd65a578d5df9171e9ca3a9256ea0ddbc7ab245c57e",
+      "contextHash": "3231e066922a5363007ed8e55bb4f48015ea6490eae6896fcb7dd3e576f715a5"
     },
     {
       "file": "src/test/auth.test.ts",
