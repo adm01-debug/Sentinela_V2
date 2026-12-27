@@ -558,9 +558,12 @@ export default function WorkSchedulesPage() {
       <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir Escala?</AlertDialogTitle>
+            <AlertDialogTitle>
+              {scheduleToDelete?.name ? `Excluir ${scheduleToDelete.name}?` : "Excluir escala?"}
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação é irreversível. A escala {scheduleToDelete?.name} será removida.
+              Esta ação é irreversível. A escala será removida e deixará de valer para os
+              colaboradores atribuídos a ela.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

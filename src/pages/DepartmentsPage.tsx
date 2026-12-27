@@ -20,6 +20,16 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useDepartments } from "@/hooks/useDepartments";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 
@@ -27,6 +37,10 @@ export default function DepartmentsPage() {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
+  const [deletingDepartment, setDeletingDepartment] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
   const { departments, createDepartment, deleteDepartment, isError, refetch } = useDepartments();
 
   const filtered = departments.filter((d) => d.name.toLowerCase().includes(search.toLowerCase()));
@@ -96,7 +110,7 @@ export default function DepartmentsPage() {
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       className="text-destructive"
-                      onClick={() => deleteDepartment.mutate(dept.id)}
+                      onClick={() => setDeletingDepartment(dept)}
                     >
                       <Trash2 className="mr-2 h-4 w-4" />
                       Excluir
@@ -129,6 +143,36 @@ export default function DepartmentsPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        <AlertDialog
+          open={deletingDepartment !== null}
+          onOpenChange={(isOpen) => !isOpen && setDeletingDepartment(null)}
+        >
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Excluir {deletingDepartment?.name}?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Esta ação não pode ser desfeita. O departamento será removido dos colaboradores
+                vinculados a ele.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={deleteDepartment.isPending}>Cancelar</AlertDialogCancel>
+              <AlertDialogAction
+                disabled={deleteDepartment.isPending}
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                onClick={() => {
+                  if (!deletingDepartment) return;
+                  deleteDepartment.mutate(deletingDepartment.id, {
+                    onSettled: () => setDeletingDepartment(null),
+                  });
+                }}
+              >
+                {deleteDepartment.isPending ? "Excluindo..." : "Excluir"}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     </PageTransition>
   );

@@ -726,7 +726,12 @@ function ProjectsPage() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir projeto?</AlertDialogTitle>
+            <AlertDialogTitle>
+              {(() => {
+                const projeto = projects.find((p) => p.id === deletingProjectId);
+                return projeto ? `Excluir ${projeto.name}?` : "Excluir projeto?";
+              })()}
+            </AlertDialogTitle>
             <AlertDialogDescription>
               Esta ação é irreversível. O projeto e todas as suas tarefas serão excluídos
               permanentemente.
