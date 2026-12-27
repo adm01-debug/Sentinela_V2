@@ -166,7 +166,7 @@
     },
     {
       "path": "src/components/EmployeeHeader.tsx",
-      "sha256": "a5737d373540e7c09d2567ab6fa800df2f1cd9695f417d7e67cf9710fd77c407"
+      "sha256": "29f1bea83c7b32d89f14fccd0be1c91033c9749d272a62980ce79cba781eab2a"
     },
     {
       "path": "src/components/exports/XlsxExportButton.tsx",
@@ -346,7 +346,7 @@
     },
     {
       "path": "src/components/ViolationCommentsPanel.tsx",
-      "sha256": "161a00dc8e2ce03500a8526b185bdf00a3f7f56252568805c139f4286f52647a"
+      "sha256": "229cde1e9756d17296d4b286f382b5811a4c9284d9ce389936d7edf112f0122c"
     },
     {
       "path": "src/components/violations/ViolationDisputeDialog.tsx",
@@ -574,7 +574,7 @@
     },
     {
       "path": "src/pages/TeamsPage.tsx",
-      "sha256": "76d28fe19d656f74218ebdda421a08bf2d3dae233e3a45c71437f9cc5912f695"
+      "sha256": "592cdfa7d834dc9ead4a2ee5404d63c6b672f8471fcbec1d2b69fe170793f2bb"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -1868,9 +1868,9 @@
     },
     {
       "file": "src/components/EmployeeHeader.tsx",
-      "line": 100,
+      "line": 85,
       "column": 31,
-      "endLine": 100,
+      "endLine": 85,
       "endColumn": 34,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -3114,9 +3114,9 @@
     },
     {
       "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 24,
+      "line": 14,
       "column": 1,
-      "endLine": 37,
+      "endLine": 27,
       "endColumn": 23,
       "severity": 2,
       "ruleId": "import/order",
@@ -3128,9 +3128,9 @@
     },
     {
       "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 43,
+      "line": 33,
       "column": 3,
-      "endLine": 43,
+      "endLine": 33,
       "endColumn": 19,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -3142,9 +3142,9 @@
     },
     {
       "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 46,
+      "line": 36,
       "column": 10,
-      "endLine": 46,
+      "endLine": 36,
       "endColumn": 12,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -3156,9 +3156,9 @@
     },
     {
       "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 47,
+      "line": 37,
       "column": 1,
-      "endLine": 47,
+      "endLine": 37,
       "endColumn": 48,
       "severity": 2,
       "ruleId": "import/order",
@@ -3170,9 +3170,9 @@
     },
     {
       "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 48,
+      "line": 38,
       "column": 1,
-      "endLine": 48,
+      "endLine": 38,
       "endColumn": 40,
       "severity": 2,
       "ruleId": "import/order",
@@ -3184,9 +3184,9 @@
     },
     {
       "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 51,
+      "line": 41,
       "column": 7,
-      "endLine": 51,
+      "endLine": 41,
       "endColumn": 19,
       "severity": 2,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -4878,9 +4878,23 @@
     },
     {
       "file": "src/pages/TeamsPage.tsx",
-      "line": 287,
+      "line": 23,
+      "column": 1,
+      "endLine": 23,
+      "endColumn": 48,
+      "severity": 2,
+      "ruleId": "import/order",
+      "messageId": null,
+      "message": "`react-i18next` import should occur before import of `@/components/PageTransition`",
+      "spanHash": "c8e08111877e0a7aeb109194bc59419680ebe24e82d5f38b7be60207ea04c08c",
+      "lineHash": "c8e08111877e0a7aeb109194bc59419680ebe24e82d5f38b7be60207ea04c08c",
+      "contextHash": "2458c3b101e445c8f5306fe3e0ac45371691763048fe3bd603b3268d20949083"
+    },
+    {
+      "file": "src/pages/TeamsPage.tsx",
+      "line": 265,
       "column": 17,
-      "endLine": 287,
+      "endLine": 265,
       "endColumn": 26,
       "severity": 2,
       "ruleId": "jsx-a11y/no-autofocus",
@@ -4889,6 +4903,48 @@
       "spanHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
       "lineHash": "52aa90e60433a1ebae8a0462172806ca4ed0ae2c19ffa35b0d3e30ccfb1d6093",
       "contextHash": "e5b1ecd6408d0ee82ae85140b74b9a11bcf201d3e37b56b67c3a7cae28123129"
+    },
+    {
+      "file": "src/pages/TeamsPage.tsx",
+      "line": 3,
+      "column": 1,
+      "endLine": 3,
+      "endColumn": 43,
+      "severity": 2,
+      "ruleId": "import/order",
+      "messageId": null,
+      "message": "`react` import should occur before import of `@/components/PageTransition`",
+      "spanHash": "2f3a9ceb8bed6b51b4ec412a3a361b4be7eeb753f65b49eb0081ce5d4c7cfc4c",
+      "lineHash": "2f3a9ceb8bed6b51b4ec412a3a361b4be7eeb753f65b49eb0081ce5d4c7cfc4c",
+      "contextHash": "05d7a28fe45ef1aca645578351f53f0a890a791692483550f126e1e6a3b5e4f3"
+    },
+    {
+      "file": "src/pages/TeamsPage.tsx",
+      "line": 4,
+      "column": 1,
+      "endLine": 4,
+      "endColumn": 41,
+      "severity": 2,
+      "ruleId": "import/order",
+      "messageId": null,
+      "message": "`react-router-dom` import should occur before import of `@/components/PageTransition`",
+      "spanHash": "3125a36fdeae29492c3dabe0043401660311121dbd31ecfefa2f89c6594c404d",
+      "lineHash": "3125a36fdeae29492c3dabe0043401660311121dbd31ecfefa2f89c6594c404d",
+      "contextHash": "cd6964a830d94ed99463c2e30ea81ad494dfe28ec2bd07a678297f0b6012d0e9"
+    },
+    {
+      "file": "src/pages/TeamsPage.tsx",
+      "line": 5,
+      "column": 1,
+      "endLine": 5,
+      "endColumn": 93,
+      "severity": 2,
+      "ruleId": "import/order",
+      "messageId": null,
+      "message": "`lucide-react` import should occur before import of `@/components/PageTransition`",
+      "spanHash": "78bc88cdad89c82f3d125609dd747c9552cfb23c097fdeee6bd951cc5f114f78",
+      "lineHash": "78bc88cdad89c82f3d125609dd747c9552cfb23c097fdeee6bd951cc5f114f78",
+      "contextHash": "924ce91e44dce06682d1534b988aba7c46af432540aba20148ab74456e0d7225"
     },
     {
       "file": "src/test/auth.test.ts",
