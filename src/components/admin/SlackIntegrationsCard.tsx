@@ -27,6 +27,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { ErrorEmptyState } from "@/components/EmptyStates";
 
 type Severity = "warning" | "critical" | "breached";
@@ -72,6 +82,7 @@ export function SlackIntegrationsCard() {
   const [minSeverity, setMinSeverity] = useState<Severity>("critical");
   const [companyId, setCompanyId] = useState<string>("__global__");
   const [testingId, setTestingId] = useState<string | null>(null);
+  const [remover, setRemover] = useState<{ id: string; name: string } | null>(null);
 
   const { data: companies = [] } = useQuery({
     queryKey: ["companies-for-slack"],
@@ -468,11 +479,7 @@ export function SlackIntegrationsCard() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    onClick={() => {
-                      if (confirm(`Remover integração "${i.name}"?`)) {
-                        deleteMutation.mutate(i.id);
-                      }
-                    }}
+                    onClick={() => setRemover({ id: i.id, name: i.name })}
                     aria-label="Remover integração"
                   >
                     <Trash2 className="text-destructive h-4 w-4" />
@@ -489,6 +496,33 @@ export function SlackIntegrationsCard() {
           <strong> pausada automaticamente</strong> — reative manualmente após corrigir o webhook.
         </p>
       </CardContent>
+
+      <AlertDialog open={remover !== null} onOpenChange={(isOpen) => !isOpen && setRemover(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir a integração {remover?.name}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O webhook deixa de receber alertas do Sentinela. As mensagens já enviadas permanecem
+              no Slack.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleteMutation.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={deleteMutation.isPending}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (!remover) return;
+                deleteMutation.mutate(remover.id, {
+                  onSettled: () => setRemover(null),
+                });
+              }}
+            >
+              {deleteMutation.isPending ? "Excluindo..." : "Excluir"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }

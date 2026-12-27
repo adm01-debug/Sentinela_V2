@@ -184,7 +184,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
 - [x] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
 - [x] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
-- [ ] E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos (A/M)
+- [x] E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos (A/M)
 - [ ] E118 — Avisar quando Coaching, Sentimento, EDR e Mineração não carregam (A/M)
 - [ ] E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas (A/G)
 
@@ -242,7 +242,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'value !== undefined \? value : internalValue' src/components/ui/input.tsx | wc -l` → 0 (hoje 1); `rg -n 'defaultValue=' src/pages/admin/FocusTimePage.tsx | wc -l` → 0 (hoje 2); `ls src/components/ui/__tests__/input.test.tsx 2>/dev/null | wc -l` → >=1 (hoje 0). O teste novo digita "Ana" em campo com register() e lê "Ana". Em /admin/focus-time os campos abrem com 15 e 5 (ou o valor salvo); entrar e sair sem digitar não grava nada.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E002 — Encostar os botões do topo na borda direita
 

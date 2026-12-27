@@ -292,7 +292,6 @@
     "src/components/ui/toggle.tsx",
     "src/components/ui/tooltip.tsx",
     "src/components/ui/TrendIndicators.tsx",
-    "src/components/ViolationCommentsPanel.tsx",
     "src/components/violations/ViolationDisputeDialog.tsx",
     "src/components/ViolationsByTypeChart.tsx",
     "src/components/VirtualizedTable.tsx",
