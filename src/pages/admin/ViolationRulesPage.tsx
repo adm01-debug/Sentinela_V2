@@ -8,6 +8,7 @@ import {
   PowerOff,
   Search,
   ShieldAlert,
+  Trash2,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorEmptyState } from "@/components/EmptyStates";
@@ -269,6 +270,7 @@ export default function ViolationRulesPage() {
                             size="sm"
                             onClick={() => handleOpenEdit(rule)}
                             aria-label={`Editar ${rule.name}`}
+                            title={`Editar ${rule.name}`}
                           >
                             <Pencil className="h-4 w-4" />
                           </Button>
@@ -277,6 +279,7 @@ export default function ViolationRulesPage() {
                             size="sm"
                             onClick={() => handleToggle(rule)}
                             aria-label={`${rule.is_active ? "Desativar" : "Ativar"} ${rule.name}`}
+                            title={`${rule.is_active ? "Desativar" : "Ativar"} ${rule.name}`}
                           >
                             {rule.is_active ? (
                               <PowerOff className="h-4 w-4" />
@@ -292,8 +295,9 @@ export default function ViolationRulesPage() {
                               setIsDeleteDialogOpen(true);
                             }}
                             aria-label={`Excluir ${rule.name}`}
+                            title={`Excluir ${rule.name}`}
                           >
-                            <AlertTriangle className="text-destructive h-4 w-4" />
+                            <Trash2 className="text-destructive h-4 w-4" />
                           </Button>
                         </div>
                       </TableCell>

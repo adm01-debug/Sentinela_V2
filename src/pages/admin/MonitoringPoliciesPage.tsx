@@ -110,6 +110,7 @@ export default function MonitoringPoliciesPage() {
             <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
             <Input
               placeholder="Buscar por nome"
+              aria-label="Buscar por nome"
               className="h-9 pl-8"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
@@ -285,14 +286,14 @@ export default function MonitoringPoliciesPage() {
             </div>
 
             <div className="space-y-2">
-              <Label>Aplicacao</Label>
+              <Label htmlFor="policy-applies-to">Aplicacao</Label>
               <Select
                 value={formData.applies_to}
                 onValueChange={(value) =>
                   setFormData({ ...formData, applies_to: value as typeof formData.applies_to })
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="policy-applies-to" aria-label="Aplicação">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

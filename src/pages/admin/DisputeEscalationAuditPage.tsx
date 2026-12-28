@@ -613,7 +613,7 @@ export default function DisputeEscalationAuditPage() {
               value={severityFilter}
               onValueChange={(v) => setSeverityFilter(v as "all" | Severity)}
             >
-              <SelectTrigger className="h-8 w-40">
+              <SelectTrigger className="h-8 w-40" aria-label="Filtrar por severidade">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

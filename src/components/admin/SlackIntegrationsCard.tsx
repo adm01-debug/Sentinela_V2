@@ -300,9 +300,9 @@ export function SlackIntegrationsCard() {
             />
           </div>
           <div className="space-y-1.5">
-            <Label>Empresa</Label>
+            <Label htmlFor="slack-company">Empresa</Label>
             <Select value={companyId} onValueChange={setCompanyId}>
-              <SelectTrigger>
+              <SelectTrigger id="slack-company" aria-label="Empresa">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -316,9 +316,9 @@ export function SlackIntegrationsCard() {
             </Select>
           </div>
           <div className="space-y-1.5">
-            <Label>Severidade mínima</Label>
+            <Label htmlFor="slack-min-severity">Severidade mínima</Label>
             <Select value={minSeverity} onValueChange={(v) => setMinSeverity(v as Severity)}>
-              <SelectTrigger>
+              <SelectTrigger id="slack-min-severity" aria-label="Severidade mínima">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -418,7 +418,7 @@ export function SlackIntegrationsCard() {
                       severityMutation.mutate({ id: i.id, min_severity: v as Severity })
                     }
                   >
-                    <SelectTrigger className="w-[130px]">
+                    <SelectTrigger className="w-[130px]" aria-label="Severidade mínima">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
