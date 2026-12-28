@@ -27,10 +27,10 @@ interface UseSkipLinksReturn {
 }
 
 const DEFAULT_SKIP_LINKS: SkipLink[] = [
-  { id: "skip-main", label: "Skip to main content", target: "main-content", order: 1 },
-  { id: "skip-nav", label: "Skip to navigation", target: "main-navigation", order: 2 },
-  { id: "skip-search", label: "Skip to search", target: "search-input", order: 3 },
-  { id: "skip-footer", label: "Skip to footer", target: "footer", order: 4 },
+  { id: "skip-main", label: "Pular para o conteúdo principal", target: "main-content", order: 1 },
+  { id: "skip-nav", label: "Pular para a navegação", target: "main-navigation", order: 2 },
+  { id: "skip-search", label: "Pular para a busca", target: "search-input", order: 3 },
+  { id: "skip-footer", label: "Pular para o rodapé", target: "footer", order: 4 },
 ];
 
 export function useSkipLinks(options: UseSkipLinksOptions = {}): UseSkipLinksReturn {
@@ -71,7 +71,7 @@ export function useSkipLinks(options: UseSkipLinksOptions = {}): UseSkipLinksRet
 
           if (announceSkip && announcerRef.current) {
             const link = links.find((l) => l.target === targetId);
-            announcerRef.current.textContent = `Navigated to ${link?.label || targetId}`;
+            announcerRef.current.textContent = `Foco em ${link?.label || targetId}`;
           }
         }, focusDelay);
 

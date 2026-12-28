@@ -201,7 +201,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E128 — Guardar filtros, busca e aba no endereço das telas de violações e normas (A/M)
 - [x] E129 — Devolver o foco ao botão que abriu a janela ao fechar (M/P)
 - [ ] E130 — Ter um só atalho para o conteúdo e nomes claros nas áreas de navegação (M/P)
-- [ ] E131 — Traduzir os textos em inglês dos componentes base (fechar, paginação, atalhos) (M/P)
+- [x] E131 — Traduzir os textos em inglês dos componentes base (fechar, paginação, atalhos) (M/P)
 
 **Onda 9 — Responsivo, textos e formatos**
 
@@ -2077,7 +2077,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Textos em inglês: `rg -n 'Skip to |Navigated to|Go to (previous|next) page|>(Previous|Next|More pages|Close|More)<|Search\.\.\.|Loading settings|aria-label="(pagination|breadcrumb)"' src/components/ui src/components/skeletons src/hooks/useSkipLinks.ts | wc -l` (hoje 18, alvo 0). Na árvore de acessibilidade, o botão de fechar da janela e do painel lateral se chama "Fechar".
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: E056
-- Status: [ ]
+- Status: [x]
 
 ## Onda 9 — Responsivo, textos e formatos (14 etapas)
 
