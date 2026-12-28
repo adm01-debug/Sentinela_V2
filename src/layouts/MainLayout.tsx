@@ -15,11 +15,13 @@ import { KeyboardShortcutsProvider } from "@/components/KeyboardShortcutsProvide
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import { ServiceWorkerUpdateNotice } from "@/components/ServiceWorkerUpdateNotice";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { useOpenerTracking } from "@/hooks/useReturnFocus";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { RouteErrorBoundary } from "@/components/layout/RouteErrorBoundary";
 
 export const MainLayout = () => {
   useDocumentTitle();
+  useOpenerTracking();
   const { sidebarCollapsed } = useUIStore();
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
