@@ -102,7 +102,9 @@
     "themeDark": "Escuro",
     "themeSystem": "Sistema",
     "notifications": "Notificações",
+    "notificationsWithCount": "Notificações, {{count}} não lidas",
     "userMenu": "Menu do usuário",
+    "userMenuWithInitials": "Menu do usuário, {{initials}}",
     "myProfile": "Meu Perfil",
     "help": "Ajuda e feedback",
     "helpCenter": "Central de ajuda",
@@ -189,7 +191,8 @@
   "a11y": {
     "skipToContent": "Pular para o conteúdo principal",
     "skipToNav": "Pular para a navegação",
-    "a11yLinksLabel": "Links de acessibilidade"
+    "a11yLinksLabel": "Links de acessibilidade",
+    "bottomNavLabel": "Atalhos"
   },
   "feedback": {
     "title": "Enviar feedback",

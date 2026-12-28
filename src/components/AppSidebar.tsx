@@ -384,9 +384,12 @@ export const AppSidebar = memo(function AppSidebar({
                   {/* ── Section Header ── */}
                   {!collapsed ? (
                     <button
+                      type="button"
                       onClick={() => toggleSection(section.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={isOpen ? `sidebar-section-${section.id}` : undefined}
                       className={cn(
-                        "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-[10px] font-semibold tracking-[0.08em] uppercase transition-colors",
+                        "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs font-semibold tracking-[0.08em] uppercase transition-colors",
                         hasActiveItem
                           ? "text-[hsl(var(--sidebar-primary))]"
                           : "text-[hsl(var(--sidebar-group-label))] hover:text-[hsl(var(--sidebar-foreground))]"
@@ -410,6 +413,7 @@ export const AppSidebar = memo(function AppSidebar({
                   <AnimatePresence initial={false}>
                     {(isOpen || collapsed) && (
                       <motion.div
+                        id={`sidebar-section-${section.id}`}
                         initial={collapsed ? false : { height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}

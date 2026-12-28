@@ -200,7 +200,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E127 — Guardar busca, filtros e abas no endereço das telas de pessoas (A/M)
 - [ ] E128 — Guardar filtros, busca e aba no endereço das telas de violações e normas (A/M)
 - [x] E129 — Devolver o foco ao botão que abriu a janela ao fechar (M/P)
-- [ ] E130 — Ter um só atalho para o conteúdo e nomes claros nas áreas de navegação (M/P)
+- [x] E130 — Ter um só atalho para o conteúdo e nomes claros nas áreas de navegação (M/P)
 - [x] E131 — Traduzir os textos em inglês dos componentes base (fechar, paginação, atalhos) (M/P)
 
 **Onda 9 — Responsivo, textos e formatos**
@@ -2063,7 +2063,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Link e área repetidos: `rg -n '<nav id="main-nav"|Pular para o conte' src/layouts/MainLayout.tsx index.html | wc -l` (hoje 2, alvo 0). Nomes sem o texto visível: `rg -n 'aria-label=\{t\("header.(notifications|userMenu)"\)\}' src/components/Header.tsx | wc -l` (hoje 2, alvo 0). Seções sem estado: `rg --files-without-match 'aria-expanded' src/components/AppSidebar.tsx | wc -l` (hoje 1, alvo 0). Barra de baixo sem nome: `rg --files-without-match 'aria-label' src/components/layout/BottomNav.tsx | wc -l` (hoje 1, alvo 0). Rótulo de seção em 10 px: `rg -n 'text-\[10px\] font-semibold tracking' src/components/AppSidebar.tsx | wc -l` (hoje 1, alvo 0). Na tela: o primeiro Tab mostra um só link para o conteúdo, e o axe não aponta landmark-unique nem label-content-name-mismatch no topo.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E131 — Traduzir os textos em inglês dos componentes base (fechar, paginação, atalhos)
 

@@ -281,7 +281,11 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
               variant="ghost"
               size="icon"
               className="relative h-8 w-8 shrink-0"
-              aria-label={t("header.notifications")}
+              aria-label={
+                unreadCount > 0
+                  ? t("header.notificationsWithCount", { count: unreadCount })
+                  : t("header.notifications")
+              }
             >
               <Bell className="h-3.5 w-3.5" />
               {unreadCount > 0 && (
@@ -371,7 +375,7 @@ export const Header = memo(function Header({ onMenuClick, onCommandPaletteOpen }
             <Button
               variant="ghost"
               className="relative h-8 w-8 rounded-full p-0"
-              aria-label={t("header.userMenu")}
+              aria-label={t("header.userMenuWithInitials", { initials })}
             >
               <Avatar className="ring-primary/10 hover:ring-primary/30 h-7 w-7 ring-2 transition-shadow">
                 <AvatarImage src={user?.avatar || ""} alt={displayName} />
