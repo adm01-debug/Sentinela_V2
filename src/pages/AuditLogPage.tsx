@@ -21,6 +21,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { AuditTrailPanel } from "@/components/audit/AuditTrailPanel";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getErrorMessage } from "@/utils/error";
+import { label, AUDIT_EVENT } from "@/constants/labels";
 
 interface AuditEvent {
   id: string;
@@ -238,7 +239,7 @@ export default function AuditLogPage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge variant={event.source === "security" ? "destructive" : "outline"}>
-                            {event.type}
+                            {label(AUDIT_EVENT, event.type)}
                           </Badge>
                           {event.ip && (
                             <span className="text-muted-foreground text-xs">IP: {event.ip}</span>

@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { supabase } from "@/integrations/supabase/client";
+import { label, REPORT_TYPE } from "@/constants/labels";
 
 interface VerificationResponse {
   found: boolean;
@@ -228,7 +229,7 @@ export default function VerifyReportPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Tipo:</span>
-              <span>{row.report_type}</span>
+              <span>{label(REPORT_TYPE, row.report_type)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Eventos:</span>

@@ -70,6 +70,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useDevicesPage } from "@/hooks/useDevicesPage";
 import { useChartColors } from "@/hooks/useChartColors";
+import { label, DEVICE_TYPE } from "@/constants/labels";
 
 const typeIcons: Record<string, React.ReactNode> = {
   desktop: <Monitor className="h-5 w-5" />,
@@ -525,7 +526,7 @@ export default function DevicesPage() {
                 </div>
                 <div>
                   <span className="text-muted-foreground text-sm">Tipo</span>
-                  <p className="capitalize">{selectedDevice.device_type}</p>
+                  <p>{label(DEVICE_TYPE, selectedDevice.device_type)}</p>
                 </div>
                 <div>
                   <span className="text-muted-foreground text-sm">Sistema</span>

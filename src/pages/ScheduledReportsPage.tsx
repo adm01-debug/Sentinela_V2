@@ -35,6 +35,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useScheduledReportsPage, REPORT_TYPES } from "@/hooks/useScheduledReportsPage";
+import { label, REPORT_STATUS } from "@/constants/labels";
 
 const scheduleLabels: Record<string, string> = {
   daily: "Diário",
@@ -303,7 +304,7 @@ export default function ScheduledReportsPage() {
                     )}
                   </div>
                   <Badge variant={execution.status === "success" ? "secondary" : "destructive"}>
-                    {execution.status === "success" ? "Sucesso" : execution.status}
+                    {label(REPORT_STATUS, execution.status)}
                   </Badge>
                 </CardContent>
               </Card>

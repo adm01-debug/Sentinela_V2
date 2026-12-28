@@ -19,6 +19,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useCalendar } from "@/hooks/useCalendar";
 import { supabase } from "@/integrations/supabase/client";
+import { ATTENDANCE_STATUS } from "@/constants/labels";
 
 interface AttendanceRecord {
   id: string;
@@ -37,14 +38,6 @@ const STATUS_COLORS: Record<string, string> = {
   late: "bg-yellow-500/10 text-yellow-700 border-yellow-500/20",
   partial: "bg-yellow-500/10 text-yellow-700 border-yellow-500/20",
   holiday: "bg-blue-500/10 text-blue-700 border-blue-500/20",
-};
-
-const STATUS_LABELS: Record<string, string> = {
-  present: "Presente",
-  absent: "Ausente",
-  late: "Atrasado",
-  partial: "Parcial",
-  holiday: "Feriado",
 };
 
 export default function CalendarPage() {
@@ -204,7 +197,7 @@ export default function CalendarPage() {
                         </span>
                         {dominant && (
                           <span className="block text-center text-[10px] leading-tight">
-                            {STATUS_LABELS[dominant] ?? dominant}
+                            {ATTENDANCE_STATUS[dominant] ?? "Outro"}
                             {dayRecords.length > 1 && ` ×${dayRecords.length}`}
                           </span>
                         )}
@@ -240,7 +233,7 @@ export default function CalendarPage() {
                     variant="outline"
                     className={`text-[10px] ${STATUS_COLORS[r.status] ?? ""}`}
                   >
-                    {STATUS_LABELS[r.status] ?? r.status}
+                    {ATTENDANCE_STATUS[r.status] ?? "Outro"}
                   </Badge>
                 </div>
               </div>

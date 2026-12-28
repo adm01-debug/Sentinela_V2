@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/Skeleton";
 import { useReport } from "@/hooks/useReports";
 import { exportAnalysisReportPdf } from "@/utils/analysisReportPdf";
+import { label, REPORT_STATUS, REPORT_TYPE } from "@/constants/labels";
 
 interface ReportData {
   id: string;
@@ -54,12 +55,12 @@ export default function ReportDetailPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={r.name || r.report_type || "Relatório"}
+        title={r.name || label(REPORT_TYPE, r.report_type)}
         showBackButton
         actions={
           <div className="flex items-center gap-2">
             <Badge variant={r.status === "completed" ? "default" : "secondary"}>
-              {r.status || "pending"}
+              {label(REPORT_STATUS, r.status)}
             </Badge>
             <Button className="h-9 gap-2" onClick={() => exportAnalysisReportPdf(r)}>
               <Download className="h-4 w-4" />
@@ -76,7 +77,7 @@ export default function ReportDetailPage() {
               <FileText className="h-4 w-4" />
               <span>Tipo</span>
             </div>
-            <p className="mt-2 font-medium">{r.type || r.report_type}</p>
+            <p className="mt-2 font-medium">{label(REPORT_TYPE, r.type || r.report_type)}</p>
           </CardContent>
         </Card>
         <Card>

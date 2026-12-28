@@ -45,6 +45,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { ListSkeleton } from "@/components/skeletons";
+import { label, PROJECT_STATUS, TASK_PRIORITY } from "@/constants/labels";
 
 const statusColors: Record<string, string> = {
   active: "bg-success/10 text-success",
@@ -413,7 +414,7 @@ function ProjectsPage() {
                           )}
                           <div className="mt-2 flex items-center gap-2">
                             <Badge className={`text-[10px] ${statusColors[project.status] || ""}`}>
-                              {project.status}
+                              {label(PROJECT_STATUS, project.status)}
                             </Badge>
                             <span className="text-muted-foreground flex items-center gap-1 text-xs">
                               <Clock className="h-3 w-3" /> {hours}h{" "}
@@ -595,7 +596,7 @@ function ProjectsPage() {
                                 <Badge
                                   className={`text-[10px] ${priorityColors[task.priority] || ""}`}
                                 >
-                                  {task.priority}
+                                  {label(TASK_PRIORITY, task.priority)}
                                 </Badge>
                                 {task.estimated_hours && (
                                   <span className="text-muted-foreground text-xs">
