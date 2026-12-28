@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
@@ -23,6 +23,10 @@ function Gatilho({ abrir, rotulo }: { abrir: (open: boolean) => void; rotulo: st
 }
 
 describe("foco devolvido ao botão que abriu a janela", () => {
+  afterEach(() => {
+    document.body.focus();
+  });
+
   it("volta ao gatilho ao fechar o Dialog com Esc", async () => {
     const user = userEvent.setup();
     function Tela() {
