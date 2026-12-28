@@ -28,6 +28,15 @@ import { ErrorEmptyState } from "@/components/EmptyStates";
 import { useExport } from "@/hooks/useExport";
 import { useToast } from "@/hooks/use-toast";
 import { ROUTES, generateRoute } from "@/constants/routes";
+import { label, ROLE } from "@/constants/labels";
+
+const roleNameOf = (user: { role?: unknown }) => {
+  const papel = user.role;
+  if (papel && typeof papel === "object") {
+    return String((papel as { name?: string }).name || "");
+  }
+  return String(papel || "");
+};
 
 export default function UsersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -132,11 +141,7 @@ export default function UsersPage() {
                 </div>
               </Link>
               <div className="flex items-center gap-4">
-                <Badge>
-                  {typeof user.role === "object"
-                    ? String((user.role as { name?: string })?.name || "")
-                    : String(user.role || "")}
-                </Badge>
+                <Badge>{label(ROLE, roleNameOf(user))}</Badge>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon">

@@ -31,6 +31,7 @@ import {
   useRegisterDrill,
   type DrObjective,
 } from "@/hooks/useDisasterRecovery";
+import { label, DRILL_KIND } from "@/constants/labels";
 
 const TOM_BADGE: Record<
   DrObjective["conformance"],
@@ -427,7 +428,7 @@ export default function DisasterRecoveryPage() {
                   <TableRow key={d.id}>
                     <TableCell>{dataHora(d.started_at)}</TableCell>
                     <TableCell>{d.service}</TableCell>
-                    <TableCell>{d.kind}</TableCell>
+                    <TableCell>{label(DRILL_KIND, d.kind)}</TableCell>
                     <TableCell>{minutos(d.rto_minutes)}</TableCell>
                     <TableCell>{minutos(d.rpo_minutes)}</TableCell>
                     <TableCell>

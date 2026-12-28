@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { useDashboardLayout, DashboardWidget } from '@/hooks/useDashboardLayout';
 import { cn } from '@/lib/utils';
+import { label, DASHBOARD_WIDGET_TYPE } from "@/constants/labels";
 
 const widgetIcons: Record<DashboardWidget['type'], string> = {
   stats: '📊',
@@ -99,7 +100,7 @@ export function DashboardCustomizer() {
                   <span className="font-medium truncate">{widget.title}</span>
                 </div>
                 <Badge variant="outline" className="text-xs mt-1">
-                  {widget.type}
+                  {label(DASHBOARD_WIDGET_TYPE, widget.type)}
                 </Badge>
               </div>
 

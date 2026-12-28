@@ -27,6 +27,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { label, REPORT_TYPE } from "@/constants/labels";
 
 export default function CustomReportsPage() {
   const { toast } = useToast();
@@ -103,13 +104,13 @@ export default function CustomReportsPage() {
             <Card key={r.id}>
               <CardContent className="flex items-center justify-between p-4">
                 <div>
-                  <p className="font-medium">{r.report_type}</p>
+                  <p className="font-medium">{label(REPORT_TYPE, r.report_type)}</p>
                   <p className="text-muted-foreground text-sm">
                     {r.summary?.slice(0, 100) || "Sem resumo"}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Badge variant="outline">{r.report_type}</Badge>
+                  <Badge variant="outline">{label(REPORT_TYPE, r.report_type)}</Badge>
                   {r.risk_score != null && (
                     <Badge variant={r.risk_score > 70 ? "destructive" : "default"}>
                       Score: {r.risk_score}

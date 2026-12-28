@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
+import { label, MESSAGE_STATUS } from "@/constants/labels";
 
 const STATUS_LABEL: Record<string, string> = {
   approved: "Aprovado",
@@ -392,7 +393,7 @@ export default function WhatsAppIntegrationPage() {
                     </p>
                   </div>
                   <Badge variant={m.status === "failed" ? "destructive" : "default"}>
-                    {m.status}
+                    {label(MESSAGE_STATUS, m.status)}
                   </Badge>
                 </div>
               ))}

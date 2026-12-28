@@ -17,6 +17,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useDeleteEmployee } from "@/hooks/useEmployees";
+import { label, EMPLOYEE_STATUS } from "@/constants/labels";
 
 interface Props {
   employee: EmployeeWithDetails;
@@ -65,7 +66,7 @@ export const EmployeeHeader = ({ employee }: Props) => {
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold">{displayName}</h1>
             <Badge variant={employee.status === "active" ? "default" : "secondary"}>
-              {employee.status}
+              {label(EMPLOYEE_STATUS, employee.status)}
             </Badge>
           </div>
           <p className="text-muted-foreground">

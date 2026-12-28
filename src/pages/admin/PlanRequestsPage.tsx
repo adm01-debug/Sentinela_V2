@@ -28,6 +28,7 @@ import {
   useAdminPlanChangeRequests,
   useReviewPlanChangeRequest,
 } from "@/hooks/usePlanChangeRequests";
+import { label, PLAN } from "@/constants/labels";
 
 type StatusFilter = "all" | PlanRequestStatus;
 
@@ -142,8 +143,10 @@ export default function PlanRequestsPage() {
                         <TableCell className="text-sm whitespace-nowrap">
                           {new Date(r.created_at).toLocaleString("pt-BR")}
                         </TableCell>
-                        <TableCell className="capitalize">{r.current_plan ?? "—"}</TableCell>
-                        <TableCell className="font-medium capitalize">{r.requested_plan}</TableCell>
+                        <TableCell>{r.current_plan ? label(PLAN, r.current_plan) : "—"}</TableCell>
+                        <TableCell className="font-medium">
+                          {label(PLAN, r.requested_plan)}
+                        </TableCell>
                         <TableCell>
                           <Badge variant={STATUS_BADGE[r.status]}>
                             {PLAN_REQUEST_STATUS_LABEL[r.status]}
@@ -158,7 +161,7 @@ export default function PlanRequestsPage() {
                               onChange={(e) =>
                                 setNotesById((prev) => ({ ...prev, [r.id]: e.target.value }))
                               }
-                              aria-label={`Observação da solicitação de ${r.requested_plan}`}
+                              aria-label={`Observação da solicitação de ${label(PLAN, r.requested_plan)}`}
                             />
                           ) : (
                             <span className="text-muted-foreground text-sm">

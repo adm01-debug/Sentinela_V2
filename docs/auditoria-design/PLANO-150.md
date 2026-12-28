@@ -208,7 +208,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E132 — Traduzir filtros, tabela e gráfico da tela Atividades (A/P)
 - [x] E133 — Traduzir filtros, selo, botão e data da lista de Alertas (A/P)
 - [x] E134 — Mostrar severidade, status e tipo das violações em português (A/M)
-- [ ] E135 — Mostrar status, plano, papel, permissão e tipo em português nas demais telas (A/M)
+- [x] E135 — Mostrar status, plano, papel, permissão e tipo em português nas demais telas (A/M)
 - [ ] E136 — Pôr acentos nas telas de Violações, Regras, Políticas, DLP, Perícia, EDR, Coaching e Sentimento (A/M)
 - [ ] E137 — Pôr acentos nas telas de LGPD, normas, retenção e ciência das políticas (A/M)
 - [ ] E138 — Pôr acentos em Ajuda, Papéis, conta, painel, métricas e relatórios (A/M)
@@ -2135,7 +2135,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -nP '(?<!=)\{(widget\.type|d\.kind|r\.current_plan \?\? "—"|(r|pendingRequest)\.requested_plan|r\.report_type|r\.status \|\| .pending.|r\.type \|\| r\.report_type|subscription\.plan|m\.status|employee\.status|selectedDevice\.device_type|project\.status|task\.priority|module|perm\.action|role|row\.report_type|event\.type)\}|\{credential\.device_type|: execution\.status\}|\(user\.role \|\||\?\? (dominant|r\.status)\}|<code>user_|· \$\{row\.event_type|Tipo: r\.report_type|r(eport)?\.name \|\| r(eport)?\.report_type' src/components/DashboardCustomizer.tsx src/components/EmployeeHeader.tsx src/components/geofence/GeofencePositionCheck.tsx src/components/security/WebAuthnSettings.tsx src/pages/admin/DisasterRecoveryPage.tsx src/pages/admin/PlanRequestsPage.tsx src/pages/CustomReportsPage.tsx src/pages/ReportDetailPage.tsx src/pages/ReportsPage.tsx src/pages/BillingSettingsPage.tsx src/pages/WhatsAppIntegrationPage.tsx src/pages/DevicesPage.tsx src/pages/ProjectsPage.tsx src/pages/CalendarPage.tsx src/pages/UsersPage.tsx src/pages/UserDetailPage.tsx src/pages/RolesPage.tsx src/pages/VerifyReportPage.tsx src/pages/ScheduledReportsPage.tsx src/pages/AuditLogPage.tsx | wc -l` → 0 (hoje 35). Em /projects, /calendar, /admin/users, /admin/roles e /reports nenhum status, papel ou tipo aparece em inglês ou com sublinhado; um valor novo do banco aparece como "Outro".
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E134
-- Status: [ ]
+- Status: [x]
 
 ### E136 — Pôr acentos nas telas de Violações, Regras, Políticas, DLP, Perícia, EDR, Coaching e Sentimento
 

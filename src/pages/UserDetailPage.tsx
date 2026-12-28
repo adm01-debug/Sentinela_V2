@@ -17,6 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useUserDetail } from "@/hooks/useUsers";
 import { ROUTES } from "@/constants/routes";
+import { label, ROLE } from "@/constants/labels";
 
 const formatDate = (iso: string) => {
   const date = new Date(iso);
@@ -90,16 +91,16 @@ export default function UserDetailPage() {
                 {user.roles.length ? (
                   <div className="flex flex-wrap gap-2">
                     {user.roles.map((role) => (
-                      <Badge key={role}>{role}</Badge>
+                      <Badge key={role}>{label(ROLE, role)}</Badge>
                     ))}
                   </div>
                 ) : (
                   <p className="text-muted-foreground text-sm">
-                    Sem papel em <code>user_roles</code> - o usuario nao passa nos guards de admin.
+                    Sem papel atribuído - o usuário não passa nas verificações de administrador.
                   </p>
                 )}
                 <p className="text-muted-foreground text-xs">
-                  O papel vem de <code>user_roles</code>, a mesma tabela lida pelo AuthProvider.
+                  O papel vem do cadastro de permissões, a mesma fonte usada pelo sistema ao entrar.
                 </p>
               </CardContent>
             </Card>
@@ -123,7 +124,7 @@ export default function UserDetailPage() {
                   </ul>
                 ) : (
                   <p className="text-muted-foreground text-sm">
-                    Nenhuma empresa vinculada em <code>user_companies</code>.
+                    Nenhuma empresa vinculada a este usuário.
                   </p>
                 )}
               </CardContent>

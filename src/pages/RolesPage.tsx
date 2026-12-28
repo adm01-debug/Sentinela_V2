@@ -37,6 +37,7 @@ import {
   useDeleteRole,
   type RoleWithPermissions,
 } from "@/hooks/useGranularPermissions";
+import { label, PERMISSION_MODULE, PERMISSION_ACTION } from "@/constants/labels";
 
 /**
  * Matriz de permissoes por role. Leitura para qualquer usuario com acesso a
@@ -191,20 +192,20 @@ export default function RolesPage() {
                       {role.name}
                     </CardTitle>
                     <div className="flex shrink-0 items-center gap-1.5">
-                      <Badge variant="outline">{role.permissions.length} permissoes</Badge>
+                      <Badge variant="outline">{role.permissions.length} permissões</Badge>
                       <Badge variant="secondary" className="gap-1">
                         <Users className="h-3 w-3" />
                         {role.userCount}
                       </Badge>
                     </div>
                   </div>
-                  <CardDescription>{role.description ?? "Sem descricao"}</CardDescription>
+                  <CardDescription>{role.description ?? "Sem descrição"}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {role.is_system && (
                     <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
                       <Lock className="h-3 w-3" />
-                      Funcao do sistema
+                      Função do sistema
                     </div>
                   )}
 
@@ -213,7 +214,7 @@ export default function RolesPage() {
                       {modules.map((module) => (
                         <div key={module}>
                           <p className="text-muted-foreground mb-1 text-xs font-medium uppercase">
-                            {module}
+                            {label(PERMISSION_MODULE, module)}
                           </p>
                           <div className="grid grid-cols-1 gap-1">
                             {permissionsByModule[module].map((perm) => (
@@ -225,7 +226,7 @@ export default function RolesPage() {
                                   checked={draft.has(perm.id)}
                                   onCheckedChange={() => togglePermission(perm.id)}
                                 />
-                                <span>{perm.action}</span>
+                                <span>{label(PERMISSION_ACTION, perm.action)}</span>
                               </label>
                             ))}
                           </div>

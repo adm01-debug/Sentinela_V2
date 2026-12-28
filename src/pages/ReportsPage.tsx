@@ -25,6 +25,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { XlsxExportButton } from "@/components/exports/XlsxExportButton";
 import { ReportRunsPanel } from "@/components/reports/ReportRunsPanel";
+import { label, REPORT_TYPE, REPORT_STATUS } from "@/constants/labels";
 
 interface ReportItem {
   id: string;
@@ -86,9 +87,9 @@ export const ReportsPage = () => {
                 {
                   name: "Relatórios",
                   rows: reports.map((r) => ({
-                    Nome: r.name || r.report_type || "Sem título",
-                    Tipo: r.report_type ?? "",
-                    Status: STATUS_LABEL[r.status ?? "pending"] ?? r.status ?? "",
+                    Nome: r.name || label(REPORT_TYPE, r.report_type),
+                    Tipo: label(REPORT_TYPE, r.report_type),
+                    Status: STATUS_LABEL[r.status ?? "pending"] ?? label(REPORT_STATUS, r.status),
                     "Criado em": fmtData(r.created_at),
                   })),
                 },
@@ -145,8 +146,7 @@ export const ReportsPage = () => {
               <TableBody>
                 {pageRows.map((report) => {
                   const status = report.status || "pending";
-                  const nome =
-                    report.name || report.report_type || "Relat\u00f3rio sem t\u00edtulo";
+                  const nome = report.name || label(REPORT_TYPE, report.report_type);
                   return (
                     <TableRow
                       key={report.id}

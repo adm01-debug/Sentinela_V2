@@ -42,6 +42,7 @@ import {
 } from 'lucide-react';
 import { formatDistanceToNow, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { label, DEVICE_TYPE } from "@/constants/labels";
 
 type DeviceKind = 'ios' | 'android' | 'macos' | 'windows' | 'linux' | 'unknown';
 
@@ -85,17 +86,18 @@ const PasskeyItem = React.memo(function PasskeyItem({ credential, onDelete, onRe
   const createdAt = safeDate(credential.created_at);
   const lastUsedAt = safeDate(credential.last_used_at);
   const displayName = credential.friendly_name || 'Passkey';
+  const credentialType = credential.device_type;
 
   return (
     <>
       <li className="flex items-start gap-4 p-4 border rounded-lg">
         <div className="p-2 rounded-full bg-primary/10 text-primary" aria-hidden="true">
-          <DeviceIcon type={credential.device_type} />
+          <DeviceIcon type={credentialType} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <p className="font-medium truncate">{displayName}</p>
-            <Badge variant="outline">{credential.device_type || 'Desconhecido'}</Badge>
+            <Badge variant="outline">{label(DEVICE_TYPE, credential.device_type)}</Badge>
           </div>
           {createdAt && (
             <p className="text-sm text-muted-foreground">
