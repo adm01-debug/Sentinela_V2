@@ -73,7 +73,10 @@ const initialDeviceData: DeviceFormData = {
 
 export function useEmployeesPage() {
   const employeesQuery = useEmployees();
-  const employees = (employeesQuery.data as EmployeeWithDetails[]) || [];
+  const employees = useMemo(
+    () => (employeesQuery.data as EmployeeWithDetails[]) || [],
+    [employeesQuery.data]
+  );
   const loading = employeesQuery.isLoading;
   const isError = employeesQuery.isError;
   const refetch = employeesQuery.refetch;
@@ -84,10 +87,19 @@ export function useEmployeesPage() {
   const assignDeviceMutation = useAssignDevice();
   const unassignDeviceMutation = useUnassignDevice();
 
-  const createEmployee = async (data: EmployeeCreateInput) => createMutation.mutateAsync(data);
-  const updateEmployee = async (id: string, data: Partial<EmployeeUpdateInput>) =>
-    updateMutation.mutateAsync({ id, data: data as EmployeeUpdateInput });
-  const deleteEmployee = async (id: string) => deleteMutation.mutateAsync(id);
+  const createEmployee = useCallback(
+    async (data: EmployeeCreateInput) => createMutation.mutateAsync(data),
+    [createMutation]
+  );
+  const updateEmployee = useCallback(
+    async (id: string, data: Partial<EmployeeUpdateInput>) =>
+      updateMutation.mutateAsync({ id, data: data as EmployeeUpdateInput }),
+    [updateMutation]
+  );
+  const deleteEmployee = useCallback(
+    async (id: string) => deleteMutation.mutateAsync(id),
+    [deleteMutation]
+  );
 
   const teamsQuery = useTeams();
   const teams = teamsQuery.data || [];

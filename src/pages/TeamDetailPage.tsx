@@ -197,7 +197,7 @@ export default function TeamDetailPage() {
                 }}
               />
             ) : (
-              <ul className="divide-border divide-y" role="list">
+              <ul className="divide-border divide-y">
                 {filteredMembers.map((m) => (
                   <li key={m.id} className="flex items-center gap-3 py-3">
                     <Avatar className="h-9 w-9">
@@ -275,7 +275,7 @@ export default function TeamDetailPage() {
                     Nenhum funcionário disponível.
                   </p>
                 ) : (
-                  <ul className="divide-border divide-y" role="list">
+                  <ul className="divide-border divide-y">
                     {filteredAvailable.map((emp) => (
                       <li key={emp.id} className="flex items-center gap-3 p-3">
                         <Avatar className="h-8 w-8">
