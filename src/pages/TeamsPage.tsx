@@ -1,8 +1,9 @@
-import { PageTransition } from "@/components/PageTransition";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Plus, Search, Users, MoreVertical, Edit, Trash2, AlertCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { PageTransition } from "@/components/PageTransition";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -32,7 +33,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useTeams, useCreateTeam, useUpdateTeam, useDeleteTeam } from "@/hooks/useTeams";
 import { useChartColors } from "@/hooks/useChartColors";
-import { useTranslation } from "react-i18next";
 import { BaseBarChart } from "@/components/charts";
 import { NoDataEmptyState, NoResultsEmptyState } from "@/components/EmptyStates";
 import { generateRoute } from "@/constants/routes";
