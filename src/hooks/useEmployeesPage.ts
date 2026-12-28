@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import {
   useEmployees,
@@ -72,7 +73,10 @@ const initialDeviceData: DeviceFormData = {
 
 export function useEmployeesPage() {
   const employeesQuery = useEmployees();
-  const employees = (employeesQuery.data as EmployeeWithDetails[]) || [];
+  const employees = useMemo(
+    () => (employeesQuery.data as EmployeeWithDetails[]) || [],
+    [employeesQuery.data]
+  );
   const loading = employeesQuery.isLoading;
   const isError = employeesQuery.isError;
   const refetch = employeesQuery.refetch;
@@ -83,20 +87,47 @@ export function useEmployeesPage() {
   const assignDeviceMutation = useAssignDevice();
   const unassignDeviceMutation = useUnassignDevice();
 
-  const createEmployee = async (data: EmployeeCreateInput) => createMutation.mutateAsync(data);
-  const updateEmployee = async (id: string, data: Partial<EmployeeUpdateInput>) =>
-    updateMutation.mutateAsync({ id, data: data as EmployeeUpdateInput });
-  const deleteEmployee = async (id: string) => deleteMutation.mutateAsync(id);
+  const createEmployee = useCallback(
+    async (data: EmployeeCreateInput) => createMutation.mutateAsync(data),
+    [createMutation]
+  );
+  const updateEmployee = useCallback(
+    async (id: string, data: Partial<EmployeeUpdateInput>) =>
+      updateMutation.mutateAsync({ id, data: data as EmployeeUpdateInput }),
+    [updateMutation]
+  );
+  const deleteEmployee = useCallback(
+    async (id: string) => deleteMutation.mutateAsync(id),
+    [deleteMutation]
+  );
 
   const teamsQuery = useTeams();
   const teams = teamsQuery.data || [];
 
-  // Filters
-  const [filters, setFilters] = useState<EmployeeFilters>({
-    searchTerm: "",
-    statusFilter: "all",
-    teamFilter: "all",
-  });
+  // Filters vivem no endereco para sobreviver ao voltar da ficha
+  const [searchParams, setSearchParams] = useSearchParams();
+  const filters: EmployeeFilters = useMemo(
+    () => ({
+      searchTerm: searchParams.get("q") ?? "",
+      statusFilter: searchParams.get("status") ?? "all",
+      teamFilter: searchParams.get("equipe") ?? "all",
+    }),
+    [searchParams]
+  );
+  const setFilterParam = useCallback(
+    (key: string, value: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value || value === "all") next.delete(key);
+          else next.set(key, value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
 
   // Dialog states
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -149,21 +180,33 @@ export function useEmployeesPage() {
   );
 
   // Filter handlers
-  const setSearchTerm = useCallback((value: string) => {
-    setFilters((prev) => ({ ...prev, searchTerm: value }));
-  }, []);
+  const setSearchTerm = useCallback(
+    (value: string) => setFilterParam("q", value),
+    [setFilterParam]
+  );
 
-  const setStatusFilter = useCallback((value: string) => {
-    setFilters((prev) => ({ ...prev, statusFilter: value }));
-  }, []);
+  const setStatusFilter = useCallback(
+    (value: string) => setFilterParam("status", value),
+    [setFilterParam]
+  );
 
-  const setTeamFilter = useCallback((value: string) => {
-    setFilters((prev) => ({ ...prev, teamFilter: value }));
-  }, []);
+  const setTeamFilter = useCallback(
+    (value: string) => setFilterParam("equipe", value),
+    [setFilterParam]
+  );
 
   const clearFilters = useCallback(() => {
-    setFilters({ searchTerm: "", statusFilter: "all", teamFilter: "all" });
-  }, []);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("q");
+        next.delete("status");
+        next.delete("equipe");
+        return next;
+      },
+      { replace: true }
+    );
+  }, [setSearchParams]);
 
   // Form handlers
   const resetForm = useCallback(() => {

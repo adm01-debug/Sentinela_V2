@@ -1,7 +1,6 @@
 {
   "schemaVersion": 1,
   "files": [
-    "src/components/Cards/StatsCard.tsx",
     "src/components/auth/index.ts",
     "src/components/charts/charts.types.ts",
     "src/components/dashboard/DashboardSkeleton.tsx",

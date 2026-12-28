@@ -197,7 +197,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E124 — Abrir o detalhe pela linha em Alertas e em Violações (A/P)
 - [ ] E125 — Usar um nome só por tela no menu, na trilha, no título, na busca e na aba (A/G)
 - [x] E126 — Dar nome aos filtros e botões só de ícone em violações, alertas e Slack (A/M)
-- [ ] E127 — Guardar busca, filtros e abas no endereço das telas de pessoas (A/M)
+- [x] E127 — Guardar busca, filtros e abas no endereço das telas de pessoas (A/M)
 - [ ] E128 — Guardar filtros, busca e aba no endereço das telas de violações e normas (A/M)
 - [ ] E129 — Devolver o foco ao botão que abriu a janela ao fechar (M/P)
 - [ ] E130 — Ter um só atalho para o conteúdo e nomes claros nas áreas de navegação (M/P)
@@ -2020,7 +2020,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Arquivos que não leem o endereço: `rg --files-without-match "useSearchParams" src/hooks/useEmployeesPage.ts src/pages/EmployeeDetailPage.tsx src/pages/UsersPage.tsx src/pages/TeamsPage.tsx src/pages/TeamDetailPage.tsx src/pages/DepartmentsPage.tsx src/pages/OrgChartPage.tsx src/pages/GamificationPage.tsx src/hooks/useGamificationPage.ts | wc -l` (hoje 9, alvo 0). Na tela: filtrar Funcionários por equipe, abrir uma ficha e voltar mantém o filtro; recarregar a ficha na aba Forense abre na mesma aba.
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E128 — Guardar filtros, busca e aba no endereço das telas de violações e normas
 

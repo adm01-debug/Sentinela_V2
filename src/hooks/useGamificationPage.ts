@@ -1,4 +1,5 @@
-import { useState, useMemo, useCallback } from "react";
+import { useMemo, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -26,7 +27,23 @@ interface Achievement {
 export function useGamificationPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [period, setPeriod] = useState<"week" | "month" | "all">("month");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const periodoParam = searchParams.get("periodo");
+  const period: "week" | "month" | "all" =
+    periodoParam === "week" || periodoParam === "all" ? periodoParam : "month";
+  const setPeriod = useCallback(
+    (p: "week" | "month" | "all") =>
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (p === "month") next.delete("periodo");
+          else next.set("periodo", p);
+          return next;
+        },
+        { replace: true }
+      ),
+    [setSearchParams]
+  );
 
   const leaderboardQuery = useQuery({
     queryKey: queryKeys.gamification.leaderboard(period),
@@ -140,7 +157,7 @@ export function useGamificationPage() {
     isLoading: leaderboardQuery.isLoading,
     isError: leaderboardQuery.isError,
     refetch: leaderboardQuery.refetch,
-    handlePeriodChange: useCallback((p: "week" | "month" | "all") => setPeriod(p), []),
+    handlePeriodChange: useCallback((p: "week" | "month" | "all") => setPeriod(p), [setPeriod]),
     handleAwardPoints: useCallback(
       (employeeId: string, points: number) => awardPointsMutation.mutate({ employeeId, points }),
       [awardPointsMutation]

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Tree, TreeNode } from "react-organizational-chart";
 import { Building2, Users, User, ZoomIn, ZoomOut, Search, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -56,7 +56,8 @@ function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) {
   );
 }
 
-type Empresa = { id?: string; name?: string };
+// `companies.id` e `companies.name` sao NOT NULL, entao o tipo nao pode ser opcional.
+type Empresa = { id: string; name: string };
 type Depto = { id: string; name: string | null };
 type Equipe = { id: string; name: string | null; company_id: string | null };
 type Funcionario = {
@@ -110,7 +111,7 @@ function montarArvore(dados: DadosOrganograma): Node | null {
   for (const t of dados.teams ?? []) {
     teamNodes.set(t.id, {
       id: t.id,
-      name: t.name,
+      name: t.name || "Equipe sem nome",
       type: "team",
       route: `/admin/teams/${t.id}`,
       children: [],
@@ -187,7 +188,18 @@ export default function OrgChartPage() {
   const nav = useNavigate();
   const [tree, setTree] = useState<Node | null>(null);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("q") ?? "";
+  const setSearch = (value: string) =>
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value) next.delete("q");
+        else next.set("q", value);
+        return next;
+      },
+      { replace: true }
+    );
   const [zoom, setZoom] = useState(1);
   const [falhou, setFalhou] = useState(false);
 
