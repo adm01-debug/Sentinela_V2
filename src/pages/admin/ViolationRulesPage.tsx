@@ -51,9 +51,9 @@ const SEVERITIES: Array<{
   label: string;
   variant: "outline" | "secondary" | "default" | "destructive";
 }> = [
-  { value: "critical", label: "Critica", variant: "destructive" },
+  { value: "critical", label: "Crítica", variant: "destructive" },
   { value: "high", label: "Alta", variant: "default" },
-  { value: "medium", label: "Media", variant: "secondary" },
+  { value: "medium", label: "Média", variant: "secondary" },
   { value: "low", label: "Baixa", variant: "outline" },
 ];
 
@@ -222,7 +222,7 @@ export default function ViolationRulesPage() {
                   <TableHead>Severidade</TableHead>
                   <TableHead>Avisos</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -355,7 +355,7 @@ export default function ViolationRulesPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="rule-description">Descricao</Label>
+              <Label htmlFor="rule-description">Descrição</Label>
               <Textarea
                 id="rule-description"
                 value={formData.description}

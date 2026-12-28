@@ -190,19 +190,19 @@ export default function EdrConsolesPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Deteccoes</CardDescription>
+            <CardDescription>Detecções</CardDescription>
             <CardTitle className="text-2xl">{resumo.total}</CardTitle>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Correlacionadas com violacao</CardDescription>
+            <CardDescription>Correlacionadas com violação</CardDescription>
             <CardTitle className="text-2xl">{resumo.correlacionadas}</CardTitle>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Criticas</CardDescription>
+            <CardDescription>Críticas</CardDescription>
             <CardTitle className="text-2xl">{resumo.criticas}</CardTitle>
           </CardHeader>
         </Card>
@@ -227,8 +227,8 @@ export default function EdrConsolesPage() {
       <Tabs value={aba} onValueChange={setAba}>
         <TabsList>
           <TabsTrigger value="consoles">Consoles</TabsTrigger>
-          <TabsTrigger value="detecções">Deteccoes</TabsTrigger>
-          <TabsTrigger value="ações">Acoes</TabsTrigger>
+          <TabsTrigger value="detecções">Detecções</TabsTrigger>
+          <TabsTrigger value="ações">Ações</TabsTrigger>
         </TabsList>
 
         <TabsContent value="consoles" className="space-y-4">
@@ -249,9 +249,9 @@ export default function EdrConsolesPage() {
                     <TableRow>
                       <TableHead>Nome</TableHead>
                       <TableHead>Fornecedor</TableHead>
-                      <TableHead>Saude</TableHead>
+                      <TableHead>Saúde</TableHead>
                       <TableHead>Isolamento</TableHead>
-                      <TableHead className="text-right">Acoes</TableHead>
+                      <TableHead className="text-right">Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -290,7 +290,7 @@ export default function EdrConsolesPage() {
                               <Lock className="h-3 w-3" /> permitido
                             </span>
                           ) : (
-                            <span className="text-muted-foreground text-sm">nao permitido</span>
+                            <span className="text-muted-foreground text-sm">não permitido</span>
                           )}
                         </TableCell>
                         <TableCell className="space-x-2 text-right">
@@ -337,10 +337,10 @@ export default function EdrConsolesPage() {
                     <TableRow>
                       <TableHead>Quando</TableHead>
                       <TableHead>Host</TableHead>
-                      <TableHead>Deteccao</TableHead>
+                      <TableHead>Detecção</TableHead>
                       <TableHead>Severidade</TableHead>
-                      <TableHead>Correlacao</TableHead>
-                      <TableHead className="text-right">Contencao</TableHead>
+                      <TableHead>Correlação</TableHead>
+                      <TableHead className="text-right">Contenção</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -434,7 +434,7 @@ export default function EdrConsolesPage() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Quando</TableHead>
-                      <TableHead>Acao</TableHead>
+                      <TableHead>Ação</TableHead>
                       <TableHead>Host</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead>Motivo</TableHead>
@@ -536,7 +536,7 @@ export default function EdrConsolesPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="edr-dias">Dias de retrocesso na importacao</Label>
+              <Label htmlFor="edr-dias">Dias de retrocesso na importação</Label>
               <Input
                 id="edr-dias"
                 type="number"

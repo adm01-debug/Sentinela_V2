@@ -20,7 +20,7 @@ export default function AdminSecurityPage() {
   return (
     <div className="container mx-auto py-6">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold">Seguranca</h1>
+        <h1 className="text-2xl font-bold">Segurança</h1>
         <p className="text-muted-foreground">
           Score de seguranca, MFA, dispositivos confiaveis, sessoes, IPs bloqueados, geolocalizacao
           e aprovacao de redefinicao de senha.

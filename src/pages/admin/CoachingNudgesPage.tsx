@@ -65,7 +65,7 @@ function CartaoNudge({
       </CardHeader>
       <CardContent className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-muted-foreground text-sm">
-          <span className="text-foreground font-medium">Proximo passo: </span>
+          <span className="text-foreground font-medium">Próximo passo: </span>
           {nudge.acao}
         </p>
         <Button
@@ -232,7 +232,7 @@ export default function CoachingNudgesPage() {
         <TabsContent value="como-funciona">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">De medida para acao</CardTitle>
+              <CardTitle className="text-base">De medida para ação</CardTitle>
               <CardDescription>
                 Cada nudge vem de um sinal que o sistema ja mede — nao ha caixa-preta.
               </CardDescription>

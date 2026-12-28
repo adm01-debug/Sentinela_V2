@@ -71,8 +71,8 @@ function CustodiaTab() {
     const to = Number(form.toSeq);
     if (!Number.isFinite(from) || !Number.isFinite(to)) {
       toast({
-        title: "Intervalo invalido",
-        description: "Informe numeros de elo validos.",
+        title: "Intervalo inválido",
+        description: "Informe números de elo validos.",
         variant: "destructive",
       });
       return;
@@ -92,7 +92,7 @@ function CustodiaTab() {
       setForm({ title: "", reason: "", fromSeq: "1", toSeq: "", module: "" });
     } catch (e) {
       toast({
-        title: "Nao foi possivel criar o pacote",
+        title: "Não foi possível criar o pacote",
         description: e instanceof Error ? e.message : String(e),
         variant: "destructive",
       });
@@ -116,7 +116,7 @@ function CustodiaTab() {
       }
     } catch (e) {
       toast({
-        title: "Falha na verificacao",
+        title: "Falha na verificação",
         description: e instanceof Error ? e.message : String(e),
         variant: "destructive",
       });
@@ -159,7 +159,7 @@ function CustodiaTab() {
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1">
-            <Label htmlFor="fx-title">Titulo do pedido</Label>
+            <Label htmlFor="fx-title">Título do pedido</Label>
             <Input
               id="fx-title"
               value={form.title}
@@ -254,7 +254,7 @@ function CustodiaTab() {
                   <TableHead>Intervalo</TableHead>
                   <TableHead>Registros</TableHead>
                   <TableHead>Manifesto</TableHead>
-                  <TableHead>Situacao</TableHead>
+                  <TableHead>Situação</TableHead>
                   <TableHead>Criado</TableHead>
                   <TableHead />
                 </TableRow>
@@ -334,7 +334,7 @@ export default function ForensicsPage() {
 
       <Tabs defaultValue="custódia" className="space-y-4">
         <TabsList>
-          <TabsTrigger value="custódia">Custodia</TabsTrigger>
+          <TabsTrigger value="custódia">Custódia</TabsTrigger>
           <TabsTrigger value="casos">Casos</TabsTrigger>
         </TabsList>
         <TabsContent value="custódia">

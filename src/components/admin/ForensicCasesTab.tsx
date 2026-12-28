@@ -116,7 +116,7 @@ export function ForensicCasesTab() {
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1">
-            <Label htmlFor="fc-title">Titulo</Label>
+            <Label htmlFor="fc-title">Título</Label>
             <Input
               id="fc-title"
               value={form.title}
@@ -155,9 +155,9 @@ export function ForensicCasesTab() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="low">Baixa</SelectItem>
-                  <SelectItem value="medium">Media</SelectItem>
+                  <SelectItem value="medium">Média</SelectItem>
                   <SelectItem value="high">Alta</SelectItem>
-                  <SelectItem value="critical">Critica</SelectItem>
+                  <SelectItem value="critical">Crítica</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -230,8 +230,8 @@ export function ForensicCasesTab() {
               <SelectContent>
                 <SelectItem value="all">Todos</SelectItem>
                 <SelectItem value="open">Aberto</SelectItem>
-                <SelectItem value="investigating">Em investigacao</SelectItem>
-                <SelectItem value="pending_action">Aguardando acao</SelectItem>
+                <SelectItem value="investigating">Em investigação</SelectItem>
+                <SelectItem value="pending_action">Aguardando ação</SelectItem>
                 <SelectItem value="closed">Encerrado</SelectItem>
               </SelectContent>
             </Select>
@@ -278,7 +278,7 @@ export function ForensicCasesTab() {
                   <TableHead>Caso</TableHead>
                   <TableHead>Colaborador</TableHead>
                   <TableHead>Severidade</TableHead>
-                  <TableHead>Situacao</TableHead>
+                  <TableHead>Situação</TableHead>
                   <TableHead>Prazo</TableHead>
                   <TableHead>Aberto em</TableHead>
                 </TableRow>

@@ -102,7 +102,7 @@ export default function MonitoringPoliciesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Configuracoes cadastradas</CardTitle>
+          <CardTitle>Configurações cadastradas</CardTitle>
           <CardDescription>
             Cada politica e uma entrada de configuracao lida pelo agente instalado no aparelho.
           </CardDescription>
@@ -138,12 +138,12 @@ export default function MonitoringPoliciesPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Politica</TableHead>
+                  <TableHead>Política</TableHead>
                   <TableHead>Captura</TableHead>
-                  <TableHead>Aplicacao</TableHead>
+                  <TableHead>Aplicação</TableHead>
                   <TableHead>Coleta</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -244,7 +244,7 @@ export default function MonitoringPoliciesPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="policy-description">Descricao</Label>
+              <Label htmlFor="policy-description">Descrição</Label>
               <Textarea
                 id="policy-description"
                 value={formData.description}
@@ -286,7 +286,7 @@ export default function MonitoringPoliciesPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="policy-applies-to">Aplicacao</Label>
+              <Label htmlFor="policy-applies-to">Aplicação</Label>
               <Select
                 value={formData.applies_to}
                 onValueChange={(value) =>
@@ -353,7 +353,7 @@ export default function MonitoringPoliciesPage() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Desativar politica</DialogTitle>
+            <DialogTitle>Desativar política</DialogTitle>
             <DialogDescription>
               A politica &quot;{deletingPolicy?.name}&quot; sera marcada como inativa e deixa de ser
               aplicada aos aparelhos. A configuracao e preservada e pode ser reativada depois.

@@ -215,7 +215,7 @@ export default function SentimentPage() {
           <Tabs defaultValue="pessoas">
             <TabsList>
               <TabsTrigger value="pessoas">Por colaborador</TabsTrigger>
-              <TabsTrigger value="série">Evolucao diaria</TabsTrigger>
+              <TabsTrigger value="série">Evolução diária</TabsTrigger>
               <TabsTrigger value="como">Como funciona</TabsTrigger>
             </TabsList>
 
@@ -233,11 +233,11 @@ export default function SentimentPage() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Colaborador</TableHead>
-                        <TableHead>Media</TableHead>
+                        <TableHead>Média</TableHead>
                         <TableHead>Tom</TableHead>
                         <TableHead>Sinais</TableHead>
                         <TableHead>Cobertura</TableHead>
-                        <TableHead>Situacao</TableHead>
+                        <TableHead>Situação</TableHead>
                         <TableHead>Pior evento</TableHead>
                       </TableRow>
                     </TableHeader>
@@ -286,7 +286,7 @@ export default function SentimentPage() {
               ) : (
                 <Card>
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-base">Evolucao do tom da equipe</CardTitle>
+                    <CardTitle className="text-base">Evolução do tom da equipe</CardTitle>
                     <CardDescription>
                       Media diaria e quantos eventos caíram em tensao ou critico.
                     </CardDescription>
@@ -354,7 +354,7 @@ export default function SentimentPage() {
                   <p className="flex items-start gap-2">
                     <TrendingDown className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                     <span>
-                      <strong>Ausencia nao e neutralidade.</strong> Evento sem sinal nao entra na
+                      <strong>Ausência não e neutralidade.</strong> Evento sem sinal nao entra na
                       media. Se poucos eventos trazem sinal, a leitura aparece como nao confiavel em
                       vez de virar um “neutro” que ninguem pode defender.
                     </span>
@@ -371,7 +371,7 @@ export default function SentimentPage() {
                   <p className="flex items-start gap-2">
                     <Info className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
                     <span>
-                      <strong>Retencao:</strong> evento vencido pela politica de retencao da empresa
+                      <strong>Retenção:</strong> evento vencido pela politica de retencao da empresa
                       nao entra em nenhuma media.
                     </span>
                   </p>
