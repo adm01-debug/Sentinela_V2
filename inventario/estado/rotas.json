@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le AppRoutes.tsx, routes.ts, AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 121,
-    "rotas_protegidas": 56,
+    "urls": 126,
+    "rotas_protegidas": 61,
     "rotas_so_dev": 3,
-    "telas_com_arquivo": 113,
-    "itens_de_menu": 84,
-    "hooks_distintos": 244,
+    "telas_com_arquivo": 118,
+    "itens_de_menu": 89,
+    "hooks_distintos": 263,
     "problemas": 3
   },
   "urls": [
@@ -101,6 +101,18 @@
       "caminho": "/admin/benchmarking",
       "componente": "BenchmarkingPage",
       "arquivo": "src/pages/admin/BenchmarkingPage.tsx",
+      "guards": [
+        "AdminGuard"
+      ],
+      "protegida": true,
+      "permissao": null,
+      "redireciona": null,
+      "so_dev": false
+    },
+    {
+      "caminho": "/admin/coaching",
+      "componente": "CoachingNudgesPage",
+      "arquivo": "src/pages/admin/CoachingNudgesPage.tsx",
       "guards": [
         "AdminGuard"
       ],
@@ -262,6 +274,18 @@
       "so_dev": false
     },
     {
+      "caminho": "/admin/edr",
+      "componente": "EdrConsolesPage",
+      "arquivo": "src/pages/admin/EdrConsolesPage.tsx",
+      "guards": [
+        "AdminGuard"
+      ],
+      "protegida": true,
+      "permissao": null,
+      "redireciona": null,
+      "so_dev": false
+    },
+    {
       "caminho": "/admin/feature-flags",
       "componente": "FeatureFlagsPage",
       "arquivo": "src/pages/admin/FeatureFlagsPage.tsx",
@@ -337,6 +361,18 @@
       "caminho": "/admin/ice-diagnostics",
       "componente": "IceDiagnosticsPage",
       "arquivo": "src/pages/admin/IceDiagnosticsPage.tsx",
+      "guards": [
+        "AdminGuard"
+      ],
+      "protegida": true,
+      "permissao": null,
+      "redireciona": null,
+      "so_dev": false
+    },
+    {
+      "caminho": "/admin/integration-mining",
+      "componente": "IntegrationMiningPage",
+      "arquivo": "src/pages/admin/IntegrationMiningPage.tsx",
       "guards": [
         "AdminGuard"
       ],
@@ -526,6 +562,18 @@
       "so_dev": false
     },
     {
+      "caminho": "/admin/sentiment",
+      "componente": "SentimentPage",
+      "arquivo": "src/pages/admin/SentimentPage.tsx",
+      "guards": [
+        "AdminGuard"
+      ],
+      "protegida": true,
+      "permissao": null,
+      "redireciona": null,
+      "so_dev": false
+    },
+    {
       "caminho": "/admin/session-recordings",
       "componente": "SessionRecordingsPage",
       "arquivo": "src/pages/admin/SessionRecordingsPage.tsx",
@@ -587,6 +635,18 @@
       "caminho": "/admin/telemetria",
       "componente": "AdminTelemetriaPage",
       "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+      "guards": [
+        "AdminGuard"
+      ],
+      "protegida": true,
+      "permissao": null,
+      "redireciona": null,
+      "so_dev": false
+    },
+    {
+      "caminho": "/admin/threat-intel",
+      "componente": "ThreatIntelPage",
+      "arquivo": "src/pages/admin/ThreatIntelPage.tsx",
       "guards": [
         "AdminGuard"
       ],
@@ -1630,6 +1690,26 @@
           "caminho": "/admin/process-mining"
         },
         {
+          "rotulo": "Mineracao de Integracoes",
+          "caminho": "/admin/integration-mining"
+        },
+        {
+          "rotulo": "Coaching e Nudges",
+          "caminho": "/admin/coaching"
+        },
+        {
+          "rotulo": "Sentimento das Comunicacoes",
+          "caminho": "/admin/sentiment"
+        },
+        {
+          "rotulo": "Inteligencia de Ameacas",
+          "caminho": "/admin/threat-intel"
+        },
+        {
+          "rotulo": "Integracao EDR/XDR",
+          "caminho": "/admin/edr"
+        },
+        {
           "rotulo": "Edge Functions",
           "caminho": "/admin/edge-functions"
         },
@@ -1743,7 +1823,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useActiveEmployees",
@@ -1799,7 +1879,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useActivity",
@@ -1821,7 +1901,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useActivities",
@@ -1861,7 +1941,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAcknowledgmentReport",
@@ -1959,7 +2039,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useBenchmarkSectors",
@@ -1988,6 +2068,39 @@
       "tabelas": [
         "benchmark_settings",
         "companies"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/admin/coaching",
+      "componente": "CoachingNudgesPage",
+      "arquivo": "src/pages/admin/CoachingNudgesPage.tsx",
+      "guards": [
+        "AdminGuard"
+      ],
+      "permissao": null,
+      "no_menu": true,
+      "arquivos_lidos": 14,
+      "hooks": [
+        {
+          "nome": "useCoachingNudges",
+          "arquivo": "src/hooks/useCoachingNudges.ts"
+        },
+        {
+          "nome": "useEmpresaDoUsuario",
+          "arquivo": "src/hooks/useCoachingNudges.ts"
+        },
+        {
+          "nome": "useResolverNudge",
+          "arquivo": "src/hooks/useCoachingNudges.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [
+        "coaching_nudges",
+        "profiles"
       ],
       "imports_quebrados": []
     },
@@ -2048,7 +2161,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 3,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useDepartments",
@@ -2145,7 +2258,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -2187,7 +2300,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -2225,7 +2338,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useDlpFingerprintsPage",
@@ -2253,7 +2366,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 1,
+      "arquivos_lidos": 11,
       "hooks": [],
       "buckets": [],
       "edges": [],
@@ -2300,7 +2413,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useToast",
@@ -2394,6 +2507,44 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/admin/edr",
+      "componente": "EdrConsolesPage",
+      "arquivo": "src/pages/admin/EdrConsolesPage.tsx",
+      "guards": [
+        "AdminGuard"
+      ],
+      "permissao": null,
+      "no_menu": true,
+      "arquivos_lidos": 17,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useEdrConsole",
+          "arquivo": "src/hooks/useEdrConsole.ts"
+        },
+        {
+          "nome": "useToast",
+          "arquivo": "src/hooks/use-toast.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "edr-sync"
+      ],
+      "rpcs": [
+        "get_user_company_id"
+      ],
+      "tabelas": [
+        "edr_acoes",
+        "edr_consoles",
+        "edr_deteccoes"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/feature-flags",
       "componente": "FeatureFlagsPage",
       "arquivo": "src/pages/admin/FeatureFlagsPage.tsx",
@@ -2432,7 +2583,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -2516,7 +2667,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useFocusBlocks",
@@ -2601,11 +2752,19 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 16,
       "hooks": [
+        {
+          "nome": "useCreateForensicCase",
+          "arquivo": "src/hooks/useForensicCases.ts"
+        },
         {
           "nome": "useEvidenceExports",
           "arquivo": "src/hooks/useEvidenceExports.ts"
+        },
+        {
+          "nome": "useForensicCases",
+          "arquivo": "src/hooks/useForensicCases.ts"
         },
         {
           "nome": "useToast",
@@ -2620,7 +2779,11 @@
         "verify_evidence_export"
       ],
       "tabelas": [
-        "evidence_exports"
+        "evidence_exports",
+        "forensic_case_activity",
+        "forensic_case_events",
+        "forensic_cases",
+        "user_companies"
       ],
       "imports_quebrados": []
     },
@@ -2644,6 +2807,64 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/admin/integration-mining",
+      "componente": "IntegrationMiningPage",
+      "arquivo": "src/pages/admin/IntegrationMiningPage.tsx",
+      "guards": [
+        "AdminGuard"
+      ],
+      "permissao": null,
+      "no_menu": true,
+      "arquivos_lidos": 15,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useCollaborationConnectors",
+          "arquivo": "src/hooks/useIntegrationMining.ts"
+        },
+        {
+          "nome": "useCollaborationNetwork",
+          "arquivo": "src/hooks/useIntegrationMining.ts"
+        },
+        {
+          "nome": "useCollaborationPeople",
+          "arquivo": "src/hooks/useIntegrationMining.ts"
+        },
+        {
+          "nome": "useCollaborationSettings",
+          "arquivo": "src/hooks/useIntegrationMining.ts"
+        },
+        {
+          "nome": "useEmpresaDoUsuario",
+          "arquivo": "src/hooks/useIntegrationMining.ts"
+        },
+        {
+          "nome": "useSaveCollaborationSettings",
+          "arquivo": "src/hooks/useIntegrationMining.ts"
+        },
+        {
+          "nome": "useSaveConnector",
+          "arquivo": "src/hooks/useIntegrationMining.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "collaboration_network",
+        "collaboration_people",
+        "collaboration_settings_for"
+      ],
+      "tabelas": [
+        "collaboration_connectors",
+        "collaboration_settings",
+        "user_companies"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/integrations-health",
       "componente": "IntegrationsHealthPage",
       "arquivo": "src/pages/admin/IntegrationsHealthPage.tsx",
@@ -2652,7 +2873,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -2721,7 +2942,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useLiveViewReport",
@@ -2796,7 +3017,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useMitreMappingPage",
@@ -2880,7 +3101,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useMonitoringPoliciesPage",
@@ -2945,7 +3166,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "usePolicyExemptionsPage",
@@ -2974,7 +3195,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useProcessFunnel",
@@ -3092,7 +3313,7 @@
       ],
       "permissao": "ADMIN_ROLES",
       "no_menu": true,
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3174,7 +3395,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3264,6 +3485,50 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/admin/sentiment",
+      "componente": "SentimentPage",
+      "arquivo": "src/pages/admin/SentimentPage.tsx",
+      "guards": [
+        "AdminGuard"
+      ],
+      "permissao": null,
+      "no_menu": true,
+      "arquivos_lidos": 16,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useCollaborationSentiment",
+          "arquivo": "src/hooks/useCollaborationSentiment.ts"
+        },
+        {
+          "nome": "useCollaborationSentimentDaily",
+          "arquivo": "src/hooks/useCollaborationSentiment.ts"
+        },
+        {
+          "nome": "useEmpresaDoUsuario",
+          "arquivo": "src/hooks/useIntegrationMining.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "collaboration_network",
+        "collaboration_people",
+        "collaboration_sentiment",
+        "collaboration_sentiment_daily",
+        "collaboration_settings_for"
+      ],
+      "tabelas": [
+        "collaboration_connectors",
+        "collaboration_settings",
+        "user_companies"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/session-recordings",
       "componente": "SessionRecordingsPage",
       "arquivo": "src/pages/admin/SessionRecordingsPage.tsx",
@@ -3272,7 +3537,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -3322,7 +3587,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useSIEMPage",
@@ -3501,6 +3766,39 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/admin/threat-intel",
+      "componente": "ThreatIntelPage",
+      "arquivo": "src/pages/admin/ThreatIntelPage.tsx",
+      "guards": [
+        "AdminGuard"
+      ],
+      "permissao": null,
+      "no_menu": true,
+      "arquivos_lidos": 13,
+      "hooks": [
+        {
+          "nome": "useThreatIntel",
+          "arquivo": "src/hooks/useThreatIntel.ts"
+        },
+        {
+          "nome": "useToast",
+          "arquivo": "src/hooks/use-toast.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "stix-taxii"
+      ],
+      "rpcs": [
+        "get_user_company_id",
+        "threat_intel_resumo"
+      ],
+      "tabelas": [
+        "threat_intel_settings"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/ueba",
       "componente": "UEBADashboardPage",
       "arquivo": "src/pages/admin/ueba/UEBADashboardPage.tsx",
@@ -3509,7 +3807,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -3543,7 +3841,7 @@
       ],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useBehavioralBaseline",
@@ -3585,7 +3883,7 @@
       ],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 11,
       "hooks": [],
       "buckets": [],
       "edges": [],
@@ -3604,7 +3902,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useDeleteUser",
@@ -3703,7 +4001,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useToast",
@@ -3781,7 +4079,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAIAnalysisPage",
@@ -3820,7 +4118,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useSmartRecommendationsPage",
@@ -3842,7 +4140,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -3872,7 +4170,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useAcknowledgeAlert",
@@ -3928,7 +4226,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAcknowledgeAlert",
@@ -3955,7 +4253,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAnalytics",
@@ -3986,7 +4284,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useApplicationAnalytics",
@@ -4009,7 +4307,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 39,
+      "arquivos_lidos": 43,
       "hooks": [
         {
           "nome": "useAppCategories",
@@ -4095,7 +4393,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useTrendsAnalytics",
@@ -4118,7 +4416,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -4181,7 +4479,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useCalendar",
@@ -4203,7 +4501,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4256,7 +4554,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 56,
+      "arquivos_lidos": 58,
       "hooks": [
         {
           "nome": "useActivityChart",
@@ -4365,7 +4663,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useChartColors",
@@ -4419,7 +4717,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 43,
       "hooks": [
         {
           "nome": "useAssignDevice",
@@ -4490,7 +4788,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 51,
+      "arquivos_lidos": 57,
       "hooks": [
         {
           "nome": "useActivityTimeline",
@@ -4547,6 +4845,14 @@
         {
           "nome": "useEmployeeStats",
           "arquivo": "src/hooks/useEmployees.ts"
+        },
+        {
+          "nome": "useEmployeeViolations",
+          "arquivo": "src/hooks/useEmployeeViolations.ts"
+        },
+        {
+          "nome": "useForensicTimeline",
+          "arquivo": "src/hooks/useForensicTimeline.ts"
         },
         {
           "nome": "useOvertimeNotifications",
@@ -4624,6 +4930,7 @@
       "tabelas": [
         "attendance_records",
         "click_logs",
+        "dlp_incidents",
         "employee_devices",
         "employee_schedules",
         "employees",
@@ -4636,6 +4943,7 @@
         "settings_audit_log",
         "station_block_logs",
         "time_entries",
+        "user_sessions",
         "violation_disputes",
         "violation_rules",
         "work_schedules"
@@ -4735,7 +5043,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4789,7 +5097,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useGeofenceDashboardStats",
@@ -4812,6 +5120,10 @@
           "arquivo": "src/hooks/useGeofencingPage.ts"
         },
         {
+          "nome": "useMapboxToken",
+          "arquivo": "src/hooks/useMapboxToken.ts"
+        },
+        {
           "nome": "useRealtime",
           "arquivo": "src/hooks/useRealtime.ts"
         },
@@ -4822,7 +5134,8 @@
       ],
       "buckets": [],
       "edges": [
-        "check-geofence"
+        "check-geofence",
+        "get-mapbox-token"
       ],
       "rpcs": [],
       "tabelas": [
@@ -4844,7 +5157,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useGeofenceViolations",
@@ -4885,7 +5198,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 15,
       "hooks": [],
       "buckets": [],
       "edges": [],
@@ -4902,7 +5215,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useIntegrations",
@@ -4926,7 +5239,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useCreateWebhook",
@@ -4979,7 +5292,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useToast",
@@ -5010,7 +5323,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useInternetAccessPage",
@@ -5036,11 +5349,15 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useChartColors",
           "arquivo": "src/hooks/useChartColors.ts"
+        },
+        {
+          "nome": "useFeature",
+          "arquivo": "src/lib/feature-flags/provider.tsx"
         },
         {
           "nome": "useMonitoringPage",
@@ -5072,6 +5389,7 @@
       "tabelas": [
         "click_logs",
         "employees",
+        "feature_flags",
         "keystroke_logs",
         "productivity_logs",
         "screen_captures",
@@ -5101,7 +5419,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 11,
       "hooks": [],
       "buckets": [],
       "edges": [],
@@ -5121,7 +5439,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useToast",
@@ -5145,7 +5463,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5182,7 +5500,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useReport",
@@ -5204,7 +5522,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useToast",
@@ -5250,7 +5568,7 @@
       ],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useScheduledReportsPage",
@@ -5303,7 +5621,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useEmployees",
@@ -5344,7 +5662,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useScreenshot",
@@ -5369,7 +5687,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAlertSettings",
@@ -5423,7 +5741,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAgentKeysPage",
@@ -5453,7 +5771,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5489,7 +5807,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useIntegrations",
@@ -5513,7 +5831,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "usePWAPushNotifications",
@@ -5540,7 +5858,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 3,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5607,7 +5925,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useToast",
@@ -5631,7 +5949,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useToast",
@@ -5671,7 +5989,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useBulkActions",
@@ -5724,7 +6042,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": false,
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5805,7 +6123,7 @@
       "guards": [],
       "permissao": null,
       "no_menu": true,
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAssignEmployeeSchedule",
@@ -6069,9 +6387,12 @@
       "rotas": [
         "/admin/compliance-frameworks",
         "/admin/dsar",
+        "/admin/edr",
+        "/admin/integration-mining",
         "/admin/plan-requests",
         "/admin/roles",
         "/admin/security",
+        "/admin/sentiment",
         "/alerts",
         "/analytics/productivity",
         "/auth",
@@ -6194,10 +6515,52 @@
         "/violations"
       ]
     },
+    "useCoachingNudges": {
+      "arquivo": "src/hooks/useCoachingNudges.ts",
+      "rotas": [
+        "/admin/coaching"
+      ]
+    },
     "useColaboradoresEspelho": {
       "arquivo": "src/hooks/useFontesEspelho.ts",
       "rotas": [
         "/admin/fontes-sincronizacao"
+      ]
+    },
+    "useCollaborationConnectors": {
+      "arquivo": "src/hooks/useIntegrationMining.ts",
+      "rotas": [
+        "/admin/integration-mining"
+      ]
+    },
+    "useCollaborationNetwork": {
+      "arquivo": "src/hooks/useIntegrationMining.ts",
+      "rotas": [
+        "/admin/integration-mining"
+      ]
+    },
+    "useCollaborationPeople": {
+      "arquivo": "src/hooks/useIntegrationMining.ts",
+      "rotas": [
+        "/admin/integration-mining"
+      ]
+    },
+    "useCollaborationSentiment": {
+      "arquivo": "src/hooks/useCollaborationSentiment.ts",
+      "rotas": [
+        "/admin/sentiment"
+      ]
+    },
+    "useCollaborationSentimentDaily": {
+      "arquivo": "src/hooks/useCollaborationSentiment.ts",
+      "rotas": [
+        "/admin/sentiment"
+      ]
+    },
+    "useCollaborationSettings": {
+      "arquivo": "src/hooks/useIntegrationMining.ts",
+      "rotas": [
+        "/admin/integration-mining"
       ]
     },
     "useColorBlindMode": {
@@ -6254,6 +6617,12 @@
       "rotas": [
         "/employees",
         "/employees/new"
+      ]
+    },
+    "useCreateForensicCase": {
+      "arquivo": "src/hooks/useForensicCases.ts",
+      "rotas": [
+        "/admin/forensics"
       ]
     },
     "useCreateMessageTemplate": {
@@ -6476,6 +6845,12 @@
         "/admin/message-templates"
       ]
     },
+    "useEdrConsole": {
+      "arquivo": "src/hooks/useEdrConsole.ts",
+      "rotas": [
+        "/admin/edr"
+      ]
+    },
     "useEmployee": {
       "arquivo": "src/hooks/useEmployees.ts",
       "rotas": [
@@ -6507,6 +6882,12 @@
         "/employees/:id"
       ]
     },
+    "useEmployeeViolations": {
+      "arquivo": "src/hooks/useEmployeeViolations.ts",
+      "rotas": [
+        "/employees/:id"
+      ]
+    },
     "useEmployees": {
       "arquivo": "src/hooks/useEmployees.ts",
       "rotas": [
@@ -6522,6 +6903,14 @@
       "arquivo": "src/hooks/useEmployeesPage.ts",
       "rotas": [
         "/employees"
+      ]
+    },
+    "useEmpresaDoUsuario": {
+      "arquivo": "src/hooks/useCoachingNudges.ts",
+      "rotas": [
+        "/admin/coaching",
+        "/admin/integration-mining",
+        "/admin/sentiment"
       ]
     },
     "useEmpresasEspelho": {
@@ -6540,6 +6929,12 @@
       "arquivo": "src/hooks/useExport.ts",
       "rotas": [
         "/admin/users"
+      ]
+    },
+    "useFeature": {
+      "arquivo": "src/lib/feature-flags/provider.tsx",
+      "rotas": [
+        "/monitoring"
       ]
     },
     "useFeatureFlagsPage": {
@@ -6570,6 +6965,18 @@
       "arquivo": "src/hooks/useFontesEspelho.ts",
       "rotas": [
         "/admin/fontes-sincronizacao"
+      ]
+    },
+    "useForensicCases": {
+      "arquivo": "src/hooks/useForensicCases.ts",
+      "rotas": [
+        "/admin/forensics"
+      ]
+    },
+    "useForensicTimeline": {
+      "arquivo": "src/hooks/useForensicTimeline.ts",
+      "rotas": [
+        "/employees/:id"
       ]
     },
     "useGamificationPage": {
@@ -6669,6 +7076,12 @@
         "/admin/security",
         "/settings",
         "/settings/security"
+      ]
+    },
+    "useMapboxToken": {
+      "arquivo": "src/hooks/useMapboxToken.ts",
+      "rotas": [
+        "/geofencing"
       ]
     },
     "useMessageTemplates": {
@@ -7006,6 +7419,12 @@
         "/violations/:id"
       ]
     },
+    "useResolverNudge": {
+      "arquivo": "src/hooks/useCoachingNudges.ts",
+      "rotas": [
+        "/admin/coaching"
+      ]
+    },
     "useRetentionPoliciesPage": {
       "arquivo": "src/hooks/useRetentionPoliciesPage.ts",
       "rotas": [
@@ -7053,6 +7472,18 @@
       "arquivo": "src/hooks/useProcessMining.ts",
       "rotas": [
         "/admin/process-mining"
+      ]
+    },
+    "useSaveCollaborationSettings": {
+      "arquivo": "src/hooks/useIntegrationMining.ts",
+      "rotas": [
+        "/admin/integration-mining"
+      ]
+    },
+    "useSaveConnector": {
+      "arquivo": "src/hooks/useIntegrationMining.ts",
+      "rotas": [
+        "/admin/integration-mining"
       ]
     },
     "useSavedFilters": {
@@ -7217,6 +7648,12 @@
         "/violations"
       ]
     },
+    "useThreatIntel": {
+      "arquivo": "src/hooks/useThreatIntel.ts",
+      "rotas": [
+        "/admin/threat-intel"
+      ]
+    },
     "useToast": {
       "arquivo": "src/hooks/use-toast.ts",
       "rotas": [
@@ -7229,6 +7666,7 @@
         "/admin/dlp/keywords",
         "/admin/dlp/policies",
         "/admin/dsar",
+        "/admin/edr",
         "/admin/feature-flags",
         "/admin/finops",
         "/admin/focus-time",
@@ -7247,6 +7685,7 @@
         "/admin/sso",
         "/admin/teams",
         "/admin/teams/:id",
+        "/admin/threat-intel",
         "/admin/users",
         "/admin/violation-rules",
         "/agents/onboarding",
