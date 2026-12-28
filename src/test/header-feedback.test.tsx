@@ -43,10 +43,11 @@ vi.mock("react-i18next", () => ({
   // expor o plugin, senao o import de @/i18n pela arvore do Header quebra.
   initReactI18next: { type: "3rdParty", init: () => {} },
   useTranslation: () => ({
-    t: (key: string) => {
+    t: (key: string, options?: Record<string, unknown>) => {
       const tr: Record<string, string> = {
         "header.help": "Ajuda e feedback",
         "header.userMenu": "Menu do usuario",
+        "header.userMenuWithInitials": `Menu do usuario, ${options?.initials ?? ""}`,
         "header.myProfile": "Meu perfil",
         "header.logout": "Sair",
         "header.changeTheme": "Mudar tema",

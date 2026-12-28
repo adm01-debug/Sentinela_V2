@@ -40,9 +40,9 @@ export const MainLayout = () => {
       <HealthMonitor />
       <div className="bg-background flex h-screen">
         {/* Desktop Sidebar */}
-        <nav id="main-nav" aria-label="Navegação principal" className="hidden md:block">
+        <div id="main-nav" className="hidden md:block">
           <AppSidebar />
-        </nav>
+        </div>
 
         {/* Mobile drawer — o Header escrevia este estado e nada o lia */}
         <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
