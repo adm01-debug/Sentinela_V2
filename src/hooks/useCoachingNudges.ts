@@ -26,7 +26,7 @@ export const TOM_LABEL: Record<NudgeTom, string> = {
   conversa: "Conversa",
 };
 
-/** Empresa do usuario logado, lida do proprio perfil (multitenant por RLS). */
+/** Empresa do usuário logado, lida do próprio perfil (multitenant por RLS). */
 export function useEmpresaDoUsuario() {
   return useQuery<string | null>({
     queryKey: ["empresa-do-usuário"],

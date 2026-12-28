@@ -139,7 +139,7 @@ export default function CoachingNudgesPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
-            Ritmo de trabalho fora do saudavel
+            Ritmo de trabalho fora do saudável
           </CardContent>
         </Card>
         <Card>
@@ -161,7 +161,7 @@ export default function CoachingNudgesPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground text-xs">
-            Risco de saida alto ou 1:1 atrasado
+            Risco de saída alto ou 1:1 atrasado
           </CardContent>
         </Card>
       </div>
@@ -234,7 +234,7 @@ export default function CoachingNudgesPage() {
             <CardHeader>
               <CardTitle className="text-base">De medida para ação</CardTitle>
               <CardDescription>
-                Cada nudge vem de um sinal que o sistema ja mede — nao ha caixa-preta.
+                Cada nudge vem de um sinal que o sistema já mede — não ha caixa-preta.
               </CardDescription>
             </CardHeader>
             <CardContent className="text-muted-foreground space-y-2 text-sm">
@@ -245,10 +245,10 @@ export default function CoachingNudgesPage() {
               </p>
               <p>
                 <strong className="text-foreground">Foco</strong> — tres dias ou mais sem nenhum
-                bloco de foco e media abaixo de 1h no periodo.
+                bloco de foco e média abaixo de 1h no período.
               </p>
               <p>
-                <strong className="text-foreground">Conversa</strong> — risco de saida em 60/100 ou
+                <strong className="text-foreground">Conversa</strong> — risco de saída em 60/100 ou
                 mais, ou 1:1 sem acontecer ha 30 dias.
               </p>
             </CardContent>

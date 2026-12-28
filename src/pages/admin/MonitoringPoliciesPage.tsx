@@ -88,7 +88,7 @@ export default function MonitoringPoliciesPage() {
         actions={
           <Button onClick={handleOpenCreate}>
             <Plus className="mr-2 h-4 w-4" />
-            Nova politica
+            Nova política
           </Button>
         }
       />
@@ -104,7 +104,7 @@ export default function MonitoringPoliciesPage() {
         <CardHeader>
           <CardTitle>Configurações cadastradas</CardTitle>
           <CardDescription>
-            Cada politica e uma entrada de configuracao lida pelo agente instalado no aparelho.
+            Cada política e uma entrada de configuração lida pelo agente instalado no aparelho.
           </CardDescription>
           <div className="relative max-w-sm">
             <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
@@ -228,7 +228,7 @@ export default function MonitoringPoliciesPage() {
           <DialogHeader>
             <DialogTitle>{editingPolicy ? "Editar política" : "Nova política"}</DialogTitle>
             <DialogDescription>
-              O agente instalado no aparelho aplica esta configuracao na proxima sincronizacao.
+              O agente instalado no aparelho aplica esta configuração na próxima sincronização.
             </DialogDescription>
           </DialogHeader>
 
@@ -338,7 +338,7 @@ export default function MonitoringPoliciesPage() {
             </Button>
             <Button onClick={handleSubmit} disabled={isSaving || formData.name.trim().length === 0}>
               {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {editingPolicy ? "Salvar" : "Criar politica"}
+              {editingPolicy ? "Salvar" : "Criar política"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -355,8 +355,8 @@ export default function MonitoringPoliciesPage() {
           <DialogHeader>
             <DialogTitle>Desativar política</DialogTitle>
             <DialogDescription>
-              A politica &quot;{deletingPolicy?.name}&quot; sera marcada como inativa e deixa de ser
-              aplicada aos aparelhos. A configuracao e preservada e pode ser reativada depois.
+              A política &quot;{deletingPolicy?.name}&quot; será marcada como inativa e deixa de ser
+              aplicada aos aparelhos. A configuração e preservada e pode ser reativada depois.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

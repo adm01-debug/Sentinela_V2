@@ -24,13 +24,13 @@ export interface Violation {
 }
 
 export const VIOLATION_TYPES = [
-  { value: "unauthorized_access", label: "Acesso Nao Autorizado" },
+  { value: "unauthorized_access", label: "Acesso Não Autorizado" },
   { value: "data_leak", label: "Vazamento de Dados" },
-  { value: "policy_breach", label: "Violacao de Politica" },
-  { value: "geofence_breach", label: "Violacao de Geofence" },
-  { value: "time_violation", label: "Violacao de Horario" },
-  { value: "app_violation", label: "App Nao Autorizado" },
-  { value: "url_violation", label: "Site Nao Autorizado" },
+  { value: "policy_breach", label: "Violação de Política" },
+  { value: "geofence_breach", label: "Violação de Geofence" },
+  { value: "time_violation", label: "Violação de Horário" },
+  { value: "app_violation", label: "App Não Autorizado" },
+  { value: "url_violation", label: "Site Não Autorizado" },
   { value: "keyword_detected", label: "Palavra-chave Detectada" },
   { value: "excessive_idle", label: "Ociosidade Excessiva" },
 ];

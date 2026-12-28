@@ -158,7 +158,7 @@ export function useMonitoringPoliciesPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["monitoring-policies"] });
-      toast({ title: "Politica criada!" });
+      toast({ title: "Política criada!" });
       handleCloseDialog();
     },
     onError: (error: Error) => {
@@ -190,7 +190,7 @@ export function useMonitoringPoliciesPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["monitoring-policies"] });
-      toast({ title: "Politica atualizada!" });
+      toast({ title: "Política atualizada!" });
       handleCloseDialog();
     },
     onError: (error: Error) => {
@@ -219,7 +219,7 @@ export function useMonitoringPoliciesPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["monitoring-policies"] });
-      toast({ title: "Politica desativada" });
+      toast({ title: "Política desativada" });
       setIsDeleteDialogOpen(false);
     },
     onError: (error: Error) => {

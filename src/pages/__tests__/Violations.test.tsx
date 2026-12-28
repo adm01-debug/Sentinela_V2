@@ -139,7 +139,7 @@ describe("ViolationsPage", () => {
     mockHookOverride.atual = { isError: true, error: new Error("permission denied") };
     try {
       renderViolations();
-      expect(screen.getByText("Nao foi possivel carregar as violacoes")).toBeInTheDocument();
+      expect(screen.getByText("Não foi possível carregar as violações")).toBeInTheDocument();
       expect(screen.getByText("permission denied")).toBeInTheDocument();
       expect(screen.getByText("Tentar novamente")).toBeInTheDocument();
       expect(screen.queryByText("John Doe")).not.toBeInTheDocument();

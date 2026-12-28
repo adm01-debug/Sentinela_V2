@@ -186,7 +186,7 @@ describe("validateDocumentForm", () => {
       validateDocumentForm({ ...valid, documentName: "CONTRATO-MESTRE.TXT" }, [
         "contrato-mestre.txt",
       ]).documentName
-    ).toContain("Ja existe");
+    ).toContain("Já existe");
   });
 
   it("exige texto minimo", () => {

@@ -218,9 +218,9 @@ export default function EdrConsolesPage() {
         <ShieldCheck className="h-4 w-4" />
         <AlertTitle>Por que correlacionar importa</AlertTitle>
         <AlertDescription>
-          Uma deteccao isolada e barulho. A mesma maquina que ja violou politica e apareceu num
+          Uma detecção isolada e barulho. A mesma máquina que já violou política e apareceu num
           alerta de endpoint e um caso: a severidade sobe automaticamente e entra na fila do time de
-          seguranca.
+          segurança.
         </AlertDescription>
       </Alert>
 
@@ -376,10 +376,10 @@ export default function EdrConsolesPage() {
                             {d.correlacionada ? (
                               <Badge variant="secondary" className="gap-1">
                                 <Zap className="h-3 w-3" />
-                                {d.violacao_ids.length} violacao(oes) por {d.motivo_correlacao}
+                                {d.violacao_ids.length} violação(ões) por {d.motivo_correlacao}
                               </Badge>
                             ) : (
-                              <span className="text-muted-foreground text-xs">sem vinculo</span>
+                              <span className="text-muted-foreground text-xs">sem vínculo</span>
                             )}
                           </TableCell>
                           <TableCell className="text-right">
@@ -522,7 +522,7 @@ export default function EdrConsolesPage() {
                 onChange={(e) => setEndpoint(e.target.value)}
               />
               <p className="text-muted-foreground text-xs">
-                Somente HTTPS. Enderecos internos sao recusados.
+                Somente HTTPS. Enderecos internos são recusados.
               </p>
             </div>
             <div className="space-y-2">
@@ -550,7 +550,7 @@ export default function EdrConsolesPage() {
               <div>
                 <div className="text-sm font-medium">Permitir isolamento de host</div>
                 <div className="text-muted-foreground text-xs">
-                  Sem isto o Sentinela nao pede contencao ao console, mesmo em deteccao critica.
+                  Sem isto o Sentinela não pede contenção ao console, mesmo em detecção crítica.
                 </div>
               </div>
               <Switch checked={permiteIsolamento} onCheckedChange={setPermiteIsolamento} />
@@ -573,7 +573,7 @@ export default function EdrConsolesPage() {
             <DialogTitle>Isolar host</DialogTitle>
             <DialogDescription>
               Isto corta a rede de <span className="font-mono">{alvoAcao?.hostname}</span> e derruba
-              o trabalho de quem estiver usando a maquina. A acao fica registrada com seu nome.
+              o trabalho de quem estiver usando a máquina. A ação fica registrada com seu nome.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">

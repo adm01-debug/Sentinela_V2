@@ -299,7 +299,7 @@ export function useDlpFingerprintsPage() {
       setShowErrors(false);
       toast({
         title: "Documento registrado",
-        description: `${chunkCount} chunk(s) hasheados e gravados. O conteudo do documento nao saiu do navegador.`,
+        description: `${chunkCount} chunk(s) hasheados e gravados. O conteúdo do documento não saiu do navegador.`,
       });
     },
     onError: (error: Error) => {
@@ -357,8 +357,8 @@ export function useDlpFingerprintsPage() {
       invalidate();
       setTuning(null);
       toast({
-        title: "Classificacao do documento atualizada",
-        description: "Severidade e acao passam a valer para todos os chunks do documento.",
+        title: "Classificação do documento atualizada",
+        description: "Severidade e ação passam a valer para todos os chunks do documento.",
       });
     },
     onError: (error: Error) => {
@@ -426,7 +426,7 @@ export function useDlpFingerprintsPage() {
     async (file: File) => {
       if (!isTextFile(file.name)) {
         toast({
-          title: "Formato nao suportado nesta tela",
+          title: "Formato não suportado nesta tela",
           description:
             "Envie um arquivo de texto (.txt, .csv, .md, .json, .log, .xml). Para PDF ou DOCX, exporte o texto antes: a extração automática ainda não existe.",
           variant: "destructive",

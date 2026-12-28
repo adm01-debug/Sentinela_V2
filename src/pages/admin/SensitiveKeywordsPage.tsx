@@ -112,7 +112,7 @@ export default function SensitiveKeywordsPage() {
             Lista de termos
           </CardTitle>
           <CardDescription>
-            A comparacao ignora maiusculas e minusculas. Termos repetidos sao bloqueados pelo banco.
+            A comparação ignora maiúsculas e minúsculas. Termos repetidos são bloqueados pelo banco.
           </CardDescription>
           <div className="flex flex-col gap-2 pt-4 sm:flex-row">
             <div className="relative flex-1">
@@ -148,7 +148,7 @@ export default function SensitiveKeywordsPage() {
             <div className="flex flex-col items-center gap-3 py-10 text-center">
               <AlertCircle className="text-destructive h-8 w-8" />
               <p className="text-muted-foreground text-sm">
-                Nao foi possivel carregar as palavras.
+                Não foi possível carregar as palavras.
               </p>
               <Button variant="outline" size="sm" onClick={() => void refetch()}>
                 Tentar novamente
@@ -270,8 +270,8 @@ export default function SensitiveKeywordsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Remover palavra-chave?</AlertDialogTitle>
             <AlertDialogDescription>
-              &quot;{deletingKeyword?.keyword}&quot; deixa de ser detectada nas proximas capturas.
-              Nao da para desfazer.
+              &quot;{deletingKeyword?.keyword}&quot; deixa de ser detectada nas próximas capturas.
+              Não da para desfazer.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

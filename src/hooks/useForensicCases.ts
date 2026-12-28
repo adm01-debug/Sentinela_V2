@@ -6,12 +6,12 @@ import { useToast } from "@/hooks/use-toast";
  * Casos forenses colaborativos.
  *
  * A timeline (`useForensicTimeline`) responde "o que aconteceu". O caso responde
- * "quem esta tratando, ate quando e como terminou" — sem ele o juridico le
- * evento por evento e nao consegue provar que o incidente foi encerrado.
+ * "quem está tratando, até quando e como terminou" — sem ele o jurídico lê
+ * evento por evento e não consegue provar que o incidente foi encerrado.
  *
  * Um caso agrupa eventos de fontes diferentes (`forensic_case_events`) e a
- * trilha (`forensic_case_activity`) e escrita por trigger no banco, nao aqui:
- * a tela nao pode forjar nem apagar historico.
+ * trilha (`forensic_case_activity`) e escrita por trigger no banco, não aqui:
+ * a tela não pode forjar nem apagar histórico.
  */
 export type ForensicCaseStatus = "open" | "investigating" | "pending_action" | "closed";
 export type ForensicCaseSeverity = "low" | "medium" | "high" | "critical";
@@ -58,7 +58,7 @@ export interface ForensicCaseDetail extends ForensicCase {
   activity: ForensicCaseActivity[];
 }
 
-/** Filtros da lista. `atrasados` usa o prazo vencido, nao a data de criacao. */
+/** Filtros da lista. `atrasados` usa o prazo vencido, não a data de criação. */
 export interface ForensicCaseFilters {
   status?: ForensicCaseStatus | "all";
   onlyMine?: boolean;
@@ -86,17 +86,17 @@ export type UpdateForensicCaseInput = { id: string } & Partial<
 
 export const CASE_STATUS_LABEL: Record<ForensicCaseStatus, string> = {
   open: "Aberto",
-  investigating: "Em investigacao",
-  pending_action: "Aguardando acao",
+  investigating: "Em investigação",
+  pending_action: "Aguardando ação",
   closed: "Encerrado",
 };
 
 export const CASE_SOURCE_LABEL: Record<string, string> = {
-  security_violation: "Infracao",
+  security_violation: "Infração",
   dlp_incident: "DLP",
   screen_capture: "Captura",
-  settings_audit: "Configuracao",
-  user_session: "Sessao",
+  settings_audit: "Configuração",
+  user_session: "Sessão",
 };
 
 export const forensicCaseKeys = {
@@ -107,9 +107,9 @@ export const forensicCaseKeys = {
 };
 
 /**
- * Empresa do usuario logado, unica fonte aceita pela RLS (`company_id` e NOT
+ * Empresa do usuário logado, única fonte aceita pela RLS (`company_id` e NOT
  * NULL). Mesmo caminho de `useFeedback`: `user_companies` primeiro, depois o
- * metadata do usuario — `profiles` nao tem `company_id`.
+ * metadata do usuario — `profiles` não tem `company_id`.
  */
 async function empresaDoUsuario(): Promise<string> {
   const {
@@ -238,10 +238,10 @@ export function useCreateForensicCase() {
           label: event.label ?? null,
           added_by: user?.id ?? null,
         });
-        // O caso existe; falhar o vinculo agora e aviso, nao perda do caso.
+        // O caso existe; falhar o vínculo agora é aviso, não perda do caso.
         if (eventoError) {
           toast({
-            title: "Caso criado, mas o evento nao foi vinculado",
+            title: "Caso criado, mas o evento não foi vinculado",
             description: eventoError.message,
             variant: "destructive",
           });
@@ -256,7 +256,7 @@ export function useCreateForensicCase() {
     },
     onError: (err: Error) => {
       toast({
-        title: "Nao foi possivel abrir o caso",
+        title: "Não foi possível abrir o caso",
         description: err.message,
         variant: "destructive",
       });
@@ -274,7 +274,7 @@ export function useUpdateForensicCase() {
         data: { user },
       } = await supabase.auth.getUser();
 
-      // A constraint de coerencia exige `closed_at` junto com `status = closed`;
+      // A constraint de coerência exige `closed_at` junto com `status = closed`;
       // a tela manda so o status, e aqui ele vira o par correto.
       const patch: Record<string, unknown> = { ...campos };
       if (campos.status === "closed") {
@@ -301,7 +301,7 @@ export function useUpdateForensicCase() {
     },
     onError: (err: Error) => {
       toast({
-        title: "Nao foi possivel atualizar o caso",
+        title: "Não foi possível atualizar o caso",
         description: err.message,
         variant: "destructive",
       });
@@ -343,7 +343,7 @@ export function useAddCaseEvent() {
     },
     onError: (err: Error) => {
       toast({
-        title: "Nao foi possivel vincular o evento",
+        title: "Não foi possível vincular o evento",
         description: err.message,
         variant: "destructive",
       });

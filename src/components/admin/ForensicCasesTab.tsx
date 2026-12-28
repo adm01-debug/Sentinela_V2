@@ -59,7 +59,7 @@ function dataCurta(iso: string | null): string {
 
 /**
  * Casos forenses: agrupam eventos de origens diferentes num incidente com dono,
- * prazo e conclusao. A timeline diz o que aconteceu; o caso diz quem respondeu,
+ * prazo e conclusão. A timeline diz o que aconteceu; o caso diz quem respondeu,
  * ate quando e como terminou.
  */
 export function ForensicCasesTab() {
@@ -110,7 +110,7 @@ export function ForensicCasesTab() {
         <CardHeader>
           <CardTitle>Abrir caso</CardTitle>
           <CardDescription>
-            O caso e o que o juridico acompanha: um incidente pode juntar varias infracoes de fontes
+            O caso e o que o jurídico acompanha: um incidente pode juntar varias infrações de fontes
             diferentes. Sem caso, cada evento fica solto.
           </CardDescription>
         </CardHeader>
@@ -214,7 +214,7 @@ export function ForensicCasesTab() {
           <div>
             <CardTitle>Casos</CardTitle>
             <CardDescription>
-              Prazo vencido e caso sem dono sao o que trava a resposta.
+              Prazo vencido e caso sem dono são o que trava a resposta.
             </CardDescription>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -262,7 +262,7 @@ export function ForensicCasesTab() {
             </div>
           ) : error ? (
             <p className="text-destructive text-sm">
-              Nao foi possivel carregar os casos:{" "}
+              Não foi possível carregar os casos:{" "}
               {error instanceof Error ? error.message : String(error)}
             </p>
           ) : cases.length === 0 ? (
