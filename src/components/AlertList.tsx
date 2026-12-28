@@ -89,9 +89,9 @@ const AlertListBase = ({
                 <span className="text-muted-foreground truncate text-sm">{alert.employeeName}</span>
               )}
               <Badge variant={variantOf(alert.severity)}>{severityLabel(alert.severity)}</Badge>
-              {alert.acknowledged && <Badge variant="secondary">Acknowledged</Badge>}
+              {alert.acknowledged && <Badge variant="secondary">Reconhecido</Badge>}
               <span className="text-muted-foreground ml-auto flex-shrink-0 text-xs tabular-nums">
-                {format(new Date(alert.createdAt), "MMM dd, yyyy HH:mm")}
+                {format(new Date(alert.createdAt), "dd/MM/yyyy HH:mm")}
               </span>
             </div>
             <p className="text-muted-foreground truncate text-sm" title={alert.message}>
@@ -111,7 +111,7 @@ const AlertListBase = ({
               ) : (
                 <CheckCircle2 className="h-3.5 w-3.5" />
               )}
-              Acknowledge
+              Reconhecer
             </Button>
           )}
         </div>
