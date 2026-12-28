@@ -206,7 +206,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 **Onda 9 — Responsivo, textos e formatos**
 
 - [x] E132 — Traduzir filtros, tabela e gráfico da tela Atividades (A/P)
-- [ ] E133 — Traduzir filtros, selo, botão e data da lista de Alertas (A/P)
+- [x] E133 — Traduzir filtros, selo, botão e data da lista de Alertas (A/P)
 - [x] E134 — Mostrar severidade, status e tipo das violações em português (A/M)
 - [ ] E135 — Mostrar status, plano, papel, permissão e tipo em português nas demais telas (A/M)
 - [ ] E136 — Pôr acentos nas telas de Violações, Regras, Políticas, DLP, Perícia, EDR, Coaching e Sentimento (A/M)
@@ -2107,7 +2107,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Textos e data em inglês: `cat src/components/AlertList.tsx src/components/AlertFilters.tsx | grep -E "'All Severities'|label: '(Low|Medium|High|Critical|All|Unacknowledged|Acknowledged)'|>Acknowledged<|^ *Acknowledge$|MMM dd, yyyy|placeholder=.Severity" | wc -l` (hoje 12, alvo 0). Na tela /alerts não há texto da interface em inglês nos filtros, no selo, no botão nem na data.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E134 — Mostrar severidade, status e tipo das violações em português
 

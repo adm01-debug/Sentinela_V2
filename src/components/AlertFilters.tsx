@@ -14,17 +14,17 @@ interface Props {
 }
 
 const severities = [
-  { value: "all", label: "All Severities" },
-  { value: "low", label: "Low" },
-  { value: "medium", label: "Medium" },
-  { value: "high", label: "High" },
-  { value: "critical", label: "Critical" },
+  { value: "all", label: "Todas as severidades" },
+  { value: "low", label: "Baixa" },
+  { value: "medium", label: "Média" },
+  { value: "high", label: "Alta" },
+  { value: "critical", label: "Crítica" },
 ];
 
 const acknowledgement = [
-  { value: "all", label: "All" },
-  { value: "false", label: "Unacknowledged" },
-  { value: "true", label: "Acknowledged" },
+  { value: "all", label: "Todos" },
+  { value: "false", label: "Pendentes" },
+  { value: "true", label: "Reconhecidos" },
 ];
 
 export const AlertFilters = ({ filters, onChange }: Props) => (
@@ -36,7 +36,7 @@ export const AlertFilters = ({ filters, onChange }: Props) => (
       }
     >
       <SelectTrigger className="w-[180px]" aria-label="Filtrar por severidade">
-        <SelectValue placeholder="Severity" />
+        <SelectValue placeholder="Severidade" />
       </SelectTrigger>
       <SelectContent>
         {severities.map((sev) => (
@@ -57,7 +57,7 @@ export const AlertFilters = ({ filters, onChange }: Props) => (
       }
     >
       <SelectTrigger className="w-[180px]" aria-label="Filtrar por situação">
-        <SelectValue placeholder="Status" />
+        <SelectValue placeholder="Situação" />
       </SelectTrigger>
       <SelectContent>
         {acknowledgement.map((ack) => (
