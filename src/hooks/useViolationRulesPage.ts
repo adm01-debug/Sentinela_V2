@@ -58,12 +58,15 @@ export function useViolationRulesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const setFilterParam = useCallback(
     (key: string, value: string) => {
-      setSearchParams((prev) => {
-        const next = new URLSearchParams(prev);
-        if (!value || value === "all") next.delete(key);
-        else next.set(key, value);
-        return next;
-      }, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value || value === "all") next.delete(key);
+          else next.set(key, value);
+          return next;
+        },
+        { replace: true }
+      );
     },
     [setSearchParams]
   );

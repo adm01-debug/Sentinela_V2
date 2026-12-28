@@ -1,4 +1,4 @@
-import { useMemo, useState, useCallback } from "react";
+import { useMemo, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import { format, subDays } from "date-fns";
 import { AlertTriangle, CheckCircle2, Clock, Download, Gavel, TrendingUp } from "lucide-react";
@@ -40,12 +40,15 @@ export default function DisputeMetricsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const setFilterParam = useCallback(
     (key: string, value: string) => {
-      setSearchParams((prev) => {
-        const next = new URLSearchParams(prev);
-        if (!value) next.delete(key);
-        else next.set(key, value);
-        return next;
-      }, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value) next.delete(key);
+          else next.set(key, value);
+          return next;
+        },
+        { replace: true }
+      );
     },
     [setSearchParams]
   );

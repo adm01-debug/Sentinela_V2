@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -183,14 +183,19 @@ export function useAdminDsarRequests() {
   // Situacao vive no endereco
   const [searchParams, setSearchParams] = useSearchParams();
   const statusFilter = searchParams.get("situacao") ?? "open";
+  // Grava a chave crua, sem valor padrao: um cartao com filtro proprio no
+  // mesmo endereco nao pode ser apagado ao gravar outro.
   const setStatusFilter = useCallback(
     (value: string) => {
-      setSearchParams((prev) => {
-        const next = new URLSearchParams(prev);
-        if (!value || value === "open") next.delete("situacao");
-        else next.set("situacao", value);
-        return next;
-      }, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value) next.delete("situacao");
+          else next.set("situacao", value);
+          return next;
+        },
+        { replace: true }
+      );
     },
     [setSearchParams]
   );

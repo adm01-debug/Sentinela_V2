@@ -107,12 +107,15 @@ export default function DisputeEscalationAuditPage() {
   const severityFilter = (searchParams.get("severidade") ?? "all") as "all" | Severity;
   const setSeverityFilter = useCallback(
     (value: "all" | Severity) => {
-      setSearchParams((prev) => {
-        const next = new URLSearchParams(prev);
-        if (!value || value === "all") next.delete("severidade");
-        else next.set("severidade", value);
-        return next;
-      }, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value || value === "all") next.delete("severidade");
+          else next.set("severidade", value);
+          return next;
+        },
+        { replace: true }
+      );
     },
     [setSearchParams]
   );

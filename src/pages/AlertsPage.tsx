@@ -48,16 +48,19 @@ export const AlertsPage = () => {
   }, [searchParams]);
   const setFilters = useCallback(
     (next: { severity?: string; acknowledged?: boolean }) => {
-      setSearchParams((prev) => {
-        const params = new URLSearchParams(prev);
-        const put = (key: string, value?: string) => {
-          if (!value || value === "all") params.delete(key);
-          else params.set(key, value);
-        };
-        put("severidade", next.severity);
-        put("situacao", next.acknowledged === undefined ? undefined : String(next.acknowledged));
-        return params;
-      }, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const params = new URLSearchParams(prev);
+          const put = (key: string, value?: string) => {
+            if (!value || value === "all") params.delete(key);
+            else params.set(key, value);
+          };
+          put("severidade", next.severity);
+          put("situacao", next.acknowledged === undefined ? undefined : String(next.acknowledged));
+          return params;
+        },
+        { replace: true }
+      );
     },
     [setSearchParams]
   );

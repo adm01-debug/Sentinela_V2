@@ -65,12 +65,15 @@ export function useMonitoringPoliciesPage() {
   const searchTerm = searchParams.get("q") ?? "";
   const setSearchTerm = useCallback(
     (value: string) => {
-      setSearchParams((prev) => {
-        const next = new URLSearchParams(prev);
-        if (!value) next.delete("q");
-        else next.set("q", value);
-        return next;
-      }, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value) next.delete("q");
+          else next.set("q", value);
+          return next;
+        },
+        { replace: true }
+      );
     },
     [setSearchParams]
   );
