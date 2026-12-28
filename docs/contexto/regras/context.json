@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ffdd2b6ffe3022e009950e599b9b29a2647acce1",
+  "sha": "fa2a35f70946f0c3e1e791fc89eefdf1884788bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-28 19:47 UTC",
+  "generated_at": "2026-12-28 21:02 UTC",
   "files_total": 2497,
   "code_files": 1842,
-  "code_lines": 279087
+  "code_lines": 279114
  },
  "version": "1.3.2",
- "facts_hash": "709a1232e1d46a79",
+ "facts_hash": "9a2e567d0f57ddee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39630,7 +39630,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37710,
+   "lines": 37729,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40389,7 +40389,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 42820,
+   "lines": 42828,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -46708,6 +46708,11 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/admin/SlackFallbackSettingsCard.tsx",
+    "field": "fallback-recipient-email",
+    "rules": "type=email"
+   },
+   {
     "file": "src/components/auth/PasswordResetRequestForm.tsx",
     "field": "email",
     "rules": "type=email"
@@ -46866,6 +46871,11 @@
     "file": "src/pages/admin/AppConfigPage.tsx",
     "field": "max-upload",
     "rules": "max, max"
+   },
+   {
+    "file": "src/pages/admin/ComplianceFrameworksPage.tsx",
+    "field": "evidence-expires",
+    "rules": "type=date"
    },
    {
     "file": "src/pages/admin/DisasterRecoveryPage.tsx",
@@ -103501,7 +103511,7 @@
   },
   "src/components/AlertFilters.tsx": {
    "path": "src/components/AlertFilters.tsx",
-   "lines": 80,
+   "lines": 84,
    "exports": [
     "const AlertFilters"
    ]
@@ -104234,7 +104244,7 @@
   },
   "src/components/ViolationCommentsPanel.tsx": {
    "path": "src/components/ViolationCommentsPanel.tsx",
-   "lines": 256,
+   "lines": 264,
    "exports": [
     "const ViolationCommentsPanel"
    ]
@@ -104511,7 +104521,7 @@
   },
   "src/components/admin/SlackFallbackSettingsCard.tsx": {
    "path": "src/components/admin/SlackFallbackSettingsCard.tsx",
-   "lines": 339,
+   "lines": 346,
    "exports": [
     "function SlackFallbackSettingsCard"
    ],
@@ -104548,6 +104558,12 @@
     "E-mail já adicionado",
     "Erro ao salvar: ${e.message}",
     "Falha: ${error.message}"
+   ],
+   "html_constraints": [
+    {
+     "field": "fallback-recipient-email",
+     "rules": "type=email"
+    }
    ],
    "params": [
     {
@@ -120615,7 +120631,7 @@
   },
   "src/pages/admin/ComplianceFrameworksPage.tsx": {
    "path": "src/pages/admin/ComplianceFrameworksPage.tsx",
-   "lines": 483,
+   "lines": 486,
    "exports": [
     "function ComplianceFrameworksPage"
    ],
@@ -120631,6 +120647,12 @@
      "name"
     ]
    },
+   "html_constraints": [
+    {
+     "field": "evidence-expires",
+     "rules": "type=date"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -121448,7 +121470,7 @@
   },
   "src/pages/admin/MonitoringPoliciesPage.tsx": {
    "path": "src/pages/admin/MonitoringPoliciesPage.tsx",
-   "lines": 375,
+   "lines": 376,
    "exports": [
     "function MonitoringPoliciesPage"
    ],
@@ -121758,7 +121780,7 @@
   },
   "src/pages/admin/ViolationRulesPage.tsx": {
    "path": "src/pages/admin/ViolationRulesPage.tsx",
-   "lines": 470,
+   "lines": 474,
    "exports": [
     "function ViolationRulesPage"
    ],
@@ -140935,10 +140957,30 @@
   }
  },
  "git": {
-  "sha": "ffdd2b6ffe3022e009950e599b9b29a2647acce1",
+  "sha": "fa2a35f70946f0c3e1e791fc89eefdf1884788bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "fa2a35f70",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(e126): nomear filtros e botoes de icone para leitor de tela (#956)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/AlertFilters.tsx",
+     "src/components/ViolationCommentsPanel.tsx",
+     "src/components/admin/SlackFallbackSettingsCard.tsx",
+     "src/components/admin/SlackIntegrationsCard.tsx",
+     "src/pages/ViolationsPage.tsx",
+     "src/pages/admin/ComplianceFrameworksPage.tsx",
+     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+     "src/pages/admin/MonitoringPoliciesPage.tsx",
+     "src/pages/admin/ViolationRulesPage.tsx"
+    ]
+   },
    {
     "sha": "ffdd2b6ff",
     "date": "2026-12-27",
@@ -141423,18 +141465,6 @@
      "src/pages/admin/IntegrationMiningPage.tsx",
      "src/pages/admin/ProcessMiningPage.tsx"
     ]
-   },
-   {
-    "sha": "6da38741e",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(design): titulo, botoes e nomes do quadro de Ponto Digital (E086) (#917)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/pages/TimeClockPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141455,6 +141485,18 @@
     4
    ],
    [
+    "src/components/ViolationCommentsPanel.tsx",
+    3
+   ],
+   [
+    "src/components/admin/SlackIntegrationsCard.tsx",
+    3
+   ],
+   [
+    "src/pages/ViolationsPage.tsx",
+    3
+   ],
+   [
     "src/pages/ProjectsPage.tsx",
     3
    ],
@@ -141471,16 +141513,28 @@
     3
    ],
    [
-    "src/pages/TimeClockPage.tsx",
-    3
-   ],
-   [
     "src/pages/TimesheetsPage.tsx",
     3
    ],
    [
     "src/pages/DevicesPage.tsx",
     3
+   ],
+   [
+    "src/components/admin/SlackFallbackSettingsCard.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/DisputeEscalationAuditPage.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/MonitoringPoliciesPage.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/ViolationRulesPage.tsx",
+    2
    ],
    [
     "src/components/AlertList.tsx",
@@ -141491,31 +141545,7 @@
     2
    ],
    [
-    "src/pages/ViolationsPage.tsx",
-    2
-   ],
-   [
-    "src/components/ViolationCommentsPanel.tsx",
-    2
-   ],
-   [
     "src/pages/AdminTelemetriaPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/FinopsPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/IntegrationMiningPage.tsx",
-    2
-   ],
-   [
-    "src/components/EmployeeHeader.tsx",
-    2
-   ],
-   [
-    "src/components/admin/SlackDlqCard.tsx",
     2
    ]
   ]

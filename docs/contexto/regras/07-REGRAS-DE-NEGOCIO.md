@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ffdd2b6ffe` · branch `main` · 2026-12-28 19:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fa2a35f709` · branch `main` · 2026-12-28 21:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1809,6 +1809,7 @@ _nenhum item encontrado_
 | `verify-code` | pattern=[0-9]*, max | `src/components/MFAEnroll.tsx` |
 | `mfa-code` | pattern=[0-9]*, max | `src/components/MFAVerify.tsx` |
 | `fc-due` | type=date | `src/components/admin/ForensicCasesTab.tsx` |
+| `fallback-recipient-email` | type=email | `src/components/admin/SlackFallbackSettingsCard.tsx` |
 | `email` | type=email | `src/components/auth/PasswordResetRequestForm.tsx` |
 | `sso-email` | type=email | `src/components/auth/SsoLoginButton.tsx` |
 | `dsar-detalhes` | max | `src/components/compliance/MyDsarRequestsCard.tsx` |
@@ -1841,6 +1842,7 @@ _nenhum item encontrado_
 | `to` | type=date | `src/pages/admin/AcknowledgmentReportPage.tsx` |
 | `maintenance-message` | max | `src/pages/admin/AppConfigPage.tsx` |
 | `max-upload` | max, max | `src/pages/admin/AppConfigPage.tsx` |
+| `evidence-expires` | type=date | `src/pages/admin/ComplianceFrameworksPage.tsx` |
 | `backupEm` | type=datetime-local | `src/pages/admin/DisasterRecoveryPage.tsx` |
 | `inicio` | type=datetime-local | `src/pages/admin/DisasterRecoveryPage.tsx` |
 | `fim` | type=datetime-local | `src/pages/admin/DisasterRecoveryPage.tsx` |
