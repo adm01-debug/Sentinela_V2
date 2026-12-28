@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fa2a35f709` · branch `main` · 2026-12-28 21:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b57fd9e5c2` · branch `main` · 2026-12-28 22:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2812,9 +2812,9 @@ _nenhum item encontrado_
 | `return { start: subDays(now, 30), end: now };` | `src/pages/HoursTrackingPage.tsx` |
 | `periodEnd = endOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });` | `src/pages/TimesheetsPage.tsx` |
 | `periodStart = startOfWeek(subWeeks(now, 1), { weekStartsOn: 1 });` | `src/pages/TimesheetsPage.tsx` |
-| `const [from, setFrom] = useState(format(subDays(new Date(), 30), "yyyy-MM-dd"));` | `src/pages/admin/AcknowledgmentReportPage.tsx` |
+| `const from = searchParams.get("de") ?? format(subDays(new Date(), 30), "yyyy-MM-dd");` | `src/pages/admin/AcknowledgmentReportPage.tsx` |
 | `const cutoff24h = subHours(new Date(), 24);` | `src/pages/admin/DisputeEscalationAuditPage.tsx` |
-| `const [from, setFrom] = useState(format(subDays(new Date(), 30), "yyyy-MM-dd"));` | `src/pages/admin/DisputeMetricsPage.tsx` |
+| `const from = searchParams.get("de") ?? format(subDays(new Date(), 30), "yyyy-MM-dd");` | `src/pages/admin/DisputeMetricsPage.tsx` |
 | `setTimeout(finish, 6000);` | `src/pages/admin/IceDiagnosticsPage.tsx` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/IntegrationsHealthPage.tsx` |
 | `setTimeout(() => setCopiado(null), 2000);` | `src/pages/admin/SsoSettingsPage.tsx` |
@@ -3791,6 +3791,7 @@ _nenhum item encontrado_
 | * Status em que o prazo legal ainda corre. */ | `src/hooks/useDsarRequests.ts` |
 | * Dias restantes do prazo legal. Negativo = vencido. | `src/hooks/useDsarRequests.ts` |
 | tem esse pedido na fila, e reabrir reiniciaria o prazo legal. | `src/hooks/useDsarRequests.ts` |
+| mesmo endereco nao pode ser apagado ao gravar outro. | `src/hooks/useDsarRequests.ts` |
 | "open" junta os dois status em que o prazo corre: e a fila de trabalho. | `src/hooks/useDsarRequests.ts` |
 | `ingest-file-transfer`; o front apenas lê e reclassifica. | `src/hooks/useFileTransfers.ts` |
 | a tela nao pode forjar nem apagar historico. | `src/hooks/useForensicCases.ts` |
@@ -3854,6 +3855,7 @@ _nenhum item encontrado_
 | permissao — por isso o widget so existe para admin. | `src/pages/DashboardPage.tsx` |
 | horário) continua em monitoring_settings, visível apenas para administradores. | `src/pages/MonitoringPoliciesPage.tsx` |
 | Antes: `.select("*").limit(1)` sem filtro nenhum — devolvia uma linha | `src/pages/NotificationSettingsPage.tsx` |
+| `companies.id` e `companies.name` sao NOT NULL, entao o tipo nao pode ser opcional. | `src/pages/OrgChartPage.tsx` |
 | rota; edicao apenas para admin (as policies de roles/role_permissions no | `src/pages/RolesPage.tsx` |
 | O campo prometia "Buscar por aplicação" e o valor era lido apenas no | `src/pages/ScreenshotsPage.tsx` |
 | * Vermelho no prazo vencido: e o unico estado com consequencia legal. */ | `src/pages/admin/DsarRequestsPage.tsx` |
@@ -4028,6 +4030,4 @@ _nenhum item encontrado_
 | Token publico do Mapbox nao expira; `expires_at` aqui e a validade da | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | RESPOSTA (quando o cliente deve pedir outro), nao do token. | `supabase/functions/get-mapbox-token/tokenRules.ts` |
 | saude. Parametro desconhecido deve ser ignorado, nao derrubar o check. | `supabase/functions/health-check/healthRules.ts` |
-| - respondeu, mas lento (> 2 s) → `degraded`, porque esta no limite do | `supabase/functions/health-check/healthRules.ts` |
-| monitor nao pode receber "erro de parametro" no lugar da saude. | `supabase/functions/health-check/healthRules.ts` |
-| … +138 linhas — lista completa em `context.json` | |
+| … +140 linhas — lista completa em `context.json` | |

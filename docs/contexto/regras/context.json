@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fa2a35f70946f0c3e1e791fc89eefdf1884788bd",
+  "sha": "b57fd9e5c2eb7836a02492b0f83a811c967f2011",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-28 21:02 UTC",
-  "files_total": 2497,
-  "code_files": 1842,
-  "code_lines": 279114
+  "generated_at": "2026-12-28 22:33 UTC",
+  "files_total": 2496,
+  "code_files": 1841,
+  "code_lines": 279402
  },
  "version": "1.3.2",
- "facts_hash": "9a2e567d0f57ddee",
+ "facts_hash": "600e1b3478719b21",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -52,7 +52,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.94.0",
+    "version": "^1.96.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -87,7 +87,7 @@
     "in": "package.json"
    },
    "zustand": {
-    "version": "^5.0.15",
+    "version": "^5.1.1",
     "role": "Estado Zustand",
     "in": "package.json"
    },
@@ -102,7 +102,7 @@
     "in": "package.json"
    },
    "vite": {
-    "version": "^8.4.4",
+    "version": "^8.4.6",
     "role": "Bundler Vite",
     "in": "package.json"
    },
@@ -270,7 +270,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 793,
-   ".tsx": 508,
+   ".tsx": 507,
    ".sql": 486,
    ".mjs": 41,
    ".py": 6,
@@ -37577,7 +37577,7 @@
     "file": ".github/workflows/update-deps.yml"
    }
   ],
-  "components_count": 262,
+  "components_count": 261,
   "hooks": [
    {
     "name": "useContacts",
@@ -39629,8 +39629,8 @@
   },
   {
    "module": "src/components",
-   "files": 262,
-   "lines": 37729,
+   "files": 261,
+   "lines": 37511,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -39905,7 +39905,7 @@
   {
    "module": "src/hooks",
    "files": 193,
-   "lines": 32740,
+   "lines": 32963,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40389,7 +40389,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 42828,
+   "lines": 43088,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -40717,7 +40717,7 @@
   {
    "module": "src/test",
    "files": 155,
-   "lines": 25124,
+   "lines": 25147,
    "tables": [
     "application_rules",
     "badges",
@@ -51283,6 +51283,10 @@
    },
    {
     "file": "src/hooks/useDsarRequests.ts",
+    "text": "mesmo endereco nao pode ser apagado ao gravar outro."
+   },
+   {
+    "file": "src/hooks/useDsarRequests.ts",
     "text": "\"open\" junta os dois status em que o prazo corre: e a fila de trabalho."
    },
    {
@@ -51532,6 +51536,10 @@
    {
     "file": "src/pages/NotificationSettingsPage.tsx",
     "text": "Antes: `.select(\"*\").limit(1)` sem filtro nenhum — devolvia uma linha"
+   },
+   {
+    "file": "src/pages/OrgChartPage.tsx",
+    "text": "`companies.id` e `companies.name` sao NOT NULL, entao o tipo nao pode ser opcional."
    },
    {
     "file": "src/pages/RolesPage.tsx",
@@ -69942,7 +69950,7 @@
    },
    {
     "file": "src/pages/admin/AcknowledgmentReportPage.tsx",
-    "line": "const [from, setFrom] = useState(format(subDays(new Date(), 30), \"yyyy-MM-dd\"));"
+    "line": "const from = searchParams.get(\"de\") ?? format(subDays(new Date(), 30), \"yyyy-MM-dd\");"
    },
    {
     "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
@@ -69950,7 +69958,7 @@
    },
    {
     "file": "src/pages/admin/DisputeMetricsPage.tsx",
-    "line": "const [from, setFrom] = useState(format(subDays(new Date(), 30), \"yyyy-MM-dd\"));"
+    "line": "const from = searchParams.get(\"de\") ?? format(subDays(new Date(), 30), \"yyyy-MM-dd\");"
    },
    {
     "file": "src/pages/admin/IceDiagnosticsPage.tsx",
@@ -106430,17 +106438,6 @@
     }
    ]
   },
-  "src/components/ui/Headers.tsx": {
-   "path": "src/components/ui/Headers.tsx",
-   "lines": 218,
-   "exports": [
-    "interface BreadcrumbItem",
-    "function Breadcrumb",
-    "function SectionHeader",
-    "function CardHeader",
-    "function Divider"
-   ]
-  },
   "src/components/ui/ImageGallery.tsx": {
    "path": "src/components/ui/ImageGallery.tsx",
    "lines": 91,
@@ -110379,7 +110376,7 @@
   },
   "src/hooks/useDsarRequests.ts": {
    "path": "src/hooks/useDsarRequests.ts",
-   "lines": 266,
+   "lines": 285,
    "exports": [
     "const DSAR_TYPES",
     "type DsarType",
@@ -110461,6 +110458,7 @@
     "* Status em que o prazo legal ainda corre. */",
     "* Dias restantes do prazo legal. Negativo = vencido.",
     "tem esse pedido na fila, e reabrir reiniciaria o prazo legal.",
+    "mesmo endereco nao pode ser apagado ao gravar outro.",
     "\"open\" junta os dois status em que o prazo corre: e a fila de trabalho."
    ],
    "hooks": [
@@ -110854,7 +110852,7 @@
   },
   "src/hooks/useEmployeesPage.ts": {
    "path": "src/hooks/useEmployeesPage.ts",
-   "lines": 418,
+   "lines": 461,
    "exports": [
     "interface EmployeeFormData",
     "interface DeviceFormData",
@@ -111717,7 +111715,7 @@
   },
   "src/hooks/useGamificationPage.ts": {
    "path": "src/hooks/useGamificationPage.ts",
-   "lines": 150,
+   "lines": 167,
    "exports": [
     "function useGamificationPage"
    ],
@@ -113394,7 +113392,7 @@
   },
   "src/hooks/useMonitoringPoliciesPage.ts": {
    "path": "src/hooks/useMonitoringPoliciesPage.ts",
-   "lines": 301,
+   "lines": 318,
    "exports": [
     "interface MonitoringPolicy",
     "interface PolicyFormData",
@@ -114175,7 +114173,7 @@
   },
   "src/hooks/usePolicyExemptionsPage.ts": {
    "path": "src/hooks/usePolicyExemptionsPage.ts",
-   "lines": 368,
+   "lines": 392,
    "exports": [
     "interface PolicyExemption",
     "interface EmployeeOption",
@@ -116683,7 +116681,7 @@
   },
   "src/hooks/useViolationRulesPage.ts": {
    "path": "src/hooks/useViolationRulesPage.ts",
-   "lines": 293,
+   "lines": 322,
    "exports": [
     "type RuleType",
     "type RuleSeverity",
@@ -116759,7 +116757,7 @@
   },
   "src/hooks/useViolationsPage.ts": {
    "path": "src/hooks/useViolationsPage.ts",
-   "lines": 217,
+   "lines": 291,
    "exports": [
     "type ViolationSeverity",
     "type ViolationStatus",
@@ -118802,7 +118800,7 @@
   },
   "src/pages/AlertsPage.tsx": {
    "path": "src/pages/AlertsPage.tsx",
-   "lines": 253,
+   "lines": 280,
    "exports": [
     "const AlertsPage"
    ]
@@ -119189,7 +119187,7 @@
   },
   "src/pages/DepartmentsPage.tsx": {
    "path": "src/pages/DepartmentsPage.tsx",
-   "lines": 180,
+   "lines": 191,
    "exports": [
     "function DepartmentsPage"
    ]
@@ -119239,7 +119237,7 @@
   },
   "src/pages/EmployeeDetailPage.tsx": {
    "path": "src/pages/EmployeeDetailPage.tsx",
-   "lines": 334,
+   "lines": 349,
    "exports": [
     "function EmployeeDetailPage"
    ],
@@ -119309,7 +119307,7 @@
   },
   "src/pages/GamificationPage.tsx": {
    "path": "src/pages/GamificationPage.tsx",
-   "lines": 458,
+   "lines": 479,
    "exports": [
     "function GamificationPage"
    ],
@@ -119644,7 +119642,7 @@
   },
   "src/pages/OrgChartPage.tsx": {
    "path": "src/pages/OrgChartPage.tsx",
-   "lines": 321,
+   "lines": 333,
    "exports": [
     "function OrgChartPage"
    ],
@@ -119724,6 +119722,9 @@
      "value": "employee",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "`companies.id` e `companies.name` sao NOT NULL, entao o tipo nao pode ser opcional."
    ],
    "pagination": [
     "1",
@@ -119980,14 +119981,14 @@
   },
   "src/pages/TeamDetailPage.tsx": {
    "path": "src/pages/TeamDetailPage.tsx",
-   "lines": 318,
+   "lines": 340,
    "exports": [
     "function TeamDetailPage"
    ]
   },
   "src/pages/TeamsPage.tsx": {
    "path": "src/pages/TeamsPage.tsx",
-   "lines": 353,
+   "lines": 400,
    "exports": [
     "function TeamsPage"
    ]
@@ -120184,7 +120185,7 @@
   },
   "src/pages/UsersPage.tsx": {
    "path": "src/pages/UsersPage.tsx",
-   "lines": 207,
+   "lines": 218,
    "exports": [
     "function UsersPage"
    ],
@@ -120558,7 +120559,7 @@
   },
   "src/pages/admin/AcknowledgmentReportPage.tsx": {
    "path": "src/pages/admin/AcknowledgmentReportPage.tsx",
-   "lines": 385,
+   "lines": 405,
    "exports": [
     "function AcknowledgmentReportPage"
    ],
@@ -120573,7 +120574,7 @@
     }
    ],
    "temporal": [
-    "const [from, setFrom] = useState(format(subDays(new Date(), 30), \"yyyy-MM-dd\"));"
+    "const from = searchParams.get(\"de\") ?? format(subDays(new Date(), 30), \"yyyy-MM-dd\");"
    ]
   },
   "src/pages/admin/AppConfigPage.tsx": {
@@ -120631,7 +120632,7 @@
   },
   "src/pages/admin/ComplianceFrameworksPage.tsx": {
    "path": "src/pages/admin/ComplianceFrameworksPage.tsx",
-   "lines": 486,
+   "lines": 524,
    "exports": [
     "function ComplianceFrameworksPage"
    ],
@@ -120815,7 +120816,7 @@
   },
   "src/pages/admin/DisputeEscalationAuditPage.tsx": {
    "path": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-   "lines": 686,
+   "lines": 703,
    "exports": [
     "function DisputeEscalationAuditPage"
    ],
@@ -120861,7 +120862,7 @@
   },
   "src/pages/admin/DisputeMetricsPage.tsx": {
    "path": "src/pages/admin/DisputeMetricsPage.tsx",
-   "lines": 280,
+   "lines": 299,
    "exports": [
     "function DisputeMetricsPage"
    ],
@@ -120876,7 +120877,7 @@
     }
    ],
    "temporal": [
-    "const [from, setFrom] = useState(format(subDays(new Date(), 30), \"yyyy-MM-dd\"));"
+    "const from = searchParams.get(\"de\") ?? format(subDays(new Date(), 30), \"yyyy-MM-dd\");"
    ]
   },
   "src/pages/admin/DlpFingerprintsPage.tsx": {
@@ -124206,7 +124207,7 @@
   },
   "src/test/dsar-requests.test.tsx": {
    "path": "src/test/dsar-requests.test.tsx",
-   "lines": 267,
+   "lines": 272,
    "is_test": true,
    "rule_comments": [
     "23505 e o indice unico do pedido aberto: reabrir reiniciaria o prazo legal.",
@@ -124861,7 +124862,7 @@
   },
   "src/test/gamification-award-badge.test.tsx": {
    "path": "src/test/gamification-award-badge.test.tsx",
-   "lines": 113,
+   "lines": 118,
    "is_test": true,
    "tests": [
     "gamificação - conceder medalha",
@@ -124873,7 +124874,7 @@
   },
   "src/test/gamification-period.test.tsx": {
    "path": "src/test/gamification-period.test.tsx",
-   "lines": 114,
+   "lines": 119,
    "is_test": true,
    "tests": [
     "useGamificationPage -- recorte por periodo",
@@ -125748,7 +125749,7 @@
   },
   "src/test/policy-exemptions.test.tsx": {
    "path": "src/test/policy-exemptions.test.tsx",
-   "lines": 353,
+   "lines": 358,
    "is_test": true,
    "temporal": [
     "const esperado = Date.now() + 30 * 24 * 60 * 60 * 1000;"
@@ -127134,7 +127135,7 @@
   },
   "src/test/violations-bulk-resolve.test.tsx": {
    "path": "src/test/violations-bulk-resolve.test.tsx",
-   "lines": 86,
+   "lines": 89,
    "is_test": true,
    "tests": [
     "useViolationsPage - resolução em lote",
@@ -140957,10 +140958,96 @@
   }
  },
  "git": {
-  "sha": "fa2a35f70946f0c3e1e791fc89eefdf1884788bd",
+  "sha": "b57fd9e5c2eb7836a02492b0f83a811c967f2011",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "b57fd9e5c",
+    "date": "2026-12-28",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#968)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json"
+    ]
+   },
+   {
+    "sha": "a769ddc34",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "chore(deps): refazer o lockfile sobre a main atual (#973)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
+   {
+    "sha": "8c972171d",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "chore(deps): subir o plugin do typescript-eslint separado do lote (#972)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "6ca7dafa3",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "chore(deps): juntar os bumps de dependencia abertos num lote unico (#971)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "ba2b9a247",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "E128: filtros, busca e aba da norma no endereco das telas de violacoes e normas (#970)",
+    "files": [
+     "scripts/ci/prettier-baseline.json",
+     "src/hooks/useDsarRequests.ts",
+     "src/hooks/useMonitoringPoliciesPage.ts",
+     "src/hooks/usePolicyExemptionsPage.ts",
+     "src/hooks/useViolationRulesPage.ts",
+     "src/hooks/useViolationsPage.ts",
+     "src/pages/AlertsPage.tsx",
+     "src/pages/admin/AcknowledgmentReportPage.tsx",
+     "src/pages/admin/ComplianceFrameworksPage.tsx",
+     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+     "src/pages/admin/DisputeMetricsPage.tsx",
+     "src/test/dsar-requests.test.tsx",
+     "src/test/policy-exemptions.test.tsx",
+     "src/test/violations-bulk-resolve.test.tsx"
+    ]
+   },
+   {
+    "sha": "faa466fcb",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "E127: busca, filtros e abas no endereco das telas de pessoas + CI verde (#969)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "scripts/ci/eslint-baseline.json",
+     "scripts/ci/orphan-baseline.json",
+     "scripts/ci/prettier-baseline.json",
+     "src/components/ui/Headers.tsx",
+     "src/hooks/useEmployeesPage.ts",
+     "src/hooks/useGamificationPage.ts",
+     "src/pages/DepartmentsPage.tsx",
+     "src/pages/EmployeeDetailPage.tsx",
+     "src/pages/GamificationPage.tsx",
+     "src/pages/OrgChartPage.tsx",
+     "src/pages/TeamDetailPage.tsx",
+     "src/pages/TeamsPage.tsx",
+     "src/pages/UsersPage.tsx",
+     "src/test/gamification-award-badge.test.tsx",
+     "src/test/gamification-period.test.tsx"
+    ]
+   },
    {
     "sha": "fa2a35f70",
     "date": "2026-12-28",
@@ -141379,110 +141466,36 @@
      "src/pages/AlertsPage.tsx",
      "src/pages/ViolationsPage.tsx"
     ]
-   },
-   {
-    "sha": "3fcb22e74",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(ui): cabecalho e margens padrao nas telas de atividade e captura (E097) (#928)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/ActivityDetailPage.tsx",
-     "src/pages/ActivityTimelinePage.tsx",
-     "src/pages/DevicesPage.tsx",
-     "src/pages/InternetAccessPage.tsx",
-     "src/pages/MonitoringPage.tsx",
-     "src/pages/ScreenshotDetailPage.tsx",
-     "src/pages/ScreenshotsPage.tsx"
-    ]
-   },
-   {
-    "sha": "6fa274b39",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(design): subir a tabela de setores no Benchmarking (E096) (#927)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/admin/BenchmarkingPage.tsx"
-    ]
-   },
-   {
-    "sha": "18b8f26f4",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(design): cabeçalho e margem padrão nas 5 telas de ajuste (E095) (#926)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/BillingSettingsPage.tsx",
-     "src/pages/IntegrationSettingsPage.tsx",
-     "src/pages/NotificationSettingsPage.tsx",
-     "src/pages/ProfileSettingsPage.tsx",
-     "src/pages/admin/SsoSettingsPage.tsx"
-    ]
-   },
-   {
-    "sha": "7b316cdb6",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(design): mostrar 8 flags na primeira tela em vez de 1 (E094) (#925)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/admin/FeatureFlagsPage.tsx",
-     "src/test/feature-flags.test.tsx"
-    ]
-   },
-   {
-    "sha": "d590e06de",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(design): compactar Transferências de Arquivos para a tabela aparecer (E093) (#924)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/file-transfers/FileTransferCharts.tsx",
-     "src/components/file-transfers/FileTransferTable.tsx",
-     "src/pages/ScheduledReportsPage.tsx"
-    ]
-   },
-   {
-    "sha": "e22a8d4b1",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(design): cabeçalho e margem padrão nas telas de análise e relatório (E092) (#923)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/pages/AIAnalysisPage.tsx",
-     "src/pages/AnalyticsApplicationsPage.tsx",
-     "src/pages/AnalyticsProductivityPage.tsx",
-     "src/pages/AnalyticsTrendsPage.tsx",
-     "src/pages/CustomReportsPage.tsx",
-     "src/pages/ReportDetailPage.tsx",
-     "src/pages/ScheduledReportsPage.tsx",
-     "src/pages/SmartRecommendationsPage.tsx",
-     "src/pages/TrendForecastPage.tsx",
-     "src/pages/admin/BenchmarkingPage.tsx",
-     "src/pages/admin/IntegrationMiningPage.tsx",
-     "src/pages/admin/ProcessMiningPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    30
+    25
    ],
    [
     "scripts/ci/prettier-baseline.json",
-    18
+    19
    ],
    [
     "scripts/ci/eslint-baseline.json",
     14
    ],
    [
-    "src/pages/admin/BenchmarkingPage.tsx",
-    4
+    "package-lock.json",
+    3
+   ],
+   [
+    "src/pages/admin/DisputeEscalationAuditPage.tsx",
+    3
+   ],
+   [
+    "src/hooks/useEmployeesPage.ts",
+    3
+   ],
+   [
+    "src/pages/DepartmentsPage.tsx",
+    3
    ],
    [
     "src/components/ViolationCommentsPanel.tsx",
@@ -141505,47 +141518,35 @@
     3
    ],
    [
-    "src/pages/admin/ProcessMiningPage.tsx",
-    3
-   ],
-   [
-    "src/pages/ScheduledReportsPage.tsx",
-    3
-   ],
-   [
     "src/pages/TimesheetsPage.tsx",
     3
    ],
    [
-    "src/pages/DevicesPage.tsx",
-    3
-   ],
-   [
-    "src/components/admin/SlackFallbackSettingsCard.tsx",
+    "package.json",
     2
    ],
    [
-    "src/pages/admin/DisputeEscalationAuditPage.tsx",
+    "src/hooks/useMonitoringPoliciesPage.ts",
     2
    ],
    [
-    "src/pages/admin/MonitoringPoliciesPage.tsx",
+    "src/hooks/useViolationRulesPage.ts",
     2
    ],
    [
-    "src/pages/admin/ViolationRulesPage.tsx",
+    "src/pages/AlertsPage.tsx",
     2
    ],
    [
-    "src/components/AlertList.tsx",
+    "src/pages/admin/AcknowledgmentReportPage.tsx",
     2
    ],
    [
-    "src/hooks/useAlerts.ts",
+    "src/pages/admin/ComplianceFrameworksPage.tsx",
     2
    ],
    [
-    "src/pages/AdminTelemetriaPage.tsx",
+    "src/pages/admin/DisputeMetricsPage.tsx",
     2
    ]
   ]
