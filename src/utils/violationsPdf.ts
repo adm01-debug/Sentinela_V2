@@ -11,6 +11,7 @@ import { colors, drawMetricCard, type RGB } from "./pdf/pdfHelpers";
 import type { Violation } from "@/hooks/useViolationsPage";
 import { supabase } from "@/integrations/supabase/client";
 import { SEVERITY_LABEL as SEVERITY_LABEL_MAP } from "@/lib/severity";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 export interface ViolationsPdfPayload {
   violations: Violation[];
@@ -330,7 +331,7 @@ export const generateViolationsPdf = async (payload: ViolationsPdfPayload): Prom
         head: [["Data", "Tipo", "Severidade", "Status", "Descrição"]],
         body: list.map((v) => [
           format(new Date(v.created_at), "dd/MM HH:mm", { locale: ptBR }),
-          typeLabels[v.violation_type] || v.violation_type,
+          violationTypeLabel(v.violation_type),
           SEVERITY_LABEL[v.severity] || v.severity,
           STATUS_LABEL[v.status] || v.status,
           v.description || "—",
@@ -366,7 +367,7 @@ export const generateViolationsPdf = async (payload: ViolationsPdfPayload): Prom
       body: violations.map((v) => [
         format(new Date(v.created_at), "dd/MM HH:mm", { locale: ptBR }),
         v.employee_name,
-        typeLabels[v.violation_type] || v.violation_type,
+        violationTypeLabel(v.violation_type),
         SEVERITY_LABEL[v.severity] || v.severity,
         STATUS_LABEL[v.status] || v.status,
         v.description || "—",
@@ -502,7 +503,7 @@ export const generateViolationsPdf = async (payload: ViolationsPdfPayload): Prom
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7);
       doc.setTextColor(colors.muted[0], colors.muted[1], colors.muted[2]);
-      const sub = `${format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })} • ${typeLabels[v.violation_type] || v.violation_type}`;
+      const sub = `${format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })} • ${violationTypeLabel(v.violation_type)}`;
       doc.text(doc.splitTextToSize(sub, cellW - 4)[0], x + 3, capY + 8);
     }
 
@@ -548,7 +549,7 @@ export const generateViolationsPdf = async (payload: ViolationsPdfPayload): Prom
         doc.setFontSize(7);
         doc.setTextColor(colors.muted[0], colors.muted[1], colors.muted[2]);
         doc.text(
-          `${format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })} • ${typeLabels[v.violation_type] || v.violation_type} • ${SEVERITY_LABEL[v.severity] || v.severity}`,
+          `${format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })} • ${violationTypeLabel(v.violation_type)} • ${SEVERITY_LABEL[v.severity] || v.severity}`,
           pageWidth - margin - 4,
           oy + 5,
           { align: "right" }

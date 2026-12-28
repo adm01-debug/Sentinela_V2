@@ -15,6 +15,7 @@ import {
   normalizeSeverity,
   type SeverityBadgeVariant,
 } from "@/lib/severity";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 export type AlertSeverity = "critical" | "high" | "medium" | "low" | (string & {});
 
@@ -111,7 +112,7 @@ export const SecurityAlertsTab = React.memo(function SecurityAlertsTab({
                 const description =
                   alert.description ||
                   (alert.violation_type
-                    ? `Violação do tipo ${alert.violation_type}`
+                    ? `Violação do tipo ${violationTypeLabel(alert.violation_type)}`
                     : "Sem descrição");
                 return (
                   <li

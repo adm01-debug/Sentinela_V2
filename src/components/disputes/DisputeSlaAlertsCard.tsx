@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useDisputeSlaAlerts, type DisputeSlaAlert } from '@/hooks/useDisputeSlaAlerts';
+import { DISPUTE_CATEGORY_LABEL, type DisputeCategory } from '@/hooks/useViolationDisputes';
 
 const SEVERITY_MAP: Record<
   DisputeSlaAlert['severity'],
@@ -54,7 +55,7 @@ export function DisputeSlaAlertsCard() {
                 <div className="min-w-0">
                   <p className="truncate font-medium">
                     Contestação #{a.id.slice(0, 8)}
-                    {a.category ? ` · ${a.category}` : ''}
+                    {a.category ? ` · ${DISPUTE_CATEGORY_LABEL[a.category as DisputeCategory] ?? a.category}` : ''}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     Aberta há {a.hoursOpen}h ·{' '}

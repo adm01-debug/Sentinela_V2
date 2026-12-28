@@ -207,7 +207,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - [ ] E132 — Traduzir filtros, tabela e gráfico da tela Atividades (A/P)
 - [ ] E133 — Traduzir filtros, selo, botão e data da lista de Alertas (A/P)
-- [ ] E134 — Mostrar severidade, status e tipo das violações em português (A/M)
+- [x] E134 — Mostrar severidade, status e tipo das violações em português (A/M)
 - [ ] E135 — Mostrar status, plano, papel, permissão e tipo em português nas demais telas (A/M)
 - [ ] E136 — Pôr acentos nas telas de Violações, Regras, Políticas, DLP, Perícia, EDR, Coaching e Sentimento (A/M)
 - [ ] E137 — Pôr acentos nas telas de LGPD, normas, retenção e ciência das políticas (A/M)
@@ -2121,7 +2121,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Severidade: `rg -nP '(^\s*|>)\{[\w.]*severity( ?\?\? ?["\x27]medium["\x27])?\}\s*(<|$)' src -g '*.tsx' -g '!*.test.tsx' -g '!TelemetryComponents.tsx' | wc -l` → 0 (hoje 15). Status, origem, categoria e motivo: `rg -nP '\{(main|data|violation|selectedViolation|v)\.status\}|Status: v\.status|Severidade: v\.severity|\{i\.source_type\}|\$\{a\.category\}|fb\?\.reason \?\? "unknown"' src -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' | wc -l` → 0 (hoje 10). Tipo: `rg -nP '(title|label|message|description): [^(]*\.violation_type|message: \(v\.violation_type|[$ ]\{[\w.]+\.violation_type( \?\? "[^"]*")?\}|^\s+v\.violation_type,|\|\| v(iolation)?\.violation_type(?! ===)' src -g '*.ts' -g '*.tsx' -g '!*.test.*' -g '!**/dev/**' -g '!useComplianceFrameworks.ts' | wc -l` → 0 (hoje 23). Em /violations, em /dashboard e no sino, nenhum texto com sublinhado ou em inglês; a janela de detalhes nunca deixa o Tipo em branco.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E085
-- Status: [ ]
+- Status: [x]
 
 ### E135 — Mostrar status, plano, papel, permissão e tipo em português nas demais telas
 

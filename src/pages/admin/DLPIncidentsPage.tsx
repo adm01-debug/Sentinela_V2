@@ -15,6 +15,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
+import { humanizeCode } from "@/lib/violation-labels";
 
 interface Incident {
   id: string;
@@ -134,7 +135,7 @@ export default function DLPIncidentsPage() {
                     </TableCell>
                     <TableCell>{i.employee_name || "—"}</TableCell>
                     <TableCell>
-                      <Badge variant="outline">{i.source_type}</Badge>
+                      <Badge variant="outline">{humanizeCode(i.source_type)}</Badge>
                     </TableCell>
                     <TableCell className="font-mono text-xs">{i.classifier_code || "—"}</TableCell>
                     <TableCell>

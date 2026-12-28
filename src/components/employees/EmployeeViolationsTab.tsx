@@ -9,6 +9,7 @@ import {
   type SeverityKey,
 } from "@/hooks/useEmployeeViolations";
 import { SEVERITY_CLASS, SEVERITY_LABEL } from "@/lib/severity";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 const SEVERIDADE_LABEL: Record<SeverityKey, string> = SEVERITY_LABEL as Record<SeverityKey, string>;
 const SEVERIDADE_TONE: Record<SeverityKey, string> = SEVERITY_CLASS;
@@ -109,7 +110,8 @@ export function EmployeeViolationsTab({ employeeName, onOpenViolation, violation
                     <Badge variant="outline">{STATUS_LABEL[v.status] ?? v.status}</Badge>
                   </span>
                   <span className="text-muted-foreground block text-xs">
-                    {v.violation_type} · {format(new Date(v.created_at), "dd/MM/yyyy HH:mm")}
+                    {violationTypeLabel(v.violation_type)} ·{" "}
+                    {format(new Date(v.created_at), "dd/MM/yyyy HH:mm")}
                   </span>
                   {v.description && (
                     <span className="text-muted-foreground mt-1 line-clamp-2 block text-xs">

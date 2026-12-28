@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 export const useAlerts = (filters?: { severity?: string; acknowledged?: boolean }) => {
   return useQuery({
@@ -16,7 +17,7 @@ export const useAlerts = (filters?: { severity?: string; acknowledged?: boolean 
       if (error) throw error;
       const mapped = (data || []).map((row: Record<string, unknown>) => ({
         id: row.id,
-        title: row.policy_name ?? row.violation_type ?? "Alerta",
+        title: row.policy_name ?? violationTypeLabel(row.violation_type as string),
         message: row.description ?? "",
         severity: row.severity,
         acknowledged: !!row.read,
@@ -43,7 +44,7 @@ export const useAlert = (id: string) => {
       if (!data) return null;
       return {
         id: data.id,
-        title: data.policy_name ?? data.violation_type ?? "Alerta",
+        title: data.policy_name ?? violationTypeLabel(data.violation_type as string),
         message: data.description ?? "",
         severity: data.severity,
         acknowledged: !!data.read,

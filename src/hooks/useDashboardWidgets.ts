@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { notificationService } from "@/services/notificationService";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 /* ------------------------------------------------------------------ *
  * Os tres hooks abaixo existem para ligar widgets de dashboard que
@@ -155,7 +156,7 @@ export function useDashboardNotifications(limit = 6) {
         const quem = row.employee_name ? `${row.employee_name} — ` : "";
         return {
           id: row.id,
-          title: row.violation_type || "Violacao detectada",
+          title: violationTypeLabel(row.violation_type),
           message: `${quem}${row.description || "Detalhes indisponiveis"}`,
           type: severityToType(row.severity),
           timestamp: new Date(row.created_at),

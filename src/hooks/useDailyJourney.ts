@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { JourneyEvent } from "@/components/timeline/DailyJourneyTimeline";
+import { severityLabel } from "@/lib/severity";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 function toMinuteOfDay(iso: string): number {
   const d = new Date(iso);
@@ -154,7 +156,7 @@ export function useDailyJourney(employeeId: string, date: string) {
           kind: "violation",
           startMinute: toMinuteOfDay(v.created_at),
           durationMinutes: 3,
-          label: `${v.violation_type ?? "Violação"} (${v.severity ?? "medium"})`,
+          label: `${violationTypeLabel(v.violation_type)} (${severityLabel(v.severity ?? "medium")})`,
           meta: { violationId: v.id },
         });
       }

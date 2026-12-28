@@ -27,6 +27,7 @@ import { Skeleton } from "@/components/Skeleton";
 import { supabase } from "@/integrations/supabase/client";
 import { DISPUTE_STATUS_LABEL, type DisputeStatus } from "@/hooks/useViolationDisputes";
 import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
+import { violationStatusLabel, violationTypeLabel } from "@/lib/violation-labels";
 
 interface Props {
   violationId: string | null;
@@ -111,10 +112,10 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
               <Badge className={severityTone[data.severity ?? "medium"] ?? severityTone.medium}>
                 {severityLabel(data.severity ?? "medium")}
               </Badge>
-              {data.status && <Badge variant="outline">{data.status}</Badge>}
+              {data.status && <Badge variant="outline">{violationStatusLabel(data.status)}</Badge>}
               {data.violation_type && (
                 <Badge variant="secondary" className="gap-1">
-                  <Shield className="h-3 w-3" /> {data.violation_type}
+                  <Shield className="h-3 w-3" /> {violationTypeLabel(data.violation_type)}
                 </Badge>
               )}
               <span className="text-muted-foreground ml-auto text-xs">
@@ -146,7 +147,7 @@ export function ViolationDetailDialog({ violationId, open, onOpenChange }: Props
                 >
                   <img
                     src={data.screenshot_url}
-                    alt={`Screenshot da violação ${data.violation_type ?? ""}`}
+                    alt={`Screenshot da violação ${violationTypeLabel(data.violation_type)}`}
                     className="bg-muted max-h-[420px] w-full object-contain"
                     loading="lazy"
                   />
