@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { format, subDays, addDays, parseISO } from "date-fns";
 import { Calendar, CheckCircle, ChevronLeft, ChevronRight, FileDown, Trash2 } from "lucide-react";
 import { useEmployee, useEmployeeStats, type EmployeeWithDetails } from "@/hooks/useEmployees";
@@ -26,6 +26,8 @@ import { Button } from "@/components/ui/button";
 import { generateJourneyPdf } from "@/utils/journeyPdf";
 import { DeleteSubjectDataDialog } from "@/components/compliance/DeleteSubjectDataDialog";
 
+const ABAS_FICHA = ["timeline", "forense", "journey", "stats", "violations", "versions"];
+
 export default function EmployeeDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -39,12 +41,23 @@ export default function EmployeeDetailPage() {
     isError: statsError,
   } = useEmployeeStats(id!, startDate, endDate);
 
-  const [journeyDate, setJourneyDate] = useState<string>(format(new Date(), "yyyy-MM-dd"));
+  const [searchParams, setSearchParams] = useSearchParams();
+  const journeyDate = searchParams.get("dia") ?? format(new Date(), "yyyy-MM-dd");
+  const updateParam = (key: string, value: string) =>
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value) next.delete(key);
+        else next.set(key, value);
+        return next;
+      },
+      { replace: true }
+    );
   const [screenshotId, setScreenshotId] = useState<string | null>(null);
   const [violationId, setViolationId] = useState<string | null>(null);
   const [deleteDataOpen, setDeleteDataOpen] = useState(false);
   const shiftDay = (delta: number) =>
-    setJourneyDate((d) => format(addDays(parseISO(d), delta), "yyyy-MM-dd"));
+    updateParam("dia", format(addDays(parseISO(journeyDate), delta), "yyyy-MM-dd"));
 
   const { data: journey, isLoading: journeyLoading } = useDailyJourney(id!, journeyDate);
   const { schedule: escalaVigente, assignment: escalaAtribuicao } = useEmployeeSchedule(
@@ -114,7 +127,13 @@ export default function EmployeeDetailPage() {
         )}
       </div>
 
-      <Tabs defaultValue="timeline" className="w-full">
+      <Tabs
+        value={
+          ABAS_FICHA.includes(searchParams.get("aba") ?? "") ? searchParams.get("aba")! : "timeline"
+        }
+        onValueChange={(v) => updateParam("aba", v === "timeline" ? "" : v)}
+        className="w-full"
+      >
         <TabsList className="grid w-full max-w-[1080px] grid-cols-6">
           <TabsTrigger value="timeline">Timeline</TabsTrigger>
           <TabsTrigger value="forense">Forense</TabsTrigger>
@@ -149,7 +168,7 @@ export default function EmployeeDetailPage() {
                   type="date"
                   value={journeyDate}
                   max={format(new Date(), "yyyy-MM-dd")}
-                  onChange={(e) => setJourneyDate(e.target.value)}
+                  onChange={(e) => updateParam("dia", e.target.value)}
                   className="w-40"
                 />
               </div>
@@ -163,11 +182,7 @@ export default function EmployeeDetailPage() {
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setJourneyDate(format(new Date(), "yyyy-MM-dd"))}
-            >
+            <Button variant="ghost" size="sm" onClick={() => updateParam("dia", "")}>
               Hoje
             </Button>
             <Button

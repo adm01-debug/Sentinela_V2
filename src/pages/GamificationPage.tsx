@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Trophy, Medal, Star, Award, TrendingUp, Plus } from "lucide-react";
 import {
   BarChart,
@@ -36,7 +37,20 @@ import { EmployeeGamificationPanel } from "@/components/gamification/EmployeeGam
 import { useAuth } from "@/hooks/useAuth";
 import { useChartColors } from "@/hooks/useChartColors";
 
+const ABAS_GAMIFICACAO = ["leaderboard", "achievements", "employee"];
+
 export default function GamificationPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const updateParam = (key: string, value: string) =>
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value) next.delete(key);
+        else next.set(key, value);
+        return next;
+      },
+      { replace: true }
+    );
   const {
     leaderboard,
     achievements,
@@ -231,7 +245,14 @@ export default function GamificationPage() {
         </Card>
       </div>
 
-      <Tabs defaultValue="leaderboard">
+      <Tabs
+        value={
+          ABAS_GAMIFICACAO.includes(searchParams.get("aba") ?? "")
+            ? searchParams.get("aba")!
+            : "leaderboard"
+        }
+        onValueChange={(v) => updateParam("aba", v === "leaderboard" ? "" : v)}
+      >
         <TabsList>
           <TabsTrigger value="leaderboard">🏆 Ranking</TabsTrigger>
           <TabsTrigger value="achievements">🎖️ Conquistas</TabsTrigger>
