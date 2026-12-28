@@ -189,7 +189,7 @@ const SearchInput = React.forwardRef<HTMLInputElement, Omit<InputProps, "leftIco
       ref={ref}
       leftIcon={<Search className="h-4 w-4" />}
       clearable
-      placeholder="Search..."
+      placeholder="Buscar..."
       className={className}
       {...props}
     />
