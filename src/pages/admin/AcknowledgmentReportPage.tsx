@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { format, subDays } from "date-fns";
 import { Download, FileText, ShieldCheck, Clock, BellOff, TrendingUp } from "lucide-react";
 import { Send } from "lucide-react";
@@ -31,9 +32,28 @@ import { useAcknowledgmentReport, formatAckDuration } from "@/hooks/useAcknowled
 import { exportAcknowledgmentCsv, exportAcknowledgmentPdf } from "@/utils/acknowledgmentReportPdf";
 
 export default function AcknowledgmentReportPage() {
-  const [from, setFrom] = useState(format(subDays(new Date(), 30), "yyyy-MM-dd"));
-  const [to, setTo] = useState(format(new Date(), "yyyy-MM-dd"));
-  const [employee, setEmployee] = useState("");
+  // Janela e funcionario vivem no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setFilterParam = useCallback(
+    (key: string, value: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value) next.delete(key);
+          else next.set(key, value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
+  const from = searchParams.get("de") ?? format(subDays(new Date(), 30), "yyyy-MM-dd");
+  const to = searchParams.get("ate") ?? format(new Date(), "yyyy-MM-dd");
+  const employee = searchParams.get("empresa") ?? "";
+  const setFrom = useCallback((v: string) => setFilterParam("de", v), [setFilterParam]);
+  const setTo = useCallback((v: string) => setFilterParam("ate", v), [setFilterParam]);
+  const setEmployee = useCallback((v: string) => setFilterParam("empresa", v), [setFilterParam]);
 
   const params = useMemo(
     () => ({

@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   AlertTriangle,
   BadgeCheck,
@@ -76,7 +77,40 @@ interface EditState {
 }
 
 export default function ComplianceFrameworksPage() {
-  const [selectedCompanyId, setSelectedCompanyId] = useState<string>("");
+  // Empresa selecionada vive no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedCompanyId = searchParams.get("empresa") ?? "";
+  const setSelectedCompanyId = useCallback(
+    (value: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value) next.delete("empresa");
+          else next.set("empresa", value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
+
+  // Aba da norma no endereco; valor desconhecido volta para a primeira norma.
+  const normaParam = searchParams.get("norma");
+  const setNormaParam = useCallback(
+    (value: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value) next.delete("norma");
+          else next.set("norma", value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [edit, setEdit] = useState<EditState | null>(null);
 
@@ -108,6 +142,10 @@ export default function ComplianceFrameworksPage() {
   } = useComplianceFrameworks(companyId);
 
   const totalControles = useMemo(() => scores.reduce((acc, s) => acc + s.total, 0), [scores]);
+  const abaNorma =
+    normaParam && scores.some((s) => s.framework.code === normaParam)
+      ? normaParam
+      : scores[0]?.framework.code;
 
   const submitEdit = async () => {
     if (!edit) return;
@@ -218,7 +256,7 @@ export default function ComplianceFrameworksPage() {
           description="O catalogo de normas esta vazio. Rode a migration de frameworks para carregar as normas."
         />
       ) : (
-        <Tabs defaultValue={scores[0]?.framework.code}>
+        <Tabs value={abaNorma} onValueChange={setNormaParam}>
           <TabsList className="flex-wrap">
             {scores.map((s) => (
               <TabsTrigger key={s.framework.code} value={s.framework.code}>

@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { BarChart3, Loader2 } from "lucide-react";
 import {
@@ -36,7 +37,33 @@ import { SEVERITY_CHART_KEY, normalizeSeverity, severityLabel } from "@/lib/seve
 
 export const AlertsPage = () => {
   const { t } = useTranslation();
-  const [filters, setFilters] = useState<{ severity?: string; acknowledged?: boolean }>({});
+  // Filtros vivem no endereco para sobreviver ao voltar do alerta
+  const [searchParams, setSearchParams] = useSearchParams();
+  const filters = useMemo(() => {
+    const ack = searchParams.get("situacao");
+    return {
+      severity: searchParams.get("severidade") ?? undefined,
+      acknowledged: ack === null ? undefined : ack === "true",
+    };
+  }, [searchParams]);
+  const setFilters = useCallback(
+    (next: { severity?: string; acknowledged?: boolean }) => {
+      setSearchParams(
+        (prev) => {
+          const params = new URLSearchParams(prev);
+          const put = (key: string, value?: string) => {
+            if (!value || value === "all") params.delete(key);
+            else params.set(key, value);
+          };
+          put("severidade", next.severity);
+          put("situacao", next.acknowledged === undefined ? undefined : String(next.acknowledged));
+          return params;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
   const [confirmarTodos, setConfirmarTodos] = useState(false);
   const [reconhecendoId, setReconhecendoId] = useState<string | null>(null);
   const { data: alerts, isLoading, isError, error, refetch } = useAlerts(filters);
