@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { violationTypeLabel } from "@/lib/violation-labels";
 
 /**
  * Fase 1 — Gravação de sessão e playback histórico.
@@ -219,7 +220,7 @@ export function useRecordingTimeline(session: RecordingSession | null) {
         ...(violations.data ?? []).map((v) => ({
           id: `violation-${v.id}`,
           kind: "violation" as const,
-          label: v.violation_type ?? "Violação",
+          label: violationTypeLabel(v.violation_type),
           detail: v.description ?? null,
           at: v.created_at,
           severity: v.severity ?? null,

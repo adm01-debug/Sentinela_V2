@@ -74,6 +74,7 @@ import {
 
 import { useChartColors } from "@/hooks/useChartColors";
 import { SEVERITY_CLASS, severityClass, severityLabel } from "@/lib/severity";
+import { violationStatusLabel, violationTypeLabel } from "@/lib/violation-labels";
 
 const severityColors: Record<string, string> = SEVERITY_CLASS;
 const statusIcons: Record<string, React.ReactNode> = {
@@ -249,11 +250,9 @@ export default function ViolationsPage() {
                   name: "Violações",
                   rows: violations.map((v) => ({
                     Funcionário: v.employee_name,
-                    Tipo:
-                      VIOLATION_TYPES.find((t) => t.value === v.violation_type)?.label ||
-                      v.violation_type,
-                    Severidade: v.severity,
-                    Status: v.status,
+                    Tipo: violationTypeLabel(v.violation_type),
+                    Severidade: severityLabel(v.severity),
+                    Status: violationStatusLabel(v.status),
                     Descrição: v.description || "",
                     Data: format(new Date(v.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR }),
                   })),
@@ -644,8 +643,7 @@ export default function ViolationsPage() {
                           {severityLabel(violation.severity)}
                         </Badge>
                         <Badge variant="secondary">
-                          {VIOLATION_TYPES.find((t) => t.value === violation.violation_type)
-                            ?.label || violation.violation_type}
+                          {violationTypeLabel(violation.violation_type)}
                         </Badge>
                         <span className="text-muted-foreground ml-auto text-xs whitespace-nowrap">
                           {format(new Date(violation.created_at), "dd/MM/yyyy 'às' HH:mm", {
@@ -721,7 +719,7 @@ export default function ViolationsPage() {
                     <dt className="text-muted-foreground text-sm">Status</dt>
                     <div className="flex items-center gap-1">
                       {statusIcons[selectedViolation.status]}{" "}
-                      <span className="capitalize">{selectedViolation.status}</span>
+                      <span>{violationStatusLabel(selectedViolation.status)}</span>
                     </div>
                   </div>
                   <div className="col-span-2">

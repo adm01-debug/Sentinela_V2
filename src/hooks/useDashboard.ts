@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { queryKeys, queryPresets } from '@/lib/queryClient';
+import { violationTypeLabel } from '@/lib/violation-labels';
 
 interface ChartDataPoint { date: string; value: number; }
 interface AppUsage { name: string; duration: number; category: string; }
@@ -269,7 +270,7 @@ export const useRecentAlerts = (limit = 4, department: string = ALL_DEPARTMENTS)
         const timeLabel = mins < 1 ? 'agora' : mins < 60 ? `${mins} min atrás` : `${Math.floor(mins / 60)}h atrás`;
         return {
           id: v.id as string,
-          message: (v.violation_type as string) || 'Violação detectada',
+          message: violationTypeLabel(v.violation_type as string),
           severity: ((v.severity as RecentAlert['severity']) || 'medium'),
           time: timeLabel,
           employee: (v.employee_name as string) || 'Desconhecido',

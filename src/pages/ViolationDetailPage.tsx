@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { useViolation, useUpdateViolationStatus } from "@/hooks/useSecurityViolations";
 import { ViolationCommentsPanel } from "@/components/ViolationCommentsPanel";
 import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
+import { violationStatusLabel, violationTypeLabel } from "@/lib/violation-labels";
 
 import { ViolationActionsTimeline } from "@/components/ViolationActionsTimeline";
 import { ViolationTimelineDialog } from "@/components/violations/ViolationTimelineDialog";
@@ -135,10 +136,12 @@ export default function ViolationDetailPage() {
                   >
                     {severityLabel(violation.severity ?? "medium")}
                   </Badge>
-                  {violation.status && <Badge variant="outline">{violation.status}</Badge>}
+                  {violation.status && (
+                    <Badge variant="outline">{violationStatusLabel(violation.status)}</Badge>
+                  )}
                   {violation.violation_type && (
                     <Badge variant="secondary" className="gap-1">
-                      <Shield className="h-3 w-3" /> {violation.violation_type}
+                      <Shield className="h-3 w-3" /> {violationTypeLabel(violation.violation_type)}
                     </Badge>
                   )}
                 </div>
@@ -176,7 +179,7 @@ export default function ViolationDetailPage() {
                     <a href={violation.screenshot_url} target="_blank" rel="noopener noreferrer">
                       <img
                         src={violation.screenshot_url}
-                        alt={`Screenshot da violação ${violation.violation_type ?? ""}`}
+                        alt={`Screenshot da violação ${violationTypeLabel(violation.violation_type)}`}
                         className="bg-muted max-h-[320px] w-full object-contain"
                         loading="lazy"
                       />

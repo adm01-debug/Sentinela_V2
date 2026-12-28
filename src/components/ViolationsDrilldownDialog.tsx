@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/pagination";
 import type { SecurityViolation } from "@/hooks/useSecurityViolations";
 import { SEVERITY_CLASS, SEVERITY_LABEL } from "@/lib/severity";
+import { violationStatusLabel } from "@/lib/violation-labels";
 
 type Severity = SecurityViolation["severity"];
 type Status = SecurityViolation["status"];
@@ -229,7 +230,7 @@ export function ViolationsDrilldownDialog({
                     </TableCell>
                     <TableCell>
                       <Badge variant="outline" className={STATUS_TOKEN[v.status]}>
-                        {v.status}
+                        {violationStatusLabel(v.status)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-muted-foreground max-w-[320px] truncate text-sm">

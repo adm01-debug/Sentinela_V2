@@ -34,6 +34,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { SEVERITY_CLASS } from "@/lib/severity";
+import { severityLabel } from "@/lib/severity";
 
 import { useToast } from "@/hooks/use-toast";
 
@@ -379,7 +380,7 @@ export default function DLPPoliciesPage() {
                 <span
                   className={`ml-1 rounded px-1 text-[10px] ${severityColor[c.default_severity]}`}
                 >
-                  {c.default_severity}
+                  {severityLabel(c.default_severity)}
                 </span>
               </Badge>
             ))}
@@ -431,7 +432,7 @@ export default function DLPPoliciesPage() {
                     <TableCell>{classifierName(p.classifier_id)}</TableCell>
                     <TableCell>
                       <Badge variant="outline" className={severityColor[p.severity]}>
-                        {p.severity}
+                        {severityLabel(p.severity)}
                       </Badge>
                     </TableCell>
                     <TableCell>{actionLabel[p.action]}</TableCell>

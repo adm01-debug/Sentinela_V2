@@ -26,6 +26,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { logger } from "@/lib/logger";
 import { resolveDisplayUrls } from "@/hooks/useScreenshots";
 import { useRateLimit } from "@/hooks/useRateLimit";
+import { severityLabel } from "@/lib/severity";
 
 interface ScreenCapture {
   id: string;
@@ -214,7 +215,7 @@ function ScreenCapturesCardBase() {
                     Palavra sensível: <strong>{matchedKeyword.rule_value}</strong>
                   </span>
                   <Badge variant="outline" className="ml-1 text-[10px]">
-                    {matchedKeyword.severity}
+                    {severityLabel(matchedKeyword.severity)}
                   </Badge>
                 </div>
               </TooltipContent>

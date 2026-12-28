@@ -27,6 +27,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { resolveDisplayUrls } from "@/hooks/useScreenshots";
 import { cn } from "@/lib/utils";
 import { SEVERITY_CLASS, severityLabel } from "@/lib/severity";
+import { violationStatusLabel, violationTypeLabel } from "@/lib/violation-labels";
 
 interface Props {
   violationId: string | null;
@@ -244,10 +245,12 @@ export function ViolationTimelineDialog({
                 <Badge className={severityTone[main.severity ?? "medium"] ?? severityTone.medium}>
                   {severityLabel(main.severity ?? "medium")}
                 </Badge>
-                {main.status && <Badge variant="outline">{main.status}</Badge>}
+                {main.status && (
+                  <Badge variant="outline">{violationStatusLabel(main.status)}</Badge>
+                )}
                 {main.violation_type && (
                   <Badge variant="secondary" className="gap-1">
-                    <Shield className="h-3 w-3" /> {main.violation_type}
+                    <Shield className="h-3 w-3" /> {violationTypeLabel(main.violation_type)}
                   </Badge>
                 )}
                 <span className="text-muted-foreground ml-auto text-xs">
@@ -424,7 +427,7 @@ function TimelineItem({
         <div className="border-destructive/40 bg-destructive/5 rounded-lg border-2 p-3">
           <div className="flex items-center justify-between gap-2">
             <div className="text-foreground text-sm font-semibold">
-              {event.violation.violation_type ?? "Violação"}
+              {violationTypeLabel(event.violation.violation_type)}
             </div>
             <span className="text-muted-foreground font-mono text-xs">
               {time} · {offset}
@@ -460,7 +463,7 @@ function TimelineItem({
         <div className="bg-warning/5 rounded-lg border p-3">
           <div className="flex items-center justify-between gap-2">
             <div className="text-foreground text-sm font-medium">
-              Violação correlata: {event.violation.violation_type ?? "evento"}
+              Violação correlata: {violationTypeLabel(event.violation.violation_type)}
             </div>
             <span className="text-muted-foreground font-mono text-xs">
               {time} · {offset}
@@ -469,7 +472,7 @@ function TimelineItem({
           <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
             {event.violation.severity && (
               <Badge className={severityTone[event.violation.severity] ?? severityTone.medium}>
-                {event.violation.severity}
+                {severityLabel(event.violation.severity)}
               </Badge>
             )}
             {event.violation.policy_name && (
