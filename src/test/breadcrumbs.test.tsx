@@ -31,13 +31,13 @@ describe("Breadcrumbs Component", () => {
   it("shows home link on single-segment routes like /alerts", () => {
     renderBreadcrumbs("/alerts");
     expect(screen.getByLabelText("breadcrumb")).toBeInTheDocument();
-    expect(screen.getByText("Alerts")).toBeInTheDocument();
+    expect(screen.getByText("Alertas")).toBeInTheDocument();
   });
 
   it("shows breadcrumbs for multi-segment routes", () => {
     renderBreadcrumbs("/admin/departments");
     expect(screen.getByLabelText("breadcrumb")).toBeInTheDocument();
-    expect(screen.getByText("Departments")).toBeInTheDocument();
+    expect(screen.getByText("Departamentos")).toBeInTheDocument();
   });
 
   it("shows Home icon link", () => {
@@ -48,15 +48,29 @@ describe("Breadcrumbs Component", () => {
 
   it("renders last crumb as non-link text", () => {
     renderBreadcrumbs("/admin/users");
-    const lastCrumb = screen.getByText("Users");
+    const lastCrumb = screen.getByText("Usuários");
     expect(lastCrumb.tagName).not.toBe("A");
     expect(lastCrumb).toHaveClass("font-medium");
   });
 
   it("renders intermediate crumbs as links", () => {
-    renderBreadcrumbs("/admin/roles");
-    const adminLink = screen.getByText("Admin");
-    expect(adminLink.tagName).toBe("A");
+    renderBreadcrumbs("/reports/123");
+    const reportsLink = screen.getByText("Relatórios");
+    expect(reportsLink.tagName).toBe("A");
+  });
+
+  it("nao transforma em link o trecho que nao tem pagina propria", () => {
+    renderBreadcrumbs("/admin/dlp/incidents");
+    // /admin e /admin/dlp nao existem: texto simples, sem link.
+    expect(screen.queryByRole("link", { name: "Admin" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Dlp" })).toBeNull();
+    expect(screen.getByText("Admin")).toBeInTheDocument();
+  });
+
+  it("mantem o link do caminho pai que existe de verdade", () => {
+    renderBreadcrumbs("/alerts/rules");
+    expect(screen.getByRole("link", { name: "Alertas" })).toBeInTheDocument();
+    expect(screen.getByText("Regras de alerta")).toBeInTheDocument();
   });
 
   it("handles unknown routes with capitalization", () => {

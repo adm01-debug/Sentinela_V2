@@ -30,6 +30,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { Button } from "@/components/ui/button";
@@ -91,6 +92,8 @@ export default function DevicesPage() {
     isDetailsOpen,
     isLoading,
     isRefreshing,
+    isError,
+    refetch,
     handleFilterChange,
     handleViewDetails,
     handleCloseDetails,
@@ -384,7 +387,17 @@ export default function DevicesPage() {
       </Collapsible>
 
       {/* Devices Table */}
-      {devices.length === 0 ? (
+      {isError && devices.length === 0 ? (
+        <Card>
+          <CardContent className="py-0">
+            <ErrorEmptyState
+              title="Não foi possível carregar os dispositivos"
+              errorMessage="A lista de dispositivos da frota não pôde ser carregada agora."
+              onRetry={refetch}
+            />
+          </CardContent>
+        </Card>
+      ) : devices.length === 0 ? (
         <Card>
           <CardContent className="py-0">
             <EmptyState

@@ -4,6 +4,12 @@ import { describe, it, expect, vi } from "vitest";
 import { PermissionGuard } from "@/guards";
 import { PERMISSIONS } from "@/constants/permissions";
 
+const toastError = vi.fn();
+
+vi.mock("sonner", () => ({
+  toast: { error: (...args: unknown[]) => toastError(...args) },
+}));
+
 const permissionsRef = { current: [] as string[], isLoading: false };
 
 vi.mock("@/hooks/usePermissions", () => ({
@@ -41,10 +47,30 @@ describe("PermissionGuard", () => {
   });
 
   it("manda para o dashboard quando falta a permissao", () => {
+    toastError.mockClear();
     permissionsRef.current = [PERMISSIONS.EMPLOYEES_VIEW];
     permissionsRef.isLoading = false;
     renderGuard();
     expect(screen.getByText("dashboard")).toBeTruthy();
+  });
+
+  it("avisa que falta permissao em vez de sumir sem explicacao", () => {
+    toastError.mockClear();
+    permissionsRef.current = [PERMISSIONS.EMPLOYEES_VIEW];
+    permissionsRef.isLoading = false;
+    renderGuard();
+    expect(toastError).toHaveBeenCalledWith(
+      "Seu perfil não tem acesso a esta tela. Fale com o administrador.",
+      { id: "acesso-negado" }
+    );
+  });
+
+  it("nao avisa quando a permissao esta atribuida", () => {
+    toastError.mockClear();
+    permissionsRef.current = [PERMISSIONS.ADMIN_ROLES];
+    permissionsRef.isLoading = false;
+    renderGuard();
+    expect(toastError).not.toHaveBeenCalled();
   });
 
   it("as constantes usam o formato modulo.acao do banco", () => {

@@ -5,6 +5,7 @@ import { ptBR } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 
 interface FallbackLog {
   id: string;
@@ -16,7 +17,7 @@ interface FallbackLog {
 }
 
 export function SlackFallbackHistoryCard() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["slack-fallback-history"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -56,7 +57,14 @@ export function SlackFallbackHistoryCard() {
         </div>
 
         {isLoading && <p className="text-muted-foreground text-sm">Carregando...</p>}
-        {!isLoading && (data?.length ?? 0) === 0 && (
+        {!isLoading && isError && (
+          <ErrorEmptyState
+            title="Não foi possível carregar o histórico de fallback"
+            errorMessage="Os envios de fallback não puderam ser lidos agora."
+            onRetry={() => void refetch()}
+          />
+        )}
+        {!isLoading && !isError && (data?.length ?? 0) === 0 && (
           <p className="text-muted-foreground text-sm">Nenhum envio de fallback registrado.</p>
         )}
 

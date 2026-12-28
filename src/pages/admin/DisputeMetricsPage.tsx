@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
-import { format, subDays } from 'date-fns';
-import { AlertTriangle, CheckCircle2, Clock, Download, Gavel, TrendingUp } from 'lucide-react';
+import { useMemo, useState } from "react";
+import { format, subDays } from "date-fns";
+import { AlertTriangle, CheckCircle2, Clock, Download, Gavel, TrendingUp } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -12,44 +12,45 @@ import {
   Line,
   LineChart,
   Legend,
-} from 'recharts';
-import { StatCard } from '@/components/StatCard';
-import { PageLayout } from '@/components/layout/PageLayout';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Button } from '@/components/ui/button';
-import { DisputeSlaAlertsCard } from '@/components/disputes/DisputeSlaAlertsCard';
-import { exportDisputeMetricsPdf } from '@/utils/disputeMetricsPdf';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
-import { useChartColors } from '@/hooks/useChartColors';
-import { useDisputeMetrics, DISPUTE_SLA_HOURS } from '@/hooks/useDisputeMetrics';
+} from "recharts";
+import { StatCard } from "@/components/StatCard";
+import { ErrorEmptyState } from "@/components/EmptyStates";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Button } from "@/components/ui/button";
+import { DisputeSlaAlertsCard } from "@/components/disputes/DisputeSlaAlertsCard";
+import { exportDisputeMetricsPdf } from "@/utils/disputeMetricsPdf";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useChartColors } from "@/hooks/useChartColors";
+import { useDisputeMetrics, DISPUTE_SLA_HOURS } from "@/hooks/useDisputeMetrics";
 import {
   DISPUTE_CATEGORY_LABEL,
   DISPUTE_STATUS_LABEL,
   type DisputeCategory,
   type DisputeStatus,
-} from '@/hooks/useViolationDisputes';
+} from "@/hooks/useViolationDisputes";
 
 export default function DisputeMetricsPage() {
-  const [from, setFrom] = useState(format(subDays(new Date(), 30), 'yyyy-MM-dd'));
-  const [to, setTo] = useState(format(new Date(), 'yyyy-MM-dd'));
+  const [from, setFrom] = useState(format(subDays(new Date(), 30), "yyyy-MM-dd"));
+  const [to, setTo] = useState(format(new Date(), "yyyy-MM-dd"));
 
   const params = useMemo(
     () => ({
       from: new Date(`${from}T00:00:00`).toISOString(),
       to: new Date(`${to}T23:59:59`).toISOString(),
     }),
-    [from, to],
+    [from, to]
   );
 
-  const { data, isLoading } = useDisputeMetrics(params);
+  const { data, isLoading, isError, refetch } = useDisputeMetrics(params);
   const colors = useChartColors();
 
   const complianceVariant = (pct: number) =>
-    pct >= 90 ? 'default' : pct >= 70 ? 'secondary' : 'destructive';
+    pct >= 90 ? "default" : pct >= 70 ? "secondary" : "destructive";
 
   const statusData = useMemo(
     () =>
@@ -59,7 +60,7 @@ export default function DisputeMetricsPage() {
             value: v,
           }))
         : [],
-    [data],
+    [data]
   );
 
   const categoryData = useMemo(
@@ -70,7 +71,7 @@ export default function DisputeMetricsPage() {
             value: v,
           }))
         : [],
-    [data],
+    [data]
   );
 
   return (
@@ -83,9 +84,11 @@ export default function DisputeMetricsPage() {
             variant="outline"
             size="sm"
             disabled={!data}
-            onClick={() => data && exportDisputeMetricsPdf({ from: params.from, to: params.to, metrics: data })}
+            onClick={() =>
+              data && exportDisputeMetricsPdf({ from: params.from, to: params.to, metrics: data })
+            }
           >
-            <Download className="h-4 w-4 mr-2" />
+            <Download className="mr-2 h-4 w-4" />
             Exportar PDF
           </Button>
         }
@@ -97,7 +100,7 @@ export default function DisputeMetricsPage() {
         <CardHeader>
           <CardTitle className="text-base">Período</CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="from">De</Label>
             <Input id="from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
@@ -110,14 +113,20 @@ export default function DisputeMetricsPage() {
       </Card>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <Skeleton key={i} className="h-28" />
           ))}
         </div>
+      ) : isError && !data ? (
+        <ErrorEmptyState
+          title="Não foi possível carregar as métricas de disputa"
+          errorMessage="As disputas do período não puderam ser lidas agora."
+          onRetry={() => void refetch()}
+        />
       ) : data ? (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
             <StatCard
               compact
               icon={Gavel}
@@ -140,22 +149,24 @@ export default function DisputeMetricsPage() {
               compact
               icon={Clock}
               title="Tempo médio de julgamento"
-              value={data.avgResolutionHours ? `${data.avgResolutionHours.toFixed(1)}h` : '—'}
-              description={data.p90ResolutionHours ? `p90: ${data.p90ResolutionHours.toFixed(1)}h` : ''}
+              value={data.avgResolutionHours ? `${data.avgResolutionHours.toFixed(1)}h` : "—"}
+              description={
+                data.p90ResolutionHours ? `p90: ${data.p90ResolutionHours.toFixed(1)}h` : ""
+              }
             />
             <StatCard
               compact
               icon={AlertTriangle}
               title="Backlog fora de SLA"
               value={
-                data.backlogAgeBuckets.find((b) => b.label === '72h-7d')!.count +
-                data.backlogAgeBuckets.find((b) => b.label === '>7d')!.count
+                data.backlogAgeBuckets.find((b) => b.label === "72h-7d")!.count +
+                data.backlogAgeBuckets.find((b) => b.label === ">7d")!.count
               }
               description="Pendentes > 72h"
             />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">Backlog por idade</CardTitle>
@@ -166,7 +177,12 @@ export default function DisputeMetricsPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                     <XAxis dataKey="label" stroke={colors.muted} />
                     <YAxis stroke={colors.muted} />
-                    <Tooltip contentStyle={{ background: colors.card, border: `1px solid ${colors.border}` }} />
+                    <Tooltip
+                      contentStyle={{
+                        background: colors.card,
+                        border: `1px solid ${colors.border}`,
+                      }}
+                    />
                     <Bar dataKey="count" fill={colors.warning} radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -183,7 +199,12 @@ export default function DisputeMetricsPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                     <XAxis dataKey="name" stroke={colors.muted} />
                     <YAxis stroke={colors.muted} />
-                    <Tooltip contentStyle={{ background: colors.card, border: `1px solid ${colors.border}` }} />
+                    <Tooltip
+                      contentStyle={{
+                        background: colors.card,
+                        border: `1px solid ${colors.border}`,
+                      }}
+                    />
                     <Bar dataKey="value" fill={colors.primary} radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -200,7 +221,12 @@ export default function DisputeMetricsPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                     <XAxis type="number" stroke={colors.muted} />
                     <YAxis type="category" dataKey="name" width={140} stroke={colors.muted} />
-                    <Tooltip contentStyle={{ background: colors.card, border: `1px solid ${colors.border}` }} />
+                    <Tooltip
+                      contentStyle={{
+                        background: colors.card,
+                        border: `1px solid ${colors.border}`,
+                      }}
+                    />
                     <Bar dataKey="value" fill={colors.accent} radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -209,8 +235,8 @@ export default function DisputeMetricsPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-base flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-success" />
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <CheckCircle2 className="text-success h-4 w-4" />
                   Timeline (aberto vs julgado)
                 </CardTitle>
               </CardHeader>
@@ -220,10 +246,27 @@ export default function DisputeMetricsPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                     <XAxis dataKey="date" stroke={colors.muted} />
                     <YAxis stroke={colors.muted} />
-                    <Tooltip contentStyle={{ background: colors.card, border: `1px solid ${colors.border}` }} />
+                    <Tooltip
+                      contentStyle={{
+                        background: colors.card,
+                        border: `1px solid ${colors.border}`,
+                      }}
+                    />
                     <Legend />
-                    <Line type="monotone" dataKey="created" name="Abertas" stroke={colors.primary} strokeWidth={2} />
-                    <Line type="monotone" dataKey="resolved" name="Julgadas" stroke={colors.success} strokeWidth={2} />
+                    <Line
+                      type="monotone"
+                      dataKey="created"
+                      name="Abertas"
+                      stroke={colors.primary}
+                      strokeWidth={2}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="resolved"
+                      name="Julgadas"
+                      stroke={colors.success}
+                      strokeWidth={2}
+                    />
                   </LineChart>
                 </ResponsiveContainer>
               </CardContent>

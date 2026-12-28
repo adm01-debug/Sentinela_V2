@@ -9,6 +9,17 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ErrorEmptyState } from "@/components/EmptyStates";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 interface DlqItem {
   id: string;
@@ -35,8 +46,14 @@ const SEVERITY_VARIANT: Record<DlqItem["severity"], "default" | "destructive" | 
 export function SlackDlqCard() {
   const qc = useQueryClient();
   const [bulkTarget, setBulkTarget] = useState<string | null>(null);
+  const [descartar, setDescartar] = useState<{ id: string; title: string } | null>(null);
 
-  const { data: items = [], isLoading } = useQuery({
+  const {
+    data: items = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["slack-dlq"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -189,6 +206,12 @@ export function SlackDlqCard() {
           <div className="text-muted-foreground flex items-center justify-center py-6">
             <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando fila…
           </div>
+        ) : isError ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar a fila"
+            errorMessage="A fila de reenvio do Slack não pôde ser lida agora."
+            onRetry={() => void refetch()}
+          />
         ) : items.length === 0 ? (
           <div className="border-border text-muted-foreground flex flex-col items-center gap-2 rounded-md border border-dashed p-6 text-center text-sm">
             <CheckCircle2 className="text-success h-6 w-6" />
@@ -242,11 +265,7 @@ export function SlackDlqCard() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    onClick={() => {
-                      if (confirm("Descartar esta mensagem da fila?")) {
-                        deleteMutation.mutate(it.id);
-                      }
-                    }}
+                    onClick={() => setDescartar({ id: it.id, title: it.title })}
                     aria-label="Descartar"
                   >
                     <Trash2 className="text-destructive h-4 w-4" />
@@ -257,6 +276,36 @@ export function SlackDlqCard() {
           </ul>
         )}
       </CardContent>
+
+      <AlertDialog
+        open={descartar !== null}
+        onOpenChange={(isOpen) => !isOpen && setDescartar(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Descartar a mensagem {descartar?.title}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A mensagem sai da fila de reenvio e não será enviada ao Slack. Esta ação não pode ser
+              desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleteMutation.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={deleteMutation.isPending}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (!descartar) return;
+                deleteMutation.mutate(descartar.id, {
+                  onSettled: () => setDescartar(null),
+                });
+              }}
+            >
+              {deleteMutation.isPending ? "Descartando..." : "Descartar"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }

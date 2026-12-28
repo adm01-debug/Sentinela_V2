@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MessageCircle, Send, RefreshCw, Settings2, History } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { useWhatsAppIntegrationPage } from "@/hooks/useWhatsAppIntegrationPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -43,6 +44,8 @@ export default function WhatsAppIntegrationPage() {
     templates,
     stats,
     isLoadingConfig,
+    isErrorConfig,
+    refetchConfig,
     isLoadingMessages,
     isLoadingTemplates,
     isSavingConfig,
@@ -59,6 +62,18 @@ export default function WhatsAppIntegrationPage() {
     return (
       <div className="p-6">
         <Skeleton className="h-96" />
+      </div>
+    );
+  }
+
+  if (isErrorConfig) {
+    return (
+      <div className="space-y-6 p-6">
+        <ErrorEmptyState
+          title="Não foi possível carregar a configuração do WhatsApp"
+          errorMessage="Sem a configuração atual, salvar gravaria credenciais erradas por cima das que já existem."
+          onRetry={() => void refetchConfig()}
+        />
       </div>
     );
   }

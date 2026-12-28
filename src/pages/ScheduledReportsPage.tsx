@@ -2,6 +2,7 @@ import { Plus, Clock, Calendar, Mail, Play, Pencil, Trash2, Search, History } fr
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -66,6 +67,8 @@ export default function ScheduledReportsPage() {
     reports,
     stats,
     isLoading,
+    isError,
+    refetch,
     isCreating,
     isUpdating,
     isDeleting,
@@ -160,7 +163,13 @@ export default function ScheduledReportsPage() {
       </div>
 
       {/* List */}
-      {reports.length === 0 ? (
+      {isError && reports.length === 0 ? (
+        <ErrorEmptyState
+          title="Não foi possível carregar os relatórios agendados"
+          errorMessage="A lista de agendamentos falhou. Tente novamente."
+          onRetry={() => refetch()}
+        />
+      ) : reports.length === 0 ? (
         <Card>
           <CardContent className="text-muted-foreground py-12 text-center">
             <Clock className="mx-auto mb-4 h-12 w-12 opacity-50" />

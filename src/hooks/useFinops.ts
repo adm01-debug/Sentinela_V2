@@ -202,6 +202,10 @@ export function useCompanyRegions(companyId: string | null) {
     history: historyQuery.data ?? [],
     isLoading: regionsQuery.isLoading || companyRegionsQuery.isLoading,
     isError: regionsQuery.isError || companyRegionsQuery.isError,
+    error: regionsQuery.error ?? companyRegionsQuery.error,
+    refetch: async () => {
+      await Promise.all([regionsQuery.refetch(), companyRegionsQuery.refetch()]);
+    },
     saveRegion,
     removeRegion,
   };

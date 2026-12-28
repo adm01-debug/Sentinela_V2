@@ -28,7 +28,7 @@ export const ActivitiesPage = () => {
     startDate: format(subDays(new Date(), 7), "yyyy-MM-dd"),
     endDate: format(new Date(), "yyyy-MM-dd"),
   });
-  const { data: activities, isLoading } = useActivities(filters);
+  const { data: activities, isLoading, isError, refetch } = useActivities(filters);
   const { summary } = useActivitySummary({
     startDate: filters.startDate,
     endDate: filters.endDate,
@@ -103,9 +103,12 @@ export const ActivitiesPage = () => {
         </CollapsibleContent>
       </Collapsible>
 
+      {/* Falha de carga vira ErrorEmptyState dentro do ActivityTable. */}
       <ActivityTable
         activities={activityList as Parameters<typeof ActivityTable>[0]["activities"]}
         isLoading={isLoading}
+        isError={isError}
+        onRetry={() => void refetch()}
       />
     </div>
   );

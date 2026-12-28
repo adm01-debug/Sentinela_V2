@@ -87,8 +87,18 @@ export default function EdrConsolesPage() {
   });
 
   const companyId = empresaQuery.data ?? null;
-  const { consoles, deteccoes, acoes, carregando, erro, salvarConsole, importar, testar, acionar } =
-    useEdrConsole(companyId);
+  const {
+    consoles,
+    deteccoes,
+    acoes,
+    carregando,
+    erro,
+    recarregar,
+    salvarConsole,
+    importar,
+    testar,
+    acionar,
+  } = useEdrConsole(companyId);
 
   const resumo = useMemo(() => {
     const correlacionadas = deteccoes.filter((d) => d.correlacionada).length;
@@ -133,6 +143,18 @@ export default function EdrConsolesPage() {
     );
   }
 
+  if (empresaQuery.isError) {
+    return (
+      <div className="p-6">
+        <ErrorEmptyState
+          title="Nao foi possivel ler a empresa"
+          errorMessage={(empresaQuery.error as Error).message}
+          onRetry={() => void empresaQuery.refetch()}
+        />
+      </div>
+    );
+  }
+
   if (!companyId) {
     return (
       <div className="p-6">
@@ -151,7 +173,7 @@ export default function EdrConsolesPage() {
         <ErrorEmptyState
           title="Nao foi possivel carregar os consoles"
           errorMessage={(erro as Error).message}
-          onRetry={() => window.location.reload()}
+          onRetry={() => void recarregar()}
         />
       </div>
     );
@@ -299,7 +321,9 @@ export default function EdrConsolesPage() {
         </TabsContent>
 
         <TabsContent value="deteccoes" className="space-y-4">
-          {deteccoes.length === 0 ? (
+          {carregando ? (
+            <Skeleton className="h-40 w-full" />
+          ) : deteccoes.length === 0 ? (
             <EmptyState
               type="no-data"
               title="Nenhuma deteccao importada"
@@ -395,7 +419,9 @@ export default function EdrConsolesPage() {
         </TabsContent>
 
         <TabsContent value="acoes" className="space-y-4">
-          {acoes.length === 0 ? (
+          {carregando ? (
+            <Skeleton className="h-40 w-full" />
+          ) : acoes.length === 0 ? (
             <EmptyState
               type="no-data"
               title="Nenhuma acao pedida"

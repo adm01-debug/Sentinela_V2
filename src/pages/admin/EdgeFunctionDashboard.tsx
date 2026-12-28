@@ -22,9 +22,16 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { DataError } from "@/components/ui/DataState";
 
 const EdgeFunctionDashboard = () => {
-  const { data: logs, isLoading } = useQuery({
+  const {
+    data: logs,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ["edge-function-logs"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -45,6 +52,24 @@ const EdgeFunctionDashboard = () => {
     return (
       <div className="flex h-screen items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    );
+  }
+
+  // Sem os logs a tela mostrava "100% de sucesso" e "0 ms": o vazio passava por
+  // "tudo bem".
+  if (isError) {
+    return (
+      <div className="space-y-6 p-8">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Monitoramento de Edge Functions</h1>
+          <p className="text-muted-foreground">Acompanhe a performance e erros em tempo real.</p>
+        </div>
+        <DataError
+          title="Não foi possível ler os logs das edge functions"
+          error={error as Error}
+          onRetry={() => void refetch()}
+        />
       </div>
     );
   }

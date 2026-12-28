@@ -239,11 +239,12 @@ export function useEmpresaDoUsuario() {
     enabled: !!user?.id,
     staleTime: 300_000,
     queryFn: async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("user_companies")
         .select("company_id")
         .eq("user_id", user?.id as string)
         .maybeSingle();
+      if (error) throw error;
       if (data?.company_id) return data.company_id as string;
       const { data: authUser } = await supabase.auth.getUser();
       return (authUser.user?.user_metadata?.company_id as string | undefined) ?? null;

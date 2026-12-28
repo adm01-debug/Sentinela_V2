@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Navigate, useLocation } from "react-router-dom";
+import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { BrandedSplash } from "@/components/ui/LoadingSpinner";
 import { usePermissions } from "@/hooks/usePermissions";
@@ -39,6 +40,20 @@ export function GuestGuard({ children }: GuardProps) {
   return <>{children}</>;
 }
 
+const ACESSO_NEGADO_ID = "acesso-negado";
+const ACESSO_NEGADO_MSG = "Seu perfil não tem acesso a esta tela. Fale com o administrador.";
+
+/**
+ * O redirecionamento silencioso fazia a pessoa achar que o sistema tinha
+ * falhado. O id fixo evita empilhar avisos quando a mesma tela e recarregada.
+ */
+function RedirecionarSemAcesso() {
+  useEffect(() => {
+    toast.error(ACESSO_NEGADO_MSG, { id: ACESSO_NEGADO_ID });
+  }, []);
+  return <Navigate to="/dashboard" replace />;
+}
+
 export function AdminGuard({ children }: GuardProps) {
   const { user, isLoading, isRoleLoading } = useAuth();
 
@@ -49,7 +64,7 @@ export function AdminGuard({ children }: GuardProps) {
   const isAdmin = user?.role === "admin" || user?.isAdmin === true;
 
   if (!isAdmin) {
-    return <Navigate to="/dashboard" replace />;
+    return <RedirecionarSemAcesso />;
   }
 
   return <>{children}</>;
@@ -68,7 +83,7 @@ export function PermissionGuard({ permission, children }: GuardProps & { permiss
   }
 
   if (!hasPermission(permission)) {
-    return <Navigate to="/dashboard" replace />;
+    return <RedirecionarSemAcesso />;
   }
 
   return <>{children}</>;
@@ -88,7 +103,7 @@ export function SupervisorGuard({ children }: GuardProps) {
   const hasAccess = user?.isAdmin === true || user?.roleFromDb === true || user?.role === "admin";
 
   if (!hasAccess) {
-    return <Navigate to="/dashboard" replace />;
+    return <RedirecionarSemAcesso />;
   }
 
   return <>{children}</>;

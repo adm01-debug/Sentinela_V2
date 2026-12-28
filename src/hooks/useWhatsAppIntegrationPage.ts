@@ -73,7 +73,12 @@ export function useWhatsAppIntegrationPage() {
   const [messageFilter, setMessageFilter] = useState<string>("all");
   const [dateRange, setDateRange] = useState<{ from: Date; to: Date } | null>(null);
 
-  const { data: config, isLoading: isLoadingConfig } = useQuery({
+  const {
+    data: config,
+    isLoading: isLoadingConfig,
+    isError: isErrorConfig,
+    refetch: refetchConfig,
+  } = useQuery({
     queryKey: ["whatsapp-config"],
     queryFn: async () => {
       const { data, error } = await supabase.from("whatsapp_config").select("*").maybeSingle();
@@ -279,6 +284,8 @@ export function useWhatsAppIntegrationPage() {
     templates,
     stats,
     isLoadingConfig,
+    isErrorConfig,
+    refetchConfig,
     isLoadingMessages,
     isLoadingTemplates,
     isSavingConfig: saveConfigMutation.isPending,

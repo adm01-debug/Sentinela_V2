@@ -1,10 +1,10 @@
-import { useState, useEffect, useMemo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
-import { TrendingUp, Clock, Loader2 } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
-import { logger } from '@/lib/logger';
+import { useEffect, useState } from "react";
+import { TrendingUp, Loader2 } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
+import { Progress } from "@/components/ui/progress";
+import { supabase } from "@/integrations/supabase/client";
+import { logger } from "@/lib/logger";
 
 interface ProductivityLog {
   id: string;
@@ -19,27 +19,40 @@ interface ProductivityLog {
 
 export function ProductivityCard() {
   const [logs, setLogs] = useState<ProductivityLog[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [falhou, setFalhou] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
-    fetchLogs();
-  }, []);
-
-  const fetchLogs = async () => {
-    try {
+    let cancelado = false;
+    const rodar = async () => {
       const { data, error } = await supabase
-        .from('productivity_logs')
-        .select('*')
-        .order('recorded_date', { ascending: false })
+        .from("productivity_logs")
+        .select("*")
+        .order("recorded_date", { ascending: false })
         .limit(10);
 
-      if (error) throw error;
+      if (cancelado) return;
+      if (error) {
+        logger.error("Error fetching productivity logs:", error);
+        setFalhou(true);
+        setLoading(false);
+        return;
+      }
       setLogs(data || []);
-    } catch (error) {
-      logger.error('Error fetching productivity logs:', error);
-    } finally {
+      setFalhou(false);
       setLoading(false);
-    }
+    };
+    void rodar();
+    return () => {
+      cancelado = true;
+    };
+  }, [tentativa]);
+
+  const tentarNovamente = () => {
+    setLoading(true);
+    setFalhou(false);
+    setTentativa((n) => n + 1);
   };
 
   const formatTime = (seconds: number) => {
@@ -50,15 +63,16 @@ export function ProductivityCard() {
   };
 
   const getProductivityScore = (log: ProductivityLog) => {
-    const total = log.productive_time_seconds + log.unproductive_time_seconds + log.neutral_time_seconds;
+    const total =
+      log.productive_time_seconds + log.unproductive_time_seconds + log.neutral_time_seconds;
     if (total === 0) return 0;
     return Math.round((log.productive_time_seconds / total) * 100);
   };
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return 'text-green-500';
-    if (score >= 60) return 'text-yellow-500';
-    return 'text-red-500';
+    if (score >= 80) return "text-green-500";
+    if (score >= 60) return "text-yellow-500";
+    return "text-red-500";
   };
 
   if (loading) {
@@ -66,12 +80,12 @@ export function ProductivityCard() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-primary" />
+            <TrendingUp className="text-primary h-5 w-5" />
             Produtividade
           </CardTitle>
         </CardHeader>
         <CardContent className="flex justify-center py-8">
-          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+          <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
         </CardContent>
       </Card>
     );
@@ -81,47 +95,49 @@ export function ProductivityCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <TrendingUp className="h-5 w-5 text-primary" />
+          <TrendingUp className="text-primary h-5 w-5" />
           Produtividade
         </CardTitle>
       </CardHeader>
       <CardContent>
-        {logs.length === 0 ? (
-          <p className="text-center text-muted-foreground py-8">
-            Nenhum registro de produtividade
-          </p>
+        {falhou && logs.length === 0 ? (
+          <ErrorEmptyState
+            title="Não foi possível carregar os dados"
+            errorMessage="Os registros não puderam ser carregados agora."
+            onRetry={tentarNovamente}
+          />
+        ) : logs.length === 0 ? (
+          <p className="text-muted-foreground py-8 text-center">Nenhum registro de produtividade</p>
         ) : (
           <div className="space-y-4">
             {logs.map((log) => {
               const score = getProductivityScore(log);
               return (
-                <div key={log.id} className="p-3 rounded-lg bg-muted/50">
-                  <div className="flex items-center justify-between mb-2">
+                <div key={log.id} className="bg-muted/50 rounded-lg p-3">
+                  <div className="mb-2 flex items-center justify-between">
                     <div>
                       <p className="font-medium">{log.employee_name}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {new Date(log.recorded_date).toLocaleDateString('pt-BR')}
+                      <p className="text-muted-foreground text-xs">
+                        {new Date(log.recorded_date).toLocaleDateString("pt-BR")}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className={`text-2xl font-bold ${getScoreColor(score)}`}>
-                        {score}%
-                      </p>
-                      <p className="text-xs text-muted-foreground">produtivo</p>
+                      <p className={`text-2xl font-bold ${getScoreColor(score)}`}>{score}%</p>
+                      <p className="text-muted-foreground text-xs">produtivo</p>
                     </div>
                   </div>
-                  <Progress value={score} className="h-2 mb-2" />
-                  <div className="flex gap-4 text-xs text-muted-foreground">
+                  <Progress value={score} className="mb-2 h-2" />
+                  <div className="text-muted-foreground flex gap-4 text-xs">
                     <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-green-500" />
+                      <span className="h-2 w-2 rounded-full bg-green-500" />
                       Produtivo: {formatTime(log.productive_time_seconds)}
                     </span>
                     <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-red-500" />
+                      <span className="h-2 w-2 rounded-full bg-red-500" />
                       Improdutivo: {formatTime(log.unproductive_time_seconds)}
                     </span>
                     <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-gray-500" />
+                      <span className="h-2 w-2 rounded-full bg-gray-500" />
                       Neutro: {formatTime(log.neutral_time_seconds)}
                     </span>
                   </div>

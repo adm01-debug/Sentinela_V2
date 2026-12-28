@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { BarChart3, RefreshCw, Save, TrendingDown, TrendingUp } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { Skeleton } from "@/components/Skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -199,7 +200,15 @@ export default function BenchmarkingPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Colaboradores medidos</CardDescription>
-          <CardTitle className="text-xl">{totalHeadcount}</CardTitle>
+          <CardTitle className="text-xl">
+            {sectorsQuery.isLoading ? (
+              <Skeleton className="h-8 w-20" />
+            ) : sectorsQuery.isError ? (
+              "—"
+            ) : (
+              totalHeadcount
+            )}
+          </CardTitle>
         </Card>
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Melhor setor</CardDescription>
@@ -214,7 +223,15 @@ export default function BenchmarkingPage() {
         </Card>
         <Card className="flex items-center justify-between gap-3 px-4 py-2.5">
           <CardDescription className="text-xs">Amplitude entre setores</CardDescription>
-          <CardTitle className="text-xl">{amplitude.toFixed(1)} p.p.</CardTitle>
+          <CardTitle className="text-xl">
+            {sectorsQuery.isLoading ? (
+              <Skeleton className="h-8 w-20" />
+            ) : sectorsQuery.isError ? (
+              "—"
+            ) : (
+              `${amplitude.toFixed(1)} p.p.`
+            )}
+          </CardTitle>
         </Card>
       </div>
 
@@ -296,7 +313,16 @@ export default function BenchmarkingPage() {
           <CardDescription>Percentual produtivo por setor em cada dia do período.</CardDescription>
         </CardHeader>
         <CardContent>
-          {linhasSerie.dias.length === 0 ? (
+          {seriesQuery.isError ? (
+            <ErrorEmptyState
+              icon={BarChart3}
+              title="Não foi possível carregar a série diária"
+              errorMessage={
+                seriesQuery.error instanceof Error ? seriesQuery.error.message : undefined
+              }
+              onRetry={() => seriesQuery.refetch()}
+            />
+          ) : linhasSerie.dias.length === 0 ? (
             <EmptyState
               icon={BarChart3}
               title="Sem série no período"

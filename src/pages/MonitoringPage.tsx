@@ -27,6 +27,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { EmptyState } from "@/components/EmptyState";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -86,6 +87,8 @@ export default function MonitoringPage() {
     activitySummary,
     stats,
     isLoadingEmployees,
+    isError,
+    refetch,
     handleSelectEmployee,
   } = useMonitoringPage();
   const colors = useChartColors();
@@ -358,7 +361,17 @@ export default function MonitoringPage() {
       </Collapsible>
 
       {/* Employee Grid/List */}
-      {employees.length === 0 ? (
+      {isError && employees.length === 0 ? (
+        <Card>
+          <CardContent className="py-0">
+            <ErrorEmptyState
+              title="Não foi possível carregar os funcionários"
+              errorMessage="A lista de funcionários monitorados não pôde ser carregada agora."
+              onRetry={refetch}
+            />
+          </CardContent>
+        </Card>
+      ) : employees.length === 0 ? (
         <Card>
           <CardContent className="py-0">
             <EmptyState

@@ -13,6 +13,7 @@ import {
   Cell,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { Button } from "@/components/ui/button";
 import { PageTransition } from "@/components/PageTransition";
 import { RiskScoreBadge } from "@/components/ueba/RiskScoreBadge";
@@ -26,7 +27,7 @@ import { SEVERITY_CHART_KEY } from "@/lib/severity";
 export const UEBADashboardPage = () => {
   const navigate = useNavigate();
   const colors = useChartColors();
-  const { users, loading } = useTopRiskyUsers(10);
+  const { users, loading, error, refresh } = useTopRiskyUsers(10);
   const [recalculating, setRecalculating] = useState(false);
 
   const handleRecalculate = async () => {
@@ -121,10 +122,16 @@ export const UEBADashboardPage = () => {
             <CardContent>
               {loading ? (
                 <ListSkeleton rows={5} />
+              ) : error ? (
+                <ErrorEmptyState
+                  title="Não foi possível carregar os funcionários de maior risco"
+                  errorMessage={error.message}
+                  onRetry={refresh}
+                />
               ) : users.length === 0 ? (
                 <div className="text-muted-foreground py-8 text-center text-sm">
                   <Users className="mx-auto mb-2 h-8 w-8 opacity-50" />
-                  Nenhum risk score calculado ainda. Clique em "Recalcular" para começar.
+                  Nenhum risk score calculado ainda. Clique em &quot;Recalcular&quot; para começar.
                 </div>
               ) : (
                 <div className="space-y-2">

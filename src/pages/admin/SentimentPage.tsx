@@ -3,6 +3,7 @@ import { AlertTriangle, Info, ShieldCheck, TrendingDown } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Table,
@@ -132,7 +133,7 @@ export default function SentimentPage() {
   const ordenadas = [...pessoas].sort((a, b) => (a.media ?? 0) - (b.media ?? 0));
   const confiaveis = ordenadas.filter((p) => p.confiavel);
 
-  const semConexao = !empresaQuery.isLoading && !companyId;
+  const semConexao = !empresaQuery.isLoading && !empresaQuery.isError && !companyId;
   const carregando = sentimentosQuery.isLoading;
 
   return (
@@ -160,7 +161,13 @@ export default function SentimentPage() {
         </span>
       </div>
 
-      {semConexao ? (
+      {empresaQuery.isError ? (
+        <ErrorEmptyState
+          title="Não foi possível ler a empresa"
+          errorMessage={(empresaQuery.error as Error)?.message}
+          onRetry={() => void empresaQuery.refetch()}
+        />
+      ) : semConexao ? (
         <EmptyState
           title="Sem empresa vinculada"
           description="Seu usuario nao esta ligado a uma empresa. Fale com o administrador do Sentinela."
@@ -258,7 +265,20 @@ export default function SentimentPage() {
             </TabsContent>
 
             <TabsContent value="serie" className="space-y-4">
-              {diasSerie.length === 0 ? (
+              {diarioQuery.isError ? (
+                <ErrorEmptyState
+                  errorMessage={
+                    (diarioQuery.error as Error)?.message ?? "Falha ao ler a evolucao diaria."
+                  }
+                  onRetry={() => void diarioQuery.refetch()}
+                />
+              ) : diarioQuery.isLoading ? (
+                <div className="space-y-2">
+                  <Skeleton className="h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                </div>
+              ) : diasSerie.length === 0 ? (
                 <EmptyState
                   title="Sem serie no periodo"
                   description="Nao houve evento com sinal de tom nos dias selecionados."

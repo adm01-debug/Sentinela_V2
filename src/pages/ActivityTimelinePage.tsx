@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/Skeleton";
+import { ErrorEmptyState } from "@/components/EmptyStates";
 import { useActivities } from "@/hooks/useActivities";
 import { useEmployees } from "@/hooks/useEmployees";
 
@@ -43,7 +44,12 @@ export default function ActivityTimelinePage() {
   const [date, setDate] = useState<Date>(new Date());
   const [employeeId, setEmployeeId] = useState<string>("");
   const { data: employeesData } = useEmployees();
-  const { data: activitiesData, isLoading } = useActivities({
+  const {
+    data: activitiesData,
+    isLoading,
+    isError,
+    refetch,
+  } = useActivities({
     startDate: date.toISOString().split("T")[0],
     endDate: date.toISOString().split("T")[0],
     employee_name: employeeId || undefined,
@@ -90,6 +96,12 @@ export default function ActivityTimelinePage() {
                 <Skeleton key={i} className="h-16" />
               ))}
             </div>
+          ) : isError && activities?.length === 0 ? (
+            <ErrorEmptyState
+              title="Não foi possível carregar a timeline"
+              errorMessage="As atividades deste dia não puderam ser carregadas agora."
+              onRetry={() => void refetch()}
+            />
           ) : activities?.length === 0 ? (
             <p className="text-muted-foreground py-8 text-center">
               Nenhuma atividade registrada neste dia.

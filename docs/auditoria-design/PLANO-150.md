@@ -177,24 +177,24 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E107 — Mostrar borda vermelha no campo, na lista e na área de texto com erro (A/P)
 - [x] E108 — Avisar quando o Dashboard não consegue carregar números, alertas e aplicativos (A/M)
 - [x] E109 — Mostrar erro com Tentar novamente em 6 telas de pessoas, equipes e papéis (A/M)
-- [ ] E110 — Avisar quando 10 telas e 4 cartões de monitoramento não carregam (A/M)
-- [ ] E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack (A/M)
-- [ ] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
-- [ ] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
-- [ ] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
-- [ ] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
-- [ ] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
-- [ ] E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos (A/M)
-- [ ] E118 — Avisar quando Coaching, Sentimento, EDR e Mineração não carregam (A/M)
-- [ ] E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas (A/G)
+- [x] E110 — Avisar quando 10 telas e 4 cartões de monitoramento não carregam (A/M)
+- [x] E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack (A/M)
+- [x] E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam (A/M)
+- [x] E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais (A/M)
+- [x] E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco (A/M)
+- [x] E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp (A/M)
+- [x] E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise (A/M)
+- [x] E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos (A/M)
+- [x] E118 — Avisar quando Coaching, Sentimento, EDR e Mineração não carregam (A/M)
+- [x] E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas (A/G)
 
 **Onda 8 — Navegação e acessibilidade**
 
 - [ ] E120 — Manter o botão do menu no topo em todas as telas do celular (A/P)
-- [ ] E121 — Avisar quando a pessoa não tem acesso à tela que abriu (A/P)
-- [ ] E122 — Tirar da trilha do topo os links que levam a página inexistente (A/P)
-- [ ] E123 — Retirar o menu Ações sem função do painel de comentários da violação (A/P)
-- [ ] E124 — Abrir o detalhe pela linha em Alertas e em Violações (A/P)
+- [x] E121 — Avisar quando a pessoa não tem acesso à tela que abriu (A/P)
+- [x] E122 — Tirar da trilha do topo os links que levam a página inexistente (A/P)
+- [x] E123 — Retirar o menu Ações sem função do painel de comentários da violação (A/P)
+- [x] E124 — Abrir o detalhe pela linha em Alertas e em Violações (A/P)
 - [ ] E125 — Usar um nome só por tela no menu, na trilha, no título, na busca e na aba (A/G)
 - [ ] E126 — Dar nome aos filtros e botões só de ícone em violações, alertas e Slack (A/M)
 - [ ] E127 — Guardar busca, filtros e abas no endereço das telas de pessoas (A/M)
@@ -242,7 +242,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'value !== undefined \? value : internalValue' src/components/ui/input.tsx | wc -l` → 0 (hoje 1); `rg -n 'defaultValue=' src/pages/admin/FocusTimePage.tsx | wc -l` → 0 (hoje 2); `ls src/components/ui/__tests__/input.test.tsx 2>/dev/null | wc -l` → >=1 (hoje 0). O teste novo digita "Ana" em campo com register() e lê "Ana". Em /admin/focus-time os campos abrem com 15 e 5 (ou o valor salvo); entrar e sair sem digitar não grava nada.
 - Impacto: A · Esforço: P · Risco: M
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E002 — Encostar os botões do topo na borda direita
 
@@ -1780,7 +1780,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg --files-without-match 'ErrorEmptyState' src/pages/MonitoringPage.tsx src/pages/DevicesPage.tsx src/pages/InternetAccessPage.tsx src/pages/ActivitiesPage.tsx src/pages/ActivityDetailPage.tsx src/pages/ActivityTimelinePage.tsx src/pages/ScreenshotDetailPage.tsx src/pages/admin/SessionRecordingsPage.tsx src/pages/admin/FileTransfersPage.tsx src/pages/admin/LiveViewReportPage.tsx | wc -l` deve dar 0 (hoje 10); `rg --files-without-match 'ErrorEmptyState' src/components/KeystrokeActivityCard.tsx src/components/ProductivityCard.tsx src/components/LiveViewCard.tsx src/components/OcrTelemetriaCard.tsx | wc -l` deve dar 0 (hoje 4). Com a consulta bloqueada, as 10 telas e os 4 cartões mostram o aviso com "Tentar novamente"; com dado já na tela, uma atualização que falha não apaga a lista.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E111 — Diferenciar erro de vazio em regras, disputas, ciência, conformidade e cartões Slack
 
@@ -1794,7 +1794,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg --files-without-match 'ErrorEmptyState' src/pages/admin/ViolationRulesPage.tsx src/pages/admin/MonitoringPoliciesPage.tsx src/pages/admin/AcknowledgmentReportPage.tsx src/pages/admin/DisputeMetricsPage.tsx src/pages/admin/DisputeEscalationAuditPage.tsx src/pages/CompliancePage.tsx | wc -l` deve dar 0 (hoje 6); `rg --files-without-match 'isError' src/components/admin/SlackIntegrationsCard.tsx src/components/admin/SlackDlqCard.tsx src/components/admin/SlackWebhookMttrCard.tsx src/components/admin/SlackUptimeHistoryCard.tsx src/components/admin/SlackFallbackSettingsCard.tsx src/components/admin/SlackFallbackHistoryCard.tsx | wc -l` deve dar 0 (hoje 6); `grep -c 'envios: 0, uptime: 100' src/components/admin/SlackUptimeHistoryCard.tsx` deve dar 0 (hoje 1). Com a consulta bloqueada, as telas e os cartões mostram o aviso com "Tentar novamente", nenhum diz "nenhuma regra" e a disponibilidade mostra "—".
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E112 — Avisar quando ponto, folhas, projetos, escalas, agenda e cercas não carregam
 
@@ -1808,7 +1808,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -L 'isError' src/pages/TimeClockPage.tsx src/pages/TimesheetsPage.tsx src/pages/AttendancePage.tsx src/pages/HoursTrackingPage.tsx src/pages/ProjectsPage.tsx | wc -l` deve dar 0 (hoje 5); `grep -L 'isError' src/hooks/useWorkSchedulesPage.ts src/pages/CalendarPage.tsx src/hooks/useGeofencingPage.ts src/pages/GeofenceViolationsPage.tsx src/components/geofence/GeofenceDashboard.tsx | wc -l` deve dar 0 (hoje 5). Com a consulta bloqueada, as 10 áreas mostram o aviso com "Tentar novamente" e nenhuma mostra 0 ou "nenhum".
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E113 — Mostrar o erro em relatórios, análise com IA e cartões semanais
 
@@ -1822,7 +1822,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -L 'ErrorEmptyState' src/pages/ReportsPage.tsx src/pages/CustomReportsPage.tsx src/pages/ReportDetailPage.tsx src/pages/ScheduledReportsPage.tsx src/pages/AIAnalysisPage.tsx src/components/reports/ReportRunsPanel.tsx | wc -l` deve dar 0 (hoje 6); `grep -nE 'isLoading \|\| !data' src/components/productivity/WeeklyTrendCard.tsx src/components/productivity/WeeklyInsightsCard.tsx | wc -l` deve dar 0 (hoje 2); `cat src/pages/admin/BenchmarkingPage.tsx src/pages/admin/ProcessMiningPage.tsx | grep -cE '(seriesQuery|pathsQuery)\.isError'` deve dar ao menos 2 (hoje 0). Com a consulta bloqueada, todas mostram o aviso com "Tentar novamente", e nenhum cartão semanal continua carregando.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E114 — Mostrar erro de carga nas telas de vazamento de dados e de risco
 
@@ -1836,7 +1836,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg -n 'const \{ data \} = await supabase|\{ data: cls \}' src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/ueba/UEBASettingsPage.tsx src/hooks/useRiskScores.ts | wc -l` deve dar 0 (hoje 4); `rg --files-without-match 'ErrorEmptyState' src/pages/admin/DLPIncidentsPage.tsx src/pages/admin/DLPPoliciesPage.tsx src/pages/admin/ueba/UEBADashboardPage.tsx src/pages/admin/ueba/UEBASettingsPage.tsx src/pages/admin/ueba/EmployeeRiskProfilePage.tsx | wc -l` deve dar 0 (hoje 5). Com a consulta bloqueada, as 5 telas mostram o aviso com "Tentar novamente" e nenhuma diz "nenhum incidente".
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E115 — Mostrar erro em chaves, webhooks, notificações, integrações e WhatsApp
 
@@ -1850,7 +1850,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `rg --files-without-match 'ErrorEmptyState' src/pages/ApiKeysPage.tsx src/pages/WebhooksPage.tsx src/pages/NotificationSettingsPage.tsx src/pages/IntegrationsPage.tsx src/pages/IntegrationSettingsPage.tsx src/pages/WhatsAppIntegrationPage.tsx | wc -l` deve dar 0 (hoje 6). Com a consulta bloqueada, as 6 telas mostram o aviso com "Tentar novamente" e nenhum formulário pode ser salvo.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E116 — Não mostrar zero enquanto carrega ou quando faltou dado nas telas de análise
 
@@ -1864,7 +1864,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -nE 'data\?\.[a-zA-Z]+ \|\| 0' src/pages/AnalyticsPage.tsx | wc -l` deve dar 0 (hoje 4); `grep -c 'if (total === 0) return 0;' src/components/productivity/ProductivityScoreCard.tsx` deve dar 0 (hoje 1); `grep -cE 'roi\?\.(valor_economizado|horas_por_incidente) \?\? 0' src/pages/admin/ProcessMiningPage.tsx` deve dar 0 (hoje 2). Com rede lenta aparece o esqueleto e nunca 0; sem uso no período, a nota mostra "—" e "Sem dados no período", sem vermelho.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E117 — Pedir confirmação com o nome do item antes de excluir cadastros, escalas e projetos
 
@@ -1892,7 +1892,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Erro da empresa: `rg -o 'empresa(Query)?\.isError' src/pages/admin/CoachingNudgesPage.tsx src/pages/admin/SentimentPage.tsx src/pages/admin/IntegrationMiningPage.tsx src/pages/admin/EdrConsolesPage.tsx | wc -l` (hoje 0, alvo >=4). Recarregar a página: `rg -n 'window.location.reload\(\)' src/pages/admin/EdrConsolesPage.tsx | wc -l` (hoje 1, alvo 0). Erro descartado: `rg -n 'const \{ data \} = await supabase' src/hooks/useIntegrationMining.ts | wc -l` (hoje 1, alvo 0). Mineração: `rg -o '(redeQuery|pessoasQuery|connectorsQuery)\.isLoading' src/pages/admin/IntegrationMiningPage.tsx | wc -l` (hoje 0, alvo >=3) e `rg -o 'pessoasQuery\.isError|connectorsQuery\.isError' src/pages/admin/IntegrationMiningPage.tsx | wc -l` (hoje 1, alvo >=3). Evolução diária: `rg -o 'diarioQuery\.isError' src/pages/admin/SentimentPage.tsx | wc -l` (hoje 0, alvo >=1). Na tela, com o servidor respondendo erro, as 4 mostram o aviso com "Tentar novamente"; com a rede lenta, nenhuma diz "Nenhum" ou "Nada" antes da resposta.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ### E119 — Mostrar erro de carga em vez de "vazio" ou "tudo bem" em 8 telas técnicas
 
@@ -1906,7 +1906,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Telas que nunca leem o erro: `rg --files-without-match 'isError' src/pages/AdminTelemetriaPage.tsx src/pages/admin/EdgeFunctionDashboard.tsx src/pages/admin/IntegrationsHealthPage.tsx src/pages/admin/ScreenCapturePrivacyPage.tsx | wc -l` (hoje 4, alvo 0). Consultas tratadas nas outras: `rg -o 'companiesQuery.isError|runs.isError|backups.isError|drills.isError' src/pages/FontesSincronizacaoPage.tsx src/pages/admin/FinopsPage.tsx src/pages/admin/DisasterRecoveryPage.tsx | sort -u | wc -l` (hoje 0, alvo >=4). Exceções por empresa: `rg -n 'overridesQuery.isError' src/hooks/useRateLimitDashboardPage.ts | wc -l` (hoje 0, alvo >=1). Na tela: com a consulta falhando, as 8 telas mostram a mensagem de erro e o botão "Tentar novamente", e a de privacidade não mostra o formulário.
 - Impacto: A · Esforço: G · Risco: B
 - Depende de: E063
-- Status: [ ]
+- Status: [x]
 
 ## Onda 8 — Navegação e acessibilidade (12 etapas)
 
@@ -1936,7 +1936,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Aviso existe: `rg --files-without-match 'não tem acesso' src/guards/index.tsx | wc -l` (hoje 1, alvo 0). Redirecionamentos mudos: `rg -n 'return <Navigate to="/dashboard" replace />;' src/guards/index.tsx | wc -l` (hoje 4, alvo <=2) (ficam o de visitante e o do componente novo). Na tela: usuário comum que abre /admin/users cai no Dashboard e lê o aviso uma única vez; o teste do bloqueio por permissão confere o texto.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E122 — Tirar da trilha do topo os links que levam a página inexistente
 
@@ -1950,7 +1950,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Link sem condição: `rg -n '<BreadcrumbLink asChild><Link to=\{item.path\}' src/components/layout/Breadcrumbs.tsx | wc -l` (hoje 1, alvo 0). Caminhos reais ainda não cadastrados: `for p in /activities /admin/departments /admin/teams /admin/ueba /admin/users /alerts /alerts/rules /analytics /geofencing /integrations /reports /screenshots /docs/api /agents/onboarding; do grep -q "'$p':" src/components/layout/Breadcrumbs.tsx || echo $p; done | wc -l` (hoje 14, alvo 0). Na tela: em /admin/dlp/incidents, "Admin" e "DLP" não são clicáveis; em /reports/:id, "Relatórios" continua clicável; em /docs/api e /agents/onboarding nenhum link abre página inexistente.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E123 — Retirar o menu Ações sem função do painel de comentários da violação
 
@@ -1964,7 +1964,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Itens sem função: `rg -n '^\s*<DropdownMenuItem>$' src/components/ViolationCommentsPanel.tsx | wc -l` (hoje 6, alvo 0). Na tela /violations/:id há um só lugar para mudar a situação, o botão "Registrar ação", e ele grava.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E124 — Abrir o detalhe pela linha em Alertas e em Violações
 
@@ -1978,7 +1978,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Lista de alertas sem link: `rg --files-without-match '<Link' src/components/AlertList.tsx | wc -l` (hoje 1, alvo 0). Ícone repetido em Violações: `rg -n 'Ver página completa da violação' src/pages/ViolationsPage.tsx | wc -l` (hoje 1, alvo 0). Olho sem nome: `rg -n '<Button variant=\"ghost\" size=\"sm\" onClick=\{\(\) => handleViewDetails\(violation\)\}>$' src/pages/ViolationsPage.tsx | wc -l` (hoje 1, alvo 0). Na tela: clicar no título abre /alerts/:id e a linha diz de quem é o alerta; clicar no nome abre /violations/:id.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: E071, E072
-- Status: [ ]
+- Status: [x]
 
 ### E125 — Usar um nome só por tela no menu, na trilha, no título, na busca e na aba
 

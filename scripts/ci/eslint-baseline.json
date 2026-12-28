@@ -166,15 +166,11 @@
     },
     {
       "path": "src/components/EmployeeHeader.tsx",
-      "sha256": "29f1bea83c7b32d89f14fccd0be1c91033c9749d272a62980ce79cba781eab2a"
+      "sha256": "a5737d373540e7c09d2567ab6fa800df2f1cd9695f417d7e67cf9710fd77c407"
     },
     {
       "path": "src/components/exports/XlsxExportButton.tsx",
       "sha256": "8f7f450abb07af91a32d4d62772fecea3b0cba289f53a994fad9d60b820b8d15"
-    },
-    {
-      "path": "src/components/geofence/GeofenceDashboard.tsx",
-      "sha256": "f27eaf50bebc9376f89ecbf0790b3e1d5df03ddda8f0a5cce4a8b60f4dabdbfe"
     },
     {
       "path": "src/components/geofence/PolygonUpload.tsx",
@@ -185,16 +181,12 @@
       "sha256": "7dd3af68d704d0d06b0f98d1ab45f438a7f2ef5ede12faf4285cc3272e9b66cb"
     },
     {
-      "path": "src/components/KeystrokeActivityCard.tsx",
-      "sha256": "2de1bd8fce07779b1884c27e84f3c26dafe1cbdc80800c89ab4a17b378523992"
-    },
-    {
       "path": "src/components/layout/BottomNav.tsx",
       "sha256": "b02006d5ebcdc1f32319b1d211f10b0f2caedd5792a4d41375ee48b0bc92ff1c"
     },
     {
       "path": "src/components/LiveViewCard.tsx",
-      "sha256": "b2a7ce43d46e05e8ef3042096af59032d735c4f39eff93f160a6dc6cbfa87942"
+      "sha256": "0c5884172445b51610f9bb7a47b915a759730891ddbc4226744a43c3e675b5ba"
     },
     {
       "path": "src/components/MFAEnroll.tsx",
@@ -217,16 +209,8 @@
       "sha256": "83f7c7b72ab9c9384f4872db5525407d42c9e834fd66f6c4e92cb49090e7c0b9"
     },
     {
-      "path": "src/components/productivity/WeeklyInsightsCard.tsx",
-      "sha256": "a52519fd397c30af89faa1e75b6b357e0aae465b7022a946a548f345e176a510"
-    },
-    {
       "path": "src/components/productivity/WeeklyRankingCard.tsx",
       "sha256": "531ebe0b87bd06902d4225ebdcf4c5277d2f7ef912c55a2f050e28d9d0e0590e"
-    },
-    {
-      "path": "src/components/ProductivityCard.tsx",
-      "sha256": "926f683cdf89ffc1ef816f6c3c8353702db1711d661162d5486ff0051113e756"
     },
     {
       "path": "src/components/PWAInstallPrompt.tsx",
@@ -361,10 +345,6 @@
       "sha256": "883200fcf9bdee5d3793685966204e35b09affb92810e9427a9c4c7be2cb2430"
     },
     {
-      "path": "src/components/ViolationCommentsPanel.tsx",
-      "sha256": "229cde1e9756d17296d4b286f382b5811a4c9284d9ce389936d7edf112f0122c"
-    },
-    {
       "path": "src/components/violations/ViolationDisputeDialog.tsx",
       "sha256": "0ac2278c2d5817812ce795109889b8bd5eebe292f3c294c2d9cb547815714517"
     },
@@ -449,16 +429,12 @@
       "sha256": "60547bbba997adffdec23d1b0bef683052211b0eafd0ecd02b09bdc5548f4c12"
     },
     {
-      "path": "src/hooks/useFileTransfers.ts",
-      "sha256": "0ed7ed4a4f56011a73df8700c2a7ff2fa03ca971e42cccb11114066837df4294"
-    },
-    {
       "path": "src/hooks/useGeofenceDashboardStats.ts",
       "sha256": "d2b97afffab48462c1d6038753575b472f2dc6a8a42760ada2928d022f884cc8"
     },
     {
       "path": "src/hooks/useGeofencingPage.ts",
-      "sha256": "6284499ba29ed9576526c283e38625ba80e22edafcf2f369693bfb4934d5af61"
+      "sha256": "c378f1abd60723da39e16333932ea3ff8c7e1fa2046a4421755d109ac5a414f0"
     },
     {
       "path": "src/hooks/useGlobalShortcuts.ts",
@@ -483,10 +459,6 @@
     {
       "path": "src/hooks/usePasswordResetRequests.ts",
       "sha256": "863d951577e7424cd7f743b6339e7eee7afe960620fb8f83520c58bd0f0ad338"
-    },
-    {
-      "path": "src/hooks/useRiskScores.ts",
-      "sha256": "080c5cbb03468461b7597cc0a8e29f1ad54f77aa48e9123731fab4f536585354"
     },
     {
       "path": "src/hooks/useSchema.ts",
@@ -569,40 +541,12 @@
       "sha256": "d9514c2d8927a4098864d6d6015b8df4f9193a857ccd32edd533872aa84a5d72"
     },
     {
-      "path": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "sha256": "2a0d21ea434bc2eeccd9e178a46732027a3b3128a5cf5442c233a79aefa29988"
-    },
-    {
-      "path": "src/pages/admin/DLPIncidentsPage.tsx",
-      "sha256": "6015eabc45e083748cbaa6e32320c818b979f5c652bf99f0625416a09a9e78f2"
-    },
-    {
       "path": "src/pages/admin/IceDiagnosticsPage.tsx",
       "sha256": "45ba69f9009f6e793b8f843e8cd356f9316b6bf538c2ff4844332dead3fa444c"
     },
     {
-      "path": "src/pages/admin/SessionRecordingsPage.tsx",
-      "sha256": "9c7859bb88cb709f4b11d640a1374211fc8b5c67ba2bc7c96dc59c97c82be2b5"
-    },
-    {
       "path": "src/pages/admin/TelemetryComponents.tsx",
       "sha256": "9f356fd8a226628debce5560ec14414c7672293a463988f39ec79bb8761e6766"
-    },
-    {
-      "path": "src/pages/admin/TelemetryTable.tsx",
-      "sha256": "bb0cf7747355e9b937d347ed979367da6ef768e0f38eb792c543137f67c38d77"
-    },
-    {
-      "path": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-      "sha256": "39af7a15497f0af531131da4f8196b51bda0fa480af532b8723e19dc7884c5b4"
-    },
-    {
-      "path": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "sha256": "92a06904b15cc06c133426533519a7c54124f0cd18c85eb424605711d4673dc6"
-    },
-    {
-      "path": "src/pages/admin/ueba/UEBASettingsPage.tsx",
-      "sha256": "36d51c8884a2eab814f44bf5eab9b9e6750a8efdf8065d72e7dd6e7d4374f98a"
     },
     {
       "path": "src/pages/AuditLogPage.tsx",
@@ -622,7 +566,7 @@
     },
     {
       "path": "src/pages/TeamsPage.tsx",
-      "sha256": "592cdfa7d834dc9ead4a2ee5404d63c6b672f8471fcbec1d2b69fe170793f2bb"
+      "sha256": "852d094e6177d6946ca2173351bf1975c8925694a72cdc6eaf02b3571a71df5d"
     },
     {
       "path": "src/test/auth.test.ts",
@@ -1916,9 +1860,9 @@
     },
     {
       "file": "src/components/EmployeeHeader.tsx",
-      "line": 85,
+      "line": 100,
       "column": 31,
-      "endLine": 85,
+      "endLine": 100,
       "endColumn": 34,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -1941,20 +1885,6 @@
       "spanHash": "1f81c9b65af675d95e0fcbaefa1fb2c2c719434ac7fabea6e36def9452098d37",
       "lineHash": "1f81c9b65af675d95e0fcbaefa1fb2c2c719434ac7fabea6e36def9452098d37",
       "contextHash": "98030cd7ef98c82155967315ba0b2b72e2a3239f4e0691c9127acc7b97a0c0fc"
-    },
-    {
-      "file": "src/components/geofence/GeofenceDashboard.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 77,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/hooks/useGeofenceDashboardStats`",
-      "spanHash": "4d53c904b196a22a622ee9e54c61e972d8fa4d82442a3aa821cce4cb5fc21c58",
-      "lineHash": "4d53c904b196a22a622ee9e54c61e972d8fa4d82442a3aa821cce4cb5fc21c58",
-      "contextHash": "a1c1ba6ffc16d53202623fff7e0c6b54fc0ea4b7a99ef18da21fa685e36a3d51"
     },
     {
       "file": "src/components/geofence/PolygonUpload.tsx",
@@ -2027,34 +1957,6 @@
       "contextHash": "e7f69e1e0c2d902a7d18e96cc6b348e11a8c33ad831c92d7a3fa69a6f47d1218"
     },
     {
-      "file": "src/components/KeystrokeActivityCard.tsx",
-      "line": 24,
-      "column": 5,
-      "endLine": 24,
-      "endColumn": 14,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `fetchLogs` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/components/KeystrokeActivityCard.tsx:24:5 22 | 23 | useEffect(() => { > 24 | fetchLogs(); | ^^^^^^^^^ `fetchLogs` accessed before it is declared 25 | }, []); 26 | 27 | const fetchLogs = async () => { <ROOT>/src/components/KeystrokeActivityCard.tsx:27:3 25 | }, []); 26 | > 27 | const fetchLogs = async () => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 28 | try { | ^^^^^^^^^ > 29 | const { data, error } = await supabase … | ^^^^^^^^^ > 41 | } | ^^^^^^^^^ > 42 | }; | ^^^^^ `fetchLogs` is declared here 43 | 44 | const formatTime = (seconds: number) => { 45 | const hours = Math.floor(seconds / 3600);",
-      "spanHash": "2ca7b313ad1927c6de1d01bc248926036c59c21ac283b831a2ff79bfa7597347",
-      "lineHash": "df7a5f4187b813eae7f4ab6bcfc0d5d3f483328813971b7ef6d4604cd5d880c2",
-      "contextHash": "383c71d26ea8d70130dd8640442bb7fe9069748197694a7205b59cbc8c42cae1"
-    },
-    {
-      "file": "src/components/KeystrokeActivityCard.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 57,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ee95ca383449a7cd30dc21189efefce863d7b2c2b10bd1ff6f8a8d12cb0fc855",
-      "lineHash": "ee95ca383449a7cd30dc21189efefce863d7b2c2b10bd1ff6f8a8d12cb0fc855",
-      "contextHash": "e053f1f29a99f327e10cf3092c470df8622b6fc873fae12884a51f7e26708a46"
-    },
-    {
       "file": "src/components/layout/BottomNav.tsx",
       "line": 5,
       "column": 1,
@@ -2070,9 +1972,9 @@
     },
     {
       "file": "src/components/LiveViewCard.tsx",
-      "line": 114,
+      "line": 125,
       "column": 6,
-      "endLine": 114,
+      "endLine": 125,
       "endColumn": 24,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -2223,20 +2125,6 @@
       "contextHash": "4286ad1836902daf69f24417882a848fda3fa02e2613074778a740e40662333d"
     },
     {
-      "file": "src/components/productivity/WeeklyInsightsCard.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 102,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "63321e7e400e76c12dd97897e79a746551d5c731536273945146b0eb5e2ba22b",
-      "lineHash": "63321e7e400e76c12dd97897e79a746551d5c731536273945146b0eb5e2ba22b",
-      "contextHash": "41cd6ac152b11563e8d5b4f93b3955f3445ea8532c4c04ee39a5bec9d20675b2"
-    },
-    {
       "file": "src/components/productivity/WeeklyRankingCard.tsx",
       "line": 4,
       "column": 1,
@@ -2249,76 +2137,6 @@
       "spanHash": "be548c2edf5924d08314da37bbbd9c87a732619dfcdf503ffdc3ec35025895b0",
       "lineHash": "be548c2edf5924d08314da37bbbd9c87a732619dfcdf503ffdc3ec35025895b0",
       "contextHash": "4de2b7b4269ef427e6013e36907489fb25c250dc1eff9a2117c8ca3ff4f70b78"
-    },
-    {
-      "file": "src/components/ProductivityCard.tsx",
-      "line": 1,
-      "column": 31,
-      "endLine": 1,
-      "endColumn": 38,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'useMemo' is defined but never used.",
-      "spanHash": "c2840b6e27d4d6166b548e02cfc32f12d53a6f554303e08da607d9653783299f",
-      "lineHash": "3e7d8bfd7abe26cbeed5472ac43f88e611b72518538fa9d01340d2ca48419bf4",
-      "contextHash": "77c9932841468bfea0e1f6bee3b8f0da129823a157c88b3d8696966e3fdc7891"
-    },
-    {
-      "file": "src/components/ProductivityCard.tsx",
-      "line": 25,
-      "column": 5,
-      "endLine": 25,
-      "endColumn": 14,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `fetchLogs` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/components/ProductivityCard.tsx:25:5 23 | 24 | useEffect(() => { > 25 | fetchLogs(); | ^^^^^^^^^ `fetchLogs` accessed before it is declared 26 | }, []); 27 | 28 | const fetchLogs = async () => { <ROOT>/src/components/ProductivityCard.tsx:28:3 26 | }, []); 27 | > 28 | const fetchLogs = async () => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 29 | try { | ^^^^^^^^^ > 30 | const { data, error } = await supabase … | ^^^^^^^^^ > 42 | } | ^^^^^^^^^ > 43 | }; | ^^^^^ `fetchLogs` is declared here 44 | 45 | const formatTime = (seconds: number) => { 46 | const hours = Math.floor(seconds / 3600);",
-      "spanHash": "2ca7b313ad1927c6de1d01bc248926036c59c21ac283b831a2ff79bfa7597347",
-      "lineHash": "df7a5f4187b813eae7f4ab6bcfc0d5d3f483328813971b7ef6d4604cd5d880c2",
-      "contextHash": "383c71d26ea8d70130dd8640442bb7fe9069748197694a7205b59cbc8c42cae1"
-    },
-    {
-      "file": "src/components/ProductivityCard.tsx",
-      "line": 3,
-      "column": 10,
-      "endLine": 3,
-      "endColumn": 15,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Badge' is defined but never used.",
-      "spanHash": "002474e368210827e5f71950ba7cb0b2cafa82d71b047c356f46d37dd276a5f3",
-      "lineHash": "1a5eaf82b9fe538f5c52ae1c57372d2b90f81d68b2c8d7045da2ecf63b8128e7",
-      "contextHash": "f8b1491eceed6cd55f44b98c385afcf30813c042f14b2cad930b6430ef6a1a59"
-    },
-    {
-      "file": "src/components/ProductivityCard.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 59,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "d2372ddda3c3f17498a425f4a6e368574134875cc0893a61a732d49fbdcda102",
-      "lineHash": "d2372ddda3c3f17498a425f4a6e368574134875cc0893a61a732d49fbdcda102",
-      "contextHash": "e565c09e4c7ca1fc6f9baf799594ba7bb0e5e1895ccfdfb264dcba52defe11b9"
-    },
-    {
-      "file": "src/components/ProductivityCard.tsx",
-      "line": 5,
-      "column": 22,
-      "endLine": 5,
-      "endColumn": 27,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'Clock' is defined but never used.",
-      "spanHash": "93ff9273de4b131b4cc3187f9d59229bf3e2c50626cbc733f6e44e3cd7b47d25",
-      "lineHash": "d2372ddda3c3f17498a425f4a6e368574134875cc0893a61a732d49fbdcda102",
-      "contextHash": "e565c09e4c7ca1fc6f9baf799594ba7bb0e5e1895ccfdfb264dcba52defe11b9"
     },
     {
       "file": "src/components/PWAInstallPrompt.tsx",
@@ -3287,90 +3105,6 @@
       "contextHash": "301430fb0738e773ec75d01a1cc31ea83678f2eba1a4aa3859afcbd4b671102a"
     },
     {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 14,
-      "column": 1,
-      "endLine": 27,
-      "endColumn": 23,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/button`",
-      "spanHash": "bdda02ab25b5abb5116e6ad649d5f9bb54e8bbeb707b7f63157c81c7c5d84906",
-      "lineHash": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "contextHash": "b32cef3fd852e306554e28b46d04516b23be45dc89c0e3a2eea8abb46cb60c40"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 33,
-      "column": 3,
-      "endLine": 33,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'ViolationComment' is defined but never used.",
-      "spanHash": "0aead554b1b60029266399fba9eb07381e9417a6df8c661e80a043228439318e",
-      "lineHash": "f24b1f81501f11f6abec4023fba29992a4d2d157456226649a812e9e54f821dd",
-      "contextHash": "336d7a8eb73b69b9e2bce761d501938577a1d19f3c69ee6ade017b792d2b2d57"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 36,
-      "column": 10,
-      "endLine": 36,
-      "endColumn": 12,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'cn' is defined but never used.",
-      "spanHash": "ff2082aa78aea80a27cb4fb91f0350153702c16dce790a77f0bb0bfbf6899977",
-      "lineHash": "6a53c542c35dd1bcbb5d4854fc5f08561fa1ddfbc21f97438a5eb1a3758ea7c0",
-      "contextHash": "78e84d7e9f6de1ebd1c23beedd07d1a2f3a5dd850a471c51ff9521448de55e44"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 37,
-      "column": 1,
-      "endLine": 37,
-      "endColumn": 48,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/button`",
-      "spanHash": "d47a9981aece1dccb0bcbceb49bf3589c93c2ff9d5d9cbb0d838f69eaf00c399",
-      "lineHash": "d47a9981aece1dccb0bcbceb49bf3589c93c2ff9d5d9cbb0d838f69eaf00c399",
-      "contextHash": "5f6b17b3b5e887075ac30c13531e321672f134bbb6c13457530c1e248e109576"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 38,
-      "column": 1,
-      "endLine": 38,
-      "endColumn": 40,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns/locale` import should occur before import of `@/components/ui/button`",
-      "spanHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "lineHash": "9c7c20eba65e88b11ef0a96e31dfd70dcd2d283068e14d930cd5fa8a1642f86d",
-      "contextHash": "f6fdfe5d7651c5dc0721aa45b7acf26e44f175399b802a23400e37976b66a8b7"
-    },
-    {
-      "file": "src/components/ViolationCommentsPanel.tsx",
-      "line": 41,
-      "column": 7,
-      "endLine": 41,
-      "endColumn": 19,
-      "severity": 2,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'actionConfig' is assigned a value but never used.",
-      "spanHash": "750d33c0225dad7ac3f56224d6e9da892297098c5c01445417a208cf84bf9897",
-      "lineHash": "93998dec6c7cb28fd5e4890cd3ab7275e078c0d2c95ca1be2c47f6f4cf58df9b",
-      "contextHash": "36e31776bc6612f5c7c81b6e7182c8fa7c4255e91ee62366c425f6aba03b0ecb"
-    },
-    {
       "file": "src/components/violations/ViolationDisputeDialog.tsx",
       "line": 32,
       "column": 1,
@@ -3931,20 +3665,6 @@
       "contextHash": "e9e294e830ea8a784c5abcd4cda19cc3edf4c037c425e793042f115843894146"
     },
     {
-      "file": "src/hooks/useFileTransfers.ts",
-      "line": 109,
-      "column": 21,
-      "endLine": 109,
-      "endColumn": 31,
-      "severity": 2,
-      "ruleId": "react-hooks/purity",
-      "messageId": null,
-      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useFileTransfers.ts:109:21 107 | const since = useMemo(() => { 108 | const clamped = Number.isFinite(filters.days) && filters.days > 0 ? filters.days : 7; > 109 | return new Date(Date.now() - clamped * 86400000).toISOString(); | ^^^^^^^^^^ Cannot call impure function 110 | }, [filters.days]); 111 | 112 | const query = useQuery({",
-      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
-      "lineHash": "b2befac15db1146debd9f3a6b1418df14c94a47da20d264a1b27fc7b3d075820",
-      "contextHash": "ee885d7d20bb8363b577b21a5852f00312dda08ec542f4c20289d07d49eece03"
-    },
-    {
       "file": "src/hooks/useGeofenceDashboardStats.ts",
       "line": 2,
       "column": 1,
@@ -3960,9 +3680,9 @@
     },
     {
       "file": "src/hooks/useGeofencingPage.ts",
-      "line": 97,
+      "line": 102,
       "column": 42,
-      "endLine": 97,
+      "endLine": 102,
       "endColumn": 45,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-explicit-any",
@@ -4083,20 +3803,6 @@
       "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
       "contextHash": "3c4e1471ed494bd008c55275a40e2d970dc75bf429691dc35781145470dcc633"
-    },
-    {
-      "file": "src/hooks/useRiskScores.ts",
-      "line": 49,
-      "column": 5,
-      "endLine": 49,
-      "endColumn": 16,
-      "severity": 2,
-      "ruleId": "react-hooks/set-state-in-effect",
-      "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useRiskScores.ts:49:5 47 | 48 | useEffect(() => { > 49 | fetchScores(); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 50 | const channel = supabase 51 | .channel(`risk_scores_${employeeId || 'all'}`) 52 | .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'user_risk_scores' }, fetchScores)",
-      "spanHash": "a4a1fd47fdc3a8cca8305dc05eb2abdbc7eb06b40d377bda6a73e57c669aee40",
-      "lineHash": "b69c660216399d84ce2f42b1f01006d46c300f1a737765669453c2df3c96d359",
-      "contextHash": "3d440010efc9b3e5a26dd33ebb290d364d39cff56a6c7c15f95a6ce2b2ee6575"
     },
     {
       "file": "src/hooks/useSchema.ts",
@@ -4925,62 +4631,6 @@
       "contextHash": "9d182a5d72468d03aeb5aeeb3a79fa1c0b507365a1b83bd9f8eead170a452f60"
     },
     {
-      "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "line": 367,
-      "column": 61,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "a22b69757ee7cc6004720558ffe21276c1fde1b223faf448804439abf6e26b50",
-      "contextHash": "cbf8428d395f1e7c8cb02fee9a2f31ac3173eb77891f4ae9aa85719329d08e05"
-    },
-    {
-      "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "line": 367,
-      "column": 76,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "a22b69757ee7cc6004720558ffe21276c1fde1b223faf448804439abf6e26b50",
-      "contextHash": "cbf8428d395f1e7c8cb02fee9a2f31ac3173eb77891f4ae9aa85719329d08e05"
-    },
-    {
-      "file": "src/pages/admin/DisputeEscalationAuditPage.tsx",
-      "line": 52,
-      "column": 1,
-      "endLine": 52,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/integrations/supabase/client`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "3f03c190f3bb978392215a951d34464baf820b1bfdabefc106bfc6bf8e2ac796"
-    },
-    {
-      "file": "src/pages/admin/DLPIncidentsPage.tsx",
-      "line": 44,
-      "column": 10,
-      "endLine": 44,
-      "endColumn": 14,
-      "severity": 2,
-      "ruleId": "react-hooks/immutability",
-      "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `load` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/pages/admin/DLPIncidentsPage.tsx:44:10 42 | 43 | useEffect(() => { > 44 | void load(); | ^^^^ `load` accessed before it is declared 45 | 46 | const channel = supabase 47 | .channel(\"dlp-incidents-feed\") <ROOT>/src/pages/admin/DLPIncidentsPage.tsx:62:3 60 | }, []); 61 | > 62 | async function load() { | ^^^^^^^^^^^^^^^^^^^^^^^ > 63 | setLoading(true); | ^^^^^^^^^^^^^^^^^^^^^ > 64 | const { data } = await supabase … | ^^^^^^^^^^^^^^^^^^^^^ > 72 | setLoading(false); | ^^^^^^^^^^^^^^^^^^^^^ > 73 | } | ^^^^ `load` is declared here 74 | 75 | return ( 76 | <div className=\"space-y-6 p-6\">",
-      "spanHash": "0cf67fc72b3c86c7a454f6d86b43ed245a8e491d0e5288d4da8c7ff43a7bcdb0",
-      "lineHash": "0894bdc0940d031bb3f95f446994bab92434ecb7b59d91c094b00f4abd406031",
-      "contextHash": "dddc9bb9784bdd918997d14c366ccd9024f31cda245fbd5f89fd0150f03039ec"
-    },
-    {
       "file": "src/pages/admin/IceDiagnosticsPage.tsx",
       "line": 10,
       "column": 1,
@@ -5009,20 +4659,6 @@
       "contextHash": "d2c4b4fa20431cccd8631f72641da4be50ea4608c0b4820553b5c8a0aa99d83d"
     },
     {
-      "file": "src/pages/admin/SessionRecordingsPage.tsx",
-      "line": 14,
-      "column": 1,
-      "endLine": 14,
-      "endColumn": 79,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/layout/PageLayout`",
-      "spanHash": "d1e6e235273b45c9d55fa00c4bdbc9fbdb760ed71e596c2f9e73fc9655677cb1",
-      "lineHash": "d1e6e235273b45c9d55fa00c4bdbc9fbdb760ed71e596c2f9e73fc9655677cb1",
-      "contextHash": "8dbc8c34ecd1b2e26a2e0294fb1efb13950daa25b62ca2f76536177efb6f777e"
-    },
-    {
       "file": "src/pages/admin/TelemetryComponents.tsx",
       "line": 3,
       "column": 1,
@@ -5035,132 +4671,6 @@
       "spanHash": "04fc9e38f3c6f31cdb5126ed2ac2033e2e221c4156a1b2eb02339c1fb854e788",
       "lineHash": "04fc9e38f3c6f31cdb5126ed2ac2033e2e221c4156a1b2eb02339c1fb854e788",
       "contextHash": "711dfec45b7a2046ebefe28b5d0d0fc11d503641c424148088a399ea757256da"
-    },
-    {
-      "file": "src/pages/admin/TelemetryTable.tsx",
-      "line": 4,
-      "column": 1,
-      "endLine": 4,
-      "endColumn": 41,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/badge`",
-      "spanHash": "89331ea4d92cc8abe0f6e9b404b57b1a5a6de2037de7e009b01925c341a10540",
-      "lineHash": "89331ea4d92cc8abe0f6e9b404b57b1a5a6de2037de7e009b01925c341a10540",
-      "contextHash": "8f3781757b72cbd80e2857ea57cb1c27cff81fa92e8b505a6f4b4dd994091a0e"
-    },
-    {
-      "file": "src/pages/admin/TelemetryTable.tsx",
-      "line": 5,
-      "column": 1,
-      "endLine": 5,
-      "endColumn": 58,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`./TelemetryComponents` import should occur before import of `@/components/ui/badge`",
-      "spanHash": "1bf4a42726869d9cd9cab608cccabe2b89673350a8d25bc47d08569e5ee83194",
-      "lineHash": "1bf4a42726869d9cd9cab608cccabe2b89673350a8d25bc47d08569e5ee83194",
-      "contextHash": "59c8110615c7af9fa71ab48e94fe1e25a0581adf3eb0db05b62413def533d15a"
-    },
-    {
-      "file": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-      "line": 10,
-      "column": 1,
-      "endLine": 10,
-      "endColumn": 74,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "114a391bf5f73353751fac8cf2558ec97ca1418b47f753e035af67d19808fdf5",
-      "lineHash": "114a391bf5f73353751fac8cf2558ec97ca1418b47f753e035af67d19808fdf5",
-      "contextHash": "464aca8d86c31502713d2313139837016d0c4155930a0c03db14b80b33720296"
-    },
-    {
-      "file": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 118,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`recharts` import should occur before import of `@/components/ui/card`",
-      "spanHash": "c677f06fb4eba1a8d051f673a0ac0a5a568e1de49e190a6d6a0bdf0ce4b01e26",
-      "lineHash": "c677f06fb4eba1a8d051f673a0ac0a5a568e1de49e190a6d6a0bdf0ce4b01e26",
-      "contextHash": "fd2d62500d87ec1ad34846a1ba770bde34a1929008dc24b5f81733424283559a"
-    },
-    {
-      "file": "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx",
-      "line": 13,
-      "column": 1,
-      "endLine": 13,
-      "endColumn": 35,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`date-fns` import should occur before import of `@/components/ui/card`",
-      "spanHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "lineHash": "b43cc654458d625ff5a059d6537c647a64c125cb74a97dc8e8cbb26c32fe7b25",
-      "contextHash": "a72ed3a1d9c961080a137ef7a583902b0fdea2c8496e09f7a5096ca46d60fd96"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 127,
-      "column": 64,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "2965d06017548ca5d8d59230f0a48f460c08eeddfca664441ef9f5c202ee4bdc",
-      "contextHash": "470e68e5e9582b73206f14319e366a8bb067c366e064484f4f1594ca7a7fb588"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBADashboardPage.tsx",
-      "line": 127,
-      "column": 75,
-      "endLine": 0,
-      "endColumn": 0,
-      "severity": 2,
-      "ruleId": "react/no-unescaped-entities",
-      "messageId": "unescapedEntityAlts",
-      "message": "`\"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.",
-      "spanHash": null,
-      "lineHash": "2965d06017548ca5d8d59230f0a48f460c08eeddfca664441ef9f5c202ee4bdc",
-      "contextHash": "470e68e5e9582b73206f14319e366a8bb067c366e064484f4f1594ca7a7fb588"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBASettingsPage.tsx",
-      "line": 11,
-      "column": 1,
-      "endLine": 11,
-      "endColumn": 32,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`sonner` import should occur before import of `@/components/ui/card`",
-      "spanHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "lineHash": "eefe38ce8f75278dc1de094f18b00762de703a69ea47c7ddb4468d1e0f10ad29",
-      "contextHash": "8c191f77b22bccbe0c37bc2bd2559f89e42e192107c39846010b41b5ff53595a"
-    },
-    {
-      "file": "src/pages/admin/ueba/UEBASettingsPage.tsx",
-      "line": 12,
-      "column": 1,
-      "endLine": 12,
-      "endColumn": 53,
-      "severity": 2,
-      "ruleId": "import/order",
-      "messageId": null,
-      "message": "`lucide-react` import should occur before import of `@/components/ui/card`",
-      "spanHash": "ca2fcefb1686def9729cb200dc4ec5e2bb86fffed3465af918458b8ce6605942",
-      "lineHash": "ca2fcefb1686def9729cb200dc4ec5e2bb86fffed3465af918458b8ce6605942",
-      "contextHash": "b063b2b6b0a20e2bbaff9137051c2a5f8e173e6b7231a2ccc068353ee2453801"
     },
     {
       "file": "src/pages/AuditLogPage.tsx",
@@ -5262,9 +4772,9 @@
     },
     {
       "file": "src/pages/TeamsPage.tsx",
-      "line": 265,
+      "line": 266,
       "column": 17,
-      "endLine": 265,
+      "endLine": 266,
       "endColumn": 26,
       "severity": 2,
       "ruleId": "jsx-a11y/no-autofocus",
