@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format, differenceInMinutes, subHours, startOfHour } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -101,7 +102,20 @@ export default function DisputeEscalationAuditPage() {
   const queryClient = useQueryClient();
   const chartColors = useChartColors();
   const [invoking, setInvoking] = useState(false);
-  const [severityFilter, setSeverityFilter] = useState<"all" | Severity>("all");
+  // Severidade vive no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const severityFilter = (searchParams.get("severidade") ?? "all") as "all" | Severity;
+  const setSeverityFilter = useCallback(
+    (value: "all" | Severity) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value || value === "all") next.delete("severidade");
+        else next.set("severidade", value);
+        return next;
+      }, { replace: true });
+    },
+    [setSearchParams]
+  );
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["dispute-escalation-audit"],

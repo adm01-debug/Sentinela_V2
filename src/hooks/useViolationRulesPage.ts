@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -53,10 +54,35 @@ export function useViolationRulesPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [typeFilter, setTypeFilter] = useState<string>("all");
-  const [severityFilter, setSeverityFilter] = useState<string>("all");
-  const [statusFilter, setStatusFilter] = useState<string>("all");
+  // Filtros vivem no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setFilterParam = useCallback(
+    (key: string, value: string) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value || value === "all") next.delete(key);
+        else next.set(key, value);
+        return next;
+      }, { replace: true });
+    },
+    [setSearchParams]
+  );
+
+  const searchTerm = searchParams.get("q") ?? "";
+  const typeFilter = searchParams.get("tipo") ?? "all";
+  const severityFilter = searchParams.get("severidade") ?? "all";
+  const statusFilter = searchParams.get("situacao") ?? "all";
+
+  const setSearchTerm = useCallback((v: string) => setFilterParam("q", v), [setFilterParam]);
+  const setTypeFilter = useCallback((v: string) => setFilterParam("tipo", v), [setFilterParam]);
+  const setSeverityFilter = useCallback(
+    (v: string) => setFilterParam("severidade", v),
+    [setFilterParam]
+  );
+  const setStatusFilter = useCallback(
+    (v: string) => setFilterParam("situacao", v),
+    [setFilterParam]
+  );
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [editingRule, setEditingRule] = useState<ViolationRule | null>(null);

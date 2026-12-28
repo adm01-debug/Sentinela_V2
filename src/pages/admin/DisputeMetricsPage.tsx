@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { format, subDays } from "date-fns";
 import { AlertTriangle, CheckCircle2, Clock, Download, Gavel, TrendingUp } from "lucide-react";
 import {
@@ -35,8 +36,23 @@ import {
 } from "@/hooks/useViolationDisputes";
 
 export default function DisputeMetricsPage() {
-  const [from, setFrom] = useState(format(subDays(new Date(), 30), "yyyy-MM-dd"));
-  const [to, setTo] = useState(format(new Date(), "yyyy-MM-dd"));
+  // Janela vivem no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setFilterParam = useCallback(
+    (key: string, value: string) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value) next.delete(key);
+        else next.set(key, value);
+        return next;
+      }, { replace: true });
+    },
+    [setSearchParams]
+  );
+  const from = searchParams.get("de") ?? format(subDays(new Date(), 30), "yyyy-MM-dd");
+  const to = searchParams.get("ate") ?? format(new Date(), "yyyy-MM-dd");
+  const setFrom = useCallback((v: string) => setFilterParam("de", v), [setFilterParam]);
+  const setTo = useCallback((v: string) => setFilterParam("ate", v), [setFilterParam]);
 
   const params = useMemo(
     () => ({

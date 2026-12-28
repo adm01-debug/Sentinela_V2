@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   AlertTriangle,
   BadgeCheck,
@@ -76,7 +77,20 @@ interface EditState {
 }
 
 export default function ComplianceFrameworksPage() {
-  const [selectedCompanyId, setSelectedCompanyId] = useState<string>("");
+  // Empresa selecionada vive no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedCompanyId = searchParams.get("empresa") ?? "";
+  const setSelectedCompanyId = useCallback(
+    (value: string) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value) next.delete("empresa");
+        else next.set("empresa", value);
+        return next;
+      }, { replace: true });
+    },
+    [setSearchParams]
+  );
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [edit, setEdit] = useState<EditState | null>(null);
 

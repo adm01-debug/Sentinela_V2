@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -160,8 +161,28 @@ export function usePolicyExemptionsPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [stateFilter, setStateFilter] = useState<ExemptionState | "all">("all");
+  // Filtros vivem no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setFilterParam = useCallback(
+    (key: string, value: string) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value || value === "all") next.delete(key);
+        else next.set(key, value);
+        return next;
+      }, { replace: true });
+    },
+    [setSearchParams]
+  );
+
+  const searchTerm = searchParams.get("q") ?? "";
+  const stateFilter = (searchParams.get("situacao") ?? "all") as ExemptionState | "all";
+
+  const setSearchTerm = useCallback((v: string) => setFilterParam("q", v), [setFilterParam]);
+  const setStateFilter = useCallback(
+    (v: ExemptionState | "all") => setFilterParam("situacao", v),
+    [setFilterParam]
+  );
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingExemption, setEditingExemption] = useState<PolicyExemption | null>(null);
   const [deletingExemption, setDeletingExemption] = useState<PolicyExemption | null>(null);

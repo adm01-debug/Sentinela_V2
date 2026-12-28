@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -38,10 +39,35 @@ export function useViolationsPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const [searchTerm, setSearchTerm] = useState('');
-  const [severityFilter, setSeverityFilter] = useState<string>('all');
-  const [statusFilter, setStatusFilter] = useState<string>('all');
-  const [typeFilter, setTypeFilter] = useState<string>('all');
+  // Filtros vivem no endereco para sobreviver ao voltar da violacao
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setFilterParam = useCallback(
+    (key: string, value: string) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        if (!value || value === 'all') next.delete(key);
+        else next.set(key, value);
+        return next;
+      }, { replace: true });
+    },
+    [setSearchParams]
+  );
+
+  const searchTerm = searchParams.get('q') ?? '';
+  const severityFilter = searchParams.get('severidade') ?? 'all';
+  const statusFilter = searchParams.get('situacao') ?? 'all';
+  const typeFilter = searchParams.get('tipo') ?? 'all';
+
+  const setSearchTerm = useCallback((value: string) => setFilterParam('q', value), [setFilterParam]);
+  const setSeverityFilter = useCallback(
+    (value: string) => setFilterParam('severidade', value),
+    [setFilterParam]
+  );
+  const setStatusFilter = useCallback(
+    (value: string) => setFilterParam('situacao', value),
+    [setFilterParam]
+  );
+  const setTypeFilter = useCallback((value: string) => setFilterParam('tipo', value), [setFilterParam]);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isResolveOpen, setIsResolveOpen] = useState(false);
   const [selectedViolation, setSelectedViolation] = useState<Violation | null>(null);
