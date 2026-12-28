@@ -535,7 +535,7 @@ export default function ViolationsPage() {
             />
           </div>
           <Select value={severityFilter} onValueChange={setSeverityFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="w-[150px]" aria-label="Filtrar por severidade">
               <SelectValue placeholder="Severidade" />
             </SelectTrigger>
             <SelectContent>
@@ -547,7 +547,7 @@ export default function ViolationsPage() {
             </SelectContent>
           </Select>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="w-[150px]" aria-label="Filtrar por situação">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -559,7 +559,7 @@ export default function ViolationsPage() {
             </SelectContent>
           </Select>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-[180px]" aria-label="Filtrar por tipo">
               <SelectValue placeholder="Tipo" />
             </SelectTrigger>
             <SelectContent>
