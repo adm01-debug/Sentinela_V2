@@ -199,7 +199,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E126 — Dar nome aos filtros e botões só de ícone em violações, alertas e Slack (A/M)
 - [x] E127 — Guardar busca, filtros e abas no endereço das telas de pessoas (A/M)
 - [ ] E128 — Guardar filtros, busca e aba no endereço das telas de violações e normas (A/M)
-- [ ] E129 — Devolver o foco ao botão que abriu a janela ao fechar (M/P)
+- [x] E129 — Devolver o foco ao botão que abriu a janela ao fechar (M/P)
 - [ ] E130 — Ter um só atalho para o conteúdo e nomes claros nas áreas de navegação (M/P)
 - [ ] E131 — Traduzir os textos em inglês dos componentes base (fechar, paginação, atalhos) (M/P)
 
@@ -2048,7 +2048,8 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Componentes sem tratamento: `rg --files-without-match 'onCloseAutoFocus' src/components/ui/dialog.tsx src/components/ui/sheet.tsx src/components/ui/alert-dialog.tsx | wc -l` (hoje 3, alvo 0). O teste novo abre por estado, fecha com Esc e confere o foco nos três. Na tela: em /admin/roles, abrir "Nova função", Esc, e o foco volta ao botão.
 - Impacto: M · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Entregue: hook `useReturnFocus` + `useOpenerTracking` na raiz (App); os três componentes base devolvem o foco ao gatilho em `onCloseAutoFocus`.
+- Status: [x]
 
 ### E130 — Ter um só atalho para o conteúdo e nomes claros nas áreas de navegação
 
