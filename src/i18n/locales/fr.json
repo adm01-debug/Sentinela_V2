@@ -102,10 +102,12 @@
     "themeDark": "Sombre",
     "themeSystem": "Système",
     "notifications": "Notifications",
+    "notificationsWithCount": "Notifications, {{count}} non lues",
     "userMenu": "Menu utilisateur",
+    "userMenuWithInitials": "Menu utilisateur, {{initials}}",
     "myProfile": "Mon profil",
     "help": "Aide et retour",
-    "helpCenter": "Centre d\u0027aide",
+    "helpCenter": "Centre d'aide",
     "logout": "Déconnexion",
     "collapseSidebar": "Réduire la barre latérale",
     "mainNavigation": "Navigation principale"
@@ -189,7 +191,8 @@
   "a11y": {
     "skipToContent": "Aller au contenu principal",
     "skipToNav": "Aller à la navigation",
-    "a11yLinksLabel": "Liens d'accessibilité"
+    "a11yLinksLabel": "Liens d'accessibilité",
+    "bottomNavLabel": "Raccourcis"
   },
   "feedback": {
     "title": "Envoyer un retour",

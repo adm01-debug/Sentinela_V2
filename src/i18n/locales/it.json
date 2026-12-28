@@ -102,7 +102,9 @@
     "themeDark": "Scuro",
     "themeSystem": "Sistema",
     "notifications": "Notifiche",
+    "notificationsWithCount": "Notifiche, {{count}} non lette",
     "userMenu": "Menu utente",
+    "userMenuWithInitials": "Menu utente, {{initials}}",
     "myProfile": "Il mio profilo",
     "help": "Aiuto e feedback",
     "helpCenter": "Centro assistenza",
@@ -189,7 +191,8 @@
   "a11y": {
     "skipToContent": "Vai al contenuto principale",
     "skipToNav": "Vai alla navigazione",
-    "a11yLinksLabel": "Link di accessibilità"
+    "a11yLinksLabel": "Link di accessibilità",
+    "bottomNavLabel": "Scorciatoie"
   },
   "feedback": {
     "title": "Invia feedback",
