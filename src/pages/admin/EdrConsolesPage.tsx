@@ -147,7 +147,7 @@ export default function EdrConsolesPage() {
     return (
       <div className="p-6">
         <ErrorEmptyState
-          title="Nao foi possivel ler a empresa"
+          title="Não foi possível ler a empresa"
           errorMessage={(empresaQuery.error as Error).message}
           onRetry={() => void empresaQuery.refetch()}
         />
@@ -161,7 +161,7 @@ export default function EdrConsolesPage() {
         <EmptyState
           type="no-data"
           title="Sem empresa vinculada"
-          description="A integracao com console de endpoint e configurada por empresa. Peca ao administrador para vincular seu usuario."
+          description="A integração com console de endpoint e configurada por empresa. Peca ao administrador para vincular seu usuário."
         />
       </div>
     );
@@ -171,7 +171,7 @@ export default function EdrConsolesPage() {
     return (
       <div className="p-6">
         <ErrorEmptyState
-          title="Nao foi possivel carregar os consoles"
+          title="Não foi possível carregar os consoles"
           errorMessage={(erro as Error).message}
           onRetry={() => void recarregar()}
         />
@@ -182,8 +182,8 @@ export default function EdrConsolesPage() {
   return (
     <div className="space-y-6 p-6">
       <PageHeader
-        title="Integracao EDR/XDR"
-        description="Deteccao de endpoint do CrowdStrike, SentinelOne e Defender correlacionada com as violacoes de politica do Sentinela."
+        title="Integração EDR/XDR"
+        description="Detecção de endpoint do CrowdStrike, SentinelOne e Defender correlacionada com as violações de política do Sentinela."
         actions={<Button onClick={abrirNovo}>Novo console</Button>}
       />
 
@@ -227,8 +227,8 @@ export default function EdrConsolesPage() {
       <Tabs value={aba} onValueChange={setAba}>
         <TabsList>
           <TabsTrigger value="consoles">Consoles</TabsTrigger>
-          <TabsTrigger value="deteccoes">Deteccoes</TabsTrigger>
-          <TabsTrigger value="acoes">Acoes</TabsTrigger>
+          <TabsTrigger value="detecções">Deteccoes</TabsTrigger>
+          <TabsTrigger value="ações">Acoes</TabsTrigger>
         </TabsList>
 
         <TabsContent value="consoles" className="space-y-4">
@@ -238,7 +238,7 @@ export default function EdrConsolesPage() {
             <EmptyState
               type="no-data"
               title="Nenhum console conectado"
-              description="Conecte o console do seu provedor de endpoint para trazer as deteccoes para dentro do Sentinela."
+              description="Conecte o console do seu provedor de endpoint para trazer as detecções para dentro do Sentinela."
               primaryAction={{ label: "Conectar console", onClick: abrirNovo }}
             />
           ) : (
@@ -320,14 +320,14 @@ export default function EdrConsolesPage() {
           )}
         </TabsContent>
 
-        <TabsContent value="deteccoes" className="space-y-4">
+        <TabsContent value="detecções" className="space-y-4">
           {carregando ? (
             <Skeleton className="h-40 w-full" />
           ) : deteccoes.length === 0 ? (
             <EmptyState
               type="no-data"
-              title="Nenhuma deteccao importada"
-              description="Use o botao Importar no console para trazer as deteccoes do periodo configurado."
+              title="Nenhuma detecção importada"
+              description="Use o botao Importar no console para trazer as detecções do período configurado."
             />
           ) : (
             <Card>
@@ -391,7 +391,7 @@ export default function EdrConsolesPage() {
                                 title={
                                   consoleDoFornecedor.permite_isolamento
                                     ? "Pedir isolamento do host ao console"
-                                    : "Habilite o isolamento no console para usar esta acao"
+                                    : "Habilite o isolamento no console para usar esta ação"
                                 }
                                 onClick={() => {
                                   setMotivoAcao("");
@@ -418,14 +418,14 @@ export default function EdrConsolesPage() {
           )}
         </TabsContent>
 
-        <TabsContent value="acoes" className="space-y-4">
+        <TabsContent value="ações" className="space-y-4">
           {carregando ? (
             <Skeleton className="h-40 w-full" />
           ) : acoes.length === 0 ? (
             <EmptyState
               type="no-data"
-              title="Nenhuma acao pedida"
-              description="Toda isolacao, liberacao ou varredura solicitada ao console aparece aqui com autor, hora e resultado."
+              title="Nenhuma ação pedida"
+              description="Toda isolação, liberação ou varredura solicitada ao console aparece aqui com autor, hora e resultado."
             />
           ) : (
             <Card>
@@ -511,7 +511,7 @@ export default function EdrConsolesPage() {
                 id="edr-nome"
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
-                placeholder="Falcon producao"
+                placeholder="Falcon produção"
               />
             </div>
             <div className="space-y-2">
@@ -582,7 +582,7 @@ export default function EdrConsolesPage() {
               id="edr-motivo"
               value={motivoAcao}
               onChange={(e) => setMotivoAcao(e.target.value)}
-              placeholder="ex: ransomware em propagacao"
+              placeholder="ex: ransomware em propagação"
             />
           </div>
           <DialogFooter>

@@ -171,8 +171,8 @@ export default function DLPRedactionLogPage() {
           ) : isError ? (
             <EmptyState
               icon={AlertTriangle}
-              title="Nao foi possivel carregar o log"
-              description="Tente novamente; se persistir, verifique as permissoes de administrador."
+              title="Não foi possível carregar o log"
+              description="Tente novamente; se persistir, verifique as permissões de administrador."
               primaryAction={{ label: "Tentar novamente", onClick: () => void refetch() }}
             />
           ) : entries.length === 0 ? (

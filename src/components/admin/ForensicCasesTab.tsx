@@ -269,7 +269,7 @@ export function ForensicCasesTab() {
             <EmptyState
               icon={FolderPlus}
               title="Nenhum caso"
-              description="Abra o primeiro caso para agrupar os eventos de um incidente sob um responsavel e um prazo."
+              description="Abra o primeiro caso para agrupar os eventos de um incidente sob um responsável e um prazo."
             />
           ) : (
             <Table>

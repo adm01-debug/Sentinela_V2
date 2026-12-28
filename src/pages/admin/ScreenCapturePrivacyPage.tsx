@@ -52,7 +52,7 @@ export default function ScreenCapturePrivacyPage() {
       <div className="space-y-6">
         <PageHeader
           title="Privacidade das Capturas"
-          description="Controla se o agente redige regioes sensiveis antes de enviar a captura de tela."
+          description="Controla se o agente redige regiões sensíveis antes de enviar a captura de tela."
         />
         <DataError
           title="Não foi possível ler a política de captura"
@@ -67,7 +67,7 @@ export default function ScreenCapturePrivacyPage() {
     <div className="space-y-6">
       <PageHeader
         title="Privacidade das Capturas"
-        description="Controla se o agente redige regioes sensiveis antes de enviar a captura de tela."
+        description="Controla se o agente redige regiões sensíveis antes de enviar a captura de tela."
       />
 
       <div className="grid gap-4 md:grid-cols-3">

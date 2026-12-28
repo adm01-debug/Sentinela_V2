@@ -86,7 +86,7 @@ export function useEdrConsole(companyId: string | null) {
   });
 
   const deteccoesQuery = useQuery({
-    queryKey: ["edr-deteccoes", companyId],
+    queryKey: ["edr-detecções", companyId],
     enabled: !!companyId,
     queryFn: async () => {
       const { data, error } = await supabase
@@ -103,7 +103,7 @@ export function useEdrConsole(companyId: string | null) {
   });
 
   const acoesQuery = useQuery({
-    queryKey: ["edr-acoes", companyId],
+    queryKey: ["edr-ações", companyId],
     enabled: !!companyId,
     queryFn: async () => {
       const { data, error } = await supabase
@@ -176,7 +176,7 @@ export function useEdrConsole(companyId: string | null) {
     mutationFn: async (consoleId: string) =>
       chamarEdge({ modo: "importar", console_id: consoleId }),
     onSuccess: (data) => {
-      void queryClient.invalidateQueries({ queryKey: ["edr-deteccoes", companyId] });
+      void queryClient.invalidateQueries({ queryKey: ["edr-detecções", companyId] });
       void queryClient.invalidateQueries({ queryKey: ["edr-consoles", companyId] });
       toast({
         title: "Importacao concluida",
@@ -214,7 +214,7 @@ export function useEdrConsole(companyId: string | null) {
         motivo: input.motivo,
       }),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["edr-acoes", companyId] });
+      void queryClient.invalidateQueries({ queryKey: ["edr-ações", companyId] });
       toast({ title: "Acao enviada ao console" });
     },
     onError: (e: Error) =>

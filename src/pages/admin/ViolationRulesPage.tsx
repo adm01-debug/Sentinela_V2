@@ -108,8 +108,8 @@ export default function ViolationRulesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Regras de violacao"
-        description="Define o que conta como violacao: sites, palavras-chave, aplicativos, extensoes de arquivo e horario de trabalho."
+        title="Regras de violação"
+        description="Define o que conta como violação: sites, palavras-chave, aplicativos, extensões de arquivo e horário de trabalho."
         showBackButton={false}
         actions={
           <Button onClick={handleOpenCreate}>
@@ -124,7 +124,7 @@ export default function ViolationRulesPage() {
         <StatCard compact title="Ativas" value={stats.active} icon={Power} />
         <StatCard
           compact
-          title="Criticas"
+          title="Críticas"
           value={stats.bySeverity.critical}
           icon={AlertTriangle}
           iconColor="destructive"
@@ -149,7 +149,7 @@ export default function ViolationRulesPage() {
             <div className="relative flex-1">
               <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
               <Input
-                placeholder="Buscar por valor ou descricao"
+                placeholder="Buscar por valor ou descrição"
                 className="h-9 pl-8"
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
@@ -211,7 +211,7 @@ export default function ViolationRulesPage() {
               severityFilter !== "all" ||
               statusFilter !== "all"
                 ? "Nenhuma regra encontrada com esses filtros."
-                : "Nenhuma regra cadastrada. Crie a primeira para o sistema saber o que e violacao."}
+                : "Nenhuma regra cadastrada. Crie a primeira para o sistema saber o que e violação."}
             </div>
           ) : (
             <Table>
@@ -313,7 +313,7 @@ export default function ViolationRulesPage() {
       <Dialog open={isDialogOpen} onOpenChange={(open) => !open && handleCloseDialog()}>
         <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{editingRule ? "Editar regra" : "Nova regra de violacao"}</DialogTitle>
+            <DialogTitle>{editingRule ? "Editar regra" : "Nova regra de violação"}</DialogTitle>
             <DialogDescription>
               A regra entra em vigor na proxima avaliacao dos eventos coletados.
             </DialogDescription>

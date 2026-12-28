@@ -93,7 +93,7 @@ export function useScreenCapturePrivacy() {
       });
     },
     onError: (error: Error) => {
-      logger.error("Erro ao salvar politica de captura:", error);
+      logger.error("Erro ao salvar política de captura:", error);
       toast({
         title: "Erro ao salvar",
         description: error.message,

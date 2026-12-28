@@ -74,8 +74,8 @@ export default function SensitiveKeywordsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Palavras Sensiveis"
-        description="Termos que o monitoramento procura no texto capturado das telas. Uma deteccao gera alerta de vazamento."
+        title="Palavras Sensíveis"
+        description="Termos que o monitoramento procura no texto capturado das telas. Uma detecção gera alerta de vazamento."
         actions={
           <Button onClick={handleOpenCreate}>
             <Plus className="mr-2 h-4 w-4" />
@@ -160,7 +160,7 @@ export default function SensitiveKeywordsPage() {
               title={totalKeywords === 0 ? "Nenhuma palavra cadastrada" : "Nada encontrado"}
               description={
                 totalKeywords === 0
-                  ? "Sem termos cadastrados o scan de tela nao detecta vazamento. Adicione o primeiro."
+                  ? "Sem termos cadastrados o scan de tela não detecta vazamento. Adicione o primeiro."
                   : "Ajuste a busca ou o filtro de status."
               }
               primaryAction={

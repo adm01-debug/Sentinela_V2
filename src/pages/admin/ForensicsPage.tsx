@@ -173,7 +173,7 @@ function CustodiaTab() {
               id="fx-reason"
               value={form.reason}
               onChange={(e) => setForm({ ...form, reason: e.target.value })}
-              placeholder="Solicitacao formal do cliente / auditoria"
+              placeholder="Solicitação formal do cliente / auditoria"
             />
           </div>
           <div className="space-y-1">
@@ -194,7 +194,7 @@ function CustodiaTab() {
               min={1}
               value={form.toSeq}
               onChange={(e) => setForm({ ...form, toSeq: e.target.value })}
-              placeholder="Ultimo elo a incluir"
+              placeholder="Último elo a incluir"
             />
           </div>
           <div className="space-y-1">
@@ -244,7 +244,7 @@ function CustodiaTab() {
             <EmptyState
               icon={FileSearch}
               title="Nenhum pacote criado"
-              description="Crie o primeiro pacote para gerar prova verificavel de um intervalo da trilha."
+              description="Crie o primeiro pacote para gerar prova verificável de um intervalo da trilha."
             />
           ) : (
             <Table>
@@ -332,12 +332,12 @@ export default function ForensicsPage() {
         </p>
       </div>
 
-      <Tabs defaultValue="custodia" className="space-y-4">
+      <Tabs defaultValue="custódia" className="space-y-4">
         <TabsList>
-          <TabsTrigger value="custodia">Custodia</TabsTrigger>
+          <TabsTrigger value="custódia">Custodia</TabsTrigger>
           <TabsTrigger value="casos">Casos</TabsTrigger>
         </TabsList>
-        <TabsContent value="custodia">
+        <TabsContent value="custódia">
           <CustodiaTab />
         </TabsContent>
         <TabsContent value="casos">

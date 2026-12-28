@@ -96,7 +96,7 @@ export function chunkText(text: string, chunkSize = CHUNK_SIZE): string[] {
 
 export async function sha256Hex(value: string): Promise<string> {
   const subtle = globalThis.crypto?.subtle;
-  if (!subtle) throw new Error("Web Crypto indisponivel neste navegador");
+  if (!subtle) throw new Error("Web Crypto indisponível neste navegador");
   const digest = await subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest))
     .map((byte) => byte.toString(16).padStart(2, "0"))
@@ -190,13 +190,13 @@ export function validateDocumentForm(
   if (name.length < 3) {
     errors.documentName = "Informe um nome de documento com pelo menos 3 caracteres.";
   } else if (existingNames.some((existing) => existing.toLowerCase() === name.toLowerCase())) {
-    errors.documentName = "Ja existe um documento com esse nome. Remova o anterior antes.";
+    errors.documentName = "Já existe um documento com esse nome. Remova o anterior antes.";
   }
 
   if (normalizeText(form.text).length < MIN_CHUNK_CHARS) {
-    errors.text = `O texto precisa ter pelo menos ${MIN_CHUNK_CHARS} caracteres uteis.`;
+    errors.text = `O texto precisa ter pelo menos ${MIN_CHUNK_CHARS} caracteres úteis.`;
   } else if (chunkText(form.text).length > MAX_CHUNKS_PER_DOCUMENT) {
-    errors.text = `Documento acima de ${MAX_CHUNKS_PER_DOCUMENT} chunks. Divida em partes menores.`;
+    errors.text = `Documento acima de ${MAX_CHUNKS_PER_DOCUMENT} chunks. Dívida em partes menores.`;
   }
 
   return errors;
@@ -283,7 +283,7 @@ export function useDlpFingerprintsPage() {
         (name) => name.toLowerCase() === form.documentName.trim().toLowerCase()
       );
       if (duplicate) {
-        throw new Error("Ja existe um documento com esse nome.");
+        throw new Error("Já existe um documento com esse nome.");
       }
 
       const { data: userData } = await supabase.auth.getUser();
@@ -325,7 +325,7 @@ export function useDlpFingerprintsPage() {
         title: variables.isActive ? "Documento reativado" : "Documento desativado",
         description: variables.isActive
           ? "Os hashes voltam a valer no matcher."
-          : "Os hashes continuam gravados, mas nao devem ser considerados.",
+          : "Os hashes continuam gravados, mas não devem ser considerados.",
       });
     },
     onError: (error: Error) => {
@@ -428,7 +428,7 @@ export function useDlpFingerprintsPage() {
         toast({
           title: "Formato nao suportado nesta tela",
           description:
-            "Envie um arquivo de texto (.txt, .csv, .md, .json, .log, .xml). Para PDF ou DOCX, exporte o texto antes: a extracao automatica ainda nao existe.",
+            "Envie um arquivo de texto (.txt, .csv, .md, .json, .log, .xml). Para PDF ou DOCX, exporte o texto antes: a extração automática ainda não existe.",
           variant: "destructive",
         });
         return;

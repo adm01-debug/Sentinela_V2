@@ -109,7 +109,7 @@ export default function CoachingNudgesPage() {
     <div className="space-y-6">
       <PageHeader
         title="Coaching e nudges"
-        description="Sinais de desgaste, foco e risco de saida viram um empurrao curto com o que fazer nas proximas 24h."
+        description="Sinais de desgaste, foco e risco de saída viram um empurrão curto com o que fazer nas próximas 24h."
         actions={
           <Button
             variant="outline"
@@ -208,7 +208,7 @@ export default function CoachingNudgesPage() {
           ) : lista.length === 0 ? (
             <EmptyState
               title="Nada para empurrar agora"
-              description="Quando desgaste, quebra de foco ou risco de saida aparecerem, o nudge entra aqui."
+              description="Quando desgaste, quebra de foco ou risco de saída aparecerem, o nudge entra aqui."
             />
           ) : (
             lista.map((n) => (

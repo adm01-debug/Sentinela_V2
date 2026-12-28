@@ -29,7 +29,7 @@ export const TOM_LABEL: Record<NudgeTom, string> = {
 /** Empresa do usuario logado, lida do proprio perfil (multitenant por RLS). */
 export function useEmpresaDoUsuario() {
   return useQuery<string | null>({
-    queryKey: ["empresa-do-usuario"],
+    queryKey: ["empresa-do-usuário"],
     staleTime: 300_000,
     queryFn: async () => {
       const {
@@ -80,7 +80,7 @@ export function useResolverNudge() {
       void qc.invalidateQueries({ queryKey: ["coaching-nudges"] });
       toast.success(v.resolvido ? "Nudge marcado como tratado" : "Nudge reaberto");
     },
-    onError: (e: Error) => toast.error(`Nao foi possivel atualizar: ${e.message}`),
+    onError: (e: Error) => toast.error(`Não foi possível atualizar: ${e.message}`),
   });
 }
 

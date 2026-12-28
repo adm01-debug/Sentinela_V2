@@ -139,8 +139,8 @@ export default function SentimentPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Sentimento das comunicacoes"
-        description="Tom das conversas por colaborador, lido de sinais estruturados do conector (reacao, prazo, bloqueio). O conteudo das mensagens nao e coletado."
+        title="Sentimento das comunicações"
+        description="Tom das conversas por colaborador, lido de sinais estruturados do conector (reação, prazo, bloqueio). O conteúdo das mensagens não e coletado."
       />
 
       <div className="flex flex-wrap items-center gap-3">
@@ -170,7 +170,7 @@ export default function SentimentPage() {
       ) : semConexao ? (
         <EmptyState
           title="Sem empresa vinculada"
-          description="Seu usuario nao esta ligado a uma empresa. Fale com o administrador do Sentinela."
+          description="Seu usuário não esta ligado a uma empresa. Fale com o administrador do Sentinela."
         />
       ) : sentimentosQuery.isError ? (
         <ErrorEmptyState
@@ -185,16 +185,16 @@ export default function SentimentPage() {
         </Card>
       ) : pessoas.length === 0 ? (
         <EmptyState
-          title="Nenhum sinal de sentimento no periodo"
-          description="Os conectores ligados nao publicaram reacao, tom declarado, prazo ou bloqueio nos eventos deste periodo. Sem sinal nao ha leitura — o Sentinela nao inventa tom."
+          title="Nenhum sinal de sentimento no período"
+          description="Os conectores ligados não publicaram reação, tom declarado, prazo ou bloqueio nos eventos deste período. Sem sinal não ha leitura — o Sentinela não inventa tom."
         />
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <CartaoTom titulo="Colaboradores com sinal" valor={resumo.total} tom="neutro" />
-            <CartaoTom titulo="Leitura confiavel" valor={resumo.confiaveis} tom="positivo" />
+            <CartaoTom titulo="Leitura confiável" valor={resumo.confiaveis} tom="positivo" />
             <CartaoTom titulo="Tensionados" valor={resumo.tensionadas} tom="tensionado" />
-            <CartaoTom titulo="Criticos" valor={resumo.criticas} tom="critico" />
+            <CartaoTom titulo="Críticos" valor={resumo.criticas} tom="critico" />
           </div>
 
           {resumo.criticas > 0 && (
@@ -215,7 +215,7 @@ export default function SentimentPage() {
           <Tabs defaultValue="pessoas">
             <TabsList>
               <TabsTrigger value="pessoas">Por colaborador</TabsTrigger>
-              <TabsTrigger value="serie">Evolucao diaria</TabsTrigger>
+              <TabsTrigger value="série">Evolucao diaria</TabsTrigger>
               <TabsTrigger value="como">Como funciona</TabsTrigger>
             </TabsList>
 
@@ -264,11 +264,11 @@ export default function SentimentPage() {
               )}
             </TabsContent>
 
-            <TabsContent value="serie" className="space-y-4">
+            <TabsContent value="série" className="space-y-4">
               {diarioQuery.isError ? (
                 <ErrorEmptyState
                   errorMessage={
-                    (diarioQuery.error as Error)?.message ?? "Falha ao ler a evolucao diaria."
+                    (diarioQuery.error as Error)?.message ?? "Falha ao ler a evolução diaria."
                   }
                   onRetry={() => void diarioQuery.refetch()}
                 />
@@ -280,8 +280,8 @@ export default function SentimentPage() {
                 </div>
               ) : diasSerie.length === 0 ? (
                 <EmptyState
-                  title="Sem serie no periodo"
-                  description="Nao houve evento com sinal de tom nos dias selecionados."
+                  title="Sem série no período"
+                  description="Não houve evento com sinal de tom nos dias selecionados."
                 />
               ) : (
                 <Card>

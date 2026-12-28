@@ -115,7 +115,7 @@ async function empresaDoUsuario(): Promise<string> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) throw new Error("Usuario nao autenticado");
+  if (!user) throw new Error("Usuário não autenticado");
 
   const { data, error } = await supabase
     .from("user_companies")
@@ -128,7 +128,7 @@ async function empresaDoUsuario(): Promise<string> {
     (data as { company_id?: string | null } | null)?.company_id ??
     (user.user_metadata?.company_id as string | undefined) ??
     null;
-  if (!empresa) throw new Error("Usuario sem empresa vinculada");
+  if (!empresa) throw new Error("Usuário sem empresa vinculada");
   return empresa;
 }
 
@@ -170,7 +170,7 @@ export function useForensicCase(caseId: string | undefined) {
         .eq("id", caseId as string)
         .maybeSingle();
       if (error) throw error;
-      if (!data) throw new Error("Caso nao encontrado");
+      if (!data) throw new Error("Caso não encontrado");
 
       const [events, activity] = await Promise.all([
         supabase

@@ -62,7 +62,7 @@ export function useSensitiveKeywordsPage() {
       toast({
         title: fallback,
         description:
-          error.code === "23505" ? "Essa palavra-chave ja esta cadastrada." : error.message,
+          error.code === "23505" ? "Essa palavra-chave já esta cadastrada." : error.message,
         variant: "destructive",
       });
     },

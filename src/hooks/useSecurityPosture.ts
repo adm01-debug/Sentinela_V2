@@ -282,7 +282,7 @@ export const useDlpIncidentSummary = (days = 7, latestLimit = 5) => {
       const contarAcao = new Map<string, number>();
       const contarDia = new Map<string, number>();
       for (const row of aggRows) {
-        const classificador = row.classifier_code || "nao classificado";
+        const classificador = row.classifier_code || "não classificado";
         contarClassificador.set(classificador, (contarClassificador.get(classificador) ?? 0) + 1);
         const acao = (row.action_taken || "alert").toLowerCase();
         contarAcao.set(acao, (contarAcao.get(acao) ?? 0) + 1);
