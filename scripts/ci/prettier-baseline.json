@@ -367,7 +367,6 @@
     "src/hooks/useTeams.ts",
     "src/hooks/useToggle.ts",
     "src/hooks/useViolationComments.ts",
-    "src/hooks/useViolationsPage.ts",
     "src/hooks/useWebAuthn.ts",
     "src/hooks/useWeeklyProductivityInsights.ts",
     "src/hooks/useWeeklyProductivityRanking.ts",

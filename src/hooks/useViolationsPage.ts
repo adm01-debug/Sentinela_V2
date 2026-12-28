@@ -1,10 +1,11 @@
-import { useState, useCallback, useMemo } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
+import { useState, useCallback, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
-export type ViolationSeverity = 'low' | 'medium' | 'high' | 'critical';
-export type ViolationStatus = 'open' | 'investigating' | 'resolved' | 'dismissed';
+export type ViolationSeverity = "low" | "medium" | "high" | "critical";
+export type ViolationStatus = "open" | "investigating" | "resolved" | "dismissed";
 
 export interface Violation {
   id: string;
@@ -23,49 +24,98 @@ export interface Violation {
 }
 
 export const VIOLATION_TYPES = [
-  { value: 'unauthorized_access', label: 'Acesso Nao Autorizado' },
-  { value: 'data_leak', label: 'Vazamento de Dados' },
-  { value: 'policy_breach', label: 'Violacao de Politica' },
-  { value: 'geofence_breach', label: 'Violacao de Geofence' },
-  { value: 'time_violation', label: 'Violacao de Horario' },
-  { value: 'app_violation', label: 'App Nao Autorizado' },
-  { value: 'url_violation', label: 'Site Nao Autorizado' },
-  { value: 'keyword_detected', label: 'Palavra-chave Detectada' },
-  { value: 'excessive_idle', label: 'Ociosidade Excessiva' },
+  { value: "unauthorized_access", label: "Acesso Nao Autorizado" },
+  { value: "data_leak", label: "Vazamento de Dados" },
+  { value: "policy_breach", label: "Violacao de Politica" },
+  { value: "geofence_breach", label: "Violacao de Geofence" },
+  { value: "time_violation", label: "Violacao de Horario" },
+  { value: "app_violation", label: "App Nao Autorizado" },
+  { value: "url_violation", label: "Site Nao Autorizado" },
+  { value: "keyword_detected", label: "Palavra-chave Detectada" },
+  { value: "excessive_idle", label: "Ociosidade Excessiva" },
 ];
 
 export function useViolationsPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const [searchTerm, setSearchTerm] = useState('');
-  const [severityFilter, setSeverityFilter] = useState<string>('all');
-  const [statusFilter, setStatusFilter] = useState<string>('all');
-  const [typeFilter, setTypeFilter] = useState<string>('all');
+  // Filtros vivem no endereco para sobreviver ao voltar da violacao
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setFilterParam = useCallback(
+    (key: string, value: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value || value === "all") next.delete(key);
+          else next.set(key, value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
+
+  const searchTerm = searchParams.get("q") ?? "";
+  const severityFilter = searchParams.get("severidade") ?? "all";
+  const statusFilter = searchParams.get("situacao") ?? "all";
+  const typeFilter = searchParams.get("tipo") ?? "all";
+
+  const setSearchTerm = useCallback(
+    (value: string) => setFilterParam("q", value),
+    [setFilterParam]
+  );
+  const setSeverityFilter = useCallback(
+    (value: string) => setFilterParam("severidade", value),
+    [setFilterParam]
+  );
+  const setStatusFilter = useCallback(
+    (value: string) => setFilterParam("situacao", value),
+    [setFilterParam]
+  );
+  const setTypeFilter = useCallback(
+    (value: string) => setFilterParam("tipo", value),
+    [setFilterParam]
+  );
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isResolveOpen, setIsResolveOpen] = useState(false);
   const [selectedViolation, setSelectedViolation] = useState<Violation | null>(null);
-  const [resolutionNotes, setResolutionNotes] = useState('');
+  const [resolutionNotes, setResolutionNotes] = useState("");
 
-  const { data: violations = [], isLoading, isError, error, isFetching, isStale, dataUpdatedAt } = useQuery({
-    queryKey: ['violations'],
+  const {
+    data: violations = [],
+    isLoading,
+    isError,
+    error,
+    isFetching,
+    isStale,
+    dataUpdatedAt,
+  } = useQuery({
+    queryKey: ["violations"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('security_violations')
-        .select('id, employee_name, violation_type, severity, description, status, resolution_notes, resolved_at, resolved_by, created_at, read, screenshot_url')
-        .order('created_at', { ascending: false })
+        .from("security_violations")
+        .select(
+          "id, employee_name, violation_type, severity, description, status, resolution_notes, resolved_at, resolved_by, created_at, read, screenshot_url"
+        )
+        .order("created_at", { ascending: false })
         .limit(200);
       if (error) throw error;
       return (data ?? []).map((v) => {
         const rawStatus = (v as { status?: string }).status;
         const status: ViolationStatus =
-          rawStatus === 'investigating' || rawStatus === 'resolved' || rawStatus === 'dismissed' || rawStatus === 'open'
+          rawStatus === "investigating" ||
+          rawStatus === "resolved" ||
+          rawStatus === "dismissed" ||
+          rawStatus === "open"
             ? rawStatus
-            : ((v as { read?: boolean }).read ? 'resolved' : 'open');
+            : (v as { read?: boolean }).read
+              ? "resolved"
+              : "open";
         return {
           id: v.id as string,
-          employee_id: '',
-          employee_name: (v.employee_name as string) || 'Desconhecido',
+          employee_id: "",
+          employee_name: (v.employee_name as string) || "Desconhecido",
           violation_type: v.violation_type as string,
           severity: v.severity as ViolationSeverity,
           status,
@@ -81,32 +131,40 @@ export function useViolationsPage() {
   });
 
   const resolveMutation = useMutation({
-    mutationFn: async ({ id, status, notes }: { id: string; status: ViolationStatus; notes?: string }) => {
+    mutationFn: async ({
+      id,
+      status,
+      notes,
+    }: {
+      id: string;
+      status: ViolationStatus;
+      notes?: string;
+    }) => {
       const { data: userRes } = await supabase.auth.getUser();
       const { error } = await supabase
-        .from('security_violations')
+        .from("security_violations")
         .update({
           status,
           resolution_notes: notes || null,
-          resolved_at: status === 'resolved' || status === 'dismissed' ? new Date().toISOString() : null,
+          resolved_at:
+            status === "resolved" || status === "dismissed" ? new Date().toISOString() : null,
           resolved_by: userRes.user?.id ?? null,
-          read: status === 'resolved' || status === 'dismissed',
+          read: status === "resolved" || status === "dismissed",
         })
-        .eq('id', id);
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['violations'] });
-      toast({ title: 'Violação atualizada!' });
+      queryClient.invalidateQueries({ queryKey: ["violations"] });
+      toast({ title: "Violação atualizada!" });
       setIsResolveOpen(false);
       setSelectedViolation(null);
-      setResolutionNotes('');
+      setResolutionNotes("");
     },
     onError: (error: Error) => {
-      toast({ title: 'Erro', description: error.message, variant: 'destructive' });
+      toast({ title: "Erro", description: error.message, variant: "destructive" });
     },
   });
-
 
   const bulkResolveMutation = useMutation({
     mutationFn: async ({
@@ -120,56 +178,60 @@ export function useViolationsPage() {
     }) => {
       const { data: userRes } = await supabase.auth.getUser();
       const { data, error } = await supabase
-        .from('security_violations')
+        .from("security_violations")
         .update({
           status,
           resolution_notes: notes || null,
           resolved_at:
-            status === 'resolved' || status === 'dismissed' ? new Date().toISOString() : null,
+            status === "resolved" || status === "dismissed" ? new Date().toISOString() : null,
           resolved_by: userRes.user?.id ?? null,
-          read: status === 'resolved' || status === 'dismissed',
+          read: status === "resolved" || status === "dismissed",
         })
-        .in('id', ids)
-        .select('id');
+        .in("id", ids)
+        .select("id");
       if (error) throw error;
       return data ?? [];
     },
     onSuccess: (updated) => {
-      queryClient.invalidateQueries({ queryKey: ['violations'] });
+      queryClient.invalidateQueries({ queryKey: ["violations"] });
       toast({ title: `${updated.length} violação(ões) atualizada(s)!` });
       setIsResolveOpen(false);
       setSelectedViolation(null);
-      setResolutionNotes('');
+      setResolutionNotes("");
     },
     onError: (error: Error) => {
-      toast({ title: 'Erro', description: error.message, variant: 'destructive' });
+      toast({ title: "Erro", description: error.message, variant: "destructive" });
     },
   });
 
   const filteredViolations = useMemo(() => {
-    return violations.filter(v => {
-      const matchesSearch = !searchTerm || 
+    return violations.filter((v) => {
+      const matchesSearch =
+        !searchTerm ||
         v.employee_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         v.description?.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesSeverity = severityFilter === 'all' || v.severity === severityFilter;
-      const matchesStatus = statusFilter === 'all' || v.status === statusFilter;
-      const matchesType = typeFilter === 'all' || v.violation_type === typeFilter;
+      const matchesSeverity = severityFilter === "all" || v.severity === severityFilter;
+      const matchesStatus = statusFilter === "all" || v.status === statusFilter;
+      const matchesType = typeFilter === "all" || v.violation_type === typeFilter;
       return matchesSearch && matchesSeverity && matchesStatus && matchesType;
     });
   }, [violations, searchTerm, severityFilter, statusFilter, typeFilter]);
 
-  const stats = useMemo(() => ({
-    total: violations.length,
-    open: violations.filter(v => v.status === 'open').length,
-    investigating: violations.filter(v => v.status === 'investigating').length,
-    resolved: violations.filter(v => v.status === 'resolved').length,
-    bySeverity: {
-      critical: violations.filter(v => v.severity === 'critical').length,
-      high: violations.filter(v => v.severity === 'high').length,
-      medium: violations.filter(v => v.severity === 'medium').length,
-      low: violations.filter(v => v.severity === 'low').length,
-    },
-  }), [violations]);
+  const stats = useMemo(
+    () => ({
+      total: violations.length,
+      open: violations.filter((v) => v.status === "open").length,
+      investigating: violations.filter((v) => v.status === "investigating").length,
+      resolved: violations.filter((v) => v.status === "resolved").length,
+      bySeverity: {
+        critical: violations.filter((v) => v.severity === "critical").length,
+        high: violations.filter((v) => v.severity === "high").length,
+        medium: violations.filter((v) => v.severity === "medium").length,
+        low: violations.filter((v) => v.severity === "low").length,
+      },
+    }),
+    [violations]
+  );
 
   const handleViewDetails = useCallback((violation: Violation) => {
     setSelectedViolation(violation);
@@ -178,28 +240,39 @@ export function useViolationsPage() {
 
   const handleOpenResolve = useCallback((violation: Violation) => {
     setSelectedViolation(violation);
-    setResolutionNotes('');
+    setResolutionNotes("");
     setIsResolveOpen(true);
   }, []);
 
-  const handleResolve = useCallback((status: ViolationStatus) => {
-    if (selectedViolation) {
-      resolveMutation.mutate({ id: selectedViolation.id, status, notes: resolutionNotes });
-    }
-  }, [selectedViolation, resolutionNotes, resolveMutation]);
+  const handleResolve = useCallback(
+    (status: ViolationStatus) => {
+      if (selectedViolation) {
+        resolveMutation.mutate({ id: selectedViolation.id, status, notes: resolutionNotes });
+      }
+    },
+    [selectedViolation, resolutionNotes, resolveMutation]
+  );
 
   return {
-    searchTerm, setSearchTerm,
-    severityFilter, setSeverityFilter,
-    statusFilter, setStatusFilter,
-    typeFilter, setTypeFilter,
-    isDetailsOpen, setIsDetailsOpen,
-    isResolveOpen, setIsResolveOpen,
+    searchTerm,
+    setSearchTerm,
+    severityFilter,
+    setSeverityFilter,
+    statusFilter,
+    setStatusFilter,
+    typeFilter,
+    setTypeFilter,
+    isDetailsOpen,
+    setIsDetailsOpen,
+    isResolveOpen,
+    setIsResolveOpen,
     selectedViolation,
-    resolutionNotes, setResolutionNotes,
+    resolutionNotes,
+    setResolutionNotes,
     violations: filteredViolations,
     allViolations: violations,
-    stats, isLoading,
+    stats,
+    isLoading,
     isError,
     error: (error as Error | null) ?? null,
     isFetching,
@@ -207,10 +280,11 @@ export function useViolationsPage() {
     lastUpdated: dataUpdatedAt ? new Date(dataUpdatedAt) : null,
     isResolving: resolveMutation.isPending,
     isBulkResolving: bulkResolveMutation.isPending,
-    handleViewDetails, handleOpenResolve, handleResolve,
+    handleViewDetails,
+    handleOpenResolve,
+    handleResolve,
     handleBulkResolve: (ids: string[], status: ViolationStatus, notes?: string) =>
       bulkResolveMutation.mutate({ ids, status, notes }),
     VIOLATION_TYPES,
   };
 }
-

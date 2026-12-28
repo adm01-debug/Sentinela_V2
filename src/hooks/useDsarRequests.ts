@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -179,7 +180,25 @@ export function useAdminDsarRequests() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const { toast } = useToast();
-  const [statusFilter, setStatusFilter] = useState<string>("open");
+  // Situacao vive no endereco
+  const [searchParams, setSearchParams] = useSearchParams();
+  const statusFilter = searchParams.get("situacao") ?? "open";
+  // Grava a chave crua, sem valor padrao: um cartao com filtro proprio no
+  // mesmo endereco nao pode ser apagado ao gravar outro.
+  const setStatusFilter = useCallback(
+    (value: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (!value) next.delete("situacao");
+          else next.set("situacao", value);
+          return next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
 
   const query = useQuery<DsarRequest[]>({
     queryKey: dsarKeys.admin(statusFilter),
