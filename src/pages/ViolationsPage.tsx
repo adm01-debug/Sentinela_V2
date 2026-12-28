@@ -510,7 +510,7 @@ export default function ViolationsPage() {
 
               <Card>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium">Por Funcionario</CardTitle>
+                  <CardTitle className="text-sm font-medium">Por Funcionário</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="h-[180px]">

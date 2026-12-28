@@ -71,8 +71,8 @@ function CustodiaTab() {
     const to = Number(form.toSeq);
     if (!Number.isFinite(from) || !Number.isFinite(to)) {
       toast({
-        title: "Intervalo invalido",
-        description: "Informe numeros de elo validos.",
+        title: "Intervalo inválido",
+        description: "Informe números de elo válidos.",
         variant: "destructive",
       });
       return;
@@ -92,7 +92,7 @@ function CustodiaTab() {
       setForm({ title: "", reason: "", fromSeq: "1", toSeq: "", module: "" });
     } catch (e) {
       toast({
-        title: "Nao foi possivel criar o pacote",
+        title: "Não foi possível criar o pacote",
         description: e instanceof Error ? e.message : String(e),
         variant: "destructive",
       });
@@ -110,13 +110,13 @@ function CustodiaTab() {
       } else {
         toast({
           title: "Pacote adulterado",
-          description: `${r.missing} registro(s) do pacote nao conferem com a trilha.`,
+          description: `${r.missing} registro(s) do pacote não conferem com a trilha.`,
           variant: "destructive",
         });
       }
     } catch (e) {
       toast({
-        title: "Falha na verificacao",
+        title: "Falha na verificação",
         description: e instanceof Error ? e.message : String(e),
         variant: "destructive",
       });
@@ -143,7 +143,7 @@ function CustodiaTab() {
         <div className="border-destructive/40 bg-destructive/5 flex items-start gap-2 rounded-md border p-3 text-sm">
           <AlertTriangle className="text-destructive mt-0.5 h-4 w-4" />
           <span>
-            <strong>{adulterados} pacote(s) nao conferem</strong> com a trilha. Registros do pacote
+            <strong>{adulterados} pacote(s) não conferem</strong> com a trilha. Registros do pacote
             foram alterados ou removidos depois do selo.
           </span>
         </div>
@@ -153,13 +153,13 @@ function CustodiaTab() {
         <CardHeader>
           <CardTitle>Novo pacote</CardTitle>
           <CardDescription>
-            O intervalo e por numero de elo da cadeia (`chain_seq`), nao por data — e o que garante
+            O intervalo é por número de elo da cadeia (`chain_seq`), não por data — é o que garante
             que nenhum registro ficou de fora no meio.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
           <div className="space-y-1">
-            <Label htmlFor="fx-title">Titulo do pedido</Label>
+            <Label htmlFor="fx-title">Título do pedido</Label>
             <Input
               id="fx-title"
               value={form.title}
@@ -237,7 +237,7 @@ function CustodiaTab() {
             </div>
           ) : error ? (
             <p className="text-destructive text-sm">
-              Nao foi possivel carregar os pacotes:{" "}
+              Não foi possível carregar os pacotes:{" "}
               {error instanceof Error ? error.message : String(error)}
             </p>
           ) : exports.length === 0 ? (
@@ -254,7 +254,7 @@ function CustodiaTab() {
                   <TableHead>Intervalo</TableHead>
                   <TableHead>Registros</TableHead>
                   <TableHead>Manifesto</TableHead>
-                  <TableHead>Situacao</TableHead>
+                  <TableHead>Situação</TableHead>
                   <TableHead>Criado</TableHead>
                   <TableHead />
                 </TableRow>
@@ -323,18 +323,18 @@ export default function ForensicsPage() {
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-semibold">
           <FileSearch className="h-6 w-6" />
-          Investigacao Forense
+          Investigação Forense
         </h1>
         <p className="text-muted-foreground text-sm">
-          Envelope auditavel sobre a trilha imutavel e o caso que agrupa os eventos de um incidente
-          sob um responsavel e um prazo. O hash e calculado pelo banco a partir dos registros reais
+          envelope auditável sobre a trilha imutável e o caso que agrupa os eventos de um incidente
+          sob um responsável e um prazo. O hash e calculado pelo banco a partir dos registros reais
           — quem recebe o pacote consegue reconferir sem acesso ao sistema.
         </p>
       </div>
 
       <Tabs defaultValue="custódia" className="space-y-4">
         <TabsList>
-          <TabsTrigger value="custódia">Custodia</TabsTrigger>
+          <TabsTrigger value="custódia">Custódia</TabsTrigger>
           <TabsTrigger value="casos">Casos</TabsTrigger>
         </TabsList>
         <TabsContent value="custódia">

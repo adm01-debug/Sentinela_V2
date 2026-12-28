@@ -91,7 +91,7 @@ describe("sentimento de colaboracao - front", () => {
     expect(pagina).toContain("ErrorEmptyState");
     expect(pagina).toContain("Carregando sentimento");
     expect(pagina).toContain("Sem empresa vinculada");
-    expect(pagina).toContain("Nenhum sinal de sentimento no periodo");
+    expect(pagina).toContain("Nenhum sinal de sentimento no período");
   });
 
   it("a tela avisa quando nenhum colaborador tem leitura confiavel", () => {

@@ -36,8 +36,8 @@ export const RULE_TYPES: Array<{ value: RuleType; label: string; icon: string }>
   { value: "blocked_site", label: "Site bloqueado", icon: "Globe" },
   { value: "blocked_keyword", label: "Palavra-chave bloqueada", icon: "Search" },
   { value: "blocked_app", label: "Aplicativo bloqueado", icon: "AppWindow" },
-  { value: "blocked_file_extension", label: "Extensao de arquivo bloqueada", icon: "FileWarning" },
-  { value: "work_hours", label: "Fora do horario de trabalho", icon: "Clock" },
+  { value: "blocked_file_extension", label: "Extensão de arquivo bloqueada", icon: "FileWarning" },
+  { value: "work_hours", label: "Fora do horário de trabalho", icon: "Clock" },
 ];
 
 const initialFormData: RuleFormData = {

@@ -88,7 +88,7 @@ export default function MonitoringPoliciesPage() {
         actions={
           <Button onClick={handleOpenCreate}>
             <Plus className="mr-2 h-4 w-4" />
-            Nova politica
+            Nova política
           </Button>
         }
       />
@@ -102,9 +102,9 @@ export default function MonitoringPoliciesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Configuracoes cadastradas</CardTitle>
+          <CardTitle>Configurações cadastradas</CardTitle>
           <CardDescription>
-            Cada politica e uma entrada de configuracao lida pelo agente instalado no aparelho.
+            Cada política e uma entrada de configuração lida pelo agente instalado no aparelho.
           </CardDescription>
           <div className="relative max-w-sm">
             <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
@@ -138,12 +138,12 @@ export default function MonitoringPoliciesPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Politica</TableHead>
+                  <TableHead>Política</TableHead>
                   <TableHead>Captura</TableHead>
-                  <TableHead>Aplicacao</TableHead>
+                  <TableHead>Aplicação</TableHead>
                   <TableHead>Coleta</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Acoes</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -228,7 +228,7 @@ export default function MonitoringPoliciesPage() {
           <DialogHeader>
             <DialogTitle>{editingPolicy ? "Editar política" : "Nova política"}</DialogTitle>
             <DialogDescription>
-              O agente instalado no aparelho aplica esta configuracao na proxima sincronizacao.
+              O agente instalado no aparelho aplica esta configuração na próxima sincronização.
             </DialogDescription>
           </DialogHeader>
 
@@ -244,7 +244,7 @@ export default function MonitoringPoliciesPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="policy-description">Descricao</Label>
+              <Label htmlFor="policy-description">Descrição</Label>
               <Textarea
                 id="policy-description"
                 value={formData.description}
@@ -286,7 +286,7 @@ export default function MonitoringPoliciesPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="policy-applies-to">Aplicacao</Label>
+              <Label htmlFor="policy-applies-to">Aplicação</Label>
               <Select
                 value={formData.applies_to}
                 onValueChange={(value) =>
@@ -338,7 +338,7 @@ export default function MonitoringPoliciesPage() {
             </Button>
             <Button onClick={handleSubmit} disabled={isSaving || formData.name.trim().length === 0}>
               {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {editingPolicy ? "Salvar" : "Criar politica"}
+              {editingPolicy ? "Salvar" : "Criar política"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -353,10 +353,10 @@ export default function MonitoringPoliciesPage() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Desativar politica</DialogTitle>
+            <DialogTitle>Desativar política</DialogTitle>
             <DialogDescription>
-              A politica &quot;{deletingPolicy?.name}&quot; sera marcada como inativa e deixa de ser
-              aplicada aos aparelhos. A configuracao e preservada e pode ser reativada depois.
+              A política &quot;{deletingPolicy?.name}&quot; será marcada como inativa e deixa de ser
+              aplicada aos aparelhos. A configuração e preservada e pode ser reativada depois.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
