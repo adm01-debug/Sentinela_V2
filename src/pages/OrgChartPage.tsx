@@ -56,7 +56,8 @@ function OrgNodeCard({ node, highlight, onClick }: OrgNodeCardProps) {
   );
 }
 
-type Empresa = { id?: string; name?: string };
+// `companies.id` e `companies.name` sao NOT NULL, entao o tipo nao pode ser opcional.
+type Empresa = { id: string; name: string };
 type Depto = { id: string; name: string | null };
 type Equipe = { id: string; name: string | null; company_id: string | null };
 type Funcionario = {
@@ -110,7 +111,7 @@ function montarArvore(dados: DadosOrganograma): Node | null {
   for (const t of dados.teams ?? []) {
     teamNodes.set(t.id, {
       id: t.id,
-      name: t.name,
+      name: t.name || "Equipe sem nome",
       type: "team",
       route: `/admin/teams/${t.id}`,
       children: [],
