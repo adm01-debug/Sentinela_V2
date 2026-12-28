@@ -198,7 +198,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [ ] E125 — Usar um nome só por tela no menu, na trilha, no título, na busca e na aba (A/G)
 - [x] E126 — Dar nome aos filtros e botões só de ícone em violações, alertas e Slack (A/M)
 - [x] E127 — Guardar busca, filtros e abas no endereço das telas de pessoas (A/M)
-- [ ] E128 — Guardar filtros, busca e aba no endereço das telas de violações e normas (A/M)
+- [x] E128 — Guardar filtros, busca e aba no endereço das telas de violações e normas (A/M)
 - [ ] E129 — Devolver o foco ao botão que abriu a janela ao fechar (M/P)
 - [ ] E130 — Ter um só atalho para o conteúdo e nomes claros nas áreas de navegação (M/P)
 - [ ] E131 — Traduzir os textos em inglês dos componentes base (fechar, paginação, atalhos) (M/P)
@@ -2034,7 +2034,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Arquivos que não leem o endereço: `rg --files-without-match "useSearchParams" src/pages/AlertsPage.tsx src/hooks/useViolationsPage.ts src/hooks/useViolationRulesPage.ts src/hooks/usePolicyExemptionsPage.ts src/hooks/useMonitoringPoliciesPage.ts src/hooks/useDsarRequests.ts src/pages/admin/AcknowledgmentReportPage.tsx src/pages/admin/DisputeMetricsPage.tsx src/pages/admin/DisputeEscalationAuditPage.tsx src/pages/admin/ComplianceFrameworksPage.tsx | wc -l` (hoje 10, alvo 0). Na tela: filtrar Violações por severidade alta, abrir uma e voltar mantém o filtro; recarregar mantém o filtro nas 10 telas.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E129 — Devolver o foco ao botão que abriu a janela ao fechar
 
