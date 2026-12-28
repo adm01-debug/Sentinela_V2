@@ -65,6 +65,7 @@ const DialogContent = React.forwardRef<
       ref={ref}
       className={cn(dialogContentVariants({ size }), className)}
       onCloseAutoFocus={(event) => {
+        console.log("DIALOG_CLOSE");
         onCloseAutoFocus?.(event);
         restoreFocus(event);
       }}
