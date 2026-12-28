@@ -205,7 +205,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 **Onda 9 — Responsivo, textos e formatos**
 
-- [ ] E132 — Traduzir filtros, tabela e gráfico da tela Atividades (A/P)
+- [x] E132 — Traduzir filtros, tabela e gráfico da tela Atividades (A/P)
 - [ ] E133 — Traduzir filtros, selo, botão e data da lista de Alertas (A/P)
 - [ ] E134 — Mostrar severidade, status e tipo das violações em português (A/M)
 - [ ] E135 — Mostrar status, plano, papel, permissão e tipo em português nas demais telas (A/M)
@@ -2093,7 +2093,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Textos em inglês: `rg -n 'Employee<|All employees|Start Date|End Date|Last (7|30) days|<TableHead>(Time|Application|Title|Duration|Type)<|Unknown app|Unproductive|>Applications<' src/components/ActivityFilters.tsx src/components/ActivityTable.tsx src/components/ApplicationBreakdown.tsx | wc -l` (hoje 15, alvo 0). Na tela /activities não há texto da interface em inglês.
 - Impacto: A · Esforço: P · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E133 — Traduzir filtros, selo, botão e data da lista de Alertas
 

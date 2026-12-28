@@ -10,7 +10,7 @@ export const ApplicationBreakdown = ({ data }: Props) => {
 
   return (
     <Card>
-      <CardHeader><CardTitle>Applications</CardTitle></CardHeader>
+      <CardHeader><CardTitle>Aplicativos</CardTitle></CardHeader>
       <CardContent>
         <div className="h-[300px]">
           <ResponsiveContainer width="100%" height="100%">

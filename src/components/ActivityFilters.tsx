@@ -21,7 +21,7 @@ export const ActivityFilters = ({ filters, onChange }: Props) => {
   return (
     <div className="flex flex-wrap items-end gap-4">
       <div className="space-y-1">
-        <Label>Employee</Label>
+        <Label htmlFor="employee-filter">Funcionário</Label>
         {/* O valor e o NOME: keystroke_logs e security_violations nao tem
           employee_id, e useActivities ja entrega employee_name no campo. */}
         <Select
@@ -30,11 +30,11 @@ export const ActivityFilters = ({ filters, onChange }: Props) => {
             onChange({ ...filters, employeeId: value === TODOS ? undefined : value })
           }
         >
-          <SelectTrigger className="w-[220px]">
-            <SelectValue placeholder="All employees" />
+          <SelectTrigger id="employee-filter" className="w-[220px]">
+            <SelectValue placeholder="Todos os funcionários" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={TODOS}>All employees</SelectItem>
+            <SelectItem value={TODOS}>Todos os funcionários</SelectItem>
             {(employees ?? []).map((emp) => (
               <SelectItem key={emp.id} value={emp.name}>
                 {emp.name}
@@ -44,7 +44,7 @@ export const ActivityFilters = ({ filters, onChange }: Props) => {
         </Select>
       </div>
       <div className="space-y-1">
-        <Label htmlFor="start-date">Start Date</Label>
+        <Label htmlFor="start-date">Data inicial</Label>
         <Input
           id="start-date"
           type="date"
@@ -53,7 +53,7 @@ export const ActivityFilters = ({ filters, onChange }: Props) => {
         />
       </div>
       <div className="space-y-1">
-        <Label htmlFor="end-date">End Date</Label>
+        <Label htmlFor="end-date">Data final</Label>
         <Input
           id="end-date"
           type="date"
@@ -73,7 +73,7 @@ export const ActivityFilters = ({ filters, onChange }: Props) => {
           });
         }}
       >
-        Last 7 days
+        Últimos 7 dias
       </Button>
       <Button
         variant="outline"
@@ -87,7 +87,7 @@ export const ActivityFilters = ({ filters, onChange }: Props) => {
           });
         }}
       >
-        Last 30 days
+        Últimos 30 dias
       </Button>
     </div>
   );
