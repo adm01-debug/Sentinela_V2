@@ -4,7 +4,6 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { useReturnFocus } from "@/hooks/useReturnFocus";
 
 const Dialog = DialogPrimitive.Root;
 
@@ -56,19 +55,12 @@ export interface DialogContentProps
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   DialogContentProps
->(({ className, children, size, hideCloseButton = false, onCloseAutoFocus, ...props }, ref) => {
-  const restoreFocus = useReturnFocus();
-  return (
+>(({ className, children, size, hideCloseButton = false, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(dialogContentVariants({ size }), className)}
-      onCloseAutoFocus={(event) => {
-        console.log("DIALOG_CLOSE", event.defaultPrevented);
-        onCloseAutoFocus?.(event);
-        restoreFocus(event);
-      }}
       {...props}
     >
       {children}
@@ -80,8 +72,7 @@ const DialogContent = React.forwardRef<
       )}
     </DialogPrimitive.Content>
   </DialogPortal>
-  );
-});
+));
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 const DialogHeader = ({

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { afterEach, describe, it, expect } from "vitest";
+import { describe, it, expect } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
@@ -13,6 +13,12 @@ import {
   AlertDialogFooter,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { useOpenerTracking } from "@/hooks/useReturnFocus";
+
+function Raiz() {
+  useOpenerTracking();
+  return null;
+}
 
 function Gatilho({ abrir, rotulo }: { abrir: (open: boolean) => void; rotulo: string }) {
   return (
@@ -23,16 +29,13 @@ function Gatilho({ abrir, rotulo }: { abrir: (open: boolean) => void; rotulo: st
 }
 
 describe("foco devolvido ao botão que abriu a janela", () => {
-  afterEach(() => {
-    document.body.focus();
-  });
-
   it("volta ao gatilho ao fechar o Dialog com Esc", async () => {
     const user = userEvent.setup();
     function Tela() {
       const [open, setOpen] = useState(false);
       return (
         <>
+          <Raiz />
           <Gatilho abrir={setOpen} rotulo="Abrir diálogo" />
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent aria-describedby={undefined}>
@@ -59,6 +62,7 @@ describe("foco devolvido ao botão que abriu a janela", () => {
       const [open, setOpen] = useState(false);
       return (
         <>
+          <Raiz />
           <Gatilho abrir={setOpen} rotulo="Abrir painel" />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetContent aria-describedby={undefined}>
@@ -85,6 +89,7 @@ describe("foco devolvido ao botão que abriu a janela", () => {
       const [open, setOpen] = useState(false);
       return (
         <>
+          <Raiz />
           <Gatilho abrir={setOpen} rotulo="Excluir item" />
           <AlertDialog open={open} onOpenChange={setOpen}>
             <AlertDialogContent aria-describedby={undefined}>

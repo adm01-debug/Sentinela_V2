@@ -1,62 +1,64 @@
 import * as React from "react";
 
-const FOCUSABLE =
-  "button, [role='button'], a[href], input, select, textarea, [tabindex]";
+const FOCUSABLE_SELECTOR = "button, [role='button'], a[href], input, select, textarea, [tabindex]";
+const WINDOW_SELECTOR = "[role='dialog'], [role='alertdialog']";
 const CAPTURE_EVENTS = ["pointerdown", "mousedown", "click", "keydown"] as const;
-const captureOptions: AddEventListenerOptions = { capture: true };
+const CAPTURE_OPTIONS: AddEventListenerOptions = { capture: true };
+/** Tempo entre o clique e a janela montar; acima disso a mudança veio de outro caminho. */
+const OPENER_WINDOW_MS = 1000;
 
 let opener: HTMLElement | null = null;
-let listening = false;
+let openerAt = 0;
+let listenersInstalled = false;
 
 function rememberOpener(event: Event) {
   const target = event.target;
   if (!(target instanceof HTMLElement) || !target.isConnected) return;
-  opener = target.closest<HTMLElement>(FOCUSABLE) ?? target;
-  console.log("CAPTURE", event.type, opener.tagName);
+  // Cliques dentro de uma janela aberta (ex.: Esc, botão de fechar) não são gatilho.
+  if (target.closest(WINDOW_SELECTOR)) return;
+  opener = target;
+  openerAt = Date.now();
 }
 
-/** Chamado pela raiz da página: os cliques dela abrem as janelas. */
+/**
+ * Chamado pela raiz da página: guarda qual elemento abriu a janela.
+ *
+ * O autoFocus da janela roda antes dos efeitos de render dos componentes de
+ * conteúdo, então a captura precisa acontecer antes de a janela montar.
+ */
 export function useOpenerTracking() {
   React.useEffect(() => {
-    if (listening || typeof document === "undefined") return;
-    listening = true;
+    if (listenersInstalled || typeof document === "undefined") return;
+    listenersInstalled = true;
     for (const type of CAPTURE_EVENTS) {
-      document.addEventListener(type, rememberOpener, captureOptions);
+      document.addEventListener(type, rememberOpener, CAPTURE_OPTIONS);
     }
     return () => {
-      listening = false;
+      listenersInstalled = false;
       for (const type of CAPTURE_EVENTS) {
-        document.removeEventListener(type, rememberOpener, captureOptions);
+        document.removeEventListener(type, rememberOpener, CAPTURE_OPTIONS);
       }
     };
   }, []);
 }
 
+function resolveTrigger() {
+  if (!opener || !opener.isConnected) return null;
+  if (Date.now() - openerAt > OPENER_WINDOW_MS) return null;
+  return opener.closest<HTMLElement>(FOCUSABLE_SELECTOR) ?? opener;
+}
+
 /**
- * Guarda o elemento que abriu a janela e devolve o foco a ele ao fechar.
+ * Devolve o foco ao elemento que abriu a janela quando ela fecha.
  *
- * O autoFocus da janela roda antes dos efeitos de render, então a captura vem de
- * useOpenerTracking na raiz; o efeito cobre a janela aberta sem clique.
+ * Use como `onCloseAutoFocus` do conteúdo (Dialog/Sheet/AlertDialog).
  */
 export function useReturnFocus() {
-  const trigger = React.useRef<HTMLElement | null>(null);
-
-  React.useLayoutEffect(() => {
-    const active = document.activeElement;
-    console.log("LAYOUT", opener?.tagName, active.tagName);
-    trigger.current =
-      opener && opener.isConnected
-        ? opener
-        : active instanceof HTMLElement && active !== document.body
-          ? active
-          : null;
-  }, []);
-
-  return React.useCallback((event: Event) => {
-    const target = trigger.current;
-    console.log("RESTORE", target?.tagName, target?.isConnected);
-    if (!target || !target.isConnected) return;
+  return (event: Event) => {
+    const target = resolveTrigger();
+    if (!target) return;
+    // O focus scope do Radix roda antes deste callback; devolver o foco é nosso.
     event.preventDefault();
     target.focus();
-  }, []);
+  };
 }
