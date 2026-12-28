@@ -24,25 +24,25 @@ describe("Breadcrumbs Component", () => {
 
   it("shows home link on single-segment routes like /employees", () => {
     renderBreadcrumbs("/employees");
-    expect(screen.getByLabelText("breadcrumb")).toBeInTheDocument();
+    expect(screen.getByLabelText("Trilha de navegação")).toBeInTheDocument();
     expect(screen.getByText("Colaboradores")).toBeInTheDocument();
   });
 
   it("shows home link on single-segment routes like /alerts", () => {
     renderBreadcrumbs("/alerts");
-    expect(screen.getByLabelText("breadcrumb")).toBeInTheDocument();
+    expect(screen.getByLabelText("Trilha de navegação")).toBeInTheDocument();
     expect(screen.getByText("Alertas")).toBeInTheDocument();
   });
 
   it("shows breadcrumbs for multi-segment routes", () => {
     renderBreadcrumbs("/admin/departments");
-    expect(screen.getByLabelText("breadcrumb")).toBeInTheDocument();
+    expect(screen.getByLabelText("Trilha de navegação")).toBeInTheDocument();
     expect(screen.getByText("Departamentos")).toBeInTheDocument();
   });
 
   it("shows Home icon link", () => {
     renderBreadcrumbs("/admin/teams");
-    const homeLink = screen.getByLabelText("breadcrumb").querySelector('a[href="/"]');
+    const homeLink = screen.getByLabelText("Trilha de navegação").querySelector('a[href="/"]');
     expect(homeLink).toBeInTheDocument();
   });
 
@@ -86,7 +86,7 @@ describe("Breadcrumbs Component", () => {
 
   it("has proper aria-label", () => {
     renderBreadcrumbs("/admin/teams");
-    expect(screen.getByLabelText("breadcrumb")).toBeInTheDocument();
+    expect(screen.getByLabelText("Trilha de navegação")).toBeInTheDocument();
   });
 
   it("accepts custom className", () => {
