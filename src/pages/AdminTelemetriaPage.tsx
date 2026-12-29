@@ -29,8 +29,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { formatSeconds } from '@/lib/utils/number';
-import { formatDateTime } from '@/lib/utils/date';
+import { formatSeconds } from "@/lib/utils/number";
+import { formatDateTime } from "@/lib/utils/date";
 
 interface TelemetryRow {
   id: string;

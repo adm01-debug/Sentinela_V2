@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { formatHours } from '@/lib/utils/number';
+import { formatHours } from "@/lib/utils/number";
 
 export interface IncidenteCaminho {
   violation_id: string;

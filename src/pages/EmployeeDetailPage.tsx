@@ -105,7 +105,9 @@ export default function EmployeeDetailPage() {
               "Sem escala vigente nesta data"}
           </span>
         </div>
-        <span className="text-muted-foreground text-sm">Data consultada: {format(parseISO(journeyDate), "dd/MM/yyyy")}</span>
+        <span className="text-muted-foreground text-sm">
+          Data consultada: {format(parseISO(journeyDate), "dd/MM/yyyy")}
+        </span>
         {escalaVigente && (
           <span className="text-muted-foreground text-sm">
             {formatWorkDays(escalaVigente.work_days ?? [])} · {escalaVigente.start_time} às{" "}

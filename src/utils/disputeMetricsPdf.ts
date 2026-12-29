@@ -14,7 +14,7 @@ import {
   type DisputeCategory,
   type DisputeStatus,
 } from '@/hooks/useViolationDisputes';
-import { formatHours, formatNumber, formatPercent } from '@/lib/utils/number';
+import { formatHours, formatNumber, formatPercent } from "@/lib/utils/number";
 
 interface Params {
   from: string;

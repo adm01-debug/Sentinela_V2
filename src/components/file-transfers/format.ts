@@ -1,5 +1,5 @@
 /** Formatação compartilhada dos painéis de transferência de arquivos. */
-import { formatBytes } from '@/lib/utils/number';
+import { formatBytes } from "@/lib/utils/number";
 
 export { formatBytes };
 

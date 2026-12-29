@@ -32,7 +32,7 @@ import {
   type DrObjective,
 } from "@/hooks/useDisasterRecovery";
 import { label, DRILL_KIND } from "@/constants/labels";
-import { formatNumber } from '@/lib/utils/number';
+import { formatNumber } from "@/lib/utils/number";
 
 const TOM_BADGE: Record<
   DrObjective["conformance"],

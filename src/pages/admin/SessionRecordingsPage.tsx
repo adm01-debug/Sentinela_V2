@@ -25,7 +25,7 @@ import {
   type RecordingSession,
   type RecordingStatus,
 } from "@/hooks/useRecordingSessions";
-import { formatBytes, formatHours } from '@/lib/utils/number';
+import { formatBytes, formatHours } from "@/lib/utils/number";
 
 export default function SessionRecordingsPage() {
   const [employeeName, setEmployeeName] = useState("");

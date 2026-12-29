@@ -5,7 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/Skeleton';
 import { useDepartment } from '@/hooks/useDepartments';
 import { useDashboardStats } from '@/hooks/useDashboard';
-import { formatHours } from '@/lib/utils/number';
+import { formatHours } from "@/lib/utils/number";
 
 export default function DepartmentDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -27,7 +27,7 @@ export default function DepartmentDetailPage() {
       <div className="grid gap-6 md:grid-cols-3">
         <Card><CardContent className="pt-6 text-center"><Users className="h-8 w-8 mx-auto text-muted-foreground" /><p className="text-3xl font-bold mt-2">{stats?.activeEmployees ?? 0}</p><p className="text-muted-foreground">Funcionários ativos</p></CardContent></Card>
         <Card><CardContent className="pt-6 text-center"><TrendingUp className="h-8 w-8 mx-auto text-green-500" /><p className="text-3xl font-bold mt-2">{stats?.hasProductivityData ? `${stats.averageProductivity}%` : '—'}</p><p className="text-muted-foreground">{stats?.hasProductivityData ? 'Produtividade hoje' : 'Sem registro hoje'}</p></CardContent></Card>
-        <Card><CardContent className="pt-6 text-center"><Clock className="h-8 w-8 mx-auto text-muted-foreground" />{statsLoading ? <Skeleton className="h-9 w-20 mx-auto mt-2" /> : <p className="text-3xl font-bold mt-2">{productiveHours}h</p>}<p className="text-muted-foreground">Horas ativas hoje</p></CardContent></Card>
+        <Card><CardContent className="pt-6 text-center"><Clock className="h-8 w-8 mx-auto text-muted-foreground" />{statsLoading ? <Skeleton className="h-9 w-20 mx-auto mt-2" /> : <p className="text-3xl font-bold mt-2">{productiveHours}</p>}<p className="text-muted-foreground">Horas ativas hoje</p></CardContent></Card>
       </div>
       {dept.description && (
         <Card><CardHeader><CardTitle>Descrição</CardTitle></CardHeader><CardContent><p>{dept.description}</p></CardContent></Card>

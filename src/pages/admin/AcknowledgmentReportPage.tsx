@@ -30,7 +30,7 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useAcknowledgmentReport, formatAckDuration } from "@/hooks/useAcknowledgmentReport";
 import { exportAcknowledgmentCsv, exportAcknowledgmentPdf } from "@/utils/acknowledgmentReportPdf";
-import { formatPercent } from '@/lib/utils/number';
+import { formatPercent } from "@/lib/utils/number";
 
 export default function AcknowledgmentReportPage() {
   // Janela e funcionario vivem no endereco

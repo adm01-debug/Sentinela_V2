@@ -8,7 +8,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { StatCard } from "@/components/StatCard";
-import { formatHours } from '@/lib/utils/number';
+import { formatHours } from "@/lib/utils/number";
 
 export interface EmployeeStatsData {
   productivity: number;

@@ -37,7 +37,7 @@ import {
 import { useAgentKeysPage } from "@/hooks/useAgentKeysPage";
 import { useAuth } from "@/hooks/useAuth";
 import { caminhoAoVivo, motivoIndisponivel } from "@/utils/agenteAoVivo";
-import { formatDateTime } from '@/lib/utils/date';
+import { formatDateTime } from "@/lib/utils/date";
 
 interface CreateForm {
   key_name: string;
@@ -233,8 +233,7 @@ export default function ApiKeysPage() {
                         <p className="text-muted-foreground truncate text-sm">
                           {k.employee_name || k.device_name || "Sem v\u00ednculo"}
                           {k.last_seen_at
-                            ? " \u00b7 \u00faltima atividade " +
-                              formatDateTime(k.last_seen_at)
+                            ? " \u00b7 \u00faltima atividade " + formatDateTime(k.last_seen_at)
                             : ""}
                         </p>
                       </div>

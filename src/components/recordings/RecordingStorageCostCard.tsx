@@ -10,7 +10,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGri
 import { useChartColors } from '@/hooks/useChartColors';
 import { useRecordingStorageCost } from '@/hooks/useRecordingStorageCost';
 import { cn } from '@/lib/utils';
-import { formatBytes, formatPercent } from '@/lib/utils/number';
+import { formatBytes, formatPercent } from "@/lib/utils/number";
 
 const GB = 1024 ** 3;
 

@@ -40,7 +40,7 @@ import { ChartContainer } from "@/components/ui/chart";
 import { useCompanyFinops, useCompanyRegions } from "@/hooks/useFinops";
 import { RecordingStorageCostCard } from "@/components/recordings/RecordingStorageCostCard";
 import { useChartColors } from "@/hooks/useChartColors";
-import { formatBytes } from '@/lib/utils/number';
+import { formatBytes } from "@/lib/utils/number";
 
 const DEFAULT_BUCKETS = [
   { id: "session-recordings", label: "Gravações de sessão" },

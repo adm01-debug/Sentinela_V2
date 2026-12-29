@@ -35,7 +35,7 @@ import {
   useBenchmarkSettings,
   useSalvarBenchmarkSettings,
 } from "@/hooks/useBenchmarking";
-import { formatNumber, formatPercent } from '@/lib/utils/number';
+import { formatNumber, formatPercent } from "@/lib/utils/number";
 
 const INDICE_VARIANT = {
   success: "default",
@@ -216,7 +216,9 @@ export default function BenchmarkingPage() {
           <CardTitle
             className="max-w-[60%] truncate text-xl"
             title={
-              melhor ? `${melhor.setor} · ${formatPercent(Number(melhor.produtivo_pct), 1)}` : undefined
+              melhor
+                ? `${melhor.setor} · ${formatPercent(Number(melhor.produtivo_pct), 1)}`
+                : undefined
             }
           >
             {melhor ? `${melhor.setor} · ${formatPercent(Number(melhor.produtivo_pct), 1)}` : "—"}
@@ -296,7 +298,12 @@ export default function BenchmarkingPage() {
                           ) : cor === "warning" ? (
                             <TrendingDown className="h-3 w-3" />
                           ) : null}
-                          {s.indice === null ? "—" : formatNumber(Number(s.indice), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                          {s.indice === null
+                            ? "—"
+                            : formatNumber(Number(s.indice), {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2,
+                              })}
                         </Badge>
                       </TableCell>
                     </TableRow>

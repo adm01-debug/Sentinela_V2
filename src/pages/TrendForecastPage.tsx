@@ -20,7 +20,7 @@ import {
   type TrendForecast,
 } from "@/hooks/useTrendForecastPage";
 import { useChartColors } from "@/hooks/useChartColors";
-import { formatPercent } from '@/lib/utils/number';
+import { formatPercent } from "@/lib/utils/number";
 
 function DirectionIcon({ direction }: { direction: TrendForecast["direction"] }) {
   if (direction === "up") return <TrendingUp className="h-5 w-5 text-orange-500" />;

@@ -23,8 +23,8 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { DataError } from "@/components/ui/DataState";
-import { formatPercent } from '@/lib/utils/number';
-import { formatDateTime } from '@/lib/utils/date';
+import { formatPercent } from "@/lib/utils/number";
+import { formatDateTime } from "@/lib/utils/date";
 
 const EdgeFunctionDashboard = () => {
   const {

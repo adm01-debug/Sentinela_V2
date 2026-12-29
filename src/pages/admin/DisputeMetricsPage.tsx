@@ -34,7 +34,7 @@ import {
   type DisputeCategory,
   type DisputeStatus,
 } from "@/hooks/useViolationDisputes";
-import { formatHours, formatPercent } from '@/lib/utils/number';
+import { formatHours, formatPercent } from "@/lib/utils/number";
 
 export default function DisputeMetricsPage() {
   // Janela vivem no endereco

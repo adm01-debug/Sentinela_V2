@@ -25,7 +25,7 @@ import {
 import { EmptyState } from "@/components/EmptyState";
 import { diaLocal, useFocusBlocks, useFocusTime } from "@/hooks/useFocusTime";
 import { useToast } from "@/hooks/use-toast";
-import { formatPercent } from '@/lib/utils/number';
+import { formatPercent } from "@/lib/utils/number";
 
 function duration(seg: number): string {
   if (!seg) return "—";

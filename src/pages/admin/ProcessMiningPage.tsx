@@ -38,7 +38,7 @@ import {
   useProcessSettings,
   useSalvarProcessSettings,
 } from "@/hooks/useProcessMining";
-import { formatPercent } from '@/lib/utils/number';
+import { formatPercent } from "@/lib/utils/number";
 
 const ETAPA_LABEL: Record<string, string> = {
   detectado: "Detectado",

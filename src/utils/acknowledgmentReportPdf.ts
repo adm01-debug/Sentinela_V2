@@ -12,7 +12,7 @@ import type {
   EmployeeAckStats,
 } from '@/hooks/useAcknowledgmentReport';
 import { formatAckDuration } from '@/hooks/useAcknowledgmentReport';
-import { formatPercent } from '@/lib/utils/number';
+import { formatPercent } from "@/lib/utils/number";
 
 function fmt(iso: string | null): string {
   if (!iso) return '—';

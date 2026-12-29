@@ -46,10 +46,10 @@ describe("EdgeFunctionDashboard", () => {
 
     await waitFor(() => expect(screen.getByText("Taxa de Sucesso")).toBeInTheDocument());
     // 1 erro em 4 = 25% de erro, 75% de sucesso.
-    expect(screen.getByText("25.0%")).toBeInTheDocument();
-    expect(screen.getByText("75.0%")).toBeInTheDocument();
+    expect(screen.getByText("25,0%")).toBeInTheDocument();
+    expect(screen.getByText("75,0%")).toBeInTheDocument();
     expect(screen.getByText("250ms")).toBeInTheDocument();
-    expect(screen.queryByText("99.9%")).not.toBeInTheDocument();
+    expect(screen.queryByText("99,9%")).not.toBeInTheDocument();
     expect(screen.queryByText("Uptime Estimado")).not.toBeInTheDocument();
   });
 

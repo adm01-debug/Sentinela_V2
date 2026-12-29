@@ -44,7 +44,7 @@ import {
 } from "@/components/ui/table";
 import { TableSkeleton } from "@/components/skeletons";
 import { useChartColors } from "@/hooks/useChartColors";
-import { formatHours } from '@/lib/utils/number';
+import { formatHours } from "@/lib/utils/number";
 
 const statusConfig: Record<string, { label: string; color: string }> = {
   present: { label: "Presente", color: "bg-success/10 text-success" },

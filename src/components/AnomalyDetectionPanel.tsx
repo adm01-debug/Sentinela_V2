@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAnomalyDetection } from "@/hooks/useAnomalyDetection";
 import { SEVERITY_BADGE_VARIANT, SEVERITY_LABEL, type BadgeVariant } from "@/lib/severity";
-import { formatDateTime } from '@/lib/utils/date';
+import { formatDateTime } from "@/lib/utils/date";
 
 export const AnomalyDetectionPanel = () => {
   const {

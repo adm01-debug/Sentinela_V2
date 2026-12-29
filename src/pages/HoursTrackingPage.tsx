@@ -35,7 +35,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { formatHours } from '@/lib/utils/number';
+import { formatHours } from "@/lib/utils/number";
 
 function HoursTrackingPage() {
   const [period, setPeriod] = useState("week");

@@ -1,3 +1,4 @@
+import { format, parseISO } from "date-fns";
 import {
   Clock,
   Plus,
@@ -45,7 +46,6 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkSchedulesPage, formatWorkDays, WEEKDAYS } from "@/hooks/useWorkSchedulesPage";
-import { format, parseISO } from 'date-fns';
 
 const rotuloSituacao: Record<string, string> = {
   vigente: "Vigente nesta data",
@@ -324,7 +324,9 @@ export default function WorkSchedulesPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     {vigentesPorFuncionario[es.employee_id]?.id === es.id && (
-                      <span className="text-xs text-green-600">Vale em {format(parseISO(dataVigente), "dd/MM/yyyy")}</span>
+                      <span className="text-xs text-green-600">
+                        Válida em {format(parseISO(dataVigente), "dd/MM/yyyy")}
+                      </span>
                     )}
                     <Button
                       variant="outline"

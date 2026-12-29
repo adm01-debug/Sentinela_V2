@@ -31,7 +31,7 @@ import {
   useCollaborationSentimentDaily,
   type SentimentoPessoa,
 } from "@/hooks/useCollaborationSentiment";
-import { formatNumber } from '@/lib/utils/number';
+import { formatNumber } from "@/lib/utils/number";
 
 const DIAS = [7, 30, 90];
 

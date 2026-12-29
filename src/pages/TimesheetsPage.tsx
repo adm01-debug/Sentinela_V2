@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/table";
 import { TableSkeleton } from "@/components/skeletons";
 import { useToast } from "@/hooks/use-toast";
-import { formatHours } from '@/lib/utils/number';
+import { formatHours } from "@/lib/utils/number";
 
 const statusConfig: Record<
   string,
@@ -308,7 +308,9 @@ function TimesheetsPage() {
                           "0h"
                         )}
                       </TableCell>
-                      <TableCell className="text-right font-medium">{formatHours(ts.total_hours)}</TableCell>
+                      <TableCell className="text-right font-medium">
+                        {formatHours(ts.total_hours)}
+                      </TableCell>
                       <TableCell>
                         <Badge variant={stCfg.variant}>{stCfg.label}</Badge>
                       </TableCell>

@@ -21,7 +21,7 @@ import { useRiskScores } from "@/hooks/useRiskScores";
 import { useBehavioralBaseline } from "@/hooks/useBehavioralBaseline";
 import { useMitreTechniques } from "@/hooks/useMitreTechniques";
 import { useChartColors } from "@/hooks/useChartColors";
-import { formatNumber } from '@/lib/utils/number';
+import { formatNumber } from "@/lib/utils/number";
 
 export const EmployeeRiskProfilePage = () => {
   const { employeeId } = useParams<{ employeeId: string }>();
@@ -151,8 +151,17 @@ export const EmployeeRiskProfilePage = () => {
                         </Badge>
                       </div>
                       <p className="text-muted-foreground text-xs">
-                        Atual: {formatNumber(f.current, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} · Baseline: {formatNumber(f.baseline_mean, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ·
-                        Peso: {f.weight}
+                        Atual:{" "}
+                        {formatNumber(f.current, {
+                          minimumFractionDigits: 1,
+                          maximumFractionDigits: 1,
+                        })}{" "}
+                        · Baseline:{" "}
+                        {formatNumber(f.baseline_mean, {
+                          minimumFractionDigits: 1,
+                          maximumFractionDigits: 1,
+                        })}{" "}
+                        · Peso: {f.weight}
                       </p>
                     </div>
                   ))}
@@ -223,7 +232,17 @@ export const EmployeeRiskProfilePage = () => {
                       {b.feature_name.replace(/_/g, " ")}
                     </div>
                     <div className="text-muted-foreground mt-1">
-                      μ={formatNumber(b.mean, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} σ={formatNumber(b.std_dev, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} n={b.sample_size}
+                      μ=
+                      {formatNumber(b.mean, {
+                        minimumFractionDigits: 1,
+                        maximumFractionDigits: 1,
+                      })}{" "}
+                      σ=
+                      {formatNumber(b.std_dev, {
+                        minimumFractionDigits: 1,
+                        maximumFractionDigits: 1,
+                      })}{" "}
+                      n={b.sample_size}
                       {b.insufficient_data && (
                         <Badge variant="outline" className="ml-1 text-[10px]">
                           low data
