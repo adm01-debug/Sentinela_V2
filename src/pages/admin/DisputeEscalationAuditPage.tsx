@@ -329,7 +329,7 @@ export default function DisputeEscalationAuditPage() {
         title="Auditoria de Escalações de SLA"
         description="Histórico das escalações da função escalate-dispute-sla (cron a cada 15min)."
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={handleManualTrigger} disabled={invoking}>
               {invoking ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

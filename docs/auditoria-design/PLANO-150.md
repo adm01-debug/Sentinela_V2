@@ -508,7 +508,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -lE 'flex-col gap-3 sm:flex-row' src/pages/ViolationsPage.tsx src/pages/TimesheetsPage.tsx src/pages/ProjectsPage.tsx src/pages/AdminTelemetriaPage.tsx src/pages/WebhooksPage.tsx src/pages/ActivityTimelinePage.tsx | wc -l` deve dar 6 ou mais (hoje 0). `grep -n 'className="flex gap-2">' src/pages/admin/DisputeEscalationAuditPage.tsx | wc -l` deve dar 0 (hoje 1). `grep -n '"w-\[220px\]"' src/pages/admin/ComplianceFrameworksPage.tsx | wc -l` deve dar 0 (hoje 1). Em 375px, nas 8 telas, todos os botões e filtros do topo e os botões de cada webhook aparecem inteiros, sem rolar para o lado; em 1366px nada muda de lugar.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: —
-- Status: [ ]
+- Status: [x]
 
 ### E021 — Impedir que as abas das normas cubram o conteúdo da tela
 

@@ -190,7 +190,7 @@ export default function ComplianceFrameworksPage() {
         actions={
           <div className="flex items-center gap-2">
             <Select value={companyId ?? ""} onValueChange={setSelectedCompanyId}>
-              <SelectTrigger className="w-[220px]" aria-label="Empresa">
+              <SelectTrigger className="w-full sm:w-[220px]" aria-label="Empresa">
                 <SelectValue placeholder="Empresa" />
               </SelectTrigger>
               <SelectContent>
