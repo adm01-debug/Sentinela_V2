@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6a59f631e23f4dc40b0f84baa2e42077d1a12021",
+  "sha": "4ef03f32d379380738ffffa643ae7d33ddad6f54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 06:50 UTC",
+  "generated_at": "2026-12-29 07:05 UTC",
   "files_total": 2498,
   "code_files": 1843,
-  "code_lines": 280145
+  "code_lines": 280211
  },
  "version": "1.3.2",
- "facts_hash": "81fda3486d937b91",
+ "facts_hash": "5889e746d198c261",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -34359,7 +34359,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 22
+    "deps_count": 24
    },
    {
     "path": "ROUTES.ANALYTICS_PRODUCTIVITY",
@@ -34391,7 +34391,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 23
    },
    {
     "path": "ROUTES.DASHBOARD",
@@ -39635,7 +39635,7 @@
   {
    "module": "src/components",
    "files": 262,
-   "lines": 37765,
+   "lines": 37774,
    "tables": [
     "alert_notification_settings",
     "companies",
@@ -40399,7 +40399,7 @@
   {
    "module": "src/pages",
    "files": 143,
-   "lines": 43333,
+   "lines": 43390,
    "tables": [
     "agent_keys",
     "ai_analysis_reports",
@@ -104308,7 +104308,7 @@
   },
   "src/components/VirtualizedTable.tsx": {
    "path": "src/components/VirtualizedTable.tsx",
-   "lines": 138,
+   "lines": 154,
    "exports": [
     "interface Column",
     "const VirtualizedTable"
@@ -105301,7 +105301,7 @@
   },
   "src/components/employees/EmployeeTable.tsx": {
    "path": "src/components/employees/EmployeeTable.tsx",
-   "lines": 439,
+   "lines": 432,
    "exports": [
     "const EmployeeTable"
    ],
@@ -118886,7 +118886,7 @@
   },
   "src/pages/AnalyticsApplicationsPage.tsx": {
    "path": "src/pages/AnalyticsApplicationsPage.tsx",
-   "lines": 123,
+   "lines": 129,
    "exports": [
     "function AnalyticsApplicationsPage"
    ]
@@ -118913,7 +118913,7 @@
   },
   "src/pages/AnalyticsTrendsPage.tsx": {
    "path": "src/pages/AnalyticsTrendsPage.tsx",
-   "lines": 126,
+   "lines": 139,
    "exports": [
     "function AnalyticsTrendsPage"
    ]
@@ -118930,7 +118930,7 @@
   },
   "src/pages/ApiKeysPage.tsx": {
    "path": "src/pages/ApiKeysPage.tsx",
-   "lines": 470,
+   "lines": 472,
    "exports": [
     "function ApiKeysPage"
    ],
@@ -119023,7 +119023,7 @@
   },
   "src/pages/AuditLogPage.tsx": {
    "path": "src/pages/AuditLogPage.tsx",
-   "lines": 271,
+   "lines": 283,
    "exports": [
     "function AuditLogPage"
    ],
@@ -120931,7 +120931,7 @@
   },
   "src/pages/admin/DisputeMetricsPage.tsx": {
    "path": "src/pages/admin/DisputeMetricsPage.tsx",
-   "lines": 300,
+   "lines": 324,
    "exports": [
     "function DisputeMetricsPage"
    ],
@@ -141008,10 +141008,31 @@
   }
  },
  "git": {
-  "sha": "6a59f631e23f4dc40b0f84baa2e42077d1a12021",
+  "sha": "4ef03f32d379380738ffffa643ae7d33ddad6f54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "4ef03f32d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(ui): grades responsivas, acessibilidade e eixos legiveis (E029-E038) (#1000)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/VirtualizedTable.tsx",
+     "src/components/employees/EmployeeTable.tsx",
+     "src/pages/AnalyticsApplicationsPage.tsx",
+     "src/pages/AnalyticsTrendsPage.tsx",
+     "src/pages/ApiKeysPage.tsx",
+     "src/pages/AuditLogPage.tsx",
+     "src/pages/FontesSincronizacaoPage.tsx",
+     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+     "src/pages/admin/DisputeMetricsPage.tsx",
+     "src/pages/admin/FinopsPage.tsx",
+     "src/pages/admin/IntegrationsHealthPage.tsx",
+     "src/pages/admin/SIEMPage.tsx"
+    ]
+   },
    {
     "sha": "6a59f631e",
     "date": "2026-12-29",
@@ -141693,26 +141714,6 @@
      "src/test/gamification-award-badge.test.tsx",
      "src/test/gamification-period.test.tsx"
     ]
-   },
-   {
-    "sha": "fa2a35f70",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(e126): nomear filtros e botoes de icone para leitor de tela (#956)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "scripts/ci/eslint-baseline.json",
-     "scripts/ci/prettier-baseline.json",
-     "src/components/AlertFilters.tsx",
-     "src/components/ViolationCommentsPanel.tsx",
-     "src/components/admin/SlackFallbackSettingsCard.tsx",
-     "src/components/admin/SlackIntegrationsCard.tsx",
-     "src/pages/ViolationsPage.tsx",
-     "src/pages/admin/ComplianceFrameworksPage.tsx",
-     "src/pages/admin/DisputeEscalationAuditPage.tsx",
-     "src/pages/admin/MonitoringPoliciesPage.tsx",
-     "src/pages/admin/ViolationRulesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -141722,11 +141723,7 @@
    ],
    [
     "src/pages/ViolationsPage.tsx",
-    7
-   ],
-   [
-    "src/pages/admin/ComplianceFrameworksPage.tsx",
-    5
+    6
    ],
    [
     "src/pages/GamificationPage.tsx",
@@ -141734,6 +141731,14 @@
    ],
    [
     "src/pages/admin/DisputeEscalationAuditPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/DisputeMetricsPage.tsx",
+    4
+   ],
+   [
+    "src/pages/admin/ComplianceFrameworksPage.tsx",
     4
    ],
    [
@@ -141753,8 +141758,16 @@
     4
    ],
    [
-    "scripts/ci/prettier-baseline.json",
-    4
+    "src/pages/ApiKeysPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/FinopsPage.tsx",
+    3
+   ],
+   [
+    "src/pages/admin/SIEMPage.tsx",
+    3
    ],
    [
     "src/pages/CalendarPage.tsx",
@@ -141782,18 +141795,6 @@
    ],
    [
     "src/components/admin/ForensicCasesTab.tsx",
-    3
-   ],
-   [
-    "src/pages/EmployeeDetailPage.tsx",
-    3
-   ],
-   [
-    "src/pages/RolesPage.tsx",
-    3
-   ],
-   [
-    "src/pages/admin/BenchmarkingPage.tsx",
     3
    ]
   ]
