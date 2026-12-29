@@ -195,8 +195,12 @@ export default function DisputeMetricsPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.backlogAgeBuckets}>
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                    <XAxis dataKey="label" stroke={colors.muted} />
-                    <YAxis stroke={colors.muted} />
+                    <XAxis
+                      dataKey="label"
+                      stroke={colors.muted}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
+                    />
+                    <YAxis stroke={colors.muted} tick={{ fill: colors.muted, fontSize: 12 }} />
                     <Tooltip
                       contentStyle={{
                         background: colors.card,
@@ -218,7 +222,7 @@ export default function DisputeMetricsPage() {
                   <BarChart data={statusData}>
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
                     <XAxis dataKey="name" stroke={colors.muted} />
-                    <YAxis stroke={colors.muted} />
+                    <YAxis stroke={colors.muted} tick={{ fill: colors.muted, fontSize: 12 }} />
                     <Tooltip
                       contentStyle={{
                         background: colors.card,
@@ -237,10 +241,20 @@ export default function DisputeMetricsPage() {
               </CardHeader>
               <CardContent className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={categoryData} layout="vertical">
+                  <BarChart data={categoryData} layout="vertical" margin={{ right: 24 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                    <XAxis type="number" stroke={colors.muted} />
-                    <YAxis type="category" dataKey="name" width={140} stroke={colors.muted} />
+                    <XAxis
+                      type="number"
+                      stroke={colors.muted}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="name"
+                      width={160}
+                      stroke={colors.muted}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
+                    />
                     <Tooltip
                       contentStyle={{
                         background: colors.card,
@@ -264,15 +278,21 @@ export default function DisputeMetricsPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data.timeline}>
                     <CartesianGrid strokeDasharray="3 3" stroke={colors.border} />
-                    <XAxis dataKey="date" stroke={colors.muted} />
-                    <YAxis stroke={colors.muted} />
+                    <XAxis
+                      dataKey="date"
+                      stroke={colors.muted}
+                      tick={{ fill: colors.muted, fontSize: 12 }}
+                      tickFormatter={(v) => format(new Date(v), "dd/MM")}
+                      minTickGap={24}
+                    />
+                    <YAxis stroke={colors.muted} tick={{ fill: colors.muted, fontSize: 12 }} />
                     <Tooltip
                       contentStyle={{
                         background: colors.card,
                         border: `1px solid ${colors.border}`,
                       }}
                     />
-                    <Legend />
+                    <Legend wrapperStyle={{ fontSize: 12 }} />
                     <Line
                       type="monotone"
                       dataKey="created"
