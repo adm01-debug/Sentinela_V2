@@ -123,7 +123,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - [x] E062 — Tirar a margem extra entre o ícone e o texto dos botões (M/M)
 - [x] E063 — Ficar com um só aviso de lista vazia, com ícone de até 48 px (M/M)
 - [ ] E064 — Unificar o arredondamento dos cantos em 6, 10 e 12 px (M/M)
-- [ ] E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback (M/M)
+- [x] E065 — Trocar cores soltas pelas do tema em senha, capturas, comentários e feedback (M/M)
 - [x] E066 — Trocar o resto das cores soltas pelas do tema em análises, ponto, segurança e administração (M/M)
 
 **Onda 5 — Telas das tarefas frequentes**
@@ -1144,7 +1144,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Cores fixas: `grep -ohP '(?<![\w-])(bg|text|border|from|to|via|fill|stroke|ring|ring-offset)-(red|orange|amber|yellow|green|emerald|blue|sky|purple|gray|slate)-[0-9]{2,3}' src/components/auth/PasswordResetApprovalPanel.tsx src/components/auth/PasswordStrengthChecker.tsx src/components/auth/PasswordResetRequestForm.tsx src/pages/ResetPasswordPage.tsx src/components/ScreenCapturesCard.tsx src/components/ViolationCommentsPanel.tsx src/components/ui/Feedback.tsx | wc -l` → 0 (hoje 87); Animação inexistente: `rg -n 'animate-scale-in' src/components/ui/Feedback.tsx | wc -l` → 0 (hoje 1). No tema escuro, o quadro de pedidos pendentes de senha e as etiquetas das capturas têm contraste de texto de pelo menos 4,5:1.
 - Impacto: M · Esforço: M · Risco: B
 - Depende de: E039
-- Status: [ ]
+- Status: [x]
 
 ### E066 — Trocar o resto das cores soltas pelas do tema em análises, ponto, segurança e administração
 
