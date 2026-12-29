@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0733413922118ad9ba78860395d2ef5ad5b0b9e0",
+  "sha": "54e627b85146d0d96e0923532512dd5b6be823e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
-  "generated_at": "2026-12-29 22:17 UTC",
+  "generated_at": "2026-12-29 22:49 UTC",
   "files_total": 2507,
   "code_files": 1851,
   "code_lines": 281968
@@ -141280,10 +141280,19 @@
   }
  },
  "git": {
-  "sha": "0733413922118ad9ba78860395d2ef5ad5b0b9e0",
+  "sha": "54e627b85146d0d96e0923532512dd5b6be823e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Sentinela_V2",
   "commits": [
+   {
+    "sha": "54e627b85",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(ci): publicação manual só roda a partir da main (#948)",
+    "files": [
+     ".github/workflows/deploy.yml"
+    ]
+   },
    {
     "sha": "073341392",
     "date": "2026-12-29",
@@ -142232,29 +142241,9 @@
      "src/pages/admin/SsoSettingsPage.tsx",
      "src/pages/admin/ueba/EmployeeRiskProfilePage.tsx"
     ]
-   },
-   {
-    "sha": "1b5ceabba",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ui): E065 cores de senha, capturas, comentarios e feedback vem do tema (#1016)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/ScreenCapturesCard.tsx",
-     "src/components/ViolationCommentsPanel.tsx",
-     "src/components/auth/PasswordResetApprovalPanel.tsx",
-     "src/components/auth/PasswordResetRequestForm.tsx",
-     "src/components/auth/PasswordStrengthChecker.tsx",
-     "src/components/ui/Feedback.tsx",
-     "src/pages/ResetPasswordPage.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/components/auth/PasswordResetApprovalPanel.tsx",
-    8
-   ],
    [
     "src/components/security/IPWhitelistManager.tsx",
     8
@@ -142270,6 +142259,10 @@
    [
     "src/pages/admin/DlpFingerprintsPage.tsx",
     8
+   ],
+   [
+    "src/components/auth/PasswordResetApprovalPanel.tsx",
+    7
    ],
    [
     "src/pages/ApiKeysPage.tsx",
@@ -142316,10 +142309,6 @@
     6
    ],
    [
-    "src/components/ScreenCapturesCard.tsx",
-    6
-   ],
-   [
     "src/pages/ScheduledReportsPage.tsx",
     6
    ],
@@ -142329,6 +142318,10 @@
    ],
    [
     "src/pages/admin/MonitoringPoliciesPage.tsx",
+    6
+   ],
+   [
+    "src/pages/admin/ViolationRulesPage.tsx",
     6
    ]
   ]
