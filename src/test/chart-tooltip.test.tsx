@@ -98,7 +98,7 @@ describe('ChartTooltipContent', () => {
         payload={[{ name: 'Data', value: 42, color: '#000' }]}
       />
     );
-    expect(container.querySelector('.rounded-lg')).toBeInTheDocument();
+    expect(container.querySelector('.rounded-md')).toBeInTheDocument();
     expect(screen.getByText('Data')).toBeInTheDocument();
   });
 });

@@ -571,7 +571,7 @@ export function IPWhitelistManager() {
         )}
 
         {/* Info */}
-        <div className="bg-muted/50 flex items-start gap-2 rounded-lg border p-4 text-sm">
+        <div className="bg-muted/50 flex items-start gap-2 rounded-md border p-4 text-sm">
           <Shield className="text-primary mt-0.5 h-4 w-4" aria-hidden="true" />
           <div>
             <p className="font-medium">Sobre a Whitelist</p>

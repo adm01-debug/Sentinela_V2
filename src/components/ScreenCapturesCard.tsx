@@ -205,7 +205,7 @@ function ScreenCapturesCardBase() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <mark
-                  className={`${severityColor} text-foreground cursor-help rounded border px-1 font-semibold`}
+                  className={`${severityColor} text-foreground cursor-help rounded-sm border px-1 font-semibold`}
                 >
                   {part}
                 </mark>
@@ -385,7 +385,7 @@ function ScreenCapturesCardBase() {
                   key={capture.id}
                   role="button"
                   tabIndex={0}
-                  className="group border-border/50 bg-muted/30 relative cursor-pointer overflow-hidden rounded-lg border"
+                  className="group border-border/50 bg-muted/30 relative cursor-pointer overflow-hidden rounded-sm border"
                   onClick={() => setSelectedCapture(capture)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -647,7 +647,7 @@ function ScreenCapturesCardBase() {
                           Copiar
                         </Button>
                       </div>
-                      <ScrollArea className="bg-muted/30 h-[400px] rounded-lg border p-4">
+                      <ScrollArea className="bg-muted/30 h-[400px] rounded-md border p-4">
                         <pre className="font-mono text-base whitespace-pre-wrap md:text-sm">
                           {highlightSensitiveText(selectedCapture.extracted_text)}
                         </pre>

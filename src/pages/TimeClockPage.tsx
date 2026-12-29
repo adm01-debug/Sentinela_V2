@@ -92,7 +92,7 @@ function TimeClockSkeleton() {
         <CardContent>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="flex items-center gap-3 rounded-lg border p-3">
+              <div key={i} className="flex items-center gap-3 rounded-md border p-3">
                 <Skeleton className="h-10 w-10 rounded-full" />
                 <div className="flex-1">
                   <Skeleton className="h-4 w-28" />
@@ -387,7 +387,7 @@ function TimeClockPage() {
                 return (
                   <div
                     key={emp.id}
-                    className="bg-card hover:bg-muted/50 flex items-center gap-3 rounded-lg border p-3 transition-colors"
+                    className="bg-card hover:bg-muted/50 flex items-center gap-3 rounded-md border p-3 transition-colors"
                   >
                     <div className="relative">
                       <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold">

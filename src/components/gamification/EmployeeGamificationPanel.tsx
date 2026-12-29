@@ -146,11 +146,11 @@ export function EmployeeGamificationPanel() {
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg border p-3">
+              <div className="rounded-md border p-3">
                 <p className="text-2xl font-bold">{totalPontos}</p>
                 <p className="text-muted-foreground text-xs">Pontos no período</p>
               </div>
-              <div className="rounded-lg border p-3">
+              <div className="rounded-md border p-3">
                 <p className="text-2xl font-bold">{conquistas.length}</p>
                 <p className="text-muted-foreground text-xs">Conquistas</p>
               </div>
@@ -160,7 +160,7 @@ export function EmployeeGamificationPanel() {
               <div>
                 <h3 className="mb-2 text-sm font-semibold">Histórico de pontos</h3>
                 {historico.length === 0 ? (
-                  <p className="text-muted-foreground rounded-lg border border-dashed p-4 text-sm">
+                  <p className="text-muted-foreground rounded-md border border-dashed p-4 text-sm">
                     Nenhum ponto registrado nesse período.
                   </p>
                 ) : (
@@ -168,7 +168,7 @@ export function EmployeeGamificationPanel() {
                     {historico.map((item) => (
                       <li
                         key={item.id}
-                        className="flex items-start justify-between gap-3 rounded-lg border p-2.5"
+                        className="flex items-start justify-between gap-3 rounded-md border p-2.5"
                       >
                         <div className="min-w-0">
                           <p className="truncate text-sm font-medium">
@@ -191,7 +191,7 @@ export function EmployeeGamificationPanel() {
               <div>
                 <h3 className="mb-2 text-sm font-semibold">Conquistas recebidas</h3>
                 {conquistas.length === 0 ? (
-                  <p className="text-muted-foreground rounded-lg border border-dashed p-4 text-sm">
+                  <p className="text-muted-foreground rounded-md border border-dashed p-4 text-sm">
                     Nenhuma conquista atribuída ainda.
                   </p>
                 ) : (
@@ -199,7 +199,7 @@ export function EmployeeGamificationPanel() {
                     {conquistas.map((conquista) => (
                       <li
                         key={conquista.id}
-                        className="flex items-center justify-between gap-2 rounded-lg border p-2.5"
+                        className="flex items-center justify-between gap-2 rounded-md border p-2.5"
                       >
                         <div className="flex min-w-0 items-center gap-2">
                           <Avatar className="h-8 w-8">
@@ -236,7 +236,7 @@ export function EmployeeGamificationPanel() {
                   </ul>
                 )}
 
-                <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-dashed p-2.5">
+                <div className="mt-3 flex flex-wrap items-center gap-2 rounded-md border border-dashed p-2.5">
                   <Select value={badgeSelecionado} onValueChange={setBadgeSelecionado}>
                     <SelectTrigger className="h-9 flex-1" aria-label="Conquista a conceder">
                       <SelectValue placeholder="Conceder conquista..." />
