@@ -976,7 +976,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: Folga por posição: `rg -n '\[&>\*' src/components/ui/card.tsx | wc -l` → 0 (hoje 3); pt-6 que passaria a valer: `rg -n '<CardContent className="[^"]*\bpt-6\b' src -g '*.tsx' | wc -l` → 0 (hoje 38). Em /admin/file-transfers os cartões de indicador e o de filtros têm 16 px nos 4 lados (hoje 6 px embaixo).
 - Impacto: A · Esforço: M · Risco: M
 - Depende de: E049
-- Status: [ ]
+- Status: [x]
 
 ### E054 — Ficar com 3 alturas de botão (32, 36 e 40 px) e tirar as escritas à mão
 
