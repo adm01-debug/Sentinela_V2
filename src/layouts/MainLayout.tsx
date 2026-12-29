@@ -64,7 +64,7 @@ export const MainLayout = () => {
         {/* Main Content Area */}
         <div
           className={cn(
-            "flex flex-1 flex-col overflow-hidden transition-all duration-300",
+            "flex flex-1 flex-col overflow-hidden transition-all duration-200",
             "md:ml-[60px]",
             !sidebarCollapsed && "md:ml-[252px]"
           )}
