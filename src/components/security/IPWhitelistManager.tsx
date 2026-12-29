@@ -367,7 +367,7 @@ export function IPWhitelistManager() {
                   </Button>
                   <Button onClick={handleCreate} disabled={createIP.isPending}>
                     {createIP.isPending && (
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                     )}
                     Adicionar
                   </Button>
@@ -380,11 +380,8 @@ export function IPWhitelistManager() {
       <CardContent className="space-y-4">
         {/* Search */}
         <div className="relative">
-          <Search
-            className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
-            aria-hidden="true"
-          />
           <Input
+            leftIcon={<Search className="h-4 w-4" />}
             type="search"
             placeholder="Buscar por IP ou descrição..."
             value={searchTerm}
@@ -514,10 +511,7 @@ export function IPWhitelistManager() {
                               </Button>
                               <Button onClick={handleUpdate} disabled={updateIP.isPending}>
                                 {updateIP.isPending && (
-                                  <Loader2
-                                    className="mr-2 h-4 w-4 animate-spin"
-                                    aria-hidden="true"
-                                  />
+                                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                                 )}
                                 Salvar
                               </Button>
@@ -549,7 +543,7 @@ export function IPWhitelistManager() {
                               <AlertDialogCancel>Cancelar</AlertDialogCancel>
                               <AlertDialogAction
                                 onClick={() => deleteIP.mutate(ip.id)}
-                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                variant="destructive"
                               >
                                 Remover
                               </AlertDialogAction>

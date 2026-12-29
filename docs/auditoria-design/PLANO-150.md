@@ -130,7 +130,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 
 - [x] E067 — Trocar "Acesso Bloqueado" por um convite ao aceite e explicar o botão da foto parado (A/P)
 - [ ] E068 — Fazer caber 8 folhas na primeira tela de Folhas de Ponto (A/P)
-- [x] E069 — Trazer os indicadores do Dashboard para a primeira tela (A/M)
+- [ ] E069 — Trazer os indicadores do Dashboard para a primeira tela (A/M)
 - [x] E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos (A/M)
 - [x] E071 — Mostrar 8 alertas na primeira tela e recolher os gráficos (A/M)
 - [x] E072 — Trazer a lista de violações para a primeira tela (A/M)
@@ -1202,7 +1202,7 @@ Escolhidas pelo efeito em quem usa todo dia. A ordem abaixo já respeita as depe
 - Aceite: `grep -cE '<ol className="space-y-2">|border p-3' src/components/onboarding/OnboardingChecklist.tsx` deve dar 0 (hoje 2); `grep -c 'to-transparent p-5' src/components/WelcomeBanner.tsx` deve dar 0 (hoje 1). Em /dashboard a 1366×768, com os passos abertos: título da página em y ≤ 340 e os 4 números em y ≤ 500; no celular os botões do topo seguem com 44 px.
 - Impacto: A · Esforço: M · Risco: B
 - Depende de: E057
-- Status: [x]
+- Status: [ ]
 
 ### E070 — Mostrar 8 funcionários na primeira tela e recolher os gráficos
 

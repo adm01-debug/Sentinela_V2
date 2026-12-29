@@ -299,7 +299,7 @@ export const DashboardPage = () => {
               aria-label={departmentFilter !== ALL_DEPARTMENTS ? "Filtros (1 ativo)" : "Filtros"}
               aria-expanded={showFilters}
             >
-              <Filter className="mr-1.5 h-4 w-4" />
+              <Filter className=".5 h-4 w-4" />
               Filtros
               {departmentFilter !== ALL_DEPARTMENTS && (
                 <Badge
@@ -376,7 +376,7 @@ export const DashboardPage = () => {
           </Select>
           {departmentFilter !== ALL_DEPARTMENTS && (
             <Button variant="ghost" size="sm" onClick={() => setDepartmentFilter(ALL_DEPARTMENTS)}>
-              <X className="mr-1 h-4 w-4" />
+              <X className="h-4 w-4" />
               Limpar
             </Button>
           )}

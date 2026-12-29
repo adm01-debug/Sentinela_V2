@@ -270,7 +270,7 @@ export default function DsarRequestsPage() {
                                 disabled={isReviewing}
                                 onClick={() => aplicar(req.id, "in_progress")}
                               >
-                                {isReviewing && <Loader2 className="mr-2 h-3 w-3 animate-spin" />}
+                                {isReviewing && <Loader2 className="h-3 w-3 animate-spin" />}
                                 Em atendimento
                               </Button>
                               <Button
