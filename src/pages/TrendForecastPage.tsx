@@ -1,6 +1,8 @@
+import { format, parseISO } from "date-fns";
 import { Minus, RefreshCw, TrendingDown, TrendingUp } from "lucide-react";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -162,7 +164,15 @@ export default function TrendForecastPage() {
                     <LineChart data={forecast.dataPoints}>
                       <XAxis dataKey="date" hide />
                       <YAxis hide />
-                      <Tooltip labelFormatter={(label) => `Data: ${label}`} />
+                      <Tooltip
+                        content={
+                          <ChartTooltipContent
+                            labelFormatter={(label) =>
+                              `Data: ${format(parseISO(label), "dd/MM/yyyy")}`
+                            }
+                          />
+                        }
+                      />
                       <Line
                         type="monotone"
                         dataKey="value"

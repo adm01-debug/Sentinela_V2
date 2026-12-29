@@ -33,7 +33,20 @@ export function MonitoringNotice({
 
   return (
     <div
+      role={clickable && !isAdmin ? "button" : undefined}
+      tabIndex={clickable && !isAdmin ? 0 : undefined}
+      aria-label={clickable && !isAdmin ? "Ver políticas de monitoramento" : undefined}
       onClick={handleClick}
+      onKeyDown={
+        clickable && !isAdmin
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleClick();
+              }
+            }
+          : undefined
+      }
       className={cn(
         "flex items-center gap-3 rounded-md border px-4 py-3 transition-colors",
         isAdmin
@@ -92,7 +105,16 @@ export function EmployeeMonitoringWidget({
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      aria-label="Ver políticas de monitoramento"
       onClick={handleClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleClick();
+        }
+      }}
       className="animate-in slide-in-from-bottom-4 fixed right-4 bottom-4 z-50 max-w-sm cursor-pointer"
     >
       <div className="bg-background/95 border-warning/30 hover:bg-warning/10 flex items-center gap-3 rounded-md border px-4 py-3 backdrop-blur transition-colors">

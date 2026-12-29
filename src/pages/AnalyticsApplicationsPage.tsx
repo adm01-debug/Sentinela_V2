@@ -1,16 +1,27 @@
-import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
-import { Badge } from '@/components/ui/badge';
-import { useApplicationAnalytics } from '@/hooks/useAnalytics';
-import { PageHeader } from '@/components/layout/PageHeader';
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+} from "recharts";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
+import { useApplicationAnalytics } from "@/hooks/useAnalytics";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 const COLORS = [
-  'hsl(var(--primary))',
-  'hsl(var(--secondary))',
-  'hsl(var(--accent))',
-  'hsl(var(--muted-foreground))',
-  'hsl(var(--destructive))',
+  "hsl(var(--primary))",
+  "hsl(var(--secondary))",
+  "hsl(var(--accent))",
+  "hsl(var(--muted-foreground))",
+  "hsl(var(--destructive))",
 ];
 
 interface PieLabelRenderProps {
@@ -47,7 +58,9 @@ export default function AnalyticsApplicationsPage() {
                     outerRadius={80}
                     dataKey="count"
                     nameKey="category"
-                    label={({ category, percent }: PieLabelRenderProps) => `${category ?? ''} ${((percent ?? 0) * 100).toFixed(0)}%`}
+                    label={({ category, percent }: PieLabelRenderProps) =>
+                      `${category ?? ""} ${((percent ?? 0) * 100).toFixed(0)}%`
+                    }
                   >
                     {data?.byCategory?.map((_: AppCategory, i) => (
                       <Cell key={i} fill={COLORS[i % COLORS.length]} />
@@ -71,7 +84,9 @@ export default function AnalyticsApplicationsPage() {
                   <Badge variant="default">{app.count}</Badge>
                 </div>
                 <Progress value={Math.min(Math.max(app.duration, 0), 100)} />
-                <p className="text-sm text-muted-foreground">{app.duration}h ({app.count})</p>
+                <p className="text-muted-foreground text-sm">
+                  {app.duration}h ({app.count})
+                </p>
               </div>
             ))}
           </CardContent>
@@ -88,8 +103,15 @@ export default function AnalyticsApplicationsPage() {
               <BarChart data={data?.byHour}>
                 <XAxis dataKey="label" />
                 <YAxis />
-                <Tooltip />
-                <Bar dataKey="value" fill="hsl(var(--primary))" />
+                <Tooltip
+                  content={
+                    <ChartTooltipContent
+                      labelFormatter={(l) => `Hora: ${String(l).padStart(2, "0")}h`}
+                      valueFormatter={(v) => `${Math.round(v)} min`}
+                    />
+                  }
+                />
+                <Bar dataKey="value" fill="hsl(var(--primary))" name="Uso" />
               </BarChart>
             </ResponsiveContainer>
           </div>

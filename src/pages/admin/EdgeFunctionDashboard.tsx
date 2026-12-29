@@ -11,7 +11,9 @@ import {
   LineChart,
   Line,
 } from "recharts";
+import { format } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
+import { ChartTooltipContent } from "@/components/charts/ChartTooltip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -150,7 +152,14 @@ const EdgeFunctionDashboard = () => {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="created_at" tick={false} />
                 <YAxis />
-                <Tooltip />
+                <Tooltip
+                  content={
+                    <ChartTooltipContent
+                      labelFormatter={(l) => `Requisição: ${format(new Date(l), "dd/MM HH:mm")}`}
+                      valueFormatter={(v) => `${Math.round(v)} ms`}
+                    />
+                  }
+                />
                 <Bar dataKey="duration_ms" fill="#8884d8" name="Duração (ms)" />
               </BarChart>
             </ResponsiveContainer>
@@ -166,7 +175,14 @@ const EdgeFunctionDashboard = () => {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="created_at" tick={false} />
                 <YAxis />
-                <Tooltip />
+                <Tooltip
+                  content={
+                    <ChartTooltipContent
+                      labelFormatter={(l) => `Requisição: ${format(new Date(l), "dd/MM HH:mm")}`}
+                      valueFormatter={(v) => `${Math.round(v)} ms`}
+                    />
+                  }
+                />
                 <Line type="monotone" dataKey="duration_ms" stroke="#82ca9d" name="ms" />
               </LineChart>
             </ResponsiveContainer>
