@@ -75,7 +75,7 @@ function RecordingEventTimelineComponent({
                     <Button
                       variant="ghost"
                       onClick={() => onSeek(offset)}
-                      className="h-auto w-full justify-start gap-3 rounded-lg border border-border/60 p-3 text-left hover:bg-muted/60"
+                      className="h-auto w-full justify-start gap-3 rounded-md border border-border/60 p-3 text-left hover:bg-muted/60"
                     >
                       <Icon
                         className={cn(

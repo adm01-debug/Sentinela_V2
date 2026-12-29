@@ -353,7 +353,7 @@ export default function SsoSettingsPage() {
               ].map((item) => (
                 <div key={item.key} className="flex items-center gap-2">
                   <span className="text-muted-foreground w-20 shrink-0">{item.label}</span>
-                  <code className="bg-muted flex-1 truncate rounded px-2 py-1 text-xs">
+                  <code className="bg-muted flex-1 truncate rounded-sm px-2 py-1 text-xs">
                     {item.value}
                   </code>
                   <Button size="icon" variant="ghost" onClick={() => copiar(item.value, item.key)}>

@@ -21,7 +21,7 @@ export const BurnoutCard = ({ assessment }: BurnoutCardProps) => {
 
   return (
     <div
-      className="mt-3 rounded-lg border p-3"
+      className="mt-3 rounded-md border p-3"
       data-testid="burnout-card"
       data-level={assessment.level}
     >

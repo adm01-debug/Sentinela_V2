@@ -124,7 +124,7 @@ export function RichTextEditor({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-lg border",
+        "overflow-hidden rounded-sm border",
         isFocused && "ring-ring ring-2",
         disabled && "opacity-50",
         className

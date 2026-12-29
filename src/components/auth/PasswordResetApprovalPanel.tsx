@@ -168,7 +168,7 @@ export function PasswordResetApprovalPanel() {
                   </div>
                   
                   {request.reviewer_notes && (
-                    <div className="mt-2 p-2 rounded bg-muted text-sm">
+                    <div className="mt-2 p-2 rounded-sm bg-muted text-sm">
                       <span className="font-medium">Notas: </span>
                       {request.reviewer_notes}
                     </div>

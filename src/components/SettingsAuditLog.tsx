@@ -70,7 +70,7 @@ function AuditLogItem({ entry }: { entry: AuditLogEntry }) {
         <CollapsibleContent>
           <div className="mt-3 ml-11 space-y-2 text-sm">
             {(entry.old_value as string | null) && (
-              <div className="p-2 rounded bg-destructive/10 border border-destructive/20">
+              <div className="p-2 rounded-sm bg-destructive/10 border border-destructive/20">
                 <p className="text-xs font-medium text-destructive mb-1">Valor anterior:</p>
                 <pre className="text-xs overflow-x-auto">
                   {JSON.stringify(entry.old_value, null, 2)}
@@ -78,7 +78,7 @@ function AuditLogItem({ entry }: { entry: AuditLogEntry }) {
               </div>
             )}
             {(entry.new_value as string | null) && (
-              <div className="p-2 rounded bg-success/10 border border-success/20">
+              <div className="p-2 rounded-sm bg-success/10 border border-success/20">
                 <p className="text-xs font-medium text-success mb-1">Novo valor:</p>
                 <pre className="text-xs overflow-x-auto">
                   {JSON.stringify(entry.new_value, null, 2)}
@@ -100,7 +100,7 @@ export function SettingsAuditLog() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="rounded-xl border border-border bg-card">
+    <div className="rounded-md border border-border bg-card">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CollapsibleTrigger asChild>
           <button className="w-full flex items-center justify-between p-4 hover:bg-muted/50 transition-colors rounded-t-xl">

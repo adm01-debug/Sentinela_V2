@@ -141,7 +141,7 @@ function ActivityHeatmapComponent({
   const maxValue = Math.max(...data.map((d) => d.value), 1);
 
   return (
-    <div className={cn("bg-card rounded-xl border p-4", className)}>
+    <div className={cn("bg-card rounded-md border p-4", className)}>
       {title && <h3 className="mb-4 text-sm font-semibold">{title}</h3>}
 
       {/* Hour labels */}
@@ -266,7 +266,7 @@ function CalendarHeatmapComponent({
   });
 
   return (
-    <div className={cn("bg-card overflow-x-auto rounded-xl border p-4", className)}>
+    <div className={cn("bg-card overflow-x-auto rounded-md border p-4", className)}>
       {/* Month labels */}
       <div className="text-muted-foreground mb-2 flex text-xs">
         {monthLabels.map(({ month, weekIndex }, index) => (

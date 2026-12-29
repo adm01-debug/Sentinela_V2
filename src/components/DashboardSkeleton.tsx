@@ -11,7 +11,7 @@ function StatCardSkeletonBase() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <Skeleton className="h-4 w-24" />
-        <Skeleton className="h-4 w-4 rounded" />
+        <Skeleton className="h-4 w-4 rounded-sm" />
       </CardHeader>
       <CardContent>
         <Skeleton className="mb-1 h-8 w-20" />
@@ -212,7 +212,7 @@ function DetailPageSkeletonBase() {
     <div className="animate-pulse space-y-6">
       {/* Back button + Title */}
       <div className="flex items-center gap-4">
-        <Skeleton className="h-9 w-9 rounded" />
+        <Skeleton className="h-9 w-9 rounded-sm" />
         <div className="space-y-1">
           <Skeleton className="h-7 w-48" />
           <Skeleton className="h-4 w-32" />
