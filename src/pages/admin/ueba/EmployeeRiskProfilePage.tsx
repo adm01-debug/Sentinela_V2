@@ -1,5 +1,5 @@
-import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Activity, Target } from "lucide-react";
+import { useParams } from "react-router-dom";
+import { ExternalLink, Activity, Target } from "lucide-react";
 import {
   LineChart,
   Line,
@@ -11,9 +11,10 @@ import {
   ReferenceLine,
 } from "recharts";
 import { format } from "date-fns";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
-import { Button } from "@/components/ui/button";
+
 import { Badge } from "@/components/ui/badge";
 import { PageTransition } from "@/components/PageTransition";
 import { RiskScoreBadge } from "@/components/ueba/RiskScoreBadge";
@@ -25,7 +26,6 @@ import { formatNumber } from "@/lib/utils/number";
 
 export const EmployeeRiskProfilePage = () => {
   const { employeeId } = useParams<{ employeeId: string }>();
-  const navigate = useNavigate();
   const colors = useChartColors();
   const { scores, loading, error, refresh } = useRiskScores(employeeId, 30);
   const { baselines } = useBehavioralBaseline(employeeId);
@@ -43,29 +43,16 @@ export const EmployeeRiskProfilePage = () => {
   return (
     <PageTransition>
       <div className="space-y-6">
-        <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => navigate("/admin/ueba")}
-            className="gap-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Voltar
-          </Button>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">Perfil de Risco</h1>
-            <p className="text-muted-foreground text-sm">Análise comportamental detalhada</p>
-          </div>
-          {latest && (
-            <RiskScoreBadge
-              score={latest.score}
-              level={latest.level}
-              size="lg"
-              className="ml-auto"
-            />
-          )}
-        </div>
+        <PageHeader
+          title="Perfil de Risco"
+          description="Análise comportamental detalhada"
+          backFallback="/admin/ueba"
+          actions={
+            latest ? (
+              <RiskScoreBadge score={latest.score} level={latest.level} size="lg" />
+            ) : undefined
+          }
+        />
 
         <Card>
           <CardHeader>

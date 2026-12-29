@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Shield, Plus, Loader2 } from "lucide-react";
+import { Plus, Loader2 } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorEmptyState } from "@/components/EmptyStates";
@@ -220,150 +221,145 @@ export default function DLPPoliciesPage() {
 
   return (
     <div className="space-y-6 p-6">
-      <header className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold">
-            <Shield className="text-primary h-6 w-6" /> DLP — Políticas
-          </h1>
-          <p className="text-muted-foreground text-sm">
-            Inspeção de dados sensíveis em clipboard e screenshots no agente desktop.
-          </p>
-        </div>
+      <PageHeader
+        title="DLP — Políticas"
+        description="Inspeção de dados sensíveis em clipboard e screenshots no agente desktop."
+        actions={
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+              <Button>
+                <Plus className="mr-2 h-4 w-4" /> Nova política
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-lg">
+              <DialogHeader>
+                <DialogTitle>Nova política DLP</DialogTitle>
+                <DialogDescription>
+                  Selecione um classifier e a ação a ser tomada quando dados sensíveis forem
+                  detectados.
+                </DialogDescription>
+              </DialogHeader>
 
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger asChild>
-            <Button>
-              <Plus className="mr-2 h-4 w-4" /> Nova política
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-lg">
-            <DialogHeader>
-              <DialogTitle>Nova política DLP</DialogTitle>
-              <DialogDescription>
-                Selecione um classifier e a ação a ser tomada quando dados sensíveis forem
-                detectados.
-              </DialogDescription>
-            </DialogHeader>
-
-            <div className="space-y-3">
-              <div>
-                <Label htmlFor="dlp-name">Nome</Label>
-                <Input
-                  id="dlp-name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Ex: Bloquear cartões de crédito"
-                />
-              </div>
-
-              <div>
-                <Label htmlFor="dlp-classifier">Classifier</Label>
-                <Select
-                  value={form.classifier_id}
-                  onValueChange={(v) => setForm({ ...form, classifier_id: v })}
-                >
-                  <SelectTrigger id="dlp-classifier">
-                    <SelectValue placeholder="Selecione…" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {classifiers.map((c) => (
-                      <SelectItem key={c.id} value={c.id}>
-                        {c.name} <span className="text-muted-foreground">({c.category})</span>
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-3">
                 <div>
-                  <Label>Severidade</Label>
+                  <Label htmlFor="dlp-name">Nome</Label>
+                  <Input
+                    id="dlp-name"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    placeholder="Ex: Bloquear cartões de crédito"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="dlp-classifier">Classifier</Label>
                   <Select
-                    value={form.severity}
-                    onValueChange={(v) => setForm({ ...form, severity: v })}
+                    value={form.classifier_id}
+                    onValueChange={(v) => setForm({ ...form, classifier_id: v })}
                   >
-                    <SelectTrigger>
-                      <SelectValue />
+                    <SelectTrigger id="dlp-classifier">
+                      <SelectValue placeholder="Selecione…" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="low">Baixa</SelectItem>
-                      <SelectItem value="medium">Média</SelectItem>
-                      <SelectItem value="high">Alta</SelectItem>
-                      <SelectItem value="critical">Crítica</SelectItem>
+                      {classifiers.map((c) => (
+                        <SelectItem key={c.id} value={c.id}>
+                          {c.name} <span className="text-muted-foreground">({c.category})</span>
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label>Severidade</Label>
+                    <Select
+                      value={form.severity}
+                      onValueChange={(v) => setForm({ ...form, severity: v })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="low">Baixa</SelectItem>
+                        <SelectItem value="medium">Média</SelectItem>
+                        <SelectItem value="high">Alta</SelectItem>
+                        <SelectItem value="critical">Crítica</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <Label>Ação</Label>
+                    <Select
+                      value={form.action}
+                      onValueChange={(v) => setForm({ ...form, action: v })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="alert">Apenas alertar</SelectItem>
+                        <SelectItem value="redact">Redigir</SelectItem>
+                        <SelectItem value="block">Bloquear</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-6">
+                  <span className="flex items-center gap-2 text-sm">
+                    <Switch
+                      id="scope-clipboard"
+                      checked={form.scope_clipboard}
+                      onCheckedChange={(v) => setForm({ ...form, scope_clipboard: v })}
+                    />
+                    <label htmlFor="scope-clipboard">Clipboard</label>
+                  </span>
+                  <span className="flex items-center gap-2 text-sm">
+                    <Switch
+                      id="scope-screenshot"
+                      checked={form.scope_screenshot}
+                      onCheckedChange={(v) => setForm({ ...form, scope_screenshot: v })}
+                    />
+                    <label htmlFor="scope-screenshot">Captura de tela</label>
+                  </span>
+                </div>
+
                 <div>
-                  <Label>Ação</Label>
-                  <Select
-                    value={form.action}
-                    onValueChange={(v) => setForm({ ...form, action: v })}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="alert">Apenas alertar</SelectItem>
-                      <SelectItem value="redact">Redigir</SelectItem>
-                      <SelectItem value="block">Bloquear</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <Label htmlFor="dlp-keywords">Palavras-chave adicionais (opcional)</Label>
+                  <Textarea
+                    id="dlp-keywords"
+                    value={form.keywords}
+                    onChange={(e) => setForm({ ...form, keywords: e.target.value })}
+                    placeholder="Uma por linha ou separadas por vírgula"
+                    rows={3}
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="dlp-desc">Descrição (opcional)</Label>
+                  <Textarea
+                    id="dlp-desc"
+                    value={form.description}
+                    onChange={(e) => setForm({ ...form, description: e.target.value })}
+                    rows={2}
+                  />
                 </div>
               </div>
 
-              <div className="flex items-center gap-6">
-                <span className="flex items-center gap-2 text-sm">
-                  <Switch
-                    id="scope-clipboard"
-                    checked={form.scope_clipboard}
-                    onCheckedChange={(v) => setForm({ ...form, scope_clipboard: v })}
-                  />
-                  <label htmlFor="scope-clipboard">Clipboard</label>
-                </span>
-                <span className="flex items-center gap-2 text-sm">
-                  <Switch
-                    id="scope-screenshot"
-                    checked={form.scope_screenshot}
-                    onCheckedChange={(v) => setForm({ ...form, scope_screenshot: v })}
-                  />
-                  <label htmlFor="scope-screenshot">Captura de tela</label>
-                </span>
-              </div>
-
-              <div>
-                <Label htmlFor="dlp-keywords">Palavras-chave adicionais (opcional)</Label>
-                <Textarea
-                  id="dlp-keywords"
-                  value={form.keywords}
-                  onChange={(e) => setForm({ ...form, keywords: e.target.value })}
-                  placeholder="Uma por linha ou separadas por vírgula"
-                  rows={3}
-                />
-              </div>
-
-              <div>
-                <Label htmlFor="dlp-desc">Descrição (opcional)</Label>
-                <Textarea
-                  id="dlp-desc"
-                  value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  rows={2}
-                />
-              </div>
-            </div>
-
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setOpen(false)} disabled={saving}>
-                Cancelar
-              </Button>
-              <Button onClick={createPolicy} disabled={saving}>
-                {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Criar política
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      </header>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setOpen(false)} disabled={saving}>
+                  Cancelar
+                </Button>
+                <Button onClick={createPolicy} disabled={saving}>
+                  {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  Criar política
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        }
+      />
 
       <Card className="p-3">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:gap-4">

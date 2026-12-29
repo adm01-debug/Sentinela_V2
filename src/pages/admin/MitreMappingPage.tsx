@@ -93,6 +93,7 @@ export default function MitreMappingPage() {
         description="Vincule as técnicas do framework a incidentes DLP e violações de política para saber quais ameaças já apareceram na empresa."
         actions={
           <div className="flex gap-2">
+            showBackButton={false}
             <Button variant="outline" onClick={page.refetchAll} disabled={page.isLoading}>
               <RefreshCw
                 className={page.isLoading ? "mr-2 h-4 w-4 animate-spin" : "mr-2 h-4 w-4"}
